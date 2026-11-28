@@ -240,6 +240,38 @@
     return '';
   }
 
+  /* Open / happy hour at a chosen day and clock time, not only right now. */
+  function hoursStatusAt(p, day, minutes) {
+    if (!hasAnyHours(p.hours)) return 'unknown';
+    var today = p.hours && p.hours[day];
+    if (!today || !today.open || !today.close) return 'closed';
+    var start = parseTime12(today.open);
+    var end = parseTime12(today.close);
+    if (start == null || end == null) return 'closed';
+    var open = end <= start ? (minutes >= start || minutes < end) : (minutes >= start && minutes < end);
+    return open ? 'open' : 'closed';
+  }
+
+  function hhAt(p, day, minutes) {
+    return isActive(p, day, minutes);
+  }
+
+  function planStatus(p, day, minutes) {
+    if (hhAt(p, day, minutes)) return 'Happy hour';
+    var st = hoursStatusAt(p, day, minutes);
+    if (st === 'open') return 'Open';
+    if (st === 'closed') return 'Closed';
+    return 'Hours unknown';
+  }
+
+  function planPinColor(p, day, minutes) {
+    if (hhAt(p, day, minutes)) return COLOR_HH_NOW;
+    var st = hoursStatusAt(p, day, minutes);
+    if (st === 'open') return COLOR_PIN_OPEN;
+    if (st === 'closed') return COLOR_PIN_CLOSED;
+    return COLOR_PIN_UNKNOWN;
+  }
+
   function hhBlurb(p) {
     var today = hhToday(p);
     if (!today) return '';
@@ -834,14 +866,174 @@
       filter: 'all'
     };
 
+    var plan = {
+      armed: false,
+      active: false,
+      lat: null,
+      lng: null,
+      minutes: 15,
+      day: getTodayDayName(),
+      at: getNowSlot()
+    };
+    var planMarker = null;
+    var planCircle = null;
+
     function places() {
       var list = cfg.getPlaces();
       if (!cfg.filter || mode.filter === 'all') return list;
+      if (plan.active && mode.filter === 'hh') {
+        return list.filter(function (p) { return hhAt(p, plan.day, plan.at); });
+      }
       return list.filter(function (p) { return cfg.filter(p, mode.filter); });
     }
 
     function hereActive() {
       return !!(mode.here && mode.here.isActive());
+    }
+
+    function planWithin(lat, lng) {
+      if (!plan.active) return true;
+      return PhillyWalkMap.haversineMeters(plan.lat, plan.lng, lat, lng) <=
+        PhillyWalkMap.metersForWalkMinutes(plan.minutes);
+    }
+
+    function fillPlanSelects() {
+      var dayEl = q('[data-plan-day]');
+      var timeEl = q('[data-plan-time]');
+      if (!dayEl || dayEl.options.length) return;
+      DAY_NAMES.forEach(function (name) {
+        var opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = DAY_SHORT[name] + (name === getTodayDayName() ? ' · today' : '');
+        dayEl.appendChild(opt);
+      });
+      dayEl.value = plan.day;
+      for (var t = 0; t < 24 * 60; t += 30) {
+        var opt = document.createElement('option');
+        opt.value = String(t);
+        opt.textContent = fmtMinutes(t);
+        if (t === plan.at) opt.selected = true;
+        timeEl.appendChild(opt);
+      }
+      timeEl.value = String(plan.at);
+    }
+
+    function planIcon() {
+      return L.divIcon({
+        className: 'plan-pin-icon',
+        html: '<div class="plan-pin" aria-hidden="true"></div>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 26]
+      });
+    }
+
+    function clearPlanGraphics() {
+      if (planMarker && mode.map) mode.map.removeLayer(planMarker);
+      if (planCircle && mode.map) mode.map.removeLayer(planCircle);
+      planMarker = null;
+      planCircle = null;
+    }
+
+    function drawPlan() {
+      if (!plan.active || !mode.map || typeof L === 'undefined') return;
+      if (!mode.map.getPane('plan')) {
+        mode.map.createPane('plan');
+        mode.map.getPane('plan').style.zIndex = 680;
+      }
+      var latlng = [plan.lat, plan.lng];
+      var radius = PhillyWalkMap.metersForWalkMinutes(plan.minutes);
+      if (!planMarker) {
+        planMarker = L.marker(latlng, {
+          icon: planIcon(),
+          draggable: true,
+          pane: 'plan',
+          zIndexOffset: 1000,
+          autoPan: true
+        }).addTo(mode.map);
+        planMarker.on('dragend', function () {
+          var ll = planMarker.getLatLng();
+          plan.lat = ll.lat;
+          plan.lng = ll.lng;
+          if (planCircle) planCircle.setLatLng(ll);
+          updatePlanUi();
+        });
+      } else {
+        planMarker.setLatLng(latlng);
+      }
+      if (!planCircle) {
+        planCircle = L.circle(latlng, {
+          radius: radius,
+          color: '#0f766e',
+          weight: 2,
+          opacity: 0.9,
+          fillColor: '#14b8a6',
+          fillOpacity: 0.12,
+          interactive: false
+        }).addTo(mode.map);
+      } else {
+        planCircle.setLatLng(latlng);
+        planCircle.setRadius(radius);
+      }
+    }
+
+    function planSummary(list) {
+      var hh = 0;
+      var cafes = 0;
+      var bars = 0;
+      var openN = 0;
+      list.forEach(function (p) {
+        var on = hhAt(p, plan.day, plan.at);
+        var open = hoursStatusAt(p, plan.day, plan.at) === 'open' || on;
+        if (on) hh += 1;
+        if (open) openN += 1;
+        if (open && p.kinds && p.kinds.coffee) cafes += 1;
+        if (open && p.kinds && p.kinds.drinks) bars += 1;
+      });
+      if (mode.filter === 'hh') return hh + ' happy hour' + (hh === 1 ? '' : 's');
+      if (mode.filter === 'coffee') return cafes + ' cafe' + (cafes === 1 ? '' : 's') + ' open';
+      if (mode.filter === 'drinks') return bars + ' bar' + (bars === 1 ? '' : 's') + ' open';
+      var bits = [];
+      if (hh) bits.push(hh + ' happy hour' + (hh === 1 ? '' : 's'));
+      if (cafes) bits.push(cafes + ' cafe' + (cafes === 1 ? '' : 's') + ' open');
+      if (bars) bits.push(bars + ' bar' + (bars === 1 ? '' : 's') + ' open');
+      if (!bits.length) return openN ? (openN + ' open') : 'Nothing open in this walk';
+      return bits.join(' · ');
+    }
+
+    function updatePlanUi() {
+      var btn = q('[data-drop-btn]');
+      var bar = q('[data-plan-bar]');
+      if (!btn || !bar) return;
+      var label = btn.querySelector('span');
+      btn.classList.toggle('on', plan.armed);
+      btn.setAttribute('aria-pressed', plan.armed ? 'true' : 'false');
+      if (label) label.textContent = plan.armed ? 'Tap the map' : (plan.active ? 'Move pin' : 'Drop a pin');
+      root.classList.toggle('drop-armed', plan.armed);
+      if (!plan.active) {
+        bar.hidden = true;
+        root.classList.remove('plan-open');
+        clearPlanGraphics();
+      } else {
+        bar.hidden = false;
+        root.classList.add('plan-open');
+        drawPlan();
+        var slider = q('[data-plan-slider]');
+        if (slider && Number(slider.value) !== plan.minutes) slider.value = String(plan.minutes);
+        q('[data-plan-minutes]').textContent = plan.minutes + ' min';
+        q('[data-plan-title]').textContent = 'Around your pin · ' + DAY_SHORT[plan.day] + ' ' + fmtMinutes(plan.at);
+        var near = places().filter(function (p) { return hasCoords(p) && planWithin(p.lat, p.lng); });
+        q('[data-plan-list]').textContent = planSummary(near);
+      }
+      if (mode.layer) renderPins();
+      if (mode.view === 'list') renderList();
+    }
+
+    function clearPlan() {
+      plan.armed = false;
+      plan.active = false;
+      plan.lat = null;
+      plan.lng = null;
+      updatePlanUi();
     }
 
     function ensureMap() {
@@ -864,6 +1056,7 @@
         onChange: updateHereUi,
         onError: function (msg) { toast(msg); }
       });
+      mode.map.on('click', function (e) { mode.mapClick(e); });
     }
 
     function searchQuery() {
@@ -883,10 +1076,10 @@
       mode.layer.clearLayers();
       var active = hereActive();
       filteredPlaces().forEach(function (p) {
-        var dim = active && !mode.here.isWithin(p.lat, p.lng);
+        var dim = plan.active ? !planWithin(p.lat, p.lng) : (active && !mode.here.isWithin(p.lat, p.lng));
         var pin = addPlacePin([p.lat, p.lng], {
           place: p,
-          fillColor: cfg.pinColor(p),
+          fillColor: plan.active ? planPinColor(p, plan.day, plan.at) : cfg.pinColor(p),
           dim: dim,
           label: p.name,
           labelInteractive: true,
@@ -927,17 +1120,34 @@
       var here = mode.here ? mode.here.getState() : null;
       var active = hereActive();
       var list = places().filter(function (p) {
-        if (active && (!hasCoords(p) || !mode.here.isWithin(p.lat, p.lng))) return false;
+        if (plan.active && (!hasCoords(p) || !planWithin(p.lat, p.lng))) return false;
+        else if (!plan.active && active && (!hasCoords(p) || !mode.here.isWithin(p.lat, p.lng))) return false;
         return matchesPlaceSearch(p, search);
       });
-      if (active) {
+      if (plan.active) {
+        list.forEach(function (p) {
+          p._walk = walkMinutesTo({ active: true, lat: plan.lat, lng: plan.lng }, p);
+        });
+        list.sort(function (a, b) {
+          function group(p) {
+            if (hhAt(p, plan.day, plan.at) || hoursStatusAt(p, plan.day, plan.at) === 'open') return 0;
+            if (hoursStatusAt(p, plan.day, plan.at) === 'unknown') return 1;
+            return 2;
+          }
+          return (mode.filter === 'hh' ? 0 : group(a) - group(b)) || a._walk - b._walk || a.name.localeCompare(b.name);
+        });
+      } else if (active) {
         list.forEach(function (p) { p._walk = walkMinutesTo(here, p); });
         list.sort(function (a, b) { return a._walk - b._walk || a.name.localeCompare(b.name); });
       } else {
         list.sort(function (a, b) { return a.name.localeCompare(b.name); });
       }
       var note = q('[data-list-note]');
-      if (active) {
+      if (plan.active) {
+        note.hidden = false;
+        note.innerHTML = 'Closest to your pin · <strong>' + escapeHtml(DAY_SHORT[plan.day] + ' ' + fmtMinutes(plan.at)) +
+          '</strong> · ' + list.length + ' in a ' + plan.minutes + ' min walk';
+      } else if (active) {
         note.hidden = false;
         note.innerHTML = 'Showing <strong>' + list.length + '</strong> inside your ' + here.minutes +
           ' min walk · <button type="button" class="text-btn" data-list-clear>Show all</button>';
@@ -949,19 +1159,21 @@
       mode.lastList = list;
       if (!list.length) {
         listEl.innerHTML = '<p class="empty-state">' +
-          (active ? 'Nothing inside this walk. Try a longer walk on the map.' : 'No matches.') + '</p>';
+          ((plan.active || active) ? 'Nothing inside this walk. Try a longer walk on the map.' : 'No matches.') + '</p>';
         return;
       }
       listEl.innerHTML = list.map(function (p, i) {
         var metaParts = [];
-        if (active && p._walk != null) metaParts.push(p._walk + ' min walk');
+        if ((plan.active || active) && p._walk != null) metaParts.push(p._walk + ' min walk');
         if (cfg.metaLead && cfg.metaLead(p)) metaParts.push(cfg.metaLead(p));
         var hood = canonicalNeighborhood(p.neighborhood);
         if (hood) metaParts.push(hood);
         else if (p.address) metaParts.push(p.address);
-        var badge = cfg.badge ? cfg.badge(p) : '';
+        var badge = plan.active ? '' : (cfg.badge ? cfg.badge(p) : '');
+        var dot = plan.active ? planPinColor(p, plan.day, plan.at) : cfg.pinColor(p);
+        if (plan.active) metaParts.unshift(planStatus(p, plan.day, plan.at));
         return '<button type="button" class="place-card" data-idx="' + i + '">' +
-          '<span class="name"><span class="dot" style="background:' + cfg.pinColor(p) + '"></span>' +
+          '<span class="name"><span class="dot" style="background:' + dot + '"></span>' +
           '<span class="name-text">' + escapeHtml(p.name) + '</span>' + badge + '</span>' +
           (metaParts.length ? '<span class="meta">' + escapeHtml(metaParts.join(' · ')) + '</span>' : '') +
           cardMarks(p) + '</button>';
@@ -996,8 +1208,11 @@
         });
       }
       updateSub();
-      renderPins();
-      if (mode.view === 'list') renderList();
+      if (plan.active) updatePlanUi();
+      else {
+        renderPins();
+        if (mode.view === 'list') renderList();
+      }
     }
 
     function show() {
@@ -1007,10 +1222,22 @@
       if (!mode.map) return;
       mode.map.invalidateSize();
       if (first) PhillyWalkMap.fit(mode.map, [28, 28]);
+      fillPlanSelects();
+      if (plan.active) drawPlan();
       renderPins();
       updateSub();
       if (mode.view === 'list') renderList();
     }
+
+    mode.mapClick = function (e) {
+      if (!plan.armed) return;
+      plan.lat = e.latlng.lat;
+      plan.lng = e.latlng.lng;
+      plan.active = true;
+      plan.armed = false;
+      if (mode.map) mode.map.panTo(e.latlng);
+      updatePlanUi();
+    };
 
     root.querySelector('[data-back]').addEventListener('click', function () { openHome(); });
     root.querySelectorAll('.nav-btn').forEach(function (b) {
@@ -1021,7 +1248,42 @@
         toast('Location helper failed to load');
         return;
       }
+      clearPlan();
       mode.here.locate();
+    });
+    q('[data-drop-btn]').addEventListener('click', function () {
+      if (!mode.map) {
+        toast('Map failed to load');
+        return;
+      }
+      if (plan.armed) {
+        plan.armed = false;
+        updatePlanUi();
+        return;
+      }
+      if (mode.here && mode.here.isActive()) mode.here.clear();
+      fillPlanSelects();
+      plan.armed = true;
+      updatePlanUi();
+    });
+    q('[data-plan-clear]').addEventListener('click', clearPlan);
+    q('[data-plan-day]').addEventListener('change', function (e) {
+      plan.day = e.target.value;
+      if (plan.active) updatePlanUi();
+    });
+    q('[data-plan-time]').addEventListener('change', function (e) {
+      plan.at = +e.target.value;
+      if (plan.active) updatePlanUi();
+    });
+    q('[data-plan-slider]').addEventListener('input', function (e) {
+      var min = Math.round(Number(e.target.value));
+      if (min < 5) min = 5;
+      if (min > 25) min = 25;
+      plan.minutes = min;
+      if (plan.active) updatePlanUi();
+    });
+    q('[data-plan-list]').addEventListener('click', function () {
+      if (plan.active) setView('list');
     });
     q('[data-here-clear]').addEventListener('click', function () { if (mode.here) mode.here.clear(); });
     q('[data-here-slider]').addEventListener('input', function (e) {
