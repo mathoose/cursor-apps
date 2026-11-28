@@ -1474,131 +1474,219 @@
 
   /* ---------- Home: "I'm here", the pick-a-place carousel, shortcuts ---------- */
 
-  var pickFilter = 'any';
-  var picks = [];
-  var PICK_COUNT = 8;
+  /* Home is the map: drag a pin, set the time, then say what you want. */
+  var homePlan = null;
 
-  function pickPool() {
-    return allPlaces.filter(function (p) {
-      if (pickFilter === 'hh') return hhNow(p);
-      if (pickFilter === 'saved') return isMarked(p, 'fav') || isMarked(p, 'want');
-      if (pickFilter === 'any') return true;
-      return !!p.kinds[pickFilter];
+  function homeLooks(p) {
+    if (!homePlan || !homePlan.look) return false;
+    if (homePlan.look === 'hh') return hhAt(p, homePlan.day, homePlan.at);
+    if (homePlan.look === 'coffee') return !!(p.kinds && p.kinds.coffee);
+    if (homePlan.look === 'drinks') return !!(p.kinds && p.kinds.drinks);
+    if (homePlan.look === 'food') return !!(p.kinds && p.kinds.food);
+    return false;
+  }
+
+  function homeWorth(p) {
+    if (!homePlan) return false;
+    if (homePlan.look === 'hh') return hhAt(p, homePlan.day, homePlan.at);
+    return hhAt(p, homePlan.day, homePlan.at) || hoursStatusAt(p, homePlan.day, homePlan.at) === 'open';
+  }
+
+  function fillHomeSelects() {
+    var dayEl = $('home-day');
+    var timeEl = $('home-time');
+    if (!dayEl || dayEl.options.length) return;
+    DAY_NAMES.forEach(function (name) {
+      var opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = DAY_SHORT[name] + (name === getTodayDayName() ? ' · today' : '');
+      dayEl.appendChild(opt);
+    });
+    dayEl.value = homePlan.day;
+    for (var t = 0; t < 24 * 60; t += 30) {
+      var opt = document.createElement('option');
+      opt.value = String(t);
+      opt.textContent = fmtMinutes(t);
+      timeEl.appendChild(opt);
+    }
+    timeEl.value = String(homePlan.at);
+  }
+
+  function homeIcon() {
+    return L.divIcon({
+      className: 'plan-pin-icon',
+      html: '<div class="plan-pin" aria-hidden="true"></div>',
+      iconSize: [28, 28],
+      iconAnchor: [14, 26]
     });
   }
 
-  /* Random, but leaning toward places you could walk into right now and ones you already flagged. */
-  function pickWeight(p) {
-    var w = 1;
-    var st = hoursOpenStatus(p);
-    if (st === 'open') w *= 3;
-    else if (st === 'closed') w *= 0.12;
-    if (hhNow(p)) w *= 4;
-    else if (hhToday(p)) w *= 1.4;
-    if (isMarked(p, 'want')) w *= 2.5;
-    if (isMarked(p, 'fav')) w *= 2;
-    if (!p._uniqueName) w *= 0.25;
-    /* A card with nothing to say about the place is not much help choosing. */
-    if (!cuisineLabel(p) && !snippet(p)) w *= st === 'unknown' ? 0.05 : 0.4;
-    return w;
-  }
-
-  function shufflePicks() {
-    var pool = pickPool().map(function (p) { return { p: p, w: pickWeight(p) }; });
-    picks = [];
-    while (pool.length && picks.length < PICK_COUNT) {
-      var total = pool.reduce(function (sum, row) { return sum + row.w; }, 0);
-      var roll = Math.random() * total;
-      var idx = 0;
-      for (var i = 0; i < pool.length; i++) {
-        roll -= pool[i].w;
-        if (roll <= 0) { idx = i; break; }
+  function drawHomePin() {
+    if (!homePlan || !homePlan.map) return;
+    var latlng = [homePlan.lat, homePlan.lng];
+    if (!homePlan.marker) {
+      if (!homePlan.map.getPane('plan')) {
+        homePlan.map.createPane('plan');
+        homePlan.map.getPane('plan').style.zIndex = 680;
       }
-      picks.push(pool[idx].p);
-      pool.splice(idx, 1);
+      homePlan.marker = L.marker(latlng, {
+        icon: homeIcon(),
+        draggable: true,
+        pane: 'plan',
+        zIndexOffset: 1000,
+        autoPan: true
+      }).addTo(homePlan.map);
+      homePlan.marker.on('dragend', function () {
+        var ll = homePlan.marker.getLatLng();
+        commitHomePin(ll.lat, ll.lng);
+      });
+    } else {
+      homePlan.marker.setLatLng(latlng);
     }
-  }
-
-  function renderPicks() {
-    var track = $('pick-track');
-    if (!picks.length) {
-      var msg = pickFilter === 'hh'
-        ? 'No happy hour is on right now.'
-        : (pickFilter === 'saved' ? 'Nothing on your list yet. Open a place and tap ⭐ or 👀.' : 'Nothing to suggest.');
-      track.innerHTML = '<div class="pick-card pick-empty"><p>' + msg + '</p>' +
-        (pickFilter === 'hh' ? '<button type="button" class="btn-small" data-pick-schedule>See today’s happy hours</button>' : '') + '</div>';
+    var radius = PhillyWalkMap.metersForWalkMinutes(homePlan.minutes);
+    if (!homePlan.placed) {
+      if (homePlan.circle) {
+        homePlan.map.removeLayer(homePlan.circle);
+        homePlan.circle = null;
+      }
       return;
     }
-    track.innerHTML = picks.map(function (p, i) {
-      var pills = '';
-      var hh = hhBlurb(p);
-      if (hh) {
-        pills += '<button type="button" class="pill pill-hh' + (hhNow(p) ? ' on' : '') + '" data-pick-hh="' + i + '">' +
-          escapeHtml(hh) + ' \u203a</button>';
-      }
-      var label = cuisineLabel(p);
-      if (label) pills += '<span class="pill pill-cuisine">' + escapeHtml(label) + '</span>';
-      if (p.featureUrl) {
-        pills += '<a class="pill pill-feature" href="' + escapeHtml(p.featureUrl) + '" target="_blank" rel="noopener">' +
-          escapeHtml(p.featureLabel || 'Link') + '</a>';
-      }
-      var open = openBlurb(p);
-      if (open) pills += '<span class="pill ' + (open === 'Closed now' ? 'pill-closed' : 'pill-open') + '">' + escapeHtml(open) + '</span>';
-      if (isMarked(p, 'nope')) pills += '<span class="pill pill-nope">💩 Nope</span>';
-      if (isMarked(p, 'fav')) pills += '<span class="pill pill-saved">⭐ Favorite</span>';
-      else if (isMarked(p, 'want')) pills += '<span class="pill pill-saved">👀 Want to try</span>';
-      var rating = getRating(p);
-      if (rating) pills += '<span class="pill pill-stars">' + starsText(rating) + '</span>';
-      var text = snippet(p, 130);
-      if (!text && !pills) text = 'No hours or notes on file yet — tap Details for the address and links.';
-      var maps = appleMapsUrl(p, p.name);
-      return '<article class="pick-card" data-pick-card="' + i + '">' +
-        '<div class="tag-row">' + kindTagsHtml(p) +
-        (p.neighborhood ? '<span class="pick-hood">' + escapeHtml(p.neighborhood) + '</span>' : '') + '</div>' +
-        '<h3>' + escapeHtml(p.name) + '</h3>' +
-        '<div class="pill-row">' + pills + '</div>' +
-        (text ? '<p class="pick-desc">' + escapeHtml(text) + '</p>' : '') +
-        '<div class="pick-actions"><button type="button" class="btn-small solid" data-pick-details="' + i + '">Details</button>' +
-        (maps ? '<a class="btn-small" href="' + escapeHtml(maps) + '" target="_blank" rel="noopener">Maps</a>' : '') +
-        '<span class="pick-count">' + (i + 1) + ' / ' + picks.length + '</span></div></article>';
+    if (!homePlan.circle) {
+      homePlan.circle = L.circle(latlng, {
+        radius: radius,
+        color: '#0f766e',
+        weight: 2,
+        opacity: 0.9,
+        fillColor: '#14b8a6',
+        fillOpacity: 0.12,
+        interactive: false
+      }).addTo(homePlan.map);
+    } else {
+      homePlan.circle.setLatLng(latlng);
+      homePlan.circle.setRadius(radius);
+    }
+  }
+
+  function renderHomeOptions() {
+    var box = $('home-options');
+    if (!box || !homePlan || !homePlan.placed || !homePlan.look) {
+      if (box) { box.hidden = true; box.innerHTML = ''; }
+      if (homePlan && homePlan.layer) homePlan.layer.clearLayers();
+      return;
+    }
+    var pool = eatPlaces().filter(function (p) { return hasCoords(p) && homeLooks(p); });
+    var minutes = 15;
+    var rows = [];
+    [15, 25].forEach(function (mins) {
+      if (rows.length >= 4) return;
+      minutes = mins;
+      rows = pool.filter(function (p) {
+        if (!homeWorth(p)) return false;
+        var meters = PhillyWalkMap.haversineMeters(homePlan.lat, homePlan.lng, p.lat, p.lng);
+        return meters <= PhillyWalkMap.metersForWalkMinutes(mins);
+      });
+    });
+    homePlan.minutes = minutes;
+    rows.forEach(function (p) {
+      p._walk = walkMinutesTo({ active: true, lat: homePlan.lat, lng: homePlan.lng }, p);
+    });
+    rows.sort(function (a, b) { return a._walk - b._walk || a.name.localeCompare(b.name); });
+    rows = rows.slice(0, 8);
+    homePlan.rows = rows;
+    drawHomePin();
+    if (!homePlan.layer) homePlan.layer = L.layerGroup().addTo(homePlan.map);
+    homePlan.layer.clearLayers();
+    rows.forEach(function (p) {
+      var pin = addPlacePin([p.lat, p.lng], {
+        place: p,
+        fillColor: planPinColor(p, homePlan.day, homePlan.at),
+        onClick: function () { openDetail(p); }
+      });
+      if (pin) homePlan.layer.addLayer(pin);
+    });
+    box.hidden = false;
+    if (!rows.length) {
+      box.innerHTML = '<p class="home-empty">Nothing open in a 25 min walk. Try another time.</p>';
+      return;
+    }
+    box.innerHTML = rows.map(function (p, i) {
+      var status = planStatus(p, homePlan.day, homePlan.at);
+      return '<button type="button" class="home-option" data-home-idx="' + i + '">' +
+        '<span class="name">' + escapeHtml(p.name) + '</span>' +
+        '<span class="meta">' + escapeHtml(status) + ' · ' + p._walk + ' min</span></button>';
     }).join('');
   }
 
+  function commitHomePin(lat, lng) {
+    homePlan.lat = lat;
+    homePlan.lng = lng;
+    homePlan.placed = true;
+    drawHomePin();
+    $('home-lead').hidden = true;
+    $('home-ask').hidden = false;
+    if (homePlan.map) homePlan.map.panTo([lat, lng]);
+    if (homePlan.look) renderHomeOptions();
+  }
+
+  function setHomeLook(name) {
+    homePlan.look = name;
+    document.querySelectorAll('#home-asks [data-look]').forEach(function (b) {
+      var on = b.getAttribute('data-look') === name;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    renderHomeOptions();
+    if (homePlan.map && homePlan.placed) {
+      homePlan.map.setView([homePlan.lat, homePlan.lng], 15);
+    }
+  }
+
+  function ensureHomeMap() {
+    if (homePlan && homePlan.map) return;
+    if (typeof L === 'undefined' || typeof PhillyWalkMap === 'undefined') return;
+    homePlan = {
+      map: null,
+      layer: null,
+      marker: null,
+      circle: null,
+      placed: false,
+      look: '',
+      lat: PhillyWalkMap.center.lat,
+      lng: PhillyWalkMap.center.lng,
+      day: getTodayDayName(),
+      at: getNowSlot(),
+      minutes: 15,
+      rows: []
+    };
+    fillHomeSelects();
+    homePlan.map = L.map('map-home', {
+      zoomControl: false,
+      attributionControl: true,
+      minZoom: PhillyWalkMap.minZoom,
+      maxZoom: 19,
+      maxBounds: PhillyWalkMap.panLatLngBounds(),
+      maxBoundsViscosity: PhillyWalkMap.maxBoundsViscosity
+    }).setView([homePlan.lat, homePlan.lng], 14);
+    PhillyWalkMap.addTiles(homePlan.map);
+    PhillyWalkMap.applyLimits(homePlan.map);
+    PhillyWalkMap.ensurePinPane(homePlan.map);
+    PhillyWalkMap.bindZoomLabels(homePlan.map);
+    L.control.zoom({ position: 'topright' }).addTo(homePlan.map);
+    homePlan.map.on('click', function (e) {
+      commitHomePin(e.latlng.lat, e.latlng.lng);
+    });
+    drawHomePin();
+  }
+
   function renderHome() {
-    picks = picks.filter(function (p) { return pickFilter !== 'saved' || isMarked(p, 'fav') || isMarked(p, 'want'); });
-    renderPicks();
-    var nowCount = hhRestaurants.filter(hhNow).length;
-    var todayCount = hhRestaurants.filter(hhToday).length;
-    $('home-hh').innerHTML = (nowCount
-      ? '<strong>' + nowCount + '</strong> happy hour' + (nowCount === 1 ? '' : 's') + ' on right now'
-      : '<strong>' + todayCount + '</strong> happy hour' + (todayCount === 1 ? '' : 's') + ' today') +
-      '<span aria-hidden="true">\u203a</span>';
-    $('home-hh').classList.toggle('on', nowCount > 0);
-    var saved = savedCount();
-    $('home-count-saved').textContent = saved
-      ? saved + ' saved · ' + store.visits.length + ' order' + (store.visits.length === 1 ? '' : 's') + ' logged'
-      : 'Favorites & want to try';
-    $('home-count-coffee').textContent = placesOf('coffee').length + ' cafes & roasters';
-    $('home-count-eat').textContent = eatPlaces().length + ' restaurants, bars & cafes';
-    $('home-status').textContent = allPlaces.length + ' places · ' + hhRestaurants.length + ' with happy hours';
+    if (homePlan && homePlan.placed && homePlan.look) renderHomeOptions();
   }
 
   function openHome() {
     showScreen('screen-home');
-    if (!picks.length) shufflePicks();
-    renderHome();
-  }
-
-  function setPickFilter(name) {
-    pickFilter = name;
-    document.querySelectorAll('#pick-filters [data-pick-filter]').forEach(function (b) {
-      var on = b.getAttribute('data-pick-filter') === name;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    shufflePicks();
-    renderPicks();
-    $('pick-track').scrollLeft = 0;
+    ensureHomeMap();
+    if (!homePlan || !homePlan.map) return;
+    setTimeout(function () { homePlan.map.invalidateSize(); }, 40);
   }
 
   function eatPlaces() {
@@ -2749,29 +2837,26 @@
     initLog();
     initSaved();
 
-    $('pick-shuffle').addEventListener('click', function () {
-      shufflePicks();
-      renderPicks();
-      $('pick-track').scrollTo({ left: 0, behavior: 'smooth' });
+    $('home-day').addEventListener('change', function (e) {
+      if (!homePlan) return;
+      homePlan.day = e.target.value;
+      if (homePlan.placed && homePlan.look) renderHomeOptions();
     });
-    $('pick-filters').addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-pick-filter]');
-      if (btn) setPickFilter(btn.getAttribute('data-pick-filter'));
+    $('home-time').addEventListener('change', function (e) {
+      if (!homePlan) return;
+      homePlan.at = +e.target.value;
+      if (homePlan.placed && homePlan.look) renderHomeOptions();
     });
-    $('pick-track').addEventListener('click', function (e) {
-      if (e.target.closest('a')) return;
-      if (e.target.closest('[data-pick-schedule]')) { openSchedule('screen-home'); return; }
-      var hh = e.target.closest('[data-pick-hh]');
-      if (hh) {
-        var hp = picks[+hh.getAttribute('data-pick-hh')];
-        openSchedule('screen-home', hp ? hp.name : '');
-        return;
-      }
-      var card = e.target.closest('[data-pick-card]');
-      var p = card && picks[+card.getAttribute('data-pick-card')];
+    $('home-asks').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-look]');
+      if (btn && homePlan && homePlan.placed) setHomeLook(btn.getAttribute('data-look'));
+    });
+    $('home-options').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-home-idx]');
+      if (!btn || !homePlan) return;
+      var p = homePlan.rows[+btn.getAttribute('data-home-idx')];
       if (p) openDetail(p);
     });
-    $('home-hh').addEventListener('click', function () { openSchedule('screen-home'); });
 
     $('schedule-back').addEventListener('click', function () { goScreen(scheduleReturn); });
     $('open-schedule').addEventListener('click', function () { openSchedule('screen-eat'); });

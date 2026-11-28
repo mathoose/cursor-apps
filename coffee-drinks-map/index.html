@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v30 -->
+<!-- build: coffee-drinks-map-v31 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,70 +15,41 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
-  <section id="screen-home" class="screen screen-home">
-    <header class="home-header">
+  <section id="screen-home" class="screen screen-home home-map">
+    <header class="home-map-top">
       <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
-      <h1>Philly map</h1>
-      <p class="sub">Cafes, restaurants &amp; bars · your ratings stay on this phone</p>
+      <h1>Set your pin and time</h1>
+      <button type="button" class="home-here-mini" id="home-here">I’m here</button>
     </header>
-
-    <button type="button" class="here-now-btn" id="home-here">
-      <span class="here-now-dot" aria-hidden="true"></span>
-      <span class="here-now-text">
-        <strong>I’m here right now</strong>
-        <small>Log what you ordered, the price and a rating</small>
-      </span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
-    </button>
-
-    <section class="pick" aria-label="Pick a place for me">
-      <div class="pick-head">
-        <h2>Can’t decide?</h2>
-        <button type="button" class="shuffle-btn" id="pick-shuffle">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-          Shuffle
-        </button>
+    <div id="map-home" class="map" role="application" aria-label="Philly map"></div>
+    <div class="home-sheet" id="home-sheet">
+      <div class="plan-when">
+        <select id="home-day" aria-label="Day"></select>
+        <select id="home-time" aria-label="Time"></select>
       </div>
-      <div class="chip-row" id="pick-filters" role="tablist" aria-label="What are you in the mood for">
-        <button type="button" class="chip active" data-pick-filter="any" role="tab" aria-selected="true">Anything</button>
-        <button type="button" class="chip" data-pick-filter="hh" role="tab" aria-selected="false">Happy hour now</button>
-        <button type="button" class="chip" data-pick-filter="food" role="tab" aria-selected="false">Food</button>
-        <button type="button" class="chip" data-pick-filter="drinks" role="tab" aria-selected="false">Drinks</button>
-        <button type="button" class="chip" data-pick-filter="coffee" role="tab" aria-selected="false">Coffee</button>
-        <button type="button" class="chip" data-pick-filter="saved" role="tab" aria-selected="false">My list</button>
+      <p class="home-lead" id="home-lead">Drag the pin, then pick what you want.</p>
+      <div id="home-ask" hidden>
+        <p class="home-ask-label">What are you looking for?</p>
+        <div class="home-asks" id="home-asks" role="group" aria-label="What are you looking for">
+          <button type="button" data-look="coffee">Coffee</button>
+          <button type="button" data-look="hh">Happy hour</button>
+          <button type="button" data-look="drinks">Drinks</button>
+          <button type="button" data-look="food">Food</button>
+        </div>
       </div>
-      <div class="pick-track" id="pick-track" aria-live="polite"></div>
-      <button type="button" class="hh-link" id="home-hh"></button>
-    </section>
-
-    <div class="home-grid">
-      <button type="button" class="home-btn home-btn-coffee" id="pick-coffee">
-        <span class="home-btn-icon" aria-hidden="true">☕</span>
-        <span class="home-btn-label">Coffee</span>
-        <span class="home-btn-hint" id="home-count-coffee">Cafes &amp; roasters</span>
-      </button>
-      <button type="button" class="home-btn home-btn-food" id="pick-eat">
-        <span class="home-btn-icon" aria-hidden="true">🍽️</span>
-        <span class="home-btn-label">Food &amp; Drinks</span>
-        <span class="home-btn-hint" id="home-count-eat">Restaurants, bars &amp; cafes</span>
-      </button>
-      <button type="button" class="home-btn home-btn-saved" id="pick-saved">
-        <span class="home-btn-icon" aria-hidden="true">★</span>
-        <span class="home-btn-label">Places to try</span>
-        <span class="home-btn-hint" id="home-count-saved">Favorites &amp; want to try</span>
-      </button>
-      <button type="button" class="home-btn home-btn-decide" id="pick-decide">
-        <span class="home-btn-icon" aria-hidden="true">✦</span>
-        <span class="home-btn-label">Help me decide</span>
-        <span class="home-btn-hint">Eat in, pickup, or delivery</span>
-      </button>
+      <div class="home-options" id="home-options" hidden></div>
+      <p class="home-links">
+        <button type="button" id="pick-saved">Places to try</button>
+        <button type="button" id="pick-decide">Decide</button>
+        <button type="button" id="pick-eat">All places</button>
+        <button type="button" id="pick-coffee">Cafes</button>
+      </p>
     </div>
-    <p class="home-foot" id="home-status" aria-live="polite"></p>
   </section>
 
   <section id="screen-coffee" class="screen screen-map theme-coffee" data-mode="coffee" hidden>
@@ -443,7 +414,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=5"></script>
-  <script src="app.js?v=21" defer></script>
+  <script src="app.js?v=22" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
