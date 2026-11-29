@@ -397,12 +397,15 @@
   }
 
   function dayResult(story) {
-    if (story.blank || story.steps == null) return "";
-    var count = "You got " + formatSteps(story.steps) + " steps on " + prettyOrd(story.iso);
-    if (!(story.goal > 0)) return count + ".";
-    if (story.steps > story.goal) return count + "\nand beat your goal.";
-    if (story.steps === story.goal) return count + "\nand met your goal.";
-    return count + "\nand missed your goal.";
+    if (story.blank || story.steps == null) return { num: "", line: "" };
+    var date = C.parseISO(story.iso);
+    var when = (date ? WEEKDAYS[date.getDay()] + ", " : "") + prettyOrd(story.iso);
+    var line = "on " + when;
+    if (!(story.goal > 0)) line += ".";
+    else if (story.steps > story.goal) line += "\nand beat your goal.";
+    else if (story.steps === story.goal) line += "\nand met your goal.";
+    else line += "\nand missed your goal.";
+    return { num: formatSteps(story.steps) + " steps", line: line };
   }
 
   function gaugeScale(goal, steps) {
@@ -445,7 +448,7 @@
     return commands.join(" ");
   }
 
-  function renderGauge(steps, goal) {
+  function renderGauge(steps, goal, iso) {
     var value = steps == null ? 0 : steps;
     var scale = gaugeScale(goal, value);
     var width = 460;
@@ -486,7 +489,10 @@
     function stackText(x, y, anchor, lines) {
       parts.push('<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" fill="#fff" font-size="15" font-weight="700">');
       lines.forEach(function (line, i) {
-        parts.push('<tspan x="' + x.toFixed(1) + '"' + (i ? ' dy="15"' : "") + ">" + line + "</tspan>");
+        var size = line.size ? ' font-size="' + line.size + '"' : "";
+        var weight = line.weight ? ' font-weight="' + line.weight + '"' : "";
+        var gap = i ? ' dy="' + (line.gap || 16) + '"' : "";
+        parts.push('<tspan x="' + x.toFixed(1) + '"' + gap + size + weight + ">" + line.text + "</tspan>");
       });
       parts.push("</text>");
     }
@@ -501,18 +507,26 @@
     var goalWhere = scale.goalT == null ? null : (scale.goalT > 0.98 ? 1 : scale.goalT);
     var goalSide = goalWhere == null ? null : beside(goalWhere);
     var stepSide = steps != null && scale.percent != null ? beside(tNeedle) : null;
-    if (goalSide && stepSide && Math.abs(goalWhere - tNeedle) < 0.2) {
-      if (tNeedle >= goalWhere) stepSide.y += 22;
-      else goalSide.y += 22;
+    if (goalSide && stepSide && Math.abs(goalWhere - tNeedle) < 0.28) {
+      if (tNeedle >= goalWhere) stepSide.y += 36;
+      else goalSide.y += 36;
     }
     if (goal > 0 && goalSide) {
       var medalX = goalSide.anchor === "start" ? goalSide.x + 10 : goalSide.x - 10;
       var labelX = goalSide.anchor === "start" ? goalSide.x + 26 : goalSide.x - 26;
       trophy(medalX, goalSide.y - 4);
-      stackText(labelX, goalSide.y - 2, goalSide.anchor, ["target", formatSteps(goal) + " steps"]);
+      stackText(labelX, goalSide.y - 2, goalSide.anchor, [
+        { text: "target" },
+        { text: formatSteps(goal) + " steps", gap: 15 },
+      ]);
     }
     if (stepSide) {
-      stackText(stepSide.x, stepSide.y - 6, stepSide.anchor, [formatSteps(steps) + " steps", formatPercent(scale.percent)]);
+      var dayDate = iso ? C.parseISO(iso) : null;
+      var dayLines = [];
+      if (dayDate) dayLines.push({ text: WEEKDAYS[dayDate.getDay()], size: 13, weight: 750 });
+      dayLines.push({ text: formatSteps(steps) + " steps", size: 22, weight: 800, gap: 20 });
+      dayLines.push({ text: formatPercent(scale.percent), size: 16, gap: 18 });
+      stackText(stepSide.x, stepSide.y - 16, stepSide.anchor, dayLines);
     }
     var tip = gaugePoint(cx, cy, radius - 40, tNeedle);
     parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + tip[0].toFixed(2) + '" y2="' + tip[1].toFixed(2) + '" stroke="#fff" stroke-width="6" stroke-linecap="round"/>');
@@ -538,8 +552,10 @@
     setError(els.dayError, "");
     var story = C.storyFor(activeInput(), editingISO, read.steps);
     var copy = storyCopy(story);
-    renderGauge(story.steps, story.goal);
-    els.storyResult.textContent = dayResult(story);
+    renderGauge(story.steps, story.goal, story.iso);
+    var got = dayResult(story);
+    els.storyGot.textContent = got.num;
+    els.storyResult.textContent = got.line;
     els.dayDialog.classList.toggle("met", !!story.met);
     els.storyVersus.textContent = "";
     els.storyKicker.textContent = copy.kicker;
@@ -818,7 +834,7 @@
       "settingsDone", "asOfInput", "useToday", "settingsPeriod", "weekHint",
       "baselineLabel", "baselineInput", "baselineHint", "targetLabel", "targetInput",
       "settingsError", "exportBtn", "importFile", "dayDialog", "dayForm",
-      "storyWeekday", "storyDate", "gauge", "storyResult", "storyVersus", "storyKicker", "storyPace",
+      "storyWeekday", "storyDate", "gauge", "storyGot", "storyResult", "storyVersus", "storyKicker", "storyPace",
       "storyLine", "dayCancel", "daySteps", "dayError", "dayClear", "toast",
     ].forEach(function (id) {
       els[id] = document.getElementById(id);
