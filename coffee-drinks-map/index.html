@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v31 -->
+<!-- build: coffee-drinks-map-v32 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=22" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-home home-map">
@@ -26,11 +26,17 @@
       <h1>Set your pin and time</h1>
       <button type="button" class="home-here-mini" id="home-here">I’m here</button>
     </header>
+    <button type="button" class="home-reset" id="home-reset" hidden>Reset pin</button>
     <div id="map-home" class="map" role="application" aria-label="Philly map"></div>
     <div class="home-sheet" id="home-sheet">
       <div class="plan-when">
         <select id="home-day" aria-label="Day"></select>
         <select id="home-time" aria-label="Time"></select>
+      </div>
+      <div class="home-radius" id="home-radius" hidden>
+        <button type="button" id="home-radius-down" aria-label="Smaller walk">−</button>
+        <span id="home-radius-label">15 min walk</span>
+        <button type="button" id="home-radius-up" aria-label="Bigger walk">+</button>
       </div>
       <p class="home-lead" id="home-lead">Drag the pin, then pick what you want.</p>
       <div id="home-ask" hidden>
@@ -414,7 +420,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=5"></script>
-  <script src="app.js?v=22" defer></script>
+  <script src="app.js?v=23" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

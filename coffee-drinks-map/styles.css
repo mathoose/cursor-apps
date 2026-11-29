@@ -114,6 +114,47 @@ button { touch-action: manipulation; cursor: pointer; }
   font-weight: 750;
   box-shadow: 0 2px 10px rgba(44, 28, 18, 0.16);
 }
+.home-reset {
+  position: absolute;
+  z-index: 1100;
+  top: calc(62px + env(safe-area-inset-top, 0px));
+  left: 12px;
+  height: 40px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 14px;
+  background: #fffaf6;
+  color: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: 0 2px 12px rgba(44, 28, 18, 0.22);
+}
+.home-radius {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+.home-radius button {
+  width: 40px;
+  height: 36px;
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1.15rem;
+  font-weight: 750;
+  line-height: 1;
+}
+.home-radius button:disabled {
+  opacity: 0.35;
+}
+.home-radius span {
+  flex: 1;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 750;
+}
 .home-sheet {
   position: absolute;
   left: 10px;
