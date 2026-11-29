@@ -44,6 +44,7 @@
     "stamp-book": "Stamp Book",
     "jot": "Jot",
     "dice-square": "Dice Square",
+    "footy-fixtures": "Footy",
   };
 
   var PHOTO_DATABASES = [
@@ -2111,6 +2112,39 @@
       },
       mergeSlice: function (existing, incoming) {
         return mergeDiceSquare(existing, incoming);
+      },
+    },
+    "footy-fixtures": {
+      storageKey: "footy-fixtures-v1",
+      legacyKeys: [],
+      readSlice: function () {
+        var raw = readKey("footy-fixtures-v1");
+        if (!raw) return null;
+        try {
+          var p = JSON.parse(raw);
+          if (!p || !p.favoriteId || !/^\d+$/.test(String(p.favoriteId))) return null;
+          return { version: 1, favoriteId: String(p.favoriteId) };
+        } catch (e) {
+          return null;
+        }
+      },
+      writeSlice: function (slice) {
+        if (!slice || !slice.favoriteId || !/^\d+$/.test(String(slice.favoriteId))) return false;
+        return writeKey("footy-fixtures-v1", JSON.stringify({
+          version: 1,
+          app: "footy-fixtures",
+          favoriteId: String(slice.favoriteId),
+        }));
+      },
+      isLegacy: function (obj) {
+        return !!(obj && obj.app === "footy-fixtures" && obj.favoriteId && obj.format !== FORMAT);
+      },
+      summarize: function (slice) {
+        return slice && slice.favoriteId ? "Favorite club saved" : "No favorite";
+      },
+      mergeSlice: function (existing, incoming) {
+        if (existing && existing.favoriteId) return existing;
+        return incoming || existing;
       },
     },
   };

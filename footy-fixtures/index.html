@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Footy</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Footy" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#0e3b2e" />
+  <!-- build: footy-fixtures-v1 -->
+  <link rel="icon" href="app-icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
+  <link rel="preconnect" href="https://site.api.espn.com" />
+  <link rel="preconnect" href="https://a.espncdn.com" />
+  <link rel="stylesheet" href="../apps-shell.css" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="topbar-with-home">
+        <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </a>
+        <div class="top-titles">
+          <h1>Footy</h1>
+          <p class="sub">Premier League &amp; Champions League</p>
+        </div>
+        <button type="button" class="icon-btn" id="refreshBtn" aria-label="Refresh scores">↻</button>
+      </div>
+      <div class="seg" id="viewSwitch" role="tablist" aria-label="View">
+        <button type="button" data-view="fixtures" class="on" role="tab" aria-selected="true">Fixtures</button>
+        <button type="button" data-view="table" role="tab" aria-selected="false">Table</button>
+      </div>
+      <div class="seg" id="compSwitch" role="radiogroup" aria-label="Competition">
+        <button type="button" data-comp="all" class="on" role="radio" aria-checked="true">All</button>
+        <button type="button" data-comp="pl" role="radio" aria-checked="false">Premier League</button>
+        <button type="button" data-comp="ucl" role="radio" aria-checked="false">Champions League</button>
+      </div>
+      <div class="chips" id="chips" role="toolbar" aria-label="Clubs"></div>
+    </header>
+    <main id="main">
+      <p class="status-line" id="statusLine">Kickoffs in your time</p>
+      <div class="banner" id="banner" hidden></div>
+      <div id="outlet"></div>
+      <p class="credit">Scores from ESPN. Times follow this phone.</p>
+    </main>
+  </div>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetName">
+    <div class="sheet-card">
+      <div class="sheet-top">
+        <img class="sheet-logo" id="sheetLogo" alt="" hidden />
+        <div>
+          <h2 id="sheetName">Club</h2>
+          <p class="sheet-meta" id="sheetMeta"></p>
+        </div>
+        <button type="button" class="sheet-close" id="sheetClose" aria-label="Close">×</button>
+      </div>
+      <button type="button" class="fav-btn" id="favBtn" aria-pressed="false">☆ Star as favorite</button>
+      <div id="sheetResults"></div>
+      <h3 class="sheet-label">Coming up</h3>
+      <ul class="next-list" id="sheetNext"></ul>
+    </div>
+  </dialog>
+
+  <script src="logic.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+  <script src="../apps-backup.js"></script>
+  <script src="../apps-photo-picker.js"></script>
+  <script src="../apps-shell.js" defer></script>
+</body>
+</html>
