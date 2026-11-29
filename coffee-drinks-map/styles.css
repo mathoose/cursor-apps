@@ -234,7 +234,83 @@ button { touch-action: manipulation; cursor: pointer; }
   font-weight: 700;
 }
 .home-map .leaflet-top.leaflet-right { top: calc(58px + env(safe-area-inset-top, 0px)); }
-body:has(#screen-home:not([hidden])) .app-version-footer { display: none; }
+.home-search { display: block; margin: 0 0 10px; }
+.home-search input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+.screen-home .home-lead { margin: 0 0 8px; color: var(--muted); font-size: 0.84rem; font-weight: 650; }
+.screen-home .home-links { margin-top: 14px; }
+
+.header-actions { display: flex; gap: 6px; flex: 0 0 auto; }
+.header-actions .pill-btn { padding: 8px 10px; }
+
+.review-hood {
+  display: block;
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.review-hood select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 650;
+  padding: 0 8px;
+}
+.review-map {
+  height: 168px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #efe6dc;
+}
+.review-card {
+  margin-top: 10px;
+}
+.review-card h2 { margin: 0 0 4px; font-size: 1.35rem; letter-spacing: -0.03em; }
+.review-score { color: var(--muted); font-size: 0.78rem; font-weight: 700; }
+.review-meta { margin: 6px 0; color: var(--ink); font-size: 0.92rem; }
+.review-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; }
+.review-links a {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--border);
+  color: var(--link);
+  font-size: 0.82rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.review-actions, .review-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.3fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.review-nav { grid-template-columns: 1fr 1fr; }
+.review-actions button, .review-nav button {
+  min-height: 48px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  font-weight: 800;
+}
+.review-actions .review-add {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff7ed;
+}
+.review-actions button.on { outline: 2px solid var(--ink); }
 
 .here-now-btn {
   width: 100%;
