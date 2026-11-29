@@ -378,6 +378,7 @@ async function main() {
   });
   Object.keys(catalogs).forEach(function (kind) {
     catalogs[kind] = catalogs[kind].filter(function (p) {
+      if (p.review !== 'pending') return true;
       return !absorbedIds[p.reviewId || reviewId(p)];
     });
   });

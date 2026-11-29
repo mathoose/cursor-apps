@@ -27943,5 +27943,1102 @@
       }
     },
     "id": "samurai-asian-fusion"
+  },
+  {
+    "id": "jj-thai-cuisine",
+    "name": "JJ Thai Cuisine",
+    "neighborhood": "Rittenhouse",
+    "address": "2028, Chestnut Street, Philadelphia, PA, 19103",
+    "lat": 39.952115,
+    "lng": -75.174673,
+    "website": "",
+    "instagramUrl": "",
+    "hours": {},
+    "hoursSource": "osm",
+    "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
+    "description": "Popular pick in Rittenhouse. Verify hours before visiting.",
+    "meal": "both"
+  },
+  {
+    "id": "johnny-brenda-s",
+    "name": "Johnny Brenda's",
+    "cuisine": "Bar & music venue",
+    "neighborhood": "South Street",
+    "address": "1201, Frankford Avenue, Philadelphia, PA, 19125",
+    "lat": 39.969072,
+    "lng": -75.134261,
+    "website": "",
+    "instagramUrl": "",
+    "hours": {},
+    "hoursSource": "osm",
+    "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
+    "description": "Popular pick in South Street. Verify hours before visiting.",
+    "meal": "both"
+  },
+  {
+    "id": "milkboy",
+    "name": "Milkboy",
+    "cuisine": "Bar & music venue",
+    "neighborhood": "South Street",
+    "address": "401, South Street, Philadelphia, Pennsylvania, 19147",
+    "lat": 39.941702,
+    "lng": -75.149245,
+    "website": "",
+    "instagramUrl": "",
+    "hours": {},
+    "hoursSource": "osm",
+    "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
+    "description": "Popular pick in South Street. Verify hours before visiting.",
+    "meal": "both"
+  },
+  {
+    "id": "silk-city-diner",
+    "name": "Silk City Diner",
+    "cuisine": "Diner & bar",
+    "neighborhood": "Northern Liberties",
+    "address": "435, Spring Garden Street, Philadelphia, PA, 19123",
+    "lat": 39.961356,
+    "lng": -75.146105,
+    "website": "",
+    "instagramUrl": "",
+    "hours": {},
+    "hoursSource": "osm",
+    "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
+    "description": "Popular pick in Northern Liberties. Verify hours before visiting.",
+    "meal": "both"
+  },
+  {
+    "id": "yards-brewing",
+    "name": "Yards Brewing",
+    "neighborhood": "Northern Liberties",
+    "address": "500, Spring Garden Street, Philadelphia, PA, 19123",
+    "lat": 39.960644,
+    "lng": -75.147227,
+    "website": "",
+    "instagramUrl": "",
+    "hours": {},
+    "hoursSource": "osm",
+    "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
+    "description": "Popular pick in Northern Liberties. Verify hours before visiting.",
+    "meal": "both"
+  },
+  {
+    "id": "la-colombe-coffee",
+    "name": "La Colombe Coffee",
+    "neighborhood": "Northern Liberties",
+    "address": "1335, Frankford Avenue, Philadelphia, PA, 19125",
+    "lat": 39.971229,
+    "lng": -75.134283,
+    "website": "",
+    "instagramUrl": "",
+    "hours": {},
+    "hoursSource": "osm",
+    "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
+    "description": "Popular pick in Northern Liberties. Verify hours before visiting.",
+    "meal": "both"
+  },
+  {
+    "id": "ralph-s-italian-restaurant",
+    "name": "Ralph's Italian Restaurant",
+    "neighborhood": "South Street",
+    "address": "760, South 9th Street, Philadelphia, PA, 19147",
+    "lat": 39.940255,
+    "lng": -75.157648,
+    "website": "",
+    "instagramUrl": "",
+    "hours": {},
+    "hoursSource": "osm",
+    "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
+    "description": "Popular pick in South Street. Verify hours before visiting.",
+    "meal": "both"
+  },
+  {
+    "id": "rival-bros-coffee-bar",
+    "name": "Rival Bros Coffee Bar",
+    "neighborhood": "South Street",
+    "address": "2400 Lombard Street, Philadelphia, PA 19146",
+    "lat": 39.946485,
+    "lng": -75.180673,
+    "website": "https://www.rivalbros.com/",
+    "instagramUrl": "",
+    "hours": {},
+    "hoursSource": "osm",
+    "hoursNote": "OSM hours: Mo-Fr 07:00-17:00; Sa,Su 08:00-17:00",
+    "description": "Listed in South Street (OpenStreetMap / local picks). Verify hours and menu.",
+    "meal": "both"
+  },
+  {
+    "id": "starbucks-39-952529",
+    "name": "Starbucks",
+    "neighborhood": "Rittenhouse",
+    "address": "1500 Market Street, Philadelphia, PA 19102",
+    "lat": 39.952529,
+    "lng": -75.166717,
+    "website": "https://www.starbucks.com/store-locator/store/17702/16th-market-1500-market-street-suite-465-philadelphia-pa-19102",
+    "instagramUrl": "",
+    "hours": {},
+    "hoursSource": "osm",
+    "hoursNote": "OSM hours: Mo-Fr 06:00-18:00; Sa 07:00-17:00; Su 06:30-15:30",
+    "description": "Starbucks (Rittenhouse). Chain location from OpenStreetMap.",
+    "meal": "both"
+  },
+  {
+    "id": "starbucks-39-94965",
+    "name": "Starbucks",
+    "neighborhood": "Rittenhouse",
+    "address": "1528 Walnut Street, Philadelphia, PA 19102",
+    "lat": 39.94965,
+    "lng": -75.167432,
+    "website": "https://www.starbucks.com/store-locator/store/15881",
+    "instagramUrl": "",
+    "hours": {},
+    "hoursSource": "osm",
+    "hoursNote": "OSM hours: Mo-Fr 05:00-20:00; Sa-Su 06:00-20:00",
+    "description": "Starbucks (Rittenhouse). Chain location from OpenStreetMap.",
+    "meal": "both"
+  },
+  {
+    "id": "starbucks-39-95193",
+    "name": "Starbucks",
+    "neighborhood": "Rittenhouse",
+    "address": "1 South 15th Street, Philadelphia, PA 19102",
+    "lat": 39.95193,
+    "lng": -75.16473,
+    "website": "https://www.starbucks.com/store-locator/store/1025027/dilworth-park-1-s-15th-street-philadelphia-pa-19102-us",
+    "instagramUrl": "",
+    "hours": {},
+    "hoursSource": "osm",
+    "hoursNote": "OSM hours: Mo-Fr 07:00-17:00; Sa-Su 09:00-17:00",
+    "description": "Starbucks (Rittenhouse). Chain location from OpenStreetMap.",
+    "meal": "both"
+  },
+  {
+    "id": "starbucks-39-945633",
+    "name": "Starbucks",
+    "neighborhood": "Rittenhouse",
+    "address": "337-341 South Broad Street, Philadelphia, PA 19107",
+    "lat": 39.945633,
+    "lng": -75.16483,
+    "website": "",
+    "instagramUrl": "",
+    "hours": {},
+    "hoursSource": "osm",
+    "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
+    "description": "Starbucks (Rittenhouse). Chain location from OpenStreetMap.",
+    "meal": "both"
+  },
+  {
+    "id": "starbucks-39-960895",
+    "name": "Starbucks",
+    "neighborhood": "Fairmount",
+    "address": "1945 Callowhill Street, Philadelphia, PA 19130",
+    "lat": 39.960895,
+    "lng": -75.171446,
+    "website": "https://www.starbucks.com/store-locator/store/8981/callowhill-street-1945-callowhill-street-philadelphia-pa-191304171-u",
+    "instagramUrl": "",
+    "hours": {},
+    "hoursSource": "osm",
+    "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
+    "description": "Starbucks (Fairmount). Chain location from OpenStreetMap.",
+    "meal": "both"
+  },
+  {
+    "id": "chibanos-food",
+    "name": "Chibanos",
+    "neighborhood": "Washington Square West",
+    "address": "1127 Pine St, Philadelphia, PA 19107",
+    "lat": 39.945146,
+    "lng": -75.160618,
+    "website": "https://www.chibanos.com/",
+    "instagramUrl": "https://www.instagram.com/chibanos_philly/",
+    "hoursSource": "press",
+    "hoursNote": "Wed–Sun 8am–3pm · Mon–Tue closed",
+    "hours": {
+      "Monday": {
+        "closed": true
+      },
+      "Tuesday": {
+        "closed": true
+      },
+      "Wednesday": {
+        "open": "8:00 AM",
+        "close": "3:00 PM"
+      },
+      "Thursday": {
+        "open": "8:00 AM",
+        "close": "3:00 PM"
+      },
+      "Friday": {
+        "open": "8:00 AM",
+        "close": "3:00 PM"
+      },
+      "Saturday": {
+        "open": "8:00 AM",
+        "close": "3:00 PM"
+      },
+      "Sunday": {
+        "open": "8:00 AM",
+        "close": "3:00 PM"
+      }
+    },
+    "cuisine": "Sandwiches",
+    "description": "Chinese-Cuban breakfast sandwiches. The post calls them slept on. On the pancakes.and.protein.shakes breakfast sandwich list.",
+    "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
+    "featureLabel": "Breakfast sandwiches"
+  },
+  {
+    "id": "drip-vietnamese-cafe",
+    "name": "Drip Vietnamese Cafe",
+    "neighborhood": "Chinatown",
+    "address": "225 N 11th St, Philadelphia, PA 19107",
+    "lat": 39.956404,
+    "lng": -75.15717,
+    "website": "",
+    "instagramUrl": "https://www.instagram.com/dripvietcafe/",
+    "hoursSource": "listing",
+    "hoursNote": "Mon–Thu 9am–5pm · Fri–Sun 9am–7pm",
+    "hours": {
+      "Monday": {
+        "open": "9:00 AM",
+        "close": "5:00 PM"
+      },
+      "Tuesday": {
+        "open": "9:00 AM",
+        "close": "5:00 PM"
+      },
+      "Wednesday": {
+        "open": "9:00 AM",
+        "close": "5:00 PM"
+      },
+      "Thursday": {
+        "open": "9:00 AM",
+        "close": "5:00 PM"
+      },
+      "Friday": {
+        "open": "9:00 AM",
+        "close": "7:00 PM"
+      },
+      "Saturday": {
+        "open": "9:00 AM",
+        "close": "7:00 PM"
+      },
+      "Sunday": {
+        "open": "9:00 AM",
+        "close": "7:00 PM"
+      }
+    },
+    "cuisine": "Vietnamese",
+    "osmId": "node/6899331049",
+    "osmVerified": "2026-11-29"
+  },
+  {
+    "id": "almaz-cafe",
+    "name": "Almaz Cafe",
+    "neighborhood": "",
+    "address": "140 South 20th Street",
+    "lat": 39.950684,
+    "lng": -75.173896,
+    "website": "https://almazcafes.com",
+    "instagramUrl": "",
+    "hoursSource": "osm",
+    "hoursNote": "Hours unconfirmed — verify before visiting.",
+    "hours": {
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      }
+    },
+    "phone": "+1 215-557-0108",
+    "cuisine": "Ethiopian",
+    "osmId": "node/1033918289",
+    "osmVerified": "2026-11-29"
+  },
+  {
+    "id": "nourish-food",
+    "name": "Nourish",
+    "neighborhood": "",
+    "address": "177 West Girard Avenue",
+    "lat": 39.9695484,
+    "lng": -75.1389096,
+    "website": "",
+    "instagramUrl": "",
+    "hoursSource": "osm",
+    "hoursNote": "Hours unconfirmed — verify before visiting.",
+    "hours": {},
+    "phone": "+1 267-761-9242",
+    "cuisine": "American",
+    "osmId": "node/11899163669",
+    "osmVerified": "2026-11-29"
+  },
+  {
+    "name": "Village Whiskey",
+    "cuisine": "Burgers",
+    "address": "118 S 20th St, Philadelphia, PA 19103",
+    "neighborhood": "Rittenhouse",
+    "description": "Outdoor seating, good shrimp.\n* Deals (Sun–Fri 4 PM–6 PM): Sun–Fri 4–6 PM: $5 beer (Garage Beer, Half Acre Daisy Cutter), $8 wine (EOS Sauvignon Blanc / Pinot Noir), $9 cocktails (It's Always Sunny, Rose Gold, Orange Line, NY Sour); snacks $6 (hot chicken slider, pulled pork slider, Caesar, deviled eggs, fried pickles) or $8 (pimento cheese dip, duck fat cheddar fries).",
+    "social": "",
+    "hh_menu": "https://www.villagewhiskey.com/",
+    "instagram": "https://www.instagram.com/villagewhiskeyphl/",
+    "schedule": {
+      "Sunday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "hours": {
+      "Sunday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Monday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Tuesday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Friday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Saturday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      }
+    },
+    "hoursSource": "google",
+    "googlePlaceId": "ChIJLfhKaTfGxokRiOZL6x398WY",
+    "hoursNote": "Monday: 11:30 AM – 10:00 PM; Tuesday: 11:30 AM – 10:00 PM; Wednesday: 11:30 AM – 10:00 PM; Thursday: 11:30 AM – 10:00 PM; Friday: 11:30 AM – 10:00 PM; Saturday: 11:30 AM – 10:00 PM; Sunday: 11:30 AM – 10:00 PM",
+    "menu_pdf": "https://www.villagewhiskey.com/uploads/141814VWHappyHourMenu0326NoCropLines.pdf",
+    "lat": 39.951393,
+    "lng": -75.173783,
+    "locationSource": "osm-poi",
+    "locationSyncedAt": "2026-10-06",
+    "id": "village-whiskey"
+  },
+  {
+    "name": "Barcelona Wine Bar",
+    "cuisine": "Spanish tapas",
+    "address": "1709 East Passyunk Avenue, Philadelphia, PA 19148",
+    "neighborhood": "East Passyunk",
+    "description": "Outdoor seating, cool people go here.\n* Deals (Mon–Fri 4 PM–6 PM): Mon–Fri 4–6 PM (Feb 26, 2026 Passyunk HH PDF): 50% off all sherries and bottles of sparkling; La Nevera Rioja glass/porrón $24; mini cocktails (chamomile cosmo, espresso martini, dirty martini, Richmond gimlet) price unconfirmed on PDF; snacks include olives/albondigas/cazuela/croquetas/bravas/montadito (pick 1 $5.50 / 2 $10 / 3 $14.50) and manchego-serrano charcuterie $13.50. Mondays also half-off bottles 4–11 PM.",
+    "social": "",
+    "hh_menu": "https://barcelonawinebar.com/location/philadelphia/",
+    "instagram": "https://www.instagram.com/barcelonawinebar/",
+    "schedule": {
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "hours": {
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Monday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Tuesday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Friday": {
+        "open": "2:00 PM",
+        "close": "12:00 AM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      }
+    },
+    "hoursSource": "google",
+    "googlePlaceId": "ChIJZ1xhQgXGxokRKssMj6MaWdA",
+    "hoursNote": "Monday: 4:00 – 11:00 PM; Tuesday: 4:00 – 11:00 PM; Wednesday: 4:00 – 11:00 PM; Thursday: 4:00 – 11:00 PM; Friday: 2:00 PM – 12:00 AM; Saturday: 11:00 AM – 12:00 AM; Sunday: 11:00 AM – 10:00 PM",
+    "menu_pdf": "https://barcelonawinebar.com/media/2-26-26-Passyunk-Happy-Hour.pdf",
+    "lat": 39.928085,
+    "lng": -75.165332,
+    "locationSource": "photon-osm-manual",
+    "locationSyncedAt": "2026-10-06",
+    "id": "barcelona-wine-bar"
+  },
+  {
+    "name": "Han Dynasty",
+    "cuisine": "Sichuan",
+    "address": "110 Chestnut St, Philadelphia, PA 19106",
+    "neighborhood": "Old City",
+    "description": "Old City Sichuan flagship (not University City or other Han Dynasty locations). Good for groups; dramatic high-ceiling interior and full bar. Hours on the official location page are dining hours, not happy hour. Moved from 123 Chestnut to 110 Chestnut.\n* Confirm current specials — official site does not list happy-hour prices",
+    "social": "",
+    "hh_menu": "https://www.handynasty.net/location/han-dynasty-old-city/",
+    "instagram": "https://www.instagram.com/handynasty/",
+    "schedule": {
+      "Sunday": {
+        "start": "4:30 PM",
+        "end": "6:30 PM"
+      },
+      "Monday": {
+        "start": "4:30 PM",
+        "end": "6:30 PM"
+      },
+      "Tuesday": {
+        "start": "4:30 PM",
+        "end": "6:30 PM"
+      },
+      "Wednesday": {
+        "start": "4:30 PM",
+        "end": "6:30 PM"
+      },
+      "Thursday": {
+        "start": "4:30 PM",
+        "end": "6:30 PM"
+      },
+      "Friday": {
+        "start": "4:30 PM",
+        "end": "6:30 PM"
+      },
+      "Saturday": {
+        "start": "4:30 PM",
+        "end": "6:30 PM"
+      }
+    },
+    "hours": {
+      "Sunday": {
+        "open": "12:00 PM",
+        "close": "9:30 PM"
+      },
+      "Monday": {
+        "open": "12:00 PM",
+        "close": "9:30 PM"
+      },
+      "Tuesday": {
+        "open": "12:00 PM",
+        "close": "9:30 PM"
+      },
+      "Wednesday": {
+        "open": "12:00 PM",
+        "close": "9:30 PM"
+      },
+      "Thursday": {
+        "open": "12:00 PM",
+        "close": "9:30 PM"
+      },
+      "Friday": {
+        "open": "12:00 PM",
+        "close": "11:30 PM"
+      },
+      "Saturday": {
+        "open": "12:00 PM",
+        "close": "11:30 PM"
+      }
+    },
+    "hoursSource": "google",
+    "googlePlaceId": "ChIJES72cYXIxokR911D5us7LDs",
+    "hoursNote": "Monday: 12:00 – 9:30 PM; Tuesday: 12:00 – 9:30 PM; Wednesday: 12:00 – 9:30 PM; Thursday: 12:00 – 9:30 PM; Friday: 12:00 – 11:30 PM; Saturday: 12:00 – 11:30 PM; Sunday: 12:00 – 9:30 PM",
+    "lat": 39.948164,
+    "lng": -75.143003,
+    "locationSource": "osm-poi",
+    "locationSyncedAt": "2026-10-06",
+    "id": "han-dynasty"
+  },
+  {
+    "name": "Oyster House",
+    "cuisine": "Seafood",
+    "address": "1516 Sansom St, Philadelphia, PA 19102",
+    "neighborhood": "Rittenhouse",
+    "description": "Happy hour is bar seating only\n* Bar area only; no happy-hour reservations. Closed Sunday and Monday. Center City seafood institution at 1516 Sansom St.\n* Deals (Tue–Fri 4 PM–6 PM): $2 oysters; snacks and drink specials (snack and drink prices unconfirmed on the official site).",
+    "social": "",
+    "hh_menu": "https://oysterhousephilly.com/",
+    "instagram": "https://www.instagram.com/phloysterhouse/",
+    "schedule": {
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "hours": {
+      "Tuesday": {
+        "open": "11:30 AM",
+        "close": "9:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:30 AM",
+        "close": "9:00 PM"
+      },
+      "Thursday": {
+        "open": "11:30 AM",
+        "close": "9:00 PM"
+      },
+      "Friday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Saturday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      }
+    },
+    "hoursSource": "google",
+    "googlePlaceId": "ChIJz4hVGTDGxokRYnn8nCLNB3k",
+    "hoursNote": "Monday: Closed; Tuesday: 11:30 AM – 9:00 PM; Wednesday: 11:30 AM – 9:00 PM; Thursday: 11:30 AM – 9:00 PM; Friday: 11:30 AM – 10:00 PM; Saturday: 11:30 AM – 10:00 PM; Sunday: Closed",
+    "lat": 39.950302,
+    "lng": -75.166539,
+    "locationSource": "osm-poi",
+    "locationSyncedAt": "2026-10-06",
+    "id": "oyster-house"
+  },
+  {
+    "name": "Standard tap",
+    "cuisine": "Gastropub",
+    "address": "901 N 2nd St, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "description": "HH: Mon-Fri 4-6 PM ($6 small plates, $6 drafts, $10 wines, $10 daily special cocktails)\n* Description: The cool-looking building in Northern libs, outdoor and indoor seating",
+    "social": "",
+    "hh_menu": "https://standardtap.com/happy-hour",
+    "instagram": "https://www.instagram.com/standardtap/",
+    "schedule": {
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "hours": {
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      },
+      "Monday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Tuesday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Friday": {
+        "open": "4:00 PM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "google",
+    "googlePlaceId": "ChIJy468BGXIxokR5hLj9Fkmra4",
+    "hoursNote": "Monday: 4:00 PM – 12:00 AM; Tuesday: 4:00 PM – 12:00 AM; Wednesday: 4:00 PM – 12:00 AM; Thursday: 4:00 PM – 12:00 AM; Friday: 4:00 PM – 2:00 AM; Saturday: 11:00 AM – 2:00 AM; Sunday: 11:00 AM – 11:00 PM",
+    "lat": 39.964171,
+    "lng": -75.140547,
+    "locationSource": "photon-osm",
+    "locationSyncedAt": "2026-10-06",
+    "id": "standard-tap"
+  },
+  {
+    "name": "DanDan Rittenhouse",
+    "cuisine": "Sichuan",
+    "address": "126 S 16th St, Philadelphia, PA 19102",
+    "neighborhood": "Rittenhouse",
+    "description": "Sichuan and Taiwanese restaurant with a full bar. Official happy hour is daily 4–6 PM, 1st floor only, excluding holidays. Closed Thanksgiving.",
+    "social": "",
+    "hh_menu": "https://www.dandanrestaurant.com/location/dan-dan-philadelphia/",
+    "instagram": "https://www.instagram.com/dandanrittenhouse/",
+    "schedule": {
+      "Sunday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Saturday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "hours": {
+      "Sunday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "10:30 PM"
+      },
+      "Saturday": {
+        "open": "11:30 AM",
+        "close": "10:30 PM"
+      }
+    },
+    "hoursSource": "google",
+    "googlePlaceId": "ChIJLbw-DTDGxokR0hlDxRcMUso",
+    "hoursNote": "Monday: 11:00 AM – 10:00 PM; Tuesday: 11:00 AM – 10:00 PM; Wednesday: 11:00 AM – 10:00 PM; Thursday: 11:00 AM – 10:00 PM; Friday: 11:00 AM – 10:30 PM; Saturday: 11:30 AM – 10:30 PM; Sunday: 11:30 AM – 10:00 PM",
+    "lat": 39.950243,
+    "lng": -75.167535,
+    "locationSource": "photon-osm",
+    "locationSyncedAt": "2026-10-06",
+    "id": "dandan-rittenhouse"
+  },
+  {
+    "name": "Middle child",
+    "cuisine": "Sandwiches",
+    "address": "248 S 11th St, Philadelphia, PA 19107",
+    "neighborhood": "Midtown",
+    "description": "center city sandwich shop\n* https://www.instagram.com/reel/DWbXtl9jkjN/?igsh=ZngxZTFweTJ4dmhy\n* Original egg sandwiches. On the pancakes.and.protein.shakes breakfast sandwich list.",
+    "social": "https://www.instagram.com/reel/DWbXtl9jkjN/?igsh=ZngxZTFweTJ4dmhy",
+    "hh_menu": "https://middlechildphilly.com/",
+    "instagram": "https://www.instagram.com/middlechildphiladelphia/",
+    "schedule": {},
+    "lat": 39.947181,
+    "lng": -75.159472,
+    "locationSource": "osm-poi",
+    "locationSyncedAt": "2026-10-06",
+    "hours": {
+      "Tuesday": {
+        "open": "9:00 AM",
+        "close": "3:00 PM"
+      },
+      "Wednesday": {
+        "open": "9:00 AM",
+        "close": "3:00 PM"
+      },
+      "Thursday": {
+        "open": "9:00 AM",
+        "close": "3:00 PM"
+      },
+      "Friday": {
+        "open": "9:00 AM",
+        "close": "3:00 PM"
+      },
+      "Saturday": {
+        "open": "8:00 AM",
+        "close": "3:00 PM"
+      },
+      "Sunday": {
+        "open": "8:00 AM",
+        "close": "3:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "hoursNote": "OSM opening_hours for Middle Child (0 m): Tu-Fr 09:00-15:00; Sa-Su 08:00-15:00",
+    "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
+    "featureLabel": "Breakfast sandwiches",
+    "id": "middle-child"
+  },
+  {
+    "name": "Griddle and rice",
+    "address": "2151 S 22nd St, Philadelphia, PA 19145",
+    "neighborhood": "South Philly",
+    "description": "MUST TRY SOON appears to be amazing breakfast food\n* https://www.instagram.com/reel/DU32IJgEe5J/?igsh=MWh3ZGFrdzJ6a3FxNw==\n* Breakfast sandwiches. The post calls it a best kept secret, on the pancakes.and.protein.shakes list.",
+    "social": "https://www.instagram.com/reel/DU32IJgEe5J/?igsh=MWh3ZGFrdzJ6a3FxNw==",
+    "hh_menu": "https://www.griddlericephilly.com/",
+    "instagram": "https://www.instagram.com/griddlerice/",
+    "schedule": {},
+    "lat": 39.924907,
+    "lng": -75.182791,
+    "locationSource": "photon-osm",
+    "locationSyncedAt": "2026-10-06",
+    "hours": {
+      "Monday": {
+        "open": "7:00 AM",
+        "close": "7:00 PM"
+      },
+      "Tuesday": {
+        "open": "7:00 AM",
+        "close": "7:00 PM"
+      },
+      "Wednesday": {
+        "open": "7:00 AM",
+        "close": "7:00 PM"
+      },
+      "Thursday": {
+        "open": "7:00 AM",
+        "close": "7:00 PM"
+      },
+      "Friday": {
+        "open": "7:00 AM",
+        "close": "7:00 PM"
+      },
+      "Saturday": {
+        "open": "7:00 AM",
+        "close": "7:00 PM"
+      },
+      "Sunday": {
+        "open": "7:00 AM",
+        "close": "7:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "hoursNote": "OSM opening_hours for Griddle & Rice (2 m): Mo-Su 07:00-19:00",
+    "cuisine": "Breakfast",
+    "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
+    "featureLabel": "Breakfast sandwiches",
+    "id": "griddle-and-rice"
+  },
+  {
+    "name": "Friday Saturday Sunday",
+    "cuisine": "New American",
+    "address": "261 S 21st St, Philadelphia, PA 19103",
+    "neighborhood": "Rittenhouse",
+    "description": "",
+    "social": "",
+    "hh_menu": "https://www.fridaysaturdaysunday.com/",
+    "instagram": "https://www.instagram.com/friday.saturday.sunday/",
+    "schedule": {},
+    "lat": 39.94895,
+    "lng": -75.176039,
+    "locationSource": "osm-poi",
+    "locationSyncedAt": "2026-10-06",
+    "id": "friday-saturday-sunday"
+  },
+  {
+    "name": "Queen & Rook Game Cafe",
+    "address": "123 South St, Philadelphia, PA 19147",
+    "neighborhood": "Queen Village",
+    "description": "Deals (Mon–Fri 5 PM–7 PM): Yards Pale Ale $5 · margarita or daiquiri $10 (from specials page).",
+    "social": "",
+    "hh_menu": "https://www.queenandrookcafe.com/specials/",
+    "instagram": "https://www.instagram.com/queenrookcafe/",
+    "schedule": {
+      "Monday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Tuesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Wednesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Thursday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Friday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      }
+    },
+    "hours": {
+      "Monday": {
+        "open": "5:00 PM",
+        "close": "10:00 PM"
+      },
+      "Tuesday": {
+        "open": "5:00 PM",
+        "close": "10:00 PM"
+      },
+      "Wednesday": {
+        "open": "5:00 PM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "5:00 PM",
+        "close": "10:00 PM"
+      },
+      "Friday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Saturday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Sunday": {
+        "open": "12:00 PM",
+        "close": "10:00 PM"
+      }
+    },
+    "hoursSource": "official",
+    "hoursNote": "Mon–Thu 5–10pm · Fri–Sat 12pm–12am · Sun 12–10pm",
+    "lat": 39.941167,
+    "lng": -75.144886,
+    "phone": "+1-215-995-0043",
+    "website": "https://queenandrookcafe.com/",
+    "cuisine": "American",
+    "osmId": "node/12191875444",
+    "osmVerified": "2026-11-29",
+    "id": "queen-rook-game-cafe"
+  },
+  {
+    "name": "American Sardine Bar",
+    "address": "1800 Federal St, Philadelphia, PA 19146",
+    "neighborhood": "Point Breeze",
+    "description": "Deals (Mon–Fri 4 PM–6 PM): Happy hour. Also late-night happy hour Mon–Tue 10 PM–12 AM (menus page).",
+    "social": "",
+    "hh_menu": "https://americansardinebar.com/menus/",
+    "instagram": "https://www.instagram.com/americansardine/",
+    "schedule": {
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "hours": {
+      "Monday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Tuesday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Friday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Saturday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Sunday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      }
+    },
+    "hoursSource": "official",
+    "hoursNote": "Kitchen open until 12am daily (confirm same-day hours on site)",
+    "lat": 39.936628,
+    "lng": -75.173725,
+    "phone": "+1 215-334-2337",
+    "website": "https://americansardinebar.com/",
+    "cuisine": "American",
+    "osmId": "way/484960727",
+    "osmVerified": "2026-11-29",
+    "id": "american-sardine-bar"
+  },
+  {
+    "name": "Sampan",
+    "cuisine": "Pan-Asian",
+    "address": "124 S 13th St, Philadelphia, PA 19107",
+    "neighborhood": "Midtown",
+    "description": "Schulson Collective pan-Asian small plates on 13th Street, a few doors from Prunella. Graffiti Bar is the enclosed patio in the alley behind it.\n* Deals (daily 4 PM–7 PM): official location page lists happy hour every day 4–7. Item prices are not on that page.",
+    "social": "",
+    "hh_menu": "https://www.sampanphilly.com/",
+    "instagram": "",
+    "schedule": {
+      "Sunday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Saturday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      }
+    },
+    "hours": {
+      "Sunday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Monday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Tuesday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Friday": {
+        "open": "4:00 PM",
+        "close": "1:00 AM"
+      },
+      "Saturday": {
+        "open": "4:00 PM",
+        "close": "1:00 AM"
+      }
+    },
+    "hoursSource": "official",
+    "hoursNote": "Kitchen Sun–Tue 4–10, Wed–Thu 4–11, Fri–Sat 4–midnight. Dining-room bar stays open one hour later (sampanphilly.com).",
+    "lat": 39.949519,
+    "lng": -75.162202,
+    "id": "sampan"
   }
 ]
