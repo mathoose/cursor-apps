@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v34 -->
+<!-- build: coffee-drinks-map-v35 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=25" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -44,7 +44,10 @@
         <button type="button" class="chip" data-home-filter="food" role="tab" aria-selected="false">Food</button>
         <button type="button" class="chip" data-home-filter="drinks" role="tab" aria-selected="false">Drinks</button>
         <button type="button" class="chip" data-home-filter="all" role="tab" aria-selected="false">All</button>
+        <button type="button" class="chip" data-home-filter="been" role="tab" aria-selected="false">Been</button>
+        <button type="button" class="chip" data-home-filter="unseen" role="tab" aria-selected="false">Not yet</button>
       </div>
+      <button type="button" class="find-launch" id="home-find">Find a spot</button>
       <p class="home-lead" id="home-lead">Open right now. Near me sorts by walk.</p>
       <div class="place-list" id="home-list"></div>
       <p class="home-links">
@@ -66,7 +69,7 @@
         <h1>Review</h1>
         <p class="sub" id="review-sub">New places</p>
       </div>
-      <button type="button" class="pill-btn" id="review-export">Export</button>
+      <button type="button" class="pill-btn" id="review-export">Export places</button>
     </header>
     <div class="page-body">
       <div class="chip-row wrap" id="review-filters" role="tablist" aria-label="Category">
@@ -93,6 +96,75 @@
         </div>
       </div>
       <p class="empty-state" id="review-empty" hidden>Nothing left in this pile.</p>
+    </div>
+  </section>
+
+  <section id="screen-find" class="screen screen-page" hidden>
+    <header class="page-header">
+      <button type="button" class="icon-btn" id="find-back" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="page-titles">
+        <h1>Find a spot</h1>
+        <p class="sub" id="find-sub">What are you looking for?</p>
+      </div>
+    </header>
+    <div class="page-body">
+      <div id="find-step-kinds">
+        <h2 class="find-q">What are you looking for?</h2>
+        <div class="find-choices" id="find-kinds">
+          <button type="button" data-find-kind="coffee" aria-pressed="false">Coffee</button>
+          <button type="button" data-find-kind="food" aria-pressed="false">Food</button>
+          <button type="button" data-find-kind="drinks" aria-pressed="false">Drinks</button>
+        </div>
+        <div class="find-actions">
+          <button type="button" class="btn-ghost" id="find-skip">Not now</button>
+          <button type="button" class="btn-primary" id="find-kinds-next">Next</button>
+        </div>
+      </div>
+      <div id="find-step-where" hidden>
+        <h2 class="find-q">Where will you be?</h2>
+        <button type="button" class="been-toggle" id="find-locate">Use my location</button>
+        <p class="find-hint" id="find-locate-status"></p>
+        <div id="find-hood-map" class="find-hood-map"></div>
+        <div id="find-hood-list" class="find-hood-list"></div>
+        <div class="find-actions">
+          <button type="button" class="btn-primary" id="find-where-next">Next</button>
+        </div>
+      </div>
+      <div id="find-step-when" hidden>
+        <h2 class="find-q">When?</h2>
+        <div class="find-choices" id="find-when">
+          <button type="button" data-find-when="now" aria-pressed="true">Now</button>
+          <button type="button" data-find-when="later" aria-pressed="false">Later today</button>
+          <button type="button" data-find-when="pick" aria-pressed="false">Pick a day and time</button>
+        </div>
+        <div id="find-when-later" class="find-when-fields" hidden>
+          <label>Time today
+            <select id="find-later"></select>
+          </label>
+        </div>
+        <div id="find-when-pick" class="find-when-fields" hidden>
+          <label>Day
+            <select id="find-day"></select>
+          </label>
+          <label>Time
+            <select id="find-time"></select>
+          </label>
+        </div>
+        <div class="find-actions">
+          <button type="button" class="btn-ghost" id="find-when-skip">Skip</button>
+          <button type="button" class="btn-primary" id="find-when-next">See places</button>
+        </div>
+      </div>
+      <div id="find-step-results" hidden>
+        <div class="find-results-bar">
+          <p class="find-hint" id="find-results-lead"></p>
+          <button type="button" class="text-btn" id="find-edit">Edit</button>
+        </div>
+        <div id="find-results-map" class="find-results-map"></div>
+        <div id="find-results-list" class="place-list"></div>
+      </div>
     </div>
   </section>
 
@@ -180,6 +252,8 @@
         <button type="button" class="chip" data-filter="hh" role="tab" aria-selected="false">Happy hour</button>
         <button type="button" class="chip" data-filter="lunch" role="tab" aria-selected="false">Lunch</button>
         <button type="button" class="chip" data-filter="dinner" role="tab" aria-selected="false">Dinner</button>
+        <button type="button" class="chip" data-filter="been" role="tab" aria-selected="false">Been</button>
+        <button type="button" class="chip" data-filter="unseen" role="tab" aria-selected="false">Not yet</button>
       </div>
       <div id="map-eat" class="map" role="application" aria-label="Food and drinks map"></div>
       <div class="list-view" data-list-view hidden>
@@ -377,7 +451,13 @@
       </div>
       <div class="detail-visits" id="detail-visits" hidden></div>
       <div class="detail-hours" id="detail-hours" hidden></div>
+      <div id="detail-map" class="place-mini-map" hidden></div>
       <p class="detail-desc" id="detail-desc"></p>
+      <label class="personal-note">Your note
+        <textarea id="detail-note" maxlength="240" rows="2" placeholder="A short note, just on this phone"></textarea>
+      </label>
+      <button type="button" class="been-toggle" id="detail-been" aria-pressed="false">I’ve been there</button>
+      <p class="been-date" id="detail-been-date" hidden></p>
       <div class="detail-links" id="detail-links"></div>
       <a class="btn-primary maps-link" id="detail-maps" target="_blank" rel="noopener">Open in Maps</a>
     </div>
@@ -458,7 +538,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=25" defer></script>
+  <script src="app.js?v=26" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
