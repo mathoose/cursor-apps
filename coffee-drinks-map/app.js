@@ -1567,6 +1567,31 @@
     }
   }
 
+  var HOME_RADIUS_STEPS = [5, 10, 15, 20, 25];
+
+  function updateHomeRadiusUi() {
+    if (!homePlan) return;
+    var label = $('home-radius-label');
+    if (label) label.textContent = homePlan.minutes + ' min walk';
+    var down = $('home-radius-down');
+    var up = $('home-radius-up');
+    if (down) down.disabled = homePlan.minutes <= HOME_RADIUS_STEPS[0];
+    if (up) up.disabled = homePlan.minutes >= HOME_RADIUS_STEPS[HOME_RADIUS_STEPS.length - 1];
+  }
+
+  function stepHomeRadius(dir) {
+    if (!homePlan || !homePlan.placed) return;
+    var i = 0;
+    HOME_RADIUS_STEPS.forEach(function (n, idx) { if (n <= homePlan.minutes) i = idx; });
+    var next = HOME_RADIUS_STEPS[Math.max(0, Math.min(HOME_RADIUS_STEPS.length - 1, i + dir))];
+    if (next === homePlan.minutes) return;
+    homePlan.minutes = next;
+    homePlan.radiusSet = true;
+    updateHomeRadiusUi();
+    drawHomePin();
+    if (homePlan.look) renderHomeOptions();
+  }
+
   function renderHomeOptions() {
     var box = $('home-options');
     if (!box || !homePlan || !homePlan.placed || !homePlan.look) {
@@ -1575,10 +1600,11 @@
       return;
     }
     var pool = eatPlaces().filter(function (p) { return hasCoords(p) && homeLooks(p); });
-    var minutes = 15;
+    var minutes = homePlan.radiusSet ? homePlan.minutes : 15;
     var rows = [];
-    [15, 25].forEach(function (mins) {
-      if (rows.length >= 4) return;
+    var tries = homePlan.radiusSet ? [homePlan.minutes] : [15, 25];
+    tries.forEach(function (mins) {
+      if (!homePlan.radiusSet && rows.length >= 4) return;
       minutes = mins;
       rows = pool.filter(function (p) {
         if (!homeWorth(p)) return false;
@@ -1587,6 +1613,7 @@
       });
     });
     homePlan.minutes = minutes;
+    updateHomeRadiusUi();
     rows.forEach(function (p) {
       p._walk = walkMinutesTo({ active: true, lat: homePlan.lat, lng: homePlan.lng }, p);
     });
@@ -1606,7 +1633,7 @@
     });
     box.hidden = false;
     if (!rows.length) {
-      box.innerHTML = '<p class="home-empty">Nothing open in a 25 min walk. Try another time.</p>';
+      box.innerHTML = '<p class="home-empty">Nothing open in a ' + minutes + ' min walk. Try another time.</p>';
       return;
     }
     box.innerHTML = rows.map(function (p, i) {
@@ -1624,8 +1651,36 @@
     drawHomePin();
     $('home-lead').hidden = true;
     $('home-ask').hidden = false;
+    $('home-radius').hidden = false;
+    $('home-reset').hidden = false;
+    updateHomeRadiusUi();
     if (homePlan.map) homePlan.map.panTo([lat, lng]);
     if (homePlan.look) renderHomeOptions();
+  }
+
+  function resetHomePin() {
+    if (!homePlan) return;
+    homePlan.lat = PhillyWalkMap.center.lat;
+    homePlan.lng = PhillyWalkMap.center.lng;
+    homePlan.placed = false;
+    homePlan.look = '';
+    homePlan.radiusSet = false;
+    homePlan.minutes = 15;
+    homePlan.rows = [];
+    document.querySelectorAll('#home-asks [data-look]').forEach(function (b) {
+      b.classList.remove('on');
+      b.setAttribute('aria-pressed', 'false');
+    });
+    $('home-lead').hidden = false;
+    $('home-ask').hidden = true;
+    $('home-radius').hidden = true;
+    $('home-reset').hidden = true;
+    var box = $('home-options');
+    if (box) { box.hidden = true; box.innerHTML = ''; }
+    if (homePlan.layer) homePlan.layer.clearLayers();
+    drawHomePin();
+    updateHomeRadiusUi();
+    if (homePlan.map) homePlan.map.setView([homePlan.lat, homePlan.lng], 14);
   }
 
   function setHomeLook(name) {
@@ -1656,6 +1711,7 @@
       day: getTodayDayName(),
       at: getNowSlot(),
       minutes: 15,
+      radiusSet: false,
       rows: []
     };
     fillHomeSelects();
@@ -1672,9 +1728,6 @@
     PhillyWalkMap.ensurePinPane(homePlan.map);
     PhillyWalkMap.bindZoomLabels(homePlan.map);
     L.control.zoom({ position: 'topright' }).addTo(homePlan.map);
-    homePlan.map.on('click', function (e) {
-      commitHomePin(e.latlng.lat, e.latlng.lng);
-    });
     drawHomePin();
   }
 
@@ -2847,6 +2900,9 @@
       homePlan.at = +e.target.value;
       if (homePlan.placed && homePlan.look) renderHomeOptions();
     });
+    $('home-radius-down').addEventListener('click', function () { stepHomeRadius(-1); });
+    $('home-radius-up').addEventListener('click', function () { stepHomeRadius(1); });
+    $('home-reset').addEventListener('click', resetHomePin);
     $('home-asks').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-look]');
       if (btn && homePlan && homePlan.placed) setHomeLook(btn.getAttribute('data-look'));
