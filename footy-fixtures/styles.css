@@ -161,12 +161,17 @@ button, input { font: inherit; }
 }
 
 .status-line {
-  margin: 0;
-  padding: 10px 14px 0;
-  color: var(--muted);
+  margin: 6px 2px 0;
+  padding: 0;
+  color: rgba(244, 247, 242, 0.78);
   font-size: 0.75rem;
   font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
+
+.status-line.is-live { color: #fde68a; }
+
+.status-line.is-stale { color: #fdba74; }
 
 .banner {
   margin: 10px 12px 0;
@@ -322,10 +327,21 @@ button, input { font: inherit; }
 
 .score {
   min-width: 1.1em;
+  padding: 0 3px;
+  border-radius: 6px;
   font-size: 1.05rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   text-align: right;
+}
+
+.score.is-flash {
+  animation: score-flash 1.3s ease-out;
+}
+
+@keyframes score-flash {
+  0% { background: #fde68a; color: #7c2d12; box-shadow: 0 0 0 4px rgba(253, 230, 138, 0.9); }
+  100% { background: transparent; color: inherit; box-shadow: 0 0 0 0 transparent; }
 }
 
 .form {
@@ -524,6 +540,11 @@ button, input { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .live-pill::before { animation: none; }
+  .score.is-flash {
+    animation: none;
+    background: #fde68a;
+    color: #7c2d12;
+  }
 }
 
 @media (min-width: 720px) {
