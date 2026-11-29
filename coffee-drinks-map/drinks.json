@@ -1669,7 +1669,11 @@
     "latPrevious": 39.94125,
     "lngPrevious": -75.1448,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "phone": "+1 215-464-7544",
+    "website": "http://paddywhackspub.com/2nd/homepage.php",
+    "osmId": "node/1606862187",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Marsha's South Street",
@@ -1716,7 +1720,10 @@
     "lat": 39.94168,
     "lng": -75.150353,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "website": "https://www.marshassouthstreet.com",
+    "osmId": "node/13426985662",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Bistro Romano",
@@ -1796,7 +1803,9 @@
     "lat": 39.92542,
     "lng": -75.159874,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "osmId": "node/9247339141",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Ristorante Pesto",
@@ -2287,7 +2296,11 @@
     "lat": 39.948788,
     "lng": -75.16632,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "phone": "+1 215-985-9600",
+    "website": "https://www.gooddogbar.com/",
+    "osmId": "way/334239526",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Square 1682",
@@ -2559,7 +2572,9 @@
     "lat": 39.968945,
     "lng": -75.13341,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "osmId": "way/909177967",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Loco Pez",
@@ -2916,7 +2931,11 @@
     "lat": 39.948598,
     "lng": -75.144155,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "phone": "+1-215-238-5888",
+    "website": "https://www.khyberpasspub.com/",
+    "osmId": "node/12228634297",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Revolution House",
@@ -3162,7 +3181,11 @@
     "lat": 39.949548,
     "lng": -75.145966,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "phone": "+1-215-701-4883",
+    "website": "https://www.nationalmechanics.com/",
+    "osmId": "node/3042654511",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Spasso's Italian",
@@ -4058,7 +4081,11 @@
     "lat": 39.952124,
     "lng": -75.174893,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "phone": "+1 215-563-6328",
+    "website": "https://www.butcherbarphilly.com/",
+    "osmId": "node/11018275014",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "SolarMyth",
@@ -4472,7 +4499,9 @@
     "lat": 39.929491,
     "lng": -75.161383,
     "locationSource": "photon-osm-manual",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "osmId": "node/3496961798",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Sidecar",
@@ -5090,7 +5119,11 @@
     "lat": 39.963026,
     "lng": -75.164511,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "phone": "+1 215-563-6990",
+    "website": "https://www.kellianns.com",
+    "osmId": "node/2571727569",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Osteria",
@@ -5571,7 +5604,9 @@
     "lat": 39.968784,
     "lng": -75.17817,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "osmId": "way/750988129",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Píer bar",
@@ -5776,7 +5811,11 @@
     "lat": 39.951015,
     "lng": -75.170741,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "phone": "+1 215 558 2500",
+    "website": "https://thedandelionpub.com/",
+    "osmId": "way/336505649",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Standard tap",
@@ -6096,7 +6135,10 @@
     "lat": 39.947318,
     "lng": -75.168256,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "website": "https://www.superfoliephl.com/",
+    "osmId": "node/6775455858",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Cavannaughs Rittenhouse",
@@ -6447,7 +6489,11 @@
     "lat": 39.948083,
     "lng": -75.159232,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "phone": "+1 215-873-0404",
+    "website": "http://strangelovesbeerbar.com",
+    "osmId": "node/5366495321",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Walnut street cafe",
@@ -7431,7 +7477,9 @@
     "lat": 39.927959,
     "lng": -75.162035,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "osmId": "node/1749989684",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Stateside",
@@ -7504,7 +7552,11 @@
       }
     },
     "hoursSource": "listing",
-    "hoursNote": "Hours from the place note: Mon–Fri 4 PM–2 AM, Sat–Sun noon–2 AM."
+    "hoursNote": "Hours from the place note: Mon–Fri 4 PM–2 AM, Sat–Sun noon–2 AM.",
+    "phone": "+1 215-336-8467",
+    "website": "https://lucky13pubphilly.com/",
+    "osmId": "node/4379472755",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Honeysuckle",
@@ -8082,7 +8134,9 @@
     "lat": 39.930596,
     "lng": -75.162927,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "osmId": "way/439036321",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Superette",
@@ -8151,7 +8205,11 @@
     "latPrevious": 39.9316,
     "lngPrevious": -75.156,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "website": "https://www.superettephl.com/",
+    "cuisine": "French",
+    "osmId": "node/12862925001",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Garage",
@@ -8197,7 +8255,11 @@
       }
     },
     "hoursSource": "official",
-    "hoursNote": "Hours from the place note, taken from the official site: Mon–Fri 5 PM–2 AM, Sat–Sun noon–2 AM."
+    "hoursNote": "Hours from the place note, taken from the official site: Mon–Fri 5 PM–2 AM, Sat–Sun noon–2 AM.",
+    "phone": "+1 215-278-2429",
+    "website": "https://www.garagephilly.com/copy-of-passyunk-1",
+    "osmId": "way/334890739",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Happy Birthday Bar",
@@ -8211,7 +8273,9 @@
     "lat": 39.934112,
     "lng": -75.158493,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "osmId": "node/4267167928",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "The Dive",
@@ -8332,7 +8396,9 @@
       }
     },
     "hoursSource": "official",
-    "hoursNote": "Bar hours from royaltavern.com. Sat–Sun open at 11 AM for brunch. Kitchen until 1 AM."
+    "hoursNote": "Bar hours from royaltavern.com. Sat–Sun open at 11 AM for brunch. Kitchen until 1 AM.",
+    "osmId": "node/1475234787",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Grace and Proper",
@@ -8941,7 +9007,11 @@
     "hoursSource": "official",
     "hoursNote": "Mon–Thu 4–11pm · Fri–Sat 12pm–2am · Sun 12–11pm",
     "lat": 39.941875,
-    "lng": -75.151888
+    "lng": -75.151888,
+    "phone": "+1 215-238-9880",
+    "website": "https://www.tattoedmomphilly.com",
+    "osmId": "node/1712034405",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Ela",
@@ -9074,7 +9144,12 @@
     "hoursSource": "official",
     "hoursNote": "Mon–Thu 5–10pm · Fri–Sat 12pm–12am · Sun 12–10pm",
     "lat": 39.941167,
-    "lng": -75.144886
+    "lng": -75.144886,
+    "phone": "+1-215-995-0043",
+    "website": "https://queenandrookcafe.com/",
+    "cuisine": "American",
+    "osmId": "node/12191875444",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Dock Street South",
@@ -9323,7 +9398,12 @@
     "hoursSource": "official",
     "hoursNote": "Kitchen open until 12am daily (confirm same-day hours on site)",
     "lat": 39.936628,
-    "lng": -75.173725
+    "lng": -75.173725,
+    "phone": "+1 215-334-2337",
+    "website": "https://americansardinebar.com/",
+    "cuisine": "American",
+    "osmId": "way/484960727",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Pizzata Pizzeria & Birreria",
@@ -9457,7 +9537,9 @@
     "lat": 39.932265,
     "lng": -75.161064,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "osmId": "node/12363524534",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Le Virtù",
@@ -9600,7 +9682,11 @@
     "hoursSource": "official",
     "hoursNote": "Open every day 4pm–2am (site)",
     "lat": 39.94397,
-    "lng": -75.167478
+    "lng": -75.167478,
+    "phone": "+1 215-545-4511",
+    "website": "https://www.bobandbarbaras.com/",
+    "osmId": "node/2701472360",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "South Philadelphia Tap Room",
@@ -9665,7 +9751,12 @@
     "hoursSource": "official",
     "hoursNote": "Bar until 2am daily · kitchen Mon–Thu lunch–11pm · Fri lunch–12am · Sat–Sun brunch then dinner",
     "lat": 39.927261,
-    "lng": -75.171456
+    "lng": -75.171456,
+    "phone": "+1 215-271-7787",
+    "website": "https://southphiladelphiataproom.com/",
+    "cuisine": "Gastropub",
+    "osmId": "way/269853604",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Bing Bing Dim Sum",
@@ -10074,7 +10165,12 @@
     "hoursSource": "official",
     "hoursNote": "Bar hours from prohibitiontaproom.com. Kitchen closes earlier (Mon–Thu 10 PM, Fri–Sat midnight, Sun 10 PM).",
     "lat": 39.96073,
-    "lng": -75.15946
+    "lng": -75.15946,
+    "phone": "+1 215-238-1818",
+    "website": "http://theprohibitiontaproom.com/",
+    "cuisine": "American",
+    "osmId": "node/343293806",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Kite & Key",
@@ -10089,7 +10185,11 @@
     "hoursSource": "official",
     "hoursNote": "Official site: open 11 AM every day. Closing time not published there.",
     "lat": 39.9604,
-    "lng": -75.16963
+    "lng": -75.16963,
+    "phone": "+1-215-568-1818",
+    "website": "https://www.thekiteandkey.com/",
+    "osmId": "node/2581946417",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "The Fairmount Tavern",
@@ -10162,7 +10262,11 @@
     "hoursSource": "official",
     "hoursNote": "Hours and happy hour from thefairmounttavern.com.",
     "lat": 39.96694,
-    "lng": -75.16551
+    "lng": -75.16551,
+    "phone": "+1-267-924-4667",
+    "website": "https://thefairmounttavern.com/",
+    "osmId": "way/373914374",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Bishop's Collar",
@@ -10378,7 +10482,11 @@
     "hoursSource": "listing",
     "hoursNote": "Toast lists service until 10:30 PM. Website says Mon–Tue from 4 PM and Wed–Sun from 11 AM, until close (bar may run later than the Toast window).",
     "lat": 39.967062,
-    "lng": -75.172938
+    "lng": -75.172938,
+    "phone": "+1-215-232-5359",
+    "website": "https://www.urbansaloon.com/",
+    "osmId": "way/1314520584",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Hilltown Tavern Fairmount",
@@ -10422,7 +10530,11 @@
     "hoursSource": "official",
     "hoursNote": "Hours from hilltownfairmount.com.",
     "lat": 39.96981,
-    "lng": -75.17628
+    "lng": -75.17628,
+    "phone": "+1 267-519-9580",
+    "website": "https://hilltownfairmount.com/",
+    "osmId": "way/1315826155",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Green Room",
@@ -10466,7 +10578,11 @@
     "hoursSource": "official",
     "hoursNote": "Mon–Fri 3 PM–2 AM, Sat–Sun noon–2 AM (greenroomphiladelphia.com).",
     "lat": 39.96476,
-    "lng": -75.1706
+    "lng": -75.1706,
+    "phone": "+1 215-241-6776",
+    "website": "https://www.greenroomphiladelphia.com/",
+    "osmId": "way/250863827",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "St. Stephen's Green",
@@ -10481,7 +10597,9 @@
     "hoursSource": "osm",
     "hoursNote": "OpenStreetMap place only; opening hours not tagged.",
     "lat": 39.964681,
-    "lng": -75.166044
+    "lng": -75.166044,
+    "osmId": "way/250700251",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "The Belgian Cafe",
@@ -10555,7 +10673,10 @@
     "hoursSource": "osm",
     "hoursNote": "OpenStreetMap opening_hours: Mo–Th 4 PM–midnight, Fr 4 PM–2 AM, Sa–Su 11 AM–midnight.",
     "lat": 39.965334,
-    "lng": -75.172392
+    "lng": -75.172392,
+    "phone": "+1-215-796-7900",
+    "osmId": "node/2572265673",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Cherry Street Tavern",
@@ -10570,7 +10691,10 @@
     "hoursSource": "osm",
     "hoursNote": "OpenStreetMap place; opening hours not tagged.",
     "lat": 39.957017,
-    "lng": -75.175743
+    "lng": -75.175743,
+    "phone": "+1 215-561-5683",
+    "osmId": "way/340218757",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Con Murphy's",
@@ -10610,7 +10734,11 @@
     "hoursSource": "osm",
     "hoursNote": "OpenStreetMap opening_hours: Mon–Wed 11 AM–midnight, Thu–Sat 9 AM–midnight, closed Sunday.",
     "lat": 39.9557,
-    "lng": -75.16803
+    "lng": -75.16803,
+    "phone": "+1 267-687-1128",
+    "website": "https://conmurphyspub.com",
+    "osmId": "node/1937637141",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Tir na nOg",
@@ -10654,7 +10782,11 @@
     "hoursSource": "osm",
     "hoursNote": "OpenStreetMap opening_hours.",
     "lat": 39.95443,
-    "lng": -75.16676
+    "lng": -75.16676,
+    "phone": "+1 267-514-1700",
+    "website": "https://tirnanogphilly.com/",
+    "osmId": "node/2457180088",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Bulletin Bar",
@@ -10698,7 +10830,9 @@
     "hoursSource": "osm",
     "hoursNote": "OpenStreetMap opening_hours: Sun–Thu 11 AM–10 PM, Fri–Sat 11 AM–11 PM.",
     "lat": 39.955171,
-    "lng": -75.184214
+    "lng": -75.184214,
+    "osmId": "node/13332562796",
+    "osmVerified": "2026-11-29"
   },
   {
     "name": "Human Robot Girard",
@@ -11045,5 +11179,3202 @@
     "lat": 39.953463,
     "lng": -75.192574,
     "locationSource": "nominatim-address"
+  },
+  {
+    "name": "Tap Room on 19th",
+    "id": "tap-room-on-19th",
+    "address": "2400 South 19th Street, Philadelphia, PA 19145",
+    "neighborhood": "",
+    "lat": 39.921605,
+    "lng": -75.178667,
+    "phone": "+1 267-687-7817",
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/270896130"
+  },
+  {
+    "name": "Brewery ARS",
+    "id": "brewery-ars",
+    "address": "1927-1929 West Passyunk Avenue, Philadelphia, PA",
+    "neighborhood": "South Philly",
+    "lat": 39.923988,
+    "lng": -75.178884,
+    "phone": "+1 215-960-5173",
+    "website": "https://www.breweryars.com/",
+    "hours": {
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "9:00 PM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "9:00 PM"
+      },
+      "Friday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      },
+      "Saturday": {
+        "open": "12:00 PM",
+        "close": "10:00 PM"
+      },
+      "Sunday": {
+        "open": "12:00 PM",
+        "close": "8:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/460568112"
+  },
+  {
+    "name": "Mcdaniels",
+    "id": "mcdaniels",
+    "address": "",
+    "neighborhood": "Pennsport",
+    "lat": 39.921957,
+    "lng": -75.150035,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/2002970598"
+  },
+  {
+    "name": "McKennas",
+    "id": "mckennas",
+    "address": "",
+    "neighborhood": "Pennsport",
+    "lat": 39.921922,
+    "lng": -75.149729,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/2002970604"
+  },
+  {
+    "name": "Second District Brewing Company",
+    "id": "second-district-brewing-company",
+    "address": "1939 South Bancroft Street, Philadelphia, PA 19145",
+    "neighborhood": "East Passyunk",
+    "lat": 39.92626,
+    "lng": -75.173111,
+    "phone": "+1 215-575-5900",
+    "website": "https://seconddistrictbrewing.com/",
+    "hours": {
+      "Monday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Tuesday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Wednesday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Thursday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Friday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Saturday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Sunday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/12001487360"
+  },
+  {
+    "name": "The Station Bar & Grill",
+    "id": "the-station-bar-grill",
+    "address": "1550 McKean Street, Philadelphia, PA",
+    "neighborhood": "East Passyunk",
+    "lat": 39.925845,
+    "lng": -75.172584,
+    "phone": "+1 215-467-1871",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/440061732"
+  },
+  {
+    "name": "Vikings High School Club",
+    "id": "vikings-high-school-club",
+    "address": "",
+    "neighborhood": "East Passyunk",
+    "lat": 39.926847,
+    "lng": -75.16363,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/1204761128"
+  },
+  {
+    "name": "DaVinci & Yu",
+    "id": "davinci-yu-2",
+    "address": "1819 East Passyunk Avenue, Philadelphia, PA 19148",
+    "neighborhood": "East Passyunk",
+    "lat": 39.927292,
+    "lng": -75.166374,
+    "cuisine": "Asian",
+    "phone": "+1-215-465-1000",
+    "website": "https://davinciandyu.com/",
+    "hh_menu": "https://davinciandyu.com/menu",
+    "hours": {
+      "Sunday": {
+        "open": "10:00 AM",
+        "close": "3:00 PM"
+      },
+      "Wednesday": {
+        "open": "4:30 PM",
+        "close": "9:00 PM"
+      },
+      "Thursday": {
+        "open": "4:30 PM",
+        "close": "9:00 PM"
+      },
+      "Friday": {
+        "open": "4:30 PM",
+        "close": "10:00 PM"
+      },
+      "Saturday": {
+        "open": "4:30 PM",
+        "close": "10:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "hoursNote": "Su 10:00-15:00, 16:30-21:00; We-Th 16:30-21:00; Fr 16:30-22:00; Sa 10:00-15:00, 16:30-22:00",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/11904325567"
+  },
+  {
+    "name": "Emily's",
+    "id": "emily-s",
+    "address": "",
+    "neighborhood": "Point Breeze",
+    "lat": 39.930851,
+    "lng": -75.171807,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/4379394799"
+  },
+  {
+    "name": "Human Robot Süd",
+    "id": "human-robot-s-d",
+    "address": "1646 South 12th Street, Philadelphia, PA 19147",
+    "neighborhood": "East Passyunk",
+    "lat": 39.928908,
+    "lng": -75.165052,
+    "website": "http://humanrobotsud.com",
+    "hours": {
+      "Monday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Tuesday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Friday": {
+        "open": "2:00 PM",
+        "close": "12:00 AM"
+      },
+      "Saturday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Sunday": {
+        "open": "12:00 PM",
+        "close": "9:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/14235036201"
+  },
+  {
+    "name": "Bonnie's Capistrano Bar",
+    "id": "bonnie-s-capistrano-bar",
+    "address": "1503 South 13th Street, Philadelphia, PA 19147",
+    "neighborhood": "Point Breeze",
+    "lat": 39.931274,
+    "lng": -75.165752,
+    "hours": {
+      "Monday": {
+        "open": "7:00 AM",
+        "close": "12:00 AM"
+      },
+      "Tuesday": {
+        "open": "7:00 AM",
+        "close": "12:00 AM"
+      },
+      "Wednesday": {
+        "open": "7:00 AM",
+        "close": "12:00 AM"
+      },
+      "Thursday": {
+        "open": "7:00 AM",
+        "close": "12:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/439036334"
+  },
+  {
+    "name": "Pub On Passyunk East",
+    "id": "pub-on-passyunk-east",
+    "address": "1501 East Passyunk Avenue, Philadelphia, PA 19147",
+    "neighborhood": "East Passyunk",
+    "lat": 39.930797,
+    "lng": -75.162056,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/439036335"
+  },
+  {
+    "name": "Grumpy's Tavern",
+    "id": "grumpy-s-tavern",
+    "address": "1525 South 9th Street, Philadelphia, PA",
+    "neighborhood": "South Street",
+    "lat": 39.929863,
+    "lng": -75.159648,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/428817661"
+  },
+  {
+    "name": "Cartesian Brewing",
+    "id": "cartesian-brewing",
+    "address": "1326 East Passyunk Avenue, Philadelphia, PA 19147",
+    "neighborhood": "East Passyunk",
+    "lat": 39.932704,
+    "lng": -75.160235,
+    "website": "http://cartesianbrewing.com/",
+    "hours": {
+      "Wednesday": {
+        "open": "3:00 PM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "3:00 PM",
+        "close": "10:00 PM"
+      },
+      "Saturday": {
+        "open": "12:00 PM",
+        "close": "11:00 PM"
+      },
+      "Sunday": {
+        "open": "12:00 PM",
+        "close": "8:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "hoursNote": "Mo-Tu off; We-Th 15:00-22:00; Sa 12:00-23:00; Su 12:00-20:00",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/12361960002"
+  },
+  {
+    "name": "Señor Baynard's Bar & Grill",
+    "id": "se-or-baynard-s-bar-grill",
+    "address": "1216 South 17th Street, Philadelphia, PA 19146",
+    "neighborhood": "Point Breeze",
+    "lat": 39.935991,
+    "lng": -75.172222,
+    "phone": "+1 215-462-1888",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/2931994044"
+  },
+  {
+    "name": "Solar Myth",
+    "id": "solar-myth-2",
+    "address": "1131 South Broad Street, Philadelphia, PA",
+    "neighborhood": "South Broad",
+    "lat": 39.936841,
+    "lng": -75.16658,
+    "website": "https://solarmythbar.com/",
+    "hours": {
+      "Monday": {
+        "open": "8:00 AM",
+        "close": "2:00 PM"
+      },
+      "Tuesday": {
+        "open": "8:00 AM",
+        "close": "2:00 PM"
+      },
+      "Wednesday": {
+        "open": "8:00 AM",
+        "close": "2:00 PM"
+      },
+      "Thursday": {
+        "open": "8:00 AM",
+        "close": "2:00 PM"
+      },
+      "Friday": {
+        "open": "8:00 AM",
+        "close": "2:00 PM"
+      },
+      "Saturday": {
+        "open": "8:00 AM",
+        "close": "2:00 PM"
+      },
+      "Sunday": {
+        "open": "8:00 AM",
+        "close": "2:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/456378263"
+  },
+  {
+    "name": "Devil's Den",
+    "id": "devil-s-den",
+    "address": "",
+    "neighborhood": "Bella Vista",
+    "lat": 39.93581,
+    "lng": -75.16199,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/2822026031"
+  },
+  {
+    "name": "Red Lounge",
+    "id": "red-lounge",
+    "address": "1100 Washington Avenue, Philadelphia, PA 19147",
+    "neighborhood": "Bella Vista",
+    "lat": 39.936272,
+    "lng": -75.162188,
+    "phone": "+1-267-273-1237",
+    "hours": {
+      "Monday": {
+        "open": "6:00 PM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "6:00 PM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "6:00 PM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "6:00 PM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "6:00 PM",
+        "close": "2:00 AM"
+      },
+      "Sunday": {
+        "open": "6:00 PM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "hoursNote": "Mo 18:00-02:00; Tu closed; We-Su 18:00-02:00",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/334264446"
+  },
+  {
+    "name": "Blue Corn Mexican Restaurant & Bar",
+    "id": "blue-corn-mexican-restaurant-bar-2",
+    "address": "940 South 9th Street, Philadelphia, PA 19147",
+    "neighborhood": "Italian Market",
+    "lat": 39.937807,
+    "lng": -75.15818,
+    "cuisine": "Mexican",
+    "phone": "+1 215-925-1010",
+    "website": "https://www.bluecornmexphilly.com/",
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Saturday": {
+        "open": "10:30 AM",
+        "close": "10:00 PM"
+      },
+      "Sunday": {
+        "open": "10:30 AM",
+        "close": "9:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/13256938354"
+  },
+  {
+    "name": "The Dive",
+    "id": "the-dive-bar",
+    "address": "947 East Passyunk Avenue, Philadelphia, PA 19147",
+    "neighborhood": "Queen Village",
+    "lat": 39.936887,
+    "lng": -75.154784,
+    "phone": "+1 215-465-5505",
+    "hours": {
+      "Monday": {
+        "open": "5:00 PM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "5:00 PM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "5:00 PM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "5:00 PM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "5:00 PM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "5:00 PM",
+        "close": "2:00 AM"
+      },
+      "Sunday": {
+        "open": "5:00 PM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/1475234971"
+  },
+  {
+    "name": "Lucky's Last Chance",
+    "id": "lucky-s-last-chance",
+    "address": "848 South 2nd Street, Philadelphia, PA 19147",
+    "neighborhood": "Queen Village",
+    "lat": 39.936309,
+    "lng": -75.146819,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/9922722698"
+  },
+  {
+    "name": "Sidecar",
+    "id": "the-sidecar-bar-grille",
+    "address": "2201 Christian Street, Philadelphia, PA 19146",
+    "neighborhood": "Graduate Hospital",
+    "lat": 39.941773,
+    "lng": -75.179451,
+    "phone": "+1 215-732-3429",
+    "website": "https://www.thesidecarbar.com/",
+    "hours": {
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Friday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Saturday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Sunday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Monday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Tuesday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/1980171513"
+  },
+  {
+    "name": "Dock Street Brewery South",
+    "id": "dock-street-brewery-south",
+    "address": "2118 Washington Avenue, Philadelphia, PA 19146",
+    "neighborhood": "Point Breeze",
+    "lat": 39.939156,
+    "lng": -75.178385,
+    "phone": "+1 215-337-3103",
+    "website": "https://www.dockstreetbeer.com/dock-street-south-point-breeze",
+    "hours": {
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "hoursNote": "Mo off; Tu,Su 11:00-21:00; We-Th 11:00-22:00; Fr-Sa 11:00-23:00",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/8290414496"
+  },
+  {
+    "name": "The Wishing Well",
+    "id": "the-wishing-well",
+    "address": "767 South 9th Street, Philadelphia, PA 19147",
+    "neighborhood": "Bella Vista",
+    "lat": 39.939825,
+    "lng": -75.157562,
+    "website": "https://www.wishingwellphilly.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/1509757250"
+  },
+  {
+    "name": "12 Steps Down",
+    "id": "12-steps-down",
+    "address": "831 Christian Street, Philadelphia, PA 19147",
+    "neighborhood": "South Street",
+    "lat": 39.939053,
+    "lng": -75.157684,
+    "phone": "+1 215 238 0379",
+    "website": "http://www.12stepsdown.com",
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/2876251699"
+  },
+  {
+    "name": "Milkboy",
+    "id": "milkboy-south-street",
+    "address": "401 South Street, Philadelphia, PA",
+    "neighborhood": "South Street",
+    "lat": 39.941703,
+    "lng": -75.149245,
+    "phone": "+1 215-925-6455",
+    "website": "https://www.milkboy.tv/southstreet",
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "1:00 PM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "1:00 PM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "1:00 PM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "1:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/1167079387"
+  },
+  {
+    "name": "Copabanana",
+    "id": "copabanana",
+    "address": "344 South Street, Philadelphia, PA 19147",
+    "neighborhood": "South Street",
+    "lat": 39.94152,
+    "lng": -75.149093,
+    "phone": "+1 215-923-6180",
+    "website": "https://copabanana.com/",
+    "hours": {
+      "Monday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Sunday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/1424271155"
+  },
+  {
+    "name": "Oneal's Pub",
+    "id": "oneal-s-pub",
+    "address": "611 South 3rd Street, Philadelphia, PA 19147",
+    "neighborhood": "Queen Village",
+    "lat": 39.941062,
+    "lng": -75.147585,
+    "phone": "+1 215-574-9495",
+    "website": "https://onealspub.com/",
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "2:00 PM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "2:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "2:00 PM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "2:00 PM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "2:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/1712035844"
+  },
+  {
+    "name": "Val's Lesbian Bar",
+    "id": "val-s-lesbian-bar",
+    "address": "605 South 3rd Street, Philadelphia, PA",
+    "neighborhood": "Queen Village",
+    "lat": 39.941184,
+    "lng": -75.147544,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/13646814508"
+  },
+  {
+    "name": "Prime Fusion Afro Grill and Lounge",
+    "id": "prime-fusion-afro-grill-and-lounge",
+    "address": "2425 Grays Ferry Avenue, Philadelphia, PA 19146",
+    "neighborhood": "Graduate Hospital",
+    "lat": 39.942837,
+    "lng": -75.183317,
+    "phone": "+1 267 324-5614",
+    "website": "https://primefusionlounge.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/589737134"
+  },
+  {
+    "name": "Grace Tavern",
+    "id": "grace-tavern",
+    "address": "",
+    "neighborhood": "Graduate Hospital",
+    "lat": 39.945091,
+    "lng": -75.17968,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/649984278"
+  },
+  {
+    "name": "Ten Stone",
+    "id": "ten-stone",
+    "address": "2063 South 21st Street, Philadelphia, PA",
+    "neighborhood": "Graduate Hospital",
+    "lat": 39.945144,
+    "lng": -75.17686,
+    "cuisine": "American",
+    "phone": "+1 267-457-3304",
+    "website": "https://tenstone.com/",
+    "hours": {
+      "Monday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Sunday": {
+        "open": "10:00 AM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/5631483014"
+  },
+  {
+    "name": "PHS Pop Up Garden",
+    "id": "phs-pop-up-garden",
+    "address": "1438 South Street, Philadelphia, PA 19146",
+    "neighborhood": "Graduate Hospital",
+    "lat": 39.94361,
+    "lng": -75.166977,
+    "phone": "+1 215-988-8800",
+    "website": "https://phsonline.org/popups/southstreet",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/692349346"
+  },
+  {
+    "name": "Paulie Gee's Soul City",
+    "id": "paulie-gee-s-soul-city-2",
+    "address": "412 South 13th Street, Philadelphia, PA 19147",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.944812,
+    "lng": -75.16321,
+    "cuisine": "Pizza",
+    "phone": "+1-267-239-5761",
+    "website": "https://pauliegee.com/soul-city/",
+    "hours": {
+      "Sunday": {
+        "open": "11:30 AM",
+        "close": "11:00 PM"
+      },
+      "Monday": {
+        "open": "11:30 AM",
+        "close": "11:00 PM"
+      },
+      "Tuesday": {
+        "open": "11:30 AM",
+        "close": "11:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:30 AM",
+        "close": "11:00 PM"
+      },
+      "Thursday": {
+        "open": "11:30 AM",
+        "close": "11:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/2040315443"
+  },
+  {
+    "name": "Dirty Franks",
+    "id": "dirty-franks",
+    "address": "Pine Street, Philadelphia, PA",
+    "neighborhood": "Midtown",
+    "lat": 39.945413,
+    "lng": -75.162776,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/4175144191"
+  },
+  {
+    "name": "A Man Full of Trouble",
+    "id": "a-man-full-of-trouble",
+    "address": "125 Spruce Street, Philadelphia, PA",
+    "neighborhood": "Old City",
+    "lat": 39.944541,
+    "lng": -75.144606,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/13987029531"
+  },
+  {
+    "name": "Monk's Cafe",
+    "id": "monk-s-cafe",
+    "address": "264 South 16th Street, Philadelphia, PA 19102",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.947693,
+    "lng": -75.168079,
+    "phone": "+1-215-545-7005",
+    "website": "https://monkscafe.com/",
+    "hours": {
+      "Monday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      },
+      "Sunday": {
+        "open": "11:30 AM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/4949327723"
+  },
+  {
+    "name": "ASCII Cup XLI",
+    "id": "ascii-cup-xli",
+    "address": "1501 Spruce Street, Philadelphia, PA 19102",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.94732,
+    "lng": -75.166654,
+    "hours": {
+      "Wednesday": {
+        "open": "5:00 PM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "5:00 PM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/7431800654"
+  },
+  {
+    "name": "Stir Lounge",
+    "id": "stir-lounge",
+    "address": "1705 Chancellor Street, Philadelphia, PA 19103",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.949466,
+    "lng": -75.16957,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/13911519701"
+  },
+  {
+    "name": "Misconduct Tavern",
+    "id": "misconduct-tavern",
+    "address": "1511 Locust Street, Philadelphia, PA 19102",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.948694,
+    "lng": -75.166564,
+    "phone": "+1 215-732-5797",
+    "website": "https://misconducttavern.com/rittenhouse/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/334658102"
+  },
+  {
+    "name": "Walnut Garden",
+    "id": "walnut-garden",
+    "address": "1708 Walnut Street, Philadelphia, PA 19103",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.949706,
+    "lng": -75.169659,
+    "phone": "+1 215-568-1616",
+    "website": "https://www.walnutphl.com",
+    "hours": {
+      "Monday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Tuesday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Wednesday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Thursday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Friday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Saturday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Sunday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/1099974343"
+  },
+  {
+    "name": "Fado",
+    "id": "fado",
+    "address": "1500 Locust Street, Philadelphia, PA 19102",
+    "neighborhood": "Midtown",
+    "lat": 39.948329,
+    "lng": -75.166359,
+    "website": "https://www.fadoirishpub.com/philadelphia/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/2457190028"
+  },
+  {
+    "name": "Woody's Bar",
+    "id": "woody-s-bar",
+    "address": "202 South 13th Street, Philadelphia, PA 19107",
+    "neighborhood": "Midtown",
+    "lat": 39.94884,
+    "lng": -75.16229,
+    "website": "https://woodysbar.com",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/2822025477"
+  },
+  {
+    "name": "Writer's Block Rehab",
+    "id": "writer-s-block-rehab",
+    "address": "1342 Cypress Street, Philadelphia, PA 19107-5816",
+    "neighborhood": "Center City",
+    "lat": 39.946328,
+    "lng": -75.163538,
+    "phone": "+1-267-534-3134",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/5861898622"
+  },
+  {
+    "name": "Howl at the Moon",
+    "id": "howl-at-the-moon",
+    "address": "258 South 15th Street, Philadelphia, PA 19102",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.947698,
+    "lng": -75.166533,
+    "phone": "+1 267-519-2189",
+    "website": "https://www.howlatthemoon.com/",
+    "hours": {
+      "Thursday": {
+        "open": "7:00 PM",
+        "close": "2:00 PM"
+      },
+      "Friday": {
+        "open": "6:00 PM",
+        "close": "2:00 PM"
+      },
+      "Saturday": {
+        "open": "6:00 PM",
+        "close": "2:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "hoursNote": "Mo-We,Su \"open for events\"; Th 19:00-26:00; Fr-Sa 18:00-26:00",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/6597387162"
+  },
+  {
+    "name": "Grandma's",
+    "id": "grandma-s-2",
+    "address": "1304 Walnut Street, Philadelphia, PA 19107-5469",
+    "neighborhood": "Midtown",
+    "lat": 39.949034,
+    "lng": -75.162407,
+    "cuisine": "Tapas",
+    "phone": "+1-215-315-9050",
+    "website": "https://www.grandmasphilly.com/",
+    "hours": {
+      "Tuesday": {
+        "open": "11:30 AM",
+        "close": "11:30 PM"
+      },
+      "Wednesday": {
+        "open": "11:30 AM",
+        "close": "11:30 PM"
+      },
+      "Thursday": {
+        "open": "11:30 AM",
+        "close": "11:30 PM"
+      },
+      "Sunday": {
+        "open": "11:30 AM",
+        "close": "11:30 PM"
+      },
+      "Friday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Saturday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Monday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "hoursNote": "Tu-Th,Su 11:30-23:30; Fr-Sa 12:00-24:00,00:00-00:30; Mo 11:30-22:00",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/12250890612"
+  },
+  {
+    "name": "Varga",
+    "id": "varga",
+    "address": "941 Spruce Street, Philadelphia, PA",
+    "neighborhood": "Midtown",
+    "lat": 39.946209,
+    "lng": -75.157744,
+    "phone": "+1 215-627-5200",
+    "website": "https://vargabar.com",
+    "hours": {
+      "Monday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Tuesday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Friday": {
+        "open": "4:00 PM",
+        "close": "2:00 PM"
+      },
+      "Saturday": {
+        "open": "12:00 PM",
+        "close": "2:00 PM"
+      },
+      "Sunday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/1034425431"
+  },
+  {
+    "name": "Finn McCools Ale House",
+    "id": "finn-mccools-ale-house",
+    "address": "118 South 12th Street, Philadelphia, PA 19107",
+    "neighborhood": "Center City",
+    "lat": 39.949736,
+    "lng": -75.16049,
+    "phone": "+1 215-923-3090",
+    "website": "https://www.finnmccoolsphilly.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/3548911781"
+  },
+  {
+    "name": "Ubar",
+    "id": "ubar",
+    "address": "1220 Locust Street, Philadelphia, PA 19107",
+    "neighborhood": "Midtown",
+    "lat": 39.947752,
+    "lng": -75.161535,
+    "phone": "+1-215-546-6660",
+    "website": "https://www.ubarphilly.com/",
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/6222237222"
+  },
+  {
+    "name": "Little Big Planet",
+    "id": "little-big-planet",
+    "address": "1123 Walnut Street, Philadelphia, PA 19107",
+    "neighborhood": "Midtown",
+    "lat": 39.948961,
+    "lng": -75.160079,
+    "website": "https://www.instagram.com/lbp.phl",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/14071748046"
+  },
+  {
+    "name": "Bodega",
+    "id": "bodega",
+    "address": "",
+    "neighborhood": "Midtown",
+    "lat": 39.949127,
+    "lng": -75.16161,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/14272095904"
+  },
+  {
+    "name": "Fergie's Pub",
+    "id": "fergie-s-pub",
+    "address": "1214 Sansom Street, Philadelphia, PA 19107-4913",
+    "neighborhood": "Midtown",
+    "lat": 39.949613,
+    "lng": -75.161157,
+    "phone": "+1 215-928-8118",
+    "website": "http://www.fergies.com",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/333012788"
+  },
+  {
+    "name": "Rotten Ralph's Pub & Eatery",
+    "id": "rotten-ralph-s-pub-eatery",
+    "address": "201 Chestnut Street, Philadelphia, PA 19106",
+    "neighborhood": "Old City",
+    "lat": 39.948489,
+    "lng": -75.144176,
+    "phone": "+1 215-925-2440",
+    "website": "https://www.rottenralphspub.com",
+    "hours": {
+      "Monday": {
+        "open": "12:00 PM",
+        "close": "2:00 PM"
+      },
+      "Tuesday": {
+        "open": "12:00 PM",
+        "close": "2:00 PM"
+      },
+      "Wednesday": {
+        "open": "12:00 PM",
+        "close": "2:00 PM"
+      },
+      "Thursday": {
+        "open": "12:00 PM",
+        "close": "2:00 PM"
+      },
+      "Friday": {
+        "open": "12:00 PM",
+        "close": "2:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/3470849327"
+  },
+  {
+    "name": "Brownie's Pub",
+    "id": "brownie-s-pub",
+    "address": "48 South 2nd Street, Philadelphia, PA 19106",
+    "neighborhood": "Old City",
+    "lat": 39.948834,
+    "lng": -75.144108,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/3470849334"
+  },
+  {
+    "name": "The Plough & the Stars",
+    "id": "the-plough-the-stars",
+    "address": "123 Chestnut Street, Philadelphia, PA 19106",
+    "neighborhood": "Old City",
+    "lat": 39.948731,
+    "lng": -75.14389,
+    "phone": "+1 215-733-0300",
+    "website": "https://ploughstars.com",
+    "hours": {
+      "Monday": {
+        "open": "12:00 PM",
+        "close": "2:00 PM"
+      },
+      "Tuesday": {
+        "open": "12:00 PM",
+        "close": "2:00 PM"
+      },
+      "Wednesday": {
+        "open": "12:00 PM",
+        "close": "2:00 PM"
+      },
+      "Thursday": {
+        "open": "12:00 PM",
+        "close": "2:00 PM"
+      },
+      "Friday": {
+        "open": "12:00 PM",
+        "close": "2:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/3470849335"
+  },
+  {
+    "name": "The Olde Bar",
+    "id": "the-olde-bar",
+    "address": "125 Walnut Street, Philadelphia, PA 19106",
+    "neighborhood": "Old City",
+    "lat": 39.946896,
+    "lng": -75.144136,
+    "phone": "+1 215-253-3777",
+    "website": "https://www.theoldebar.com",
+    "hours": {
+      "Monday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      },
+      "Tuesday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      },
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      },
+      "Friday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      },
+      "Saturday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      },
+      "Sunday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "hoursNote": "Mo-Fr 16:00-22:00; Sa-Su 12:00-15:00,16:00-22:00",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/6625360703"
+  },
+  {
+    "name": "Buffalo Billiards",
+    "id": "buffalo-billiards",
+    "address": "118 Chestnut Street, Philadelphia, PA 19106",
+    "neighborhood": "Old City",
+    "lat": 39.948126,
+    "lng": -75.143285,
+    "phone": "+1 215-574-7665",
+    "website": "https://www.buffalobilliardsphilly.com",
+    "hours": {
+      "Monday": {
+        "open": "4:00 PM",
+        "close": "2:00 PM"
+      },
+      "Tuesday": {
+        "open": "4:00 PM",
+        "close": "2:00 PM"
+      },
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "2:00 PM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "2:00 PM"
+      },
+      "Friday": {
+        "open": "4:00 PM",
+        "close": "2:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/11020598865"
+  },
+  {
+    "name": "Society Commons",
+    "id": "society-commons",
+    "address": "1 Dock Street, Philadelphia, PA 19106",
+    "neighborhood": "Old City",
+    "lat": 39.946348,
+    "lng": -75.143478,
+    "cuisine": "American",
+    "phone": "+1-215-238-6000",
+    "website": "https://www.marriott.com/en-us/hotels/phlmo-philadelphia-marriott-old-city/dining/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/12229584188"
+  },
+  {
+    "name": "Old City Beer Garden",
+    "id": "old-city-beer-garden",
+    "address": "240 Market Street, Philadelphia, PA 19106",
+    "neighborhood": "Old City",
+    "lat": 39.949737,
+    "lng": -75.145369,
+    "phone": "+1 267-687-8653",
+    "website": "https://www.oldcitybeergarden.com",
+    "hours": {
+      "Monday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Tuesday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      },
+      "Wednesday": {
+        "open": "12:00 PM",
+        "close": "12:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/963498924"
+  },
+  {
+    "name": "Brasil's Nightclub",
+    "id": "brasil-s-nightclub",
+    "address": "112 Chestnut Street, Philadelphia, PA 19106",
+    "neighborhood": "Old City",
+    "lat": 39.948179,
+    "lng": -75.143074,
+    "phone": "+1 609-713-6944",
+    "website": "https://brasilsnightclub-philly.com",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/4779956683"
+  },
+  {
+    "name": "The Post",
+    "id": "the-post",
+    "address": "129 South 30th Street, Philadelphia, PA 19104",
+    "neighborhood": "University City",
+    "lat": 39.952754,
+    "lng": -75.183713,
+    "phone": "+1-215-867-8067",
+    "website": "https://thepostphl.com/",
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/10682250887"
+  },
+  {
+    "name": "Human Robot",
+    "id": "human-robot",
+    "address": "",
+    "neighborhood": "Graduate Hospital",
+    "lat": 39.951548,
+    "lng": -75.180081,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/11897497290"
+  },
+  {
+    "name": "Bonner's Irish Pub",
+    "id": "bonner-s-irish-pub",
+    "address": "120 South 23rd Street, Philadelphia, PA",
+    "neighborhood": "Center City",
+    "lat": 39.951983,
+    "lng": -75.178496,
+    "phone": "+1 215-567-5748",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/350991334"
+  },
+  {
+    "name": "Mix Bar & Grill",
+    "id": "mix-bar-grill",
+    "address": "2101 Chestnut Street, Philadelphia, PA 19103-3108",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.95242,
+    "lng": -75.175525,
+    "cuisine": "American",
+    "phone": "+1 215-568-3355",
+    "website": "https://mixbarandgrillphilly.com/location/mix-bar-grill",
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/1033935437"
+  },
+  {
+    "name": "The Irish Pub",
+    "id": "the-irish-pub",
+    "address": "2005 Walnut Street, Philadelphia, PA",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.950665,
+    "lng": -75.174018,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/3094702133"
+  },
+  {
+    "name": "Bar210",
+    "id": "bar210",
+    "address": "210 West Rittenhouse Square, Philadelphia, PA 19103",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.950034,
+    "lng": -75.173207,
+    "phone": "+1 215-546-9000",
+    "website": "https://www.rittenhousehotel.com/dining/bar210",
+    "hours": {
+      "Wednesday": {
+        "open": "5:00 PM",
+        "close": "9:00 PM"
+      },
+      "Thursday": {
+        "open": "5:00 PM",
+        "close": "9:00 PM"
+      },
+      "Friday": {
+        "open": "2:00 PM",
+        "close": "9:30 PM"
+      },
+      "Saturday": {
+        "open": "2:00 PM",
+        "close": "9:30 PM"
+      },
+      "Sunday": {
+        "open": "2:00 PM",
+        "close": "9:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "hoursNote": "Mo-Tu off; We-Th 17:00-21:00; Fr-Sa 14:00-21:30; Su 14:00-21:00",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/8410340130"
+  },
+  {
+    "name": "The Library Bar",
+    "id": "the-library-bar",
+    "address": "210 West Rittenhouse Square, Philadelphia, PA 19103-3802",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.949996,
+    "lng": -75.17305,
+    "phone": "+1 215-546-9000",
+    "website": "https://www.rittenhousehotel.com/dining/librarybar",
+    "hours": {
+      "Monday": {
+        "open": "5:00 PM",
+        "close": "11:00 PM"
+      },
+      "Tuesday": {
+        "open": "5:00 PM",
+        "close": "11:00 PM"
+      },
+      "Wednesday": {
+        "open": "5:00 PM",
+        "close": "11:00 PM"
+      },
+      "Thursday": {
+        "open": "5:00 PM",
+        "close": "11:00 PM"
+      },
+      "Sunday": {
+        "open": "5:00 PM",
+        "close": "11:00 PM"
+      },
+      "Friday": {
+        "open": "5:00 PM",
+        "close": "12:00 AM"
+      },
+      "Saturday": {
+        "open": "5:00 PM",
+        "close": "12:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/8410340131"
+  },
+  {
+    "name": "Good Good Things",
+    "id": "good-good-things",
+    "address": "11 South 21st Street, Philadelphia, PA 19103",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.953127,
+    "lng": -75.175152,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/12630165227"
+  },
+  {
+    "name": "Devil's Alley Bar & Grill",
+    "id": "devil-s-alley-bar-grill",
+    "address": "1907 Chestnut Street, Philadelphia, PA 19103",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.952015,
+    "lng": -75.172231,
+    "cuisine": "American",
+    "phone": "+1-215-751-0707",
+    "website": "https://devilsalleybarandgrill.com/",
+    "hours": {
+      "Sunday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Monday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Tuesday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "11:30 AM",
+        "close": "11:00 PM"
+      },
+      "Friday": {
+        "open": "11:30 AM",
+        "close": "1:00 AM"
+      },
+      "Saturday": {
+        "open": "11:30 AM",
+        "close": "1:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/13608369336"
+  },
+  {
+    "name": "Oscar's Tavern",
+    "id": "oscar-s-tavern",
+    "address": "1524 Sansom Street, Philadelphia, PA 19102-2815",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.950351,
+    "lng": -75.166797,
+    "phone": "+1-215-972-9938",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/4175142992"
+  },
+  {
+    "name": "Bar Bombon",
+    "id": "bar-bombon-2",
+    "address": "133 South 18th Street, Philadelphia, PA 19103",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.950618,
+    "lng": -75.170447,
+    "cuisine": "Puerto Rican",
+    "phone": "+1-267-606-6612",
+    "website": "https://barbombon.com/",
+    "hh_menu": "https://barbombon.com/wp-content/uploads/2024/11/BBB-24-DINNER-MENU.pdf",
+    "hours": {
+      "Monday": {
+        "open": "5:00 PM",
+        "close": "9:00 PM"
+      },
+      "Tuesday": {
+        "open": "5:00 PM",
+        "close": "9:00 PM"
+      },
+      "Wednesday": {
+        "open": "5:00 PM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Friday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/4514675789"
+  },
+  {
+    "name": "Cleavers",
+    "id": "cleavers",
+    "address": "108 South 18th Street, Philadelphia, PA",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.951388,
+    "lng": -75.170533,
+    "phone": "+1 215-515-3828",
+    "website": "https://www.cleaversphilly.com",
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/6327451791"
+  },
+  {
+    "name": "Blue Bird Distilling - Center City Tasting Room",
+    "id": "blue-bird-distilling-center-city-tasting-room",
+    "address": "",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.952246,
+    "lng": -75.168287,
+    "website": "https://bluebirddistilling.com/center-city/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/8591425502"
+  },
+  {
+    "name": "Tapster",
+    "id": "tapster",
+    "address": "1601 Sansom Street, Philadelphia, PA 19103",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.950608,
+    "lng": -75.167483,
+    "website": "https://tapstertastingroom.com/sublocation/philadelphia/",
+    "hours": {
+      "Sunday": {
+        "open": "12:00 PM",
+        "close": "10:00 PM"
+      },
+      "Monday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      },
+      "Tuesday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Friday": {
+        "open": "2:00 PM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/12228642803"
+  },
+  {
+    "name": "Lucky Strike",
+    "id": "lucky-strike",
+    "address": "1336 Chestnut Street, Philadelphia, PA 19107",
+    "neighborhood": "Center City",
+    "lat": 39.950677,
+    "lng": -75.163281,
+    "phone": "+1 215-545-2471",
+    "website": "https://www.luckystrikeent.com/location/lucky-strike-philadelphia",
+    "hours": {
+      "Monday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Tuesday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/2256040057"
+  },
+  {
+    "name": "Tradesman's",
+    "id": "tradesman-s",
+    "address": "1322 Chestnut Street, Philadelphia, PA 19107",
+    "neighborhood": "Midtown",
+    "lat": 39.950614,
+    "lng": -75.162741,
+    "phone": "+1 267-457-3994",
+    "website": "https://www.craftconceptsgroup.com/tradesmans",
+    "hours": {
+      "Monday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Tuesday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/3527163511"
+  },
+  {
+    "name": "Brü Craft & Wurst",
+    "id": "br-craft-wurst",
+    "address": "1318 Chestnut Street, Philadelphia, PA 19107-4524",
+    "neighborhood": "Midtown",
+    "lat": 39.950594,
+    "lng": -75.162522,
+    "cuisine": "German",
+    "phone": "+1 215-800-1079",
+    "website": "https://mail.bruphilly.com/index.html",
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "2:00 PM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "2:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "2:00 PM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "2:00 PM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "2:00 PM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "2:00 PM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "2:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/3527163512"
+  },
+  {
+    "name": "U-Bahn",
+    "id": "u-bahn",
+    "address": "1320 Chestnut Street, Philadelphia, PA 19107",
+    "neighborhood": "Midtown",
+    "lat": 39.950609,
+    "lng": -75.162593,
+    "phone": "+1 215-800-1079",
+    "website": "https://www.ubahnphilly.com",
+    "hours": {
+      "Friday": {
+        "open": "10:00 PM",
+        "close": "2:00 PM"
+      },
+      "Saturday": {
+        "open": "10:00 PM",
+        "close": "2:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/3892460932"
+  },
+  {
+    "name": "Barcade",
+    "id": "barcade",
+    "address": "1326 Chestnut Street, Philadelphia, PA 19107-4525",
+    "neighborhood": "Midtown",
+    "lat": 39.950634,
+    "lng": -75.162934,
+    "phone": "+1-445-223-1691",
+    "hours": {
+      "Monday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      },
+      "Sunday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/11901925862"
+  },
+  {
+    "name": "McGillin's Olde Ale House",
+    "id": "mcgillin-s-olde-ale-house",
+    "address": "1310 Drury Street, Philadelphia, PA 19107",
+    "neighborhood": "Midtown",
+    "lat": 39.9502,
+    "lng": -75.162576,
+    "phone": "+1-215-735-5562",
+    "website": "https://mcgillins.com",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/333012793"
+  },
+  {
+    "name": "Fieldhouse Philadelphia",
+    "id": "fieldhouse-philadelphia",
+    "address": "",
+    "neighborhood": "Pennsport",
+    "lat": 39.952996,
+    "lng": -75.159239,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/1518109393"
+  },
+  {
+    "name": "Iron Hill Brewery",
+    "id": "iron-hill-brewery",
+    "address": "1150 Market Street, Philadelphia, PA 19107",
+    "neighborhood": "Midtown",
+    "lat": 39.951716,
+    "lng": -75.159577,
+    "phone": "+1-267-507-7365",
+    "website": "https://ironhillbrewery.us/our-locations/center-city/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/6448326618"
+  },
+  {
+    "name": "The Monto",
+    "id": "the-monto",
+    "address": "226 Market Street, Philadelphia, PA 19106",
+    "neighborhood": "Old City",
+    "lat": 39.949889,
+    "lng": -75.144738,
+    "phone": "+1-267-324-5507",
+    "website": "https://themontophilly.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/3896676608"
+  },
+  {
+    "name": "Good Good Things Bar",
+    "id": "good-good-things-bar",
+    "address": "11 South 21st Street, Philadelphia, PA 19103",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.953739,
+    "lng": -75.175646,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/12630165226"
+  },
+  {
+    "name": "Victory Brewing Company",
+    "id": "victory-brewing-company",
+    "address": "1776 Benjamin Franklin Parkway, Philadelphia, PA 19103",
+    "neighborhood": "Fairmount",
+    "lat": 39.956191,
+    "lng": -75.168663,
+    "phone": "+1-445-223-1130",
+    "website": "https://taprooms.victorybeer.com/victory-brewing-company-philadelphia-d1474f3f7a0c",
+    "hh_menu": "https://taprooms.victorybeer.com/victory-brewing-company-philadelphia-d1474f3f7a0c#food",
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "10:00 PM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "9:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/11068025194"
+  },
+  {
+    "name": "Uptown Beer Garden",
+    "id": "uptown-beer-garden",
+    "address": "1500 John F. Kennedy Boulevard, Philadelphia, PA 19102",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.953416,
+    "lng": -75.165714,
+    "website": "http://www.uptownbeer.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/14316378101"
+  },
+  {
+    "name": "Bar Ly",
+    "id": "bar-ly",
+    "address": "101 North 11th Street, Philadelphia, PA 19107",
+    "neighborhood": "Center City",
+    "lat": 39.954146,
+    "lng": -75.157621,
+    "phone": "+1 215-922-2688",
+    "hours": {
+      "Sunday": {
+        "open": "3:00 PM",
+        "close": "1:00 AM"
+      },
+      "Monday": {
+        "open": "3:00 PM",
+        "close": "1:00 AM"
+      },
+      "Tuesday": {
+        "open": "3:00 PM",
+        "close": "1:00 AM"
+      },
+      "Wednesday": {
+        "open": "3:00 PM",
+        "close": "1:00 AM"
+      },
+      "Thursday": {
+        "open": "3:00 PM",
+        "close": "1:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/6417151886"
+  },
+  {
+    "name": "KTV",
+    "id": "ktv",
+    "address": "1025 Arch Street, Philadelphia, PA",
+    "neighborhood": "Center City",
+    "lat": 39.953883,
+    "lng": -75.157442,
+    "phone": "+1 215-592-8128",
+    "website": "https://lairktv.com",
+    "hours": {
+      "Monday": {
+        "open": "7:00 PM",
+        "close": "2:00 PM"
+      },
+      "Tuesday": {
+        "open": "7:00 PM",
+        "close": "2:00 PM"
+      },
+      "Wednesday": {
+        "open": "7:00 PM",
+        "close": "2:00 PM"
+      },
+      "Thursday": {
+        "open": "7:00 PM",
+        "close": "2:00 PM"
+      },
+      "Friday": {
+        "open": "7:00 PM",
+        "close": "2:00 PM"
+      },
+      "Saturday": {
+        "open": "7:00 PM",
+        "close": "2:00 PM"
+      },
+      "Sunday": {
+        "open": "7:00 PM",
+        "close": "2:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/6556392900"
+  },
+  {
+    "name": "Tango",
+    "id": "tango",
+    "address": "1021 Arch Street, Philadelphia, PA 19107-2307",
+    "neighborhood": "Center City",
+    "lat": 39.953855,
+    "lng": -75.157219,
+    "phone": "+1-215-925-8100",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/6556392908"
+  },
+  {
+    "name": "Chinatown Beer Garden",
+    "id": "chinatown-beer-garden",
+    "address": "",
+    "neighborhood": "Chinatown",
+    "lat": 39.955981,
+    "lng": -75.157643,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/1554282902"
+  },
+  {
+    "name": "Race Street Cafe",
+    "id": "race-street-cafe-2",
+    "address": "208 Race Street, Philadelphia, PA 19106",
+    "neighborhood": "Old City",
+    "lat": 39.953741,
+    "lng": -75.143409,
+    "cuisine": "Burger",
+    "phone": "+1-215-627-6181",
+    "website": "https://www.racestreetcafe.net/",
+    "hours": {
+      "Monday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Tuesday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Friday": {
+        "open": "11:30 AM",
+        "close": "11:00 PM"
+      },
+      "Saturday": {
+        "open": "10:30 AM",
+        "close": "11:00 PM"
+      },
+      "Sunday": {
+        "open": "10:30 AM",
+        "close": "10:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/10574765233"
+  },
+  {
+    "name": "Paddy’s",
+    "id": "paddy-s",
+    "address": "228 Race Street, Philadelphia, PA 19106",
+    "neighborhood": "Old City",
+    "lat": 39.953781,
+    "lng": -75.143959,
+    "website": "http://paddyspuboldcity.com",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/12069137869"
+  },
+  {
+    "name": "Love City Brewing",
+    "id": "love-city-brewing",
+    "address": "1023 Hamilton Street, Philadelphia, PA 19123-3726",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.960296,
+    "lng": -75.155549,
+    "phone": "+1-215-398-1900",
+    "website": "https://www.lovecitybrewing.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/7402711440"
+  },
+  {
+    "name": "The Trestle Inn",
+    "id": "the-trestle-inn",
+    "address": "339 North 11th Street, Philadelphia, PA 19107",
+    "neighborhood": "Callowhill",
+    "lat": 39.958754,
+    "lng": -75.156516,
+    "phone": "+1-267-239-0290",
+    "website": "https://thetrestleinn.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/1099888899"
+  },
+  {
+    "name": "JD McGillicuddy's",
+    "id": "jd-mcgillicuddy-s",
+    "address": "421 North 7th Street, Philadelphia, PA 19123",
+    "neighborhood": "Fairmount",
+    "lat": 39.959206,
+    "lng": -75.150111,
+    "phone": "+1-215-925-5310",
+    "website": "https://www.jdmcgillicuddys.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/1073734567"
+  },
+  {
+    "name": "Rodin Garden Bar",
+    "id": "rodin-garden-bar",
+    "address": "",
+    "neighborhood": "Fairmount",
+    "lat": 39.961832,
+    "lng": -75.173991,
+    "website": "https://rodinmuseum.org/visit/garden-bar",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/12057913791"
+  },
+  {
+    "name": "Triple Bottom Brewing",
+    "id": "triple-bottom-brewing",
+    "address": "915 Spring Garden Street, Philadelphia, PA 19123",
+    "neighborhood": "Fairmount",
+    "lat": 39.962116,
+    "lng": -75.153385,
+    "phone": "+1-267-764-1994",
+    "website": "https://triplebottombrewing.com",
+    "hours": {
+      "Wednesday": {
+        "open": "3:00 PM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "3:00 PM",
+        "close": "10:00 PM"
+      },
+      "Friday": {
+        "open": "3:00 PM",
+        "close": "10:00 PM"
+      },
+      "Saturday": {
+        "open": "12:00 PM",
+        "close": "10:00 PM"
+      },
+      "Sunday": {
+        "open": "12:00 PM",
+        "close": "7:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "hoursNote": "Mo-Tu off; We-Fr 15:00-22:00; Sa 12:00-22:00; Su 12:00-19:00",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/335078433"
+  },
+  {
+    "name": "Finnigan's Wake",
+    "id": "finnigan-s-wake",
+    "address": "537 North 3rd Street, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.961023,
+    "lng": -75.143212,
+    "phone": "+1 215-574-9317",
+    "website": "https://www.finnigans.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/2613854617"
+  },
+  {
+    "name": "Yards Brewing",
+    "id": "yards-brewing-company",
+    "address": "500 Spring Garden Street, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.960644,
+    "lng": -75.147227,
+    "phone": "+1-215-525-0175",
+    "website": "https://yardsbrewing.com/",
+    "hours": {
+      "Sunday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Monday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Tuesday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "11:30 AM",
+        "close": "11:00 PM"
+      },
+      "Friday": {
+        "open": "11:30 AM",
+        "close": "11:00 PM"
+      },
+      "Saturday": {
+        "open": "11:30 AM",
+        "close": "11:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/12989799655"
+  },
+  {
+    "name": "The Druid's Keep",
+    "id": "the-druid-s-keep",
+    "address": "149 Brown Street, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.962808,
+    "lng": -75.139953,
+    "phone": "+1 215-413-0455",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/2613465619"
+  },
+  {
+    "name": "Bourbon & Branch",
+    "id": "bourbon-branch",
+    "address": "705 North 2nd Street, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.96206,
+    "lng": -75.140942,
+    "phone": "+1 215-238-0660",
+    "website": "https://bourbonandbranchphilly.com/",
+    "hours": {
+      "Saturday": {
+        "open": "10:00 AM",
+        "close": "2:00 AM"
+      },
+      "Sunday": {
+        "open": "10:00 AM",
+        "close": "2:00 AM"
+      },
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/2613831462"
+  },
+  {
+    "name": "The 700",
+    "id": "the-700",
+    "address": "700 North 2nd Street, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.962049,
+    "lng": -75.141351,
+    "phone": "+1-215-413-3181",
+    "website": "https://philly700.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/12228786312"
+  },
+  {
+    "name": "Mainstay Independent Brewing Company",
+    "id": "mainstay-independent-brewing-company",
+    "address": "901 North Delaware Avenue, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.962446,
+    "lng": -75.135795,
+    "phone": "+1 215-422-3561",
+    "website": "https://mainstaybrewing.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/7383531794"
+  },
+  {
+    "name": "Craft Hall",
+    "id": "craft-hall",
+    "address": "901 North Delaware Avenue, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.962562,
+    "lng": -75.13579,
+    "phone": "+1 267-297-2072",
+    "website": "https://mainstaybrewing.com/",
+    "hours": {
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "12:00 AM"
+      },
+      "Friday": {
+        "open": "4:00 PM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/13607527781"
+  },
+  {
+    "name": "Bardot",
+    "id": "bardot",
+    "address": "447 Poplar Street, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.966431,
+    "lng": -75.145465,
+    "phone": "+1-267-639-4761",
+    "website": "https://m.facebook.com/people/Bardot-Cafe/100063457602918/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/11908737571"
+  },
+  {
+    "name": "Gunner's Run",
+    "id": "gunner-s-run",
+    "address": "1001 North 2nd Street, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.96627,
+    "lng": -75.140024,
+    "phone": "+1 215-923-4600",
+    "website": "http://gunnersrun.com/",
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/1475230378"
+  },
+  {
+    "name": "North Bowl",
+    "id": "north-bowl",
+    "address": "909 North 2nd Street, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.964468,
+    "lng": -75.140334,
+    "phone": "+1 215-238-2695",
+    "website": "https://www.northbowlphilly.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/2699346739"
+  },
+  {
+    "name": "Crabby Cafe & Sports Bar",
+    "id": "crabby-cafe-sports-bar",
+    "address": "1050 North Hancock Street, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.966097,
+    "lng": -75.139308,
+    "hours": {
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/5258029217"
+  },
+  {
+    "name": "Ortlieb's Lounge",
+    "id": "ortlieb-s-lounge",
+    "address": "847 North 3rd Street, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.964524,
+    "lng": -75.142343,
+    "phone": "+1 267-324-3348",
+    "website": "https://www.ortliebsphilly.com/",
+    "hours": {
+      "Tuesday": {
+        "open": "6:00 PM",
+        "close": "2:00 PM"
+      },
+      "Friday": {
+        "open": "6:00 PM",
+        "close": "2:00 PM"
+      },
+      "Saturday": {
+        "open": "6:00 PM",
+        "close": "2:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/966635306"
+  },
+  {
+    "name": "Philadelphia Distilling",
+    "id": "philadelphia-distilling",
+    "address": "",
+    "neighborhood": "Fishtown",
+    "lat": 39.965636,
+    "lng": -75.135386,
+    "website": "https://www.philadelphiadistilling.com/visit/",
+    "hours": {
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      },
+      "Friday": {
+        "open": "4:00 PM",
+        "close": "11:00 PM"
+      },
+      "Saturday": {
+        "open": "1:00 PM",
+        "close": "11:00 PM"
+      },
+      "Sunday": {
+        "open": "1:00 PM",
+        "close": "9:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/7383548287"
+  },
+  {
+    "name": "Ajax Hall",
+    "id": "ajax-hall",
+    "address": "",
+    "neighborhood": "Fishtown",
+    "lat": 39.965521,
+    "lng": -75.13497,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/7383548302"
+  },
+  {
+    "name": "Other Half Brewing",
+    "id": "other-half-brewing",
+    "address": "1002 Canal Street, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.964946,
+    "lng": -75.135696,
+    "phone": "+1 917-259-1014",
+    "website": "https://otherhalfbrewing.com/location/philadelphia/",
+    "hours": {
+      "Monday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      },
+      "Tuesday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      },
+      "Wednesday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "4:00 PM",
+        "close": "10:00 PM"
+      },
+      "Friday": {
+        "open": "12:00 PM",
+        "close": "11:00 PM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "11:00 PM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "8:00 PM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/7383548306"
+  },
+  {
+    "name": "The Fire",
+    "id": "the-fire",
+    "address": "412 West Girard Avenue, Philadelphia, PA 19123",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.969859,
+    "lng": -75.14353,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/1712067122"
+  },
+  {
+    "name": "Frankford Hall",
+    "id": "frankford-hall-2",
+    "address": "1210 Frankford Avenue, Philadelphia, PA 19125-3906",
+    "neighborhood": "Fishtown",
+    "lat": 39.969485,
+    "lng": -75.134683,
+    "phone": "+1-215-634-3338",
+    "website": "https://frankfordhall.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/3306921057"
+  },
+  {
+    "name": "R&D Cocktail Bar",
+    "id": "r-d-cocktail-bar",
+    "address": "1206 Frankford Avenue, Philadelphia, PA 19125",
+    "neighborhood": "Fishtown",
+    "lat": 39.96924,
+    "lng": -75.134561,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/8439601863"
+  },
+  {
+    "name": "Two Robbers Spirits Company",
+    "id": "two-robbers-spirits-company",
+    "address": "",
+    "neighborhood": "Fishtown",
+    "lat": 39.969637,
+    "lng": -75.134308,
+    "website": "https://tworobbers.com/",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/11950978069"
+  },
+  {
+    "name": "Johnny Brenda's",
+    "id": "johnny-brenda-s-tavern",
+    "address": "1201 Frankford Avenue, Philadelphia, PA 19125",
+    "neighborhood": "South Street",
+    "lat": 39.969072,
+    "lng": -75.134261,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/12068420908"
+  },
+  {
+    "name": "Fishtown Tavern",
+    "id": "fishtown-tavern",
+    "address": "1301 Frankford Avenue, Philadelphia, PA 19125",
+    "neighborhood": "Fairmount",
+    "lat": 39.970522,
+    "lng": -75.134301,
+    "hours": {
+      "Monday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      },
+      "Sunday": {
+        "open": "12:00 PM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "node/12068573588"
+  },
+  {
+    "name": "Garage Fishtown",
+    "id": "garage-fishtown",
+    "address": "100 East Girard Avenue, Philadelphia, PA 19125",
+    "neighborhood": "South Street",
+    "lat": 39.968638,
+    "lng": -75.134171,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/909177961"
+  },
+  {
+    "name": "JJ Mallons",
+    "id": "jj-mallons",
+    "address": "1155 North Front Street, Philadelphia, PA",
+    "neighborhood": "Fishtown",
+    "lat": 39.968696,
+    "lng": -75.136143,
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/1107321334"
+  },
+  {
+    "name": "The El Bar",
+    "id": "the-el-bar",
+    "address": "1356 North Front Street, Philadelphia, PA",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.971812,
+    "lng": -75.135521,
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      }
+    },
+    "hoursSource": "osm",
+    "hoursNote": "Mo-Su 00:00-02:00,11:00-24:00",
+    "source": "osm",
+    "verified": "2026-11-29",
+    "osmId": "way/401910417"
+  },
+  {
+    "name": "Saint Benjamin Brewing Co",
+    "id": "saint-benjamin-brewing-co",
+    "address": "1710 N 5th St, Philadelphia, Pennsylvania, 19122-2909",
+    "neighborhood": "Fairmount",
+    "lat": 39.956297,
+    "lng": -75.147502,
+    "cuisine": "Brewery",
+    "source": "openbrewerydb",
+    "verified": "2026-11-29"
+  },
+  {
+    "name": "Love City Brewing Company",
+    "id": "love-city-brewing-company",
+    "address": "1016 Buttonwood St, Philadelphia, Pennsylvania, 19123-3703",
+    "neighborhood": "Fairmount",
+    "lat": 39.960678,
+    "lng": -75.155094,
+    "cuisine": "Brewery",
+    "website": "http://www.lovecitybrewing.com",
+    "source": "openbrewerydb",
+    "verified": "2026-11-29"
+  },
+  {
+    "name": "Bar Hygge / Brewery Techne",
+    "id": "bar-hygge-brewery-techne",
+    "address": "1720 Fairmount Ave, Philadelphia, Pennsylvania, 19130-2858",
+    "neighborhood": "Fairmount",
+    "lat": 39.967073,
+    "lng": -75.165673,
+    "cuisine": "Brewery",
+    "source": "openbrewerydb",
+    "verified": "2026-11-29"
+  },
+  {
+    "name": "Second District Brewing Co.",
+    "id": "second-district-brewing-co",
+    "address": "1939 S. Bancroft St., Philadelphia, Pennsylvania, 19145",
+    "neighborhood": "East Passyunk Crossing",
+    "lat": 39.926796,
+    "lng": -75.172973,
+    "cuisine": "Brewery",
+    "phone": "2155755900",
+    "website": "http://seconddistrictbrewing.com",
+    "source": "openbrewerydb",
+    "verified": "2026-11-29"
+  },
+  {
+    "name": "Urban Village Brewing Company",
+    "id": "urban-village-brewing-company-2",
+    "address": "1001 N 2nd St, Philadelphia, Pennsylvania, 19123-1612",
+    "neighborhood": "Northern Liberties",
+    "lat": 39.96627,
+    "lng": -75.140024,
+    "cuisine": "Brewery",
+    "phone": "2676871961",
+    "website": "http://www.urbanvillagebrewing.com",
+    "source": "openbrewerydb",
+    "verified": "2026-11-29"
+  },
+  {
+    "name": "Goose Island Philadelphia",
+    "id": "goose-island-philadelphia",
+    "address": "1002 Canal St, Philadelphia, Pennsylvania, 19123",
+    "neighborhood": "Fishtown",
+    "lat": 39.964849,
+    "lng": -75.135063,
+    "cuisine": "Brewery",
+    "source": "openbrewerydb",
+    "verified": "2026-11-29"
+  },
+  {
+    "name": "Jaxx Steaks Taproom",
+    "id": "jaxx-steaks-taproom-2",
+    "address": "242 Wharton St, Philadelphia, PA 19147",
+    "neighborhood": "Pennsport",
+    "lat": 39.931609,
+    "lng": -75.148962,
+    "cuisine": "Cheesesteaks",
+    "phone": "+1 215-336-1308",
+    "website": "https://www.jaxxsteaktaproom.com/",
+    "hh_menu": "https://www.jaxxsteaktaproom.com/menu",
+    "hours": {
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      },
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "12:00 AM"
+      }
+    },
+    "hoursSource": "official-site",
+    "hoursNote": "Kitchen closes at 10:00 PM. Hours from jaxxsteaktaproom.com.",
+    "source": "official-site",
+    "verified": "2026-11-29"
   }
 ]

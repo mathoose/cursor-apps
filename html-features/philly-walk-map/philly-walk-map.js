@@ -92,6 +92,8 @@
    */
   function attachHereControl(map, opts) {
     opts = opts || {};
+    var maxMin = Number(opts.maxMinutes);
+    if (!isFinite(maxMin) || maxMin < HERE_MIN_LO) maxMin = HERE_MIN_HI;
     var state = {
       active: false,
       lat: null,
@@ -173,7 +175,7 @@
       min = Math.round(Number(min));
       if (!isFinite(min)) min = HERE_MIN_DEFAULT;
       if (min < HERE_MIN_LO) min = HERE_MIN_LO;
-      if (min > HERE_MIN_HI) min = HERE_MIN_HI;
+      if (min > maxMin) min = maxMin;
       state.minutes = min;
       if (state.active) draw();
       emit();
@@ -225,6 +227,7 @@
 
     return {
       locate: locate,
+      placeAt: placeAt,
       clear: clear,
       setMinutes: setMinutes,
       getState: function () {

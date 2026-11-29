@@ -10,3 +10,5 @@ coffee-drinks-map/icon-assets/sources/
 full-backup.json
 tracker-export*
 *-share-*.zip
+
+coffee-drinks-map/sweep-cache/

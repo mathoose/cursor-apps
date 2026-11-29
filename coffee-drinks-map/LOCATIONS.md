@@ -96,6 +96,16 @@ Repeat until the script reports few skips. Commit updated JSON and open a PR (or
 
 Billing: pay-per-request with monthly Maps Platform credit; see [Places usage and billing](https://developers.google.com/maps/documentation/places/web-service/usage-and-billing).
 
+## Central Philly sweep
+
+`coffee-drinks-map/sweep-central-philly.js` walks the box from Girard Ave to Snyder Ave and the Schuylkill to the Delaware in about 400 m tiles. Each tile is an Overpass query for restaurants, cafes, bars, pubs, fast food, biergartens, ice cream, breweries, and coffee shops. Open Brewery DB is the second source. There is no Google Places key in this repo, and Nearby Search is billed, so the script does not call it.
+
+```bash
+node coffee-drinks-map/sweep-central-philly.js
+```
+
+A finished tile is cached in `sweep-cache/` (not committed). `--from-cache` rebuilds the catalogs from that cache. The script only fills empty fields on places already in the catalogs, and it never deletes a place. `sweep-report.json` is the count and spot-check from the last run.
+
 ## Verify a fix
 
 - Open **Coffee & Drinks**, zoom to street level, confirm the pin sits on the building.

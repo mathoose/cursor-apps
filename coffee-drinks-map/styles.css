@@ -234,7 +234,16 @@ button { touch-action: manipulation; cursor: pointer; }
   font-weight: 700;
 }
 .home-map .leaflet-top.leaflet-right { top: calc(58px + env(safe-area-inset-top, 0px)); }
-body:has(#screen-home:not([hidden])) .app-version-footer { display: none; }
+.home-search { display: block; margin: 0 0 10px; }
+.home-search input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+.screen-home .home-lead { margin: 0 0 8px; color: var(--muted); font-size: 0.84rem; font-weight: 650; }
+.screen-home .home-links { margin-top: 14px; }
 
 .here-now-btn {
   width: 100%;
