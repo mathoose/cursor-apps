@@ -242,6 +242,23 @@ assert.strictEqual(table.rows[0].noteColor, "#81d6ac");
 assert.strictEqual(table.rows[1].noteColor, "#b5e7ce");
 assert.strictEqual(table.rows[0].points, "28");
 
+assert.deepStrictEqual(L.changedScores(
+  [match({ id: "g", kickoff: "2026-11-29T16:30:00Z", state: "in", home: side(arsenal, "Arsenal", 0), away: side(city, "Man City", 0) })],
+  [match({ id: "g", kickoff: "2026-11-29T16:30:00Z", state: "in", home: side(arsenal, "Arsenal", 1), away: side(city, "Man City", 0) })]
+), ["g:home"]);
+assert.deepStrictEqual(L.changedScores(
+  [match({ id: "g", kickoff: "2026-11-29T16:30:00Z", state: "pre", home: side(arsenal, "Arsenal", null), away: side(city, "Man City", null) })],
+  [match({ id: "g", kickoff: "2026-11-29T16:30:00Z", state: "in", home: side(arsenal, "Arsenal", 0), away: side(city, "Man City", 0) })]
+), []);
+assert.deepStrictEqual(L.changedScores([], [match({ id: "g", kickoff: "2026-11-29T16:30:00Z", home: side(arsenal, "Arsenal", 2), away: side(city, "Man City", 1) })]), []);
+
+var stamp = Date.parse("2026-11-29T18:00:00Z");
+assert.strictEqual(L.updatedLabel(stamp, stamp + 12000, {}), "Updated 12s ago");
+assert.strictEqual(L.updatedLabel(stamp, stamp + 400, {}), "Updated just now");
+assert.strictEqual(L.updatedLabel(stamp, stamp + 90000, { live: true }), "Live · Updated 1 min ago");
+assert.strictEqual(L.updatedLabel(stamp, stamp + 45000, { failed: true }), "Couldn’t refresh · Updated 45s ago");
+assert.strictEqual(L.updatedLabel(0, stamp, { failed: true }), "Couldn’t refresh");
+
 assert.strictEqual(L.recentResults(fixtures, arsenal, "pl").length, 5);
 assert.strictEqual(L.recentResults(fixtures, arsenal, "pl")[4].result, "W");
 assert.strictEqual(L.upcomingFor(fixtures, arsenal, now, 6)[0].id, "7");

@@ -497,6 +497,48 @@ function yyyymm(date, offset) {
     };
   }
 
+  function changedScores(prev, next) {
+    var byId = {};
+    (prev || []).forEach(function (match) {
+      if (match && match.id) byId[match.id] = match;
+    });
+    var changed = [];
+    (next || []).forEach(function (match) {
+      if (!match || !match.id || !byId[match.id]) return;
+      var old = byId[match.id];
+      ["home", "away"].forEach(function (which) {
+        var before = old[which] ? old[which].score : null;
+        var after = match[which] ? match[which].score : null;
+        if (after == null || before === after) return;
+        if (before == null && after === 0) return;
+        changed.push(match.id + ":" + which);
+      });
+    });
+    return changed;
+  }
+
+  // "Updated 12s ago", ticking from the last successful fetch.
+  function updatedLabel(savedAt, now, flags) {
+    flags = flags || {};
+    if (!savedAt) {
+      if (flags.loading) return "Loading fixtures…";
+      if (flags.failed) return "Couldn’t refresh";
+      return "Kickoffs in your time";
+    }
+    var sec = Math.max(0, Math.floor((now - savedAt) / 1000));
+    var ago;
+    if (sec < 1) ago = "Updated just now";
+    else if (sec < 60) ago = "Updated " + sec + "s ago";
+    else {
+      var min = Math.floor(sec / 60);
+      ago = "Updated " + min + " min ago";
+    }
+    if (flags.failed) return "Couldn’t refresh · " + ago;
+    if (flags.refreshing) return "Refreshing…";
+    if (flags.live) return "Live · " + ago;
+    return ago;
+  }
+
   function ordinal(rank) {
     var n = Number(rank);
     if (!n) return "";
@@ -536,6 +578,8 @@ function yyyymm(date, offset) {
     overlayMatches: overlayMatches,
     needsLivePoll: needsLivePoll,
     livePollTargets: livePollTargets,
+    changedScores: changedScores,
+    updatedLabel: updatedLabel,
     parsePrefs: parsePrefs,
     prefsPayload: prefsPayload,
     ordinal: ordinal,
