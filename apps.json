@@ -39,7 +39,8 @@
       "things-to-do": { "storageKey": "things-to-do-v1" },
       "stock-purchases": { "storageKey": "stock-purchases-v1" },
       "stamp-book": { "storageKey": "stamp-book-v1" },
-      "dice-square": { "storageKey": "dice-square-v1" }
+      "dice-square": { "storageKey": "dice-square-v1" },
+      "footy-fixtures": { "storageKey": "footy-fixtures-v1" }
     }
   },
   "apps": [
@@ -260,6 +261,12 @@
       "name": "Dice Square",
       "subtitle": "Roll, block & fill the grid",
       "storageKey": "dice-square-v1"
+    },
+    {
+      "id": "footy-fixtures",
+      "name": "Footy",
+      "subtitle": "PL & Champions League",
+      "storageKey": "footy-fixtures-v1"
     }
   ]
 }
