@@ -106,6 +106,8 @@ node coffee-drinks-map/sweep-central-philly.js
 
 A finished tile is cached in `sweep-cache/` (not committed). `--from-cache` rebuilds the catalogs from that cache. The script only fills empty fields on places already in the catalogs, and it never deletes a place. `sweep-report.json` is the count and spot-check from the last run.
 
+`node coffee-drinks-map/enrich-review.js` marks places the sweep added (`verified` 2026-11-29 with a `source`) as `review: pending`, copies OSM `contact:*` socials, and reads each pending place's own website for Instagram, Facebook, TikTok, a menu link, and a happy-hour link. A cafe or bar also gets a Food row when a cuisine tag or, for a cafe, a menu says it serves food. Pending places stay out of the live lists until Add on the Review screen.
+
 ## Verify a fix
 
 - Open **Coffee & Drinks**, zoom to street level, confirm the pin sits on the building.

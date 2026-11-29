@@ -353,7 +353,12 @@
     "googlePlaceId": "ChIJC0BFAibGxokRr0Lx2noP0_s",
     "hoursNote": "Monday: 11:00 AM – 2:00 AM; Tuesday: 11:00 AM – 2:00 AM; Wednesday: 11:00 AM – 2:00 AM; Thursday: 11:00 AM – 2:00 AM; Friday: 11:00 AM – 2:00 AM; Saturday: 11:00 AM – 2:00 AM; Sunday: 12:00 PM – 12:00 AM",
     "lat": 39.9489,
-    "lng": -75.1596
+    "lng": -75.1596,
+    "facebook": "",
+    "tiktok": "",
+    "phone": "+1 215-627-7676",
+    "website": "https://moriartyspub.com",
+    "osmId": "node/7976943939"
   },
   {
     "name": "Double Knot",
@@ -621,78 +626,6 @@
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.950612,
     "lngPrevious": -75.16726
-  },
-  {
-    "name": "Harp & Crown",
-    "address": "1525 Sansom St Philadelphia, PA 19102",
-    "neighborhood": "Rittenhouse",
-    "description": "9/10\n* $50 bowling lane rental during happy hour\n* $38 per person brunch we could try (Sat/Sun)\n* $55 9 course dinner\n* https://www.instagram.com/reel/DJY9_oiOP91/?igsh=cHB2eTgxMnpiNjUw\n* Deals (Mon–Sat 4 PM–7 PM): Walk-in bar + lounge: $5 featured beer, $6 featured wine, $7 Sansom Soda and Sunset Kiss; $8 plates (spicy chicken sandwich, cheeseburger, salmon ceviche, whipped ricotta, hush puppy, lamb meatball, spicy wing, mac and cheese, daily pizza).",
-    "social": "",
-    "hh_menu": "https://harpcrown.com/menu",
-    "instagram": "https://www.instagram.com/harpcrown/",
-    "schedule": {
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Saturday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "9:30 AM",
-        "close": "3:00 PM"
-      },
-      "Monday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Thursday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Friday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Saturday": {
-        "open": "9:30 AM",
-        "close": "12:00 AM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJQa1JHDDGxokRGExiHLDYVOA",
-    "hoursNote": "Monday: 4:00 – 10:00 PM; Tuesday: 4:00 – 10:00 PM; Wednesday: 4:00 – 11:00 PM; Thursday: 4:00 – 11:00 PM; Friday: 4:00 PM – 12:00 AM; Saturday: 9:30 AM – 12:00 AM; Sunday: 9:30 AM – 3:00 PM",
-    "lat": 39.95054,
-    "lng": -75.16686,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
   },
   {
     "name": "The black Sheep Pub & Restaurant",
@@ -1180,142 +1113,6 @@
     "lngPrevious": -75.174576
   },
   {
-    "name": "Enswell",
-    "address": "1528 Spruce St, Philadelphia, PA 19102",
-    "neighborhood": "Rittenhouse",
-    "description": "Restaurant and bottle shop\n* Gorgeous interior https://www.instagram.com/p/DKrlHUgxnzA/?img_index=3&igsh=MW9pczhtMXlmNXZwaw==",
-    "social": "",
-    "hh_menu": "https://www.enswellphilly.com/",
-    "instagram": "https://www.instagram.com/enswellphilly/",
-    "schedule": {
-      "Monday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Tuesday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Wednesday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Thursday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Friday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "8:00 AM",
-        "close": "3:00 PM"
-      },
-      "Monday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      },
-      "Friday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "3:00 PM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJc3Mxf-3HxokRJ4WamINbRd8",
-    "hoursNote": "Monday: 7:00 AM – 3:00 PM, 4:30 – 10:00 PM; Tuesday: 7:00 AM – 3:00 PM, 4:30 – 10:00 PM; Wednesday: 7:00 AM – 3:00 PM, 4:30 – 10:00 PM; Thursday: 7:00 AM – 3:00 PM, 4:30 – 10:00 PM; Friday: 7:00 AM – 3:00 PM, 4:30 – 10:30 PM; Saturday: 8:00 AM – 3:00 PM, 4:30 – 10:30 PM; Sunday: 8:00 AM – 3:00 PM, 4:30 – 9:00 PM",
-    "lat": 39.94725,
-    "lng": -75.167748,
-    "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
-    "name": "Wilder",
-    "address": "2009 Sansom St, Philadelphia, PA 19103",
-    "neighborhood": "Rittenhouse",
-    "description": "New American cuisine like pastas and pizzas\n* https://www.instagram.com/reel/DKm4xbvRrPT/?igsh=ODdjNnU1M3ZubXRk",
-    "social": "",
-    "hh_menu": "https://www.wilderphilly.com/",
-    "instagram": "https://www.instagram.com/wilderphilly/",
-    "schedule": {
-      "Monday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Tuesday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Wednesday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Thursday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Friday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "11:00 AM",
-        "close": "10:00 PM"
-      },
-      "Monday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Friday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Saturday": {
-        "open": "11:00 AM",
-        "close": "10:00 PM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJrWKnrM3HxokRykMoFT3yhpk",
-    "hoursNote": "Monday: 11:30 AM – 10:00 PM; Tuesday: 11:30 AM – 10:00 PM; Wednesday: 11:30 AM – 10:00 PM; Thursday: 11:30 AM – 10:00 PM; Friday: 11:30 AM – 10:00 PM; Saturday: 11:00 AM – 10:00 PM; Sunday: 11:00 AM – 10:00 PM",
-    "lat": 39.951443,
-    "lng": -75.174049,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
     "name": "Tequilas Restaurant",
     "cuisine": "Mexican",
     "address": "1602 Locust St Philadelphia, PA 19103",
@@ -1550,79 +1347,6 @@
     "locationSyncedAt": "2026-10-30"
   },
   {
-    "name": "Bridget Foy's",
-    "address": "200 South St Philadelphia, PA 19147",
-    "neighborhood": "Queen Village",
-    "description": "7/10\n* Cheap happy hour options\n* Deals (Sun–Sat 4 PM–6 PM): Daily patio/bar snacks: $5 fries or mac, $6 wings/fried pickles/sliders, $8 cheese curds, $9 empanadas, $10 margherita flatbread; drink specials unconfirmed on the official PDF.",
-    "social": "",
-    "hh_menu": "https://bridgetfoys.com/",
-    "instagram": "https://www.instagram.com/bridgetfoys/",
-    "schedule": {
-      "Sunday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Saturday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "10:00 AM",
-        "close": "8:00 PM"
-      },
-      "Monday": {
-        "open": "11:00 AM",
-        "close": "9:00 PM"
-      },
-      "Wednesday": {
-        "open": "11:00 AM",
-        "close": "9:00 PM"
-      },
-      "Thursday": {
-        "open": "11:00 AM",
-        "close": "9:00 PM"
-      },
-      "Friday": {
-        "open": "11:00 AM",
-        "close": "10:00 PM"
-      },
-      "Saturday": {
-        "open": "11:00 AM",
-        "close": "10:00 PM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJ851bnZnIxokRFdlArxg6Yu4",
-    "hoursNote": "Monday: 11:00 AM – 9:00 PM; Tuesday: Closed; Wednesday: 11:00 AM – 9:00 PM; Thursday: 11:00 AM – 9:00 PM; Friday: 11:00 AM – 10:00 PM; Saturday: 11:00 AM – 10:00 PM; Sunday: 10:00 AM – 8:00 PM",
-    "menu_pdf": "https://bridgetfoys.com/wp-content/uploads/2025/09/happy-hour-template-1-1.pdf",
-    "lat": 39.941126,
-    "lng": -75.145883,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
     "name": "Paddy Whacks Irish sports pup",
     "address": "150 South St, Philadelphia, PA 19147",
     "neighborhood": "Queen Village",
@@ -1673,7 +1397,8 @@
     "phone": "+1 215-464-7544",
     "website": "http://paddywhackspub.com/2nd/homepage.php",
     "osmId": "node/1606862187",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/PaddyWhacks/"
   },
   {
     "name": "Marsha's South Street",
@@ -2300,7 +2025,8 @@
     "phone": "+1 215-985-9600",
     "website": "https://www.gooddogbar.com/",
     "osmId": "way/334239526",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/gooddogphilly/"
   },
   {
     "name": "Square 1682",
@@ -2429,82 +2155,6 @@
     "hoursNote": "Monday: Closed; Tuesday: 4:00 PM – 12:00 AM; Wednesday: 4:00 PM – 12:00 AM; Thursday: 4:00 PM – 12:00 AM; Friday: 4:00 PM – 2:00 AM; Saturday: 4:00 PM – 2:00 AM; Sunday: Closed",
     "lat": 39.9479,
     "lng": -75.1665
-  },
-  {
-    "name": "El Camino",
-    "address": "1040 North 2nd Street, Philadelphia, PA 19123",
-    "neighborhood": "Northern Liberties",
-    "description": "Deals (Sun 10 AM–12 PM; Sat 10 AM–12 PM): Happy hour: 1/2-price margaritas (excludes Cadillac), $3 select beers, and $5 select appetizers Mon/Wed/Thu/Fri; Taco Tuesday 5 PM–close; weekend brunch HH 10 AM–noon with 1/2-price classic mimosas and housemade Bloody Marys, $10 Good Morning Tijuana, and $20 mimosa deal (bottle of Champagne + 32 oz fresh OJ).",
-    "social": "",
-    "hh_menu": "https://elcaminophilly.com/",
-    "instagram": "https://www.instagram.com/elcaminophilly/",
-    "schedule": {
-      "Monday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Tuesday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Wednesday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Thursday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Friday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Saturday": {
-        "start": "10:00 AM",
-        "end": "12:00 PM"
-      },
-      "Sunday": {
-        "start": "10:00 AM",
-        "end": "12:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "10:00 AM",
-        "close": "12:00 AM"
-      },
-      "Monday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Tuesday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Wednesday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Thursday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Friday": {
-        "open": "11:00 AM",
-        "close": "2:00 AM"
-      },
-      "Saturday": {
-        "open": "10:00 AM",
-        "close": "2:00 AM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJsRdhnm_IxokRcPl8adyBZos",
-    "hoursNote": "Monday: 11:00 AM – 12:00 AM; Tuesday: 11:00 AM – 12:00 AM; Wednesday: 11:00 AM – 12:00 AM; Thursday: 11:00 AM – 12:00 AM; Friday: 11:00 AM – 2:00 AM; Saturday: 10:00 AM – 2:00 AM; Sunday: 10:00 AM – 12:00 AM",
-    "lat": 39.96727,
-    "lng": -75.140207,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
   },
   {
     "name": "Murph's Bar (Fishtown)",
@@ -2863,7 +2513,13 @@
     "lat": 39.949601,
     "lng": -75.143982,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "facebook": "",
+    "tiktok": "",
+    "happyHourUrl": "https://www.cubalibrerestaurant.com/en/philadelphia/menus/happy-hour/",
+    "phone": "+1-215-627-0666",
+    "website": "https://cubalibrerestaurant.com/en/philadelphia/",
+    "osmId": "node/12228634290"
   },
   {
     "name": "Khyber pass pub",
@@ -2991,70 +2647,6 @@
     "lat": 39.949707,
     "lng": -75.143926,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
-    "name": "Sassafras Bar",
-    "address": "48 S 2nd St, Philadelphia, PA 19106",
-    "neighborhood": "Old City",
-    "description": "Old-school Old City cocktail bar with single malts and craft beer.\n* Confirm current specials — official site does not list happy-hour prices",
-    "social": "",
-    "hh_menu": "https://www.sassafrasbar.com/menu",
-    "instagram": "https://www.instagram.com/sassafrasbar/",
-    "schedule": {
-      "Monday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Tuesday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Wednesday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Thursday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "12:00 PM",
-        "close": "2:00 AM"
-      },
-      "Monday": {
-        "open": "4:00 PM",
-        "close": "2:00 AM"
-      },
-      "Tuesday": {
-        "open": "4:00 PM",
-        "close": "2:00 AM"
-      },
-      "Wednesday": {
-        "open": "12:00 PM",
-        "close": "2:00 AM"
-      },
-      "Thursday": {
-        "open": "12:00 PM",
-        "close": "2:00 AM"
-      },
-      "Friday": {
-        "open": "12:00 PM",
-        "close": "2:00 AM"
-      },
-      "Saturday": {
-        "open": "12:00 PM",
-        "close": "2:00 AM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJVxCRc4XIxokRIQ9K6Vf7w9w",
-    "hoursNote": "Monday: 4:00 PM – 2:00 AM; Tuesday: 4:00 PM – 2:00 AM; Wednesday: 12:00 PM – 2:00 AM; Thursday: 12:00 PM – 2:00 AM; Friday: 12:00 PM – 2:00 AM; Saturday: 12:00 PM – 2:00 AM; Sunday: 12:00 PM – 2:00 AM",
-    "lat": 39.9488,
-    "lng": -75.144112,
-    "locationSource": "osm-poi",
     "locationSyncedAt": "2026-10-06"
   },
   {
@@ -3441,225 +3033,6 @@
     "locationSyncedAt": "2026-10-30"
   },
   {
-    "name": "Pearl and Mary Oyster Bar",
-    "address": "114 S 13th St, Philadelphia, PA 19107",
-    "neighborhood": "Midtown",
-    "description": "Cheap eats, including non-seafood options.\n* Deals (Sun–Sat 4 PM–7 PM): Daily 4–7 PM walk-in at the bar and oyster bar: $5 beer, $6 wine (white/rosé/red), $7 cocktails (Mary's Daiquiri, Sea Rose); raw bar $1 clam, $2 oyster, $3 shrimp, $7 daily crudo; $7 chicken/smash/fish sandwiches; snacks $3 shrimp toast, $4 deviled eggs, $4 fries, $7 Vietnamese wings.",
-    "social": "",
-    "hh_menu": "https://www.pearlandmary.com/menu",
-    "instagram": "https://www.instagram.com/pearlandmary_phl/",
-    "schedule": {
-      "Sunday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Saturday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Monday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Thursday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Friday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Saturday": {
-        "open": "11:30 AM",
-        "close": "12:00 AM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJYb8Jcm7HxokRX_i4HYRDat8",
-    "hoursNote": "Monday: 4:00 – 10:00 PM; Tuesday: 4:00 – 10:00 PM; Wednesday: 4:00 – 11:00 PM; Thursday: 4:00 – 11:00 PM; Friday: 4:00 PM – 12:00 AM; Saturday: 11:30 AM – 12:00 AM; Sunday: 11:30 AM – 10:00 PM",
-    "lat": 39.949747,
-    "lng": -75.162104,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
-    "name": "Village Whiskey",
-    "cuisine": "Burgers",
-    "address": "118 S 20th St, Philadelphia, PA 19103",
-    "neighborhood": "Rittenhouse",
-    "description": "Outdoor seating, good shrimp.\n* Deals (Sun–Fri 4 PM–6 PM): Sun–Fri 4–6 PM: $5 beer (Garage Beer, Half Acre Daisy Cutter), $8 wine (EOS Sauvignon Blanc / Pinot Noir), $9 cocktails (It's Always Sunny, Rose Gold, Orange Line, NY Sour); snacks $6 (hot chicken slider, pulled pork slider, Caesar, deviled eggs, fried pickles) or $8 (pimento cheese dip, duck fat cheddar fries).",
-    "social": "",
-    "hh_menu": "https://www.villagewhiskey.com/",
-    "instagram": "https://www.instagram.com/villagewhiskeyphl/",
-    "schedule": {
-      "Sunday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Monday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Friday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Saturday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJLfhKaTfGxokRiOZL6x398WY",
-    "hoursNote": "Monday: 11:30 AM – 10:00 PM; Tuesday: 11:30 AM – 10:00 PM; Wednesday: 11:30 AM – 10:00 PM; Thursday: 11:30 AM – 10:00 PM; Friday: 11:30 AM – 10:00 PM; Saturday: 11:30 AM – 10:00 PM; Sunday: 11:30 AM – 10:00 PM",
-    "menu_pdf": "https://www.villagewhiskey.com/uploads/141814VWHappyHourMenu0326NoCropLines.pdf",
-    "lat": 39.951393,
-    "lng": -75.173783,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
-    "name": "QU Japan",
-    "address": "1635 Market St #103, Philadelphia, PA 19103",
-    "neighborhood": "Rittenhouse",
-    "description": "https://www.instagram.com/p/DF51oWKB1L4/?hl=en\n* Deals (Mon–Fri 4 PM–6:30 PM; Sat 1 PM–3 PM): Official HH PDF: all listed food $6.50 (apps, rolls, fried rice); $6 draft/bottle beer (Sapporo, Allagash White, Lagunitas IPA, Modelo); $6 wine; $8 cocktails (margarita, lotus blossom, mojito, plus house pours listed on the HH menu).",
-    "social": "",
-    "hh_menu": "https://www.qujapanphl.com/",
-    "instagram": "https://www.instagram.com/qujapan_phl/",
-    "schedule": {
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "6:30 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "6:30 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "6:30 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "6:30 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "6:30 PM"
-      },
-      "Saturday": {
-        "start": "1:00 PM",
-        "end": "3:00 PM"
-      }
-    },
-    "hours": {
-      "Monday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Friday": {
-        "open": "11:30 AM",
-        "close": "10:30 PM"
-      },
-      "Saturday": {
-        "open": "1:00 PM",
-        "close": "10:30 PM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJTemwc0nHxokRo6NcdWhV_Fs",
-    "hoursNote": "Monday: 11:30 AM – 10:00 PM; Tuesday: 11:30 AM – 10:00 PM; Wednesday: 11:30 AM – 10:00 PM; Thursday: 11:30 AM – 10:00 PM; Friday: 11:30 AM – 10:30 PM; Saturday: 1:00 – 10:30 PM; Sunday: Closed",
-    "menu_pdf": "https://www.qujapanphl.com/_files/ugd/538020_08adf47c97be49dd825c24673c7ff96c.pdf",
-    "lat": 39.953477,
-    "lng": -75.168208,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
     "name": "The Lesiuer",
     "address": "1523 Sansom St (1st Floor), Philadelphia, PA 19102",
     "neighborhood": "Midtown",
@@ -3874,74 +3247,6 @@
     "locationSyncedAt": "2026-10-30"
   },
   {
-    "name": "Southgate",
-    "address": "1801 Lombard St, Philadelphia, PA 19146",
-    "neighborhood": "Graduate Hospital",
-    "description": "Good Korean food and drinks.\n* Deals (Sun 2 PM–6 PM; Tue–Thu 4 PM–6:30 PM; Fri 4 PM–6 PM; Sat 2 PM–6 PM): Official HH menu: burger and beer $18, Southgate fries $8, bao bun $3 (beef/pork/mushroom), banchan set $12, Kirin $5, Southgate citywide $6, craft beer of the day $5, red sangria $8, soju punch $8, mystery beer $5, mystery seltzer $5.",
-    "social": "",
-    "hh_menu": "https://www.southgatephilly.com/happy-hour",
-    "instagram": "https://www.instagram.com/southgatephilly/",
-    "schedule": {
-      "Sunday": {
-        "start": "2:00 PM",
-        "end": "6:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "6:30 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "6:30 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "6:30 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Saturday": {
-        "start": "2:00 PM",
-        "end": "6:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "2:00 PM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Friday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Saturday": {
-        "open": "2:00 PM",
-        "close": "11:00 PM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJJSU8_DvGxokRFnFMWo2gJqI",
-    "hoursNote": "Monday: Closed; Tuesday: 4:00 – 10:00 PM; Wednesday: 4:00 – 10:00 PM; Thursday: 4:00 – 10:00 PM; Friday: 4:00 – 11:00 PM; Saturday: 2:00 – 11:00 PM; Sunday: 2:00 – 10:00 PM",
-    "lat": 39.945559,
-    "lng": -75.171787,
-    "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
     "name": "Amada Restaurant",
     "cuisine": "Spanish tapas",
     "address": "217-219 Chestnut St, Philadelphia, PA 19106",
@@ -4085,7 +3390,8 @@
     "phone": "+1 215-563-6328",
     "website": "https://www.butcherbarphilly.com/",
     "osmId": "node/11018275014",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/ButcherBarPHL/"
   },
   {
     "name": "SolarMyth",
@@ -4293,145 +3599,9 @@
     "lat": 39.928914,
     "lng": -75.164378,
     "locationSource": "photon-osm-manual",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
-    "name": "Barcelona Wine Bar",
-    "cuisine": "Spanish tapas",
-    "address": "1709 East Passyunk Avenue, Philadelphia, PA 19148",
-    "neighborhood": "East Passyunk",
-    "description": "Outdoor seating, cool people go here.\n* Deals (Mon–Fri 4 PM–6 PM): Mon–Fri 4–6 PM (Feb 26, 2026 Passyunk HH PDF): 50% off all sherries and bottles of sparkling; La Nevera Rioja glass/porrón $24; mini cocktails (chamomile cosmo, espresso martini, dirty martini, Richmond gimlet) price unconfirmed on PDF; snacks include olives/albondigas/cazuela/croquetas/bravas/montadito (pick 1 $5.50 / 2 $10 / 3 $14.50) and manchego-serrano charcuterie $13.50. Mondays also half-off bottles 4–11 PM.",
-    "social": "",
-    "hh_menu": "https://barcelonawinebar.com/location/philadelphia/",
-    "instagram": "https://www.instagram.com/barcelonawinebar/",
-    "schedule": {
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "11:00 AM",
-        "close": "10:00 PM"
-      },
-      "Monday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Tuesday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Wednesday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Thursday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Friday": {
-        "open": "2:00 PM",
-        "close": "12:00 AM"
-      },
-      "Saturday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJZ1xhQgXGxokRKssMj6MaWdA",
-    "hoursNote": "Monday: 4:00 – 11:00 PM; Tuesday: 4:00 – 11:00 PM; Wednesday: 4:00 – 11:00 PM; Thursday: 4:00 – 11:00 PM; Friday: 2:00 PM – 12:00 AM; Saturday: 11:00 AM – 12:00 AM; Sunday: 11:00 AM – 10:00 PM",
-    "menu_pdf": "https://barcelonawinebar.com/media/2-26-26-Passyunk-Happy-Hour.pdf",
-    "lat": 39.928085,
-    "lng": -75.165332,
-    "locationSource": "photon-osm-manual",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
-    "name": "Pistolas del sur",
-    "address": "1934 E Passyunk Ave, Philadelphia, PA 19148",
-    "neighborhood": "East Passyunk",
-    "description": "Phillies/Eagles specials. Taco Tuesday: $13 for 5 tacos.\n* https://www.instagram.com/p/DBO_kf2RQyG/?img_index=2\n* Deals (Mon–Fri 5 PM–7 PM): Official HH page: $1 buck-a-shuck oysters, $4 pico de gallo, $5 tuna/salmon belly tiradito, $5 steamed buns, $7 cocas, $3.50 Yards PPA & IPA cans, $4 Weyerbacher Dallas Sucks, $4.50 Allagash Hoppy Table Beer, $5 Corazon Blanco shots, $6 wines, $10 off margarita pitchers.",
-    "social": "",
-    "hh_menu": "https://www.pistoladelsur.com/happy-hour",
-    "instagram": "https://www.instagram.com/pistolasdelsur/",
-    "schedule": {
-      "Monday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Tuesday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Wednesday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Thursday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Friday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "10:30 AM",
-        "close": "12:00 AM"
-      },
-      "Monday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Tuesday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Wednesday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Thursday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Friday": {
-        "open": "11:00 AM",
-        "close": "2:00 AM"
-      },
-      "Saturday": {
-        "open": "10:30 AM",
-        "close": "2:00 AM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJ_f_GIg_GxokReUHxNopKMwg",
-    "hoursNote": "Monday: 11:00 AM – 12:00 AM; Tuesday: 11:00 AM – 12:00 AM; Wednesday: 11:00 AM – 12:00 AM; Thursday: 11:00 AM – 12:00 AM; Friday: 11:00 AM – 2:00 AM; Saturday: 10:30 AM – 2:00 AM; Sunday: 10:30 AM – 12:00 AM",
-    "lat": 39.925872,
-    "lng": -75.168392,
-    "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "cuisine": "Mexican",
+    "osmId": "node/1475239798"
   },
   {
     "name": "Fountain Porter",
@@ -4502,126 +3672,6 @@
     "locationSyncedAt": "2026-10-06",
     "osmId": "node/3496961798",
     "osmVerified": "2026-11-29"
-  },
-  {
-    "name": "Sidecar",
-    "address": "2201 Christian St, Philadelphia, PA 19146",
-    "neighborhood": "Graduate Hospital",
-    "description": "Deals (Mon–Fri 4 PM–6 PM): Mon–Fri 4–6 PM: $4 select drafts (Founders All Day IPA, Kenwood Light), $5 well liquor, $2.50 domestic bottles/cans, $6 wine; food includes $5 small house salad, $5.5 fries, $6 wings, $6 crispy potatoes, $7 small Caesar, $10 burger/beer (or buffalo chicken or fish sammy), $10 mussels; Friday 4–6 only $5 pizza bites. Wednesday taco night $2 during HH / $3 after 6 PM, dine-in only. Late-night HH Friday 10 PM–12 AM. 18% auto-gratuity on all HH checks.",
-    "social": "",
-    "hh_menu": "https://www.thesidecarbar.com/",
-    "instagram": "https://www.instagram.com/thesidecarbar/",
-    "schedule": {
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Monday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Tuesday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Wednesday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Thursday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Friday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Saturday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJQ4HNIkDGxokRYxgH87uN53w",
-    "hoursNote": "Monday: 11:00 AM – 12:00 AM; Tuesday: 11:00 AM – 12:00 AM; Wednesday: 11:00 AM – 12:00 AM; Thursday: 11:00 AM – 12:00 AM; Friday: 11:00 AM – 12:00 AM; Saturday: 11:00 AM – 12:00 AM; Sunday: 11:00 AM – 12:00 AM",
-    "lat": 39.941773,
-    "lng": -75.179451,
-    "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
-    "name": "Fringe Bar",
-    "address": "140 N Christopher Columbus Blvd, Philadelphia, PA 19106",
-    "neighborhood": "Old City",
-    "description": "Brunch Sat & Sun 11 AM–3 PM; $35 bottomless mimosas.\n* Deals (Thu 5 PM–9 PM; Fri 5 PM–7 PM): Thursday 5–9 PM: $5 mini espresso martini (power hour 6–7 PM), $5 mini dirty/cosmo, $6 fancy bubbles, $4 rotating beer, $6 rotating wine; kitchen specials $6 baby Caesar, $7 truffle fries, $7 loaded grilled cheese, $8 mini nachos / mac & cheese, $9 New Haven burger, 10 wings $12, $13 mini halal cart. Friday bar-only 5–7 PM: $4 beer, $5 wine, $8 cocktails plus $6–$10 food (loaded phries, meatballs, tacos, sliders).",
-    "social": "",
-    "hh_menu": "https://fringebarphilly.com/philadelphia-old-city-delaware-waterfront-fringe-bar-food-menu",
-    "instagram": "https://www.instagram.com/fringebarphilly/",
-    "schedule": {
-      "Thursday": {
-        "start": "5:00 PM",
-        "end": "9:00 PM"
-      },
-      "Friday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "11:00 AM",
-        "close": "9:00 PM"
-      },
-      "Tuesday": {
-        "open": "5:00 PM",
-        "close": "9:00 PM"
-      },
-      "Wednesday": {
-        "open": "5:00 PM",
-        "close": "9:00 PM"
-      },
-      "Thursday": {
-        "open": "5:00 PM",
-        "close": "9:00 PM"
-      },
-      "Friday": {
-        "open": "5:00 PM",
-        "close": "2:00 AM"
-      },
-      "Saturday": {
-        "open": "11:00 AM",
-        "close": "2:00 AM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJ9wo1017JxokRJbagSCY1d_c",
-    "hoursNote": "Monday: Closed; Tuesday: 5:00 – 9:00 PM; Wednesday: 5:00 – 9:00 PM; Thursday: 5:00 – 9:00 PM; Friday: 5:00 PM – 2:00 AM; Saturday: 11:00 AM – 2:00 AM; Sunday: 11:00 AM – 9:00 PM",
-    "lat": 39.953372,
-    "lng": -75.140413,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
   },
   {
     "name": "Tamalex Bar and Grille",
@@ -4697,140 +3747,6 @@
     "lat": 39.941928,
     "lng": -75.144781,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
-    "name": "Han Dynasty",
-    "cuisine": "Sichuan",
-    "address": "110 Chestnut St, Philadelphia, PA 19106",
-    "neighborhood": "Old City",
-    "description": "Old City Sichuan flagship (not University City or other Han Dynasty locations). Good for groups; dramatic high-ceiling interior and full bar. Hours on the official location page are dining hours, not happy hour. Moved from 123 Chestnut to 110 Chestnut.\n* Confirm current specials — official site does not list happy-hour prices",
-    "social": "",
-    "hh_menu": "https://www.handynasty.net/location/han-dynasty-old-city/",
-    "instagram": "https://www.instagram.com/handynasty/",
-    "schedule": {
-      "Sunday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Monday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Tuesday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Wednesday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Thursday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Friday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      },
-      "Saturday": {
-        "start": "4:30 PM",
-        "end": "6:30 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "12:00 PM",
-        "close": "9:30 PM"
-      },
-      "Monday": {
-        "open": "12:00 PM",
-        "close": "9:30 PM"
-      },
-      "Tuesday": {
-        "open": "12:00 PM",
-        "close": "9:30 PM"
-      },
-      "Wednesday": {
-        "open": "12:00 PM",
-        "close": "9:30 PM"
-      },
-      "Thursday": {
-        "open": "12:00 PM",
-        "close": "9:30 PM"
-      },
-      "Friday": {
-        "open": "12:00 PM",
-        "close": "11:30 PM"
-      },
-      "Saturday": {
-        "open": "12:00 PM",
-        "close": "11:30 PM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJES72cYXIxokR911D5us7LDs",
-    "hoursNote": "Monday: 12:00 – 9:30 PM; Tuesday: 12:00 – 9:30 PM; Wednesday: 12:00 – 9:30 PM; Thursday: 12:00 – 9:30 PM; Friday: 12:00 – 11:30 PM; Saturday: 12:00 – 11:30 PM; Sunday: 12:00 – 9:30 PM",
-    "lat": 39.948164,
-    "lng": -75.143003,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
-    "name": "Oyster House",
-    "cuisine": "Seafood",
-    "address": "1516 Sansom St, Philadelphia, PA 19102",
-    "neighborhood": "Rittenhouse",
-    "description": "Happy hour is bar seating only\n* Bar area only; no happy-hour reservations. Closed Sunday and Monday. Center City seafood institution at 1516 Sansom St.\n* Deals (Tue–Fri 4 PM–6 PM): $2 oysters; snacks and drink specials (snack and drink prices unconfirmed on the official site).",
-    "social": "",
-    "hh_menu": "https://oysterhousephilly.com/",
-    "instagram": "https://www.instagram.com/phloysterhouse/",
-    "schedule": {
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      }
-    },
-    "hours": {
-      "Tuesday": {
-        "open": "11:30 AM",
-        "close": "9:00 PM"
-      },
-      "Wednesday": {
-        "open": "11:30 AM",
-        "close": "9:00 PM"
-      },
-      "Thursday": {
-        "open": "11:30 AM",
-        "close": "9:00 PM"
-      },
-      "Friday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Saturday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJz4hVGTDGxokRYnn8nCLNB3k",
-    "hoursNote": "Monday: Closed; Tuesday: 11:30 AM – 9:00 PM; Wednesday: 11:30 AM – 9:00 PM; Thursday: 11:30 AM – 9:00 PM; Friday: 11:30 AM – 10:00 PM; Saturday: 11:30 AM – 10:00 PM; Sunday: Closed",
-    "lat": 39.950302,
-    "lng": -75.166539,
-    "locationSource": "osm-poi",
     "locationSyncedAt": "2026-10-06"
   },
   {
@@ -5123,7 +4039,8 @@
     "phone": "+1 215-563-6990",
     "website": "https://www.kellianns.com",
     "osmId": "node/2571727569",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/kellianns/"
   },
   {
     "name": "Osteria",
@@ -5677,74 +4594,6 @@
     "locationSyncedAt": "2026-10-06"
   },
   {
-    "name": "Ios Restobar",
-    "address": "2028 Fairmount Ave, Philadelphia, PA 19130",
-    "neighborhood": "Fairmount",
-    "description": "Modern Greek restaurant and bar across from Eastern State Penitentiary, indoor and outdoor. Weekend brunch Sat–Sun 10 AM–3 PM. Regular food and drink menus are published, but there is no happy-hour price list.",
-    "social": "",
-    "hh_menu": "https://iosbar.com/",
-    "instagram": "https://www.instagram.com/iosrestobar/",
-    "schedule": {
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "10:00 AM",
-        "close": "9:00 PM"
-      },
-      "Monday": {
-        "open": "12:00 PM",
-        "close": "9:00 PM"
-      },
-      "Tuesday": {
-        "open": "12:00 PM",
-        "close": "9:00 PM"
-      },
-      "Wednesday": {
-        "open": "12:00 PM",
-        "close": "9:00 PM"
-      },
-      "Thursday": {
-        "open": "12:00 PM",
-        "close": "9:00 PM"
-      },
-      "Friday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Saturday": {
-        "open": "10:00 AM",
-        "close": "10:00 PM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJ-XUcMADHxokRnU_hqdA1Eh4",
-    "hoursNote": "Monday: 12:00 – 9:00 PM; Tuesday: 12:00 – 9:00 PM; Wednesday: 12:00 – 9:00 PM; Thursday: 12:00 – 9:00 PM; Friday: 12:00 – 10:00 PM; Saturday: 10:00 AM – 10:00 PM; Sunday: 10:00 AM – 9:00 PM",
-    "lat": 39.967094,
-    "lng": -75.171283,
-    "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
     "name": "The Dandelion",
     "cuisine": "British pub",
     "address": "124 S 18th St, Philadelphia, PA 19103",
@@ -5816,75 +4665,6 @@
     "website": "https://thedandelionpub.com/",
     "osmId": "way/336505649",
     "osmVerified": "2026-11-29"
-  },
-  {
-    "name": "Standard tap",
-    "cuisine": "Gastropub",
-    "address": "901 N 2nd St, Philadelphia, PA 19123",
-    "neighborhood": "Northern Liberties",
-    "description": "HH: Mon-Fri 4-6 PM ($6 small plates, $6 drafts, $10 wines, $10 daily special cocktails)\n* Description: The cool-looking building in Northern libs, outdoor and indoor seating",
-    "social": "",
-    "hh_menu": "https://standardtap.com/happy-hour",
-    "instagram": "https://www.instagram.com/standardtap/",
-    "schedule": {
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "11:00 AM",
-        "close": "11:00 PM"
-      },
-      "Monday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Tuesday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Wednesday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Thursday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Friday": {
-        "open": "4:00 PM",
-        "close": "2:00 AM"
-      },
-      "Saturday": {
-        "open": "11:00 AM",
-        "close": "2:00 AM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJy468BGXIxokR5hLj9Fkmra4",
-    "hoursNote": "Monday: 4:00 PM – 12:00 AM; Tuesday: 4:00 PM – 12:00 AM; Wednesday: 4:00 PM – 12:00 AM; Thursday: 4:00 PM – 12:00 AM; Friday: 4:00 PM – 2:00 AM; Saturday: 11:00 AM – 2:00 AM; Sunday: 11:00 AM – 11:00 PM",
-    "lat": 39.964171,
-    "lng": -75.140547,
-    "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
   },
   {
     "name": "Assembly rooftop lounge",
@@ -6211,147 +4991,6 @@
     "locationSyncedAt": "2026-10-30"
   },
   {
-    "name": "Restaurant Aleksandar",
-    "address": "126 S 19th St, Philadelphia, PA 19103",
-    "neighborhood": "Rittenhouse",
-    "description": "Contemporary European restaurant and bar in Rittenhouse. Brunch Sat–Sun 11 AM–3 PM. Closed Monday.",
-    "social": "",
-    "hh_menu": "https://www.restaurantaleksandar.com/",
-    "instagram": "https://www.instagram.com/restaurant_aleksandar/",
-    "schedule": {
-      "Tuesday": {
-        "start": "4:30 PM",
-        "end": "7:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:30 PM",
-        "end": "7:00 PM"
-      },
-      "Thursday": {
-        "start": "4:30 PM",
-        "end": "7:00 PM"
-      },
-      "Friday": {
-        "start": "4:30 PM",
-        "end": "7:00 PM"
-      },
-      "Saturday": {
-        "start": "4:30 PM",
-        "end": "7:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "11:00 AM",
-        "close": "2:30 PM"
-      },
-      "Tuesday": {
-        "open": "5:00 PM",
-        "close": "9:00 PM"
-      },
-      "Wednesday": {
-        "open": "5:00 PM",
-        "close": "9:00 PM"
-      },
-      "Thursday": {
-        "open": "5:00 PM",
-        "close": "9:00 PM"
-      },
-      "Friday": {
-        "open": "5:00 PM",
-        "close": "11:00 PM"
-      },
-      "Saturday": {
-        "open": "11:00 AM",
-        "close": "2:30 PM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJSaJnTGTHxokRT0KFsXzvMVw",
-    "hoursNote": "Monday: Closed; Tuesday: 5:00 – 9:00 PM; Wednesday: 5:00 – 9:00 PM; Thursday: 5:00 – 9:00 PM; Friday: 5:00 – 11:00 PM; Saturday: 11:00 AM – 2:30 PM, 5:00 – 11:00 PM; Sunday: 11:00 AM – 2:30 PM",
-    "lat": 39.950952,
-    "lng": -75.172266,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
-    "name": "DanDan Rittenhouse",
-    "cuisine": "Sichuan",
-    "address": "126 S 16th St, Philadelphia, PA 19102",
-    "neighborhood": "Rittenhouse",
-    "description": "Sichuan and Taiwanese restaurant with a full bar. Official happy hour is daily 4–6 PM, 1st floor only, excluding holidays. Closed Thanksgiving.",
-    "social": "",
-    "hh_menu": "https://www.dandanrestaurant.com/location/dan-dan-philadelphia/",
-    "instagram": "https://www.instagram.com/dandanrittenhouse/",
-    "schedule": {
-      "Sunday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Saturday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Monday": {
-        "open": "11:00 AM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "11:00 AM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "11:00 AM",
-        "close": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "11:00 AM",
-        "close": "10:00 PM"
-      },
-      "Friday": {
-        "open": "11:00 AM",
-        "close": "10:30 PM"
-      },
-      "Saturday": {
-        "open": "11:30 AM",
-        "close": "10:30 PM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJLbw-DTDGxokR0hlDxRcMUso",
-    "hoursNote": "Monday: 11:00 AM – 10:00 PM; Tuesday: 11:00 AM – 10:00 PM; Wednesday: 11:00 AM – 10:00 PM; Thursday: 11:00 AM – 10:00 PM; Friday: 11:00 AM – 10:30 PM; Saturday: 11:30 AM – 10:30 PM; Sunday: 11:30 AM – 10:00 PM",
-    "lat": 39.950243,
-    "lng": -75.167535,
-    "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
     "name": "Hi-Lo taco",
     "address": "1109 Walnut St, Philadelphia, PA 19107",
     "neighborhood": "Midtown",
@@ -6493,76 +5132,8 @@
     "phone": "+1 215-873-0404",
     "website": "http://strangelovesbeerbar.com",
     "osmId": "node/5366495321",
-    "osmVerified": "2026-11-29"
-  },
-  {
-    "name": "Walnut street cafe",
-    "address": "2929 Walnut St, Philadelphia, PA 19104",
-    "neighborhood": "University City",
-    "description": "All-day café in Cira Centre South / Schuylkill Yards (FMC Tower area) with patio and big windows. Called Golden Hour, not generic happy hour. Linktree hub: https://linktr.ee/walnutstcafe. Phone (215) 867-8067. 2929 Walnut St.\n* https://www.tiktok.com/t/ZP8bpaqeJ/\n* Deals (Tue–Sat 4 PM–8 PM): Official Golden Hour menu (Tue–Sat 4:00–8:00 PM), PDF dated Apr 28, 2026: New Trail Crisp Lager $5; Tidal Wave $7 (vodka, watermelon, lime); Just Peachy $7 (tequila, peach, pineapple, lemon); City Wide warehouse lager & whiskey $7 or von Trapp lager & Kinsey rye $10; house red/white wine $9. Snacks: deviled eggs $8; long hot arancini $9; spinach artichoke dip $9; white bean hummus $9; mozzarella en carozza $9; Calabrian chili buffalo wings $11. Auto 20% gratuity for parties of 6+.",
-    "social": "https://www.tiktok.com/t/ZP8bpaqeJ/, https://www.instagram.com/p/DKAwgvSO_18/",
-    "hh_menu": "https://www.walnutstreetcafe.com/",
-    "instagram": "https://www.instagram.com/walnutstcafe/",
-    "schedule": {
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "8:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "8:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "8:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "8:00 PM"
-      },
-      "Saturday": {
-        "start": "4:00 PM",
-        "end": "8:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "9:00 AM",
-        "close": "3:00 PM"
-      },
-      "Monday": {
-        "open": "8:00 AM",
-        "close": "3:00 PM"
-      },
-      "Tuesday": {
-        "open": "8:00 AM",
-        "close": "9:00 PM"
-      },
-      "Wednesday": {
-        "open": "8:00 AM",
-        "close": "9:00 PM"
-      },
-      "Thursday": {
-        "open": "8:00 AM",
-        "close": "9:00 PM"
-      },
-      "Friday": {
-        "open": "8:00 AM",
-        "close": "10:00 PM"
-      },
-      "Saturday": {
-        "open": "9:00 AM",
-        "close": "10:00 PM"
-      }
-    },
-    "hoursSource": "google",
-    "googlePlaceId": "ChIJ6_xHq0jGxokR7ccgMwIHlns",
-    "hoursNote": "Monday: 8:00 AM – 3:00 PM; Tuesday: 8:00 AM – 9:00 PM; Wednesday: 8:00 AM – 9:00 PM; Thursday: 8:00 AM – 9:00 PM; Friday: 8:00 AM – 10:00 PM; Saturday: 9:00 AM – 10:00 PM; Sunday: 9:00 AM – 3:00 PM",
-    "menu_pdf": "https://cdn.prod.website-files.com/61d890136985adc7f0f85ff6/69f0f448f345068a384439ed_WSC%20GH%20MASTER.pdf",
-    "lat": 39.951961,
-    "lng": -75.183796,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/Strangelovesbeerbar/"
   },
   {
     "name": "Monks bar",
@@ -6963,51 +5534,6 @@
     "locationSyncedAt": "2026-10-06"
   },
   {
-    "name": "Middle child",
-    "cuisine": "Sandwiches",
-    "address": "248 S 11th St, Philadelphia, PA 19107",
-    "neighborhood": "Midtown",
-    "description": "center city sandwich shop\n* https://www.instagram.com/reel/DWbXtl9jkjN/?igsh=ZngxZTFweTJ4dmhy\n* Original egg sandwiches. On the pancakes.and.protein.shakes breakfast sandwich list.",
-    "social": "https://www.instagram.com/reel/DWbXtl9jkjN/?igsh=ZngxZTFweTJ4dmhy",
-    "hh_menu": "https://middlechildphilly.com/",
-    "instagram": "https://www.instagram.com/middlechildphiladelphia/",
-    "schedule": {},
-    "lat": 39.947181,
-    "lng": -75.159472,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06",
-    "hours": {
-      "Tuesday": {
-        "open": "9:00 AM",
-        "close": "3:00 PM"
-      },
-      "Wednesday": {
-        "open": "9:00 AM",
-        "close": "3:00 PM"
-      },
-      "Thursday": {
-        "open": "9:00 AM",
-        "close": "3:00 PM"
-      },
-      "Friday": {
-        "open": "9:00 AM",
-        "close": "3:00 PM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "3:00 PM"
-      },
-      "Sunday": {
-        "open": "8:00 AM",
-        "close": "3:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "hoursNote": "OSM opening_hours for Middle Child (0 m): Tu-Fr 09:00-15:00; Sa-Su 08:00-15:00",
-    "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
-  },
-  {
     "name": "Terra Grill",
     "address": "1099 Germantown Ave, Philadelphia, PA 19123",
     "neighborhood": "Northern Liberties",
@@ -7223,101 +5749,6 @@
     "locationSyncedAt": "2026-10-30"
   },
   {
-    "name": "Piccolina",
-    "address": "301 Chestnut St, Philadelphia, PA 19106",
-    "neighborhood": "Old City",
-    "description": "newly opened italian food",
-    "social": "https://www.instagram.com/reel/DUnsffrgFsl/?igsh=MTk2cXQ0N21lZHBxZA==",
-    "hh_menu": "https://www.piccolinaphl.com/",
-    "instagram": "",
-    "schedule": {},
-    "lat": 39.948774,
-    "lng": -75.146128,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06",
-    "hours": {
-      "Monday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Friday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Saturday": {
-        "open": "10:00 AM",
-        "close": "10:00 PM"
-      },
-      "Sunday": {
-        "open": "10:00 AM",
-        "close": "10:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "hoursNote": "OSM opening_hours for Piccolina (0 m): Mo-Fr 12:00-22:00; Sa-Su 10:00-22:00"
-  },
-  {
-    "name": "Griddle and rice",
-    "address": "2151 S 22nd St, Philadelphia, PA 19145",
-    "neighborhood": "South Philly",
-    "description": "MUST TRY SOON appears to be amazing breakfast food\n* https://www.instagram.com/reel/DU32IJgEe5J/?igsh=MWh3ZGFrdzJ6a3FxNw==\n* Breakfast sandwiches. The post calls it a best kept secret, on the pancakes.and.protein.shakes list.",
-    "social": "https://www.instagram.com/reel/DU32IJgEe5J/?igsh=MWh3ZGFrdzJ6a3FxNw==",
-    "hh_menu": "https://www.griddlericephilly.com/",
-    "instagram": "https://www.instagram.com/griddlerice/",
-    "schedule": {},
-    "lat": 39.924907,
-    "lng": -75.182791,
-    "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06",
-    "hours": {
-      "Monday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Friday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Saturday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Sunday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "hoursNote": "OSM opening_hours for Griddle & Rice (2 m): Mo-Su 07:00-19:00",
-    "cuisine": "Breakfast",
-    "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
-  },
-  {
     "name": "Rhythm and spirits",
     "address": "1617 John F. Kennedy Blvd, Philadelphia, PA 19103",
     "neighborhood": "Fairmount",
@@ -7482,33 +5913,6 @@
     "osmVerified": "2026-11-29"
   },
   {
-    "name": "Stateside",
-    "address": "1536 East Passyunk Avenue, Philadelphia, PA 19147",
-    "neighborhood": "East Passyunk",
-    "description": "Domestic-only bar on East Passyunk with 100+ bourbons/ryes and a rotating craft draft list. 1536 East Passyunk Avenue, (215) 551-2500. Instagram @statesidephilly.\n* Deals (Wed–Fri 5 PM–7 PM): Official page: Wed–Fri 5–7 PM. Snacks: 1/2 dozen East Coast oysters $15; 1/2 dozen oysters with sparkling brut $23; Snake River Farms Wagyu hot dog $8. Drinks: Old Fashioned (Old Forester 86) $6; Manhattan (Dad's Hat Rye) $6; Harken Chardonnay $6; Mon Frere Cabernet Sauvignon $6; select draft beers $5 (rotates daily).",
-    "social": "",
-    "hh_menu": "https://statesidephiladelphia.com/happy-hour",
-    "instagram": "https://www.instagram.com/statesidephilly/",
-    "schedule": {
-      "Wednesday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Thursday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Friday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      }
-    },
-    "lat": 39.930194,
-    "lng": -75.163222,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
     "name": "Lucky 13 Pub",
     "address": "1820 South 13th Street, Philadelphia, PA 19148",
     "neighborhood": "East Passyunk",
@@ -7556,7 +5960,8 @@
     "phone": "+1 215-336-8467",
     "website": "https://lucky13pubphilly.com/",
     "osmId": "node/4379472755",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/Lucky13Pub/"
   },
   {
     "name": "Honeysuckle",
@@ -7594,7 +5999,38 @@
     "instagram": "",
     "schedule": {},
     "lat": 39.9482,
-    "lng": -75.1658
+    "lng": -75.1658,
+    "facebook": "",
+    "tiktok": "",
+    "website": "https://samuraiasianfusion.com/",
+    "cuisine": "Japanese",
+    "osmId": "node/14092782701",
+    "hours": {
+      "Tuesday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Wednesday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Thursday": {
+        "open": "11:30 AM",
+        "close": "10:00 PM"
+      },
+      "Friday": {
+        "open": "11:30 AM",
+        "close": "10:30 PM"
+      },
+      "Saturday": {
+        "open": "11:30 AM",
+        "close": "10:30 PM"
+      },
+      "Sunday": {
+        "open": "12:30 PM",
+        "close": "10:00 PM"
+      }
+    }
   },
   {
     "name": "1 Tipping Place",
@@ -8110,35 +6546,6 @@
     "hoursNote": "Hours from stogiejoestavern.com: Mon–Sat 11 AM–10 PM, Sun noon–10 PM."
   },
   {
-    "name": "Ember and Ash",
-    "address": "1520 E Passyunk Ave, Philadelphia, PA 19147",
-    "neighborhood": "East Passyunk",
-    "description": "Temporarily closed after a June 2026 fire — check before going\n* Wood-fire kitchen on East Passyunk (octopus, lamb ribs, ember burger). Historically also ran chef’s-table tasting menus. Instagram @emberandashphl. 1520 E Passyunk Ave; (267) 606-6775.\n* Deals (Wed–Fri 5 PM–7 PM): unconfirmed. Homepage advertises Happy Hour Wednesday–Friday 5–7 PM but does not list item prices. Older third-party deals ($1 off drafts, $2 off wine, $6 Prosecco, $10 oysters) are unpublished.",
-    "social": "",
-    "hh_menu": "https://emberandashphilly.com/",
-    "instagram": "https://www.instagram.com/emberandashphl/",
-    "schedule": {
-      "Wednesday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Thursday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Friday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      }
-    },
-    "lat": 39.930596,
-    "lng": -75.162927,
-    "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06",
-    "osmId": "way/439036321",
-    "osmVerified": "2026-11-29"
-  },
-  {
     "name": "Superette",
     "address": "1538 E Passyunk Ave, Philadelphia, PA 19147",
     "neighborhood": "East Passyunk",
@@ -8209,7 +6616,9 @@
     "website": "https://www.superettephl.com/",
     "cuisine": "French",
     "osmId": "node/12862925001",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Garage",
@@ -8259,7 +6668,8 @@
     "phone": "+1 215-278-2429",
     "website": "https://www.garagephilly.com/copy-of-passyunk-1",
     "osmId": "way/334890739",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/garagephilly/"
   },
   {
     "name": "Happy Birthday Bar",
@@ -8491,52 +6901,6 @@
     "hoursNote": "Hours from the place note: Thu 5 PM–midnight, Fri 5 PM–2 AM, Sat 8 PM–2 AM."
   },
   {
-    "name": "Sunset Social/Cira Green",
-    "address": "129 S 30th St, Philadelphia, PA 19104",
-    "neighborhood": "University City",
-    "description": "",
-    "social": "",
-    "hh_menu": "https://www.sunsetsocialphl.com/",
-    "instagram": "https://www.instagram.com/sunsetsocialphl/",
-    "schedule": {},
-    "lat": 39.952793,
-    "lng": -75.183611,
-    "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06",
-    "hours": {
-      "Monday": {
-        "open": "3:00 PM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "3:00 PM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "3:00 PM",
-        "close": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "3:00 PM",
-        "close": "9:30 PM"
-      },
-      "Friday": {
-        "open": "3:00 PM",
-        "close": "11:00 PM"
-      },
-      "Saturday": {
-        "open": "12:00 PM",
-        "close": "11:00 PM"
-      },
-      "Sunday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "hoursNote": "OSM opening_hours for Sunset Social (0 m): Mo-We 15:00-22:00; Th 15:00-21:30; Fr 15:00-23:00; Sa 12:00-23:00; Su 12:00-22:00"
-  },
-  {
     "name": "Mug Coffee",
     "address": "4631 Baltimore Ave, Philadelphia, PA 19143",
     "neighborhood": "University City",
@@ -8726,21 +7090,6 @@
     "lng": -75.1368
   },
   {
-    "name": "Friday Saturday Sunday",
-    "cuisine": "New American",
-    "address": "261 S 21st St, Philadelphia, PA 19103",
-    "neighborhood": "Rittenhouse",
-    "description": "",
-    "social": "",
-    "hh_menu": "https://www.fridaysaturdaysunday.com/",
-    "instagram": "https://www.instagram.com/friday.saturday.sunday/",
-    "schedule": {},
-    "lat": 39.94895,
-    "lng": -75.176039,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
     "name": "Her place",
     "address": "1740 Sansom St, Philadelphia, PA 19103",
     "neighborhood": "Rittenhouse",
@@ -8849,7 +7198,8 @@
     "lat": 39.938031,
     "lng": -75.146586,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "osmId": "node/6376963589"
   },
   {
     "name": "Emelia",
@@ -9011,7 +7361,8 @@
     "phone": "+1 215-238-9880",
     "website": "https://www.tattoedmomphilly.com",
     "osmId": "node/1712034405",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/tattooedmomphilly/"
   },
   {
     "name": "Ela",
@@ -9080,76 +7431,6 @@
     "hoursNote": "Kitchen Mon–Thu 5–10 · Fri–Sat 5–11 · Bar later · Sun kitchen closed on site listing",
     "lat": 39.940631,
     "lng": -75.147643
-  },
-  {
-    "name": "Queen & Rook Game Cafe",
-    "address": "123 South St, Philadelphia, PA 19147",
-    "neighborhood": "Queen Village",
-    "description": "Deals (Mon–Fri 5 PM–7 PM): Yards Pale Ale $5 · margarita or daiquiri $10 (from specials page).",
-    "social": "",
-    "hh_menu": "https://www.queenandrookcafe.com/specials/",
-    "instagram": "https://www.instagram.com/queenrookcafe/",
-    "schedule": {
-      "Monday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Tuesday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Wednesday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Thursday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      },
-      "Friday": {
-        "start": "5:00 PM",
-        "end": "7:00 PM"
-      }
-    },
-    "hours": {
-      "Monday": {
-        "open": "5:00 PM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "5:00 PM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "5:00 PM",
-        "close": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "5:00 PM",
-        "close": "10:00 PM"
-      },
-      "Friday": {
-        "open": "12:00 PM",
-        "close": "12:00 AM"
-      },
-      "Saturday": {
-        "open": "12:00 PM",
-        "close": "12:00 AM"
-      },
-      "Sunday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      }
-    },
-    "hoursSource": "official",
-    "hoursNote": "Mon–Thu 5–10pm · Fri–Sat 12pm–12am · Sun 12–10pm",
-    "lat": 39.941167,
-    "lng": -75.144886,
-    "phone": "+1-215-995-0043",
-    "website": "https://queenandrookcafe.com/",
-    "cuisine": "American",
-    "osmId": "node/12191875444",
-    "osmVerified": "2026-11-29"
   },
   {
     "name": "Dock Street South",
@@ -9334,143 +7615,6 @@
     "hoursNote": "Tue–Thu 4–9pm · Fri–Sat 4–10pm · Sun–Mon closed",
     "lat": 39.937539,
     "lng": -75.178786
-  },
-  {
-    "name": "American Sardine Bar",
-    "address": "1800 Federal St, Philadelphia, PA 19146",
-    "neighborhood": "Point Breeze",
-    "description": "Deals (Mon–Fri 4 PM–6 PM): Happy hour. Also late-night happy hour Mon–Tue 10 PM–12 AM (menus page).",
-    "social": "",
-    "hh_menu": "https://americansardinebar.com/menus/",
-    "instagram": "https://www.instagram.com/americansardine/",
-    "schedule": {
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      }
-    },
-    "hours": {
-      "Monday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Tuesday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Wednesday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Thursday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Friday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Saturday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Sunday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      }
-    },
-    "hoursSource": "official",
-    "hoursNote": "Kitchen open until 12am daily (confirm same-day hours on site)",
-    "lat": 39.936628,
-    "lng": -75.173725,
-    "phone": "+1 215-334-2337",
-    "website": "https://americansardinebar.com/",
-    "cuisine": "American",
-    "osmId": "way/484960727",
-    "osmVerified": "2026-11-29"
-  },
-  {
-    "name": "Pizzata Pizzeria & Birreria",
-    "address": "1700 E Passyunk Ave, Philadelphia, PA 19148",
-    "neighborhood": "East Passyunk",
-    "description": "Deals (Mon–Fri 4 PM–6 PM): Happy hour with $8 pizza/snacks and drink specials (menu page).",
-    "social": "",
-    "hh_menu": "https://www.pizzatabirreria.com/menu",
-    "instagram": "https://www.instagram.com/pizzata_birreria/",
-    "schedule": {
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      }
-    },
-    "hours": {
-      "Monday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Friday": {
-        "open": "12:00 PM",
-        "close": "11:00 PM"
-      },
-      "Saturday": {
-        "open": "12:00 PM",
-        "close": "11:00 PM"
-      },
-      "Sunday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      }
-    },
-    "hoursSource": "official",
-    "hoursNote": "Mon–Wed 4–10 · Thu 4–11 · Fri–Sat 12–11 · Sun 12–10",
-    "lat": 39.928721,
-    "lng": -75.165125,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
   },
   {
     "name": "Triangle Tavern",
@@ -9756,7 +7900,9 @@
     "website": "https://southphiladelphiataproom.com/",
     "cuisine": "Gastropub",
     "osmId": "way/269853604",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/southphiladelphiataproom/",
+    "tiktok": ""
   },
   {
     "name": "Bing Bing Dim Sum",
@@ -10035,81 +8181,13 @@
     "lng": -75.154209
   },
   {
-    "name": "Harper's Garden",
-    "address": "31 S 18th St, Philadelphia, PA 19103",
-    "neighborhood": "Rittenhouse",
-    "description": "Happy hour is bar seating only\n* Contemporary Italian bar + restaurant with open-air garden patio off Rittenhouse\n* Bubbles & Frites: bottle of bubbly + endless crispy frites with chef-curated dipping sauces (price unconfirmed on the official site)\n* https://www.instagram.com/reel/DdovxsypqkQ/\n* Deals (Mon–Fri 4 PM–6 PM): Main-bar only weekdays; HH drink/food prices unconfirmed on the official site.",
-    "social": "https://www.instagram.com/reel/DdovxsypqkQ/",
-    "hh_menu": "https://www.harpersgardenphilly.com/menus",
-    "instagram": "https://www.instagram.com/harpersgarden215/",
-    "schedule": {
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "6:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "10:00 AM",
-        "close": "2:30 PM"
-      },
-      "Monday": {
-        "open": "11:30 AM",
-        "close": "12:00 AM"
-      },
-      "Tuesday": {
-        "open": "11:30 AM",
-        "close": "12:00 AM"
-      },
-      "Wednesday": {
-        "open": "11:30 AM",
-        "close": "12:00 AM"
-      },
-      "Thursday": {
-        "open": "11:30 AM",
-        "close": "12:00 AM"
-      },
-      "Friday": {
-        "open": "11:30 AM",
-        "close": "12:00 AM"
-      },
-      "Saturday": {
-        "open": "10:00 AM",
-        "close": "12:00 AM"
-      }
-    },
-    "hoursSource": "official",
-    "googlePlaceId": "ChIJ9f8_GjTGxokRajjkD00E80Y",
-    "hoursNote": "Mon–Fri 11:30 AM–12 AM · Sat 10 AM–12 AM · Sun 10 AM–2:30 PM (kitchen closes 10 PM Mon–Sat; bar til midnight)",
-    "lat": 39.952318,
-    "lng": -75.169769,
-    "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
     "name": "Prohibition Taproom",
     "address": "501 N 13th St, Philadelphia, PA 19123",
     "neighborhood": "Fairmount",
     "description": "Spring Arts gastropub (craft beer, cider, cocktails) in a building that has been a pub since the 1800s.\n* Deals (Mon–Thu 4 PM–6 PM, Fri 3 PM–6 PM): happy hour cocktails on the official menu (Cosmopolitan, Mary Pickford, and others). No weekend happy hour listed.",
     "social": "",
     "hh_menu": "https://prohibitiontaproom.com/",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/prohibition_taproom/",
     "schedule": {
       "Monday": {
         "start": "4:00 PM",
@@ -10269,50 +8347,6 @@
     "osmVerified": "2026-11-29"
   },
   {
-    "name": "Bishop's Collar",
-    "address": "2349 Fairmount Ave, Philadelphia, PA 19130",
-    "neighborhood": "Fairmount",
-    "description": "Art Museum neighborhood pub with local drafts and a full kitchen. The site advertises happy hour but does not publish the window.",
-    "social": "",
-    "hh_menu": "https://thebishopscollar.com/",
-    "instagram": "",
-    "schedule": {},
-    "hours": {
-      "Sunday": {
-        "open": "11:00 AM",
-        "close": "2:00 AM"
-      },
-      "Monday": {
-        "open": "11:00 AM",
-        "close": "2:00 AM"
-      },
-      "Tuesday": {
-        "open": "11:00 AM",
-        "close": "2:00 AM"
-      },
-      "Wednesday": {
-        "open": "11:00 AM",
-        "close": "2:00 AM"
-      },
-      "Thursday": {
-        "open": "11:00 AM",
-        "close": "2:00 AM"
-      },
-      "Friday": {
-        "open": "11:00 AM",
-        "close": "2:00 AM"
-      },
-      "Saturday": {
-        "open": "11:00 AM",
-        "close": "2:00 AM"
-      }
-    },
-    "hoursSource": "official",
-    "hoursNote": "Daily 11 AM–2 AM (thebishopscollar.com).",
-    "lat": 39.967567,
-    "lng": -75.176855
-  },
-  {
     "name": "Bridgid's",
     "address": "726 N 24th St, Philadelphia, PA 19130",
     "neighborhood": "Fairmount",
@@ -10351,50 +8385,6 @@
     "hoursNote": "OpenTable hours (updated 2025): dinner Tue–Thu 4 PM–midnight, Fri–Sat 4 PM–1 AM, Sun 5–10 PM. Closed Monday.",
     "lat": 39.968482,
     "lng": -75.176981
-  },
-  {
-    "name": "McCrossen's Tavern",
-    "address": "529 N 20th St, Philadelphia, PA 19130",
-    "neighborhood": "Fairmount",
-    "description": "Art Museum gastropub with American craft beer and Decibel wines from New Zealand.",
-    "social": "",
-    "hh_menu": "https://mccrossens.com/",
-    "instagram": "",
-    "schedule": {},
-    "hours": {
-      "Sunday": {
-        "open": "11:00 AM",
-        "close": "2:00 AM"
-      },
-      "Monday": {
-        "open": "12:00 PM",
-        "close": "2:00 AM"
-      },
-      "Tuesday": {
-        "open": "12:00 PM",
-        "close": "2:00 AM"
-      },
-      "Wednesday": {
-        "open": "12:00 PM",
-        "close": "2:00 AM"
-      },
-      "Thursday": {
-        "open": "12:00 PM",
-        "close": "2:00 AM"
-      },
-      "Friday": {
-        "open": "12:00 PM",
-        "close": "2:00 AM"
-      },
-      "Saturday": {
-        "open": "11:00 AM",
-        "close": "2:00 AM"
-      }
-    },
-    "hoursSource": "official",
-    "hoursNote": "Mon–Fri noon–2 AM, Sat–Sun 11 AM–2 AM (mccrossens.com).",
-    "lat": 39.963098,
-    "lng": -75.170939
   },
   {
     "name": "Jack's Firehouse",
@@ -10495,7 +8485,7 @@
     "description": "Fairmount tavern with craft drafts, cocktails, and a pet-friendly patio near the Art Museum.",
     "social": "",
     "hh_menu": "https://hilltownfairmount.com/",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/hilltowntavern_fairmount/",
     "schedule": {},
     "hours": {
       "Sunday": {
@@ -10534,7 +8524,8 @@
     "phone": "+1 267-519-9580",
     "website": "https://hilltownfairmount.com/",
     "osmId": "way/1315826155",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/hilltownfairmount/"
   },
   {
     "name": "Green Room",
@@ -10676,7 +8667,8 @@
     "lng": -75.172392,
     "phone": "+1-215-796-7900",
     "osmId": "node/2572265673",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/theFairviewPhilly/"
   },
   {
     "name": "Cherry Street Tavern",
@@ -10738,7 +8730,8 @@
     "phone": "+1 267-687-1128",
     "website": "https://conmurphyspub.com",
     "osmId": "node/1937637141",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/ConMurphysPhilly/"
   },
   {
     "name": "Tir na nOg",
@@ -10786,7 +8779,8 @@
     "phone": "+1 267-514-1700",
     "website": "https://tirnanogphilly.com/",
     "osmId": "node/2457180088",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/tnnphilly/"
   },
   {
     "name": "Bulletin Bar",
@@ -10933,80 +8927,6 @@
     "hoursNote": "OpenStreetMap place; opening hours not tagged.",
     "lat": 39.973844,
     "lng": -75.179022
-  },
-  {
-    "name": "Sampan",
-    "cuisine": "Pan-Asian",
-    "address": "124 S 13th St, Philadelphia, PA 19107",
-    "neighborhood": "Midtown",
-    "description": "Schulson Collective pan-Asian small plates on 13th Street, a few doors from Prunella. Graffiti Bar is the enclosed patio in the alley behind it.\n* Deals (daily 4 PM–7 PM): official location page lists happy hour every day 4–7. Item prices are not on that page.",
-    "social": "",
-    "hh_menu": "https://www.sampanphilly.com/",
-    "instagram": "",
-    "schedule": {
-      "Sunday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Monday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Tuesday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Wednesday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Thursday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Friday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      },
-      "Saturday": {
-        "start": "4:00 PM",
-        "end": "7:00 PM"
-      }
-    },
-    "hours": {
-      "Sunday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Monday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Tuesday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Wednesday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Thursday": {
-        "open": "4:00 PM",
-        "close": "12:00 AM"
-      },
-      "Friday": {
-        "open": "4:00 PM",
-        "close": "1:00 AM"
-      },
-      "Saturday": {
-        "open": "4:00 PM",
-        "close": "1:00 AM"
-      }
-    },
-    "hoursSource": "official",
-    "hoursNote": "Kitchen Sun–Tue 4–10, Wed–Thu 4–11, Fri–Sat 4–midnight. Dining-room bar stays open one hour later (sampanphilly.com).",
-    "lat": 39.949519,
-    "lng": -75.162202
   },
   {
     "name": "Graffiti Bar",
@@ -11221,7 +9141,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/270896130"
+    "osmId": "way/270896130",
+    "review": "pending",
+    "reviewId": "tap-room-on-19th@39.9216,-75.1787"
   },
   {
     "name": "Brewery ARS",
@@ -11257,7 +9179,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/460568112"
+    "osmId": "way/460568112",
+    "facebook": "https://www.facebook.com/BreweryARS/",
+    "review": "pending",
+    "reviewId": "brewery-ars@39.9240,-75.1789",
+    "instagram": "",
+    "tiktok": ""
   },
   {
     "name": "Mcdaniels",
@@ -11268,7 +9195,9 @@
     "lng": -75.150035,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2002970598"
+    "osmId": "node/2002970598",
+    "review": "pending",
+    "reviewId": "mcdaniels@39.9220,-75.1500"
   },
   {
     "name": "McKennas",
@@ -11279,7 +9208,9 @@
     "lng": -75.149729,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2002970604"
+    "osmId": "node/2002970604",
+    "review": "pending",
+    "reviewId": "mckennas@39.9219,-75.1497"
   },
   {
     "name": "Second District Brewing Company",
@@ -11323,7 +9254,13 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12001487360"
+    "osmId": "node/12001487360",
+    "review": "pending",
+    "reviewId": "second-district-brewing-company@39.9263,-75.1731",
+    "instagram": "https://www.instagram.com/seconddistrictbrewing/",
+    "facebook": "https://www.facebook.com/SecondDistrictBrewing/",
+    "tiktok": "",
+    "hh_menu": "https://seconddistrictbrewing.com/menu-2/"
   },
   {
     "name": "The Station Bar & Grill",
@@ -11335,7 +9272,10 @@
     "phone": "+1 215-467-1871",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/440061732"
+    "osmId": "way/440061732",
+    "facebook": "https://www.facebook.com/TheStationBarGrill/",
+    "review": "pending",
+    "reviewId": "the-station-bar-grill@39.9258,-75.1726"
   },
   {
     "name": "Vikings High School Club",
@@ -11346,7 +9286,9 @@
     "lng": -75.16363,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1204761128"
+    "osmId": "node/1204761128",
+    "review": "pending",
+    "reviewId": "vikings-high-school-club@39.9268,-75.1636"
   },
   {
     "name": "DaVinci & Yu",
@@ -11385,7 +9327,12 @@
     "hoursNote": "Su 10:00-15:00, 16:30-21:00; We-Th 16:30-21:00; Fr 16:30-22:00; Sa 10:00-15:00, 16:30-22:00",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/11904325567"
+    "osmId": "node/11904325567",
+    "review": "pending",
+    "reviewId": "davinci-yu@39.9273,-75.1664",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Emily's",
@@ -11396,7 +9343,9 @@
     "lng": -75.171807,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/4379394799"
+    "osmId": "node/4379394799",
+    "review": "pending",
+    "reviewId": "emily-s@39.9309,-75.1718"
   },
   {
     "name": "Human Robot Süd",
@@ -11439,7 +9388,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/14235036201"
+    "osmId": "node/14235036201",
+    "instagram": "https://www.instagram.com/humanrobotbeer/",
+    "review": "pending",
+    "reviewId": "human-robot-s-d@39.9289,-75.1651",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Bonnie's Capistrano Bar",
@@ -11469,7 +9423,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/439036334"
+    "osmId": "way/439036334",
+    "review": "pending",
+    "reviewId": "bonnie-s-capistrano-bar@39.9313,-75.1658"
   },
   {
     "name": "Pub On Passyunk East",
@@ -11480,7 +9436,9 @@
     "lng": -75.162056,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/439036335"
+    "osmId": "way/439036335",
+    "review": "pending",
+    "reviewId": "pub-on-passyunk-east@39.9308,-75.1621"
   },
   {
     "name": "Grumpy's Tavern",
@@ -11491,7 +9449,9 @@
     "lng": -75.159648,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/428817661"
+    "osmId": "way/428817661",
+    "review": "pending",
+    "reviewId": "grumpy-s-tavern@39.9299,-75.1596"
   },
   {
     "name": "Cartesian Brewing",
@@ -11523,7 +9483,12 @@
     "hoursNote": "Mo-Tu off; We-Th 15:00-22:00; Sa 12:00-23:00; Su 12:00-20:00",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12361960002"
+    "osmId": "node/12361960002",
+    "review": "pending",
+    "reviewId": "cartesian-brewing@39.9327,-75.1602",
+    "instagram": "https://www.instagram.com/cartesianbrewing/",
+    "facebook": "https://www.facebook.com/Cartesianbrewing/",
+    "tiktok": ""
   },
   {
     "name": "Señor Baynard's Bar & Grill",
@@ -11535,50 +9500,9 @@
     "phone": "+1 215-462-1888",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2931994044"
-  },
-  {
-    "name": "Solar Myth",
-    "id": "solar-myth-2",
-    "address": "1131 South Broad Street, Philadelphia, PA",
-    "neighborhood": "South Broad",
-    "lat": 39.936841,
-    "lng": -75.16658,
-    "website": "https://solarmythbar.com/",
-    "hours": {
-      "Monday": {
-        "open": "8:00 AM",
-        "close": "2:00 PM"
-      },
-      "Tuesday": {
-        "open": "8:00 AM",
-        "close": "2:00 PM"
-      },
-      "Wednesday": {
-        "open": "8:00 AM",
-        "close": "2:00 PM"
-      },
-      "Thursday": {
-        "open": "8:00 AM",
-        "close": "2:00 PM"
-      },
-      "Friday": {
-        "open": "8:00 AM",
-        "close": "2:00 PM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "2:00 PM"
-      },
-      "Sunday": {
-        "open": "8:00 AM",
-        "close": "2:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "way/456378263"
+    "osmId": "node/2931994044",
+    "review": "pending",
+    "reviewId": "se-or-baynard-s-bar-grill@39.9360,-75.1722"
   },
   {
     "name": "Devil's Den",
@@ -11589,7 +9513,9 @@
     "lng": -75.16199,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2822026031"
+    "osmId": "node/2822026031",
+    "review": "pending",
+    "reviewId": "devil-s-den@39.9358,-75.1620"
   },
   {
     "name": "Red Lounge",
@@ -11629,7 +9555,9 @@
     "hoursNote": "Mo 18:00-02:00; Tu closed; We-Su 18:00-02:00",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/334264446"
+    "osmId": "way/334264446",
+    "review": "pending",
+    "reviewId": "red-lounge@39.9363,-75.1622"
   },
   {
     "name": "Blue Corn Mexican Restaurant & Bar",
@@ -11674,7 +9602,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13256938354"
+    "osmId": "node/13256938354",
+    "instagram": "https://www.instagram.com/bluecornmex/",
+    "facebook": "https://www.facebook.com/BlueCornRestaurant/",
+    "review": "pending",
+    "reviewId": "blue-corn-mexican-restaurant-bar@39.9378,-75.1582",
+    "tiktok": ""
   },
   {
     "name": "The Dive",
@@ -11717,7 +9650,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1475234971"
+    "osmId": "node/1475234971",
+    "review": "pending",
+    "reviewId": "the-dive@39.9369,-75.1548"
   },
   {
     "name": "Lucky's Last Chance",
@@ -11728,47 +9663,9 @@
     "lng": -75.146819,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/9922722698"
-  },
-  {
-    "name": "Sidecar",
-    "id": "the-sidecar-bar-grille",
-    "address": "2201 Christian Street, Philadelphia, PA 19146",
-    "neighborhood": "Graduate Hospital",
-    "lat": 39.941773,
-    "lng": -75.179451,
-    "phone": "+1 215-732-3429",
-    "website": "https://www.thesidecarbar.com/",
-    "hours": {
-      "Thursday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Friday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Saturday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Sunday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Monday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      },
-      "Tuesday": {
-        "open": "4:00 PM",
-        "close": "11:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/1980171513"
+    "osmId": "node/9922722698",
+    "review": "pending",
+    "reviewId": "lucky-s-last-chance@39.9363,-75.1468"
   },
   {
     "name": "Dock Street Brewery South",
@@ -11809,7 +9706,12 @@
     "hoursNote": "Mo off; Tu,Su 11:00-21:00; We-Th 11:00-22:00; Fr-Sa 11:00-23:00",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/8290414496"
+    "osmId": "node/8290414496",
+    "review": "pending",
+    "reviewId": "dock-street-brewery-south@39.9392,-75.1784",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "The Wishing Well",
@@ -11821,7 +9723,12 @@
     "website": "https://www.wishingwellphilly.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1509757250"
+    "osmId": "node/1509757250",
+    "review": "pending",
+    "reviewId": "the-wishing-well@39.9398,-75.1576",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "12 Steps Down",
@@ -11865,51 +9772,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2876251699"
-  },
-  {
-    "name": "Milkboy",
-    "id": "milkboy-south-street",
-    "address": "401 South Street, Philadelphia, PA",
-    "neighborhood": "South Street",
-    "lat": 39.941703,
-    "lng": -75.149245,
-    "phone": "+1 215-925-6455",
-    "website": "https://www.milkboy.tv/southstreet",
-    "hours": {
-      "Monday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Tuesday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Sunday": {
-        "open": "11:00 AM",
-        "close": "12:00 AM"
-      },
-      "Wednesday": {
-        "open": "11:00 AM",
-        "close": "1:00 PM"
-      },
-      "Thursday": {
-        "open": "11:00 AM",
-        "close": "1:00 PM"
-      },
-      "Friday": {
-        "open": "11:00 AM",
-        "close": "1:00 PM"
-      },
-      "Saturday": {
-        "open": "11:00 AM",
-        "close": "1:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/1167079387"
+    "osmId": "node/2876251699",
+    "review": "pending",
+    "reviewId": "12-steps-down@39.9391,-75.1577",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Copabanana",
@@ -11953,7 +9821,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1424271155"
+    "osmId": "node/1424271155",
+    "review": "pending",
+    "reviewId": "copabanana@39.9415,-75.1491",
+    "instagram": "https://www.instagram.com/copabananaucity/",
+    "facebook": "https://www.facebook.com/Copabanana-114230395275750/",
+    "tiktok": ""
   },
   {
     "name": "Oneal's Pub",
@@ -11989,7 +9862,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1712035844"
+    "osmId": "node/1712035844",
+    "review": "pending",
+    "reviewId": "oneal-s-pub@39.9411,-75.1476"
   },
   {
     "name": "Val's Lesbian Bar",
@@ -12000,7 +9875,9 @@
     "lng": -75.147544,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13646814508"
+    "osmId": "node/13646814508",
+    "review": "pending",
+    "reviewId": "val-s-lesbian-bar@39.9412,-75.1475"
   },
   {
     "name": "Prime Fusion Afro Grill and Lounge",
@@ -12013,7 +9890,9 @@
     "website": "https://primefusionlounge.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/589737134"
+    "osmId": "way/589737134",
+    "review": "pending",
+    "reviewId": "prime-fusion-afro-grill-and-lounge@39.9428,-75.1833"
   },
   {
     "name": "Grace Tavern",
@@ -12024,7 +9903,9 @@
     "lng": -75.17968,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/649984278"
+    "osmId": "node/649984278",
+    "review": "pending",
+    "reviewId": "grace-tavern@39.9451,-75.1797"
   },
   {
     "name": "Ten Stone",
@@ -12069,7 +9950,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/5631483014"
+    "osmId": "node/5631483014",
+    "facebook": "https://www.facebook.com/Ten-Stone-104340202993680/",
+    "review": "pending",
+    "reviewId": "ten-stone@39.9451,-75.1769",
+    "instagram": "",
+    "tiktok": ""
   },
   {
     "name": "PHS Pop Up Garden",
@@ -12082,7 +9968,9 @@
     "website": "https://phsonline.org/popups/southstreet",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/692349346"
+    "osmId": "way/692349346",
+    "review": "pending",
+    "reviewId": "phs-pop-up-garden@39.9436,-75.1670"
   },
   {
     "name": "Paulie Gee's Soul City",
@@ -12119,7 +10007,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2040315443"
+    "osmId": "node/2040315443",
+    "review": "pending",
+    "reviewId": "paulie-gee-s-soul-city@39.9448,-75.1632",
+    "instagram": "https://www.instagram.com/pauliegeessoulcityslice/",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Dirty Franks",
@@ -12130,7 +10023,9 @@
     "lng": -75.162776,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/4175144191"
+    "osmId": "node/4175144191",
+    "review": "pending",
+    "reviewId": "dirty-franks@39.9454,-75.1628"
   },
   {
     "name": "A Man Full of Trouble",
@@ -12141,7 +10036,9 @@
     "lng": -75.144606,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13987029531"
+    "osmId": "node/13987029531",
+    "review": "pending",
+    "reviewId": "a-man-full-of-trouble@39.9445,-75.1446"
   },
   {
     "name": "Monk's Cafe",
@@ -12185,7 +10082,13 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/4949327723"
+    "osmId": "node/4949327723",
+    "review": "pending",
+    "reviewId": "monk-s-cafe@39.9477,-75.1681",
+    "instagram": "https://www.instagram.com/monkscafephilly/",
+    "facebook": "https://www.facebook.com/Monks-Cafe-303948509760396/",
+    "tiktok": "",
+    "hh_menu": "https://monkscafe.com/menu"
   },
   {
     "name": "ASCII Cup XLI",
@@ -12207,7 +10110,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/7431800654"
+    "osmId": "node/7431800654",
+    "review": "pending",
+    "reviewId": "ascii-cup-xli@39.9473,-75.1667"
   },
   {
     "name": "Stir Lounge",
@@ -12218,7 +10123,9 @@
     "lng": -75.16957,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13911519701"
+    "osmId": "node/13911519701",
+    "review": "pending",
+    "reviewId": "stir-lounge@39.9495,-75.1696"
   },
   {
     "name": "Misconduct Tavern",
@@ -12231,7 +10138,12 @@
     "website": "https://misconducttavern.com/rittenhouse/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/334658102"
+    "osmId": "way/334658102",
+    "facebook": "https://www.facebook.com/misconductphl/",
+    "review": "pending",
+    "reviewId": "misconduct-tavern@39.9487,-75.1666",
+    "instagram": "",
+    "tiktok": ""
   },
   {
     "name": "Walnut Garden",
@@ -12275,7 +10187,13 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/1099974343"
+    "osmId": "way/1099974343",
+    "instagram": "https://www.instagram.com/walnutphl/",
+    "facebook": "https://www.facebook.com/walnutphl/",
+    "review": "pending",
+    "reviewId": "walnut-garden@39.9497,-75.1697",
+    "tiktok": "",
+    "hh_menu": "https://www.walnutphl.com/menu"
   },
   {
     "name": "Fado",
@@ -12287,7 +10205,9 @@
     "website": "https://www.fadoirishpub.com/philadelphia/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2457190028"
+    "osmId": "node/2457190028",
+    "review": "pending",
+    "reviewId": "fado@39.9483,-75.1664"
   },
   {
     "name": "Woody's Bar",
@@ -12299,7 +10219,12 @@
     "website": "https://woodysbar.com",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2822025477"
+    "osmId": "node/2822025477",
+    "review": "pending",
+    "reviewId": "woody-s-bar@39.9488,-75.1623",
+    "instagram": "https://www.instagram.com/woodysphl/",
+    "facebook": "https://www.facebook.com/woodysphilly/",
+    "tiktok": ""
   },
   {
     "name": "Writer's Block Rehab",
@@ -12311,7 +10236,9 @@
     "phone": "+1-267-534-3134",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/5861898622"
+    "osmId": "node/5861898622",
+    "review": "pending",
+    "reviewId": "writer-s-block-rehab@39.9463,-75.1635"
   },
   {
     "name": "Howl at the Moon",
@@ -12340,7 +10267,13 @@
     "hoursNote": "Mo-We,Su \"open for events\"; Th 19:00-26:00; Fr-Sa 18:00-26:00",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6597387162"
+    "osmId": "node/6597387162",
+    "review": "pending",
+    "reviewId": "howl-at-the-moon@39.9477,-75.1665",
+    "instagram": "https://www.instagram.com/howlatthemoon/",
+    "facebook": "https://www.facebook.com/howlatthemoonusa/",
+    "tiktok": "https://www.tiktok.com/@howlatthemoonusa",
+    "happyHourUrl": "https://home.howlatthemoon.com/happy-hour/"
   },
   {
     "name": "Grandma's",
@@ -12386,7 +10319,12 @@
     "hoursNote": "Tu-Th,Su 11:30-23:30; Fr-Sa 12:00-24:00,00:00-00:30; Mo 11:30-22:00",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12250890612"
+    "osmId": "node/12250890612",
+    "review": "pending",
+    "reviewId": "grandma-s@39.9490,-75.1624",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Varga",
@@ -12430,7 +10368,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1034425431"
+    "osmId": "node/1034425431",
+    "facebook": "https://www.facebook.com/vargabar/",
+    "review": "pending",
+    "reviewId": "varga@39.9462,-75.1577",
+    "instagram": "",
+    "tiktok": ""
   },
   {
     "name": "Finn McCools Ale House",
@@ -12443,7 +10386,9 @@
     "website": "https://www.finnmccoolsphilly.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3548911781"
+    "osmId": "node/3548911781",
+    "review": "pending",
+    "reviewId": "finn-mccools-ale-house@39.9497,-75.1605"
   },
   {
     "name": "Ubar",
@@ -12487,7 +10432,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6222237222"
+    "osmId": "node/6222237222",
+    "review": "pending",
+    "reviewId": "ubar@39.9478,-75.1615",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Little Big Planet",
@@ -12499,7 +10449,9 @@
     "website": "https://www.instagram.com/lbp.phl",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/14071748046"
+    "osmId": "node/14071748046",
+    "review": "pending",
+    "reviewId": "little-big-planet@39.9490,-75.1601"
   },
   {
     "name": "Bodega",
@@ -12510,7 +10462,9 @@
     "lng": -75.16161,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/14272095904"
+    "osmId": "node/14272095904",
+    "review": "pending",
+    "reviewId": "bodega@39.9491,-75.1616"
   },
   {
     "name": "Fergie's Pub",
@@ -12523,7 +10477,13 @@
     "website": "http://www.fergies.com",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/333012788"
+    "osmId": "way/333012788",
+    "review": "pending",
+    "reviewId": "fergie-s-pub@39.9496,-75.1612",
+    "instagram": "https://www.instagram.com/fergiespub/",
+    "facebook": "https://www.facebook.com/FergiesPhilly/",
+    "tiktok": "",
+    "hh_menu": "http://www.fergies.com/menu"
   },
   {
     "name": "Rotten Ralph's Pub & Eatery",
@@ -12559,7 +10519,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3470849327"
+    "osmId": "node/3470849327",
+    "review": "pending",
+    "reviewId": "rotten-ralph-s-pub-eatery@39.9485,-75.1442"
   },
   {
     "name": "Brownie's Pub",
@@ -12570,7 +10532,9 @@
     "lng": -75.144108,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3470849334"
+    "osmId": "node/3470849334",
+    "review": "pending",
+    "reviewId": "brownie-s-pub@39.9488,-75.1441"
   },
   {
     "name": "The Plough & the Stars",
@@ -12606,7 +10570,13 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3470849335"
+    "osmId": "node/3470849335",
+    "instagram": "https://www.instagram.com/theploughphilly/",
+    "review": "pending",
+    "reviewId": "the-plough-the-stars@39.9487,-75.1439",
+    "facebook": "https://www.facebook.com/ploughandthestars/",
+    "tiktok": "",
+    "hh_menu": "https://ploughstars.com/menu"
   },
   {
     "name": "The Olde Bar",
@@ -12651,7 +10621,9 @@
     "hoursNote": "Mo-Fr 16:00-22:00; Sa-Su 12:00-15:00,16:00-22:00",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6625360703"
+    "osmId": "node/6625360703",
+    "review": "pending",
+    "reviewId": "the-olde-bar@39.9469,-75.1441"
   },
   {
     "name": "Buffalo Billiards",
@@ -12687,7 +10659,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/11020598865"
+    "osmId": "node/11020598865",
+    "instagram": "https://www.instagram.com/buffalo_billiards/",
+    "review": "pending",
+    "reviewId": "buffalo-billiards@39.9481,-75.1433",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Society Commons",
@@ -12701,7 +10678,9 @@
     "website": "https://www.marriott.com/en-us/hotels/phlmo-philadelphia-marriott-old-city/dining/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12229584188"
+    "osmId": "node/12229584188",
+    "review": "pending",
+    "reviewId": "society-commons@39.9463,-75.1435"
   },
   {
     "name": "Old City Beer Garden",
@@ -12729,7 +10708,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/963498924"
+    "osmId": "way/963498924",
+    "instagram": "https://www.instagram.com/ocbeergarden/",
+    "facebook": "https://www.facebook.com/oldcitybeergarden/",
+    "review": "pending",
+    "reviewId": "old-city-beer-garden@39.9497,-75.1454",
+    "tiktok": ""
   },
   {
     "name": "Brasil's Nightclub",
@@ -12742,7 +10726,13 @@
     "website": "https://brasilsnightclub-philly.com",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/4779956683"
+    "osmId": "node/4779956683",
+    "instagram": "https://www.instagram.com/brasils_night_club_/",
+    "review": "pending",
+    "reviewId": "brasil-s-nightclub@39.9482,-75.1431",
+    "facebook": "https://www.facebook.com/brasilsnightclub/",
+    "tiktok": "",
+    "hh_menu": "https://brasilsnightclub-philly.com/menu/"
   },
   {
     "name": "The Post",
@@ -12786,7 +10776,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/10682250887"
+    "osmId": "node/10682250887",
+    "review": "pending",
+    "reviewId": "the-post@39.9528,-75.1837"
   },
   {
     "name": "Human Robot",
@@ -12797,7 +10789,9 @@
     "lng": -75.180081,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/11897497290"
+    "osmId": "node/11897497290",
+    "review": "pending",
+    "reviewId": "human-robot@39.9515,-75.1801"
   },
   {
     "name": "Bonner's Irish Pub",
@@ -12809,7 +10803,10 @@
     "phone": "+1 215-567-5748",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/350991334"
+    "osmId": "way/350991334",
+    "instagram": "https://www.instagram.com/bonnersirishpub/",
+    "review": "pending",
+    "reviewId": "bonner-s-irish-pub@39.9520,-75.1785"
   },
   {
     "name": "Mix Bar & Grill",
@@ -12854,7 +10851,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1033935437"
+    "osmId": "node/1033935437",
+    "review": "pending",
+    "reviewId": "mix-bar-grill@39.9524,-75.1755"
   },
   {
     "name": "The Irish Pub",
@@ -12865,7 +10864,9 @@
     "lng": -75.174018,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3094702133"
+    "osmId": "node/3094702133",
+    "review": "pending",
+    "reviewId": "the-irish-pub@39.9507,-75.1740"
   },
   {
     "name": "Bar210",
@@ -12902,7 +10903,9 @@
     "hoursNote": "Mo-Tu off; We-Th 17:00-21:00; Fr-Sa 14:00-21:30; Su 14:00-21:00",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/8410340130"
+    "osmId": "node/8410340130",
+    "review": "pending",
+    "reviewId": "bar210@39.9500,-75.1732"
   },
   {
     "name": "The Library Bar",
@@ -12946,7 +10949,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/8410340131"
+    "osmId": "node/8410340131",
+    "review": "pending",
+    "reviewId": "the-library-bar@39.9500,-75.1731"
   },
   {
     "name": "Good Good Things",
@@ -12957,7 +10962,9 @@
     "lng": -75.175152,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12630165227"
+    "osmId": "node/12630165227",
+    "review": "pending",
+    "reviewId": "good-good-things@39.9531,-75.1752"
   },
   {
     "name": "Devil's Alley Bar & Grill",
@@ -13002,7 +11009,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13608369336"
+    "osmId": "node/13608369336",
+    "review": "pending",
+    "reviewId": "devil-s-alley-bar-grill@39.9520,-75.1722",
+    "instagram": "https://www.instagram.com/devilsalley215/",
+    "facebook": "https://www.facebook.com/111382377171/",
+    "tiktok": ""
   },
   {
     "name": "Oscar's Tavern",
@@ -13014,7 +11026,9 @@
     "phone": "+1-215-972-9938",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/4175142992"
+    "osmId": "node/4175142992",
+    "review": "pending",
+    "reviewId": "oscar-s-tavern@39.9504,-75.1668"
   },
   {
     "name": "Bar Bombon",
@@ -13060,7 +11074,13 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/4514675789"
+    "osmId": "node/4514675789",
+    "instagram": "https://www.instagram.com/barbombon/",
+    "review": "pending",
+    "reviewId": "bar-bombon@39.9506,-75.1704",
+    "facebook": "",
+    "tiktok": "",
+    "happyHourUrl": "https://barbombon.com/wp-content/uploads/2026/08/BBB_Happy-Hour-Menu_DIGITAL_08.2026.pdf"
   },
   {
     "name": "Cleavers",
@@ -13104,7 +11124,13 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6327451791"
+    "osmId": "node/6327451791",
+    "facebook": "https://www.facebook.com/cleaversphilly/",
+    "review": "pending",
+    "reviewId": "cleavers@39.9514,-75.1705",
+    "instagram": "https://www.instagram.com/cleaversphilly/",
+    "tiktok": "",
+    "hh_menu": "https://www.cleaversphilly.com/menu.php"
   },
   {
     "name": "Blue Bird Distilling - Center City Tasting Room",
@@ -13116,7 +11142,9 @@
     "website": "https://bluebirddistilling.com/center-city/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/8591425502"
+    "osmId": "node/8591425502",
+    "review": "pending",
+    "reviewId": "blue-bird-distilling-center-city-tasting-room@39.9522,-75.1683"
   },
   {
     "name": "Tapster",
@@ -13159,7 +11187,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12228642803"
+    "osmId": "node/12228642803",
+    "review": "pending",
+    "reviewId": "tapster@39.9506,-75.1675",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Lucky Strike",
@@ -13191,7 +11224,13 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2256040057"
+    "osmId": "node/2256040057",
+    "instagram": "https://www.instagram.com/luckystrikeph/",
+    "facebook": "https://www.facebook.com/LuckyStrikePhiladelphia/",
+    "review": "pending",
+    "reviewId": "lucky-strike@39.9507,-75.1633",
+    "tiktok": "",
+    "hh_menu": "https://www.luckystrikeent.com/en/location/lucky-strike-philadelphia/menu"
   },
   {
     "name": "Tradesman's",
@@ -13223,7 +11262,10 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3527163511"
+    "osmId": "node/3527163511",
+    "instagram": "https://www.instagram.com/tradesmansphl/",
+    "review": "pending",
+    "reviewId": "tradesman-s@39.9506,-75.1627"
   },
   {
     "name": "Brü Craft & Wurst",
@@ -13268,7 +11310,10 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3527163512"
+    "osmId": "node/3527163512",
+    "instagram": "https://www.instagram.com/bruphilly/",
+    "review": "pending",
+    "reviewId": "br-craft-wurst@39.9506,-75.1625"
   },
   {
     "name": "U-Bahn",
@@ -13292,7 +11337,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3892460932"
+    "osmId": "node/3892460932",
+    "instagram": "https://www.instagram.com/ubahnphilly/",
+    "review": "pending",
+    "reviewId": "u-bahn@39.9506,-75.1626",
+    "facebook": "https://www.facebook.com/UBahnPhilly/",
+    "tiktok": ""
   },
   {
     "name": "Barcade",
@@ -13335,7 +11385,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/11901925862"
+    "osmId": "node/11901925862",
+    "review": "pending",
+    "reviewId": "barcade@39.9506,-75.1629"
   },
   {
     "name": "McGillin's Olde Ale House",
@@ -13348,7 +11400,13 @@
     "website": "https://mcgillins.com",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/333012793"
+    "osmId": "way/333012793",
+    "review": "pending",
+    "reviewId": "mcgillin-s-olde-ale-house@39.9502,-75.1626",
+    "instagram": "https://www.instagram.com/mcgillinsoldealehouse/",
+    "facebook": "https://www.facebook.com/McGillins/",
+    "tiktok": "",
+    "hh_menu": "https://mcgillins.com/menu/"
   },
   {
     "name": "Fieldhouse Philadelphia",
@@ -13359,7 +11417,9 @@
     "lng": -75.159239,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1518109393"
+    "osmId": "node/1518109393",
+    "review": "pending",
+    "reviewId": "fieldhouse-philadelphia@39.9530,-75.1592"
   },
   {
     "name": "Iron Hill Brewery",
@@ -13372,7 +11432,14 @@
     "website": "https://ironhillbrewery.us/our-locations/center-city/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6448326618"
+    "osmId": "node/6448326618",
+    "review": "pending",
+    "reviewId": "iron-hill-brewery@39.9517,-75.1596",
+    "instagram": "https://www.instagram.com/ironhillbrewery/",
+    "facebook": "https://www.facebook.com/IronHillBrewery/",
+    "tiktok": "https://www.tiktok.com/@ironhillbrewery",
+    "hh_menu": "https://ironhillbrewery.us/menu/best-food-menu",
+    "happyHourUrl": "https://ironhillbrewery.us/menu/best-food-menu#happy-hour"
   },
   {
     "name": "The Monto",
@@ -13385,7 +11452,13 @@
     "website": "https://themontophilly.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3896676608"
+    "osmId": "node/3896676608",
+    "facebook": "https://www.facebook.com/themontophilly/",
+    "review": "pending",
+    "reviewId": "the-monto@39.9499,-75.1447",
+    "instagram": "https://www.instagram.com/themontophilly/",
+    "tiktok": "",
+    "hh_menu": "https://themontophilly.com/menu"
   },
   {
     "name": "Good Good Things Bar",
@@ -13396,7 +11469,9 @@
     "lng": -75.175646,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12630165226"
+    "osmId": "node/12630165226",
+    "review": "pending",
+    "reviewId": "good-good-things-bar@39.9537,-75.1756"
   },
   {
     "name": "Victory Brewing Company",
@@ -13441,7 +11516,10 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/11068025194"
+    "osmId": "node/11068025194",
+    "facebook": "https://www.facebook.com/victorytaproomPHL/",
+    "review": "pending",
+    "reviewId": "victory-brewing-company@39.9562,-75.1687"
   },
   {
     "name": "Uptown Beer Garden",
@@ -13453,7 +11531,12 @@
     "website": "http://www.uptownbeer.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/14316378101"
+    "osmId": "node/14316378101",
+    "review": "pending",
+    "reviewId": "uptown-beer-garden@39.9534,-75.1657",
+    "instagram": "https://www.instagram.com/uptownbeergarden/",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Bar Ly",
@@ -13488,7 +11571,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6417151886"
+    "osmId": "node/6417151886",
+    "review": "pending",
+    "reviewId": "bar-ly@39.9541,-75.1576"
   },
   {
     "name": "KTV",
@@ -13532,7 +11617,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6556392900"
+    "osmId": "node/6556392900",
+    "review": "pending",
+    "reviewId": "ktv@39.9539,-75.1574"
   },
   {
     "name": "Tango",
@@ -13544,7 +11631,9 @@
     "phone": "+1-215-925-8100",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6556392908"
+    "osmId": "node/6556392908",
+    "review": "pending",
+    "reviewId": "tango@39.9539,-75.1572"
   },
   {
     "name": "Chinatown Beer Garden",
@@ -13555,7 +11644,9 @@
     "lng": -75.157643,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/1554282902"
+    "osmId": "way/1554282902",
+    "review": "pending",
+    "reviewId": "chinatown-beer-garden@39.9560,-75.1576"
   },
   {
     "name": "Race Street Cafe",
@@ -13600,7 +11691,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/10574765233"
+    "osmId": "node/10574765233",
+    "review": "pending",
+    "reviewId": "race-street-cafe@39.9537,-75.1434",
+    "instagram": "https://www.instagram.com/racestreetcafe/",
+    "facebook": "https://www.facebook.com/147558065273621/",
+    "tiktok": ""
   },
   {
     "name": "Paddy’s",
@@ -13612,7 +11708,12 @@
     "website": "http://paddyspuboldcity.com",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12069137869"
+    "osmId": "node/12069137869",
+    "review": "pending",
+    "reviewId": "paddy-s@39.9538,-75.1440",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Love City Brewing",
@@ -13625,7 +11726,12 @@
     "website": "https://www.lovecitybrewing.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/7402711440"
+    "osmId": "node/7402711440",
+    "review": "pending",
+    "reviewId": "love-city-brewing@39.9603,-75.1555",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "The Trestle Inn",
@@ -13638,7 +11744,12 @@
     "website": "https://thetrestleinn.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/1099888899"
+    "osmId": "way/1099888899",
+    "review": "pending",
+    "reviewId": "the-trestle-inn@39.9588,-75.1565",
+    "instagram": "https://www.instagram.com/thetrestlespecials/",
+    "facebook": "https://www.facebook.com/TheTrestleInn/",
+    "tiktok": ""
   },
   {
     "name": "JD McGillicuddy's",
@@ -13651,7 +11762,12 @@
     "website": "https://www.jdmcgillicuddys.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1073734567"
+    "osmId": "node/1073734567",
+    "review": "pending",
+    "reviewId": "jd-mcgillicuddy-s@39.9592,-75.1501",
+    "instagram": "https://www.instagram.com/jdmcgillicuddys_brookline/",
+    "facebook": "https://www.facebook.com/JDBrookline/",
+    "tiktok": ""
   },
   {
     "name": "Rodin Garden Bar",
@@ -13663,7 +11779,12 @@
     "website": "https://rodinmuseum.org/visit/garden-bar",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12057913791"
+    "osmId": "node/12057913791",
+    "review": "pending",
+    "reviewId": "rodin-garden-bar@39.9618,-75.1740",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Triple Bottom Brewing",
@@ -13700,7 +11821,12 @@
     "hoursNote": "Mo-Tu off; We-Fr 15:00-22:00; Sa 12:00-22:00; Su 12:00-19:00",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/335078433"
+    "osmId": "way/335078433",
+    "instagram": "https://www.instagram.com/triplebottombrewing/",
+    "review": "pending",
+    "reviewId": "triple-bottom-brewing@39.9621,-75.1534",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Finnigan's Wake",
@@ -13713,51 +11839,12 @@
     "website": "https://www.finnigans.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2613854617"
-  },
-  {
-    "name": "Yards Brewing",
-    "id": "yards-brewing-company",
-    "address": "500 Spring Garden Street, Philadelphia, PA 19123",
-    "neighborhood": "Northern Liberties",
-    "lat": 39.960644,
-    "lng": -75.147227,
-    "phone": "+1-215-525-0175",
-    "website": "https://yardsbrewing.com/",
-    "hours": {
-      "Sunday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Monday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "11:30 AM",
-        "close": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "11:30 AM",
-        "close": "11:00 PM"
-      },
-      "Friday": {
-        "open": "11:30 AM",
-        "close": "11:00 PM"
-      },
-      "Saturday": {
-        "open": "11:30 AM",
-        "close": "11:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/12989799655"
+    "osmId": "node/2613854617",
+    "review": "pending",
+    "reviewId": "finnigan-s-wake@39.9610,-75.1432",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "The Druid's Keep",
@@ -13769,7 +11856,9 @@
     "phone": "+1 215-413-0455",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2613465619"
+    "osmId": "node/2613465619",
+    "review": "pending",
+    "reviewId": "the-druid-s-keep@39.9628,-75.1400"
   },
   {
     "name": "Bourbon & Branch",
@@ -13813,7 +11902,13 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2613831462"
+    "osmId": "node/2613831462",
+    "review": "pending",
+    "reviewId": "bourbon-branch@39.9621,-75.1409",
+    "instagram": "https://www.instagram.com/bourbonandbranch/",
+    "facebook": "https://www.facebook.com/bourbonandbranchphilly/",
+    "tiktok": "",
+    "happyHourUrl": "https://bourbonandbranchphilly.com/happyhour/"
   },
   {
     "name": "The 700",
@@ -13826,7 +11921,12 @@
     "website": "https://philly700.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12228786312"
+    "osmId": "node/12228786312",
+    "review": "pending",
+    "reviewId": "the-700@39.9620,-75.1414",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Mainstay Independent Brewing Company",
@@ -13839,7 +11939,12 @@
     "website": "https://mainstaybrewing.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/7383531794"
+    "osmId": "node/7383531794",
+    "facebook": "https://www.facebook.com/MainstayIndependent/",
+    "review": "pending",
+    "reviewId": "mainstay-independent-brewing-company@39.9624,-75.1358",
+    "instagram": "https://www.instagram.com/mainstayindependent/",
+    "tiktok": ""
   },
   {
     "name": "Craft Hall",
@@ -13867,7 +11972,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13607527781"
+    "osmId": "node/13607527781",
+    "review": "pending",
+    "reviewId": "craft-hall@39.9626,-75.1358",
+    "instagram": "https://www.instagram.com/mainstayindependent/",
+    "facebook": "https://www.facebook.com/MainstayIndependent/",
+    "tiktok": ""
   },
   {
     "name": "Bardot",
@@ -13880,7 +11990,9 @@
     "website": "https://m.facebook.com/people/Bardot-Cafe/100063457602918/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/11908737571"
+    "osmId": "node/11908737571",
+    "review": "pending",
+    "reviewId": "bardot@39.9664,-75.1455"
   },
   {
     "name": "Gunner's Run",
@@ -13924,7 +12036,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1475230378"
+    "osmId": "node/1475230378",
+    "review": "pending",
+    "reviewId": "gunner-s-run@39.9663,-75.1400"
   },
   {
     "name": "North Bowl",
@@ -13937,7 +12051,12 @@
     "website": "https://www.northbowlphilly.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2699346739"
+    "osmId": "node/2699346739",
+    "review": "pending",
+    "reviewId": "north-bowl@39.9645,-75.1403",
+    "instagram": "https://www.instagram.com/northbowlphilly/",
+    "facebook": "https://www.facebook.com/northbowlphilly/",
+    "tiktok": ""
   },
   {
     "name": "Crabby Cafe & Sports Bar",
@@ -13979,7 +12098,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/5258029217"
+    "osmId": "node/5258029217",
+    "review": "pending",
+    "reviewId": "crabby-cafe-sports-bar@39.9661,-75.1393"
   },
   {
     "name": "Ortlieb's Lounge",
@@ -14007,7 +12128,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/966635306"
+    "osmId": "way/966635306",
+    "review": "pending",
+    "reviewId": "ortlieb-s-lounge@39.9645,-75.1423",
+    "instagram": "https://www.instagram.com/ortliebsphilly/",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Philadelphia Distilling",
@@ -14038,7 +12164,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/7383548287"
+    "osmId": "node/7383548287",
+    "review": "pending",
+    "reviewId": "philadelphia-distilling@39.9656,-75.1354",
+    "instagram": "https://www.instagram.com/philadelphiadistilling/",
+    "facebook": "https://www.facebook.com/PhiladelphiaDistilling/",
+    "tiktok": ""
   },
   {
     "name": "Ajax Hall",
@@ -14049,7 +12180,9 @@
     "lng": -75.13497,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/7383548302"
+    "osmId": "node/7383548302",
+    "review": "pending",
+    "reviewId": "ajax-hall@39.9655,-75.1350"
   },
   {
     "name": "Other Half Brewing",
@@ -14093,7 +12226,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/7383548306"
+    "osmId": "node/7383548306",
+    "review": "pending",
+    "reviewId": "other-half-brewing@39.9649,-75.1357",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "The Fire",
@@ -14104,7 +12242,9 @@
     "lng": -75.14353,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1712067122"
+    "osmId": "node/1712067122",
+    "review": "pending",
+    "reviewId": "the-fire@39.9699,-75.1435"
   },
   {
     "name": "Frankford Hall",
@@ -14117,7 +12257,12 @@
     "website": "https://frankfordhall.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3306921057"
+    "osmId": "node/3306921057",
+    "review": "pending",
+    "reviewId": "frankford-hall@39.9695,-75.1347",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "R&D Cocktail Bar",
@@ -14128,7 +12273,9 @@
     "lng": -75.134561,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/8439601863"
+    "osmId": "node/8439601863",
+    "review": "pending",
+    "reviewId": "r-d-cocktail-bar@39.9692,-75.1346"
   },
   {
     "name": "Two Robbers Spirits Company",
@@ -14140,18 +12287,12 @@
     "website": "https://tworobbers.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/11950978069"
-  },
-  {
-    "name": "Johnny Brenda's",
-    "id": "johnny-brenda-s-tavern",
-    "address": "1201 Frankford Avenue, Philadelphia, PA 19125",
-    "neighborhood": "South Street",
-    "lat": 39.969072,
-    "lng": -75.134261,
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/12068420908"
+    "osmId": "node/11950978069",
+    "review": "pending",
+    "reviewId": "two-robbers-spirits-company@39.9696,-75.1343",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Fishtown Tavern",
@@ -14193,7 +12334,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12068573588"
+    "osmId": "node/12068573588",
+    "review": "pending",
+    "reviewId": "fishtown-tavern@39.9705,-75.1343"
   },
   {
     "name": "Garage Fishtown",
@@ -14204,7 +12347,9 @@
     "lng": -75.134171,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/909177961"
+    "osmId": "way/909177961",
+    "review": "pending",
+    "reviewId": "garage-fishtown@39.9686,-75.1342"
   },
   {
     "name": "JJ Mallons",
@@ -14215,7 +12360,9 @@
     "lng": -75.136143,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/1107321334"
+    "osmId": "way/1107321334",
+    "review": "pending",
+    "reviewId": "jj-mallons@39.9687,-75.1361"
   },
   {
     "name": "The El Bar",
@@ -14258,7 +12405,9 @@
     "hoursNote": "Mo-Su 00:00-02:00,11:00-24:00",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/401910417"
+    "osmId": "way/401910417",
+    "review": "pending",
+    "reviewId": "the-el-bar@39.9718,-75.1355"
   },
   {
     "name": "Saint Benjamin Brewing Co",
@@ -14269,7 +12418,9 @@
     "lng": -75.147502,
     "cuisine": "Brewery",
     "source": "openbrewerydb",
-    "verified": "2026-11-29"
+    "verified": "2026-11-29",
+    "review": "pending",
+    "reviewId": "saint-benjamin-brewing-co@39.9563,-75.1475"
   },
   {
     "name": "Love City Brewing Company",
@@ -14281,7 +12432,12 @@
     "cuisine": "Brewery",
     "website": "http://www.lovecitybrewing.com",
     "source": "openbrewerydb",
-    "verified": "2026-11-29"
+    "verified": "2026-11-29",
+    "review": "pending",
+    "reviewId": "love-city-brewing-company@39.9607,-75.1551",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Bar Hygge / Brewery Techne",
@@ -14292,7 +12448,9 @@
     "lng": -75.165673,
     "cuisine": "Brewery",
     "source": "openbrewerydb",
-    "verified": "2026-11-29"
+    "verified": "2026-11-29",
+    "review": "pending",
+    "reviewId": "bar-hygge-brewery-techne@39.9671,-75.1657"
   },
   {
     "name": "Second District Brewing Co.",
@@ -14305,7 +12463,13 @@
     "phone": "2155755900",
     "website": "http://seconddistrictbrewing.com",
     "source": "openbrewerydb",
-    "verified": "2026-11-29"
+    "verified": "2026-11-29",
+    "review": "pending",
+    "reviewId": "second-district-brewing-co@39.9268,-75.1730",
+    "instagram": "https://www.instagram.com/seconddistrictbrewing/",
+    "facebook": "https://www.facebook.com/SecondDistrictBrewing/",
+    "tiktok": "",
+    "hh_menu": "https://seconddistrictbrewing.com/menu-2/"
   },
   {
     "name": "Urban Village Brewing Company",
@@ -14318,7 +12482,13 @@
     "phone": "2676871961",
     "website": "http://www.urbanvillagebrewing.com",
     "source": "openbrewerydb",
-    "verified": "2026-11-29"
+    "verified": "2026-11-29",
+    "review": "pending",
+    "reviewId": "urban-village-brewing-company@39.9663,-75.1400",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "hh_menu": "http://www.urbanvillagebrewing.com/menu"
   },
   {
     "name": "Goose Island Philadelphia",
@@ -14329,7 +12499,9 @@
     "lng": -75.135063,
     "cuisine": "Brewery",
     "source": "openbrewerydb",
-    "verified": "2026-11-29"
+    "verified": "2026-11-29",
+    "review": "pending",
+    "reviewId": "goose-island-philadelphia@39.9648,-75.1351"
   },
   {
     "name": "Jaxx Steaks Taproom",
@@ -14375,6 +12547,11 @@
     "hoursSource": "official-site",
     "hoursNote": "Kitchen closes at 10:00 PM. Hours from jaxxsteaktaproom.com.",
     "source": "official-site",
-    "verified": "2026-11-29"
+    "verified": "2026-11-29",
+    "review": "pending",
+    "reviewId": "jaxx-steaks-taproom@39.9316,-75.1490",
+    "instagram": "",
+    "facebook": "https://www.facebook.com/people/",
+    "tiktok": ""
   }
 ]

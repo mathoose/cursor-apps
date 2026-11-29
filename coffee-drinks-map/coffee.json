@@ -173,48 +173,6 @@
     "featureLabel": "Breakfast sandwiches"
   },
   {
-    "id": "bennas-cafe",
-    "name": "Benna's Cafe",
-    "neighborhood": "Passyunk Square",
-    "address": "1236 S 8th St, Philadelphia, PA 19147",
-    "lat": 39.932965,
-    "lng": -75.157769,
-    "website": "https://www.bennasphere.com/",
-    "instagramUrl": "https://www.instagram.com/bennascafe/",
-    "hoursSource": "listing",
-    "hoursNote": "Mon–Fri 7am–2pm · Sat–Sun 8am–2pm",
-    "hours": {
-      "Monday": {
-        "open": "7:00 AM",
-        "close": "2:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "2:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "2:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "2:00 PM"
-      },
-      "Friday": {
-        "open": "7:00 AM",
-        "close": "2:00 PM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "2:00 PM"
-      },
-      "Sunday": {
-        "open": "8:00 AM",
-        "close": "2:00 PM"
-      }
-    }
-  },
-  {
     "id": "brown-street-coffee",
     "name": "Brown Street Coffee",
     "neighborhood": "Fairmount",
@@ -427,51 +385,9 @@
         "open": "7:00 AM",
         "close": "8:00 PM"
       }
-    }
-  },
-  {
-    "id": "chibanos",
-    "name": "Chibanos",
-    "neighborhood": "Washington Square West",
-    "address": "1127 Pine St, Philadelphia, PA 19107",
-    "lat": 39.945146,
-    "lng": -75.160618,
-    "website": "https://www.chibanos.com/",
-    "instagramUrl": "https://www.instagram.com/chibanos_philly/",
-    "hoursSource": "press",
-    "hoursNote": "Wed–Sun 8am–3pm · Mon–Tue closed",
-    "hours": {
-      "Monday": {
-        "closed": true
-      },
-      "Tuesday": {
-        "closed": true
-      },
-      "Wednesday": {
-        "open": "8:00 AM",
-        "close": "3:00 PM"
-      },
-      "Thursday": {
-        "open": "8:00 AM",
-        "close": "3:00 PM"
-      },
-      "Friday": {
-        "open": "8:00 AM",
-        "close": "3:00 PM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "3:00 PM"
-      },
-      "Sunday": {
-        "open": "8:00 AM",
-        "close": "3:00 PM"
-      }
     },
-    "cuisine": "Sandwiches",
-    "description": "Chinese-Cuban breakfast sandwiches. The post calls them slept on. On the pancakes.and.protein.shakes breakfast sandwich list.",
-    "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "id": "coffee-cream-and-dreams",
@@ -603,51 +519,6 @@
     }
   },
   {
-    "id": "drip-vietnamese",
-    "name": "Drip Vietnamese Cafe",
-    "neighborhood": "Chinatown",
-    "address": "225 N 11th St, Philadelphia, PA 19107",
-    "lat": 39.956404,
-    "lng": -75.15717,
-    "website": "",
-    "instagramUrl": "https://www.instagram.com/dripvietcafe/",
-    "hoursSource": "listing",
-    "hoursNote": "Mon–Thu 9am–5pm · Fri–Sun 9am–7pm",
-    "hours": {
-      "Monday": {
-        "open": "9:00 AM",
-        "close": "5:00 PM"
-      },
-      "Tuesday": {
-        "open": "9:00 AM",
-        "close": "5:00 PM"
-      },
-      "Wednesday": {
-        "open": "9:00 AM",
-        "close": "5:00 PM"
-      },
-      "Thursday": {
-        "open": "9:00 AM",
-        "close": "5:00 PM"
-      },
-      "Friday": {
-        "open": "9:00 AM",
-        "close": "7:00 PM"
-      },
-      "Saturday": {
-        "open": "9:00 AM",
-        "close": "7:00 PM"
-      },
-      "Sunday": {
-        "open": "9:00 AM",
-        "close": "7:00 PM"
-      }
-    },
-    "cuisine": "Vietnamese",
-    "osmId": "node/6899331049",
-    "osmVerified": "2026-11-29"
-  },
-  {
     "id": "elixr-12th",
     "name": "Elixr Coffee — 12th St",
     "neighborhood": "Callowhill",
@@ -687,7 +558,13 @@
         "open": "8:00 AM",
         "close": "4:00 PM"
       }
-    }
+    },
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "phone": "+1-239-404-1730",
+    "cuisine": "Coffee Shop",
+    "osmId": "node/8132970517"
   },
   {
     "id": "elixr-16th-market",
@@ -727,7 +604,12 @@
       "Sunday": {
         "closed": true
       }
-    }
+    },
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "cuisine": "Coffee Shop",
+    "osmId": "node/14058971063"
   },
   {
     "id": "elixr-center-city",
@@ -769,7 +651,14 @@
         "open": "7:00 AM",
         "close": "7:00 PM"
       }
-    }
+    },
+    "instagram": "https://www.instagram.com/elixrcoffee/",
+    "facebook": "https://www.facebook.com/ElixrCoffee/",
+    "tiktok": "",
+    "hh_menu": "https://www.elixrpickup.com/?location=11ea67b9aa07e0cca76c0cc47a2b1e8c",
+    "phone": "+1-239-404-1730",
+    "cuisine": "Coffee Shop",
+    "osmId": "node/3531082345"
   },
   {
     "id": "elixr-west-philly",
@@ -808,60 +697,6 @@
       },
       "Sunday": {
         "closed": true
-      }
-    }
-  },
-  {
-    "id": "enswell",
-    "name": "Enswell",
-    "neighborhood": "Rittenhouse",
-    "address": "1528 Spruce St, Philadelphia, PA 19102",
-    "lat": 39.94725,
-    "lng": -75.167748,
-    "website": "https://www.enswellphilly.com/",
-    "instagramUrl": "https://www.instagram.com/enswellphilly/",
-    "hoursSource": "official",
-    "hoursNote": "Cafe Mon–Fri 7am–3pm, Sat–Sun 8am–3pm · Dinner Mon–Thu 4:30–9:30pm, Fri–Sat 4:30–10pm · Bar until 10pm (Fri–Sat 10:30pm) · Sun evenings closed",
-    "hours": {
-      "Monday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM",
-        "open2": "4:30 PM",
-        "close2": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM",
-        "open2": "4:30 PM",
-        "close2": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM",
-        "open2": "4:30 PM",
-        "close2": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM",
-        "open2": "4:30 PM",
-        "close2": "10:00 PM"
-      },
-      "Friday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM",
-        "open2": "4:30 PM",
-        "close2": "10:30 PM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "3:00 PM",
-        "open2": "4:30 PM",
-        "close2": "10:30 PM"
-      },
-      "Sunday": {
-        "open": "8:00 AM",
-        "close": "3:00 PM"
       }
     }
   },
@@ -1259,7 +1094,8 @@
     "phone": "+1 267-773-7109",
     "cuisine": "Coffee Shop",
     "osmId": "node/11904652055",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/groundup1926/"
   },
   {
     "id": "habitat-coffee",
@@ -1304,7 +1140,8 @@
     },
     "cuisine": "Coffee Shop",
     "osmId": "node/2460899138",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": ""
   },
   {
     "id": "hannah-k-cafe",
@@ -1439,7 +1276,9 @@
         "open2": "6:00 PM",
         "close2": "11:00 PM"
       }
-    }
+    },
+    "cuisine": "Coffee Shop",
+    "osmId": "node/12363547866"
   },
   {
     "id": "hive-cafe",
@@ -1612,7 +1451,10 @@
         "open": "6:00 AM",
         "close": "6:00 PM"
       }
-    }
+    },
+    "phone": "+1 267-479-1600",
+    "cuisine": "Coffee Shop",
+    "osmId": "node/3306921056"
   },
   {
     "id": "la-colombe-rittenhouse",
@@ -1654,7 +1496,10 @@
         "open": "6:00 AM",
         "close": "7:00 PM"
       }
-    }
+    },
+    "phone": "+1 215-563-0860",
+    "cuisine": "Coffee Shop",
+    "osmId": "node/5796170555"
   },
   {
     "id": "la-jefa",
@@ -1820,7 +1665,9 @@
         "open": "7:00 AM",
         "close": "2:00 PM"
       }
-    }
+    },
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "id": "little-susies-front",
@@ -1862,7 +1709,9 @@
         "open": "7:00 AM",
         "close": "2:00 PM"
       }
-    }
+    },
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "id": "little-susies-old-city",
@@ -1904,7 +1753,13 @@
         "open": "7:00 AM",
         "close": "2:00 PM"
       }
-    }
+    },
+    "facebook": "",
+    "tiktok": "",
+    "instagram": "https://www.instagram.com/littlesusies/",
+    "phone": "+1 215-560-8111",
+    "cuisine": "Ice Cream",
+    "osmId": "node/6223870593"
   },
   {
     "id": "little-susies-chadwick",
@@ -1946,7 +1801,12 @@
         "open": "7:00 AM",
         "close": "2:00 PM"
       }
-    }
+    },
+    "facebook": "",
+    "tiktok": "",
+    "instagram": "",
+    "phone": "+1 215-218-0808",
+    "osmId": "node/2699970282"
   },
   {
     "id": "lucky-goat-coffee",
@@ -2379,48 +2239,6 @@
     "osmVerified": "2026-11-29"
   },
   {
-    "id": "musette-fairmount",
-    "name": "Musette — Fairmount",
-    "neighborhood": "Fairmount",
-    "address": "2441 Aspen St, Philadelphia, PA 19130",
-    "lat": 39.969012,
-    "lng": -75.17817,
-    "website": "https://www.musettephiladelphia.com/",
-    "instagramUrl": "https://www.instagram.com/cafe_musette/",
-    "hoursSource": "press",
-    "hoursNote": "Mon–Fri ~7am–4pm · Sat–Sun ~8am–5pm (listings)",
-    "hours": {
-      "Monday": {
-        "open": "7:00 AM",
-        "close": "4:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "4:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "4:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "4:00 PM"
-      },
-      "Friday": {
-        "open": "7:00 AM",
-        "close": "4:00 PM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      },
-      "Sunday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      }
-    }
-  },
-  {
     "id": "nook",
     "name": "Nook Bakery & Coffee Bar",
     "neighborhood": "Rittenhouse",
@@ -2738,7 +2556,8 @@
       }
     },
     "osmId": "node/14173469901",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/persimmoncoffeeco/"
   },
   {
     "id": "rally-coffee",
@@ -2780,7 +2599,8 @@
         "open": "7:30 AM",
         "close": "5:00 PM"
       }
-    }
+    },
+    "osmId": "node/8132980317"
   },
   {
     "id": "reanimator-fishtown",
@@ -2906,7 +2726,8 @@
         "open": "8:00 AM",
         "close": "3:00 PM"
       }
-    }
+    },
+    "osmId": "way/456825833"
   },
   {
     "id": "rebel-and-wolf",
@@ -2995,7 +2816,8 @@
     },
     "cuisine": "Coffee",
     "osmId": "node/5602692781",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/redhookphilly/"
   },
   {
     "id": "ringo-coffee-donuts",
@@ -3121,7 +2943,9 @@
         "open": "8:00 AM",
         "close": "6:00 PM"
       }
-    }
+    },
+    "cuisine": "Coffee Shop",
+    "osmId": "node/11904556010"
   },
   {
     "id": "rival-bros-lombard",
@@ -3163,7 +2987,13 @@
         "open": "7:00 AM",
         "close": "6:00 PM"
       }
-    }
+    },
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "phone": "+1-267-209-1722",
+    "cuisine": "Coffee Shop",
+    "osmId": "node/3010293016"
   },
   {
     "id": "rival-bros-midtown",
@@ -3462,7 +3292,10 @@
         "open": "7:00 AM",
         "close": "2:00 PM"
       }
-    }
+    },
+    "facebook": "",
+    "tiktok": "",
+    "hh_menu": "https://schmearit.com/pages/menu"
   },
   {
     "id": "shot-tower-coffee",
@@ -3508,48 +3341,6 @@
     "cuisine": "Coffee Shop",
     "osmId": "node/1459443425",
     "osmVerified": "2026-11-29"
-  },
-  {
-    "id": "solar-myth",
-    "name": "Solar Myth",
-    "neighborhood": "South Broad",
-    "address": "1131 S Broad St, Philadelphia, PA 19147",
-    "lat": 39.936842,
-    "lng": -75.16658,
-    "website": "https://solarmythbar.com/",
-    "instagramUrl": "https://www.instagram.com/solarmythbar/",
-    "hoursSource": "listing",
-    "hoursNote": "Daily 8am–2am · coffee by day, wine bar at night",
-    "hours": {
-      "Monday": {
-        "open": "8:00 AM",
-        "close": "2:00 AM"
-      },
-      "Tuesday": {
-        "open": "8:00 AM",
-        "close": "2:00 AM"
-      },
-      "Wednesday": {
-        "open": "8:00 AM",
-        "close": "2:00 AM"
-      },
-      "Thursday": {
-        "open": "8:00 AM",
-        "close": "2:00 AM"
-      },
-      "Friday": {
-        "open": "8:00 AM",
-        "close": "2:00 AM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "2:00 AM"
-      },
-      "Sunday": {
-        "open": "8:00 AM",
-        "close": "2:00 AM"
-      }
-    }
   },
   {
     "id": "suprema-coffee",
@@ -3898,47 +3689,6 @@
     "osmVerified": "2026-11-29"
   },
   {
-    "id": "two-eagles-cafe",
-    "name": "Two Eagles Cafe",
-    "neighborhood": "Point Breeze",
-    "address": "1401 S 20th St, Philadelphia, PA 19146",
-    "lat": 39.934059,
-    "lng": -75.177232,
-    "website": "https://twoeaglescafe.wordpress.com/",
-    "instagramUrl": "https://www.instagram.com/twoeaglescafe/",
-    "hoursSource": "listing",
-    "hoursNote": "Tue–Fri 7am–3pm · Sat–Sun 8am–4pm · Mon closed",
-    "hours": {
-      "Monday": {
-        "closed": true
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      },
-      "Friday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "4:00 PM"
-      },
-      "Sunday": {
-        "open": "8:00 AM",
-        "close": "4:00 PM"
-      }
-    }
-  },
-  {
     "id": "two-persons",
     "name": "Two Persons",
     "neighborhood": "East Passyunk",
@@ -3981,7 +3731,9 @@
     },
     "cuisine": "Coffee Shop",
     "osmId": "node/9980391145",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "id": "ultimo-grad-hospital",
@@ -4027,7 +3779,9 @@
     "phone": "+1-215-545-3565",
     "cuisine": "Coffee Shop",
     "osmId": "node/2654389780",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "id": "valerio-fishtown",
@@ -4241,7 +3995,9 @@
         "open": "7:30 AM",
         "close": "3:30 PM"
       }
-    }
+    },
+    "phone": "+1-267-455-0327",
+    "osmId": "node/6223880859"
   },
   {
     "id": "vibrant-rittenhouse",
@@ -4374,7 +4130,10 @@
     "phone": "+1-215-309-3140",
     "cuisine": "Breakfast",
     "osmId": "node/9966240537",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "id": "alamousse",
@@ -4420,7 +4179,8 @@
     "phone": "+1 215-238-9100",
     "cuisine": "Coffee Shop",
     "osmId": "node/6223847440",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/alamoussecafe/"
   },
   {
     "id": "alchemy",
@@ -4465,7 +4225,8 @@
     },
     "cuisine": "Coffee Shop",
     "osmId": "node/13297034679",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "instagram": "https://www.instagram.com/alchemycoffee215/"
   },
   {
     "id": "alifbrewminimarket",
@@ -4479,40 +4240,6 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — verify before visiting.",
     "hours": {}
-  },
-  {
-    "id": "almaz",
-    "name": "Almaz Cafe",
-    "neighborhood": "",
-    "address": "140 South 20th Street",
-    "lat": 39.950684,
-    "lng": -75.173896,
-    "website": "https://almazcafes.com",
-    "instagramUrl": "",
-    "hoursSource": "osm",
-    "hoursNote": "Hours unconfirmed — verify before visiting.",
-    "hours": {
-      "Wednesday": {
-        "open": "11:00 AM",
-        "close": "9:00 PM"
-      },
-      "Thursday": {
-        "open": "11:00 AM",
-        "close": "9:00 PM"
-      },
-      "Friday": {
-        "open": "11:00 AM",
-        "close": "9:00 PM"
-      },
-      "Saturday": {
-        "open": "11:00 AM",
-        "close": "9:00 PM"
-      }
-    },
-    "phone": "+1 215-557-0108",
-    "cuisine": "Ethiopian",
-    "osmId": "node/1033918289",
-    "osmVerified": "2026-11-29"
   },
   {
     "id": "anthonysitalianchocolate",
@@ -4603,7 +4330,8 @@
     },
     "cuisine": "Breakfast",
     "osmId": "node/13811506101",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "instagram": "https://www.instagram.com/aroma_bakery_coffee/"
   },
   {
     "id": "avril50",
@@ -4829,7 +4557,8 @@
     },
     "phone": "+1 215-627-2140",
     "osmId": "node/3100653529",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/PhillyCafeOle/"
   },
   {
     "id": "pendawa",
@@ -5022,7 +4751,8 @@
     "phone": "+1-215-735-9797",
     "cuisine": "Coffee Shop",
     "osmId": "way/239873161",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/capricciophilly/"
   },
   {
     "id": "cinemug",
@@ -5273,7 +5003,8 @@
     },
     "phone": "+1 215-315-8989",
     "osmId": "node/8132850317",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/fitzon4th/"
   },
   {
     "id": "fitzwater",
@@ -5317,7 +5048,8 @@
       }
     },
     "osmId": "node/7977075188",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "instagram": "https://www.instagram.com/thefitzwatercafe/"
   },
   {
     "id": "getagatocat",
@@ -5334,7 +5066,8 @@
     "hh_menu": "https://www.getagato.com/menu",
     "cuisine": "Coffee Shop",
     "osmId": "node/12647784401",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "instagram": "https://www.instagram.com/getagato/"
   },
   {
     "id": "greenline",
@@ -5579,7 +5312,8 @@
       }
     },
     "osmId": "node/6421220597",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "instagram": "https://www.instagram.com/lorettasphilly/"
   },
   {
     "id": "luckyou",
@@ -5828,23 +5562,6 @@
     "osmVerified": "2026-11-29"
   },
   {
-    "id": "nourish",
-    "name": "Nourish",
-    "neighborhood": "",
-    "address": "177 West Girard Avenue",
-    "lat": 39.9695484,
-    "lng": -75.1389096,
-    "website": "",
-    "instagramUrl": "",
-    "hoursSource": "osm",
-    "hoursNote": "Hours unconfirmed — verify before visiting.",
-    "hours": {},
-    "phone": "+1 267-761-9242",
-    "cuisine": "American",
-    "osmId": "node/11899163669",
-    "osmVerified": "2026-11-29"
-  },
-  {
     "id": "ocf",
     "name": "OCF Coffee House",
     "neighborhood": "",
@@ -5948,7 +5665,8 @@
     },
     "phone": "+1-215-465-3515",
     "osmId": "node/2862624521",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "facebook": "https://www.facebook.com/rimcafephilly/"
   },
   {
     "id": "redparasol",
@@ -5994,7 +5712,9 @@
     "phone": "+1-215-366-2037",
     "cuisine": "Coffee Shop",
     "osmId": "node/6223870592",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "instagram": "https://www.instagram.com/redparasolcafe/",
+    "facebook": "https://www.facebook.com/benandbetsys/"
   },
   {
     "id": "richies",
@@ -6052,7 +5772,11 @@
     },
     "cuisine": "Coffee Shop",
     "osmId": "node/3262332760",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "hh_menu": "https://schmearit.com/pages/menu"
   },
   {
     "id": "shibam",
@@ -6204,7 +5928,8 @@
       }
     },
     "osmId": "node/12609054941",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "instagram": "https://www.instagram.com/sundaygirl_philly/"
   },
   {
     "id": "artistspallet",
@@ -6337,7 +6062,11 @@
     },
     "cuisine": "Coffee Shop",
     "osmId": "node/2253188240",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "instagram": "https://www.instagram.com/tophat.coffeelounge/",
+    "facebook": "",
+    "tiktok": "",
+    "hh_menu": "https://www.tophatcoffee.com/menu/p/bacon-egg-cheese"
   },
   {
     "id": "torchwood",
@@ -7274,46 +7003,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1749982899"
-  },
-  {
-    "name": "Little Susie's Coffee & Pie",
-    "id": "little-susie-s-coffee-pie",
-    "address": "1754 South Chadwick Street, Philadelphia, PA 19145",
-    "neighborhood": "Point Breeze",
-    "lat": 39.92868,
-    "lng": -75.173216,
-    "phone": "+1 215-218-0808",
-    "website": "https://www.littlesusies.com/",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/2699970282"
-  },
-  {
-    "name": "Rival Bros Coffee Roasters",
-    "id": "rival-bros-coffee-roasters",
-    "address": "1100 Tasker Street, Philadelphia, PA",
-    "neighborhood": "East Passyunk",
-    "lat": 39.929741,
-    "lng": -75.163247,
-    "cuisine": "Coffee Shop",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/11904556010"
-  },
-  {
-    "name": "Green Eggs Cafe",
-    "id": "green-eggs-cafe",
-    "address": "1306 Dickinson Street, Philadelphia, PA 19147-6214",
-    "neighborhood": "Point Breeze",
-    "lat": 39.931349,
-    "lng": -75.166446,
-    "cuisine": "Breakfast",
-    "phone": "+1-215-226-3447",
-    "website": "https://greeneggscafe.com/",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "way/427926290"
+    "osmId": "node/1749982899",
+    "instagram": "https://www.instagram.com/ultimocoffee/",
+    "review": "pending",
+    "reviewId": "ultimo-coffee@39.9270,-75.1709",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "B2",
@@ -7357,19 +7052,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/439036332"
-  },
-  {
-    "name": "Herman's",
-    "id": "herman-s",
-    "address": "",
-    "neighborhood": "Pennsport",
-    "lat": 39.931373,
-    "lng": -75.149696,
-    "cuisine": "Coffee Shop",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/12363547866"
+    "osmId": "way/439036332",
+    "review": "pending",
+    "reviewId": "b2@39.9309,-75.1624"
   },
   {
     "name": "Benna's West",
@@ -7381,7 +7066,9 @@
     "cuisine": "Coffee Shop",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3496955569"
+    "osmId": "node/3496955569",
+    "review": "pending",
+    "reviewId": "benna-s-west@39.9318,-75.1683"
   },
   {
     "name": "Hive Cafe",
@@ -7392,52 +7079,9 @@
     "lng": -75.168318,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13563373401"
-  },
-  {
-    "name": "ReAnimator Coffee",
-    "id": "reanimator-coffee-2",
-    "address": "1248 South Clarion Street, Philadelphia, PA",
-    "neighborhood": "South Philadelphia",
-    "lat": 39.934047,
-    "lng": -75.166055,
-    "hours": {
-      "Monday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      },
-      "Friday": {
-        "open": "7:00 AM",
-        "close": "3:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "way/456825833"
-  },
-  {
-    "name": "Benna's Cafe",
-    "id": "benna-s",
-    "address": "1236 South 8th Street, Philadelphia, PA 19147",
-    "neighborhood": "Passyunk Square",
-    "lat": 39.932967,
-    "lng": -75.157768,
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "way/427839142"
+    "osmId": "node/13563373401",
+    "review": "pending",
+    "reviewId": "hive-cafe@39.9318,-75.1683"
   },
   {
     "name": "Global Crepes Local Shakes",
@@ -7449,7 +7093,9 @@
     "cuisine": "Crepe",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/450267105"
+    "osmId": "way/450267105",
+    "review": "pending",
+    "reviewId": "global-crepes-local-shakes@39.9327,-75.1590"
   },
   {
     "name": "Bambu",
@@ -7461,7 +7107,9 @@
     "cuisine": "Vietnamese",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/10975212448"
+    "osmId": "node/10975212448",
+    "review": "pending",
+    "reviewId": "bambu@39.9346,-75.1550"
   },
   {
     "name": "Starbucks",
@@ -7473,7 +7121,9 @@
     "cuisine": "Coffee Shop",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13132151819"
+    "osmId": "node/13132151819",
+    "review": "pending",
+    "reviewId": "starbucks@39.9384,-75.1669"
   },
   {
     "name": "Golden Donuts",
@@ -7484,7 +7134,9 @@
     "lng": -75.158585,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/450257086"
+    "osmId": "way/450257086",
+    "review": "pending",
+    "reviewId": "golden-donuts@39.9366,-75.1586"
   },
   {
     "name": "Cafe Ynez",
@@ -7498,7 +7150,12 @@
     "website": "https://www.cafeynez.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2794791042"
+    "osmId": "node/2794791042",
+    "review": "pending",
+    "reviewId": "cafe-ynez@39.9394,-75.1776",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Chapter House Cafe",
@@ -7543,7 +7200,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/333786095"
+    "osmId": "node/333786095",
+    "review": "pending",
+    "reviewId": "chapter-house-cafe@39.9419,-75.1574",
+    "instagram": "https://www.instagram.com/sadierae.art/",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Starbucks",
@@ -7557,18 +7219,12 @@
     "website": "https://www.starbucks.com/store-locator/store/8238/9th-south-600-9th-street-philadelphia-pa-191472018-us",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1316800583"
-  },
-  {
-    "name": "Rally Coffee",
-    "id": "rally-coffee-2",
-    "address": "701 South 7th Street, Philadelphia, PA",
-    "neighborhood": "Bella Vista",
-    "lat": 39.941281,
-    "lng": -75.154068,
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/8132980317"
+    "osmId": "node/1316800583",
+    "review": "pending",
+    "reviewId": "starbucks@39.9425,-75.1572",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Starbucks",
@@ -7580,53 +7236,9 @@
     "cuisine": "Coffee Shop",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3467795048"
-  },
-  {
-    "name": "Queen & Rook Game Cafe",
-    "id": "queen-rook-game-cafe",
-    "address": "123 South Street, Philadelphia, PA 19147",
-    "neighborhood": "Queen Village",
-    "lat": 39.941167,
-    "lng": -75.144886,
-    "cuisine": "American",
-    "phone": "+1-215-995-0043",
-    "website": "https://queenandrookcafe.com/",
-    "hh_menu": "https://queenandrookcafe.com/menu/",
-    "hours": {
-      "Monday": {
-        "open": "5:00 PM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "5:00 PM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "5:00 PM",
-        "close": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "5:00 PM",
-        "close": "10:00 PM"
-      },
-      "Friday": {
-        "open": "5:00 PM",
-        "close": "12:00 AM"
-      },
-      "Saturday": {
-        "open": "12:00 PM",
-        "close": "12:00 AM"
-      },
-      "Sunday": {
-        "open": "12:00 PM",
-        "close": "9:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/12191875444"
+    "osmId": "node/3467795048",
+    "review": "pending",
+    "reviewId": "starbucks@39.9417,-75.1491"
   },
   {
     "name": "Forîn Cafe",
@@ -7669,7 +7281,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/14252556102"
+    "osmId": "node/14252556102",
+    "instagram": "https://www.instagram.com/forincafe/",
+    "review": "pending",
+    "reviewId": "for-n-cafe@39.9412,-75.1467",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Bleri’s Beanery Cafe",
@@ -7714,76 +7331,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1707863137"
-  },
-  {
-    "name": "Starbucks",
-    "id": "starbucks-4",
-    "address": "337-341 South Broad Street, Philadelphia, PA 19107",
-    "neighborhood": "Rittenhouse",
-    "lat": 39.945633,
-    "lng": -75.16483,
-    "cuisine": "Coffee Shop",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/1513601815"
-  },
-  {
-    "name": "Lombard Cafe",
-    "id": "lombard-cafe",
-    "address": "542 Lombard Street, Philadelphia, PA 19147",
-    "neighborhood": "Washington Square West",
-    "lat": 39.942922,
-    "lng": -75.152027,
-    "phone": "+1-267-455-0327",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/6223880859"
-  },
-  {
-    "name": "Rival Bros Coffee Bar",
-    "id": "rival-bros-coffee-bar-2",
-    "address": "2400 Lombard Street, Philadelphia, PA 19146",
-    "neighborhood": "Fitler Square",
-    "lat": 39.946485,
-    "lng": -75.180673,
-    "cuisine": "Coffee Shop",
-    "phone": "+1-267-209-1722",
-    "website": "https://www.rivalbros.com/",
-    "hours": {
-      "Monday": {
-        "open": "7:00 AM",
-        "close": "5:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "5:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "5:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "5:00 PM"
-      },
-      "Friday": {
-        "open": "7:00 AM",
-        "close": "5:00 PM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      },
-      "Sunday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/3010293016"
+    "osmId": "node/1707863137",
+    "instagram": "https://www.instagram.com/blerisbeanerycafe/",
+    "review": "pending",
+    "reviewId": "bleri-s-beanery-cafe@39.9445,-75.1718",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Blank Street Coffee",
@@ -7795,7 +7348,9 @@
     "cuisine": "Coffee Shop",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2581154178"
+    "osmId": "node/2581154178",
+    "review": "pending",
+    "reviewId": "blank-street-coffee@39.9479,-75.1713"
   },
   {
     "name": "Musette Rittenhouse",
@@ -7809,98 +7364,13 @@
     "website": "http://www.musettephiladelphia.com",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/9177937150"
-  },
-  {
-    "name": "Elixr Coffee Roasters",
-    "id": "elixr-coffee-roasters",
-    "address": "207 South Sydenham Street, Philadelphia, PA 19102",
-    "neighborhood": "Center City",
-    "lat": 39.949402,
-    "lng": -75.166715,
-    "cuisine": "Coffee Shop",
-    "phone": "+1-239-404-1730",
-    "website": "https://elixrcoffee.com/",
-    "hh_menu": "https://www.elixrpickup.com/?location=11ea67b9aa07e0cca76c0cc47a2b1e8c",
-    "hours": {
-      "Monday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Friday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Saturday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Sunday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/3531082345"
-  },
-  {
-    "name": "Starbucks",
-    "id": "starbucks-5",
-    "address": "1528 Walnut Street, Philadelphia, PA 19102",
-    "neighborhood": "Rittenhouse",
-    "lat": 39.94965,
-    "lng": -75.167432,
-    "cuisine": "Coffee Shop",
-    "phone": "+1 215-732-0708",
-    "website": "https://www.starbucks.com/store-locator/store/15881",
-    "hours": {
-      "Monday": {
-        "open": "5:00 AM",
-        "close": "8:00 PM"
-      },
-      "Tuesday": {
-        "open": "5:00 AM",
-        "close": "8:00 PM"
-      },
-      "Wednesday": {
-        "open": "5:00 AM",
-        "close": "8:00 PM"
-      },
-      "Thursday": {
-        "open": "5:00 AM",
-        "close": "8:00 PM"
-      },
-      "Friday": {
-        "open": "5:00 AM",
-        "close": "8:00 PM"
-      },
-      "Saturday": {
-        "open": "6:00 AM",
-        "close": "8:00 PM"
-      },
-      "Sunday": {
-        "open": "6:00 AM",
-        "close": "8:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/3540604458"
+    "osmId": "node/9177937150",
+    "review": "pending",
+    "reviewId": "musette-rittenhouse@39.9495,-75.1742",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": "",
+    "hh_menu": "http://www.musettephiladelphia.com/menu"
   },
   {
     "name": "Le Pain Quotidien",
@@ -7945,7 +7415,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2262657990"
+    "osmId": "node/2262657990",
+    "review": "pending",
+    "reviewId": "le-pain-quotidien@39.9496,-75.1653"
   },
   {
     "name": "Saxby's Coffee",
@@ -7981,7 +7453,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6217483362"
+    "osmId": "node/6217483362",
+    "review": "pending",
+    "reviewId": "saxby-s-coffee@39.9475,-75.1594",
+    "instagram": "https://www.instagram.com/saxbys/",
+    "facebook": "https://www.facebook.com/HelloSaxbys/",
+    "tiktok": "https://www.tiktok.com/@saxbys"
   },
   {
     "name": "Cafe Square One",
@@ -8025,7 +7502,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13372706735"
+    "osmId": "node/13372706735",
+    "review": "pending",
+    "reviewId": "cafe-square-one@39.9491,-75.1617",
+    "instagram": "https://www.instagram.com/cafesquare1/",
+    "facebook": "https://www.facebook.com/cafesquareone/",
+    "tiktok": ""
   },
   {
     "name": "Bower Cafe",
@@ -8068,7 +7550,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/14018006721"
+    "osmId": "node/14018006721",
+    "review": "pending",
+    "reviewId": "bower-cafe@39.9491,-75.1613"
   },
   {
     "name": "Starbucks",
@@ -8113,7 +7597,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/1011911807"
+    "osmId": "node/1011911807",
+    "review": "pending",
+    "reviewId": "starbucks@39.9480,-75.1542",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Le Pain Quotidien",
@@ -8158,7 +7647,10 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2377568637"
+    "osmId": "node/2377568637",
+    "facebook": "https://www.facebook.com/lepainquotidienus/",
+    "review": "pending",
+    "reviewId": "le-pain-quotidien@39.9482,-75.1543"
   },
   {
     "name": "Talula's Daily",
@@ -8203,52 +7695,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3040240343"
-  },
-  {
-    "name": "Little Susie's Coffee & Pie",
-    "id": "little-susie-s-coffee-pie-2",
-    "address": "105 South 2nd Street, Philadelphia, PA 19106",
-    "neighborhood": "Old City",
-    "lat": 39.948278,
-    "lng": -75.143997,
-    "cuisine": "Ice Cream",
-    "phone": "+1 215-560-8111",
-    "website": "https://www.littlesusies.com",
-    "hours": {
-      "Monday": {
-        "open": "7:00 AM",
-        "close": "2:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "2:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "2:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "2:00 PM"
-      },
-      "Friday": {
-        "open": "7:00 AM",
-        "close": "2:00 PM"
-      },
-      "Saturday": {
-        "open": "7:00 AM",
-        "close": "2:00 PM"
-      },
-      "Sunday": {
-        "open": "7:00 AM",
-        "close": "2:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/6223870593"
+    "osmId": "node/3040240343",
+    "review": "pending",
+    "reviewId": "talula-s-daily@39.9473,-75.1535",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Eggcellent Cafe",
@@ -8292,7 +7744,13 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/9767521017"
+    "osmId": "node/9767521017",
+    "instagram": "https://www.instagram.com/eggcellent.philly/",
+    "review": "pending",
+    "reviewId": "eggcellent-cafe@39.9484,-75.1432",
+    "facebook": "https://www.facebook.com/eggcellent.philly/",
+    "tiktok": "",
+    "hh_menu": "https://www.eggcellentphilly.com/menu"
   },
   {
     "name": "Smile Cafe",
@@ -8334,7 +7792,9 @@
     "hoursNote": "Mo-Th 11:30-14:30,17:00-21:00; Fr 11:30-14:30,17:00-22:00; Sa 17:00-22:00; Su off",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2247020277"
+    "osmId": "node/2247020277",
+    "review": "pending",
+    "reviewId": "smile-cafe@39.9521,-75.1769"
   },
   {
     "name": "Good Karma Café",
@@ -8379,7 +7839,13 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2795220436"
+    "osmId": "node/2795220436",
+    "review": "pending",
+    "reviewId": "good-karma-caf@39.9513,-75.1793",
+    "instagram": "https://www.instagram.com/goodkarmaphilly/",
+    "facebook": "https://www.facebook.com/111634712206565/",
+    "tiktok": "",
+    "happyHourUrl": "https://www.thegoodkarmacafe.com/philadelphia-center-city-good-karma-cafe-happy-hours-specials"
   },
   {
     "name": "Tea House Cafe",
@@ -8421,52 +7887,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13098763744"
-  },
-  {
-    "name": "La Colombe Coffee Roasters",
-    "id": "la-colombe-coffee-roasters-2",
-    "address": "130 South 19th Street, Philadelphia, PA",
-    "neighborhood": "Rittenhouse",
-    "lat": 39.950757,
-    "lng": -75.172263,
-    "cuisine": "Coffee Shop",
-    "phone": "+1 215-563-0860",
-    "website": "https://www.lacolombe.com/pages/cafes",
-    "hours": {
-      "Monday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Friday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "7:00 PM"
-      },
-      "Sunday": {
-        "open": "8:00 AM",
-        "close": "7:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/5796170555"
+    "osmId": "node/13098763744",
+    "review": "pending",
+    "reviewId": "tea-house-cafe@39.9507,-75.1759"
   },
   {
     "name": "machi sushi bar",
@@ -8507,7 +7930,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12971339503"
+    "osmId": "node/12971339503",
+    "review": "pending",
+    "reviewId": "machi-sushi-bar@39.9500,-75.1738"
   },
   {
     "name": "Matcha Panda",
@@ -8521,7 +7946,12 @@
     "website": "https://www.matchapanda.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13608358235"
+    "osmId": "node/13608358235",
+    "review": "pending",
+    "reviewId": "matcha-panda@39.9523,-75.1747",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Saxbys",
@@ -8565,52 +7995,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2654363315"
-  },
-  {
-    "name": "Starbucks",
-    "id": "starbucks-7",
-    "address": "1500 Market Street, Philadelphia, PA 19102",
-    "neighborhood": "Rittenhouse",
-    "lat": 39.952529,
-    "lng": -75.166717,
-    "cuisine": "Coffee Shop",
-    "phone": "+1 215-561-3699",
-    "website": "https://www.starbucks.com/store-locator/store/17702/16th-market-1500-market-street-suite-465-philadelphia-pa-19102",
-    "hours": {
-      "Monday": {
-        "open": "6:00 AM",
-        "close": "6:00 PM"
-      },
-      "Tuesday": {
-        "open": "6:00 AM",
-        "close": "6:00 PM"
-      },
-      "Wednesday": {
-        "open": "6:00 AM",
-        "close": "6:00 PM"
-      },
-      "Thursday": {
-        "open": "6:00 AM",
-        "close": "6:00 PM"
-      },
-      "Friday": {
-        "open": "6:00 AM",
-        "close": "6:00 PM"
-      },
-      "Saturday": {
-        "open": "7:00 AM",
-        "close": "5:00 PM"
-      },
-      "Sunday": {
-        "open": "6:30 AM",
-        "close": "3:30 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/3485250867"
+    "osmId": "node/2654363315",
+    "review": "pending",
+    "reviewId": "saxbys@39.9515,-75.1674",
+    "instagram": "https://www.instagram.com/saxbys/",
+    "facebook": "https://www.facebook.com/HelloSaxbys/",
+    "tiktok": "https://www.tiktok.com/@saxbys"
   },
   {
     "name": "Capital One Cafe",
@@ -8655,43 +8045,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/8765431355"
-  },
-  {
-    "name": "Elixr Coffee Roasters",
-    "id": "elixr-coffee-roasters-2",
-    "address": "1600 Market Street, Philadelphia, PA 19103",
-    "neighborhood": "Center City",
-    "lat": 39.952627,
-    "lng": -75.167071,
-    "cuisine": "Coffee Shop",
-    "website": "https://elixrcoffee.com/",
-    "hours": {
-      "Monday": {
-        "open": "7:30 AM",
-        "close": "4:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:30 AM",
-        "close": "4:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:30 AM",
-        "close": "4:00 PM"
-      },
-      "Thursday": {
-        "open": "7:30 AM",
-        "close": "4:00 PM"
-      },
-      "Friday": {
-        "open": "7:30 AM",
-        "close": "3:30 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/14058971063"
+    "osmId": "node/8765431355",
+    "review": "pending",
+    "reviewId": "capital-one-cafe@39.9500,-75.1689",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "La Colombe Coffee Roasters",
@@ -8736,7 +8095,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2694849009"
+    "osmId": "node/2694849009",
+    "review": "pending",
+    "reviewId": "la-colombe-coffee-roasters@39.9517,-75.1653"
   },
   {
     "name": "Waterfront Gourmet Cafe & Deli",
@@ -8773,7 +8134,9 @@
     "hoursNote": "Mo-Fr 08:00-18:00; Sa-Su off",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/5885155785"
+    "osmId": "node/5885155785",
+    "review": "pending",
+    "reviewId": "waterfront-gourmet-cafe-deli@39.9516,-75.1652"
   },
   {
     "name": "Dilworth Park Café",
@@ -8816,52 +8179,10 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/10076153317"
-  },
-  {
-    "name": "Starbucks",
-    "id": "starbucks-8",
-    "address": "1 South 15th Street, Philadelphia, PA 19102",
-    "neighborhood": "Rittenhouse",
-    "lat": 39.95193,
-    "lng": -75.16473,
-    "cuisine": "Coffee Shop",
-    "phone": "+1 218-923-6000",
-    "website": "https://www.starbucks.com/store-locator/store/1025027/dilworth-park-1-s-15th-street-philadelphia-pa-19102-us",
-    "hours": {
-      "Monday": {
-        "open": "7:00 AM",
-        "close": "5:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "5:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "5:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "5:00 PM"
-      },
-      "Friday": {
-        "open": "7:00 AM",
-        "close": "5:00 PM"
-      },
-      "Saturday": {
-        "open": "9:00 AM",
-        "close": "5:00 PM"
-      },
-      "Sunday": {
-        "open": "9:00 AM",
-        "close": "5:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "way/1300936788"
+    "osmId": "node/10076153317",
+    "facebook": "https://www.facebook.com/DilworthParkCafe/",
+    "review": "pending",
+    "reviewId": "dilworth-park-caf@39.9532,-75.1644"
   },
   {
     "name": "Old City Coffee",
@@ -8904,7 +8225,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6223847431"
+    "osmId": "node/6223847431",
+    "review": "pending",
+    "reviewId": "old-city-coffee@39.9531,-75.1595"
   },
   {
     "name": "Federal Donuts & Chicken",
@@ -8949,7 +8272,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12623469001"
+    "osmId": "node/12623469001",
+    "review": "pending",
+    "reviewId": "federal-donuts-chicken@39.9511,-75.1599",
+    "instagram": "https://www.instagram.com/federaldonutsandchicken/",
+    "facebook": "https://www.facebook.com/federaldonutsandchicken/",
+    "tiktok": ""
   },
   {
     "name": "Starbucks",
@@ -8963,7 +8291,12 @@
     "website": "https://www.starbucks.com/store-locator/store/1028617/10th-market-philadelphia-901-market-street-1165-philadelphia-pa-191073111-u",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/9272887825"
+    "osmId": "node/9272887825",
+    "review": "pending",
+    "reviewId": "starbucks@39.9517,-75.1561",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Two Persons - Market East",
@@ -8976,7 +8309,12 @@
     "website": "https://www.twopersonscoffee.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13894337546"
+    "osmId": "node/13894337546",
+    "review": "pending",
+    "reviewId": "two-persons-market-east@39.9513,-75.1560",
+    "instagram": "https://www.instagram.com/twopersonscoffee/",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "La Colombe Coffee Roasters",
@@ -8988,7 +8326,9 @@
     "cuisine": "Coffee Shop",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/5486477421"
+    "osmId": "node/5486477421",
+    "review": "pending",
+    "reviewId": "la-colombe-coffee-roasters@39.9506,-75.1508"
   },
   {
     "name": "Starbucks",
@@ -9002,7 +8342,12 @@
     "website": "https://www.starbucks.com/store-locator/store/1022987/national-constitution-center-525-arch-st-philadelphia-pa-19106-us",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/7533950456"
+    "osmId": "node/7533950456",
+    "review": "pending",
+    "reviewId": "starbucks@39.9530,-75.1496",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Independence Mall Cafe",
@@ -9013,7 +8358,9 @@
     "lng": -75.148976,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/332786662"
+    "osmId": "way/332786662",
+    "review": "pending",
+    "reviewId": "independence-mall-cafe@39.9518,-75.1490"
   },
   {
     "name": "Starbucks",
@@ -9027,7 +8374,12 @@
     "website": "https://www.starbucks.com/store-locator/store/13851/3rd-arch-57-63-north-third-street-philadelphia-pa-191064508",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3103214929"
+    "osmId": "node/3103214929",
+    "review": "pending",
+    "reviewId": "starbucks@39.9521,-75.1452",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Coffee Tea & Company",
@@ -9072,7 +8424,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6223870594"
+    "osmId": "node/6223870594",
+    "review": "pending",
+    "reviewId": "coffee-tea-company@39.9503,-75.1458",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "ICI Macarons & Cafe",
@@ -9101,7 +8458,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/10575315228"
+    "osmId": "node/10575315228",
+    "review": "pending",
+    "reviewId": "ici-macarons-cafe@39.9520,-75.1444",
+    "instagram": "https://www.instagram.com/icimacarons/",
+    "facebook": "https://www.facebook.com/icimacarons/",
+    "tiktok": ""
   },
   {
     "name": "Saxbys",
@@ -9137,7 +8499,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2677590445"
+    "osmId": "node/2677590445",
+    "review": "pending",
+    "reviewId": "saxbys@39.9550,-75.1880",
+    "instagram": "https://www.instagram.com/saxbys/",
+    "facebook": "https://www.facebook.com/HelloSaxbys/",
+    "tiktok": "https://www.tiktok.com/@saxbys"
   },
   {
     "name": "Boba King",
@@ -9183,7 +8550,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12217246245"
+    "osmId": "node/12217246245",
+    "review": "pending",
+    "reviewId": "boba-king@39.9538,-75.1883",
+    "instagram": "https://www.instagram.com/bobaking.usa/",
+    "facebook": "https://www.facebook.com/bobakingusa/",
+    "tiktok": ""
   },
   {
     "name": "Kung Fu Tea",
@@ -9229,7 +8601,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12229810853"
+    "osmId": "node/12229810853",
+    "review": "pending",
+    "reviewId": "kung-fu-tea@39.9561,-75.1880",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Starbucks",
@@ -9273,7 +8650,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13588721037"
+    "osmId": "node/13588721037",
+    "review": "pending",
+    "reviewId": "starbucks@39.9554,-75.1868"
   },
   {
     "name": "Starbucks",
@@ -9316,7 +8695,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/3077101935"
+    "osmId": "node/3077101935",
+    "review": "pending",
+    "reviewId": "starbucks@39.9547,-75.1667"
   },
   {
     "name": "Bluestone Lane",
@@ -9354,7 +8735,9 @@
     "hoursNote": "Mo-Fr 07:00-16:00; Sa-Su off",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/10722831986"
+    "osmId": "node/10722831986",
+    "review": "pending",
+    "reviewId": "bluestone-lane@39.9553,-75.1688"
   },
   {
     "name": "Starbucks",
@@ -9395,7 +8778,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/11018127859"
+    "osmId": "node/11018127859",
+    "review": "pending",
+    "reviewId": "starbucks@39.9548,-75.1628",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Top Hat Coffee",
@@ -9408,7 +8796,13 @@
     "website": "https://www.tophatcoffee.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/14128979749"
+    "osmId": "node/14128979749",
+    "review": "pending",
+    "reviewId": "top-hat-coffee@39.9555,-75.1635",
+    "instagram": "https://www.instagram.com/tophat.coffeelounge/",
+    "facebook": "",
+    "tiktok": "",
+    "hh_menu": "https://www.tophatcoffee.com/menu/p/bacon-egg-cheese"
   },
   {
     "name": "Miller's Twist",
@@ -9449,7 +8843,13 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13416444550"
+    "osmId": "node/13416444550",
+    "review": "pending",
+    "reviewId": "miller-s-twist@39.9534,-75.1590",
+    "instagram": "https://www.instagram.com/millerstwist/",
+    "facebook": "",
+    "tiktok": "",
+    "hh_menu": "https://www.millerstwist.com/menu.html"
   },
   {
     "name": "Tea Do",
@@ -9494,7 +8894,9 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6223847439"
+    "osmId": "node/6223847439",
+    "review": "pending",
+    "reviewId": "tea-do@39.9546,-75.1562"
   },
   {
     "name": "Kung Fu Tea",
@@ -9539,7 +8941,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6556392899"
+    "osmId": "node/6556392899",
+    "review": "pending",
+    "reviewId": "kung-fu-tea@39.9535,-75.1567",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Paris Baguette",
@@ -9583,7 +8990,13 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6556392909"
+    "osmId": "node/6556392909",
+    "review": "pending",
+    "reviewId": "paris-baguette@39.9536,-75.1557",
+    "instagram": "https://www.instagram.com/parisbaguette_usa/",
+    "facebook": "https://www.facebook.com/parisbaguetteus/",
+    "tiktok": "https://www.tiktok.com/@parisbaguette_us",
+    "hh_menu": "https://parisbaguette.com/menu/"
   },
   {
     "name": "Teassert Bar",
@@ -9596,7 +9009,9 @@
     "phone": "+1-267-761-5944",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6556430221"
+    "osmId": "node/6556430221",
+    "review": "pending",
+    "reviewId": "teassert-bar@39.9562,-75.1555"
   },
   {
     "name": "Miucha",
@@ -9607,7 +9022,9 @@
     "lng": -75.155871,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/6556430222"
+    "osmId": "node/6556430222",
+    "review": "pending",
+    "reviewId": "miucha@39.9562,-75.1559"
   },
   {
     "name": "Mango Mango Dessert",
@@ -9653,7 +9070,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/9915336019"
+    "osmId": "node/9915336019",
+    "review": "pending",
+    "reviewId": "mango-mango-dessert@39.9546,-75.1566",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Mr. Wish",
@@ -9698,7 +9120,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/11073579905"
+    "osmId": "node/11073579905",
+    "review": "pending",
+    "reviewId": "mr-wish@39.9560,-75.1559",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Chicha San Chen",
@@ -9712,7 +9139,13 @@
     "website": "https://pa.chichasanchen.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/11360576169"
+    "osmId": "node/11360576169",
+    "review": "pending",
+    "reviewId": "chicha-san-chen@39.9552,-75.1555",
+    "instagram": "https://www.instagram.com/chichasanchen.pa/",
+    "facebook": "",
+    "tiktok": "https://www.tiktok.com/@chichasanchenpa",
+    "hh_menu": "https://pa.chichasanchen.com/menu"
   },
   {
     "name": "Matcha Panda",
@@ -9726,7 +9159,12 @@
     "website": "https://matchapanda.com/",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/11629630569"
+    "osmId": "node/11629630569",
+    "review": "pending",
+    "reviewId": "matcha-panda@39.9554,-75.1545",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Chicha San Chen",
@@ -9738,7 +9176,9 @@
     "cuisine": "Bubble Tea",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12348319203"
+    "osmId": "node/12348319203",
+    "review": "pending",
+    "reviewId": "chicha-san-chen@39.9555,-75.1560"
   },
   {
     "name": "Prince Tea House",
@@ -9783,7 +9223,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/13210386829"
+    "osmId": "node/13210386829",
+    "review": "pending",
+    "reviewId": "prince-tea-house@39.9554,-75.1541",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Vivi Bubble Tea",
@@ -9794,7 +9239,9 @@
     "lng": -75.155763,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/336161736"
+    "osmId": "way/336161736",
+    "review": "pending",
+    "reviewId": "vivi-bubble-tea@39.9548,-75.1558"
   },
   {
     "name": "Ray’s Cafe & Tea House",
@@ -9805,66 +9252,9 @@
     "lng": -75.154281,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/338020209"
-  },
-  {
-    "name": "Elixr Coffee Roasters",
-    "id": "elixr-coffee-roasters-3",
-    "address": "315 North 12th Street, Philadelphia, PA 19107",
-    "neighborhood": "Callowhill",
-    "lat": 39.958274,
-    "lng": -75.158361,
-    "cuisine": "Coffee Shop",
-    "phone": "+1-239-404-1730",
-    "website": "https://elixrcoffee.com",
-    "hours": {
-      "Monday": {
-        "open": "7:00 AM",
-        "close": "4:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "4:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "4:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "4:00 PM"
-      },
-      "Friday": {
-        "open": "7:00 AM",
-        "close": "4:00 PM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "4:00 PM"
-      },
-      "Sunday": {
-        "open": "8:00 AM",
-        "close": "4:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/8132970517"
-  },
-  {
-    "name": "Starbucks",
-    "id": "starbucks-15",
-    "address": "1945 Callowhill Street, Philadelphia, PA 19130",
-    "neighborhood": "Fairmount",
-    "lat": 39.960895,
-    "lng": -75.171446,
-    "cuisine": "Coffee Shop",
-    "phone": "+1 215-557-8060",
-    "website": "https://www.starbucks.com/store-locator/store/8981/callowhill-street-1945-callowhill-street-philadelphia-pa-191304171-u",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/3871054091"
+    "osmId": "way/338020209",
+    "review": "pending",
+    "reviewId": "ray-s-cafe-tea-house@39.9546,-75.1543"
   },
   {
     "name": "Kung Fu Tea",
@@ -9909,7 +9299,9 @@
     "hoursNote": "11:00-21:30; Fr,Sa 11:00-22:00",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/10736232842"
+    "osmId": "node/10736232842",
+    "review": "pending",
+    "reviewId": "kung-fu-tea@39.9622,-75.1725"
   },
   {
     "name": "Saxbys",
@@ -9921,7 +9313,9 @@
     "cuisine": "Coffee Shop",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/10760531991"
+    "osmId": "node/10760531991",
+    "review": "pending",
+    "reviewId": "saxbys@39.9624,-75.1662"
   },
   {
     "name": "Starbucks",
@@ -9966,7 +9360,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/10978033951"
+    "osmId": "node/10978033951",
+    "review": "pending",
+    "reviewId": "starbucks@39.9623,-75.1621",
+    "instagram": "",
+    "facebook": "",
+    "tiktok": ""
   },
   {
     "name": "Madison K Cookies",
@@ -9995,7 +9394,12 @@
     "hoursSource": "osm",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/2699346738"
+    "osmId": "node/2699346738",
+    "review": "pending",
+    "reviewId": "madison-k-cookies@39.9631,-75.1411",
+    "instagram": "https://www.instagram.com/madisonkcookies/",
+    "facebook": "https://www.facebook.com/madisonkcookies/",
+    "tiktok": ""
   },
   {
     "name": "Balcony Café",
@@ -10006,7 +9410,9 @@
     "lng": -75.181595,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/12057913786"
+    "osmId": "node/12057913786",
+    "review": "pending",
+    "reviewId": "balcony-caf@39.9659,-75.1816"
   },
   {
     "name": "Divine Lorraine Hotel",
@@ -10017,7 +9423,9 @@
     "lng": -75.160087,
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "way/435981433"
+    "osmId": "way/435981433",
+    "review": "pending",
+    "reviewId": "divine-lorraine-hotel@39.9668,-75.1601"
   },
   {
     "name": "Cosmic Cafe",
@@ -10031,54 +9439,11 @@
     "hh_menu": "https://www.cosmicfoods.com/menus",
     "source": "osm",
     "verified": "2026-11-29",
-    "osmId": "node/11018054837"
-  },
-  {
-    "name": "Musette — Fairmount",
-    "id": "musette",
-    "address": "2441 Aspen Street, Philadelphia, PA",
-    "neighborhood": "Fairmount",
-    "lat": 39.969018,
-    "lng": -75.178178,
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "way/1315826567"
-  },
-  {
-    "name": "La Colombe Coffee",
-    "id": "la-colombe-coffee-roasters-5",
-    "address": "1335 Frankford Avenue, Philadelphia, PA 19125",
-    "neighborhood": "Fishtown",
-    "lat": 39.971229,
-    "lng": -75.134283,
-    "cuisine": "Coffee Shop",
-    "phone": "+1 267-479-1600",
-    "website": "https://www.lacolombe.com/",
-    "hours": {
-      "Sunday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Monday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Tuesday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Wednesday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      },
-      "Thursday": {
-        "open": "7:00 AM",
-        "close": "7:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/3306921056"
+    "osmId": "node/11018054837",
+    "instagram": "https://www.instagram.com/cosmicphilly/",
+    "facebook": "https://www.facebook.com/cosmiccatering/",
+    "review": "pending",
+    "reviewId": "cosmic-cafe@39.9691,-75.1853",
+    "tiktok": ""
   }
 ]

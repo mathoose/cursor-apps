@@ -29,6 +29,7 @@
   var SAME_PLACE_METERS = 200;
 
   var allPlaces = [];
+  var catalogPlaces = [];
   var placeByKey = {};
   var hhRestaurants = [];
   var modes = {};
@@ -361,8 +362,35 @@
     return typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length;
   }
 
+  var REVIEW_KEY = 'coffee-drinks-review-v1';
+
+  function loadReview() {
+    try { return JSON.parse(localStorage.getItem(REVIEW_KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+
+  function reviewIdOf(p) {
+    if (p.reviewId) return p.reviewId;
+    return nameKey(p.name) + '@' + (hasCoords(p) ? p.lat.toFixed(4) + ',' + p.lng.toFixed(4) : '');
+  }
+
+  function reviewDecision(p) {
+    var row = loadReview()[reviewIdOf(p)];
+    return row && row.decision || '';
+  }
+
+  function isLivePlace(p) {
+    return p.review !== 'pending' || reviewDecision(p) === 'add';
+  }
+
+  function applyReviewFilter() {
+    allPlaces = catalogPlaces.filter(isLivePlace);
+    hhRestaurants = allPlaces.filter(hasSchedule);
+  }
+
   function buildPlaces(sources) {
     var byName = {};
+    catalogPlaces = [];
     allPlaces = [];
     placeByKey = {};
     sources.forEach(function (src) {
@@ -389,11 +417,17 @@
           target.kinds = {};
           target.keys = [];
           target._uniqueName = unique;
+          target.review = raw.review === 'pending' ? 'pending' : '';
+          target._listed = raw.review !== 'pending';
           target.neighborhood = canonicalNeighborhood(raw.neighborhood);
           if (isBoilerplate(target.description)) target.description = '';
           (byName[nk] = byName[nk] || []).push(target);
-          allPlaces.push(target);
+          catalogPlaces.push(target);
         } else {
+          if (raw.review !== 'pending') {
+            target._listed = true;
+            target.review = '';
+          }
           Object.keys(raw).forEach(function (field) {
             if (field === 'description' || field === 'neighborhood') return;
             if (isEmptyValue(target[field]) && !isEmptyValue(raw[field])) target[field] = raw[field];
@@ -413,7 +447,11 @@
         placeByKey[key] = target;
       });
     });
-    allPlaces.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    catalogPlaces.forEach(function (p) {
+      if (p._listed) p.review = '';
+    });
+    catalogPlaces.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    applyReviewFilter();
   }
 
   function placesOf(kind) {
@@ -794,7 +832,7 @@
     var site = place.website && place.website !== place.hh_menu ? place.website : '';
     var feature = place.featureUrl && place.featureUrl !== ig ? [place.featureUrl, place.featureLabel || 'Link'] : null;
     var menu = place.hh_menu || place.menu;
-    [[menu, 'Menu'], [site, 'Website'], [place.phone, 'Call'], [ig, 'Instagram'], feature].forEach(function (pair) {
+    [[menu, 'Menu'], [site, 'Website'], [place.phone, 'Call'], [ig, 'Instagram'], [place.facebook, 'Facebook'], [place.tiktok, 'TikTok'], [place.happyHourUrl, 'Happy hour'], feature].forEach(function (pair) {
       if (!pair || !pair[0]) return;
       var a = document.createElement('a');
       a.href = pair[1] === 'Call' ? ('tel:' + String(pair[0]).replace(/[^\d+]/g, '')) : pair[0];
@@ -1873,6 +1911,197 @@
   function openHome() {
     showScreen('screen-home');
     renderHomeList();
+  }
+
+  var reviewFilter = 'all';
+  var reviewHood = '';
+  var reviewIndex = 0;
+  var reviewFix = null;
+  var reviewMap = null;
+  var reviewMarker = null;
+  var reviewTouchX = 0;
+
+  function reviewScore(p) {
+    var n = 0;
+    if (p.instagram || p.instagramUrl) n += 3;
+    if (p.facebook) n += 2;
+    if (p.tiktok) n += 2;
+    if (p.hh_menu || p.menu) n += 3;
+    if (p.happyHourUrl || hasSchedule(p) || /happy hour/i.test(String(p.hoursNote || ''))) n += 3;
+    if (hasAnyHours(p.hours)) n += 2;
+    if (p.phone) n += 1;
+    if (p.website) n += 1;
+    if (hasCoords(p)) n += 1;
+    return n;
+  }
+
+  function reviewPool() {
+    return catalogPlaces.filter(function (p) {
+      if (p.review !== 'pending') return false;
+      var decision = reviewDecision(p);
+      if (reviewFilter === 'skipped') return decision === 'skip';
+      if (decision === 'add' || decision === 'skip') return false;
+      if (reviewFilter === 'food' && !(p.kinds && p.kinds.food)) return false;
+      if (reviewFilter === 'coffee' && !(p.kinds && p.kinds.coffee)) return false;
+      if (reviewFilter === 'drinks' && !(p.kinds && p.kinds.drinks)) return false;
+      if (reviewHood && canonicalNeighborhood(p.neighborhood) !== reviewHood) return false;
+      return true;
+    }).sort(function (a, b) {
+      return reviewScore(b) - reviewScore(a) || a.name.localeCompare(b.name);
+    });
+  }
+
+  function fillReviewHoods() {
+    var sel = $('review-hood');
+    if (!sel) return;
+    var current = reviewHood;
+    var hoods = {};
+    catalogPlaces.forEach(function (p) {
+      if (p.review !== 'pending') return;
+      var hood = canonicalNeighborhood(p.neighborhood);
+      if (hood) hoods[hood] = true;
+    });
+    sel.innerHTML = '<option value="">All neighborhoods</option>' + Object.keys(hoods).sort().map(function (name) {
+      return '<option>' + escapeHtml(name) + '</option>';
+    }).join('');
+    sel.value = current;
+    if (sel.value !== current) {
+      reviewHood = '';
+      sel.value = '';
+    }
+  }
+
+  function ensureReviewMap() {
+    if (reviewMap || typeof L === 'undefined' || !$('review-map')) return;
+    reviewMap = L.map('review-map', {
+      zoomControl: false,
+      attributionControl: false,
+      dragging: false,
+      scrollWheelZoom: false,
+      doubleClickZoom: false,
+      boxZoom: false,
+      keyboard: false
+    });
+    PhillyWalkMap.addTiles(reviewMap);
+  }
+
+  function showReviewPin(p) {
+    ensureReviewMap();
+    if (!reviewMap || !hasCoords(p)) return;
+    var color = pinColorByHours(p);
+    if (!reviewMarker) {
+      reviewMarker = L.circleMarker([p.lat, p.lng], {
+        radius: 9,
+        color: '#fff',
+        weight: 3,
+        fillColor: color,
+        fillOpacity: 1
+      }).addTo(reviewMap);
+    } else {
+      reviewMarker.setLatLng([p.lat, p.lng]);
+      reviewMarker.setStyle({ fillColor: color });
+    }
+    reviewMap.setView([p.lat, p.lng], 16);
+    setTimeout(function () { if (reviewMap) reviewMap.invalidateSize(); }, 30);
+  }
+
+  function renderReview() {
+    var list = reviewPool();
+    var empty = $('review-empty');
+    var deck = $('review-deck');
+    if (!list.length) {
+      if (deck) deck.hidden = true;
+      if (empty) {
+        empty.hidden = false;
+        empty.textContent = reviewFilter === 'skipped' ? 'No skipped places in this neighborhood.' : 'Nothing left in this pile.';
+      }
+      if ($('review-sub')) $('review-sub').textContent = '0 left';
+      return;
+    }
+    if (deck) deck.hidden = false;
+    if (empty) empty.hidden = true;
+    if (reviewIndex >= list.length) reviewIndex = list.length - 1;
+    if (reviewIndex < 0) reviewIndex = 0;
+    var p = list[reviewIndex];
+    var decision = reviewDecision(p);
+    var bits = [];
+    var hood = canonicalNeighborhood(p.neighborhood);
+    if (hood) bits.push(hood);
+    if (reviewFix && hasCoords(p)) {
+      bits.push(Math.max(1, Math.round(PhillyWalkMap.haversineMeters(reviewFix.lat, reviewFix.lng, p.lat, p.lng) / PhillyWalkMap.WALK_M_PER_MIN)) + ' min walk');
+    }
+    var status = hhNow(p) ? 'Happy hour now' : openBlurb(p);
+    if (status) bits.push(status);
+    var links = [];
+    if (p.hh_menu || p.menu) links.push([p.hh_menu || p.menu, 'Menu']);
+    if (p.website && p.website !== (p.hh_menu || p.menu)) links.push([p.website, 'Website']);
+    if (p.instagram || p.instagramUrl) links.push([p.instagram || p.instagramUrl, 'Instagram']);
+    if (p.facebook) links.push([p.facebook, 'Facebook']);
+    if (p.tiktok) links.push([p.tiktok, 'TikTok']);
+    if (p.happyHourUrl) links.push([p.happyHourUrl, 'Happy hour']);
+    if (p.phone) links.push(['tel:' + String(p.phone).replace(/[^\d+]/g, ''), 'Call']);
+    $('review-card').innerHTML =
+      '<article class="review-card">' +
+      '<p class="review-score">' + kindTagsHtml(p) + ' · ' + reviewScore(p) + ' info · ' + (reviewIndex + 1) + ' of ' + list.length + '</p>' +
+      '<h2>' + escapeHtml(p.name) + '</h2>' +
+      (bits.length ? '<p class="review-meta">' + escapeHtml(bits.join(' · ')) + '</p>' : '') +
+      (p.address ? '<p class="review-meta">' + escapeHtml(p.address) + '</p>' : '') +
+      (links.length ? '<p class="review-links">' + links.map(function (pair) {
+        var external = pair[1] !== 'Call';
+        return '<a href="' + escapeHtml(pair[0]) + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>' + escapeHtml(pair[1]) + '</a>';
+      }).join('') + '</p>' : '') +
+      (decision === 'maybe' ? '<p class="review-score">Marked maybe</p>' : '') +
+      '</article>';
+    document.querySelectorAll('.review-actions [data-decision]').forEach(function (btn) {
+      btn.classList.toggle('on', btn.getAttribute('data-decision') === decision);
+    });
+    if ($('review-sub')) $('review-sub').textContent = list.length + ' to review';
+    showReviewPin(p);
+  }
+
+  function setReviewDecision(p, decision) {
+    var data = loadReview();
+    data[reviewIdOf(p)] = { decision: decision, name: p.name, at: new Date().toISOString() };
+    try { localStorage.setItem(REVIEW_KEY, JSON.stringify(data)); }
+    catch (e) { toast('Could not save on this phone'); }
+    applyReviewFilter();
+    renderHomeList();
+    refreshOpenViews();
+  }
+
+  function decideReview(decision) {
+    var list = reviewPool();
+    var p = list[reviewIndex];
+    if (!p) return;
+    setReviewDecision(p, decision);
+    if (decision === 'maybe') reviewIndex += 1;
+    var next = reviewPool();
+    if (!next.length) reviewIndex = 0;
+    else if (reviewIndex >= next.length) reviewIndex = decision === 'maybe' ? 0 : next.length - 1;
+    renderReview();
+  }
+
+  function exportReview() {
+    var blob = new Blob([JSON.stringify(loadReview(), null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'place-review.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function openReview() {
+    showScreen('screen-review');
+    fillReviewHoods();
+    reviewIndex = 0;
+    renderReview();
+    if (!reviewFix && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        reviewFix = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        renderReview();
+      }, function () {}, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    }
   }
 
   function eatPlaces() {
@@ -3016,6 +3245,50 @@
       }
     });
 
+    $('pick-review').addEventListener('click', openReview);
+    $('review-back').addEventListener('click', openHome);
+    $('review-export').addEventListener('click', exportReview);
+    $('review-filters').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-review-filter]');
+      if (!btn) return;
+      reviewFilter = btn.getAttribute('data-review-filter');
+      reviewIndex = 0;
+      document.querySelectorAll('#review-filters [data-review-filter]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderReview();
+    });
+    $('review-hood').addEventListener('change', function (e) {
+      reviewHood = e.target.value;
+      reviewIndex = 0;
+      renderReview();
+    });
+    $('review-deck').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-decision]');
+      if (btn) decideReview(btn.getAttribute('data-decision'));
+    });
+    $('review-prev').addEventListener('click', function () {
+      reviewIndex = Math.max(0, reviewIndex - 1);
+      renderReview();
+    });
+    $('review-next').addEventListener('click', function () {
+      var list = reviewPool();
+      reviewIndex = Math.min(Math.max(0, list.length - 1), reviewIndex + 1);
+      renderReview();
+    });
+    $('review-deck').addEventListener('touchstart', function (e) {
+      reviewTouchX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    $('review-deck').addEventListener('touchend', function (e) {
+      var dx = e.changedTouches[0].clientX - reviewTouchX;
+      var list = reviewPool();
+      if (dx < -50) reviewIndex = Math.min(list.length - 1, reviewIndex + 1);
+      else if (dx > 50) reviewIndex = Math.max(0, reviewIndex - 1);
+      else return;
+      renderReview();
+    }, { passive: true });
     $('pick-coffee').addEventListener('click', function () { modes.coffee.show(); });
     $('pick-eat').addEventListener('click', openMapFromHome);
     $('home-map').addEventListener('click', openMapFromHome);
@@ -3098,9 +3371,9 @@
 
   function loadCatalog() {
     return Promise.all([
-      fetch('coffee.json?v=5').then(function (r) { return r.ok ? r.json() : []; }),
-      fetch('drinks.json?v=13').then(function (r) { return r.ok ? r.json() : []; }),
-      fetch('food.json?v=13').then(function (r) { return r.ok ? r.json() : []; })
+      fetch('coffee.json?v=6').then(function (r) { return r.ok ? r.json() : []; }),
+      fetch('drinks.json?v=14').then(function (r) { return r.ok ? r.json() : []; }),
+      fetch('food.json?v=14').then(function (r) { return r.ok ? r.json() : []; })
     ]).then(function (triple) {
       /* Drinks first, then coffee, then food: when one place is in two files, the hand-placed pin wins. */
       buildPlaces([

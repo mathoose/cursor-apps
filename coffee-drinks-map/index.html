@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v33 -->
+<!-- build: coffee-drinks-map-v34 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=23" />
+  <link rel="stylesheet" href="styles.css?v=24" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -27,7 +27,10 @@
         <h1>Places</h1>
         <p class="sub" id="home-sub">Open now</p>
       </div>
-      <button type="button" class="pill-btn" id="home-map">Map</button>
+      <div class="header-actions">
+        <button type="button" class="pill-btn" id="pick-review">Review</button>
+        <button type="button" class="pill-btn" id="home-map">Map</button>
+      </div>
     </header>
     <div class="page-body">
       <label class="home-search">
@@ -51,6 +54,45 @@
         <button type="button" id="pick-eat">All places</button>
         <button type="button" id="pick-coffee">Cafes</button>
       </p>
+    </div>
+  </section>
+
+  <section id="screen-review" class="screen screen-page" hidden>
+    <header class="page-header">
+      <button type="button" class="icon-btn" id="review-back" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="page-titles">
+        <h1>Review</h1>
+        <p class="sub" id="review-sub">New places</p>
+      </div>
+      <button type="button" class="pill-btn" id="review-export">Export</button>
+    </header>
+    <div class="page-body">
+      <div class="chip-row wrap" id="review-filters" role="tablist" aria-label="Category">
+        <button type="button" class="chip active" data-review-filter="all">All</button>
+        <button type="button" class="chip" data-review-filter="food">Food</button>
+        <button type="button" class="chip" data-review-filter="coffee">Coffee</button>
+        <button type="button" class="chip" data-review-filter="drinks">Bars</button>
+        <button type="button" class="chip" data-review-filter="skipped">Skipped</button>
+      </div>
+      <label class="review-hood">Neighborhood
+        <select id="review-hood" aria-label="Neighborhood"><option value="">All neighborhoods</option></select>
+      </label>
+      <div id="review-deck">
+        <div id="review-map" class="review-map" aria-hidden="true"></div>
+        <div id="review-card"></div>
+        <div class="review-actions">
+          <button type="button" data-decision="skip">Skip</button>
+          <button type="button" data-decision="maybe">Maybe</button>
+          <button type="button" class="review-add" data-decision="add">Add</button>
+        </div>
+        <div class="review-nav">
+          <button type="button" id="review-prev">Previous</button>
+          <button type="button" id="review-next">Next</button>
+        </div>
+      </div>
+      <p class="empty-state" id="review-empty" hidden>Nothing left in this pile.</p>
     </div>
   </section>
 
@@ -416,7 +458,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=24" defer></script>
+  <script src="app.js?v=25" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

@@ -344,14 +344,23 @@ function tagCount(tags) {
   return Object.keys(tags || {}).length;
 }
 
+function foodCuisine(tags) {
+  var drinkOnly = { coffee: 1, tea: 1, cafe: 1, espresso: 1, coffee_shop: 1, bubble_tea: 1, juice: 1, smoothie: 1, beer: 1, wine: 1, cocktail: 1, cocktails: 1, drinks: 1, drink: 1, boba: 1 };
+  return String(tags.cuisine || '').toLowerCase().split(/[;,|]/).some(function (part) {
+    var token = part.trim().replace(/\s+/g, '_');
+    return token && !drinkOnly[token];
+  });
+}
+
 function catalogsFor(tags) {
   var amenity = tags.amenity || '';
   var out = {};
+  var foodish = tags.food === 'yes' || tags.breakfast === 'yes' || tags.lunch === 'yes' || foodCuisine(tags);
   if (amenity === 'cafe' || tags.shop === 'coffee') out.coffee = true;
   if (amenity === 'bar' || amenity === 'pub' || amenity === 'biergarten' || tags.craft === 'brewery' || tags.brewery === 'yes') out.drinks = true;
   if (amenity === 'restaurant' || amenity === 'fast_food' || amenity === 'ice_cream') out.food = true;
-  if (out.drinks && (tags.cuisine || tags.food === 'yes')) out.food = true;
-  if (out.coffee && tags.cuisine && !/coffee|tea|cafe|espresso/.test(String(tags.cuisine))) out.food = true;
+  if (out.drinks && foodish) out.food = true;
+  if (out.coffee && (foodish || tags['website:menu'] || tags['contact:website:menu'])) out.food = true;
   if (out.food && (tags.bar === 'yes' || tags.pub === 'yes')) out.drinks = true;
   return Object.keys(out);
 }
