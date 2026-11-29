@@ -8,13 +8,13 @@
   <meta name="apple-mobile-web-app-title" content="Footy" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#0e3b2e" />
-  <!-- build: footy-fixtures-v1 -->
+  <!-- build: footy-fixtures-v2 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="preconnect" href="https://site.api.espn.com" />
   <link rel="preconnect" href="https://a.espncdn.com" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <div class="app">
@@ -39,9 +39,9 @@
         <button type="button" data-comp="ucl" role="radio" aria-checked="false">Champions League</button>
       </div>
       <div class="chips" id="chips" role="toolbar" aria-label="Clubs"></div>
+      <p class="status-line" id="statusLine">Kickoffs in your time</p>
     </header>
     <main id="main">
-      <p class="status-line" id="statusLine">Kickoffs in your time</p>
       <div class="banner" id="banner" hidden></div>
       <div id="outlet"></div>
       <p class="credit">Scores from ESPN. Times follow this phone.</p>
@@ -65,8 +65,8 @@
     </div>
   </dialog>
 
-  <script src="logic.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="logic.js?v=2"></script>
+  <script src="app.js?v=2"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
   <script src="../apps-shell.js" defer></script>

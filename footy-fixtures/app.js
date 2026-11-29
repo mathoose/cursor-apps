@@ -5,7 +5,7 @@
   var CACHE_KEY = "footy-fixtures-cache-v1";
   var PREFS_KEY = "footy-fixtures-v1";
   var SOFT_MS = 3 * 60 * 1000;
-  var POLL_MS = 30 * 1000;
+  var LIVE_POLL_MS = 15 * 1000;
   var QUIET_REFRESH_MS = 10 * 60 * 1000;
 
   var state = {
@@ -121,18 +121,31 @@
     });
   }
 
-  function clock(ts) {
-    return new Date(ts).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  var flashes = {};
+
+  function noteScoreChanges(prev, next) {
+    var now = Date.now();
+    L.changedScores(prev, next).forEach(function (key) {
+      flashes[key] = now;
+    });
+  }
+
+  function scoreIsFlashing(match, which) {
+    var at = flashes[match.id + ":" + which];
+    return typeof at === "number" && Date.now() - at < 1500;
   }
 
   function setStatus() {
-    var text = "Kickoffs in your time";
-    if (state.loading && !state.matches.length) text = "Loading fixtures…";
-    else if (state.live) text = "Live · scores refresh on their own";
-    else if (state.stale && state.savedAt) text = "Saved " + clock(state.savedAt) + " · couldn’t refresh";
-    else if (state.loading) text = "Refreshing…";
-    else if (state.savedAt) text = "Updated " + clock(state.savedAt);
+    var failed = !!(state.stale || (state.error && state.savedAt));
+    var text = L.updatedLabel(state.savedAt, Date.now(), {
+      loading: state.loading && !state.matches.length,
+      refreshing: state.loading && !!state.matches.length && !state.live,
+      failed: failed,
+      live: state.live && !failed,
+    });
     statusLine.textContent = text;
+    statusLine.classList.toggle("is-stale", failed);
+    statusLine.classList.toggle("is-live", !!(state.live && !failed));
     refreshBtn.classList.toggle("is-busy", state.loading);
     refreshBtn.setAttribute("aria-busy", state.loading ? "true" : "false");
   }
@@ -354,10 +367,13 @@
     if (L.isClash(match)) meta.appendChild(el("span", "clash-pill", "Big 6 clash"));
     card.appendChild(meta);
 
-    [match.home, match.away].forEach(function (side) {
+    ["home", "away"].forEach(function (which) {
+      var side = match[which];
       var row = el("div", "side");
       row.appendChild(teamButton(side));
-      row.appendChild(el("span", "score", side.score == null ? "" : String(side.score)));
+      var score = el("span", "score", side.score == null ? "" : String(side.score));
+      if (scoreIsFlashing(match, which)) score.classList.add("is-flash");
+      row.appendChild(score);
       row.appendChild(formCells(L.formFor(state.matches, side.id, match.comp)));
       card.appendChild(row);
     });
@@ -478,6 +494,13 @@
     if (state.view === "table") renderTable(teamChanged);
     else renderFixtures();
     placeList(teamChanged, y);
+    if (document.querySelector(".score.is-flash")) {
+      setTimeout(function () {
+        document.querySelectorAll(".score.is-flash").forEach(function (node) {
+          node.classList.remove("is-flash");
+        });
+      }, 1400);
+    }
   }
 
   function placeList(teamChanged, savedY) {
@@ -620,8 +643,9 @@
     });
     Promise.all(jobs).then(function (results) {
       var updates = [];
+      var missed = false;
       results.forEach(function (result) {
-        if (!result) return;
+        if (!result) { missed = true; return; }
         if (result.key) updates.push(result);
         else if (result.table && result.table.rows && result.table.rows.length) {
           state.tables[result.comp] = result.table;
@@ -631,9 +655,11 @@
         state.stale = !!state.matches.length;
         state.error = state.matches.length ? "" : "Couldn’t load fixtures. Check your connection and try again.";
       } else {
-        state.matches = L.applyMonthUpdates(state.matches, updates);
+        var previous = state.matches;
+        state.matches = L.applyMonthUpdates(previous, updates);
+        noteScoreChanges(previous, state.matches);
         state.savedAt = Date.now();
-        state.stale = false;
+        state.stale = missed;
         state.error = "";
         state.live = L.needsLivePoll(state.matches, Date.now());
         saveCache();
@@ -674,12 +700,15 @@
         incoming = incoming.concat(list);
       });
       if (incoming.length) {
-        state.matches = L.overlayMatches(state.matches, incoming);
+        var previousLive = state.matches;
+        state.matches = L.overlayMatches(previousLive, incoming);
+        noteScoreChanges(previousLive, state.matches);
         state.savedAt = Date.now();
-        state.stale = false;
+        state.stale = failed;
         saveCache();
+      } else if (failed) {
+        state.stale = true;
       }
-      if (failed && !incoming.length) state.stale = true;
       state.live = L.needsLivePoll(state.matches, Date.now());
     }).finally(function () {
       refreshing = false;
@@ -701,7 +730,8 @@
   if (shouldRefresh) state.loading = true;
   render();
   if (shouldRefresh) refreshAll();
-  setInterval(tick, POLL_MS);
+  setInterval(tick, LIVE_POLL_MS);
+  setInterval(setStatus, 1000);
   document.addEventListener("visibilitychange", function () {
     if (document.visibilityState === "visible") tick();
   });
