@@ -437,7 +437,8 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.951934,
-    "lngPrevious": -75.161419
+    "lngPrevious": -75.161419,
+    "happyHourUrl": "https://www.instagram.com/doubleknot_phl/reel/C8un_j9ptNg/"
   },
   {
     "name": "The Bread Room",
@@ -625,7 +626,8 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.950612,
-    "lngPrevious": -75.16726
+    "lngPrevious": -75.16726,
+    "happyHourUrl": "https://www.instagram.com/giuseppesons/reel/DF_LHfPxnxl/"
   },
   {
     "name": "The black Sheep Pub & Restaurant",
@@ -719,7 +721,8 @@
     "lat": 39.94923,
     "lng": -75.168719,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "happyHourUrl": "https://www.instagram.com/almyraphl/p/DEYF1rmpHnj/"
   },
   {
     "name": "Midnight & The Wicked",
@@ -10464,7 +10467,8 @@
     "verified": "2026-11-29",
     "osmId": "node/14272095904",
     "review": "pending",
-    "reviewId": "bodega@39.9491,-75.1616"
+    "reviewId": "bodega@39.9491,-75.1616",
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/CsCMNH2JOUh/"
   },
   {
     "name": "Fergie's Pub",
@@ -10623,7 +10627,8 @@
     "verified": "2026-11-29",
     "osmId": "node/6625360703",
     "review": "pending",
-    "reviewId": "the-olde-bar@39.9469,-75.1441"
+    "reviewId": "the-olde-bar@39.9469,-75.1441",
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/CrL_2-Tpfxq/"
   },
   {
     "name": "Buffalo Billiards",
@@ -12624,7 +12629,8 @@
     "lat": 39.95054,
     "lng": -75.16686,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "happyHourUrl": "https://www.instagram.com/harpcrown/p/CyOx54QvM9D/"
   },
   {
     "name": "Enswell",
@@ -13466,7 +13472,8 @@
     "lat": 39.941773,
     "lng": -75.179451,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/CvaaI_SpzEs/"
   },
   {
     "name": "Fringe Bar",
@@ -14619,7 +14626,8 @@
     "hoursSource": "official",
     "hoursNote": "Mon–Fri noon–2 AM, Sat–Sun 11 AM–2 AM (mccrossens.com).",
     "lat": 39.963098,
-    "lng": -75.170939
+    "lng": -75.170939,
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/ChnOb8iJ5BJ/"
   },
   {
     "name": "Sampan",
@@ -14629,7 +14637,7 @@
     "description": "Schulson Collective pan-Asian small plates on 13th Street, a few doors from Prunella. Graffiti Bar is the enclosed patio in the alley behind it.\n* Deals (daily 4 PM–7 PM): official location page lists happy hour every day 4–7. Item prices are not on that page.",
     "social": "",
     "hh_menu": "https://www.sampanphilly.com/",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/sampanphilly/",
     "schedule": {
       "Sunday": {
         "start": "4:00 PM",
@@ -14693,6 +14701,7 @@
     "hoursSource": "official",
     "hoursNote": "Kitchen Sun–Tue 4–10, Wed–Thu 4–11, Fri–Sat 4–midnight. Dining-room bar stays open one hour later (sampanphilly.com).",
     "lat": 39.949519,
-    "lng": -75.162202
+    "lng": -75.162202,
+    "happyHourUrl": "https://www.instagram.com/sampanphilly/p/Cvxp64WMmvx/"
   }
 ]

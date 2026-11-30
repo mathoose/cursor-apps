@@ -3170,7 +3170,7 @@
     "lat": 39.96515,
     "lng": -75.138885,
     "website": "https://jerrysbarphilly.com/",
-    "instagramUrl": "",
+    "instagramUrl": "https://www.instagram.com/jerrysbarphilly/",
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
@@ -3178,7 +3178,8 @@
     "meal": "both",
     "phone": "+1-267-273-1632",
     "osmId": "way/1252128785",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/C-nxAhEpx4J/"
   },
   {
     "id": "cafe-la-maude",
@@ -13888,8 +13889,8 @@
     "reviewId": "veda@39.9519,-75.1729",
     "instagram": "https://www.instagram.com/vedaphilly/",
     "tiktok": "https://www.tiktok.com/@vedaphilly",
-    "hh_menu": "https://vedaphilly.com/menu-new/",
-    "happyHourUrl": "https://vedaphilly.com/menu-new/#happyhour"
+    "hh_menu": "https://order.toasttab.com/online/veda-modern-indian-bistro",
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/Cu46dScplfK/"
   },
   {
     "name": "Crazy Sushi",
@@ -18645,9 +18646,10 @@
     "osmId": "node/12482329399",
     "review": "pending",
     "reviewId": "the-mulberry-on-arch@39.9555,-75.1709",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/themulberryphl/",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/CwihnIlJvqy/"
   },
   {
     "name": "Rex Pizza",
@@ -18914,10 +18916,11 @@
     "osmId": "node/6556392893",
     "review": "pending",
     "reviewId": "yamitsuki-ramen@39.9535,-75.1575",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/yamitsukiramen/",
     "facebook": "",
     "tiktok": "",
-    "hh_menu": "https://yamitsuki1028.wixsite.com/yamitsukiramen/menu"
+    "hh_menu": "https://yamitsuki1028.wixsite.com/yamitsukiramen/menu",
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/C8Xbi6DJjb5/"
   },
   {
     "name": "Dunkin'",
@@ -25562,7 +25565,8 @@
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.951934,
     "lngPrevious": -75.161419,
-    "id": "double-knot"
+    "id": "double-knot",
+    "happyHourUrl": "https://www.instagram.com/doubleknot_phl/reel/C8un_j9ptNg/"
   },
   {
     "name": "Giuseppe & Sons",
@@ -25642,7 +25646,8 @@
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.950612,
     "lngPrevious": -75.16726,
-    "id": "giuseppe-sons"
+    "id": "giuseppe-sons",
+    "happyHourUrl": "https://www.instagram.com/giuseppesons/reel/DF_LHfPxnxl/"
   },
   {
     "name": "Almyra Restaurant",
@@ -25721,7 +25726,8 @@
     "lng": -75.168719,
     "locationSource": "photon-osm",
     "locationSyncedAt": "2026-10-06",
-    "id": "almyra-restaurant"
+    "id": "almyra-restaurant",
+    "happyHourUrl": "https://www.instagram.com/almyraphl/p/DEYF1rmpHnj/"
   },
   {
     "name": "The Franklin Mortgage & Investment",
@@ -28974,7 +28980,7 @@
     "description": "Schulson Collective pan-Asian small plates on 13th Street, a few doors from Prunella. Graffiti Bar is the enclosed patio in the alley behind it.\n* Deals (daily 4 PM–7 PM): official location page lists happy hour every day 4–7. Item prices are not on that page.",
     "social": "",
     "hh_menu": "https://www.sampanphilly.com/",
-    "instagram": "",
+    "instagram": "https://www.instagram.com/sampanphilly/",
     "schedule": {
       "Sunday": {
         "start": "4:00 PM",
@@ -29039,6 +29045,7 @@
     "hoursNote": "Kitchen Sun–Tue 4–10, Wed–Thu 4–11, Fri–Sat 4–midnight. Dining-room bar stays open one hour later (sampanphilly.com).",
     "lat": 39.949519,
     "lng": -75.162202,
-    "id": "sampan"
+    "id": "sampan",
+    "happyHourUrl": "https://www.instagram.com/sampanphilly/p/Cvxp64WMmvx/"
   }
 ]
