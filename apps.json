@@ -269,6 +269,16 @@
       "name": "Footy",
       "subtitle": "PL & Champions League",
       "storageKey": "footy-fixtures-v1"
+    },
+    {
+      "id": "quest-tracker",
+      "name": "Quest Prices",
+      "subtitle": "Amazon 12-packs vs $2/bar"
+    },
+    {
+      "id": "coffee-tracker",
+      "name": "Cold Brew Deals",
+      "subtitle": "Acme Snyder Ave prices"
     }
   ]
 }

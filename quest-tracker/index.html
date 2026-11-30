@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Quest Bar Prices</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Quest Prices" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1f3a5f" />
+  <link rel="icon" href="app-icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
+  <link rel="stylesheet" href="../apps-shell.css" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-with-home">
+      <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <h1>Quest Bar Prices</h1>
+    </div>
+    <p class="sub">Amazon 12-packs · target <strong>$2.00/bar</strong> · <span id="asOf">loading…</span></p>
+  </header>
+
+  <main class="wrap">
+    <div id="favBanner" class="banner" hidden></div>
+    <div id="error" class="banner banner-error" hidden></div>
+
+    <section class="card">
+      <h2>Best deals today</h2>
+      <div id="summary" class="summary"></div>
+      <ol id="bestList" class="best-list"></ol>
+    </section>
+
+    <section class="card">
+      <h2>Price per bar over time</h2>
+      <label class="field">Flavor
+        <select id="chartPick"></select>
+      </label>
+      <div class="chart-box"><canvas id="chart"></canvas></div>
+      <p class="note" id="chartNote"></p>
+    </section>
+
+    <section class="card">
+      <h2>All 12-packs</h2>
+      <div class="filters">
+        <input type="search" id="q" placeholder="Search flavor…" autocomplete="off" />
+        <select id="lineFilter"><option value="">All lines</option></select>
+        <label class="chk"><input type="checkbox" id="favOnly" /> ★ only</label>
+        <label class="chk"><input type="checkbox" id="dealOnly" /> ≤ $2 only</label>
+      </div>
+      <p class="legend"><span class="pill good">≤ $2.00</span><span class="pill mid">$2.01–2.25</span><span class="pill bad">&gt; $2.25</span> per bar · tap a header to sort</p>
+      <div class="table-scroll">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th class="star-col" aria-label="Favorite">★</th>
+              <th data-sort="flavor">Flavor</th>
+              <th data-sort="price" class="num">Price</th>
+              <th data-sort="per_bar" class="num">/bar</th>
+              <th data-sort="sns15" class="num">S&amp;S 15%</th>
+              <th data-sort="low" class="num">Low seen</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="note">S&amp;S = Subscribe &amp; Save (5% / 15% with 5+ subscriptions), shown per bar when Amazon offers it. "Low seen" is the lowest per-bar price in this app's daily history. Camel = camelcamelcamel all-time low/avg (obvious data errors hidden).</p>
+    </section>
+
+    <section class="card note-card">
+      <h2>About the data</h2>
+      <p class="note">Prices come from Amazon US product pages, read once a day and appended to <code>data/prices.csv</code>. Amazon prices change during the day, so tap through before buying. Unavailable packs are left out.</p>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../apps-backup.js"></script>
+  <script src="../apps-shell.js" defer></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
