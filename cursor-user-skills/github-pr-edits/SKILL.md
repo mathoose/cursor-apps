@@ -11,6 +11,8 @@ Use this skill when making **any code change destined for GitHub**. Do not push 
 
 **Never merge a pull request. Never push to `main` (or any default branch).** Agent-side merge/push does not update the live apps.
 
+**Exception — 3d print hub data only** (`mathoose/cursor-apps`). 3d Modeler, 3d researcher, Print Idea Bot, and any Cursor agent commit `3d-printing-library/review.json` and linked test files stored in that folder straight to `main`, with no pull request. Validate the JSON, change nothing outside that folder, and do not bump `versions.json` for a data-only commit. Message: `hub data: <entry id> <what changed>`. HTML, CSS, JS, catalog logic, and anything outside that folder still use a pull request. Full rule: `3d-printing-library/README.md` and `AGENTS.md`.
+
 - Always leave an **open pull request** for the user to merge themselves.
 - Push **only** the feature branch so that PR can exist (`git push -u origin <branch-name>`).
 - Do not run `gh pr merge`, `git merge` into `main`, `git push origin main`, or any other merge/land action.
@@ -89,7 +91,7 @@ Versions: things-book 5
 ## Do not
 
 - Merge, squash, or land a PR — the user always merges.
-- Push to `main` / the default branch.
+- Push to `main` / the default branch, except the 3d print hub data exception above.
 - Skip version bumps for “small” fixes when the repo tracks versions.
 - Fold unrelated work into one PR without user approval.
 - Reuse a merged branch for new work — create a fresh branch and PR.

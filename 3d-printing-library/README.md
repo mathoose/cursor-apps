@@ -68,7 +68,18 @@ Bot requests that still need a look sit in `review.json`, and the hub shows them
 
 ### How a bot adds or updates an entry
 
-Edit `3d-printing-library/review.json`. Add one object to `entries`, or update the object with the same `id`. Then bump `3d-printing-library` in `versions.json`.
+3d Modeler, 3d researcher, Print Idea Bot, and any Cursor agent update this list by committing straight to `main`. No pull request for a data-only change. That is an explicit exception to the repo rule against pushing `main`.
+
+Data-only means files inside `3d-printing-library/` only:
+
+- `review.json` — add an entry, update the object with the same `id`, or change its status
+- test files and exports stored in this folder and linked from an entry
+
+Before pushing, check that `review.json` is valid JSON. Do not change files outside this folder. Do not bump `versions.json` for a data-only commit, unless the page shows a data date that has to move. Commit message: `hub data: <entry id> <what changed>`.
+
+HTML, CSS, JS, catalog logic, version bumps for a feature, and anything outside this folder still go through a pull request. Mattheus merges those.
+
+Edit `review.json`. Add one object to `entries`, or update the object with the same `id`.
 
 ```json
 {
