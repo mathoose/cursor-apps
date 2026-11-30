@@ -711,20 +711,9 @@ dialog.story-dialog.met::backdrop { background: #1b8f3c; }
 
 .story-versus { display: none; }
 
-.story-got {
-  margin: 10px 0 0;
-  font-size: 2.35rem;
-  font-weight: 780;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.story-got:empty { display: none; }
-
 .story-result {
-  margin: 4px 0 0;
-  font-size: 1.05rem;
+  margin: 8px 0 0;
+  font-size: 1.21rem;
   font-weight: 750;
   letter-spacing: -0.02em;
   line-height: 1.25;
