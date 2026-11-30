@@ -2147,6 +2147,55 @@
         return incoming || existing;
       },
     },
+    "3d-printing-library": {
+      storageKey: "3d-printing-library-v1",
+      legacyKeys: [],
+      readSlice: function () {
+        var raw = readKey("3d-printing-library-v1");
+        if (!raw) return null;
+        try {
+          var p = JSON.parse(raw);
+          if (!p || typeof p !== "object") return null;
+          var prints = p.prints && typeof p.prints === "object" ? p.prints : {};
+          if (!p.lastVisit && !Object.keys(prints).length) return null;
+          return { version: 1, lastVisit: p.lastVisit || null, prints: prints };
+        } catch (e) {
+          return null;
+        }
+      },
+      writeSlice: function (slice) {
+        if (!slice || typeof slice !== "object") return false;
+        var prints = slice.prints && typeof slice.prints === "object" ? slice.prints : {};
+        return writeKey("3d-printing-library-v1", JSON.stringify({
+          version: 1,
+          app: "3d-printing-library",
+          lastVisit: slice.lastVisit || null,
+          prints: prints,
+        }));
+      },
+      isLegacy: function (obj) {
+        return !!(obj && obj.app === "3d-printing-library" && obj.prints && obj.format !== FORMAT);
+      },
+      summarize: function (slice) {
+        var prints = slice && slice.prints ? slice.prints : {};
+        var n = Object.keys(prints).length;
+        return n ? n + " print mark" + (n === 1 ? "" : "s") : "No print marks";
+      },
+      mergeSlice: function (existing, incoming) {
+        if (!incoming || !incoming.prints) return existing;
+        if (!existing || !existing.prints) return incoming;
+        var prints = {};
+        Object.keys(existing.prints).forEach(function (id) { prints[id] = existing.prints[id]; });
+        Object.keys(incoming.prints).forEach(function (id) {
+          var have = prints[id];
+          var next = incoming.prints[id];
+          if (!have || String(next && next.at || "") > String(have.at || "")) prints[id] = next;
+        });
+        var lastVisit = existing.lastVisit;
+        if (incoming.lastVisit && (!lastVisit || incoming.lastVisit > lastVisit)) lastVisit = incoming.lastVisit;
+        return { version: 1, lastVisit: lastVisit, prints: prints };
+      },
+    },
   };
 
   // Saved rolls match by id; the copy changed most recently wins. The roll being played on
