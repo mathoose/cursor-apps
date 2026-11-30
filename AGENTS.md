@@ -82,3 +82,9 @@ After editing `habit-journal/index.html`, run `./scripts/verify-habit-journal-js
 - **Catalogs:** `coffee-drinks-map/drinks.json`, `coffee-drinks-map/coffee.json`
 - **Pin/address/hours tooling:** `philly-dates/sync-google-locations.js`, `sync-google-addresses.js`, `fetch-google-hours.js` (they write the coffee-drinks catalogs), `scripts/align-all-map-pins.sh`, `scripts/sync-drink-catalog-locations.sh`
 - **Docs:** `coffee-drinks-map/LOCATIONS.md`
+
+## 3d print hub
+
+`3d-printing-library/` is the phone hub. Home is a live feed. Reminders are test prints that were requested and never marked. Marks live in `localStorage` key `3d-printing-library-v1` (included in the unified backup).
+
+When you add a model, put it in `3d-printing-library/catalog.js` and set `testPrint` if someone should print it and report back. To hide a project for everyone, set `archivedAt` or `archived: true` from their exported archive list. Shape and rules: `3d-printing-library/README.md`.

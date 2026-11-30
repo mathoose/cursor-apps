@@ -1,0 +1,701 @@
+(function () {
+  var KEY = "3d-printing-library-v1";
+  var HUB = window.PRINT_HUB;
+  var projects = (HUB && HUB.projects ? HUB.projects : []).slice().sort(function (a, b) {
+    var delta = Date.parse(b.updated) - Date.parse(a.updated);
+    if (delta) return delta;
+    return String(a.title).localeCompare(String(b.title));
+  });
+  var byId = {};
+  projects.forEach(function (p) { byId[p.id] = p; });
+
+  var state = load();
+  var seenAt = state.lastVisit;
+  var tab = "feed";
+  var query = "";
+  var filter = "all";
+  var openId = null;
+  var openMode = null;
+  var draft = {};
+  var detailId = null;
+  var backTab = "feed";
+  var undoSnap = null;
+  var undoTimer = null;
+
+  var view = document.getElementById("view");
+  var titleEl = document.getElementById("pageTitle");
+  var ledeEl = document.getElementById("pageLede");
+  var badgeEl = document.getElementById("navBadge");
+
+  state.lastVisit = new Date().toISOString();
+  save();
+
+  function fresh() {
+    return { version: 1, app: "3d-printing-library", lastVisit: null, prints: {}, archived: {}, restored: {} };
+  }
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return fresh();
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return fresh();
+      if (!parsed.prints || typeof parsed.prints !== "object") parsed.prints = {};
+      if (!parsed.archived || typeof parsed.archived !== "object") parsed.archived = {};
+      if (!parsed.restored || typeof parsed.restored !== "object") parsed.restored = {};
+      parsed.version = 1;
+      parsed.app = "3d-printing-library";
+      return parsed;
+    } catch (e) {
+      return fresh();
+    }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (e) { /* private mode */ }
+  }
+
+  function markOf(id) {
+    return state.prints[id] || null;
+  }
+
+  function repoArchived(project) {
+    return !!(project && (project.archived === true || project.archivedAt));
+  }
+
+  function stamp(id, key) {
+    var bag = state[key] || {};
+    var entry = bag[id];
+    return entry && entry.at ? Date.parse(entry.at) : 0;
+  }
+
+  function phoneArchived(id) {
+    return stamp(id, "archived") > stamp(id, "restored");
+  }
+
+  function phoneRestored(id) {
+    return stamp(id, "restored") > stamp(id, "archived");
+  }
+
+  function isHidden(project) {
+    if (!project) return false;
+    if (phoneArchived(project.id)) return true;
+    if (repoArchived(project) && !phoneRestored(project.id)) return true;
+    return false;
+  }
+
+  function active() {
+    return projects.filter(function (p) { return !isHidden(p); });
+  }
+
+  function archivedList() {
+    return projects.filter(isHidden);
+  }
+
+  function isPending(project) {
+    if (!project.testPrint || !project.testPrint.requested) return false;
+    var mark = markOf(project.id);
+    if (!mark) return true;
+    if (mark.status === "printed" || mark.status === "skipped") return false;
+    if (mark.status === "snoozed") return Date.parse(mark.snoozeUntil) <= Date.now();
+    return true;
+  }
+
+  function pending() {
+    return active().filter(isPending);
+  }
+
+  function snoozedCount() {
+    return active().filter(function (p) {
+      var mark = markOf(p.id);
+      return mark && mark.status === "snoozed" && Date.parse(mark.snoozeUntil) > Date.now();
+    }).length;
+  }
+
+  function rel(iso) {
+    var t = Date.parse(iso);
+    if (!isFinite(t)) return "";
+    var sec = Math.round((Date.now() - t) / 1000);
+    if (sec < 45) return "just now";
+    var min = Math.floor(sec / 60);
+    if (min < 60) return min + "m ago";
+    var hr = Math.floor(sec / 3600);
+    if (hr < 36) return hr + "h ago";
+    var day = Math.floor(hr / 24);
+    if (day < 14) return day + "d ago";
+    var week = Math.round(day / 7);
+    if (week < 8) return week + "w ago";
+    return new Date(t).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+  }
+
+  function asked(iso) {
+    var t = Date.parse(iso);
+    if (!isFinite(t)) return "Asked";
+    var hours = Math.floor((Date.now() - t) / 3600000);
+    if (hours < 1) return "Asked just now";
+    if (hours < 24) return "Asked " + hours + (hours === 1 ? " hour" : " hours") + " ago";
+    var days = Math.floor(hours / 24);
+    if (days === 1) return "Asked yesterday";
+    return "Asked " + days + " days ago";
+  }
+
+  function visitBadge(project) {
+    var updated = Date.parse(project.updated);
+    var added = Date.parse(project.added);
+    var since = seenAt ? Date.parse(seenAt) : Date.now() - 72 * 3600000;
+    if (!(updated > since)) return "";
+    if (!isFinite(added) || Math.abs(updated - added) < 2 * 3600000) return "New";
+    return "Updated";
+  }
+
+  function statusLabel(project) {
+    var mark = markOf(project.id);
+    if (mark && mark.status === "printed") return "Printed";
+    if (mark && mark.status === "skipped") return "Skipped";
+    if (isPending(project)) return "Test print waiting";
+    if (project.preview) return "Preview";
+    return "Ready";
+  }
+
+  function primaryFile(project) {
+    return (project.files || []).filter(function (f) { return f.kind === "stl" || f.kind === "3mf"; })[0] || null;
+  }
+
+  function filesOf(project, kind) {
+    return (project.files || []).filter(function (f) { return f.kind === kind; });
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function previewHtml(project) {
+    var img = project.image
+      ? '<img class="shot" src="' + esc(project.image) + '" alt="" loading="lazy" onerror="this.remove()">'
+      : "";
+    return '<div class="shot-wrap thumb-' + esc(project.thumb || "box") + '">' + img + "</div>";
+  }
+
+  function linkButtons(project) {
+    var html = "";
+    var links = project.links || {};
+    if (links.makerworld) {
+      html += '<a class="chip" href="' + esc(links.makerworld) + '" target="_blank" rel="noopener">MakerWorld</a>';
+    }
+    if (links.bambuHandy) {
+      html += '<a class="chip" href="' + esc(links.bambuHandy) + '" target="_blank" rel="noopener">Bambu Handy</a>';
+    }
+    return html;
+  }
+
+  function archiveButton() {
+    return '<button type="button" class="chip" data-act="archive">Archive</button>';
+  }
+
+  function fileChips(project, limit) {
+    var files = project.files || [];
+    var shown = limit ? files.slice(0, limit) : files;
+    return shown.map(function (f) {
+      var name = f.kind === "stl" ? "STL" : f.kind === "3mf" ? "3MF" : "ZIP";
+      return '<a class="chip" href="' + esc(f.href) + '" download>' + esc(f.label) + " · " + name + "</a>";
+    }).join("");
+  }
+
+  function renderFeed() {
+    titleEl.textContent = "Latest";
+    var list = active();
+    var newest = list[0];
+    var parked = archivedList().length;
+    ledeEl.textContent = newest
+      ? newest.title + " · " + rel(newest.updated)
+      : (parked ? "Everything is archived." : "Nothing in the library yet.");
+    if (!list.length) {
+      view.innerHTML = '<p class="empty">' + (parked
+        ? "The feed is clear. Archived projects are off this list."
+        : "The library is empty.") + "</p>";
+      return;
+    }
+    view.innerHTML = list.map(function (p) {
+      var badge = visitBadge(p);
+      var file = primaryFile(p);
+      var open = p.href || p.designer;
+      return (
+        '<article class="card" data-id="' + esc(p.id) + '">' +
+          previewHtml(p) +
+          '<div class="card-body">' +
+            '<div class="meta">' +
+              '<time datetime="' + esc(p.updated) + '">' + esc(rel(p.updated)) + "</time>" +
+              (badge ? '<span class="flag">' + esc(badge) + "</span>" : "") +
+              (p.preview ? '<span class="flag flag-quiet">Preview</span>' : "") +
+            "</div>" +
+            '<h2><button type="button" class="title-btn" data-act="detail">' + esc(p.title) + "</button></h2>" +
+            '<p class="status">' + esc(statusLabel(p)) + "</p>" +
+            "<p class=\"blurb\">" + esc(p.blurb) + "</p>" +
+            '<div class="actions">' +
+              (file ? '<a class="chip chip-solid" href="' + esc(file.href) + '" download>' + esc(file.kind === "3mf" ? "3MF" : "STL") + "</a>" : "") +
+              (filesOf(p, "3mf").length && file && file.kind !== "3mf"
+                ? '<a class="chip" href="' + esc(filesOf(p, "3mf")[0].href) + '" download>3MF</a>'
+                : "") +
+              (open ? '<a class="chip" href="' + esc(open) + '"' + (p.href ? "" : ' target="_blank" rel="noopener"') + ">Open</a>" : "") +
+              linkButtons(p) +
+              archiveButton() +
+            "</div>" +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+  }
+
+  function renderReminders() {
+    var list = pending();
+    var snoozed = snoozedCount();
+    titleEl.textContent = "Reminders";
+    ledeEl.textContent = list.length
+      ? list.length + (list.length === 1 ? " test print still open." : " test prints still open.")
+      : "Nothing is waiting.";
+    if (!list.length) {
+      view.innerHTML =
+        '<p class="empty">You’re clear. A new model shows up here when it asks for a test print and you haven’t marked it.</p>' +
+        (snoozed ? '<p class="quiet">' + snoozed + (snoozed === 1 ? " print is" : " prints are") + " snoozed.</p>" : "");
+      return;
+    }
+    view.innerHTML = list.map(function (p) {
+      var who = p.testPrint.by === "agent" ? "an agent" : p.testPrint.by || "someone";
+      var expanded = openId === p.id ? openMode : "";
+      var d = draft[p.id] || { rating: 0, note: "" };
+      return (
+        '<article class="card remind" data-id="' + esc(p.id) + '">' +
+          '<div class="remind-top">' +
+            previewHtml(p) +
+            '<div class="card-body">' +
+              '<h2><button type="button" class="title-btn" data-act="detail">' + esc(p.title) + "</button></h2>" +
+              '<p class="status">' + esc(asked(p.testPrint.requested)) + "</p>" +
+              '<p class="blurb">Asked by ' + esc(who) + ".</p>" +
+            "</div>" +
+          "</div>" +
+          '<div class="actions pad">' +
+            '<button type="button" class="chip chip-solid" data-act="printed">Printed it</button>' +
+            '<button type="button" class="chip" data-act="skip">Skip</button>' +
+            '<button type="button" class="chip" data-act="snooze">Snooze</button>' +
+            archiveButton() +
+          "</div>" +
+          (expanded === "printed"
+            ? '<form class="sheet" data-form="printed">' +
+                '<p class="sheet-label">How did it print?</p>' +
+                '<div class="stars" role="radiogroup" aria-label="Rating">' +
+                  [1, 2, 3, 4, 5].map(function (n) {
+                    return '<button type="button" class="star' + (d.rating >= n ? " on" : "") + '" data-star="' + n + '" aria-label="' + n + '">' + n + "</button>";
+                  }).join("") +
+                "</div>" +
+                '<label class="note-label">Note <input type="text" name="note" maxlength="160" placeholder="Optional" value="' + esc(d.note) + '"></label>' +
+                '<button type="submit" class="chip chip-solid">Save</button>' +
+              "</form>"
+            : "") +
+          (expanded === "snooze"
+            ? '<div class="sheet">' +
+                '<p class="sheet-label">Remind me</p>' +
+                '<div class="actions">' +
+                  '<button type="button" class="chip" data-snooze="1">Tomorrow</button>' +
+                  '<button type="button" class="chip" data-snooze="3">In 3 days</button>' +
+                  '<button type="button" class="chip" data-snooze="7">Next week</button>' +
+                "</div>" +
+              "</div>"
+            : "") +
+        "</article>"
+      );
+    }).join("") + (snoozed ? '<p class="quiet">' + snoozed + " snoozed.</p>" : "");
+  }
+
+  function libraryCards(list) {
+    if (!list.length) return '<p class="empty">No match.</p>';
+    return list.map(function (p) {
+      var open = p.href || p.designer;
+      return (
+        '<article class="card" data-id="' + esc(p.id) + '">' +
+          '<div class="card-body">' +
+            '<div class="meta"><span class="status">' + esc(statusLabel(p)) + "</span>" +
+              (p.preview ? '<span class="flag flag-quiet">Preview</span>' : "") +
+            "</div>" +
+            '<h2><button type="button" class="title-btn" data-act="detail">' + esc(p.title) + "</button></h2>" +
+            "<p class=\"blurb\">" + esc(p.blurb) + "</p>" +
+            '<div class="actions">' +
+              (open ? '<a class="chip chip-solid" href="' + esc(open) + '"' + (p.href ? "" : ' target="_blank" rel="noopener"') + ">Open</a>" : "") +
+              fileChips(p) +
+              linkButtons(p) +
+              archiveButton() +
+            "</div>" +
+          "</div>" +
+        "</article>"
+      );
+    }).join("");
+  }
+
+  function archiveWhere(project) {
+    if (phoneArchived(project.id)) return "On this phone";
+    if (repoArchived(project)) return "Hidden for everyone";
+    return "Archived";
+  }
+
+  function renderArchived() {
+    var list = archivedList();
+    titleEl.textContent = "Archived";
+    ledeEl.textContent = list.length
+      ? list.length + (list.length === 1 ? " archived project." : " archived projects.")
+      : "Nothing is archived.";
+    view.innerHTML =
+      '<button type="button" class="back-btn" data-go="library">Library</button>' +
+      (list.length ? list.map(function (p) {
+        return (
+          '<article class="card" data-id="' + esc(p.id) + '">' +
+            '<div class="card-body">' +
+              '<div class="meta"><span class="flag flag-archived">Archived</span>' +
+                '<span>' + esc(archiveWhere(p)) + "</span></div>" +
+              '<h2><button type="button" class="title-btn" data-act="detail">' + esc(p.title) + "</button></h2>" +
+              "<p class=\"blurb\">" + esc(p.blurb) + "</p>" +
+              '<div class="actions">' +
+                '<button type="button" class="chip chip-solid" data-act="restore">Restore</button>' +
+              "</div>" +
+            "</div>" +
+          "</article>"
+        );
+      }).join("") : '<p class="empty">The archive is clear. Archive a project from the feed and it will show up here.</p>');
+  }
+
+  function renderDetail() {
+    var project = byId[detailId];
+    titleEl.textContent = project ? project.title : "Project";
+    ledeEl.textContent = project ? rel(project.updated) : "";
+    if (!project) {
+      view.innerHTML = '<p class="empty">That project is not in the library.</p>';
+      return;
+    }
+    var hidden = isHidden(project);
+    var open = project.href || project.designer;
+    view.innerHTML =
+      '<button type="button" class="back-btn" data-back="1">Back</button>' +
+      '<article class="card" data-id="' + esc(project.id) + '">' +
+        previewHtml(project) +
+        '<div class="card-body">' +
+          '<div class="meta">' +
+            (hidden ? '<span class="flag flag-archived">Archived</span>' : "") +
+            '<span class="status">' + esc(hidden ? archiveWhere(project) : statusLabel(project)) + "</span>" +
+          "</div>" +
+          "<p class=\"blurb\">" + esc(project.blurb) + "</p>" +
+          '<div class="actions">' +
+            (hidden
+              ? '<button type="button" class="chip chip-solid" data-act="restore">Restore</button>'
+              : '<button type="button" class="chip chip-solid" data-act="archive">Archive</button>') +
+            (open ? '<a class="chip" href="' + esc(open) + '"' + (project.href ? "" : ' target="_blank" rel="noopener"') + ">Open</a>" : "") +
+            fileChips(project) +
+            linkButtons(project) +
+          "</div>" +
+        "</div>" +
+      "</article>";
+  }
+
+  function matches(project) {
+    var q = query.trim().toLowerCase();
+    if (filter === "designers" && !(project.designer || project.href)) return false;
+    if (filter === "files" && !(project.files && project.files.length)) return false;
+    if (!q) return true;
+    var blob = [project.title, project.blurb].concat((project.files || []).map(function (f) { return f.label; })).join(" ").toLowerCase();
+    return blob.indexOf(q) >= 0;
+  }
+
+  function renderLibrary() {
+    var parked = archivedList().length;
+    titleEl.textContent = "Library";
+    ledeEl.textContent = parked
+      ? parked + " archived."
+      : "Designers and downloads.";
+    var list = active().filter(matches);
+    view.innerHTML =
+      '<button type="button" class="archive-row" data-go="archived"><span>Archived</span><strong>' + parked + "</strong></button>" +
+      '<div class="tools">' +
+        '<input id="q" type="search" placeholder="Search models" value="' + esc(query) + '" autocomplete="off">' +
+        '<div class="filters" role="tablist">' +
+          ["all", "designers", "files"].map(function (id) {
+            var label = id === "all" ? "All" : id === "designers" ? "Designers" : "Files";
+            return '<button type="button" class="chip' + (filter === id ? " chip-solid" : "") + '" data-filter="' + id + '">' + label + "</button>";
+          }).join("") +
+        "</div>" +
+      "</div>" +
+      '<div id="libraryList">' + (list.length ? libraryCards(list) : '<p class="empty">' + (query || filter !== "all" ? "No match." : "The library is clear.") + "</p>") + "</div>" +
+      '<p class="quiet links">' +
+        '<a href="' + esc(HUB.etsy) + '" target="_blank" rel="noopener">Etsy shop</a>' +
+        ' · <a href="' + esc(HUB.privateHref) + '" target="_blank" rel="noopener">Private models</a>' +
+        ' · <a href="' + esc(HUB.github) + '" target="_blank" rel="noopener">Library on GitHub</a>' +
+      "</p>";
+  }
+
+  function paintBadge() {
+    var n = pending().length;
+    document.querySelectorAll("[data-tab]").forEach(function (btn) {
+      var on = btn.getAttribute("data-tab") === tab;
+      btn.classList.toggle("active", on);
+      if (on) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
+    });
+    if (!badgeEl) return;
+    if (n > 0) {
+      badgeEl.hidden = false;
+      badgeEl.textContent = n > 9 ? "9+" : String(n);
+    } else {
+      badgeEl.hidden = true;
+      badgeEl.textContent = "";
+    }
+  }
+
+  function hashFor() {
+    if (tab === "detail" && detailId) return "detail/" + detailId;
+    return tab;
+  }
+
+  function render() {
+    paintBadge();
+    paintArchiveLink();
+    if (tab === "reminders") renderReminders();
+    else if (tab === "library") renderLibrary();
+    else if (tab === "archived") renderArchived();
+    else if (tab === "detail") renderDetail();
+    else renderFeed();
+    var next = "#" + hashFor();
+    if (location.hash !== next) history.replaceState(null, "", next);
+  }
+
+  function paintArchiveLink() {
+    var link = document.getElementById("archiveLink");
+    if (!link) return;
+    var n = archivedList().length;
+    link.textContent = n ? "Archived " + n : "Archived";
+    link.classList.toggle("has-count", n > 0);
+    link.setAttribute("aria-current", tab === "archived" ? "page" : "false");
+  }
+
+  function setTab(next) {
+    tab = next;
+    openId = null;
+    openMode = null;
+    if (next !== "detail") detailId = null;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function openDetail(id) {
+    if (tab !== "detail") backTab = tab;
+    detailId = id;
+    tab = "detail";
+    openId = null;
+    openMode = null;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function showToast(text) {
+    var toast = document.getElementById("toast");
+    var label = document.getElementById("toastText");
+    if (!toast || !label) return;
+    label.textContent = text;
+    toast.hidden = false;
+    if (undoTimer) clearTimeout(undoTimer);
+    undoTimer = setTimeout(function () {
+      toast.hidden = true;
+      undoSnap = null;
+    }, 7000);
+  }
+
+  function hideToast() {
+    var toast = document.getElementById("toast");
+    if (toast) toast.hidden = true;
+    if (undoTimer) clearTimeout(undoTimer);
+    undoTimer = null;
+  }
+
+  function remember(id) {
+    undoSnap = {
+      id: id,
+      tab: tab,
+      detailId: detailId,
+      backTab: backTab,
+      archived: state.archived[id] ? { at: state.archived[id].at } : null,
+      restored: state.restored[id] ? { at: state.restored[id].at } : null
+    };
+  }
+
+  function archiveProject(id) {
+    var project = byId[id];
+    if (!project) return;
+    remember(id);
+    state.archived[id] = { at: new Date().toISOString() };
+    delete state.restored[id];
+    save();
+    tab = "archived";
+    detailId = null;
+    openId = null;
+    openMode = null;
+    showToast(project.title + " archived");
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function restoreProject(id) {
+    var project = byId[id];
+    if (!project) return;
+    remember(id);
+    delete state.archived[id];
+    if (repoArchived(project)) state.restored[id] = { at: new Date().toISOString() };
+    else delete state.restored[id];
+    save();
+    showToast(project.title + " restored");
+    if (tab === "detail") openDetail(id);
+    else render();
+  }
+
+  function undoLast() {
+    var snap = undoSnap;
+    if (!snap) return;
+    if (snap.archived) state.archived[snap.id] = { at: snap.archived.at };
+    else delete state.archived[snap.id];
+    if (snap.restored) state.restored[snap.id] = { at: snap.restored.at };
+    else delete state.restored[snap.id];
+    save();
+    tab = snap.tab;
+    detailId = snap.detailId;
+    backTab = snap.backTab;
+    undoSnap = null;
+    hideToast();
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function setMark(id, mark) {
+    state.prints[id] = mark;
+    save();
+    openId = null;
+    openMode = null;
+    render();
+  }
+
+  view.addEventListener("click", function (event) {
+    var go = event.target.closest("[data-go]");
+    if (go) {
+      setTab(go.getAttribute("data-go"));
+      return;
+    }
+    var back = event.target.closest("[data-back]");
+    if (back) {
+      setTab(backTab || "feed");
+      return;
+    }
+    var filterBtn = event.target.closest("[data-filter]");
+    if (filterBtn) {
+      filter = filterBtn.getAttribute("data-filter");
+      render();
+      return;
+    }
+    var card = event.target.closest("[data-id]");
+    if (!card) return;
+    var id = card.getAttribute("data-id");
+    var star = event.target.closest("[data-star]");
+    if (star) {
+      draft[id] = draft[id] || { rating: 0, note: "" };
+      draft[id].rating = Number(star.getAttribute("data-star"));
+      var note = card.querySelector('input[name="note"]');
+      if (note) draft[id].note = note.value;
+      render();
+      return;
+    }
+    var act = event.target.closest("[data-act]");
+    if (act) {
+      var kind = act.getAttribute("data-act");
+      if (kind === "archive") {
+        archiveProject(id);
+        return;
+      }
+      if (kind === "restore") {
+        restoreProject(id);
+        return;
+      }
+      if (kind === "detail") {
+        openDetail(id);
+        return;
+      }
+      if (kind === "skip") {
+        setMark(id, { status: "skipped", at: new Date().toISOString() });
+        return;
+      }
+      if (openId === id && openMode === kind) {
+        openId = null;
+        openMode = null;
+      } else {
+        openId = id;
+        openMode = kind;
+        draft[id] = draft[id] || { rating: 0, note: "" };
+      }
+      render();
+      return;
+    }
+    var snooze = event.target.closest("[data-snooze]");
+    if (snooze) {
+      var days = Number(snooze.getAttribute("data-snooze"));
+      var until = new Date(Date.now() + days * 86400000).toISOString();
+      setMark(id, { status: "snoozed", at: new Date().toISOString(), snoozeUntil: until });
+    }
+  });
+
+  view.addEventListener("submit", function (event) {
+    var form = event.target.closest('[data-form="printed"]');
+    if (!form) return;
+    event.preventDefault();
+    var card = form.closest("[data-id]");
+    var id = card.getAttribute("data-id");
+    var d = draft[id] || { rating: 0, note: "" };
+    var note = form.querySelector('input[name="note"]');
+    setMark(id, {
+      status: "printed",
+      at: new Date().toISOString(),
+      rating: d.rating || null,
+      note: note ? note.value.trim() : ""
+    });
+  });
+
+  view.addEventListener("input", function (event) {
+    if (event.target.id !== "q") return;
+    query = event.target.value;
+    var list = document.getElementById("libraryList");
+    if (list) list.innerHTML = libraryCards(active().filter(matches));
+  });
+
+  document.getElementById("archiveLink").addEventListener("click", function () {
+    setTab("archived");
+  });
+  document.getElementById("toastUndo").addEventListener("click", undoLast);
+
+  document.querySelectorAll("[data-tab]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      setTab(btn.getAttribute("data-tab"));
+    });
+  });
+
+  var hash = (location.hash || "").replace("#", "");
+  if (hash === "reminders" || hash === "library" || hash === "feed" || hash === "archived") tab = hash;
+  else if (hash.indexOf("detail/") === 0 && byId[hash.slice(7)]) {
+    detailId = hash.slice(7);
+    tab = "detail";
+  }
+  render();
+
+  window.PrintHubState = {
+    key: KEY,
+    pendingCount: function () { return pending().length; },
+    archivedCount: function () { return archivedList().length; },
+    isHidden: function (id) { return isHidden(byId[id]); },
+    projects: projects
+  };
+})();

@@ -40,7 +40,8 @@
       "stock-purchases": { "storageKey": "stock-purchases-v1" },
       "stamp-book": { "storageKey": "stamp-book-v1" },
       "dice-square": { "storageKey": "dice-square-v1" },
-      "footy-fixtures": { "storageKey": "footy-fixtures-v1" }
+      "footy-fixtures": { "storageKey": "footy-fixtures-v1" },
+      "3d-printing-library": { "storageKey": "3d-printing-library-v1" }
     }
   },
   "apps": [
@@ -202,7 +203,8 @@
     {
       "id": "3d-printing-library",
       "name": "3d print hub",
-      "subtitle": "Designers & STL library"
+      "subtitle": "Live feed & test prints",
+      "storageKey": "3d-printing-library-v1"
     },
     {
       "id": "draft-board",
