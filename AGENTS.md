@@ -15,7 +15,11 @@ Instructions for Cloud Agents and other automated contributors working in this r
 
 **Create a new PR for each round of changes** (do not reuse a branch after its PR has been merged).
 
-**User merges only:** never merge a PR and never push to `main`. Agent-side merge/push does not update the live apps. Push the feature branch, open a PR, and leave it for the user to merge. Do not use `gh pr merge`, `git push origin main`, or any merge/land action.
+**Open a pull request for code.** Do not push code or layout straight to `main`. Push the feature branch and open the PR.
+
+**Merge after checks.** On this repo, bots and Cursor cloud agents merge their own pull request once checks pass. Then send Mattheus the live GitHub Pages link and a one-line summary of what changed. Do not merge before checks pass.
+
+**Exception — 3d print hub data only.** 3d Modeler, 3d researcher, Print Idea Bot, and any Cursor agent commit Review-list data straight to `main`, with no pull request. The exception is only files inside `3d-printing-library/`: `review.json` (add, update, or status change) and test files or exports stored in that folder and linked from an entry. Validate `review.json` as JSON before pushing. Change nothing outside that folder. Do not bump `versions.json` on these commits, unless the page shows a data date that has to move. Commit message: `hub data: <entry id> <what changed>`. HTML, CSS, JS, catalog logic, version bumps for features, and anything outside that folder still need a pull request, which the bot merges once checks pass. Details: [3d print hub](#3d-print-hub) and `3d-printing-library/README.md`.
 
 At the **end of every turn** where code changed, include a **PR summary table** like this:
 
@@ -33,8 +37,8 @@ At the **end of every turn** where code changed, include a **PR summary table** 
 
 - Bump matching entries in **`versions.json`** (`"N · Mon D, YYYY"`).
 - End commit messages with `Versions: …` listing what changed.
-- Push the **feature branch** (not `main`) and create/update the PR before finishing the turn. Leave the PR open.
-- Tell the user they must **merge the PR themselves** for changes to appear on `mathoose.github.io`. Never merge it for them.
+- Push the **feature branch** (not `main`) and create/update the PR before finishing the turn.
+- Once checks pass, merge the PR. Then send Mattheus the live GitHub Pages link and a one-line summary of what changed.
 
 ## Icon redesigns
 
@@ -89,4 +93,6 @@ After editing `habit-journal/index.html`, run `./scripts/verify-habit-journal-js
 
 When you add a model, put it in `3d-printing-library/catalog.js` and set `testPrint` if someone should print it and report back. To hide a project for everyone, set `archivedAt` or `archived: true` from their exported archive list.
 
-Bot requests that he still has to review go in `3d-printing-library/review.json`. Add or update one object in `entries` (`id`, `title`, `fromBot`, `requestedAt`, `latestRequest`, `status`, `exportUrl`, `instructionsUrl`, `notes`, `referenceStandard`). Leave a URL as `""` until the file exists. The ridge test is the reference standard: match its instruction shape. Full rules: `3d-printing-library/README.md`.
+Bot requests that he still has to review go in `3d-printing-library/review.json`. Add or update one object in `entries` (`id`, `title`, `fromBot`, `requestedAt`, `latestRequest`, `status`, `exportUrl`, `instructionsUrl`, `notes`, `referenceStandard`). Leave a URL as `""` until the file exists. The ridge test is the reference standard: match its instruction shape.
+
+**Who pushes Review data straight to `main`:** 3d Modeler, 3d researcher, Print Idea Bot, and any Cursor agent. No pull request for that data. Commit only files inside `3d-printing-library/` (`review.json` and linked test files or exports kept in this folder). Check that `review.json` is valid JSON, leave every other folder alone, and do not bump `versions.json` unless a data date on the page has to move. Message: `hub data: <entry id> <what changed>`. A change to HTML, CSS, JS, `catalog.js`, or a feature version still goes through a pull request, which the bot merges once checks pass, then sends Mattheus the live link and a one-line summary. Full rules: `3d-printing-library/README.md`.

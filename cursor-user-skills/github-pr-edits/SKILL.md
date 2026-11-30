@@ -7,15 +7,17 @@ description: Edit files on GitHub via pull requests — one PR per change round,
 
 Use this skill when making **any code change destined for GitHub**. Do not push directly to the default branch. Do not reuse a branch after its PR has been merged.
 
-## User merges only (hard rule)
+## Merging
 
-**Never merge a pull request. Never push to `main` (or any default branch).** Agent-side merge/push does not update the live apps.
+**mathoose/cursor-apps:** bots and Cursor cloud agents merge their own pull request once checks pass. Then send Mattheus the live GitHub Pages link and a one-line summary of what changed. Do not merge before checks pass. Do not push code straight to `main`.
 
-- Always leave an **open pull request** for the user to merge themselves.
-- Push **only** the feature branch so that PR can exist (`git push -u origin <branch-name>`).
-- Do not run `gh pr merge`, `git merge` into `main`, `git push origin main`, or any other merge/land action.
-- Do not use GitHub / Origin tools to merge, squash, or close-as-merged.
-- In the summary, tell the user they must **merge the PR** for GitHub Pages / `mathoose.github.io` to update.
+**Other repositories:** leave the pull request open. The user merges it. Do not push to the default branch.
+
+**Exception — 3d print hub data only** (`mathoose/cursor-apps`). 3d Modeler, 3d researcher, Print Idea Bot, and any Cursor agent commit `3d-printing-library/review.json` and linked test files stored in that folder straight to `main`, with no pull request. Validate the JSON, change nothing outside that folder, and do not bump `versions.json` for a data-only commit. Message: `hub data: <entry id> <what changed>`. HTML, CSS, JS, catalog logic, and anything outside that folder still use a pull request, merged once checks pass. Full rule: `3d-printing-library/README.md` and `AGENTS.md`.
+
+- Push the feature branch so the PR exists (`git push -u origin <branch-name>`).
+- On cursor-apps, merge only after checks pass, then send the live link and a one-line summary.
+- On any other repo, do not merge. Push only the feature branch.
 
 ## Workflow (required)
 
@@ -24,7 +26,7 @@ Use this skill when making **any code change destined for GitHub**. Do not push 
 3. **Version bump** — If the repo tracks versions (see below), bump every component you changed.
 4. **Commit** — Clear message; end with `Versions: …` when versions were bumped.
 5. **Push the feature branch** — `git push -u origin <branch-name>` (not `main`).
-6. **Pull request** — Open a **new** PR to the default branch. One PR per round of work; if the previous PR merged, start a new branch and new PR. Leave it open — the user merges it.
+6. **Pull request** — Open a **new** PR to the default branch. One PR per round of work; if the previous PR merged, start a new branch and new PR. On cursor-apps, merge it once checks pass and send the live link plus a one-line summary. On other repos, leave it open.
 7. **Summarize** — End your message to the user with the **PR summary table** (see below).
 
 ## Version bumps
@@ -70,7 +72,7 @@ Always include this at the **end** of your response when you changed code:
 
 If multiple components changed in one PR, list them all in the Versions column.
 
-If nothing is open to merge, say so (the user may already have merged). Never merge it yourself.
+If nothing is open to merge, say so. On cursor-apps, merge your own PR once checks pass. On other repos, leave it for the user.
 
 ## Commit message example
 
@@ -82,14 +84,14 @@ Versions: things-book 5
 
 ## Remind the user
 
-- They must **merge the PR themselves**. Agent merge/push does not update the live apps.
-- Changes go live only after the PR is **merged** to the default branch (and any deploy pipeline runs).
+- On cursor-apps, after checks pass and you merge, send Mattheus the live GitHub Pages link and a one-line summary.
+- On other repos, they merge the PR themselves. Changes go live only after the merge (and any deploy pipeline runs).
 - For `mathoose/cursor-apps`: live site is `https://mathoose.github.io/cursor-apps/` (GitHub Pages from **`main`**). App data on device (`localStorage` / IndexedDB) is not affected by deploys.
 
 ## Do not
 
-- Merge, squash, or land a PR — the user always merges.
-- Push to `main` / the default branch.
+- Merge before checks pass. On repos other than cursor-apps, do not merge at all.
+- Push to `main` / the default branch, except the 3d print hub data exception above.
 - Skip version bumps for “small” fixes when the repo tracks versions.
 - Fold unrelated work into one PR without user approval.
 - Reuse a merged branch for new work — create a fresh branch and PR.
