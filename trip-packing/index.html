@@ -3,15 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Packing</title>
-  <meta name="apple-mobile-web-app-title" content="Packing" />
+  <title>Joint list</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Joint list" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
-  <!-- build: trip-packing-v2 -->
+  <!-- build: trip-packing-v3 -->
+  <!-- This URL stays so the existing home-screen icon opens Joint list.
+       Lists saved in localStorage under trip-packing-v1 are copied into the
+       shared list the first time shared-lists opens. Same origin, so the
+       redirect does not drop them. -->
   <meta http-equiv="refresh" content="0; url=../shared-lists/" />
   <script>location.replace("../shared-lists/");</script>
 </head>
 <body>
-  <p><a href="../shared-lists/">Our Lists</a></p>
+  <p><a href="../shared-lists/">Joint list</a></p>
 </body>
 </html>

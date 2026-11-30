@@ -1166,6 +1166,26 @@
     return label || "Untitled note";
   }
 
+  // Pull list data out of an older on-phone cache (trip-packing rooms, or a household blob).
+  function listsFromStoredCache(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var carried = emptyData();
+    var found = false;
+    function take(data) {
+      if (!data || typeof data !== "object" || !Array.isArray(data.lists) || !data.lists.length) return;
+      carried = mergeData(carried, data);
+      found = true;
+    }
+    if (raw.household && raw.household.data) take(raw.household.data);
+    Object.keys(raw.rooms || {}).forEach(function (code) {
+      var room = raw.rooms[code];
+      if (room && room.data) take(room.data);
+    });
+    if (Array.isArray(raw.lists)) take(raw);
+    if (raw.data && typeof raw.data === "object") take(raw.data);
+    return found ? carried : null;
+  }
+
   return {
     CATEGORIES: CATEGORIES,
     COLORS: COLORS,
@@ -1230,6 +1250,7 @@
     mergeData: mergeData,
     pruneData: pruneData,
     displayTitle: displayTitle,
+    listsFromStoredCache: listsFromStoredCache,
     stamp: stamp,
   };
 });

@@ -2,7 +2,7 @@
   "use strict";
 
   var STORAGE_KEY = "local-events-v1";
-  var EVENTS_URL = "events.json?v=7";
+  var EVENTS_URL = "events.json?v=8";
   var ICS = window.LocalEventsICS;
   var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -18,35 +18,28 @@
     family: "Family",
     outdoors: "Outdoors",
     rsvp: "RSVP",
-    workshop: "Workshop"
+    workshop: "Workshop",
+    holiday: "Holiday"
   };
-  // Matched as substrings of each event's "neighborhood" text. Shown even with no events that day.
+  // Walking circle only: East Passyunk / South Philly up to the stadiums edge,
+  // the Delaware on the east, Fishtown / Northern Liberties / Temple on the north,
+  // Fairmount and University City on the west. Shown even with no events that day.
   var PHILLY_AREAS = [
     { label: "Center City" },
-    { label: "South Philly" },
-    { label: "North Philly" },
-    { label: "West Philly" },
-    { label: "Northwest Philly" },
-    { label: "Manayunk" },
-    { label: "Fishtown" },
-    { label: "Northern Liberties" },
-    { label: "Kensington" },
     { label: "Old City" },
     { label: "Rittenhouse" },
-    { label: "Society Hill" },
-    { label: "Wash West", match: ["Washington Square West", "Wash West", "Gayborhood"] },
     { label: "South Street" },
     { label: "Queen Village" },
     { label: "Bella Vista" },
     { label: "Passyunk", match: ["Passyunk"] },
-    { label: "Callowhill" },
+    { label: "South Philly" },
     { label: "Fairmount" },
+    { label: "Spring Garden" },
+    { label: "Callowhill" },
+    { label: "Northern Liberties" },
+    { label: "Fishtown" },
     { label: "University City" },
-    { label: "Germantown" },
-    { label: "East Falls" },
-    { label: "Mt. Airy", match: ["Mt. Airy", "Mount Airy"] },
-    { label: "Chestnut Hill" },
-    { label: "Waterfront", match: ["Waterfront"] }
+    { label: "Waterfront", match: ["Waterfront", "Penn's Landing", "Penn’s Landing"] }
   ];
 
   var days = [];
@@ -77,7 +70,9 @@
     sheetList: document.getElementById("calSheetList"),
     sheetIntro: document.getElementById("calSheetIntro"),
     sheetShare: document.getElementById("calSheetShare"),
-    sheetClose: document.getElementById("calSheetClose")
+    sheetClose: document.getElementById("calSheetClose"),
+    updatedLine: document.getElementById("updatedLine"),
+    notices: document.getElementById("notices")
   };
 
   function loadPrefs() {
@@ -376,6 +371,9 @@
     var links = el("div", "links");
     links.appendChild(link(mapsUrl(ev), "Apple Maps"));
     if (ev.website) links.appendChild(link(ev.website, ev.websiteLabel || "Website"));
+    var sourceUrl = ev.source && typeof ev.source === "object" ? ev.source.url : ev.source;
+    var sourceLabel = ev.source && typeof ev.source === "object" && ev.source.label ? ev.source.label : "Source";
+    if (sourceUrl && sourceUrl !== ev.website) links.appendChild(link(sourceUrl, sourceLabel));
     if (ev.extraUrl) links.appendChild(link(ev.extraUrl, ev.extraLabel || "More"));
     if (ev.ticketsUrl) links.appendChild(link(ev.ticketsUrl, ev.ticketsLabel || "Tickets"));
     else if (ev.ticketsLabel) links.appendChild(el("span", null, ev.ticketsLabel));
@@ -541,12 +539,40 @@
     renderList();
   });
 
+  function prettyUpdated(value) {
+    var key = String(value || "").slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(key)) return String(value || "");
+    var d = parseDateKey(key);
+    return MONTHS[d.getMonth()].slice(0, 3) + " " + d.getDate() + ", " + d.getFullYear();
+  }
+
+  function renderCatalogMeta(data) {
+    if (els.updatedLine) {
+      els.updatedLine.textContent = data && data.updated ? "Updated " + prettyUpdated(data.updated) : "";
+    }
+    if (!els.notices) return;
+    els.notices.innerHTML = "";
+    (data && data.notices || []).forEach(function (note) {
+      if (!note || (!note.text && !note.title)) return;
+      var p = el("p", "notice");
+      if (note.title) {
+        var strong = el("strong", null, note.title);
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(note.text ? ". " : ""));
+      }
+      if (note.text) p.appendChild(document.createTextNode(note.text + (note.url ? " " : "")));
+      if (note.url) p.appendChild(link(note.url, note.linkLabel || "Source"));
+      els.notices.appendChild(p);
+    });
+  }
+
   fetch(EVENTS_URL)
     .then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     })
     .then(function (data) {
+      renderCatalogMeta(data);
       days = (data && Array.isArray(data.days) ? data.days : [])
         .filter(function (d) { return d && d.date && Array.isArray(d.events); })
         .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });

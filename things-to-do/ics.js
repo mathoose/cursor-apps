@@ -93,7 +93,8 @@
         ev.priceNote,
         ev.ticketsUrl ? "Tickets: " + ev.ticketsUrl : "Tickets: " + (ev.ticketsLabel || "None listed"),
         ev.website ? "Website: " + ev.website : "",
-        day.source && day.source.url ? "Source: " + day.source.url : ""
+        ev.source ? "Source: " + (typeof ev.source === "object" ? ev.source.url : ev.source) : "",
+        day.source && day.source.url ? "Roundup: " + day.source.url : ""
       ].filter(Boolean);
       lines.push(
         "BEGIN:VEVENT",

@@ -184,4 +184,23 @@ var serverEmpty = {
 var rescued = L.mergeData(seed(), serverEmpty);
 assert.strictEqual(L.visibleItems(L.findList(rescued, "list-a").items).length, 2);
 
+var packingCache = {
+  version: 1,
+  activeCode: "TRIP",
+  rooms: {
+    TRIP: {
+      pin: "1234",
+      revision: 2,
+      data: L.createList(L.emptyData(), { id: "pack-old", category: "packing", title: "Aruba", now: t0 }).data,
+    },
+  },
+};
+var fromPacking = L.listsFromStoredCache(packingCache);
+assert.strictEqual(L.findList(fromPacking, "pack-old").title, "Aruba");
+assert.strictEqual(L.findList(fromPacking, "pack-old").category, "packing");
+assert.strictEqual(L.listsFromStoredCache({ version: 1, rooms: {} }), null);
+assert.strictEqual(L.listsFromStoredCache(null), null);
+var mergedPacking = L.mergeData(L.emptyData(), fromPacking);
+assert.strictEqual(L.activeLists(mergedPacking).length, 1);
+
 console.log("shared-lists logic ok");

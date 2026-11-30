@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Deck the Alley Dec 5
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:kids-spectacular-20261205@mathoose-local-events
+DTSTAMP:20261205T120000Z
+DTSTART;TZID=America/New_York:20261205T113000
+DTEND;TZID=America/New_York:20261205T123000
+SUMMARY:Children’s Holiday Spectacular
+LOCATION:Marian Anderson Hall\, Kimmel Center\, 300 S Broad Street\, Philad
+ elphia\, PA 19102
+DESCRIPTION:A family concert of familiar holiday music\, conducted by Naomi
+  Woo.\nPrice: Tickets required\nThe Orchestra’s 2026–27 calendar lists
+  11:30 AM in Marian Anderson Hall and does not post an end time. The calen
+ dar file uses 12:30 PM. Naomi Woo conducts.\nTickets: https://res.cloudina
+ ry.com/dwjhoulgv/image/upload/fl_attachment/v1785418106/2627_Concert_Sched
+ ule_07302026\nWebsite: https://res.cloudinary.com/dwjhoulgv/image/upload/f
+ l_attachment/v1785418106/2627_Concert_Schedule_07302026\nSource: https://r
+ es.cloudinary.com/dwjhoulgv/image/upload/fl_attachment/v1785418106/2627_Co
+ ncert_Schedule_07302026
+URL:https://res.cloudinary.com/dwjhoulgv/image/upload/fl_attachment/v178541
+ 8106/2627_Concert_Schedule_07302026
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

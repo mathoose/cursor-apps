@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fillmore night Dec 1
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:riverrink-20261201@mathoose-local-events
+DTSTAMP:20261201T120000Z
+DTSTART;TZID=America/New_York:20261201T130000
+DTEND;TZID=America/New_York:20261201T230000
+SUMMARY:RiverRink Winterfest
+LOCATION:Independence Blue Cross RiverRink\, 101 S Columbus Boulevard\, Phi
+ ladelphia\, PA 19106
+DESCRIPTION:Skating\, fire pits\, and the holiday tree on the Delaware\, th
+ rough Feb 28.\nPrice: Free to enter\nWalking in is free. Skating is $5 and
+  skate rental is $12. Sessions are up to 90 minutes\, and the ice closes 3
+ 0 minutes before the grounds close. Reserve ahead. These are the regular h
+ ours from the season announcement\; the longer holiday schedule starts Dec
+  19.\nTickets: https://www.delawareriverwaterfront.com/where-to-go/blue-cr
+ oss-riverrink-winterfest/ice-skating-tickets\nWebsite: https://www.delawar
+ eriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest\nSource: 
+ https://news.ibx.com/newsroom/press-release/ibx-riverrink-winterfest-2026/
+URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
+ k-winterfest
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
