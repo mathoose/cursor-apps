@@ -77,7 +77,7 @@ Data-only means files inside `3d-printing-library/` only:
 
 Before pushing, check that `review.json` is valid JSON. Do not change files outside this folder. Do not bump `versions.json` for a data-only commit, unless the page shows a data date that has to move. Commit message: `hub data: <entry id> <what changed>`.
 
-HTML, CSS, JS, catalog logic, version bumps for a feature, and anything outside this folder still go through a pull request. Mattheus merges those.
+HTML, CSS, JS, catalog logic, version bumps for a feature, and anything outside this folder still go through a pull request. On this repo the bot merges that PR once checks pass, then sends Mattheus the live GitHub Pages link and a one-line summary.
 
 Edit `review.json`. Add one object to `entries`, or update the object with the same `id`.
 

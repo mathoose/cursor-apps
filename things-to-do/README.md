@@ -79,7 +79,7 @@ node things-to-do/build-ics.js
 `check-events.js` fails if a day is older than `updated`, a source URL is missing, or a neighborhood is outside the circle. `build-ics.js` rewrites `things-to-do/ics/` and deletes stale files. Commit those `.ics` files. iPhone only offers Add to Calendar for the real file URLs.
 
 5. Bump `things-to-do` in `versions.json`, and the `?v=` cache markers in `things-to-do/index.html` and `app.js`.
-6. Open a pull request. Do not merge it and do not push to `main`.
+6. Open a pull request. Do not push to `main` directly. Once checks pass, merge the PR, then send Mattheus the live link and a one-line summary.
 
 ## Last refresh
 
