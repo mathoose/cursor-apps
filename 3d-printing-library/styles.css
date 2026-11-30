@@ -385,6 +385,14 @@ h2 .title-btn {
 .app-version-footer { color: var(--muted); }
 
 .review { margin: 0 0 22px; }
+.notes {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.notes a { color: var(--mint); }
 .review-head {
   display: flex;
   align-items: baseline;

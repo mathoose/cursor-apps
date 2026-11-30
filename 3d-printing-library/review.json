@@ -16,12 +16,12 @@
       "id": "dovetail-test",
       "title": "Dovetail test",
       "fromBot": "3d Modeler",
-      "requestedAt": "2026-11-30T06:55:18-05:00",
-      "latestRequest": "Make a dovetail test in the ridge-test instruction format: two 40×40×8 mm blocks that join at an edge, 4° taper, 0.15 mm clearance per side, labels on the bed. Not tested yet.",
-      "status": "in progress",
-      "exportUrl": "",
-      "instructionsUrl": "",
-      "notes": "The 3d Modeler is still making this. Leave the links empty until the 3MF and the instruction page are in this repo or the hub.",
+      "requestedAt": "2026-11-30T08:15:00-05:00",
+      "latestRequest": "Print the joiner test first in PLA at 0.2 mm, supports off, labels on the bed: two F 0.5° blocks and one 2.5° key (0.15 mm/side clearance). Butt the blocks and drop the key in from above, narrow end first. If the fit is good, print the Y-leg (same joint, two keys on the 100 mm stem). Report whether the key seated by hand (press, snug, loose, or will not go), whether the blocks sat flush, any wobble, whether the top press was noticeable, and how the Y-leg went.",
+      "status": "ready to test",
+      "exportUrl": "https://drive.google.com/file/d/1-JlCtjp7K0h5dYYfMT9Ct9i3ZlpKumw4/view?usp=drive_link&filename=GridShelf_joiner_test_0.5_2.5_P1P_PLA_0.2mm.gcode.3mf",
+      "instructionsUrl": "https://drive.google.com/file/d/1RSgtEydt0swx_8tHJwisPpACSXCsH8Gp/view",
+      "notes": "Current Z-draft joiner test (male 2.5° / female 0.5°, 0.15 mm/side, two female blocks plus one male key). The Y-leg is the follow-up plate, same joint: https://drive.google.com/file/d/108sxFOWANelIrEQdx804HDTiYQdMzCn0/view?usp=drive_link&filename=GridShelf_v66_seam_leg_100_2.5in0.5_P1P_PLA_0.2mm.gcode.3mf. Instructions follow the ridge-test explainer format (PDF + PNG also in the GridShelf Drive folder). The Google Doc “Dovetail test (v5)” and the older dovetail-test-plate.3mf/.stl are superseded by these files.",
       "referenceStandard": false
     }
   ]

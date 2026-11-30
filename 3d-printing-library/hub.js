@@ -247,6 +247,30 @@
     return "Export";
   }
 
+  function linkLabel(url) {
+    var match = /[?&]filename=([^&]+)/.exec(url);
+    if (!match) return url;
+    try { return decodeURIComponent(match[1]); }
+    catch (e) { return match[1]; }
+  }
+
+  function notesHtml(text) {
+    if (!text) return "";
+    var re = /https?:\/\/[^\s]+/g;
+    var out = "";
+    var last = 0;
+    var match;
+    while ((match = re.exec(text))) {
+      out += esc(text.slice(last, match.index));
+      var url = match[0].replace(/[),.;]+$/, "");
+      var trail = match[0].slice(url.length);
+      out += '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(linkLabel(url)) + "</a>" + esc(trail);
+      last = match.index + match[0].length;
+    }
+    out += esc(text.slice(last));
+    return '<p class="notes">' + out + "</p>";
+  }
+
   function reviewCard(entry, closed) {
     var status = reviewStatusOf(entry);
     var options = REVIEW_STATUSES.slice();
@@ -261,6 +285,7 @@
           "</div>" +
           "<h2>" + esc(entry.title) + "</h2>" +
           '<p class="blurb">' + esc(entry.latestRequest || "") + "</p>" +
+          notesHtml(entry.notes) +
           '<label class="status-pick">Status' +
             '<select class="review-status" data-review="' + esc(entry.id) + '" aria-label="Status for ' + esc(entry.title) + '">' +
               options.map(function (name) {
