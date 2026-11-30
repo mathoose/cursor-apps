@@ -2,7 +2,7 @@
   "use strict";
 
   var STORAGE_KEY = "local-events-v1";
-  var EVENTS_URL = "events.json?v=8";
+  var EVENTS_URL = "events.json?v=9";
   var ICS = window.LocalEventsICS;
   var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -34,6 +34,7 @@
     { label: "Passyunk", match: ["Passyunk"] },
     { label: "South Philly" },
     { label: "Fairmount" },
+    { label: "North Broad" },
     { label: "Spring Garden" },
     { label: "Callowhill" },
     { label: "Northern Liberties" },

@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hot chocolate Dec 12
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:handmade-fleisher-20261212@mathoose-local-events
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=America/New_York:20261212T110000
+DTEND;TZID=America/New_York:20261212T170000
+SUMMARY:HANDMADE at Fleisher
+LOCATION:Fleisher Art Memorial\, 719 Catharine Street\, Philadelphia\, PA 1
+ 9147
+DESCRIPTION:Fleisher’s indoor juried craft market of handmade goods and o
+ riginal artwork.\nPrice: No admission listed\nFleisher lists 11 a.m.–5 p
+ .m. and does not post an admission price. Goods are for sale.\nTickets: Wa
+ lk in\nWebsite: https://fleisher.org/event/handmade-2026-2/\nSource: https
+ ://fleisher.org/handmade-2/
+URL:https://fleisher.org/event/handmade-2026-2/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

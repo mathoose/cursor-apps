@@ -22,6 +22,21 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:headhouse-market-20261213@mathoose-local-events
+DTSTAMP:20261213T120000Z
+DTSTART;TZID=America/New_York:20261213T100000
+DTEND;TZID=America/New_York:20261213T140000
+SUMMARY:Headhouse Farmers Market
+LOCATION:Headhouse Square\, 2nd & Lombard Streets\, Philadelphia\, PA
+DESCRIPTION:Sunday farmers market under the Headhouse sheds at 2nd and Lomb
+ ard.\nPrice: Free\nThe Food Trust’s Headhouse page lists Sundays\, 10 a.
+ m.–2 p.m.\, year-round.\nTickets: Walk in\nWebsite: https://thefoodtrust
+ .org/what-we-do/farmers-markets/headhouse/\nSource: https://thefoodtrust.o
+ rg/what-we-do/farmers-markets/headhouse/
+URL:https://thefoodtrust.org/what-we-do/farmers-markets/headhouse/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:riverrink-20261213@mathoose-local-events
 DTSTAMP:20261213T120000Z
 DTSTART;TZID=America/New_York:20261213T110000
@@ -155,6 +170,56 @@ DESCRIPTION:The resident light display on the 1600 block of South 13th\, in
  n-south-13th-street-opens-with-block-party-on-nov-28/
 URL:https://6abc.com/post/residents-flip-switch-kick-off-classic-south-phil
  adelphia-light-display/20099384/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:philly-pops-20261213@mathoose-local-events
+DTSTAMP:20261213T120000Z
+DTSTART;TZID=America/New_York:20261213T190000
+DTEND;TZID=America/New_York:20261213T210000
+SUMMARY:A Philly Holiday Spectacular
+LOCATION:Marian Anderson Hall\, 300 S Broad Street\, Philadelphia\, PA 1910
+ 2
+DESCRIPTION:Evening Philly Pops holiday concert\, conducted by Chris Dragon
+ .\nPrice: Tickets required\nThe Philly Pops page says the concert is about
+  2 hours\, including a 20-minute intermission.\nTickets: https://phillypop
+ s.org/event/a-philly-holiday-spectacular/\nWebsite: https://phillypops.org
+ /event/a-philly-holiday-spectacular/\nSource: https://phillypops.org/event
+ /a-philly-holiday-spectacular/
+URL:https://phillypops.org/event/a-philly-holiday-spectacular/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:bouncing-souls-20261213@mathoose-local-events
+DTSTAMP:20261213T120000Z
+DTSTART;TZID=America/New_York:20261213T190000
+DTEND;TZID=America/New_York:20261213T220000
+SUMMARY:The Bouncing Souls
+LOCATION:Union Transfer\, 1026 Spring Garden Street\, Philadelphia\, PA 191
+ 23
+DESCRIPTION:The Bouncing Souls at Union Transfer.\nPrice: Tickets required\
+ nVisit Philadelphia lists 7 p.m. at Union Transfer and does not post an en
+ d time. The calendar end is 10:00 PM so the event has a length.\nTickets: 
+ Visit Philadelphia\nWebsite: https://www.visitphilly.com/articles/philadel
+ phia/upcoming-concerts/\nSource: https://www.visitphilly.com/articles/phil
+ adelphia/upcoming-concerts/
+URL:https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:mickey-guyton-20261213@mathoose-local-events
+DTSTAMP:20261213T120000Z
+DTSTART;TZID=America/New_York:20261213T193000
+DTEND;TZID=America/New_York:20261213T220000
+SUMMARY:Mickey Guyton
+LOCATION:City Winery\, 990 Filbert Street\, Philadelphia\, PA
+DESCRIPTION:Mickey Guyton & Friends Holiday Tour at City Winery.\nPrice: Ti
+ ckets required\nVisit Philadelphia lists 7:30 p.m. at City Winery and does
+  not post an end time. The calendar end is 10:00 PM so the event has a len
+ gth.\nTickets: Visit Philadelphia\nWebsite: https://www.visitphilly.com/ar
+ ticles/philadelphia/upcoming-concerts/\nSource: https://www.visitphilly.co
+ m/articles/philadelphia/upcoming-concerts/
+URL:https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

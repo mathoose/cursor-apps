@@ -156,4 +156,23 @@ URL:https://www.ensembleartsphilly.org/tickets-and-events/free-events/silen
  t-night
 STATUS:CONFIRMED
 END:VEVENT
+BEGIN:VEVENT
+UID:philly-pops-20261211@mathoose-local-events
+DTSTAMP:20261211T120000Z
+DTSTART;TZID=America/New_York:20261211T193000
+DTEND;TZID=America/New_York:20261211T213000
+SUMMARY:A Philly Holiday Spectacular
+LOCATION:Marian Anderson Hall\, 300 S Broad Street\, Philadelphia\, PA 1910
+ 2
+DESCRIPTION:Chris Dragon conducts the Philly Pops with Morgan James\, Ryan 
+ Shaw\, the Philly Pops Chorus\, St. Thomas Gospel Choir\, and the Philadel
+ phia Boys Choir.\nPrice: Tickets required\nThe Philly Pops page says the c
+ oncert is about 2 hours\, including a 20-minute intermission. It does not 
+ list a dollar price.\nTickets: https://phillypops.org/event/a-philly-holid
+ ay-spectacular/\nWebsite: https://phillypops.org/event/a-philly-holiday-sp
+ ectacular/\nSource: https://phillypops.org/event/a-philly-holiday-spectacu
+ lar/
+URL:https://phillypops.org/event/a-philly-holiday-spectacular/
+STATUS:CONFIRMED
+END:VEVENT
 END:VCALENDAR

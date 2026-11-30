@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Oratorio day Dec 13
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:philly-pops-20261213@mathoose-local-events
+DTSTAMP:20261213T120000Z
+DTSTART;TZID=America/New_York:20261213T190000
+DTEND;TZID=America/New_York:20261213T210000
+SUMMARY:A Philly Holiday Spectacular
+LOCATION:Marian Anderson Hall\, 300 S Broad Street\, Philadelphia\, PA 1910
+ 2
+DESCRIPTION:Evening Philly Pops holiday concert\, conducted by Chris Dragon
+ .\nPrice: Tickets required\nThe Philly Pops page says the concert is about
+  2 hours\, including a 20-minute intermission.\nTickets: https://phillypop
+ s.org/event/a-philly-holiday-spectacular/\nWebsite: https://phillypops.org
+ /event/a-philly-holiday-spectacular/\nSource: https://phillypops.org/event
+ /a-philly-holiday-spectacular/
+URL:https://phillypops.org/event/a-philly-holiday-spectacular/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

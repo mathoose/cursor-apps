@@ -102,6 +102,23 @@ URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:fairmount-market-20261203@mathoose-local-events
+DTSTAMP:20261203T120000Z
+DTSTART;TZID=America/New_York:20261203T140000
+DTEND;TZID=America/New_York:20261203T170000
+SUMMARY:Fairmount Farmers Market
+LOCATION:Fairmount Farmers Market\, 22nd Street & Fairmount Avenue\, Philad
+ elphia\, PA
+DESCRIPTION:A year-round Food Trust market on the Fairmount Avenue corridor
+ .\nPrice: Free\nThe Food Trust lists this year-round market on Thursdays\,
+  2–5 p.m.\, at 22nd and Fairmount. Cash\, SNAP/EBT\, Food Bucks\, and WI
+ C/Senior checks are accepted.\nTickets: Walk in\nWebsite: https://thefoodt
+ rust.org/what-we-do/farmers-markets/\nSource: https://thefoodtrust.org/wha
+ t-we-do/farmers-markets/
+URL:https://thefoodtrust.org/what-we-do/farmers-markets/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:franklin-lights-20261203@mathoose-local-events
 DTSTAMP:20261203T120000Z
 DTSTART;TZID=America/New_York:20261203T170000

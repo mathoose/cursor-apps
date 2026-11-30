@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hot chocolate Dec 12
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:hot-chocolate-20261212@mathoose-local-events
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=America/New_York:20261212T110000
+DTEND;TZID=America/New_York:20261212T170000
+SUMMARY:Passyunk Ave Hot Chocolate Crawl
+LOCATION:East Passyunk Avenue\, 1842 E Passyunk Avenue\, Philadelphia\, PA 
+ 19148
+DESCRIPTION:A mug-and-map stroll of 25-plus shops on the Avenue\, with hot 
+ chocolate specials and caroling from East Passyunk Opera Project.\nPrice: 
+ $12 in advance\, $15 day of\nThe ticket includes a 15 oz mug. Drinks are e
+ xtra with the mug: $3 traditional\, $6 cocktail\, $8 with ice cream. Pick 
+ up the mug and map at RE/MAX One South Philly\, 1842 E Passyunk Ave.\nTick
+ ets: https://www.visiteastpassyunk.com/events/5th-annual-passyunk-ave-hot-
+ chocolate-crawl\nWebsite: https://www.visiteastpassyunk.com/events/5th-ann
+ ual-passyunk-ave-hot-chocolate-crawl\nSource: https://www.visiteastpassyun
+ k.com/events/5th-annual-passyunk-ave-hot-chocolate-crawl
+URL:https://www.visiteastpassyunk.com/events/5th-annual-passyunk-ave-hot-ch
+ ocolate-crawl
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

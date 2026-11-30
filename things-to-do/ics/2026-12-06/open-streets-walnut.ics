@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Streets Dec 6
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:open-streets-walnut-20261206@mathoose-local-events
+DTSTAMP:20261206T120000Z
+DTSTART;TZID=America/New_York:20261206T100000
+DTEND;TZID=America/New_York:20261206T170000
+SUMMARY:Open Streets: West Walnut
+LOCATION:Walnut Street\, Broad to 19th\, Walnut Street from Broad Street to
+  19th Street\, Philadelphia\, PA
+DESCRIPTION:Walnut from Broad to 19th\, and 18th from Chestnut to Locust\, 
+ are closed to cars. Santa\, carolers\, and an ice piano are on the enterta
+ inment list.\nPrice: Free\nRain or shine. Center City District says it can
+  cancel for severe weather. No public restrooms. Bikes must be walked. Foo
+ d is at the restaurants on the route\, not from street vendors.\nTickets: 
+ Walk in\nWebsite: https://centercityphila.org/explore/open-streets-ww/\nSo
+ urce: https://centercityphila.org/explore/open-streets-ww/
+URL:https://centercityphila.org/explore/open-streets-ww/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Deck the Alley Dec 5
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fitler-market-20261205@mathoose-local-events
+DTSTAMP:20261205T120000Z
+DTSTART;TZID=America/New_York:20261205T090000
+DTEND;TZID=America/New_York:20261205T120000
+SUMMARY:Fitler Square Farmers Market
+LOCATION:Fitler Square\, 23rd & Pine Streets\, Philadelphia\, PA
+DESCRIPTION:Saturday produce market at 23rd and Pine.\nPrice: Free\nListed 
+ by The Food Trust as a partner market\, Saturdays 9 a.m.–noon\, run by B
+ rogue Hydroponics. The page does not mark it closed for the season.\nTicke
+ ts: Walk in\nWebsite: https://thefoodtrust.org/what-we-do/farmers-markets/
+ \nSource: https://thefoodtrust.org/what-we-do/farmers-markets/
+URL:https://thefoodtrust.org/what-we-do/farmers-markets/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Streets Dec 6
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:headhouse-market-20261206@mathoose-local-events
+DTSTAMP:20261206T120000Z
+DTSTART;TZID=America/New_York:20261206T100000
+DTEND;TZID=America/New_York:20261206T140000
+SUMMARY:Headhouse Farmers Market
+LOCATION:Headhouse Square\, 2nd & Lombard Streets\, Philadelphia\, PA
+DESCRIPTION:Sunday farmers market under the Headhouse sheds at 2nd and Lomb
+ ard.\nPrice: Free\nThe Food Trust’s Headhouse page lists Sundays\, 10 a.
+ m.–2 p.m.\, year-round\, and a closure on Nov 29\, which has passed.\nTi
+ ckets: Walk in\nWebsite: https://thefoodtrust.org/what-we-do/farmers-marke
+ ts/headhouse/\nSource: https://thefoodtrust.org/what-we-do/farmers-markets
+ /headhouse/
+URL:https://thefoodtrust.org/what-we-do/farmers-markets/headhouse/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

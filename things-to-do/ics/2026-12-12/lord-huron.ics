@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hot chocolate Dec 12
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:lord-huron-20261212@mathoose-local-events
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=America/New_York:20261212T200000
+DTEND;TZID=America/New_York:20261212T223000
+SUMMARY:Lord Huron
+LOCATION:The Met\, 858 N Broad Street\, Philadelphia\, PA
+DESCRIPTION:Lord Huron at The Met on North Broad.\nPrice: Tickets required\
+ nVisit Philadelphia lists 8 p.m. at The Met and does not post an end time.
+  The calendar end is 10:30 PM so the event has a length.\nTickets: Visit P
+ hiladelphia\nWebsite: https://www.visitphilly.com/articles/philadelphia/up
+ coming-concerts/\nSource: https://www.visitphilly.com/articles/philadelphi
+ a/upcoming-concerts/
+URL:https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

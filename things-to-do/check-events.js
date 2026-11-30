@@ -26,6 +26,7 @@ var AREAS = [
   "passyunk",
   "south philly",
   "fairmount",
+  "north broad",
   "spring garden",
   "callowhill",
   "northern liberties",

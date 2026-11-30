@@ -136,4 +136,22 @@ URL:https://6abc.com/post/residents-flip-switch-kick-off-classic-south-phil
  adelphia-light-display/20099384/
 STATUS:CONFIRMED
 END:VEVENT
+BEGIN:VEVENT
+UID:soulful-christmas-20261208@mathoose-local-events
+DTSTAMP:20261208T120000Z
+DTSTART;TZID=America/New_York:20261208T193000
+DTEND;TZID=America/New_York:20261208T220000
+SUMMARY:A Soulful Christmas
+LOCATION:Marian Anderson Hall\, 300 S Broad Street\, Philadelphia\, PA 1910
+ 2
+DESCRIPTION:Ensemble Arts’ 13th A Soulful Christmas\, with Dr. J. Donald 
+ Dumpson and local church and community choirs.\nPrice: Tickets required\nV
+ isit Philadelphia lists 7:30 p.m. at Marian Anderson Hall and does not pos
+ t an end time or a ticket price. The calendar end is 10:00 PM so the event
+  has a length.\nTickets: Visit Philadelphia\nWebsite: https://www.visitphi
+ lly.com/articles/philadelphia/upcoming-concerts/\nSource: https://www.visi
+ tphilly.com/articles/philadelphia/upcoming-concerts/
+URL:https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/
+STATUS:CONFIRMED
+END:VEVENT
 END:VCALENDAR

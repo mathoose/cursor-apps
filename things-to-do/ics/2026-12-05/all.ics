@@ -22,6 +22,37 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:fitler-market-20261205@mathoose-local-events
+DTSTAMP:20261205T120000Z
+DTSTART;TZID=America/New_York:20261205T090000
+DTEND;TZID=America/New_York:20261205T120000
+SUMMARY:Fitler Square Farmers Market
+LOCATION:Fitler Square\, 23rd & Pine Streets\, Philadelphia\, PA
+DESCRIPTION:Saturday produce market at 23rd and Pine.\nPrice: Free\nListed 
+ by The Food Trust as a partner market\, Saturdays 9 a.m.–noon\, run by B
+ rogue Hydroponics. The page does not mark it closed for the season.\nTicke
+ ts: Walk in\nWebsite: https://thefoodtrust.org/what-we-do/farmers-markets/
+ \nSource: https://thefoodtrust.org/what-we-do/farmers-markets/
+URL:https://thefoodtrust.org/what-we-do/farmers-markets/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:clark-park-market-20261205@mathoose-local-events
+DTSTAMP:20261205T120000Z
+DTSTART;TZID=America/New_York:20261205T100000
+DTEND;TZID=America/New_York:20261205T140000
+SUMMARY:Clark Park Farmers Market
+LOCATION:Clark Park\, 43rd Street & Chester Avenue\, Philadelphia\, PA
+DESCRIPTION:Philly’s oldest year-round farmers market\, in Clark Park.\nP
+ rice: Free\nThe Food Trust lists this year-round market on Saturdays\, 10 
+ a.m.–2 p.m. Cash\, SNAP/EBT\, Food Bucks\, and WIC/Senior checks are acc
+ epted.\nTickets: Walk in\nWebsite: https://thefoodtrust.org/what-we-do/far
+ mers-markets/clark-park/\nSource: https://thefoodtrust.org/what-we-do/farm
+ ers-markets/clark-park/
+URL:https://thefoodtrust.org/what-we-do/farmers-markets/clark-park/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:riverrink-20261205@mathoose-local-events
 DTSTAMP:20261205T120000Z
 DTSTART;TZID=America/New_York:20261205T110000
@@ -197,6 +228,23 @@ DESCRIPTION:Saturday evening Messiah with Bernard Labadie and the Philadelp
  e_07302026
 URL:https://www.ensembleartsphilly.org/tickets-and-events/philadelphia-orch
  estra/2026-27-season/handels-messiah
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:venna-20261205@mathoose-local-events
+DTSTAMP:20261205T120000Z
+DTSTART;TZID=America/New_York:20261205T200000
+DTEND;TZID=America/New_York:20261205T223000
+SUMMARY:Venna
+LOCATION:Union Transfer\, 1026 Spring Garden Street\, Philadelphia\, PA 191
+ 23
+DESCRIPTION:UK saxophonist Venna\, whose debut album is MALIK\, at Union Tr
+ ansfer.\nPrice: Tickets required\nVisit Philadelphia lists 8 p.m. at Union
+  Transfer and does not post an end time. The calendar end is 10:30 PM so t
+ he event has a length.\nTickets: Visit Philadelphia\nWebsite: https://www.
+ visitphilly.com/articles/philadelphia/upcoming-concerts/\nSource: https://
+ www.visitphilly.com/articles/philadelphia/upcoming-concerts/
+URL:https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

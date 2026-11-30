@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//mathoose cursor-apps//Local Events//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Yo-Yo Ma Dec 6
+X-WR-CALNAME:Open Streets Dec 6
 BEGIN:VTIMEZONE
 TZID:America/New_York
 BEGIN:DAYLIGHT
@@ -21,6 +21,40 @@ DTSTART:19701101T020000
 RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
+BEGIN:VEVENT
+UID:open-streets-walnut-20261206@mathoose-local-events
+DTSTAMP:20261206T120000Z
+DTSTART;TZID=America/New_York:20261206T100000
+DTEND;TZID=America/New_York:20261206T170000
+SUMMARY:Open Streets: West Walnut
+LOCATION:Walnut Street\, Broad to 19th\, Walnut Street from Broad Street to
+  19th Street\, Philadelphia\, PA
+DESCRIPTION:Walnut from Broad to 19th\, and 18th from Chestnut to Locust\, 
+ are closed to cars. Santa\, carolers\, and an ice piano are on the enterta
+ inment list.\nPrice: Free\nRain or shine. Center City District says it can
+  cancel for severe weather. No public restrooms. Bikes must be walked. Foo
+ d is at the restaurants on the route\, not from street vendors.\nTickets: 
+ Walk in\nWebsite: https://centercityphila.org/explore/open-streets-ww/\nSo
+ urce: https://centercityphila.org/explore/open-streets-ww/
+URL:https://centercityphila.org/explore/open-streets-ww/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:headhouse-market-20261206@mathoose-local-events
+DTSTAMP:20261206T120000Z
+DTSTART;TZID=America/New_York:20261206T100000
+DTEND;TZID=America/New_York:20261206T140000
+SUMMARY:Headhouse Farmers Market
+LOCATION:Headhouse Square\, 2nd & Lombard Streets\, Philadelphia\, PA
+DESCRIPTION:Sunday farmers market under the Headhouse sheds at 2nd and Lomb
+ ard.\nPrice: Free\nThe Food Trust’s Headhouse page lists Sundays\, 10 a.
+ m.–2 p.m.\, year-round\, and a closure on Nov 29\, which has passed.\nTi
+ ckets: Walk in\nWebsite: https://thefoodtrust.org/what-we-do/farmers-marke
+ ts/headhouse/\nSource: https://thefoodtrust.org/what-we-do/farmers-markets
+ /headhouse/
+URL:https://thefoodtrust.org/what-we-do/farmers-markets/headhouse/
+STATUS:CONFIRMED
+END:VEVENT
 BEGIN:VEVENT
 UID:riverrink-20261206@mathoose-local-events
 DTSTAMP:20261206T120000Z
@@ -156,6 +190,24 @@ DESCRIPTION:The resident light display on the 1600 block of South 13th\, in
  n-south-13th-street-opens-with-block-party-on-nov-28/
 URL:https://6abc.com/post/residents-flip-switch-kick-off-classic-south-phil
  adelphia-light-display/20099384/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:guaraldi-20261206@mathoose-local-events
+DTSTAMP:20261206T120000Z
+DTSTART;TZID=America/New_York:20261206T190000
+DTEND;TZID=America/New_York:20261206T203000
+SUMMARY:Isaiah J. Thompson: A Guaraldi Holiday
+LOCATION:Zellerbach Theatre\, 3680 Walnut Street\, Philadelphia\, PA 19104
+DESCRIPTION:Jazz pianist Isaiah J. Thompson’s Philadelphia headline debut
+ \, a tribute to Vince Guaraldi’s music for A Charlie Brown Christmas.\nP
+ rice: Tickets required\nMoved from the Prince Theatre to Zellerbach after 
+ the smaller room sold out. Penn Live Arts lists 7 PM. The Penn events cale
+ ndar lists 7:00–8:30 PM. Neither page posts a dollar price.\nTickets: ht
+ tps://pennlivearts.org/event/IsaiahJThompson\nWebsite: https://pennliveart
+ s.org/event/IsaiahJThompson\nSource: https://ulife.vpul.upenn.edu/calendar
+ /
+URL:https://pennlivearts.org/event/IsaiahJThompson
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

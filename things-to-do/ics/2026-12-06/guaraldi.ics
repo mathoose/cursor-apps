@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Streets Dec 6
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:guaraldi-20261206@mathoose-local-events
+DTSTAMP:20261206T120000Z
+DTSTART;TZID=America/New_York:20261206T190000
+DTEND;TZID=America/New_York:20261206T203000
+SUMMARY:Isaiah J. Thompson: A Guaraldi Holiday
+LOCATION:Zellerbach Theatre\, 3680 Walnut Street\, Philadelphia\, PA 19104
+DESCRIPTION:Jazz pianist Isaiah J. Thompson’s Philadelphia headline debut
+ \, a tribute to Vince Guaraldi’s music for A Charlie Brown Christmas.\nP
+ rice: Tickets required\nMoved from the Prince Theatre to Zellerbach after 
+ the smaller room sold out. Penn Live Arts lists 7 PM. The Penn events cale
+ ndar lists 7:00–8:30 PM. Neither page posts a dollar price.\nTickets: ht
+ tps://pennlivearts.org/event/IsaiahJThompson\nWebsite: https://pennliveart
+ s.org/event/IsaiahJThompson\nSource: https://ulife.vpul.upenn.edu/calendar
+ /
+URL:https://pennlivearts.org/event/IsaiahJThompson
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

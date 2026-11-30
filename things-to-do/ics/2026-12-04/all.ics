@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//mathoose cursor-apps//Local Events//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Messiah Dec 4
+X-WR-CALNAME:First Friday Dec 4
 BEGIN:VTIMEZONE
 TZID:America/New_York
 BEGIN:DAYLIGHT
@@ -120,6 +120,26 @@ URL:https://www.ensembleartsphilly.org/tickets-and-events/philadelphia-orch
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:make-and-merry-20261204@mathoose-local-events
+DTSTAMP:20261204T120000Z
+DTSTART;TZID=America/New_York:20261204T160000
+DTEND;TZID=America/New_York:20261204T210000
+SUMMARY:First Friday: Make and Merry
+LOCATION:Cherry Street Pier\, 121 N Columbus Boulevard\, Philadelphia\, PA 
+ 19106
+DESCRIPTION:Holiday exhibition openings\, artist studio tours\, a gift-wrap
+ ping room\, an artisan market\, and an art swap\, with views of the Delawa
+ re.\nPrice: Free\nOld City District says the exhibitions and events are fr
+ ee and open to the public unless a listing says otherwise.\nTickets: Walk 
+ in\nWebsite: https://www.oldcitydistrict.org/index.php/events/first-friday
+ -presented-fulton-bank-make-and-merry-edition\nSource: https://www.oldcity
+ district.org/index.php/events/first-friday-presented-fulton-bank-make-and-
+ merry-edition
+URL:https://www.oldcitydistrict.org/index.php/events/first-friday-presented
+ -fulton-bank-make-and-merry-edition
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:franklin-lights-20261204@mathoose-local-events
 DTSTAMP:20261204T120000Z
 DTSTART;TZID=America/New_York:20261204T170000
@@ -157,6 +177,39 @@ DESCRIPTION:The resident light display on the 1600 block of South 13th\, in
  n-south-13th-street-opens-with-block-party-on-nov-28/
 URL:https://6abc.com/post/residents-flip-switch-kick-off-classic-south-phil
  adelphia-light-display/20099384/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:small-wonders-20261204@mathoose-local-events
+DTSTAMP:20261204T120000Z
+DTSTART;TZID=America/New_York:20261204T170000
+DTEND;TZID=America/New_York:20261204T190000
+SUMMARY:A Field of Small Wonders
+LOCATION:Pentimenti\, 145 North Second Street\, Philadelphia\, PA 19106
+DESCRIPTION:A group show of small ceramic works by 15 artists\, open for Fi
+ rst Friday.\nPrice: No admission listed\nPentimenti’s First Friday listi
+ ng gives 5–7 p.m. and does not list a ticket price.\nTickets: Gallery\nW
+ ebsite: https://www.oldcitydistrict.org/events/first-friday-field-small-wo
+ nders-fifteen-artist\nSource: https://www.oldcitydistrict.org/events/first
+ -friday-field-small-wonders-fifteen-artist
+URL:https://www.oldcitydistrict.org/events/first-friday-field-small-wonders
+ -fifteen-artist
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:big-little-market-20261204@mathoose-local-events
+DTSTAMP:20261204T120000Z
+DTSTART;TZID=America/New_York:20261204T170000
+DTEND;TZID=America/New_York:20261204T210000
+SUMMARY:Big Little Market
+LOCATION:Khyber Pass Pub\, 56 S Mole Street\, Philadelphia\, PA 19106
+DESCRIPTION:A First Friday market upstairs at the Khyber\, with records\, v
+ intage\, ceramics\, jewelry\, housewares\, prints\, and music.\nPrice: No 
+ admission listed\nThe Old City District listing gives 5–9 p.m. upstairs 
+ at the Khyber and does not list an admission price.\nTickets: Walk in\nWeb
+ site: https://www.oldcitydistrict.org/events/big-little-market\nSource: ht
+ tps://www.oldcitydistrict.org/events/big-little-market
+URL:https://www.oldcitydistrict.org/events/big-little-market
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

@@ -579,6 +579,29 @@
           "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
         },
         {
+          "id": "fairmount-market",
+          "title": "Fairmount Farmers Market",
+          "tags": [
+            "market",
+            "free",
+            "outdoors"
+          ],
+          "start": "2026-12-03T14:00:00",
+          "end": "2026-12-03T17:00:00",
+          "hours": "2:00 PM – 5:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "The Food Trust lists this year-round market on Thursdays, 2–5 p.m., at 22nd and Fairmount. Cash, SNAP/EBT, Food Bucks, and WIC/Senior checks are accepted.",
+          "ticketsLabel": "Walk in",
+          "venue": "Fairmount Farmers Market",
+          "address": "22nd Street & Fairmount Avenue, Philadelphia, PA",
+          "neighborhood": "Fairmount",
+          "website": "https://thefoodtrust.org/what-we-do/farmers-markets/",
+          "websiteLabel": "Market hours",
+          "source": "https://thefoodtrust.org/what-we-do/farmers-markets/",
+          "blurb": "A year-round Food Trust market on the Fairmount Avenue corridor."
+        },
+        {
           "id": "franklin-lights",
           "title": "Electrical Spectacle at Franklin Square",
           "tags": [
@@ -654,7 +677,7 @@
     },
     {
       "date": "2026-12-04",
-      "title": "Messiah",
+      "title": "First Friday",
       "city": "Philadelphia",
       "note": "Hours were checked on Nov 30, 2026 against each organizer’s page. Events stay inside the central walking circle. The Philly Holiday Tree stays on the north side of City Hall through Jan 1.",
       "events": [
@@ -774,6 +797,30 @@
           "blurb": "The Philadelphia Orchestra and Philadelphia Symphonic Choir. Also Saturday at 8:00 PM."
         },
         {
+          "id": "make-and-merry",
+          "title": "First Friday: Make and Merry",
+          "tags": [
+            "art",
+            "holiday",
+            "free",
+            "market"
+          ],
+          "start": "2026-12-04T16:00:00",
+          "end": "2026-12-04T21:00:00",
+          "hours": "4:00 PM – 9:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "Old City District says the exhibitions and events are free and open to the public unless a listing says otherwise.",
+          "ticketsLabel": "Walk in",
+          "venue": "Cherry Street Pier",
+          "address": "121 N Columbus Boulevard, Philadelphia, PA 19106",
+          "neighborhood": "Old City · Waterfront",
+          "website": "https://www.oldcitydistrict.org/index.php/events/first-friday-presented-fulton-bank-make-and-merry-edition",
+          "websiteLabel": "Old City District",
+          "source": "https://www.oldcitydistrict.org/index.php/events/first-friday-presented-fulton-bank-make-and-merry-edition",
+          "blurb": "Holiday exhibition openings, artist studio tours, a gift-wrapping room, an artisan market, and an art swap, with views of the Delaware."
+        },
+        {
           "id": "franklin-lights",
           "title": "Electrical Spectacle at Franklin Square",
           "tags": [
@@ -820,6 +867,50 @@
           "websiteLabel": "6abc report",
           "source": "https://philadelphianewsroom.com/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-on-nov-28/",
           "blurb": "The resident light display on the 1600 block of South 13th, inside the South Philly end of the walk."
+        },
+        {
+          "id": "small-wonders",
+          "title": "A Field of Small Wonders",
+          "tags": [
+            "art",
+            "free"
+          ],
+          "start": "2026-12-04T17:00:00",
+          "end": "2026-12-04T19:00:00",
+          "hours": "5:00 PM – 7:00 PM",
+          "ticketsUrl": null,
+          "price": "No admission listed",
+          "priceNote": "Pentimenti’s First Friday listing gives 5–7 p.m. and does not list a ticket price.",
+          "ticketsLabel": "Gallery",
+          "venue": "Pentimenti",
+          "address": "145 North Second Street, Philadelphia, PA 19106",
+          "neighborhood": "Old City",
+          "website": "https://www.oldcitydistrict.org/events/first-friday-field-small-wonders-fifteen-artist",
+          "websiteLabel": "First Friday listing",
+          "source": "https://www.oldcitydistrict.org/events/first-friday-field-small-wonders-fifteen-artist",
+          "blurb": "A group show of small ceramic works by 15 artists, open for First Friday."
+        },
+        {
+          "id": "big-little-market",
+          "title": "Big Little Market",
+          "tags": [
+            "market",
+            "art"
+          ],
+          "start": "2026-12-04T17:00:00",
+          "end": "2026-12-04T21:00:00",
+          "hours": "5:00 PM – 9:00 PM",
+          "ticketsUrl": null,
+          "price": "No admission listed",
+          "priceNote": "The Old City District listing gives 5–9 p.m. upstairs at the Khyber and does not list an admission price.",
+          "ticketsLabel": "Walk in",
+          "venue": "Khyber Pass Pub",
+          "address": "56 S Mole Street, Philadelphia, PA 19106",
+          "neighborhood": "Old City",
+          "website": "https://www.oldcitydistrict.org/events/big-little-market",
+          "websiteLabel": "Market listing",
+          "source": "https://www.oldcitydistrict.org/events/big-little-market",
+          "blurb": "A First Friday market upstairs at the Khyber, with records, vintage, ceramics, jewelry, housewares, prints, and music."
         }
       ]
     },
@@ -829,6 +920,52 @@
       "city": "Philadelphia",
       "note": "Hours were checked on Nov 30, 2026 against each organizer’s page. Events stay inside the central walking circle. The Philly Holiday Tree stays on the north side of City Hall through Jan 1.",
       "events": [
+        {
+          "id": "fitler-market",
+          "title": "Fitler Square Farmers Market",
+          "tags": [
+            "market",
+            "free",
+            "outdoors"
+          ],
+          "start": "2026-12-05T09:00:00",
+          "end": "2026-12-05T12:00:00",
+          "hours": "9:00 AM – 12:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "Listed by The Food Trust as a partner market, Saturdays 9 a.m.–noon, run by Brogue Hydroponics. The page does not mark it closed for the season.",
+          "ticketsLabel": "Walk in",
+          "venue": "Fitler Square",
+          "address": "23rd & Pine Streets, Philadelphia, PA",
+          "neighborhood": "Rittenhouse",
+          "website": "https://thefoodtrust.org/what-we-do/farmers-markets/",
+          "websiteLabel": "Market hours",
+          "source": "https://thefoodtrust.org/what-we-do/farmers-markets/",
+          "blurb": "Saturday produce market at 23rd and Pine."
+        },
+        {
+          "id": "clark-park-market",
+          "title": "Clark Park Farmers Market",
+          "tags": [
+            "market",
+            "free",
+            "outdoors"
+          ],
+          "start": "2026-12-05T10:00:00",
+          "end": "2026-12-05T14:00:00",
+          "hours": "10:00 AM – 2:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "The Food Trust lists this year-round market on Saturdays, 10 a.m.–2 p.m. Cash, SNAP/EBT, Food Bucks, and WIC/Senior checks are accepted.",
+          "ticketsLabel": "Walk in",
+          "venue": "Clark Park",
+          "address": "43rd Street & Chester Avenue, Philadelphia, PA",
+          "neighborhood": "University City",
+          "website": "https://thefoodtrust.org/what-we-do/farmers-markets/clark-park/",
+          "websiteLabel": "Market page",
+          "source": "https://thefoodtrust.org/what-we-do/farmers-markets/clark-park/",
+          "blurb": "Philly’s oldest year-round farmers market, in Clark Park."
+        },
         {
           "id": "riverrink",
           "title": "RiverRink Winterfest",
@@ -1036,15 +1173,84 @@
           "websiteLabel": "Messiah",
           "source": "https://res.cloudinary.com/dwjhoulgv/image/upload/fl_attachment/v1785418106/2627_Concert_Schedule_07302026",
           "blurb": "Saturday evening Messiah with Bernard Labadie and the Philadelphia Symphonic Choir."
+        },
+        {
+          "id": "venna",
+          "title": "Venna",
+          "tags": [
+            "music",
+            "nightlife"
+          ],
+          "start": "2026-12-05T20:00:00",
+          "end": "2026-12-05T22:30:00",
+          "hours": "8:00 PM start",
+          "ticketsUrl": null,
+          "price": "Tickets required",
+          "priceNote": "Visit Philadelphia lists 8 p.m. at Union Transfer and does not post an end time. The calendar end is 10:30 PM so the event has a length.",
+          "ticketsLabel": "Visit Philadelphia",
+          "venue": "Union Transfer",
+          "address": "1026 Spring Garden Street, Philadelphia, PA 19123",
+          "neighborhood": "Spring Garden",
+          "website": "https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/",
+          "websiteLabel": "Concert calendar",
+          "source": "https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/",
+          "blurb": "UK saxophonist Venna, whose debut album is MALIK, at Union Transfer."
         }
       ]
     },
     {
       "date": "2026-12-06",
-      "title": "Yo-Yo Ma",
+      "title": "Open Streets",
       "city": "Philadelphia",
       "note": "Hours were checked on Nov 30, 2026 against each organizer’s page. Events stay inside the central walking circle. The Philly Holiday Tree stays on the north side of City Hall through Jan 1.",
       "events": [
+        {
+          "id": "open-streets-walnut",
+          "title": "Open Streets: West Walnut",
+          "tags": [
+            "holiday",
+            "free",
+            "outdoors",
+            "family"
+          ],
+          "start": "2026-12-06T10:00:00",
+          "end": "2026-12-06T17:00:00",
+          "hours": "10:00 AM – 5:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "Rain or shine. Center City District says it can cancel for severe weather. No public restrooms. Bikes must be walked. Food is at the restaurants on the route, not from street vendors.",
+          "ticketsLabel": "Walk in",
+          "venue": "Walnut Street, Broad to 19th",
+          "address": "Walnut Street from Broad Street to 19th Street, Philadelphia, PA",
+          "neighborhood": "Rittenhouse · Center City",
+          "website": "https://centercityphila.org/explore/open-streets-ww/",
+          "websiteLabel": "Center City District",
+          "source": "https://centercityphila.org/explore/open-streets-ww/",
+          "blurb": "Walnut from Broad to 19th, and 18th from Chestnut to Locust, are closed to cars. Santa, carolers, and an ice piano are on the entertainment list."
+        },
+        {
+          "id": "headhouse-market",
+          "title": "Headhouse Farmers Market",
+          "tags": [
+            "market",
+            "free",
+            "outdoors"
+          ],
+          "start": "2026-12-06T10:00:00",
+          "end": "2026-12-06T14:00:00",
+          "hours": "10:00 AM – 2:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "The Food Trust’s Headhouse page lists Sundays, 10 a.m.–2 p.m., year-round, and a closure on Nov 29, which has passed.",
+          "ticketsLabel": "Walk in",
+          "venue": "Headhouse Square",
+          "address": "2nd & Lombard Streets, Philadelphia, PA",
+          "neighborhood": "Queen Village",
+          "website": "https://thefoodtrust.org/what-we-do/farmers-markets/headhouse/",
+          "websiteLabel": "Market page",
+          "source": "https://thefoodtrust.org/what-we-do/farmers-markets/headhouse/",
+          "blurb": "Sunday farmers market under the Headhouse sheds at 2nd and Lombard."
+        },
         {
           "id": "riverrink",
           "title": "RiverRink Winterfest",
@@ -1206,6 +1412,28 @@
           "websiteLabel": "6abc report",
           "source": "https://philadelphianewsroom.com/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-on-nov-28/",
           "blurb": "The resident light display on the 1600 block of South 13th, inside the South Philly end of the walk."
+        },
+        {
+          "id": "guaraldi",
+          "title": "Isaiah J. Thompson: A Guaraldi Holiday",
+          "tags": [
+            "music",
+            "holiday"
+          ],
+          "start": "2026-12-06T19:00:00",
+          "end": "2026-12-06T20:30:00",
+          "hours": "7:00 PM – 8:30 PM",
+          "ticketsUrl": "https://pennlivearts.org/event/IsaiahJThompson",
+          "price": "Tickets required",
+          "priceNote": "Moved from the Prince Theatre to Zellerbach after the smaller room sold out. Penn Live Arts lists 7 PM. The Penn events calendar lists 7:00–8:30 PM. Neither page posts a dollar price.",
+          "ticketsLabel": "Penn Live Arts",
+          "venue": "Zellerbach Theatre",
+          "address": "3680 Walnut Street, Philadelphia, PA 19104",
+          "neighborhood": "University City",
+          "website": "https://pennlivearts.org/event/IsaiahJThompson",
+          "websiteLabel": "Penn Live Arts",
+          "source": "https://ulife.vpul.upenn.edu/calendar/",
+          "blurb": "Jazz pianist Isaiah J. Thompson’s Philadelphia headline debut, a tribute to Vince Guaraldi’s music for A Charlie Brown Christmas."
         }
       ]
     },
@@ -1504,6 +1732,28 @@
           "websiteLabel": "6abc report",
           "source": "https://philadelphianewsroom.com/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-on-nov-28/",
           "blurb": "The resident light display on the 1600 block of South 13th, inside the South Philly end of the walk."
+        },
+        {
+          "id": "soulful-christmas",
+          "title": "A Soulful Christmas",
+          "tags": [
+            "music",
+            "holiday"
+          ],
+          "start": "2026-12-08T19:30:00",
+          "end": "2026-12-08T22:00:00",
+          "hours": "7:30 PM start",
+          "ticketsUrl": null,
+          "price": "Tickets required",
+          "priceNote": "Visit Philadelphia lists 7:30 p.m. at Marian Anderson Hall and does not post an end time or a ticket price. The calendar end is 10:00 PM so the event has a length.",
+          "ticketsLabel": "Visit Philadelphia",
+          "venue": "Marian Anderson Hall",
+          "address": "300 S Broad Street, Philadelphia, PA 19102",
+          "neighborhood": "Avenue of the Arts · Center City",
+          "website": "https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/",
+          "websiteLabel": "Concert calendar",
+          "source": "https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/",
+          "blurb": "Ensemble Arts’ 13th A Soulful Christmas, with Dr. J. Donald Dumpson and local church and community choirs."
         }
       ]
     },
@@ -1756,6 +2006,29 @@
           "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
         },
         {
+          "id": "fairmount-market",
+          "title": "Fairmount Farmers Market",
+          "tags": [
+            "market",
+            "free",
+            "outdoors"
+          ],
+          "start": "2026-12-10T14:00:00",
+          "end": "2026-12-10T17:00:00",
+          "hours": "2:00 PM – 5:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "The Food Trust lists this year-round market on Thursdays, 2–5 p.m., at 22nd and Fairmount.",
+          "ticketsLabel": "Walk in",
+          "venue": "Fairmount Farmers Market",
+          "address": "22nd Street & Fairmount Avenue, Philadelphia, PA",
+          "neighborhood": "Fairmount",
+          "website": "https://thefoodtrust.org/what-we-do/farmers-markets/",
+          "websiteLabel": "Market hours",
+          "source": "https://thefoodtrust.org/what-we-do/farmers-markets/",
+          "blurb": "A year-round Food Trust market on the Fairmount Avenue corridor."
+        },
+        {
           "id": "franklin-lights",
           "title": "Electrical Spectacle at Franklin Square",
           "tags": [
@@ -1975,15 +2248,84 @@
           "websiteLabel": "Free event",
           "source": "https://www.ensembleartsphilly.org/tickets-and-events/free-events/silent-night",
           "blurb": "Sing Silent Night under the glass roof, then stay for the big band."
+        },
+        {
+          "id": "philly-pops",
+          "title": "A Philly Holiday Spectacular",
+          "tags": [
+            "music",
+            "holiday",
+            "family"
+          ],
+          "start": "2026-12-11T19:30:00",
+          "end": "2026-12-11T21:30:00",
+          "hours": "7:30 PM – 9:30 PM",
+          "ticketsUrl": "https://phillypops.org/event/a-philly-holiday-spectacular/",
+          "price": "Tickets required",
+          "priceNote": "The Philly Pops page says the concert is about 2 hours, including a 20-minute intermission. It does not list a dollar price.",
+          "ticketsLabel": "Tickets",
+          "venue": "Marian Anderson Hall",
+          "address": "300 S Broad Street, Philadelphia, PA 19102",
+          "neighborhood": "Avenue of the Arts · Center City",
+          "website": "https://phillypops.org/event/a-philly-holiday-spectacular/",
+          "websiteLabel": "Philly Pops",
+          "source": "https://phillypops.org/event/a-philly-holiday-spectacular/",
+          "blurb": "Chris Dragon conducts the Philly Pops with Morgan James, Ryan Shaw, the Philly Pops Chorus, St. Thomas Gospel Choir, and the Philadelphia Boys Choir."
         }
       ]
     },
     {
       "date": "2026-12-12",
-      "title": "Oratorio day",
+      "title": "Hot chocolate",
       "city": "Philadelphia",
       "note": "Hours were checked on Nov 30, 2026 against each organizer’s page. Events stay inside the central walking circle. The Philly Holiday Tree stays on the north side of City Hall through Jan 1.",
       "events": [
+        {
+          "id": "fitler-market",
+          "title": "Fitler Square Farmers Market",
+          "tags": [
+            "market",
+            "free",
+            "outdoors"
+          ],
+          "start": "2026-12-12T09:00:00",
+          "end": "2026-12-12T12:00:00",
+          "hours": "9:00 AM – 12:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "Listed by The Food Trust as a partner market, Saturdays 9 a.m.–noon, run by Brogue Hydroponics.",
+          "ticketsLabel": "Walk in",
+          "venue": "Fitler Square",
+          "address": "23rd & Pine Streets, Philadelphia, PA",
+          "neighborhood": "Rittenhouse",
+          "website": "https://thefoodtrust.org/what-we-do/farmers-markets/",
+          "websiteLabel": "Market hours",
+          "source": "https://thefoodtrust.org/what-we-do/farmers-markets/",
+          "blurb": "Saturday produce market at 23rd and Pine."
+        },
+        {
+          "id": "clark-park-market",
+          "title": "Clark Park Farmers Market",
+          "tags": [
+            "market",
+            "free",
+            "outdoors"
+          ],
+          "start": "2026-12-12T10:00:00",
+          "end": "2026-12-12T14:00:00",
+          "hours": "10:00 AM – 2:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "The Food Trust lists this year-round market on Saturdays, 10 a.m.–2 p.m.",
+          "ticketsLabel": "Walk in",
+          "venue": "Clark Park",
+          "address": "43rd Street & Chester Avenue, Philadelphia, PA",
+          "neighborhood": "University City",
+          "website": "https://thefoodtrust.org/what-we-do/farmers-markets/clark-park/",
+          "websiteLabel": "Market page",
+          "source": "https://thefoodtrust.org/what-we-do/farmers-markets/clark-park/",
+          "blurb": "Philly’s oldest year-round farmers market, in Clark Park."
+        },
         {
           "id": "riverrink",
           "title": "RiverRink Winterfest",
@@ -2029,6 +2371,51 @@
           "websiteLabel": "Visit Philadelphia",
           "source": "https://www.visitphilly.com/features/philly-holiday-tree/",
           "blurb": "Free Santa photos, two blocks from the holiday tree."
+        },
+        {
+          "id": "hot-chocolate",
+          "title": "Passyunk Ave Hot Chocolate Crawl",
+          "tags": [
+            "holiday",
+            "market"
+          ],
+          "start": "2026-12-12T11:00:00",
+          "end": "2026-12-12T17:00:00",
+          "hours": "11:00 AM – 5:00 PM",
+          "ticketsUrl": "https://www.visiteastpassyunk.com/events/5th-annual-passyunk-ave-hot-chocolate-crawl",
+          "price": "$12 in advance, $15 day of",
+          "priceNote": "The ticket includes a 15 oz mug. Drinks are extra with the mug: $3 traditional, $6 cocktail, $8 with ice cream. Pick up the mug and map at RE/MAX One South Philly, 1842 E Passyunk Ave.",
+          "ticketsLabel": "Tickets",
+          "venue": "East Passyunk Avenue",
+          "address": "1842 E Passyunk Avenue, Philadelphia, PA 19148",
+          "neighborhood": "Passyunk Square · South Philly",
+          "website": "https://www.visiteastpassyunk.com/events/5th-annual-passyunk-ave-hot-chocolate-crawl",
+          "websiteLabel": "East Passyunk BID",
+          "source": "https://www.visiteastpassyunk.com/events/5th-annual-passyunk-ave-hot-chocolate-crawl",
+          "blurb": "A mug-and-map stroll of 25-plus shops on the Avenue, with hot chocolate specials and caroling from East Passyunk Opera Project."
+        },
+        {
+          "id": "handmade-fleisher",
+          "title": "HANDMADE at Fleisher",
+          "tags": [
+            "art",
+            "market",
+            "holiday"
+          ],
+          "start": "2026-12-12T11:00:00",
+          "end": "2026-12-12T17:00:00",
+          "hours": "11:00 AM – 5:00 PM",
+          "ticketsUrl": null,
+          "price": "No admission listed",
+          "priceNote": "Fleisher lists 11 a.m.–5 p.m. and does not post an admission price. Goods are for sale.",
+          "ticketsLabel": "Walk in",
+          "venue": "Fleisher Art Memorial",
+          "address": "719 Catharine Street, Philadelphia, PA 19147",
+          "neighborhood": "Bella Vista",
+          "website": "https://fleisher.org/event/handmade-2026-2/",
+          "websiteLabel": "Fleisher",
+          "source": "https://fleisher.org/handmade-2/",
+          "blurb": "Fleisher’s indoor juried craft market of handmade goods and original artwork."
         },
         {
           "id": "rothman-rink",
@@ -2099,6 +2486,29 @@
           "websiteLabel": "Market page",
           "source": "https://centercityphila.org/press-release/winter-traditions-return-to-dilworth-park/",
           "blurb": "Local makers on the west side of City Hall. Pair it with the rink and the Wintergarden lights on the lawn."
+        },
+        {
+          "id": "philly-pops",
+          "title": "A Philly Holiday Spectacular",
+          "tags": [
+            "music",
+            "holiday",
+            "family"
+          ],
+          "start": "2026-12-12T14:00:00",
+          "end": "2026-12-12T16:00:00",
+          "hours": "2:00 PM – 4:00 PM",
+          "ticketsUrl": "https://phillypops.org/event/a-philly-holiday-spectacular/",
+          "price": "Tickets required",
+          "priceNote": "The Philly Pops page says the concert is about 2 hours, including a 20-minute intermission.",
+          "ticketsLabel": "Tickets",
+          "venue": "Marian Anderson Hall",
+          "address": "300 S Broad Street, Philadelphia, PA 19102",
+          "neighborhood": "Avenue of the Arts · Center City",
+          "website": "https://phillypops.org/event/a-philly-holiday-spectacular/",
+          "websiteLabel": "Philly Pops",
+          "source": "https://phillypops.org/event/a-philly-holiday-spectacular/",
+          "blurb": "Matinee of the Philly Pops holiday concert, conducted by Chris Dragon."
         },
         {
           "id": "franklin-lights",
@@ -2192,6 +2602,27 @@
           "websiteLabel": "Season calendar",
           "source": "https://res.cloudinary.com/dwjhoulgv/image/upload/fl_attachment/v1785418106/2627_Concert_Schedule_07302026",
           "blurb": "Yannick conducts Bach’s Christmas Oratorio with the Philadelphia Symphonic Choir. Also Sunday at 2:00 PM."
+        },
+        {
+          "id": "lord-huron",
+          "title": "Lord Huron",
+          "tags": [
+            "music"
+          ],
+          "start": "2026-12-12T20:00:00",
+          "end": "2026-12-12T22:30:00",
+          "hours": "8:00 PM start",
+          "ticketsUrl": null,
+          "price": "Tickets required",
+          "priceNote": "Visit Philadelphia lists 8 p.m. at The Met and does not post an end time. The calendar end is 10:30 PM so the event has a length.",
+          "ticketsLabel": "Visit Philadelphia",
+          "venue": "The Met",
+          "address": "858 N Broad Street, Philadelphia, PA",
+          "neighborhood": "North Broad",
+          "website": "https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/",
+          "websiteLabel": "Concert calendar",
+          "source": "https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/",
+          "blurb": "Lord Huron at The Met on North Broad."
         }
       ]
     },
@@ -2201,6 +2632,29 @@
       "city": "Philadelphia",
       "note": "Hours were checked on Nov 30, 2026 against each organizer’s page. Events stay inside the central walking circle. The Philly Holiday Tree stays on the north side of City Hall through Jan 1.",
       "events": [
+        {
+          "id": "headhouse-market",
+          "title": "Headhouse Farmers Market",
+          "tags": [
+            "market",
+            "free",
+            "outdoors"
+          ],
+          "start": "2026-12-13T10:00:00",
+          "end": "2026-12-13T14:00:00",
+          "hours": "10:00 AM – 2:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "The Food Trust’s Headhouse page lists Sundays, 10 a.m.–2 p.m., year-round.",
+          "ticketsLabel": "Walk in",
+          "venue": "Headhouse Square",
+          "address": "2nd & Lombard Streets, Philadelphia, PA",
+          "neighborhood": "Queen Village",
+          "website": "https://thefoodtrust.org/what-we-do/farmers-markets/headhouse/",
+          "websiteLabel": "Market page",
+          "source": "https://thefoodtrust.org/what-we-do/farmers-markets/headhouse/",
+          "blurb": "Sunday farmers market under the Headhouse sheds at 2nd and Lombard."
+        },
         {
           "id": "riverrink",
           "title": "RiverRink Winterfest",
@@ -2363,6 +2817,73 @@
           "websiteLabel": "6abc report",
           "source": "https://philadelphianewsroom.com/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-on-nov-28/",
           "blurb": "The resident light display on the 1600 block of South 13th, inside the South Philly end of the walk."
+        },
+        {
+          "id": "philly-pops",
+          "title": "A Philly Holiday Spectacular",
+          "tags": [
+            "music",
+            "holiday",
+            "family"
+          ],
+          "start": "2026-12-13T19:00:00",
+          "end": "2026-12-13T21:00:00",
+          "hours": "7:00 PM – 9:00 PM",
+          "ticketsUrl": "https://phillypops.org/event/a-philly-holiday-spectacular/",
+          "price": "Tickets required",
+          "priceNote": "The Philly Pops page says the concert is about 2 hours, including a 20-minute intermission.",
+          "ticketsLabel": "Tickets",
+          "venue": "Marian Anderson Hall",
+          "address": "300 S Broad Street, Philadelphia, PA 19102",
+          "neighborhood": "Avenue of the Arts · Center City",
+          "website": "https://phillypops.org/event/a-philly-holiday-spectacular/",
+          "websiteLabel": "Philly Pops",
+          "source": "https://phillypops.org/event/a-philly-holiday-spectacular/",
+          "blurb": "Evening Philly Pops holiday concert, conducted by Chris Dragon."
+        },
+        {
+          "id": "bouncing-souls",
+          "title": "The Bouncing Souls",
+          "tags": [
+            "music",
+            "nightlife"
+          ],
+          "start": "2026-12-13T19:00:00",
+          "end": "2026-12-13T22:00:00",
+          "hours": "7:00 PM start",
+          "ticketsUrl": null,
+          "price": "Tickets required",
+          "priceNote": "Visit Philadelphia lists 7 p.m. at Union Transfer and does not post an end time. The calendar end is 10:00 PM so the event has a length.",
+          "ticketsLabel": "Visit Philadelphia",
+          "venue": "Union Transfer",
+          "address": "1026 Spring Garden Street, Philadelphia, PA 19123",
+          "neighborhood": "Spring Garden",
+          "website": "https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/",
+          "websiteLabel": "Concert calendar",
+          "source": "https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/",
+          "blurb": "The Bouncing Souls at Union Transfer."
+        },
+        {
+          "id": "mickey-guyton",
+          "title": "Mickey Guyton",
+          "tags": [
+            "music",
+            "holiday"
+          ],
+          "start": "2026-12-13T19:30:00",
+          "end": "2026-12-13T22:00:00",
+          "hours": "7:30 PM start",
+          "ticketsUrl": null,
+          "price": "Tickets required",
+          "priceNote": "Visit Philadelphia lists 7:30 p.m. at City Winery and does not post an end time. The calendar end is 10:00 PM so the event has a length.",
+          "ticketsLabel": "Visit Philadelphia",
+          "venue": "City Winery",
+          "address": "990 Filbert Street, Philadelphia, PA",
+          "neighborhood": "Center City",
+          "website": "https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/",
+          "websiteLabel": "Concert calendar",
+          "source": "https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/",
+          "blurb": "Mickey Guyton & Friends Holiday Tour at City Winery."
         }
       ]
     },

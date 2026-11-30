@@ -13,7 +13,7 @@ Keep events inside the circle Mattheus walks:
 - **North:** Fishtown, Northern Liberties, and the Temple campus edge. Skip deep Kensington, Northeast Philly, and anything past that.
 - **West:** Fairmount, Spring Garden, and West Philly through University City and Penn. Skip Wynnefield, Overbrook, and the Main Line.
 
-Center City is in the middle of that circle. Manayunk, Germantown, Chestnut Hill, the airport, and the suburbs are out.
+Center City is in the middle of that circle. North Broad, including The Met, is in it; the stadiums, Manayunk, Germantown, Chestnut Hill, the airport, and the suburbs are out.
 
 The neighborhood filter in `app.js` (`PHILLY_AREAS`) is this same circle. Put one of those labels in each event’s `neighborhood` string, for example `Passyunk Square · South Philly` or `Penn's Landing · Waterfront`. Chips with no events that day still show, so he can see the circle even on a quiet day.
 
@@ -83,4 +83,6 @@ node things-to-do/build-ics.js
 
 ## Last refresh
 
-Nov 30, 2026, covering Nov 30 through Dec 14. No open-streets date in that window was on an organizer page, so none is listed. The Wanamaker show is the notice at the top of the app, not a calendar event.
+Nov 30, 2026, covering Nov 30 through Dec 14. A same-day second pass added Open Streets: West Walnut (Sunday, Dec 6, Center City District), the Food Trust’s year-round Clark Park, Fairmount, and Headhouse markets, Old City’s First Friday at Cherry Street Pier (Dec 4), the Passyunk hot chocolate crawl, Fleisher’s HANDMADE market, and concerts whose presenters posted a start time. The Wanamaker show stays a notice, not a calendar event.
+
+Left out on purpose: Old City’s “Holiday Shopping Sip & Stroll” page says Saturday, December 6, and December 6, 2026 is a Sunday, so that page was not treated as this year’s date. NKCDC’s Saturday market, the Asian Arts Initiative craft fair, the Northern Liberties winter market, and Mütter’s Marvelous Market are named on roundups without a full organizer time, so they are not listed.

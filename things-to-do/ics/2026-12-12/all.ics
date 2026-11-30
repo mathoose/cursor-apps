@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//mathoose cursor-apps//Local Events//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Oratorio day Dec 12
+X-WR-CALNAME:Hot chocolate Dec 12
 BEGIN:VTIMEZONE
 TZID:America/New_York
 BEGIN:DAYLIGHT
@@ -21,6 +21,36 @@ DTSTART:19701101T020000
 RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
+BEGIN:VEVENT
+UID:fitler-market-20261212@mathoose-local-events
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=America/New_York:20261212T090000
+DTEND;TZID=America/New_York:20261212T120000
+SUMMARY:Fitler Square Farmers Market
+LOCATION:Fitler Square\, 23rd & Pine Streets\, Philadelphia\, PA
+DESCRIPTION:Saturday produce market at 23rd and Pine.\nPrice: Free\nListed 
+ by The Food Trust as a partner market\, Saturdays 9 a.m.–noon\, run by B
+ rogue Hydroponics.\nTickets: Walk in\nWebsite: https://thefoodtrust.org/wh
+ at-we-do/farmers-markets/\nSource: https://thefoodtrust.org/what-we-do/far
+ mers-markets/
+URL:https://thefoodtrust.org/what-we-do/farmers-markets/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:clark-park-market-20261212@mathoose-local-events
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=America/New_York:20261212T100000
+DTEND;TZID=America/New_York:20261212T140000
+SUMMARY:Clark Park Farmers Market
+LOCATION:Clark Park\, 43rd Street & Chester Avenue\, Philadelphia\, PA
+DESCRIPTION:Philly’s oldest year-round farmers market\, in Clark Park.\nP
+ rice: Free\nThe Food Trust lists this year-round market on Saturdays\, 10 
+ a.m.–2 p.m.\nTickets: Walk in\nWebsite: https://thefoodtrust.org/what-we
+ -do/farmers-markets/clark-park/\nSource: https://thefoodtrust.org/what-we-
+ do/farmers-markets/clark-park/
+URL:https://thefoodtrust.org/what-we-do/farmers-markets/clark-park/
+STATUS:CONFIRMED
+END:VEVENT
 BEGIN:VEVENT
 UID:riverrink-20261212@mathoose-local-events
 DTSTAMP:20261212T120000Z
@@ -57,6 +87,43 @@ DESCRIPTION:Free Santa photos\, two blocks from the holiday tree.\nPrice: F
  kets: Walk in\nWebsite: https://www.visitphilly.com/features/philly-holida
  y-tree/\nSource: https://www.visitphilly.com/features/philly-holiday-tree/
 URL:https://www.visitphilly.com/features/philly-holiday-tree/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:hot-chocolate-20261212@mathoose-local-events
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=America/New_York:20261212T110000
+DTEND;TZID=America/New_York:20261212T170000
+SUMMARY:Passyunk Ave Hot Chocolate Crawl
+LOCATION:East Passyunk Avenue\, 1842 E Passyunk Avenue\, Philadelphia\, PA 
+ 19148
+DESCRIPTION:A mug-and-map stroll of 25-plus shops on the Avenue\, with hot 
+ chocolate specials and caroling from East Passyunk Opera Project.\nPrice: 
+ $12 in advance\, $15 day of\nThe ticket includes a 15 oz mug. Drinks are e
+ xtra with the mug: $3 traditional\, $6 cocktail\, $8 with ice cream. Pick 
+ up the mug and map at RE/MAX One South Philly\, 1842 E Passyunk Ave.\nTick
+ ets: https://www.visiteastpassyunk.com/events/5th-annual-passyunk-ave-hot-
+ chocolate-crawl\nWebsite: https://www.visiteastpassyunk.com/events/5th-ann
+ ual-passyunk-ave-hot-chocolate-crawl\nSource: https://www.visiteastpassyun
+ k.com/events/5th-annual-passyunk-ave-hot-chocolate-crawl
+URL:https://www.visiteastpassyunk.com/events/5th-annual-passyunk-ave-hot-ch
+ ocolate-crawl
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:handmade-fleisher-20261212@mathoose-local-events
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=America/New_York:20261212T110000
+DTEND;TZID=America/New_York:20261212T170000
+SUMMARY:HANDMADE at Fleisher
+LOCATION:Fleisher Art Memorial\, 719 Catharine Street\, Philadelphia\, PA 1
+ 9147
+DESCRIPTION:Fleisher’s indoor juried craft market of handmade goods and o
+ riginal artwork.\nPrice: No admission listed\nFleisher lists 11 a.m.–5 p
+ .m. and does not post an admission price. Goods are for sale.\nTickets: Wa
+ lk in\nWebsite: https://fleisher.org/event/handmade-2026-2/\nSource: https
+ ://fleisher.org/handmade-2/
+URL:https://fleisher.org/event/handmade-2026-2/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -111,6 +178,23 @@ DESCRIPTION:Local makers on the west side of City Hall. Pair it with the ri
  Source: https://centercityphila.org/press-release/winter-traditions-return
  -to-dilworth-park/
 URL:https://www.madeinphila.com/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:philly-pops-20261212@mathoose-local-events
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=America/New_York:20261212T140000
+DTEND;TZID=America/New_York:20261212T160000
+SUMMARY:A Philly Holiday Spectacular
+LOCATION:Marian Anderson Hall\, 300 S Broad Street\, Philadelphia\, PA 1910
+ 2
+DESCRIPTION:Matinee of the Philly Pops holiday concert\, conducted by Chris
+  Dragon.\nPrice: Tickets required\nThe Philly Pops page says the concert i
+ s about 2 hours\, including a 20-minute intermission.\nTickets: https://ph
+ illypops.org/event/a-philly-holiday-spectacular/\nWebsite: https://phillyp
+ ops.org/event/a-philly-holiday-spectacular/\nSource: https://phillypops.or
+ g/event/a-philly-holiday-spectacular/
+URL:https://phillypops.org/event/a-philly-holiday-spectacular/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -191,6 +275,22 @@ DESCRIPTION:Yannick conducts Bach’s Christmas Oratorio with the Philadelp
  t_Schedule_07302026
 URL:https://res.cloudinary.com/dwjhoulgv/image/upload/fl_attachment/v178541
  8106/2627_Concert_Schedule_07302026
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:lord-huron-20261212@mathoose-local-events
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=America/New_York:20261212T200000
+DTEND;TZID=America/New_York:20261212T223000
+SUMMARY:Lord Huron
+LOCATION:The Met\, 858 N Broad Street\, Philadelphia\, PA
+DESCRIPTION:Lord Huron at The Met on North Broad.\nPrice: Tickets required\
+ nVisit Philadelphia lists 8 p.m. at The Met and does not post an end time.
+  The calendar end is 10:30 PM so the event has a length.\nTickets: Visit P
+ hiladelphia\nWebsite: https://www.visitphilly.com/articles/philadelphia/up
+ coming-concerts/\nSource: https://www.visitphilly.com/articles/philadelphi
+ a/upcoming-concerts/
+URL:https://www.visitphilly.com/articles/philadelphia/upcoming-concerts/
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR
