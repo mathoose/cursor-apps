@@ -28,7 +28,8 @@ Add one object to the `projects` array in `catalog.js`.
     { label: "Fit test", kind: "stl", href: "https://…" },
     { label: "Plate, P1P", kind: "3mf", href: "https://…" }
   ],
-  testPrint: { requested: "2026-11-29T16:00:00Z", by: "agent" }
+  testPrint: { requested: "2026-11-29T16:00:00Z", by: "agent" },
+  archivedAt: ""                   // set an ISO date, or archived: true, to hide it for everyone
 }
 ```
 
@@ -48,3 +49,15 @@ Leave `testPrint` off only when nobody is waiting on a print. A model with `test
 - **Snooze** — tomorrow, 3 days, or next week. It comes back when that time passes.
 
 Existing models with no recorded result are seeded with `testPrint`, so they start as reminders.
+
+## Archive
+
+A person can archive a project on the phone. It leaves the feed, the reminders list and badge, and the library, and shows up under Archived with Restore. That choice is stored in `3d-printing-library-v1` as:
+
+```json
+"archived": {
+  "example": { "at": "2026-11-29T21:00:00-05:00" }
+}
+```
+
+Export includes this list. When you apply someone's exported archive so it is hidden for everyone, set `archivedAt` on that catalog entry to the exported `at` (or set `archived: true`). Take the field off to bring it back in the shared library. A Restore on one phone still shows it there until they archive it again.

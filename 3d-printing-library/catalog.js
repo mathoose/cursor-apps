@@ -1,6 +1,7 @@
 /* 3d print hub catalog.
    Future agents: when you add a model, copy an entry below.
    Set testPrint when someone should print it and report back.
+   Set archivedAt (or archived: true) to hide a project for everyone.
    See README.md in this folder.
    added / updated are the git timestamps for that project. */
 (function () {

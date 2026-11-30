@@ -17,6 +17,10 @@
   var openId = null;
   var openMode = null;
   var draft = {};
+  var detailId = null;
+  var backTab = "feed";
+  var undoSnap = null;
+  var undoTimer = null;
 
   var view = document.getElementById("view");
   var titleEl = document.getElementById("pageTitle");
@@ -27,7 +31,7 @@
   save();
 
   function fresh() {
-    return { version: 1, app: "3d-printing-library", lastVisit: null, prints: {} };
+    return { version: 1, app: "3d-printing-library", lastVisit: null, prints: {}, archived: {}, restored: {} };
   }
 
   function load() {
@@ -37,6 +41,8 @@
       var parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object") return fresh();
       if (!parsed.prints || typeof parsed.prints !== "object") parsed.prints = {};
+      if (!parsed.archived || typeof parsed.archived !== "object") parsed.archived = {};
+      if (!parsed.restored || typeof parsed.restored !== "object") parsed.restored = {};
       parsed.version = 1;
       parsed.app = "3d-printing-library";
       return parsed;
@@ -55,6 +61,39 @@
     return state.prints[id] || null;
   }
 
+  function repoArchived(project) {
+    return !!(project && (project.archived === true || project.archivedAt));
+  }
+
+  function stamp(id, key) {
+    var bag = state[key] || {};
+    var entry = bag[id];
+    return entry && entry.at ? Date.parse(entry.at) : 0;
+  }
+
+  function phoneArchived(id) {
+    return stamp(id, "archived") > stamp(id, "restored");
+  }
+
+  function phoneRestored(id) {
+    return stamp(id, "restored") > stamp(id, "archived");
+  }
+
+  function isHidden(project) {
+    if (!project) return false;
+    if (phoneArchived(project.id)) return true;
+    if (repoArchived(project) && !phoneRestored(project.id)) return true;
+    return false;
+  }
+
+  function active() {
+    return projects.filter(function (p) { return !isHidden(p); });
+  }
+
+  function archivedList() {
+    return projects.filter(isHidden);
+  }
+
   function isPending(project) {
     if (!project.testPrint || !project.testPrint.requested) return false;
     var mark = markOf(project.id);
@@ -65,11 +104,11 @@
   }
 
   function pending() {
-    return projects.filter(isPending);
+    return active().filter(isPending);
   }
 
   function snoozedCount() {
-    return projects.filter(function (p) {
+    return active().filter(function (p) {
       var mark = markOf(p.id);
       return mark && mark.status === "snoozed" && Date.parse(mark.snoozeUntil) > Date.now();
     }).length;
@@ -155,6 +194,10 @@
     return html;
   }
 
+  function archiveButton() {
+    return '<button type="button" class="chip" data-act="archive">Archive</button>';
+  }
+
   function fileChips(project, limit) {
     var files = project.files || [];
     var shown = limit ? files.slice(0, limit) : files;
@@ -166,15 +209,19 @@
 
   function renderFeed() {
     titleEl.textContent = "Latest";
-    var newest = projects[0];
+    var list = active();
+    var newest = list[0];
+    var parked = archivedList().length;
     ledeEl.textContent = newest
       ? newest.title + " · " + rel(newest.updated)
-      : "Nothing in the library yet.";
-    if (!projects.length) {
-      view.innerHTML = '<p class="empty">The library is empty.</p>';
+      : (parked ? "Everything is archived." : "Nothing in the library yet.");
+    if (!list.length) {
+      view.innerHTML = '<p class="empty">' + (parked
+        ? "The feed is clear. Archived projects are off this list."
+        : "The library is empty.") + "</p>";
       return;
     }
-    view.innerHTML = projects.map(function (p) {
+    view.innerHTML = list.map(function (p) {
       var badge = visitBadge(p);
       var file = primaryFile(p);
       var open = p.href || p.designer;
@@ -187,7 +234,7 @@
               (badge ? '<span class="flag">' + esc(badge) + "</span>" : "") +
               (p.preview ? '<span class="flag flag-quiet">Preview</span>' : "") +
             "</div>" +
-            "<h2>" + esc(p.title) + "</h2>" +
+            '<h2><button type="button" class="title-btn" data-act="detail">' + esc(p.title) + "</button></h2>" +
             '<p class="status">' + esc(statusLabel(p)) + "</p>" +
             "<p class=\"blurb\">" + esc(p.blurb) + "</p>" +
             '<div class="actions">' +
@@ -197,6 +244,7 @@
                 : "") +
               (open ? '<a class="chip" href="' + esc(open) + '"' + (p.href ? "" : ' target="_blank" rel="noopener"') + ">Open</a>" : "") +
               linkButtons(p) +
+              archiveButton() +
             "</div>" +
           "</div>" +
         "</article>"
@@ -226,7 +274,7 @@
           '<div class="remind-top">' +
             previewHtml(p) +
             '<div class="card-body">' +
-              "<h2>" + esc(p.title) + "</h2>" +
+              '<h2><button type="button" class="title-btn" data-act="detail">' + esc(p.title) + "</button></h2>" +
               '<p class="status">' + esc(asked(p.testPrint.requested)) + "</p>" +
               '<p class="blurb">Asked by ' + esc(who) + ".</p>" +
             "</div>" +
@@ -235,6 +283,7 @@
             '<button type="button" class="chip chip-solid" data-act="printed">Printed it</button>' +
             '<button type="button" class="chip" data-act="skip">Skip</button>' +
             '<button type="button" class="chip" data-act="snooze">Snooze</button>' +
+            archiveButton() +
           "</div>" +
           (expanded === "printed"
             ? '<form class="sheet" data-form="printed">' +
@@ -273,17 +322,81 @@
             '<div class="meta"><span class="status">' + esc(statusLabel(p)) + "</span>" +
               (p.preview ? '<span class="flag flag-quiet">Preview</span>' : "") +
             "</div>" +
-            "<h2>" + esc(p.title) + "</h2>" +
+            '<h2><button type="button" class="title-btn" data-act="detail">' + esc(p.title) + "</button></h2>" +
             "<p class=\"blurb\">" + esc(p.blurb) + "</p>" +
             '<div class="actions">' +
               (open ? '<a class="chip chip-solid" href="' + esc(open) + '"' + (p.href ? "" : ' target="_blank" rel="noopener"') + ">Open</a>" : "") +
               fileChips(p) +
               linkButtons(p) +
+              archiveButton() +
             "</div>" +
           "</div>" +
         "</article>"
       );
     }).join("");
+  }
+
+  function archiveWhere(project) {
+    if (phoneArchived(project.id)) return "On this phone";
+    if (repoArchived(project)) return "Hidden for everyone";
+    return "Archived";
+  }
+
+  function renderArchived() {
+    var list = archivedList();
+    titleEl.textContent = "Archived";
+    ledeEl.textContent = list.length
+      ? list.length + (list.length === 1 ? " archived project." : " archived projects.")
+      : "Nothing is archived.";
+    view.innerHTML =
+      '<button type="button" class="back-btn" data-go="library">Library</button>' +
+      (list.length ? list.map(function (p) {
+        return (
+          '<article class="card" data-id="' + esc(p.id) + '">' +
+            '<div class="card-body">' +
+              '<div class="meta"><span class="flag flag-archived">Archived</span>' +
+                '<span>' + esc(archiveWhere(p)) + "</span></div>" +
+              '<h2><button type="button" class="title-btn" data-act="detail">' + esc(p.title) + "</button></h2>" +
+              "<p class=\"blurb\">" + esc(p.blurb) + "</p>" +
+              '<div class="actions">' +
+                '<button type="button" class="chip chip-solid" data-act="restore">Restore</button>' +
+              "</div>" +
+            "</div>" +
+          "</article>"
+        );
+      }).join("") : '<p class="empty">The archive is clear. Archive a project from the feed and it will show up here.</p>');
+  }
+
+  function renderDetail() {
+    var project = byId[detailId];
+    titleEl.textContent = project ? project.title : "Project";
+    ledeEl.textContent = project ? rel(project.updated) : "";
+    if (!project) {
+      view.innerHTML = '<p class="empty">That project is not in the library.</p>';
+      return;
+    }
+    var hidden = isHidden(project);
+    var open = project.href || project.designer;
+    view.innerHTML =
+      '<button type="button" class="back-btn" data-back="1">Back</button>' +
+      '<article class="card" data-id="' + esc(project.id) + '">' +
+        previewHtml(project) +
+        '<div class="card-body">' +
+          '<div class="meta">' +
+            (hidden ? '<span class="flag flag-archived">Archived</span>' : "") +
+            '<span class="status">' + esc(hidden ? archiveWhere(project) : statusLabel(project)) + "</span>" +
+          "</div>" +
+          "<p class=\"blurb\">" + esc(project.blurb) + "</p>" +
+          '<div class="actions">' +
+            (hidden
+              ? '<button type="button" class="chip chip-solid" data-act="restore">Restore</button>'
+              : '<button type="button" class="chip chip-solid" data-act="archive">Archive</button>') +
+            (open ? '<a class="chip" href="' + esc(open) + '"' + (project.href ? "" : ' target="_blank" rel="noopener"') + ">Open</a>" : "") +
+            fileChips(project) +
+            linkButtons(project) +
+          "</div>" +
+        "</div>" +
+      "</article>";
   }
 
   function matches(project) {
@@ -296,10 +409,14 @@
   }
 
   function renderLibrary() {
+    var parked = archivedList().length;
     titleEl.textContent = "Library";
-    ledeEl.textContent = "Designers and downloads.";
-    var list = projects.filter(matches);
+    ledeEl.textContent = parked
+      ? parked + " archived."
+      : "Designers and downloads.";
+    var list = active().filter(matches);
     view.innerHTML =
+      '<button type="button" class="archive-row" data-go="archived"><span>Archived</span><strong>' + parked + "</strong></button>" +
       '<div class="tools">' +
         '<input id="q" type="search" placeholder="Search models" value="' + esc(query) + '" autocomplete="off">' +
         '<div class="filters" role="tablist">' +
@@ -309,7 +426,7 @@
           }).join("") +
         "</div>" +
       "</div>" +
-      '<div id="libraryList">' + libraryCards(list) + "</div>" +
+      '<div id="libraryList">' + (list.length ? libraryCards(list) : '<p class="empty">' + (query || filter !== "all" ? "No match." : "The library is clear.") + "</p>") + "</div>" +
       '<p class="quiet links">' +
         '<a href="' + esc(HUB.etsy) + '" target="_blank" rel="noopener">Etsy shop</a>' +
         ' · <a href="' + esc(HUB.privateHref) + '" target="_blank" rel="noopener">Private models</a>' +
@@ -335,19 +452,124 @@
     }
   }
 
+  function hashFor() {
+    if (tab === "detail" && detailId) return "detail/" + detailId;
+    return tab;
+  }
+
   function render() {
     paintBadge();
+    paintArchiveLink();
     if (tab === "reminders") renderReminders();
     else if (tab === "library") renderLibrary();
+    else if (tab === "archived") renderArchived();
+    else if (tab === "detail") renderDetail();
     else renderFeed();
-    if (location.hash !== "#" + tab) {
-      history.replaceState(null, "", "#" + tab);
-    }
+    var next = "#" + hashFor();
+    if (location.hash !== next) history.replaceState(null, "", next);
+  }
+
+  function paintArchiveLink() {
+    var link = document.getElementById("archiveLink");
+    if (!link) return;
+    var n = archivedList().length;
+    link.textContent = n ? "Archived " + n : "Archived";
+    link.classList.toggle("has-count", n > 0);
+    link.setAttribute("aria-current", tab === "archived" ? "page" : "false");
   }
 
   function setTab(next) {
     tab = next;
     openId = null;
+    openMode = null;
+    if (next !== "detail") detailId = null;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function openDetail(id) {
+    if (tab !== "detail") backTab = tab;
+    detailId = id;
+    tab = "detail";
+    openId = null;
+    openMode = null;
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function showToast(text) {
+    var toast = document.getElementById("toast");
+    var label = document.getElementById("toastText");
+    if (!toast || !label) return;
+    label.textContent = text;
+    toast.hidden = false;
+    if (undoTimer) clearTimeout(undoTimer);
+    undoTimer = setTimeout(function () {
+      toast.hidden = true;
+      undoSnap = null;
+    }, 7000);
+  }
+
+  function hideToast() {
+    var toast = document.getElementById("toast");
+    if (toast) toast.hidden = true;
+    if (undoTimer) clearTimeout(undoTimer);
+    undoTimer = null;
+  }
+
+  function remember(id) {
+    undoSnap = {
+      id: id,
+      tab: tab,
+      detailId: detailId,
+      backTab: backTab,
+      archived: state.archived[id] ? { at: state.archived[id].at } : null,
+      restored: state.restored[id] ? { at: state.restored[id].at } : null
+    };
+  }
+
+  function archiveProject(id) {
+    var project = byId[id];
+    if (!project) return;
+    remember(id);
+    state.archived[id] = { at: new Date().toISOString() };
+    delete state.restored[id];
+    save();
+    tab = "archived";
+    detailId = null;
+    openId = null;
+    openMode = null;
+    showToast(project.title + " archived");
+    render();
+    window.scrollTo(0, 0);
+  }
+
+  function restoreProject(id) {
+    var project = byId[id];
+    if (!project) return;
+    remember(id);
+    delete state.archived[id];
+    if (repoArchived(project)) state.restored[id] = { at: new Date().toISOString() };
+    else delete state.restored[id];
+    save();
+    showToast(project.title + " restored");
+    if (tab === "detail") openDetail(id);
+    else render();
+  }
+
+  function undoLast() {
+    var snap = undoSnap;
+    if (!snap) return;
+    if (snap.archived) state.archived[snap.id] = { at: snap.archived.at };
+    else delete state.archived[snap.id];
+    if (snap.restored) state.restored[snap.id] = { at: snap.restored.at };
+    else delete state.restored[snap.id];
+    save();
+    tab = snap.tab;
+    detailId = snap.detailId;
+    backTab = snap.backTab;
+    undoSnap = null;
+    hideToast();
     render();
     window.scrollTo(0, 0);
   }
@@ -361,6 +583,16 @@
   }
 
   view.addEventListener("click", function (event) {
+    var go = event.target.closest("[data-go]");
+    if (go) {
+      setTab(go.getAttribute("data-go"));
+      return;
+    }
+    var back = event.target.closest("[data-back]");
+    if (back) {
+      setTab(backTab || "feed");
+      return;
+    }
     var filterBtn = event.target.closest("[data-filter]");
     if (filterBtn) {
       filter = filterBtn.getAttribute("data-filter");
@@ -382,6 +614,18 @@
     var act = event.target.closest("[data-act]");
     if (act) {
       var kind = act.getAttribute("data-act");
+      if (kind === "archive") {
+        archiveProject(id);
+        return;
+      }
+      if (kind === "restore") {
+        restoreProject(id);
+        return;
+      }
+      if (kind === "detail") {
+        openDetail(id);
+        return;
+      }
       if (kind === "skip") {
         setMark(id, { status: "skipped", at: new Date().toISOString() });
         return;
@@ -425,8 +669,13 @@
     if (event.target.id !== "q") return;
     query = event.target.value;
     var list = document.getElementById("libraryList");
-    if (list) list.innerHTML = libraryCards(projects.filter(matches));
+    if (list) list.innerHTML = libraryCards(active().filter(matches));
   });
+
+  document.getElementById("archiveLink").addEventListener("click", function () {
+    setTab("archived");
+  });
+  document.getElementById("toastUndo").addEventListener("click", undoLast);
 
   document.querySelectorAll("[data-tab]").forEach(function (btn) {
     btn.addEventListener("click", function () {
@@ -435,12 +684,18 @@
   });
 
   var hash = (location.hash || "").replace("#", "");
-  if (hash === "reminders" || hash === "library" || hash === "feed") tab = hash;
+  if (hash === "reminders" || hash === "library" || hash === "feed" || hash === "archived") tab = hash;
+  else if (hash.indexOf("detail/") === 0 && byId[hash.slice(7)]) {
+    detailId = hash.slice(7);
+    tab = "detail";
+  }
   render();
 
   window.PrintHubState = {
     key: KEY,
     pendingCount: function () { return pending().length; },
+    archivedCount: function () { return archivedList().length; },
+    isHidden: function (id) { return isHidden(byId[id]); },
     projects: projects
   };
 })();

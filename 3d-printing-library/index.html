@@ -7,16 +7,19 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>3d print hub</title>
-  <link rel="stylesheet" href="../apps-shell.css?v=8">
-  <link rel="stylesheet" href="styles.css?v=8">
-  <!-- build: 3d-printing-library-v8 -->
+  <link rel="stylesheet" href="../apps-shell.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=9">
+  <!-- build: 3d-printing-library-v9 -->
 </head>
 <body>
   <main class="hub" id="app">
     <header class="top">
       <div class="top-row">
         <a class="home-link" data-apps-home href="../">Apps</a>
-        <p class="live"><span class="pulse" aria-hidden="true"></span>Live</p>
+        <div class="top-actions">
+          <button type="button" class="archive-link" id="archiveLink">Archived</button>
+          <p class="live"><span class="pulse" aria-hidden="true"></span>Live</p>
+        </div>
       </div>
       <h1 id="pageTitle">Latest</h1>
       <p class="lede" id="pageLede"></p>
@@ -40,9 +43,14 @@
     </button>
   </nav>
 
-  <script src="../apps-backup.js?v=8"></script>
-  <script src="catalog.js?v=8"></script>
-  <script src="hub.js?v=8"></script>
-  <script src="../apps-shell.js?v=8"></script>
+  <div id="toast" class="toast" hidden role="status">
+    <p id="toastText"></p>
+    <button type="button" id="toastUndo">Undo</button>
+  </div>
+
+  <script src="../apps-backup.js?v=9"></script>
+  <script src="catalog.js?v=9"></script>
+  <script src="hub.js?v=9"></script>
+  <script src="../apps-shell.js?v=9"></script>
 </body>
 </html>

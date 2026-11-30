@@ -2157,8 +2157,10 @@
           var p = JSON.parse(raw);
           if (!p || typeof p !== "object") return null;
           var prints = p.prints && typeof p.prints === "object" ? p.prints : {};
-          if (!p.lastVisit && !Object.keys(prints).length) return null;
-          return { version: 1, lastVisit: p.lastVisit || null, prints: prints };
+          var archived = p.archived && typeof p.archived === "object" ? p.archived : {};
+          var restored = p.restored && typeof p.restored === "object" ? p.restored : {};
+          if (!p.lastVisit && !Object.keys(prints).length && !Object.keys(archived).length && !Object.keys(restored).length) return null;
+          return { version: 1, lastVisit: p.lastVisit || null, prints: prints, archived: archived, restored: restored };
         } catch (e) {
           return null;
         }
@@ -2166,34 +2168,57 @@
       writeSlice: function (slice) {
         if (!slice || typeof slice !== "object") return false;
         var prints = slice.prints && typeof slice.prints === "object" ? slice.prints : {};
+        var archived = slice.archived && typeof slice.archived === "object" ? slice.archived : {};
+        var restored = slice.restored && typeof slice.restored === "object" ? slice.restored : {};
         return writeKey("3d-printing-library-v1", JSON.stringify({
           version: 1,
           app: "3d-printing-library",
           lastVisit: slice.lastVisit || null,
           prints: prints,
+          archived: archived,
+          restored: restored,
         }));
       },
       isLegacy: function (obj) {
-        return !!(obj && obj.app === "3d-printing-library" && obj.prints && obj.format !== FORMAT);
+        return !!(obj && obj.app === "3d-printing-library" && (obj.prints || obj.archived) && obj.format !== FORMAT);
       },
       summarize: function (slice) {
         var prints = slice && slice.prints ? slice.prints : {};
+        var archived = slice && slice.archived ? slice.archived : {};
         var n = Object.keys(prints).length;
-        return n ? n + " print mark" + (n === 1 ? "" : "s") : "No print marks";
+        var a = Object.keys(archived).length;
+        var parts = [];
+        if (a) parts.push(a + " archived");
+        if (n) parts.push(n + " print mark" + (n === 1 ? "" : "s"));
+        return parts.length ? parts.join(", ") : "No print marks";
       },
       mergeSlice: function (existing, incoming) {
-        if (!incoming || !incoming.prints) return existing;
-        if (!existing || !existing.prints) return incoming;
-        var prints = {};
-        Object.keys(existing.prints).forEach(function (id) { prints[id] = existing.prints[id]; });
-        Object.keys(incoming.prints).forEach(function (id) {
-          var have = prints[id];
-          var next = incoming.prints[id];
-          if (!have || String(next && next.at || "") > String(have.at || "")) prints[id] = next;
-        });
+        if (!incoming) return existing;
+        if (!existing) return incoming;
+        function laterMap(a, b) {
+          var out = {};
+          function take(map) {
+            if (!map) return;
+            Object.keys(map).forEach(function (id) {
+              var next = map[id];
+              if (!next || !next.at) return;
+              if (!out[id] || String(next.at) > String(out[id].at || "")) out[id] = next;
+            });
+          }
+          take(a);
+          take(b);
+          return out;
+        }
+        var prints = laterMap(existing.prints, incoming.prints);
         var lastVisit = existing.lastVisit;
         if (incoming.lastVisit && (!lastVisit || incoming.lastVisit > lastVisit)) lastVisit = incoming.lastVisit;
-        return { version: 1, lastVisit: lastVisit, prints: prints };
+        return {
+          version: 1,
+          lastVisit: lastVisit,
+          prints: prints,
+          archived: laterMap(existing.archived, incoming.archived),
+          restored: laterMap(existing.restored, incoming.restored),
+        };
       },
     },
   };
