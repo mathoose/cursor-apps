@@ -383,3 +383,62 @@ h2 .title-btn {
 .nav-badge[hidden] { display: none; }
 
 .app-version-footer { color: var(--muted); }
+
+.review { margin: 0 0 22px; }
+.notes {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.notes a { color: var(--mint); }
+.review-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.review-head h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  letter-spacing: -0.03em;
+}
+.flag-ref {
+  background: #fff;
+  color: #12141c;
+}
+.chip-wait {
+  color: var(--muted);
+  border-style: dashed;
+}
+.status-pick {
+  display: block;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.status-pick select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #0c0e14;
+  color: var(--text);
+}
+.tested-fold {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.tested-fold summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  cursor: pointer;
+}

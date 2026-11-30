@@ -31,7 +31,7 @@
   save();
 
   function fresh() {
-    return { version: 1, app: "3d-printing-library", lastVisit: null, prints: {}, archived: {}, restored: {} };
+    return { version: 1, app: "3d-printing-library", lastVisit: null, prints: {}, archived: {}, restored: {}, review: {} };
   }
 
   function load() {
@@ -43,6 +43,7 @@
       if (!parsed.prints || typeof parsed.prints !== "object") parsed.prints = {};
       if (!parsed.archived || typeof parsed.archived !== "object") parsed.archived = {};
       if (!parsed.restored || typeof parsed.restored !== "object") parsed.restored = {};
+      if (!parsed.review || typeof parsed.review !== "object") parsed.review = {};
       parsed.version = 1;
       parsed.app = "3d-printing-library";
       return parsed;
@@ -94,7 +95,32 @@
     return projects.filter(isHidden);
   }
 
+  var REVIEW_STATUSES = ["not tested yet", "in progress", "ready to test", "tested ok", "needs changes"];
+  var reviewEntries = [];
+
+  function reviewSaved(id) {
+    return state.review && state.review[id];
+  }
+
+  function reviewStatusOf(entry) {
+    var saved = reviewSaved(entry.id);
+    if (saved && saved.status) return saved.status;
+    return entry.status || "not tested yet";
+  }
+
+  function reviewClosed(status) {
+    return status === "tested ok" || status === "done";
+  }
+
+  function reviewForProject(id) {
+    for (var i = 0; i < reviewEntries.length; i++) {
+      if (reviewEntries[i].id === id) return reviewEntries[i];
+    }
+    return null;
+  }
+
   function isPending(project) {
+    if (reviewForProject(project.id)) return false;
     if (!project.testPrint || !project.testPrint.requested) return false;
     var mark = markOf(project.id);
     if (!mark) return true;
@@ -207,6 +233,122 @@
     }).join("");
   }
 
+  function comingChip(label) {
+    return '<span class="chip chip-wait">' + esc(label) + "</span>";
+  }
+
+  function externalLink(url, label) {
+    return '<a class="chip' + (label === "3MF" || label === "STL" ? " chip-solid" : "") + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
+  }
+
+  function exportKind(url) {
+    if (/\.3mf/i.test(url)) return "3MF";
+    if (/\.stl/i.test(url)) return "STL";
+    return "Export";
+  }
+
+  function linkLabel(url) {
+    var match = /[?&]filename=([^&]+)/.exec(url);
+    if (!match) return url;
+    try { return decodeURIComponent(match[1]); }
+    catch (e) { return match[1]; }
+  }
+
+  function notesHtml(text) {
+    if (!text) return "";
+    var re = /https?:\/\/[^\s]+/g;
+    var out = "";
+    var last = 0;
+    var match;
+    while ((match = re.exec(text))) {
+      out += esc(text.slice(last, match.index));
+      var url = match[0].replace(/[),.;]+$/, "");
+      var trail = match[0].slice(url.length);
+      out += '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(linkLabel(url)) + "</a>" + esc(trail);
+      last = match.index + match[0].length;
+    }
+    out += esc(text.slice(last));
+    return '<p class="notes">' + out + "</p>";
+  }
+
+  function reviewCard(entry, closed) {
+    var status = reviewStatusOf(entry);
+    var options = REVIEW_STATUSES.slice();
+    if (options.indexOf(status) < 0) options.push(status);
+    return (
+      '<article class="card review-card' + (closed ? " is-closed" : "") + '">' +
+        '<div class="card-body">' +
+          '<div class="meta">' +
+            "<span>" + esc(entry.fromBot || "A bot") + "</span>" +
+            '<time datetime="' + esc(entry.requestedAt || "") + '">' + esc(rel(entry.requestedAt)) + "</time>" +
+            (entry.referenceStandard ? '<span class="flag flag-ref">Reference</span>' : "") +
+          "</div>" +
+          "<h2>" + esc(entry.title) + "</h2>" +
+          '<p class="blurb">' + esc(entry.latestRequest || "") + "</p>" +
+          notesHtml(entry.notes) +
+          '<label class="status-pick">Status' +
+            '<select class="review-status" data-review="' + esc(entry.id) + '" aria-label="Status for ' + esc(entry.title) + '">' +
+              options.map(function (name) {
+                return '<option value="' + esc(name) + '"' + (name === status ? " selected" : "") + ">" + esc(name) + "</option>";
+              }).join("") +
+            "</select>" +
+          "</label>" +
+          '<div class="actions">' +
+            (entry.exportUrl ? externalLink(entry.exportUrl, exportKind(entry.exportUrl)) : comingChip("Files coming")) +
+            (entry.instructionsUrl ? externalLink(entry.instructionsUrl, "Instructions") : comingChip("Instructions coming")) +
+          "</div>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function reviewHtml() {
+    if (!reviewEntries.length) return "";
+    var open = [];
+    var closed = [];
+    reviewEntries.slice().sort(function (a, b) {
+      return Date.parse(b.requestedAt) - Date.parse(a.requestedAt);
+    }).forEach(function (entry) {
+      if (reviewClosed(reviewStatusOf(entry))) closed.push(entry);
+      else open.push(entry);
+    });
+    return (
+      '<section class="review" aria-labelledby="reviewHeading">' +
+        '<div class="review-head">' +
+          '<h2 id="reviewHeading">Review</h2>' +
+          '<span class="flag' + (open.length ? "" : " flag-quiet") + '">' +
+            (open.length ? open.length + " open" : "Clear") +
+          "</span>" +
+        "</div>" +
+        (open.length
+          ? open.map(function (entry) { return reviewCard(entry, false); }).join("")
+          : '<p class="empty">Nothing is waiting. Tested requests are folded below.</p>') +
+        (closed.length
+          ? '<details class="tested-fold"><summary>' + closed.length + " tested</summary>" +
+              closed.map(function (entry) { return reviewCard(entry, true); }).join("") +
+            "</details>"
+          : "") +
+      "</section>"
+    );
+  }
+
+  function setReview(id, status) {
+    state.review[id] = { status: status, at: new Date().toISOString() };
+    if (byId[id] && reviewClosed(status)) {
+      state.prints[id] = {
+        status: "printed",
+        at: state.review[id].at,
+        note: "Marked in Review",
+        rating: null
+      };
+    } else if (byId[id]) {
+      var mark = state.prints[id];
+      if (mark && mark.note === "Marked in Review") delete state.prints[id];
+    }
+    save();
+    render();
+  }
+
   function renderFeed() {
     titleEl.textContent = "Latest";
     var list = active();
@@ -215,13 +357,11 @@
     ledeEl.textContent = newest
       ? newest.title + " · " + rel(newest.updated)
       : (parked ? "Everything is archived." : "Nothing in the library yet.");
-    if (!list.length) {
-      view.innerHTML = '<p class="empty">' + (parked
+    var feed = !list.length
+      ? '<p class="empty">' + (parked
         ? "The feed is clear. Archived projects are off this list."
-        : "The library is empty.") + "</p>";
-      return;
-    }
-    view.innerHTML = list.map(function (p) {
+        : "The library is empty.") + "</p>"
+      : list.map(function (p) {
       var badge = visitBadge(p);
       var file = primaryFile(p);
       var open = p.href || p.designer;
@@ -250,6 +390,7 @@
         "</article>"
       );
     }).join("");
+    view.innerHTML = reviewHtml() + feed;
   }
 
   function renderReminders() {
@@ -576,6 +717,9 @@
 
   function setMark(id, mark) {
     state.prints[id] = mark;
+    if (mark && mark.status === "printed" && reviewForProject(id)) {
+      state.review[id] = { status: "tested ok", at: mark.at || new Date().toISOString() };
+    }
     save();
     openId = null;
     openMode = null;
@@ -665,6 +809,12 @@
     });
   });
 
+  view.addEventListener("change", function (event) {
+    var sel = event.target.closest(".review-status");
+    if (!sel) return;
+    setReview(sel.getAttribute("data-review"), sel.value);
+  });
+
   view.addEventListener("input", function (event) {
     if (event.target.id !== "q") return;
     query = event.target.value;
@@ -690,6 +840,14 @@
     tab = "detail";
   }
   render();
+
+  fetch("review.json")
+    .then(function (res) { return res.json(); })
+    .then(function (data) {
+      reviewEntries = data && Array.isArray(data.entries) ? data.entries : [];
+      if (tab === "feed") render();
+    })
+    .catch(function () { /* review stays empty */ });
 
   window.PrintHubState = {
     key: KEY,

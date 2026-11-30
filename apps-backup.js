@@ -2159,8 +2159,9 @@
           var prints = p.prints && typeof p.prints === "object" ? p.prints : {};
           var archived = p.archived && typeof p.archived === "object" ? p.archived : {};
           var restored = p.restored && typeof p.restored === "object" ? p.restored : {};
-          if (!p.lastVisit && !Object.keys(prints).length && !Object.keys(archived).length && !Object.keys(restored).length) return null;
-          return { version: 1, lastVisit: p.lastVisit || null, prints: prints, archived: archived, restored: restored };
+          var review = p.review && typeof p.review === "object" ? p.review : {};
+          if (!p.lastVisit && !Object.keys(prints).length && !Object.keys(archived).length && !Object.keys(restored).length && !Object.keys(review).length) return null;
+          return { version: 1, lastVisit: p.lastVisit || null, prints: prints, archived: archived, restored: restored, review: review };
         } catch (e) {
           return null;
         }
@@ -2170,6 +2171,7 @@
         var prints = slice.prints && typeof slice.prints === "object" ? slice.prints : {};
         var archived = slice.archived && typeof slice.archived === "object" ? slice.archived : {};
         var restored = slice.restored && typeof slice.restored === "object" ? slice.restored : {};
+        var review = slice.review && typeof slice.review === "object" ? slice.review : {};
         return writeKey("3d-printing-library-v1", JSON.stringify({
           version: 1,
           app: "3d-printing-library",
@@ -2177,10 +2179,11 @@
           prints: prints,
           archived: archived,
           restored: restored,
+          review: review,
         }));
       },
       isLegacy: function (obj) {
-        return !!(obj && obj.app === "3d-printing-library" && (obj.prints || obj.archived) && obj.format !== FORMAT);
+        return !!(obj && obj.app === "3d-printing-library" && (obj.prints || obj.archived || obj.review) && obj.format !== FORMAT);
       },
       summarize: function (slice) {
         var prints = slice && slice.prints ? slice.prints : {};
@@ -2190,6 +2193,8 @@
         var parts = [];
         if (a) parts.push(a + " archived");
         if (n) parts.push(n + " print mark" + (n === 1 ? "" : "s"));
+        var reviewN = slice && slice.review ? Object.keys(slice.review).length : 0;
+        if (reviewN) parts.push(reviewN + " review mark" + (reviewN === 1 ? "" : "s"));
         return parts.length ? parts.join(", ") : "No print marks";
       },
       mergeSlice: function (existing, incoming) {
@@ -2218,6 +2223,7 @@
           prints: prints,
           archived: laterMap(existing.archived, incoming.archived),
           restored: laterMap(existing.restored, incoming.restored),
+          review: laterMap(existing.review, incoming.review),
         };
       },
     },
