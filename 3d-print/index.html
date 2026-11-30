@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- build: 3d-print-v11 -->
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
   <title>3D Print</title>
@@ -12,7 +13,7 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=11&s=1" />
 </head>
 <body>
   <header class="app-header">
@@ -167,6 +168,13 @@
         </div>
       </div>
     </section>
+
+    <!-- Optimal settings, from test-results.json -->
+    <section class="view" id="view-optimal" data-view="optimal">
+      <div id="optimalRoot">
+        <div class="empty-state"><p>Loading test results…</p></div>
+      </div>
+    </section>
   </main>
 
   <nav class="bottom-nav" role="tablist">
@@ -177,6 +185,10 @@
     <button type="button" class="nav-btn" data-view="printers" role="tab" aria-selected="false">
       <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="4" rx="1"/><path d="M6 7v12M18 7v12M8 19h8M10 11h4"/></svg>
       <span class="nav-btn-label">Printers</span>
+    </button>
+    <button type="button" class="nav-btn" data-view="optimal" role="tab" aria-selected="false">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>
+      <span class="nav-btn-label">Optimal</span>
     </button>
   </nav>
 
@@ -710,6 +722,6 @@
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

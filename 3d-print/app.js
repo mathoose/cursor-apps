@@ -205,6 +205,17 @@
     return true;
   }
 
+  function consumeViewQuery() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('url') || params.get('link') || params.get('text')) return;
+      var view = params.get('view');
+      if (view === 'queue' || view === 'printers' || view === 'optimal') setView(view);
+    } catch (e) {
+      console.error(e);
+    }
+  }
+
   function consumeShareQuery() {
     try {
       var params = new URLSearchParams(window.location.search);
@@ -2302,6 +2313,284 @@
     }
   }
 
+  var optimalState = { status: 'loading', data: null };
+  var SHEET_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function formatSheetDate(iso) {
+    var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!match) return (iso || '').trim();
+    var month = SHEET_MONTHS[parseInt(match[2], 10) - 1];
+    if (!month) return iso;
+    return month + ' ' + parseInt(match[3], 10) + ', ' + match[1];
+  }
+
+  function testStatus(row) {
+    var explicit = ((row && row.status) || '').trim();
+    if (explicit === 'optimal' || explicit === 'earlier' || explicit === 'pending') return explicit;
+    if (!(((row && row.optimalResult) || '').trim())) return 'pending';
+    if (/\(earlier\)/i.test((row && row.version) || '')) return 'earlier';
+    return 'optimal';
+  }
+
+  function recordedOr(value, fallback) {
+    var text = (value || '').trim();
+    return text || fallback;
+  }
+
+  function optimalLinks(data) {
+    var links = [];
+    if (data.testsFolderUrl) {
+      links.push(el('a', {
+        class: 'opt-link',
+        href: data.testsFolderUrl,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        text: 'Tests folder'
+      }));
+    }
+    if (data.sheetUrl) {
+      links.push(el('a', {
+        class: 'opt-link',
+        href: data.sheetUrl,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        text: 'Sheet'
+      }));
+    }
+    if (!links.length) return null;
+    return el('div', { class: 'opt-links' }, links);
+  }
+
+  function detailRow(label, value) {
+    var text = (value || '').trim();
+    if (!text) return null;
+    return el('p', { class: 'opt-detail' }, [
+      el('span', { class: 'opt-detail-label', text: label + ': ' }),
+      document.createTextNode(text)
+    ]);
+  }
+
+  function profileValue(value) {
+    var text = (value || '').trim();
+    if (!text) return el('span', { class: 'is-blank', text: 'not set yet' });
+    return el('span', { text: text });
+  }
+
+  function profileRow(label, value) {
+    return el('div', { class: 'opt-kv' }, [
+      el('span', { text: label }),
+      profileValue(value)
+    ]);
+  }
+
+  function sameTest(a, b) {
+    return (a.test || '') === (b.test || '') && (a.printer || '') === (b.printer || '');
+  }
+
+  function earlierBlock(row) {
+    var block = el('div', { class: 'opt-earlier' });
+    block.appendChild(el('div', { class: 'opt-earlier-label', text: 'Earlier result' }));
+    block.appendChild(el('div', {
+      class: 'opt-earlier-result',
+      text: recordedOr(row.optimalResult, 'not set yet')
+    }));
+    block.appendChild(el('p', {
+      class: 'opt-meta',
+      text: [
+        recordedOr(row.printer, 'Printer not recorded'),
+        recordedOr(row.version, 'Version not recorded'),
+        row.date ? formatSheetDate(row.date) : 'Date not recorded'
+      ].join(' · ')
+    }));
+    var result = detailRow('Result', row.result);
+    if (result) block.appendChild(result);
+    if ((row.notes || '').trim()) block.appendChild(el('p', { class: 'opt-note', text: row.notes }));
+    return block;
+  }
+
+  function optimalCard(row, data, earlierMatches) {
+    var resultText = (row.optimalResult || '').trim();
+    var card = el('article', { class: 'opt-card' });
+    card.appendChild(el('div', {
+      class: resultText.length > 16 ? 'opt-result opt-result-long' : 'opt-result',
+      text: resultText || 'not set yet'
+    }));
+    card.appendChild(el('h3', { class: 'opt-title', text: row.test || 'Test' }));
+    card.appendChild(el('p', {
+      class: 'opt-meta',
+      text: [
+        recordedOr(row.printer, 'Printer not recorded'),
+        recordedOr(row.version, 'Version not recorded'),
+        row.date ? formatSheetDate(row.date) : 'Date not recorded'
+      ].join(' · ')
+    }));
+    [
+      ['Result', 'result'],
+      ['Filament', 'filament'],
+      ['Nozzle', 'nozzle'],
+      ['Layer height', 'layerHeight'],
+      ['Key settings', 'keySettings']
+    ].forEach(function (pair) {
+      var line = detailRow(pair[0], row[pair[1]]);
+      if (line) card.appendChild(line);
+    });
+    if ((row.notes || '').trim()) card.appendChild(el('p', { class: 'opt-note', text: row.notes }));
+    if ((row.testFiles || '').trim()) {
+      card.appendChild(el('p', { class: 'opt-files', text: 'Files: ' + row.testFiles }));
+    }
+    var links = optimalLinks(data);
+    if (links) card.appendChild(links);
+    earlierMatches.forEach(function (earlier) {
+      card.appendChild(earlierBlock(earlier));
+    });
+    return card;
+  }
+
+  function pendingItem(row, data) {
+    var item = el('article', { class: 'opt-pending-item' });
+    item.appendChild(el('h3', { class: 'opt-pending-title', text: row.test || 'Test' }));
+    var meta = [];
+    if ((row.printer || '').trim()) meta.push(row.printer.trim());
+    if ((row.version || '').trim()) meta.push(row.version.trim());
+    if ((row.date || '').trim()) meta.push(formatSheetDate(row.date));
+    if (meta.length) item.appendChild(el('p', { class: 'opt-meta', text: meta.join(' · ') }));
+    if ((row.notes || '').trim()) item.appendChild(el('p', { class: 'opt-note', text: row.notes }));
+    if ((row.testFiles || '').trim()) item.appendChild(el('p', { class: 'opt-files', text: 'Files: ' + row.testFiles }));
+    var links = optimalLinks(data);
+    if (links) item.appendChild(links);
+    return item;
+  }
+
+  function renderOptimal() {
+    var root = document.getElementById('optimalRoot');
+    if (!root) return;
+    root.textContent = '';
+    if (optimalState.status === 'loading') {
+      root.appendChild(el('div', { class: 'empty-state' }, [el('p', { text: 'Loading test results…' })]));
+      return;
+    }
+    if (optimalState.status !== 'ready' || !optimalState.data) {
+      root.appendChild(el('div', { class: 'empty-state' }, [el('p', { text: 'Could not load test results.' })]));
+      return;
+    }
+
+    var data = optimalState.data;
+    var tests = Array.isArray(data.tests) ? data.tests : [];
+    var optimal = [];
+    var earlier = [];
+    var pending = [];
+    tests.forEach(function (row) {
+      var status = testStatus(row);
+      if (status === 'optimal') optimal.push(row);
+      else if (status === 'earlier') earlier.push(row);
+      else pending.push(row);
+    });
+    var usedEarlier = {};
+
+    var headline = el('section', { class: 'section-card' });
+    headline.appendChild(el('div', { class: 'section-head' }, [
+      el('div', {}, [
+        el('p', { class: 'eyebrow', text: 'Test log' }),
+        el('h2', { text: 'Optimal settings' })
+      ])
+    ]));
+    var syncText = 'Last synced ' + (data.syncedAt ? formatSheetDate(data.syncedAt) : 'date not in the file');
+    if (data.sheetName) syncText += ' · ' + data.sheetName;
+    headline.appendChild(el('p', { class: 'opt-sync', text: syncText }));
+    var topLinks = optimalLinks(data);
+    if (topLinks) headline.appendChild(topLinks);
+    if (!optimal.length) {
+      headline.appendChild(el('p', { class: 'opt-note', text: 'No optimal results in this sync.' }));
+    }
+    optimal.forEach(function (row) {
+      var matches = [];
+      earlier.forEach(function (item, index) {
+        if (usedEarlier[index]) return;
+        if (!sameTest(row, item)) return;
+        usedEarlier[index] = true;
+        matches.push(item);
+      });
+      headline.appendChild(optimalCard(row, data, matches));
+    });
+    root.appendChild(headline);
+
+    var profiles = Array.isArray(data.profiles) ? data.profiles : [];
+    var profileCard = el('section', { class: 'section-card' });
+    profileCard.appendChild(el('div', { class: 'section-head' }, [
+      el('div', {}, [
+        el('p', { class: 'eyebrow', text: 'Defaults' }),
+        el('h2', { text: 'Printer profiles' })
+      ])
+    ]));
+    profileCard.appendChild(el('p', {
+      class: 'opt-sync',
+      text: 'From the Printer Profiles tab. Empty cells are shown as not set yet.'
+    }));
+    if (!profiles.length) {
+      profileCard.appendChild(el('p', { class: 'opt-note', text: 'No printer profiles in this sync.' }));
+    }
+    profiles.forEach(function (profile) {
+      var box = el('div', { class: 'opt-profile' });
+      box.appendChild(el('div', { class: 'opt-title', text: profile.printer || 'Printer not recorded' }));
+      box.appendChild(profileRow('Filament', profile.filament));
+      box.appendChild(profileRow('Nozzle temp', profile.nozzleTemp));
+      box.appendChild(profileRow('Bed temp', profile.bedTemp));
+      box.appendChild(profileRow('Speed', profile.speed));
+      box.appendChild(profileRow('Cooling', profile.cooling));
+      box.appendChild(profileRow('Retraction', profile.retraction));
+      if ((profile.notes || '').trim()) box.appendChild(profileRow('Notes', profile.notes));
+      profileCard.appendChild(box);
+    });
+    root.appendChild(profileCard);
+
+    var leftover = earlier.filter(function (item, index) { return !usedEarlier[index]; });
+    if (leftover.length) {
+      var earlierCard = el('section', { class: 'section-card' });
+      earlierCard.appendChild(el('div', { class: 'section-head' }, [
+        el('div', {}, [
+          el('p', { class: 'eyebrow', text: 'Superseded' }),
+          el('h2', { text: 'Earlier results' })
+        ])
+      ]));
+      leftover.forEach(function (row) {
+        earlierCard.appendChild(optimalCard(row, data, []));
+      });
+      root.appendChild(earlierCard);
+    }
+
+    var pendingCard = el('section', { class: 'section-card opt-pending' });
+    pendingCard.appendChild(el('div', { class: 'section-head' }, [
+      el('div', {}, [
+        el('p', { class: 'eyebrow', text: 'No result yet' }),
+        el('h2', { text: 'Pending results' })
+      ])
+    ]));
+    if (!pending.length) {
+      pendingCard.appendChild(el('p', { class: 'opt-note', text: 'No pending tests in this sync.' }));
+    }
+    pending.forEach(function (row) {
+      pendingCard.appendChild(pendingItem(row, data));
+    });
+    root.appendChild(pendingCard);
+  }
+
+  function loadOptimalResults() {
+    fetch('test-results.json', { cache: 'no-cache' })
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        optimalState.status = 'ready';
+        optimalState.data = data;
+        if (currentView === 'optimal') renderOptimal();
+      })
+      .catch(function () {
+        optimalState.status = 'error';
+        if (currentView === 'optimal') renderOptimal();
+      });
+  }
+
   function setView(view) {
     currentView = view;
     document.querySelectorAll('.view').forEach(function (v) {
@@ -2317,6 +2606,9 @@
     if (view === 'printers') {
       if (title) title.textContent = 'Printers';
       if (sub) sub.textContent = 'Timers & print history';
+    } else if (view === 'optimal') {
+      if (title) title.textContent = 'Optimal';
+      if (sub) sub.textContent = 'Test results & profiles';
     } else {
       if (title) title.textContent = 'To Print';
       if (sub) sub.textContent = 'Queue, plates & filament';
@@ -2326,6 +2618,7 @@
 
   function render() {
     if (currentView === 'printers') renderPrinters();
+    else if (currentView === 'optimal') renderOptimal();
     else {
       renderQuickAddControls();
       renderQueue();
@@ -3458,7 +3751,7 @@
     tickTimer = setInterval(function () {
       if (!state.timers.some(function (t) { return t.status === 'running'; })) return;
       if (currentView === 'printers') renderPrinters();
-      else renderQueue();
+      else if (currentView === 'queue') renderQueue();
     }, 1000);
   }
 
@@ -3468,4 +3761,6 @@
   render();
   startTicker();
   consumeShareQuery();
+  loadOptimalResults();
+  consumeViewQuery();
 })();
