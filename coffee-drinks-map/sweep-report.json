@@ -1,0 +1,321 @@
+{
+  "verified": "2026-11-29",
+  "box": {
+    "south": 39.921,
+    "north": 39.972,
+    "west": -75.19,
+    "east": -75.133
+  },
+  "tileMeters": 400,
+  "tileCount": 195,
+  "sources": {
+    "osm": "Overpass, tiled, amenity restaurant|cafe|bar|pub|fast_food|biergarten|ice_cream, craft=brewery, shop=coffee",
+    "openbrewerydb": "https://api.openbrewerydb.org/v1/breweries by distance, no key",
+    "google": "No GOOGLE_PLACES_API_KEY in the environment. Nearby Search is billed, so it was not called.",
+    "officialSite": "Jaxx Steaks Taproom, jaxxsteaktaproom.com, pin from OSM address 242 Wharton St"
+  },
+  "before": {
+    "coffee": 191,
+    "food": 204,
+    "drinks": 213
+  },
+  "after": {
+    "coffee": 286,
+    "food": 835,
+    "drinks": 341
+  },
+  "added": {
+    "coffee": 95,
+    "food": 631,
+    "drinks": 128
+  },
+  "fieldFills": 179,
+  "inBoxUnique": 1269,
+  "inBoxByCatalogFlag": {
+    "coffee": 237,
+    "food": 766,
+    "drinks": 266,
+    "withHours": 741,
+    "withPhone": 641,
+    "withMenu": 190,
+    "withPrice": 0
+  },
+  "neighborhoods": {
+    "Queen Village": 44,
+    "Graduate Hospital": 38,
+    "East Passyunk": 100,
+    "Passyunk Square": 2,
+    "Fairmount": 135,
+    "Old City": 104,
+    "Pennsport": 74,
+    "Bella Vista": 47,
+    "Washington Square West": 7,
+    "Spring Garden": 4,
+    "Chinatown": 38,
+    "Callowhill": 6,
+    "Center City": 75,
+    "Rittenhouse": 188,
+    "Italian Market": 3,
+    "Society Hill": 1,
+    "Point Breeze": 50,
+    "Fishtown": 26,
+    "Fitler Square": 10,
+    "Northern Liberties": 77,
+    "South Philadelphia": 2,
+    "Midtown Village": 6,
+    "South Broad": 6,
+    "Jewelers' Row": 10,
+    "North Broad": 2,
+    "Logan Square": 4,
+    "Unknown": 57,
+    "East Passyunk Crossing": 5,
+    "South Street": 38,
+    "Midtown": 89,
+    "University City": 11,
+    "South Philly": 6,
+    "Kensington": 4
+  },
+  "spots": [
+    {
+      "name": "Jaxx",
+      "found": true
+    },
+    {
+      "name": "Rebel",
+      "found": true
+    },
+    {
+      "name": "Vernick",
+      "found": true
+    },
+    {
+      "name": "New Deck",
+      "found": true
+    },
+    {
+      "name": "Prohibition",
+      "found": true
+    },
+    {
+      "name": "Zahav",
+      "found": true
+    },
+    {
+      "name": "Suraya",
+      "found": true
+    },
+    {
+      "name": "Monk's",
+      "found": true
+    },
+    {
+      "name": "Village Whiskey",
+      "found": true
+    },
+    {
+      "name": "Standard Tap",
+      "found": true
+    },
+    {
+      "name": "Federal Donuts",
+      "found": true
+    },
+    {
+      "name": "Bloomsday",
+      "found": true
+    },
+    {
+      "name": "Royal Boucherie",
+      "found": true
+    },
+    {
+      "name": "Beddia",
+      "found": true
+    },
+    {
+      "name": "Hungry Pigeon",
+      "found": false
+    },
+    {
+      "name": "John's Roast Pork",
+      "found": true
+    },
+    {
+      "name": "Triangle Tavern",
+      "found": true
+    },
+    {
+      "name": "Capriccio",
+      "found": true
+    },
+    {
+      "name": "Good Karma",
+      "found": true
+    },
+    {
+      "name": "Rival Bros",
+      "found": true
+    },
+    {
+      "name": "La Colombe",
+      "found": true
+    },
+    {
+      "name": "Elwood",
+      "found": false
+    }
+  ],
+  "suspiciousTiles": [
+    {
+      "i": 15,
+      "n": 0,
+      "lat": 39.92639,
+      "lng": -75.17828
+    },
+    {
+      "i": 20,
+      "n": 0,
+      "lat": 39.92639,
+      "lng": -75.15485
+    },
+    {
+      "i": 21,
+      "n": 1,
+      "lat": 39.92639,
+      "lng": -75.15016
+    },
+    {
+      "i": 22,
+      "n": 1,
+      "lat": 39.92639,
+      "lng": -75.14547
+    },
+    {
+      "i": 28,
+      "n": 0,
+      "lat": 39.92998,
+      "lng": -75.17828
+    },
+    {
+      "i": 33,
+      "n": 0,
+      "lat": 39.92998,
+      "lng": -75.15485
+    },
+    {
+      "i": 35,
+      "n": 0,
+      "lat": 39.92998,
+      "lng": -75.14547
+    },
+    {
+      "i": 42,
+      "n": 0,
+      "lat": 39.93358,
+      "lng": -75.1736
+    },
+    {
+      "i": 47,
+      "n": 0,
+      "lat": 39.93358,
+      "lng": -75.15016
+    },
+    {
+      "i": 54,
+      "n": 1,
+      "lat": 39.93717,
+      "lng": -75.17828
+    },
+    {
+      "i": 60,
+      "n": 1,
+      "lat": 39.93717,
+      "lng": -75.15016
+    },
+    {
+      "i": 68,
+      "n": 1,
+      "lat": 39.94076,
+      "lng": -75.1736
+    },
+    {
+      "i": 69,
+      "n": 1,
+      "lat": 39.94076,
+      "lng": -75.16891
+    },
+    {
+      "i": 85,
+      "n": 1,
+      "lat": 39.94436,
+      "lng": -75.15485
+    },
+    {
+      "i": 86,
+      "n": 1,
+      "lat": 39.94436,
+      "lng": -75.15016
+    },
+    {
+      "i": 119,
+      "n": 1,
+      "lat": 39.95514,
+      "lng": -75.17828
+    },
+    {
+      "i": 125,
+      "n": 1,
+      "lat": 39.95514,
+      "lng": -75.15016
+    },
+    {
+      "i": 132,
+      "n": 0,
+      "lat": 39.95873,
+      "lng": -75.17828
+    },
+    {
+      "i": 138,
+      "n": 1,
+      "lat": 39.95873,
+      "lng": -75.15016
+    },
+    {
+      "i": 139,
+      "n": 0,
+      "lat": 39.95873,
+      "lng": -75.14547
+    },
+    {
+      "i": 145,
+      "n": 0,
+      "lat": 39.96232,
+      "lng": -75.17828
+    },
+    {
+      "i": 151,
+      "n": 0,
+      "lat": 39.96232,
+      "lng": -75.15016
+    },
+    {
+      "i": 163,
+      "n": 0,
+      "lat": 39.96592,
+      "lng": -75.15485
+    },
+    {
+      "i": 164,
+      "n": 1,
+      "lat": 39.96592,
+      "lng": -75.15016
+    }
+  ],
+  "limits": [
+    "OSM only knows places someone mapped. Jaxx was missing and was added from its website.",
+    "Hungry Pigeon and Elwood did not come back from Overpass or Nominatim under those names, so they were not invented.",
+    "City business licenses use the legal name, not the name on the door, so they were not imported.",
+    "The app stores one open and close per day. When OSM lists a split shift, the longer stretch is stored and the full string is kept in hoursNote.",
+    "Price level is stored only when OSM has a price_range tag."
+  ]
+}

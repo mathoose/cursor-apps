@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v32 -->
+<!-- build: coffee-drinks-map-v35 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,46 +15,156 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=25" />
 </head>
 <body>
-  <section id="screen-home" class="screen screen-home home-map">
-    <header class="home-map-top">
+  <section id="screen-home" class="screen screen-page screen-home">
+    <header class="page-header">
       <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
-      <h1>Set your pin and time</h1>
-      <button type="button" class="home-here-mini" id="home-here">I’m here</button>
+      <div class="page-titles">
+        <h1>Places</h1>
+        <p class="sub" id="home-sub">Open now</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="pill-btn" id="pick-review">Review</button>
+        <button type="button" class="pill-btn" id="home-map">Map</button>
+      </div>
     </header>
-    <button type="button" class="home-reset" id="home-reset" hidden>Reset pin</button>
-    <div id="map-home" class="map" role="application" aria-label="Philly map"></div>
-    <div class="home-sheet" id="home-sheet">
-      <div class="plan-when">
-        <select id="home-day" aria-label="Day"></select>
-        <select id="home-time" aria-label="Time"></select>
+    <div class="page-body">
+      <label class="home-search">
+        <span class="visually-hidden">Search places</span>
+        <input type="search" id="home-search" placeholder="Search places…" autocomplete="off" enterkeyhint="search" />
+      </label>
+      <div class="chip-row wrap" id="home-filters" role="tablist" aria-label="Show">
+        <button type="button" class="chip active" data-home-filter="open" role="tab" aria-selected="true">Open now</button>
+        <button type="button" class="chip" data-home-filter="near" role="tab" aria-selected="false">Near me</button>
+        <button type="button" class="chip" data-home-filter="coffee" role="tab" aria-selected="false">Coffee</button>
+        <button type="button" class="chip" data-home-filter="food" role="tab" aria-selected="false">Food</button>
+        <button type="button" class="chip" data-home-filter="drinks" role="tab" aria-selected="false">Drinks</button>
+        <button type="button" class="chip" data-home-filter="all" role="tab" aria-selected="false">All</button>
+        <button type="button" class="chip" data-home-filter="been" role="tab" aria-selected="false">Been</button>
+        <button type="button" class="chip" data-home-filter="unseen" role="tab" aria-selected="false">Not yet</button>
       </div>
-      <div class="home-radius" id="home-radius" hidden>
-        <button type="button" id="home-radius-down" aria-label="Smaller walk">−</button>
-        <span id="home-radius-label">15 min walk</span>
-        <button type="button" id="home-radius-up" aria-label="Bigger walk">+</button>
-      </div>
-      <p class="home-lead" id="home-lead">Drag the pin, then pick what you want.</p>
-      <div id="home-ask" hidden>
-        <p class="home-ask-label">What are you looking for?</p>
-        <div class="home-asks" id="home-asks" role="group" aria-label="What are you looking for">
-          <button type="button" data-look="coffee">Coffee</button>
-          <button type="button" data-look="hh">Happy hour</button>
-          <button type="button" data-look="drinks">Drinks</button>
-          <button type="button" data-look="food">Food</button>
-        </div>
-      </div>
-      <div class="home-options" id="home-options" hidden></div>
+      <button type="button" class="find-launch" id="home-find">Find a spot</button>
+      <p class="home-lead" id="home-lead">Open right now. Near me sorts by walk.</p>
+      <div class="place-list" id="home-list"></div>
       <p class="home-links">
+        <button type="button" id="home-here">I’m here</button>
         <button type="button" id="pick-saved">Places to try</button>
         <button type="button" id="pick-decide">Decide</button>
         <button type="button" id="pick-eat">All places</button>
         <button type="button" id="pick-coffee">Cafes</button>
       </p>
+    </div>
+  </section>
+
+  <section id="screen-review" class="screen screen-page" hidden>
+    <header class="page-header">
+      <button type="button" class="icon-btn" id="review-back" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="page-titles">
+        <h1>Review</h1>
+        <p class="sub" id="review-sub">New places</p>
+      </div>
+      <button type="button" class="pill-btn" id="review-export">Export places</button>
+    </header>
+    <div class="page-body">
+      <div class="chip-row wrap" id="review-filters" role="tablist" aria-label="Category">
+        <button type="button" class="chip active" data-review-filter="all">All</button>
+        <button type="button" class="chip" data-review-filter="food">Food</button>
+        <button type="button" class="chip" data-review-filter="coffee">Coffee</button>
+        <button type="button" class="chip" data-review-filter="drinks">Bars</button>
+        <button type="button" class="chip" data-review-filter="skipped">Skipped</button>
+      </div>
+      <label class="review-hood">Neighborhood
+        <select id="review-hood" aria-label="Neighborhood"><option value="">All neighborhoods</option></select>
+      </label>
+      <div id="review-deck">
+        <div id="review-map" class="review-map" aria-hidden="true"></div>
+        <div id="review-card"></div>
+        <div class="review-actions">
+          <button type="button" data-decision="skip">Skip</button>
+          <button type="button" data-decision="maybe">Maybe</button>
+          <button type="button" class="review-add" data-decision="add">Add</button>
+        </div>
+        <div class="review-nav">
+          <button type="button" id="review-prev">Previous</button>
+          <button type="button" id="review-next">Next</button>
+        </div>
+      </div>
+      <p class="empty-state" id="review-empty" hidden>Nothing left in this pile.</p>
+    </div>
+  </section>
+
+  <section id="screen-find" class="screen screen-page" hidden>
+    <header class="page-header">
+      <button type="button" class="icon-btn" id="find-back" aria-label="Back">
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+      <div class="page-titles">
+        <h1>Find a spot</h1>
+        <p class="sub" id="find-sub">What are you looking for?</p>
+      </div>
+    </header>
+    <div class="page-body">
+      <div id="find-step-kinds">
+        <h2 class="find-q">What are you looking for?</h2>
+        <div class="find-choices" id="find-kinds">
+          <button type="button" data-find-kind="coffee" aria-pressed="false">Coffee</button>
+          <button type="button" data-find-kind="food" aria-pressed="false">Food</button>
+          <button type="button" data-find-kind="drinks" aria-pressed="false">Drinks</button>
+        </div>
+        <div class="find-actions">
+          <button type="button" class="btn-ghost" id="find-skip">Not now</button>
+          <button type="button" class="btn-primary" id="find-kinds-next">Next</button>
+        </div>
+      </div>
+      <div id="find-step-where" hidden>
+        <h2 class="find-q">Where will you be?</h2>
+        <button type="button" class="been-toggle" id="find-locate">Use my location</button>
+        <p class="find-hint" id="find-locate-status"></p>
+        <div id="find-hood-map" class="find-hood-map"></div>
+        <div id="find-hood-list" class="find-hood-list"></div>
+        <div class="find-actions">
+          <button type="button" class="btn-primary" id="find-where-next">Next</button>
+        </div>
+      </div>
+      <div id="find-step-when" hidden>
+        <h2 class="find-q">When?</h2>
+        <div class="find-choices" id="find-when">
+          <button type="button" data-find-when="now" aria-pressed="true">Now</button>
+          <button type="button" data-find-when="later" aria-pressed="false">Later today</button>
+          <button type="button" data-find-when="pick" aria-pressed="false">Pick a day and time</button>
+        </div>
+        <div id="find-when-later" class="find-when-fields" hidden>
+          <label>Time today
+            <select id="find-later"></select>
+          </label>
+        </div>
+        <div id="find-when-pick" class="find-when-fields" hidden>
+          <label>Day
+            <select id="find-day"></select>
+          </label>
+          <label>Time
+            <select id="find-time"></select>
+          </label>
+        </div>
+        <div class="find-actions">
+          <button type="button" class="btn-ghost" id="find-when-skip">Skip</button>
+          <button type="button" class="btn-primary" id="find-when-next">See places</button>
+        </div>
+      </div>
+      <div id="find-step-results" hidden>
+        <div class="find-results-bar">
+          <p class="find-hint" id="find-results-lead"></p>
+          <button type="button" class="text-btn" id="find-edit">Edit</button>
+        </div>
+        <div id="find-results-map" class="find-results-map"></div>
+        <div id="find-results-list" class="place-list"></div>
+      </div>
     </div>
   </section>
 
@@ -80,13 +190,13 @@
       </div>
     </main>
     <p class="pin-legend"><span><i class="legend-swatch open"></i> open</span><span><i class="legend-swatch closed"></i> closed</span><span><i class="legend-swatch unknown"></i> no hours</span><span>⭐ favorite</span><span>👀 want to try</span><span>💩 nope</span></p>
-    <button type="button" class="here-btn" data-here-btn aria-label="Where am I"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Where am I</span></button>
+    <button type="button" class="here-btn" data-here-btn aria-label="My location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>My location</span></button>
     <div class="here-bar" data-here-bar hidden>
       <div class="here-bar-top">
         <p class="here-label" data-here-label>~800 m · 10 min walk</p>
         <button type="button" class="text-btn" data-here-clear>Clear</button>
       </div>
-      <label class="here-slider-label"><span>Walk</span><input type="range" data-here-slider min="5" max="25" step="1" value="10" /><span data-here-minutes>10 min</span></label>
+      <label class="here-slider-label"><span>Walk</span><input type="range" data-here-slider min="5" max="30" step="1" value="10" /><span data-here-minutes>10 min</span></label>
       <p class="here-count" data-here-count></p>
     </div>
     <button type="button" class="here-btn drop-btn" data-drop-btn aria-pressed="false">
@@ -102,7 +212,7 @@
         <select data-plan-day aria-label="Day"></select>
         <select data-plan-time aria-label="Time"></select>
       </div>
-      <label class="here-slider-label"><span>Walk</span><input type="range" data-plan-slider min="5" max="25" step="1" value="15" /><span data-plan-minutes>15 min</span></label>
+      <label class="here-slider-label"><span>Walk</span><input type="range" data-plan-slider min="5" max="30" step="1" value="15" /><span data-plan-minutes>15 min</span></label>
       <button type="button" class="plan-count" data-plan-list></button>
     </div>
     <nav class="bottom-nav" role="tablist" aria-label="Views">
@@ -142,6 +252,8 @@
         <button type="button" class="chip" data-filter="hh" role="tab" aria-selected="false">Happy hour</button>
         <button type="button" class="chip" data-filter="lunch" role="tab" aria-selected="false">Lunch</button>
         <button type="button" class="chip" data-filter="dinner" role="tab" aria-selected="false">Dinner</button>
+        <button type="button" class="chip" data-filter="been" role="tab" aria-selected="false">Been</button>
+        <button type="button" class="chip" data-filter="unseen" role="tab" aria-selected="false">Not yet</button>
       </div>
       <div id="map-eat" class="map" role="application" aria-label="Food and drinks map"></div>
       <div class="list-view" data-list-view hidden>
@@ -150,13 +262,13 @@
       </div>
     </main>
     <p class="pin-legend"><span><i class="legend-swatch open"></i> open</span><span><i class="legend-swatch closed"></i> closed</span><span><i class="legend-swatch unknown"></i> no hours</span><span><i class="legend-swatch hh"></i> happy hour</span><span>⭐ favorite</span><span>👀 want to try</span><span>💩 nope</span></p>
-    <button type="button" class="here-btn" data-here-btn aria-label="Where am I"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>Where am I</span></button>
+    <button type="button" class="here-btn" data-here-btn aria-label="My location"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><span>My location</span></button>
     <div class="here-bar" data-here-bar hidden>
       <div class="here-bar-top">
         <p class="here-label" data-here-label>~800 m · 10 min walk</p>
         <button type="button" class="text-btn" data-here-clear>Clear</button>
       </div>
-      <label class="here-slider-label"><span>Walk</span><input type="range" data-here-slider min="5" max="25" step="1" value="10" /><span data-here-minutes>10 min</span></label>
+      <label class="here-slider-label"><span>Walk</span><input type="range" data-here-slider min="5" max="30" step="1" value="10" /><span data-here-minutes>10 min</span></label>
       <p class="here-count" data-here-count></p>
     </div>
     <button type="button" class="here-btn drop-btn" data-drop-btn aria-pressed="false">
@@ -172,7 +284,7 @@
         <select data-plan-day aria-label="Day"></select>
         <select data-plan-time aria-label="Time"></select>
       </div>
-      <label class="here-slider-label"><span>Walk</span><input type="range" data-plan-slider min="5" max="25" step="1" value="15" /><span data-plan-minutes>15 min</span></label>
+      <label class="here-slider-label"><span>Walk</span><input type="range" data-plan-slider min="5" max="30" step="1" value="15" /><span data-plan-minutes>15 min</span></label>
       <button type="button" class="plan-count" data-plan-list></button>
     </div>
     <nav class="bottom-nav" role="tablist" aria-label="Views">
@@ -339,7 +451,13 @@
       </div>
       <div class="detail-visits" id="detail-visits" hidden></div>
       <div class="detail-hours" id="detail-hours" hidden></div>
+      <div id="detail-map" class="place-mini-map" hidden></div>
       <p class="detail-desc" id="detail-desc"></p>
+      <label class="personal-note">Your note
+        <textarea id="detail-note" maxlength="240" rows="2" placeholder="A short note, just on this phone"></textarea>
+      </label>
+      <button type="button" class="been-toggle" id="detail-been" aria-pressed="false">I’ve been there</button>
+      <p class="been-date" id="detail-been-date" hidden></p>
       <div class="detail-links" id="detail-links"></div>
       <a class="btn-primary maps-link" id="detail-maps" target="_blank" rel="noopener">Open in Maps</a>
     </div>
@@ -419,8 +537,8 @@
 
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="../html-features/philly-walk-map/philly-walk-map.js?v=5"></script>
-  <script src="app.js?v=23" defer></script>
+  <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
+  <script src="app.js?v=26" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

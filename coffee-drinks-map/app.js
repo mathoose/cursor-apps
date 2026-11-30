@@ -29,6 +29,7 @@
   var SAME_PLACE_METERS = 200;
 
   var allPlaces = [];
+  var catalogPlaces = [];
   var placeByKey = {};
   var hhRestaurants = [];
   var modes = {};
@@ -361,8 +362,90 @@
     return typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length;
   }
 
+  var REVIEW_KEY = 'coffee-drinks-review-v1';
+
+  function loadReview() {
+    try { return JSON.parse(localStorage.getItem(REVIEW_KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+
+  function reviewIdOf(p) {
+    if (p.reviewId) return p.reviewId;
+    return nameKey(p.name) + '@' + (hasCoords(p) ? p.lat.toFixed(4) + ',' + p.lng.toFixed(4) : '');
+  }
+
+  function reviewDecision(p) {
+    var row = loadReview()[reviewIdOf(p)];
+    return row && row.decision || '';
+  }
+
+  /* Notes and "been there" stay on this phone. They are never written into the catalogs. */
+  var PERSONAL_KEY = 'coffee-drinks-personal-v1';
+
+  function personalKey(p) {
+    if (!p) return '';
+    if (p.reviewId) return p.reviewId;
+    if (p.keys && p.keys[0]) return p.keys[0];
+    return nameKey(p.name) + '@' + (hasCoords(p) ? p.lat.toFixed(4) + ',' + p.lng.toFixed(4) : '');
+  }
+
+  function loadPersonal() {
+    try { return JSON.parse(localStorage.getItem(PERSONAL_KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+
+  function personalOf(p) {
+    var row = loadPersonal()[personalKey(p)];
+    return row && typeof row === 'object' ? row : {};
+  }
+
+  function hasBeen(p) {
+    return !!personalOf(p).been;
+  }
+
+  function beenBadgeHtml(p) {
+    return hasBeen(p) ? '<span class="been-badge">Been</span>' : '';
+  }
+
+  function formatBeenDate(iso) {
+    var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!m) return '';
+    return MONTH_SHORT[parseInt(m[2], 10) - 1] + ' ' + parseInt(m[3], 10) + ', ' + m[1];
+  }
+
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function savePersonal(p, patch) {
+    var data = loadPersonal();
+    var key = personalKey(p);
+    var row = data[key] && typeof data[key] === 'object' ? data[key] : {};
+    Object.keys(patch).forEach(function (field) { row[field] = patch[field]; });
+    if (!row.note) delete row.note;
+    if (!row.been) {
+      delete row.been;
+      delete row.beenAt;
+    }
+    if (!row.note && !row.been) delete data[key];
+    else data[key] = row;
+    try { localStorage.setItem(PERSONAL_KEY, JSON.stringify(data)); }
+    catch (e) { toast('Could not save on this phone'); }
+  }
+
+  function isLivePlace(p) {
+    return p.review !== 'pending' || reviewDecision(p) === 'add';
+  }
+
+  function applyReviewFilter() {
+    allPlaces = catalogPlaces.filter(isLivePlace);
+    hhRestaurants = allPlaces.filter(hasSchedule);
+  }
+
   function buildPlaces(sources) {
     var byName = {};
+    catalogPlaces = [];
     allPlaces = [];
     placeByKey = {};
     sources.forEach(function (src) {
@@ -389,11 +472,17 @@
           target.kinds = {};
           target.keys = [];
           target._uniqueName = unique;
+          target.review = raw.review === 'pending' ? 'pending' : '';
+          target._listed = raw.review !== 'pending';
           target.neighborhood = canonicalNeighborhood(raw.neighborhood);
           if (isBoilerplate(target.description)) target.description = '';
           (byName[nk] = byName[nk] || []).push(target);
-          allPlaces.push(target);
+          catalogPlaces.push(target);
         } else {
+          if (raw.review !== 'pending') {
+            target._listed = true;
+            target.review = '';
+          }
           Object.keys(raw).forEach(function (field) {
             if (field === 'description' || field === 'neighborhood') return;
             if (isEmptyValue(target[field]) && !isEmptyValue(raw[field])) target[field] = raw[field];
@@ -413,7 +502,11 @@
         placeByKey[key] = target;
       });
     });
-    allPlaces.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    catalogPlaces.forEach(function (p) {
+      if (p._listed) p.review = '';
+    });
+    catalogPlaces.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    applyReviewFilter();
   }
 
   function placesOf(kind) {
@@ -570,15 +663,21 @@
   function addPlacePin(latlng, opts) {
     opts = opts || {};
     var tag = opts.place ? mapTag(opts.place) : '';
-    if (!tag || typeof L === 'undefined') return PhillyWalkMap.addCirclePin(latlng, opts);
+    if (!tag || typeof L === 'undefined') {
+      if (opts.been) {
+        opts = Object.assign({}, opts, { color: '#15803d', weight: 3 });
+      }
+      return PhillyWalkMap.addCirclePin(latlng, opts);
+    }
     var emoji = MAP_TAGS[tag].emoji;
     var face = tag;
     var size = opts.big ? 42 : 34;
+    var been = opts.been ? '<i class="been-dot" aria-hidden="true"></i>' : '';
     var marker = L.marker(latlng, {
       icon: L.divIcon({
         className: 'philly-pin-icon tag-pin',
         html: '<div class="tag-pin-face tag-' + face + '" style="width:' + size + 'px;height:' + size + 'px;font-size:' +
-          (opts.big ? 26 : 22) + 'px" aria-hidden="true">' + emoji + '</div>',
+          (opts.big ? 26 : 22) + 'px" aria-hidden="true">' + emoji + been + '</div>',
         iconSize: [size, size],
         iconAnchor: [size / 2, size / 2]
       }),
@@ -773,7 +872,7 @@
     $('detail-kinds').innerHTML = kindTagsHtml(place) +
       (cuisineLabel(place) ? '<span class="tag tag-plain">' + escapeHtml(cuisineLabel(place)) + '</span>' : '') +
       (place.loose ? '<span class="tag tag-plain">Not on the map</span>' : '');
-    $('detail-meta').textContent = [canonicalNeighborhood(place.neighborhood), place.address].filter(Boolean).join(' · ');
+    $('detail-meta').textContent = [canonicalNeighborhood(place.neighborhood), place.address, place.priceLevel].filter(Boolean).join(' · ');
     var hhRow = $('detail-hh-row');
     if (hasSchedule(place)) {
       var hhEl = $('detail-hh');
@@ -793,12 +892,15 @@
     var ig = place.instagram || place.instagramUrl;
     var site = place.website && place.website !== place.hh_menu ? place.website : '';
     var feature = place.featureUrl && place.featureUrl !== ig ? [place.featureUrl, place.featureLabel || 'Link'] : null;
-    [[place.hh_menu, 'Menu'], [site, 'Website'], [ig, 'Instagram'], feature].forEach(function (pair) {
+    var menu = place.hh_menu || place.menu;
+    [[menu, 'Menu'], [site, 'Website'], [place.phone, 'Call'], [ig, 'Instagram'], [place.facebook, 'Facebook'], [place.tiktok, 'TikTok'], [place.happyHourUrl, 'Happy hour'], feature].forEach(function (pair) {
       if (!pair || !pair[0]) return;
       var a = document.createElement('a');
-      a.href = pair[0];
-      a.target = '_blank';
-      a.rel = 'noopener';
+      a.href = pair[1] === 'Call' ? ('tel:' + String(pair[0]).replace(/[^\d+]/g, '')) : pair[0];
+      if (pair[1] !== 'Call') {
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
       a.textContent = pair[1];
       links.appendChild(a);
     });
@@ -806,12 +908,66 @@
     var mu = appleMapsUrl(place, name);
     maps.hidden = !mu;
     if (mu) maps.href = mu;
+    paintPersonal(place);
+    showDetailMap(place);
     refreshMarkButtons();
     refreshDetailStars();
     renderVisits();
     $('detail-overlay').hidden = false;
     $('detail-overlay').querySelector('.sheet').scrollTop = 0;
     document.body.classList.add('sheet-open');
+  }
+
+  var detailMap = null;
+  var detailMarker = null;
+
+  function paintPersonal(place) {
+    var row = personalOf(place);
+    var note = $('detail-note');
+    if (note && document.activeElement !== note) note.value = row.note || '';
+    var btn = $('detail-been');
+    if (btn) {
+      btn.classList.toggle('on', !!row.been);
+      btn.setAttribute('aria-pressed', row.been ? 'true' : 'false');
+      btn.textContent = row.been ? 'Been there' : 'I’ve been there';
+    }
+    var date = $('detail-been-date');
+    if (date) {
+      date.hidden = !row.been;
+      date.textContent = row.been ? 'Marked ' + formatBeenDate(row.beenAt) : '';
+    }
+  }
+
+  function showDetailMap(p) {
+    var el = $('detail-map');
+    if (!el) return;
+    if (!hasCoords(p) || typeof L === 'undefined') {
+      el.hidden = true;
+      return;
+    }
+    el.hidden = false;
+    if (!detailMap) {
+      detailMap = L.map(el, {
+        zoomControl: true,
+        attributionControl: false,
+        dragging: true,
+        touchZoom: true,
+        scrollWheelZoom: true,
+        doubleClickZoom: true
+      });
+      PhillyWalkMap.addTiles(detailMap);
+    }
+    var color = pinColorByHours(p);
+    if (!detailMarker) {
+      detailMarker = L.circleMarker([p.lat, p.lng], {
+        radius: 8, color: '#fff', weight: 3, fillColor: color, fillOpacity: 1
+      }).addTo(detailMap);
+    } else {
+      detailMarker.setLatLng([p.lat, p.lng]);
+      detailMarker.setStyle({ fillColor: color });
+    }
+    detailMap.setView([p.lat, p.lng], PLACE_ZOOM);
+    setTimeout(function () { if (detailMap) detailMap.invalidateSize(); }, 40);
   }
 
   function closeDetail() {
@@ -848,6 +1004,7 @@
     if (isMarked(p, 'nope')) bits += '<span class="card-mark nope">💩 Nope</span>';
     if (isMarked(p, 'fav')) bits += '<span class="card-mark fav">⭐ Favorite</span>';
     if (isMarked(p, 'want')) bits += '<span class="card-mark want">👀 Want to try</span>';
+    if (hasBeen(p)) bits += '<span class="been-badge">Been</span>';
     return bits ? '<span class="card-marks">' + bits + '</span>' : '';
   }
 
@@ -1053,10 +1210,14 @@
       L.control.zoom({ position: 'bottomleft' }).addTo(mode.map);
       mode.layer = L.layerGroup().addTo(mode.map);
       mode.here = PhillyWalkMap.attachHereControl(mode.map, {
+        maxMinutes: 30,
         onChange: updateHereUi,
         onError: function (msg) { toast(msg); }
       });
       mode.map.on('click', function (e) { mode.mapClick(e); });
+      mode.map.on('moveend', function () {
+        if (!hereActive() && !plan.active) renderPins();
+      });
     }
 
     function searchQuery() {
@@ -1075,14 +1236,27 @@
       if (!mode.layer) return;
       mode.layer.clearLayers();
       var active = hereActive();
-      filteredPlaces().forEach(function (p) {
-        var dim = plan.active ? !planWithin(p.lat, p.lng) : (active && !mode.here.isWithin(p.lat, p.lng));
+      var bounds = (!plan.active && !active && mode.map && mode.map.getBounds) ? mode.map.getBounds().pad(0.25) : null;
+      var list = filteredPlaces().filter(function (p) {
+        if (plan.active) return planWithin(p.lat, p.lng);
+        if (active) return mode.here.isWithin(p.lat, p.lng);
+        return !bounds || bounds.contains([p.lat, p.lng]);
+      });
+      if (!plan.active && !active && list.length > 220 && mode.map) {
+        var center = mode.map.getCenter();
+        list.forEach(function (p) {
+          p._viewM = PhillyWalkMap.haversineMeters(center.lat, center.lng, p.lat, p.lng);
+        });
+        list.sort(function (a, b) { return a._viewM - b._viewM; });
+        list = list.slice(0, 220);
+      }
+      list.forEach(function (p) {
         var pin = addPlacePin([p.lat, p.lng], {
           place: p,
+          been: hasBeen(p),
           fillColor: plan.active ? planPinColor(p, plan.day, plan.at) : cfg.pinColor(p),
-          dim: dim,
-          label: p.name,
-          labelInteractive: true,
+          label: list.length > 40 ? '' : p.name,
+          labelInteractive: list.length <= 40,
           onClick: function () { openDetail(p); }
         });
         if (pin) mode.layer.addLayer(pin);
@@ -1097,10 +1271,11 @@
       var btn = q('[data-here-btn]');
       var bar = q('[data-here-bar]');
       btn.disabled = !!(state && state.locating);
-      btn.innerHTML = HERE_ICON + '<span>' + (state && state.locating ? 'Locating…' : 'Where am I') + '</span>';
+      btn.innerHTML = HERE_ICON + '<span>' + (state && state.locating ? 'Locating…' : 'My location') + '</span>';
       if (!state || !state.active) {
         bar.hidden = true;
         root.classList.remove('here-open');
+        mode._hereZoomed = false;
       } else {
         bar.hidden = false;
         root.classList.add('here-open');
@@ -1110,6 +1285,10 @@
         q('[data-here-minutes]').textContent = state.minutes + ' min';
         var n = mode.here.countWithin(places());
         q('[data-here-count]').textContent = n + ' place' + (n === 1 ? '' : 's') + ' inside this walk';
+        if (mode.map && !mode._hereZoomed) {
+          mode._hereZoomed = true;
+          mode.map.setView([state.lat, state.lng], 16);
+        }
       }
       renderPins();
       if (mode.view === 'list') renderList();
@@ -1227,6 +1406,11 @@
       renderPins();
       updateSub();
       if (mode.view === 'list') renderList();
+      setTimeout(function () {
+        if (!mode.map) return;
+        mode.map.invalidateSize();
+        renderPins();
+      }, 40);
     }
 
     mode.mapClick = function (e) {
@@ -1278,7 +1462,7 @@
     q('[data-plan-slider]').addEventListener('input', function (e) {
       var min = Math.round(Number(e.target.value));
       if (min < 5) min = 5;
-      if (min > 25) min = 25;
+      if (min > 30) min = 30;
       plan.minutes = min;
       if (plan.active) updatePlanUi();
     });
@@ -1731,15 +1915,357 @@
     drawHomePin();
   }
 
+  var homeFilter = 'open';
+  var homeFix = null;
+  var homeRows = [];
+
+  function syncHomeChips() {
+    document.querySelectorAll('#home-filters [data-home-filter]').forEach(function (b) {
+      var on = b.getAttribute('data-home-filter') === homeFilter;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+
+  function renderHomeList() {
+    var search = (($('home-search') && $('home-search').value) || '').trim().toLowerCase();
+    var list = allPlaces.filter(function (p) {
+      if (!hasCoords(p)) return false;
+      if (search && !matchesPlaceSearch(p, search)) return false;
+      if (homeFilter === 'coffee') return !!p.kinds.coffee;
+      if (homeFilter === 'food') return !!p.kinds.food;
+      if (homeFilter === 'drinks') return !!p.kinds.drinks;
+      if (homeFilter === 'near') {
+        if (!homeFix) return false;
+        return PhillyWalkMap.haversineMeters(homeFix.lat, homeFix.lng, p.lat, p.lng) <= 20 * PhillyWalkMap.WALK_M_PER_MIN;
+      }
+      if (homeFilter === 'been') return hasBeen(p);
+      if (homeFilter === 'unseen') return !hasBeen(p);
+      if (homeFilter === 'open') return hoursOpenStatus(p) === 'open' || hhNow(p);
+      return true;
+    });
+    if (homeFix) {
+      list.forEach(function (p) {
+        p._walk = Math.max(1, Math.round(PhillyWalkMap.haversineMeters(homeFix.lat, homeFix.lng, p.lat, p.lng) / PhillyWalkMap.WALK_M_PER_MIN));
+      });
+      list.sort(function (a, b) { return a._walk - b._walk || a.name.localeCompare(b.name); });
+    } else {
+      list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    }
+    var labels = {
+      open: 'Open now',
+      near: 'Within a 20 min walk',
+      coffee: 'Coffee',
+      food: 'Food',
+      drinks: 'Drinks',
+      all: 'All places',
+      been: 'Been there',
+      unseen: 'Not yet'
+    };
+    if ($('home-sub')) $('home-sub').textContent = (labels[homeFilter] || 'Places') + ' · ' + list.length;
+    var shown = list.slice(0, 60);
+    var lead = $('home-lead');
+    if (lead) {
+      if (homeFilter === 'near' && !homeFix) lead.textContent = 'Finding you…';
+      else if (list.length > shown.length) lead.textContent = 'Showing ' + shown.length + ' of ' + list.length + '. Search to narrow.';
+      else if (homeFilter === 'open') lead.textContent = 'Open right now.' + (homeFix ? ' Sorted by walk.' : ' Near me sorts by walk.');
+      else if (homeFilter === 'near') lead.textContent = 'Places inside a 20 minute walk.';
+      else if (homeFilter === 'been') lead.textContent = 'Places you marked as been there.';
+      else if (homeFilter === 'unseen') lead.textContent = 'Places you have not marked yet.';
+      else lead.textContent = '';
+    }
+    homeRows = shown;
+    var box = $('home-list');
+    if (!box) return;
+    if (!shown.length) {
+      box.innerHTML = '<p class="empty-state">' +
+        (homeFilter === 'near' && !homeFix ? 'Allow location to see a 20 minute walk.' : 'Nothing in this list.') +
+        '</p>';
+      return;
+    }
+    box.innerHTML = shown.map(function (p, i) {
+      var meta = [];
+      if (homeFix && p._walk) meta.push(p._walk + ' min walk');
+      var status = hhNow(p) ? 'Happy hour' : (hoursOpenStatus(p) === 'open' ? 'Open' : (hoursOpenStatus(p) === 'closed' ? 'Closed' : ''));
+      if (status) meta.push(status);
+      if (cuisineLabel(p)) meta.push(cuisineLabel(p));
+      else if (p.neighborhood) meta.push(canonicalNeighborhood(p.neighborhood));
+      var dot = hhNow(p) ? COLOR_HH_NOW : pinColorByHours(p);
+      return '<button type="button" class="place-card" data-home-idx="' + i + '">' +
+        '<span class="name"><span class="dot" style="background:' + dot + '"></span>' +
+        '<span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) + '</span>' +
+        (meta.length ? '<span class="meta">' + escapeHtml(meta.join(' · ')) + '</span>' : '') +
+        '</button>';
+    }).join('');
+  }
+
+  function locateHome() {
+    if (!navigator.geolocation) {
+      toast('Location is not available');
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      homeFix = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      homeFilter = 'near';
+      syncHomeChips();
+      renderHomeList();
+    }, function () {
+      toast('Location permission denied');
+      if (!homeFix) {
+        homeFilter = 'open';
+        syncHomeChips();
+      }
+      renderHomeList();
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 });
+  }
+
+  function openMapFromHome() {
+    modes.eat.show();
+    if (homeFix && modes.eat.here && modes.eat.here.placeAt) {
+      modes.eat.here.setMinutes(20);
+      modes.eat.here.placeAt(homeFix.lat, homeFix.lng);
+    }
+  }
+
   function renderHome() {
-    if (homePlan && homePlan.placed && homePlan.look) renderHomeOptions();
+    renderHomeList();
   }
 
   function openHome() {
     showScreen('screen-home');
-    ensureHomeMap();
-    if (!homePlan || !homePlan.map) return;
-    setTimeout(function () { homePlan.map.invalidateSize(); }, 40);
+    renderHomeList();
+  }
+
+  var reviewFilter = 'all';
+  var reviewHood = '';
+  var reviewIndex = 0;
+  var reviewFix = null;
+  var reviewMap = null;
+  var reviewMarker = null;
+  var reviewTouchX = 0;
+
+  function reviewScore(p) {
+    var n = 0;
+    if (p.instagram || p.instagramUrl) n += 3;
+    if (p.facebook) n += 2;
+    if (p.tiktok) n += 2;
+    if (p.hh_menu || p.menu) n += 3;
+    if (p.happyHourUrl || hasSchedule(p) || /happy hour/i.test(String(p.hoursNote || ''))) n += 3;
+    if (hasAnyHours(p.hours)) n += 2;
+    if (p.phone) n += 1;
+    if (p.website) n += 1;
+    if (hasCoords(p)) n += 1;
+    return n;
+  }
+
+  function reviewPool() {
+    return catalogPlaces.filter(function (p) {
+      if (p.review !== 'pending') return false;
+      var decision = reviewDecision(p);
+      if (reviewFilter === 'skipped') return decision === 'skip';
+      if (decision === 'add' || decision === 'skip') return false;
+      if (reviewFilter === 'food' && !(p.kinds && p.kinds.food)) return false;
+      if (reviewFilter === 'coffee' && !(p.kinds && p.kinds.coffee)) return false;
+      if (reviewFilter === 'drinks' && !(p.kinds && p.kinds.drinks)) return false;
+      if (reviewHood && canonicalNeighborhood(p.neighborhood) !== reviewHood) return false;
+      return true;
+    }).sort(function (a, b) {
+      return reviewScore(b) - reviewScore(a) || a.name.localeCompare(b.name);
+    });
+  }
+
+  function fillReviewHoods() {
+    var sel = $('review-hood');
+    if (!sel) return;
+    var current = reviewHood;
+    var hoods = {};
+    catalogPlaces.forEach(function (p) {
+      if (p.review !== 'pending') return;
+      var hood = canonicalNeighborhood(p.neighborhood);
+      if (hood) hoods[hood] = true;
+    });
+    sel.innerHTML = '<option value="">All neighborhoods</option>' + Object.keys(hoods).sort().map(function (name) {
+      return '<option>' + escapeHtml(name) + '</option>';
+    }).join('');
+    sel.value = current;
+    if (sel.value !== current) {
+      reviewHood = '';
+      sel.value = '';
+    }
+  }
+
+  var PLACE_ZOOM = 15;
+
+  function ensureReviewMap() {
+    if (reviewMap || typeof L === 'undefined' || !$('review-map')) return;
+    reviewMap = L.map('review-map', {
+      zoomControl: true,
+      attributionControl: false,
+      dragging: true,
+      touchZoom: true,
+      scrollWheelZoom: true,
+      doubleClickZoom: true,
+      boxZoom: false,
+      keyboard: false
+    });
+    PhillyWalkMap.addTiles(reviewMap);
+  }
+
+  function showReviewPin(p) {
+    ensureReviewMap();
+    if (!reviewMap || !hasCoords(p)) return;
+    var color = pinColorByHours(p);
+    if (!reviewMarker) {
+      reviewMarker = L.circleMarker([p.lat, p.lng], {
+        radius: 9,
+        color: '#fff',
+        weight: 3,
+        fillColor: color,
+        fillOpacity: 1
+      }).addTo(reviewMap);
+    } else {
+      reviewMarker.setLatLng([p.lat, p.lng]);
+      reviewMarker.setStyle({ fillColor: color });
+    }
+    reviewMap.setView([p.lat, p.lng], PLACE_ZOOM);
+    setTimeout(function () { if (reviewMap) reviewMap.invalidateSize(); }, 30);
+  }
+
+  function renderReview() {
+    var list = reviewPool();
+    var empty = $('review-empty');
+    var deck = $('review-deck');
+    if (!list.length) {
+      if (deck) deck.hidden = true;
+      if (empty) {
+        empty.hidden = false;
+        empty.textContent = reviewFilter === 'skipped' ? 'No skipped places in this neighborhood.' : 'Nothing left in this pile.';
+      }
+      if ($('review-sub')) $('review-sub').textContent = '0 left';
+      return;
+    }
+    if (deck) deck.hidden = false;
+    if (empty) empty.hidden = true;
+    if (reviewIndex >= list.length) reviewIndex = list.length - 1;
+    if (reviewIndex < 0) reviewIndex = 0;
+    var p = list[reviewIndex];
+    var decision = reviewDecision(p);
+    var bits = [];
+    var hood = canonicalNeighborhood(p.neighborhood);
+    if (hood) bits.push(hood);
+    if (reviewFix && hasCoords(p)) {
+      bits.push(Math.max(1, Math.round(PhillyWalkMap.haversineMeters(reviewFix.lat, reviewFix.lng, p.lat, p.lng) / PhillyWalkMap.WALK_M_PER_MIN)) + ' min walk');
+    }
+    var status = hhNow(p) ? 'Happy hour now' : openBlurb(p);
+    if (status) bits.push(status);
+    var mine = personalOf(p);
+    var links = [];
+    if (p.hh_menu || p.menu) links.push([p.hh_menu || p.menu, 'Menu']);
+    if (p.website && p.website !== (p.hh_menu || p.menu)) links.push([p.website, 'Website']);
+    if (p.instagram || p.instagramUrl) links.push([p.instagram || p.instagramUrl, 'Instagram']);
+    if (p.facebook) links.push([p.facebook, 'Facebook']);
+    if (p.tiktok) links.push([p.tiktok, 'TikTok']);
+    if (p.happyHourUrl) links.push([p.happyHourUrl, 'Happy hour']);
+    if (p.phone) links.push(['tel:' + String(p.phone).replace(/[^\d+]/g, ''), 'Call']);
+    $('review-card').innerHTML =
+      '<article class="review-card">' +
+      '<p class="review-score">' + kindTagsHtml(p) + ' · ' + reviewScore(p) + ' info · ' + (reviewIndex + 1) + ' of ' + list.length + '</p>' +
+      '<h2>' + escapeHtml(p.name) + '</h2>' +
+      (bits.length ? '<p class="review-meta">' + escapeHtml(bits.join(' · ')) + '</p>' : '') +
+      (p.address ? '<p class="review-meta">' + escapeHtml(p.address) + '</p>' : '') +
+      (links.length ? '<p class="review-links">' + links.map(function (pair) {
+        var external = pair[1] !== 'Call';
+        return '<a href="' + escapeHtml(pair[0]) + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>' + escapeHtml(pair[1]) + '</a>';
+      }).join('') + '</p>' : '') +
+      (decision === 'maybe' ? '<p class="review-score">Marked maybe</p>' : '') +
+      '<label class="review-personal personal-note">Note' +
+      '<input type="text" id="review-note" maxlength="160" placeholder="Short note, stays on this phone" value="' + escapeHtml(mine.note || '') + '">' +
+      '</label>' +
+      '<button type="button" class="been-toggle' + (mine.been ? ' on' : '') + '" data-been="1" aria-pressed="' + (mine.been ? 'true' : 'false') + '">' +
+      (mine.been ? 'Been there · ' + escapeHtml(formatBeenDate(mine.beenAt)) : 'I’ve been there') +
+      '</button>' +
+      '</article>';
+    document.querySelectorAll('.review-actions [data-decision]').forEach(function (btn) {
+      btn.classList.toggle('on', btn.getAttribute('data-decision') === decision);
+    });
+    if ($('review-sub')) $('review-sub').textContent = list.length + ' to review';
+    showReviewPin(p);
+  }
+
+  function setReviewDecision(p, decision) {
+    var data = loadReview();
+    data[reviewIdOf(p)] = { decision: decision, name: p.name, at: new Date().toISOString() };
+    try { localStorage.setItem(REVIEW_KEY, JSON.stringify(data)); }
+    catch (e) { toast('Could not save on this phone'); }
+    applyReviewFilter();
+    renderHomeList();
+    refreshOpenViews();
+  }
+
+  function decideReview(decision) {
+    var list = reviewPool();
+    var p = list[reviewIndex];
+    if (!p) return;
+    setReviewDecision(p, decision);
+    if (decision === 'maybe') reviewIndex += 1;
+    var next = reviewPool();
+    if (!next.length) reviewIndex = 0;
+    else if (reviewIndex >= next.length) reviewIndex = decision === 'maybe' ? 0 : next.length - 1;
+    renderReview();
+  }
+
+  function placeExportRecord(p, status) {
+    var links = {};
+    if (p.website) links.website = p.website;
+    if (p.hh_menu || p.menu) links.menu = p.hh_menu || p.menu;
+    if (p.phone) links.phone = p.phone;
+    if (p.instagram || p.instagramUrl) links.instagram = p.instagram || p.instagramUrl;
+    if (p.facebook) links.facebook = p.facebook;
+    if (p.tiktok) links.tiktok = p.tiktok;
+    if (p.happyHourUrl) links.happyHour = p.happyHourUrl;
+    return {
+      id: (p.keys && p.keys[0]) || p.reviewId || p.id || nameKey(p.name),
+      name: p.name || '',
+      categories: KIND_ORDER.filter(function (k) { return p.kinds && p.kinds[k]; }),
+      neighborhood: canonicalNeighborhood(p.neighborhood) || '',
+      address: p.address || '',
+      lat: hasCoords(p) ? p.lat : null,
+      lng: hasCoords(p) ? p.lng : null,
+      links: links,
+      status: status
+    };
+  }
+
+  function exportReview() {
+    var decisions = loadReview();
+    var places = [];
+    catalogPlaces.forEach(function (p) {
+      var row = decisions[reviewIdOf(p)];
+      var status = row && row.decision;
+      if (status !== 'add' && status !== 'skip' && status !== 'maybe') return;
+      places.push(placeExportRecord(p, status));
+    });
+    places.sort(function (a, b) { return a.name.localeCompare(b.name); });
+    var blob = new Blob([JSON.stringify({ places: places }, null, 2)], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'places.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+
+  function openReview() {
+    showScreen('screen-review');
+    fillReviewHoods();
+    reviewIndex = 0;
+    renderReview();
+    if (!reviewFix && navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        reviewFix = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        renderReview();
+      }, function () {}, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    }
   }
 
   function eatPlaces() {
@@ -2344,7 +2870,7 @@
           ' on ' + fmtWhen(last.at).split(' · ')[0]
         : '';
       return '<button type="button" class="place-card saved-card" data-saved-idx="' + i + '">' +
-        '<span class="name"><span class="name-text">' + escapeHtml(p.name) + '</span></span>' +
+        '<span class="name"><span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) + '</span>' +
         '<span class="tag-row">' + kindTagsHtml(p) +
         (meta.length ? '<span class="pick-hood">' + escapeHtml(meta.join(' · ')) + '</span>' : '') + '</span>' +
         '<span class="pill-row">' + pills + '</span>' +
@@ -2865,6 +3391,8 @@
         if (f === 'coffee') return !!p.kinds.coffee;
         if (f === 'hh') return hasSchedule(p);
         if (f === 'lunch' || f === 'dinner') return !!p.kinds.food && matchesMeal(p, f);
+        if (f === 'been') return hasBeen(p);
+        if (f === 'unseen') return !hasBeen(p);
         return true;
       },
       pinColor: function (p) { return hhNow(p) ? COLOR_HH_NOW : pinColorByHours(p); },
@@ -2883,40 +3411,119 @@
       }
     });
 
+    $('pick-review').addEventListener('click', openReview);
+    $('review-back').addEventListener('click', openHome);
+    $('review-export').addEventListener('click', exportReview);
+    $('review-filters').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-review-filter]');
+      if (!btn) return;
+      reviewFilter = btn.getAttribute('data-review-filter');
+      reviewIndex = 0;
+      document.querySelectorAll('#review-filters [data-review-filter]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderReview();
+    });
+    $('review-hood').addEventListener('change', function (e) {
+      reviewHood = e.target.value;
+      reviewIndex = 0;
+      renderReview();
+    });
+    $('review-deck').addEventListener('click', function (e) {
+      if (e.target.closest('[data-been]')) {
+        var current = reviewPool()[reviewIndex];
+        if (!current) return;
+        var row = personalOf(current);
+        if (row.been) savePersonal(current, { been: false, beenAt: '' });
+        else savePersonal(current, { been: true, beenAt: todayISO() });
+        renderReview();
+        renderHomeList();
+        refreshOpenViews();
+        return;
+      }
+      var btn = e.target.closest('[data-decision]');
+      if (btn) decideReview(btn.getAttribute('data-decision'));
+    });
+    $('review-deck').addEventListener('input', function (e) {
+      if (e.target.id !== 'review-note') return;
+      var current = reviewPool()[reviewIndex];
+      if (current) savePersonal(current, { note: e.target.value });
+    });
+    $('review-prev').addEventListener('click', function () {
+      reviewIndex = Math.max(0, reviewIndex - 1);
+      renderReview();
+    });
+    $('review-next').addEventListener('click', function () {
+      var list = reviewPool();
+      reviewIndex = Math.min(Math.max(0, list.length - 1), reviewIndex + 1);
+      renderReview();
+    });
+    $('review-deck').addEventListener('touchstart', function (e) {
+      if (e.target.closest('#review-map, input, textarea, button, a, select')) {
+        reviewTouchX = null;
+        return;
+      }
+      reviewTouchX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    $('review-deck').addEventListener('touchend', function (e) {
+      if (reviewTouchX == null) return;
+      var dx = e.changedTouches[0].clientX - reviewTouchX;
+      var list = reviewPool();
+      if (dx < -50) reviewIndex = Math.min(list.length - 1, reviewIndex + 1);
+      else if (dx > 50) reviewIndex = Math.max(0, reviewIndex - 1);
+      else return;
+      renderReview();
+    }, { passive: true });
     $('pick-coffee').addEventListener('click', function () { modes.coffee.show(); });
-    $('pick-eat').addEventListener('click', function () { modes.eat.show(); });
+    $('pick-eat').addEventListener('click', openMapFromHome);
+    $('home-map').addEventListener('click', openMapFromHome);
     $('pick-saved').addEventListener('click', openSaved);
     initDecide();
     initLog();
     initSaved();
 
-    $('home-day').addEventListener('change', function (e) {
-      if (!homePlan) return;
-      homePlan.day = e.target.value;
-      if (homePlan.placed && homePlan.look) renderHomeOptions();
+    $('home-filters').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-home-filter]');
+      if (!btn) return;
+      var name = btn.getAttribute('data-home-filter');
+      if (name === 'near' && !homeFix) {
+        homeFilter = 'near';
+        syncHomeChips();
+        locateHome();
+        return;
+      }
+      homeFilter = name;
+      syncHomeChips();
+      renderHomeList();
     });
-    $('home-time').addEventListener('change', function (e) {
-      if (!homePlan) return;
-      homePlan.at = +e.target.value;
-      if (homePlan.placed && homePlan.look) renderHomeOptions();
-    });
-    $('home-radius-down').addEventListener('click', function () { stepHomeRadius(-1); });
-    $('home-radius-up').addEventListener('click', function () { stepHomeRadius(1); });
-    $('home-reset').addEventListener('click', resetHomePin);
-    $('home-asks').addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-look]');
-      if (btn && homePlan && homePlan.placed) setHomeLook(btn.getAttribute('data-look'));
-    });
-    $('home-options').addEventListener('click', function (e) {
+    $('home-search').addEventListener('input', renderHomeList);
+    $('home-list').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-home-idx]');
-      if (!btn || !homePlan) return;
-      var p = homePlan.rows[+btn.getAttribute('data-home-idx')];
+      if (!btn) return;
+      var p = homeRows[+btn.getAttribute('data-home-idx')];
       if (p) openDetail(p);
     });
 
     $('schedule-back').addEventListener('click', function () { goScreen(scheduleReturn); });
     $('open-schedule').addEventListener('click', function () { openSchedule('screen-eat'); });
     $('detail-close').addEventListener('click', closeDetail);
+    $('detail-note').addEventListener('input', function (e) {
+      if (!detailPlace) return;
+      savePersonal(detailPlace, { note: e.target.value });
+    });
+    $('detail-been').addEventListener('click', function () {
+      if (!detailPlace) return;
+      var row = personalOf(detailPlace);
+      if (row.been) savePersonal(detailPlace, { been: false, beenAt: '' });
+      else savePersonal(detailPlace, { been: true, beenAt: todayISO() });
+      paintPersonal(detailPlace);
+      renderHomeList();
+      refreshOpenViews();
+    });
+    $('home-find').addEventListener('click', function () { openFind(loadFind().seen ? 4 : 1); });
+    wireFind();
     $('detail-marks').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-bucket]');
       if (!btn || !detailPlace) return;
@@ -2964,11 +3571,386 @@
     });
   }
 
+  var FIND_KEY = 'coffee-drinks-find-v1';
+  var findHoods = [];
+  var findLayers = {};
+  var findHoodMap = null;
+  var findResultsMap = null;
+  var findResultsLayer = null;
+  var findFix = null;
+  var findStep = 1;
+
+  function loadFind() {
+    var row = {};
+    try { row = JSON.parse(localStorage.getItem(FIND_KEY) || '{}'); } catch (e) { row = {}; }
+    if (!row || typeof row !== 'object') row = {};
+    if (!Array.isArray(row.kinds)) row.kinds = [];
+    if (!Array.isArray(row.hoods)) row.hoods = [];
+    return row;
+  }
+
+  function saveFind(patch) {
+    var row = loadFind();
+    Object.keys(patch).forEach(function (k) { row[k] = patch[k]; });
+    try { localStorage.setItem(FIND_KEY, JSON.stringify(row)); } catch (e) { toast('Could not save on this phone'); }
+    return row;
+  }
+
+  function pointInRing(lat, lng, ring) {
+    var inside = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var yi = ring[i][0], xi = ring[i][1];
+      var yj = ring[j][0], xj = ring[j][1];
+      var cross = ((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-12) + xi);
+      if (cross) inside = !inside;
+    }
+    return inside;
+  }
+
+  function hoodAt(lat, lng) {
+    for (var i = 0; i < findHoods.length; i++) {
+      if (pointInRing(lat, lng, findHoods[i].ring)) return findHoods[i];
+    }
+    return null;
+  }
+
+  function placeInHoods(p, ids) {
+    if (!hasCoords(p) || !ids.length) return false;
+    var idMap = {};
+    ids.forEach(function (id) { idMap[id] = true; });
+    for (var i = 0; i < findHoods.length; i++) {
+      if (!idMap[findHoods[i].id]) continue;
+      if (pointInRing(p.lat, p.lng, findHoods[i].ring)) return true;
+    }
+    return false;
+  }
+
+  function showFindStep(n) {
+    findStep = n;
+    $('find-step-kinds').hidden = n !== 1;
+    $('find-step-where').hidden = n !== 2;
+    $('find-step-when').hidden = n !== 3;
+    $('find-step-results').hidden = n !== 4;
+    var titles = { 1: 'What are you looking for?', 2: 'Where will you be?', 3: 'When?', 4: 'Places for you' };
+    $('find-sub').textContent = titles[n] || '';
+    if (n === 2) {
+      ensureFindHoodMap();
+      setTimeout(function () {
+        if (!findHoodMap) return;
+        findHoodMap.invalidateSize();
+        var bounds = [];
+        findHoods.forEach(function (hood) { hood.ring.forEach(function (pt) { bounds.push(pt); }); });
+        if (bounds.length) findHoodMap.fitBounds(bounds, { padding: [12, 12] });
+      }, 60);
+    }
+    if (n === 4) renderFindResults();
+  }
+
+  function paintFindKinds() {
+    var kinds = loadFind().kinds;
+    document.querySelectorAll('#find-kinds [data-find-kind]').forEach(function (btn) {
+      var on = kinds.indexOf(btn.getAttribute('data-find-kind')) >= 0;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function paintFindHoods() {
+    var ids = loadFind().hoods;
+    document.querySelectorAll('#find-hood-list [data-hood]').forEach(function (btn) {
+      btn.classList.toggle('on', ids.indexOf(btn.getAttribute('data-hood')) >= 0);
+    });
+    Object.keys(findLayers).forEach(function (id) {
+      findLayers[id].setStyle(ids.indexOf(id) >= 0 ? hoodStyle(true) : hoodStyle(false));
+    });
+    var status = $('find-locate-status');
+    if (status) {
+      status.textContent = findFix ? 'Using your location for walk times.' : '';
+    }
+  }
+
+  function hoodStyle(on) {
+    return {
+      color: on ? '#c2410c' : '#57534e',
+      weight: on ? 2.5 : 1,
+      fillColor: on ? '#fdba74' : '#e7e5e4',
+      fillOpacity: on ? 0.62 : 0.28
+    };
+  }
+
+  function toggleFindHood(id) {
+    var row = loadFind();
+    var ids = row.hoods.slice();
+    var at = ids.indexOf(id);
+    if (at >= 0) ids.splice(at, 1);
+    else ids.push(id);
+    saveFind({ hoods: ids });
+    paintFindHoods();
+  }
+
+  function ensureFindHoodMap() {
+    if (findHoodMap || typeof L === 'undefined' || !$('find-hood-map') || !findHoods.length) return;
+    findHoodMap = L.map('find-hood-map', { zoomControl: true, attributionControl: false });
+    PhillyWalkMap.addTiles(findHoodMap);
+    var bounds = [];
+    var selected = loadFind().hoods;
+    findHoods.forEach(function (hood) {
+      var layer = L.polygon(hood.ring, hoodStyle(selected.indexOf(hood.id) >= 0));
+      layer.on('click', function () { toggleFindHood(hood.id); });
+      layer.addTo(findHoodMap);
+      findLayers[hood.id] = layer;
+      hood.ring.forEach(function (pt) { bounds.push(pt); });
+    });
+    if (bounds.length) findHoodMap.fitBounds(bounds, { padding: [12, 12] });
+  }
+
+  function fillFindWhen() {
+    var day = $('find-day');
+    if (day && !day.options.length) {
+      DAY_NAMES.forEach(function (name) {
+        var opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name;
+        if (name === getTodayDayName()) opt.selected = true;
+        day.appendChild(opt);
+      });
+    }
+    function fillTimes(sel, from) {
+      if (!sel) return;
+      var keep = sel.value;
+      sel.innerHTML = '';
+      for (var t = from; t <= 23 * 60 + 30; t += 30) {
+        var opt = document.createElement('option');
+        opt.value = String(t);
+        opt.textContent = fmtMinutes(t);
+        sel.appendChild(opt);
+      }
+      if (keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
+    }
+    fillTimes($('find-time'), 8 * 60);
+    var laterStart = Math.ceil((nowMinutes() + 15) / 30) * 30;
+    fillTimes($('find-later'), laterStart);
+  }
+
+  function paintFindWhen() {
+    var row = loadFind();
+    var mode = row.when || 'now';
+    document.querySelectorAll('#find-when [data-find-when]').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-find-when') === mode ? 'true' : 'false');
+    });
+    $('find-when-later').hidden = mode !== 'later';
+    $('find-when-pick').hidden = mode !== 'pick';
+    if (row.day && $('find-day')) $('find-day').value = row.day;
+    if (row.minutes != null && $('find-time') && $('find-time').querySelector('option[value="' + row.minutes + '"]')) {
+      $('find-time').value = String(row.minutes);
+    }
+  }
+
+  function findWhenQuery() {
+    var row = loadFind();
+    if (!row.when || row.when === 'any') return null;
+    if (row.when === 'now') return { day: getTodayDayName(), minutes: nowMinutes() };
+    if (row.when === 'later') return { day: getTodayDayName(), minutes: row.minutes != null ? row.minutes : nowMinutes() };
+    if (row.when === 'pick') return { day: row.day || getTodayDayName(), minutes: row.minutes != null ? row.minutes : 18 * 60 };
+    return null;
+  }
+
+  function renderFindResults() {
+    var settings = loadFind();
+    var when = findWhenQuery();
+    var kinds = settings.kinds || [];
+    var hoods = settings.hoods || [];
+    var list = allPlaces.filter(function (p) {
+      if (!hasCoords(p)) return false;
+      if (kinds.length && !kinds.some(function (k) { return p.kinds && p.kinds[k]; })) return false;
+      if (hoods.length) return placeInHoods(p, hoods);
+      if (findFix) return PhillyWalkMap.haversineMeters(findFix.lat, findFix.lng, p.lat, p.lng) <= 25 * PhillyWalkMap.WALK_M_PER_MIN;
+      return false;
+    });
+    list.forEach(function (p) {
+      p._openRank = 1;
+      if (when) {
+        if (hhAt(p, when.day, when.minutes) || hoursStatusAt(p, when.day, when.minutes) === 'open') p._openRank = 0;
+        else if (hoursStatusAt(p, when.day, when.minutes) === 'closed') p._openRank = 2;
+      }
+      p._walk = findFix ? Math.max(1, Math.round(PhillyWalkMap.haversineMeters(findFix.lat, findFix.lng, p.lat, p.lng) / PhillyWalkMap.WALK_M_PER_MIN)) : 999;
+    });
+    list.sort(function (a, b) {
+      return a._openRank - b._openRank || (isMarked(b, 'fav') - isMarked(a, 'fav')) || (reviewScore(b) - reviewScore(a)) || a._walk - b._walk || a.name.localeCompare(b.name);
+    });
+    var shown = list.slice(0, 40);
+    var lead = $('find-results-lead');
+    var whenLabel = !when ? 'Any time' : (settings.when === 'now' ? 'Open now first' : 'Open then');
+    lead.textContent = (list.length ? 'Showing ' + shown.length + ' of ' + list.length : 'No matches') + ' · ' + whenLabel;
+    $('find-results-list').innerHTML = shown.length ? shown.map(function (p, i) {
+      var meta = [];
+      if (findFix) meta.push(p._walk + ' min walk');
+      var status = when ? planStatus(p, when.day, when.minutes) : (hoursOpenStatus(p) === 'open' ? 'Open' : '');
+      if (status) meta.push(status);
+      var hood = canonicalNeighborhood(p.neighborhood);
+      if (hood) meta.push(hood);
+      return '<button type="button" class="place-card" data-find-idx="' + i + '">' +
+        '<span class="name"><span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) + '</span>' +
+        '<span class="tag-row">' + kindTagsHtml(p) + '</span>' +
+        (meta.length ? '<span class="meta">' + escapeHtml(meta.join(' · ')) + '</span>' : '') +
+        '</button>';
+    }).join('') : '<p class="empty-state">Nothing in those neighborhoods for that choice. Edit and try a wider area.</p>';
+    $('find-results-list')._rows = shown;
+    drawFindResults(shown);
+  }
+
+  function drawFindResults(list) {
+    if (typeof L === 'undefined' || !$('find-results-map')) return;
+    if (!findResultsMap) {
+      findResultsMap = L.map('find-results-map', { zoomControl: true, attributionControl: false });
+      PhillyWalkMap.addTiles(findResultsMap);
+      PhillyWalkMap.ensurePinPane(findResultsMap);
+      findResultsLayer = L.layerGroup().addTo(findResultsMap);
+    }
+    findResultsLayer.clearLayers();
+    var bounds = [];
+    list.forEach(function (p) {
+      if (!hasCoords(p)) return;
+      var pin = addPlacePin([p.lat, p.lng], {
+        place: p,
+        been: hasBeen(p),
+        fillColor: pinColorByHours(p),
+        label: list.length > 18 ? '' : p.name,
+        onClick: function () { openDetail(p); }
+      });
+      if (pin) findResultsLayer.addLayer(pin);
+      bounds.push([p.lat, p.lng]);
+    });
+    if (findFix) bounds.push([findFix.lat, findFix.lng]);
+    setTimeout(function () {
+      findResultsMap.invalidateSize();
+      if (bounds.length > 1) findResultsMap.fitBounds(bounds, { padding: [18, 18], maxZoom: 15 });
+      else if (bounds.length === 1) findResultsMap.setView(bounds[0], PLACE_ZOOM);
+    }, 40);
+  }
+
+  function openFind(step) {
+    var remembered = loadFind();
+    if (typeof remembered.lat === 'number' && typeof remembered.lng === 'number') {
+      findFix = { lat: remembered.lat, lng: remembered.lng };
+    }
+    showScreen('screen-find');
+    paintFindKinds();
+    fillFindWhen();
+    paintFindWhen();
+    var start = step || 1;
+    if (start === 4 && !loadFind().kinds.length) start = 1;
+    function go() {
+      renderFindHoodList();
+      showFindStep(start);
+    }
+    if (findHoods.length) go();
+    else {
+      fetch('neighborhoods.json?v=1').then(function (r) { return r.json(); }).then(function (doc) {
+        findHoods = (doc && doc.neighborhoods) || [];
+        go();
+      }).catch(function () { toast('Neighborhood map did not load'); go(); });
+    }
+  }
+
+  function renderFindHoodList() {
+    var box = $('find-hood-list');
+    if (!box) return;
+    if (!box.childElementCount) {
+      box.innerHTML = findHoods.map(function (hood) {
+        return '<button type="button" data-hood="' + escapeHtml(hood.id) + '">' + escapeHtml(hood.name) +
+          (hood.also ? '<span class="find-alias">' + escapeHtml(hood.also) + '</span>' : '') + '</button>';
+      }).join('');
+    }
+    paintFindHoods();
+  }
+
+  function wireFind() {
+    $('find-back').addEventListener('click', function () {
+      if (findStep > 1 && findStep < 4) showFindStep(findStep - 1);
+      else openHome();
+    });
+    $('find-skip').addEventListener('click', function () {
+      saveFind({ seen: true });
+      openHome();
+    });
+    $('find-kinds').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-find-kind]');
+      if (!btn) return;
+      var kind = btn.getAttribute('data-find-kind');
+      var kinds = loadFind().kinds.slice();
+      var at = kinds.indexOf(kind);
+      if (at >= 0) kinds.splice(at, 1);
+      else kinds.push(kind);
+      saveFind({ kinds: kinds });
+      paintFindKinds();
+    });
+    $('find-kinds-next').addEventListener('click', function () {
+      if (!loadFind().kinds.length) { toast('Pick at least one'); return; }
+      showFindStep(2);
+    });
+    $('find-hood-list').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-hood]');
+      if (btn) toggleFindHood(btn.getAttribute('data-hood'));
+    });
+    $('find-locate').addEventListener('click', function () {
+      if (!navigator.geolocation) { toast('Location is not available'); return; }
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        findFix = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+        var hit = hoodAt(findFix.lat, findFix.lng);
+        var ids = loadFind().hoods.slice();
+        if (hit && ids.indexOf(hit.id) < 0) ids.push(hit.id);
+        saveFind({ hoods: ids, locate: true, lat: findFix.lat, lng: findFix.lng });
+        paintFindHoods();
+        if (findHoodMap) findHoodMap.setView([findFix.lat, findFix.lng], 14);
+        if (!hit) toast('You are outside these neighborhoods. Walk times will still use this spot.');
+      }, function () { toast('Location permission denied'); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    });
+    $('find-where-next').addEventListener('click', function () {
+      var row = loadFind();
+      if (!row.hoods.length && !findFix) { toast('Pick a neighborhood or use your location'); return; }
+      showFindStep(3);
+    });
+    $('find-when').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-find-when]');
+      if (!btn) return;
+      saveFind({ when: btn.getAttribute('data-find-when') });
+      paintFindWhen();
+    });
+    $('find-when-skip').addEventListener('click', function () {
+      saveFind({ seen: true, when: 'any' });
+      showFindStep(4);
+    });
+    $('find-when-next').addEventListener('click', function () {
+      var mode = loadFind().when || 'now';
+      var patch = { seen: true, when: mode };
+      if (mode === 'later') {
+        var later = $('find-later');
+        if (!later.options.length) { toast('Pick a day instead'); return; }
+        patch.minutes = +later.value;
+        patch.day = getTodayDayName();
+      }
+      if (mode === 'pick') {
+        patch.day = $('find-day').value;
+        patch.minutes = +$('find-time').value;
+      }
+      saveFind(patch);
+      showFindStep(4);
+    });
+    $('find-edit').addEventListener('click', function () { showFindStep(1); });
+    $('find-results-list').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-find-idx]');
+      if (!btn) return;
+      var rows = $('find-results-list')._rows || [];
+      var p = rows[+btn.getAttribute('data-find-idx')];
+      if (p) openDetail(p);
+    });
+  }
+
   function loadCatalog() {
     return Promise.all([
-      fetch('coffee.json?v=4').then(function (r) { return r.ok ? r.json() : []; }),
-      fetch('drinks.json?v=12').then(function (r) { return r.ok ? r.json() : []; }),
-      fetch('food.json?v=12').then(function (r) { return r.ok ? r.json() : []; })
+      fetch('coffee.json?v=6').then(function (r) { return r.ok ? r.json() : []; }),
+      fetch('drinks.json?v=14').then(function (r) { return r.ok ? r.json() : []; }),
+      fetch('food.json?v=14').then(function (r) { return r.ok ? r.json() : []; })
     ]).then(function (triple) {
       /* Drinks first, then coffee, then food: when one place is in two files, the hand-placed pin wins. */
       buildPlaces([
@@ -2978,7 +3960,8 @@
       ]);
       bootstrapCatalog();
       wireUi();
-      openHome();
+      if (!loadFind().seen) openFind(1);
+      else openHome();
     }).catch(function (err) {
       if (window.console) console.error(err);
       toast('Could not load catalog.');
