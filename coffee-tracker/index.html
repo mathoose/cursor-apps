@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Cold Brew Deals</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cold Brew" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#5b3a29" />
+  <link rel="icon" href="app-icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
+  <link rel="stylesheet" href="../apps-shell.css" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-with-home">
+      <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <h1>Cold Brew Deals</h1>
+    </div>
+    <p class="sub">Acme · 29 Snyder Ave, Philadelphia 19148 · <span id="asOf">loading…</span></p>
+  </header>
+
+  <main class="wrap">
+    <div id="favBanner" class="banner" hidden></div>
+    <div id="error" class="banner banner-error" hidden></div>
+
+    <section class="card">
+      <h2>Today</h2>
+      <div id="summary" class="summary"></div>
+      <ol id="saleList" class="best-list"></ol>
+    </section>
+
+    <section class="card">
+      <h2>All cold brew</h2>
+      <div class="filters">
+        <input type="search" id="q" placeholder="Search brand or name…" autocomplete="off" />
+        <label class="chk"><input type="checkbox" id="favOnly" /> ★ only</label>
+        <label class="chk"><input type="checkbox" id="saleOnly" /> On sale</label>
+      </div>
+      <p class="legend">Tap ☆ to favorite · tap a header to sort · per-oz uses the sale price when there is one</p>
+      <div class="table-scroll">
+        <table id="tbl">
+          <thead>
+            <tr>
+              <th class="star-col" aria-label="Favorite">★</th>
+              <th data-sort="name">Coffee</th>
+              <th data-sort="price" class="num">Price</th>
+              <th data-sort="per_oz" class="num">/oz</th>
+              <th data-sort="low" class="num">Low /oz</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+      <p class="note">Concentrates also show the cost per prepared ounce (mixed 1:1 with water or milk). "Low /oz" is the lowest per-oz price in this app's daily history.</p>
+    </section>
+
+    <section class="card">
+      <h2>Price per oz over time</h2>
+      <label class="field">Coffee
+        <select id="chartPick"></select>
+      </label>
+      <div class="chart-box"><canvas id="chart"></canvas></div>
+      <p class="note" id="chartNote"></p>
+    </section>
+
+    <section class="card note-card">
+      <h2>Caveats</h2>
+      <ul class="caveats" id="caveats">
+        <li>Prices come from acmemarkets.com product pages. Acme's site shows one banner-wide price list (it reports the Levittown store, #2977), not a shelf read at Snyder Ave (#2771). Shelf tags may differ.</li>
+        <li>Some of the cold brew shelf could not be read (e.g. Califia, High Brew), so the list may be missing items.</li>
+        <li>Sale end dates come from Acme's promo data and the 19148 weekly ad.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="../apps-backup.js"></script>
+  <script src="../apps-shell.js" defer></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
