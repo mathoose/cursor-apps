@@ -61,3 +61,35 @@ A person can archive a project on the phone. It leaves the feed, the reminders l
 ```
 
 Export includes this list. When you apply someone's exported archive so it is hidden for everyone, set `archivedAt` on that catalog entry to the exported `at` (or set `archived: true`). Take the field off to bring it back in the shared library. A Restore on one phone still shows it there until they archive it again.
+
+## Review requests
+
+Bot requests that still need a look sit in `review.json`, and the hub shows them at the top of the home feed. A phone status override is stored in `3d-printing-library-v1` under `review` and is included in Export. `tested ok` and `done` fold out of the open list. If an entry `id` matches a library project, that project stays off the Reminders tab so the same test is not listed twice. Marking it tested ok there also marks the reminder printed.
+
+### How a bot adds or updates an entry
+
+Edit `3d-printing-library/review.json`. Add one object to `entries`, or update the object with the same `id`. Then bump `3d-printing-library` in `versions.json`.
+
+```json
+{
+  "id": "ridge-test",
+  "title": "Ridge test",
+  "fromBot": "3d Modeler",
+  "requestedAt": "2026-11-29T19:50:05-05:00",
+  "latestRequest": "The latest thing he was asked, in a sentence or two.",
+  "status": "ready to test",
+  "exportUrl": "https://…/plate.3mf",
+  "instructionsUrl": "https://…/explainer.pdf",
+  "notes": "Optional context for the next bot.",
+  "referenceStandard": true
+}
+```
+
+- `id` stays stable. Updating an entry means editing that object, not adding a second one.
+- `fromBot` is the bot that owns the request.
+- `requestedAt` is when this latest request was made.
+- `latestRequest` is the text he should read.
+- `status` is one of `not tested yet`, `in progress`, `ready to test`, `tested ok`, `needs changes`. His phone can change it later.
+- `exportUrl` is the 3MF or STL. `instructionsUrl` is the test page. Leave either as `""` until the file exists. The hub then shows **Files coming** or **Instructions coming**.
+- `referenceStandard` is true only for the entry other tests should copy. That is the ridge test. Follow its instruction shape: what to print, a picture of the setup, the steps, and what to report back.
+- When he exports an archive or a review mark and asks you to apply it for everyone, write the phone status back into this file.

@@ -1,0 +1,28 @@
+{
+  "entries": [
+    {
+      "id": "ridge-test",
+      "title": "Ridge test",
+      "fromBot": "3d Modeler",
+      "requestedAt": "2026-11-29T19:50:05-05:00",
+      "latestRequest": "Print plate A in PLA at 0.2 mm, supports off: four ridge rings (bites 0.30, 0.45, 0.60, and 0.75 mm) with flanges on the bed and plugs up. Seat them in the 82 mm spool core from loosest to tightest. Report which bite fully seats by hand without splitting the rim, whether the flange sat flat, and whether the ridges scored the cardboard.",
+      "status": "ready to test",
+      "exportUrl": "https://drive.google.com/file/d/1jwNtLf4vJLoodG-rZOaCKcKjSjMJDM2e/view?usp=drive_link&filename=spoolcore_v3.5_fit_test_P1P_PLA_0.2mm.gcode.3mf",
+      "instructionsUrl": "https://drive.google.com/file/d/1HdFenuhuwfaE5XLEXKFJhuzwNDa3BoAA/view",
+      "notes": "Spool Core v3.5 ridge fit plate. This is the instruction format other tests should follow: what to print, the picture, the steps, and what to report back.",
+      "referenceStandard": true
+    },
+    {
+      "id": "dovetail-test",
+      "title": "Dovetail test",
+      "fromBot": "3d Modeler",
+      "requestedAt": "2026-11-30T06:55:18-05:00",
+      "latestRequest": "Make a dovetail test in the ridge-test instruction format: two 40×40×8 mm blocks that join at an edge, 4° taper, 0.15 mm clearance per side, labels on the bed. Not tested yet.",
+      "status": "in progress",
+      "exportUrl": "",
+      "instructionsUrl": "",
+      "notes": "The 3d Modeler is still making this. Leave the links empty until the 3MF and the instruction page are in this repo or the hub.",
+      "referenceStandard": false
+    }
+  ]
+}
