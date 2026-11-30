@@ -1,0 +1,47 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Messiah Dec 4
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:messiah-20261204@mathoose-local-events
+DTSTAMP:20261204T120000Z
+DTSTART;TZID=America/New_York:20261204T140000
+DTEND;TZID=America/New_York:20261204T163500
+SUMMARY:Handel’s Messiah
+LOCATION:Marian Anderson Hall\, Kimmel Center\, 300 S Broad Street\, Philad
+ elphia\, PA 19102
+DESCRIPTION:The Philadelphia Orchestra and Philadelphia Symphonic Choir. Al
+ so Saturday at 8:00 PM.\nPrice: Tickets required\nFriday Dec 4 at 2:00 PM 
+ and Saturday Dec 5 at 8:00 PM are the times in the Orchestra’s 2026–27
+  chronological calendar. Ensemble Arts lists the program at about 2 hours 
+ 35 minutes including intermission\, which is the end time used here. Berna
+ rd Labadie conducts.\nTickets: https://www.ensembleartsphilly.org/tickets-
+ and-events/philadelphia-orchestra/2026-27-season/handels-messiah\nWebsite:
+  https://www.ensembleartsphilly.org/tickets-and-events/philadelphia-orches
+ tra/2026-27-season/handels-messiah\nSource: https://res.cloudinary.com/dwj
+ houlgv/image/upload/fl_attachment/v1785418106/2627_Concert_Schedule_073020
+ 26
+URL:https://www.ensembleartsphilly.org/tickets-and-events/philadelphia-orch
+ estra/2026-27-season/handels-messiah
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

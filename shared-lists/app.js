@@ -3,7 +3,9 @@
 
   var L = window.SharedListsLogic;
   var STORAGE_KEY = "shared-lists-v1";
+  var PACKING_KEY = "trip-packing-v1";
   var POLL_MS = 2000;
+  var importedPacking = false;
 
   var state = {
     view: "join",
@@ -51,29 +53,45 @@
     toast._t = setTimeout(function () { el.hidden = true; }, 2400);
   }
 
-  function loadCache() {
-    try {
-      var p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "");
-      if (!p || typeof p !== "object") {
-        return { version: 3, profile: { displayName: "" }, household: { revision: 0, data: L.emptyData() } };
-      }
-      if (!p.rooms || typeof p.rooms !== "object") p.rooms = {};
-      if (!p.profile || typeof p.profile !== "object") p.profile = { displayName: "" };
-      p.profile.displayName = L.normalizeDisplayName(p.profile.displayName);
-      if (!p.household || typeof p.household !== "object") {
-        var carried = L.emptyData();
-        Object.keys(p.rooms || {}).forEach(function (code) {
-          if (p.rooms[code] && p.rooms[code].data) carried = L.mergeData(carried, p.rooms[code].data);
-        });
-        p.household = { revision: 0, data: carried };
-      }
-      p.rooms = {};
-      p.activeCode = "";
-      p.version = 3;
-      return p;
-    } catch (e) {
-      return { version: 3, profile: { displayName: "" }, household: { revision: 0, data: L.emptyData() } };
+  function freshCache() {
+    return { version: 3, profile: { displayName: "" }, household: { revision: 0, data: L.emptyData() }, tripPackingImported: false };
+  }
+
+  function importPackingLists(cache) {
+    if (cache.tripPackingImported) return cache;
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(PACKING_KEY) || "null"); } catch (e) { raw = null; }
+    cache.tripPackingImported = true;
+    var carried = L.listsFromStoredCache(raw);
+    if (carried) {
+      var base = cache.household && cache.household.data ? cache.household.data : L.emptyData();
+      var merged = L.mergeData(base, carried);
+      if (!L.sameData(base, merged)) importedPacking = true;
+      cache.household = cache.household || { revision: 0, data: L.emptyData() };
+      cache.household.data = merged;
     }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cache)); } catch (e2) { /* private mode */ }
+    return cache;
+  }
+
+  function loadCache() {
+    var p = null;
+    try { p = JSON.parse(localStorage.getItem(STORAGE_KEY) || ""); } catch (e) { p = null; }
+    if (!p || typeof p !== "object") p = freshCache();
+    if (!p.rooms || typeof p.rooms !== "object") p.rooms = {};
+    if (!p.profile || typeof p.profile !== "object") p.profile = { displayName: "" };
+    p.profile.displayName = L.normalizeDisplayName(p.profile.displayName);
+    if (!p.household || typeof p.household !== "object") {
+      var carried = L.emptyData();
+      Object.keys(p.rooms || {}).forEach(function (code) {
+        if (p.rooms[code] && p.rooms[code].data) carried = L.mergeData(carried, p.rooms[code].data);
+      });
+      p.household = { revision: 0, data: carried };
+    }
+    p.rooms = {};
+    p.activeCode = "";
+    p.version = 3;
+    return importPackingLists(p);
   }
 
   function profileName() {
@@ -158,7 +176,7 @@
     if (err && err.status === 401) return "Sign in with Cursor to open this list.";
     if (err && err.status === 429) return "Too many tries. Wait a minute and try again.";
     if (err && err.status === 404) {
-      return "This page can’t start the shared list. Open Our Lists where the list server is running.";
+      return "This page can’t start the shared list. Open Joint list where the list server is running.";
     }
     return "Can’t reach the shared list. Check your connection and try again.";
   }
@@ -1240,6 +1258,7 @@
       state.revision = cache.household.revision || 0;
     }
     showSignedOut("Opening the list…");
+    if (importedPacking) toast("Added packing lists from this phone");
     pull();
   }
 

@@ -160,8 +160,8 @@
     },
     {
       "id": "shared-lists",
-      "name": "Our Lists",
-      "subtitle": "Lists for the two of you",
+      "name": "Joint list",
+      "subtitle": "One list on both phones",
       "storageKey": "shared-lists-v1"
     },
     {

@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tree lighting Dec 3
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:tree-lighting-20261203@mathoose-local-events
+DTSTAMP:20261203T120000Z
+DTSTART;TZID=America/New_York:20261203T180000
+DTEND;TZID=America/New_York:20261203T200000
+SUMMARY:Philly Holiday Tree lighting
+LOCATION:City Hall\, north apron\, 1400 John F. Kennedy Boulevard\, Philade
+ lphia\, PA 19107
+DESCRIPTION:The city’s holiday tree lighting. The tree remains on the nor
+ th side of City Hall through New Year’s Day.\nPrice: Free\nFestivities 6
+ :00–8:00 PM on the north side of City Hall. Visit Philadelphia says the 
+ tree lights at 7:00 PM\, with Kristin Chenoweth and Kirk Franklin\, hosted
+  by 6abc’s Rick Williams\, Alicia Vitarelli\, and Adam Joseph. The tree 
+ stays up through Jan 1\, 2027. No separate daily on/off time is posted for
+  the display after this night.\nTickets: Walk in\nWebsite: https://www.vis
+ itphilly.com/features/philly-holiday-tree/\nSource: https://www.phila.gov/
+ spotlight/philadelphia-winter-holiday-celebrations/
+URL:https://www.visitphilly.com/features/philly-holiday-tree/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

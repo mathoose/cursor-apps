@@ -37,7 +37,7 @@
     "city-axes": "City Axes",
     "done-today": "Done Today",
     "things-to-do": "Dates",
-    "shared-lists": "Our Lists",
+    "shared-lists": "Joint list",
     "step-target": "Steps",
     "stock-purchases": "Stock Purchases",
     "trip-packing": "Packing",

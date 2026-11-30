@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Holiday walk Dec 14
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:rothman-rink-20261214@mathoose-local-events
+DTSTAMP:20261214T120000Z
+DTSTART;TZID=America/New_York:20261214T120000
+DTEND;TZID=America/New_York:20261214T210000
+SUMMARY:Rothman Orthopaedics Ice Rink
+LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
+DESCRIPTION:Outdoor skating on the west side of City Hall. Sessions are tim
+ ed.\nPrice: $8–$10\nAdmission is $8 for age 10 and under and $10 for age
+  11 and older. Skate rental is $11. Sessions last 90 minutes\; book ahead.
+  The page also notes a weather closure on Nov 26\, which has passed.\nTick
+ ets: https://centercityphila.org/explore/dilworth-park-winter/rink/\nWebsi
+ te: https://centercityphila.org/explore/dilworth-park-winter/rink/\nSource
+ : https://centercityphila.org/explore/dilworth-park-winter/rink/
+URL:https://centercityphila.org/explore/dilworth-park-winter/rink/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
