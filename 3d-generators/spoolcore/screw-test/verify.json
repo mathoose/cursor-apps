@@ -1,0 +1,768 @@
+{
+  "pairs": {
+    "L0.10+T0.10": {
+      "total_design": 0.2,
+      "screw_path_overlap_mm3": [
+        [
+          0,
+          0.0,
+          0.0
+        ],
+        [
+          5,
+          0.056,
+          0.0
+        ],
+        [
+          45,
+          0.5,
+          0.0
+        ],
+        [
+          90,
+          1.0,
+          -0.0
+        ],
+        [
+          137,
+          1.522,
+          0.0
+        ],
+        [
+          180,
+          2.0,
+          -0.0
+        ],
+        [
+          270,
+          3.0,
+          0.0
+        ],
+        [
+          360,
+          4.0,
+          0.0
+        ],
+        [
+          450,
+          5.0,
+          0.0
+        ],
+        [
+          540,
+          6.0,
+          0.0
+        ],
+        [
+          630,
+          7.0,
+          0.0
+        ],
+        [
+          720,
+          8.0,
+          0.0
+        ],
+        [
+          810,
+          9.0,
+          0.0
+        ],
+        [
+          900,
+          10.0,
+          0.0
+        ]
+      ],
+      "max_overlap_mm3": 0.0,
+      "flank_gap_min": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "min_gap_any_face": 0.2,
+      "crest_radial_gap": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "root_radial_gap": [
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2,
+        0.2
+      ],
+      "radial_engagement": [
+        1.2937,
+        1.3,
+        1.2937,
+        1.3,
+        1.2937,
+        1.2937
+      ]
+    },
+    "L0.10+T0.15": {
+      "total_design": 0.25,
+      "screw_path_overlap_mm3": [
+        [
+          0,
+          0.0,
+          -0.0
+        ],
+        [
+          5,
+          0.056,
+          0.0
+        ],
+        [
+          45,
+          0.5,
+          0.0
+        ],
+        [
+          90,
+          1.0,
+          0.0
+        ],
+        [
+          137,
+          1.522,
+          0.0
+        ],
+        [
+          180,
+          2.0,
+          0.0
+        ],
+        [
+          270,
+          3.0,
+          0.0
+        ],
+        [
+          360,
+          4.0,
+          0.0
+        ],
+        [
+          450,
+          5.0,
+          0.0
+        ],
+        [
+          540,
+          6.0,
+          0.0
+        ],
+        [
+          630,
+          7.0,
+          0.0
+        ],
+        [
+          720,
+          8.0,
+          0.0
+        ],
+        [
+          810,
+          9.0,
+          0.0
+        ],
+        [
+          900,
+          10.0,
+          0.0
+        ]
+      ],
+      "max_overlap_mm3": -0.0,
+      "flank_gap_min": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "min_gap_any_face": 0.25,
+      "crest_radial_gap": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "root_radial_gap": [
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "radial_engagement": [
+        1.2437,
+        1.25,
+        1.2437,
+        1.25,
+        1.2437,
+        1.2437
+      ]
+    },
+    "L0.20+T0.10": {
+      "total_design": 0.3,
+      "screw_path_overlap_mm3": [
+        [
+          0,
+          0.0,
+          -0.0
+        ],
+        [
+          5,
+          0.056,
+          0.0
+        ],
+        [
+          45,
+          0.5,
+          0.0
+        ],
+        [
+          90,
+          1.0,
+          -0.0
+        ],
+        [
+          137,
+          1.522,
+          0.0
+        ],
+        [
+          180,
+          2.0,
+          -0.0
+        ],
+        [
+          270,
+          3.0,
+          -0.0
+        ],
+        [
+          360,
+          4.0,
+          -0.0
+        ],
+        [
+          450,
+          5.0,
+          -0.0
+        ],
+        [
+          540,
+          6.0,
+          -0.0
+        ],
+        [
+          630,
+          7.0,
+          0.0
+        ],
+        [
+          720,
+          8.0,
+          0.0
+        ],
+        [
+          810,
+          9.0,
+          0.0
+        ],
+        [
+          900,
+          10.0,
+          0.0
+        ]
+      ],
+      "max_overlap_mm3": -0.0,
+      "flank_gap_min": [
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "min_gap_any_face": 0.3,
+      "crest_radial_gap": [
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "root_radial_gap": [
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3,
+        0.3
+      ],
+      "radial_engagement": [
+        1.1937,
+        1.2,
+        1.1937,
+        1.2,
+        1.1937,
+        1.1937
+      ]
+    },
+    "L0.20+T0.15": {
+      "total_design": 0.35,
+      "screw_path_overlap_mm3": [
+        [
+          0,
+          0.0,
+          -0.0
+        ],
+        [
+          5,
+          0.056,
+          -0.0
+        ],
+        [
+          45,
+          0.5,
+          -0.0
+        ],
+        [
+          90,
+          1.0,
+          -0.0
+        ],
+        [
+          137,
+          1.522,
+          -0.0
+        ],
+        [
+          180,
+          2.0,
+          -0.0
+        ],
+        [
+          270,
+          3.0,
+          -0.0
+        ],
+        [
+          360,
+          4.0,
+          -0.0
+        ],
+        [
+          450,
+          5.0,
+          -0.0
+        ],
+        [
+          540,
+          6.0,
+          -0.0
+        ],
+        [
+          630,
+          7.0,
+          -0.0
+        ],
+        [
+          720,
+          8.0,
+          0.0
+        ],
+        [
+          810,
+          9.0,
+          0.0
+        ],
+        [
+          900,
+          10.0,
+          0.0
+        ]
+      ],
+      "max_overlap_mm3": -0.0,
+      "flank_gap_min": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ],
+      "min_gap_any_face": 0.3499,
+      "crest_radial_gap": [
+        0.3499,
+        0.35,
+        0.3499,
+        0.35,
+        0.3499,
+        0.3499
+      ],
+      "root_radial_gap": [
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35,
+        0.35
+      ],
+      "radial_engagement": [
+        1.1437,
+        1.15,
+        1.1437,
+        1.15,
+        1.1437,
+        1.1437
+      ]
+    }
+  },
+  "controls_overlap_mm3": {
+    "L0.10+T-0.10 (total +0.00)": 0.0,
+    "L0.10+T-0.20 (total -0.10)": 292.36,
+    "L0.10+T-0.30 (total -0.20)": 593.701
+  },
+  "overhangs_print_frame": {
+    "lid_L0.10": {
+      "max_deg_all_faces": 90.0,
+      "max_deg_faces_ge_1e-4_mm2": 60.002,
+      "faces_over_75": 9,
+      "area_over_75_mm2": 2.6852831069845706e-07,
+      "largest_single_face_over_75_mm2": 1.1309384717606008e-07,
+      "label_pocket_ceiling_max_deg": 59.999,
+      "area_over_45.5": 986.584,
+      "area_over_60.5": 0.0,
+      "thread_band_down_faces_deg": {
+        "area_weighted_mean": 55.18,
+        "p99": 60.0,
+        "max": 60.0
+      }
+    },
+    "lid_L0.20": {
+      "max_deg_all_faces": 90.0,
+      "max_deg_faces_ge_1e-4_mm2": 60.051,
+      "faces_over_75": 24,
+      "area_over_75_mm2": 1.1808100452981307e-06,
+      "largest_single_face_over_75_mm2": 2.1192136046011e-07,
+      "label_pocket_ceiling_max_deg": 59.999,
+      "area_over_45.5": 990.957,
+      "area_over_60.5": 0.0,
+      "thread_band_down_faces_deg": {
+        "area_weighted_mean": 55.51,
+        "p99": 60.0,
+        "max": 60.05
+      }
+    },
+    "top_T0.10": {
+      "max_deg_all_faces": 90.0,
+      "max_deg_faces_ge_1e-4_mm2": 60.022,
+      "faces_over_75": 18,
+      "area_over_75_mm2": 4.6073853354755556e-07,
+      "largest_single_face_over_75_mm2": 9.96515154838562e-08,
+      "label_pocket_ceiling_max_deg": 55.035,
+      "area_over_45.5": 1261.168,
+      "area_over_60.5": 0.0,
+      "thread_band_down_faces_deg": {
+        "area_weighted_mean": 59.88,
+        "p99": 60.0,
+        "max": 90.0
+      }
+    },
+    "top_T0.15": {
+      "max_deg_all_faces": 90.0,
+      "max_deg_faces_ge_1e-4_mm2": 60.004,
+      "faces_over_75": 14,
+      "area_over_75_mm2": 5.702104317606427e-07,
+      "largest_single_face_over_75_mm2": 1.2460077414289117e-07,
+      "label_pocket_ceiling_max_deg": 55.033,
+      "area_over_45.5": 1255.574,
+      "area_over_60.5": 0.0,
+      "thread_band_down_faces_deg": {
+        "area_weighted_mean": 59.89,
+        "p99": 60.0,
+        "max": 90.0
+      }
+    }
+  },
+  "labels": {
+    "lid_L0.10": {
+      "text": "L 0.10",
+      "counters_found": 2,
+      "counters_expected": 2,
+      "label_r": [
+        43.6,
+        50.21
+      ],
+      "face_r": [
+        42.4,
+        51.4
+      ],
+      "stroke_ge_0p8_all_glyphs": true,
+      "erosion_detail": {
+        "L": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        },
+        "0": {
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            1,
+            1
+          ],
+          "ok": true
+        },
+        ".": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        },
+        "1": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        }
+      },
+      "stroke_min_mm_straight_glyphs": 0.894
+    },
+    "lid_L0.20": {
+      "text": "L 0.20",
+      "counters_found": 2,
+      "counters_expected": 2,
+      "label_r": [
+        43.65,
+        50.26
+      ],
+      "face_r": [
+        42.5,
+        51.4
+      ],
+      "stroke_ge_0p8_all_glyphs": true,
+      "erosion_detail": {
+        "L": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        },
+        "0": {
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            1,
+            1
+          ],
+          "ok": true
+        },
+        ".": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        },
+        "2": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        }
+      },
+      "stroke_min_mm_straight_glyphs": 0.913
+    },
+    "top_T0.10": {
+      "text": "T 0.10",
+      "counters_found": 2,
+      "counters_expected": 2,
+      "label_r": [
+        36.08,
+        42.7
+      ],
+      "face_r": [
+        35.0,
+        43.800000000000004
+      ],
+      "stroke_ge_0p8_all_glyphs": true,
+      "erosion_detail": {
+        "T": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        },
+        "0": {
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            1,
+            1
+          ],
+          "ok": true
+        },
+        ".": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        },
+        "1": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        }
+      },
+      "stroke_min_mm_straight_glyphs": 0.894
+    },
+    "top_T0.15": {
+      "text": "T 0.15",
+      "counters_found": 1,
+      "counters_expected": 1,
+      "label_r": [
+        36.08,
+        42.7
+      ],
+      "face_r": [
+        35.0,
+        43.800000000000004
+      ],
+      "stroke_ge_0p8_all_glyphs": true,
+      "erosion_detail": {
+        "T": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        },
+        "0": {
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            1,
+            1
+          ],
+          "ok": true
+        },
+        ".": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        },
+        "1": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        },
+        "5": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        }
+      },
+      "stroke_min_mm_straight_glyphs": 0.894
+    }
+  },
+  "plate": {
+    "bodies": 4,
+    "min_body_gap_mm": 6.0
+  }
+}

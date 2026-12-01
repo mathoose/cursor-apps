@@ -1,0 +1,128 @@
+{
+  "coupon": {
+    "slivers": {
+      "sliver_n": 0,
+      "sliver_area": 0.0,
+      "max_all_down": 40.207540554008254,
+      "max_real": 40.207540554008254
+    },
+    "layers": {
+      "name": "coupon",
+      "max_reach_mm": 0.1678,
+      "max_reach_deg": 40.0,
+      "max_reach_z": 0.7,
+      "area_past_75": 0.0,
+      "z_past_75": null,
+      "area_past_45": 0.0,
+      "n_layers": 63
+    }
+  },
+  "peg_13.95": {
+    "slivers": {
+      "sliver_n": 0,
+      "sliver_area": 0.0,
+      "max_all_down": 40.00000048542023,
+      "max_real": 40.00000048542023
+    },
+    "layers": {
+      "name": "peg_13.95",
+      "max_reach_mm": 0.1678,
+      "max_reach_deg": 40.0,
+      "max_reach_z": 2.7,
+      "area_past_75": 0.0,
+      "z_past_75": null,
+      "area_past_45": 0.0,
+      "n_layers": 90
+    }
+  },
+  "peg_14.00": {
+    "slivers": {
+      "sliver_n": 0,
+      "sliver_area": 0.0,
+      "max_all_down": 40.00000048542023,
+      "max_real": 40.00000048542023
+    },
+    "layers": {
+      "name": "peg_14.00",
+      "max_reach_mm": 0.1678,
+      "max_reach_deg": 40.0,
+      "max_reach_z": 2.7,
+      "area_past_75": 0.0,
+      "z_past_75": null,
+      "area_past_45": 0.0,
+      "n_layers": 90
+    }
+  },
+  "peg_14.05": {
+    "slivers": {
+      "sliver_n": 0,
+      "sliver_area": 0.0,
+      "max_all_down": 40.364538647242654,
+      "max_real": 40.364538647242654
+    },
+    "layers": {
+      "name": "peg_14.05",
+      "max_reach_mm": 0.17,
+      "max_reach_deg": 40.36,
+      "max_reach_z": 10.1,
+      "area_past_75": 0.0,
+      "z_past_75": null,
+      "area_past_45": 0.0,
+      "n_layers": 90
+    }
+  },
+  "peg_14.10": {
+    "slivers": {
+      "sliver_n": 0,
+      "sliver_area": 0.0,
+      "max_all_down": 41.98724354705899,
+      "max_real": 41.98724354705899
+    },
+    "layers": {
+      "name": "peg_14.10",
+      "max_reach_mm": 0.18,
+      "max_reach_deg": 41.99,
+      "max_reach_z": 10.1,
+      "area_past_75": 0.0,
+      "z_past_75": null,
+      "area_past_45": 0.0,
+      "n_layers": 90
+    }
+  },
+  "peg_14.15": {
+    "slivers": {
+      "sliver_n": 0,
+      "sliver_area": 0.0,
+      "max_all_down": 43.531312062964,
+      "max_real": 43.531312062964
+    },
+    "layers": {
+      "name": "peg_14.15",
+      "max_reach_mm": 0.19,
+      "max_reach_deg": 43.53,
+      "max_reach_z": 10.1,
+      "area_past_75": 0.0,
+      "z_past_75": null,
+      "area_past_45": 0.0,
+      "n_layers": 90
+    }
+  },
+  "plate": {
+    "slivers": {
+      "sliver_n": 0,
+      "sliver_area": 0.0,
+      "max_all_down": 43.531239303431754,
+      "max_real": 43.531239303431754
+    },
+    "layers": {
+      "name": "plate",
+      "max_reach_mm": 0.19,
+      "max_reach_deg": 43.53,
+      "max_reach_z": 10.1,
+      "area_past_75": 0.0,
+      "z_past_75": null,
+      "area_past_45": 0.0,
+      "n_layers": 90
+    }
+  }
+}

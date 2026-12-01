@@ -1,0 +1,438 @@
+{
+  "name": "Print-in-Place Hinge Comb v2",
+  "layer_height_mm": 0.2,
+  "clearance_mm": 0.15,
+  "angle_convention": "overhang degrees from vertical (BOSL2 / 3D-printing convention)",
+  "shallow_engagement_mm": 1.5,
+  "deep_engagement_mm": 3.0,
+  "cone_base_diameter_mm": 7.0,
+  "knuckle_od_mm": 10.5,
+  "bar_length_mm": 124.80000000000001,
+  "plate_width_mm": 69.8,
+  "pitch_mm": 17.8,
+  "preview_px": [
+    2144,
+    2432
+  ],
+  "leaves": [
+    {
+      "name": "shallow-45",
+      "side": "shallow",
+      "angle_deg_from_vertical": 45,
+      "engagement_mm": 1.5,
+      "tip_radius_mm": 1.9999999999999998,
+      "intersection_0deg_mm3": 0.0,
+      "min_gap_0deg_mm": 0.1498193184307738,
+      "intersection_90deg_mm3": 0.0,
+      "min_gap_90deg_mm": 0.14981931843077478,
+      "watertight": true
+    },
+    {
+      "name": "shallow-50",
+      "side": "shallow",
+      "angle_deg_from_vertical": 50,
+      "engagement_mm": 1.5,
+      "tip_radius_mm": 2.24135055323408,
+      "intersection_0deg_mm3": 0.0,
+      "min_gap_0deg_mm": 0.14981931843077367,
+      "intersection_90deg_mm3": 0.0,
+      "min_gap_90deg_mm": 0.1498193184307747,
+      "watertight": true
+    },
+    {
+      "name": "shallow-55",
+      "side": "shallow",
+      "angle_deg_from_vertical": 55,
+      "engagement_mm": 1.5,
+      "tip_radius_mm": 2.4496886926854353,
+      "intersection_0deg_mm3": 0.0,
+      "min_gap_0deg_mm": 0.14981931843077367,
+      "intersection_90deg_mm3": 0.0,
+      "min_gap_90deg_mm": 0.1498193184307747,
+      "watertight": true
+    },
+    {
+      "name": "shallow-60",
+      "side": "shallow",
+      "angle_deg_from_vertical": 60,
+      "engagement_mm": 1.5,
+      "tip_radius_mm": 2.633974596215561,
+      "intersection_0deg_mm3": 0.0,
+      "min_gap_0deg_mm": 0.14981931843077367,
+      "intersection_90deg_mm3": 0.0,
+      "min_gap_90deg_mm": 0.14981931843077492,
+      "watertight": true
+    },
+    {
+      "name": "shallow-65",
+      "side": "shallow",
+      "angle_deg_from_vertical": 65,
+      "engagement_mm": 1.5,
+      "tip_radius_mm": 2.800538512767502,
+      "intersection_0deg_mm3": 0.0,
+      "min_gap_0deg_mm": 0.14981931843077367,
+      "intersection_90deg_mm3": 0.0,
+      "min_gap_90deg_mm": 0.14981931843077492,
+      "watertight": true
+    },
+    {
+      "name": "shallow-70",
+      "side": "shallow",
+      "angle_deg_from_vertical": 70,
+      "engagement_mm": 1.5,
+      "tip_radius_mm": 2.9540446486006964,
+      "intersection_0deg_mm3": 0.0,
+      "min_gap_0deg_mm": 0.14981931843077367,
+      "intersection_90deg_mm3": 0.0,
+      "min_gap_90deg_mm": 0.14981931843077492,
+      "watertight": true
+    },
+    {
+      "name": "deep-45",
+      "side": "deep",
+      "angle_deg_from_vertical": 45,
+      "engagement_mm": 3.0,
+      "tip_radius_mm": 0.49999999999999956,
+      "intersection_0deg_mm3": 0.0,
+      "min_gap_0deg_mm": 0.14981931843077367,
+      "intersection_90deg_mm3": 0.0,
+      "min_gap_90deg_mm": 0.14981931843077492,
+      "watertight": true
+    },
+    {
+      "name": "deep-50",
+      "side": "deep",
+      "angle_deg_from_vertical": 50,
+      "engagement_mm": 3.0,
+      "tip_radius_mm": 0.9827011064681601,
+      "intersection_0deg_mm3": 0.0,
+      "min_gap_0deg_mm": 0.14981931843077367,
+      "intersection_90deg_mm3": 0.0,
+      "min_gap_90deg_mm": 0.1498193184307747,
+      "watertight": true
+    },
+    {
+      "name": "deep-55",
+      "side": "deep",
+      "angle_deg_from_vertical": 55,
+      "engagement_mm": 3.0,
+      "tip_radius_mm": 1.3993773853708706,
+      "intersection_0deg_mm3": 0.0,
+      "min_gap_0deg_mm": 0.14981931843077367,
+      "intersection_90deg_mm3": 0.0,
+      "min_gap_90deg_mm": 0.1498193184307747,
+      "watertight": true
+    },
+    {
+      "name": "deep-60",
+      "side": "deep",
+      "angle_deg_from_vertical": 60,
+      "engagement_mm": 3.0,
+      "tip_radius_mm": 1.7679491924311221,
+      "intersection_0deg_mm3": 0.0,
+      "min_gap_0deg_mm": 0.14981931843077367,
+      "intersection_90deg_mm3": 0.0,
+      "min_gap_90deg_mm": 0.14981931843077492,
+      "watertight": true
+    },
+    {
+      "name": "deep-65",
+      "side": "deep",
+      "angle_deg_from_vertical": 65,
+      "engagement_mm": 3.0,
+      "tip_radius_mm": 2.1010770255350044,
+      "intersection_0deg_mm3": 0.0,
+      "min_gap_0deg_mm": 0.14981931843077367,
+      "intersection_90deg_mm3": 0.0,
+      "min_gap_90deg_mm": 0.14981931843077492,
+      "watertight": true
+    },
+    {
+      "name": "deep-70",
+      "side": "deep",
+      "angle_deg_from_vertical": 70,
+      "engagement_mm": 3.0,
+      "tip_radius_mm": 2.4080892972013928,
+      "intersection_0deg_mm3": 0.0,
+      "min_gap_0deg_mm": 0.14981931843077367,
+      "intersection_90deg_mm3": 0.0,
+      "min_gap_90deg_mm": 0.14981931843077492,
+      "watertight": true
+    }
+  ],
+  "meshes": [
+    {
+      "name": "body",
+      "watertight": true,
+      "volume_mm3": 17334.52930998918,
+      "triangles": 18172,
+      "extents_mm": [
+        124.80000305175781,
+        37.5,
+        10.300000190734863
+      ],
+      "bounds_min": [
+        0.0,
+        -18.75,
+        0.0
+      ],
+      "bounds_max": [
+        124.80000305175781,
+        18.75,
+        10.300000190734863
+      ]
+    },
+    {
+      "name": "shallow-45",
+      "watertight": true,
+      "volume_mm3": 1367.738685488579,
+      "triangles": 1144,
+      "extents_mm": [
+        14.5,
+        26.650001525878906,
+        10.300000190734863
+      ],
+      "bounds_min": [
+        9.0,
+        -34.900001525878906,
+        0.0
+      ],
+      "bounds_max": [
+        23.5,
+        -8.25,
+        10.300000190734863
+      ]
+    },
+    {
+      "name": "shallow-50",
+      "watertight": true,
+      "volume_mm3": 1374.110150768947,
+      "triangles": 1216,
+      "extents_mm": [
+        14.5,
+        26.650001525878906,
+        10.300000190734863
+      ],
+      "bounds_min": [
+        26.799999237060547,
+        -34.900001525878906,
+        0.0
+      ],
+      "bounds_max": [
+        41.29999923706055,
+        -8.25,
+        10.300000190734863
+      ]
+    },
+    {
+      "name": "shallow-55",
+      "watertight": true,
+      "volume_mm3": 1380.085348298591,
+      "triangles": 1232,
+      "extents_mm": [
+        14.5,
+        26.650001525878906,
+        10.300000190734863
+      ],
+      "bounds_min": [
+        44.599998474121094,
+        -34.900001525878906,
+        0.0
+      ],
+      "bounds_max": [
+        59.099998474121094,
+        -8.25,
+        10.300000190734863
+      ]
+    },
+    {
+      "name": "shallow-60",
+      "watertight": true,
+      "volume_mm3": 1385.3177084268282,
+      "triangles": 1268,
+      "extents_mm": [
+        14.5,
+        26.650001525878906,
+        10.300000190734863
+      ],
+      "bounds_min": [
+        62.400001525878906,
+        -34.900001525878906,
+        0.0
+      ],
+      "bounds_max": [
+        76.9000015258789,
+        -8.25,
+        10.300000190734863
+      ]
+    },
+    {
+      "name": "shallow-65",
+      "watertight": true,
+      "volume_mm3": 1390.5393861210687,
+      "triangles": 1284,
+      "extents_mm": [
+        14.5,
+        26.650001525878906,
+        10.300000190734863
+      ],
+      "bounds_min": [
+        80.19999694824219,
+        -34.900001525878906,
+        0.0
+      ],
+      "bounds_max": [
+        94.69999694824219,
+        -8.25,
+        10.300000190734863
+      ]
+    },
+    {
+      "name": "shallow-70",
+      "watertight": true,
+      "volume_mm3": 1395.709396078296,
+      "triangles": 1100,
+      "extents_mm": [
+        14.5,
+        26.650001525878906,
+        10.300000190734863
+      ],
+      "bounds_min": [
+        98.0,
+        -34.900001525878906,
+        0.0
+      ],
+      "bounds_max": [
+        112.5,
+        -8.25,
+        10.300000190734863
+      ]
+    },
+    {
+      "name": "deep-45",
+      "watertight": true,
+      "volume_mm3": 1381.357035085756,
+      "triangles": 1046,
+      "extents_mm": [
+        14.5,
+        26.650001525878906,
+        10.300000190734863
+      ],
+      "bounds_min": [
+        9.0,
+        8.25,
+        0.0
+      ],
+      "bounds_max": [
+        23.5,
+        34.900001525878906,
+        10.300000190734863
+      ]
+    },
+    {
+      "name": "deep-50",
+      "watertight": true,
+      "volume_mm3": 1397.0905535644606,
+      "triangles": 1118,
+      "extents_mm": [
+        14.5,
+        26.650001525878906,
+        10.300000190734863
+      ],
+      "bounds_min": [
+        26.799999237060547,
+        8.25,
+        0.0
+      ],
+      "bounds_max": [
+        41.29999923706055,
+        34.900001525878906,
+        10.300000190734863
+      ]
+    },
+    {
+      "name": "deep-55",
+      "watertight": true,
+      "volume_mm3": 1413.3810419574338,
+      "triangles": 1232,
+      "extents_mm": [
+        14.5,
+        26.650001525878906,
+        10.300000190734863
+      ],
+      "bounds_min": [
+        44.599998474121094,
+        8.25,
+        0.0
+      ],
+      "bounds_max": [
+        59.099998474121094,
+        34.900001525878906,
+        10.300000190734863
+      ]
+    },
+    {
+      "name": "deep-60",
+      "watertight": true,
+      "volume_mm3": 1429.3418783026461,
+      "triangles": 1268,
+      "extents_mm": [
+        14.5,
+        26.650001525878906,
+        10.300000190734863
+      ],
+      "bounds_min": [
+        62.400001525878906,
+        8.25,
+        0.0
+      ],
+      "bounds_max": [
+        76.9000015258789,
+        34.900001525878906,
+        10.300000190734863
+      ]
+    },
+    {
+      "name": "deep-65",
+      "watertight": true,
+      "volume_mm3": 1445.5984683240374,
+      "triangles": 1284,
+      "extents_mm": [
+        14.5,
+        26.650001525878906,
+        10.300000190734863
+      ],
+      "bounds_min": [
+        80.19999694824219,
+        8.25,
+        0.0
+      ],
+      "bounds_max": [
+        94.69999694824219,
+        34.900001525878906,
+        10.300000190734863
+      ]
+    },
+    {
+      "name": "deep-70",
+      "watertight": true,
+      "volume_mm3": 1462.0632033096917,
+      "triangles": 1100,
+      "extents_mm": [
+        14.5,
+        26.650001525878906,
+        10.300000190734863
+      ],
+      "bounds_min": [
+        98.0,
+        8.25,
+        0.0
+      ],
+      "bounds_max": [
+        112.5,
+        34.900001525878906,
+        10.300000190734863
+      ]
+    }
+  ]
+}

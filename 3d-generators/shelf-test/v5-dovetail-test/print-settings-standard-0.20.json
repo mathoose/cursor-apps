@@ -1,0 +1,12 @@
+{
+  "preset_name": "Standard 0.20",
+  "layer_height": 0.2,
+  "initial_layer_print_height": 0.2,
+  "wall_loops": 3,
+  "top_shell_layers": 5,
+  "bottom_shell_layers": 5,
+  "sparse_infill_density": "15%",
+  "enable_support": 0,
+  "brim_type": "no_brim",
+  "notes": "Print both blocks with the engraved labels on the bed. Male: narrow tail on the bed, wide end up. Female: label on the bed, wide socket opening up. No supports."
+}

@@ -1,0 +1,852 @@
+[
+  {
+    "name": "black",
+    "value": "#000000",
+    "hex": "#000000"
+  },
+  {
+    "name": "grey",
+    "value": "#8f949b",
+    "hex": "#8F949B"
+  },
+  {
+    "name": "green",
+    "value": "#08e327",
+    "hex": "#08E327"
+  },
+  {
+    "name": "blue",
+    "value": "#2240af",
+    "hex": "#2240AF"
+  },
+  {
+    "name": "red",
+    "value": "#ea140e",
+    "hex": "#EA140E"
+  },
+  {
+    "name": "yellow",
+    "value": "#fbec07",
+    "hex": "#FBEC07"
+  },
+  {
+    "name": "orange",
+    "value": "#fd7c18",
+    "hex": "#FD7C18"
+  },
+  {
+    "name": "silver",
+    "value": "#9f9f9f",
+    "hex": "#9F9F9F"
+  },
+  {
+    "name": "silk gold",
+    "value": "#ffd10e",
+    "hex": "#FFD10E"
+  },
+  {
+    "name": "silk silver",
+    "value": "#d5d7db",
+    "hex": "#D5D7DB"
+  },
+  {
+    "name": "pink",
+    "value": "#F9B0BD",
+    "hex": "#F9B0BD"
+  },
+  {
+    "name": "purple",
+    "value": "#603BA0",
+    "hex": "#603BA0"
+  },
+  {
+    "name": "translucent",
+    "value": "//www.elegoo.com/cdn/shop/files/Translucent.png?v=14844624251046589119",
+    "hex": ""
+  },
+  {
+    "name": "sky blue",
+    "value": "#32d0ec",
+    "hex": "#32D0EC"
+  },
+  {
+    "name": "sea green",
+    "value": "#08b690",
+    "hex": "#08B690"
+  },
+  {
+    "name": "space grey",
+    "value": "#7e7e7e",
+    "hex": "#7E7E7E"
+  },
+  {
+    "name": "wood color",
+    "value": "#B19870",
+    "hex": "#B19870"
+  },
+  {
+    "name": "brown",
+    "value": "#9E6A4B",
+    "hex": "#9E6A4B"
+  },
+  {
+    "name": "beige",
+    "value": "#f4e0b8",
+    "hex": "#F4E0B8"
+  },
+  {
+    "name": "burgundy red",
+    "value": "#9C2129",
+    "hex": "#9C2129"
+  },
+  {
+    "name": "light blue",
+    "value": "#339BF7",
+    "hex": "#339BF7"
+  },
+  {
+    "name": "silk green red",
+    "value": "//www.elegoo.com/cdn/shop/files/silk12.27.png?v=16392201514028606335",
+    "hex": ""
+  },
+  {
+    "name": "black&white",
+    "value": "//www.elegoo.com/cdn/shop/files/BW.png?v=15413820523173738859",
+    "hex": ""
+  },
+  {
+    "name": "blue&red",
+    "value": "//www.elegoo.com/cdn/shop/files/RB.png?v=3710607415385150809",
+    "hex": ""
+  },
+  {
+    "name": "pink&purple",
+    "value": "//www.elegoo.com/cdn/shop/files/PP.png?v=705698256047181255",
+    "hex": ""
+  },
+  {
+    "name": "#grey",
+    "value": "#8599B4",
+    "hex": "#8599B4"
+  },
+  {
+    "name": "#black",
+    "value": "#000000",
+    "hex": "#000000"
+  },
+  {
+    "name": "#white",
+    "value": "#FFFFFF",
+    "hex": "#FFFFFF"
+  },
+  {
+    "name": "#translucent",
+    "value": "#E4E4E4",
+    "hex": "#E4E4E4"
+  },
+  {
+    "name": "#clear",
+    "value": "#E4E4E4",
+    "hex": "#E4E4E4"
+  },
+  {
+    "name": "#beige",
+    "value": "#F6CBB1",
+    "hex": "#F6CBB1"
+  },
+  {
+    "name": "#red",
+    "value": "#D0180D",
+    "hex": "#D0180D"
+  },
+  {
+    "name": "#green",
+    "value": "#61DA66",
+    "hex": "#61DA66"
+  },
+  {
+    "name": "#translucent green",
+    "value": "#61DA66",
+    "hex": "#61DA66"
+  },
+  {
+    "name": "#blue",
+    "value": "#63C5DE",
+    "hex": "#63C5DE"
+  },
+  {
+    "name": "#clear blue",
+    "value": "#2BD6E7",
+    "hex": "#2BD6E7"
+  },
+  {
+    "name": "#space grey",
+    "value": "#4D555E",
+    "hex": "#4D555E"
+  },
+  {
+    "name": "#vanilla",
+    "value": "#D7CEB8",
+    "hex": "#D7CEB8"
+  },
+  {
+    "name": "#white smoke",
+    "value": "#C5C6C8",
+    "hex": "#C5C6C8"
+  },
+  {
+    "name": "#red clay",
+    "value": "#B1867B",
+    "hex": "#B1867B"
+  },
+  {
+    "name": "#yellow",
+    "value": "#FBBC5A",
+    "hex": "#FBBC5A"
+  },
+  {
+    "name": "#smoky black",
+    "value": "#202B3E",
+    "hex": "#202B3E"
+  },
+  {
+    "name": "#ceramic grey",
+    "value": "#9FA4C7",
+    "hex": "#9FA4C7"
+  },
+  {
+    "name": "#from grey to purple",
+    "value": "//www.elegoo.com/cdn/shop/files/fromgreytopurple.png?v=15599649665793915058",
+    "hex": ""
+  },
+  {
+    "name": "#mint green",
+    "value": "#56CDB1",
+    "hex": "#56CDB1"
+  },
+  {
+    "name": "#clear green",
+    "value": "#61DA66",
+    "hex": "#61DA66"
+  },
+  {
+    "name": "#blue",
+    "value": "#63C5DE",
+    "hex": "#63C5DE"
+  },
+  {
+    "name": "#maroon",
+    "value": "#C85757",
+    "hex": "#C85757"
+  },
+  {
+    "name": "#translucent green",
+    "value": "#61DA66",
+    "hex": "#61DA66"
+  },
+  {
+    "name": "#medium slate blue",
+    "value": "#9D9FD0",
+    "hex": "#9D9FD0"
+  },
+  {
+    "name": "#slate blue",
+    "value": "#A49AB5",
+    "hex": "#A49AB5"
+  },
+  {
+    "name": "#orchid",
+    "value": "#B891BB",
+    "hex": "#B891BB"
+  },
+  {
+    "name": "#clear red",
+    "value": "#780202",
+    "hex": "#780202"
+  },
+  {
+    "name": "galaxy black",
+    "value": "//www.elegoo.com/cdn/shop/files/d9554da97b25d70a60e6b35e10439e24.png?v=1757836156894672453",
+    "hex": ""
+  },
+  {
+    "name": "marble",
+    "value": "//www.elegoo.com/cdn/shop/files/448717617f3193f8a0daa822c90256d0.png?v=13617087015684114029",
+    "hex": ""
+  },
+  {
+    "name": "silk gold&silver",
+    "value": "//www.elegoo.com/cdn/shop/files/Silk_Gold_Silver.png?v=4061835046061733599",
+    "hex": ""
+  },
+  {
+    "name": "galaxy purple",
+    "value": "//www.elegoo.com/cdn/shop/files/sp.png?v=2073467266495270190",
+    "hex": ""
+  },
+  {
+    "name": "galaxy peacock blue",
+    "value": "//www.elegoo.com/cdn/shop/files/Peacock_Blue.jpg?v=3208486930414322926",
+    "hex": ""
+  },
+  {
+    "name": "silk coral pink",
+    "value": "#f4717d",
+    "hex": "#F4717D"
+  },
+  {
+    "name": "silk mint green",
+    "value": "#53d8d4",
+    "hex": "#53D8D4"
+  },
+  {
+    "name": "matte black",
+    "value": "#090909",
+    "hex": "#090909"
+  },
+  {
+    "name": "matte white",
+    "value": "#f6f6f6",
+    "hex": "#F6F6F6"
+  },
+  {
+    "name": "ruby red",
+    "value": "#bb2c2e",
+    "hex": "#BB2C2E"
+  },
+  {
+    "name": "navy blue",
+    "value": "#2d3f6f",
+    "hex": "#2D3F6F"
+  },
+  {
+    "name": "teal green",
+    "value": "#74cdc7",
+    "hex": "#74CDC7"
+  },
+  {
+    "name": "sunshine yellow",
+    "value": "#f7d863",
+    "hex": "#F7D863"
+  },
+  {
+    "name": "slate grey",
+    "value": "#969799",
+    "hex": "#969799"
+  },
+  {
+    "name": "lavender purple",
+    "value": "#9d85d1",
+    "hex": "#9D85D1"
+  },
+  {
+    "name": "sakura pink",
+    "value": "#f9c2d5",
+    "hex": "#F9C2D5"
+  },
+  {
+    "name": "ice blue",
+    "value": "#b3f3fd",
+    "hex": "#B3F3FD"
+  },
+  {
+    "name": "mint green",
+    "value": "#dbebba",
+    "hex": "#DBEBBA"
+  },
+  {
+    "name": "matte black&white",
+    "value": "//www.elegoo.com/cdn/shop/files/Matte_Black_and_white.png?v=16329510135116784438",
+    "hex": ""
+  },
+  {
+    "name": "blue &red",
+    "value": "//www.elegoo.com/cdn/shop/files/BR.png?v=6462674048582379666",
+    "hex": ""
+  },
+  {
+    "name": "orange &yellow",
+    "value": "//www.elegoo.com/cdn/shop/files/OY.png?v=15925243465695072921",
+    "hex": ""
+  },
+  {
+    "name": "green &yellow",
+    "value": "//www.elegoo.com/cdn/shop/files/GY.png?v=9252485046525997861",
+    "hex": ""
+  },
+  {
+    "name": "grey &black",
+    "value": "//www.elegoo.com/cdn/shop/files/GB.png?v=13039506646290205677",
+    "hex": ""
+  },
+  {
+    "name": "grey &white",
+    "value": "//www.elegoo.com/cdn/shop/files/GW.png?v=3289469268081675309",
+    "hex": ""
+  },
+  {
+    "name": "silk silver",
+    "value": "#dbdde2",
+    "hex": "#DBDDE2"
+  },
+  {
+    "name": "carbon fiber black",
+    "value": "#0C0908",
+    "hex": "#0C0908"
+  },
+  {
+    "name": "carbon fiber grey",
+    "value": "#45433B",
+    "hex": "#45433B"
+  },
+  {
+    "name": "cyan",
+    "value": "#3AA2FF",
+    "hex": "#3AA2FF"
+  },
+  {
+    "name": "cocoa brown",
+    "value": "#665345",
+    "hex": "#665345"
+  },
+  {
+    "name": "hot pink",
+    "value": "#FF5D8E",
+    "hex": "#FF5D8E"
+  },
+  {
+    "name": "sunflower yellow",
+    "value": "#FBB404",
+    "hex": "#FBB404"
+  },
+  {
+    "name": "cobalt blue",
+    "value": "#1341D2",
+    "hex": "#1341D2"
+  },
+  {
+    "name": "apple green",
+    "value": "#C2DE31",
+    "hex": "#C2DE31"
+  },
+  {
+    "name": "turquoise green",
+    "value": "#23C5C5",
+    "hex": "#23C5C5"
+  },
+  {
+    "name": "glass fiber black",
+    "value": "#0C0908",
+    "hex": "#0C0908"
+  },
+  {
+    "name": "glass fiber grey",
+    "value": "#858590",
+    "hex": "#858590"
+  },
+  {
+    "name": "glass fiber white",
+    "value": "#FFFFFF",
+    "hex": "#FFFFFF"
+  },
+  {
+    "name": "sparkle black",
+    "value": "//www.elegoo.com/cdn/shop/files/Sparkle_Black.png?v=9157412492689815598",
+    "hex": ""
+  },
+  {
+    "name": "sparkle gold",
+    "value": "//www.elegoo.com/cdn/shop/files/Sparkle_Gold.png?v=18126443316768050601",
+    "hex": ""
+  },
+  {
+    "name": "sparkle green",
+    "value": "//www.elegoo.com/cdn/shop/files/Sparkle_Green.png?v=8298008759854674975",
+    "hex": ""
+  },
+  {
+    "name": "sparkle red",
+    "value": "//www.elegoo.com/cdn/shop/files/Sparkle_Red.png?v=4274027724669498301",
+    "hex": ""
+  },
+  {
+    "name": "sparkle dark grey",
+    "value": "//www.elegoo.com/cdn/shop/files/Sparkle_Dark_Grey.png?v=8950119273449586241",
+    "hex": ""
+  },
+  {
+    "name": "sparkle turquoise",
+    "value": "//www.elegoo.com/cdn/shop/files/Sparkle_Turquoise.png?v=1706542321169004603",
+    "hex": ""
+  },
+  {
+    "name": "sparkle purplish grey",
+    "value": "//www.elegoo.com/cdn/shop/files/Sparkle_Purplish_Grey.png?v=3196943723388755041",
+    "hex": ""
+  },
+  {
+    "name": "silk bronze",
+    "value": "#965c39",
+    "hex": "#965C39"
+  },
+  {
+    "name": "silk copper",
+    "value": "#965c39",
+    "hex": "#965C39"
+  },
+  {
+    "name": "silk bronze",
+    "value": "#965c39",
+    "hex": "#965C39"
+  },
+  {
+    "name": "silk white",
+    "value": "#ffffff",
+    "hex": "#FFFFFF"
+  },
+  {
+    "name": "silk blue magenta",
+    "value": "//www.elegoo.com/cdn/shop/files/Silk_Blue_Magenta.png?v=14751501064006285354",
+    "hex": ""
+  },
+  {
+    "name": "silk holly green",
+    "value": "//www.elegoo.com/cdn/shop/files/Silk_Holly_Green.png?v=2574066925395088890",
+    "hex": ""
+  },
+  {
+    "name": "silk bronze.",
+    "value": "//www.elegoo.com/cdn/shop/files/Silk_Bronze.png?v=83865",
+    "hex": ""
+  },
+  {
+    "name": "silk black red",
+    "value": "//www.elegoo.com/cdn/shop/files/Silk_Black_Red.png?v=143173078115372874",
+    "hex": ""
+  },
+  {
+    "name": "silk blue purple black",
+    "value": "//www.elegoo.com/cdn/shop/files/Silk_Blue_Purple_Black.png?v=9156952017048948877",
+    "hex": ""
+  },
+  {
+    "name": "silk blue green orange",
+    "value": "//www.elegoo.com/cdn/shop/files/Silk_Blue_Green_Orange.png?v=5919197480862528396",
+    "hex": ""
+  },
+  {
+    "name": "silk black purple",
+    "value": "//www.elegoo.com/cdn/shop/files/Silk_Black_Purple.png?v=3567303657957910534",
+    "hex": ""
+  },
+  {
+    "name": "silk blue green",
+    "value": "//www.elegoo.com/cdn/shop/files/Silk_Blue_Green.png?v=17688309761304891021",
+    "hex": ""
+  },
+  {
+    "name": "silk blue purple",
+    "value": "//www.elegoo.com/cdn/shop/files/Silk_Blue_Purple.png?v=4473419114851235234",
+    "hex": ""
+  },
+  {
+    "name": "#neon-pumpkin",
+    "value": "#F05D3A",
+    "hex": "#F05D3A"
+  },
+  {
+    "name": "#neon-lime",
+    "value": "#00CF45",
+    "hex": "#00CF45"
+  },
+  {
+    "name": "#neon-lemon",
+    "value": "#F0E20E",
+    "hex": "#F0E20E"
+  },
+  {
+    "name": "#neon-peach",
+    "value": "#F04376",
+    "hex": "#F04376"
+  },
+  {
+    "name": "metal gold",
+    "value": "#706457",
+    "hex": "#706457"
+  },
+  {
+    "name": "metal bronze",
+    "value": "#614638",
+    "hex": "#614638"
+  },
+  {
+    "name": "metal blue",
+    "value": "#3A4E6A",
+    "hex": "#3A4E6A"
+  },
+  {
+    "name": "metal green",
+    "value": "#415C51",
+    "hex": "#415C51"
+  },
+  {
+    "name": "light brown",
+    "value": "#D7C4B4",
+    "hex": "#D7C4B4"
+  },
+  {
+    "name": "walnut wood",
+    "value": "#77504A",
+    "hex": "#77504A"
+  },
+  {
+    "name": "rosewood",
+    "value": "#523530",
+    "hex": "#523530"
+  },
+  {
+    "name": "tan birch",
+    "value": "#F2E9DD",
+    "hex": "#F2E9DD"
+  },
+  {
+    "name": "medium brown",
+    "value": "#885A40",
+    "hex": "#885A40"
+  },
+  {
+    "name": "carbon fiber green",
+    "value": "#0F775F",
+    "hex": "#0F775F"
+  },
+  {
+    "name": "carbon fiber red",
+    "value": "#AE494B",
+    "hex": "#AE494B"
+  },
+  {
+    "name": "carbon fiber purple",
+    "value": "#69419A",
+    "hex": "#69419A"
+  },
+  {
+    "name": "carbon fiber blue",
+    "value": "#2E437D",
+    "hex": "#2E437D"
+  },
+  {
+    "name": "translucent blue",
+    "value": "#4A92D3",
+    "hex": "#4A92D3"
+  },
+  {
+    "name": "translucent green",
+    "value": "#46B8A7",
+    "hex": "#46B8A7"
+  },
+  {
+    "name": "translucent orange",
+    "value": "#DF6428",
+    "hex": "#DF6428"
+  },
+  {
+    "name": "translucent purple",
+    "value": "#976BB9",
+    "hex": "#976BB9"
+  },
+  {
+    "name": "translucent grey",
+    "value": "#7D7D7D",
+    "hex": "#7D7D7D"
+  },
+  {
+    "name": "translucent olive green",
+    "value": "#5C7443",
+    "hex": "#5C7443"
+  },
+  {
+    "name": "translucent amber",
+    "value": "#B16D3A",
+    "hex": "#B16D3A"
+  },
+  {
+    "name": "translucent pink",
+    "value": "#D18F97",
+    "hex": "#D18F97"
+  },
+  {
+    "name": "glow blue",
+    "value": "#80CBF7",
+    "hex": "#80CBF7"
+  },
+  {
+    "name": "glow green",
+    "value": "#ADE589",
+    "hex": "#ADE589"
+  },
+  {
+    "name": "glow yellow",
+    "value": "#F6F05C",
+    "hex": "#F6F05C"
+  },
+  {
+    "name": "glow orange",
+    "value": "#FFA067",
+    "hex": "#FFA067"
+  },
+  {
+    "name": "glow pink",
+    "value": "#FF766D",
+    "hex": "#FF766D"
+  },
+  {
+    "name": "glitter black",
+    "value": "#707372",
+    "hex": "#707372"
+  },
+  {
+    "name": "glitter blue",
+    "value": "#006298",
+    "hex": "#006298"
+  },
+  {
+    "name": "glitter orange",
+    "value": "#FF7F41",
+    "hex": "#FF7F41"
+  },
+  {
+    "name": "glitter light grey",
+    "value": "#B2B4B2",
+    "hex": "#B2B4B2"
+  },
+  {
+    "name": "glitter light pink",
+    "value": "#CCA1A6",
+    "hex": "#CCA1A6"
+  },
+  {
+    "name": "glitter light purple",
+    "value": "#C6A1CF",
+    "hex": "#C6A1CF"
+  },
+  {
+    "name": "glitter light brown",
+    "value": "#DDA46F",
+    "hex": "#DDA46F"
+  },
+  {
+    "name": "glitter teal green",
+    "value": "#00685E",
+    "hex": "#00685E"
+  },
+  {
+    "name": "glitter purple pink",
+    "value": "#B580D1",
+    "hex": "#B580D1"
+  },
+  {
+    "name": "glitter olive green",
+    "value": "#708573",
+    "hex": "#708573"
+  },
+  {
+    "name": "glitter olive yellow",
+    "value": "#BBB323",
+    "hex": "#BBB323"
+  },
+  {
+    "name": "abs purple",
+    "value": "#A506B4",
+    "hex": "#A506B4"
+  },
+  {
+    "name": "abs pink",
+    "value": "#F77D7F",
+    "hex": "#F77D7F"
+  },
+  {
+    "name": "abs cyan",
+    "value": "#8DE2B8",
+    "hex": "#8DE2B8"
+  },
+  {
+    "name": "abs olive green",
+    "value": "#589C00",
+    "hex": "#589C00"
+  },
+  {
+    "name": "abs sky blue",
+    "value": "#36A7F7",
+    "hex": "#36A7F7"
+  },
+  {
+    "name": "orange yellow",
+    "value": "#E3BF1F",
+    "hex": "#E3BF1F"
+  },
+  {
+    "name": "carbon fiber sand",
+    "value": "#7a6f58",
+    "hex": "#7A6F58"
+  },
+  {
+    "name": "glitter black",
+    "value": "#707372",
+    "hex": "#707372"
+  },
+  {
+    "name": "glitter blue",
+    "value": "#006298",
+    "hex": "#006298"
+  },
+  {
+    "name": "glitter orange",
+    "value": "#FF7F41",
+    "hex": "#FF7F41"
+  },
+  {
+    "name": "glitter light grey",
+    "value": "#B2B4B2",
+    "hex": "#B2B4B2"
+  },
+  {
+    "name": "glitter light pink",
+    "value": "#CCA1A6",
+    "hex": "#CCA1A6"
+  },
+  {
+    "name": "glitter light purple",
+    "value": "#C6A1CF",
+    "hex": "#C6A1CF"
+  },
+  {
+    "name": "glitter light brown",
+    "value": "#DDA46F",
+    "hex": "#DDA46F"
+  },
+  {
+    "name": "glitter teal green",
+    "value": "#00685E",
+    "hex": "#00685E"
+  },
+  {
+    "name": "glitter purple pink",
+    "value": "#B580D1",
+    "hex": "#B580D1"
+  },
+  {
+    "name": "glitter olive green",
+    "value": "#708573",
+    "hex": "#708573"
+  },
+  {
+    "name": "glitter olive yellow",
+    "value": "#BBB323",
+    "hex": "#BBB323"
+  },
+  {
+    "name": "#light grey",
+    "value": "#C0C9CE",
+    "hex": "#C0C9CE"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "preset_name": "Standard 0.20",
+  "layer_height": 0.2,
+  "initial_layer_print_height": 0.2,
+  "wall_loops": 3,
+  "top_shell_layers": 5,
+  "bottom_shell_layers": 5,
+  "sparse_infill_density": "15%",
+  "enable_support": 0,
+  "brim_type": "no_brim",
+  "elephant_foot_compensation_mm": 0.2,
+  "notes": "v2.1 PIP hinge comb, Standard 0.20 mm. Print with engraved labels on the bed. No supports. Do not auto-arrange: the body and 12 leaves are already in their assembled print-in-place positions. A 0.20 mm elephant-foot compensation is recommended."
+}

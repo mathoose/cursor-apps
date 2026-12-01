@@ -1,0 +1,26 @@
+{
+ "bottom": {
+  "sliver_over75_area": 0.0,
+  "sliver_over75_n": 0,
+  "layers": 72,
+  "islands": []
+ },
+ "connector": {
+  "sliver_over75_area": 0.0,
+  "sliver_over75_n": 0,
+  "layers": 120,
+  "islands": []
+ },
+ "top_screw": {
+  "sliver_over75_area": 0.0033820916746073394,
+  "sliver_over75_n": 98,
+  "layers": 129,
+  "islands": []
+ },
+ "lid": {
+  "sliver_over75_area": 1.2729417028340652e-05,
+  "sliver_over75_n": 16,
+  "layers": 84,
+  "islands": []
+ }
+}

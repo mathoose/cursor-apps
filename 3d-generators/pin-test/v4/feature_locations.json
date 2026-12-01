@@ -1,0 +1,217 @@
+{
+ "P1P": {
+  "Bridge": {
+   "leaf A75 paddle (label pocket)": {
+    "lines": 199,
+    "z": [
+     1.4,
+     1.8
+    ]
+   },
+   "leaf A65 paddle (label pocket)": {
+    "lines": 159,
+    "z": [
+     1.4,
+     2.0
+    ]
+   },
+   "leaf A55 paddle (label pocket)": {
+    "lines": 203,
+    "z": [
+     1.4,
+     1.8
+    ]
+   },
+   "leaf A45 paddle (label pocket)": {
+    "lines": 208,
+    "z": [
+     1.4,
+     2.0
+    ]
+   },
+   "bar strip (label pocket)": {
+    "lines": 923,
+    "z": [
+     1.4,
+     2.0
+    ]
+   },
+   "leaf B45 paddle (label pocket)": {
+    "lines": 201,
+    "z": [
+     1.4,
+     2.0
+    ]
+   },
+   "leaf B55 paddle (label pocket)": {
+    "lines": 200,
+    "z": [
+     1.4,
+     1.8
+    ]
+   },
+   "leaf B65 paddle (label pocket)": {
+    "lines": 173,
+    "z": [
+     1.4,
+     2.0
+    ]
+   },
+   "leaf B75 paddle (label pocket)": {
+    "lines": 195,
+    "z": [
+     1.4,
+     1.8
+    ]
+   }
+  },
+  "Overhang wall": {
+   "hinge B65": {
+    "lines": 14,
+    "z": [
+     1.8,
+     4.0
+    ]
+   },
+   "hinge B75": {
+    "lines": 12,
+    "z": [
+     1.8,
+     3.6
+    ]
+   },
+   "hinge A75": {
+    "lines": 14,
+    "z": [
+     1.8,
+     3.6
+    ]
+   },
+   "hinge A65": {
+    "lines": 14,
+    "z": [
+     1.8,
+     4.0
+    ]
+   }
+  }
+ },
+ "U1": {
+  "Bridge": {
+   "leaf B65 paddle (label pocket)": {
+    "lines": 285,
+    "z": [
+     1.25,
+     2.05
+    ]
+   },
+   "leaf B55 paddle (label pocket)": {
+    "lines": 243,
+    "z": [
+     1.25,
+     1.85
+    ]
+   },
+   "leaf B45 paddle (label pocket)": {
+    "lines": 231,
+    "z": [
+     1.25,
+     2.05
+    ]
+   },
+   "bar strip (label pocket)": {
+    "lines": 1493,
+    "z": [
+     1.25,
+     2.05
+    ]
+   },
+   "leaf A45 paddle (label pocket)": {
+    "lines": 209,
+    "z": [
+     1.25,
+     2.05
+    ]
+   },
+   "leaf A65 paddle (label pocket)": {
+    "lines": 277,
+    "z": [
+     1.25,
+     2.05
+    ]
+   },
+   "hinge A45": {
+    "lines": 1,
+    "z": [
+     1.45,
+     1.45
+    ]
+   },
+   "leaf A55 paddle (label pocket)": {
+    "lines": 229,
+    "z": [
+     1.45,
+     1.85
+    ]
+   },
+   "leaf A75 paddle (label pocket)": {
+    "lines": 217,
+    "z": [
+     1.45,
+     1.85
+    ]
+   },
+   "leaf B75 paddle (label pocket)": {
+    "lines": 207,
+    "z": [
+     1.45,
+     2.05
+    ]
+   },
+   "hinge A75": {
+    "lines": 1,
+    "z": [
+     1.65,
+     1.65
+    ]
+   },
+   "hinge B75": {
+    "lines": 1,
+    "z": [
+     1.85,
+     1.85
+    ]
+   }
+  },
+  "Overhang wall": {
+   "hinge B65": {
+    "lines": 14,
+    "z": [
+     1.85,
+     4.05
+    ]
+   },
+   "hinge B75": {
+    "lines": 18,
+    "z": [
+     1.85,
+     3.65
+    ]
+   },
+   "hinge A75": {
+    "lines": 20,
+    "z": [
+     1.85,
+     3.65
+    ]
+   },
+   "hinge A65": {
+    "lines": 10,
+    "z": [
+     1.85,
+     4.05
+    ]
+   }
+  }
+ }
+}

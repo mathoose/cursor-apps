@@ -1,0 +1,518 @@
+{
+  "version": 3,
+  "parent_test": "shelf-test/v2 (printed 2/4/6\u00b0 Z-draft coupon)",
+  "male_drafts_deg": [
+    2.5,
+    3.0,
+    3.5
+  ],
+  "female_drafts_deg": [
+    0.5,
+    1.0,
+    1.5
+  ],
+  "angle_convention": "Through-thickness Z-draft per wall, identical to v2. Top is larger, bottom narrower. Keys print narrow-end-down. Plan-view flank is a constant 25\u00b0. Uniform 0.15 mm per-side clearance at every height. This is not the GridShelf Y-leg 22.62\u00b0 plan-view bowtie angle.",
+  "convention_warning": "Ranges were swapped at the user's request so males are 2.5\u20133.5\u00b0 and females are 0.5\u20131.5\u00b0. That is the same mismatch direction as the printed press fits (steeper male into shallower female). Three pairs sit within 0.0004 mm/side of the 4-in-2 result of \u22120.018 mm/side: 3.5\u00b0 in 1.5\u00b0 (\u22120.018), 3.0\u00b0 in 1.0\u00b0 (\u22120.018), and 2.5\u00b0 in 0.5\u00b0 (\u22120.018). None is meaningfully tighter; tan() makes a 2\u00b0 mismatch almost identical at these angles. The next tighter band is a 2.5\u20133\u00b0 mismatch: 3.0\u00b0 in 0.5\u00b0 and 3.5\u00b0 in 1.0\u00b0 at \u22120.060 mm/side.",
+  "recorded_v2_results": {
+    "male_4_in_female_2": {
+      "result": "best fit; press fit; could be just slightly tighter",
+      "predicted_top_gap_mm_per_side": -0.018029003768460894
+    },
+    "male_6_in_female_4": {
+      "result": "decent; still a little loose; also a press fit",
+      "predicted_top_gap_mm_per_side": -0.01885163194639705
+    },
+    "note": "Ranges were swapped so males are 2.5\u20133.5\u00b0 and females are 0.5\u20131.5\u00b0, the same mismatch direction as these press fits. The pair closest to the 4-in-2 result (\u22120.018 mm/side) is 3.5\u00b0 male in 1.5\u00b0 female (\u22120.018 mm/side). No pair is only slightly tighter than 4-in-2; the next tighter band is 3\u00b0 in 0.5\u00b0 and 3.5\u00b0 in 1\u00b0 at ~\u22120.060 mm/side."
+  },
+  "y_leg_implication": "The winning mechanism is a through-thickness Z-draft with a ~2\u00b0 male-over-female mismatch and ~0.018 mm/side top interference, not the GridShelf plan-view 22.62\u00b0 constant-profile bowtie. The v6.6 seam Y-leg has been reverted to the previous two short floored pockets and will not be redesigned until exact test-model settings are provided.",
+  "dimensions": {
+    "plan_angle_deg": 25.0,
+    "waist_mm_at_bottom": 6.0,
+    "wing_mm_at_bottom": 6.0,
+    "key_length_mm_at_bottom": 12.0,
+    "tip_mm_at_bottom": 11.595691897859982,
+    "clearance_per_side_mm": 0.15,
+    "key_thickness_mm": 4.8,
+    "pocket_depth_mm": 5.0,
+    "shelf_thickness_mm": 8.0,
+    "bottom_chamfer_mm": 0.5,
+    "waist_fillet_mm": 1.0,
+    "pitch_mm": 20.0,
+    "end_margin_mm": 12.0,
+    "side_length_mm": 64.0,
+    "side_body_depth_mm": 22.0,
+    "pocket_centers_mm": [
+      12.0,
+      32.0,
+      52.0
+    ],
+    "label_height_mm": 6.5,
+    "label_stroke_mm": 1.0,
+    "label_font": "Barlow Condensed Black; sides 6.5 mm cap / 1.22 mm stem; keys 4.1 mm cap / 0.77 mm stem along the long axis (1 mm outline margin)",
+    "label_fits": {
+      "_key_style": {
+        "cap_mm": 4.1000000000000085,
+        "stroke_mm": 0.7716200000000016,
+        "ox": 0.0,
+        "oy": 0.0,
+        "rot": -90.0,
+        "margin_mm": 1.0
+      },
+      "key_2.5": {
+        "text": "2.5\u00b0",
+        "cap_mm": 4.1000000000000085,
+        "stroke_mm": 0.7716200000000016,
+        "ox": 0.0,
+        "oy": 0.0,
+        "rot": -90.0,
+        "margin_mm": 1.0
+      },
+      "key_3": {
+        "text": "3\u00b0",
+        "cap_mm": 4.1000000000000085,
+        "stroke_mm": 0.7716200000000016,
+        "ox": 0.0,
+        "oy": 0.0,
+        "rot": -90.0,
+        "margin_mm": 1.0
+      },
+      "key_3.5": {
+        "text": "3.5\u00b0",
+        "cap_mm": 4.1000000000000085,
+        "stroke_mm": 0.7716200000000016,
+        "ox": 0.0,
+        "oy": 0.0,
+        "rot": -90.0,
+        "margin_mm": 1.0
+      },
+      "side_A_BOTTOM": {
+        "text": "BOTTOM A",
+        "cap_mm": 6.5,
+        "stroke_mm": 1.2233
+      },
+      "side_A_0.5": {
+        "text": "0.5\u00b0",
+        "cap_mm": 6.5,
+        "stroke_mm": 1.2233
+      },
+      "side_A_1": {
+        "text": "1\u00b0",
+        "cap_mm": 6.5,
+        "stroke_mm": 1.2233
+      },
+      "side_A_1.5": {
+        "text": "1.5\u00b0",
+        "cap_mm": 6.5,
+        "stroke_mm": 1.2233
+      },
+      "side_B_BOTTOM": {
+        "text": "BOTTOM B",
+        "cap_mm": 6.5,
+        "stroke_mm": 1.2233
+      },
+      "side_B_0.5": {
+        "text": "0.5\u00b0",
+        "cap_mm": 6.5,
+        "stroke_mm": 1.2233
+      },
+      "side_B_1": {
+        "text": "1\u00b0",
+        "cap_mm": 6.5,
+        "stroke_mm": 1.2233
+      },
+      "side_B_1.5": {
+        "text": "1.5\u00b0",
+        "cap_mm": 6.5,
+        "stroke_mm": 1.2233
+      }
+    },
+    "label_depth_mm": 0.5,
+    "label_face": "bottom only, mirrored in X, printed on the bed",
+    "sizes_by_male_draft": {
+      "male_2p5deg": {
+        "bottom_width_x_mm": 11.592329320000001,
+        "bottom_length_y_mm": 12.0,
+        "top_width_x_mm": 12.01137332,
+        "top_length_y_mm": 12.41914506
+      },
+      "male_3deg": {
+        "bottom_width_x_mm": 11.592329320000001,
+        "bottom_length_y_mm": 12.0,
+        "top_width_x_mm": 12.0953417,
+        "top_length_y_mm": 12.50311468
+      },
+      "male_3p5deg": {
+        "bottom_width_x_mm": 11.592329320000001,
+        "bottom_length_y_mm": 12.0,
+        "top_width_x_mm": 12.17938692,
+        "top_length_y_mm": 12.58716116
+      }
+    },
+    "z_play_mm": 0.20000000000000018
+  },
+  "meshes": [
+    {
+      "name": "bowtie_key_2p5deg",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 734,
+      "vertices": 369,
+      "volume_mm3": 520.2385203323355,
+      "extents_mm": [
+        12.010969161987305,
+        12.419144630432129,
+        4.800000190734863
+      ],
+      "bounds_min": [
+        -6.005484580993652,
+        -6.2095723152160645,
+        0.0
+      ],
+      "bounds_max": [
+        6.005484580993652,
+        6.2095723152160645,
+        4.800000190734863
+      ]
+    },
+    {
+      "name": "bowtie_key_3deg",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 510,
+      "vertices": 257,
+      "volume_mm3": 528.0592131685613,
+      "extents_mm": [
+        12.09483814239502,
+        12.503114700317383,
+        4.800000190734863
+      ],
+      "bounds_min": [
+        -6.04741907119751,
+        -6.251557350158691,
+        0.0
+      ],
+      "bounds_max": [
+        6.04741907119751,
+        6.251557350158691,
+        4.800000190734863
+      ]
+    },
+    {
+      "name": "bowtie_key_3p5deg",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 764,
+      "vertices": 384,
+      "volume_mm3": 530.2613551240656,
+      "extents_mm": [
+        12.178783416748047,
+        12.58716106414795,
+        4.800000190734863
+      ],
+      "bounds_min": [
+        -6.089391708374023,
+        -6.293580532073975,
+        0.0
+      ],
+      "bounds_max": [
+        6.089391708374023,
+        6.293580532073975,
+        4.800000190734863
+      ]
+    },
+    {
+      "name": "side_A_lower_lip",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 2946,
+      "vertices": 1475,
+      "volume_mm3": 10765.57106115612,
+      "extents_mm": [
+        64.0,
+        26.0,
+        8.0
+      ],
+      "bounds_min": [
+        0.0,
+        -22.0,
+        0.0
+      ],
+      "bounds_max": [
+        64.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "name": "side_B_upper_rebate",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 2976,
+      "vertices": 1490,
+      "volume_mm3": 9667.060836549457,
+      "extents_mm": [
+        64.0,
+        22.0,
+        8.0
+      ],
+      "bounds_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_max": [
+        64.0,
+        22.0,
+        8.0
+      ]
+    }
+  ],
+  "fit": {
+    "male_2p5deg_in_female_0p5deg": {
+      "male_deg": 2.5,
+      "female_deg": 0.5,
+      "top_gap_mm_per_side": -0.017683560565215695,
+      "bottom_gap_mm_per_side": 0.12729285117346037,
+      "bottom": {
+        "key_inside_pocket": true,
+        "min_mm": 0.12713952515437013,
+        "max_mm": 0.1273858776739522,
+        "mean_mm": 0.12729219008439208,
+        "median_mm": 0.12729285977428081
+      },
+      "top": {
+        "key_inside_pocket": false,
+        "min_mm": 0.015917656377532553,
+        "max_mm": 0.0159368633372507,
+        "mean_mm": 0.01593628049686454,
+        "median_mm": 0.015936860000000053
+      },
+      "intersects_sides": true,
+      "intersection_volume_mm3": 0.039385816401317664,
+      "z_play_mm": 0.20000000000000018
+    },
+    "male_2p5deg_in_female_1deg": {
+      "male_deg": 2.5,
+      "female_deg": 1.0,
+      "top_gap_mm_per_side": 0.024211785694586513,
+      "bottom_gap_mm_per_side": 0.13296617931280857,
+      "bottom": {
+        "key_inside_pocket": true,
+        "min_mm": 0.13280602256551002,
+        "max_mm": 0.13306572217470675,
+        "mean_mm": 0.13296548724205812,
+        "median_mm": 0.13296618267804994
+      },
+      "top": {
+        "key_inside_pocket": true,
+        "min_mm": 0.025491334816351584,
+        "max_mm": 0.025522086106395662,
+        "mean_mm": 0.025521074085896087,
+        "median_mm": 0.02552208000000001
+      },
+      "intersects_sides": false,
+      "intersection_volume_mm3": 0.0,
+      "z_play_mm": 0.20000000000000018
+    },
+    "male_2p5deg_in_female_1p5deg": {
+      "male_deg": 2.5,
+      "female_deg": 1.5,
+      "top_gap_mm_per_side": 0.06611989757123934,
+      "bottom_gap_mm_per_side": 0.13864123612943866,
+      "bottom": {
+        "key_inside_pocket": true,
+        "min_mm": 0.13847423636910094,
+        "max_mm": 0.1387473401771144,
+        "mean_mm": 0.13864051676701272,
+        "median_mm": 0.13864124067031902
+      },
+      "top": {
+        "key_inside_pocket": true,
+        "min_mm": 0.0669129462282887,
+        "max_mm": 0.06699365879831849,
+        "mean_mm": 0.06699101045675095,
+        "median_mm": 0.06699365000000057
+      },
+      "intersects_sides": false,
+      "intersection_volume_mm3": 0.0,
+      "z_play_mm": 0.20000000000000018
+    },
+    "male_3deg_in_female_0p5deg": {
+      "male_deg": 3.0,
+      "female_deg": 0.5,
+      "top_gap_mm_per_side": -0.05966837516295562,
+      "bottom_gap_mm_per_side": 0.12160740753001642,
+      "bottom": {
+        "key_inside_pocket": true,
+        "min_mm": 0.12146092658944582,
+        "max_mm": 0.12172580588778728,
+        "mean_mm": 0.12160655775859593,
+        "median_mm": 0.12160740802615946
+      },
+      "top": {
+        "key_inside_pocket": false,
+        "min_mm": 0.0574150810178403,
+        "max_mm": 0.057484339362264436,
+        "mean_mm": 0.057481940415723264,
+        "median_mm": 0.05748433000000031
+      },
+      "intersects_sides": true,
+      "intersection_volume_mm3": 1.3094549246552323,
+      "z_play_mm": 0.20000000000000018
+    },
+    "male_3deg_in_female_1deg": {
+      "male_deg": 3.0,
+      "female_deg": 1.0,
+      "top_gap_mm_per_side": -0.01777302890315341,
+      "bottom_gap_mm_per_side": 0.12728073566936463,
+      "bottom": {
+        "key_inside_pocket": true,
+        "min_mm": 0.12712742161035848,
+        "max_mm": 0.12740590552937883,
+        "mean_mm": 0.12727984939335113,
+        "median_mm": 0.1272807310354267
+      },
+      "top": {
+        "key_inside_pocket": false,
+        "min_mm": 0.016006084401331104,
+        "max_mm": 0.016025401803824904,
+        "mean_mm": 0.01602468569833292,
+        "median_mm": 0.016025390827854924
+      },
+      "intersects_sides": true,
+      "intersection_volume_mm3": 0.04039264328336273,
+      "z_play_mm": 0.20000000000000018
+    },
+    "male_3deg_in_female_1p5deg": {
+      "male_deg": 3.0,
+      "female_deg": 1.5,
+      "top_gap_mm_per_side": 0.024135082973499422,
+      "bottom_gap_mm_per_side": 0.1329557924859947,
+      "bottom": {
+        "key_inside_pocket": true,
+        "min_mm": 0.13279564328894541,
+        "max_mm": 0.13308775730587305,
+        "mean_mm": 0.13295487226198557,
+        "median_mm": 0.13295578999999957
+      },
+      "top": {
+        "key_inside_pocket": true,
+        "min_mm": 0.02541552085519291,
+        "max_mm": 0.025458424649800408,
+        "mean_mm": 0.02544500933854188,
+        "median_mm": 0.025446180000000318
+      },
+      "intersects_sides": false,
+      "intersection_volume_mm3": 0.0,
+      "z_play_mm": 0.20000000000000018
+    },
+    "male_3p5deg_in_female_0p5deg": {
+      "male_deg": 3.5,
+      "female_deg": 0.5,
+      "top_gap_mm_per_side": -0.1016916113266825,
+      "bottom_gap_mm_per_side": 0.11591676096617841,
+      "bottom": {
+        "key_inside_pocket": true,
+        "min_mm": 0.11577713233443516,
+        "max_mm": 0.11595803535704909,
+        "mean_mm": 0.11591581455318549,
+        "median_mm": 0.11591676423908079
+      },
+      "top": {
+        "key_inside_pocket": false,
+        "min_mm": 0.09895048488243906,
+        "max_mm": 0.09906983000000036,
+        "mean_mm": 0.09906454148564177,
+        "median_mm": 0.0990698246693224
+      },
+      "intersects_sides": true,
+      "intersection_volume_mm3": 3.7549948313634967,
+      "z_play_mm": 0.20000000000000018
+    },
+    "male_3p5deg_in_female_1deg": {
+      "male_deg": 3.5,
+      "female_deg": 1.0,
+      "top_gap_mm_per_side": -0.059796265066880294,
+      "bottom_gap_mm_per_side": 0.12159008910552661,
+      "bottom": {
+        "key_inside_pocket": true,
+        "min_mm": 0.12144362612547006,
+        "max_mm": 0.12163684431586483,
+        "mean_mm": 0.12158911481823985,
+        "median_mm": 0.12159009000000066
+      },
+      "top": {
+        "key_inside_pocket": false,
+        "min_mm": 0.0575414834907153,
+        "max_mm": 0.05761089000000032,
+        "mean_mm": 0.0576078017044515,
+        "median_mm": 0.05761088550995201
+      },
+      "intersects_sides": true,
+      "intersection_volume_mm3": 1.3182581767521007,
+      "z_play_mm": 0.20000000000000018
+    },
+    "male_3p5deg_in_female_1p5deg": {
+      "male_deg": 3.5,
+      "female_deg": 1.5,
+      "top_gap_mm_per_side": -0.017888153190227463,
+      "bottom_gap_mm_per_side": 0.1272651459221567,
+      "bottom": {
+        "key_inside_pocket": true,
+        "min_mm": 0.12711184575477022,
+        "max_mm": 0.1273175196260002,
+        "mean_mm": 0.12726414725300558,
+        "median_mm": 0.12726515000000038
+      },
+      "top": {
+        "key_inside_pocket": false,
+        "min_mm": 0.016119870367796836,
+        "max_mm": 0.01613932126610873,
+        "mean_mm": 0.01613845037797648,
+        "median_mm": 0.01613930909637094
+      },
+      "intersects_sides": true,
+      "intersection_volume_mm3": 0.041607292864659855,
+      "z_play_mm": 0.20000000000000018
+    },
+    "sides": {
+      "intersects": false,
+      "intersection_volume_mm3": 0.0,
+      "designed_lap_clearance_mm": 0.2
+    },
+    "recorded_v2_cross_pairs": {
+      "male_4_in_female_2": {
+        "result": "best fit; press fit; could be just slightly tighter",
+        "predicted_top_gap_mm_per_side": -0.018029003768460894
+      },
+      "male_6_in_female_4": {
+        "result": "decent; still a little loose; also a press fit",
+        "predicted_top_gap_mm_per_side": -0.01885163194639705
+      },
+      "note": "Ranges were swapped so males are 2.5\u20133.5\u00b0 and females are 0.5\u20131.5\u00b0, the same mismatch direction as these press fits. The pair closest to the 4-in-2 result (\u22120.018 mm/side) is 3.5\u00b0 male in 1.5\u00b0 female (\u22120.018 mm/side). No pair is only slightly tighter than 4-in-2; the next tighter band is 3\u00b0 in 0.5\u00b0 and 3.5\u00b0 in 1\u00b0 at ~\u22120.060 mm/side."
+    }
+  },
+  "print_settings": {
+    "material": "generic PLA (or the PLA you will use for production)",
+    "printer": "Bambu P1P",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "profile": "0.20 Standard",
+    "supports": "none",
+    "orientation": {
+      "keys": "Narrow end and label on the bed (small face down). Walls flare out 2.5\u00b0, 3\u00b0, or 3.5\u00b0 \u2014 no supports. The 0.5 mm chamfer is on the bed face and is the insertion lead-in.",
+      "sides": "Labels on the bed, pockets facing up (wide opening on top). Pocket walls flare out 0.5\u20131.5\u00b0 into the cavity; still no supports. A 0.8 mm chamfer on the top outer edge marks the top without putting text there."
+    },
+    "elephant_foot_compensation": "Leave the slicer default. Models already have a 0.5 mm \u00d7 45\u00b0 chamfer on the bed face of each key and on each pocket mouth."
+  }
+}

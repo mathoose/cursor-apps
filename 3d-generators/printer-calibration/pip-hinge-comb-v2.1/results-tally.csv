@@ -1,0 +1,13 @@
+leaf_id,side,angle_deg_from_vertical,engagement_mm,broke_free,break_free_force,swings_90,swing_feel,wobble,printer,filament,date,notes
+shallow-45,shallow,45,1.5,,,,,,,Elegoo PLA,,
+shallow-50,shallow,50,1.5,,,,,,,Elegoo PLA,,
+shallow-55,shallow,55,1.5,,,,,,,Elegoo PLA,,
+shallow-60,shallow,60,1.5,,,,,,,Elegoo PLA,,
+shallow-65,shallow,65,1.5,,,,,,,Elegoo PLA,,
+shallow-70,shallow,70,1.5,,,,,,,Elegoo PLA,,
+deep-45,deep,45,3.0,,,,,,,Elegoo PLA,,
+deep-50,deep,50,3.0,,,,,,,Elegoo PLA,,
+deep-55,deep,55,3.0,,,,,,,Elegoo PLA,,
+deep-60,deep,60,3.0,,,,,,,Elegoo PLA,,
+deep-65,deep,65,3.0,,,,,,,Elegoo PLA,,
+deep-70,deep,70,3.0,,,,,,,Elegoo PLA,,

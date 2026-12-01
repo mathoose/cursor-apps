@@ -1,0 +1,38 @@
+How to send overhang test v4 to the Snapmaker U1
+================================================
+
+Use this file only:
+  overhang_test_v4_S_U1_PLA_0.2mm.gcode
+
+Do NOT send or open the .gcode.3mf on the U1. That file is a project
+bundle (BambuStudio-branded 3mf). The U1 prints G-code. If you open the
+3mf in Snapmaker Orca as a project and re-slice, the default process is
+by layer and all six posts print together.
+
+This G-code is already sliced: Snapmaker U1 0.4 nozzle, 0.20 Standard,
+Generic PLA, Textured PEI, bed 55 C, supports off, print by object,
+order 65, 70, 75, 80, 82, 84.
+
+Option A — USB (most reliable)
+  1. Copy the .gcode file onto a USB flash drive (USB 2.0 or faster,
+     formatted FAT32 or exFAT).
+  2. Plug it into the USB port on the back of the U1.
+  3. On the touchscreen, open the USB files, select this .gcode, and
+     start the print. Do not pick a .3mf.
+
+Option B — Snapmaker Orca over Wi-Fi
+  1. In Snapmaker Orca use File > Import or just copy the .gcode to
+     the printer with Upload / Upload and Print if your version can
+     send a pre-sliced G-code. Prefer Export G-code to USB if you are
+     not sure.
+  2. Do not "Open Project" on the .gcode.3mf and click Slice again.
+
+Option C — Fluidd (same Wi-Fi as the printer)
+  1. Open the printer's IP address in a browser (Fluidd).
+  2. Upload the .gcode on the Jobs page and print it.
+
+If the printer says "Invalid gcode" or "Unrecognized G-code Commands":
+  you are probably sending the .3mf zip, or an older G-code that had
+  extra text before the "; HEADER_BLOCK_START" line. Use this updated
+  .gcode file, which starts with that header exactly as Snapmaker Orca
+  writes it.

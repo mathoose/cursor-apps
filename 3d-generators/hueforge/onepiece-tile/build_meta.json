@@ -1,0 +1,38 @@
+{
+  "width_mm": 190.07391763463568,
+  "height_mm": 150.0,
+  "total_z_mm": 2.6399999999999997,
+  "base_mm": 0.96,
+  "max_relief_mm": 1.68,
+  "nx": 1057,
+  "ny": 834,
+  "dx_mm": 0.1799942401843141,
+  "dy_mm": 0.18007202881152462,
+  "triangles": 1771006,
+  "stl_bytes": 88550384,
+  "watertight": true,
+  "extents": [
+    190.07391357421875,
+    150.0,
+    2.640000104904175
+  ],
+  "swaps": [
+    {
+      "filament": "Elegoo PLA Black",
+      "start_z": 0.0,
+      "layer": 1
+    },
+    {
+      "filament": "Elegoo PLA Grey",
+      "start_z": 0.96,
+      "layer": 7
+    },
+    {
+      "filament": "Elegoo PLA White",
+      "start_z": 1.52,
+      "layer": 14
+    }
+  ],
+  "chosen_grey": "Elegoo PLA Grey #747C7E TD 2.5",
+  "corner_radius_mm": 2.0
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Riri",
+  "source": "riri_2_grass_bandana.jpg",
+  "why": "Same cutout as the previous test magnet (riri_2, front-facing bust).",
+  "width_mm": 64.0,
+  "height_mm": 62.05880425524598,
+  "total_z_mm": 1.8399999999999999,
+  "base_mm": 0.64,
+  "max_relief_mm": 1.2,
+  "n_relief": 15,
+  "nx": 428,
+  "ny": 415,
+  "dx_mm": 0.14988290398126464,
+  "dy_mm": 0.14990049337015937,
+  "triangles": 519896,
+  "stl_bytes": 25994884,
+  "watertight": true,
+  "is_volume": true,
+  "extents": [
+    63.69716785848141,
+    61.65704487264156,
+    1.840000033378601
+  ],
+  "volume_mm3": 3096.102917363614,
+  "delta_e76": 13.668387427265106,
+  "stack": [
+    {
+      "name": "Elegoo PLA Black",
+      "hex": "#000000",
+      "td": 0.1,
+      "start_z": 0.0,
+      "layer": 1
+    },
+    {
+      "name": "Bambu Lab PLA Matte Caramel",
+      "hex": "#AE835B",
+      "td": 1.5,
+      "start_z": 0.64,
+      "layer": 5
+    },
+    {
+      "name": "Sunlu PLA Beige",
+      "hex": "#F0E0D6",
+      "td": 7.6,
+      "start_z": 1.04,
+      "layer": 10
+    }
+  ],
+  "counts": [
+    5,
+    10
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "shared_top": {
+    "waist_mm": 7.0292,
+    "tip_mm": 11.2873,
+    "span_mm": 12.6713
+  },
+  "nominal_bowtie_floor_of_4deg_key": {
+    "waist_mm": 6.3572,
+    "tip_mm": 11.2873,
+    "span_mm": 12.0
+  },
+  "keys": {
+    "0.0": {
+      "draft_deg": 0.0,
+      "floor": {
+        "waist_mm": 7.0292,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6713
+      },
+      "mid": {
+        "waist_mm": 7.0292,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6713
+      },
+      "top": {
+        "waist_mm": 7.0292,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6713
+      },
+      "thickness_mm": 4.8,
+      "floor_offset_from_nominal_mm_per_side": 0.335649,
+      "top_offset_from_nominal_mm_per_side": 0.335649
+    },
+    "0.5": {
+      "draft_deg": 0.5,
+      "floor": {
+        "waist_mm": 6.9453,
+        "tip_mm": 11.2873,
+        "span_mm": 12.5875
+      },
+      "mid": {
+        "waist_mm": 6.9872,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6294
+      },
+      "top": {
+        "waist_mm": 7.0292,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6713
+      },
+      "thickness_mm": 4.8,
+      "floor_offset_from_nominal_mm_per_side": 0.29376,
+      "top_offset_from_nominal_mm_per_side": 0.335649
+    },
+    "1.0": {
+      "draft_deg": 1.0,
+      "floor": {
+        "waist_mm": 6.8614,
+        "tip_mm": 11.2873,
+        "span_mm": 12.5037
+      },
+      "mid": {
+        "waist_mm": 6.9453,
+        "tip_mm": 11.2873,
+        "span_mm": 12.5875
+      },
+      "top": {
+        "waist_mm": 7.0292,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6713
+      },
+      "thickness_mm": 4.8,
+      "floor_offset_from_nominal_mm_per_side": 0.251864,
+      "top_offset_from_nominal_mm_per_side": 0.335649
+    },
+    "1.5": {
+      "draft_deg": 1.5,
+      "floor": {
+        "waist_mm": 6.7775,
+        "tip_mm": 11.2873,
+        "span_mm": 12.4199
+      },
+      "mid": {
+        "waist_mm": 6.9034,
+        "tip_mm": 11.2873,
+        "span_mm": 12.5456
+      },
+      "top": {
+        "waist_mm": 7.0292,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6713
+      },
+      "thickness_mm": 4.8,
+      "floor_offset_from_nominal_mm_per_side": 0.209956,
+      "top_offset_from_nominal_mm_per_side": 0.335649
+    },
+    "2.0": {
+      "draft_deg": 2.0,
+      "floor": {
+        "waist_mm": 6.6936,
+        "tip_mm": 11.2873,
+        "span_mm": 12.3361
+      },
+      "mid": {
+        "waist_mm": 6.8614,
+        "tip_mm": 11.2873,
+        "span_mm": 12.5037
+      },
+      "top": {
+        "waist_mm": 7.0292,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6713
+      },
+      "thickness_mm": 4.8,
+      "floor_offset_from_nominal_mm_per_side": 0.168029,
+      "top_offset_from_nominal_mm_per_side": 0.335649
+    },
+    "2.5": {
+      "draft_deg": 2.5,
+      "floor": {
+        "waist_mm": 6.6096,
+        "tip_mm": 11.2873,
+        "span_mm": 12.2522
+      },
+      "mid": {
+        "waist_mm": 6.8194,
+        "tip_mm": 11.2873,
+        "span_mm": 12.4617
+      },
+      "top": {
+        "waist_mm": 7.0292,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6713
+      },
+      "thickness_mm": 4.8,
+      "floor_offset_from_nominal_mm_per_side": 0.126076,
+      "top_offset_from_nominal_mm_per_side": 0.335649
+    },
+    "3.0": {
+      "draft_deg": 3.0,
+      "floor": {
+        "waist_mm": 6.5256,
+        "tip_mm": 11.2873,
+        "span_mm": 12.1682
+      },
+      "mid": {
+        "waist_mm": 6.7774,
+        "tip_mm": 11.2873,
+        "span_mm": 12.4197
+      },
+      "top": {
+        "waist_mm": 7.0292,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6713
+      },
+      "thickness_mm": 4.8,
+      "floor_offset_from_nominal_mm_per_side": 0.084091,
+      "top_offset_from_nominal_mm_per_side": 0.335649
+    },
+    "3.5": {
+      "draft_deg": 3.5,
+      "floor": {
+        "waist_mm": 6.4415,
+        "tip_mm": 11.2873,
+        "span_mm": 12.0841
+      },
+      "mid": {
+        "waist_mm": 6.7353,
+        "tip_mm": 11.2873,
+        "span_mm": 12.3777
+      },
+      "top": {
+        "waist_mm": 7.0292,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6713
+      },
+      "thickness_mm": 4.8,
+      "floor_offset_from_nominal_mm_per_side": 0.042068,
+      "top_offset_from_nominal_mm_per_side": 0.335649
+    },
+    "4.0": {
+      "draft_deg": 4.0,
+      "floor": {
+        "waist_mm": 6.3572,
+        "tip_mm": 11.2873,
+        "span_mm": 12.0
+      },
+      "mid": {
+        "waist_mm": 6.6932,
+        "tip_mm": 11.2873,
+        "span_mm": 12.3356
+      },
+      "top": {
+        "waist_mm": 7.0292,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6713
+      },
+      "thickness_mm": 4.8,
+      "floor_offset_from_nominal_mm_per_side": 0.0,
+      "top_offset_from_nominal_mm_per_side": 0.335649
+    }
+  },
+  "sockets": {
+    "0.5": {
+      "draft_deg": 0.5,
+      "floor": {
+        "waist_mm": 7.0419,
+        "tip_mm": 11.2873,
+        "span_mm": 12.684
+      },
+      "mid": {
+        "waist_mm": 7.0838,
+        "tip_mm": 11.2873,
+        "span_mm": 12.7259
+      },
+      "key_top": {
+        "waist_mm": 7.1258,
+        "tip_mm": 11.2873,
+        "span_mm": 12.7678
+      },
+      "mouth": {
+        "waist_mm": 7.1293,
+        "tip_mm": 11.2873,
+        "span_mm": 12.7713
+      },
+      "depth_mm": 5.0,
+      "floor_offset_from_nominal_mm_per_side": 0.342014,
+      "key_top_offset_from_nominal_mm_per_side": 0.383903,
+      "mouth_offset_from_nominal_mm_per_side": 0.385649
+    },
+    "1.0": {
+      "draft_deg": 1.0,
+      "floor": {
+        "waist_mm": 6.9546,
+        "tip_mm": 11.2873,
+        "span_mm": 12.5967
+      },
+      "mid": {
+        "waist_mm": 7.0384,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6805
+      },
+      "key_top": {
+        "waist_mm": 7.1223,
+        "tip_mm": 11.2873,
+        "span_mm": 12.7643
+      },
+      "mouth": {
+        "waist_mm": 7.1293,
+        "tip_mm": 11.2873,
+        "span_mm": 12.7713
+      },
+      "depth_mm": 5.0,
+      "floor_offset_from_nominal_mm_per_side": 0.298373,
+      "key_top_offset_from_nominal_mm_per_side": 0.382158,
+      "mouth_offset_from_nominal_mm_per_side": 0.385649
+    },
+    "1.5": {
+      "draft_deg": 1.5,
+      "floor": {
+        "waist_mm": 6.8672,
+        "tip_mm": 11.2873,
+        "span_mm": 12.5094
+      },
+      "mid": {
+        "waist_mm": 6.993,
+        "tip_mm": 11.2873,
+        "span_mm": 12.6351
+      },
+      "key_top": {
+        "waist_mm": 7.1188,
+        "tip_mm": 11.2873,
+        "span_mm": 12.7608
+      },
+      "mouth": {
+        "waist_mm": 7.1293,
+        "tip_mm": 11.2873,
+        "span_mm": 12.7713
+      },
+      "depth_mm": 5.0,
+      "floor_offset_from_nominal_mm_per_side": 0.254719,
+      "key_top_offset_from_nominal_mm_per_side": 0.380412,
+      "mouth_offset_from_nominal_mm_per_side": 0.385649
+    },
+    "2.0": {
+      "draft_deg": 2.0,
+      "floor": {
+        "waist_mm": 6.7797,
+        "tip_mm": 11.2873,
+        "span_mm": 12.4221
+      },
+      "mid": {
+        "waist_mm": 6.9475,
+        "tip_mm": 11.2873,
+        "span_mm": 12.5897
+      },
+      "key_top": {
+        "waist_mm": 7.1153,
+        "tip_mm": 11.2873,
+        "span_mm": 12.7573
+      },
+      "mouth": {
+        "waist_mm": 7.1293,
+        "tip_mm": 11.2873,
+        "span_mm": 12.7713
+      },
+      "depth_mm": 5.0,
+      "floor_offset_from_nominal_mm_per_side": 0.211045,
+      "key_top_offset_from_nominal_mm_per_side": 0.378665,
+      "mouth_offset_from_nominal_mm_per_side": 0.385649
+    }
+  },
+  "notes": "All nine keys share the same top profile (the printed 4\u00b0 key's top). The 0\u00b0 key is a straight prism of that top size. All four sockets share the same mouth at z = 5.0 mm (shared key top + 0.05 mm/side). 25\u00b0 plan flank, 1 mm waist fillet. Key thickness 4.8 mm; pocket depth 5.0 mm. Keys were not lengthened.",
+  "shared_mouth": {
+    "waist_mm": 7.1293,
+    "tip_mm": 11.2873,
+    "span_mm": 12.7713
+  },
+  "top_clearance_mm_per_side": 0.05,
+  "key_top_offset_from_nominal_mm_per_side": 0.33564869732885,
+  "mouth_offset_from_nominal_mm_per_side": 0.38564869732885
+}

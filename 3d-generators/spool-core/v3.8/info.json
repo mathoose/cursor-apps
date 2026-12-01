@@ -1,0 +1,68 @@
+{
+  "version": "v3.8",
+  "infos": {
+    "top": {
+      "z_stop": 14.03749879650509,
+      "z_top": 26.03749879650509,
+      "r_core": 40.1
+    },
+    "lid": {
+      "r_out": 44.400000000000006,
+      "z_top": 15.2,
+      "r_mouth": 42.400000000000006
+    }
+  },
+  "lid": {
+    "tris": 47718,
+    "watertight": true,
+    "volume": 25721.5,
+    "extent": [
+      88.8,
+      88.8,
+      15.2
+    ],
+    "bodies": 1
+  },
+  "top_screw": {
+    "tris": 44572,
+    "watertight": true,
+    "volume": 17197.0,
+    "extent": [
+      88.4,
+      88.4,
+      26.04
+    ],
+    "bodies": 1
+  },
+  "bottom": {
+    "tris": 12560,
+    "watertight": true,
+    "volume": 22636.3,
+    "extent": [
+      89.0,
+      89.0,
+      14.4
+    ],
+    "bodies": 1
+  },
+  "connector": {
+    "tris": 12504,
+    "watertight": true,
+    "volume": 18298.4,
+    "extent": [
+      88.4,
+      88.4,
+      26.04
+    ],
+    "bodies": 1
+  },
+  "plate": {
+    "watertight": true,
+    "extent": [
+      185.7,
+      185.9,
+      26.04
+    ],
+    "bodies": 4
+  }
+}

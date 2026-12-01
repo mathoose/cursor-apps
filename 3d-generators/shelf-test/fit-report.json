@@ -1,0 +1,251 @@
+{
+  "dimensions": {
+    "angle_deg": 25.0,
+    "waist_mm": 6.0,
+    "wing_mm": 6.0,
+    "key_length_mm": 12.0,
+    "tip_mm": 11.595691897859982,
+    "pocket_clearance_per_side_mm": 0.15,
+    "key_thickness_mm": 4.8,
+    "pocket_depth_mm": 5.0,
+    "shelf_thickness_mm": 8.0,
+    "chamfer_mm": 0.5,
+    "waist_fillet_mm": 1.0,
+    "pitch_mm": 20.0,
+    "end_margin_mm": 12.0,
+    "side_length_mm": 64.0,
+    "side_body_depth_mm": 22.0,
+    "pocket_centers_mm": [
+      12.0,
+      32.0,
+      52.0
+    ],
+    "lap": {
+      "type": "shallow bottom lip, not a 4 mm half-lap",
+      "reason": "A 4 mm half-lap on an 8 mm shelf leaves only 0.8 mm of pocket in the lower tongue under a 5 mm / 4.8 mm key. The 2 mm lip sits under the 3 mm pocket floor, so the pockets stay in full-thickness material.",
+      "lip_thickness_mm": 2.0,
+      "lip_width_mm": 4.0,
+      "rebate_clearance_mm": 0.2
+    },
+    "z_play_mm": 0.20000000000000018
+  },
+  "meshes": [
+    {
+      "name": "bowtie_key",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 496,
+      "vertices": 250,
+      "volume_mm3": 494.32453584208133,
+      "extents_mm": [
+        11.569672584533691,
+        12.0,
+        4.800000190734863
+      ],
+      "bounds_min": [
+        -5.784836292266846,
+        -6.0,
+        0.0
+      ],
+      "bounds_max": [
+        5.784836292266846,
+        6.0,
+        4.800000190734863
+      ]
+    },
+    {
+      "name": "bowtie_key_c010",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 512,
+      "vertices": 258,
+      "volume_mm3": 505.97915065067986,
+      "extents_mm": [
+        11.681456565856934,
+        12.100000381469727,
+        4.800000190734863
+      ],
+      "bounds_min": [
+        -5.840728282928467,
+        -6.050000190734863,
+        0.0
+      ],
+      "bounds_max": [
+        5.840728282928467,
+        6.050000190734863,
+        4.800000190734863
+      ]
+    },
+    {
+      "name": "bowtie_key_c020",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 564,
+      "vertices": 284,
+      "volume_mm3": 482.5463805979826,
+      "extents_mm": [
+        11.43872356414795,
+        11.899999618530273,
+        4.800000190734863
+      ],
+      "bounds_min": [
+        -5.719361782073975,
+        -5.949999809265137,
+        0.0
+      ],
+      "bounds_max": [
+        5.719361782073975,
+        5.949999809265137,
+        4.800000190734863
+      ]
+    },
+    {
+      "name": "bowtie_key_c025",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 596,
+      "vertices": 300,
+      "volume_mm3": 471.03892025740583,
+      "extents_mm": [
+        11.281754493713379,
+        11.800000190734863,
+        4.800000190734863
+      ],
+      "bounds_min": [
+        -5.6408772468566895,
+        -5.900000095367432,
+        0.0
+      ],
+      "bounds_max": [
+        5.6408772468566895,
+        5.900000095367432,
+        4.800000190734863
+      ]
+    },
+    {
+      "name": "side_A_lower_lip",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 1824,
+      "vertices": 914,
+      "volume_mm3": 10910.129101365617,
+      "extents_mm": [
+        64.0,
+        26.0,
+        8.0
+      ],
+      "bounds_min": [
+        0.0,
+        -22.0,
+        0.0
+      ],
+      "bounds_max": [
+        64.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "name": "side_B_upper_rebate",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 2086,
+      "vertices": 1045,
+      "volume_mm3": 9812.156276131918,
+      "extents_mm": [
+        64.0,
+        22.0,
+        8.0
+      ],
+      "bounds_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_max": [
+        64.0,
+        22.0,
+        8.0
+      ]
+    }
+  ],
+  "fit": {
+    "c0.10": {
+      "key_inside_pocket": true,
+      "min_mm": 0.09987954371807502,
+      "max_mm": 0.1000856934524532,
+      "mean_mm": 0.0999993003108944,
+      "median_mm": 0.10000000049149782,
+      "intersects_sides": false,
+      "intersection_volume_mm3": 0.0,
+      "min_gap_3d_mm": 0.009999999999999787,
+      "z_play_mm": 0.20000000000000018
+    },
+    "c0.15": {
+      "key_inside_pocket": true,
+      "min_mm": 0.1498388303907275,
+      "max_mm": 0.15012708223058724,
+      "mean_mm": 0.14999983791365123,
+      "median_mm": 0.15000000000000038,
+      "intersects_sides": false,
+      "intersection_volume_mm3": 0.0,
+      "min_gap_3d_mm": 0.009999999999999787,
+      "z_play_mm": 0.20000000000000018
+    },
+    "c0.20": {
+      "key_inside_pocket": true,
+      "min_mm": 0.19999999291033357,
+      "max_mm": 0.20001264372079264,
+      "mean_mm": 0.20000003538491423,
+      "median_mm": 0.20000000000000018,
+      "intersects_sides": false,
+      "intersection_volume_mm3": 0.0,
+      "min_gap_3d_mm": 0.009999999999999787,
+      "z_play_mm": 0.20000000000000018
+    },
+    "c0.25": {
+      "key_inside_pocket": true,
+      "min_mm": 0.2499999888292302,
+      "max_mm": 0.25009689421878195,
+      "mean_mm": 0.25000047343483317,
+      "median_mm": 0.25,
+      "intersects_sides": false,
+      "intersection_volume_mm3": 0.0,
+      "min_gap_3d_mm": 0.009999999999999787,
+      "z_play_mm": 0.20000000000000018
+    },
+    "sides": {
+      "intersects": false,
+      "intersection_volume_mm3": 0.0,
+      "min_gap_3d_mm": 0.0,
+      "designed_lap_clearance_mm": 0.2
+    }
+  },
+  "print_settings": {
+    "material": "Elegoo PLA (or the PLA you will use for production)",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "top_bottom_layers": 5,
+    "infill_percent": 15,
+    "supports": "none",
+    "brim": "optional; keys are small and usually do not need one",
+    "elephant_foot_compensation": "leave the slicer default (often 0.075\u20130.2 mm); the models already have a 0.5 mm \u00d7 45\u00b0 chamfer on the bed face of each key and on each pocket mouth",
+    "orientation": {
+      "keys": "Flat on the bed, bowtie profile in XY, engraved label facing up. The 0.5 mm chamfer is on the bed face.",
+      "sides": "Flat on the bed, pockets facing up, so pocket walls are perimeters. Side A has the lip; Side B has the matching rebate on the underside."
+    }
+  }
+}

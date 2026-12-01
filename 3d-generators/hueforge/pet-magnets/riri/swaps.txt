@@ -1,0 +1,122 @@
+HueForge-style filament swap plan
+Magnet: Riri face cutout (test print)
+Source photo: riri_2_grass_bandana.jpg
+Why this photo: Same cutout as the previous test magnet (riri_2, front-facing bust).
+
+DIMENSIONS
+  X (width):   64.000 mm
+  Y (height):  62.059 mm
+  Z (total):   1.84 mm
+  Base:        0.64 mm  (4 x 0.16 mm, solid Elegoo PLA Black)
+  Max relief:  1.20 mm  (15 x 0.08 mm above the base)
+  Mesh:        428 x 415 vertices, 0.1499 x 0.1499 mm/vertex
+  STL:         magnet.stl, binary, 519,896 triangles, 24.8 MB
+  Extents:     63.697 x 61.657 x 1.840 mm
+  Watertight:  True    is_volume: True
+  Outline follows the dog's silhouette, cut through the full thickness
+  with clean vertical walls and a flat back for gluing a magnet.
+
+LAYER SCHEME (height range modifier in the slicer)
+  Z = 0.00 to 0.64 mm : 0.16 mm layers  (layers 1-4)
+  Z = 0.64 mm to end  : 0.08 mm layers  (layer 5 onward)
+  All swaps land on 0.64 + n*0.08 mm, i.e. real layer boundaries.
+
+  Layer 1 ends at 0.16 mm
+  Layer 2 ends at 0.32 mm
+  Layer 3 ends at 0.48 mm
+  Layer 4 ends at 0.64 mm
+  Layer 5 starts at 0.64 mm and ends at 0.72 mm
+  Layer k (k >= 5) starts at 0.64 + (k-5)*0.08 mm
+
+FILAMENT STACK (bottom to top, print face-up, 3 filaments, max 4)
+  Color-match: mean CIE Lab Delta-E 76 = 13.67 over the dog mask
+  (front-lit Beer-Lambert model, height assigned by luminance).
+
+  Filament                            Hex      TD    Start Z    Start layer
+  ----------------------------------- -------- ----- ---------- -----------
+  Elegoo PLA Black                    #000000  0.1     0.00 mm   layer 1    Solid base, 0.16 mm layers. Do not swap yet.
+  Bambu Lab PLA Matte Caramel         #AE835B  1.5     0.64 mm   layer 5    5 layers (0.40 mm).
+  Sunlu PLA Beige                     #F0E0D6  7.6     1.04 mm   layer 10   10 layers (0.80 mm), through Z=1.84 mm.
+
+SLICER COLOR CHANGES
+  Start the print with Elegoo PLA Black.
+  At layer 5  (Z = 0.64 mm, after the 0.64 mm base) : swap to Bambu Lab PLA Matte Caramel.
+  At layer 10  (Z = 1.04 mm) : swap to Sunlu PLA Beige.
+  Finish at layer 19 (Z = 1.84 mm).
+
+  In OrcaSlicer / Bambu / PrusaSlicer, a color change at layer N means
+  the new filament is used starting WITH that layer (the tool change
+  happens after the previous layer finishes). Set the height-range
+  modifier first so layers 1-4 are 0.16 mm and layer 5+ are 0.08 mm,
+  otherwise the layer numbers above will not match.
+
+PRINT SETTINGS (recommended)
+  Print face-up, flat back on the bed. No supports.
+  100% infill (solid) — HueForge color depends on solid layers.
+  0.08 mm layer height above the base (see height range modifier).
+  0.4 mm nozzle is fine; a 0.2 mm nozzle will hold finer fur texture.
+  A small brim or inner brim can help a magnet-sized part stay down.
+  After printing, glue a disc magnet to the flat back.
+
+PREDICTED LUMINANCE AT EACH HEIGHT
+  (front-lit model, HD = TD/10, T = 10^(-d/HD))
+  Z mm    After layer   Predicted lum   Predicted RGB
+   0.64     4               0.0          (  0,  0,  0)
+   0.72     5              97.1          (123, 93, 64)
+   0.80     6             125.5          (159,120, 83)
+   0.88     7             133.8          (170,128, 89)
+   0.96     8             136.2          (173,130, 90)
+   1.04     9             137.0          (174,131, 91)
+   1.12    10             156.3          (188,151,117)
+   1.20    11             171.4          (199,167,138)
+   1.28    12             183.3          (208,179,154)
+   1.36    13             192.7          (215,189,167)
+   1.44    14             200.0          (220,196,177)
+   1.52    15             205.7          (224,202,185)
+   1.60    16             210.2          (228,207,191)
+   1.68    17             213.8          (230,211,196)
+   1.76    18             216.6          (233,213,200)
+   1.84    19             218.7          (234,216,203)
+
+NOTES / CAVEATS
+  - TD values are published starting points and vary by spool/batch.
+    If midtones print too dark or too light, move a swap by one or two
+    0.08 mm layers and reprint this small test magnet.
+  - Front-lit hiding is much shorter than backlit TD (about TD/10).
+  - Height is assigned from luminance, so hue is only as good as the
+    chosen stack. Pink tongue (Finley) and very cool shadow tones will
+    snap to the nearest brown/tan/cream step.
+  - This STL was generated in Python (HueForge itself is not installed).
+    The color preview is a model, not a photograph of a real print.
+
+HUEFORGE PROJECT FILE
+  Open riri/riri.hfp with File > Open Project  (Ctrl+O / Command+O).
+  HueForge uses a 0.16 mm first layer, then 0.08 mm — it cannot represent
+  a 4 x 0.16 mm base. The .hfp keeps the same physical swap heights by
+  using 7 HueForge layers of Elegoo Black (1x0.16 + 6x0.08 = 0.64 mm).
+
+  If you RE-EXPORT the STL from HueForge, slice it the HueForge way:
+    first layer 0.16 mm, then 0.08 mm, 100% infill, no 4-layer modifier.
+    Use these HueForge layer numbers:
+      Start with Elegoo PLA Black
+      At HueForge layer  8 (starts 0.64 mm) -> Bambu Lab PLA Matte Caramel
+      At HueForge layer 13 (starts 1.04 mm) -> Sunlu PLA Beige
+      Finish at layer 22 / 1.84 mm
+    .hfp slider_values: [7, 12, 22]
+
+  If you print the existing riri_magnet.stl (or magnet.stl), keep your
+  4 x 0.16 mm height-range modifier and use the slicer layer numbers
+  in SLICER COLOR CHANGES above, not the HueForge numbers.
+
+NOTES / CAVEATS  (10-spool set, Elegoo Black base)
+  - Mean Lab Delta-E is 13.67. The earlier Elegoo-library test (Black /
+    Brown / Matte Beige / Beige) was 11.61. Riri will still read a little
+    paler/creamier than her real apricot; there is no mid-gold in this set
+    that quite matches it. Eyes and nose should print black.
+  - Elegoo White was tried as a highlight and looked chalky, so the top
+    color is your measured Sunlu Beige (TD 7.6) instead. White is in
+    my_spools_HueForge.json if you want to add it on the sliders.
+  - PolyLite Dark Grey Green was not used (olive green cast). Coffee Brown
+    and Wood Brown are nearly opaque in a single 0.08 mm layer and
+    posterized the midtones, so they are not in this stack.
+  - The color preview is a model, not a photograph of a real print.

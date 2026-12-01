@@ -1,0 +1,124 @@
+{
+ "P1P": {
+  "offset": [
+   128.0,
+   126.0
+  ],
+  "arcs_included": true,
+  "sides": {
+   "A": {
+    "clearance": 0.15,
+    "min_same_layer_gap_mm": 0.138,
+    "min_adjacent_layer_gap_mm": 0.002,
+    "min_bead_gap_3d_mm": 0.084,
+    "fused_hinges": []
+   }
+  },
+  "hinges": {
+   "A1": {
+    "same_layer_gap_mm": 0.139,
+    "same_layer_at_z": 10.0,
+    "adjacent_layer_gap_mm": 0.002,
+    "adjacent_at": [
+     3.4,
+     "bar over leaf"
+    ],
+    "bead_gap_3d_mm": 0.084
+   },
+   "A2": {
+    "same_layer_gap_mm": 0.142,
+    "same_layer_at_z": 10.0,
+    "adjacent_layer_gap_mm": 0.006,
+    "adjacent_at": [
+     8.0,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.087
+   },
+   "A3": {
+    "same_layer_gap_mm": 0.138,
+    "same_layer_at_z": 10.0,
+    "adjacent_layer_gap_mm": 0.017,
+    "adjacent_at": [
+     8.2,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.095
+   },
+   "A4": {
+    "same_layer_gap_mm": 0.142,
+    "same_layer_at_z": 10.0,
+    "adjacent_layer_gap_mm": 0.036,
+    "adjacent_at": [
+     6.8,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.109
+   }
+  },
+  "lines_in_no_body": 0,
+  "orphan_samples": []
+ },
+ "U1": {
+  "offset": [
+   135.5,
+   136.0
+  ],
+  "arcs_included": true,
+  "sides": {
+   "A": {
+    "clearance": 0.15,
+    "min_same_layer_gap_mm": 0.134,
+    "min_adjacent_layer_gap_mm": -1.0,
+    "min_bead_gap_3d_mm": -1.0,
+    "fused_hinges": [
+     "A1"
+    ]
+   }
+  },
+  "hinges": {
+   "A1": {
+    "same_layer_gap_mm": 0.134,
+    "same_layer_at_z": 5.05,
+    "adjacent_layer_gap_mm": -1.0,
+    "adjacent_at": [
+     3.05,
+     "bar over leaf"
+    ],
+    "bead_gap_3d_mm": -1.0
+   },
+   "A2": {
+    "same_layer_gap_mm": 0.144,
+    "same_layer_at_z": 3.45,
+    "adjacent_layer_gap_mm": 0.0,
+    "adjacent_at": [
+     2.45,
+     "bar over leaf"
+    ],
+    "bead_gap_3d_mm": 0.083
+   },
+   "A3": {
+    "same_layer_gap_mm": 0.138,
+    "same_layer_at_z": 2.85,
+    "adjacent_layer_gap_mm": 0.006,
+    "adjacent_at": [
+     2.25,
+     "bar over leaf"
+    ],
+    "bead_gap_3d_mm": 0.087
+   },
+   "A4": {
+    "same_layer_gap_mm": 0.14,
+    "same_layer_at_z": 4.65,
+    "adjacent_layer_gap_mm": 0.024,
+    "adjacent_at": [
+     3.25,
+     "bar over leaf"
+    ],
+    "bead_gap_3d_mm": 0.101
+   }
+  },
+  "lines_in_no_body": 0,
+  "orphan_samples": []
+ }
+}

@@ -1,0 +1,104 @@
+{
+  "Filaments": [
+    {
+      "Brand": "Elegoo",
+      "Color": "#000000",
+      "Name": "Black",
+      "Owned": true,
+      "Tags": [],
+      "Transmissivity": 0.1,
+      "Type": "PLA",
+      "uuid": "{287d6292-51dd-465c-83e2-c1974d65ac5e}"
+    },
+    {
+      "Brand": "Elegoo",
+      "Color": "#ffffff",
+      "Name": "White",
+      "Owned": true,
+      "Tags": [],
+      "Transmissivity": 4.9,
+      "Type": "PLA",
+      "uuid": "{233a5696-5021-4b97-b161-7e1052d9050a}"
+    },
+    {
+      "Brand": "Sunlu",
+      "Color": "#f0e0d6",
+      "Name": "Beige",
+      "Owned": true,
+      "Tags": [],
+      "Transmissivity": 7.6,
+      "Type": "PLA",
+      "uuid": "{b96248aa-61d0-5116-8434-e4db22cec0b2}"
+    },
+    {
+      "Brand": "Sunlu",
+      "Color": "#c2b29a",
+      "Name": "Oak",
+      "Owned": true,
+      "Tags": [],
+      "Transmissivity": 1.2,
+      "Type": "PLA",
+      "uuid": "{91336a2c-9999-57b3-9f12-a9ff82d572a0}"
+    },
+    {
+      "Brand": "Sunlu",
+      "Color": "#623412",
+      "Name": "Coffee Brown",
+      "Owned": true,
+      "Tags": [],
+      "Transmissivity": 0.29,
+      "Type": "PLA",
+      "uuid": "{3cfe85d6-aeba-5cf6-8cf4-6be7ca25c646}"
+    },
+    {
+      "Brand": "Sunlu Matte",
+      "Color": "#ed7334",
+      "Name": "Sunny Orange",
+      "Owned": true,
+      "Tags": [],
+      "Transmissivity": 2.7,
+      "Type": "PLA",
+      "uuid": "{a3ae8588-b3ad-5155-8b43-4f3559a26531}"
+    },
+    {
+      "Brand": "BambuLab Matte",
+      "Color": "#ae835b",
+      "Name": "Caramel",
+      "Owned": true,
+      "Tags": [],
+      "Transmissivity": 1.5,
+      "Type": "PLA",
+      "uuid": "{72c5c119-1473-56a1-a2d5-9682d2f83918}"
+    },
+    {
+      "Brand": "PolyLite",
+      "Color": "#c2ab72",
+      "Name": "Beige",
+      "Owned": true,
+      "Tags": [],
+      "Transmissivity": 1.5,
+      "Type": "PLA",
+      "uuid": "{ad10bf8e-91fc-a96f-7947-5ba679425019}"
+    },
+    {
+      "Brand": "PolyLite",
+      "Color": "#4c5f46",
+      "Name": "Dark Grey Green",
+      "Owned": true,
+      "Tags": [],
+      "Transmissivity": 0.1,
+      "Type": "PLA",
+      "uuid": "{ebe4ee64-ab8a-5956-80bb-76d125a486b4}"
+    },
+    {
+      "Brand": "PolyTerra",
+      "Color": "#ab7449",
+      "Name": "Wood Brown",
+      "Owned": true,
+      "Tags": [],
+      "Transmissivity": 0.2,
+      "Type": "PLA",
+      "uuid": "{8d1d6f8e-dabb-51da-b0e0-865f9d1d2197}"
+    }
+  ]
+}

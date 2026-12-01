@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+STL/
+stls/
+*.stl
+*.3mf
+*.gcode
+*.zip
+slice/**/out/
+slice/**/out_*/
+slice/**/log.txt

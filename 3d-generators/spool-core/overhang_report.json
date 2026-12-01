@@ -1,0 +1,154 @@
+{
+ "bottom": {
+  "max_deg": 55.1,
+  "over_75": 0,
+  "over_75_area": 0.0,
+  "slivers": 343,
+  "sliver_area": 0.14456513785375183,
+  "regions": {
+   "floor rim chamfer": [
+    44.0,
+    43.95,
+    0.28
+   ],
+   "plug mouth lip": [
+    0.0,
+    40.6,
+    14.26
+   ],
+   "bed-face label pocket roof (sloped)": [
+    55.1,
+    23.2,
+    0.79
+   ]
+  },
+  "watertight": true,
+  "winding": true,
+  "volume": 22636.3,
+  "bodies": 1,
+  "extent": [
+   89.0,
+   89.0,
+   14.4
+  ]
+ },
+ "connector": {
+  "max_deg": 70.0,
+  "over_75": 0,
+  "over_75_area": 0.0,
+  "slivers": 267,
+  "sliver_area": 0.10943409357552608,
+  "regions": {
+   "plug mouth lip / bore": [
+    41.2,
+    40.69,
+    0.31
+   ],
+   "crush ridges (root / lead-in)": [
+    41.2,
+    40.75,
+    0.38
+   ],
+   "stop ring underside (70\u00b0 cone)": [
+    70.0,
+    43.27,
+    12.91
+   ],
+   "bed-face label pocket roof (sloped)": [
+    55.1,
+    36.35,
+    0.78
+   ]
+  },
+  "watertight": true,
+  "winding": true,
+  "volume": 21566.2,
+  "bodies": 1,
+  "extent": [
+   88.4,
+   88.4,
+   26.04
+  ]
+ },
+ "top_screw": {
+  "max_deg": 70.0,
+  "over_75": 0,
+  "over_75_area": 0.0,
+  "slivers": 1619,
+  "sliver_area": 0.3352821177123774,
+  "regions": {
+   "plug mouth lip / bore": [
+    41.2,
+    40.69,
+    0.31
+   ],
+   "crush ridges (root / lead-in)": [
+    41.2,
+    40.75,
+    0.38
+   ],
+   "stop ring underside (70\u00b0 cone)": [
+    70.0,
+    43.27,
+    12.91
+   ],
+   "male thread flanks / fade-in": [
+    60.0,
+    40.1,
+    26.03
+   ],
+   "bed-face label pocket roof (sloped)": [
+    55.1,
+    36.33,
+    0.8
+   ]
+  },
+  "watertight": true,
+  "winding": true,
+  "volume": 20475.3,
+  "bodies": 1,
+  "extent": [
+   88.4,
+   88.4,
+   26.04
+  ]
+ },
+ "lid": {
+  "max_deg": 60.0,
+  "over_75": 0,
+  "over_75_area": 0.0,
+  "slivers": 1645,
+  "sliver_area": 0.3764660125101724,
+  "regions": {
+   "50\u00b0 bed chamfer": [
+    40.0,
+    43.56,
+    0.5
+   ],
+   "teardrop grip divot": [
+    48.6,
+    43.66,
+    10.12
+   ],
+   "female thread (groove flank / mouth lead-in)": [
+    60.0,
+    40.31,
+    2.6
+   ],
+   "bed-face label pocket roof (sloped)": [
+    55.0,
+    22.85,
+    0.75
+   ]
+  },
+  "watertight": true,
+  "winding": true,
+  "volume": 25721.5,
+  "bodies": 1,
+  "extent": [
+   88.8,
+   88.8,
+   15.2
+  ]
+ }
+}

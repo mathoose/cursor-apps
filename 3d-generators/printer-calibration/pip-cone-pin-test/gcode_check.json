@@ -1,0 +1,24 @@
+{
+  "P1P": {
+    "offset": [
+      128.0,
+      126.0
+    ],
+    "layers": 51,
+    "gap_planes_checked": 16,
+    "extrusions_crossing_knuckle_gaps": 0,
+    "extrusions_crossing_barrel_edge_gaps": 0,
+    "detail": []
+  },
+  "U1": {
+    "offset": [
+      135.0,
+      135.0
+    ],
+    "layers": 51,
+    "gap_planes_checked": 16,
+    "extrusions_crossing_knuckle_gaps": 0,
+    "extrusions_crossing_barrel_edge_gaps": 0,
+    "detail": []
+  }
+}

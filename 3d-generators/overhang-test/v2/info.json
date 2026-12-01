@@ -1,0 +1,52 @@
+{
+  "version": 2,
+  "angles_from_vertical_deg": [
+    45,
+    50,
+    55,
+    60,
+    65,
+    70
+  ],
+  "width_mm": 20.0,
+  "stem_x_mm": 16.0,
+  "ledge_jut_mm": 9.0,
+  "top_slab_mm": 2.4,
+  "base_scale": 0.5,
+  "v1_overall_height_mm": 25.0,
+  "base_height_mm": {
+    "45": 6.8,
+    "50": 7.524,
+    "55": 8.149,
+    "60": 8.702,
+    "65": 9.202,
+    "70": 9.662
+  },
+  "v1_base_height_mm": {
+    "45": 13.6,
+    "50": 15.048,
+    "55": 16.298,
+    "60": 17.404,
+    "65": 18.403,
+    "70": 19.324
+  },
+  "overall_height_mm": {
+    "45": 18.2,
+    "50": 17.476,
+    "55": 16.851,
+    "60": 16.298,
+    "65": 15.798,
+    "70": 15.338
+  },
+  "label": "debossed on bed face, X-mirrored, cap 5.5 mm, depth 0.50 mm, margin 1.5 mm",
+  "files": [
+    "overhang_test_v2_45deg.stl",
+    "overhang_test_v2_50deg.stl",
+    "overhang_test_v2_55deg.stl",
+    "overhang_test_v2_60deg.stl",
+    "overhang_test_v2_65deg.stl",
+    "overhang_test_v2_70deg.stl",
+    "overhang_test_v2_plate_visual.stl"
+  ],
+  "note": "v2 halves the v1 stem below the chamfer. Angle is from vertical: 45 is the usual safe FDM chamfer, 70 is a flatter overhang."
+}

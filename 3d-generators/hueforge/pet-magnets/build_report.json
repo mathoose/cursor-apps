@@ -1,0 +1,140 @@
+{
+  "riri": {
+    "name": "Riri",
+    "source": "riri_2_grass_bandana.jpg",
+    "why": "riri_2_grass_bandana.jpg \u2014 sharp enough, fully front-facing, even outdoor light, and the whole head (both ears, muzzle, eyes) is visible in a classic bust pose that matches the existing fridge magnets. riri_1 is higher resolution but the dog is lying down with a paw and pumpkin in frame, which is a weaker portrait cutout.",
+    "width_mm": 64.0,
+    "height_mm": 62.05880425524598,
+    "total_z_mm": 1.8399999999999999,
+    "base_mm": 0.64,
+    "max_relief_mm": 1.2,
+    "n_relief": 15,
+    "nx": 428,
+    "ny": 415,
+    "dx_mm": 0.14988290398126464,
+    "dy_mm": 0.14990049337015937,
+    "triangles": 517432,
+    "stl_bytes": 25871684,
+    "watertight": true,
+    "is_volume": true,
+    "extents": [
+      63.696592673659325,
+      61.755396232008934,
+      1.840000033378601
+    ],
+    "volume_mm3": 3371.0889233218645,
+    "delta_e76": 11.61388101374485,
+    "stack": [
+      {
+        "name": "Elegoo PLA Black",
+        "hex": "#000000",
+        "td": 0.1,
+        "start_z": 0.0,
+        "layer": 1
+      },
+      {
+        "name": "Elegoo PLA Brown",
+        "hex": "#9B6A4D",
+        "td": 2.4,
+        "start_z": 0.64,
+        "layer": 5
+      },
+      {
+        "name": "Elegoo PLA Matte Beige",
+        "hex": "#C4A68E",
+        "td": 2.4,
+        "start_z": 1.12,
+        "layer": 11
+      },
+      {
+        "name": "Elegoo PLA Beige",
+        "hex": "#FFEEC5",
+        "td": 2.3,
+        "start_z": 1.44,
+        "layer": 15
+      }
+    ],
+    "counts": [
+      6,
+      4,
+      5
+    ]
+  },
+  "finley": {
+    "name": "Finley",
+    "source": "finley_4_car_closeup.jpg",
+    "why": "finley_4_car_closeup.jpg \u2014 the sharpest, most front-facing close-up, with good window light and the whole face (eyes, nose, open mouth, both ears) filling the frame. finley_5 is also front-facing but farther away with a hand and leash in frame; finley_3 includes a person and a downward angle.",
+    "width_mm": 85.0,
+    "height_mm": 73.25862939216243,
+    "total_z_mm": 2.08,
+    "base_mm": 0.64,
+    "max_relief_mm": 1.44,
+    "n_relief": 18,
+    "nx": 568,
+    "ny": 490,
+    "dx_mm": 0.14991181657848324,
+    "dy_mm": 0.14981314804123197,
+    "triangles": 802888,
+    "stl_bytes": 40144484,
+    "watertight": true,
+    "is_volume": true,
+    "extents": [
+      84.69973412156105,
+      72.9583629667759,
+      2.0799999237060547
+    ],
+    "volume_mm3": 4984.48900022016,
+    "delta_e76": 15.006933816141194,
+    "stack": [
+      {
+        "name": "Elegoo PLA Black",
+        "hex": "#000000",
+        "td": 0.1,
+        "start_z": 0.0,
+        "layer": 1
+      },
+      {
+        "name": "Elegoo PLA Brown",
+        "hex": "#9B6A4D",
+        "td": 2.4,
+        "start_z": 0.64,
+        "layer": 5
+      },
+      {
+        "name": "Elegoo PLA Orange",
+        "hex": "#E97B47",
+        "td": 5.7,
+        "start_z": 1.04,
+        "layer": 10
+      },
+      {
+        "name": "Elegoo PLA Matte Beige",
+        "hex": "#C4A68E",
+        "td": 2.4,
+        "start_z": 1.6800000000000002,
+        "layer": 18
+      }
+    ],
+    "counts": [
+      5,
+      8,
+      5
+    ]
+  },
+  "cross": {
+    "riri_stack_on_finley": 11.13,
+    "finley_stack_on_riri": 15.4,
+    "note": "Riri's all-Elegoo Black/Brown/Matte Beige/Beige stack actually has lower Lab error on Finley (11.13 vs 15.01) because Finley's chosen Orange mid trades a little numeric error for a redder, more auburn coat. A shared stack of Riri's four Elegoo colors is a reasonable one-spool-set option.",
+    "best_shared": {
+      "stack": [
+        "Elegoo PLA Black",
+        "Elegoo PLA Brown",
+        "Elegoo PLA Matte Beige",
+        "Elegoo PLA Beige"
+      ],
+      "de_riri": 11.61388101374485,
+      "de_finley": 11.13,
+      "note": "Riri's chosen stack used as a shared set"
+    }
+  }
+}

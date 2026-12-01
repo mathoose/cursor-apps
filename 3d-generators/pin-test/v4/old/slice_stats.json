@@ -1,0 +1,14 @@
+{
+ "P1P": {
+  "time": "37 min",
+  "grams": 13.17,
+  "profile": "Bambu PLA Basic @BBL P1P",
+  "process": "0.20mm Standard @BBL P1P"
+ },
+ "U1": {
+  "time": "28 min",
+  "grams": 10.53,
+  "profile": "Generic PLA @System",
+  "process": "0.20 Standard @Snapmaker U1 (0.4 nozzle)"
+ }
+}

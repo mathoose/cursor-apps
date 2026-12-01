@@ -1,0 +1,119 @@
+{
+ "bar": {
+  "over75_area": 0.0,
+  "over45_area": 32.9,
+  "layers75": [],
+  "layers45": [
+   0.3,
+   0.9,
+   1.1
+  ],
+  "max_reach": 0.286,
+  "max_reach_deg": 55.0,
+  "regions75": []
+ },
+ "leaf_A1": {
+  "over75_area": 0.0,
+  "over45_area": 4.4138,
+  "layers75": [],
+  "layers45": [
+   0.3,
+   0.9,
+   1.1
+  ],
+  "max_reach": 0.25,
+  "max_reach_deg": 51.3,
+  "regions75": []
+ },
+ "leaf_B1": {
+  "over75_area": 0.0,
+  "over45_area": 4.4138,
+  "layers75": [],
+  "layers45": [
+   0.3,
+   0.9,
+   1.1
+  ],
+  "max_reach": 0.25,
+  "max_reach_deg": 51.3,
+  "regions75": []
+ },
+ "leaf_A2": {
+  "over75_area": 0.0,
+  "over45_area": 5.2467,
+  "layers75": [],
+  "layers45": [
+   0.3,
+   0.9,
+   1.1
+  ],
+  "max_reach": 0.286,
+  "max_reach_deg": 55.0,
+  "regions75": []
+ },
+ "leaf_B2": {
+  "over75_area": 0.0,
+  "over45_area": 5.2467,
+  "layers75": [],
+  "layers45": [
+   0.3,
+   0.9,
+   1.1
+  ],
+  "max_reach": 0.286,
+  "max_reach_deg": 55.0,
+  "regions75": []
+ },
+ "leaf_A3": {
+  "over75_area": 0.0,
+  "over45_area": 4.6127,
+  "layers75": [],
+  "layers45": [
+   0.3,
+   0.9,
+   1.1
+  ],
+  "max_reach": 0.25,
+  "max_reach_deg": 51.3,
+  "regions75": []
+ },
+ "leaf_B3": {
+  "over75_area": 0.0,
+  "over45_area": 4.6127,
+  "layers75": [],
+  "layers45": [
+   0.3,
+   0.9,
+   1.1
+  ],
+  "max_reach": 0.25,
+  "max_reach_deg": 51.3,
+  "regions75": []
+ },
+ "leaf_A4": {
+  "over75_area": 0.0,
+  "over45_area": 5.3781,
+  "layers75": [],
+  "layers45": [
+   0.3,
+   0.9,
+   1.1
+  ],
+  "max_reach": 0.286,
+  "max_reach_deg": 55.0,
+  "regions75": []
+ },
+ "leaf_B4": {
+  "over75_area": 0.0,
+  "over45_area": 5.3781,
+  "layers75": [],
+  "layers45": [
+   0.3,
+   0.9,
+   1.1
+  ],
+  "max_reach": 0.286,
+  "max_reach_deg": 55.0,
+  "regions75": []
+ }
+}
