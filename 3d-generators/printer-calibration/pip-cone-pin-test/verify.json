@@ -1,0 +1,1190 @@
+{
+  "design": {
+    "clearance": {
+      "A": 0.2,
+      "B": 0.15
+    },
+    "depths": [
+      1.5,
+      2.0,
+      2.5,
+      3.0
+    ],
+    "cone_half_angle_deg": 45.0,
+    "knuckle_d": 10.0,
+    "cone_base_d": 7.0,
+    "leaf_knuckle_len": 9.0,
+    "plate_t": 5.0,
+    "pitch": 18.0
+  },
+  "hinges": {
+    "A1": {
+      "clearance": 0.2,
+      "depth": 1.5,
+      "overlap_mm3": 0.0,
+      "min_gap_bar_leaf": 0.2,
+      "captured_overlap_mm3_when_displaced": {
+        "lift +Z 1.0": 8.581,
+        "pull away from bar 1.0": 8.581,
+        "slide +X 1.0": 61.256,
+        "slide -X 1.0": 61.256,
+        "push down -Z 1.0": 8.581
+      },
+      "free_play_mm": {
+        "lift": 0.283,
+        "pull": 0.283,
+        "slide+X": 0.2,
+        "slide-X": 0.2
+      },
+      "swing(deg,overlap,min_gap)": [
+        [
+          0,
+          0.0,
+          0.2
+        ],
+        [
+          15,
+          0.0,
+          0.199
+        ],
+        [
+          30,
+          0.0,
+          0.199
+        ],
+        [
+          45,
+          0.0,
+          0.2
+        ],
+        [
+          60,
+          0.0,
+          0.199
+        ],
+        [
+          75,
+          0.0,
+          0.199
+        ],
+        [
+          90,
+          0.0,
+          0.2
+        ],
+        [
+          105,
+          0.0,
+          0.199
+        ],
+        [
+          120,
+          0.0,
+          0.199
+        ],
+        [
+          135,
+          0.0,
+          0.2
+        ],
+        [
+          150,
+          0.0,
+          0.199
+        ]
+      ]
+    },
+    "B1": {
+      "clearance": 0.15,
+      "depth": 1.5,
+      "overlap_mm3": 0.0,
+      "min_gap_bar_leaf": 0.15,
+      "captured_overlap_mm3_when_displaced": {
+        "lift +Z 1.0": 10.276,
+        "pull away from bar 1.0": 10.276,
+        "slide +X 1.0": 65.824,
+        "slide -X 1.0": 65.824,
+        "push down -Z 1.0": 10.276
+      },
+      "free_play_mm": {
+        "lift": 0.212,
+        "pull": 0.212,
+        "slide+X": 0.15,
+        "slide-X": 0.15
+      },
+      "swing(deg,overlap,min_gap)": [
+        [
+          0,
+          0.0,
+          0.15
+        ],
+        [
+          15,
+          0.0,
+          0.149
+        ],
+        [
+          30,
+          0.0,
+          0.149
+        ],
+        [
+          45,
+          0.0,
+          0.15
+        ],
+        [
+          60,
+          0.0,
+          0.149
+        ],
+        [
+          75,
+          0.0,
+          0.149
+        ],
+        [
+          90,
+          0.0,
+          0.15
+        ],
+        [
+          105,
+          0.0,
+          0.149
+        ],
+        [
+          120,
+          0.0,
+          0.149
+        ],
+        [
+          135,
+          0.0,
+          0.15
+        ],
+        [
+          150,
+          0.0,
+          0.149
+        ]
+      ]
+    },
+    "A2": {
+      "clearance": 0.2,
+      "depth": 2.0,
+      "overlap_mm3": 0.0,
+      "min_gap_bar_leaf": 0.2,
+      "captured_overlap_mm3_when_displaced": {
+        "lift +Z 1.0": 10.796,
+        "pull away from bar 1.0": 10.796,
+        "slide +X 1.0": 60.79,
+        "slide -X 1.0": 60.79,
+        "push down -Z 1.0": 10.796
+      },
+      "free_play_mm": {
+        "lift": 0.283,
+        "pull": 0.283,
+        "slide+X": 0.2,
+        "slide-X": 0.2
+      },
+      "swing(deg,overlap,min_gap)": [
+        [
+          0,
+          0.0,
+          0.2
+        ],
+        [
+          15,
+          0.0,
+          0.199
+        ],
+        [
+          30,
+          0.0,
+          0.199
+        ],
+        [
+          45,
+          0.0,
+          0.2
+        ],
+        [
+          60,
+          0.0,
+          0.199
+        ],
+        [
+          75,
+          0.0,
+          0.199
+        ],
+        [
+          90,
+          0.0,
+          0.2
+        ],
+        [
+          105,
+          0.0,
+          0.199
+        ],
+        [
+          120,
+          0.0,
+          0.199
+        ],
+        [
+          135,
+          0.0,
+          0.2
+        ],
+        [
+          150,
+          0.0,
+          0.199
+        ]
+      ]
+    },
+    "B2": {
+      "clearance": 0.15,
+      "depth": 2.0,
+      "overlap_mm3": 0.0,
+      "min_gap_bar_leaf": 0.15,
+      "captured_overlap_mm3_when_displaced": {
+        "lift +Z 1.0": 12.792,
+        "pull away from bar 1.0": 12.792,
+        "slide +X 1.0": 65.476,
+        "slide -X 1.0": 65.476,
+        "push down -Z 1.0": 12.792
+      },
+      "free_play_mm": {
+        "lift": 0.212,
+        "pull": 0.212,
+        "slide+X": 0.15,
+        "slide-X": 0.15
+      },
+      "swing(deg,overlap,min_gap)": [
+        [
+          0,
+          0.0,
+          0.15
+        ],
+        [
+          15,
+          0.0,
+          0.149
+        ],
+        [
+          30,
+          0.0,
+          0.149
+        ],
+        [
+          45,
+          0.0,
+          0.15
+        ],
+        [
+          60,
+          0.0,
+          0.149
+        ],
+        [
+          75,
+          0.0,
+          0.149
+        ],
+        [
+          90,
+          0.0,
+          0.15
+        ],
+        [
+          105,
+          0.0,
+          0.149
+        ],
+        [
+          120,
+          0.0,
+          0.149
+        ],
+        [
+          135,
+          0.0,
+          0.15
+        ],
+        [
+          150,
+          0.0,
+          0.149
+        ]
+      ]
+    },
+    "A3": {
+      "clearance": 0.2,
+      "depth": 2.5,
+      "overlap_mm3": 0.0,
+      "min_gap_bar_leaf": 0.2,
+      "captured_overlap_mm3_when_displaced": {
+        "lift +Z 1.0": 12.4,
+        "pull away from bar 1.0": 12.4,
+        "slide +X 1.0": 60.454,
+        "slide -X 1.0": 60.454,
+        "push down -Z 1.0": 12.4
+      },
+      "free_play_mm": {
+        "lift": 0.283,
+        "pull": 0.283,
+        "slide+X": 0.2,
+        "slide-X": 0.2
+      },
+      "swing(deg,overlap,min_gap)": [
+        [
+          0,
+          0.0,
+          0.2
+        ],
+        [
+          15,
+          0.0,
+          0.199
+        ],
+        [
+          30,
+          0.0,
+          0.199
+        ],
+        [
+          45,
+          0.0,
+          0.2
+        ],
+        [
+          60,
+          0.0,
+          0.199
+        ],
+        [
+          75,
+          0.0,
+          0.199
+        ],
+        [
+          90,
+          0.0,
+          0.2
+        ],
+        [
+          105,
+          0.0,
+          0.199
+        ],
+        [
+          120,
+          0.0,
+          0.199
+        ],
+        [
+          135,
+          0.0,
+          0.2
+        ],
+        [
+          150,
+          0.0,
+          0.199
+        ]
+      ]
+    },
+    "B3": {
+      "clearance": 0.15,
+      "depth": 2.5,
+      "overlap_mm3": 0.0,
+      "min_gap_bar_leaf": 0.15,
+      "captured_overlap_mm3_when_displaced": {
+        "lift +Z 1.0": 14.603,
+        "pull away from bar 1.0": 14.603,
+        "slide +X 1.0": 65.226,
+        "slide -X 1.0": 65.226,
+        "push down -Z 1.0": 14.603
+      },
+      "free_play_mm": {
+        "lift": 0.212,
+        "pull": 0.212,
+        "slide+X": 0.15,
+        "slide-X": 0.15
+      },
+      "swing(deg,overlap,min_gap)": [
+        [
+          0,
+          0.0,
+          0.15
+        ],
+        [
+          15,
+          0.0,
+          0.149
+        ],
+        [
+          30,
+          0.0,
+          0.149
+        ],
+        [
+          45,
+          0.0,
+          0.15
+        ],
+        [
+          60,
+          0.0,
+          0.149
+        ],
+        [
+          75,
+          0.0,
+          0.149
+        ],
+        [
+          90,
+          0.0,
+          0.15
+        ],
+        [
+          105,
+          0.0,
+          0.149
+        ],
+        [
+          120,
+          0.0,
+          0.149
+        ],
+        [
+          135,
+          0.0,
+          0.15
+        ],
+        [
+          150,
+          0.0,
+          0.149
+        ]
+      ]
+    },
+    "A4": {
+      "clearance": 0.2,
+      "depth": 3.0,
+      "overlap_mm3": 0.0,
+      "min_gap_bar_leaf": 0.2,
+      "captured_overlap_mm3_when_displaced": {
+        "lift +Z 1.0": 13.372,
+        "pull away from bar 1.0": 13.372,
+        "slide +X 1.0": 60.248,
+        "slide -X 1.0": 60.248,
+        "push down -Z 1.0": 13.372
+      },
+      "free_play_mm": {
+        "lift": 0.283,
+        "pull": 0.283,
+        "slide+X": 0.2,
+        "slide-X": 0.2
+      },
+      "swing(deg,overlap,min_gap)": [
+        [
+          0,
+          0.0,
+          0.2
+        ],
+        [
+          15,
+          0.0,
+          0.199
+        ],
+        [
+          30,
+          0.0,
+          0.199
+        ],
+        [
+          45,
+          0.0,
+          0.2
+        ],
+        [
+          60,
+          0.0,
+          0.199
+        ],
+        [
+          75,
+          0.0,
+          0.199
+        ],
+        [
+          90,
+          0.0,
+          0.2
+        ],
+        [
+          105,
+          0.0,
+          0.199
+        ],
+        [
+          120,
+          0.0,
+          0.199
+        ],
+        [
+          135,
+          0.0,
+          0.2
+        ],
+        [
+          150,
+          0.0,
+          0.199
+        ]
+      ]
+    },
+    "B4": {
+      "clearance": 0.15,
+      "depth": 3.0,
+      "overlap_mm3": 0.0,
+      "min_gap_bar_leaf": 0.15,
+      "captured_overlap_mm3_when_displaced": {
+        "lift +Z 1.0": 15.683,
+        "pull away from bar 1.0": 15.683,
+        "slide +X 1.0": 65.074,
+        "slide -X 1.0": 65.074,
+        "push down -Z 1.0": 15.683
+      },
+      "free_play_mm": {
+        "lift": 0.212,
+        "pull": 0.212,
+        "slide+X": 0.15,
+        "slide-X": 0.15
+      },
+      "swing(deg,overlap,min_gap)": [
+        [
+          0,
+          0.0,
+          0.15
+        ],
+        [
+          15,
+          0.0,
+          0.149
+        ],
+        [
+          30,
+          0.0,
+          0.149
+        ],
+        [
+          45,
+          0.0,
+          0.15
+        ],
+        [
+          60,
+          0.0,
+          0.149
+        ],
+        [
+          75,
+          0.0,
+          0.149
+        ],
+        [
+          90,
+          0.0,
+          0.15
+        ],
+        [
+          105,
+          0.0,
+          0.149
+        ],
+        [
+          120,
+          0.0,
+          0.149
+        ],
+        [
+          135,
+          0.0,
+          0.15
+        ],
+        [
+          150,
+          0.0,
+          0.149
+        ]
+      ]
+    }
+  },
+  "feature_gaps_mm": {
+    "A1": {
+      "cone_flank_normal": {
+        "n": 1547,
+        "min": 0.2,
+        "max": 0.2
+      },
+      "cone_tip_axial": {
+        "n": 615,
+        "min": 0.2,
+        "max": 0.2
+      },
+      "knuckle_end_face_axial": {
+        "n": 749,
+        "min": 0.2,
+        "max": 0.2
+      }
+    },
+    "B1": {
+      "cone_flank_normal": {
+        "n": 1544,
+        "min": 0.15,
+        "max": 0.15
+      },
+      "cone_tip_axial": {
+        "n": 632,
+        "min": 0.15,
+        "max": 0.15
+      },
+      "knuckle_end_face_axial": {
+        "n": 753,
+        "min": 0.15,
+        "max": 0.15
+      }
+    },
+    "A2": {
+      "cone_flank_normal": {
+        "n": 1994,
+        "min": 0.2,
+        "max": 0.2
+      },
+      "cone_tip_axial": {
+        "n": 342,
+        "min": 0.2,
+        "max": 0.2
+      },
+      "knuckle_end_face_axial": {
+        "n": 744,
+        "min": 0.2,
+        "max": 0.2
+      }
+    },
+    "B2": {
+      "cone_flank_normal": {
+        "n": 1972,
+        "min": 0.15,
+        "max": 0.15
+      },
+      "cone_tip_axial": {
+        "n": 358,
+        "min": 0.15,
+        "max": 0.15
+      },
+      "knuckle_end_face_axial": {
+        "n": 733,
+        "min": 0.15,
+        "max": 0.15
+      }
+    },
+    "A3": {
+      "cone_flank_normal": {
+        "n": 2275,
+        "min": 0.2,
+        "max": 0.2
+      },
+      "cone_tip_axial": {
+        "n": 148,
+        "min": 0.2,
+        "max": 0.2
+      },
+      "knuckle_end_face_axial": {
+        "n": 727,
+        "min": 0.2,
+        "max": 0.2
+      }
+    },
+    "B3": {
+      "cone_flank_normal": {
+        "n": 2288,
+        "min": 0.15,
+        "max": 0.15
+      },
+      "cone_tip_axial": {
+        "n": 143,
+        "min": 0.15,
+        "max": 0.15
+      },
+      "knuckle_end_face_axial": {
+        "n": 772,
+        "min": 0.15,
+        "max": 0.15
+      }
+    },
+    "A4": {
+      "cone_flank_normal": {
+        "n": 2488,
+        "min": 0.2,
+        "max": 0.2
+      },
+      "cone_tip_axial": {
+        "n": 36,
+        "min": 0.2,
+        "max": 0.2
+      },
+      "knuckle_end_face_axial": {
+        "n": 761,
+        "min": 0.2,
+        "max": 0.2
+      }
+    },
+    "B4": {
+      "cone_flank_normal": {
+        "n": 2494,
+        "min": 0.15,
+        "max": 0.15
+      },
+      "cone_tip_axial": {
+        "n": 33,
+        "min": 0.15,
+        "max": 0.15
+      },
+      "knuckle_end_face_axial": {
+        "n": 736,
+        "min": 0.15,
+        "max": 0.15
+      }
+    }
+  },
+  "leaf_to_leaf_min_gap_mm": 2.0,
+  "overhang_max_deg_without_labels": {
+    "bar": 45.0,
+    "leaf_A1": 45.0,
+    "leaf_B1": 45.0,
+    "leaf_A2": 45.0,
+    "leaf_B2": 45.0,
+    "leaf_A3": 45.0,
+    "leaf_B3": 45.0,
+    "leaf_A4": 45.0,
+    "leaf_B4": 45.0
+  },
+  "overhangs_print_frame": {
+    "bar": {
+      "max_deg_all_faces": 90.0,
+      "max_deg_faces_ge_1em4_mm2": 45.0,
+      "faces_over_75": 79,
+      "area_over_75_mm2": 2.158593929380004e-06,
+      "area_over_45p5_mm2": 0.0,
+      "label_pocket_ceiling_max_deg": 36.868,
+      "bed_contact_area_mm2": 1674.93,
+      "min_z": 0.0
+    },
+    "leaf_A1": {
+      "max_deg_all_faces": 90.0,
+      "max_deg_faces_ge_1em4_mm2": 45.0,
+      "faces_over_75": 8,
+      "area_over_75_mm2": 1.8366881704423577e-07,
+      "area_over_45p5_mm2": 0.0,
+      "label_pocket_ceiling_max_deg": 36.868,
+      "bed_contact_area_mm2": 271.94,
+      "min_z": 0.0
+    },
+    "leaf_B1": {
+      "max_deg_all_faces": 90.0,
+      "max_deg_faces_ge_1em4_mm2": 45.0,
+      "faces_over_75": 12,
+      "area_over_75_mm2": 5.883903213543817e-07,
+      "area_over_45p5_mm2": 0.0,
+      "label_pocket_ceiling_max_deg": 36.868,
+      "bed_contact_area_mm2": 272.33,
+      "min_z": 0.0
+    },
+    "leaf_A2": {
+      "max_deg_all_faces": 90.0,
+      "max_deg_faces_ge_1em4_mm2": 45.0,
+      "faces_over_75": 13,
+      "area_over_75_mm2": 3.725374426721828e-07,
+      "area_over_45p5_mm2": 0.0,
+      "label_pocket_ceiling_max_deg": 36.868,
+      "bed_contact_area_mm2": 268.13,
+      "min_z": 0.0
+    },
+    "leaf_B2": {
+      "max_deg_all_faces": 90.0,
+      "max_deg_faces_ge_1em4_mm2": 45.0,
+      "faces_over_75": 15,
+      "area_over_75_mm2": 4.6359946281882003e-07,
+      "area_over_45p5_mm2": 0.0,
+      "label_pocket_ceiling_max_deg": 36.868,
+      "bed_contact_area_mm2": 268.52,
+      "min_z": 0.0
+    },
+    "leaf_A3": {
+      "max_deg_all_faces": 90.0,
+      "max_deg_faces_ge_1em4_mm2": 45.0,
+      "faces_over_75": 24,
+      "area_over_75_mm2": 6.80547600495629e-07,
+      "area_over_45p5_mm2": 0.0,
+      "label_pocket_ceiling_max_deg": 36.868,
+      "bed_contact_area_mm2": 269.93,
+      "min_z": 0.0
+    },
+    "leaf_B3": {
+      "max_deg_all_faces": 90.0,
+      "max_deg_faces_ge_1em4_mm2": 45.0,
+      "faces_over_75": 14,
+      "area_over_75_mm2": 5.168953975953627e-07,
+      "area_over_45p5_mm2": 0.0,
+      "label_pocket_ceiling_max_deg": 36.868,
+      "bed_contact_area_mm2": 270.32,
+      "min_z": 0.0
+    },
+    "leaf_A4": {
+      "max_deg_all_faces": 90.0,
+      "max_deg_faces_ge_1em4_mm2": 45.0,
+      "faces_over_75": 23,
+      "area_over_75_mm2": 7.918752089608461e-07,
+      "area_over_45p5_mm2": 0.0,
+      "label_pocket_ceiling_max_deg": 36.868,
+      "bed_contact_area_mm2": 267.8,
+      "min_z": 0.0
+    },
+    "leaf_B4": {
+      "max_deg_all_faces": 90.0,
+      "max_deg_faces_ge_1em4_mm2": 45.0,
+      "faces_over_75": 28,
+      "area_over_75_mm2": 1.0872263374039903e-06,
+      "area_over_45p5_mm2": 0.0,
+      "label_pocket_ceiling_max_deg": 36.868,
+      "bed_contact_area_mm2": 268.19,
+      "min_z": 0.0
+    }
+  },
+  "labels": {
+    "leaf_A1": {
+      "text": "1.5",
+      "pocket_loops": 3,
+      "islands_inside_pockets": 0,
+      "counters_expected": 0,
+      "stroke_ge_0p8": true
+    },
+    "leaf_B1": {
+      "text": "1.5",
+      "pocket_loops": 3,
+      "islands_inside_pockets": 0,
+      "counters_expected": 0,
+      "stroke_ge_0p8": true
+    },
+    "leaf_A2": {
+      "text": "2.0",
+      "pocket_loops": 3,
+      "islands_inside_pockets": 1,
+      "counters_expected": 1,
+      "stroke_ge_0p8": true
+    },
+    "leaf_B2": {
+      "text": "2.0",
+      "pocket_loops": 3,
+      "islands_inside_pockets": 1,
+      "counters_expected": 1,
+      "stroke_ge_0p8": true
+    },
+    "leaf_A3": {
+      "text": "2.5",
+      "pocket_loops": 3,
+      "islands_inside_pockets": 0,
+      "counters_expected": 0,
+      "stroke_ge_0p8": true
+    },
+    "leaf_B3": {
+      "text": "2.5",
+      "pocket_loops": 3,
+      "islands_inside_pockets": 0,
+      "counters_expected": 0,
+      "stroke_ge_0p8": true
+    },
+    "leaf_A4": {
+      "text": "3.0",
+      "pocket_loops": 3,
+      "islands_inside_pockets": 1,
+      "counters_expected": 1,
+      "stroke_ge_0p8": true
+    },
+    "leaf_B4": {
+      "text": "3.0",
+      "pocket_loops": 3,
+      "islands_inside_pockets": 1,
+      "counters_expected": 1,
+      "stroke_ge_0p8": true
+    },
+    "bar": {
+      "texts": [
+        "0.20",
+        "0.20",
+        "0.15",
+        "0.15"
+      ],
+      "islands_inside_pockets": 6,
+      "counters_expected": 6,
+      "stroke_ge_0p8": true,
+      "erosion_detail_B": {
+        "0": {
+          "before": [
+            1,
+            1
+          ],
+          "after": [
+            1,
+            1
+          ],
+          "ok": true
+        },
+        "1": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        },
+        "5": {
+          "before": [
+            1,
+            0
+          ],
+          "after": [
+            1,
+            0
+          ],
+          "ok": true
+        }
+      }
+    }
+  },
+  "label_fit": [
+    {
+      "part": "leaf A1",
+      "text": "1.5",
+      "ok": "True",
+      "extent": [
+        -33.103,
+        -20.897,
+        23.246,
+        28.954
+      ],
+      "face": [
+        -35.0,
+        -19.0,
+        18.7,
+        33.5
+      ]
+    },
+    {
+      "part": "leaf A2",
+      "text": "2.0",
+      "ok": "True",
+      "extent": [
+        -15.316,
+        -2.684,
+        23.195,
+        29.005
+      ],
+      "face": [
+        -17.0,
+        -1.0,
+        18.7,
+        33.5
+      ]
+    },
+    {
+      "part": "leaf A3",
+      "text": "2.5",
+      "ok": "True",
+      "extent": [
+        2.768,
+        15.232,
+        23.195,
+        29.005
+      ],
+      "face": [
+        1.0,
+        17.0,
+        18.7,
+        33.5
+      ]
+    },
+    {
+      "part": "leaf A4",
+      "text": "3.0",
+      "ok": "True",
+      "extent": [
+        20.637,
+        33.363,
+        23.195,
+        29.005
+      ],
+      "face": [
+        19.0,
+        35.0,
+        18.7,
+        33.5
+      ]
+    },
+    {
+      "part": "leaf B1",
+      "text": "1.5",
+      "ok": "True",
+      "extent": [
+        -33.103,
+        -20.897,
+        -28.929,
+        -23.221
+      ],
+      "face": [
+        -35.0,
+        -19.0,
+        -33.5,
+        -18.65
+      ]
+    },
+    {
+      "part": "leaf B2",
+      "text": "2.0",
+      "ok": "True",
+      "extent": [
+        -15.316,
+        -2.684,
+        -28.98,
+        -23.17
+      ],
+      "face": [
+        -17.0,
+        -1.0,
+        -33.5,
+        -18.65
+      ]
+    },
+    {
+      "part": "leaf B3",
+      "text": "2.5",
+      "ok": "True",
+      "extent": [
+        2.768,
+        15.232,
+        -28.98,
+        -23.17
+      ],
+      "face": [
+        1.0,
+        17.0,
+        -33.5,
+        -18.65
+      ]
+    },
+    {
+      "part": "leaf B4",
+      "text": "3.0",
+      "ok": "True",
+      "extent": [
+        20.637,
+        33.363,
+        -28.98,
+        -23.17
+      ],
+      "face": [
+        19.0,
+        35.0,
+        -33.5,
+        -18.65
+      ]
+    },
+    {
+      "part": "bar side A",
+      "text": "0.20",
+      "ok": true,
+      "extent": [
+        -27.109,
+        -8.891,
+        1.245,
+        7.055
+      ],
+      "face": [
+        -38.8,
+        38.8,
+        0.0,
+        8.3
+      ]
+    },
+    {
+      "part": "bar side A",
+      "text": "0.20",
+      "ok": true,
+      "extent": [
+        8.891,
+        27.109,
+        1.245,
+        7.055
+      ],
+      "face": [
+        -38.8,
+        38.8,
+        0.0,
+        8.3
+      ]
+    },
+    {
+      "part": "bar side B",
+      "text": "0.15",
+      "ok": true,
+      "extent": [
+        -27.025,
+        -8.975,
+        -7.08,
+        -1.27
+      ],
+      "face": [
+        -38.8,
+        38.8,
+        -8.35,
+        -0.0
+      ]
+    },
+    {
+      "part": "bar side B",
+      "text": "0.15",
+      "ok": true,
+      "extent": [
+        8.975,
+        27.025,
+        -7.08,
+        -1.27
+      ],
+      "face": [
+        -38.8,
+        38.8,
+        -8.35,
+        -0.0
+      ]
+    }
+  ],
+  "plate": {
+    "bodies": 9,
+    "size_mm": [
+      77.6,
+      67.0,
+      10.0
+    ]
+  }
+}

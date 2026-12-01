@@ -1,0 +1,1269 @@
+{
+  "name": "Print-in-Place Pin Test",
+  "layer_height_mm": 0.2,
+  "orientation": "hinge axis horizontal, leaves flat on the bed",
+  "angle_convention": "overhang degrees from vertical (BOSL2 / 3D-printing convention)",
+  "pin_height_means": "pin diameter",
+  "pin_depth_means": "axial engagement length inside the female socket",
+  "baseline": {
+    "diameter_mm": 4.0,
+    "engagement_mm": 6.0,
+    "overhang_deg_from_vertical": 45.0,
+    "clearance_per_side_mm": 0.2
+  },
+  "plate_extents_mm": [
+    -1.9073486257070726e-07,
+    7.629394538355427e-07,
+    194.00000038146976,
+    190.39999923706057
+  ],
+  "preview_px": [
+    2112,
+    2624
+  ],
+  "coupons": [
+    {
+      "coupon_id": "A-oh45",
+      "series": "A overhang",
+      "title": "45\u00b0 overhang from vertical",
+      "short_label": "45\u00b0",
+      "diameter_mm": 4.0,
+      "engagement_mm": 6.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.2,
+      "neck_r_mm": 1.2,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 3.1000000000000005,
+      "taper_len_mm": 1.4999999999999998,
+      "profile_notes": "",
+      "z_axis_mm": 3.8000000000000003,
+      "knuckle_height_mm": 7.6000000000000005,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.19975909124103342,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.8,
+      "y1": 19.8
+    },
+    {
+      "coupon_id": "A-oh65",
+      "series": "A overhang",
+      "title": "65\u00b0 overhang from vertical",
+      "short_label": "65\u00b0",
+      "diameter_mm": 4.0,
+      "engagement_mm": 6.0,
+      "overhang_deg_from_vertical": 65.0,
+      "clearance_per_side_mm": 0.2,
+      "neck_r_mm": 1.2,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 1.715605536407647,
+      "land_len_mm": 0.467634082828015,
+      "taper_len_mm": 3.216760380764338,
+      "profile_notes": "",
+      "z_axis_mm": 3.8000000000000003,
+      "knuckle_height_mm": 7.6000000000000005,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.19975909124103333,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.8,
+      "y1": 19.8
+    },
+    {
+      "coupon_id": "B-c020",
+      "series": "B clearance",
+      "title": "0.20 mm clearance per side",
+      "short_label": "0.20",
+      "diameter_mm": 4.0,
+      "engagement_mm": 6.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.2,
+      "neck_r_mm": 1.2,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 3.1000000000000005,
+      "taper_len_mm": 1.4999999999999998,
+      "profile_notes": "",
+      "z_axis_mm": 3.8000000000000003,
+      "knuckle_height_mm": 7.6000000000000005,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.19975909124103342,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.8,
+      "y1": 19.8
+    },
+    {
+      "coupon_id": "B-c0175",
+      "series": "B clearance",
+      "title": "0.175 mm clearance per side",
+      "short_label": "0.175",
+      "diameter_mm": 4.0,
+      "engagement_mm": 6.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.175,
+      "neck_r_mm": 1.2,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 3.1000000000000005,
+      "taper_len_mm": 1.4999999999999998,
+      "profile_notes": "",
+      "z_axis_mm": 3.775,
+      "knuckle_height_mm": 7.55,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.17478920483590368,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.775,
+      "y1": 19.775
+    },
+    {
+      "coupon_id": "B-c015",
+      "series": "B clearance",
+      "title": "0.15 mm clearance per side",
+      "short_label": "0.15",
+      "diameter_mm": 4.0,
+      "engagement_mm": 6.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.15,
+      "neck_r_mm": 1.2,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 3.1000000000000005,
+      "taper_len_mm": 1.4999999999999998,
+      "profile_notes": "",
+      "z_axis_mm": 3.75,
+      "knuckle_height_mm": 7.5,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.14981931843077467,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.75,
+      "y1": 19.75
+    },
+    {
+      "coupon_id": "B-c0125",
+      "series": "B clearance",
+      "title": "0.125 mm clearance per side",
+      "short_label": "0.125",
+      "diameter_mm": 4.0,
+      "engagement_mm": 6.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.125,
+      "neck_r_mm": 1.2,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 3.1000000000000005,
+      "taper_len_mm": 1.4999999999999998,
+      "profile_notes": "",
+      "z_axis_mm": 3.725,
+      "knuckle_height_mm": 7.45,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.12484943202564573,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.725,
+      "y1": 19.725
+    },
+    {
+      "coupon_id": "B-c010",
+      "series": "B clearance",
+      "title": "0.10 mm clearance per side",
+      "short_label": "0.10",
+      "diameter_mm": 4.0,
+      "engagement_mm": 6.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.1,
+      "neck_r_mm": 1.2,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 3.1000000000000005,
+      "taper_len_mm": 1.4999999999999998,
+      "profile_notes": "",
+      "z_axis_mm": 3.7,
+      "knuckle_height_mm": 7.4,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.09987954562051579,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.7,
+      "y1": 19.7
+    },
+    {
+      "coupon_id": "C-d2",
+      "series": "C diameter",
+      "title": "2 mm pin diameter",
+      "short_label": "\u00d82",
+      "diameter_mm": 2.0,
+      "engagement_mm": 6.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.2,
+      "neck_r_mm": 0.65,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.3499999999999999,
+      "land_len_mm": 4.550000000000001,
+      "taper_len_mm": 0.49999999999999994,
+      "profile_notes": "",
+      "z_axis_mm": 2.8,
+      "knuckle_height_mm": 5.6,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.19975909124103405,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -18.8,
+      "y1": 18.8
+    },
+    {
+      "coupon_id": "C-d3",
+      "series": "C diameter",
+      "title": "3 mm pin diameter",
+      "short_label": "\u00d83",
+      "diameter_mm": 3.0,
+      "engagement_mm": 6.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.2,
+      "neck_r_mm": 0.7,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 3.6000000000000005,
+      "taper_len_mm": 0.9999999999999999,
+      "profile_notes": "",
+      "z_axis_mm": 3.3,
+      "knuckle_height_mm": 6.6,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.19975909124103333,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.3,
+      "y1": 19.3
+    },
+    {
+      "coupon_id": "C-d4",
+      "series": "C diameter",
+      "title": "4 mm pin diameter",
+      "short_label": "\u00d84",
+      "diameter_mm": 4.0,
+      "engagement_mm": 6.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.2,
+      "neck_r_mm": 1.2,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 3.1000000000000005,
+      "taper_len_mm": 1.4999999999999998,
+      "profile_notes": "",
+      "z_axis_mm": 3.8000000000000003,
+      "knuckle_height_mm": 7.6000000000000005,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.19975909124103342,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.8,
+      "y1": 19.8
+    },
+    {
+      "coupon_id": "C-d5",
+      "series": "C diameter",
+      "title": "5 mm pin diameter",
+      "short_label": "\u00d85",
+      "diameter_mm": 5.0,
+      "engagement_mm": 6.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.2,
+      "neck_r_mm": 1.7,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 2.6000000000000005,
+      "taper_len_mm": 1.9999999999999998,
+      "profile_notes": "",
+      "z_axis_mm": 4.300000000000001,
+      "knuckle_height_mm": 8.600000000000001,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.1997590912410333,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -20.3,
+      "y1": 20.3
+    },
+    {
+      "coupon_id": "C-d6",
+      "series": "C diameter",
+      "title": "6 mm pin diameter",
+      "short_label": "\u00d86",
+      "diameter_mm": 6.0,
+      "engagement_mm": 6.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.2,
+      "neck_r_mm": 2.2,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999997,
+      "land_len_mm": 2.100000000000001,
+      "taper_len_mm": 2.4999999999999996,
+      "profile_notes": "",
+      "z_axis_mm": 4.800000000000001,
+      "knuckle_height_mm": 9.600000000000001,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.19975909124103333,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -20.8,
+      "y1": 20.8
+    },
+    {
+      "coupon_id": "D-l2",
+      "series": "D length",
+      "title": "2 mm pin engagement",
+      "short_label": "L2",
+      "diameter_mm": 4.0,
+      "engagement_mm": 2.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.2,
+      "neck_r_mm": 1.2,
+      "tip_r_mm": 1.1999999999999997,
+      "mouth_mm": 0.4,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 0.0,
+      "taper_len_mm": 0.8000000000000002,
+      "profile_notes": "blunt tip r=1.20 (no full taper)",
+      "z_axis_mm": 3.8000000000000003,
+      "knuckle_height_mm": 7.6000000000000005,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.19975909124103344,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.8,
+      "y1": 19.8
+    },
+    {
+      "coupon_id": "D-l3",
+      "series": "D length",
+      "title": "3 mm pin engagement",
+      "short_label": "L3",
+      "diameter_mm": 4.0,
+      "engagement_mm": 3.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.2,
+      "neck_r_mm": 1.2,
+      "tip_r_mm": 0.3999999999999997,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 0.0,
+      "taper_len_mm": 1.6,
+      "profile_notes": "blunt tip r=0.40 (no full taper)",
+      "z_axis_mm": 3.8000000000000003,
+      "knuckle_height_mm": 7.6000000000000005,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.19975909124103342,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.8,
+      "y1": 19.8
+    },
+    {
+      "coupon_id": "D-l4",
+      "series": "D length",
+      "title": "4 mm pin engagement",
+      "short_label": "L4",
+      "diameter_mm": 4.0,
+      "engagement_mm": 4.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.2,
+      "neck_r_mm": 1.2,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 1.1000000000000003,
+      "taper_len_mm": 1.4999999999999998,
+      "profile_notes": "",
+      "z_axis_mm": 3.8000000000000003,
+      "knuckle_height_mm": 7.6000000000000005,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.1997590912410333,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.8,
+      "y1": 19.8
+    },
+    {
+      "coupon_id": "D-l6",
+      "series": "D length",
+      "title": "6 mm pin engagement",
+      "short_label": "L6",
+      "diameter_mm": 4.0,
+      "engagement_mm": 6.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.2,
+      "neck_r_mm": 1.2,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 3.1000000000000005,
+      "taper_len_mm": 1.4999999999999998,
+      "profile_notes": "",
+      "z_axis_mm": 3.8000000000000003,
+      "knuckle_height_mm": 7.6000000000000005,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.19975909124103342,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.8,
+      "y1": 19.8
+    },
+    {
+      "coupon_id": "D-l8",
+      "series": "D length",
+      "title": "8 mm pin engagement",
+      "short_label": "L8",
+      "diameter_mm": 4.0,
+      "engagement_mm": 8.0,
+      "overhang_deg_from_vertical": 45.0,
+      "clearance_per_side_mm": 0.2,
+      "neck_r_mm": 1.2,
+      "tip_r_mm": 0.5,
+      "mouth_mm": 0.6,
+      "flare_len_mm": 0.7999999999999999,
+      "land_len_mm": 5.1000000000000005,
+      "taper_len_mm": 1.4999999999999998,
+      "profile_notes": "",
+      "z_axis_mm": 3.8000000000000003,
+      "knuckle_height_mm": 7.6000000000000005,
+      "intersection_volume_mm3": 0.0,
+      "intersects": false,
+      "min_gap_mm": 0.19975909124103342,
+      "clearance_ok": true,
+      "male_x0": -12.8,
+      "male_x1": 3.2,
+      "fem_x0": 3.6,
+      "fem_x1": 19.6,
+      "y0": -19.8,
+      "y1": 19.8
+    }
+  ],
+  "meshes": [
+    {
+      "name": "A-oh45-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1062.2958092196125,
+      "triangles": 1456,
+      "extents_mm": [
+        22.40000057220459,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.799999952316284,
+        0.0
+      ],
+      "bounds_max": [
+        9.600000381469727,
+        19.799999237060547,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "A-oh45-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1183.2313156108753,
+      "triangles": 1276,
+      "extents_mm": [
+        16.000000476837158,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.799999237060547,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.799999952316284,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "A-oh65-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1046.0679186106725,
+      "triangles": 1596,
+      "extents_mm": [
+        22.40000057220459,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.799999952316284,
+        0.0
+      ],
+      "bounds_max": [
+        9.600000381469727,
+        19.799999237060547,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "A-oh65-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1202.149734624574,
+      "triangles": 1414,
+      "extents_mm": [
+        16.000000476837158,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.799999237060547,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.799999952316284,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "B-c020-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1061.26913366633,
+      "triangles": 1750,
+      "extents_mm": [
+        22.40000057220459,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.799999952316284,
+        0.0
+      ],
+      "bounds_max": [
+        9.600000381469727,
+        19.799999237060547,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "B-c020-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1182.497791958046,
+      "triangles": 1328,
+      "extents_mm": [
+        16.000000476837158,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.799999237060547,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.799999952316284,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "B-c0175-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1058.446434796304,
+      "triangles": 1712,
+      "extents_mm": [
+        22.40000057220459,
+        23.549999713897705,
+        7.550000190734863
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.7750000953674316,
+        0.0
+      ],
+      "bounds_max": [
+        9.600000381469727,
+        19.774999618530273,
+        7.550000190734863
+      ]
+    },
+    {
+      "name": "B-c0175-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1178.4396971374697,
+      "triangles": 1278,
+      "extents_mm": [
+        16.000000476837158,
+        23.549999713897705,
+        7.550000190734863
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.774999618530273,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.7750000953674316,
+        7.550000190734863
+      ]
+    },
+    {
+      "name": "B-c015-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1056.6503426834327,
+      "triangles": 1688,
+      "extents_mm": [
+        22.40000057220459,
+        23.5,
+        7.5
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.75,
+        0.0
+      ],
+      "bounds_max": [
+        9.600000381469727,
+        19.75,
+        7.5
+      ]
+    },
+    {
+      "name": "B-c015-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1175.3908465759216,
+      "triangles": 1248,
+      "extents_mm": [
+        16.000000476837158,
+        23.5,
+        7.5
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.75,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.75,
+        7.5
+      ]
+    },
+    {
+      "name": "B-c0125-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1053.4880275908033,
+      "triangles": 1812,
+      "extents_mm": [
+        22.40000057220459,
+        23.450000286102295,
+        7.449999809265137
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.7249999046325684,
+        0.0
+      ],
+      "bounds_max": [
+        9.600000381469727,
+        19.725000381469727,
+        7.449999809265137
+      ]
+    },
+    {
+      "name": "B-c0125-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1170.9589493689841,
+      "triangles": 1378,
+      "extents_mm": [
+        16.000000476837158,
+        23.450000286102295,
+        7.449999809265137
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.725000381469727,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.7249999046325684,
+        7.449999809265137
+      ]
+    },
+    {
+      "name": "B-c010-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1051.8025287012244,
+      "triangles": 1668,
+      "extents_mm": [
+        22.40000057220459,
+        23.40000081062317,
+        7.400000095367432
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.700000047683716,
+        0.0
+      ],
+      "bounds_max": [
+        9.600000381469727,
+        19.700000762939453,
+        7.400000095367432
+      ]
+    },
+    {
+      "name": "B-c010-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1167.9898525419433,
+      "triangles": 1234,
+      "extents_mm": [
+        16.000000476837158,
+        23.40000081062317,
+        7.400000095367432
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.700000762939453,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.700000047683716,
+        7.400000095367432
+      ]
+    },
+    {
+      "name": "C-d2-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 936.713790796006,
+      "triangles": 1262,
+      "extents_mm": [
+        22.40000057220459,
+        21.59999918937683,
+        5.599999904632568
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -2.799999952316284,
+        0.0
+      ],
+      "bounds_max": [
+        9.600000381469727,
+        18.799999237060547,
+        5.599999904632568
+      ]
+    },
+    {
+      "name": "C-d2-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1029.25752175009,
+      "triangles": 1274,
+      "extents_mm": [
+        16.000000476837158,
+        21.59999918937683,
+        5.599999904632568
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -18.799999237060547,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        2.799999952316284,
+        5.599999904632568
+      ]
+    },
+    {
+      "name": "C-d3-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 991.9004982983133,
+      "triangles": 1452,
+      "extents_mm": [
+        22.40000057220459,
+        22.59999918937683,
+        6.599999904632568
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.299999952316284,
+        0.0
+      ],
+      "bounds_max": [
+        9.600000381469727,
+        19.299999237060547,
+        6.599999904632568
+      ]
+    },
+    {
+      "name": "C-d3-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1102.3627469741225,
+      "triangles": 1362,
+      "extents_mm": [
+        16.000000476837158,
+        22.59999918937683,
+        6.599999904632568
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.299999237060547,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.299999952316284,
+        6.599999904632568
+      ]
+    },
+    {
+      "name": "C-d4-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1061.914534209662,
+      "triangles": 1456,
+      "extents_mm": [
+        22.40000057220459,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.799999952316284,
+        0.0
+      ],
+      "bounds_max": [
+        9.600000381469727,
+        19.799999237060547,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "C-d4-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1182.966730420127,
+      "triangles": 1212,
+      "extents_mm": [
+        16.000000476837158,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.799999237060547,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.799999952316284,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "C-d5-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1142.9231615336548,
+      "triangles": 1548,
+      "extents_mm": [
+        22.40000057220459,
+        24.59999942779541,
+        8.600000381469727
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -4.300000190734863,
+        0.0
+      ],
+      "bounds_max": [
+        9.600000381469727,
+        20.299999237060547,
+        8.600000381469727
+      ]
+    },
+    {
+      "name": "C-d5-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1275.0962085803792,
+      "triangles": 1284,
+      "extents_mm": [
+        16.000000476837158,
+        24.59999942779541,
+        8.600000381469727
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -20.299999237060547,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        4.300000190734863,
+        8.600000381469727
+      ]
+    },
+    {
+      "name": "C-d6-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1233.155566844723,
+      "triangles": 1598,
+      "extents_mm": [
+        22.40000057220459,
+        25.59999942779541,
+        9.600000381469727
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -4.800000190734863,
+        0.0
+      ],
+      "bounds_max": [
+        9.600000381469727,
+        20.799999237060547,
+        9.600000381469727
+      ]
+    },
+    {
+      "name": "C-d6-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1380.097822054596,
+      "triangles": 1346,
+      "extents_mm": [
+        16.000000476837158,
+        25.59999942779541,
+        9.600000381469727
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -20.799999237060547,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        4.800000190734863,
+        9.600000381469727
+      ]
+    },
+    {
+      "name": "D-l2-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1021.0033039062114,
+      "triangles": 1160,
+      "extents_mm": [
+        18.40000009536743,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.799999952316284,
+        0.0
+      ],
+      "bounds_max": [
+        5.599999904632568,
+        19.799999237060547,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "D-l2-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1004.888511015176,
+      "triangles": 1046,
+      "extents_mm": [
+        16.000000476837158,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.799999237060547,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.799999952316284,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "D-l3-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1023.6245303027486,
+      "triangles": 1204,
+      "extents_mm": [
+        19.40000009536743,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.799999952316284,
+        0.0
+      ],
+      "bounds_max": [
+        6.599999904632568,
+        19.799999237060547,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "D-l3-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1059.6364374365642,
+      "triangles": 1028,
+      "extents_mm": [
+        16.000000476837158,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.799999237060547,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.799999952316284,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "D-l4-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1037.3160584415016,
+      "triangles": 1174,
+      "extents_mm": [
+        20.40000009536743,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.799999952316284,
+        0.0
+      ],
+      "bounds_max": [
+        7.599999904632568,
+        19.799999237060547,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "D-l4-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1100.0300885830768,
+      "triangles": 1012,
+      "extents_mm": [
+        16.000000476837158,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.799999237060547,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.799999952316284,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "D-l6-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1062.2830179879459,
+      "triangles": 1314,
+      "extents_mm": [
+        22.40000057220459,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.799999952316284,
+        0.0
+      ],
+      "bounds_max": [
+        9.600000381469727,
+        19.799999237060547,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "D-l6-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1183.6223564048155,
+      "triangles": 1152,
+      "extents_mm": [
+        16.000000476837158,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.799999237060547,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.799999952316284,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "D-l8-male",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1087.292140667593,
+      "triangles": 1374,
+      "extents_mm": [
+        24.40000057220459,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        -12.800000190734863,
+        -3.799999952316284,
+        0.0
+      ],
+      "bounds_max": [
+        11.600000381469727,
+        19.799999237060547,
+        7.599999904632568
+      ]
+    },
+    {
+      "name": "D-l8-female",
+      "watertight": true,
+      "is_volume": true,
+      "volume_mm3": 1267.2562219942472,
+      "triangles": 1210,
+      "extents_mm": [
+        16.000000476837158,
+        23.59999918937683,
+        7.599999904632568
+      ],
+      "bounds_min": [
+        3.5999999046325684,
+        -19.799999237060547,
+        0.0
+      ],
+      "bounds_max": [
+        19.600000381469727,
+        3.799999952316284,
+        7.599999904632568
+      ]
+    }
+  ]
+}

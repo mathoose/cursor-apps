@@ -1,0 +1,103 @@
+{
+    "Filaments": [
+        {
+            "Brand": "Elegoo",
+            "Color": "#1a1a1a",
+            "Name": "Matte Black",
+            "Owned": false,
+            "Transmissivity": 0.2,
+            "Type": "PLA",
+            "uuid": "{970ca102-d05d-46a2-be4b-1ab9010f97ea}"
+        },
+        {
+            "Brand": "Elegoo",
+            "Color": "#dde1e6",
+            "Name": "Matte White",
+            "Owned": false,
+            "Transmissivity": 6.5,
+            "Type": "PLA",
+            "uuid": "{5246434c-1ab1-43fa-8bdb-a9c82da183b1}"
+        },
+        {
+            "Brand": "Elegoo",
+            "Color": "#9b1b18",
+            "Name": "Matte Ruby Red",
+            "Owned": false,
+            "Transmissivity": 4.3,
+            "Type": "PLA",
+            "uuid": "{d11fd358-9d08-415c-b9f4-e7f4cb2bc476}"
+        },
+        {
+            "Brand": "Elegoo",
+            "Color": "#67686a",
+            "Name": "Matte Grey",
+            "Owned": false,
+            "Transmissivity": 1.9,
+            "Type": "PLA",
+            "uuid": "{68e9d056-bc66-47bf-b9a7-571bcdbbd4ea}"
+        },
+        {
+            "Brand": "Elegoo",
+            "Color": "#7567b7",
+            "Name": "Matte Lavender Purple",
+            "Owned": false,
+            "Transmissivity": 2.1,
+            "Type": "PLA",
+            "uuid": "{359ed957-a0d9-4d49-a57a-50183e013eef}"
+        },
+        {
+            "Brand": "Elegoo",
+            "Color": "#0f1e3f",
+            "Name": "Matte Navy Blue",
+            "Owned": false,
+            "Transmissivity": 0.3,
+            "Type": "PLA",
+            "uuid": "{63ad7839-a970-4cee-9382-0359464cec9f}"
+        },
+        {
+            "Brand": "Elegoo",
+            "Color": "#ebb73f",
+            "Name": "Matte Yellow Sunshine",
+            "Owned": false,
+            "Transmissivity": 5.4,
+            "Type": "PLA",
+            "uuid": "{97de3e51-2d53-4472-a9d0-134fcd91c6c3}"
+        },
+        {
+            "Brand": "Elegoo",
+            "Color": "#4db2aa",
+            "Name": "Matte Teal Green",
+            "Owned": false,
+            "Transmissivity": 2.3,
+            "Type": "PLA",
+            "uuid": "{487855bb-71e8-4d18-8d89-4cba3bb3a71f}"
+        },
+        {
+            "Brand": "Elegoo",
+            "Color": "#72bad2",
+            "Name": "Matte Ice Blue",
+            "Owned": false,
+            "Transmissivity": 3.6,
+            "Type": "PLA",
+            "uuid": "{269f3950-4508-4abf-897a-1dbc72400a6c}"
+        },
+        {
+            "Brand": "Elegoo",
+            "Color": "#c4a68e",
+            "Name": "Matte Beige",
+            "Owned": false,
+            "Transmissivity": 2.4,
+            "Type": "PLA",
+            "uuid": "{810ab250-35a8-49b7-8000-902bef71fe75}"
+        },
+        {
+            "Brand": "Elegoo",
+            "Color": "#abbf7b",
+            "Name": "Matte Mint Green",
+            "Owned": false,
+            "Transmissivity": 4.7,
+            "Type": "PLA",
+            "uuid": "{82d68cd5-42cc-457f-a146-ca61a1faef22}"
+        }
+    ]
+}

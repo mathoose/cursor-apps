@@ -1,0 +1,130 @@
+{
+  "version": 4,
+  "kind": "simple through dovetail, one male + one female",
+  "draft_deg": 4.0,
+  "plan_angle_deg": 25.0,
+  "clearance_per_side_mm": 0.15,
+  "layer_height_mm": 0.2,
+  "first_layer_mm": 0.2,
+  "dimensions": {
+    "height_mm": 8.0,
+    "male_bottom_narrow_mm": 8.0,
+    "male_bottom_wide_mm": 24.78707569357995,
+    "male_bottom_length_mm": 18.0,
+    "male_top_narrow_mm": 9.118828991096166,
+    "male_top_wide_mm": 25.905904684676116,
+    "male_top_length_mm": 19.118828991096166,
+    "flare_mm_per_side": 0.5594144955480833,
+    "female_block_mm": [
+      44.0,
+      40.0,
+      8.0
+    ],
+    "chamfer_mm": 0.4,
+    "corner_fillet_mm": 1.0,
+    "label_height_mm": 4.5,
+    "label_depth_mm": 0.4,
+    "label_face": "bottom only, mirrored in X, printed on the bed",
+    "male_extents_mm": [
+      25.8898344039917,
+      19.11882972717285,
+      8.0
+    ],
+    "female_extents_mm": [
+      44.0,
+      40.0,
+      8.0
+    ]
+  },
+  "meshes": [
+    {
+      "name": "male_dovetail",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 264,
+      "vertices": 134,
+      "volume_mm3": 2511.075023555496,
+      "extents_mm": [
+        25.8898344039917,
+        19.11882972717285,
+        8.0
+      ],
+      "bounds_min": [
+        -12.938798904418945,
+        -9.559414863586426,
+        0.0
+      ],
+      "bounds_max": [
+        12.951035499572754,
+        9.559414863586426,
+        8.0
+      ]
+    },
+    {
+      "name": "female_dovetail",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 0,
+      "faces": 1056,
+      "vertices": 528,
+      "volume_mm3": 11448.042807217638,
+      "extents_mm": [
+        44.0,
+        40.0,
+        8.0
+      ],
+      "bounds_min": [
+        -22.0,
+        -20.0,
+        0.0
+      ],
+      "bounds_max": [
+        22.0,
+        20.0,
+        8.0
+      ]
+    }
+  ],
+  "fit": {
+    "draft_deg": 4.0,
+    "clearance_per_side_mm": 0.15,
+    "flare_over_height_mm_per_side": 0.5594144955480833,
+    "bottom": {
+      "male_inside_female": true,
+      "min_mm": 0.14983882842863994,
+      "max_mm": 0.150000005631768,
+      "mean_mm": 0.14999969602113347,
+      "median_mm": 0.15000000207458752
+    },
+    "top": {
+      "male_inside_female": true,
+      "min_mm": 0.14981931386857222,
+      "max_mm": 0.15000000207459002,
+      "mean_mm": 0.14999165862390806,
+      "median_mm": 0.1500000020745863
+    },
+    "intersects": false,
+    "intersection_volume_mm3": 0.0,
+    "male_bottom_enters_female_top": true,
+    "male_top_fits_in_female_bottom": false,
+    "note": "Matching 4\u00b0 draft with uniform 0.15 mm clearance on a through hole means the male can slide all the way through once it is started; the taper still enforces orientation (wide end up). It does not self-wedge. Tighten the bottom clearance in a later revision if a locking fit is wanted."
+  },
+  "print_settings": {
+    "preset": "Standard 0.20 (recommended)",
+    "material": "Elegoo PLA (or the PLA you will use for production)",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "first_layer_mm": 0.2,
+    "walls": 3,
+    "top_bottom_layers": 5,
+    "infill_percent": 15,
+    "supports": "none",
+    "orientation": {
+      "male": "Narrow end and MALE label on the bed (small face down). Walls flare out 4\u00b0 \u2014 no supports.",
+      "female": "FEMALE label on the bed, wide opening of the through-hole facing up. 4\u00b0 flare into the cavity \u2014 no supports."
+    }
+  }
+}

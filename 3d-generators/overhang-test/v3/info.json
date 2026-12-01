@@ -1,0 +1,37 @@
+{
+  "version": 3,
+  "angles_from_vertical_deg": [
+    45,
+    50,
+    55,
+    60,
+    65,
+    70
+  ],
+  "width_mm": 20.0,
+  "v12_stem_x_mm": 16.0,
+  "stem_x_mm": 12.8,
+  "stem_depth_scale": 0.8,
+  "ledge_jut_mm": 9.0,
+  "top_slab_mm": 2.4,
+  "base_height_mm": 6.8,
+  "overall_height_mm": {
+    "45": 18.2,
+    "50": 16.752,
+    "55": 15.502,
+    "60": 14.396,
+    "65": 13.397,
+    "70": 12.476
+  },
+  "label": "debossed on bed face, X-mirrored, cap 5.0 mm, depth 0.50 mm, margin 1.5 mm",
+  "files": [
+    "overhang_test_v3_45deg.stl",
+    "overhang_test_v3_50deg.stl",
+    "overhang_test_v3_55deg.stl",
+    "overhang_test_v3_60deg.stl",
+    "overhang_test_v3_65deg.stl",
+    "overhang_test_v3_70deg.stl",
+    "overhang_test_v3_plate_visual.stl"
+  ],
+  "note": "v3: common 6.8 mm base (v2 45-degree value); back of the post is 20% smaller (16 to 12.8 mm). Angle is from vertical."
+}

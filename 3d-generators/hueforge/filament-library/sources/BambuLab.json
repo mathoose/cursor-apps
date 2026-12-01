@@ -1,0 +1,454 @@
+{
+    "Filaments": [
+        {
+            "Brand": "BambuLab Tough",
+            "Color": "#000000",
+            "Name": "Black",
+            "Owned": false,
+            "Transmissivity": 0.6,
+            "Type": "PLA",
+            "uuid": "{8a0821cb-e29c-4948-b1de-7299f113cc25}"
+        },
+        {
+            "Brand": "BambuLab Tough",
+            "Color": "#dde5ed",
+            "Name": "Cream White",
+            "Owned": false,
+            "Transmissivity": 10,
+            "Type": "PLA",
+            "uuid": "{3801d5af-9e13-40dd-9eb9-64f9eefb63b5}"
+        },
+        {
+            "Brand": "BambuLab Tough",
+            "Color": "#515a6c",
+            "Name": "Gray",
+            "Owned": false,
+            "Transmissivity": 1.8,
+            "Type": "PLA",
+            "uuid": "{97d9e08f-8dc9-4c83-9aa8-dfab79af1a28}"
+        },
+        {
+            "Brand": "BambuLab Tough",
+            "Color": "#6667ab",
+            "Name": "Lavender Blue",
+            "Owned": false,
+            "Transmissivity": 2,
+            "Type": "PLA",
+            "uuid": "{360b33e8-c3c1-4f0e-9db2-b687914ccd1d}"
+        },
+        {
+            "Brand": "BambuLab Tough",
+            "Color": "#053633",
+            "Name": "Pine Green",
+            "Owned": false,
+            "Transmissivity": 1.5,
+            "Type": "PLA",
+            "uuid": "{6d6b8e6f-c48f-488b-86eb-bd4ae089d8b7}"
+        },
+        {
+            "Brand": "BambuLab Tough",
+            "Color": "#b22f18",
+            "Name": "Vermilion Red",
+            "Owned": false,
+            "Transmissivity": 3,
+            "Type": "PLA",
+            "uuid": "{7a874d63-956c-4ca1-a8da-f1c8405feece}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#ffffff",
+            "Name": "Jade White",
+            "Owned": false,
+            "Transmissivity": 5,
+            "Type": "PLA",
+            "uuid": "{29d0549f-7950-4e60-b9e5-aa081f71d61b}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#000000",
+            "Name": "Black",
+            "Owned": false,
+            "Transmissivity": 0.6,
+            "Type": "PLA",
+            "uuid": "{43eb13d1-f422-4d84-9bce-37a0e10a2158}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#a6a9aa",
+            "Name": "Silver",
+            "Owned": false,
+            "Transmissivity": 0.5,
+            "Type": "PLA",
+            "uuid": "{940c9f5c-e618-4a2a-b11b-f1de28e7895e}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#c00d1e",
+            "Name": "Red",
+            "Owned": false,
+            "Transmissivity": 5,
+            "Type": "PLA",
+            "uuid": "{4fb13a86-6187-4300-95f2-ac2c877aae5e}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#00358e",
+            "Name": "Blue",
+            "Owned": false,
+            "Transmissivity": 4,
+            "Type": "PLA",
+            "uuid": "{766f745e-c390-4c9d-8653-b16db19a1228}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#fce300",
+            "Name": "Yellow",
+            "Owned": false,
+            "Transmissivity": 6,
+            "Type": "PLA",
+            "uuid": "{3d555b4e-0304-423a-b0b7-2a09bbaf8186}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#8e9089",
+            "Name": "Gray",
+            "Owned": false,
+            "Transmissivity": 2,
+            "Type": "PLA",
+            "uuid": "{03b7beb6-5f62-4852-a70a-a0af973bc9b7}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#e7ceb5",
+            "Name": "Beige",
+            "Owned": false,
+            "Transmissivity": 8,
+            "Type": "PLA",
+            "uuid": "{0e78ff37-53fa-40b4-a752-7fd38f38f142}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#4c5f71",
+            "Name": "Blue Gray",
+            "Owned": false,
+            "Transmissivity": 3,
+            "Type": "PLA",
+            "uuid": "{d8613aaf-41c3-4b82-a885-402554966333}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#003b3b",
+            "Name": "Green",
+            "Owned": false,
+            "Transmissivity": 2,
+            "Type": "PLA",
+            "uuid": "{beebebca-114a-49ad-a581-c72a369ccaa4}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#00ae42",
+            "Name": "BambuLab Green",
+            "Owned": false,
+            "Transmissivity": 4,
+            "Type": "PLA",
+            "uuid": "{23a3aa5b-7c28-4688-a783-d299cbb8623a}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#9d432c",
+            "Name": "Brown",
+            "Owned": false,
+            "Transmissivity": 2,
+            "Type": "PLA",
+            "uuid": "{17ea47fa-6eb6-4109-911c-ea608f35cc85}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#ffffff",
+            "Name": "Ivory White",
+            "Owned": false,
+            "Transmissivity": 4,
+            "Type": "PLA",
+            "uuid": "{30b2332c-2baf-4802-a922-fb2d3e976a7b}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#000000",
+            "Name": "Charcoal",
+            "Owned": false,
+            "Transmissivity": 0.6,
+            "Type": "PLA",
+            "uuid": "{2ef999b6-b4be-4d9b-9b4b-e731ae6e3ad5}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#9b9ea0",
+            "Name": "Ash Gray",
+            "Owned": false,
+            "Transmissivity": 1.5,
+            "Type": "PLA",
+            "uuid": "{12536dfb-5f35-4c55-a97d-58cd4d310c9c}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#1c254c",
+            "Name": "Dark Blue",
+            "Owned": false,
+            "Transmissivity": 1,
+            "Type": "PLA",
+            "uuid": "{ba5650f5-385d-4ef4-a220-8ec1db440818}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#0078bf",
+            "Name": "Marine Blue",
+            "Owned": false,
+            "Transmissivity": 2,
+            "Type": "PLA",
+            "uuid": "{1f2f93c3-702f-4637-9578-7646996458cd}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#8bd5ee",
+            "Name": "Ice Blue",
+            "Owned": false,
+            "Transmissivity": 3.5,
+            "Type": "PLA",
+            "uuid": "{c299edae-d1d5-44c4-8a00-d83b292bf6dc}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#ae96d4",
+            "Name": "Lilac Purple",
+            "Owned": false,
+            "Transmissivity": 2,
+            "Type": "PLA",
+            "uuid": "{f05dafbe-15f8-4841-82f5-a8ea12d4a150}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#e4bdd0",
+            "Name": "Sakura Pink",
+            "Owned": false,
+            "Transmissivity": 3,
+            "Type": "PLA",
+            "uuid": "{9881ec64-fc1f-4031-82c0-13e5e968e223}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#304301",
+            "Name": "Pine Green",
+            "Owned": false,
+            "Transmissivity": 1,
+            "Type": "PLA",
+            "uuid": "{60910414-7f48-4ee8-b685-ff24de801797}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#61c680",
+            "Name": "Grass Green",
+            "Owned": false,
+            "Transmissivity": 2,
+            "Type": "PLA",
+            "uuid": "{e1852fac-b180-40d6-967d-c6ea118bebb9}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#f99963",
+            "Name": "Mandarin Orange",
+            "Owned": false,
+            "Transmissivity": 3,
+            "Type": "PLA",
+            "uuid": "{0aa4cfd9-e8d6-494d-bea6-db65185fa0c9}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#ffe17f",
+            "Name": "Lemon Yellow",
+            "Owned": false,
+            "Transmissivity": 4,
+            "Type": "PLA",
+            "uuid": "{2111fe2c-3829-45c1-970b-dcf50559728b}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#bb3d43",
+            "Name": "Dark Red",
+            "Owned": false,
+            "Transmissivity": 1.5,
+            "Type": "PLA",
+            "uuid": "{b1978c3b-b1f6-4370-ac64-3760c889ba28}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#de4343",
+            "Name": "Scarlet Red",
+            "Owned": false,
+            "Transmissivity": 2,
+            "Type": "PLA",
+            "uuid": "{542ef79f-7757-47df-866d-fdfcea13c8d2}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#7d6556",
+            "Name": "Dark Brown",
+            "Owned": false,
+            "Transmissivity": 2,
+            "Type": "PLA",
+            "uuid": "{c5f5bac6-3516-48d0-b32b-eb1859ea20f0}"
+        },
+        {
+            "Brand": "BambuLab Matte",
+            "Color": "#d3b7a7",
+            "Name": "Latte Brown",
+            "Owned": false,
+            "Transmissivity": 2,
+            "Type": "PLA",
+            "uuid": "{39209772-ef43-4ef1-9ee9-82d0aaa64b9b}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#ff6a13",
+            "Name": "Orange",
+            "Owned": false,
+            "Transmissivity": 7,
+            "Type": "PLA",
+            "uuid": "{7ef6136d-ae6c-47fa-96df-9a130cfe5855}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#ff5869",
+            "Name": "Pink",
+            "Owned": false,
+            "Transmissivity": 8,
+            "Type": "PLA",
+            "uuid": "{d0052b88-70f8-488f-b071-0d62f887b51d}"
+        },
+		{
+            "Brand": "BambuLab Basic",
+            "Color": "#9ea2a2",
+            "Name": "Gray",
+            "Owned": false,
+            "Transmissivity": 3,
+            "Type": "PETG",
+            "uuid": "{3d77a198-9003-411a-a0fd-5dc731cebceb}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#0069b1",
+            "Name": "Lake Blue",
+            "Owned": false,
+            "Transmissivity": 4,
+            "Type": "PETG",
+            "uuid": "{62e50775-c5f9-4896-8ce1-29bff6339584}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#ff671f",
+            "Name": "Orange",
+            "Owned": false,
+            "Transmissivity": 4.5,
+            "Type": "PETG",
+            "uuid": "{eed618fd-c51d-42a4-b971-50cc031aba7b}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#7d1112",
+            "Name": "Red",
+            "Owned": false,
+            "Transmissivity": 2.5,
+            "Type": "PETG",
+            "uuid": "{262542bd-6819-4652-a835-3630338da515}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#f2eada",
+            "Name": "Nature",
+            "Owned": false,
+            "Transmissivity": 8,
+            "Type": "PETG",
+            "uuid": "{6119f4f9-2b3c-4c9f-95b4-3dcfa1226d0a}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#ffffff",
+            "Name": "White",
+            "Owned": false,
+            "Transmissivity": 3.5,
+            "Type": "PETG",
+            "uuid": "{b4e82e5b-8cc1-4cbb-976d-8aec327443b2}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#ffffff",
+            "Name": "Transparent",
+            "Owned": false,
+            "Transmissivity": 50,
+            "Type": "PETG",
+            "uuid": "{83f4eaa1-eb2b-4705-9e92-e95d3fbecfbb}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#606e81",
+            "Name": "Blue Gray",
+            "Owned": false,
+            "Transmissivity": 2.7,
+            "Type": "PETG",
+            "uuid": "{938a676a-87cf-43d1-8a71-9dcca6db4e77}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#000e5b",
+            "Name": "Blue",
+            "Owned": false,
+            "Transmissivity": 2.5,
+            "Type": "PETG",
+            "uuid": "{39d49e89-fbd1-4c96-bffe-d297a41d4ef7}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#9e007e",
+            "Name": "Purple",
+            "Owned": false,
+            "Transmissivity": 2.5,
+            "Type": "PETG",
+            "uuid": "{a774bbcb-ff08-4a4a-b9a4-cd5250808908}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#b7db57",
+            "Name": "Lime Green",
+            "Owned": false,
+            "Transmissivity": 2.7,
+            "Type": "PETG",
+            "uuid": "{7bdd1b59-c2f6-4fd2-8948-257406af7341}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#009639",
+            "Name": "Green",
+            "Owned": false,
+            "Transmissivity": 1.7,
+            "Type": "PETG",
+            "uuid": "{0a4feb5b-e6d0-4bad-a9a2-3c0a02ff8d9d}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#fce300",
+            "Name": "Yellow",
+            "Owned": false,
+            "Transmissivity": 6,
+            "Type": "PETG",
+            "uuid": "{b3ed312f-817d-436d-919d-d44492273b2b}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#b28b33",
+            "Name": "Gold",
+            "Owned": false,
+            "Transmissivity": 1.7,
+            "Type": "PETG",
+            "uuid": "{17f0954b-29d4-4958-bfb5-70ca6a8a2fd2}"
+        }
+    ]
+}

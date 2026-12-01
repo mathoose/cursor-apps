@@ -1,0 +1,218 @@
+{
+ "P1P": {
+  "offset": [
+   128.0,
+   126.0
+  ],
+  "arcs_included": true,
+  "sides": {
+   "A": {
+    "clearance": 0.2,
+    "min_same_layer_gap_mm": 0.176,
+    "min_adjacent_layer_gap_mm": 0.072,
+    "min_bead_gap_3d_mm": 0.138,
+    "fused_hinges": []
+   },
+   "B": {
+    "clearance": 0.15,
+    "min_same_layer_gap_mm": 0.121,
+    "min_adjacent_layer_gap_mm": 0.003,
+    "min_bead_gap_3d_mm": 0.085,
+    "fused_hinges": []
+   }
+  },
+  "hinges": {
+   "A1": {
+    "same_layer_gap_mm": 0.185,
+    "same_layer_at_z": 0.8,
+    "adjacent_layer_gap_mm": 0.072,
+    "adjacent_at": [
+     4.6,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.138
+   },
+   "A2": {
+    "same_layer_gap_mm": 0.185,
+    "same_layer_at_z": 0.8,
+    "adjacent_layer_gap_mm": 0.106,
+    "adjacent_at": [
+     4.0,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.165
+   },
+   "A3": {
+    "same_layer_gap_mm": 0.176,
+    "same_layer_at_z": 5.4,
+    "adjacent_layer_gap_mm": 0.148,
+    "adjacent_at": [
+     3.6,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.202
+   },
+   "A4": {
+    "same_layer_gap_mm": 0.191,
+    "same_layer_at_z": 4.8,
+    "adjacent_layer_gap_mm": 0.171,
+    "adjacent_at": [
+     3.2,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.221
+   },
+   "B1": {
+    "same_layer_gap_mm": 0.127,
+    "same_layer_at_z": 7.0,
+    "adjacent_layer_gap_mm": 0.003,
+    "adjacent_at": [
+     4.6,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.085
+   },
+   "B2": {
+    "same_layer_gap_mm": 0.15,
+    "same_layer_at_z": 6.0,
+    "adjacent_layer_gap_mm": 0.009,
+    "adjacent_at": [
+     4.0,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.089
+   },
+   "B3": {
+    "same_layer_gap_mm": 0.121,
+    "same_layer_at_z": 5.4,
+    "adjacent_layer_gap_mm": 0.021,
+    "adjacent_at": [
+     4.0,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.098
+   },
+   "B4": {
+    "same_layer_gap_mm": 0.127,
+    "same_layer_at_z": 4.8,
+    "adjacent_layer_gap_mm": 0.047,
+    "adjacent_at": [
+     3.4,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.118
+   }
+  },
+  "lines_in_no_body": 0,
+  "orphan_samples": []
+ },
+ "U1": {
+  "offset": [
+   135.0,
+   135.0
+  ],
+  "arcs_included": true,
+  "sides": {
+   "A": {
+    "clearance": 0.2,
+    "min_same_layer_gap_mm": 0.182,
+    "min_adjacent_layer_gap_mm": 0.061,
+    "min_bead_gap_3d_mm": 0.129,
+    "fused_hinges": []
+   },
+   "B": {
+    "clearance": 0.15,
+    "min_same_layer_gap_mm": 0.133,
+    "min_adjacent_layer_gap_mm": -1.0,
+    "min_bead_gap_3d_mm": -1.0,
+    "fused_hinges": [
+     "B1"
+    ]
+   }
+  },
+  "hinges": {
+   "A1": {
+    "same_layer_gap_mm": 0.182,
+    "same_layer_at_z": 3.25,
+    "adjacent_layer_gap_mm": 0.061,
+    "adjacent_at": [
+     5.65,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.129
+   },
+   "A2": {
+    "same_layer_gap_mm": 0.191,
+    "same_layer_at_z": 3.05,
+    "adjacent_layer_gap_mm": 0.094,
+    "adjacent_at": [
+     4.45,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.156
+   },
+   "A3": {
+    "same_layer_gap_mm": 0.185,
+    "same_layer_at_z": 2.45,
+    "adjacent_layer_gap_mm": 0.139,
+    "adjacent_at": [
+     2.45,
+     "bar over leaf"
+    ],
+    "bead_gap_3d_mm": 0.194
+   },
+   "A4": {
+    "same_layer_gap_mm": 0.187,
+    "same_layer_at_z": 1.45,
+    "adjacent_layer_gap_mm": 0.17,
+    "adjacent_at": [
+     3.25,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.221
+   },
+   "B1": {
+    "same_layer_gap_mm": 0.133,
+    "same_layer_at_z": 3.25,
+    "adjacent_layer_gap_mm": -1.0,
+    "adjacent_at": [
+     1.85,
+     "bar over leaf"
+    ],
+    "bead_gap_3d_mm": -1.0
+   },
+   "B2": {
+    "same_layer_gap_mm": 0.139,
+    "same_layer_at_z": 1.65,
+    "adjacent_layer_gap_mm": 0.0,
+    "adjacent_at": [
+     4.45,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.083
+   },
+   "B3": {
+    "same_layer_gap_mm": 0.139,
+    "same_layer_at_z": 2.65,
+    "adjacent_layer_gap_mm": 0.012,
+    "adjacent_at": [
+     3.85,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.092
+   },
+   "B4": {
+    "same_layer_gap_mm": 0.14,
+    "same_layer_at_z": 1.85,
+    "adjacent_layer_gap_mm": 0.028,
+    "adjacent_at": [
+     3.45,
+     "leaf over bar"
+    ],
+    "bead_gap_3d_mm": 0.103
+   }
+  },
+  "lines_in_no_body": 0,
+  "orphan_samples": []
+ }
+}

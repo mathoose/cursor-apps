@@ -1,0 +1,40 @@
+{
+  "bbox_mm": [
+    6.0,
+    6.0,
+    0.0,
+    135.343,
+    98.81,
+    6.4
+  ],
+  "size_mm": [
+    129.343,
+    92.81,
+    6.4
+  ],
+  "n_bodies": 10,
+  "margin_mm": 6.0,
+  "beds": {
+    "P1P": {
+      "bed_mm": [
+        256.0,
+        256.0
+      ],
+      "fits": true,
+      "fits_with_margin": true,
+      "clearance_right_mm": 120.657,
+      "clearance_top_mm": 157.19
+    },
+    "U1": {
+      "bed_mm": [
+        270.0,
+        270.0
+      ],
+      "fits": true,
+      "fits_with_margin": true,
+      "clearance_right_mm": 134.657,
+      "clearance_top_mm": 171.19
+    }
+  },
+  "fits_both": true
+}

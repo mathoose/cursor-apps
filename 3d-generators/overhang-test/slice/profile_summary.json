@@ -1,0 +1,24 @@
+{
+ "printer": "Snapmaker U1 (0.4 nozzle)",
+ "process": "0.20 Standard @Snapmaker U1 (0.4 nozzle)",
+ "filament": "Generic PLA @System",
+ "layer_height": "0.2",
+ "print_sequence": "by object",
+ "enable_support": "0",
+ "printable_area": [
+  "0.5x1",
+  "270.5x1",
+  "270.5x271",
+  "0.5x271"
+ ],
+ "printable_height": "270.05",
+ "extruder_clearance_radius": "72.5",
+ "extruder_clearance_height_to_rod": "27.5",
+ "extruder_clearance_height_to_lid": "140",
+ "nozzle_diameter": [
+  "0.4",
+  "0.4",
+  "0.4",
+  "0.4"
+ ]
+}

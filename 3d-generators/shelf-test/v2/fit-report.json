@@ -1,0 +1,269 @@
+{
+  "version": 2,
+  "drafts_deg": [
+    2.0,
+    4.0,
+    6.0
+  ],
+  "draft_justification": "2\u00b0, 4\u00b0, and 6\u00b0 per wall are all easy FDM overhangs when printed narrow-end-down (the walls lean out by only 2\u20136\u00b0 from vertical). 2\u00b0 is a gentle, easy-to-remove draft; 4\u00b0 is a middle value in the common 3\u20135\u00b0 furniture-wedge range; 6\u00b0 is more self-locking, with about 0.50 mm of flare per side over the 4.8 mm key. Clearance is a uniform 0.15 mm per side at every height so the three angles are the only variable. A matching draft with uniform clearance seats on the pocket floor rather than locking mid-travel; if a key rattles after this coupon, tighten the bottom clearance (for example 0.10 mm at the bottom, 0.15 mm at the top) in the next revision.",
+  "dimensions": {
+    "plan_angle_deg": 25.0,
+    "waist_mm_at_bottom": 6.0,
+    "wing_mm_at_bottom": 6.0,
+    "key_length_mm_at_bottom": 12.0,
+    "tip_mm_at_bottom": 11.595691897859982,
+    "clearance_per_side_mm": 0.15,
+    "key_thickness_mm": 4.8,
+    "pocket_depth_mm": 5.0,
+    "shelf_thickness_mm": 8.0,
+    "bottom_chamfer_mm": 0.5,
+    "waist_fillet_mm": 1.0,
+    "pitch_mm": 20.0,
+    "end_margin_mm": 12.0,
+    "side_length_mm": 64.0,
+    "side_body_depth_mm": 22.0,
+    "pocket_centers_mm": [
+      12.0,
+      32.0,
+      52.0
+    ],
+    "label_height_mm": 4.5,
+    "label_depth_mm": 0.5,
+    "label_face": "bottom only, mirrored in X, printed on the bed",
+    "sizes_by_draft": {
+      "2deg": {
+        "bottom_width_x_mm": 11.592329320000001,
+        "bottom_length_y_mm": 12.0,
+        "top_width_x_mm": 11.927468900000001,
+        "top_length_y_mm": 12.33523938
+      },
+      "4deg": {
+        "bottom_width_x_mm": 11.592329320000001,
+        "bottom_length_y_mm": 12.0,
+        "top_width_x_mm": 12.2635219,
+        "top_length_y_mm": 12.6712974
+      },
+      "6deg": {
+        "bottom_width_x_mm": 11.592329320000001,
+        "bottom_length_y_mm": 12.0,
+        "top_width_x_mm": 12.60122014,
+        "top_length_y_mm": 13.00900066
+      }
+    },
+    "z_play_mm": 0.20000000000000018
+  },
+  "meshes": [
+    {
+      "name": "bowtie_key_2deg",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 406,
+      "vertices": 205,
+      "volume_mm3": 518.8950361106199,
+      "extents_mm": [
+        11.926220893859863,
+        12.33523941040039,
+        4.800000190734863
+      ],
+      "bounds_min": [
+        -5.963110446929932,
+        -6.167619705200195,
+        0.0
+      ],
+      "bounds_max": [
+        5.963110446929932,
+        6.167619705200195,
+        4.800000190734863
+      ]
+    },
+    {
+      "name": "bowtie_key_4deg",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 366,
+      "vertices": 185,
+      "volume_mm3": 538.901203251431,
+      "extents_mm": [
+        12.262818336486816,
+        12.671297073364258,
+        4.800000190734863
+      ],
+      "bounds_min": [
+        -6.131409168243408,
+        -6.335648536682129,
+        0.0
+      ],
+      "bounds_max": [
+        6.131409168243408,
+        6.335648536682129,
+        4.800000190734863
+      ]
+    },
+    {
+      "name": "bowtie_key_6deg",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 538,
+      "vertices": 271,
+      "volume_mm3": 559.1193187656393,
+      "extents_mm": [
+        12.600114822387695,
+        13.009000778198242,
+        4.800000190734863
+      ],
+      "bounds_min": [
+        -6.300057411193848,
+        -6.504500389099121,
+        0.0
+      ],
+      "bounds_max": [
+        6.300057411193848,
+        6.504500389099121,
+        4.800000190734863
+      ]
+    },
+    {
+      "name": "side_A_lower_lip",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 2172,
+      "vertices": 1088,
+      "volume_mm3": 10769.565219772003,
+      "extents_mm": [
+        64.0,
+        26.0,
+        8.0
+      ],
+      "bounds_min": [
+        0.0,
+        -22.0,
+        0.0
+      ],
+      "bounds_max": [
+        64.0,
+        4.0,
+        8.0
+      ]
+    },
+    {
+      "name": "side_B_upper_rebate",
+      "watertight": true,
+      "is_volume": true,
+      "is_winding_consistent": true,
+      "euler_number": 2,
+      "faces": 2288,
+      "vertices": 1146,
+      "volume_mm3": 9671.441566707466,
+      "extents_mm": [
+        64.0,
+        22.0,
+        8.0
+      ],
+      "bounds_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_max": [
+        64.0,
+        22.0,
+        8.0
+      ]
+    }
+  ],
+  "fit": {
+    "2deg": {
+      "draft_deg": 2.0,
+      "flare_key_mm_per_side": 0.1676196935603891,
+      "flare_pocket_mm_per_side": 0.17460384745873864,
+      "bottom": {
+        "key_inside_pocket": true,
+        "min_mm": 0.14981931626306796,
+        "max_mm": 0.15017568121042865,
+        "mean_mm": 0.14999971805742898,
+        "median_mm": 0.1500000020981373
+      },
+      "top": {
+        "key_inside_pocket": true,
+        "min_mm": 0.14981931135081195,
+        "max_mm": 0.15015930064013008,
+        "mean_mm": 0.14999547455327852,
+        "median_mm": 0.14999999648381834
+      },
+      "intersects_sides": false,
+      "intersection_volume_mm3": 0.0,
+      "z_play_mm": 0.20000000000000018
+    },
+    "4deg": {
+      "draft_deg": 4.0,
+      "flare_key_mm_per_side": 0.33564869732885,
+      "flare_pocket_mm_per_side": 0.34963405971755207,
+      "bottom": {
+        "key_inside_pocket": true,
+        "min_mm": 0.14981931635599113,
+        "max_mm": 0.15016233228332457,
+        "mean_mm": 0.14999918206395008,
+        "median_mm": 0.1500000009728535
+      },
+      "top": {
+        "key_inside_pocket": true,
+        "min_mm": 0.14981931185047415,
+        "max_mm": 0.15013026574205912,
+        "mean_mm": 0.14999075545341042,
+        "median_mm": 0.14999999999999947
+      },
+      "intersects_sides": false,
+      "intersection_volume_mm3": 0.0,
+      "z_play_mm": 0.20000000000000018
+    },
+    "6deg": {
+      "draft_deg": 6.0,
+      "flare_key_mm_per_side": 0.504500329275247,
+      "flare_pocket_mm_per_side": 0.5255211763283824,
+      "bottom": {
+        "key_inside_pocket": true,
+        "min_mm": 0.14981931451150618,
+        "max_mm": 0.15005379244415773,
+        "mean_mm": 0.14999726356817927,
+        "median_mm": 0.15000000212294415
+      },
+      "top": {
+        "key_inside_pocket": true,
+        "min_mm": 0.14981931081421762,
+        "max_mm": 0.15000001056777965,
+        "mean_mm": 0.14998580573240286,
+        "median_mm": 0.14999999999999947
+      },
+      "intersects_sides": false,
+      "intersection_volume_mm3": 0.0,
+      "z_play_mm": 0.20000000000000018
+    },
+    "sides": {
+      "intersects": false,
+      "intersection_volume_mm3": 0.0,
+      "designed_lap_clearance_mm": 0.2
+    }
+  },
+  "print_settings": {
+    "material": "Elegoo PLA (or the PLA you will use for production)",
+    "nozzle_mm": 0.4,
+    "layer_height_mm": 0.2,
+    "walls": 3,
+    "top_bottom_layers": 5,
+    "infill_percent": 15,
+    "supports": "none",
+    "orientation": {
+      "keys": "Narrow end and label on the bed (small face down). Walls flare out 2\u00b0, 4\u00b0, or 6\u00b0 \u2014 no supports. The 0.5 mm chamfer is on the bed face and is the insertion lead-in.",
+      "sides": "Labels on the bed, pockets facing up (wide opening on top). Pocket walls flare out 2\u20136\u00b0 into the cavity; still no supports. A 0.8 mm chamfer on the top outer edge marks the top without putting text there."
+    },
+    "elephant_foot_compensation": "Leave the slicer default. Models already have a 0.5 mm \u00d7 45\u00b0 chamfer on the bed face of each key and on each pocket mouth."
+  }
+}

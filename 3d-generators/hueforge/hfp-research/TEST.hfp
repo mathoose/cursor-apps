@@ -1,0 +1,353 @@
+{
+    "base_layer_height": 0.1599999964237213,
+    "blue_shift": 0,
+    "border_height": 4,
+    "border_width": 3,
+    "borderless": true,
+    "bright_adjust_zero": false,
+    "brightness_compensation_name": "Standard",
+    "bw_tolerance": 8,
+    "color_aware_region_ends": [
+        0.334,
+        0.668
+    ],
+    "color_match_method": 2,
+    "core_graph_color": {
+        "data": {
+            "root": "{0463abba-ebcf-4ffb-8dd6-c7dc98041282}",
+            "segments": [
+                {
+                    "children": [],
+                    "first_layer": 1,
+                    "gate_threshold": 0,
+                    "gate_type": 0,
+                    "id": "{0463abba-ebcf-4ffb-8dd6-c7dc98041282}",
+                    "last_layer": 27,
+                    "mesh_stack": [],
+                    "mode": 2,
+                    "name": "Core",
+                    "parent": "",
+                    "stack": [
+                        {
+                            "enabled": true,
+                            "filamentDef": {
+                                "Brand": "PolyLite",
+                                "Color": "#080a0d",
+                                "Name": "Black",
+                                "Owned": false,
+                                "Tags": [],
+                                "Transmissivity": 0.3,
+                                "Type": "PLA",
+                                "uuid": "{4fdb74ec-692a-736b-12ae-878c5669237f}"
+                            },
+                            "strictness": 0,
+                            "value": 7
+                        },
+                        {
+                            "enabled": true,
+                            "filamentDef": {
+                                "Brand": "BambuLab Basic",
+                                "Color": "#4c5f71",
+                                "Name": "Blue Gray",
+                                "Owned": false,
+                                "Tags": [],
+                                "Transmissivity": 3,
+                                "Type": "PLA",
+                                "uuid": "{d8613aaf-41c3-4b82-a885-402554966333}"
+                            },
+                            "strictness": 0,
+                            "value": 12
+                        },
+                        {
+                            "enabled": true,
+                            "filamentDef": {
+                                "Brand": "PolyLite",
+                                "Color": "#8c9099",
+                                "Name": "Grey",
+                                "Owned": false,
+                                "Tags": [],
+                                "Transmissivity": 1,
+                                "Type": "PLA",
+                                "uuid": "{192b301a-d51e-c829-6373-741f8befdba9}"
+                            },
+                            "strictness": 0,
+                            "value": 19
+                        },
+                        {
+                            "enabled": true,
+                            "filamentDef": {
+                                "Brand": "PolyLite",
+                                "Color": "#e2dedb",
+                                "Name": "White",
+                                "Owned": false,
+                                "Tags": [],
+                                "Transmissivity": 5,
+                                "Type": "PLA",
+                                "uuid": "{1800e8df-9e84-7c9a-088d-ac7b98baf869}"
+                            },
+                            "strictness": 0,
+                            "value": 26
+                        }
+                    ],
+                    "tie_order": 0,
+                    "tier": 0
+                }
+            ]
+        },
+        "version": 1
+    },
+    "core_graph_mesh": {
+        "data": {
+            "root": "{d1cc32e6-f8ce-4b8f-b082-c97b7678e41c}",
+            "segments": [
+                {
+                    "children": [],
+                    "first_layer": 1,
+                    "gate_threshold": 0,
+                    "gate_type": 0,
+                    "id": "{d1cc32e6-f8ce-4b8f-b082-c97b7678e41c}",
+                    "last_layer": 27,
+                    "mesh_stack": [],
+                    "mode": 2,
+                    "name": "Core",
+                    "parent": "",
+                    "stack": [
+                        {
+                            "enabled": true,
+                            "filamentDef": {
+                                "Brand": "PolyLite",
+                                "Color": "#080a0d",
+                                "Name": "Black",
+                                "Owned": false,
+                                "Tags": [],
+                                "Transmissivity": 0.3,
+                                "Type": "PLA",
+                                "uuid": "{4fdb74ec-692a-736b-12ae-878c5669237f}"
+                            },
+                            "strictness": 0,
+                            "value": 7
+                        },
+                        {
+                            "enabled": true,
+                            "filamentDef": {
+                                "Brand": "BambuLab Basic",
+                                "Color": "#4c5f71",
+                                "Name": "Blue Gray",
+                                "Owned": false,
+                                "Tags": [],
+                                "Transmissivity": 3,
+                                "Type": "PLA",
+                                "uuid": "{d8613aaf-41c3-4b82-a885-402554966333}"
+                            },
+                            "strictness": 0,
+                            "value": 12
+                        },
+                        {
+                            "enabled": true,
+                            "filamentDef": {
+                                "Brand": "PolyLite",
+                                "Color": "#8c9099",
+                                "Name": "Grey",
+                                "Owned": false,
+                                "Tags": [],
+                                "Transmissivity": 1,
+                                "Type": "PLA",
+                                "uuid": "{192b301a-d51e-c829-6373-741f8befdba9}"
+                            },
+                            "strictness": 0,
+                            "value": 19
+                        },
+                        {
+                            "enabled": true,
+                            "filamentDef": {
+                                "Brand": "PolyLite",
+                                "Color": "#e2dedb",
+                                "Name": "White",
+                                "Owned": false,
+                                "Tags": [],
+                                "Transmissivity": 5,
+                                "Type": "PLA",
+                                "uuid": "{1800e8df-9e84-7c9a-088d-ac7b98baf869}"
+                            },
+                            "strictness": 0,
+                            "value": 26
+                        }
+                    ],
+                    "tie_order": 0,
+                    "tier": 0
+                }
+            ]
+        },
+        "version": 1
+    },
+    "depth_mode": 2,
+    "edit_image": false,
+    "external_border": false,
+    "extra_gap": 2,
+    "filament_set": [
+        {
+            "Brand": "PolyLite",
+            "Color": "#e2dedb",
+            "Name": "White",
+            "Owned": false,
+            "Tags": [],
+            "Transmissivity": 5,
+            "Type": "PLA",
+            "uuid": "{1800e8df-9e84-7c9a-088d-ac7b98baf869}"
+        },
+        {
+            "Brand": "PolyLite",
+            "Color": "#8c9099",
+            "Name": "Grey",
+            "Owned": false,
+            "Tags": [],
+            "Transmissivity": 1,
+            "Type": "PLA",
+            "uuid": "{192b301a-d51e-c829-6373-741f8befdba9}"
+        },
+        {
+            "Brand": "BambuLab Basic",
+            "Color": "#4c5f71",
+            "Name": "Blue Gray",
+            "Owned": false,
+            "Tags": [],
+            "Transmissivity": 3,
+            "Type": "PLA",
+            "uuid": "{d8613aaf-41c3-4b82-a885-402554966333}"
+        },
+        {
+            "Brand": "PolyLite",
+            "Color": "#080a0d",
+            "Name": "Black",
+            "Owned": false,
+            "Tags": [],
+            "Transmissivity": 0.3,
+            "Type": "PLA",
+            "uuid": "{4fdb74ec-692a-736b-12ae-878c5669237f}"
+        }
+    ],
+    "filament_usage": {
+        "color_core": [
+            {
+                "brand": "PolyLite",
+                "color": "#080a0d",
+                "layers_owned": 7,
+                "name": "Black",
+                "td": 0.3,
+                "type": "PLA",
+                "uuid": "{4fdb74ec-692a-736b-12ae-878c5669237f}"
+            },
+            {
+                "brand": "BambuLab Basic",
+                "color": "#4c5f71",
+                "layers_owned": 5,
+                "name": "Blue Gray",
+                "td": 3,
+                "type": "PLA",
+                "uuid": "{d8613aaf-41c3-4b82-a885-402554966333}"
+            },
+            {
+                "brand": "PolyLite",
+                "color": "#8c9099",
+                "layers_owned": 7,
+                "name": "Grey",
+                "td": 1,
+                "type": "PLA",
+                "uuid": "{192b301a-d51e-c829-6373-741f8befdba9}"
+            },
+            {
+                "brand": "PolyLite",
+                "color": "#e2dedb",
+                "layers_owned": 7,
+                "name": "White",
+                "td": 5,
+                "type": "PLA",
+                "uuid": "{1800e8df-9e84-7c9a-088d-ac7b98baf869}"
+            }
+        ],
+        "computed_at": "2026-11-13T18:41:56Z",
+        "excluded": "default-core",
+        "first_layer_mm": 0.1599999964237213,
+        "layer_height_mm": 0.07999999821186066,
+        "pixel_mm": [
+            0,
+            0
+        ],
+        "schema": 1
+    },
+    "file_format": 2,
+    "flat_image_scaling": false,
+    "flatten": false,
+    "flatten_first_slider": false,
+    "full_range": true,
+    "green_shift": 0,
+    "gs_threshold": 0,
+    "height_in_mm": 500,
+    "hsl_invert": false,
+    "ignore_blue": false,
+    "ignore_green": false,
+    "ignore_red": false,
+    "image": "image.jpg",
+    "image_binary": "",
+    "image_embed_only": false,
+    "image_id": "19bb43e62f6b6deb7aee843978992c2938747056",
+    "invert_blue": false,
+    "invert_green": false,
+    "invert_red": false,
+    "inverted_color_pop": false,
+    "layer_fixes": [],
+    "layer_height": 0.07999999821186066,
+    "legacy_lab": false,
+    "legacy_luminance": false,
+    "light_intensity": 20,
+    "light_kelvin": 4000,
+    "light_temperature": 1,
+    "lighting_visualizer": 0,
+    "luminance_factor": 0,
+    "luminance_method": 2,
+    "luminance_offset": 0,
+    "luminance_offset_max": 100,
+    "luminance_power": 2,
+    "luminance_weight": 100,
+    "match_fixes": [],
+    "match_slider_strictness": [
+        0,
+        0,
+        0,
+        0
+    ],
+    "max_depth": 2.240000009536743,
+    "median": 0,
+    "mesh_style_edit": true,
+    "min_depth": 0.47999998927116394,
+    "min_detail": 0.20000000298023224,
+    "min_reader_format": 0,
+    "multi_band_luminance_model": 1,
+    "negative": true,
+    "pipeline": {},
+    "pluginDataStore": {
+        "data": {},
+        "version": 1
+    },
+    "red_shift": 0,
+    "reverse_litho": true,
+    "slider_values": [
+        7,
+        12,
+        19,
+        26
+    ],
+    "smoothing": 0,
+    "spot_fixes": [],
+    "spotfix_version": 2,
+    "srgb_linearize": false,
+    "std_luminance_model": 0,
+    "stl": "model.stl",
+    "strict_tolerance": false,
+    "thumbnail": "",
+    "thumbnail_key": "57226144251905",
+    "transparency": true,
+    "use_lab_bright_adjust": false,
+    "version": "0.9.0",
+    "width_in_mm": 375
+}

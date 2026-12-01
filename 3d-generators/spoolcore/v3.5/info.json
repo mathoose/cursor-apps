@@ -1,0 +1,116 @@
+{
+  "params": {
+    "od": 89.0,
+    "id": 82.0,
+    "height": 60.0,
+    "clearance": 0.2,
+    "ridge": 0.5,
+    "n_ridges": 116,
+    "ridge_w": 1.1,
+    "ridge_taper": 0.2,
+    "plug": 12.0,
+    "flange_t": 1.4,
+    "flange_over": 0.0,
+    "thread_clr": 0.2,
+    "pitch": 5.0,
+    "lid_grip": "divots",
+    "lid_divot_n": 8,
+    "lid_divot_depth": 1.8,
+    "lid_divot_w": 12.0,
+    "lid_divot_h": 10.0,
+    "lid_knurl_depth": 0.55,
+    "lid_knurl_pitch": 3.0,
+    "lid_rib_w": 20.0,
+    "lid_rib_proud": 0.0,
+    "lid_rib_fillet": 1.5,
+    "lid_rib_corner": 2.0,
+    "lid_rib_edge": 1.6
+  },
+  "parts": {
+    "bottom": {
+      "tris": 7186,
+      "volume": 22651.862743205682,
+      "extent": [
+        89.0,
+        89.0,
+        14.4
+      ]
+    },
+    "connector": {
+      "tris": 13514,
+      "volume": 20611.151026753465,
+      "extent": [
+        89.0,
+        89.0,
+        25.4
+      ]
+    },
+    "top": {
+      "tris": 11604,
+      "volume": 21001.181418467342,
+      "extent": [
+        89.0,
+        89.0,
+        26.4
+      ]
+    },
+    "lid": {
+      "tris": 9746,
+      "volume": 23853.37653200501,
+      "extent": [
+        89.0,
+        89.0,
+        15.2
+      ]
+    },
+    "lid_knurl": {
+      "tris": 23174,
+      "volume": 23927.304570086377,
+      "extent": [
+        89.0,
+        89.0,
+        15.2
+      ]
+    },
+    "fit_test": {
+      "tris": 27772,
+      "volume": 38669.95956855889,
+      "extent": [
+        184.0,
+        184.0,
+        12.0
+      ],
+      "bodies": 4,
+      "min_gap_mm": 6.0
+    },
+    "lid_test": {
+      "tris": 20860,
+      "volume": 43527.11288208668,
+      "extent": [
+        184.0,
+        89.0,
+        24.4
+      ],
+      "bodies": 2,
+      "min_gap_mm": 6.0
+    },
+    "plate_all": {
+      "tris": 42034,
+      "volume": 88117.5779534309,
+      "extent": [
+        186.0,
+        186.0,
+        26.4
+      ]
+    },
+    "tube_ref": {
+      "tris": 768,
+      "volume": 56367.021347865295,
+      "extent": [
+        89.0,
+        89.0,
+        60.0
+      ]
+    }
+  }
+}

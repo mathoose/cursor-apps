@@ -1,0 +1,78 @@
+{
+  "stats": {
+    "P1P": {
+      "path": "/workspace/shelf-test/top-matched/PrintReady/slice_p1p/plate_1.gcode",
+      "bytes": 1648884,
+      "support_feature_blocks": 0,
+      "overhang_wall_blocks": 0,
+      "bridge_blocks": 26,
+      "used_for_support": false,
+      "time": "31m 14s",
+      "grams": 11.1,
+      "layers": 32,
+      "xy_min_mm": [
+        81.805,
+        61.543
+      ],
+      "xy_max_mm": [
+        174.128,
+        190.461
+      ]
+    },
+    "U1": {
+      "path": "/workspace/shelf-test/top-matched/PrintReady/GridShelf_dovetail_top_matched_U1_PLA_0.2mm.gcode",
+      "bytes": 1801145,
+      "support_feature_blocks": 0,
+      "overhang_wall_blocks": 87,
+      "bridge_blocks": 35,
+      "used_for_support": false,
+      "time": "26m 17s",
+      "grams": 11.23,
+      "layers": 32,
+      "xy_min_mm": [
+        89.305,
+        71.541
+      ],
+      "xy_max_mm": [
+        181.686,
+        200.461
+      ]
+    }
+  },
+  "previews": {
+    "P1P": "{'overhang_path_mm': 0.0, 'support_path_mm': 0.0, 'path': '/workspace/shelf-test/top-matched/Previews/slice_overhang_p1p.png'}",
+    "U1": "{'overhang_path_mm': 14.97, 'support_path_mm': 0.0, 'path': '/workspace/shelf-test/top-matched/Previews/slice_overhang_u1.png'}"
+  },
+  "slice_fit": {
+    "P1P": {
+      "xy_min_mm": [
+        81.805,
+        61.543
+      ],
+      "xy_max_mm": [
+        174.128,
+        190.461
+      ],
+      "bed_mm": [
+        256.0,
+        256.0
+      ],
+      "fits": true
+    },
+    "U1": {
+      "xy_min_mm": [
+        89.305,
+        71.541
+      ],
+      "xy_max_mm": [
+        181.686,
+        200.461
+      ],
+      "bed_mm": [
+        270.0,
+        270.0
+      ],
+      "fits": true
+    }
+  }
+}

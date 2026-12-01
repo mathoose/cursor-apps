@@ -1,0 +1,25 @@
+{
+ "P1P": {
+  "bridge_points": 38317,
+  "on_plastic_pct": 91.9,
+  "max_unsupported_mm": 0.303,
+  "p99_mm": 0.211,
+  "max_closure_width_mm": 0.606,
+  "by_layer": {
+   "1.0": 0.198,
+   "1.2": 0.303,
+   "1.4": 0.007
+  }
+ },
+ "U1": {
+  "bridge_points": 31989,
+  "on_plastic_pct": 89.6,
+  "max_unsupported_mm": 0.318,
+  "p99_mm": 0.232,
+  "max_closure_width_mm": 0.636,
+  "by_layer": {
+   "1.05": 0.318,
+   "1.25": 0.28
+  }
+ }
+}

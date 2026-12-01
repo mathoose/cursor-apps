@@ -1,0 +1,53 @@
+{
+  "name": "riri_B",
+  "source": "riri_B_grass_closeup.jpg",
+  "why": "New higher-res outdoor close-up (front-facing on grass). Both ears and the crown tuft are complete. Cut under the chin to remove the green bandana and the gold collar ring.",
+  "width_mm": 85.0,
+  "height_mm": 79.57507981141113,
+  "total_z_mm": 1.8399999999999999,
+  "base_mm": 0.64,
+  "max_relief_mm": 1.2,
+  "n_relief": 15,
+  "nx": 568,
+  "ny": 532,
+  "dx_mm": 0.14991181657848324,
+  "dy_mm": 0.14985890736612265,
+  "triangles": 918024,
+  "stl_bytes": 45901284,
+  "watertight": true,
+  "is_volume": true,
+  "extents": [
+    84.69973896443844,
+    79.27481983602047,
+    1.840000033378601
+  ],
+  "volume_mm3": 5505.195212846393,
+  "delta_e76": 11.727649436243146,
+  "stack": [
+    {
+      "name": "Elegoo PLA Black",
+      "hex": "#000000",
+      "td": 0.1,
+      "start_z": 0.0,
+      "layer": 1
+    },
+    {
+      "name": "Bambu Lab PLA Matte Caramel",
+      "hex": "#AE835B",
+      "td": 1.5,
+      "start_z": 0.64,
+      "layer": 5
+    },
+    {
+      "name": "Sunlu PLA Beige",
+      "hex": "#F0E0D6",
+      "td": 7.6,
+      "start_z": 0.96,
+      "layer": 9
+    }
+  ],
+  "counts": [
+    4,
+    11
+  ]
+}

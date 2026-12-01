@@ -1,0 +1,622 @@
+{
+  "limit_deg": 75.0,
+  "bodies": [
+    {
+      "name": "female_bar",
+      "max_overhang_deg": 60.189,
+      "faces_over_75": 0,
+      "area_over_75_mm2": 0.0,
+      "faces_ceiling_ge_89": 0,
+      "area_ceiling_ge_89_mm2": 0.0,
+      "worst": [
+        {
+          "deg": 60.189,
+          "area_mm2": 0.00012,
+          "center": [
+            79.398,
+            19.625,
+            0.675
+          ]
+        },
+        {
+          "deg": 60.076,
+          "area_mm2": 0.00046,
+          "center": [
+            64.098,
+            22.201,
+            0.595
+          ]
+        },
+        {
+          "deg": 60.053,
+          "area_mm2": 2e-05,
+          "center": [
+            78.385,
+            18.661,
+            0.534
+          ]
+        },
+        {
+          "deg": 60.05,
+          "area_mm2": 1e-05,
+          "center": [
+            74.464,
+            21.392,
+            0.515
+          ]
+        },
+        {
+          "deg": 60.031,
+          "area_mm2": 1e-05,
+          "center": [
+            74.464,
+            21.774,
+            0.515
+          ]
+        }
+      ]
+    },
+    {
+      "name": "male_0.0",
+      "max_overhang_deg": 60.125,
+      "faces_over_75": 0,
+      "area_over_75_mm2": 0.0,
+      "faces_ceiling_ge_89": 0,
+      "area_ceiling_ge_89_mm2": 0.0,
+      "worst": [
+        {
+          "deg": 60.125,
+          "area_mm2": 0.00021,
+          "center": [
+            110.661,
+            11.923,
+            0.627
+          ]
+        },
+        {
+          "deg": 60.005,
+          "area_mm2": 0.00103,
+          "center": [
+            105.198,
+            12.784,
+            0.458
+          ]
+        },
+        {
+          "deg": 60.002,
+          "area_mm2": 0.00103,
+          "center": [
+            104.952,
+            12.407,
+            0.458
+          ]
+        },
+        {
+          "deg": 60.002,
+          "area_mm2": 0.00996,
+          "center": [
+            109.648,
+            10.845,
+            0.404
+          ]
+        },
+        {
+          "deg": 60.002,
+          "area_mm2": 0.00972,
+          "center": [
+            109.641,
+            11.101,
+            0.409
+          ]
+        }
+      ]
+    },
+    {
+      "name": "male_0.5",
+      "max_overhang_deg": 60.125,
+      "faces_over_75": 0,
+      "area_over_75_mm2": 0.0,
+      "faces_ceiling_ge_89": 0,
+      "area_ceiling_ge_89_mm2": 0.0,
+      "worst": [
+        {
+          "deg": 60.125,
+          "area_mm2": 0.00021,
+          "center": [
+            110.661,
+            32.085,
+            0.627
+          ]
+        },
+        {
+          "deg": 60.092,
+          "area_mm2": 0.00017,
+          "center": [
+            106.351,
+            31.512,
+            0.627
+          ]
+        },
+        {
+          "deg": 60.019,
+          "area_mm2": 0.00105,
+          "center": [
+            107.84,
+            32.957,
+            0.536
+          ]
+        },
+        {
+          "deg": 60.017,
+          "area_mm2": 0.00073,
+          "center": [
+            107.834,
+            32.931,
+            0.54
+          ]
+        },
+        {
+          "deg": 60.008,
+          "area_mm2": 8e-05,
+          "center": [
+            108.067,
+            32.052,
+            0.401
+          ]
+        }
+      ]
+    },
+    {
+      "name": "male_1.0",
+      "max_overhang_deg": 60.139,
+      "faces_over_75": 0,
+      "area_over_75_mm2": 0.0,
+      "faces_ceiling_ge_89": 0,
+      "area_ceiling_ge_89_mm2": 0.0,
+      "worst": [
+        {
+          "deg": 60.139,
+          "area_mm2": 0.00021,
+          "center": [
+            108.034,
+            52.247,
+            0.627
+          ]
+        },
+        {
+          "deg": 60.04,
+          "area_mm2": 0.00016,
+          "center": [
+            111.06,
+            51.106,
+            0.522
+          ]
+        },
+        {
+          "deg": 60.022,
+          "area_mm2": 5e-05,
+          "center": [
+            112.599,
+            53.229,
+            0.401
+          ]
+        },
+        {
+          "deg": 60.014,
+          "area_mm2": 1e-05,
+          "center": [
+            107.2,
+            51.03,
+            0.51
+          ]
+        },
+        {
+          "deg": 60.012,
+          "area_mm2": 0.00186,
+          "center": [
+            112.364,
+            53.272,
+            0.401
+          ]
+        }
+      ]
+    },
+    {
+      "name": "male_1.5",
+      "max_overhang_deg": 60.063,
+      "faces_over_75": 0,
+      "area_over_75_mm2": 0.0,
+      "faces_ceiling_ge_89": 0,
+      "area_ceiling_ge_89_mm2": 0.0,
+      "worst": [
+        {
+          "deg": 60.063,
+          "area_mm2": 3e-05,
+          "center": [
+            106.506,
+            72.383,
+            0.626
+          ]
+        },
+        {
+          "deg": 60.024,
+          "area_mm2": 0.00015,
+          "center": [
+            107.296,
+            72.74,
+            0.507
+          ]
+        },
+        {
+          "deg": 60.022,
+          "area_mm2": 5e-05,
+          "center": [
+            112.599,
+            73.418,
+            0.401
+          ]
+        },
+        {
+          "deg": 60.015,
+          "area_mm2": 0.00085,
+          "center": [
+            107.975,
+            73.285,
+            0.535
+          ]
+        },
+        {
+          "deg": 60.013,
+          "area_mm2": 8e-05,
+          "center": [
+            108.2,
+            72.403,
+            0.401
+          ]
+        }
+      ]
+    },
+    {
+      "name": "male_2.0",
+      "max_overhang_deg": 60.021,
+      "faces_over_75": 0,
+      "area_over_75_mm2": 0.0,
+      "faces_ceiling_ge_89": 0,
+      "area_ceiling_ge_89_mm2": 0.0,
+      "worst": [
+        {
+          "deg": 60.021,
+          "area_mm2": 5e-05,
+          "center": [
+            106.219,
+            93.317,
+            0.551
+          ]
+        },
+        {
+          "deg": 60.013,
+          "area_mm2": 4e-05,
+          "center": [
+            104.76,
+            92.956,
+            0.458
+          ]
+        },
+        {
+          "deg": 60.01,
+          "area_mm2": 9e-05,
+          "center": [
+            112.658,
+            93.451,
+            0.405
+          ]
+        },
+        {
+          "deg": 60.005,
+          "area_mm2": 0.00103,
+          "center": [
+            105.262,
+            93.432,
+            0.458
+          ]
+        },
+        {
+          "deg": 60.005,
+          "area_mm2": 0.00028,
+          "center": [
+            105.155,
+            93.187,
+            0.458
+          ]
+        }
+      ]
+    },
+    {
+      "name": "male_2.5",
+      "max_overhang_deg": 60.137,
+      "faces_over_75": 0,
+      "area_over_75_mm2": 0.0,
+      "faces_ceiling_ge_89": 0,
+      "area_ceiling_ge_89_mm2": 0.0,
+      "worst": [
+        {
+          "deg": 60.137,
+          "area_mm2": 0.00105,
+          "center": [
+            128.576,
+            12.795,
+            0.536
+          ]
+        },
+        {
+          "deg": 60.034,
+          "area_mm2": 0.00136,
+          "center": [
+            128.865,
+            11.238,
+            0.438
+          ]
+        },
+        {
+          "deg": 60.026,
+          "area_mm2": 8e-05,
+          "center": [
+            128.802,
+            11.89,
+            0.401
+          ]
+        },
+        {
+          "deg": 60.016,
+          "area_mm2": 0.00073,
+          "center": [
+            128.57,
+            12.769,
+            0.54
+          ]
+        },
+        {
+          "deg": 60.014,
+          "area_mm2": 0.00015,
+          "center": [
+            132.964,
+            13.184,
+            0.511
+          ]
+        }
+      ]
+    },
+    {
+      "name": "male_3.0",
+      "max_overhang_deg": 60.837,
+      "faces_over_75": 0,
+      "area_over_75_mm2": 0.0,
+      "faces_ceiling_ge_89": 0,
+      "area_ceiling_ge_89_mm2": 0.0,
+      "worst": [
+        {
+          "deg": 60.837,
+          "area_mm2": 2e-05,
+          "center": [
+            131.375,
+            32.56,
+            0.415
+          ]
+        },
+        {
+          "deg": 60.734,
+          "area_mm2": 5e-05,
+          "center": [
+            128.537,
+            31.588,
+            0.614
+          ]
+        },
+        {
+          "deg": 60.207,
+          "area_mm2": 1e-05,
+          "center": [
+            127.777,
+            33.617,
+            0.511
+          ]
+        },
+        {
+          "deg": 60.191,
+          "area_mm2": 3e-05,
+          "center": [
+            128.577,
+            32.774,
+            0.621
+          ]
+        },
+        {
+          "deg": 60.033,
+          "area_mm2": 3e-05,
+          "center": [
+            133.365,
+            31.43,
+            0.405
+          ]
+        }
+      ]
+    },
+    {
+      "name": "male_3.5",
+      "max_overhang_deg": 60.837,
+      "faces_over_75": 0,
+      "area_over_75_mm2": 0.0,
+      "faces_ceiling_ge_89": 0,
+      "area_ceiling_ge_89_mm2": 0.0,
+      "worst": [
+        {
+          "deg": 60.837,
+          "area_mm2": 2e-05,
+          "center": [
+            131.375,
+            52.722,
+            0.415
+          ]
+        },
+        {
+          "deg": 60.033,
+          "area_mm2": 3e-05,
+          "center": [
+            133.365,
+            51.592,
+            0.405
+          ]
+        },
+        {
+          "deg": 60.028,
+          "area_mm2": 8e-05,
+          "center": [
+            133.235,
+            53.26,
+            0.401
+          ]
+        },
+        {
+          "deg": 60.027,
+          "area_mm2": 0.00016,
+          "center": [
+            132.805,
+            51.231,
+            0.507
+          ]
+        },
+        {
+          "deg": 60.022,
+          "area_mm2": 3e-05,
+          "center": [
+            133.37,
+            51.596,
+            0.402
+          ]
+        }
+      ]
+    },
+    {
+      "name": "male_4.0",
+      "max_overhang_deg": 60.696,
+      "faces_over_75": 0,
+      "area_over_75_mm2": 0.0,
+      "faces_ceiling_ge_89": 0,
+      "area_ceiling_ge_89_mm2": 0.0,
+      "worst": [
+        {
+          "deg": 60.696,
+          "area_mm2": 5e-05,
+          "center": [
+            128.492,
+            71.912,
+            0.614
+          ]
+        },
+        {
+          "deg": 60.222,
+          "area_mm2": 3e-05,
+          "center": [
+            128.532,
+            73.098,
+            0.621
+          ]
+        },
+        {
+          "deg": 60.021,
+          "area_mm2": 0.00469,
+          "center": [
+            131.593,
+            73.656,
+            0.551
+          ]
+        },
+        {
+          "deg": 60.006,
+          "area_mm2": 0.00649,
+          "center": [
+            133.223,
+            72.095,
+            0.513
+          ]
+        },
+        {
+          "deg": 60.005,
+          "area_mm2": 0.01175,
+          "center": [
+            133.201,
+            71.843,
+            0.526
+          ]
+        }
+      ]
+    }
+  ],
+  "layers": [
+    {
+      "name": "female_bar",
+      "worst_area_mm2": 0.0,
+      "z_mm": null,
+      "reach_mm": 0.74641
+    },
+    {
+      "name": "male_0.0",
+      "worst_area_mm2": 0.0,
+      "z_mm": null,
+      "reach_mm": 0.74641
+    },
+    {
+      "name": "male_0.5",
+      "worst_area_mm2": 0.0,
+      "z_mm": null,
+      "reach_mm": 0.74641
+    },
+    {
+      "name": "male_1.0",
+      "worst_area_mm2": 0.0,
+      "z_mm": null,
+      "reach_mm": 0.74641
+    },
+    {
+      "name": "male_1.5",
+      "worst_area_mm2": 0.0,
+      "z_mm": null,
+      "reach_mm": 0.74641
+    },
+    {
+      "name": "male_2.0",
+      "worst_area_mm2": 0.0,
+      "z_mm": null,
+      "reach_mm": 0.74641
+    },
+    {
+      "name": "male_2.5",
+      "worst_area_mm2": 0.0,
+      "z_mm": null,
+      "reach_mm": 0.74641
+    },
+    {
+      "name": "male_3.0",
+      "worst_area_mm2": 0.0,
+      "z_mm": null,
+      "reach_mm": 0.74641
+    },
+    {
+      "name": "male_3.5",
+      "worst_area_mm2": 0.0,
+      "z_mm": null,
+      "reach_mm": 0.74641
+    },
+    {
+      "name": "male_4.0",
+      "worst_area_mm2": 0.0,
+      "z_mm": null,
+      "reach_mm": 0.74641
+    }
+  ],
+  "max_overhang_deg": 60.837,
+  "area_over_75_mm2": 0.0,
+  "area_ceiling_ge_89_mm2": 0.0,
+  "layer_worst_area_mm2": 0.0,
+  "pass": true
+}

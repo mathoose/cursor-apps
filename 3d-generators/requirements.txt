@@ -1,0 +1,15 @@
+# Packages actually imported by the generators in this folder.
+# Python 3. Install with: pip install -r requirements.txt
+numpy
+manifold3d
+trimesh
+Pillow
+matplotlib
+shapely
+fonttools
+mapbox-earcut
+
+# Extra imports used by the Hueforge magnet / tile scripts
+opencv-python-headless
+scipy
+scikit-image

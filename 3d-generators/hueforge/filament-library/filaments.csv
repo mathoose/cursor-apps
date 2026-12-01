@@ -1,0 +1,362 @@
+brand,line,color_name,hex,td,source
+Elegoo,PLA,Beige,#FFEEC5,2.3,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Black,#000000,0.1,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Blue,,,unmeasured
+Elegoo,PLA,Bone White,,,unmeasured
+Elegoo,PLA,Brown,#9B6A4D,2.4,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Burgundy Red,#9C2129,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA,Cherry Red,,,unmeasured
+Elegoo,PLA,Chestnut Black,,,unmeasured
+Elegoo,PLA,Chocolate Brown,,,unmeasured
+Elegoo,PLA,Coffee Brown,,,unmeasured
+Elegoo,PLA,Cold White,,,unmeasured
+Elegoo,PLA,Dark Blue,#2323F7,2.8,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Dark Purple,,,unmeasured
+Elegoo,PLA,Green,#08E327,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA,Grey,#747C7E,2.5,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Lavender Purple,,,unmeasured
+Elegoo,PLA,Light Blue,#339BF7,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA,Mango Yellow,,,unmeasured
+Elegoo,PLA,Midnight Black,,,unmeasured
+Elegoo,PLA,Neon Green,#29D464,4.6,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Oak Wood Color,,,unmeasured
+Elegoo,PLA,Ocean Blue,,,unmeasured
+Elegoo,PLA,Olive Green,,,unmeasured
+Elegoo,PLA,Orange,#E97B47,5.7,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Pink,#FBAFBC,5.3,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Porcelain White,,,unmeasured
+Elegoo,PLA,Pumpkin Orange,,,unmeasured
+Elegoo,PLA,Purple,#9E69E8,2.1,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Red,#FF0000,4.7,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Sakura Pink,,,unmeasured
+Elegoo,PLA,Sea Green,#09C299,1.9,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Sky Blue,#24A2CC,3.1,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Space Grey,#979797,0.1,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Teal Green,,,unmeasured
+Elegoo,PLA,Translucent,#C8C6BC,100,filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/elegoo-clear-pla-2821/
+Elegoo,PLA,True Green,,,unmeasured
+Elegoo,PLA,True Red,,,unmeasured
+Elegoo,PLA,White,#FFFFFF,4.9,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA,Wood color,#B19870,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA,Yellow,#FFC800,6,"hex: Elegoo RFID filament-tag color, Ganja-Panda 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series); td: Ganja-Panda BIQU TD-1S measurement, 'Elegoo PLA TD-1s Results.json' (https://github.com/Ganja-Panda/Elegoo-Centauri-Carbon-Series)"
+Elegoo,PLA Basic,Apple Green,#C2DE31,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Elegoo,PLA Basic,Beige,#F4E0B8,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Basic,Black,#000000,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Basic,Cobalt Blue,#1341D2,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Elegoo,PLA Basic,Cocoa Brown,#665345,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Elegoo,PLA Basic,Cream Yellow,,,unmeasured
+Elegoo,PLA Basic,Cyan,#3AA2FF,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Elegoo,PLA Basic,Dark Green,,,unmeasured
+Elegoo,PLA Basic,Deep Grey,,,unmeasured
+Elegoo,PLA Basic,Green,#08E327,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Basic,Grey,#8F949B,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Basic,Hot Pink,#FF5D8E,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Elegoo,PLA Basic,Light Cyan,,,unmeasured
+Elegoo,PLA Basic,Megenta,,,unmeasured
+Elegoo,PLA Basic,Misty Blue,,,unmeasured
+Elegoo,PLA Basic,Olive Green,,,unmeasured
+Elegoo,PLA Basic,Orange,#FD7C18,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Basic,Pink,#F9B0BD,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Basic,Purple,#603BA0,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Basic,Red,#EA140E,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Basic,Sunflower Yellow,#FBB404,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Elegoo,PLA Basic,Translucent,,,unmeasured
+Elegoo,PLA Basic,Turquoise Green,#23C5C5,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Elegoo,PLA Basic,White,#FFFFFF,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Basic,Yellow,#FBEC07,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA+,Beige,#F4E0B8,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA+,Black,#000000,0.2,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/elegoo-black-pla-2964/"
+Elegoo,PLA+,Blue,,,unmeasured
+Elegoo,PLA+,Bone White,,,unmeasured
+Elegoo,PLA+,Brown,#9E6A4B,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA+,Cherry Red,,,unmeasured
+Elegoo,PLA+,Chestnut Black,,,unmeasured
+Elegoo,PLA+,Chocolate Brown,,,unmeasured
+Elegoo,PLA+,Coffee Brown,,,unmeasured
+Elegoo,PLA+,Green,#08E327,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA+,Grey,#8F949B,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA+,Lavender Purple,,,unmeasured
+Elegoo,PLA+,Magenta,,,unmeasured
+Elegoo,PLA+,Mango Yellow,,,unmeasured
+Elegoo,PLA+,Midnight Black,,,unmeasured
+Elegoo,PLA+,Oak Wood Color,,,unmeasured
+Elegoo,PLA+,Ocean Blue,,,unmeasured
+Elegoo,PLA+,Olive Green,,,unmeasured
+Elegoo,PLA+,Orange,#FD7C18,5,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/elegoo-orange-pla-3399/"
+Elegoo,PLA+,Pink,#F9B0BD,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA+,Porcelain White,,,unmeasured
+Elegoo,PLA+,Pumpkin Orange,,,unmeasured
+Elegoo,PLA+,Purple,#603BA0,2,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/elegoo-purple-pla-3659/"
+Elegoo,PLA+,Red,#EA140E,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA+,Sakura Pink,,,unmeasured
+Elegoo,PLA+,Sea Green,#08B690,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA+,Sky Blue,#32D0EC,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA+,Space Grey,#7E7E7E,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA+,Teal Green,,,unmeasured
+Elegoo,PLA+,Translucent,,,unmeasured
+Elegoo,PLA+,True Green,,,unmeasured
+Elegoo,PLA+,True Red,,,unmeasured
+Elegoo,PLA+,White,#FFFFFF,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA+,Wood color,#B19870,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA+,Yellow,#FBEC07,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Matte,Beige,#C4A68E,2.4,"Community HueForge JSON posted to r/HueForge by u/Pepsis__Formosa (https://www.reddit.com/r/HueForge/comments/15vm0g2/, pastebin.com/TK8euv8r) (listed as 'Matte Beige')"
+Elegoo,PLA Matte,Earth Brown,,,unmeasured
+Elegoo,PLA Matte,Ice Blue,#B3F3FD,3.6,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: Community HueForge JSON posted to r/HueForge by u/Pepsis__Formosa (https://www.reddit.com/r/HueForge/comments/15vm0g2/, pastebin.com/TK8euv8r) (listed as 'Matte Ice Blue')"
+Elegoo,PLA Matte,Lavender Purple,#9D85D1,2.1,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: Community HueForge JSON posted to r/HueForge by u/Pepsis__Formosa (https://www.reddit.com/r/HueForge/comments/15vm0g2/, pastebin.com/TK8euv8r) (listed as 'Matte Lavender Purple')"
+Elegoo,PLA Matte,Matte Black,#090909,0.2,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: Community HueForge JSON posted to r/HueForge by u/Pepsis__Formosa (https://www.reddit.com/r/HueForge/comments/15vm0g2/, pastebin.com/TK8euv8r) (listed as 'Matte Black')"
+Elegoo,PLA Matte,Matte White,#F6F6F6,6.5,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: Community HueForge JSON posted to r/HueForge by u/Pepsis__Formosa (https://www.reddit.com/r/HueForge/comments/15vm0g2/, pastebin.com/TK8euv8r) (listed as 'Matte White')"
+Elegoo,PLA Matte,Mint Green,#DBEBBA,4.7,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: Community HueForge JSON posted to r/HueForge by u/Pepsis__Formosa (https://www.reddit.com/r/HueForge/comments/15vm0g2/, pastebin.com/TK8euv8r) (listed as 'Matte Mint Green')"
+Elegoo,PLA Matte,Navy Blue,#2D3F6F,0.3,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: Community HueForge JSON posted to r/HueForge by u/Pepsis__Formosa (https://www.reddit.com/r/HueForge/comments/15vm0g2/, pastebin.com/TK8euv8r) (listed as 'Matte Navy Blue')"
+Elegoo,PLA Matte,Orange,,,unmeasured
+Elegoo,PLA Matte,Ruby Red,#BB2C2E,4.3,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: Community HueForge JSON posted to r/HueForge by u/Pepsis__Formosa (https://www.reddit.com/r/HueForge/comments/15vm0g2/, pastebin.com/TK8euv8r) (listed as 'Matte Ruby Red')"
+Elegoo,PLA Matte,Sakura Pink,#F9C2D5,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Elegoo,PLA Matte,Slate Grey,#969799,1.9,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: Community HueForge JSON posted to r/HueForge by u/Pepsis__Formosa (https://www.reddit.com/r/HueForge/comments/15vm0g2/, pastebin.com/TK8euv8r) (listed as 'Matte Grey')"
+Elegoo,PLA Matte,Sunshine Yellow,#F7D863,5.4,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: Community HueForge JSON posted to r/HueForge by u/Pepsis__Formosa (https://www.reddit.com/r/HueForge/comments/15vm0g2/, pastebin.com/TK8euv8r) (listed as 'Matte Yellow Sunshine')"
+Elegoo,PLA Matte,Teal Green,#74CDC7,2.3,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: Community HueForge JSON posted to r/HueForge by u/Pepsis__Formosa (https://www.reddit.com/r/HueForge/comments/15vm0g2/, pastebin.com/TK8euv8r) (listed as 'Matte Teal Green')"
+Elegoo,PLA Silk,Silk Black,,,unmeasured
+Elegoo,PLA Silk,Silk Black Green,,,unmeasured
+Elegoo,PLA Silk,Silk Black Purple,,,unmeasured
+Elegoo,PLA Silk,Silk Black Red,#665C64,0.6,filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/elegoo-silk-black-red-pla-3657/
+Elegoo,PLA Silk,Silk Blue Green,,,unmeasured
+Elegoo,PLA Silk,Silk Blue Green Orange,,,unmeasured
+Elegoo,PLA Silk,Silk Blue Magenta,,,unmeasured
+Elegoo,PLA Silk,Silk Blue Purple,,,unmeasured
+Elegoo,PLA Silk,Silk Blue Purple Black,,,unmeasured
+Elegoo,PLA Silk,Silk Bluish Purple,,,unmeasured
+Elegoo,PLA Silk,Silk Copper,#965C39,0.4,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/elegoo-copper-silk-pla-4848/"
+Elegoo,PLA Silk,Silk Coral Pink,#F4717D,2,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/elegoo-coral-pink-silk-pla-3404/"
+Elegoo,PLA Silk,Silk Gold,#FFD10E,2.7,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/elegoo-gold-silk-pla-3396/"
+Elegoo,PLA Silk,Silk Golden Yellow,,,unmeasured
+Elegoo,PLA Silk,Silk Gradient Mystic Forest,,,unmeasured
+Elegoo,PLA Silk,Silk Gradient Rainbow Candy,,,unmeasured
+Elegoo,PLA Silk,Silk Gradient Starry Night,,,unmeasured
+Elegoo,PLA Silk,Silk Gradient Summer Lagoon,,,unmeasured
+Elegoo,PLA Silk,Silk Green Purple Copper,,,unmeasured
+Elegoo,PLA Silk,Silk Green Red,#996E6B,0.8,filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/elegoo-redgreen-silk-pla-3398/
+Elegoo,PLA Silk,Silk Holly Green,,,unmeasured
+Elegoo,PLA Silk,Silk Mint Green,#53D8D4,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Elegoo,PLA Silk,Silk Peach Pink,,,unmeasured
+Elegoo,PLA Silk,Silk Red Blue Green,,,unmeasured
+Elegoo,PLA Silk,Silk Red Yellow Blue,,,unmeasured
+Elegoo,PLA Silk,Silk Sakura Pink,,,unmeasured
+Elegoo,PLA Silk,Silk Silver,#D5D7DB,0.5,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/elegoo-silver-silk-pla-3401/"
+Elegoo,PLA Silk,Silk Sky Blue,,,unmeasured
+Elegoo,PLA Silk,Silk True Red,,,unmeasured
+Elegoo,PLA Silk,Silk White,#FFFFFF,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Elegoo,PLA Silk,Silk Yellow Green,,,unmeasured
+Elegoo,PLA Silk,Silk Yellow Purple,,,unmeasured
+Elegoo,PLA Pro,Black,#000000,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Pro,Blue,,,unmeasured
+Elegoo,PLA Pro,Burgundy Red,#9C2129,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Elegoo,PLA Pro,Green,#08E327,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Pro,Grey,#8F949B,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Pro,Light Blue,#339BF7,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Elegoo,PLA Pro,Purple,#603BA0,1.8,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/elegoo-purple-pla-pro-2630/"
+Elegoo,PLA Pro,Silver,#9F9F9F,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Elegoo,PLA Pro,White,#FFFFFF,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Pro,Yellow,#FBEC07,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,Rapid PLA+,Beige,#F4E0B8,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,Rapid PLA+,Black,#000000,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,Rapid PLA+,Blue,,,unmeasured
+Elegoo,Rapid PLA+,Bone White,,,unmeasured
+Elegoo,Rapid PLA+,Brown,#9E6A4B,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,Rapid PLA+,Chestnut Black,,,unmeasured
+Elegoo,Rapid PLA+,Chocolate Brown,,,unmeasured
+Elegoo,Rapid PLA+,Coffee Brown,,,unmeasured
+Elegoo,Rapid PLA+,Green,#08E327,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,Rapid PLA+,Grey,#8F949B,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,Rapid PLA+,Lavender Purple,,,unmeasured
+Elegoo,Rapid PLA+,Mango Yellow,,,unmeasured
+Elegoo,Rapid PLA+,Midnight Black,,,unmeasured
+Elegoo,Rapid PLA+,Oak Wood Color,,,unmeasured
+Elegoo,Rapid PLA+,Ocean Blue,,,unmeasured
+Elegoo,Rapid PLA+,Olive Green,,,unmeasured
+Elegoo,Rapid PLA+,Orange,#FD7C18,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,Rapid PLA+,Porcelain White,,,unmeasured
+Elegoo,Rapid PLA+,Pumpkin Orange,,,unmeasured
+Elegoo,Rapid PLA+,Red,#EA140E,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,Rapid PLA+,Sakura Pink,,,unmeasured
+Elegoo,Rapid PLA+,Silver,#9F9F9F,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,Rapid PLA+,Teal Green,,,unmeasured
+Elegoo,Rapid PLA+,True Green,,,unmeasured
+Elegoo,Rapid PLA+,White,#FFFFFF,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,Rapid PLA+,Yellow,#FBEC07,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30) (shared color-name swatch, not line-specific); td: unmeasured"
+Elegoo,PLA Galaxy,Galaxy Black,#3C5E64,0.5,filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/elegoo-galaxy-black-pla-3403/
+Elegoo,PLA Galaxy,Galaxy Peacock Blue,,,unmeasured
+Elegoo,PLA Galaxy,Galaxy Purple,#436083,5.5,filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/elegoo-galaxy-purple-pla-3402/
+Elegoo,PLA Sparkle,Sparkle Black,,,unmeasured
+Elegoo,PLA Sparkle,Sparkle Dark Grey,,,unmeasured
+Elegoo,PLA Sparkle,Sparkle Gold,,,unmeasured
+Elegoo,PLA Sparkle,Sparkle Green,,,unmeasured
+Elegoo,PLA Sparkle,Sparkle Purplish Grey,,,unmeasured
+Elegoo,PLA Sparkle,Sparkle Red,,,unmeasured
+Elegoo,PLA Sparkle,Sparkle Turquoise,,,unmeasured
+Elegoo,PLA-CF,Carbon Fiber Black,#0C0908,,"hex: Elegoo official collection swatch, product-card-swatches-raw-data on https://www.elegoo.com/collections/pla-filament (fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Beige,#F0E0D6,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Black,#000000,0.1,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-black-pla-2756/"
+Sunlu,PLA,Bone White,#EEE7D4,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Ceramic,#F4F9FF,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Coffee Brown,#623412,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Cyan,#00A3E0,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Green,#1DAA27,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Grey,#75787B,1.3,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-grey-pla-2957/"
+Sunlu,PLA,Klein Blue,#1729AB,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Lavender Purple,#685BC7,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Magenta,#D9027D,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Midnight,#28334A,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Oak,#C2B29A,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Olive Green,#5A6D3D,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Red,#BC2726,5.7,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-red-pla-2938/"
+Sunlu,PLA,Roasted Chestnut,#1D0E07,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,Sunny Orange,#ED7334,7,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-sunny-orange-pla-3147/"
+Sunlu,PLA,Vivid Yellow,#EAC642,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA,White,#FFFFFF,7.1,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-white-pla-2955/"
+Sunlu,PLA,Yellow,#FFF13F,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+,Beige,#F0E0D6,6.9,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-beige-pla-4330/"
+Sunlu,PLA+,Black,#000000,0.6,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+,Bone White,#EEE7D4,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+,Ceramic,#F4F9FF,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+,Coffee Brown,#362111,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+,Cyan,#00A3E0,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+,Green,#1DAA27,5.2,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-green-pla-2622/"
+Sunlu,PLA+,Grey,#75787B,2,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+,Klein Blue,#1729AB,3,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-klein-blue-pla-4830/"
+Sunlu,PLA+,Lavender Purple,#685BC7,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+,Magenta,#C52E79,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+,Midnight,#28334A,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+,Oak,#C2B29A,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+,Olive Green,#5A6D3D,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+,Red,#BC2726,6,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+,Roasted Chestnut,#1D0E07,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+,Sunny Orange,#ED7334,8,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+,Vivid Yellow,#EAC642,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+,White,#FFFFFF,5,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+,Yellow,#FFF13F,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Beige,#F0E0D6,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Black,#000000,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Bone White,#EEE7D4,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Ceramic,#F4F9FF,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Coffee Brown,#362111,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Cyan,#00A3E0,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Green,#1DAA27,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Grey,#75787B,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Klein Blue,#1729AB,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Lavender Purple,#685BC7,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Magenta,#C52E79,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Midnight,#28334A,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Oak,#C2B29A,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Olive Green,#5A6D3D,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Red,#BC2726,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Roasted Chestnut,#1D0E07,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Sunny Orange,#ED7334,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Vivid Yellow,#EAC642,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,White,#FFFFFF,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA+ 2.0,Yellow,#FFF13F,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-plus-2.0-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Matte,Black,#000000,0.1,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-black-pla-matte-2940/"
+Sunlu,PLA Matte,Bone White,#EEE7D4,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Matte,Clay,#978F81,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Matte,Green,#1DAA27,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Matte,Grey,#75787B,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Matte,Klein Blue,#1729AB,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Matte,Lavender Purple,#685BC7,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Matte,Oak,#C2B29A,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Matte,Ocean Blue,#A6D4E8,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Matte,Olive Green,#5A6D3D,0.3,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-olive-green-pla-matte-4807/"
+Sunlu,PLA Matte,Pink,#E684B4,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Matte,Red,#BC2726,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Matte,Sprout Green,#DDF650,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Matte,Sunny Orange,#ED7334,2.7,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-sunny-orange-matte-pla-4811/"
+Sunlu,PLA Matte,White,#FFFFFF,5,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA Matte,Yellow,#FFF13F,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-matte-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Meta,Apple Green,#A9EAA7,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Meta,Black,#000000,1,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA Meta,Cherry Red,#ED374D,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Meta,Chocolate,#895A4E,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Meta,Cream White,#EEE7D4,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Meta,Grey,#75787B,3.5,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA Meta,Ice Blue,#9FECF7,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Meta,Lemon Yellow,#FBF9AF,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Meta,Mint Green,#03CCB5,3.8,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-mint-green-pla-meta-3586/"
+Sunlu,PLA Meta,Olive Green,#5A6D3D,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Meta,Sakura Pink,#FDD4DE,5.1,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-sakura-pink-pla-meta-3587/"
+Sunlu,PLA Meta,Sky Blue,#0AB4E5,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Meta,Sunny Orange,#FC8B4C,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Meta,Taro Purple,#AF98DF,3.5,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-taro-purple-pla-meta-3149/"
+Sunlu,PLA Meta,Teal,#009CA6,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Meta,White,#FFFFFF,8,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-meta-filament, fetched 2026-11-30); td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,Silk PLA+,Black,#1D1C1B,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,Black Jade,#3D493E,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,Blue,#00AAEA,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,Brass,#FFAE11,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,Bronze,#779E7C,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,Candy Dandy,#FB637E,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,Green,#04C7B1,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,Grey,#7F95A5,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,Light Gold,#F1BE48,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,Orange,#FF7F32,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,Pink,#FFC2D8,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,Red,#E13E52,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,Red Copper,#A45E49,1.7,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-red-copper-silk-pla-2755/"
+Sunlu,Silk PLA+,Silver,#91A2C0,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,White,#FFFFF9,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+,Yellow,#F7DE02,,"hex: Sunlu official color table (https://www.sunlu.com/products/244, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Black,#000000,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Copper Red,#A55F49,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Glossy Lake Cyan,#009CA6,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Gold,#F1BE48,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Light Gilded Gold,#AC906A,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Luxury Bright Red,#D6001C,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Metallic Green,#679A6F,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Satin Glow Orange,#FF6720,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Shiny Blue,#0072CE,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Silver,#919CAC,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Soft Satin Pink,#F8B5C4,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Streamer Blue,#A7C6ED,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Titanium Steel,#8C8B89,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Violet,#753BBD,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,Vivid Rose,#E31C79,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,Silk PLA+ 2.0,White,#FFFFFF,,"hex: Sunlu official color table (https://www.sunlu.com/products/350, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Galaxy,Galaxy Green,#3E6556,0.3,filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-galaxy-green-pla-galaxy-4853/
+Sunlu,PLA Galaxy,Star Brown,#735C5B,0.4,filamentcolors.xyz measured swatch https://filamentcolors.xyz/swatch/sunlu-star-brown-pla-galaxy-4854/
+Sunlu,PLA Galaxy,Stardust Purple,,,unmeasured
+Sunlu,PLA Galaxy,Starlit Flow,,,unmeasured
+Sunlu,PLA Metallic,Azurite,#295D8A,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-metallic-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Metallic,Brass Gold,#796734,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-metallic-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Metallic,Marrakech Bronze,#946B3A,,"hex: Sunlu official color table (https://www.sunlu.com/products/pla-metallic-3d-printing-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Wood,Cherry Wood,#AC7575,,"hex: Sunlu official color table (https://www.sunlu.com/products/wood-pla-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Wood,Maple Wood,#DBB690,,"hex: Sunlu official color table (https://www.sunlu.com/products/wood-pla-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Wood,Walnut Wood,#58473F,,"hex: Sunlu official color table (https://www.sunlu.com/products/wood-pla-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Wood,Wood,#AA876E,,"hex: Sunlu official color table (https://www.sunlu.com/products/wood-pla-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Rainbow,Rainbow01,,,unmeasured
+Sunlu,PLA Rainbow,Rainbow02,,,unmeasured
+Sunlu,PLA Rainbow,Rainbow03,,,unmeasured
+Sunlu,PLA Rainbow,Rainbow04,,,unmeasured
+Sunlu,PLA Glow,Cyber Orange,#FF833F,,"hex: Sunlu official color table (https://www.sunlu.com/products/glow-in-the-dark-pla-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Glow,Future Green,#42E726,,"hex: Sunlu official color table (https://www.sunlu.com/products/glow-in-the-dark-pla-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Glow,Glow in the Dark White (to Blue),#F1F4ED,,"hex: Sunlu official color table (https://www.sunlu.com/products/glow-in-the-dark-pla-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Glow,Glow in the Dark White (to Green),#DCEABE,,"hex: Sunlu official color table (https://www.sunlu.com/products/glow-in-the-dark-pla-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA Glow,Tech Blue,#0073CB,,"hex: Sunlu official color table (https://www.sunlu.com/products/glow-in-the-dark-pla-filament, fetched 2026-11-30); td: unmeasured"
+Sunlu,PLA (HueForge official library),Green,#00F52C,6,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA (HueForge official library),Purple,#856FDC,6,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Blue,#0041CC,4,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Blue Grey,#0F52BA,3,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Burly Wood,#A09268,2.5,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Coffee,#977133,3,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Fuschia,#9C0087,5,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Gold,#7B713A,5,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Grass Green,#008684,3,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Green,#00F52C,10,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Light Gold,#9B8B39,3,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Orange,#FF8000,5,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Pure Yellow,#FFD500,5,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Silver,#89939C,2,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Skin,#FFCAA6,5,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Sky Blue,#01B3FF,4,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA+ (HueForge official library),Yellow,#D5FF01,10,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA Matte (HueForge official library),Blue,#006FD1,3,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA Matte (HueForge official library),Green,#35C376,3,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA Matte (HueForge official library),Red,#EE465C,3,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA Meta (HueForge official library),Green,#3CDAC8,10,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA Meta (HueForge official library),pink,#FD9886,12,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA Meta (HueForge official library),red,#FD3E3E,7,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"
+Sunlu,PLA Meta (HueForge official library),yellow,#F8EF99,10,"hex: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731) — not on the current sunlu.com color table for this line (as of 2026-11-30), or published under a different hex/name; td: HueForge official vendor library Sunlu.json (https://shop.thehueforge.com/pages/affiliates, https://cdn.shopify.com/s/files/1/0737/9632/1561/files/Sunlu.json?v=1726174731)"

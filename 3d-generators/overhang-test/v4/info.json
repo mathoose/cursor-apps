@@ -1,0 +1,66 @@
+{
+  "version": 4,
+  "u1_angles_from_vertical_deg": [
+    65,
+    70,
+    75,
+    80,
+    82,
+    84
+  ],
+  "p1p_angles_from_vertical_deg": [
+    75,
+    80,
+    82,
+    84
+  ],
+  "width_mm": 20.0,
+  "v12_stem_x_mm": 16.0,
+  "stem_x_mm": 12.8,
+  "stem_depth_scale": 0.8,
+  "ledge_jut_mm": 9.0,
+  "top_slab_mm": 2.4,
+  "base_height_mm": 6.8,
+  "chamfer_rise_mm": {
+    "65": 4.197,
+    "70": 3.276,
+    "75": 2.412,
+    "80": 1.587,
+    "82": 1.265,
+    "84": 0.946
+  },
+  "overall_height_mm": {
+    "65": 13.397,
+    "70": 12.476,
+    "75": 11.612,
+    "80": 10.787,
+    "82": 10.465,
+    "84": 10.146
+  },
+  "from_horizontal_deg": {
+    "65": 25,
+    "70": 20,
+    "75": 15,
+    "80": 10,
+    "82": 8,
+    "84": 6
+  },
+  "label": "debossed on bed face, X-mirrored, angle cap 5.0 mm plus S (Snapmaker) or B (Bambu) beside it along the 20 mm axis, letter cap 5.0 mm, gap 1.2 mm, depth 0.50 mm, margin 1.5 mm",
+  "files_S_U1": [
+    "overhang_test_v4_65deg_S.stl",
+    "overhang_test_v4_70deg_S.stl",
+    "overhang_test_v4_75deg_S.stl",
+    "overhang_test_v4_80deg_S.stl",
+    "overhang_test_v4_82deg_S.stl",
+    "overhang_test_v4_84deg_S.stl",
+    "overhang_test_v4_S_U1_plate_visual.stl"
+  ],
+  "files_B_P1P": [
+    "overhang_test_v4_75deg_B.stl",
+    "overhang_test_v4_80deg_B.stl",
+    "overhang_test_v4_82deg_B.stl",
+    "overhang_test_v4_84deg_B.stl",
+    "overhang_test_v4_B_P1P_plate_visual.stl"
+  ],
+  "note": "v4 keeps v3 geometry (6.8 mm base, 12.8 mm back, 9 mm ledge). 84\u00b0 rise is only 0.946 mm over the 9 mm ledge (6\u00b0 from a flat overhang); the 9 mm jut and 2.4 mm top slab are unchanged."
+}

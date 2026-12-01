@@ -1,0 +1,77 @@
+{
+ "P1P": {
+  "Bridge": {
+   "bar strip (label pocket)": {
+    "lines": 317,
+    "z": [
+     1.4,
+     2.0
+    ]
+   },
+   "leaf paddle (label pocket)": {
+    "lines": 746,
+    "z": [
+     1.4,
+     2.0
+    ]
+   }
+  },
+  "Overhang wall": {
+   "hinge 65": {
+    "lines": 18,
+    "z": [
+     1.8,
+     8.6
+    ]
+   },
+   "hinge 75": {
+    "lines": 26,
+    "z": [
+     3.4,
+     7.2
+    ]
+   }
+  }
+ },
+ "U1": {
+  "Bridge": {
+   "leaf paddle (label pocket)": {
+    "lines": 961,
+    "z": [
+     1.25,
+     2.05
+    ]
+   },
+   "bar strip (label pocket)": {
+    "lines": 574,
+    "z": [
+     1.25,
+     2.05
+    ]
+   },
+   "hinge 45": {
+    "lines": 1,
+    "z": [
+     1.45,
+     1.45
+    ]
+   }
+  },
+  "Overhang wall": {
+   "hinge 65": {
+    "lines": 46,
+    "z": [
+     1.85,
+     8.65
+    ]
+   },
+   "hinge 75": {
+    "lines": 58,
+    "z": [
+     3.25,
+     7.25
+    ]
+   }
+  }
+ }
+}

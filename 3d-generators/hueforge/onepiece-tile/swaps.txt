@@ -1,0 +1,105 @@
+HueForge-style filament swap plan
+Tile: One Piece manga panel (Luffy punch)
+
+DIMENSIONS
+  X (width):   190.0739 mm   (source 1200 px, aspect-scaled)
+  Y (height):  150.0000 mm
+  Z (total):   2.64 mm
+  Base:        0.96 mm  (6 x 0.16 mm, solid Black)
+  Max relief:  1.68 mm  (21 x 0.08 mm above the base)
+  Mesh:        1057 x 834 vertices, 0.1800 x 0.1801 mm/vertex
+  STL:         tile.stl, binary, 1,771,006 triangles, 84.4 MB
+  Corner radius: 2.00 mm on all four plan-view corners
+  The rounded outline is cut through the full 2.64 mm thickness
+  with clean vertical walls. Filament swaps and the heightmap are unchanged.
+
+LAYER SCHEME (height range modifier in the slicer)
+  Z = 0.00 to 0.96 mm : 0.16 mm layers  (layers 1-6)
+  Z = 0.96 mm to end  : 0.08 mm layers  (layer 7 onward)
+  All swaps land on 0.96 + n*0.08 mm, i.e. real layer boundaries.
+
+  Layer 1 ends at 0.16 mm
+  Layer 2 ends at 0.32 mm
+  Layer 3 ends at 0.48 mm
+  Layer 4 ends at 0.64 mm
+  Layer 5 ends at 0.80 mm
+  Layer 6 ends at 0.96 mm
+  Layer 7 starts at 0.96 mm and ends at 1.04 mm
+  Layer k (k >= 7) starts at 0.96 + (k-7)*0.08 mm
+
+FILAMENT STACK (bottom to top, print face-up, 3 filaments)
+  Chosen grey: Elegoo PLA Grey (#747C7E, TD 2.5), not Matte Slate Grey
+  (#969799, TD 1.9). Grey is darker and more translucent, so the first
+  0.08 mm step is ~64 lum instead of ~94 and midtone error is lower
+  (~9.5 vs ~14 MAE). That covers this panel's hatching more evenly.
+  Both options still reach near-white (~254) with enough White on top.
+
+  Filament                      Hex      TD    Start Z    Start layer
+  ----------------------------- -------- ----- ---------- -----------
+  Elegoo PLA Black              #000000  0.1     0.00 mm   layer 1    Solid base, 0.16 mm layers. Do not swap yet.
+  Elegoo PLA Grey               #747C7E  2.5     0.96 mm   layer 7    7 layers (0.56 mm). Midtones / hatching.
+  Elegoo PLA White              #FFFFFF  4.9     1.52 mm   layer 14   14 layers (1.12 mm). Highlights and paper white, through Z=2.64 mm.
+
+SLICER COLOR CHANGES
+  Start the print with Elegoo PLA Black.
+  At layer 7  (Z = 0.96 mm, after the 0.96 mm base) : swap to Elegoo PLA Grey.
+  At layer 14 (Z = 1.52 mm) : swap to Elegoo PLA White.
+  Finish at layer 27 (Z = 2.64 mm).
+
+  In OrcaSlicer / Bambu / PrusaSlicer, a color change at layer N means
+  the new filament is used starting WITH that layer (the tool change
+  happens after the previous layer finishes). Set the height-range
+  modifier first so layers 1-6 are 0.16 mm and layer 7+ are 0.08 mm,
+  otherwise the layer numbers above will not match.
+
+PRINT SETTINGS (recommended)
+  Print face-up, flat back on the bed. No supports.
+  100% infill (solid) — HueForge color depends on solid layers.
+  0.08 mm layer height above the base (see height range modifier).
+  0.4 mm nozzle is fine; a 0.2 mm nozzle will hold finer hatching.
+  A brim helps a 190 x 150 mm tile stay down.
+
+PREDICTED LUMINANCE AT EACH HEIGHT
+  (front-lit model, HD = TD/10, T = 10^(-d/HD))
+  Z mm    After layer   Predicted lum
+   0.96     6               0.0
+   1.04     7              63.8
+   1.12     8              94.4
+   1.20     9             109.0
+   1.28    10             116.0
+   1.36    11             119.4
+   1.44    12             121.0
+   1.52    13             121.7
+   1.60    14             163.5
+   1.68    15             192.2
+   1.76    16             211.9
+   1.84    17             225.4
+   1.92    18             234.7
+   2.00    19             241.0
+   2.08    20             245.4
+   2.16    21             248.4
+   2.24    22             250.5
+   2.32    23             251.9
+   2.40    24             252.9
+   2.48    25             253.5
+   2.56    26             254.0
+   2.64    27             254.3
+
+NOTES / CAVEATS
+  - TD values are published starting points and vary by spool/batch.
+    If midtones print too dark or too light, move the Grey or White
+    swap by one or two 0.08 mm layers and reprint a small swatch.
+  - Front-lit hiding is much shorter than backlit TD (about TD/10),
+    which is why a 1.68 mm relief can still reach near-white.
+  - The first 0.08 mm of Grey already jumps from lum 0 to ~64, so
+    very dark greys (lum 1-32) snap to either solid black or that
+    first grey step. The first White layer then jumps from ~122 to
+    ~164. Both gaps are a limit of this 3-filament stack at 0.08 mm.
+    Using only one grey (no Slate) leaves a larger hole around lum
+    122-164 than the previous 4-filament plan.
+  - Whites should read clean (predicted lum ~253 at 2.64 mm) but will
+    be slightly warmer/greyer than paper, which is normal over a
+    black base.
+  - This STL was generated in Python (HueForge itself is not installed).
+    The color preview is a model, not a photograph of a real print.
+
