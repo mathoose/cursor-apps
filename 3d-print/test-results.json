@@ -148,34 +148,34 @@
       "status": "pending"
     },
     {
-      "date": "",
+      "date": "2026-11-30",
       "printer": "",
-      "test": "Spool screw fit test",
-      "version": "",
+      "test": "Spool screw fit test (screw lid)",
+      "version": "v2 (thread only: lid L 0.10/0.20 x top T 0.10/0.15)",
       "filament": "",
       "nozzle": "",
       "layerHeight": "",
       "keySettings": "",
-      "result": "",
-      "optimalResult": "",
-      "notes": "No result found in Drive notes or in his chats.",
+      "result": "All combos screwed together; 0.15 x 0.2 combo had more wiggle; 0.1 x 0.1 combo was a snug fit",
+      "optimalResult": "0.1 mm x 0.1 mm (lid female +0.10, male top -0.10; 0.20 mm total gap)",
+      "notes": "Mattheus (2026-11-30): \"They all screwed in with one another. There was obviously more wiggle to the 0.15 x 0.2 tolerance combo but the 0.1 x 0.1 combo was a snug fit. Can you design the lid to have a 0.1 and 0.1 tolerance for default for both ends of the screw.\" Now the default in Spool Core v3.6.",
       "testFiles": "Spool Screw Fit Test folder",
-      "status": "pending"
+      "status": "optimal"
     },
     {
-      "date": "",
+      "date": "2026-11-30",
       "printer": "",
       "test": "Print-in-place pin test",
-      "version": "v3 / v3.2 (45° cone); earlier hinge-comb versions also in this folder",
+      "version": "v3.2 (45° cone; side A 0.20 mm, side B 0.15 mm; depths 1.5/2.0/2.5/3.0 mm)",
       "filament": "",
       "nozzle": "",
       "layerHeight": "",
       "keySettings": "",
-      "result": "",
-      "optimalResult": "",
-      "notes": "No result found in Drive notes or in his chats.",
-      "testFiles": "Print-in-Place Pin Test folder",
-      "status": "pending"
+      "result": "All 8 leaves swing and move smoothly. 0.20 mm side was free right off the plate; 0.15 mm side needed a little push to break in, then moved smoothly.",
+      "optimalResult": "0.15 mm clearance (tightest that still moves smoothly after a light break-in push)",
+      "notes": "Mattheus (2026-11-30): \"I made the pin test and all of them swing. All of the 0.2 mm clearances were good off the start and the 0.15 ones all needed a little push but move smoothly. All 8 pieces move smoothly.\" He did not name the printer. Follow-up: v4 angle test (45/55/65/75° pins at 0.15 mm).",
+      "testFiles": "Print-in-Place Pin Test folder | v3.2 folder: https://drive.google.com/drive/folders/1IOVgRkmxWj7GKSGEGm2M0kK2ME6S0XBb | Overhang map: https://drive.google.com/file/d/14j7uTsVLcB2j6fAQT8iIUVVwSjNk_vzo/view",
+      "status": "optimal"
     },
     {
       "date": "",
@@ -190,6 +190,21 @@
       "optimalResult": "",
       "notes": "No result found. Notebook listed this as pending print (0.10 to 0.30 mm per face, default 0.20). Files are in the Bowtie Test folder.",
       "testFiles": "Bowtie Test folder",
+      "status": "pending"
+    },
+    {
+      "date": "",
+      "printer": "Bambu Lab P1P / Snapmaker U1",
+      "test": "Print-in-place pin test",
+      "version": "v4.1 (replaces v4): 45° / 55° / 65° / 75° pins × 0.20 and 0.15 mm, 1.5 mm deep, Ø1.0 tips",
+      "filament": "PLA (sliced: Bambu PLA Basic on P1P, Generic PLA on U1; closest to Elegoo PLA)",
+      "nozzle": "0.4 mm",
+      "layerHeight": "0.20 mm",
+      "keySettings": "0.20 Standard, supports off, labels on bed, do not auto-arrange. P1P ~49 min / 17.0 g; U1 (Snapmaker Orca 2.4.1, 0.20mm Standard @Snapmaker U1, Generic PLA, Textured PEI) ~42 min / 14.6 g",
+      "result": "",
+      "optimalResult": "",
+      "notes": "Ready to test. Every pin reaches 1.5 mm in, ends in a Ø1.0 tip (like v3.2's 3.0 mm pin) and keeps 1.5 mm of straight knuckle wall above/below its base. Pin base / knuckle: 45° Ø4.0/Ø7.0, 55° Ø3.1/Ø6.1, 65° Ø2.4/Ø5.4, 75° Ø1.8/Ø4.8. Gaps built like v3.2: vertical layer gap 0.283 (0.20 side) / 0.212 (0.15 side) on every cone, 0.20/0.15 on knuckle ends + tip; all 8 clear in model and G-code (0.15 x 75° +0.045 mm). Steepest face 75° (75° pins + sockets, at the limit), 0 supports. Small 65/75° pins: break free gently. Old v4 files in the 'old' subfolder.",
+      "testFiles": "Pin test v4 folder: https://drive.google.com/drive/folders/1IZk_HpFSDt0mBcjgCL80LMD8ky6x3g4u | P1P 3MF: https://drive.google.com/file/d/1SVYpB7cL0kX0YAsu2lV18sTp4bH-BIu6/view | U1 Snapmaker Orca project (open, Slice plate, Print): https://drive.google.com/file/d/1PeOclfkq17rnDTV2cSpG-oaHK8dLBITF/view | U1 sliced in Snapmaker Orca 2.4.1 (.gcode.3mf): https://drive.google.com/file/d/1a-7oPm6CWc5pS8K5-_dchX2sCGUC55-O/view | Old box-sliced U1 .gcode (upstream OrcaSlicer, do not use): https://drive.google.com/file/d/11Ao9MGRXd1FdiFnEqCNMXu989EZXfAGZ/view | Plate STL: https://drive.google.com/file/d/1COoUwbYzLNXgFrGy7B6mIloulX1dmD-j/view | Overhang map: https://drive.google.com/file/d/1XDU1AXYuXf5p7OoPipc81-9eBgBkS6Nn/view | Instructions: https://drive.google.com/file/d/1H7bXvoMqQTvhaEsBNAF-S8A258btAsyE/view | README: https://docs.google.com/document/d/1NfC5oe-APIQxSyi_uzS-AFH2cCRT50dE3irB1O4mbTM/edit",
       "status": "pending"
     }
   ]

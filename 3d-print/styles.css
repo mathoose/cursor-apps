@@ -1717,6 +1717,7 @@ main {
 .opt-result {
   font-size: 1.45rem;
   font-weight: 800;
+  overflow-wrap: anywhere;
   letter-spacing: -0.03em;
   line-height: 1.15;
   color: var(--accent-dark);
@@ -1731,12 +1732,14 @@ main {
   font-size: 0.98rem;
   font-weight: 700;
   letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
 }
 .opt-pending-title { font-size: 0.9rem; }
 .opt-meta {
   margin: 4px 0 0;
   font-size: 0.78rem;
   color: var(--text-muted);
+  overflow-wrap: anywhere;
 }
 .opt-detail,
 .opt-note,
@@ -1744,6 +1747,7 @@ main {
   margin: 8px 0 0;
   font-size: 0.86rem;
   line-height: 1.4;
+  overflow-wrap: anywhere;
 }
 .opt-detail-label {
   font-weight: 700;
