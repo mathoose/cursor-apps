@@ -1,0 +1,304 @@
+(function () {
+  "use strict";
+
+  var KEY = "guest-books-v1";
+  var SHELVES = [
+    { id: "all", label: "All" },
+    { id: "democracy-now", label: "Democracy Now" },
+    { id: "majority-report", label: "Majority Report" },
+    { id: "graeber", label: "Graeber" },
+    { id: "gramsci", label: "Gramsci" },
+    { id: "saved", label: "Saved" },
+  ];
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  var catalog = null;
+  var state = loadState();
+  var shelf = "all";
+
+  var main = document.getElementById("main");
+  var chips = document.getElementById("chips");
+  var search = document.getElementById("q");
+  var tagline = document.getElementById("tagline");
+
+  chips.innerHTML = SHELVES.map(function (item) {
+    var on = item.id === shelf;
+    return '<button type="button" class="chip" role="tab" data-shelf="' + item.id + '" aria-selected="' + on + '">' + item.label + "</button>";
+  }).join("");
+
+  chips.addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-shelf]");
+    if (!btn) return;
+    shelf = btn.getAttribute("data-shelf");
+    Array.prototype.forEach.call(chips.querySelectorAll(".chip"), function (chip) {
+      chip.setAttribute("aria-selected", chip === btn ? "true" : "false");
+    });
+    render();
+  });
+
+  search.addEventListener("input", render);
+
+  main.addEventListener("click", function (event) {
+    var save = event.target.closest("[data-save]");
+    if (save) {
+      var id = save.getAttribute("data-save");
+      if (state.saved[id]) delete state.saved[id];
+      else state.saved[id] = true;
+      persist();
+      render();
+      return;
+    }
+    var apply = event.target.closest("#apply-library");
+    if (apply) {
+      var input = document.getElementById("library-code");
+      var code = String(input && input.value || "").trim().toLowerCase();
+      if (!/^[a-z0-9-]{2,40}$/.test(code)) {
+        input.setCustomValidity("Use the short code from your Libby library link, like freelibrary.");
+        input.reportValidity();
+        return;
+      }
+      input.setCustomValidity("");
+      state.library = code === catalog.libraryDefault ? "" : code;
+      persist();
+      render();
+    }
+  });
+
+  fetch("books.json")
+    .then(function (res) {
+      if (!res.ok) throw new Error("catalog");
+      return res.json();
+    })
+    .then(function (data) {
+      catalog = data;
+      render();
+    })
+    .catch(function () {
+      main.innerHTML = '<p class="empty">The shelf didn’t load. Pull to refresh, or hard-refresh Safari.</p>';
+    });
+
+  function loadState() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(KEY) || "");
+      if (!parsed || typeof parsed !== "object") throw new Error("empty");
+      return {
+        version: 1,
+        saved: parsed.saved && typeof parsed.saved === "object" ? parsed.saved : {},
+        library: typeof parsed.library === "string" ? parsed.library : "",
+      };
+    } catch (e) {
+      return { version: 1, saved: {}, library: "" };
+    }
+  }
+
+  function persist() {
+    var saved = {};
+    Object.keys(state.saved).forEach(function (id) {
+      if (state.saved[id]) saved[id] = true;
+    });
+    state.saved = saved;
+    localStorage.setItem(KEY, JSON.stringify({
+      version: 1,
+      saved: saved,
+      library: state.library || "",
+    }));
+  }
+
+  function libraryCode() {
+    var code = (state.library || (catalog && catalog.libraryDefault) || "freelibrary").trim().toLowerCase();
+    return /^[a-z0-9-]{2,40}$/.test(code) ? code : "freelibrary";
+  }
+
+  function render() {
+    if (!catalog) return;
+    var q = search.value.trim().toLowerCase();
+    var books = catalog.books.filter(function (book) {
+      if (shelf === "saved") {
+        if (!state.saved[book.id]) return false;
+      } else if (shelf !== "all" && book.shelves.indexOf(shelf) === -1) {
+        return false;
+      }
+      if (!q) return true;
+      var hay = [book.title, book.subtitle, book.author, book.about].join(" ").toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+
+    var savedCount = Object.keys(state.saved).filter(function (id) { return state.saved[id]; }).length;
+    tagline.textContent = savedCount
+      ? savedCount + " saved · Libby & Hoopla"
+      : "From the shows, onto your library card";
+
+    var html = "";
+    if (!books.length) {
+      html += '<p class="empty">' + (q ? "Nothing matches that search." : "Nothing on this shelf yet.") + "</p>";
+    } else if (shelf === "graeber" || shelf === "gramsci") {
+      html += authorBlock(shelf);
+      html += books.slice().sort(byOrder).map(card).join("");
+    } else if (shelf === "all" && !q) {
+      var fromShows = books.filter(function (book) { return book.appearances && book.appearances.length; }).sort(byLatest);
+      var graeber = books.filter(function (book) { return book.shelves.indexOf("graeber") !== -1; }).sort(byOrder);
+      var gramsci = books.filter(function (book) { return book.shelves.indexOf("gramsci") !== -1; }).sort(byOrder);
+      html += '<p class="blurb">Guests who came on Democracy Now or The Majority Report to talk about a book they wrote, from late 2025 through late November 2026. Graeber and Gramsci are here because you asked what they were about. Libby opens the Free Library of Philadelphia. Hoopla opens a search in the Hoopla app.</p>';
+      html += '<section class="section"><h2>From the shows</h2>' + fromShows.map(card).join("") + "</section>";
+      html += '<section class="section">' + authorBlock("graeber") + graeber.map(card).join("") + "</section>";
+      html += '<section class="section">' + authorBlock("gramsci") + gramsci.map(card).join("") + "</section>";
+    } else {
+      html += books.slice().sort(shelf === "all" ? byLatest : byShelfDate).map(card).join("");
+    }
+
+    html += libraryPanel();
+    main.innerHTML = html;
+    Array.prototype.forEach.call(main.querySelectorAll("img.cover"), function (img) {
+      img.addEventListener("error", function () {
+        var title = img.closest(".book").querySelector("h3");
+        var fallback = document.createElement("div");
+        fallback.className = "cover-fallback";
+        fallback.textContent = title ? title.textContent : "Book";
+        img.replaceWith(fallback);
+      });
+    });
+  }
+
+  function authorBlock(id) {
+    var person = catalog.authors[id];
+    if (!person) return "";
+    return '<div class="author-card"><h2>' + esc(person.name) + '</h2><p class="years">' + esc(person.years) + '</p><p>' + esc(person.about) + "</p></div>";
+  }
+
+  function card(book) {
+    var showBits = (book.appearances || []).map(function (spot) {
+      var show = catalog.shows[spot.show];
+      var name = show ? show.full : spot.show;
+      var when = formatWhen(spot.date);
+      var label = esc(name) + " · " + esc(when);
+      var who = spot.guest ? " · " + esc(spot.guest) : "";
+      if (safeUrl(spot.url)) {
+        return "<li><a href=\"" + esc(spot.url) + "\">" + label + "</a>" + who + "</li>";
+      }
+      return "<li>" + label + who + "</li>";
+    }).join("");
+
+    var kicker = book.startHere ? "Start here" : (book.year ? String(book.year) : "");
+    var cover = book.cover
+      ? '<img class="cover" alt="" src="' + esc(book.cover) + '" />'
+      : '<div class="cover-fallback">' + esc(book.title) + "</div>";
+
+    return (
+      '<article class="book">' +
+        cover +
+        '<div class="book-body">' +
+          (kicker ? '<p class="kicker">' + esc(kicker) + "</p>" : "") +
+          "<h3>" + esc(book.title) + "</h3>" +
+          (book.subtitle ? '<p class="sub">' + esc(book.subtitle) + "</p>" : "") +
+          '<p class="byline">' + esc(book.author) + "</p>" +
+          '<p class="about">' + esc(book.about) + "</p>" +
+          (showBits ? '<ul class="heard">' + showBits + "</ul>" : "") +
+          (book.libbyNote ? '<p class="note">' + esc(book.libbyNote) + "</p>" : "") +
+          (!hasLibby(book) ? '<p class="note">Not in the Free Library Libby catalog yet. The buttons still open a search.</p>' : "") +
+        "</div>" +
+        '<div class="actions">' + actionLinks(book) + saveButton(book) + "</div>" +
+      "</article>"
+    );
+  }
+
+  function actionLinks(book) {
+    var libby = book.libby || {};
+    var parts = [];
+    if (libby.audiobook) {
+      parts.push(link(libbyTitle(libby.audiobook), "Libby listen", "Listen to " + book.title + " in Libby"));
+    }
+    if (libby.ebook) {
+      parts.push(link(libbyTitle(libby.ebook), "Libby read", "Read " + book.title + " in Libby"));
+    }
+    if (!libby.audiobook && !libby.ebook) {
+      parts.push(link(libbySearch(book), "Libby", "Search Libby for " + book.title));
+    }
+    parts.push(link(hooplaSearch(book), "Hoopla", "Search Hoopla for " + book.title, "hoopla"));
+    return parts.join("");
+  }
+
+  function link(href, label, aria, extra) {
+    return '<a href="' + esc(href) + '" aria-label="' + esc(aria) + '"' + (extra ? ' class="' + extra + '"' : "") + ">" + esc(label) + "</a>";
+  }
+
+  function saveButton(book) {
+    var on = !!state.saved[book.id];
+    return '<button type="button" class="save" data-save="' + esc(book.id) + '" aria-pressed="' + on + '">' + (on ? "Saved" : "Save") + "</button>";
+  }
+
+  function libbyTitle(id) {
+    return "https://libbyapp.com/library/" + libraryCode() + "/everything/page-1/" + encodeURIComponent(id);
+  }
+
+  function libbySearch(book) {
+    return "https://libbyapp.com/search/" + libraryCode() + "/search/query-" + encodeURIComponent(book.title) + "/page-1";
+  }
+
+  function hooplaSearch(book) {
+    var name = book.searchAuthor || String(book.author).split(",")[0];
+    return "https://www.hoopladigital.com/search?q=" + encodeURIComponent(book.title + " " + name);
+  }
+
+  function libraryPanel() {
+    var code = libraryCode();
+    var named = code === catalog.libraryDefault ? catalog.libraryName : code;
+    return (
+      '<details class="library"><summary>Libby card: ' + esc(named) + "</summary>" +
+      "<p>These Libby links open the Free Library of Philadelphia. If another card is the one with the book, paste that library’s short code. It is the last word of the Libby page, like freelibrary in libbyapp.com/library/freelibrary.</p>" +
+      '<div class="library-row"><input id="library-code" value="' + esc(code) + '" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Libby library code" />' +
+      '<button type="button" id="apply-library">Use this card</button></div></details>'
+    );
+  }
+
+  function hasLibby(book) {
+    var libby = book.libby || {};
+    return !!(libby.ebook || libby.audiobook);
+  }
+
+  function latestDate(book) {
+    var best = "";
+    (book.appearances || []).forEach(function (spot) {
+      if (spot.date > best) best = spot.date;
+    });
+    return best;
+  }
+
+  function byLatest(a, b) {
+    return latestDate(b).localeCompare(latestDate(a));
+  }
+
+  function byOrder(a, b) {
+    return (a.order || 0) - (b.order || 0);
+  }
+
+  function byShelfDate(a, b) {
+    function onShelf(book) {
+      var best = "";
+      (book.appearances || []).forEach(function (spot) {
+        if (spot.show === shelf && spot.date > best) best = spot.date;
+      });
+      return best || latestDate(book);
+    }
+    return onShelf(b).localeCompare(onShelf(a));
+  }
+
+  function formatWhen(iso) {
+    var parts = String(iso || "").split("-");
+    if (parts.length < 2) return iso || "";
+    var month = MONTHS[Number(parts[1]) - 1] || "";
+    if (!parts[2]) return month + " " + parts[0];
+    return month + " " + Number(parts[2]) + ", " + parts[0];
+  }
+
+  function safeUrl(url) {
+    return /^https:\/\//.test(url || "");
+  }
+
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+})();

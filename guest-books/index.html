@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Guest Books</title>
+  <!-- build: guest-books-v1 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Guest Books" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#5c1824" />
+  <link rel="icon" href="app-icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
+  <link rel="stylesheet" href="../apps-shell.css" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <div class="titles">
+        <h1>Guest Books</h1>
+        <p id="tagline">From the shows, onto your library card</p>
+      </div>
+    </div>
+    <label class="search">
+      <span class="visually-hidden">Search books</span>
+      <input id="q" type="search" enterkeyhint="search" placeholder="Title or author" autocomplete="off" />
+    </label>
+    <div class="chips" id="chips" role="tablist" aria-label="Shelves"></div>
+  </header>
+
+  <main id="main">
+    <p class="loading" id="loading">Loading the shelf…</p>
+  </main>
+
+  <script src="../apps-backup.js"></script>
+  <script src="../apps-photo-picker.js"></script>
+  <script src="app.js?v=1" defer></script>
+  <script src="../apps-shell.js" defer></script>
+</body>
+</html>
