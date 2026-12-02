@@ -4,12 +4,14 @@
   var KEY = "guest-books-v1";
   var SHELVES = [
     { id: "all", label: "All" },
-    { id: "democracy-now", label: "Democracy Now" },
     { id: "majority-report", label: "Majority Report" },
-    { id: "graeber", label: "Graeber" },
-    { id: "gramsci", label: "Gramsci" },
+    { id: "democracy-now", label: "Democracy Now" },
+    { id: "other", label: "Other" },
+    { id: "recommended", label: "Recommended" },
     { id: "saved", label: "Saved" },
   ];
+  var OTHER = { graeber: true, gramsci: true, parenti: true };
+  var OTHER_ORDER = ["graeber", "gramsci", "parenti"];
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
   var catalog = null;
@@ -109,17 +111,20 @@
     return /^[a-z0-9-]{2,40}$/.test(code) ? code : "freelibrary";
   }
 
+  function onThisShelf(book) {
+    if (shelf === "saved") return !!state.saved[book.id];
+    if (shelf === "all") return true;
+    if (shelf === "other") return book.shelves.some(function (id) { return OTHER[id]; });
+    return book.shelves.indexOf(shelf) !== -1;
+  }
+
   function render() {
     if (!catalog) return;
     var q = search.value.trim().toLowerCase();
     var books = catalog.books.filter(function (book) {
-      if (shelf === "saved") {
-        if (!state.saved[book.id]) return false;
-      } else if (shelf !== "all" && book.shelves.indexOf(shelf) === -1) {
-        return false;
-      }
+      if (!onThisShelf(book)) return false;
       if (!q) return true;
-      var hay = [book.title, book.subtitle, book.author, book.about].join(" ").toLowerCase();
+      var hay = [book.title, book.subtitle, book.author, book.about, book.because || ""].join(" ").toLowerCase();
       return hay.indexOf(q) !== -1;
     });
 
@@ -129,21 +134,25 @@
       : "From the shows, onto your library card";
 
     var html = "";
+    var intro = !q && catalog.intros && catalog.intros[shelf];
+    if (intro) html += '<p class="blurb">' + esc(intro) + "</p>";
     if (!books.length) {
       html += '<p class="empty">' + (q ? "Nothing matches that search." : "Nothing on this shelf yet.") + "</p>";
-    } else if (shelf === "graeber" || shelf === "gramsci") {
-      html += authorBlock(shelf);
+    } else if (q) {
+      html += books.slice().sort(byTitle).map(card).join("");
+    } else if (shelf === "all") {
+      html += showSection("majority-report", "Majority Report");
+      html += showSection("democracy-now", "Democracy Now");
+      html += otherSection(true);
+      html += recommendedSection(true);
+    } else if (shelf === "other") {
+      html += otherSection(false);
+    } else if (shelf === "recommended") {
       html += books.slice().sort(byOrder).map(card).join("");
-    } else if (shelf === "all" && !q) {
-      var fromShows = books.filter(function (book) { return book.appearances && book.appearances.length; }).sort(byLatest);
-      var graeber = books.filter(function (book) { return book.shelves.indexOf("graeber") !== -1; }).sort(byOrder);
-      var gramsci = books.filter(function (book) { return book.shelves.indexOf("gramsci") !== -1; }).sort(byOrder);
-      html += '<p class="blurb">Guests who came on Democracy Now or The Majority Report to talk about a book they wrote, from late 2025 through late November 2026. Graeber and Gramsci are here because you asked what they were about. Libby opens the Free Library of Philadelphia. Hoopla opens a search in the Hoopla app.</p>';
-      html += '<section class="section"><h2>From the shows</h2>' + fromShows.map(card).join("") + "</section>";
-      html += '<section class="section">' + authorBlock("graeber") + graeber.map(card).join("") + "</section>";
-      html += '<section class="section">' + authorBlock("gramsci") + gramsci.map(card).join("") + "</section>";
+    } else if (shelf === "majority-report" || shelf === "democracy-now") {
+      html += books.slice().sort(byShelfDate).map(card).join("");
     } else {
-      html += books.slice().sort(shelf === "all" ? byLatest : byShelfDate).map(card).join("");
+      html += books.slice().sort(byTitle).map(card).join("");
     }
 
     html += libraryPanel();
@@ -157,6 +166,38 @@
         img.replaceWith(fallback);
       });
     });
+  }
+
+  function booksOn(id) {
+    return catalog.books.filter(function (book) {
+      return book.shelves.indexOf(id) !== -1;
+    });
+  }
+
+  function showSection(id, title) {
+    var list = booksOn(id).sort(function (a, b) {
+      return dateOn(b, id).localeCompare(dateOn(a, id));
+    });
+    if (!list.length) return "";
+    return '<section class="section"><h2>' + esc(title) + "</h2>" + list.map(card).join("") + "</section>";
+  }
+
+  function otherSection(heading) {
+    var html = '<section class="section">';
+    if (heading) html += "<h2>Other</h2>";
+    OTHER_ORDER.forEach(function (id) {
+      var list = booksOn(id).sort(byOrder);
+      if (!list.length) return;
+      html += authorBlock(id) + list.map(card).join("");
+    });
+    html += "</section>";
+    return html;
+  }
+
+  function recommendedSection(heading) {
+    var list = booksOn("recommended").sort(byOrder);
+    if (!list.length) return "";
+    return '<section class="section">' + (heading ? "<h2>Recommended</h2>" : "") + list.map(card).join("") + "</section>";
   }
 
   function authorBlock(id) {
@@ -191,6 +232,7 @@
           "<h3>" + esc(book.title) + "</h3>" +
           (book.subtitle ? '<p class="sub">' + esc(book.subtitle) + "</p>" : "") +
           '<p class="byline">' + esc(book.author) + "</p>" +
+          (book.because ? '<p class="because">' + esc(book.because) + "</p>" : "") +
           '<p class="about">' + esc(book.about) + "</p>" +
           (showBits ? '<ul class="heard">' + showBits + "</ul>" : "") +
           (book.libbyNote ? '<p class="note">' + esc(book.libbyNote) + "</p>" : "") +
@@ -263,23 +305,24 @@
     return best;
   }
 
-  function byLatest(a, b) {
-    return latestDate(b).localeCompare(latestDate(a));
-  }
-
   function byOrder(a, b) {
     return (a.order || 0) - (b.order || 0);
   }
 
+  function dateOn(book, showId) {
+    var best = "";
+    (book.appearances || []).forEach(function (spot) {
+      if (spot.show === showId && spot.date > best) best = spot.date;
+    });
+    return best || latestDate(book);
+  }
+
+  function byTitle(a, b) {
+    return a.title.localeCompare(b.title);
+  }
+
   function byShelfDate(a, b) {
-    function onShelf(book) {
-      var best = "";
-      (book.appearances || []).forEach(function (spot) {
-        if (spot.show === shelf && spot.date > best) best = spot.date;
-      });
-      return best || latestDate(book);
-    }
-    return onShelf(b).localeCompare(onShelf(a));
+    return dateOn(b, shelf).localeCompare(dateOn(a, shelf));
   }
 
   function formatWhen(iso) {

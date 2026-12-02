@@ -237,6 +237,14 @@ main {
   font-size: 0.86rem;
 }
 
+.because {
+  margin: 8px 0 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--wine-2);
+}
+
 .about {
   margin: 8px 0 0;
   font-size: 0.95rem;
