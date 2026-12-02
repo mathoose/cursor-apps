@@ -2313,8 +2313,14 @@
     }
   }
 
-  var optimalState = { status: 'loading', data: null };
+  var optimalState = { status: 'loading', data: null, folders: {} };
   var SHEET_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var FILE_ICONS = {
+    folder: '<svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>',
+    doc: '<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+    file: '<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+    go: '<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>'
+  };
 
   function formatSheetDate(iso) {
     var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
@@ -2332,12 +2338,90 @@
     return 'optimal';
   }
 
-  function recordedOr(value, fallback) {
-    var text = (value || '').trim();
-    return text || fallback;
+  function cellText(value) {
+    return value == null ? '' : String(value).trim();
   }
 
-  function optimalLinks(data) {
+  // Cards show the text before the first " (" of a cell. The full cell stays in Details.
+  function splitLead(value) {
+    var text = cellText(value);
+    var at = text.indexOf(' (');
+    if (at <= 0) return { lead: text, rest: '' };
+    return { lead: text.slice(0, at), rest: text.slice(at + 1) };
+  }
+
+  function unwrapParens(text) {
+    var match = /^\(([^()]*)\)$/.exec(text || '');
+    return match ? match[1] : (text || '');
+  }
+
+  function firstSentence(value) {
+    var text = cellText(value);
+    var match = /^.*?[.!?](?=\s|$)/.exec(text);
+    return match ? match[0] : text;
+  }
+
+  function fileKind(url) {
+    if (/\/folders\//.test(url)) return 'folder';
+    if (/docs\.google\.com\/(document|spreadsheets)/.test(url)) return 'doc';
+    return 'file';
+  }
+
+  // The Test files cell is "Label: URL | Label: URL". A part with no URL is a folder name,
+  // which test-folders.json maps to its Drive link.
+  function parseFileLinks(cell, data) {
+    var folders = optimalState.folders || {};
+    var links = [];
+    cellText(cell).split(/\s+\|\s+/).forEach(function (part) {
+      var segment = part.trim();
+      if (!segment) return;
+      var match = /https?:\/\/\S+/.exec(segment);
+      if (match) {
+        var url = match[0].replace(/[.,;]+$/, '');
+        var named = splitLead(segment.slice(0, match.index).replace(/[:\s]+$/, ''));
+        links.push({
+          label: named.lead || linkLabel(url),
+          hint: unwrapParens(named.rest),
+          url: url
+        });
+        return;
+      }
+      var known = folders[segment];
+      var folderUrl = known && (typeof known === 'string' ? known : known.url);
+      if (folderUrl) {
+        links.push({ label: segment, hint: '', url: folderUrl });
+      } else if (data && data.testsFolderUrl) {
+        links.push({ label: segment, hint: 'Opens the main Tests folder', url: data.testsFolderUrl });
+      } else {
+        links.push({ label: segment, hint: '', url: '' });
+      }
+    });
+    return links;
+  }
+
+  function fileLinkRow(link) {
+    var kind = link.url ? fileKind(link.url) : 'folder';
+    var icon = el('span', { class: 'opt-file-icon', html: FILE_ICONS[kind], 'aria-hidden': 'true' });
+    var text = el('span', { class: 'opt-file-text' }, [
+      el('span', { class: 'opt-file-label', text: link.label }),
+      link.hint ? el('span', { class: 'opt-file-hint', text: link.hint }) : null
+    ]);
+    if (!link.url) return el('div', { class: 'opt-file' }, [icon, text]);
+    return el('a', {
+      class: 'opt-file',
+      href: link.url,
+      target: '_blank',
+      rel: 'noopener noreferrer'
+    }, [icon, text, el('span', { class: 'opt-file-go', html: FILE_ICONS.go, 'aria-hidden': 'true' })]);
+  }
+
+  function fileLinkList(row, data) {
+    var links = parseFileLinks(row.testFiles, data);
+    if (!links.length) return null;
+    return el('div', { class: 'opt-files' }, links.map(fileLinkRow));
+  }
+
+  function headerLinks(data) {
     var links = [];
     if (data.testsFolderUrl) {
       links.push(el('a', {
@@ -2345,7 +2429,7 @@
         href: data.testsFolderUrl,
         target: '_blank',
         rel: 'noopener noreferrer',
-        text: 'Tests folder'
+        text: 'All test folders'
       }));
     }
     if (data.sheetUrl) {
@@ -2354,7 +2438,7 @@
         href: data.sheetUrl,
         target: '_blank',
         rel: 'noopener noreferrer',
-        text: 'Sheet'
+        text: 'Open sheet'
       }));
     }
     if (!links.length) return null;
@@ -2362,103 +2446,147 @@
   }
 
   function detailRow(label, value) {
-    var text = (value || '').trim();
+    var text = cellText(value);
     if (!text) return null;
     return el('p', { class: 'opt-detail' }, [
-      el('span', { class: 'opt-detail-label', text: label + ': ' }),
-      document.createTextNode(text)
+      el('span', { class: 'opt-detail-label', text: label }),
+      el('span', { class: 'opt-detail-value', text: text })
     ]);
   }
 
-  function profileValue(value) {
-    var text = (value || '').trim();
-    if (!text) return el('span', { class: 'is-blank', text: 'not set yet' });
-    return el('span', { text: text });
-  }
-
-  function profileRow(label, value) {
-    return el('div', { class: 'opt-kv' }, [
-      el('span', { text: label }),
-      profileValue(value)
-    ]);
+  function detailsBlock(row, data, earlierMatches) {
+    var lines = [];
+    function add(label, value) {
+      var line = detailRow(label, value);
+      if (line) lines.push(line);
+    }
+    if (splitLead(row.version).rest) add('Version', row.version);
+    add('Result', row.result);
+    add('Filament', row.filament);
+    add('Nozzle', row.nozzle);
+    add('Layer height', row.layerHeight);
+    add('Key settings', row.keySettings);
+    add('Note', row.notes);
+    (earlierMatches || []).forEach(function (earlier) {
+      add('Earlier result', earlier.result);
+      add('Earlier note', earlier.notes);
+    });
+    if (!lines.length) return null;
+    var details = el('details', { class: 'opt-details' });
+    details.appendChild(el('summary', { class: 'opt-details-summary' }, [
+      el('span', { text: 'Details' }),
+      el('span', { class: 'opt-details-chevron', html: FILE_ICONS.go, 'aria-hidden': 'true' })
+    ]));
+    var body = el('div', { class: 'opt-details-body' }, lines);
+    if (data.sheetUrl) {
+      body.appendChild(el('a', {
+        class: 'opt-sheet-link',
+        href: data.sheetUrl,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+        text: 'Open in sheet'
+      }));
+    }
+    details.appendChild(body);
+    return details;
   }
 
   function sameTest(a, b) {
     return (a.test || '') === (b.test || '') && (a.printer || '') === (b.printer || '');
   }
 
-  function earlierBlock(row) {
-    var block = el('div', { class: 'opt-earlier' });
-    block.appendChild(el('div', { class: 'opt-earlier-label', text: 'Earlier result' }));
-    block.appendChild(el('div', {
-      class: 'opt-earlier-result',
-      text: recordedOr(row.optimalResult, 'not set yet')
-    }));
-    block.appendChild(el('p', {
-      class: 'opt-meta',
-      text: [
-        recordedOr(row.printer, 'Printer not recorded'),
-        recordedOr(row.version, 'Version not recorded'),
-        row.date ? formatSheetDate(row.date) : 'Date not recorded'
-      ].join(' · ')
-    }));
-    var result = detailRow('Result', row.result);
-    if (result) block.appendChild(result);
-    if ((row.notes || '').trim()) block.appendChild(el('p', { class: 'opt-note', text: row.notes }));
-    return block;
+  function metaLine(row, opts) {
+    opts = opts || {};
+    var bits = [];
+    var printer = cellText(row.printer);
+    var version = splitLead(row.version).lead;
+    if (printer) bits.push(printer);
+    else if (opts.showMissing) bits.push('Printer not recorded');
+    if (version) bits.push(version);
+    if (cellText(row.date)) bits.push(formatSheetDate(row.date));
+    if (!bits.length) return null;
+    return el('p', { class: 'opt-meta', text: bits.join(' · ') });
   }
 
   function optimalCard(row, data, earlierMatches) {
-    var resultText = (row.optimalResult || '').trim();
+    var optimal = splitLead(row.optimalResult);
     var card = el('article', { class: 'opt-card' });
     card.appendChild(el('div', {
-      class: resultText.length > 16 ? 'opt-result opt-result-long' : 'opt-result',
-      text: resultText || 'not set yet'
+      class: optimal.lead.length > 22 ? 'opt-result opt-result-long' : 'opt-result',
+      text: optimal.lead || 'not set yet'
     }));
+    var qualifier = unwrapParens(optimal.rest);
+    if (qualifier) card.appendChild(el('p', { class: 'opt-qualifier', text: qualifier }));
     card.appendChild(el('h3', { class: 'opt-title', text: row.test || 'Test' }));
-    card.appendChild(el('p', {
-      class: 'opt-meta',
-      text: [
-        recordedOr(row.printer, 'Printer not recorded'),
-        recordedOr(row.version, 'Version not recorded'),
-        row.date ? formatSheetDate(row.date) : 'Date not recorded'
-      ].join(' · ')
-    }));
-    [
-      ['Result', 'result'],
-      ['Filament', 'filament'],
-      ['Nozzle', 'nozzle'],
-      ['Layer height', 'layerHeight'],
-      ['Key settings', 'keySettings']
-    ].forEach(function (pair) {
-      var line = detailRow(pair[0], row[pair[1]]);
-      if (line) card.appendChild(line);
-    });
-    if ((row.notes || '').trim()) card.appendChild(el('p', { class: 'opt-note', text: row.notes }));
-    if ((row.testFiles || '').trim()) {
-      card.appendChild(el('p', { class: 'opt-files', text: 'Files: ' + row.testFiles }));
-    }
-    var links = optimalLinks(data);
-    if (links) card.appendChild(links);
+    var meta = metaLine(row, { showMissing: true });
+    if (meta) card.appendChild(meta);
     earlierMatches.forEach(function (earlier) {
-      card.appendChild(earlierBlock(earlier));
+      var bits = ['Earlier: ' + (cellText(earlier.optimalResult) || 'not set yet')];
+      var version = splitLead(earlier.version).lead;
+      if (version) bits.push(version);
+      card.appendChild(el('p', { class: 'opt-earlier', text: bits.join(' · ') }));
     });
+    var files = fileLinkList(row, data);
+    if (files) card.appendChild(files);
+    var details = detailsBlock(row, data, earlierMatches);
+    if (details) card.appendChild(details);
     return card;
   }
 
   function pendingItem(row, data) {
     var item = el('article', { class: 'opt-pending-item' });
     item.appendChild(el('h3', { class: 'opt-pending-title', text: row.test || 'Test' }));
-    var meta = [];
-    if ((row.printer || '').trim()) meta.push(row.printer.trim());
-    if ((row.version || '').trim()) meta.push(row.version.trim());
-    if ((row.date || '').trim()) meta.push(formatSheetDate(row.date));
-    if (meta.length) item.appendChild(el('p', { class: 'opt-meta', text: meta.join(' · ') }));
-    if ((row.notes || '').trim()) item.appendChild(el('p', { class: 'opt-note', text: row.notes }));
-    if ((row.testFiles || '').trim()) item.appendChild(el('p', { class: 'opt-files', text: 'Files: ' + row.testFiles }));
-    var links = optimalLinks(data);
-    if (links) item.appendChild(links);
+    var meta = metaLine(row);
+    if (meta) item.appendChild(meta);
+    var status = firstSentence(row.notes);
+    if (status) item.appendChild(el('p', { class: 'opt-status', text: status }));
+    var files = fileLinkList(row, data);
+    if (files) item.appendChild(files);
+    var details = detailsBlock(row, data, []);
+    if (details) item.appendChild(details);
     return item;
+  }
+
+  function profileBlock(profile) {
+    var box = el('div', { class: 'opt-profile' });
+    box.appendChild(el('div', { class: 'opt-title', text: profile.printer || 'Printer not recorded' }));
+    var filament = cellText(profile.filament);
+    box.appendChild(el('p', { class: 'opt-meta', text: filament ? 'Filament: ' + filament : 'Filament: not set yet' }));
+    var unset = [];
+    [
+      ['Nozzle temp', 'nozzleTemp'],
+      ['Bed temp', 'bedTemp'],
+      ['Speed', 'speed'],
+      ['Cooling', 'cooling'],
+      ['Retraction', 'retraction']
+    ].forEach(function (pair) {
+      var value = cellText(profile[pair[1]]);
+      if (!value) {
+        unset.push(pair[0].toLowerCase());
+        return;
+      }
+      box.appendChild(el('div', { class: 'opt-kv' }, [
+        el('span', { text: pair[0] }),
+        el('span', { text: value })
+      ]));
+    });
+    if (unset.length) {
+      box.appendChild(el('p', { class: 'opt-unset', text: 'Not set yet: ' + unset.join(', ') }));
+    }
+    var notes = detailRow('Notes', profile.notes);
+    if (notes) box.appendChild(notes);
+    return box;
+  }
+
+  function sectionCard(eyebrow, title, extraClass) {
+    var card = el('section', { class: extraClass ? 'section-card ' + extraClass : 'section-card' });
+    card.appendChild(el('div', { class: 'section-head' }, [
+      el('div', {}, [
+        el('p', { class: 'eyebrow', text: eyebrow }),
+        el('h2', { text: title })
+      ])
+    ]));
+    return card;
   }
 
   function renderOptimal() {
@@ -2487,20 +2615,15 @@
     });
     var usedEarlier = {};
 
-    var headline = el('section', { class: 'section-card' });
-    headline.appendChild(el('div', { class: 'section-head' }, [
-      el('div', {}, [
-        el('p', { class: 'eyebrow', text: 'Test log' }),
-        el('h2', { text: 'Optimal settings' })
-      ])
-    ]));
-    var syncText = 'Last synced ' + (data.syncedAt ? formatSheetDate(data.syncedAt) : 'date not in the file');
-    if (data.sheetName) syncText += ' · ' + data.sheetName;
-    headline.appendChild(el('p', { class: 'opt-sync', text: syncText }));
-    var topLinks = optimalLinks(data);
+    var headline = sectionCard('Test log', 'Optimal settings');
+    headline.appendChild(el('p', {
+      class: 'opt-sync',
+      text: 'Last synced ' + (data.syncedAt ? formatSheetDate(data.syncedAt) : 'date not in the file')
+    }));
+    var topLinks = headerLinks(data);
     if (topLinks) headline.appendChild(topLinks);
     if (!optimal.length) {
-      headline.appendChild(el('p', { class: 'opt-note', text: 'No optimal results in this sync.' }));
+      headline.appendChild(el('p', { class: 'opt-empty', text: 'No optimal results in this sync.' }));
     }
     optimal.forEach(function (row) {
       var matches = [];
@@ -2514,75 +2637,48 @@
     });
     root.appendChild(headline);
 
-    var profiles = Array.isArray(data.profiles) ? data.profiles : [];
-    var profileCard = el('section', { class: 'section-card' });
-    profileCard.appendChild(el('div', { class: 'section-head' }, [
-      el('div', {}, [
-        el('p', { class: 'eyebrow', text: 'Defaults' }),
-        el('h2', { text: 'Printer profiles' })
-      ])
-    ]));
-    profileCard.appendChild(el('p', {
-      class: 'opt-sync',
-      text: 'From the Printer Profiles tab. Empty cells are shown as not set yet.'
-    }));
-    if (!profiles.length) {
-      profileCard.appendChild(el('p', { class: 'opt-note', text: 'No printer profiles in this sync.' }));
-    }
-    profiles.forEach(function (profile) {
-      var box = el('div', { class: 'opt-profile' });
-      box.appendChild(el('div', { class: 'opt-title', text: profile.printer || 'Printer not recorded' }));
-      box.appendChild(profileRow('Filament', profile.filament));
-      box.appendChild(profileRow('Nozzle temp', profile.nozzleTemp));
-      box.appendChild(profileRow('Bed temp', profile.bedTemp));
-      box.appendChild(profileRow('Speed', profile.speed));
-      box.appendChild(profileRow('Cooling', profile.cooling));
-      box.appendChild(profileRow('Retraction', profile.retraction));
-      if ((profile.notes || '').trim()) box.appendChild(profileRow('Notes', profile.notes));
-      profileCard.appendChild(box);
-    });
-    root.appendChild(profileCard);
-
     var leftover = earlier.filter(function (item, index) { return !usedEarlier[index]; });
     if (leftover.length) {
-      var earlierCard = el('section', { class: 'section-card' });
-      earlierCard.appendChild(el('div', { class: 'section-head' }, [
-        el('div', {}, [
-          el('p', { class: 'eyebrow', text: 'Superseded' }),
-          el('h2', { text: 'Earlier results' })
-        ])
-      ]));
+      var earlierCard = sectionCard('Superseded', 'Earlier results');
       leftover.forEach(function (row) {
         earlierCard.appendChild(optimalCard(row, data, []));
       });
       root.appendChild(earlierCard);
     }
 
-    var pendingCard = el('section', { class: 'section-card opt-pending' });
-    pendingCard.appendChild(el('div', { class: 'section-head' }, [
-      el('div', {}, [
-        el('p', { class: 'eyebrow', text: 'No result yet' }),
-        el('h2', { text: 'Pending results' })
-      ])
-    ]));
+    var pendingCard = sectionCard('No result yet', 'Pending results', 'opt-pending');
     if (!pending.length) {
-      pendingCard.appendChild(el('p', { class: 'opt-note', text: 'No pending tests in this sync.' }));
+      pendingCard.appendChild(el('p', { class: 'opt-empty', text: 'No pending tests in this sync.' }));
     }
     pending.forEach(function (row) {
       pendingCard.appendChild(pendingItem(row, data));
     });
     root.appendChild(pendingCard);
+
+    var profiles = Array.isArray(data.profiles) ? data.profiles : [];
+    var profileCard = sectionCard('Defaults', 'Printer profiles');
+    if (!profiles.length) {
+      profileCard.appendChild(el('p', { class: 'opt-empty', text: 'No printer profiles in this sync.' }));
+    }
+    profiles.forEach(function (profile) {
+      profileCard.appendChild(profileBlock(profile));
+    });
+    root.appendChild(profileCard);
   }
 
   function loadOptimalResults() {
-    fetch('test-results.json', { cache: 'no-cache' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function (data) {
+    var results = fetch('test-results.json', { cache: 'no-cache' }).then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    });
+    var folders = fetch('test-folders.json', { cache: 'no-cache' })
+      .then(function (res) { return res.ok ? res.json() : null; })
+      .catch(function () { return null; });
+    Promise.all([results, folders])
+      .then(function (parts) {
         optimalState.status = 'ready';
-        optimalState.data = data;
+        optimalState.data = parts[0];
+        optimalState.folders = (parts[1] && parts[1].folders) || {};
         if (currentView === 'optimal') renderOptimal();
       })
       .catch(function () {

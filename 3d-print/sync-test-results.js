@@ -187,3 +187,23 @@ tests.forEach(function (test) { counts[test.status] += 1; });
 console.log('Wrote ' + outPath);
 console.log('tests: ' + tests.length + ' (optimal ' + counts.optimal + ', earlier ' + counts.earlier + ', pending ' + counts.pending + ')');
 console.log('profiles: ' + profiles.length);
+
+// Folder names with no URL in the sheet get their Drive link from test-folders.json.
+var folderMap = {};
+try {
+  folderMap = JSON.parse(fs.readFileSync(path.join(__dirname, 'test-folders.json'), 'utf8')).folders || {};
+} catch (e) {
+  folderMap = {};
+}
+var unmapped = [];
+tests.forEach(function (test) {
+  test.testFiles.split(/\s+\|\s+/).forEach(function (part) {
+    var name = part.trim();
+    if (!name || /https?:\/\//.test(name)) return;
+    if (!folderMap[name] && unmapped.indexOf(name) === -1) unmapped.push(name);
+  });
+});
+if (unmapped.length) {
+  console.log('No Drive link in test-folders.json for: ' + unmapped.join('; '));
+  console.log('Those open the main Tests folder until a link is added.');
+}
