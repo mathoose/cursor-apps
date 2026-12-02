@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-11-30",
+  "syncedAt": "2026-12-01",
   "sheetName": "Printer Settings & Test Log",
   "sheetId": "1V82kEttkMTJf6YXFiqIA9vxWGfm8psxAWv2W5Flsz5g",
   "sheetUrl": "https://docs.google.com/spreadsheets/d/1V82kEttkMTJf6YXFiqIA9vxWGfm8psxAWv2W5Flsz5g/edit",
@@ -83,7 +83,7 @@
       "keySettings": "",
       "result": "14.05 mm peg in 13.95 mm hole had the best fit",
       "optimalResult": "14.05 mm peg in 13.95 mm hole",
-      "notes": "Mattheus (3d Modeler chat, 2026-11-29): \"Make 14.05 on the peg the default and 13.95 on the whole sinece this had the best fit on the test.\" (\"whole\" = hole.) No separate result found for the later v6.3 five-peg / five-hole plate in Modular Storage Leg Press-Fit Test.",
+      "notes": "Mattheus (3d Modeler chat, 2026-11-28): \"Make 14.05 on the peg the default and 13.95 on the whole sinece this had the best fit on the test.\" (\"whole\" = hole.) Tested on the 5-peg / 5-hole fit strip (holes 13.90–14.10). v6.3 (2026-11-29) is not a new test: it is the GridShelf designer applying that result to every variant (peg 14.05 across crush ribs, 13.40 body, 6 mm long; hole 13.95), plus an optional one-peg/one-hole gauge to confirm the fit.",
       "testFiles": "Leg Press-Fit Test folder",
       "status": "optimal"
     },
@@ -193,7 +193,7 @@
       "status": "pending"
     },
     {
-      "date": "",
+      "date": "2026-12-01",
       "printer": "Bambu Lab P1P / Snapmaker U1",
       "test": "Print-in-place pin test",
       "version": "v4.1 (replaces v4): 45° / 55° / 65° / 75° pins × 0.20 and 0.15 mm, 1.5 mm deep, Ø1.0 tips",
@@ -201,11 +201,11 @@
       "nozzle": "0.4 mm",
       "layerHeight": "0.20 mm",
       "keySettings": "0.20 Standard, supports off, labels on bed, do not auto-arrange. P1P ~49 min / 17.0 g; U1 (Snapmaker Orca 2.4.1, 0.20mm Standard @Snapmaker U1, Generic PLA, Textured PEI) ~42 min / 14.6 g",
-      "result": "",
-      "optimalResult": "",
+      "result": "All 8 pins swing smoothly (45/55/65/75° at both 0.20 and 0.15 mm)",
+      "optimalResult": "0.15 mm works at every angle up to 75°; smallest pin that works: 75° Ø1.8 base → Ø1.0 tip, 1.5 mm deep",
       "notes": "Ready to test. Every pin reaches 1.5 mm in, ends in a Ø1.0 tip (like v3.2's 3.0 mm pin) and keeps 1.5 mm of straight knuckle wall above/below its base. Pin base / knuckle: 45° Ø4.0/Ø7.0, 55° Ø3.1/Ø6.1, 65° Ø2.4/Ø5.4, 75° Ø1.8/Ø4.8. Gaps built like v3.2: vertical layer gap 0.283 (0.20 side) / 0.212 (0.15 side) on every cone, 0.20/0.15 on knuckle ends + tip; all 8 clear in model and G-code (0.15 x 75° +0.045 mm). Steepest face 75° (75° pins + sockets, at the limit), 0 supports. Small 65/75° pins: break free gently. Old v4 files in the 'old' subfolder.",
       "testFiles": "Pin test v4 folder: https://drive.google.com/drive/folders/1IZk_HpFSDt0mBcjgCL80LMD8ky6x3g4u | P1P 3MF: https://drive.google.com/file/d/1SVYpB7cL0kX0YAsu2lV18sTp4bH-BIu6/view | U1 Snapmaker Orca project (open, Slice plate, Print): https://drive.google.com/file/d/1PeOclfkq17rnDTV2cSpG-oaHK8dLBITF/view | U1 sliced in Snapmaker Orca 2.4.1 (.gcode.3mf): https://drive.google.com/file/d/1a-7oPm6CWc5pS8K5-_dchX2sCGUC55-O/view | Old box-sliced U1 .gcode (upstream OrcaSlicer, do not use): https://drive.google.com/file/d/11Ao9MGRXd1FdiFnEqCNMXu989EZXfAGZ/view | Plate STL: https://drive.google.com/file/d/1COoUwbYzLNXgFrGy7B6mIloulX1dmD-j/view | Overhang map: https://drive.google.com/file/d/1XDU1AXYuXf5p7OoPipc81-9eBgBkS6Nn/view | Instructions: https://drive.google.com/file/d/1H7bXvoMqQTvhaEsBNAF-S8A258btAsyE/view | README: https://docs.google.com/document/d/1NfC5oe-APIQxSyi_uzS-AFH2cCRT50dE3irB1O4mbTM/edit",
-      "status": "pending"
+      "status": "optimal"
     }
   ]
 }
