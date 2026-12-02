@@ -34,8 +34,17 @@ row on the newest date show in the table.
 `as_of`, `intended_store`, `catalog_store_on_pdp`, `source`, `weekly_ad`, and
 `products[]` with `product_id, brand, name, size_oz, reg_price, sale_price, url, typ`
 (`rtd` or `concentrate`), `prepared_oz` (yield once mixed), `promo_end` (`YYYY-MM-DD` or
-null), `shelf`. The page uses `url`, `typ`, `prepared_oz` and `promo_end`
-(the sale badge's end date) from here, keyed by `product_id`.
+null), `shelf`, and `image` (official Acme/Albertsons product photo URL). The page uses
+`url`, `typ`, `prepared_oz`, `promo_end` (the sale badge's end date), and `image`
+from here, keyed by `product_id`.
+
+The table only lists products present in `snapshot.json`, even if `prices.csv` still
+has historical rows for dropped SKUs. A 160×160 JPEG at `data/img/<product_id>.jpg`
+is preferred for the thumbnail; the official `image` URL is the fallback.
+
+When the daily job adds a product, fill `image` from the PDP `imageUrl` (or `og:image`)
+and save a small JPEG to `data/img/<product_id>.jpg` if that file is missing. Leave
+`image` blank if the official photo cannot be read.
 
 `data/NOTES.md` explains how the snapshot was collected and its limits.
 

@@ -38,9 +38,16 @@ that have a row on the newest date show in the table.
 ## `data/catalog.json` (current metadata, overwrite freely)
 
 Array of objects, one per ASIN, with camelcamelcamel reference prices:
-`line, flavor, asin, price, per_bar, sns5, sns15, seller, avail, low, low_date, high, high_date, avg, low_note, high_note, url, pack_count`.
+`line, flavor, asin, price, per_bar, sns5, sns15, seller, avail, low, low_date, high, high_date, avg, low_note, high_note, url, pack_count`,
+and `image` (official Amazon main-image URL, typically `https://m.media-amazon.com/images/P/<ASIN>.01._SCLZZZZZZZ_.jpg`).
 `low`/`high`/`avg` are pack prices. When `low_note` (or `high_note`) is non-null the
 camel low (high) is a known data error and the page hides it.
+
+A 160×160 JPEG at `data/img/<asin>.jpg` is preferred for the thumbnail; the official
+`image` URL is the fallback. When the daily job adds a pack, fill `image` from the
+Amazon PDP main image (or that m.media-amazon.com URL) and save a small JPEG to
+`data/img/<asin>.jpg` if that file is missing. Leave `image` blank if the official
+photo cannot be read.
 
 ## How the page uses the data
 

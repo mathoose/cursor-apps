@@ -77,7 +77,8 @@
         low: low, prevLow: prevLow, days: hist.length, history: hist,
         camelLow: c.low != null && !c.low_note ? c.low / pack : null, camelLowDate: c.low_date || null,
         camelAvg: c.avg != null ? c.avg / pack : null,
-        camelHigh: c.high != null && !c.high_note ? c.high / pack : null
+        camelHigh: c.high != null && !c.high_note ? c.high / pack : null,
+        image: c.image || null, imageLocal: 'data/img/' + asin + '.jpg'
       };
     });
     return { items: items, dates: dates, latestDate: latestDate };
@@ -123,6 +124,21 @@
     return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
   }
   function label(it) { return it.line === 'Protein Bar' ? it.flavor : it.line + ' · ' + it.flavor; }
+  function thumbHtml(it) {
+    var local = it.imageLocal || (it.asin ? 'data/img/' + it.asin + '.jpg' : '');
+    var remote = it.image || '';
+    var src = local || remote;
+    if (!src) return '<span class="thumb thumb-fallback" aria-hidden="true"></span>';
+    var fb = (local && remote && local !== remote) ? ' data-fallback="' + esc(remote) + '"' : '';
+    return '<img class="thumb" src="' + esc(src) + '" alt="" width="44" height="44" loading="lazy" decoding="async"' + fb + ' onerror="window.__thumbErr&&__thumbErr(this)">';
+  }
+  window.__thumbErr = function (img) {
+    var next = img.getAttribute('data-fallback');
+    if (next) { img.removeAttribute('data-fallback'); img.src = next; return; }
+    img.onerror = null;
+    img.removeAttribute('src');
+    img.classList.add('thumb-fallback');
+  };
 
   function renderBanner() {
     var alerts = favoriteAlerts(state.items, state.favs), b = $('favBanner');
@@ -169,7 +185,7 @@
         if (i.camelAvg != null) camel.push('avg ' + money(i.camelAvg));
         html += '<tr>' +
           '<td><button class="star' + (state.favs[i.asin] ? ' on' : '') + '" data-asin="' + esc(i.asin) + '" aria-label="Favorite ' + esc(i.flavor) + '">' + (state.favs[i.asin] ? '★' : '☆') + '</button></td>' +
-          '<td class="flavor"><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.flavor) + '</a><small>' + esc(camel.join(' · ')) + (i.seller && i.seller !== 'Amazon.com' ? ' · sold by ' + esc(i.seller) : '') + '</small></td>' +
+          '<td class="flavor">' + thumbHtml(i) + '<div class="flavor-text"><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.flavor) + '</a><small>' + esc(camel.join(' · ')) + (i.seller && i.seller !== 'Amazon.com' ? ' · sold by ' + esc(i.seller) : '') + '</small></div></td>' +
           '<td class="num">' + money(i.price) + '</td>' +
           '<td class="num ' + tier(i.per_bar) + '">' + money(i.per_bar) + '</td>' +
           '<td class="num">' + (i.sns15_bar != null ? money(i.sns15_bar) : '—') + '</td>' +
