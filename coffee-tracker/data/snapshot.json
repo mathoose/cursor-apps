@@ -13,7 +13,7 @@
     "name": "Acme Markets Levittown",
     "address": "6800 New Falls Rd, Levittown, PA 19057"
   },
-  "source": "acmemarkets.com product detail pages (SSR catalog JSON). Prices for the original 12 SKUs are from the 8:29 AM Eastern routine fetch on Dec 1, 2026. Newly added SKUs were fetched from official PDPs at about 6:34–6:36 PM Eastern the same day. Product search, aisle, and store-scoped price APIs were blocked or timed out, so prices are the banner catalog figures embedded on each PDP (storeId 2977), not a live 2771 shelf read.",
+  "source": "acmemarkets.com product detail pages (SSR catalog JSON). Prices for the original 12 SKUs are from the 8:29 AM Eastern routine fetch on Dec 1, 2026. Newly added SKUs were fetched from official PDPs at about 6:34–6:36 PM Eastern the same day. Product search, aisle, and store-scoped price APIs were blocked or timed out, so prices are the banner catalog figures embedded on each PDP (storeId 2977), not a live 2771 shelf read. On 2026-12-01 the owner asked to track only two SToK SKUs (Black Unsweet Medium Roast 960192382 and Black Extra Bold Unsweet 970012114); other SToK flavors were removed from this catalog and should not be auto-added.",
   "weekly_ad": {
     "source": "Flipp / Acme Markets weekly ads for postal code 19148",
     "weekly_ad": "flyer 8232659, valid Nov 27-Dec 3, 2026",
@@ -32,7 +32,8 @@
       "typ": "concentrate",
       "prepared_oz": 64,
       "promo_end": null,
-      "shelf": "Cold Brew Coffee"
+      "shelf": "Cold Brew Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971286762"
     },
     {
       "product_id": "971378554",
@@ -45,7 +46,8 @@
       "typ": "rtd",
       "prepared_oz": 48,
       "promo_end": "2026-12-31",
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971378554"
     },
     {
       "product_id": "971378556",
@@ -58,7 +60,8 @@
       "typ": "rtd",
       "prepared_oz": 48,
       "promo_end": "2026-12-31",
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971378556"
     },
     {
       "product_id": "960192382",
@@ -71,20 +74,8 @@
       "typ": "rtd",
       "prepared_oz": 48,
       "promo_end": null,
-      "shelf": "Iced & Nitro Coffee"
-    },
-    {
-      "product_id": "971210582",
-      "brand": "SToK",
-      "name": "Decaf Unsweetened Cold Brew 48 fl oz",
-      "size_oz": 48,
-      "reg_price": 7.99,
-      "sale_price": null,
-      "url": "https://www.acmemarkets.com/shop/pd/stok-decaf-unsweetened-cold-brew-coffee-48-fl-oz/971210582",
-      "typ": "rtd",
-      "prepared_oz": 48,
-      "promo_end": null,
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/960192382"
     },
     {
       "product_id": "970570968",
@@ -97,7 +88,8 @@
       "typ": "concentrate",
       "prepared_oz": 62,
       "promo_end": null,
-      "shelf": "Cold Brew Coffee"
+      "shelf": "Cold Brew Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/970570968"
     },
     {
       "product_id": "960551137",
@@ -110,7 +102,8 @@
       "typ": "concentrate",
       "prepared_oz": 64,
       "promo_end": "2026-12-03",
-      "shelf": "Cold Brew Coffee"
+      "shelf": "Cold Brew Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/960551137"
     },
     {
       "product_id": "970951216",
@@ -123,7 +116,8 @@
       "typ": "rtd",
       "prepared_oz": 48,
       "promo_end": null,
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/970951216"
     },
     {
       "product_id": "970024529",
@@ -136,7 +130,8 @@
       "typ": "rtd",
       "prepared_oz": 40,
       "promo_end": "2026-12-17",
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/970024529"
     },
     {
       "product_id": "971194272",
@@ -149,7 +144,8 @@
       "typ": "rtd",
       "prepared_oz": 11,
       "promo_end": "2026-12-17",
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971194272"
     },
     {
       "product_id": "960147471",
@@ -162,7 +158,8 @@
       "typ": "rtd",
       "prepared_oz": 10,
       "promo_end": null,
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/960147471"
     },
     {
       "product_id": "960324366",
@@ -175,20 +172,8 @@
       "typ": "rtd",
       "prepared_oz": 7,
       "promo_end": null,
-      "shelf": "Iced & Nitro Coffee"
-    },
-    {
-      "product_id": "960192383",
-      "brand": "SToK",
-      "name": "Not Too Sweet Cold Brew Dark Roast Black 48 fl oz",
-      "size_oz": 48,
-      "reg_price": 7.99,
-      "sale_price": null,
-      "url": "https://www.acmemarkets.com/shop/pd/stok-not-too-sweet-cold-brew-dark-roast-black-iced-coffee-48-fl-oz/960192383",
-      "typ": "rtd",
-      "prepared_oz": 48,
-      "promo_end": null,
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/960324366"
     },
     {
       "product_id": "970012114",
@@ -201,72 +186,8 @@
       "typ": "rtd",
       "prepared_oz": 48,
       "promo_end": null,
-      "shelf": "Iced & Nitro Coffee"
-    },
-    {
-      "product_id": "970092893",
-      "brand": "SToK",
-      "name": "Black Unsweet Cold Brew Light Roast 48 fl oz",
-      "size_oz": 48,
-      "reg_price": 7.99,
-      "sale_price": null,
-      "url": "https://www.acmemarkets.com/shop/pd/stok-black-unsweet-cold-brew-light-roast-iced-coffee-48-fl-oz/970092893",
-      "typ": "rtd",
-      "prepared_oz": 48,
-      "promo_end": null,
-      "shelf": "Iced & Nitro Coffee"
-    },
-    {
-      "product_id": "970540333",
-      "brand": "SToK",
-      "name": "Black Unsweet Espresso Blend Cold Brew Dark Roast 48 fl oz",
-      "size_oz": 48,
-      "reg_price": 7.99,
-      "sale_price": null,
-      "url": "https://www.acmemarkets.com/shop/pd/stok-black-unsweet-espresso-blend-cold-brew-dark-roast-iced-coffee-48-fl-oz/970540333",
-      "typ": "rtd",
-      "prepared_oz": 48,
-      "promo_end": null,
-      "shelf": "Iced & Nitro Coffee"
-    },
-    {
-      "product_id": "970557436",
-      "brand": "SToK",
-      "name": "Peppermint Mocha Creamed Sweetened Cold Brew 48 fl oz",
-      "size_oz": 48,
-      "reg_price": 7.99,
-      "sale_price": 7.49,
-      "url": "https://www.acmemarkets.com/shop/pd/stok-peppermint-mocha-creamed-sweetened-cold-brew-iced-coffee-48-fl-oz/970557436",
-      "typ": "rtd",
-      "prepared_oz": 48,
-      "promo_end": "2026-12-03",
-      "shelf": "Iced & Nitro Coffee"
-    },
-    {
-      "product_id": "970671470",
-      "brand": "SToK",
-      "name": "Creamed Cappuccino Cold Brew Dark Roast 48 fl oz",
-      "size_oz": 48,
-      "reg_price": 7.99,
-      "sale_price": null,
-      "url": "https://www.acmemarkets.com/shop/pd/stok-creamed-cappuccino-cold-brew-dark-roast-iced-coffee-48-fl-oz/970671470",
-      "typ": "rtd",
-      "prepared_oz": 48,
-      "promo_end": null,
-      "shelf": "Iced & Nitro Coffee"
-    },
-    {
-      "product_id": "971210580",
-      "brand": "SToK",
-      "name": "Decaf Not Too Sweet Cold Brew 48 fl oz",
-      "size_oz": 48,
-      "reg_price": 6.99,
-      "sale_price": null,
-      "url": "https://www.acmemarkets.com/shop/pd/stok-decaf-not-too-sweet-cold-brew-coffee-48-fl-oz/971210580",
-      "typ": "rtd",
-      "prepared_oz": 48,
-      "promo_end": null,
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/970012114"
     },
     {
       "product_id": "960324499",
@@ -279,7 +200,8 @@
       "typ": "rtd",
       "prepared_oz": 40,
       "promo_end": "2026-12-17",
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/960324499"
     },
     {
       "product_id": "970093795",
@@ -292,7 +214,8 @@
       "typ": "rtd",
       "prepared_oz": 40,
       "promo_end": null,
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/970093795"
     },
     {
       "product_id": "960111804",
@@ -305,7 +228,8 @@
       "typ": "rtd",
       "prepared_oz": 48,
       "promo_end": "2026-12-17",
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/960111804"
     },
     {
       "product_id": "960286723",
@@ -318,7 +242,8 @@
       "typ": "rtd",
       "prepared_oz": 48,
       "promo_end": "2026-12-17",
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/960286723"
     },
     {
       "product_id": "960548235",
@@ -331,7 +256,8 @@
       "typ": "rtd",
       "prepared_oz": 48,
       "promo_end": "2026-12-17",
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/960548235"
     },
     {
       "product_id": "960286566",
@@ -344,7 +270,8 @@
       "typ": "rtd",
       "prepared_oz": 48,
       "promo_end": "2026-12-03",
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/960286566"
     },
     {
       "product_id": "960286567",
@@ -357,7 +284,8 @@
       "typ": "rtd",
       "prepared_oz": 48,
       "promo_end": "2026-12-03",
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/960286567"
     },
     {
       "product_id": "971252940",
@@ -370,7 +298,8 @@
       "typ": "rtd",
       "prepared_oz": 11,
       "promo_end": null,
-      "shelf": "Cold Brew Coffee"
+      "shelf": "Cold Brew Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971252940"
     },
     {
       "product_id": "971286761",
@@ -383,7 +312,8 @@
       "typ": "concentrate",
       "prepared_oz": 64,
       "promo_end": null,
-      "shelf": "Cold Brew Coffee"
+      "shelf": "Cold Brew Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971286761"
     },
     {
       "product_id": "960517616",
@@ -396,7 +326,8 @@
       "typ": "rtd",
       "prepared_oz": 8,
       "promo_end": null,
-      "shelf": "Iced & Nitro Coffee"
+      "shelf": "Iced & Nitro Coffee",
+      "image": "https://images.albertsons-media.com/is/image/ABS/960517616"
     }
   ]
 }
