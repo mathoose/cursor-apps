@@ -46,6 +46,16 @@ th.sorted.asc::after { content: " ▴"; }
 .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 td.num.good, td.num.mid, td.num.bad { font-weight: 700; border-radius: 6px; }
 tr.group td { background: var(--bg); font-weight: 700; font-size: .8rem; color: var(--brand); text-transform: uppercase; letter-spacing: .03em; }
+
+.flavor { display: flex; align-items: center; gap: 8px; }
+.flavor-text { min-width: 0; }
+.thumb, .thumb-fallback {
+  width: 44px; height: 44px; border-radius: 8px; object-fit: contain; flex-shrink: 0;
+  background: var(--bg); border: 1px solid var(--line);
+}
+.thumb-fallback { display: inline-block; background:
+  var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' fill='none'/%3E%3Cpath d='M12 30l6-8 5 6 4-5 5 7H12z M16 16a3 3 0 110 6 3 3 0 010-6z' fill='%2394a3b8'/%3E%3C/svg%3E") center / 44px 44px no-repeat;
+}
 .flavor a { color: var(--ink); font-weight: 600; text-decoration: none; }
 .flavor a::after { content: " ↗"; color: var(--muted); font-weight: 400; font-size: .8em; }
 .flavor small { display: block; color: var(--muted); font-size: .75rem; }

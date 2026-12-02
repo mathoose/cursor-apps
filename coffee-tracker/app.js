@@ -43,7 +43,9 @@
   }
   function buildItems(rows, snapshot) {
     var meta = {};
-    ((snapshot && snapshot.products) || []).forEach(function (p) { meta[String(p.product_id)] = p; });
+    var tracked = (snapshot && snapshot.products) || [];
+    tracked.forEach(function (p) { meta[String(p.product_id)] = p; });
+    if (tracked.length) rows = rows.filter(function (r) { return meta[r.id]; });
     var dates = Array.from(new Set(rows.map(function (r) { return r.date; }))).sort();
     var latest = dates[dates.length - 1] || null;
     var by = {};
@@ -58,6 +60,7 @@
         id: id, brand: last.brand, name: last.name, size: last.size, reg: last.reg, sale: last.sale, price: last.price,
         per_oz: last.per_oz, prep_per_oz: prepOz ? last.price / prepOz : null, onSale: last.sale != null && last.sale < (last.reg || Infinity),
         promoEnd: last.sale != null ? (m.promo_end || null) : null, url: m.url || null, type: m.typ || null, shelf: m.shelf || null,
+        image: m.image || null, imageLocal: 'data/img/' + id + '.jpg',
         date: last.date, current: last.date === latest, low: low, prevLow: prevLow, days: h.length, history: h
       };
     });
@@ -101,6 +104,21 @@
   function fmtDate(d) { if (!d) return ''; var p = d.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); }
   function title(i) { return i.brand + ' ' + i.name; }
   function link(i, text) { return i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(text) + '</a>' : esc(text); }
+  function thumbHtml(it) {
+    var local = it.imageLocal || (it.id ? 'data/img/' + it.id + '.jpg' : '');
+    var remote = it.image || '';
+    var src = local || remote;
+    if (!src) return '<span class="thumb thumb-fallback" aria-hidden="true"></span>';
+    var fb = (local && remote && local !== remote) ? ' data-fallback="' + esc(remote) + '"' : '';
+    return '<img class="thumb" src="' + esc(src) + '" alt="" width="44" height="44" loading="lazy" decoding="async"' + fb + ' onerror="window.__thumbErr&&__thumbErr(this)">';
+  }
+  window.__thumbErr = function (img) {
+    var next = img.getAttribute('data-fallback');
+    if (next) { img.removeAttribute('data-fallback'); img.src = next; return; }
+    img.onerror = null;
+    img.removeAttribute('src');
+    img.classList.add('thumb-fallback');
+  };
 
   function renderBanner() {
     var alerts = favoriteAlerts(state.items, state.favs, state.dates), b = $('favBanner');
@@ -136,9 +154,9 @@
       if (i.type === 'concentrate') sub.push('concentrate' + (i.prep_per_oz != null ? ' · ' + oz(i.prep_per_oz) + '/prepared oz' : ''));
       return '<tr>' +
         '<td><button class="star' + (state.favs[i.id] ? ' on' : '') + '" data-id="' + esc(i.id) + '" aria-label="Favorite ' + esc(title(i)) + '">' + (state.favs[i.id] ? '★' : '☆') + '</button></td>' +
-        '<td class="flavor">' + (i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.brand) + '</a>' : '<b>' + esc(i.brand) + '</b>') +
+        '<td class="flavor">' + thumbHtml(i) + '<div class="flavor-text">' + (i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.brand) + '</a>' : '<b>' + esc(i.brand) + '</b>') +
           (i.onSale ? '<span class="badge">SALE</span>' + (i.promoEnd ? '<span class="badge end">thru ' + esc(shortDate(i.promoEnd)) + '</span>' : '') : '') +
-          '<small>' + esc([i.name].concat(sub).join(' · ')) + '</small></td>' +
+          '<small>' + esc([i.name].concat(sub).join(' · ')) + '</small></div></td>' +
         '<td class="num' + (i.onSale ? ' sale' : '') + '">' + money(i.price) + (i.onSale ? '<span class="was">' + money(i.reg) + '</span>' : '') + '</td>' +
         '<td class="num">' + oz(i.per_oz) + '</td>' +
         '<td class="num">' + oz(i.low) + '</td></tr>';
