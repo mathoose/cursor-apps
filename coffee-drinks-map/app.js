@@ -664,18 +664,21 @@
     opts = opts || {};
     var tag = opts.place ? mapTag(opts.place) : '';
     if (!tag || typeof L === 'undefined') {
-      if (opts.been) {
+      if (opts.been && !opts.selected) {
         opts = Object.assign({}, opts, { color: '#15803d', weight: 3 });
+      }
+      if (opts.selected) {
+        opts = Object.assign({}, opts, { radius: 16, weight: 4, color: '#1c1917' });
       }
       return PhillyWalkMap.addCirclePin(latlng, opts);
     }
     var emoji = MAP_TAGS[tag].emoji;
     var face = tag;
-    var size = opts.big ? 42 : 34;
+    var size = opts.selected || opts.big ? 42 : 34;
     var been = opts.been ? '<i class="been-dot" aria-hidden="true"></i>' : '';
     var marker = L.marker(latlng, {
       icon: L.divIcon({
-        className: 'philly-pin-icon tag-pin',
+        className: 'philly-pin-icon tag-pin' + (opts.selected ? ' is-selected' : ''),
         html: '<div class="tag-pin-face tag-' + face + '" style="width:' + size + 'px;height:' + size + 'px;font-size:' +
           (opts.big ? 26 : 22) + 'px" aria-hidden="true">' + emoji + been + '</div>',
         iconSize: [size, size],
@@ -3577,6 +3580,9 @@
   var findHoodMap = null;
   var findResultsMap = null;
   var findResultsLayer = null;
+  var findMapExpanded = true;
+  var findFocusKey = '';
+  var findWhenLock = false;
   var findFix = null;
   var findStep = 1;
 
@@ -3631,8 +3637,11 @@
     $('find-step-where').hidden = n !== 2;
     $('find-step-when').hidden = n !== 3;
     $('find-step-results').hidden = n !== 4;
+    var screen = $('screen-find');
+    if (screen) screen.classList.toggle('is-results', n === 4);
     var titles = { 1: 'What are you looking for?', 2: 'Where will you be?', 3: 'When?', 4: 'Places for you' };
     $('find-sub').textContent = titles[n] || '';
+    if (n === 4) setFindMapExpanded(true);
     if (n === 2) {
       ensureFindHoodMap();
       setTimeout(function () {
@@ -3727,8 +3736,47 @@
       if (keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
     }
     fillTimes($('find-time'), 8 * 60);
+    fillTimes($('find-results-time'), 7 * 60);
     var laterStart = Math.ceil((nowMinutes() + 15) / 30) * 30;
     fillTimes($('find-later'), laterStart);
+    var resultsDay = $('find-results-day');
+    if (resultsDay && !resultsDay.options.length) {
+      DAY_NAMES.forEach(function (name) {
+        var opt = document.createElement('option');
+        opt.value = name;
+        opt.textContent = name.slice(0, 3);
+        resultsDay.appendChild(opt);
+      });
+    }
+  }
+
+  function setFindMapExpanded(on) {
+    findMapExpanded = !!on;
+    var box = $('find-step-results');
+    if (box) box.classList.toggle('map-expanded', findMapExpanded);
+    var btn = $('find-map-toggle');
+    if (btn) {
+      btn.textContent = findMapExpanded ? 'Show list' : 'Expand map';
+      btn.setAttribute('aria-pressed', findMapExpanded ? 'true' : 'false');
+    }
+    if (findResultsMap) {
+      setTimeout(function () { findResultsMap.invalidateSize(); }, 60);
+    }
+  }
+
+  function syncFindResultsClock() {
+    var when = findWhenQuery();
+    var day = $('find-results-day');
+    var time = $('find-results-time');
+    if (!day || !time || !when) return;
+    findWhenLock = true;
+    day.value = when.day;
+    var snapped = Math.round(when.minutes / 30) * 30;
+    snapped = Math.max(7 * 60, Math.min(23 * 60 + 30, snapped));
+    if (time.querySelector('option[value="' + snapped + '"]')) time.value = String(snapped);
+    var nowBtn = $('find-results-now');
+    if (nowBtn) nowBtn.setAttribute('aria-pressed', loadFind().when === 'now' ? 'true' : 'false');
+    findWhenLock = false;
   }
 
   function paintFindWhen() {
@@ -3754,7 +3802,7 @@
     return null;
   }
 
-  function renderFindResults() {
+  function renderFindResults(drawMode) {
     var settings = loadFind();
     var when = findWhenQuery();
     var kinds = settings.kinds || [];
@@ -3779,8 +3827,13 @@
     });
     var shown = list.slice(0, 40);
     var lead = $('find-results-lead');
-    var whenLabel = !when ? 'Any time' : (settings.when === 'now' ? 'Open now first' : 'Open then');
+    var whenLabel = 'Any time';
+    if (when) {
+      var clock = (when.day || '').slice(0, 3) + ' · ' + fmtMinutes(when.minutes);
+      whenLabel = settings.when === 'now' ? 'Now · ' + fmtMinutes(when.minutes) : clock;
+    }
     lead.textContent = (list.length ? 'Showing ' + shown.length + ' of ' + list.length : 'No matches') + ' · ' + whenLabel;
+    syncFindResultsClock();
     $('find-results-list').innerHTML = shown.length ? shown.map(function (p, i) {
       var meta = [];
       if (findFix) meta.push(p._walk + ' min walk');
@@ -3788,17 +3841,19 @@
       if (status) meta.push(status);
       var hood = canonicalNeighborhood(p.neighborhood);
       if (hood) meta.push(hood);
-      return '<button type="button" class="place-card" data-find-idx="' + i + '">' +
-        '<span class="name"><span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) + '</span>' +
-        '<span class="tag-row">' + kindTagsHtml(p) + '</span>' +
+      var selected = findFocusKey && findFocusKey === personalKey(p);
+      return '<button type="button" class="place-card find-row' + (selected ? ' on' : '') + '" data-find-idx="' + i + '">' +
+        '<span class="find-row-main"><span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) +
+        '<span class="tag-row">' + kindTagsHtml(p) + '</span></span>' +
         (meta.length ? '<span class="meta">' + escapeHtml(meta.join(' · ')) + '</span>' : '') +
         '</button>';
     }).join('') : '<p class="empty-state">Nothing in those neighborhoods for that choice. Edit and try a wider area.</p>';
     $('find-results-list')._rows = shown;
-    drawFindResults(shown);
+    $('find-results-list')._draw = drawMode || 'fit';
+    drawFindResults(shown, $('find-results-list')._draw);
   }
 
-  function drawFindResults(list) {
+  function drawFindResults(list, mode) {
     if (typeof L === 'undefined' || !$('find-results-map')) return;
     if (!findResultsMap) {
       findResultsMap = L.map('find-results-map', { zoomControl: true, attributionControl: false });
@@ -3808,24 +3863,51 @@
     }
     findResultsLayer.clearLayers();
     var bounds = [];
+    var focusLatLng = null;
+    var when = findWhenQuery();
     list.forEach(function (p) {
       if (!hasCoords(p)) return;
+      var selected = findFocusKey && findFocusKey === personalKey(p);
       var pin = addPlacePin([p.lat, p.lng], {
         place: p,
         been: hasBeen(p),
-        fillColor: pinColorByHours(p),
-        label: list.length > 18 ? '' : p.name,
-        onClick: function () { openDetail(p); }
+        selected: selected,
+        fillColor: when ? planPinColor(p, when.day, when.minutes) : pinColorByHours(p),
+        label: selected ? p.name : '',
+        onClick: function () { focusFindPlace(p, true); }
       });
-      if (pin) findResultsLayer.addLayer(pin);
+      if (pin) {
+        findResultsLayer.addLayer(pin);
+        if (selected) {
+          focusLatLng = [p.lat, p.lng];
+          if (pin.bringToFront) pin.bringToFront();
+          if (pin.setZIndexOffset) pin.setZIndexOffset(1000);
+        }
+      }
       bounds.push([p.lat, p.lng]);
     });
     if (findFix) bounds.push([findFix.lat, findFix.lng]);
     setTimeout(function () {
+      if (!findResultsMap) return;
       findResultsMap.invalidateSize();
+      if (mode === 'pan' && focusLatLng) {
+        findResultsMap.setView(focusLatLng, Math.max(findResultsMap.getZoom(), 15));
+        return;
+      }
+      if (mode === 'colors') return;
       if (bounds.length > 1) findResultsMap.fitBounds(bounds, { padding: [18, 18], maxZoom: 15 });
       else if (bounds.length === 1) findResultsMap.setView(bounds[0], PLACE_ZOOM);
-    }, 40);
+    }, 140);
+  }
+
+  function focusFindPlace(p, openSheet) {
+    if (!p) return;
+    findFocusKey = personalKey(p);
+    if (!findMapExpanded) setFindMapExpanded(true);
+    renderFindResults('pan');
+    var row = document.querySelector('#find-results-list .find-row.on');
+    if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest' });
+    if (openSheet) openDetail(p);
   }
 
   function openFind(step) {
@@ -3937,12 +4019,31 @@
       showFindStep(4);
     });
     $('find-edit').addEventListener('click', function () { showFindStep(1); });
+    $('find-map-toggle').addEventListener('click', function () {
+      setFindMapExpanded(!findMapExpanded);
+    });
+    function applyResultsClock() {
+      if (findWhenLock) return;
+      saveFind({
+        seen: true,
+        when: 'pick',
+        day: $('find-results-day').value,
+        minutes: +$('find-results-time').value
+      });
+      renderFindResults('colors');
+    }
+    $('find-results-day').addEventListener('change', applyResultsClock);
+    $('find-results-time').addEventListener('change', applyResultsClock);
+    $('find-results-now').addEventListener('click', function () {
+      saveFind({ seen: true, when: 'now', day: getTodayDayName(), minutes: nowMinutes() });
+      renderFindResults('colors');
+    });
     $('find-results-list').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-find-idx]');
       if (!btn) return;
       var rows = $('find-results-list')._rows || [];
       var p = rows[+btn.getAttribute('data-find-idx')];
-      if (p) openDetail(p);
+      if (p) focusFindPlace(p, true);
     });
   }
 
