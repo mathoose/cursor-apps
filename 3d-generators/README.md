@@ -129,7 +129,7 @@ python3 shelf-test/v5-dovetail-test/generate.py
 # Nine-key top-matched plate (0–4°). Needs gridshelf-lib/ on sys.path (already patched).
 python3 shelf-test/top-matched/generate.py
 
-# The shelf itself: two 80×60 mm panels, 2.5° keys in 2.0° sockets, four 100 mm feet.
+# The shelf itself: two 150×100 mm plates, 2.5° keys in 2.0° sockets, four Warren truss feet.
 # The middle-leg / seam Y-leg connector is not part of this shelf.
 python3 gridshelf-dovetail/build_shelf.py
 ```

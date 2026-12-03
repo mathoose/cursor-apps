@@ -9,8 +9,11 @@ The middle-leg / seam Y-leg connector is not part of this shelf. The two
 dovetails hold the seam. Corner feet use the tested 14.05 mm peg in the
 13.95 mm hole so the shelf stands.
 
-Each panel is 4 cells along the seam by 3 cells deep (80 × 60 mm).
-Butted, the shelf is 80 × 120 mm, 12.7 mm thick, 100 mm clear underneath.
+Each plate is 150 × 100 mm. They butt on the 150 mm edge, so the shelf
+is 150 × 200 mm, 12.7 mm thick, 100 mm clear underneath.
+
+The feet are the Warren truss from the lightened-leg study (concept #2):
+the truss that saved the most material and kept the most strength.
 """
 from __future__ import annotations
 
@@ -166,15 +169,98 @@ PREV = OUT / "Previews"
 for p in (STL, PREV):
     p.mkdir(parents=True, exist_ok=True)
 
-# Guide layout. Connectors sit on the 1st and 4th cells of the 4-cell edge
-# (60 mm apart, one every 3rd cell). That edge hole is left solid.
-NX_ALONG = 4
-NY_DEEP = 3
-CONN_CELLS = (0, 3)
+# Two plates, each 150 × 100 mm, butted on the 150 mm edge.
+# 100 mm is five cells. 150 mm is not a multiple of 20, so seven holes
+# are centered on that edge: the first and last hole centers sit 15 mm
+# from the ends, then the 20 mm pitch. Connectors on the 1st, 4th and
+# 7th holes (60 mm apart, one every 3rd cell). That edge hole is left solid.
+PLATE_L = 150.0
+PLATE_D = 100.0
 LEG_H = 100.0
 BED = 256.0
 MARGIN = 6.0
 GAP = 8.0
+
+# Warren truss, copied from the leg study (concepts_v42 concept #2).
+# Side rails 2.6 mm, webs 2.4 mm, 10 mm of solid column at each end.
+# Through-cuts run bed-to-top as printed, so the walls stay vertical.
+WALL = 2.6
+STRUT = 2.4
+END_SOLID = 10.0
+
+
+def _centers(length, n):
+    span = (n - 1) * B.PITCH
+    x0 = (length - span) / 2.0
+    return [x0 + i * B.PITCH for i in range(n)]
+
+
+HOLE_X = _centers(PLATE_L, 7)          # 15, 35, …, 135
+HOLE_Y = _centers(PLATE_D, 5)          # 10, 30, 50, 70, 90
+CONN_X = [HOLE_X[i] for i in (0, 3, 6)]
+
+
+def _ccw(poly):
+    p = np.asarray(poly, float)
+    if ((p[0] - p[-1]) ** 2).sum() < 1e-16:
+        p = p[:-1]
+    c = np.sum(p[:, 0] * np.roll(p[:, 1], -1) - np.roll(p[:, 0], -1) * p[:, 1])
+    if c < 0:
+        p = p[::-1].copy()
+    return p
+
+
+def _inset_polys(poly, d):
+    cs = CrossSection([_ccw(poly).tolist()], FillRule.NonZero).offset(-float(d))
+    if cs.is_empty() or cs.area() <= 0.5:
+        return []
+    return [np.array(g, float) for g in cs.to_polygons() if len(g) >= 3]
+
+
+def _prism_y(poly_xz, y0, y1):
+    """Extrude an XZ polygon through Y (bed face to top face as printed)."""
+    p = _ccw(poly_xz)
+    cs = CrossSection([p.tolist()], FillRule.NonZero)
+    m = cs.extrude(y1 - y0 + 2.0).translate((0, 0, y0 - 1.0))
+    return m.rotate((-90, 0, 0)).mirror((0, 0, 1))
+
+
+def warren_cutters(z0, z1):
+    """The study's Warren openings, in the standing frame of a base foot."""
+    fy = B.HOLE_REF / 2 - B.PEG_FLAT_CLR
+    y0, y1 = -fy, -fy + B.COL
+    x0, x1 = -B.COL / 2, B.COL / 2
+    xi0, xi1 = x0 + WALL, x1 - WALL
+    zi0, zi1 = z0 + END_SOLID, z1 - END_SOLID
+    n_bay = 5
+    pitch = (zi1 - zi0) / n_bay
+    top = np.array([[xi1, zi0 + i * pitch] for i in range(n_bay + 1)])
+    bot = np.array([[xi0, zi0 + (i + 0.5) * pitch] for i in range(n_bay)])
+    tris = []
+    for i in range(n_bay):
+        tris.append([top[i], top[i + 1], bot[i]])
+    tris.append([np.array([xi0, zi0]), bot[0], top[0]])
+    for i in range(n_bay - 1):
+        tris.append([bot[i], bot[i + 1], top[i + 1]])
+    tris.append([bot[-1], np.array([xi0, zi1]), top[-1]])
+    cutters = []
+    for t in tris:
+        poly = [(float(p[0]), float(p[1])) for p in t]
+        for q in _inset_polys(poly, STRUT / 2):
+            cutters.append(_prism_y(q, y0, y1))
+    return cutters
+
+
+def warren_foot(height, delta):
+    """Base foot with the Warren truss. Peg only on top, so the shelf stands."""
+    body = B.leg(height, delta, base=True) - B.union(warren_cutters(0.0, float(height)))
+    # "100" sits in the solid 10 mm above the foot, across the 18 mm face,
+    # clear of the truss openings.
+    label = B.text_on_leg_top("100", 5.0, cap=3.2, along="x")
+    hit = body ^ label
+    if hit.is_empty() or float(hit.volume()) < 0.4:
+        raise RuntimeError("leg label missed the solid end of the truss foot")
+    return body - label
 
 PAPER = (246, 245, 242)
 BG = (245, 245, 248)
@@ -251,27 +337,22 @@ def place(m, x, y, z=0.0):
     return m.translate((-b[0] + x, -b[1] + y, -b[2] + z))
 
 
-def conn_x():
-    return [(i + 0.5) * B.PITCH for i in CONN_CELLS]
-
-
 def panel_body(side):
     """side 'A' mates on +Y (north). side 'B' mates on -Y (south)."""
-    W, D = NX_ALONG * B.PITCH, NY_DEEP * B.PITCH
-    body = B.hull_levels((0, W, 0, D), B.PANEL_R, B.panel_levels())
-    edge_j = NY_DEEP - 1 if side == "A" else 0
-    skip = {(i, edge_j) for i in CONN_CELLS}
+    body = B.hull_levels((0, PLATE_L, 0, PLATE_D), B.PANEL_R, B.panel_levels())
+    edge_y = HOLE_Y[-1] if side == "A" else HOLE_Y[0]
+    skip = {(round(x, 3), round(edge_y, 3)) for x in CONN_X}
     holes = []
-    for i in range(NX_ALONG):
-        for j in range(NY_DEEP):
-            if (i, j) in skip:
+    for x in HOLE_X:
+        for y in HOLE_Y:
+            if (round(x, 3), round(y, 3)) in skip:
                 continue
-            holes.append(B.hole_cutter((i + 0.5) * B.PITCH, (j + 0.5) * B.PITCH))
+            holes.append(B.hole_cutter(x, y))
     body = body - B.union(holes)
-    seam_y = D if side == "A" else 0.0
+    seam_y = PLATE_D if side == "A" else 0.0
     z_floor = B.T - DJ.POCKET_DEPTH
     cuts = []
-    for cx in conn_x():
+    for cx in CONN_X:
         # Bowtie X is across the seam. Rz(-90) maps that onto panel Y.
         # The bowtie is symmetric, so the same cutter serves both edges:
         # one wing lands in the panel, the other wing falls outside the solid.
@@ -280,8 +361,8 @@ def panel_body(side):
         cuts.append(cut)
     body = body - B.union(cuts)
     # Letter on the bed, in the first solid cell (the omitted edge hole).
-    lx = conn_x()[0]
-    ly = (edge_j + 0.5) * B.PITCH
+    lx = CONN_X[0]
+    ly = edge_y
     # Shift the letter toward the interior so it stays clear of the pocket
     # in plan and of the outer round-over. The pocket does not reach the bed.
     if side == "A":
@@ -334,7 +415,10 @@ def measure_joint():
         "floor_solid_mm": round(B.T - DJ.POCKET_DEPTH, 3),
         "key_below_face_mm": round(DJ.POCKET_DEPTH - DJ.KEY_THICKNESS, 3),
         "panel_thick_mm": B.T,
-        "connector_pitch_mm": (CONN_CELLS[1] - CONN_CELLS[0]) * B.PITCH,
+        "connector_pitch_mm": round(CONN_X[1] - CONN_X[0], 3),
+        "plate_mm": [PLATE_L, PLATE_D],
+        "shelf_mm": [PLATE_L, PLATE_D * 2],
+        "connectors": len(CONN_X),
     }
 
 
@@ -349,15 +433,15 @@ def _waist(cs):
 
 def wall_report(panel, side):
     """Distance from the key top outline to the next hole, and the plain edge wall."""
-    seam_y = NY_DEEP * B.PITCH if side == "A" else 0.0
-    cx = conn_x()[0]
+    seam_y = PLATE_D if side == "A" else 0.0
+    cx = CONN_X[0]
     top = key_profile_at(MALE, KEY_H)
     ring = DJ.rings_of(top)[0]
     # Rz(-90): (x, y) -> (y, -x), then translate to (cx, seam_y)
     world = np.column_stack([ring[:, 1] + cx, -ring[:, 0] + seam_y])
-    # Next hole along the seam is the following cell (index 1), same edge row.
-    edge_j = NY_DEEP - 1 if side == "A" else 0
-    hole_c = np.array([(1 + 0.5) * B.PITCH, (edge_j + 0.5) * B.PITCH])
+    # Next hole along the seam is the following cell, same edge row.
+    edge_y = HOLE_Y[-1] if side == "A" else HOLE_Y[0]
+    hole_c = np.array([HOLE_X[1], edge_y])
     half = B.HOLE_DEFAULT / 2.0
     # Closest point of the key outline to that hole's square.
     gap = 1e9
@@ -365,8 +449,8 @@ def wall_report(panel, side):
         dx = 0.0 if abs(p[0] - hole_c[0]) <= half else abs(p[0] - hole_c[0]) - half
         dy = 0.0 if abs(p[1] - hole_c[1]) <= half else abs(p[1] - hole_c[1]) - half
         gap = min(gap, math.hypot(dx, dy))
-    # Plain edge wall: a kept hole on the mating row, index 1.
-    edge_wall = B.PITCH / 2.0 - half
+    # Plain edge wall: a kept hole on the mating row, measured to the seam.
+    edge_wall = abs(seam_y - edge_y) - half
     return {"wall_to_next_hole_mm": round(gap, 2), "plain_edge_wall_mm": round(edge_wall, 2)}
 
 
@@ -459,11 +543,11 @@ def write_3mf(objects, path):
 def assemble():
     A = panel_body("A")
     Bp = panel_body("B")
-    # B's mating edge is local y=0. Slide it up so the edges touch at y = 60.
-    B_world = Bp.translate((0.0, NY_DEEP * B.PITCH, 0.0))
+    # B's mating edge is local y=0. Slide it up so the edges touch.
+    B_world = Bp.translate((0.0, PLATE_D, 0.0))
     A_world = A
-    seam_y = NY_DEEP * B.PITCH
-    keys = [seated_key(cx, seam_y) for cx in conn_x()]
+    seam_y = PLATE_D
+    keys = [seated_key(cx, seam_y) for cx in CONN_X]
     shelf_z = LEG_H
     panels = [
         A_world.translate((0, 0, shelf_z)),
@@ -471,29 +555,31 @@ def assemble():
     ]
     keys_up = [k.translate((0, 0, shelf_z)) for k in keys]
     delta = B.FIT[B.FIT_DEFAULT]
+    # Outer corners of the assembled shelf. The seam-edge holes at the
+    # connectors are solid, so the feet use the far row of each plate.
     holes = [
-        (0.5 * B.PITCH, 0.5 * B.PITCH),
-        ((NX_ALONG - 0.5) * B.PITCH, 0.5 * B.PITCH),
-        (0.5 * B.PITCH, (2 * NY_DEEP - 0.5) * B.PITCH),
-        ((NX_ALONG - 0.5) * B.PITCH, (2 * NY_DEEP - 0.5) * B.PITCH),
+        (HOLE_X[0], HOLE_Y[0]),
+        (HOLE_X[-1], HOLE_Y[0]),
+        (HOLE_X[0], PLATE_D + HOLE_Y[-1]),
+        (HOLE_X[-1], PLATE_D + HOLE_Y[-1]),
     ]
-    legs = []
-    for hx, hy in holes:
-        leg = B.leg(LEG_H, delta, base=True)
-        zc = LEG_H / 2.0
-        leg = leg - B.text_on_leg_top("100", zc, cap=4.0)
-        legs.append(leg.translate((hx, hy, 0.0)))
+    foot = warren_foot(LEG_H, delta)
+    solid = B.leg(LEG_H, delta, base=True)
+    legs = [foot.translate((hx, hy, 0.0)) for hx, hy in holes]
     return {
         "A": A,
         "B": Bp,
         "A_world": A_world,
         "B_world": B_world,
-        "keys_print": [key_body() for _ in conn_x()],
+        "keys_print": [key_body() for _ in CONN_X],
         "keys_seated": keys,
         "panels_up": panels,
         "keys_up": keys_up,
         "legs": legs,
-        "leg_print": B.lying(B.leg(LEG_H, delta, base=True) - B.text_on_leg_top("100", LEG_H / 2.0, cap=4.0)),
+        "leg_print": B.lying(foot),
+        "leg_saved_pct": round(100.0 * (1.0 - float(foot.volume()) / float(solid.volume())), 1),
+        "leg_volume_mm3": round(float(foot.volume()), 1),
+        "solid_leg_volume_mm3": round(float(solid.volume()), 1),
     }
 
 
@@ -549,7 +635,7 @@ def checks(parts, dims):
 
 def section_mesh(parts):
     """Cut through the first connector, looking along the seam, both panels and the key."""
-    cx = conn_x()[0]
+    cx = CONN_X[0]
     shelf_z = LEG_H
     box = Manifold.cube((80, 160, 40), False).translate((cx, -10, shelf_z - 2))
     out = []
@@ -572,8 +658,8 @@ def render_all(parts):
         (parts["panels_up"][1], ORANGE),
         (parts["keys_up"][0], GOLD),
         (parts["keys_up"][1], GOLD),
-    ] + [(leg, LEG_C) for leg in parts["legs"]]
-    center = (NX_ALONG * B.PITCH / 2, NY_DEEP * B.PITCH, shelf_z * 0.55)
+    ] + [(k, GOLD) for k in parts["keys_up"][2:]] + [(leg, LEG_C) for leg in parts["legs"]]
+    center = (PLATE_L / 2, PLATE_D, shelf_z * 0.55)
     im = rend(assembled, PREV / "assembled_raw.png", az=-38, el=24, size=1200, center=center)
     crop_pad(im).save(PREV / "assembled.png")
 
@@ -586,12 +672,12 @@ def render_all(parts):
         (parts["B_world"], ORANGE),
     ] + lifted
     im = rend(exploded, PREV / "exploded_raw.png", az=-40, el=28, size=1200,
-              center=(40, 60, 10))
+              center=(PLATE_L / 2, PLATE_D, 14))
     crop_pad(im).save(PREV / "exploded.png")
 
     sec = section_mesh(parts)
     im = rend(sec, PREV / "section_raw.png", az=-90, el=0, size=1000,
-              center=(conn_x()[0] + 8, 60, shelf_z + 6))
+              center=(CONN_X[0] + 8, PLATE_D, shelf_z + 6))
     crop_pad(im, pad=20).save(PREV / "section.png")
     return {
         "assembled": PREV / "assembled.png",
@@ -602,10 +688,19 @@ def render_all(parts):
 
 def pack_plates(parts):
     print("=== plates ===", flush=True)
-    # Plate 1: both panels and both keys. Panels print pockets up, letters on the bed.
-    row1, _, y1 = pack_row([parts["A"], parts["B"]], MARGIN)
-    keys, _, _ = pack_row(parts["keys_print"], y1 + GAP)
-    plate1 = row1 + keys
+    # Plate 1: both panels and the three keys. A 150 mm plate will not sit
+    # beside another on a 256 mm bed, so the panels stack and the keys go
+    # in the gap to the right. Pockets up, letters on the bed.
+    panel_a = place(parts["A"], MARGIN, MARGIN)
+    panel_b = place(parts["B"], MARGIN, panel_a.bounding_box()[4] + GAP)
+    key_x = panel_a.bounding_box()[3] + GAP
+    keys = []
+    y = MARGIN
+    for key in parts["keys_print"]:
+        p = place(key, key_x, y)
+        keys.append(p)
+        y = p.bounding_box()[4] + GAP
+    plate1 = [panel_a, panel_b] + keys
     # Plate 2: four feet, lying.
     legs = []
     y = MARGIN
@@ -646,13 +741,15 @@ def compose_pdf(images, dims):
     y = 48
     y = text("GridShelf", y, 22, True, MUTED)
     y = text("Assemble the dovetail shelf", y, 48, True)
-    y = text("Two panels, two keys, four feet. No middle leg.", y, 26, False, MUTED)
+    y = text("Two plates, three keys, four Warren truss feet. No middle leg.", y, 26, False, MUTED)
     y += 8
 
     clr = dims["clearance_per_side_mm"]
     facts = (
-        f"80 × 120 mm shelf  ·  12.7 mm thick  ·  100 mm clear underneath\n"
+        f"150 × 200 mm shelf  ·  12.7 mm thick  ·  100 mm clear underneath\n"
+        f"Each plate is 150 × 100 mm. They butt on the 150 mm edge.\n"
         f"Keys are 2.5° in a 2.0° socket  ·  {clr['mouth_5.0']:+.2f} mm per side at the mouth\n"
+        f"Feet are the Warren truss: {dims['leg_saved_pct']:.0f}% lighter than a solid foot, same 100 mm height.\n"
         f"PLA, 0.20 mm, supports off. Letters and 2.5° are on the bed."
     )
     for line in facts.split("\n"):
@@ -661,7 +758,7 @@ def compose_pdf(images, dims):
     y += 10
     y = text("1   What to print", y, 32, True)
     y = text("Open each plate in OrcaSlicer or Bambu Studio. Do not add supports.", y, 24)
-    y = text("Plate 1 is the two panels and two keys. Plate 2 is the four feet.", y, 24)
+    y = text("Plate 1 is the two 150 × 100 mm panels and three keys. Plate 2 is the four truss feet.", y, 24)
     y += 6
 
     def paste(path, y, max_h):
@@ -676,8 +773,8 @@ def compose_pdf(images, dims):
     y = text("2   Join the panels", y, 32, True)
     steps = [
         "Set both panels pockets up. The letter (A or B) stays on the underside.",
-        "Butt the edges that are missing two holes. Those solid squares hide the pockets. The seam is flush, with no gap.",
-        "The two half-pockets become one bowtie. Press each key straight down, narrow end first. The 2.5° label goes in first.",
+        "Butt the 150 mm edges that are missing three holes. Those solid squares hide the pockets. The seam is flush, with no gap.",
+        "Each pair of half-pockets becomes one bowtie. Press each key straight down, narrow end first. The 2.5° label goes in first.",
         "Stop when the key sits just under the top face (0.2 mm). It should seat by hand. It does not slide along the seam.",
     ]
     for i, line in enumerate(steps, 1):
@@ -700,11 +797,11 @@ def compose_pdf(images, dims):
 
     y += 6
     y = text("3   Stand it up", y, 32, True)
-    y = text("Turn the shelf over. Press a foot into each corner hole until the shoulder sits flat.", y, 24)
-    y = text("The peg is 14.05 mm across the ribs in the 13.95 mm hole. Turn it right side up.", y, 24)
+    y = text("Turn the shelf over. Press a truss foot into each corner hole until the shoulder sits flat.", y, 24)
+    y = text("The peg is 14.05 mm across the ribs in the 13.95 mm hole. The foot is the flat end. Turn it right side up.", y, 24)
     y += 8
     y = paste(images["assembled"], y, 520)
-    y = text("The two dovetails hold the seam. There is no middle leg and no connector test to print.", y, 24, False, MUTED)
+    y = text("The three dovetails hold the seam. There is no middle leg and no connector test to print.", y, 24, False, MUTED)
 
     # If the page overflowed, the last paste would have gone past H. Guard.
     if y > H - 20:
@@ -723,6 +820,10 @@ def main():
     print(json.dumps(dims, indent=2), flush=True)
     print("=== meshes ===", flush=True)
     parts = assemble()
+    dims["leg_saved_pct"] = parts["leg_saved_pct"]
+    dims["leg_volume_mm3"] = parts["leg_volume_mm3"]
+    dims["solid_leg_volume_mm3"] = parts["solid_leg_volume_mm3"]
+    dims["leg"] = "Warren truss base foot, 100 mm clear"
     checks(parts, dims)
     print("=== stl ===", flush=True)
     save_stl(parts["A"], STL / "GridShelf_dovetail_panel_A.stl")
@@ -731,7 +832,7 @@ def main():
     save_stl(parts["leg_print"], STL / "GridShelf_dovetail_foot_100.stl")
 
     plate1, plate2 = pack_plates(parts)
-    names1 = ["Panel A", "Panel B", "Key 2.5°", "Key 2.5°"]
+    names1 = ["Panel A", "Panel B"] + ["Key 2.5°"] * len(parts["keys_print"])
     write_3mf([(n, to_tm(m)) for n, m in zip(names1, plate1)],
               STL / "GridShelf_dovetail_plate1_panels.3mf")
     write_3mf([(f"Foot {i}", to_tm(m)) for i, m in enumerate(plate2, 1)],

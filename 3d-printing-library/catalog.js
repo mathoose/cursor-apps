@@ -23,16 +23,16 @@
       {
         id: "gridshelf-dovetail",
         title: "GridShelf dovetail shelf",
-        blurb: "80 × 120 mm shelf: two panels butt flush and lock with two 2.5° dovetail keys. Four 100 mm feet. No middle leg.",
+        blurb: "150 × 200 mm shelf: two 150 × 100 mm plates butt flush and lock with three 2.5° dovetail keys. Four 100 mm Warren truss feet. No middle leg.",
         added: "2026-12-03T14:24:00-05:00",
-        updated: "2026-12-03T14:24:00-05:00",
+        updated: "2026-12-03T15:00:00-05:00",
         thumb: "shelf",
         image: "",
         links: {},
         files: [
-          { label: "Plate 1, panels and keys", kind: "3mf", href: "https://drive.google.com/file/d/1naLjkuzVHsvkalCfAPWlykT8tZAYJuBa/view?usp=drive_link" },
-          { label: "Plate 2, four feet", kind: "3mf", href: "https://drive.google.com/file/d/1sr7DCcX0SMMOw-gfi1CfiXkL8ySnAiqg/view?usp=drive_link" },
-          { label: "STLs", kind: "zip", href: "https://drive.google.com/file/d/1jwR5F_bM8KjlmSMzTCCfTTzJG20J8k8T/view" }
+          { label: "Plate 1, panels and keys", kind: "3mf", href: "https://drive.google.com/file/d/19lLYKjcsnkmP_rzImU38I4DOfVfS6Y4z/view?usp=drive_link" },
+          { label: "Plate 2, Warren truss feet", kind: "3mf", href: "https://drive.google.com/file/d/140pVz_muiFS79RzG4jcQGF9hkTIcs_HL/view?usp=drive_link" },
+          { label: "STLs", kind: "zip", href: "https://drive.google.com/file/d/1IDvSFcTtfuCjr3GgTgiptTGF4ZVhqboI/view" }
         ]
       },
       {
