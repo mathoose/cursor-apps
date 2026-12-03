@@ -1,0 +1,51 @@
+{
+  "version": "v3.9",
+  "female_clearance_mm": 0.15,
+  "male_clearance_mm": 0.15,
+  "thread_len_mm": 4.0,
+  "pitch_mm": 4.0,
+  "flank_deg": 30.0,
+  "turns": 1.0,
+  "previous_thread_len_mm": 12.0,
+  "previous_turns": 3.0,
+  "ridge_mm": 0.6,
+  "infos": {
+    "top": {
+      "z_stop": 14.03749879650509,
+      "z_top": 18.03749879650509,
+      "r_core": 40.050000000000004
+    },
+    "lid": {
+      "r_out": 44.45,
+      "z_top": 7.199999999999999,
+      "r_mouth": 42.45
+    }
+  },
+  "params_ridge": 0.6,
+  "top_screw": {
+    "tris": 21380,
+    "watertight": true,
+    "winding": true,
+    "volume": 12455.2,
+    "extent": [
+      88.4,
+      88.4,
+      18.04
+    ],
+    "bodies": 1,
+    "path": "spoolcore_v3.9_top_screw.stl"
+  },
+  "lid": {
+    "tris": 24534,
+    "watertight": true,
+    "winding": true,
+    "volume": 19057.5,
+    "extent": [
+      88.81,
+      88.81,
+      7.2
+    ],
+    "bodies": 1,
+    "path": "spoolcore_v3.9_lid.stl"
+  }
+}
