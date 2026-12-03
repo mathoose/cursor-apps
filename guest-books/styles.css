@@ -52,7 +52,32 @@ button, input, a { font: inherit; }
   gap: 10px;
 }
 
-.titles { min-width: 0; }
+.titles { min-width: 0; flex: 1; }
+
+.view-toggle {
+  display: flex;
+  flex: 0 0 auto;
+  border: 1px solid rgba(248, 239, 230, 0.4);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.view-toggle button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: #f8efe6;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+.view-toggle button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--wine);
+}
 
 .titles h1 {
   margin: 0;
@@ -137,9 +162,18 @@ main {
 
 .section { margin: 0 0 22px; }
 
-.section h2 {
+.section h2,
+.author-line {
   margin: 0 0 8px;
   font-size: 1.15rem;
+}
+
+.is-many .section { margin-bottom: 14px; }
+
+.is-many .section h2,
+.is-many .author-line {
+  margin-bottom: 6px;
+  font-size: 1rem;
 }
 
 .author-card {
@@ -207,6 +241,104 @@ main {
 }
 
 .book-body { min-width: 0; }
+
+.book-collapsed {
+  display: block;
+  padding: 0;
+  margin: 0 0 6px;
+}
+
+.book-summary {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  touch-action: manipulation;
+}
+
+.book-collapsed .cover,
+.book-collapsed .cover-fallback {
+  width: 34px;
+  height: 50px;
+  box-shadow: none;
+}
+
+.book-collapsed .cover-fallback {
+  padding: 3px;
+  font-size: 0.55rem;
+}
+
+.book-summary-text { min-width: 0; }
+
+.book-summary-title,
+.book-summary-author {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.book-summary-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.book-summary-author {
+  margin-top: 2px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.book-summary-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.saved-mark {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wine);
+  background: var(--gold);
+  border-radius: 999px;
+  padding: 3px 6px;
+}
+
+.chevron {
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+}
+
+.book-collapsed.is-open .chevron {
+  transform: rotate(-135deg);
+  margin-top: 4px;
+}
+
+.book-detail {
+  padding: 0 12px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.book-detail .sub { margin-top: 10px; }
+
+.book-detail .actions { margin-top: 10px; }
 
 .kicker {
   margin: 0 0 4px;

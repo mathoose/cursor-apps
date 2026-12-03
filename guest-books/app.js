@@ -17,11 +17,13 @@
   var catalog = null;
   var state = loadState();
   var shelf = "all";
+  var openId = "";
 
   var main = document.getElementById("main");
   var chips = document.getElementById("chips");
   var search = document.getElementById("q");
   var tagline = document.getElementById("tagline");
+  var viewToggle = document.getElementById("view-toggle");
 
   chips.innerHTML = SHELVES.map(function (item) {
     var on = item.id === shelf;
@@ -32,6 +34,7 @@
     var btn = event.target.closest("[data-shelf]");
     if (!btn) return;
     shelf = btn.getAttribute("data-shelf");
+    openId = "";
     Array.prototype.forEach.call(chips.querySelectorAll(".chip"), function (chip) {
       chip.setAttribute("aria-selected", chip === btn ? "true" : "false");
     });
@@ -40,7 +43,27 @@
 
   search.addEventListener("input", render);
 
+  syncViewToggle();
+  viewToggle.addEventListener("click", function (event) {
+    var btn = event.target.closest("[data-view]");
+    if (!btn) return;
+    state.compact = btn.getAttribute("data-view") === "many";
+    openId = "";
+    persist();
+    syncViewToggle();
+    render();
+    window.scrollTo(0, 0);
+  });
+
   main.addEventListener("click", function (event) {
+    var opener = event.target.closest("[data-open]");
+    if (opener) {
+      var id = opener.getAttribute("data-open");
+      openId = openId === id ? "" : id;
+      render();
+      revealOpen();
+      return;
+    }
     var save = event.target.closest("[data-save]");
     if (save) {
       var id = save.getAttribute("data-save");
@@ -87,9 +110,10 @@
         version: 1,
         saved: parsed.saved && typeof parsed.saved === "object" ? parsed.saved : {},
         library: typeof parsed.library === "string" ? parsed.library : "",
+        compact: parsed.compact !== false,
       };
     } catch (e) {
-      return { version: 1, saved: {}, library: "" };
+      return { version: 1, saved: {}, library: "", compact: true };
     }
   }
 
@@ -103,7 +127,27 @@
       version: 1,
       saved: saved,
       library: state.library || "",
+      compact: state.compact !== false,
     }));
+  }
+
+  function syncViewToggle() {
+    document.body.classList.toggle("is-many", state.compact !== false);
+    Array.prototype.forEach.call(viewToggle.querySelectorAll("button"), function (btn) {
+      var on = (btn.getAttribute("data-view") === "many") === (state.compact !== false);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function revealOpen() {
+    var opened = main.querySelector(".book-collapsed.is-open .book-summary");
+    if (!opened) return;
+    var header = document.querySelector(".top");
+    var headerBottom = header ? header.getBoundingClientRect().bottom : 0;
+    var top = opened.getBoundingClientRect().top;
+    if (top > headerBottom + 80) {
+      window.scrollBy(0, top - headerBottom - 8);
+    }
   }
 
   function libraryCode() {
@@ -134,7 +178,7 @@
       : "From the shows, onto your library card";
 
     var html = "";
-    var intro = !q && catalog.intros && catalog.intros[shelf];
+    var intro = !q && !state.compact && catalog.intros && catalog.intros[shelf];
     if (intro) html += '<p class="blurb">' + esc(intro) + "</p>";
     if (!books.length) {
       html += '<p class="empty">' + (q ? "Nothing matches that search." : "Nothing on this shelf yet.") + "</p>";
@@ -159,10 +203,11 @@
     main.innerHTML = html;
     Array.prototype.forEach.call(main.querySelectorAll("img.cover"), function (img) {
       img.addEventListener("error", function () {
-        var title = img.closest(".book").querySelector("h3");
+        var bookEl = img.closest(".book");
+        var title = bookEl.querySelector("h3");
         var fallback = document.createElement("div");
         fallback.className = "cover-fallback";
-        fallback.textContent = title ? title.textContent : "Book";
+        fallback.textContent = title ? title.textContent : (bookEl.getAttribute("data-title") || "Book");
         img.replaceWith(fallback);
       });
     });
@@ -203,10 +248,54 @@
   function authorBlock(id) {
     var person = catalog.authors[id];
     if (!person) return "";
+    if (state.compact) return '<h2 class="author-line">' + esc(person.name) + "</h2>";
     return '<div class="author-card"><h2>' + esc(person.name) + '</h2><p class="years">' + esc(person.years) + '</p><p>' + esc(person.about) + "</p></div>";
   }
 
   function card(book) {
+    if (state.compact) return compactCard(book);
+    return fullCard(book);
+  }
+
+  function coverHtml(book) {
+    return book.cover
+      ? '<img class="cover" alt="" src="' + esc(book.cover) + '" />'
+      : '<div class="cover-fallback">' + esc(book.title) + "</div>";
+  }
+
+  function compactCard(book) {
+    var open = openId === book.id;
+    return (
+      '<article class="book book-collapsed' + (open ? " is-open" : "") + '" data-title="' + esc(book.title) + '">' +
+        '<button type="button" class="book-summary" data-open="' + esc(book.id) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+          coverHtml(book) +
+          '<span class="book-summary-text">' +
+            '<span class="book-summary-title">' + esc(book.title) + "</span>" +
+            '<span class="book-summary-author">' + esc(book.author) + "</span>" +
+          "</span>" +
+          '<span class="book-summary-end">' +
+            (state.saved[book.id] ? '<span class="saved-mark">Saved</span>' : "") +
+            '<span class="chevron" aria-hidden="true"></span>' +
+          "</span>" +
+        "</button>" +
+        (open ? '<div class="book-detail">' + detailHtml(book) + "</div>" : "") +
+      "</article>"
+    );
+  }
+
+  function detailHtml(book) {
+    return (
+      (book.subtitle ? '<p class="sub">' + esc(book.subtitle) + "</p>" : "") +
+      (book.because ? '<p class="because">' + esc(book.because) + "</p>" : "") +
+      '<p class="about">' + esc(book.about) + "</p>" +
+      heardList(book) +
+      (book.libbyNote ? '<p class="note">' + esc(book.libbyNote) + "</p>" : "") +
+      (!hasLibby(book) ? '<p class="note">Not in the Free Library Libby catalog yet. The buttons still open a search.</p>' : "") +
+      '<div class="actions">' + actionLinks(book) + saveButton(book) + "</div>"
+    );
+  }
+
+  function heardList(book) {
     var showBits = (book.appearances || []).map(function (spot) {
       var show = catalog.shows[spot.show];
       var name = show ? show.full : spot.show;
@@ -218,15 +307,14 @@
       }
       return "<li>" + label + who + "</li>";
     }).join("");
+    return showBits ? '<ul class="heard">' + showBits + "</ul>" : "";
+  }
 
+  function fullCard(book) {
     var kicker = book.startHere ? "Start here" : (book.year ? String(book.year) : "");
-    var cover = book.cover
-      ? '<img class="cover" alt="" src="' + esc(book.cover) + '" />'
-      : '<div class="cover-fallback">' + esc(book.title) + "</div>";
-
     return (
-      '<article class="book">' +
-        cover +
+      '<article class="book" data-title="' + esc(book.title) + '">' +
+        coverHtml(book) +
         '<div class="book-body">' +
           (kicker ? '<p class="kicker">' + esc(kicker) + "</p>" : "") +
           "<h3>" + esc(book.title) + "</h3>" +
@@ -234,7 +322,7 @@
           '<p class="byline">' + esc(book.author) + "</p>" +
           (book.because ? '<p class="because">' + esc(book.because) + "</p>" : "") +
           '<p class="about">' + esc(book.about) + "</p>" +
-          (showBits ? '<ul class="heard">' + showBits + "</ul>" : "") +
+          heardList(book) +
           (book.libbyNote ? '<p class="note">' + esc(book.libbyNote) + "</p>" : "") +
           (!hasLibby(book) ? '<p class="note">Not in the Free Library Libby catalog yet. The buttons still open a search.</p>' : "") +
         "</div>" +
