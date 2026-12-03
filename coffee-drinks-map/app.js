@@ -418,6 +418,96 @@
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
 
+  function personalKeep(row) {
+    if (!row || typeof row !== 'object') return false;
+    if (row.note || row.been || row.kinds) return true;
+    if (Object.prototype.hasOwnProperty.call(row, 'hhNote')) return true;
+    return !!(row.links && Object.keys(row.links).length);
+  }
+
+  var REVIEW_LINKS = [
+    ['menu', 'Menu'],
+    ['website', 'Website'],
+    ['instagram', 'Instagram'],
+    ['facebook', 'Facebook'],
+    ['tiktok', 'TikTok'],
+    ['happyHour', 'Happy hour'],
+    ['phone', 'Call']
+  ];
+
+  function catalogLink(p, key) {
+    if (key === 'menu') return p.hh_menu || p.menu || '';
+    if (key === 'website') return p.website || '';
+    if (key === 'instagram') return p.instagram || p.instagramUrl || '';
+    if (key === 'facebook') return p.facebook || '';
+    if (key === 'tiktok') return p.tiktok || '';
+    if (key === 'happyHour') return p.happyHourUrl || '';
+    if (key === 'phone') return p.phone || '';
+    return '';
+  }
+
+  function linkValue(p, key) {
+    var links = personalOf(p).links;
+    if (links && Object.prototype.hasOwnProperty.call(links, key)) return links[key] || '';
+    return catalogLink(p, key);
+  }
+
+  function applyLinkField(p, key, value) {
+    if (key === 'menu') {
+      if (p.menu && !p.hh_menu) p.menu = value;
+      else p.hh_menu = value;
+    } else if (key === 'website') p.website = value;
+    else if (key === 'instagram') {
+      p.instagram = value;
+      if ('instagramUrl' in p) p.instagramUrl = value;
+    } else if (key === 'facebook') p.facebook = value;
+    else if (key === 'tiktok') p.tiktok = value;
+    else if (key === 'happyHour') p.happyHourUrl = value;
+    else if (key === 'phone') p.phone = value;
+  }
+
+  function applyPersonalPlace(p) {
+    var mine = personalOf(p);
+    if (mine.kinds) {
+      p.kinds = { coffee: !!mine.kinds.coffee, food: !!mine.kinds.food, drinks: !!mine.kinds.drinks };
+    }
+    if (mine.links) {
+      Object.keys(mine.links).forEach(function (key) { applyLinkField(p, key, mine.links[key] || ''); });
+    }
+  }
+
+  function proposedHappyHour(p) {
+    var parts = [];
+    if (hasSchedule(p)) {
+      var groups = [];
+      DAY_NAMES.forEach(function (day) {
+        var slot = p.schedule[day];
+        if (!slot || !slot.start || !slot.end) return;
+        var label = fmtClock(parseTime(slot.start)) + '–' + fmtClock(parseTime(slot.end));
+        var last = groups[groups.length - 1];
+        if (last && last.label === label) last.days.push(day);
+        else groups.push({ label: label, days: [day] });
+      });
+      if (groups.length) {
+        parts.push(groups.map(function (group) {
+          return group.days.map(function (day) { return day.slice(0, 3); }).join(', ') + ' ' + group.label;
+        }).join('\n'));
+      }
+    }
+    var desc = String(p.description || '').trim();
+    var dealAt = desc.search(/Deals\s*\(/i);
+    if (dealAt >= 0) parts.push(desc.slice(dealAt).trim());
+    else if (/happy hour|\$\d/i.test(desc)) parts.push(desc);
+    if (p.hoursNote && /happy hour|\$\d|special/i.test(p.hoursNote)) parts.push(String(p.hoursNote).trim());
+    return parts.join('\n\n');
+  }
+
+  function happyHourDraft(p) {
+    var mine = personalOf(p);
+    if (Object.prototype.hasOwnProperty.call(mine, 'hhNote')) return mine.hhNote || '';
+    return proposedHappyHour(p);
+  }
+
   function savePersonal(p, patch) {
     var data = loadPersonal();
     var key = personalKey(p);
@@ -428,7 +518,7 @@
       delete row.been;
       delete row.beenAt;
     }
-    if (!row.note && !row.been) delete data[key];
+    if (!personalKeep(row)) delete data[key];
     else data[key] = row;
     try { localStorage.setItem(PERSONAL_KEY, JSON.stringify(data)); }
     catch (e) { toast('Could not save on this phone'); }
@@ -504,6 +594,7 @@
     });
     catalogPlaces.forEach(function (p) {
       if (p._listed) p.review = '';
+      applyPersonalPlace(p);
     });
     catalogPlaces.sort(function (a, b) { return a.name.localeCompare(b.name); });
     applyReviewFilter();
@@ -888,7 +979,9 @@
     renderHoursBlock(place.hours);
     var descParts = [];
     if (place.description) descParts.push(place.description);
-    if (place.hoursNote && place.hoursNote !== place.description) descParts.push(place.hoursNote);
+    var hhDraft = happyHourDraft(place);
+    if (hhDraft && descParts.join('\n').indexOf(hhDraft) < 0) descParts.push(hhDraft);
+    if (place.hoursNote && place.hoursNote !== place.description && descParts.join('\n').indexOf(place.hoursNote) < 0) descParts.push(place.hoursNote);
     $('detail-desc').textContent = descParts.join('\n\n');
     var links = $('detail-links');
     links.innerHTML = '';
@@ -2162,24 +2255,34 @@
     var status = hhNow(p) ? 'Happy hour now' : openBlurb(p);
     if (status) bits.push(status);
     var mine = personalOf(p);
-    var links = [];
-    if (p.hh_menu || p.menu) links.push([p.hh_menu || p.menu, 'Menu']);
-    if (p.website && p.website !== (p.hh_menu || p.menu)) links.push([p.website, 'Website']);
-    if (p.instagram || p.instagramUrl) links.push([p.instagram || p.instagramUrl, 'Instagram']);
-    if (p.facebook) links.push([p.facebook, 'Facebook']);
-    if (p.tiktok) links.push([p.tiktok, 'TikTok']);
-    if (p.happyHourUrl) links.push([p.happyHourUrl, 'Happy hour']);
-    if (p.phone) links.push(['tel:' + String(p.phone).replace(/[^\d+]/g, ''), 'Call']);
+    var kindLabels = { coffee: 'Cafe', food: 'Food', drinks: 'Drinks' };
+    var kindButtons = KIND_ORDER.map(function (kind) {
+      var on = !!(p.kinds && p.kinds[kind]);
+      return '<button type="button" class="review-kind' + (on ? ' on' : '') + '" data-kind="' + kind + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + kindLabels[kind] + '</button>';
+    }).join('');
+    var linkRows = REVIEW_LINKS.map(function (pair) {
+      var value = linkValue(p, pair[0]);
+      var open = '';
+      if (value) {
+        var href = pair[0] === 'phone' ? ('tel:' + String(value).replace(/[^\d+]/g, '')) : value;
+        var external = pair[0] !== 'phone';
+        open = '<a href="' + escapeHtml(href) + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>Open</a>';
+      }
+      return '<label class="review-link-row">' + escapeHtml(pair[1]) +
+        '<span class="review-link-edit"><input type="' + (pair[0] === 'phone' ? 'tel' : 'url') + '" data-link="' + pair[0] + '" value="' + escapeHtml(value) + '" placeholder="Add a link">' +
+        open + '</span></label>';
+    }).join('');
+    var hhText = happyHourDraft(p);
     $('review-card').innerHTML =
       '<article class="review-card">' +
-      '<p class="review-score">' + kindTagsHtml(p) + ' · ' + reviewScore(p) + ' info · ' + (reviewIndex + 1) + ' of ' + list.length + '</p>' +
+      '<p class="review-score"><span class="review-kinds">' + kindButtons + '</span> · ' + reviewScore(p) + ' info · ' + (reviewIndex + 1) + ' of ' + list.length + '</p>' +
       '<h2>' + escapeHtml(p.name) + '</h2>' +
       (bits.length ? '<p class="review-meta">' + escapeHtml(bits.join(' · ')) + '</p>' : '') +
       (p.address ? '<p class="review-meta">' + escapeHtml(p.address) + '</p>' : '') +
-      (links.length ? '<p class="review-links">' + links.map(function (pair) {
-        var external = pair[1] !== 'Call';
-        return '<a href="' + escapeHtml(pair[0]) + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>' + escapeHtml(pair[1]) + '</a>';
-      }).join('') + '</p>' : '') +
+      '<div class="review-link-fields">' + linkRows + '</div>' +
+      '<label class="review-personal personal-note">Happy hour deals' +
+      '<textarea id="review-hh" rows="4" maxlength="800" placeholder="Days, times, and the deals">' + escapeHtml(hhText) + '</textarea>' +
+      '</label>' +
       (decision === 'maybe' ? '<p class="review-score">Marked maybe</p>' : '') +
       '<label class="review-personal personal-note">Note' +
       '<input type="text" id="review-note" maxlength="160" placeholder="Short note, stays on this phone" value="' + escapeHtml(mine.note || '') + '">' +
@@ -2193,6 +2296,25 @@
     });
     if ($('review-sub')) $('review-sub').textContent = list.length + ' to review';
     showReviewPin(p);
+  }
+
+  function setReviewKind(p, kind) {
+    var kinds = {
+      coffee: !!(p.kinds && p.kinds.coffee),
+      food: !!(p.kinds && p.kinds.food),
+      drinks: !!(p.kinds && p.kinds.drinks)
+    };
+    kinds[kind] = !kinds[kind];
+    p.kinds = kinds;
+    savePersonal(p, { kinds: kinds });
+    var id = reviewIdOf(p);
+    var list = reviewPool();
+    var at = -1;
+    list.forEach(function (item, i) { if (reviewIdOf(item) === id) at = i; });
+    if (at >= 0) reviewIndex = at;
+    renderReview();
+    renderHomeList();
+    refreshOpenViews();
   }
 
   function setReviewDecision(p, decision) {
@@ -2226,7 +2348,7 @@
     if (p.facebook) links.facebook = p.facebook;
     if (p.tiktok) links.tiktok = p.tiktok;
     if (p.happyHourUrl) links.happyHour = p.happyHourUrl;
-    return {
+    var record = {
       id: (p.keys && p.keys[0]) || p.reviewId || p.id || nameKey(p.name),
       name: p.name || '',
       categories: KIND_ORDER.filter(function (k) { return p.kinds && p.kinds[k]; }),
@@ -2237,6 +2359,9 @@
       links: links,
       status: status
     };
+    var hh = happyHourDraft(p);
+    if (hh) record.happyHourNote = hh;
+    return record;
   }
 
   function exportReview() {
@@ -3435,6 +3560,12 @@
       renderReview();
     });
     $('review-deck').addEventListener('click', function (e) {
+      var kindBtn = e.target.closest('[data-kind]');
+      if (kindBtn) {
+        var currentKind = reviewPool()[reviewIndex];
+        if (currentKind) setReviewKind(currentKind, kindBtn.getAttribute('data-kind'));
+        return;
+      }
       if (e.target.closest('[data-been]')) {
         var current = reviewPool()[reviewIndex];
         if (!current) return;
@@ -3450,9 +3581,23 @@
       if (btn) decideReview(btn.getAttribute('data-decision'));
     });
     $('review-deck').addEventListener('input', function (e) {
-      if (e.target.id !== 'review-note') return;
       var current = reviewPool()[reviewIndex];
-      if (current) savePersonal(current, { note: e.target.value });
+      if (!current) return;
+      if (e.target.id === 'review-note') savePersonal(current, { note: e.target.value });
+      if (e.target.id === 'review-hh') savePersonal(current, { hhNote: e.target.value });
+    });
+    $('review-deck').addEventListener('change', function (e) {
+      var input = e.target.closest('[data-link]');
+      if (!input) return;
+      var current = reviewPool()[reviewIndex];
+      if (!current) return;
+      var key = input.getAttribute('data-link');
+      var value = input.value.trim();
+      var links = Object.assign({}, personalOf(current).links || {});
+      links[key] = value;
+      savePersonal(current, { links: links });
+      applyLinkField(current, key, value);
+      renderReview();
     });
     $('review-prev').addEventListener('click', function () {
       reviewIndex = Math.max(0, reviewIndex - 1);
