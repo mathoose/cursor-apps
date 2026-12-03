@@ -45,6 +45,7 @@
     "jot": "Jot",
     "dice-square": "Dice Square",
     "footy-fixtures": "Footy",
+    "guest-books": "Guest Books",
   };
 
   var PHOTO_DATABASES = [
@@ -2145,6 +2146,59 @@
       mergeSlice: function (existing, incoming) {
         if (existing && existing.favoriteId) return existing;
         return incoming || existing;
+      },
+    },
+    "guest-books": {
+      storageKey: "guest-books-v1",
+      legacyKeys: [],
+      readSlice: function () {
+        var raw = readKey("guest-books-v1");
+        if (!raw) return null;
+        try {
+          var p = JSON.parse(raw);
+          if (!p || typeof p !== "object") return null;
+          var saved = p.saved && typeof p.saved === "object" ? p.saved : {};
+          var ids = Object.keys(saved).filter(function (id) { return saved[id]; });
+          if (!ids.length && !p.library) return null;
+          var clean = {};
+          ids.forEach(function (id) { clean[id] = true; });
+          return { version: 1, saved: clean, library: typeof p.library === "string" ? p.library : "" };
+        } catch (e) {
+          return null;
+        }
+      },
+      writeSlice: function (slice) {
+        if (!slice || typeof slice !== "object") return false;
+        var saved = slice.saved && typeof slice.saved === "object" ? slice.saved : {};
+        var clean = {};
+        Object.keys(saved).forEach(function (id) {
+          if (saved[id]) clean[id] = true;
+        });
+        return writeKey("guest-books-v1", JSON.stringify({
+          version: 1,
+          saved: clean,
+          library: typeof slice.library === "string" ? slice.library : "",
+        }));
+      },
+      isLegacy: function (obj) {
+        return !!(obj && obj.saved && typeof obj.saved === "object" && obj.format !== FORMAT);
+      },
+      summarize: function (slice) {
+        var n = slice && slice.saved ? Object.keys(slice.saved).length : 0;
+        return n + " saved book" + (n === 1 ? "" : "s");
+      },
+      mergeSlice: function (existing, incoming) {
+        if (!incoming) return existing;
+        if (!existing) return incoming;
+        var saved = Object.assign({}, existing.saved || {});
+        Object.keys(incoming.saved || {}).forEach(function (id) {
+          if (incoming.saved[id]) saved[id] = true;
+        });
+        return {
+          version: 1,
+          saved: saved,
+          library: existing.library || incoming.library || "",
+        };
       },
     },
     "3d-printing-library": {

@@ -1,0 +1,1797 @@
+{
+  "updated": "2026-12-02",
+  "libraryDefault": "freelibrary",
+  "libraryName": "Free Library of Philadelphia",
+  "shows": {
+    "democracy-now": {
+      "name": "Democracy Now",
+      "full": "Democracy Now!",
+      "detail": "Amy Goodman"
+    },
+    "majority-report": {
+      "name": "Majority Report",
+      "full": "The Majority Report with Sam Seder",
+      "detail": "Sam Seder"
+    }
+  },
+  "authors": {
+    "graeber": {
+      "name": "David Graeber",
+      "years": "1961–2020",
+      "about": "David Graeber was an anthropologist and an anarchist. He helped start Occupy Wall Street and the phrase “we are the 99%.” His books argue that debt, jobs, and bureaucracy are political arrangements, not facts of nature, and that people have organized their lives in many more ways than the usual history book admits. He died in 2020. The Free Library has most of the major books on Libby, several as audiobooks. Bullshit Jobs is the one to put on first."
+    },
+    "gramsci": {
+      "name": "Antonio Gramsci",
+      "years": "1891–1937",
+      "about": "Antonio Gramsci was an Italian Marxist. He led the Communist Party, Mussolini’s government imprisoned him, and he wrote the Prison Notebooks in jail. He is who to read when you want a language for how power works when it is not only the police. A class rules, he argued, when its way of seeing the world becomes common sense: what feels obvious in school, church, the paper, and the family. He called that hegemony. Changing it is slow work inside those institutions, a “war of position,” carried by organizers, teachers, and journalists, not only by professors. The Free Library’s Libby catalog does not have these editions right now. The Hoopla button still opens a search, and you can ask the library to buy the Libby copy. Start with Selections from the Prison Notebooks, or the shorter Reader. Letters from Prison is the one where you hear his voice."
+    },
+    "parenti": {
+      "name": "Michael Parenti",
+      "years": "born 1933",
+      "about": "Michael Parenti is a political scientist. He writes in plain speech about class: who the economy is for, who the empire is for, and how the news makes that arrangement sound like common sense. Blackshirts and Reds is the short one people pass around. It argues that fascism was a way to protect wealth, and that the standard story of communist societies leaves out what they built for ordinary people and what was done to destroy them. Against Empire is his account of what the United States does abroad. Democracy for the Few is the same argument about politics at home. The Free Library has four of his books on Libby, three of them as audiobooks. Start with Blackshirts and Reds."
+    }
+  },
+  "intros": {
+    "all": "Majority Report and Democracy Now are books a guest came on to talk about, from late 2025 through late November 2026. Other is David Graeber, Antonio Gramsci, and Michael Parenti. Recommended is twenty more the Free Library already has on Libby, picked because they sit next to this shelf. Hoopla opens a search.",
+    "majority-report": "Books a guest came on The Majority Report with Sam Seder to talk about.",
+    "democracy-now": "Books a guest came on Democracy Now to talk about.",
+    "other": "David Graeber, Antonio Gramsci, and Michael Parenti. They are here because you asked what they were about, not because they were the guest that week.",
+    "recommended": "Twenty books the Free Library of Philadelphia has on Libby. Each one is here because it sits next to something already on your shelf. None of these twenty are already listed under the shows or under Other.",
+    "saved": "Books you tapped Save on. They stay on this phone."
+  },
+  "books": [
+    {
+      "id": "huna",
+      "title": "Huna",
+      "subtitle": "A Memoir of Revolution, Prison, and Becoming",
+      "author": "Abdelrahman ElGendy",
+      "year": 2026,
+      "about": "ElGendy was arrested at 17 at a protest against Egypt’s military government and spent more than six years in prison with his father. The memoir follows the writing he smuggled out, and what it meant to win the 2026 National Book Award for Nonfiction while being refused a visa to the ceremony.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2026-11-25",
+          "guest": "Abdelrahman ElGendy",
+          "url": "https://www.democracynow.org/2026/11/25/abdelrahman_elgendy_national_book_award"
+        }
+      ],
+      "libby": {
+        "ebook": "12621798",
+        "audiobook": "12777189"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/0111-1/%7BD126B1F6-6D57-40AF-9AF0-6BF6FCCCE631%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "book-of-genocides",
+      "title": "The Book of Genocides",
+      "author": "Dana Mashoian Walrath",
+      "year": 2026,
+      "about": "A graphic narrative of ten genocides across five centuries, from the First Peoples of the Americas and the transatlantic slave trade through Armenia, the Holocaust, and Palestine. Walrath, whose grandmother survived the Armenian genocide by hiding in an urn, draws it in the tradition of Art Spiegelman and Joe Sacco.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2026-11-20",
+          "guest": "Dana Mashoian Walrath",
+          "url": "https://www.democracynow.org/2026/11/20/the_book_of_genocides_cartoonist_dana"
+        }
+      ],
+      "libby": {},
+      "cover": "",
+      "subtitle": "",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "american-scoundrel",
+      "title": "American Scoundrel",
+      "subtitle": "Roy Cohn’s Dark Journey from Joe McCarthy to Donald Trump",
+      "author": "Kai Bird and Susan Goldmark",
+      "year": 2026,
+      "about": "A biography of Roy Cohn, Joe McCarthy’s counsel, a lawyer for the New York mob, and the mentor of a young Donald Trump. Bird and Goldmark follow that style of politics through to Stephen Miller.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2026-11-11",
+          "guest": "Kai Bird",
+          "url": "https://www.democracynow.org/2026/11/11/kai_bird_american_scoundrel"
+        }
+      ],
+      "libby": {
+        "ebook": "12908267",
+        "audiobook": "12907694"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/0439-1/%7BD9ED9867-823E-48B7-B550-6166BB05C42A%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "princes-and-thieves",
+      "title": "Princes and Thieves",
+      "subtitle": "Jared Kushner and Mohamed bin Zayed’s Secret Plot to Remake the Middle East",
+      "author": "Matthew Cole",
+      "year": 2026,
+      "about": "An investigative account of the relationship between Jared Kushner and the leaders of the UAE and Saudi Arabia. Cole says the reporting draws on more than 50 sources. Kushner’s lawyers have denied the allegations.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2026-11-02",
+          "guest": "Matthew Cole",
+          "url": "https://www.democracynow.org/2026/11/2/matthew_cole_jared_kushner_book"
+        }
+      ],
+      "libby": {
+        "ebook": "12908461",
+        "audiobook": "13198494"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/0439-1/%7BF186179D-40C7-455A-9366-9FEDC2F46A63%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "ungrounding",
+      "title": "Ungrounding",
+      "subtitle": "The Architecture of Genocide",
+      "author": "Eyal Weizman",
+      "year": 2026,
+      "about": "Forensic Architecture’s Eyal Weizman on Israel’s destruction of Gaza. “Ungrounding” is his name for bulldozers flipping the ground itself, so the ruins of people’s homes, and the evidence of what happened there, are erased.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2026-10-30",
+          "guest": "Eyal Weizman",
+          "url": "https://www.democracynow.org/2026/10/30/forensic_architecture_eyal_weizman_gaza_genocice"
+        }
+      ],
+      "libby": {
+        "audiobook": "12844932"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/1191-1/%7BD0FC1C35-B720-4F83-8A2D-624980E9177E%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "end-times-fascism",
+      "title": "End Times Fascism",
+      "subtitle": "And the Fight for the Living World",
+      "author": "Naomi Klein and Astra Taylor",
+      "year": 2026,
+      "about": "Klein and Taylor argue that today’s far right is not a simple rerun of the 1930s. It is what happens when the old politics of dehumanization meets billionaires planning for collapse, from bunkers and AI to Gaza and the climate crisis. Their answer is a politics that wants to stay on Earth.",
+      "shelves": [
+        "democracy-now",
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2026-09-15",
+          "guest": "Naomi Klein and Astra Taylor",
+          "url": "https://www.democracynow.org/2026/9/15/klein_taylor_end_times_fascism"
+        },
+        {
+          "show": "majority-report",
+          "date": "2026-10",
+          "guest": "Naomi Klein and Astra Taylor",
+          "url": "https://www.youtube.com/watch?v=-vT3PGq_dJA"
+        }
+      ],
+      "libby": {
+        "ebook": "12685012",
+        "audiobook": "12771010"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/2390-1/%7B23E34B92-DEF8-4CDA-A926-E1F17C5A81ED%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "love-machines",
+      "title": "Love Machines",
+      "subtitle": "How Artificial Intelligence Is Transforming Our Relationships",
+      "author": "James Muldoon",
+      "year": 2026,
+      "about": "How people are using chatbots for friendship, advice, and relationships, and how the companies design that attachment. On Democracy Now he also talked about Feeding the Machine, his earlier book with Mark Graham and Callum Cant on the Global South workers who label the data.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2026-08-20",
+          "guest": "James Muldoon",
+          "url": "https://www.democracynow.org/2026/8/20/james_muldoon_ai_love_machines"
+        }
+      ],
+      "libby": {},
+      "cover": "",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "nerd-reich",
+      "title": "The Nerd Reich",
+      "subtitle": "Silicon Valley Fascism and the War on Democracy",
+      "author": "Gil Durán",
+      "year": 2026,
+      "about": "How a circle of tech billionaires, including Peter Thiel and the network around JD Vance, talk about government. Durán takes the name from people inside that world who already called it the Nerd Reich.",
+      "shelves": [
+        "democracy-now",
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-06-17",
+          "guest": "Gil Durán",
+          "url": "https://www.youtube.com/watch?v=stPijjCneXM"
+        },
+        {
+          "show": "democracy-now",
+          "date": "2026-08-17",
+          "guest": "Gil Durán",
+          "url": "https://www.democracynow.org/2026/8/17/gil_duran_nerd_reich"
+        }
+      ],
+      "libby": {
+        "ebook": "12591089",
+        "audiobook": "12684789"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/0439-1/%7BCD8973A7-6E7F-47B5-B19F-87AB16E8C333%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "empire-of-ai",
+      "title": "Empire of AI",
+      "subtitle": "Dreams and Nightmares in Sam Altman’s OpenAI",
+      "author": "Karen Hao",
+      "year": 2026,
+      "about": "A reported history of OpenAI and the decision to make models by swallowing as much data, land, energy, and water as possible. Hao’s point is that this kind of AI is an extractive project, closer to an empire than to a neutral tool.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2026-07-03",
+          "guest": "Karen Hao",
+          "url": "https://www.democracynow.org/2026/7/3/empire_of_ai_karen_hao_on"
+        }
+      ],
+      "libby": {
+        "ebook": "11435637",
+        "audiobook": "11439886"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/1523-1/%7B3C47B2D6-4AD0-4E38-8363-D9CDECBAA5DF%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "killers-of-roe",
+      "title": "Killers of Roe",
+      "author": "Amy Littlefield",
+      "year": 2026,
+      "about": "Littlefield tells the fall of national abortion rights as a murder mystery: the alliance of believers and opportunists, over fifty years, that ended Roe. She wrote it that way because she already knew the deaths that would follow were a hard story to sit with.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2026-03-11",
+          "guest": "Amy Littlefield",
+          "url": "https://www.democracynow.org/2026/3/11/amy_littlefield_abortion_killers_roe_nation"
+        }
+      ],
+      "libby": {},
+      "cover": "",
+      "subtitle": "",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "kings-and-pawns",
+      "title": "Kings and Pawns",
+      "subtitle": "Jackie Robinson and Paul Robeson in America",
+      "author": "Howard Bryant",
+      "year": 2026,
+      "about": "Jackie Robinson and Paul Robeson never met. In 1949 Robinson testified against Robeson before HUAC, and became a national hero for it, while Robeson was blacklisted. Bryant writes them back into the same story, and into this one.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2026-01-23",
+          "guest": "Howard Bryant",
+          "url": "https://www.democracynow.org/2026/1/23/howard_bryant_kings_pawns_robeson_robinson"
+        }
+      ],
+      "libby": {
+        "audiobook": "11859299"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/0293-1/%7BEC4BB0BB-855D-4784-8279-4FFC79987AD5%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "cold-war-five",
+      "title": "Cold War on Five Continents",
+      "subtitle": "A Global History of Empire and Espionage",
+      "author": "Alfred W. McCoy",
+      "year": 2025,
+      "about": "McCoy’s history of the Cold War from the places the superpowers fought through other people: Africa, Asia, and Latin America. On Democracy Now he connected that pattern to an American empire he says is now in decline.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2026-01-13",
+          "guest": "Alfred McCoy",
+          "url": "https://www.democracynow.org/2026/1/13/alfred_mccoy_cold_war_on_five"
+        }
+      ],
+      "libby": {},
+      "cover": "https://covers.openlibrary.org/b/id/15094140-L.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "mother-mary",
+      "title": "Mother Mary Comes to Me",
+      "author": "Arundhati Roy",
+      "year": 2025,
+      "about": "Roy’s memoir of her mother, Mary Roy, the educator who won Indian women’s right to inherit property and who was, for her daughter, both terror and the reason she became a writer.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2025-12-26",
+          "guest": "Arundhati Roy",
+          "url": "https://www.democracynow.org/2025/12/26/arundhati_roy_on_new_memoir_mother"
+        }
+      ],
+      "libby": {
+        "ebook": "11564902",
+        "audiobook": "11564620"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/0439-1/%7BEDCE6291-786C-4305-9A6E-1F7A106D9DB5%7DIMG400.JPG",
+      "subtitle": "",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "slow-poison",
+      "title": "Slow Poison",
+      "subtitle": "Idi Amin, Yoweri Museveni, and the Making of the Ugandan State",
+      "author": "Mahmood Mamdani",
+      "year": 2025,
+      "about": "Mamdani’s account of Uganda after colonialism. He argues the anti-colonial movement had built one citizenship out of a country the British had fragmented, and that Museveni’s long rule has been cutting that citizenship back apart.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2025-12-11",
+          "guest": "Mahmood Mamdani",
+          "url": "https://www.democracynow.org/2025/12/11/mahmood_mamdani_slow_poison_uganda_book"
+        }
+      ],
+      "libby": {},
+      "cover": "",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "fire-every-direction",
+      "title": "Fire in Every Direction",
+      "subtitle": "A Memoir",
+      "author": "Tareq Baconi",
+      "year": 2025,
+      "about": "Baconi’s memoir of growing up between Amman and Beirut, grandson of refugees from Jerusalem and Haifa. The title is his description of his mother’s rage, carried down from the Nakba. It is also a book about claiming queerness as a political refusal of Zionism and authoritarianism.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2025-11-06",
+          "guest": "Tareq Baconi",
+          "url": "https://www.democracynow.org/2025/11/6/tareq_baconi"
+        }
+      ],
+      "libby": {
+        "ebook": "11564805",
+        "audiobook": "11858856"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/0439-1/%7BFE060A0D-9FB1-4C75-A8B8-DA39E80F61B8%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "gouged",
+      "title": "Gouged",
+      "subtitle": "The End of a Fair Price—and What That Means for Your Wallet",
+      "author": "Lindsay Owens",
+      "year": 2026,
+      "about": "Owens, who runs the Groundwork Collaborative, on how companies stopped pricing things at what they cost plus a normal profit, and what that does to a grocery bill. She talked with the show about the book and about Amazon’s Black Friday “discounts” that were not discounts.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-11-27",
+          "guest": "Lindsay Owens",
+          "url": "https://majorityreportradio.com/2026/11/27/12-27-how-corporations-gouge-consumers-amazon-s-fake-black-friday-discounts-w-lindsay-owens/"
+        }
+      ],
+      "libby": {
+        "ebook": "12777092",
+        "audiobook": "12845016"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/1523-1/%7BB6E6080C-7A72-4C49-9222-5792DD7EE2EF%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "american-socialist",
+      "title": "American Socialist",
+      "subtitle": "The Life and Legacy of Eugene V. Debs",
+      "author": "Shawn Gude",
+      "year": 2026,
+      "about": "A biography of Eugene Debs, the railroad worker who became a socialist after the federal government broke the 1894 Pullman strike, and who later ran for president from prison. Gude’s aim is the stretch of American history when socialists held local office across the country.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-11-23",
+          "guest": "Shawn Gude",
+          "url": "https://majorityreportradio.com/2026/11/23/11-23-trump-s-nvidia-intervention-the-roots-of-american-socialism-w-shawn-gude/"
+        }
+      ],
+      "libby": {
+        "audiobook": "13146318"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/5054-1/%7B26C36638-864E-4A86-916D-CD16F87CA083%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "unpolished",
+      "title": "Unpolished",
+      "author": "Jamaal Bowman",
+      "year": 2026,
+      "about": "Bowman’s memoir, which he brought on the show along with his time in Congress and the midterms. It was published in November 2026.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-11-13",
+          "guest": "Jamaal Bowman",
+          "url": "https://majorityreportradio.com/2026/11/13/11-13-van-hollen-challenges-schumer-how-biden-undermined-his-own-agenda-w-jamaal-bowman/"
+        }
+      ],
+      "libby": {},
+      "cover": "",
+      "subtitle": "",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "god-forgives",
+      "title": "God Forgives, Brothers Don't",
+      "subtitle": "The Long March of Military Education and the Making of American Manhood",
+      "author": "Jasper Craven",
+      "year": 2025,
+      "about": "How military schools and military culture have taught a version of American masculinity. The show rebroadcast Craven’s interview on Veterans Day.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-11-12",
+          "guest": "Jasper Craven",
+          "url": "https://ondacast.com/podcast/the-majority-report-with-sam-seder/episode/veteran-s-day-the-military-and-american-masculinity-w-jasper-07582699"
+        }
+      ],
+      "libby": {
+        "ebook": "12450123",
+        "audiobook": "12660088"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/0439-1/%7BC6F3CF85-EFBB-4AFA-9F64-549370174AE7%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "the-blueprint",
+      "title": "The Blueprint",
+      "subtitle": "How Socialism Can Work in the Real World",
+      "author": "Bhaskar Sunkara, Ben Burgis, and Mike Beggs",
+      "year": 2026,
+      "searchAuthor": "Bhaskar Sunkara",
+      "about": "A practical case, from the president of The Nation and two collaborators, for how a socialist program could run: public ownership, planning, and politics that survive contact with a real economy.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-11-09",
+          "guest": "Bhaskar Sunkara and Ben Burgis",
+          "url": "https://majorityreportradio.com/2026/11/09/11-9-schumer-jeffries-on-the-ropes-the-socialist-blueprint-w-bhaskar-sunkara-ben-burgis/"
+        }
+      ],
+      "libby": {},
+      "cover": "https://covers.openlibrary.org/b/id/15212960-L.jpg",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "anti-indian-law",
+      "title": "Federal Anti-Indian Law",
+      "subtitle": "The Legal Entrapment of Indigenous Peoples",
+      "author": "Peter d'Errico",
+      "year": 2022,
+      "searchAuthor": "Peter d'Errico",
+      "about": "D’Errico, a legal scholar, on the body of U.S. law that treats Indigenous nations as something the federal government can manage rather than as nations. The show replayed the conversation on Indigenous Peoples’ Day.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-10-12",
+          "guest": "Peter d'Errico",
+          "url": "https://majorityreportradio.com/2026/10/12/10-12-indigenous-peoples-day-us-law-stealing-indigenous-land-w-peter-derrico/"
+        }
+      ],
+      "libby": {},
+      "cover": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "no-land",
+      "title": "No Land to Stand On",
+      "subtitle": "Notes from Detention",
+      "author": "Mahmoud Khalil",
+      "year": 2026,
+      "about": "Khalil’s notes from ICE detention after he was held for protesting the genocide in Gaza as a student at Columbia.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-10-01",
+          "guest": "Mahmoud Khalil",
+          "url": "https://majorityreportradio.com/2026/10/01/detained-by-ice-for-pro-palestinian-organizing-w-mahmoud-khalil/"
+        }
+      ],
+      "libby": {
+        "ebook": "13145629"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/2390-1/%7B3F2FBA50-CC69-4234-9544-98439EC3106A%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "anti-zionism",
+      "title": "Anti-Zionism",
+      "subtitle": "A Jewish History",
+      "author": "Benjamin Moser",
+      "year": 2026,
+      "about": "A history of Jewish opposition to Zionism, from the Pulitzer-winning biographer of Susan Sontag. Moser’s argument is that anti-Zionism has a long Jewish history, not a recent one.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-09-28",
+          "guest": "Benjamin Moser",
+          "url": "https://www.youtube.com/watch?v=gNVAWw2RA0o"
+        }
+      ],
+      "libby": {
+        "ebook": "12701482",
+        "audiobook": "12776921"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/0111-1/%7B6B0A6142-721B-43ED-B8FE-704B94D679F2%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "veiled-prophet",
+      "title": "The Veiled Prophet",
+      "subtitle": "Secret Societies, White Supremacy, and the Struggles for St. Louis",
+      "author": "Devin Thomas O'Shea",
+      "year": 2026,
+      "about": "The Veiled Prophet Organization, a secret society of St. Louis elites that ran a parade and a debutante ball on top of a white-supremacist civic order, and the people who fought it.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-07-02",
+          "guest": "Devin Thomas O'Shea",
+          "url": "https://www.youtube.com/watch?v=ABAMoxdXI6M"
+        }
+      ],
+      "libby": {
+        "ebook": "12148624"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/6852-1/%7BEADD1898-9C44-4E7C-9170-1585CED58746%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "america-usa",
+      "title": "America, U.S.A.",
+      "subtitle": "How Race Shadows the Nation's Anniversaries",
+      "author": "Eddie S. Glaude Jr.",
+      "year": 2026,
+      "about": "Glaude reads the country’s big birthdays, from 1876 to the 250th in 2026, as moments when the official story gets louder and the truth about race gets pushed aside.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-06-19",
+          "guest": "Eddie S. Glaude Jr.",
+          "url": "https://majorityreportradio.com/2026/06/19/6-19-how-race-shadows-the-nations-anniversaries-w-eddie-glaude-jr/"
+        }
+      ],
+      "libby": {
+        "ebook": "12327424",
+        "audiobook": "12347153"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/0111-1/%7BB1C8FDC7-CB1D-4305-ADBC-FA6F7B270684%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "after-nations",
+      "title": "After Nations",
+      "subtitle": "The Making and Unmaking of a World Order",
+      "author": "Rana Dasgupta",
+      "year": 2026,
+      "about": "Dasgupta on how the nation-state order was built and why he thinks it is coming apart. He talked with the show about the book as it was coming out.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-04-02",
+          "guest": "Rana Dasgupta",
+          "url": "https://www.youtube.com/watch?v=F1UxNSGMQCE"
+        }
+      ],
+      "libby": {},
+      "cover": "",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "jewish-bund",
+      "title": "Here Where We Live Is Our Country",
+      "subtitle": "The Story of the Jewish Bund",
+      "author": "Molly Crabapple",
+      "year": 2026,
+      "about": "A history, in Crabapple’s words and drawings, of the Jewish Labor Bund: the socialist movement in the Russian Empire and then in Poland that fought for Jewish life where Jews already lived, rather than for a state somewhere else.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-03-30",
+          "guest": "Molly Crabapple",
+          "url": "https://www.youtube.com/watch?v=n7xlpkVonqA"
+        }
+      ],
+      "libby": {
+        "ebook": "12097220",
+        "audiobook": "12137360"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/0111-1/%7B18D62EA0-CD17-4783-9CC9-66167B532476%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "bullshit-jobs",
+      "title": "Bullshit Jobs",
+      "subtitle": "A Theory",
+      "author": "David Graeber",
+      "year": 2018,
+      "order": 1,
+      "startHere": true,
+      "about": "Graeber asked people about their work and found a huge number who privately believed their jobs did not need to exist. His case is that a lot of modern work is there to keep people busy and obedient, not because the work needs doing. This is the easiest one to start with, and a good audiobook.",
+      "shelves": [
+        "graeber"
+      ],
+      "libby": {
+        "ebook": "3717566",
+        "audiobook": "3656598"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/0439-1/%7BBBDE6316-9EF2-4A8D-87AA-E7722916ED01%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "appearances": []
+    },
+    {
+      "id": "debt",
+      "title": "Debt",
+      "subtitle": "The First 5,000 Years",
+      "author": "David Graeber",
+      "year": 2011,
+      "order": 2,
+      "startHere": true,
+      "libbyNote": "The audiobook is the updated and expanded edition.",
+      "about": "A history of debt, credit, and money. The usual story says people bartered, then invented money, then invented debt. Graeber says credit came first, and that debt has been a way to justify who owes their life to whom, from ancient temples to modern banks. The Libby audiobook is the updated edition.",
+      "shelves": [
+        "graeber"
+      ],
+      "libby": {
+        "ebook": "2047254",
+        "audiobook": "2398627"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/0111-1/D10/2DD/69/%7BD102DD69-D0B9-4461-A9EC-F2DD110F7583%7DImg400.jpg",
+      "searchAuthor": "",
+      "appearances": []
+    },
+    {
+      "id": "dawn",
+      "title": "The Dawn of Everything",
+      "subtitle": "A New History of Humanity",
+      "author": "David Graeber and David Wengrow",
+      "year": 2021,
+      "order": 3,
+      "startHere": true,
+      "searchAuthor": "David Graeber",
+      "about": "Graeber and the archaeologist David Wengrow retell human history. Their argument is that inequality was not the unavoidable price of farming or cities, and that people have often tried other ways of living and then walked away from them.",
+      "shelves": [
+        "graeber"
+      ],
+      "libby": {
+        "ebook": "5982188",
+        "audiobook": "6011293"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/2390-1/%7BF545BC95-B250-4524-9670-D713A0540266%7DIMG400.JPG",
+      "libbyNote": "",
+      "appearances": []
+    },
+    {
+      "id": "utopia-of-rules",
+      "title": "The Utopia of Rules",
+      "subtitle": "On Technology, Stupidity, and the Secret Joys of Bureaucracy",
+      "author": "David Graeber",
+      "year": 2015,
+      "order": 4,
+      "about": "Why paperwork and rules spread, and how bureaucracy can be a form of power that pretends to be neutral. Shorter than Debt. The Free Library has the audiobook.",
+      "shelves": [
+        "graeber"
+      ],
+      "libby": {
+        "audiobook": "4347002"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/1219-1/D81/AC7/B8/%7BD81AC7B8-1AC2-47FB-A70A-C8D1636A5263%7DImg400.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "appearances": []
+    },
+    {
+      "id": "democracy-project",
+      "title": "The Democracy Project",
+      "subtitle": "A History, a Crisis, a Movement",
+      "author": "David Graeber",
+      "year": 2013,
+      "order": 5,
+      "about": "Graeber’s account of Occupy Wall Street, which he helped start, and of what it would mean to take democracy as something people do in assemblies rather than something they only vote for.",
+      "shelves": [
+        "graeber"
+      ],
+      "libby": {
+        "ebook": "993308"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/0111-1/B21/5E2/2A/%7BB215E22A-710D-4BE7-AFF8-1BE9843A8122%7DImg400.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "appearances": []
+    },
+    {
+      "id": "pirate",
+      "title": "Pirate Enlightenment, or the Real Libertalia",
+      "author": "David Graeber",
+      "year": 2023,
+      "order": 6,
+      "about": "A late, short book, published after his death, about pirates and politics in Madagascar. He treats stories of pirate utopias as a real argument people had about how to live without a king.",
+      "shelves": [
+        "graeber"
+      ],
+      "libby": {
+        "audiobook": "8958978"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/%7B6A0C8BEA-C2B4-4805-8621-D08111DFFC66%7DIMG400.JPG",
+      "subtitle": "",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "appearances": []
+    },
+    {
+      "id": "hidden-truth",
+      "title": "The Ultimate Hidden Truth of the World",
+      "subtitle": "Essays",
+      "author": "David Graeber",
+      "year": 2024,
+      "order": 7,
+      "about": "Essays collected after his death. A way to hear him range across work, debt, play, and politics without committing to one of the long books.",
+      "shelves": [
+        "graeber"
+      ],
+      "libby": {
+        "audiobook": "10478054"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/%7B2469D3AA-9C1A-4D2F-A009-E46E369624FF%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "appearances": []
+    },
+    {
+      "id": "fragments",
+      "title": "Fragments of an Anarchist Anthropology",
+      "author": "David Graeber",
+      "year": 2004,
+      "order": 8,
+      "about": "A short pamphlet. Anthropology already knows about societies that organized themselves without a state. Graeber asks what that knowledge means for people who want to live that way now. The Free Library does not have it on Libby. It is small enough to ask them to buy.",
+      "shelves": [
+        "graeber"
+      ],
+      "libby": {},
+      "cover": "https://covers.openlibrary.org/b/id/738804-L.jpg",
+      "subtitle": "",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "appearances": []
+    },
+    {
+      "id": "selections-prison",
+      "title": "Selections from the Prison Notebooks",
+      "author": "Antonio Gramsci, edited by Quintin Hoare and Geoffrey Nowell-Smith",
+      "year": 1971,
+      "order": 1,
+      "startHere": true,
+      "searchAuthor": "Antonio Gramsci",
+      "about": "This is the book people mean by “read Gramsci.” The notebooks are notes, not a finished book, written in a Fascist prison. This selection is the standard English way in: hegemony, the state, intellectuals, and how a political order comes to feel like common sense.",
+      "shelves": [
+        "gramsci"
+      ],
+      "libby": {},
+      "cover": "https://covers.openlibrary.org/b/id/6290217-L.jpg",
+      "subtitle": "",
+      "libbyNote": "",
+      "appearances": []
+    },
+    {
+      "id": "gramsci-reader",
+      "title": "The Antonio Gramsci Reader",
+      "subtitle": "Selected Writings 1916–1935",
+      "author": "Antonio Gramsci, edited by David Forgacs",
+      "year": 1988,
+      "order": 2,
+      "startHere": true,
+      "searchAuthor": "Antonio Gramsci",
+      "about": "A shorter selection than the Prison Notebooks volume, with Forgacs’s notes. If the big book feels like too much, start here and you still meet the same ideas.",
+      "shelves": [
+        "gramsci"
+      ],
+      "libby": {},
+      "cover": "https://covers.openlibrary.org/b/id/12775571-L.jpg",
+      "libbyNote": "",
+      "appearances": []
+    },
+    {
+      "id": "letters-prison",
+      "title": "Letters from Prison",
+      "author": "Antonio Gramsci",
+      "year": 1947,
+      "order": 3,
+      "searchAuthor": "Antonio Gramsci",
+      "about": "Letters to his family from jail. This is the person, not only the theory: his health, his son, and the effort to keep thinking while the Fascist state tried to stop his brain from working. Often the best one to listen to.",
+      "shelves": [
+        "gramsci"
+      ],
+      "libby": {},
+      "cover": "https://covers.openlibrary.org/b/id/9105162-L.jpg",
+      "subtitle": "",
+      "libbyNote": "",
+      "startHere": false,
+      "appearances": []
+    },
+    {
+      "id": "southern-question",
+      "title": "The Southern Question",
+      "author": "Antonio Gramsci",
+      "year": 1926,
+      "order": 4,
+      "searchAuthor": "Antonio Gramsci",
+      "about": "A shorter essay from before prison. Gramsci asks why the industrial north of Italy and the rural south stayed divided, and how that split was used politically. It is the clearest short piece on why a movement that ignores the countryside fails.",
+      "shelves": [
+        "gramsci"
+      ],
+      "libby": {},
+      "cover": "https://covers.openlibrary.org/b/id/10362196-L.jpg",
+      "subtitle": "",
+      "libbyNote": "",
+      "startHere": false,
+      "appearances": []
+    },
+    {
+      "id": "prison-notebooks-1",
+      "title": "Prison Notebooks, Volume 1",
+      "author": "Antonio Gramsci, edited by Joseph A. Buttigieg",
+      "year": 1992,
+      "order": 5,
+      "searchAuthor": "Antonio Gramsci",
+      "about": "The start of the full scholarly English edition, in the order Gramsci wrote the notebooks, with Buttigieg’s notes. Read this after the selections, when you want the notebooks themselves rather than the greatest hits.",
+      "shelves": [
+        "gramsci"
+      ],
+      "libby": {},
+      "cover": "https://covers.openlibrary.org/b/id/144318-L.jpg",
+      "subtitle": "",
+      "libbyNote": "",
+      "startHere": false,
+      "appearances": []
+    },
+    {
+      "id": "cultural-writings",
+      "title": "Selections from Cultural Writings",
+      "author": "Antonio Gramsci",
+      "year": 1985,
+      "order": 6,
+      "searchAuthor": "Antonio Gramsci",
+      "about": "Gramsci on folklore, language, popular novels, and theater. This is where his claim gets concrete: culture is not decoration. It is one of the ways people learn their place.",
+      "shelves": [
+        "gramsci"
+      ],
+      "libby": {},
+      "cover": "https://covers.openlibrary.org/b/id/9993750-L.jpg",
+      "subtitle": "",
+      "libbyNote": "",
+      "startHere": false,
+      "appearances": []
+    },
+    {
+      "id": "further-selections",
+      "title": "Further Selections from the Prison Notebooks",
+      "author": "Antonio Gramsci, edited by Derek Boothman",
+      "year": 1995,
+      "order": 7,
+      "searchAuthor": "Antonio Gramsci",
+      "about": "More of the notes that did not fit in the first English selection, including philosophy and his writing on Americanism and Fordism. A second pass, not a starting point.",
+      "shelves": [
+        "gramsci"
+      ],
+      "libby": {},
+      "cover": "https://covers.openlibrary.org/b/id/615241-L.jpg",
+      "subtitle": "",
+      "libbyNote": "",
+      "startHere": false,
+      "appearances": []
+    },
+    {
+      "id": "political-writings",
+      "title": "Selections from Political Writings",
+      "subtitle": "1910–1920 and 1921–1926",
+      "author": "Antonio Gramsci",
+      "year": 1977,
+      "order": 8,
+      "searchAuthor": "Antonio Gramsci",
+      "about": "Journalism and party writing from before prison: the factory councils in Turin, the war, and the early Italian Communist Party. Two volumes. This is Gramsci as an organizer, before the notebooks.",
+      "shelves": [
+        "gramsci"
+      ],
+      "libby": {},
+      "cover": "",
+      "libbyNote": "",
+      "startHere": false,
+      "appearances": []
+    },
+    {
+      "id": "we-survived-the-night",
+      "title": "We Survived the Night",
+      "subtitle": "",
+      "author": "Julian Brave NoiseCat",
+      "year": 2025,
+      "about": "A memoir told as a Coyote story. NoiseCat starts from his father, found as a newborn in the incinerator of St. Joseph’s Mission, a Catholic residential school, and writes about what it took for that family to still be here.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2025-10-13",
+          "guest": "Julian Brave NoiseCat",
+          "url": "https://www.democracynow.org/2025/10/13/julian_noisecat_we_survived_the_night"
+        }
+      ],
+      "libby": {
+        "ebook": "11568565",
+        "audiobook": "11597887"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/0111-1/%7B7EFA07F5-4422-4A84-B8BF-03A76B61C0BC%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "enshittification",
+      "title": "Enshittification",
+      "subtitle": "Why Everything Suddenly Got Worse and What to Do About It",
+      "author": "Cory Doctorow",
+      "year": 2025,
+      "about": "Doctorow’s name for a pattern. A platform is good to you, then locks you in, then squeezes the businesses that depend on it, and finally hands what is left to shareholders. The second half is what to do about it.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2025-10-10",
+          "guest": "Cory Doctorow",
+          "url": "https://www.democracynow.org/2025/10/10/cory_doctorow"
+        }
+      ],
+      "libby": {
+        "ebook": "11424037",
+        "audiobook": "11462916"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/2390-1/%7B468D773B-CA1D-4F6B-8E3F-BC06948BE3B9%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "here-comes-the-sun",
+      "title": "Here Comes the Sun",
+      "subtitle": "A Last Chance for the Climate and a Fresh Chance for Civilization",
+      "author": "Bill McKibben",
+      "year": 2025,
+      "about": "Solar and wind are already the cheapest power. McKibben’s case is that it is too late to stop the warming already locked in, and still possible to cut tenths of a degree if that cheap power actually gets built.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2025-09-10",
+          "guest": "Bill McKibben",
+          "url": "https://www.democracynow.org/2025/9/10/bill_mckibben"
+        }
+      ],
+      "libby": {
+        "ebook": "11666946"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/0044-1/%7BEF640EED-F6BD-4139-B721-7B4FEAC93CE0%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "master-plan",
+      "title": "Master Plan",
+      "subtitle": "The Hidden Plot to Legalize Corruption in America",
+      "author": "David Sirota",
+      "year": 2025,
+      "about": "From the Powell Memo through Citizens United to the cases that narrowed bribery until almost nothing counts. Sirota’s history of the project to make corruption legal by calling money speech.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2025-10-28",
+          "guest": "David Sirota",
+          "url": "https://www.democracynow.org/2025/10/28/david_sirota"
+        }
+      ],
+      "libby": {},
+      "cover": "",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "fascism-or-genocide",
+      "title": "Fascism or Genocide",
+      "subtitle": "How a Decade of Political Disorder Broke American Politics",
+      "author": "Ross Barkan",
+      "year": 2025,
+      "about": "Barkan’s account of a decade when American politics stopped holding, written around the rise of a democratic socialist in New York and the choice he says the country was being handed.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2025-10-23",
+          "guest": "Ross Barkan",
+          "url": "https://www.democracynow.org/2025/10/23/ross_barkan"
+        }
+      ],
+      "libby": {},
+      "cover": "https://covers.openlibrary.org/b/id/14841740-L.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "little-red-barns",
+      "title": "Little Red Barns",
+      "subtitle": "Hiding the Truth, from Farm to Fable",
+      "author": "Will Potter",
+      "year": 2025,
+      "about": "Factory farms, the laws that treat photographing them as a crime, and the habits of secrecy Potter says those laws train.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2025-09-24",
+          "guest": "Will Potter",
+          "url": "https://www.democracynow.org/2025/9/24/little_red_barns_author_will_potter"
+        }
+      ],
+      "libby": {},
+      "cover": "",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "blackshirts-and-reds",
+      "title": "Blackshirts and Reds",
+      "subtitle": "Rational Fascism and the Overthrow of Communism",
+      "author": "Michael Parenti",
+      "year": 1997,
+      "about": "The one people hand each other. Parenti argues that fascism was a practical way to protect wealth, and that the usual story of communist governments leaves out what they did for ordinary people and what was done to destroy them.",
+      "shelves": [
+        "parenti"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "5758418",
+        "audiobook": "7017864"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/6852-1/A8D/1E7/BA/%7BA8D1E7BA-8792-463D-83AF-888A3F67A4FC%7DImg400.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": true,
+      "order": 1
+    },
+    {
+      "id": "against-empire",
+      "title": "Against Empire",
+      "subtitle": "A Brilliant Exposé of the Brutal Realities of U.S. Global Domination",
+      "author": "Michael Parenti",
+      "year": 1995,
+      "about": "His case that the United States is an empire, and that the wars get described as mistakes or rescue missions. The Free Library copy is the audiobook.",
+      "shelves": [
+        "parenti"
+      ],
+      "appearances": [],
+      "libby": {
+        "audiobook": "12563808"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/2343-1/%7B446058A0-C33D-4192-9ADA-AA85EEAD1D90%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": true,
+      "order": 2
+    },
+    {
+      "id": "democracy-for-the-few",
+      "title": "Democracy for the Few",
+      "subtitle": "",
+      "author": "Michael Parenti",
+      "year": 1974,
+      "about": "His textbook on American government. The title is the argument: elections happen, and the people who already have the money and the offices keep them.",
+      "shelves": [
+        "parenti"
+      ],
+      "appearances": [],
+      "libby": {},
+      "cover": "https://covers.openlibrary.org/b/id/4345538-L.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": true,
+      "order": 3
+    },
+    {
+      "id": "assassination-of-julius-caesar",
+      "title": "The Assassination of Julius Caesar",
+      "subtitle": "A People's History of Ancient Rome",
+      "author": "Michael Parenti",
+      "year": 2003,
+      "about": "Rome from below. Parenti reads the assassination as the rich striking back at reforms that were going to the poor, not as a tragedy about one tyrant.",
+      "shelves": [
+        "parenti"
+      ],
+      "appearances": [],
+      "libby": {
+        "audiobook": "6787035"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/1219-1/959/995/0F/%7B9599950F-FA99-4708-A8FF-2E030899139E%7DImg400.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 4
+    },
+    {
+      "id": "to-kill-a-nation",
+      "title": "To Kill a Nation",
+      "subtitle": "The Attack on Yugoslavia",
+      "author": "Michael Parenti",
+      "year": 2000,
+      "about": "His account of the NATO bombing of Yugoslavia, and of the story told about why it happened.",
+      "shelves": [
+        "parenti"
+      ],
+      "appearances": [],
+      "libby": {
+        "audiobook": "10295387"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/1219-1/%7B25BE0E80-295D-41B8-9B0B-37ECCA2F014B%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 5
+    },
+    {
+      "id": "inventing-reality",
+      "title": "Inventing Reality",
+      "subtitle": "The Politics of the News Media",
+      "author": "Michael Parenti",
+      "year": 1986,
+      "about": "How the news decides what counts as real. This is Parenti on media, the book that sits next to Manufacturing Consent.",
+      "shelves": [
+        "parenti"
+      ],
+      "appearances": [],
+      "libby": {},
+      "cover": "https://covers.openlibrary.org/b/id/4994578-L.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 6
+    },
+    {
+      "id": "jakarta-method",
+      "title": "The Jakarta Method",
+      "subtitle": "Washington's Anticommunist Crusade and the Mass Murder Program That Shaped Our World",
+      "author": "Vincent Bevins",
+      "year": 2020,
+      "about": "The US-backed killing of communists and alleged communists in Indonesia after 1965, and the way that method was reused in other countries.",
+      "because": "Because it is the mass killing behind Alfred McCoy’s Cold War on Five Continents: Indonesia after 1965, and the method Washington reused.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "4941282",
+        "audiobook": "5284337"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/0017-1/%7B86087E45-533F-4236-AAE5-6616F95DDCF9%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 1
+    },
+    {
+      "id": "hundred-years-war-palestine",
+      "title": "The Hundred Years' War on Palestine",
+      "subtitle": "A History of Settler Colonialism and Resistance, 1917–2017",
+      "author": "Rashid Khalidi",
+      "year": 2020,
+      "about": "A century of settler colonialism in Palestine, told as a war that did not start in the current news cycle.",
+      "because": "Because it is the history under Ungrounding, Fire in Every Direction, and No Land to Stand On.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "4322352",
+        "audiobook": "4300877"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/2390-1/%7B144FC8EC-F289-4965-ADB9-3802D6D34D1A%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 2
+    },
+    {
+      "id": "question-of-palestine",
+      "title": "The Question of Palestine",
+      "subtitle": "",
+      "author": "Edward W. Said",
+      "year": 1979,
+      "about": "Said’s account of how Palestine was taken, and of how the people who lived there were written out of the story.",
+      "because": "Because the Palestine books already on this shelf are still in an argument Said started here.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "2335227",
+        "audiobook": "11256177"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/0111-1/%7B6C640AFF-DC1A-420C-AA47-D87030F3B8C9%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 3
+    },
+    {
+      "id": "shock-doctrine",
+      "title": "The Shock Doctrine",
+      "subtitle": "The Rise of Disaster Capitalism",
+      "author": "Naomi Klein",
+      "year": 2007,
+      "about": "How governments and companies use a disaster, a war, or a crash to pass the economic program people would refuse in ordinary time.",
+      "because": "Because End Times Fascism is Naomi Klein’s later book. This is the earlier one, on how a disaster gets used.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "515043",
+        "audiobook": "893713"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/2390-1/%7B64264BEE-694C-4C84-9B50-01308C85A9DB%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 4
+    },
+    {
+      "id": "indigenous-peoples-history",
+      "title": "An Indigenous Peoples' History of the United States",
+      "subtitle": "",
+      "author": "Roxanne Dunbar-Ortiz",
+      "year": 2014,
+      "about": "United States history told as settlement. Dunbar-Ortiz follows the policies, the wars, and the laws that took the land.",
+      "because": "Because Federal Anti-Indian Law and We Survived the Night sit on top of this history.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "1646691",
+        "audiobook": "2030672"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/0111-1/B7C/75F/06/%7BB7C75F06-73F8-4590-9184-492AB6F1B2C2%7DImg400.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 5
+    },
+    {
+      "id": "our-history-is-the-future",
+      "title": "Our History Is the Future",
+      "subtitle": "Standing Rock Versus the Dakota Access Pipeline, and the Long Tradition of Indigenous Resistance",
+      "author": "Nick Estes",
+      "year": 2019,
+      "about": "Standing Rock, told as one camp in a much older Indigenous resistance to dams, pipelines, and the taking of the river.",
+      "because": "Because Standing Rock belongs with Federal Anti-Indian Law and We Survived the Night.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "4258144"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/0111-1/%7B4F964B3D-8259-4DF9-A8F9-148539B3DD5F%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 6
+    },
+    {
+      "id": "black-liberation",
+      "title": "From #BlackLivesMatter to Black Liberation",
+      "subtitle": "",
+      "author": "Keeanga-Yamahtta Taylor",
+      "year": 2016,
+      "about": "How a movement against police violence became a demand for Black liberation, and what still blocks that demand.",
+      "because": "Because it is the movement history next to Eddie Glaude’s America, U.S.A. and Kings and Pawns.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "2565077",
+        "audiobook": "2740027"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/2363-1/%7B6F4EB541-BA4E-45CB-B443-3B56DE6E160E%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 7
+    },
+    {
+      "id": "how-europe-underdeveloped-africa",
+      "title": "How Europe Underdeveloped Africa",
+      "subtitle": "",
+      "author": "Walter Rodney",
+      "year": 1972,
+      "about": "Rodney’s argument that Europe did not find Africa poor. The colonial economy made it poor, and kept the profit.",
+      "because": "Because empire, in this book, is how Europe made Africa poor. It belongs with Cold War on Five Continents and with Gramsci on the south.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "3924201",
+        "audiobook": "4377135"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/0111-1/CC1/6A7/DA/%7BCC16A7DA-2DA2-4CCF-B7BE-481FEFB6C960%7DImg400.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 8
+    },
+    {
+      "id": "open-veins",
+      "title": "Open Veins of Latin America",
+      "subtitle": "Five Centuries of the Pillage of a Continent",
+      "author": "Eduardo Galeano",
+      "year": 1971,
+      "about": "Five centuries of gold, sugar, coffee, and debt leaving Latin America. Galeano writes it as a history of extraction.",
+      "because": "Because Latin America here is five centuries of extraction. Read it with Cold War on Five Continents.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "1374780"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/4120-1/%7BA615C1CC-1C28-4D44-9958-2A3317F29BA5%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 9
+    },
+    {
+      "id": "wretched-of-the-earth",
+      "title": "The Wretched of the Earth",
+      "subtitle": "",
+      "author": "Frantz Fanon",
+      "year": 1961,
+      "about": "Colonial rule from the side of the colonized: the violence that holds it, and what independence still has to undo.",
+      "because": "Because colonial rule looks different from the side of the colonized. It belongs with Gramsci and with the Palestine books already here.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "1274866",
+        "audiobook": "11151840"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/6852-1/%7B7B33DC1A-634D-4B4B-96B0-A2D6AD192221%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 10
+    },
+    {
+      "id": "freedom-constant-struggle",
+      "title": "Freedom Is a Constant Struggle",
+      "subtitle": "Ferguson, Palestine, and the Foundations of a Movement",
+      "author": "Angela Y. Davis",
+      "year": 2016,
+      "about": "Short talks and interviews that put Ferguson, Palestine, and the prison next to each other and treat them as one fight.",
+      "because": "Because Ferguson and Palestine share one short book. It ties America, U.S.A. to the Gaza books already on this shelf.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "2286226",
+        "audiobook": "2945819"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/2363-1/%7B601B2B6C-74DD-4C1C-883C-D437578BB757%7DIMG400.JPG",
+      "searchAuthor": "Angela Y. Davis",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 11
+    },
+    {
+      "id": "caliban-and-the-witch",
+      "title": "Caliban and the Witch",
+      "subtitle": "Women, the Body and Primitive Accumulation",
+      "author": "Silvia Federici",
+      "year": 2004,
+      "about": "The witch hunts, the enclosure of land, and the new control of women’s bodies, told as the beginning of capitalist work.",
+      "because": "Because Graeber’s books on debt and bullshit jobs have a history. This is the one about women, the body, and the start of that work.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "audiobook": "12948513"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/5505-1/%7B8E56F79A-07FD-47C6-B709-3FBB9BAD88BE%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 12
+    },
+    {
+      "id": "brief-history-neoliberalism",
+      "title": "A Brief History of Neoliberalism",
+      "subtitle": "",
+      "author": "David Harvey",
+      "year": 2005,
+      "about": "How the last fifty years were rebuilt around markets, debt, and a smaller public claim on wealth. The Free Library copy is the audiobook.",
+      "because": "Because Gouged, Bullshit Jobs, and The Blueprint are all living in the economic order this book explains.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "audiobook": "3293663"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/1219-1/9CE/124/1B/%7B9CE1241B-5A7A-46D3-AE90-77DE66408771%7DImg400.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 13
+    },
+    {
+      "id": "end-of-the-myth",
+      "title": "The End of the Myth",
+      "subtitle": "From the Frontier to the Border Wall in the Mind of America",
+      "author": "Greg Grandin",
+      "year": 2019,
+      "about": "The frontier as the American story, from expansion across the continent to the border wall.",
+      "because": "Because the frontier story runs from expansion to the border wall. It belongs with America, U.S.A. and with the empire books.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "3602391",
+        "audiobook": "3946590"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/2390-1/5B3/A22/91/%7B5B3A2291-12AA-43D2-B4A0-E224AC755C52%7DImg400.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 14
+    },
+    {
+      "id": "peoples-history",
+      "title": "A People's History of the United States",
+      "subtitle": "1492 to Present, Revised and Updated Edition",
+      "author": "Howard Zinn",
+      "year": 1980,
+      "about": "The country told from the side of the people who did the work and fought the wars, rather than from the side of the offices.",
+      "because": "Because Parenti’s people’s histories, and Kings and Pawns, are this kind of book. This is the long one.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "2405061",
+        "audiobook": "265912"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/0293-1/%7BC4F2F223-9B52-4793-BC7A-885A19CE530A%7DIMG400.JPG",
+      "searchAuthor": "Howard Zinn",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 15
+    },
+    {
+      "id": "manufacturing-consent",
+      "title": "Manufacturing Consent",
+      "subtitle": "The Political Economy of the Mass Media",
+      "author": "Edward S. Herman and Noam Chomsky",
+      "year": 1988,
+      "about": "How the news filters a story before you hear it: ownership, advertising, sources, flak, and a shared enemy.",
+      "because": "Because a daily Democracy Now habit is the other half of this argument, and so is Parenti’s Inventing Reality.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "592470",
+        "audiobook": "3238841"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/0111-1/DA4/A9D/FF/%7BDA4A9DFF-48CC-4368-A778-D19C9994E76E%7DImg400.jpg",
+      "searchAuthor": "Noam Chomsky",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 16
+    },
+    {
+      "id": "elite-capture",
+      "title": "Elite Capture",
+      "subtitle": "How the Powerful Took Over Identity Politics (And Everything Else)",
+      "author": "Olúfẹ́mi O. Táíwò",
+      "year": 2022,
+      "about": "How a politics that starts with the people most harmed can be taken over by the institutions that already have the power.",
+      "because": "Because The Blueprint, Graeber, and Gramsci are about who holds power. This is what happens when a politics of identity gets taken over by those same people.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "8035124",
+        "audiobook": "9157503"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/6852-1/%7B23CF4DCE-017A-4483-84B7-1E66A04950E7%7DIMG400.JPG",
+      "searchAuthor": "Olufemi Taiwo",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 17
+    },
+    {
+      "id": "surveillance-capitalism",
+      "title": "The Age of Surveillance Capitalism",
+      "subtitle": "The Fight for a Human Future at the New Frontier of Power",
+      "author": "Shoshana Zuboff",
+      "year": 2019,
+      "about": "How the big tech companies turned private life into a raw material, and then into a way to predict and steer what people do.",
+      "because": "Because Empire of AI, Enshittification, and Love Machines are the later chapters. This is the book that named the system.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "3051044",
+        "audiobook": "3063955"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/0017-1/101/A53/04/%7B101A5304-CA07-4629-84B6-EE6F0A2B0EDC%7DImg400.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 18
+    },
+    {
+      "id": "darker-nations",
+      "title": "The Darker Nations",
+      "subtitle": "A People's History of the Third World",
+      "author": "Vijay Prashad",
+      "year": 2007,
+      "about": "The Third World as a political project: Bandung, the non-aligned countries, and what happened to that project. The Free Library copy is the audiobook.",
+      "because": "Because the Third World here is a project, not a region. It belongs with Cold War on Five Continents and with Gramsci.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "audiobook": "6197927"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/1219-1/25B/2B7/17/%7B25B2B717-6721-4BAC-AEEA-E7CCE1F86418%7DImg400.jpg",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 19
+    },
+    {
+      "id": "perfect-victims",
+      "title": "Perfect Victims",
+      "subtitle": "And the Politics of Appeal",
+      "author": "Mohammed El-Kurd",
+      "year": 2025,
+      "about": "What Palestinians are asked to perform in order to be believed, and who that performance is for.",
+      "because": "Because Baconi, Khalil, and Weizman write about the place. This one is about what it costs Palestinians to be believed.",
+      "shelves": [
+        "recommended"
+      ],
+      "appearances": [],
+      "libby": {
+        "ebook": "11382257",
+        "audiobook": "11689074"
+      },
+      "cover": "https://img3.od-cdn.com/ImageType-400/6852-1/%7BD7BC7134-27D9-4537-93AD-DE922CB6EDB4%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 20
+    }
+  ]
+}

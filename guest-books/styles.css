@@ -1,0 +1,493 @@
+:root {
+  --ink: #1c1612;
+  --muted: #5e534c;
+  --paper: #f4efe6;
+  --card: #fffaf3;
+  --line: rgba(28, 22, 18, 0.1);
+  --wine: #5c1824;
+  --wine-2: #7a2433;
+  --gold: #f3d27a;
+  --tap: 44px;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  min-height: 100dvh;
+}
+
+button, input, a { font: inherit; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+  background: var(--wine);
+  color: #f8efe6;
+}
+
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.titles { min-width: 0; flex: 1; }
+
+.view-toggle {
+  display: flex;
+  flex: 0 0 auto;
+  border: 1px solid rgba(248, 239, 230, 0.4);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.view-toggle button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: #f8efe6;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+.view-toggle button[aria-pressed="true"] {
+  background: var(--gold);
+  color: var(--wine);
+}
+
+.titles h1 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.titles p {
+  margin: 2px 0 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  opacity: 0.82;
+}
+
+.search {
+  display: block;
+  margin-top: 10px;
+}
+
+.search input {
+  width: 100%;
+  min-height: var(--tap);
+  border: 0;
+  border-radius: 12px;
+  padding: 0 14px;
+  background: rgba(255, 250, 243, 0.95);
+  color: var(--ink);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 1rem;
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  margin: 10px -16px 0;
+  padding: 0 16px 2px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chips::-webkit-scrollbar { display: none; }
+
+.chip {
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(248, 239, 230, 0.35);
+  background: transparent;
+  color: #f8efe6;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.84rem;
+  font-weight: 600;
+  touch-action: manipulation;
+}
+
+.chip[aria-selected="true"] {
+  background: var(--gold);
+  color: var(--wine);
+  border-color: var(--gold);
+}
+
+main {
+  padding: 14px 16px 24px;
+}
+
+.loading, .empty {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.blurb {
+  margin: 0 0 16px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.section { margin: 0 0 22px; }
+
+.section h2,
+.author-line {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.is-many .section { margin-bottom: 14px; }
+
+.is-many .section h2,
+.is-many .author-line {
+  margin-bottom: 6px;
+  font-size: 1rem;
+}
+
+.author-card {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #efe4d4;
+}
+
+.author-card h2 {
+  margin: 0 0 4px;
+  font-size: 1.2rem;
+}
+
+.author-card .years {
+  margin: 0 0 8px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.author-card p {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+}
+
+.book {
+  display: grid;
+  grid-template-columns: 86px 1fr;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.cover, .cover-fallback {
+  width: 86px;
+  height: 128px;
+  border-radius: 6px;
+  box-shadow: 0 8px 16px rgba(28, 22, 18, 0.16);
+}
+
+.cover {
+  object-fit: cover;
+  background: #e7dccb;
+  display: block;
+}
+
+.cover-fallback {
+  display: flex;
+  align-items: flex-end;
+  padding: 8px;
+  background:
+    linear-gradient(160deg, #7a2433, #2a1216 70%);
+  color: #f8efe6;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.book-body { min-width: 0; }
+
+.book-collapsed {
+  display: block;
+  padding: 0;
+  margin: 0 0 6px;
+}
+
+.book-summary {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 10px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  touch-action: manipulation;
+}
+
+.book-collapsed .cover,
+.book-collapsed .cover-fallback {
+  width: 34px;
+  height: 50px;
+  box-shadow: none;
+}
+
+.book-collapsed .cover-fallback {
+  padding: 3px;
+  font-size: 0.55rem;
+}
+
+.book-summary-text { min-width: 0; }
+
+.book-summary-title,
+.book-summary-author {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.book-summary-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.book-summary-author {
+  margin-top: 2px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.book-summary-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.saved-mark {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wine);
+  background: var(--gold);
+  border-radius: 999px;
+  padding: 3px 6px;
+}
+
+.chevron {
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  transform: rotate(45deg);
+}
+
+.book-collapsed.is-open .chevron {
+  transform: rotate(-135deg);
+  margin-top: 4px;
+}
+
+.book-detail {
+  padding: 0 12px 12px;
+  border-top: 1px solid var(--line);
+}
+
+.book-detail .sub { margin-top: 10px; }
+
+.book-detail .actions { margin-top: 10px; }
+
+.kicker {
+  margin: 0 0 4px;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--wine-2);
+}
+
+.book h3 {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.2;
+}
+
+.sub {
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.byline {
+  margin: 6px 0 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.86rem;
+}
+
+.because {
+  margin: 8px 0 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--wine-2);
+}
+
+.about {
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.heard {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.82rem;
+}
+
+.heard a {
+  color: var(--wine);
+  font-weight: 700;
+}
+
+.note {
+  margin: 6px 0 0;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actions a, .save {
+  flex: 1 1 auto;
+  min-height: var(--tap);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  touch-action: manipulation;
+}
+
+.actions a {
+  background: var(--wine);
+  color: #fffaf3;
+}
+
+.actions a.hoopla {
+  background: #16324f;
+}
+
+.save {
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+
+.save[aria-pressed="true"] {
+  background: var(--gold);
+  border-color: transparent;
+}
+
+.library {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #efe4d4;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+
+.library summary {
+  cursor: pointer;
+  font-weight: 700;
+  min-height: 32px;
+}
+
+.library p { margin: 8px 0; color: var(--muted); }
+
+.library-row {
+  display: flex;
+  gap: 8px;
+}
+
+.library input {
+  flex: 1;
+  min-height: var(--tap);
+  border: 0;
+  border-radius: 10px;
+  padding: 0 12px;
+  background: #fffaf3;
+  color: var(--ink);
+  font-size: 1rem;
+}
+
+.library button {
+  min-height: var(--tap);
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--wine);
+  color: #fffaf3;
+  font-weight: 700;
+}
+
+.app-version { color: var(--muted); }
