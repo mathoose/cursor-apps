@@ -68,10 +68,11 @@ LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
 DESCRIPTION:Outdoor skating on the west side of City Hall. Sessions are tim
  ed.\nPrice: $8–$10\nAdmission is $8 for age 10 and under and $10 for age
   11 and older. Skate rental is $11. Sessions last 90 minutes\; book ahead.
-  The page also notes a weather closure on Nov 26\, which has passed.\nTick
- ets: https://centercityphila.org/explore/dilworth-park-winter/rink/\nWebsi
- te: https://centercityphila.org/explore/dilworth-park-winter/rink/\nSource
- : https://centercityphila.org/explore/dilworth-park-winter/rink/
+  A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skati
+ ng aids are $10 per hour for children 10 and under\, based on availability
+ .\nTickets: https://centercityphila.org/explore/dilworth-park-winter/rink/
+ \nWebsite: https://centercityphila.org/explore/dilworth-park-winter/rink/\
+ nSource: https://centercityphila.org/explore/dilworth-park-winter/rink/
 URL:https://centercityphila.org/explore/dilworth-park-winter/rink/
 STATUS:CONFIRMED
 END:VEVENT
@@ -85,15 +86,55 @@ LOCATION:Independence Blue Cross RiverRink\, 101 S Columbus Boulevard\, Phi
  ladelphia\, PA 19106
 DESCRIPTION:Skating\, fire pits\, and the holiday tree on the Delaware\, th
  rough Feb 28.\nPrice: Free to enter\nWalking in is free. Skating is $5 and
-  skate rental is $12. Sessions are up to 90 minutes\, and the ice closes 3
- 0 minutes before the grounds close. Reserve ahead. These are the regular h
- ours from the season announcement\; the longer holiday schedule starts Dec
-  19.\nTickets: https://www.delawareriverwaterfront.com/where-to-go/blue-cr
- oss-riverrink-winterfest/ice-skating-tickets\nWebsite: https://www.delawar
- eriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest\nSource: 
- https://news.ibx.com/newsroom/press-release/ibx-riverrink-winterfest-2026/
+  skate rental is $12. Reserve ahead. These are the regular hours from the 
+ season announcement\; the longer holiday schedule starts Dec 19. Independe
+ nce Blue Cross members get free skate admission for themselves and up to t
+ hree guests with a member ID. Military personnel and first responders get 
+ the same in person with a valid ID. Skate rental is not included.\nTickets
+ : https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink
+ -winterfest/ice-skating-tickets\nWebsite: https://www.delawareriverwaterfr
+ ont.com/where-to-go/blue-cross-riverrink-winterfest\nSource: https://news.
+ ibx.com/newsroom/press-release/ibx-riverrink-winterfest-2026/
 URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
  k-winterfest
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:boathouse-lights-20261209@mathoose-local-events
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/New_York:20261209T164500
+DTEND;TZID=America/New_York:20261210T072000
+SUMMARY:Boathouse Row holiday lights
+LOCATION:Boathouse Row\, Boathouse Row\, Philadelphia\, PA
+DESCRIPTION:The boathouses on the Schuylkill change holiday colors each nig
+ ht\, from sunset to sunrise.\nPrice: Free\nFairmount Park Conservancy\, wi
+ th Philadelphia Parks and Recreation\, says every lighting runs from sunse
+ t to sunrise\, beginning around 4:45 PM and ending around 7:20 AM. Those a
+ re the clock times used here. Dec 4 through Dec 11 the row shows Hanukkah 
+ lights\, blue and white. No admission is listed.\nTickets: Walk by\nWebsit
+ e: https://myphillypark.org/boathouse-row-lights-celebrate-the-winter-holi
+ days/\nSource: https://myphillypark.org/boathouse-row-lights-celebrate-the
+ -winter-holidays/
+URL:https://myphillypark.org/boathouse-row-lights-celebrate-the-winter-holi
+ days/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:boardroom-tasting-20261209@mathoose-local-events
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/New_York:20261209T170000
+DTEND;TZID=America/New_York:20261209T193000
+SUMMARY:Boardroom Spirits tasting at Christmas Village
+LOCATION:Christmas Village at LOVE Park\, 1500 Arch Street\, Philadelphia\,
+  PA 19102
+DESCRIPTION:A ticketed cocktail tasting inside Christmas Village.\nPrice: T
+ ickets required\nVisit Philadelphia says Boardroom Spirits offers a ticket
+ ed tasting of sweet sips. The page does not list the dollar price.\nTicket
+ s: See Village page\nWebsite: https://www.visitphilly.com/things-to-do/att
+ ractions/christmas-village-in-philadelphia/\nSource: https://www.visitphil
+ ly.com/things-to-do/attractions/christmas-village-in-philadelphia/
+URL:https://www.visitphilly.com/things-to-do/attractions/christmas-village-
+ in-philadelphia/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -105,12 +146,11 @@ SUMMARY:Electrical Spectacle at Franklin Square
 LOCATION:Franklin Square\, 200 N 6th Street\, Philadelphia\, PA 19106
 DESCRIPTION:Free PECO light show in the square\, a short walk east of City 
  Hall.\nPrice: Free\nThe light show is free\, every 30 minutes from 5:00 PM
-  until close. The square is open 10:00 AM–9:00 PM on these dates (8:00 P
- M on Dec 24 and 31\; closed Thanksgiving\, Christmas\, and New Year’s Da
- y). Mini golf\, the carousel\, food\, and street curling cost extra. Stree
- t curling is $40 per 30-minute session for up to 8 players.\nTickets: Walk
-  in\nWebsite: https://historicphiladelphia.org/events/electrical-spectacle
- /\nSource: https://historicphiladelphia.org/events/electrical-spectacle/
+  until close. Historic Philadelphia lists it nightly from Nov 19 through J
+ an 3\, 5:00–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is closed
+  Dec 25 and Jan 1.\nTickets: Walk in\nWebsite: https://historicphiladelphi
+ a.org/events/electrical-spectacle/\nSource: https://historicphiladelphia.o
+ rg/events/electrical-spectacle/
 URL:https://historicphiladelphia.org/events/electrical-spectacle/
 STATUS:CONFIRMED
 END:VEVENT
@@ -124,14 +164,15 @@ LOCATION:Miracle on South 13th Street\, 1600 block of S 13th Street\, betwe
  en Tasker and Morris\, Philadelphia\, PA
 DESCRIPTION:The resident light display on the 1600 block of South 13th\, in
  side the South Philly end of the walk.\nPrice: Free\n6abc reported the lig
- hts come on at 5:00 PM every night through New Year’s Day\, after the No
- v 29 switch-on. Philadelphia Newsroom\, citing the block’s Facebook page
- \, gives closing times of 10:00 PM Sunday–Thursday and 11:00 PM Friday
- –Saturday. Walk or take the B to Tasker-Morris. The block asks people no
- t to drive through.\nTickets: Walk in\nWebsite: https://6abc.com/post/resi
- dents-flip-switch-kick-off-classic-south-philadelphia-light-display/200993
- 84/\nSource: https://philadelphianewsroom.com/2026/11/25/phillys-miracle-o
- n-south-13th-street-opens-with-block-party-on-nov-28/
+ hts come on at 5:00 PM every night through New Year’s Day. Philadelphia 
+ Newsroom\, citing the block’s Facebook page\, gives hours of 5:00–10:0
+ 0 PM Sunday–Thursday and 5:00–11:00 PM Friday–Saturday\, from Nov 28
+  through Jan 1. The block asks visitors to use public transportation when 
+ they can\, so the street does not get overcrowded.\nTickets: Walk in\nWebs
+ ite: https://6abc.com/post/residents-flip-switch-kick-off-classic-south-ph
+ iladelphia-light-display/20099384/\nSource: https://philadelphianewsroom.c
+ om/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-
+ on-nov-28/
 URL:https://6abc.com/post/residents-flip-switch-kick-off-classic-south-phil
  adelphia-light-display/20099384/
 STATUS:CONFIRMED

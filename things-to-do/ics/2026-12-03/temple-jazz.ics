@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tree lighting Dec 3
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:temple-jazz-20261203@mathoose-local-events
+DTSTAMP:20261203T120000Z
+DTSTART;TZID=America/New_York:20261203T193000
+DTEND;TZID=America/New_York:20261203T213000
+SUMMARY:Temple Jazz Orchestra
+LOCATION:Temple Performing Arts Center\, 1837 N Broad Street\, Philadelphia
+ \, PA 19122
+DESCRIPTION:Boyer College’s Temple Jazz Orchestra\, free at the Temple Pe
+ rforming Arts Center.\nPrice: Free\nTemple Now lists 7:30 PM and says the 
+ concert is free and open to the public. It does not post an end time. The 
+ calendar file uses 9:30 PM. The program is posted later on the Boyer event
+ s page.\nTickets: Walk in\nWebsite: https://now.temple.edu/events/2026-12-
+ 03/temple-jazz-orchestra\nSource: https://now.temple.edu/events/2026-12-03
+ /temple-jazz-orchestra
+URL:https://now.temple.edu/events/2026-12-03/temple-jazz-orchestra
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

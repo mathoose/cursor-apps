@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Tree lighting Dec 3
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:shine-a-light-20261203@mathoose-local-events
+DTSTAMP:20261203T120000Z
+DTSTART;TZID=America/New_York:20261203T170000
+DTEND;TZID=America/New_York:20261203T190000
+SUMMARY:Shine A Light at the Weitzman
+LOCATION:Weitzman National Museum of American Jewish History\, 101 S Indepe
+ ndence Mall East\, Philadelphia\, PA 19106
+DESCRIPTION:An evening of live music\, food\, and family activities at the 
+ Weitzman. Register ahead.\nPrice: Free\nFree. The Weitzman says pre-regist
+ ration is required for every adult and child. Live music in the Color Lab\
+ , food\, family activities\, and a free viewing of Colors of Creation.\nTi
+ ckets: https://secure.jewishlearningventure.org/forms/2988?storeMode=ITEM\
+ nWebsite: https://theweitzman.org/events/shine-a-light-2/\nSource: https:/
+ /theweitzman.org/events/shine-a-light-2/
+URL:https://theweitzman.org/events/shine-a-light-2/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

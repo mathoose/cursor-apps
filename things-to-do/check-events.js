@@ -30,6 +30,7 @@ var AREAS = [
   "callowhill",
   "northern liberties",
   "fishtown",
+  "temple",
   "university city",
   "waterfront",
   "penn's landing",

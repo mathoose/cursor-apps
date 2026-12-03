@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Fishtown Freeze Dec 12
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fishtown-freeze-20261212@mathoose-local-events
+DTSTAMP:20261212T120000Z
+DTSTART;TZID=America/New_York:20261212T120000
+DTEND;TZID=America/New_York:20261212T200000
+SUMMARY:Fishtown Freeze
+LOCATION:Frankford Avenue\, Frankford Avenue\, Fishtown\, Philadelphia\, PA
+DESCRIPTION:Ice sculptures along Frankford Avenue\, a free holiday trolley\
+ , and Santa photos at Frankford Hall.\nPrice: Free\nFree. Fishtown Distric
+ t lists ice sculptures and the shopping spree noon–8 PM\, and a free hop
+ -on trolley noon–6 PM. Photos with Santa are at Frankford Hall\; the pag
+ e does not list Santa’s hours. Live-carving times are still to be announ
+ ced. If the weather turns\, the outdoor ice moves to Sunday\, Dec 13. Food
+ \, drinks\, and shopping cost extra.\nTickets: Walk in\nWebsite: https://f
+ ishtowndistrict.com/events/fishtown-freeze-holiday-shopping-spree/\nSource
+ : https://fishtowndistrict.com/events/fishtown-freeze-holiday-shopping-spr
+ ee/
+URL:https://fishtowndistrict.com/events/fishtown-freeze-holiday-shopping-sp
+ ree/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

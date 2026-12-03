@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//mathoose cursor-apps//Local Events//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Holiday walk Dec 14
+X-WR-CALNAME:Pink Martini Dec 14
 BEGIN:VTIMEZONE
 TZID:America/New_York
 BEGIN:DAYLIGHT
@@ -30,12 +30,11 @@ SUMMARY:Electrical Spectacle at Franklin Square
 LOCATION:Franklin Square\, 200 N 6th Street\, Philadelphia\, PA 19106
 DESCRIPTION:Free PECO light show in the square\, a short walk east of City 
  Hall.\nPrice: Free\nThe light show is free\, every 30 minutes from 5:00 PM
-  until close. The square is open 10:00 AM–9:00 PM on these dates (8:00 P
- M on Dec 24 and 31\; closed Thanksgiving\, Christmas\, and New Year’s Da
- y). Mini golf\, the carousel\, food\, and street curling cost extra. Stree
- t curling is $40 per 30-minute session for up to 8 players.\nTickets: Walk
-  in\nWebsite: https://historicphiladelphia.org/events/electrical-spectacle
- /\nSource: https://historicphiladelphia.org/events/electrical-spectacle/
+  until close. Historic Philadelphia lists it nightly from Nov 19 through J
+ an 3\, 5:00–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is closed
+  Dec 25 and Jan 1.\nTickets: Walk in\nWebsite: https://historicphiladelphi
+ a.org/events/electrical-spectacle/\nSource: https://historicphiladelphia.o
+ rg/events/electrical-spectacle/
 URL:https://historicphiladelphia.org/events/electrical-spectacle/
 STATUS:CONFIRMED
 END:VEVENT

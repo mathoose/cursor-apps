@@ -70,13 +70,14 @@ LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
 DESCRIPTION:Outdoor skating on the west side of City Hall. Sessions are tim
  ed.\nPrice: $8–$10\nAdmission is $8 for age 10 and under and $10 for age
   11 and older. Skate rental is $11. Sessions last 90 minutes\; book ahead.
-  The page also notes a weather closure on Nov 26\, which has passed. Thurs
- day college night\, Nov 19 through Feb 18: students pay $3 from 5:30–9:0
- 0 PM with a student ID. Skate rental is extra\, and the discount is not co
- mbined with other offers.\nTickets: https://centercityphila.org/explore/di
- lworth-park-winter/rink/\nWebsite: https://centercityphila.org/explore/dil
- worth-park-winter/rink/\nSource: https://centercityphila.org/explore/dilwo
- rth-park-winter/rink/
+  A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skati
+ ng aids are $10 per hour for children 10 and under\, based on availability
+ . Thursday college night\, Nov 19 through Feb 18: students pay $3 from 5:3
+ 0–9:00 PM with a student ID. Skate rental is extra\, and the discount is
+  not combined with other offers.\nTickets: https://centercityphila.org/exp
+ lore/dilworth-park-winter/rink/\nWebsite: https://centercityphila.org/expl
+ ore/dilworth-park-winter/rink/\nSource: https://centercityphila.org/explor
+ e/dilworth-park-winter/rink/
 URL:https://centercityphila.org/explore/dilworth-park-winter/rink/
 STATUS:CONFIRMED
 END:VEVENT
@@ -90,15 +91,37 @@ LOCATION:Independence Blue Cross RiverRink\, 101 S Columbus Boulevard\, Phi
  ladelphia\, PA 19106
 DESCRIPTION:Skating\, fire pits\, and the holiday tree on the Delaware\, th
  rough Feb 28.\nPrice: Free to enter\nWalking in is free. Skating is $5 and
-  skate rental is $12. Sessions are up to 90 minutes\, and the ice closes 3
- 0 minutes before the grounds close. Reserve ahead. These are the regular h
- ours from the season announcement\; the longer holiday schedule starts Dec
-  19.\nTickets: https://www.delawareriverwaterfront.com/where-to-go/blue-cr
- oss-riverrink-winterfest/ice-skating-tickets\nWebsite: https://www.delawar
- eriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest\nSource: 
- https://news.ibx.com/newsroom/press-release/ibx-riverrink-winterfest-2026/
+  skate rental is $12. Reserve ahead. These are the regular hours from the 
+ season announcement\; the longer holiday schedule starts Dec 19. Independe
+ nce Blue Cross members get free skate admission for themselves and up to t
+ hree guests with a member ID. Military personnel and first responders get 
+ the same in person with a valid ID. Skate rental is not included.\nTickets
+ : https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink
+ -winterfest/ice-skating-tickets\nWebsite: https://www.delawareriverwaterfr
+ ont.com/where-to-go/blue-cross-riverrink-winterfest\nSource: https://news.
+ ibx.com/newsroom/press-release/ibx-riverrink-winterfest-2026/
 URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
  k-winterfest
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:boathouse-lights-20261203@mathoose-local-events
+DTSTAMP:20261203T120000Z
+DTSTART;TZID=America/New_York:20261203T164500
+DTEND;TZID=America/New_York:20261204T072000
+SUMMARY:Boathouse Row holiday lights
+LOCATION:Boathouse Row\, Boathouse Row\, Philadelphia\, PA
+DESCRIPTION:The boathouses on the Schuylkill change holiday colors each nig
+ ht\, from sunset to sunrise.\nPrice: Free\nFairmount Park Conservancy\, wi
+ th Philadelphia Parks and Recreation\, says every lighting runs from sunse
+ t to sunrise\, beginning around 4:45 PM and ending around 7:20 AM. Those a
+ re the clock times used here. Dec 3 is Winter Sparkle\, a traveling blue a
+ nd white sequence\, timed with the city’s tree lighting. No admission is
+  listed.\nTickets: Walk by\nWebsite: https://myphillypark.org/boathouse-ro
+ w-lights-celebrate-the-winter-holidays/\nSource: https://myphillypark.org/
+ boathouse-row-lights-celebrate-the-winter-holidays/
+URL:https://myphillypark.org/boathouse-row-lights-celebrate-the-winter-holi
+ days/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -110,13 +133,31 @@ SUMMARY:Electrical Spectacle at Franklin Square
 LOCATION:Franklin Square\, 200 N 6th Street\, Philadelphia\, PA 19106
 DESCRIPTION:Free PECO light show in the square\, a short walk east of City 
  Hall.\nPrice: Free\nThe light show is free\, every 30 minutes from 5:00 PM
-  until close. The square is open 10:00 AM–9:00 PM on these dates (8:00 P
- M on Dec 24 and 31\; closed Thanksgiving\, Christmas\, and New Year’s Da
- y). Mini golf\, the carousel\, food\, and street curling cost extra. Stree
- t curling is $40 per 30-minute session for up to 8 players.\nTickets: Walk
-  in\nWebsite: https://historicphiladelphia.org/events/electrical-spectacle
- /\nSource: https://historicphiladelphia.org/events/electrical-spectacle/
+  until close. Historic Philadelphia lists it nightly from Nov 19 through J
+ an 3\, 5:00–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is closed
+  Dec 25 and Jan 1.\nTickets: Walk in\nWebsite: https://historicphiladelphi
+ a.org/events/electrical-spectacle/\nSource: https://historicphiladelphia.o
+ rg/events/electrical-spectacle/
 URL:https://historicphiladelphia.org/events/electrical-spectacle/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:mazza-tasting-20261203@mathoose-local-events
+DTSTAMP:20261203T120000Z
+DTSTART;TZID=America/New_York:20261203T170000
+DTEND;TZID=America/New_York:20261203T193000
+SUMMARY:Mazza Wines tasting at Christmas Village
+LOCATION:Christmas Village at LOVE Park\, 1500 Arch Street\, Philadelphia\,
+  PA 19102
+DESCRIPTION:A ticketed tasting of four seasonal wines at a private table in
+  the village.\nPrice: Tickets required\nVisit Philadelphia says Mazza Wine
+ s offers a ticketed tasting of four seasonal wines at a reserved table. Th
+ e page does not list the dollar price.\nTickets: See Village page\nWebsite
+ : https://www.visitphilly.com/things-to-do/attractions/christmas-village-i
+ n-philadelphia/\nSource: https://www.visitphilly.com/things-to-do/attracti
+ ons/christmas-village-in-philadelphia/
+URL:https://www.visitphilly.com/things-to-do/attractions/christmas-village-
+ in-philadelphia/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -129,16 +170,54 @@ LOCATION:Miracle on South 13th Street\, 1600 block of S 13th Street\, betwe
  en Tasker and Morris\, Philadelphia\, PA
 DESCRIPTION:The resident light display on the 1600 block of South 13th\, in
  side the South Philly end of the walk.\nPrice: Free\n6abc reported the lig
- hts come on at 5:00 PM every night through New Year’s Day\, after the No
- v 29 switch-on. Philadelphia Newsroom\, citing the block’s Facebook page
- \, gives closing times of 10:00 PM Sunday–Thursday and 11:00 PM Friday
- –Saturday. Walk or take the B to Tasker-Morris. The block asks people no
- t to drive through.\nTickets: Walk in\nWebsite: https://6abc.com/post/resi
- dents-flip-switch-kick-off-classic-south-philadelphia-light-display/200993
- 84/\nSource: https://philadelphianewsroom.com/2026/11/25/phillys-miracle-o
- n-south-13th-street-opens-with-block-party-on-nov-28/
+ hts come on at 5:00 PM every night through New Year’s Day. Philadelphia 
+ Newsroom\, citing the block’s Facebook page\, gives hours of 5:00–10:0
+ 0 PM Sunday–Thursday and 5:00–11:00 PM Friday–Saturday\, from Nov 28
+  through Jan 1. The block asks visitors to use public transportation when 
+ they can\, so the street does not get overcrowded.\nTickets: Walk in\nWebs
+ ite: https://6abc.com/post/residents-flip-switch-kick-off-classic-south-ph
+ iladelphia-light-display/20099384/\nSource: https://philadelphianewsroom.c
+ om/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-
+ on-nov-28/
 URL:https://6abc.com/post/residents-flip-switch-kick-off-classic-south-phil
  adelphia-light-display/20099384/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:shine-a-light-20261203@mathoose-local-events
+DTSTAMP:20261203T120000Z
+DTSTART;TZID=America/New_York:20261203T170000
+DTEND;TZID=America/New_York:20261203T190000
+SUMMARY:Shine A Light at the Weitzman
+LOCATION:Weitzman National Museum of American Jewish History\, 101 S Indepe
+ ndence Mall East\, Philadelphia\, PA 19106
+DESCRIPTION:An evening of live music\, food\, and family activities at the 
+ Weitzman. Register ahead.\nPrice: Free\nFree. The Weitzman says pre-regist
+ ration is required for every adult and child. Live music in the Color Lab\
+ , food\, family activities\, and a free viewing of Colors of Creation.\nTi
+ ckets: https://secure.jewishlearningventure.org/forms/2988?storeMode=ITEM\
+ nWebsite: https://theweitzman.org/events/shine-a-light-2/\nSource: https:/
+ /theweitzman.org/events/shine-a-light-2/
+URL:https://theweitzman.org/events/shine-a-light-2/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:passyunk-tree-20261203@mathoose-local-events
+DTSTAMP:20261203T120000Z
+DTSTART;TZID=America/New_York:20261203T173000
+DTEND;TZID=America/New_York:20261203T190000
+SUMMARY:East Passyunk tree lighting
+LOCATION:The Singing Fountain\, 1538 South 11th Street\, Philadelphia\, PA 
+ 19148
+DESCRIPTION:Santa lights the avenue’s tree at the Singing Fountain\, with
+  holiday music before the switch.\nPrice: Free\nThe East Passyunk BID list
+ s 5:30–7:00 PM at the Singing Fountain. Santa leads the lighting of the 
+ 14-foot tree at 6:00 PM. HOME: The Fanny Coppin Rockin' Band plays\, with 
+ remarks in English and Spanish.\nTickets: Walk in\nWebsite: https://www.vi
+ siteastpassyunk.com/events/east-passyunk-tree-lighting-2026\nSource: https
+ ://www.visiteastpassyunk.com/events/east-passyunk-tree-lighting-2026
+URL:https://www.visiteastpassyunk.com/events/east-passyunk-tree-lighting-20
+ 26
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -151,14 +230,32 @@ LOCATION:City Hall\, north apron\, 1400 John F. Kennedy Boulevard\, Philade
  lphia\, PA 19107
 DESCRIPTION:The city’s holiday tree lighting. The tree remains on the nor
  th side of City Hall through New Year’s Day.\nPrice: Free\nFestivities 6
- :00–8:00 PM on the north side of City Hall. Visit Philadelphia says the 
- tree lights at 7:00 PM\, with Kristin Chenoweth and Kirk Franklin\, hosted
-  by 6abc’s Rick Williams\, Alicia Vitarelli\, and Adam Joseph. The tree 
- stays up through Jan 1\, 2027. No separate daily on/off time is posted for
-  the display after this night.\nTickets: Walk in\nWebsite: https://www.vis
- itphilly.com/features/philly-holiday-tree/\nSource: https://www.phila.gov/
- spotlight/philadelphia-winter-holiday-celebrations/
+ :00–8:00 PM on the north side of City Hall. The city and Visit Philadelp
+ hia say the tree lights at 7:00 PM\, with Kristin Chenoweth and Kirk Frank
+ lin\, hosted by 6abc’s Rick Williams\, Alicia Vitarelli\, and Adam Josep
+ h. The tree stays up through Jan 1\, 2027. No separate daily on/off time i
+ s posted for the display after this night.\nTickets: Walk in\nWebsite: htt
+ ps://www.visitphilly.com/features/philly-holiday-tree/\nSource: https://ww
+ w.phila.gov/spotlight/philadelphia-winter-holiday-celebrations/
 URL:https://www.visitphilly.com/features/philly-holiday-tree/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:temple-jazz-20261203@mathoose-local-events
+DTSTAMP:20261203T120000Z
+DTSTART;TZID=America/New_York:20261203T193000
+DTEND;TZID=America/New_York:20261203T213000
+SUMMARY:Temple Jazz Orchestra
+LOCATION:Temple Performing Arts Center\, 1837 N Broad Street\, Philadelphia
+ \, PA 19122
+DESCRIPTION:Boyer College’s Temple Jazz Orchestra\, free at the Temple Pe
+ rforming Arts Center.\nPrice: Free\nTemple Now lists 7:30 PM and says the 
+ concert is free and open to the public. It does not post an end time. The 
+ calendar file uses 9:30 PM. The program is posted later on the Boyer event
+ s page.\nTickets: Walk in\nWebsite: https://now.temple.edu/events/2026-12-
+ 03/temple-jazz-orchestra\nSource: https://now.temple.edu/events/2026-12-03
+ /temple-jazz-orchestra
+URL:https://now.temple.edu/events/2026-12-03/temple-jazz-orchestra
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR
