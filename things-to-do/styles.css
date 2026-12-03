@@ -27,6 +27,7 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
+body.picking { padding-bottom: calc(88px + var(--apps-export-offset, 64px) + var(--safe-bottom)); }
 body {
   min-height: 100vh;
   min-height: 100dvh;
@@ -250,6 +251,56 @@ a { color: var(--accent); }
   font-weight: 700;
   padding: 6px 0;
 }
+
+.hood-screen { padding: 8px 16px 24px; }
+.hood-screen h2 { margin: 4px 0 6px; font-size: 1.35rem; letter-spacing: -0.03em; }
+.hood-lead { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
+.hood-map {
+  height: 260px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 0 0 10px;
+  border: 1px solid var(--line);
+  background: #efe6dc;
+}
+.hood-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.hood-list button {
+  text-align: left;
+  min-height: 48px;
+  padding: 6px 8px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  font-weight: 750;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+.hood-list button.on { background: #ffedd5; border-color: #c2410c; }
+.hood-list button.empty { color: var(--muted); }
+.hood-list .hood-alias,
+.hood-list .hood-count {
+  display: block;
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 650;
+}
+.hood-go {
+  position: sticky;
+  z-index: 30;
+  bottom: calc(8px + var(--apps-export-offset, 64px));
+  width: 100%;
+  margin-top: 14px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+  font-size: 1rem;
+}
+.hood-screen[hidden],
+#eventsScreen[hidden],
+.bottom-dock[hidden] { display: none; }
 
 .view-switch {
   position: sticky;

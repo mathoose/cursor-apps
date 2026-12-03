@@ -2,7 +2,8 @@
   "use strict";
 
   var STORAGE_KEY = "local-events-v1";
-  var EVENTS_URL = "events.json?v=14";
+  var EVENTS_URL = "events.json?v=15";
+  var HOODS_URL = "../coffee-drinks-map/neighborhoods.json?v=15";
   var ICS = window.LocalEventsICS;
   var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -47,12 +48,19 @@
   var activeDate = null;
   var activeTag = "all";
   var activeArea = "all";
-  var viewMode = "list";
+  var viewMode = "collapsed";
+  var selectedHoods = [];
+  var hoodCatalog = [];
+  var hoodMap = null;
+  var hoodLayers = {};
+  var onEvents = false;
+  var choseOnce = false;
   var openKeys = new Set();
   var eventMap = null;
   var pinLayer = null;
   var toastTimer = null;
   var prefs = loadPrefs();
+  selectedHoods = prefs.hoods.slice();
   var checked = new Set(prefs.checked);
   var addedInSheet = new Set();
 
@@ -84,7 +92,13 @@
     viewMap: document.getElementById("viewMap"),
     eventMap: document.getElementById("eventMap"),
     pinDetail: document.getElementById("pinDetail"),
-    mapFallback: document.getElementById("mapFallback")
+    mapFallback: document.getElementById("mapFallback"),
+    hoodScreen: document.getElementById("hoodScreen"),
+    hoodMap: document.getElementById("hoodMap"),
+    hoodList: document.getElementById("hoodList"),
+    hoodGo: document.getElementById("hoodGo"),
+    eventsScreen: document.getElementById("eventsScreen"),
+    dock: document.getElementById("bottomDock")
   };
 
   function loadPrefs() {
@@ -92,16 +106,21 @@
       var p = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       return {
         checked: Array.isArray(p.checked) ? p.checked : [],
-        day: typeof p.day === "string" ? p.day : null
+        day: typeof p.day === "string" ? p.day : null,
+        hoods: Array.isArray(p.hoods) ? p.hoods.filter(function (id) { return typeof id === "string"; }) : []
       };
     } catch (e) {
-      return { checked: [], day: null };
+      return { checked: [], day: null, hoods: [] };
     }
   }
 
   function savePrefs() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ checked: Array.from(checked), day: activeDate }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        checked: Array.from(checked),
+        day: activeDate,
+        hoods: selectedHoods.slice()
+      }));
     } catch (e) { /* storage full or private mode */ }
   }
 
@@ -192,6 +211,35 @@
     return null;
   }
 
+  function pointInRing(lat, lng, ring) {
+    var inside = false;
+    for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      var yi = ring[i][0], xi = ring[i][1];
+      var yj = ring[j][0], xj = ring[j][1];
+      var cross = ((yi > lat) !== (yj > lat)) && (lng < (xj - xi) * (lat - yi) / ((yj - yi) || 1e-12) + xi);
+      if (cross) inside = !inside;
+    }
+    return inside;
+  }
+
+  function eventHoodIds(ev) {
+    var hits = [];
+    if (typeof ev.lat === "number" && typeof ev.lng === "number") {
+      hoodCatalog.forEach(function (hood) {
+        if (hood.ring && pointInRing(ev.lat, ev.lng, hood.ring)) hits.push(hood.id);
+      });
+    }
+    if (hits.length) return hits;
+    var hay = String(ev.neighborhood || "").toLowerCase();
+    hoodCatalog.forEach(function (hood) {
+      if (hood.ring) {
+        if (hay.indexOf(hood.name.toLowerCase()) >= 0) hits.push(hood.id);
+        else if (hood.also && hay.indexOf(String(hood.also).toLowerCase()) >= 0) hits.push(hood.id);
+      } else if (placeName(ev) === hood.name) hits.push(hood.id);
+    });
+    return hits;
+  }
+
   function visibleEvents() {
     var day = currentDay();
     if (!day) return [];
@@ -199,6 +247,7 @@
     var area = activeArea === "all" ? null : findArea(day, activeArea);
     return day.events.filter(function (ev) {
       if (activeTag !== "all" && ev.tags.indexOf(activeTag) < 0) return false;
+      if (selectedHoods.length && !eventHoodIds(ev).some(function (id) { return selectedHoods.indexOf(id) >= 0; })) return false;
       if (area && !inArea(ev, area)) return false;
       if (!q) return true;
       var hay = [
@@ -315,32 +364,7 @@
   }
 
   function renderAreaChips() {
-    var day = currentDay();
-    var areas = areasForDay(day);
-    els.areaChips.innerHTML = "";
-    els.areaChips.hidden = !areas.length;
-    if (!areas.length) return;
-    if (activeArea !== "all" && !findArea(day, activeArea)) activeArea = "all";
-
-    function chip(label, value, count) {
-      var btn = el("button", "chip area-chip" + (count === 0 ? " empty-area" : ""));
-      btn.type = "button";
-      btn.setAttribute("aria-pressed", String(value === activeArea));
-      btn.appendChild(document.createTextNode(label));
-      if (count != null) btn.appendChild(el("span", "chip-count", String(count)));
-      btn.addEventListener("click", function () {
-        activeArea = value;
-        renderAreaChips();
-        renderList();
-      });
-      els.areaChips.appendChild(btn);
-    }
-
-    chip("All areas", "all", null);
-    areas.forEach(function (area) {
-      var n = day.events.filter(function (ev) { return inArea(ev, area); }).length;
-      chip(area.label, area.label, n);
-    });
+    if (els.areaChips) els.areaChips.hidden = true;
   }
 
   function bindCheck(box, key, card) {
@@ -455,7 +479,9 @@
     els.list.innerHTML = "";
     if (!shown.length) {
       var msg = "No events loaded.";
-      if (day && activeArea !== "all" && !els.q.value.trim() && activeTag === "all") {
+      if (day && selectedHoods.length && !els.q.value.trim() && activeTag === "all") {
+        msg = "Nothing in " + selectedHoodLabel() + " on " + longDate(day.date) + ".";
+      } else if (day && activeArea !== "all" && !els.q.value.trim() && activeTag === "all") {
         msg = "Nothing in " + activeArea + " on " + longDate(day.date) + ".";
       } else if (day) {
         msg = "Nothing matches those filters.";
@@ -900,12 +926,166 @@
     });
   }
 
-  fetch(EVENTS_URL)
-    .then(function (r) {
+  function selectedHoodLabel() {
+    var names = hoodCatalog.filter(function (hood) {
+      return selectedHoods.indexOf(hood.id) >= 0;
+    }).map(function (hood) { return hood.name; });
+    if (!names.length) return "these neighborhoods";
+    if (names.length === 1) return names[0];
+    if (names.length === 2) return names[0] + " and " + names[1];
+    return names.length + " neighborhoods";
+  }
+
+  function hoodCount(hood) {
+    var day = currentDay();
+    if (!day) return 0;
+    var n = 0;
+    day.events.forEach(function (ev) {
+      if (eventHoodIds(ev).indexOf(hood.id) >= 0) n += 1;
+    });
+    return n;
+  }
+
+  function hoodStyle(on) {
+    return {
+      color: on ? "#c2410c" : "#57534e",
+      weight: on ? 2.5 : 1,
+      fillColor: on ? "#fdba74" : "#e7e5e4",
+      fillOpacity: on ? 0.62 : 0.28
+    };
+  }
+
+  function updateHoodGo() {
+    if (!els.hoodGo) return;
+    els.hoodGo.textContent = selectedHoods.length ? "See events" : "See all events";
+  }
+
+  function paintHoods() {
+    if (!els.hoodList) return;
+    Array.prototype.forEach.call(els.hoodList.querySelectorAll("[data-hood]"), function (btn) {
+      btn.classList.toggle("on", selectedHoods.indexOf(btn.getAttribute("data-hood")) >= 0);
+    });
+    Object.keys(hoodLayers).forEach(function (id) {
+      hoodLayers[id].setStyle(hoodStyle(selectedHoods.indexOf(id) >= 0));
+    });
+    updateHoodGo();
+  }
+
+  function toggleHood(id) {
+    var at = selectedHoods.indexOf(id);
+    if (at >= 0) selectedHoods.splice(at, 1);
+    else selectedHoods.push(id);
+    savePrefs();
+    paintHoods();
+  }
+
+  function renderHoodList() {
+    if (!els.hoodList) return;
+    els.hoodList.innerHTML = "";
+    hoodCatalog.forEach(function (hood) {
+      var btn = el("button", "");
+      btn.type = "button";
+      btn.setAttribute("data-hood", hood.id);
+      btn.appendChild(document.createTextNode(hood.name));
+      if (hood.also) btn.appendChild(el("span", "hood-alias", hood.also));
+      var n = hoodCount(hood);
+      btn.appendChild(el("span", "hood-count", n === 1 ? "1 event" : n + " events"));
+      if (!n) btn.classList.add("empty");
+      els.hoodList.appendChild(btn);
+    });
+    paintHoods();
+  }
+
+  function fitHoodMap() {
+    if (!hoodMap) return;
+    var bounds = [];
+    hoodCatalog.forEach(function (hood) {
+      if (!hood.ring) return;
+      hood.ring.forEach(function (pt) { bounds.push(pt); });
+    });
+    hoodMap.invalidateSize();
+    if (bounds.length) hoodMap.fitBounds(bounds, { padding: [12, 12] });
+  }
+
+  function ensureHoodMap() {
+    if (hoodMap || typeof L === "undefined" || !els.hoodMap) return;
+    var drawable = hoodCatalog.some(function (hood) { return hood.ring; });
+    if (!drawable) return;
+    hoodMap = L.map(els.hoodMap, { zoomControl: true, attributionControl: false });
+    if (window.PhillyWalkMap) PhillyWalkMap.addTiles(hoodMap);
+    hoodCatalog.forEach(function (hood) {
+      if (!hood.ring) return;
+      var layer = L.polygon(hood.ring, hoodStyle(selectedHoods.indexOf(hood.id) >= 0));
+      layer.on("click", function () { toggleHood(hood.id); });
+      layer.addTo(hoodMap);
+      hoodLayers[hood.id] = layer;
+    });
+    fitHoodMap();
+  }
+
+  function addExtraHoods() {
+    var seen = {};
+    days.forEach(function (day) {
+      day.events.forEach(function (ev) {
+        if (eventHoodIds(ev).length) return;
+        var name = placeName(ev);
+        if (name && name !== "Here") seen[name] = true;
+      });
+    });
+    Object.keys(seen).sort().forEach(function (name) {
+      hoodCatalog.push({ id: "extra:" + name, name: name, ring: null });
+    });
+  }
+
+  function showHoodScreen() {
+    onEvents = false;
+    document.body.classList.add("picking");
+    if (els.hoodScreen) els.hoodScreen.hidden = false;
+    if (els.eventsScreen) els.eventsScreen.hidden = true;
+    if (els.dock) els.dock.hidden = true;
+    els.headerSub.textContent = "Pick a neighborhood";
+    renderHoodList();
+    ensureHoodMap();
+    requestAnimationFrame(fitHoodMap);
+  }
+
+  function openEvents() {
+    onEvents = true;
+    if (!choseOnce) {
+      viewMode = "collapsed";
+      choseOnce = true;
+    }
+    document.body.classList.remove("picking");
+    if (els.hoodScreen) els.hoodScreen.hidden = true;
+    if (els.eventsScreen) els.eventsScreen.hidden = false;
+    if (els.dock) els.dock.hidden = false;
+    renderAll();
+    setView(viewMode);
+  }
+
+  if (els.hoodList) {
+    els.hoodList.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-hood]");
+      if (btn) toggleHood(btn.getAttribute("data-hood"));
+    });
+  }
+  if (els.hoodGo) els.hoodGo.addEventListener("click", openEvents);
+  var hoodBack = document.getElementById("hoodBack");
+  if (hoodBack) hoodBack.addEventListener("click", showHoodScreen);
+
+  Promise.all([
+    fetch(EVENTS_URL).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
-    })
-    .then(function (data) {
+    }),
+    fetch(HOODS_URL).then(function (r) {
+      return r.ok ? r.json() : { neighborhoods: [] };
+    }).catch(function () { return { neighborhoods: [] }; })
+  ])
+    .then(function (pair) {
+      var data = pair[0];
+      var doc = pair[1] || {};
+      hoodCatalog = Array.isArray(doc.neighborhoods) ? doc.neighborhoods.slice() : [];
       renderCatalogMeta(data);
       days = (data && Array.isArray(data.days) ? data.days : [])
         .filter(function (d) { return d && d.date && Array.isArray(d.events); })
@@ -919,7 +1099,11 @@
       });
       checked.forEach(function (k) { if (!known.has(k)) checked.delete(k); });
       activeDate = pickDefaultDay();
-      renderAll();
+      addExtraHoods();
+      var knownHoods = {};
+      hoodCatalog.forEach(function (hood) { knownHoods[hood.id] = true; });
+      selectedHoods = selectedHoods.filter(function (id) { return knownHoods[id]; });
+      showHoodScreen();
     })
     .catch(function () {
       els.dayTitle.textContent = "Couldn’t load events";
