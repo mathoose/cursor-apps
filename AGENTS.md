@@ -93,6 +93,8 @@ After editing `habit-journal/index.html`, run `./scripts/verify-habit-journal-js
 
 When you add a model, put it in `3d-printing-library/catalog.js` and set `testPrint` if someone should print it and report back. To hide a project for everyone, set `archivedAt` or `archived: true` from their exported archive list.
 
+Always link the Google Drive files in the reply and on the hub card: the folder, each file to print, and the explainer. The explainer is the instruction sheet. A GitHub path is not a substitute when the file is on Drive.
+
 Bot requests that he still has to review go in `3d-printing-library/review.json`. Add or update one object in `entries` (`id`, `title`, `fromBot`, `requestedAt`, `latestRequest`, `status`, `exportUrl`, `instructionsUrl`, `notes`, `referenceStandard`). Leave a URL as `""` until the file exists. The ridge test is the reference standard: match its instruction shape.
 
 **Who pushes Review data straight to `main`:** 3d Modeler, 3d researcher, Print Idea Bot, and any Cursor agent. No pull request for that data. Commit only files inside `3d-printing-library/` (`review.json` and linked test files or exports kept in this folder). Check that `review.json` is valid JSON, leave every other folder alone, and do not bump `versions.json` unless a data date on the page has to move. Message: `hub data: <entry id> <what changed>`. A change to HTML, CSS, JS, `catalog.js`, or a feature version still goes through a pull request, which the bot merges once checks pass, then sends Mattheus the live link and a one-line summary. Full rules: `3d-printing-library/README.md`.
