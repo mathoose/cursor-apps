@@ -76,7 +76,7 @@ After editing `habit-journal/index.html`, run `./scripts/verify-habit-journal-js
 
 ## Local Events — calendar files
 
-`things-to-do/` is **Local Events** (the old Dates app is archived in `dates-classic/`). After editing `things-to-do/events.json`, run `node things-to-do/build-ics.js` and commit `things-to-do/ics/`. iPhone only offers Add to Calendar for real `.ics` URLs, so the app links to those files. `node things-to-do/build-ics.js --check` fails if they are stale.
+`things-to-do/` is **Local Events**. After editing `things-to-do/events.json`, run `node things-to-do/build-ics.js` and commit `things-to-do/ics/`. The app links to those https `.ics` files so iPhone adds them as calendar events. Do not use `webcal:` links; those subscribe a calendar instead. `node things-to-do/build-ics.js --check` fails if they are stale.
 
 ## Coffee & Drinks map (canonical)
 

@@ -2,7 +2,7 @@
   "use strict";
 
   var STORAGE_KEY = "local-events-v1";
-  var EVENTS_URL = "events.json?v=11";
+  var EVENTS_URL = "events.json?v=12";
   var ICS = window.LocalEventsICS;
   var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -227,17 +227,15 @@
     return new URL(path, window.location.href).href;
   }
 
-  /** iPhone opens the Calendar app for a webcal URL. Other browsers get the file. */
+  /** An https .ics link imports events. webcal would subscribe a calendar instead. */
   function calendarHref(path) {
-    var httpsUrl = absoluteIcs(path);
-    if (isAppleMobile()) return httpsUrl.replace(/^https?:/i, "webcal:");
-    return httpsUrl;
+    return absoluteIcs(path);
   }
 
   function calendarLink(path, label, className) {
     var a = el("a", className, label);
     a.href = calendarHref(path);
-    if (!isAppleMobile()) a.type = "text/calendar";
+    a.type = "text/calendar";
     return a;
   }
 
@@ -522,16 +520,16 @@
     }
     if (n === 0) {
       els.addBtn.textContent = "Add this day to Apple Calendar";
-      els.hint.textContent = "Opens Apple Calendar with every event on this day. Check events to add just those.";
+      els.hint.textContent = "Adds each event on this day. You can put them on the calendar you share.";
     } else if (n === 1) {
       els.addBtn.textContent = "Add 1 event to Apple Calendar";
-      els.hint.textContent = "Opens Apple Calendar with the event you checked.";
+      els.hint.textContent = "Adds one event, so you can put it on the calendar you share.";
     } else if (target && target.direct) {
       els.addBtn.textContent = "Add " + n + " events to Apple Calendar";
-      els.hint.textContent = "Opens Apple Calendar with this whole day.";
+      els.hint.textContent = "Adds each of these as its own event, so you can put them on the calendar you share.";
     } else {
       els.addBtn.textContent = "Add " + n + " events to Apple Calendar";
-      els.hint.textContent = "Each Add opens Apple Calendar. Come back for the next one.";
+      els.hint.textContent = "Each Add saves that event. Come back for the next one.";
     }
   }
 
@@ -561,8 +559,8 @@
     });
 
     els.sheetIntro.textContent = items.length === 1
-      ? "Tap Add. Apple Calendar opens this event."
-      : "Tap Add on each one. Apple Calendar opens that event, then come back for the next.";
+      ? "Tap Add. This saves one calendar event, not a subscription."
+      : "Tap Add on each one. Each save is a calendar event, then come back for the next.";
 
     els.sheetList.innerHTML = "";
     items.forEach(function (item) {
@@ -575,7 +573,7 @@
       a.addEventListener("click", function () {
         addedInSheet.add(key);
         row.classList.add("added");
-        a.textContent = "Opened";
+        a.textContent = "Added";
       });
       row.appendChild(text);
       row.appendChild(a);
