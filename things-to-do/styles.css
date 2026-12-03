@@ -298,6 +298,26 @@ a { color: var(--accent); }
 }
 .pin-detail[hidden] { display: none; }
 .event-map[hidden] { display: none; }
+.list[hidden] { display: none; }
+.day-intro[hidden] { display: none; }
+#eventMap .leaflet-tile-pane {
+  filter: grayscale(0.85) saturate(0.2) brightness(1.12);
+}
+#eventMap .leaflet-tooltip.philly-pin-label {
+  display: block !important;
+  background: #fffaf3;
+  border: 1px solid #c4b09a;
+  border-radius: 999px;
+  box-shadow: 0 1px 3px rgba(36, 24, 15, 0.18);
+  color: #24180f;
+  font-size: 12px;
+  font-weight: 750;
+  text-shadow: none;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+.pin-pop-ev .row-toggle { margin: 8px 0 0; }
+.pin-pop-ev strong { display: block; font-size: 1rem; line-height: 1.25; }
 .map-fallback {
   margin: 0 16px 12px;
   color: var(--muted);
