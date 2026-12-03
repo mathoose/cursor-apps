@@ -314,6 +314,67 @@ button {
   padding: 14px 12px 12px;
 }
 
+.explain {
+  margin-top: 12px;
+  padding: 16px 14px 14px;
+  background: var(--card);
+  border-radius: 18px;
+}
+
+.explain h2 {
+  margin: 0;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+
+.explain h3 {
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.explain p {
+  margin: 10px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.explain-note {
+  color: var(--muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.explain-rows {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 7px 16px;
+  margin-top: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.explain-rows span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.explain-rows strong {
+  font-size: 0.9375rem;
+  font-weight: 720;
+  text-align: right;
+}
+
+.explain-plot { margin-top: 8px; }
+
+.explain-plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .legend {
   margin: 8px 4px 0;
   color: var(--muted);
