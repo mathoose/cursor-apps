@@ -21,6 +21,21 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        id: "gridshelf-dovetail",
+        title: "GridShelf dovetail shelf",
+        blurb: "80 × 120 mm shelf: two panels butt flush and lock with two 2.5° dovetail keys. Four 100 mm feet. No middle leg.",
+        added: "2026-12-03T14:24:00-05:00",
+        updated: "2026-12-03T14:24:00-05:00",
+        thumb: "shelf",
+        image: "",
+        links: {},
+        files: [
+          { label: "Plate 1, panels and keys", kind: "3mf", href: "https://drive.google.com/file/d/1naLjkuzVHsvkalCfAPWlykT8tZAYJuBa/view?usp=drive_link" },
+          { label: "Plate 2, four feet", kind: "3mf", href: "https://drive.google.com/file/d/1sr7DCcX0SMMOw-gfi1CfiXkL8ySnAiqg/view?usp=drive_link" },
+          { label: "STLs", kind: "zip", href: "https://drive.google.com/file/d/1jwR5F_bM8KjlmSMzTCCfTTzJG20J8k8T/view" }
+        ]
+      },
+      {
         id: "gridshelf",
         title: "GridShelf",
         blurb: "Modular cabinet shelf on a 20 mm grid: 12.7 mm panel, press-fit legs (standard, corner, base foot), and a fit-test strip. Print the fit test first.",

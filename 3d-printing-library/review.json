@@ -13,6 +13,18 @@
       "referenceStandard": true
     },
     {
+      "id": "gridshelf-dovetail-shelf",
+      "title": "GridShelf dovetail shelf",
+      "fromBot": "3d Modeler",
+      "requestedAt": "2026-12-03T14:24:00-05:00",
+      "latestRequest": "Print both plates in PLA at 0.2 mm, supports off. Plate 1 is panel A, panel B, and two 2.5° keys. Plate 2 is four 100 mm feet. Letters and the 2.5° mark are on the bed. Butt the edges that are missing two holes, flush, no gap. Press each key straight down, narrow end first, until it sits just under the top. Turn the shelf over and press a foot into each corner hole. There is no middle leg to print.",
+      "status": "ready to test",
+      "exportUrl": "https://drive.google.com/file/d/1naLjkuzVHsvkalCfAPWlykT8tZAYJuBa/view?usp=drive_link&filename=GridShelf_dovetail_plate1_panels.3mf",
+      "instructionsUrl": "https://drive.google.com/file/d/1KWBYnNDa_7nygJE00R4hvB_SwY0GngzP/view",
+      "notes": "The shelf from the bowtie-connector guide, not another coupon. Two 4×3 panels (80×60 mm) butt flush on the 80 mm edge into an 80×120 mm shelf. Half-bowtie pockets, one every 3rd cell (60 mm apart); the edge hole beside each connector is left solid. Winning fit: 2.5° male in a 2.0° socket, top-matched, +0.05 mm/side at the mouth, key 4.8 mm in a 5.0 mm blind pocket, 7.7 mm floor, key top 0.2 mm under the face. Measured wall to the next hole 6.9 mm, plain edge wall 3.0 mm. Feet are the tested 14.05 mm peg in the 13.95 mm hole, 100 mm clear. The middle-leg / seam Y-leg connector test is scrapped; the two dovetails hold the seam. Plate 2 (feet): https://drive.google.com/file/d/1sr7DCcX0SMMOw-gfi1CfiXkL8ySnAiqg/view?usp=drive_link&filename=GridShelf_dovetail_plate2_feet.3mf. STL zip: https://drive.google.com/file/d/1jwR5F_bM8KjlmSMzTCCfTTzJG20J8k8T/view. Assembled: https://drive.google.com/file/d/1USzNnQ976-Z7jiVWAiit8iwtvlnI_ke9/view. Exploded: https://drive.google.com/file/d/1SDcUOvkJGjHoUmpFxP887b_Uw8-a-n-Z/view. Folder: https://drive.google.com/drive/folders/1o4dCTli4zKzu7rUCuSlXgCNvLPU5yIiV",
+      "referenceStandard": false
+    },
+    {
       "id": "dovetail-test",
       "title": "Dovetail test",
       "fromBot": "3d Modeler",
