@@ -278,8 +278,9 @@ a { color: var(--accent); }
   border-color: var(--ink);
 }
 .event-map {
-  height: 48vh;
-  min-height: 280px;
+  height: calc(100dvh - 400px);
+  min-height: 380px;
+  max-height: 520px;
   margin: 0 12px 12px;
   border-radius: 16px;
   overflow: hidden;
