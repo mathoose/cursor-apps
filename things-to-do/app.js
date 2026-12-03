@@ -2,7 +2,7 @@
   "use strict";
 
   var STORAGE_KEY = "local-events-v1";
-  var EVENTS_URL = "events.json?v=10";
+  var EVENTS_URL = "events.json?v=11";
   var ICS = window.LocalEventsICS;
   var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -48,6 +48,7 @@
   var activeTag = "all";
   var activeArea = "all";
   var viewMode = "list";
+  var openKeys = new Set();
   var eventMap = null;
   var pinLayer = null;
   var toastTimer = null;
@@ -78,6 +79,7 @@
     updatedLine: document.getElementById("updatedLine"),
     notices: document.getElementById("notices"),
     viewList: document.getElementById("viewList"),
+    viewCollapsed: document.getElementById("viewCollapsed"),
     viewMap: document.getElementById("viewMap"),
     eventMap: document.getElementById("eventMap"),
     pinDetail: document.getElementById("pinDetail"),
@@ -342,16 +344,7 @@
     });
   }
 
-  function renderCard(day, ev) {
-    var key = eventKey(day, ev);
-    var card = el("article", "card" + (checked.has(key) ? " checked" : ""));
-
-    var top = el("div", "card-top");
-    var box = document.createElement("input");
-    box.type = "checkbox";
-    box.checked = checked.has(key);
-    box.id = "ev-" + day.date + "-" + ev.id;
-    box.setAttribute("aria-label", "Select " + ev.title);
+  function bindCheck(box, key, card) {
     box.addEventListener("change", function () {
       if (box.checked) checked.add(key);
       else checked.delete(key);
@@ -360,24 +353,9 @@
       updateCount();
       updateDock();
     });
-    var titles = el("div");
-    var h3 = el("h3");
-    var lab = el("label", null, ev.title);
-    lab.htmlFor = box.id;
-    h3.appendChild(lab);
-    titles.appendChild(h3);
-    titles.appendChild(el("p", "where", ev.neighborhood));
-    top.appendChild(box);
-    top.appendChild(titles);
+  }
 
-    var meta = el("div", "meta");
-    ev.tags.forEach(function (tag) {
-      meta.appendChild(el("span", "pill" + (tag === "free" ? " free" : ""), TAG_LABEL[tag] || tag));
-    });
-
-    var place = el("p", "fact");
-    place.appendChild(el("strong", null, ev.venue));
-
+  function eventLinks(ev) {
     var links = el("div", "links");
     links.appendChild(link(mapsUrl(ev), "Apple Maps"));
     if (ev.website) links.appendChild(link(ev.website, ev.websiteLabel || "Website"));
@@ -387,21 +365,94 @@
     if (ev.extraUrl) links.appendChild(link(ev.extraUrl, ev.extraLabel || "More"));
     if (ev.ticketsUrl) links.appendChild(link(ev.ticketsUrl, ev.ticketsLabel || "Tickets"));
     else if (ev.ticketsLabel) links.appendChild(el("span", null, ev.ticketsLabel));
+    return links;
+  }
 
-    card.appendChild(top);
-    card.appendChild(meta);
+  function eventTags(ev) {
+    var meta = el("div", "meta");
+    ev.tags.forEach(function (tag) {
+      meta.appendChild(el("span", "pill" + (tag === "free" ? " free" : ""), TAG_LABEL[tag] || tag));
+    });
+    return meta;
+  }
+
+  function eventHeading(day, ev, card) {
+    var key = eventKey(day, ev);
+    var top = el("div", "card-top");
+    var box = document.createElement("input");
+    box.type = "checkbox";
+    box.checked = checked.has(key);
+    box.id = "ev-" + day.date + "-" + ev.id;
+    box.setAttribute("aria-label", "Select " + ev.title);
+    bindCheck(box, key, card);
+    var titles = el("div", "card-titles");
+    var h3 = el("h3");
+    var lab = el("label", null, ev.title);
+    lab.htmlFor = box.id;
+    h3.appendChild(lab);
+    titles.appendChild(h3);
+    titles.appendChild(el("p", "where", ev.neighborhood));
+    top.appendChild(box);
+    top.appendChild(titles);
+    return top;
+  }
+
+  function renderCard(day, ev) {
+    var key = eventKey(day, ev);
+    var card = el("article", "card" + (checked.has(key) ? " checked" : ""));
+    var place = el("p", "fact");
+    place.appendChild(el("strong", null, ev.venue));
+    card.appendChild(eventHeading(day, ev, card));
+    card.appendChild(eventTags(ev));
     card.appendChild(fact("Hours", ev.hours));
     card.appendChild(fact("Price", ev.price));
     card.appendChild(place);
-    card.appendChild(links);
+    card.appendChild(eventLinks(ev));
     if (ev.priceNote) card.appendChild(el("p", "note", ev.priceNote));
     card.appendChild(calendarLink(ICS.eventPath(day, ev), "Add to Apple Calendar", "solo"));
+    return card;
+  }
+
+  function renderCollapsed(day, ev) {
+    var key = eventKey(day, ev);
+    var open = openKeys.has(key);
+    var card = el("article", "card row" + (checked.has(key) ? " checked" : "") + (open ? " open" : ""));
+    var top = eventHeading(day, ev, card);
+    var toggle = el("button", "row-toggle", open ? "Hide" : "Details");
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", String(open));
+    var moreId = "more-" + day.date + "-" + ev.id;
+    toggle.setAttribute("aria-controls", moreId);
+    var more = el("div", "card-more");
+    more.id = moreId;
+    more.hidden = !open;
+    var place = el("p", "fact");
+    place.appendChild(el("strong", null, ev.venue));
+    more.appendChild(eventTags(ev));
+    more.appendChild(place);
+    more.appendChild(eventLinks(ev));
+    if (ev.priceNote) more.appendChild(el("p", "note", ev.priceNote));
+    more.appendChild(calendarLink(ICS.eventPath(day, ev), "Add to Apple Calendar", "solo"));
+    toggle.addEventListener("click", function () {
+      var now = more.hidden;
+      more.hidden = !now;
+      card.classList.toggle("open", now);
+      toggle.setAttribute("aria-expanded", String(now));
+      toggle.textContent = now ? "Hide" : "Details";
+      if (now) openKeys.add(key);
+      else openKeys.delete(key);
+    });
+    top.appendChild(toggle);
+    card.appendChild(top);
+    card.appendChild(el("p", "row-line", ev.hours + " · " + ev.price));
+    card.appendChild(more);
     return card;
   }
 
   function renderList() {
     var day = currentDay();
     var shown = visibleEvents();
+    els.list.classList.toggle("collapsed", viewMode === "collapsed");
     els.list.innerHTML = "";
     if (!shown.length) {
       var msg = "No events loaded.";
@@ -412,7 +463,9 @@
       }
       els.list.appendChild(el("p", "empty", msg));
     }
-    shown.forEach(function (ev) { els.list.appendChild(renderCard(day, ev)); });
+    shown.forEach(function (ev) {
+      els.list.appendChild(viewMode === "collapsed" ? renderCollapsed(day, ev) : renderCard(day, ev));
+    });
     updateCount();
     updateDock();
     renderMap();
@@ -588,19 +641,30 @@
   });
 
   function setView(mode) {
-    viewMode = mode === "map" ? "map" : "list";
+    if (mode !== "collapsed" && mode !== "map") mode = "list";
+    viewMode = mode;
     els.viewList.setAttribute("aria-pressed", String(viewMode === "list"));
+    els.viewCollapsed.setAttribute("aria-pressed", String(viewMode === "collapsed"));
     els.viewMap.setAttribute("aria-pressed", String(viewMode === "map"));
     els.eventMap.hidden = viewMode !== "map";
+    if (viewMode !== "map") clearPinDetail();
     if (viewMode === "map") {
       renderMap();
       requestAnimationFrame(function () {
         els.eventMap.scrollIntoView({ block: "start", behavior: "smooth" });
       });
+    } else {
+      renderList();
+      if (viewMode === "collapsed") {
+        requestAnimationFrame(function () {
+          els.list.scrollIntoView({ block: "start", behavior: "smooth" });
+        });
+      }
     }
   }
 
   els.viewList.addEventListener("click", function () { setView("list"); });
+  els.viewCollapsed.addEventListener("click", function () { setView("collapsed"); });
   els.viewMap.addEventListener("click", function () { setView("map"); });
 
   function groupPins(events) {
