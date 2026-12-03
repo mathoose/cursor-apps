@@ -1,11 +1,11 @@
 :root {
   --ink: #1c1612;
-  --muted: #5e534c;
-  --paper: #f6f1ea;
-  --card: #fffaf4;
+  --muted: #5c564e;
+  --paper: #f3f0ea;
+  --card: #fffcf7;
   --line: rgba(28, 22, 18, 0.1);
-  --wine: #6e1b22;
-  --gold: #f3d27a;
+  --ink-header: #1e3144;
+  --gold: #f3d7a1;
   --tap: 44px;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
 }
@@ -39,8 +39,8 @@ button, input, a { font: inherit; color: inherit; }
   top: 0;
   z-index: 5;
   padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 12px;
-  background: var(--wine);
-  color: #f8efe6;
+  background: var(--ink-header);
+  color: #f7f1e8;
 }
 
 .top-row {
@@ -61,7 +61,7 @@ h1 {
 
 .titles p {
   margin: 2px 0 0;
-  color: rgba(248, 239, 230, 0.82);
+  color: rgba(247, 241, 232, 0.82);
   font-size: 0.92rem;
 }
 
@@ -72,7 +72,7 @@ h1 {
   width: var(--tap);
   height: var(--tap);
   margin-left: -8px;
-  color: #f8efe6;
+  color: #f7f1e8;
   text-decoration: none;
 }
 
@@ -88,15 +88,15 @@ h1 {
   border: 0;
   border-radius: 999px;
   background: var(--gold);
-  color: var(--wine);
+  color: var(--ink-header);
   font-weight: 700;
   font-size: 1rem;
   touch-action: manipulation;
 }
 
 .play-next:disabled {
-  background: rgba(248, 239, 230, 0.28);
-  color: rgba(248, 239, 230, 0.8);
+  background: rgba(247, 241, 232, 0.22);
+  color: rgba(247, 241, 232, 0.8);
 }
 
 .search { display: block; margin-top: 10px; }
@@ -107,7 +107,7 @@ h1 {
   padding: 0 14px;
   border: 0;
   border-radius: 12px;
-  background: #fffaf4;
+  background: #fffcf7;
   color: var(--ink);
   font-size: 1rem;
 }
@@ -127,10 +127,10 @@ h1 {
   flex: 0 0 auto;
   min-height: 36px;
   padding: 0 12px;
-  border: 1px solid rgba(248, 239, 230, 0.35);
+  border: 1px solid rgba(247, 241, 232, 0.35);
   border-radius: 999px;
   background: transparent;
-  color: #f8efe6;
+  color: #f7f1e8;
   font-size: 0.86rem;
   font-weight: 700;
   touch-action: manipulation;
@@ -139,12 +139,10 @@ h1 {
 .chips button[aria-pressed="true"] {
   background: var(--gold);
   border-color: var(--gold);
-  color: var(--wine);
+  color: var(--ink-header);
 }
 
-main {
-  padding: 14px 16px 28px;
-}
+main { padding: 14px 16px 28px; }
 
 .blurb, .progress, .loading, .empty {
   margin: 0 0 12px;
@@ -164,7 +162,6 @@ main {
 }
 
 .ep.is-current { border-color: #c4a15a; }
-
 .ep.is-done .ep-title { color: var(--muted); }
 
 .check {
@@ -175,7 +172,7 @@ main {
   border: 0;
   border-radius: 12px;
   background: transparent;
-  color: var(--wine);
+  color: var(--ink-header);
   touch-action: manipulation;
 }
 

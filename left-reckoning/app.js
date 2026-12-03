@@ -1,14 +1,15 @@
 (function () {
   "use strict";
 
-  var KEY = "mr-rewatch-v1";
-  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var KEY = "left-reckoning-v1";
   var MODES = [
     { id: "next", label: "Up next" },
-    { id: "shows", label: "Shows" },
-    { id: "post", label: "Postgame" },
-    { id: "extra", label: "Extras" }
+    { id: "show", label: "Shows" },
+    { id: "sunday", label: "Sunday" },
+    { id: "reading", label: "Readings" },
+    { id: "post", label: "Postgame" }
   ];
+  var KIND = { show: "Show", sunday: "Sunday", reading: "Reading", post: "Postgame" };
 
   var episodes = [];
   var state = { done: {}, current: "", filter: "next", q: "", limit: 40 };
@@ -34,14 +35,9 @@
     }));
   }
 
-  function series() {
-    return episodes.filter(function (ep) { return ep.kind !== "extra"; });
-  }
-
   function nextEpisode() {
-    var list = series();
-    for (var i = 0; i < list.length; i++) {
-      if (!state.done[list[i].id]) return list[i];
+    for (var i = 0; i < episodes.length; i++) {
+      if (!state.done[episodes[i].id]) return episodes[i];
     }
     return null;
   }
@@ -49,16 +45,10 @@
   function matches(ep) {
     var q = state.q.trim().toLowerCase();
     if (q) return ep.title.toLowerCase().indexOf(q) !== -1;
-    var filter = state.filter;
-    if (filter === "shows" && ep.kind !== "show") return false;
-    if (filter === "post" && ep.kind !== "post") return false;
-    if (filter === "extra" && ep.kind !== "extra") return false;
-    if (filter.indexOf("y-") === 0) {
-      if (ep.kind === "extra") return false;
-      if (String(ep.year) !== filter.slice(2)) return false;
-    } else if (ep.kind === "extra") {
-      return false;
+    if (state.filter === "show" || state.filter === "sunday" || state.filter === "reading" || state.filter === "post") {
+      return ep.kind === state.filter;
     }
+    if (state.filter.indexOf("y-") === 0) return String(ep.year) === state.filter.slice(2);
     return true;
   }
 
@@ -76,27 +66,12 @@
     return list;
   }
 
-  function dateLabel(ep) {
-    if (ep.date && ep.date.length >= 10) {
-      var month = Number(ep.date.slice(5, 7));
-      var day = Number(ep.date.slice(8, 10));
-      if (month >= 1 && month <= 12) return MONTHS[month - 1] + " " + day;
-    }
-    return ep.year ? String(ep.year) : "";
-  }
-
   function lengthLabel(min) {
     var n = Number(min) || 0;
     if (n < 60) return n + "m";
     var h = Math.floor(n / 60);
     var m = n % 60;
     return m ? h + "h " + m + "m" : h + "h";
-  }
-
-  function kindLabel(kind) {
-    if (kind === "post") return "Postgame";
-    if (kind === "extra") return "Extra";
-    return "Show";
   }
 
   function watchUrl(id) {
@@ -112,7 +87,7 @@
 
   function checkSvg(on) {
     if (on) {
-      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f3d27a" stroke="#6e1b22"/><path d="M8 12.5l2.5 2.5L16.5 9" stroke="#6e1b22"/></svg>';
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#f3d7a1" stroke="#1e3144"/><path d="M8 12.5l2.5 2.5L16.5 9" stroke="#1e3144"/></svg>';
     }
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>';
   }
@@ -134,10 +109,7 @@
       modes.appendChild(btn);
     });
     var seen = {};
-    episodes.forEach(function (ep) {
-      if (ep.kind === "extra" || !ep.year) return;
-      seen[ep.year] = true;
-    });
+    episodes.forEach(function (ep) { if (ep.year) seen[ep.year] = true; });
     Object.keys(seen).sort().forEach(function (year) {
       var btn = el("button", "", year);
       btn.type = "button";
@@ -155,8 +127,7 @@
     var main = document.getElementById("main");
     var play = document.getElementById("play-next");
     var upcoming = nextEpisode();
-    var watched = series().filter(function (ep) { return state.done[ep.id]; }).length;
-    var total = series().length;
+    var watched = episodes.filter(function (ep) { return state.done[ep.id]; }).length;
     play.disabled = !upcoming;
     play.textContent = upcoming ? "Play next" : "Caught up";
 
@@ -166,11 +137,11 @@
 
     if (!state.q.trim() && (state.filter === "next" || state.filter.indexOf("y-") === 0)) {
       main.appendChild(el("p", "blurb",
-        "Oldest first. A day is the full show, then the postgame when they posted that separately. Separate postgames are steady from July 2025. Before that, the fun half is usually inside the livestream. There is no Sunday show on the channel, and Patreon-only book readings are not on YouTube. One reading Sam posted is under Extras. Jump to the year you left off. Check an episode after you watch it."
+        "Oldest first. Live shows, the Sunday episodes posted on YouTube, book readings, and the short postgames they unlocked. The regular Sunday show and the full postgame are on Patreon, so they are not here. Jump to the year you left off. Check an episode after you watch it."
       ));
     }
 
-    main.appendChild(el("p", "progress", watched + " watched · " + (total - watched) + " to go"));
+    main.appendChild(el("p", "progress", watched + " watched · " + (episodes.length - watched) + " to go"));
 
     if (!shown.length) {
       main.appendChild(el("p", "empty", state.q.trim() ? "No episode with that title." : "Nothing in this list."));
@@ -197,9 +168,8 @@
       var link = el("a", "ep-link");
       link.href = watchUrl(ep.id);
       var meta = el("div", "ep-meta");
-      meta.appendChild(el("span", "", kindLabel(ep.kind) + " · " + lengthLabel(ep.min)));
-      var when = dateLabel(ep);
-      if (when) meta.appendChild(el("span", "", when));
+      meta.appendChild(el("span", "", (KIND[ep.kind] || "Show") + " · " + lengthLabel(ep.min)));
+      if (ep.year) meta.appendChild(el("span", "", String(ep.year)));
       link.appendChild(meta);
       link.appendChild(el("p", "ep-title", ep.title));
       link.addEventListener("click", function () {

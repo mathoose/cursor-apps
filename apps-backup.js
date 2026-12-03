@@ -46,7 +46,7 @@
     "dice-square": "Dice Square",
     "footy-fixtures": "Footy",
     "guest-books": "Guest Books",
-    "mr-rewatch": "MR Rewatch",
+    "left-reckoning": "Left Reckoning",
   };
 
   var PHOTO_DATABASES = [
@@ -2202,11 +2202,11 @@
         };
       },
     },
-    "mr-rewatch": {
-      storageKey: "mr-rewatch-v1",
+    "left-reckoning": {
+      storageKey: "left-reckoning-v1",
       legacyKeys: [],
       readSlice: function () {
-        var raw = readKey("mr-rewatch-v1");
+        var raw = readKey("left-reckoning-v1");
         if (!raw) return null;
         try {
           var p = JSON.parse(raw);
@@ -2228,7 +2228,7 @@
         Object.keys(done).forEach(function (id) {
           if (done[id]) clean[id] = true;
         });
-        return writeKey("mr-rewatch-v1", JSON.stringify({
+        return writeKey("left-reckoning-v1", JSON.stringify({
           version: 1,
           done: clean,
           current: typeof slice.current === "string" ? slice.current : "",
