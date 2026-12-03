@@ -2085,14 +2085,55 @@
       var status = hhNow(p) ? 'Happy hour' : (hoursOpenStatus(p) === 'open' ? 'Open' : (hoursOpenStatus(p) === 'closed' ? 'Closed' : ''));
       if (status) meta.push(status);
       if (cuisineLabel(p)) meta.push(cuisineLabel(p));
-      else if (p.neighborhood) meta.push(canonicalNeighborhood(p.neighborhood));
-      var dot = hhNow(p) ? COLOR_HH_NOW : pinColorByHours(p);
-      return '<button type="button" class="place-card" data-home-idx="' + i + '">' +
-        '<span class="name"><span class="dot" style="background:' + dot + '"></span>' +
-        '<span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) + '</span>' +
+      var hood = canonicalNeighborhood(p.neighborhood);
+      if (hood) meta.push(hood);
+      var color = hhNow(p) ? COLOR_HH_NOW : pinColorByHours(p);
+      return '<button type="button" class="place-card home-row" data-home-idx="' + i + '">' +
+        homeMiniHtml(p.lat, p.lng, color) +
+        '<span class="home-copy">' +
+        '<span class="name"><span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) + '</span>' +
         (meta.length ? '<span class="meta">' + escapeHtml(meta.join(' · ')) + '</span>' : '') +
-        '</button>';
+        '</span></button>';
     }).join('');
+  }
+
+  /* A street-level snapshot, centered on the pin, without a full map per row. */
+  function homeMiniHtml(lat, lng, color) {
+    var z = 16;
+    var w = 72;
+    var h = 48;
+    var n = Math.pow(2, z);
+    var latRad = lat * Math.PI / 180;
+    var xf = (lng + 180) / 360 * n;
+    var yf = (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n;
+    var tx = Math.floor(xf);
+    var ty = Math.floor(yf);
+    var originLeft = w / 2 - (xf - tx) * 256;
+    var originTop = h / 2 - (yf - ty) * 256;
+    var shifts = [[0, 0]];
+    var needL = originLeft > 0;
+    var needR = originLeft + 256 < w;
+    var needT = originTop > 0;
+    var needB = originTop + 256 < h;
+    if (needL) shifts.push([-1, 0]);
+    if (needR) shifts.push([1, 0]);
+    if (needT) shifts.push([0, -1]);
+    if (needB) shifts.push([0, 1]);
+    if (needL && needT) shifts.push([-1, -1]);
+    if (needR && needT) shifts.push([1, -1]);
+    if (needL && needB) shifts.push([-1, 1]);
+    if (needR && needB) shifts.push([1, 1]);
+    var html = '<span class="home-mini" aria-hidden="true">';
+    shifts.forEach(function (d) {
+      var x = tx + d[0];
+      var y = ty + d[1];
+      var sub = 'abc'[Math.abs(x + y) % 3];
+      html += '<span class="home-mini-tile" style="left:' + (originLeft + d[0] * 256).toFixed(1) +
+        'px;top:' + (originTop + d[1] * 256).toFixed(1) +
+        'px;background-image:url(https://' + sub + '.tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png)"></span>';
+    });
+    html += '<span class="home-pin" style="background:' + color + '"></span></span>';
+    return html;
   }
 
   function locateHome() {
