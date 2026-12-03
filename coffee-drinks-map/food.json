@@ -1437,22 +1437,6 @@
     "meal": "both"
   },
   {
-    "id": "laurel",
-    "name": "Laurel",
-    "cuisine": "French-American",
-    "neighborhood": "East Passyunk",
-    "address": "1430, East Passyunk Avenue, Philadelphia, PA, 19148",
-    "lat": 39.931738,
-    "lng": -75.162649,
-    "website": "",
-    "instagramUrl": "",
-    "hours": {},
-    "hoursSource": "osm",
-    "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in East Passyunk. Verify hours before visiting.",
-    "meal": "both"
-  },
-  {
     "id": "townsend",
     "name": "Townsend",
     "cuisine": "French",
@@ -1656,46 +1640,6 @@
     "meal": "both"
   },
   {
-    "id": "essen-bakery",
-    "name": "Essen Bakery",
-    "cuisine": "Jewish bakery",
-    "neighborhood": "East Passyunk",
-    "address": "1437, East Passyunk Avenue, Philadelphia, PA, 19147",
-    "lat": 39.931041,
-    "lng": -75.161843,
-    "website": "https://www.essenbakery.com/",
-    "instagramUrl": "",
-    "hours": {
-      "Tuesday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      },
-      "Wednesday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      },
-      "Thursday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      },
-      "Friday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in East Passyunk. Verify hours before visiting.",
-    "meal": "both",
-    "phone": "+1-215-271-2299",
-    "osmId": "way/439036343",
-    "osmVerified": "2026-11-29"
-  },
-  {
     "id": "sabrina-s-cafe",
     "name": "Sabrina's Cafe",
     "cuisine": "Brunch",
@@ -1831,22 +1775,6 @@
     "meal": "both",
     "cuisine": "Italian",
     "osmId": "way/457223143"
-  },
-  {
-    "id": "marra-s",
-    "name": "Marra's",
-    "cuisine": "Italian",
-    "neighborhood": "Pennsport",
-    "address": "Philadelphia, Pennsylvania, 19147",
-    "lat": 39.931792,
-    "lng": -75.149729,
-    "website": "",
-    "instagramUrl": "",
-    "hours": {},
-    "hoursSource": "osm",
-    "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Pennsport. Verify hours before visiting.",
-    "meal": "both"
   },
   {
     "id": "marrakesh",
@@ -4080,22 +4008,6 @@
     "address": "1348, South Bouvier Street, Philadelphia, Pennsylvania",
     "lat": 39.933986,
     "lng": -75.173742,
-    "website": "",
-    "instagramUrl": "",
-    "hours": {},
-    "hoursSource": "osm",
-    "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Point Breeze. Verify hours before visiting.",
-    "meal": "both"
-  },
-  {
-    "id": "essen-bakery-point-breeze",
-    "name": "Essen Bakery Point Breeze",
-    "cuisine": "Jewish bakery",
-    "neighborhood": "Point Breeze",
-    "address": "Philadelphia, Pennsylvania, 19146",
-    "lat": 39.933446,
-    "lng": -75.177956,
     "website": "",
     "instagramUrl": "",
     "hours": {},
@@ -8721,53 +8633,6 @@
     "tiktok": "https://www.tiktok.com/@spreadbagelry"
   },
   {
-    "name": "Redcrest Kitchen",
-    "id": "redcrest-kitchen",
-    "address": "625 South 6th Street, Philadelphia, PA 19147",
-    "neighborhood": "Queen Village",
-    "lat": 39.941238,
-    "lng": -75.152335,
-    "phone": "+1 215 454 6951",
-    "website": "https://www.redcrest.kitchen/",
-    "hours": {
-      "Monday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Friday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Saturday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      },
-      "Sunday": {
-        "open": "4:00 PM",
-        "close": "10:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "hoursNote": "Mo-Su 10:00-15:00,16:00-22:00",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "way/794794361",
-    "review": "pending",
-    "reviewId": "redcrest-kitchen@39.9412,-75.1523"
-  },
-  {
     "name": "Nora's Kitchen",
     "id": "nora-s-kitchen",
     "address": "248 South Street, Philadelphia, PA",
@@ -8992,49 +8857,6 @@
     "facebook": "",
     "tiktok": "",
     "hh_menu": "https://schmearit.com/pages/menu"
-  },
-  {
-    "name": "Neighborhood Ramen",
-    "id": "neighborhood-ramen",
-    "address": "617 South 3rd Street, Philadelphia, PA",
-    "neighborhood": "Queen Village",
-    "lat": 39.940913,
-    "lng": -75.147604,
-    "cuisine": "Noodle",
-    "phone": "+1 215-201-3501",
-    "website": "https://www.neighborhoodramen.com",
-    "hours": {
-      "Monday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Thursday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Friday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Saturday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Sunday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "hoursNote": "Mo,Th-Su 12:00-22:00; Tu-We off",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/9459428364",
-    "facebook": "https://www.facebook.com/neighborhoodramenPHL/",
-    "review": "pending",
-    "reviewId": "neighborhood-ramen@39.9409,-75.1476",
-    "instagram": "https://www.instagram.com/neighborhoodramen/",
-    "tiktok": ""
   },
   {
     "name": "The Twisted Tail",
@@ -11185,57 +11007,6 @@
     "tiktok": ""
   },
   {
-    "name": "Tria",
-    "id": "tria",
-    "address": "1137 Spruce Street, Philadelphia, PA 19107",
-    "neighborhood": "Midtown",
-    "lat": 39.946541,
-    "lng": -75.161027,
-    "cuisine": "Tapas",
-    "phone": "+1 215 629 92 00",
-    "website": "https://triaphilly.com",
-    "hours": {
-      "Monday": {
-        "open": "4:00 PM",
-        "close": "9:30 PM"
-      },
-      "Tuesday": {
-        "open": "4:00 PM",
-        "close": "9:30 PM"
-      },
-      "Wednesday": {
-        "open": "4:00 PM",
-        "close": "9:30 PM"
-      },
-      "Thursday": {
-        "open": "4:00 PM",
-        "close": "9:30 PM"
-      },
-      "Friday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Saturday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Sunday": {
-        "open": "2:00 PM",
-        "close": "8:30 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/3094941729",
-    "facebook": "https://www.facebook.com/TriaPhilly/",
-    "review": "pending",
-    "reviewId": "tria@39.9465,-75.1610",
-    "instagram": "https://www.instagram.com/triaphilly/",
-    "tiktok": "",
-    "happyHourUrl": "https://triaphilly.com/tria-happy-hour"
-  },
-  {
     "name": "Hi-Lo taco",
     "id": "hi-lo-taco-co",
     "address": "1109 Walnut Street, Philadelphia, PA 19107",
@@ -12490,42 +12261,6 @@
     "instagram": "",
     "facebook": "",
     "tiktok": ""
-  },
-  {
-    "name": "Lucha Cartel",
-    "id": "lucha-cartel",
-    "address": "207 Chestnut Street, Philadelphia, PA 19106",
-    "neighborhood": "Old City",
-    "lat": 39.948514,
-    "lng": -75.144393,
-    "cuisine": "Mexican",
-    "phone": "+1 267-761-9209",
-    "website": "https://www.luchacartel.com",
-    "hours": {
-      "Monday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Tuesday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Wednesday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      },
-      "Sunday": {
-        "open": "12:00 PM",
-        "close": "10:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/7973722887",
-    "instagram": "https://www.instagram.com/luchacartelphilly/",
-    "review": "pending",
-    "reviewId": "lucha-cartel@39.9485,-75.1444"
   },
   {
     "name": "European Republic",
@@ -23841,24 +23576,6 @@
     "happyHourUrl": "https://kostasfishtown.com/philadelphia-fishtown-kostas-restaurant-happy-hours-specials"
   },
   {
-    "name": "Sancho Pistola's",
-    "id": "sancho-pistola-s",
-    "address": "19 West Girard Avenue, Philadelphia, PA 19123",
-    "neighborhood": "Fishtown",
-    "lat": 39.968855,
-    "lng": -75.135191,
-    "cuisine": "Mexican",
-    "website": "https://www.pistolaslife.com/",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/12068420901",
-    "review": "pending",
-    "reviewId": "sancho-pistola-s@39.9689,-75.1352",
-    "instagram": "",
-    "facebook": "",
-    "tiktok": ""
-  },
-  {
     "name": "Weckerly's Ice Cream",
     "id": "weckerly-s-ice-cream-2",
     "address": "9 West Girard Avenue, Philadelphia, PA 19123",
@@ -29047,5 +28764,56 @@
     "lng": -75.162202,
     "id": "sampan",
     "happyHourUrl": "https://www.instagram.com/sampanphilly/p/Cvxp64WMmvx/"
+  },
+  {
+    "name": "1518 Bar & Grill",
+    "id": "1518-bar-and-grill",
+    "address": "1518 Sansom Street, Philadelphia, PA 19102",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.950239,
+    "lng": -75.166643,
+    "phone": "+1-267-639-6851",
+    "website": "https://1518barandgrill.com/",
+    "instagram": "https://www.instagram.com/1518bargrill/",
+    "cuisine": "Bar and grill",
+    "hours": {
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "website",
+    "hoursNote": "Open every day 11:00 AM–2:00 AM. Happy hour Monday–Friday 5:00 PM–7:00 PM (1518barandgrill.com/happy-hour, updated Sep 15, 2026).",
+    "description": "Bar and grill at 15th and Sansom.\n* Deals (Mon–Fri 5 PM–7 PM): $1 off all draft and bottled beer, $7 Merlot and Chardonnay, $7 well drinks. Happy-hour snacks are listed 5 PM–7 PM every day.",
+    "source": "website",
+    "verified": "2026-12-03",
+    "locationSource": "nominatim-address",
+    "locationSyncedAt": "2026-12-03",
+    "instagramUrl": "https://www.instagram.com/1518bargrill/",
+    "meal": "both"
   }
 ]
