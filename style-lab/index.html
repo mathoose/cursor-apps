@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v1 -->
+  <!-- build: style-lab-v2 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="top">
@@ -23,7 +23,7 @@
       </a>
       <div class="titles">
         <h1>Style Lab</h1>
-        <p class="sub">Change one thing. Read what it means.</p>
+        <p class="sub">Pick a motion and try it on the sample.</p>
       </div>
     </div>
   </header>
@@ -43,10 +43,13 @@
             <p>A short note under the name.</p>
           </div>
         </article>
-        <ul class="sample-list">
-          <li><span>Habit check</span><em>Done</em></li>
-          <li><span>Local event</span><em>7:30</em></li>
-        </ul>
+        <label class="sample-slider">
+          <span class="sample-slider-label">How full</span>
+          <strong class="sample-slider-value" id="sliderValue">60</strong>
+          <input id="sampleRange" type="range" min="0" max="100" value="60" aria-label="How full" />
+        </label>
+        <p class="sample-drag-hint">Hold a row and drag it.</p>
+        <ul class="sample-list" id="sampleList"></ul>
         <button type="button" class="sample-btn">Open</button>
       </div>
     </section>
@@ -75,7 +78,7 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
