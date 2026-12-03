@@ -12,12 +12,12 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="vendor/leaflet.css?v=14" />
-  <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=14" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="vendor/leaflet.css?v=15" />
+  <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
-<body>
-  <!-- build: local-events-v14 -->
+<body class="picking">
+  <!-- build: local-events-v15 -->
   <header class="app-header">
     <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -29,9 +29,18 @@
   </header>
 
   <main class="main-panel">
+    <section id="hoodScreen" class="hood-screen" aria-labelledby="hoodTitle">
+      <h2 id="hoodTitle">Where will you be?</h2>
+      <p class="hood-lead">Tap a neighborhood on the map or in the list. You can pick more than one.</p>
+      <div id="hoodMap" class="hood-map"></div>
+      <div id="hoodList" class="hood-list"></div>
+      <button type="button" id="hoodGo" class="hood-go">See all events</button>
+    </section>
+
+    <div id="eventsScreen" hidden>
     <div class="view-switch" role="group" aria-label="Show events as a list, collapsed, or on a map">
-      <button type="button" id="viewList" aria-pressed="true">List</button>
-      <button type="button" id="viewCollapsed" aria-pressed="false">Collapsed</button>
+      <button type="button" id="viewList" aria-pressed="false">List</button>
+      <button type="button" id="viewCollapsed" aria-pressed="true">Collapsed</button>
       <button type="button" id="viewMap" aria-pressed="false">Map</button>
     </div>
     <nav class="day-chips" id="dayChips" aria-label="Choose a day" hidden></nav>
@@ -44,6 +53,8 @@
       <div class="bar-actions">
         <span id="count"></span>
         <span>
+          <button type="button" class="text-btn" id="hoodBack">Neighborhoods</button>
+          ·
           <button type="button" class="text-btn" id="selectShown">Select shown</button>
           ·
           <button type="button" class="text-btn" id="clearBtn">Clear</button>
@@ -64,9 +75,10 @@
       <div id="notices"></div>
       <p class="lede" id="dayLede"></p>
     </section>
+    </div>
   </main>
 
-  <div class="bottom-dock">
+  <div class="bottom-dock" id="bottomDock" hidden>
     <a class="add" id="addBtn" href="#">Add this day to Apple Calendar</a>
     <p class="hint" id="hint">Adds each event on this day. You can put them on the calendar you share.</p>
   </div>
@@ -91,9 +103,9 @@
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="vendor/leaflet.js?v=14"></script>
-  <script src="../html-features/philly-walk-map/philly-walk-map.js?v=14"></script>
-  <script src="ics.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script src="vendor/leaflet.js?v=15"></script>
+  <script src="../html-features/philly-walk-map/philly-walk-map.js?v=15"></script>
+  <script src="ics.js?v=15"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>
