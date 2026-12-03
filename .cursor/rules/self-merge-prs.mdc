@@ -1,0 +1,18 @@
+---
+description: Squash-merge your own cursor-apps pull requests once they are ready. An empty pending status is not a check.
+alwaysApply: true
+---
+
+# Self-merge cursor-apps pull requests
+
+After you open or update a cursor-apps pull request, squash-merge it yourself. Do not ask Mattheus to merge.
+
+If any required or started checks are in progress, wait until they succeed, then squash-merge.
+
+If checks fail, fix, push, and retry. Do not leave the failed PR for Mattheus.
+
+This repo has no pull_request CI today. Deploy Pages runs only after merge to main. GitHub combined status is "pending" when there are zero statuses — that is not a reason to wait. If mergeable_state is clean (or the PR is mergeable) and no check runs have been created after a short wait (~60–90 seconds), squash-merge.
+
+Never end a run with your PR still open unless you are blocked. If blocked, say exactly why (failing checks and which ones, mergeable_state dirty / conflicts and which files if known, draft, or some other concrete blocker). Then keep going until it is merged or the blocker is clearly reported.
+
+Exception: 3d print hub data-only edits to files inside `3d-printing-library/` (`review.json` and linked test files or exports in that folder) go straight to `main`, with no pull request and no `versions.json` bump. Commit message: `hub data: <id> <what changed>`. HTML, CSS, JS, catalog, and feature work still uses a pull request, which you merge once ready.

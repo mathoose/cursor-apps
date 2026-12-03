@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /*
  * Writes things-to-do/ics/<date>/<event-id>.ics and ics/<date>/all.ics from events.json.
- * iOS Safari only offers "Add to Calendar" for .ics files fetched over HTTP, so the app
- * links to these static files instead of sharing a generated blob.
+ * iPhone adds these as calendar events when the link is an https .ics file.
+ * Do not publish them as webcal links; that subscribes a calendar instead.
  *
  *   node things-to-do/build-ics.js          # rebuild
  *   node things-to-do/build-ics.js --check  # exit 1 if files are missing or stale

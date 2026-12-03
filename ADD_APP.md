@@ -43,7 +43,7 @@ Before `</body>`:
 ```
 
 7. Add the app to **`versions.json`** under `apps` with a starting version, e.g. `"your-app-name": "1 · Jul 1, 2026"`.
-8. Open a pull request. Once checks pass, merge it, then send Mattheus the live link (`https://mathoose.github.io/cursor-apps/your-app-name/`) and a one-line summary. Do not push the new app straight to `main`. The home page lists the folder after that merge.
+8. Open a pull request and squash-merge it yourself. Wait only for checks that have actually started. This repo has no pull_request CI today: if the combined status is pending with zero statuses and mergeable_state is clean after a short wait (~60–90 seconds), merge. Then send Mattheus the live link (`https://mathoose.github.io/cursor-apps/your-app-name/`) and a one-line summary. Do not push the new app straight to `main`, and do not ask Mattheus to merge. The home page lists the folder after that merge.
 
 The launcher lists every folder that contains `index.html`. `apps.json` only customizes the display name.
 

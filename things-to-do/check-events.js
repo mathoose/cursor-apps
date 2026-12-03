@@ -5,7 +5,8 @@
  *   node things-to-do/check-events.js
  *
  * Fails if a day is older than the file's "updated" date, if an event is
- * missing a source URL, or if a neighborhood sits outside the walking circle.
+ * missing a source URL, if a neighborhood sits outside the walking circle,
+ * or if a pin is missing or outside the shared Philadelphia walking map.
  */
 "use strict";
 
@@ -43,7 +44,9 @@ var AREAS = [
   "dilworth"
 ];
 
-var REQUIRED = ["id", "title", "tags", "start", "end", "hours", "price", "venue", "address", "neighborhood", "website", "source", "blurb"];
+var REQUIRED = ["id", "title", "tags", "start", "end", "hours", "price", "venue", "address", "neighborhood", "website", "source", "blurb", "lat", "lng"];
+// Same box as html-features/philly-walk-map.
+var PIN_BOX = { south: 39.878, north: 39.992, west: -75.222, east: -75.114 };
 
 function isUrl(value) {
   return typeof value === "string" && /^https?:\/\/\S+$/.test(value);
@@ -103,6 +106,11 @@ var seenDates = {};
     }
     if (ev && String(ev.start || "").slice(0, 10) !== day.date) {
       problems.push(where + " start date does not match the day");
+    }
+    if (ev && (typeof ev.lat !== "number" || typeof ev.lng !== "number" ||
+        ev.lat < PIN_BOX.south || ev.lat > PIN_BOX.north ||
+        ev.lng < PIN_BOX.west || ev.lng > PIN_BOX.east)) {
+      problems.push(where + " pin is outside the Philadelphia walking map");
     }
   });
 });

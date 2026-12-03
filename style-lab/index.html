@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Style Lab</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Style Lab" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#f4ebe3" />
+  <!-- build: style-lab-v2 -->
+  <link rel="icon" href="app-icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
+  <link rel="stylesheet" href="../apps-shell.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <header class="top">
+    <div class="topbar-with-home">
+      <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <div class="titles">
+        <h1>Style Lab</h1>
+        <p class="sub">Pick a motion and try it on the sample.</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stage" aria-label="Sample page">
+      <div id="sample" class="sample">
+        <div class="sample-top">
+          <span class="sample-kicker">Saturday</span>
+          <strong class="sample-title">Coffee on Snyder</strong>
+        </div>
+        <article class="sample-card">
+          <div class="sample-pic sample-pic-photo" aria-hidden="true"></div>
+          <div class="sample-pic sample-pic-icon" aria-hidden="true"><span></span></div>
+          <div class="sample-card-copy">
+            <h2>Want to try</h2>
+            <p>A short note under the name.</p>
+          </div>
+        </article>
+        <label class="sample-slider">
+          <span class="sample-slider-label">How full</span>
+          <strong class="sample-slider-value" id="sliderValue">60</strong>
+          <input id="sampleRange" type="range" min="0" max="100" value="60" aria-label="How full" />
+        </label>
+        <p class="sample-drag-hint">Hold a row and drag it.</p>
+        <ul class="sample-list" id="sampleList"></ul>
+        <button type="button" class="sample-btn">Open</button>
+      </div>
+    </section>
+
+    <section class="read" aria-live="polite">
+      <p id="shift" class="shift"></p>
+      <p id="sentence" class="sentence"></p>
+      <p id="tokens" class="tokens"></p>
+      <button type="button" class="copy" id="copyBtn">Copy this style</button>
+      <p id="copyStatus" class="status" role="status"></p>
+    </section>
+
+    <div id="controls"></div>
+
+    <section class="saves" aria-labelledby="savesTitle">
+      <h2 id="savesTitle">Saved looks</h2>
+      <p class="fine">Name a look you might use again. It stays on this phone.</p>
+      <form id="saveForm" class="save-form" autocomplete="off">
+        <label class="sr-only" for="lookName">Name this look</label>
+        <input id="lookName" type="text" maxlength="40" placeholder="Cafe, poster, notebook…" enterkeyhint="done" />
+        <button type="submit">Save</button>
+      </form>
+      <div id="lookList" class="look-list"></div>
+    </section>
+  </main>
+
+  <script src="../apps-backup.js"></script>
+  <script src="../apps-photo-picker.js"></script>
+  <script src="app.js?v=2"></script>
+  <script src="../apps-shell.js" defer></script>
+</body>
+</html>

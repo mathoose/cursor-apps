@@ -1,6 +1,6 @@
 {
   "title": "Mathoose's apps",
-  "launcherHidden": ["restaurant-notes", "stride-flow", "world-cup-2026", "things-book", "draft-board", "philly-dates", "coffee-map", "aruba-packing", "shopping-list", "times-tables", "body-journal", "done-today", "dates-classic", "trip-packing"],
+  "launcherHidden": ["restaurant-notes", "stride-flow", "world-cup-2026", "things-book", "draft-board", "philly-dates", "coffee-map", "aruba-packing", "shopping-list", "times-tables", "body-journal", "done-today", "trip-packing"],
   "backup": {
     "format": "cursor-apps-backup",
     "version": 1,
@@ -43,7 +43,8 @@
       "stamp-book": { "storageKey": "stamp-book-v1" },
       "dice-square": { "storageKey": "dice-square-v1" },
       "footy-fixtures": { "storageKey": "footy-fixtures-v1" },
-      "3d-printing-library": { "storageKey": "3d-printing-library-v1" }
+      "3d-printing-library": { "storageKey": "3d-printing-library-v1" },
+      "style-lab": { "storageKey": "style-lab-v1" }
     }
   },
   "apps": [
@@ -293,6 +294,12 @@
       "id": "coffee-tracker",
       "name": "Cold Brew Deals",
       "subtitle": "Acme Snyder Ave prices"
+    },
+    {
+      "id": "style-lab",
+      "name": "Style Lab",
+      "subtitle": "Name your site style",
+      "storageKey": "style-lab-v1"
     }
   ]
 }
