@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//mathoose cursor-apps//Local Events//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Messiah Dec 4
+X-WR-CALNAME:Nutcracker opens Dec 4
 BEGIN:VTIMEZONE
 TZID:America/New_York
 BEGIN:DAYLIGHT
@@ -31,10 +31,11 @@ LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
 DESCRIPTION:Outdoor skating on the west side of City Hall. Sessions are tim
  ed.\nPrice: $8–$10\nAdmission is $8 for age 10 and under and $10 for age
   11 and older. Skate rental is $11. Sessions last 90 minutes\; book ahead.
-  The page also notes a weather closure on Nov 26\, which has passed.\nTick
- ets: https://centercityphila.org/explore/dilworth-park-winter/rink/\nWebsi
- te: https://centercityphila.org/explore/dilworth-park-winter/rink/\nSource
- : https://centercityphila.org/explore/dilworth-park-winter/rink/
+  A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skati
+ ng aids are $10 per hour for children 10 and under\, based on availability
+ .\nTickets: https://centercityphila.org/explore/dilworth-park-winter/rink/
+ \nWebsite: https://centercityphila.org/explore/dilworth-park-winter/rink/\
+ nSource: https://centercityphila.org/explore/dilworth-park-winter/rink/
 URL:https://centercityphila.org/explore/dilworth-park-winter/rink/
 STATUS:CONFIRMED
 END:VEVENT

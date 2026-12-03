@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Open Streets Dec 6
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:open-streets-20261206@mathoose-local-events
+DTSTAMP:20261206T120000Z
+DTSTART;TZID=America/New_York:20261206T100000
+DTEND;TZID=America/New_York:20261206T170000
+SUMMARY:Open Streets: West Walnut
+LOCATION:Walnut Street\, Broad to 19th\, Walnut Street from Broad Street to
+  19th Street\, Philadelphia\, PA
+DESCRIPTION:Eight car-free blocks for a holiday stroll\, with Santa\, carol
+ ers\, and an ice piano.\nPrice: Free\nFree to walk. Center City District c
+ loses Walnut Street from Broad to 19th\, and 18th Street from Chestnut to 
+ Locust\, 10:00 AM–5:00 PM. Cross streets stay open at 15th\, 16th\, 17th
+ \, and 19th\, and on the 1700 and 1800 blocks of Sansom. Santa is listed 1
+ 1:00 AM–1:00 PM\, carolers 1:00–2:00 PM\, and a live ice-piano perform
+ ance at 1:30 PM. Shops and food are pay as you go.\nTickets: Walk in\nWebs
+ ite: https://centercityphila.org/explore/open-streets-ww/\nSource: https:/
+ /centercityphila.org/explore/open-streets-ww/
+URL:https://centercityphila.org/explore/open-streets-ww/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

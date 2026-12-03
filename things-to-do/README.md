@@ -83,4 +83,4 @@ node things-to-do/build-ics.js
 
 ## Last refresh
 
-Nov 30, 2026, covering Nov 30 through Dec 14. No open-streets date in that window was on an organizer page, so none is listed. The Wanamaker show is the notice at the top of the app, not a calendar event.
+Dec 3, 2026, covering Dec 3 through Dec 17. Open Streets: West Walnut is Sunday, Dec 6, on the Center City District page. The Wanamaker show is the notice at the top of the app, not a calendar event.

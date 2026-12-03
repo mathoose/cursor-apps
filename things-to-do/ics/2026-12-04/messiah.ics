@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//mathoose cursor-apps//Local Events//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Messiah Dec 4
+X-WR-CALNAME:Nutcracker opens Dec 4
 BEGIN:VTIMEZONE
 TZID:America/New_York
 BEGIN:DAYLIGHT
@@ -30,16 +30,17 @@ SUMMARY:Handel’s Messiah
 LOCATION:Marian Anderson Hall\, Kimmel Center\, 300 S Broad Street\, Philad
  elphia\, PA 19102
 DESCRIPTION:The Philadelphia Orchestra and Philadelphia Symphonic Choir. Al
- so Saturday at 8:00 PM.\nPrice: Tickets required\nFriday Dec 4 at 2:00 PM 
- and Saturday Dec 5 at 8:00 PM are the times in the Orchestra’s 2026–27
-  chronological calendar. Ensemble Arts lists the program at about 2 hours 
- 35 minutes including intermission\, which is the end time used here. Berna
- rd Labadie conducts.\nTickets: https://www.ensembleartsphilly.org/tickets-
- and-events/philadelphia-orchestra/2026-27-season/handels-messiah\nWebsite:
-  https://www.ensembleartsphilly.org/tickets-and-events/philadelphia-orches
- tra/2026-27-season/handels-messiah\nSource: https://res.cloudinary.com/dwj
- houlgv/image/upload/fl_attachment/v1785418106/2627_Concert_Schedule_073020
- 26
+ so the other listed day.\nPrice: Tickets required\nThe Orchestra’s July 
+ 30\, 2026 chronological calendar lists Friday Dec 4 at 2:00 PM and Saturda
+ y Dec 5 at 8:00 PM. Ensemble Arts lists the music at 2 hours 20 minutes an
+ d the approximate duration\, including intermission\, at 2 hours 35 minute
+ s\, which is the end time used here. Bernard Labadie conducts. Friday is m
+ arked non-subscription.\nTickets: https://www.ensembleartsphilly.org/ticke
+ ts-and-events/philadelphia-orchestra/2026-27-season/handels-messiah\nWebsi
+ te: https://www.ensembleartsphilly.org/tickets-and-events/philadelphia-orc
+ hestra/2026-27-season/handels-messiah\nSource: https://res.cloudinary.com/
+ dwjhoulgv/image/upload/fl_attachment/v1785418106/2627_Concert_Schedule_073
+ 02026
 URL:https://www.ensembleartsphilly.org/tickets-and-events/philadelphia-orch
  estra/2026-27-season/handels-messiah
 STATUS:CONFIRMED

@@ -1,0 +1,48 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Ben Folds Dec 16
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:ben-folds-20261216@mathoose-local-events
+DTSTAMP:20261216T120000Z
+DTSTART;TZID=America/New_York:20261216T190000
+DTEND;TZID=America/New_York:20261216T210000
+SUMMARY:Ben Folds with the Philadelphia Orchestra
+LOCATION:Marian Anderson Hall\, Kimmel Center\, 300 S Broad Street\, Philad
+ elphia\, PA 19102
+DESCRIPTION:Ben Folds with the Philadelphia Orchestra\, a one-night benefit
+  on the Kimmel Center’s 25th anniversary.\nPrice: Tickets required\nThe 
+ Orchestra lists 7:00 PM and does not post an end time. The calendar file u
+ ses 9:00 PM. Steven Reineke conducts. The musicians are donating their ser
+ vices for the Musicians’ Retirement Fund. One dollar from every ticket b
+ enefits Ben Folds’s Keys for Kids. The page does not list a dollar ticke
+ t price.\nTickets: https://philorch.ensembleartsphilly.org/tickets-and-eve
+ nts/2026-27-season/ben-folds-with-the-philadelphia-orchestra\nWebsite: htt
+ ps://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/ben
+ -folds-with-the-philadelphia-orchestra\nSource: https://philorch.ensemblea
+ rtsphilly.org/tickets-and-events/2026-27-season/ben-folds-with-the-philade
+ lphia-orchestra
+URL:https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-seas
+ on/ben-folds-with-the-philadelphia-orchestra
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

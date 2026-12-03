@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//mathoose cursor-apps//Local Events//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Holiday walk Dec 14
+X-WR-CALNAME:Pink Martini Dec 14
 BEGIN:VTIMEZONE
 TZID:America/New_York
 BEGIN:DAYLIGHT
@@ -31,14 +31,15 @@ LOCATION:Miracle on South 13th Street\, 1600 block of S 13th Street\, betwe
  en Tasker and Morris\, Philadelphia\, PA
 DESCRIPTION:The resident light display on the 1600 block of South 13th\, in
  side the South Philly end of the walk.\nPrice: Free\n6abc reported the lig
- hts come on at 5:00 PM every night through New Year’s Day\, after the No
- v 29 switch-on. Philadelphia Newsroom\, citing the block’s Facebook page
- \, gives closing times of 10:00 PM Sunday–Thursday and 11:00 PM Friday
- –Saturday. Walk or take the B to Tasker-Morris. The block asks people no
- t to drive through.\nTickets: Walk in\nWebsite: https://6abc.com/post/resi
- dents-flip-switch-kick-off-classic-south-philadelphia-light-display/200993
- 84/\nSource: https://philadelphianewsroom.com/2026/11/25/phillys-miracle-o
- n-south-13th-street-opens-with-block-party-on-nov-28/
+ hts come on at 5:00 PM every night through New Year’s Day. Philadelphia 
+ Newsroom\, citing the block’s Facebook page\, gives hours of 5:00–10:0
+ 0 PM Sunday–Thursday and 5:00–11:00 PM Friday–Saturday\, from Nov 28
+  through Jan 1. The block asks visitors to use public transportation when 
+ they can\, so the street does not get overcrowded.\nTickets: Walk in\nWebs
+ ite: https://6abc.com/post/residents-flip-switch-kick-off-classic-south-ph
+ iladelphia-light-display/20099384/\nSource: https://philadelphianewsroom.c
+ om/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-
+ on-nov-28/
 URL:https://6abc.com/post/residents-flip-switch-kick-off-classic-south-phil
  adelphia-light-display/20099384/
 STATUS:CONFIRMED

@@ -3,7 +3,7 @@ VERSION:2.0
 PRODID:-//mathoose cursor-apps//Local Events//EN
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
-X-WR-CALNAME:Yo-Yo Ma Dec 6
+X-WR-CALNAME:Open Streets Dec 6
 BEGIN:VTIMEZONE
 TZID:America/New_York
 BEGIN:DAYLIGHT
@@ -31,13 +31,15 @@ LOCATION:Independence Blue Cross RiverRink\, 101 S Columbus Boulevard\, Phi
  ladelphia\, PA 19106
 DESCRIPTION:Skating\, fire pits\, and the holiday tree on the Delaware\, th
  rough Feb 28.\nPrice: Free to enter\nWalking in is free. Skating is $5 and
-  skate rental is $12. Sessions are up to 90 minutes\, and the ice closes 3
- 0 minutes before the grounds close. Reserve ahead. These are the regular h
- ours from the season announcement\; the longer holiday schedule starts Dec
-  19.\nTickets: https://www.delawareriverwaterfront.com/where-to-go/blue-cr
- oss-riverrink-winterfest/ice-skating-tickets\nWebsite: https://www.delawar
- eriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest\nSource: 
- https://news.ibx.com/newsroom/press-release/ibx-riverrink-winterfest-2026/
+  skate rental is $12. Reserve ahead. These are the regular hours from the 
+ season announcement\; the longer holiday schedule starts Dec 19. Independe
+ nce Blue Cross members get free skate admission for themselves and up to t
+ hree guests with a member ID. Military personnel and first responders get 
+ the same in person with a valid ID. Skate rental is not included.\nTickets
+ : https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink
+ -winterfest/ice-skating-tickets\nWebsite: https://www.delawareriverwaterfr
+ ont.com/where-to-go/blue-cross-riverrink-winterfest\nSource: https://news.
+ ibx.com/newsroom/press-release/ibx-riverrink-winterfest-2026/
 URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
  k-winterfest
 STATUS:CONFIRMED

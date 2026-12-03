@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Oratorio day Dec 13
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fishtown-shopping-20261213@mathoose-local-events
+DTSTAMP:20261213T120000Z
+DTSTART;TZID=America/New_York:20261213T120000
+DTEND;TZID=America/New_York:20261213T180000
+SUMMARY:Fishtown Holiday Shopping Spree
+LOCATION:Frankford Avenue\, Frankford Avenue\, Fishtown\, Philadelphia\, PA
+DESCRIPTION:The second day of the neighborhood shopping discounts along Fra
+ nkford Avenue.\nPrice: Free\nFree to walk. Fishtown District lists the sho
+ pping spree noon–6 PM\, with a discount that steps from 5% to 15% as you
+  visit participating stores. This date is also the rain date for Saturday
+ ’s outdoor ice sculptures. The page does not say the sculptures are up o
+ n Sunday unless Saturday’s weather moves them. Purchases are pay as you 
+ go\, and the district says some sales are on selected items.\nTickets: Wal
+ k in\nWebsite: https://fishtowndistrict.com/events/fishtown-freeze-holiday
+ -shopping-spree/\nSource: https://fishtowndistrict.com/events/fishtown-fre
+ eze-holiday-shopping-spree/
+URL:https://fishtowndistrict.com/events/fishtown-freeze-holiday-shopping-sp
+ ree/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

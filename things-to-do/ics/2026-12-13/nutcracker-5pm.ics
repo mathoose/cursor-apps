@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Oratorio day Dec 13
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:nutcracker-5pm-20261213@mathoose-local-events
+DTSTAMP:20261213T120000Z
+DTSTART;TZID=America/New_York:20261213T170000
+DTEND;TZID=America/New_York:20261213T190800
+SUMMARY:George Balanchine’s The Nutcracker
+LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
+DESCRIPTION:Philadelphia Ballet’s Nutcracker at the Academy of Music\, pr
+ esented by Rothman Orthopaedics. Mice\, toy soldiers\, and Tchaikovsky’s
+  score.\nPrice: Tickets required\nPhiladelphia Ballet lists the run time a
+ s about 2 hours and 8 minutes\, including one 20-minute intermission\, whi
+ ch is the end time used here. The page does not list a dollar price.\nTick
+ ets: https://philadelphiaballet.org/26-27-season/george-balanchines-the-nu
+ tcracker/\nWebsite: https://philadelphiaballet.org/26-27-season/george-bal
+ anchines-the-nutcracker/\nSource: https://philadelphiaballet.org/26-27-sea
+ son/george-balanchines-the-nutcracker/
+URL:https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutc
+ racker/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
