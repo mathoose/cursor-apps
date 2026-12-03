@@ -1,0 +1,519 @@
+(function () {
+  var KEY = "style-lab-v1";
+  var BASE = {
+    paper: "warm",
+    accent: "terracotta",
+    density: "cozy",
+    picture: "icon",
+    corners: "soft",
+    type: "system"
+  };
+
+  var PAPERS = {
+    warm: {
+      label: "Warm",
+      phrase: "warm cream",
+      bg: "#f4ebe3",
+      surface: "#fffaf6",
+      ink: "#2c1c12",
+      muted: "#7a6456",
+      border: "#ead9cc",
+      note: "Cafe paper. Coffee Map uses this. The page feels close and domestic."
+    },
+    cool: {
+      label: "Cool",
+      phrase: "cool gray",
+      bg: "#eef1f4",
+      surface: "#ffffff",
+      ink: "#14202b",
+      muted: "#5c6b78",
+      border: "#d5dee6",
+      note: "Office paper. Quieter. The page feels like a tool."
+    },
+    dotted: {
+      label: "Dotted",
+      phrase: "dotted cream",
+      bg: "#fbfaf5",
+      surface: "#ffffff",
+      ink: "#111111",
+      muted: "#6f6a63",
+      border: "rgba(20, 20, 20, 0.12)",
+      note: "Notebook paper. Body Journal uses this. The page feels handwritten."
+    },
+    white: {
+      label: "White",
+      phrase: "plain white",
+      bg: "#ffffff",
+      surface: "#f7f7f5",
+      ink: "#111111",
+      muted: "#6b6b66",
+      border: "#e6e6e1",
+      note: "A blank page. The accent has to carry the mood."
+    }
+  };
+
+  var ACCENTS = {
+    terracotta: {
+      label: "Terracotta",
+      phrase: "terracotta",
+      hex: "#c2410c",
+      soft: "#ffedd5",
+      note: "Coffee Map’s accent. One warm note on the paper."
+    },
+    violet: {
+      label: "Violet",
+      phrase: "violet",
+      hex: "#8b5cf6",
+      soft: "#ede9fe",
+      note: "Body Journal’s accent. Softer, and a little dressy."
+    },
+    green: {
+      label: "Green",
+      phrase: "green",
+      hex: "#15803d",
+      soft: "#dcfce7",
+      note: "City Axes markets. Plain and outdoor."
+    },
+    blue: {
+      label: "Blue",
+      phrase: "blue",
+      hex: "#1d4ed8",
+      soft: "#dbeafe",
+      note: "City Axes streets. Familiar, like a map link."
+    },
+    ink: {
+      label: "Ink only",
+      phrase: "the ink itself, with no second color",
+      hex: "",
+      soft: "#f3efe8",
+      note: "No second color. Type and shape do the work."
+    }
+  };
+
+  var DENSITY = {
+    cozy: {
+      label: "Cozy",
+      phrase: "cozy cards",
+      note: "Cards breathe. Use this when each thing is a place or a day."
+    },
+    tight: {
+      label: "Tight",
+      phrase: "a tight list",
+      note: "Rows stack. Use this when you scan a list."
+    }
+  };
+
+  var PICTURES = {
+    photo: {
+      label: "Photo",
+      phrase: "a photo leading the card",
+      note: "The page leads with a picture."
+    },
+    icon: {
+      label: "Icon",
+      phrase: "a single icon",
+      note: "One small mark, then the words."
+    },
+    none: {
+      label: "None",
+      phrase: "words only",
+      note: "No picture. Fastest to read."
+    }
+  };
+
+  var CORNERS = {
+    soft: {
+      label: "Soft",
+      phrase: "16px corners",
+      px: "16px",
+      note: "The cards your apps already use."
+    },
+    round: {
+      label: "Round",
+      phrase: "28px corners",
+      px: "28px",
+      note: "Friendlier. More like a sticker than a card."
+    },
+    sharp: {
+      label: "Sharp",
+      phrase: "sharp corners",
+      px: "2px",
+      note: "A poster or a newspaper. More serious."
+    }
+  };
+
+  var TYPES = {
+    system: {
+      label: "System",
+      phrase: "the system font",
+      note: "The phone’s font. The same voice as your apps."
+    },
+    serif: {
+      label: "Serif",
+      phrase: "a serif",
+      note: "A reading face. Feels like a site you sit with, rather than a utility."
+    }
+  };
+
+  var GROUPS = [
+    { id: "paper", label: "Paper", book: PAPERS },
+    { id: "accent", label: "Accent", book: ACCENTS },
+    { id: "density", label: "Density", book: DENSITY },
+    { id: "picture", label: "Picture", book: PICTURES },
+    { id: "corners", label: "Corners", book: CORNERS },
+    { id: "type", label: "Type", book: TYPES }
+  ];
+
+  var state = load();
+  var copyTimer = 0;
+
+  var sample = document.getElementById("sample");
+  var shiftEl = document.getElementById("shift");
+  var sentenceEl = document.getElementById("sentence");
+  var tokensEl = document.getElementById("tokens");
+  var copyStatus = document.getElementById("copyStatus");
+  var controls = document.getElementById("controls");
+  var lookList = document.getElementById("lookList");
+  var lookName = document.getElementById("lookName");
+
+  buildControls();
+  document.getElementById("copyBtn").addEventListener("click", copyStyle);
+  document.getElementById("saveForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+    saveLook();
+  });
+  render();
+
+  function buildControls() {
+    GROUPS.forEach(function (group) {
+      var section = document.createElement("section");
+      section.className = "group";
+      section.dataset.group = group.id;
+
+      var title = document.createElement("h2");
+      title.textContent = group.label;
+      section.appendChild(title);
+
+      var choices = document.createElement("div");
+      choices.className = "choices";
+      choices.setAttribute("role", "radiogroup");
+      choices.setAttribute("aria-label", group.label);
+
+      Object.keys(group.book).forEach(function (id) {
+        var option = group.book[id];
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "choice";
+        button.dataset.group = group.id;
+        button.dataset.value = id;
+        button.setAttribute("role", "radio");
+        if (option.bg || option.hex || id === "ink") {
+          var swatch = document.createElement("span");
+          swatch.className = "swatch";
+          swatch.style.background = option.bg || option.hex || "#2c1c12";
+          button.appendChild(swatch);
+        }
+        button.appendChild(document.createTextNode(option.label));
+        button.addEventListener("click", function () {
+          state.current[group.id] = id;
+          state.updatedAt = new Date().toISOString();
+          persist();
+          render();
+        });
+        choices.appendChild(button);
+      });
+
+      var note = document.createElement("p");
+      note.className = "note";
+      note.dataset.note = group.id;
+      section.appendChild(choices);
+      section.appendChild(note);
+      controls.appendChild(section);
+    });
+  }
+
+  function paperOf(current) {
+    return PAPERS[current.paper] || PAPERS.warm;
+  }
+
+  function accentOf(current) {
+    var accent = ACCENTS[current.accent] || ACCENTS.terracotta;
+    var paper = paperOf(current);
+    if (current.accent === "ink") {
+      return {
+        label: accent.label,
+        phrase: accent.phrase,
+        hex: paper.ink,
+        soft: paper.border,
+        note: accent.note
+      };
+    }
+    return accent;
+  }
+
+  function sameAsBase(current) {
+    return GROUPS.every(function (group) {
+      return current[group.id] === BASE[group.id];
+    });
+  }
+
+  function sameLook(a, b) {
+    return GROUPS.every(function (group) {
+      return a[group.id] === b[group.id];
+    });
+  }
+
+  function differences(current) {
+    var parts = [];
+    if (current.paper !== BASE.paper) parts.push(paperOf(current).phrase + " paper");
+    if (current.accent !== BASE.accent) parts.push(ACCENTS[current.accent].label.toLowerCase() + " accent");
+    if (current.density !== BASE.density) parts.push(DENSITY[current.density].phrase);
+    if (current.picture !== BASE.picture) parts.push(PICTURES[current.picture].phrase);
+    if (current.corners !== BASE.corners) parts.push(CORNERS[current.corners].phrase);
+    if (current.type !== BASE.type) parts.push(TYPES[current.type].phrase);
+    return parts;
+  }
+
+  function sentenceFor(current) {
+    var paper = paperOf(current);
+    var accent = accentOf(current);
+    var density = DENSITY[current.density];
+    var picture = PICTURES[current.picture];
+    var corners = CORNERS[current.corners];
+    var type = TYPES[current.type];
+    return "Build this in my phone-app style. Paper is " + paper.phrase +
+      ". Accent is " + accent.phrase + " (" + accent.hex + "). " +
+      "Use " + density.phrase + ", " + picture.phrase + ", " + corners.phrase +
+      ", and " + type.phrase + ". " +
+      "Ink stays near-black, taps are 44px, and motion is only a press. " +
+      "Keep color, type, and spacing as CSS tokens.";
+  }
+
+  function tokenLine(current) {
+    var paper = paperOf(current);
+    var accent = accentOf(current);
+    return paper.bg + " paper · " + accent.hex + " accent · " + CORNERS[current.corners].px + " corners";
+  }
+
+  function copyText(current) {
+    var paper = paperOf(current);
+    var accent = accentOf(current);
+    return sentenceFor(current) + "\n\n" +
+      "paper " + paper.bg + "\n" +
+      "surface " + paper.surface + "\n" +
+      "ink " + paper.ink + "\n" +
+      "muted " + paper.muted + "\n" +
+      "border " + paper.border + "\n" +
+      "accent " + accent.hex + "\n" +
+      "radius " + CORNERS[current.corners].px + "\n" +
+      "density " + current.density + "\n" +
+      "picture " + current.picture + "\n" +
+      "type " + current.type;
+  }
+
+  function render() {
+    var current = state.current;
+    var paper = paperOf(current);
+    var accent = accentOf(current);
+
+    sample.dataset.paper = current.paper;
+    sample.dataset.accent = current.accent;
+    sample.dataset.density = current.density;
+    sample.dataset.picture = current.picture;
+    sample.dataset.corners = current.corners;
+    sample.dataset.type = current.type;
+    sample.style.setProperty("--bg", paper.bg);
+    sample.style.setProperty("--surface", paper.surface);
+    sample.style.setProperty("--ink", paper.ink);
+    sample.style.setProperty("--muted", paper.muted);
+    sample.style.setProperty("--border", paper.border);
+    sample.style.setProperty("--accent", accent.hex);
+    sample.style.setProperty("--accent-soft", accent.soft);
+
+    if (sameAsBase(current)) {
+      shiftEl.textContent = "This is the style your phone apps already use.";
+    } else {
+      shiftEl.textContent = "Different from your phone apps: " + differences(current).join(", ") + ".";
+    }
+    sentenceEl.textContent = sentenceFor(current);
+    tokensEl.textContent = tokenLine(current);
+
+    GROUPS.forEach(function (group) {
+      var chosen = group.book[current[group.id]];
+      var note = document.querySelector('[data-note="' + group.id + '"]');
+      if (note) note.textContent = chosen ? chosen.note : "";
+      document.querySelectorAll('.choice[data-group="' + group.id + '"]').forEach(function (button) {
+        var on = button.dataset.value === current[group.id];
+        button.classList.toggle("is-on", on);
+        button.setAttribute("aria-checked", on ? "true" : "false");
+      });
+    });
+
+    renderLooks();
+  }
+
+  function renderLooks() {
+    lookList.textContent = "";
+
+    var phone = document.createElement("div");
+    phone.className = "phone-apps";
+    var phoneBtn = document.createElement("button");
+    phoneBtn.type = "button";
+    phoneBtn.className = "look" + (sameAsBase(state.current) ? " is-on" : "");
+    phoneBtn.textContent = "Phone apps";
+    phoneBtn.addEventListener("click", function () {
+      state.current = Object.assign({}, BASE);
+      state.updatedAt = new Date().toISOString();
+      persist();
+      render();
+    });
+    phone.appendChild(phoneBtn);
+    lookList.appendChild(phone);
+
+    state.looks.forEach(function (look) {
+      var row = document.createElement("div");
+      row.className = "look-row";
+
+      var load = document.createElement("button");
+      load.type = "button";
+      load.className = "look" + (sameLook(look, state.current) ? " is-on" : "");
+      load.textContent = look.name;
+      load.addEventListener("click", function () {
+        GROUPS.forEach(function (group) {
+          state.current[group.id] = look[group.id];
+        });
+        state.updatedAt = new Date().toISOString();
+        persist();
+        render();
+      });
+
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "look-x";
+      remove.setAttribute("aria-label", "Delete " + look.name);
+      remove.textContent = "×";
+      remove.addEventListener("click", function () {
+        state.looks = state.looks.filter(function (item) { return item.id !== look.id; });
+        state.updatedAt = new Date().toISOString();
+        persist();
+        render();
+      });
+
+      row.appendChild(load);
+      row.appendChild(remove);
+      lookList.appendChild(row);
+    });
+  }
+
+  function autoName(current) {
+    return paperOf(current).label + " · " + (ACCENTS[current.accent] || ACCENTS.terracotta).label;
+  }
+
+  function saveLook() {
+    var name = lookName.value.replace(/\s+/g, " ").trim().slice(0, 40);
+    if (!name) name = autoName(state.current);
+    var existing = null;
+    state.looks.forEach(function (look) {
+      if (look.name.toLowerCase() === name.toLowerCase()) existing = look;
+    });
+    var next = Object.assign({
+      id: existing ? existing.id : Date.now().toString(36),
+      name: name,
+      savedAt: new Date().toISOString()
+    }, state.current);
+    if (existing) {
+      state.looks = state.looks.map(function (look) {
+        return look.id === existing.id ? next : look;
+      });
+    } else {
+      state.looks = state.looks.concat(next).slice(-24);
+    }
+    lookName.value = "";
+    state.updatedAt = new Date().toISOString();
+    persist();
+    render();
+    copyStatus.textContent = "Saved “" + name + "”.";
+  }
+
+  function copyStyle() {
+    var text = copyText(state.current);
+    function done() {
+      copyStatus.textContent = "Copied. Paste it at the start of a design chat.";
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(function () { copyStatus.textContent = ""; }, 2500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallbackCopy(text, done);
+      });
+      return;
+    }
+    fallbackCopy(text, done);
+  }
+
+  function fallbackCopy(text, done) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.left = "-999px";
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand("copy"); } catch (e) { /* the sentence is still on screen */ }
+    document.body.removeChild(area);
+    done();
+  }
+
+  function persist() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        version: 1,
+        app: "style-lab",
+        updatedAt: state.updatedAt,
+        current: state.current,
+        looks: state.looks
+      }));
+    } catch (e) { /* private mode can refuse storage */ }
+  }
+
+  function load() {
+    var empty = {
+      updatedAt: new Date().toISOString(),
+      current: Object.assign({}, BASE),
+      looks: []
+    };
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return empty;
+      return normalize(JSON.parse(raw)) || empty;
+    } catch (e) {
+      return empty;
+    }
+  }
+
+  function normalize(data) {
+    if (!data || typeof data !== "object") return null;
+    var current = Object.assign({}, BASE);
+    GROUPS.forEach(function (group) {
+      var value = data.current && data.current[group.id];
+      if (group.book[value]) current[group.id] = value;
+    });
+    var looks = (Array.isArray(data.looks) ? data.looks : []).map(function (look) {
+      if (!look || typeof look.name !== "string" || !look.name.trim()) return null;
+      var clean = {
+        id: String(look.id || Date.now().toString(36)),
+        name: look.name.replace(/\s+/g, " ").trim().slice(0, 40),
+        savedAt: typeof look.savedAt === "string" ? look.savedAt : new Date().toISOString()
+      };
+      GROUPS.forEach(function (group) {
+        clean[group.id] = group.book[look[group.id]] ? look[group.id] : BASE[group.id];
+      });
+      return clean.name ? clean : null;
+    }).filter(Boolean).slice(-24);
+    return {
+      updatedAt: typeof data.updatedAt === "string" ? data.updatedAt : new Date().toISOString(),
+      current: current,
+      looks: looks
+    };
+  }
+})();

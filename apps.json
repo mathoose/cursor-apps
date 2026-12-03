@@ -42,7 +42,8 @@
       "stamp-book": { "storageKey": "stamp-book-v1" },
       "dice-square": { "storageKey": "dice-square-v1" },
       "footy-fixtures": { "storageKey": "footy-fixtures-v1" },
-      "3d-printing-library": { "storageKey": "3d-printing-library-v1" }
+      "3d-printing-library": { "storageKey": "3d-printing-library-v1" },
+      "style-lab": { "storageKey": "style-lab-v1" }
     }
   },
   "apps": [
@@ -286,6 +287,12 @@
       "id": "coffee-tracker",
       "name": "Cold Brew Deals",
       "subtitle": "Acme Snyder Ave prices"
+    },
+    {
+      "id": "style-lab",
+      "name": "Style Lab",
+      "subtitle": "Name your site style",
+      "storageKey": "style-lab-v1"
     }
   ]
 }
