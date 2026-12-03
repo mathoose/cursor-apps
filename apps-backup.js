@@ -2344,6 +2344,7 @@
     picture: "icon",
     corners: "soft",
     type: "system",
+    motion: "press",
   };
   var STYLE_LAB_CHOICES = {
     paper: { warm: 1, cool: 1, dotted: 1, white: 1 },
@@ -2352,6 +2353,7 @@
     picture: { photo: 1, icon: 1, none: 1 },
     corners: { soft: 1, round: 1, sharp: 1 },
     type: { system: 1, serif: 1 },
+    motion: { press: 1, slider: 1, drag: 1, both: 1 },
   };
 
   function cleanStyleLab(data) {

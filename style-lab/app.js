@@ -6,7 +6,8 @@
     density: "cozy",
     picture: "icon",
     corners: "soft",
-    type: "system"
+    type: "system",
+    motion: "press"
   };
 
   var PAPERS = {
@@ -155,14 +156,45 @@
     }
   };
 
+  var MOTION = {
+    press: {
+      label: "Press",
+      phrase: "only a press",
+      note: "A tap scales. Nothing else moves. This is what your apps do now."
+    },
+    slider: {
+      label: "Slider",
+      phrase: "a slider",
+      note: "Drag left and right to set a value. The screen moves with your finger."
+    },
+    drag: {
+      label: "Drag",
+      phrase: "dragging items to organize",
+      note: "Hold a row and move it. Order is something you set by hand."
+    },
+    both: {
+      label: "Both",
+      phrase: "a slider and dragging items to organize",
+      note: "A slider for a value, and rows you drag into order."
+    }
+  };
+
   var GROUPS = [
     { id: "paper", label: "Paper", book: PAPERS },
     { id: "accent", label: "Accent", book: ACCENTS },
     { id: "density", label: "Density", book: DENSITY },
     { id: "picture", label: "Picture", book: PICTURES },
     { id: "corners", label: "Corners", book: CORNERS },
-    { id: "type", label: "Type", book: TYPES }
+    { id: "type", label: "Type", book: TYPES },
+    { id: "motion", label: "Motion", book: MOTION }
   ];
+
+  var ROWS = {
+    habit: { name: "Habit check", meta: "Done" },
+    event: { name: "Local event", meta: "7:30" },
+    pack: { name: "Packing list", meta: "3 left" }
+  };
+  var order = ["habit", "event", "pack"];
 
   var state = load();
   var copyTimer = 0;
@@ -177,6 +209,9 @@
   var lookName = document.getElementById("lookName");
 
   buildControls();
+  document.getElementById("sampleRange").addEventListener("input", function (event) {
+    document.getElementById("sliderValue").textContent = event.target.value;
+  });
   document.getElementById("copyBtn").addEventListener("click", copyStyle);
   document.getElementById("saveForm").addEventListener("submit", function (event) {
     event.preventDefault();
@@ -271,6 +306,7 @@
     if (current.picture !== BASE.picture) parts.push(PICTURES[current.picture].phrase);
     if (current.corners !== BASE.corners) parts.push(CORNERS[current.corners].phrase);
     if (current.type !== BASE.type) parts.push(TYPES[current.type].phrase);
+    if (current.motion !== BASE.motion) parts.push(MOTION[current.motion].phrase);
     return parts;
   }
 
@@ -285,7 +321,7 @@
       ". Accent is " + accent.phrase + " (" + accent.hex + "). " +
       "Use " + density.phrase + ", " + picture.phrase + ", " + corners.phrase +
       ", and " + type.phrase + ". " +
-      "Ink stays near-black, taps are 44px, and motion is only a press. " +
+      "Ink stays near-black, taps are 44px, and motion is " + MOTION[current.motion].phrase + ". " +
       "Keep color, type, and spacing as CSS tokens.";
   }
 
@@ -308,7 +344,8 @@
       "radius " + CORNERS[current.corners].px + "\n" +
       "density " + current.density + "\n" +
       "picture " + current.picture + "\n" +
-      "type " + current.type;
+      "type " + current.type + "\n" +
+      "motion " + current.motion;
   }
 
   function render() {
@@ -322,6 +359,7 @@
     sample.dataset.picture = current.picture;
     sample.dataset.corners = current.corners;
     sample.dataset.type = current.type;
+    sample.dataset.motion = current.motion;
     sample.style.setProperty("--bg", paper.bg);
     sample.style.setProperty("--surface", paper.surface);
     sample.style.setProperty("--ink", paper.ink);
@@ -349,7 +387,92 @@
       });
     });
 
+    renderList();
     renderLooks();
+  }
+
+  function usesDrag(motion) {
+    return motion === "drag" || motion === "both";
+  }
+
+  function renderList() {
+    var list = document.getElementById("sampleList");
+    var dragOn = usesDrag(state.current.motion);
+    list.textContent = "";
+    order.forEach(function (id) {
+      var item = ROWS[id];
+      var li = document.createElement("li");
+      li.dataset.id = id;
+      var grip = document.createElement("span");
+      grip.className = "grip";
+      grip.setAttribute("aria-hidden", "true");
+      var name = document.createElement("span");
+      name.className = "row-name";
+      name.textContent = item.name;
+      var meta = document.createElement("em");
+      meta.textContent = item.meta;
+      li.appendChild(grip);
+      li.appendChild(name);
+      li.appendChild(meta);
+      if (dragOn) li.addEventListener("pointerdown", startDrag);
+      list.appendChild(li);
+    });
+  }
+
+  function startDrag(event) {
+    if (event.button != null && event.button !== 0) return;
+    if (!usesDrag(state.current.motion)) return;
+    var li = event.currentTarget;
+    var list = li.parentNode;
+    var grab = event.clientY - li.getBoundingClientRect().top;
+    li.setPointerCapture(event.pointerId);
+    event.preventDefault();
+
+    function follow(pointerY) {
+      var children = Array.prototype.slice.call(list.children);
+      var current = children.indexOf(li);
+      var y = pointerY - list.getBoundingClientRect().top;
+      var target = children.length - 1;
+      var acc = 0;
+      for (var i = 0; i < children.length; i++) {
+        var height = children[i].offsetHeight;
+        if (y < acc + height / 2) {
+          target = i;
+          break;
+        }
+        acc += height;
+      }
+      if (target !== current) {
+        var ref = children[target];
+        if (target > current) list.insertBefore(li, ref.nextSibling);
+        else list.insertBefore(li, ref);
+      }
+      var before = 0;
+      Array.prototype.forEach.call(list.children, function (node) {
+        if (node === li) return;
+        if (node.compareDocumentPosition(li) & Node.DOCUMENT_POSITION_FOLLOWING) before += node.offsetHeight;
+      });
+      var nextTop = list.getBoundingClientRect().top + before;
+      li.style.transform = "translateY(" + (pointerY - grab - nextTop) + "px)";
+      li.classList.add("is-dragging");
+    }
+
+    function move(e) {
+      if (e.pointerId !== event.pointerId) return;
+      follow(e.clientY);
+    }
+    function end(e) {
+      if (e.pointerId !== event.pointerId) return;
+      li.removeEventListener("pointermove", move);
+      li.removeEventListener("pointerup", end);
+      li.removeEventListener("pointercancel", end);
+      li.style.transform = "";
+      li.classList.remove("is-dragging");
+      order = Array.prototype.map.call(list.children, function (node) { return node.dataset.id; });
+    }
+    li.addEventListener("pointermove", move);
+    li.addEventListener("pointerup", end);
+    li.addEventListener("pointercancel", end);
   }
 
   function renderLooks() {
