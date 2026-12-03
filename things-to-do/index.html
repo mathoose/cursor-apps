@@ -12,12 +12,12 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="vendor/leaflet.css?v=11" />
-  <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=11" />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="vendor/leaflet.css?v=13" />
+  <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 </head>
 <body>
-  <!-- build: local-events-v11 -->
+  <!-- build: local-events-v13 -->
   <header class="app-header">
     <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -34,14 +34,7 @@
       <button type="button" id="viewCollapsed" aria-pressed="false">Collapsed</button>
       <button type="button" id="viewMap" aria-pressed="false">Map</button>
     </div>
-    <section class="day-intro" aria-labelledby="dayTitle">
-      <nav class="day-chips" id="dayChips" aria-label="Choose a day" hidden></nav>
-      <p class="kicker" id="dayKicker"></p>
-      <h2 class="day-title" id="dayTitle">Loading…</h2>
-      <p class="updated-line" id="updatedLine"></p>
-      <div id="notices"></div>
-      <p class="lede" id="dayLede"></p>
-    </section>
+    <nav class="day-chips" id="dayChips" aria-label="Choose a day" hidden></nav>
 
     <div class="tools">
       <label class="visually-hidden" for="q">Search events</label>
@@ -64,12 +57,18 @@
 
     <div id="list" class="list" aria-live="polite"></div>
 
-    <p class="classic-link">Your saved Dates list is still here: <a href="../dates-classic/">open Dates classic</a>.</p>
+    <section class="day-intro" id="dayIntro" aria-labelledby="dayTitle">
+      <p class="kicker" id="dayKicker"></p>
+      <h2 class="day-title" id="dayTitle">Loading…</h2>
+      <p class="updated-line" id="updatedLine"></p>
+      <div id="notices"></div>
+      <p class="lede" id="dayLede"></p>
+    </section>
   </main>
 
   <div class="bottom-dock">
     <a class="add" id="addBtn" href="#">Add this day to Apple Calendar</a>
-    <p class="hint" id="hint">Opens Apple Calendar with every event on this day. Check events to add just those.</p>
+    <p class="hint" id="hint">Adds each event on this day. You can put them on the calendar you share.</p>
   </div>
 
   <div class="overlay" id="calSheet" role="dialog" aria-modal="true" aria-labelledby="calSheetTitle" hidden>
@@ -79,7 +78,7 @@
       <p class="sheet-intro" id="calSheetIntro"></p>
       <div class="cal-all-wrap" id="calSheetAll"></div>
       <ul class="cal-list" id="calSheetList"></ul>
-      <p class="sheet-fine">Each Add opens the Apple Calendar app. If it stays in the browser, open this page in Safari and tap again.</p>
+      <p class="sheet-fine">Each one is a normal calendar event. Move it onto the calendar you share and it shows up there too.</p>
       <div class="sheet-actions">
         <button type="button" class="btn btn-secondary" id="calSheetShare">Save as one file</button>
         <button type="button" class="btn btn-secondary" id="calSheetClose">Done</button>
@@ -92,9 +91,9 @@
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="vendor/leaflet.js?v=11"></script>
-  <script src="../html-features/philly-walk-map/philly-walk-map.js?v=11"></script>
-  <script src="ics.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="vendor/leaflet.js?v=13"></script>
+  <script src="../html-features/philly-walk-map/philly-walk-map.js?v=13"></script>
+  <script src="ics.js?v=13"></script>
+  <script src="app.js?v=13"></script>
 </body>
 </html>

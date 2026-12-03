@@ -36,7 +36,7 @@
     "coffee-map": "Coffee Map",
     "city-axes": "City Axes",
     "done-today": "Done Today",
-    "things-to-do": "Dates",
+    "things-to-do": "Local Events",
     "shared-lists": "Joint list",
     "step-target": "Steps",
     "stock-purchases": "Stock Purchases",

@@ -64,8 +64,6 @@
       "VERSION:2.0",
       "PRODID:-//mathoose cursor-apps//Local Events//EN",
       "CALSCALE:GREGORIAN",
-      "METHOD:PUBLISH",
-      "X-WR-CALNAME:" + escapeText(calendarName(items)),
       "BEGIN:VTIMEZONE",
       "TZID:" + TZID,
       "BEGIN:DAYLIGHT",

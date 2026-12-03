@@ -2,7 +2,7 @@
   "use strict";
 
   var STORAGE_KEY = "local-events-v1";
-  var EVENTS_URL = "events.json?v=11";
+  var EVENTS_URL = "events.json?v=13";
   var ICS = window.LocalEventsICS;
   var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -78,6 +78,7 @@
     sheetClose: document.getElementById("calSheetClose"),
     updatedLine: document.getElementById("updatedLine"),
     notices: document.getElementById("notices"),
+    dayIntro: document.getElementById("dayIntro"),
     viewList: document.getElementById("viewList"),
     viewCollapsed: document.getElementById("viewCollapsed"),
     viewMap: document.getElementById("viewMap"),
@@ -227,17 +228,15 @@
     return new URL(path, window.location.href).href;
   }
 
-  /** iPhone opens the Calendar app for a webcal URL. Other browsers get the file. */
+  /** An https .ics link imports events. webcal would subscribe a calendar instead. */
   function calendarHref(path) {
-    var httpsUrl = absoluteIcs(path);
-    if (isAppleMobile()) return httpsUrl.replace(/^https?:/i, "webcal:");
-    return httpsUrl;
+    return absoluteIcs(path);
   }
 
   function calendarLink(path, label, className) {
     var a = el("a", className, label);
     a.href = calendarHref(path);
-    if (!isAppleMobile()) a.type = "text/calendar";
+    a.type = "text/calendar";
     return a;
   }
 
@@ -522,16 +521,16 @@
     }
     if (n === 0) {
       els.addBtn.textContent = "Add this day to Apple Calendar";
-      els.hint.textContent = "Opens Apple Calendar with every event on this day. Check events to add just those.";
+      els.hint.textContent = "Adds each event on this day. You can put them on the calendar you share.";
     } else if (n === 1) {
       els.addBtn.textContent = "Add 1 event to Apple Calendar";
-      els.hint.textContent = "Opens Apple Calendar with the event you checked.";
+      els.hint.textContent = "Adds one event, so you can put it on the calendar you share.";
     } else if (target && target.direct) {
       els.addBtn.textContent = "Add " + n + " events to Apple Calendar";
-      els.hint.textContent = "Opens Apple Calendar with this whole day.";
+      els.hint.textContent = "Adds each of these as its own event, so you can put them on the calendar you share.";
     } else {
       els.addBtn.textContent = "Add " + n + " events to Apple Calendar";
-      els.hint.textContent = "Each Add opens Apple Calendar. Come back for the next one.";
+      els.hint.textContent = "Each Add saves that event. Come back for the next one.";
     }
   }
 
@@ -561,8 +560,8 @@
     });
 
     els.sheetIntro.textContent = items.length === 1
-      ? "Tap Add. Apple Calendar opens this event."
-      : "Tap Add on each one. Apple Calendar opens that event, then come back for the next.";
+      ? "Tap Add. This saves one calendar event, not a subscription."
+      : "Tap Add on each one. Each save is a calendar event, then come back for the next.";
 
     els.sheetList.innerHTML = "";
     items.forEach(function (item) {
@@ -575,7 +574,7 @@
       a.addEventListener("click", function () {
         addedInSheet.add(key);
         row.classList.add("added");
-        a.textContent = "Opened";
+        a.textContent = "Added";
       });
       row.appendChild(text);
       row.appendChild(a);
@@ -647,6 +646,8 @@
     els.viewCollapsed.setAttribute("aria-pressed", String(viewMode === "collapsed"));
     els.viewMap.setAttribute("aria-pressed", String(viewMode === "map"));
     els.eventMap.hidden = viewMode !== "map";
+    els.list.hidden = viewMode === "map";
+    if (els.dayIntro) els.dayIntro.hidden = viewMode === "map";
     if (viewMode !== "map") clearPinDetail();
     if (viewMode === "map") {
       renderMap();
@@ -675,7 +676,7 @@
       var found = null;
       for (var i = 0; i < groups.length; i++) {
         var meters = PhillyWalkMap.haversineMeters(groups[i].lat, groups[i].lng, ev.lat, ev.lng);
-        if (meters < 70) { found = groups[i]; break; }
+        if (meters < 350) { found = groups[i]; break; }
       }
       if (!found) {
         found = { lat: ev.lat, lng: ev.lng, events: [] };
@@ -686,14 +687,30 @@
     return groups;
   }
 
+  function placeName(ev) {
+    var parts = String(ev.neighborhood || "").split("·").map(function (part) {
+      return part.trim();
+    }).filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : "Here";
+  }
+
+  function shortTitle(title) {
+    var words = String(title || "").split(/\s+/).filter(Boolean);
+    if (!words.length) return "Event";
+    if (words[0].length >= 8 || words.length === 1) return words[0];
+    return words[0] + " " + words[1];
+  }
+
   function pinLabel(group) {
-    var names = [];
-    group.events.forEach(function (ev) {
-      if (names.indexOf(ev.venue) < 0) names.push(ev.venue);
-    });
-    if (names.length === 1) return names[0];
-    if (names.length === 2) return names[0] + " · " + names[1];
-    return names.length + " places";
+    if (group.events.length === 1) return shortTitle(group.events[0].title);
+    return placeName(group.events[0]) + " · " + group.events.length;
+  }
+
+  function labelDirection(lat, lng) {
+    var y = lat - 39.9526;
+    var x = (lng + 75.165) * Math.cos(39.95 * Math.PI / 180);
+    if (Math.abs(y) > Math.abs(x)) return y > 0 ? "top" : "bottom";
+    return x > 0 ? "right" : "left";
   }
 
   function pinPopup(day, events) {
@@ -701,8 +718,25 @@
     events.forEach(function (ev) {
       var block = el("div", "pin-pop-ev");
       block.appendChild(el("strong", null, ev.title));
-      block.appendChild(el("p", null, ev.hours + " · " + ev.venue));
-      block.appendChild(calendarLink(ICS.eventPath(day, ev), "Add to Apple Calendar", "solo"));
+      block.appendChild(el("p", null, ev.hours + " · " + ev.price));
+      block.appendChild(el("p", null, ev.venue));
+      var more = el("div", "card-more");
+      more.hidden = true;
+      more.appendChild(eventTags(ev));
+      more.appendChild(eventLinks(ev));
+      if (ev.priceNote) more.appendChild(el("p", "note", ev.priceNote));
+      more.appendChild(calendarLink(ICS.eventPath(day, ev), "Add to Apple Calendar", "solo"));
+      var toggle = el("button", "row-toggle", "Details");
+      toggle.type = "button";
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.addEventListener("click", function () {
+        var open = more.hidden;
+        more.hidden = !open;
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.textContent = open ? "Hide" : "Details";
+      });
+      block.appendChild(toggle);
+      block.appendChild(more);
       wrap.appendChild(block);
     });
     return wrap;
@@ -719,6 +753,9 @@
     els.pinDetail.innerHTML = "";
     els.pinDetail.appendChild(pinPopup(day, events));
     els.pinDetail.hidden = false;
+    requestAnimationFrame(function () {
+      els.pinDetail.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    });
   }
 
   function ensureMap() {
@@ -749,14 +786,36 @@
     var day = currentDay();
     var groups = groupPins(visibleEvents());
     var bounds = [];
+    var selectedMarker = null;
     groups.forEach(function (group) {
       var marker = PhillyWalkMap.addCirclePin([group.lat, group.lng], {
         fillColor: "#9a3412",
         label: pinLabel(group),
-        radius: group.events.length > 1 ? 13 : 11
+        labelClass: "event-pin-name",
+        labelInteractive: true,
+        radius: 18,
+        weight: 3,
+        onClick: function () {
+          if (selectedMarker && selectedMarker !== marker) {
+            selectedMarker.setStyle({ radius: 18, fillColor: "#9a3412" });
+          }
+          marker.setStyle({ radius: 22, fillColor: "#7c2d12" });
+          selectedMarker = marker;
+          showPinDetail(day, group.events);
+        }
       });
       if (!marker) return;
-      marker.on("click", function () { showPinDetail(day, group.events); });
+      var dir = labelDirection(group.lat, group.lng);
+      var nudge = { top: [0, -16], bottom: [0, 16], left: [-16, 0], right: [16, 0] }[dir];
+      marker.unbindTooltip();
+      marker.bindTooltip(pinLabel(group), {
+        permanent: true,
+        direction: dir,
+        offset: nudge,
+        className: "philly-pin-label event-pin-name",
+        opacity: 1,
+        interactive: true
+      });
       marker.addTo(pinLayer);
       bounds.push([group.lat, group.lng]);
     });
@@ -771,7 +830,7 @@
           Math.min.apply(null, lats), Math.min.apply(null, lngs),
           Math.max.apply(null, lats), Math.max.apply(null, lngs)
         );
-        eventMap.fitBounds(bounds, { padding: [36, 36], maxZoom: span < 2200 ? 15 : 13 });
+        eventMap.fitBounds(bounds, { padding: [28, 48], maxZoom: span < 2200 ? 15 : 13 });
       } else PhillyWalkMap.fit(eventMap);
     });
   }
