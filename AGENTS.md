@@ -1,5 +1,19 @@
 # Agent instructions (cursor-apps)
 
+## Merge your own pull request
+
+After you open or update a cursor-apps pull request, squash-merge it yourself. Do not ask Mattheus to merge.
+
+If any required or started checks are in progress, wait until they succeed, then squash-merge.
+
+If checks fail, fix, push, and retry. Do not leave the failed PR for Mattheus.
+
+This repo has no pull_request CI today. Deploy Pages runs only after merge to main. GitHub combined status is "pending" when there are zero statuses — that is not a reason to wait. If mergeable_state is clean (or the PR is mergeable) and no check runs have been created after a short wait (~60–90 seconds), squash-merge.
+
+Never end a run with your PR still open unless you are blocked. If blocked, say exactly why (failing checks and which ones, mergeable_state dirty / conflicts and which files if known, draft, or some other concrete blocker). Then keep going until it is merged or the blocker is clearly reported.
+
+Exception unchanged: 3d print hub data-only edits to files inside `3d-printing-library/` (`review.json` and linked test files or exports in that folder) go straight to `main`, with no pull request and no `versions.json` bump. Commit message: `hub data: <id> <what changed>`. HTML, CSS, JS, catalog, and feature work still uses a pull request, which you merge once ready.
+
 Instructions for Cloud Agents and other automated contributors working in this repo.
 
 **Cursor user skills:** install to `~/.cursor/skills/` with the scripts below. They auto-apply in matching tasks, not for unrelated local work.
@@ -17,9 +31,9 @@ Instructions for Cloud Agents and other automated contributors working in this r
 
 **Open a pull request for code.** Do not push code or layout straight to `main`. Push the feature branch and open the PR.
 
-**Merge after checks.** On this repo, bots and Cursor cloud agents merge their own pull request once checks pass. Then send Mattheus the live GitHub Pages link and a one-line summary of what changed. Do not merge before checks pass.
+**Squash-merge it yourself.** Follow [Merge your own pull request](#merge-your-own-pull-request) at the top of this file. Wait only for checks that have actually started. This repo has no pull_request CI today. Deploy Pages runs only after merge to main. A GitHub combined status of "pending" with zero statuses is not a reason to wait: if mergeable_state is clean (or the PR is mergeable) and no check runs exist after about 60–90 seconds, squash-merge. If checks fail, fix, push, and retry. Do not ask Mattheus to merge, and do not end the turn with the PR still open unless you are blocked and have said exactly why. After the merge, send Mattheus the live GitHub Pages link and a one-line summary of what changed.
 
-**Exception — 3d print hub data only.** 3d Modeler, 3d researcher, Print Idea Bot, and any Cursor agent commit Review-list data straight to `main`, with no pull request. The exception is only files inside `3d-printing-library/`: `review.json` (add, update, or status change) and test files or exports stored in that folder and linked from an entry. Validate `review.json` as JSON before pushing. Change nothing outside that folder. Do not bump `versions.json` on these commits, unless the page shows a data date that has to move. Commit message: `hub data: <entry id> <what changed>`. HTML, CSS, JS, catalog logic, version bumps for features, and anything outside that folder still need a pull request, which the bot merges once checks pass. Details: [3d print hub](#3d-print-hub) and `3d-printing-library/README.md`.
+**Exception — 3d print hub data only.** 3d Modeler, 3d researcher, Print Idea Bot, and any Cursor agent commit Review-list data straight to `main`, with no pull request. The exception is only files inside `3d-printing-library/`: `review.json` (add, update, or status change) and test files or exports stored in that folder and linked from an entry. Validate `review.json` as JSON before pushing. Change nothing outside that folder. Do not bump `versions.json` on these commits, unless the page shows a data date that has to move. Commit message: `hub data: <entry id> <what changed>`. HTML, CSS, JS, catalog logic, version bumps for features, and anything outside that folder still need a pull request, which you squash-merge once it is ready (do not wait on an empty pending status). Details: [3d print hub](#3d-print-hub) and `3d-printing-library/README.md`.
 
 At the **end of every turn** where code changed, include a **PR summary table** like this:
 
@@ -29,8 +43,8 @@ At the **end of every turn** where code changed, include a **PR summary table** 
 
 ### Table rules
 
-1. **PR column** — PR number only, as a markdown link to the full GitHub URL (`https://github.com/mathoose/cursor-apps/pull/N`). One row per open PR that needs merging. If nothing is open, say so and list what was merged this turn instead.
-2. **Summary column** — One short line: what the user gets after merging (not implementation detail).
+1. **PR column** — PR number only, as a markdown link to the full GitHub URL (`https://github.com/mathoose/cursor-apps/pull/N`). One row per pull request you merged this turn. If a PR is still open, include it only when you are blocked, and say the blocker in the summary. Do not list an open PR as if it is waiting for Mattheus.
+2. **Summary column** — One short line: what shipped (not implementation detail). If the row is a blocked PR, name the blocker.
 3. **Versions column** — Every app or component whose version changed in `versions.json`, using the format `app-id **N**` (bold the version number). Include `launcher` when the home screen / shared shell changed. Use the post-merge version the user should see at the bottom of each app.
 
 ### Also do on every code change
@@ -38,7 +52,7 @@ At the **end of every turn** where code changed, include a **PR summary table** 
 - Bump matching entries in **`versions.json`** (`"N · Mon D, YYYY"`).
 - End commit messages with `Versions: …` listing what changed.
 - Push the **feature branch** (not `main`) and create/update the PR before finishing the turn.
-- Once checks pass, merge the PR. Then send Mattheus the live GitHub Pages link and a one-line summary of what changed.
+- Squash-merge the PR yourself once it is ready (see the rule at the top). Then send Mattheus the live GitHub Pages link and a one-line summary of what changed. Do not leave it open for Mattheus.
 
 ## Icon redesigns
 
@@ -95,4 +109,4 @@ When you add a model, put it in `3d-printing-library/catalog.js` and set `testPr
 
 Bot requests that he still has to review go in `3d-printing-library/review.json`. Add or update one object in `entries` (`id`, `title`, `fromBot`, `requestedAt`, `latestRequest`, `status`, `exportUrl`, `instructionsUrl`, `notes`, `referenceStandard`). Leave a URL as `""` until the file exists. The ridge test is the reference standard: match its instruction shape.
 
-**Who pushes Review data straight to `main`:** 3d Modeler, 3d researcher, Print Idea Bot, and any Cursor agent. No pull request for that data. Commit only files inside `3d-printing-library/` (`review.json` and linked test files or exports kept in this folder). Check that `review.json` is valid JSON, leave every other folder alone, and do not bump `versions.json` unless a data date on the page has to move. Message: `hub data: <entry id> <what changed>`. A change to HTML, CSS, JS, `catalog.js`, or a feature version still goes through a pull request, which the bot merges once checks pass, then sends Mattheus the live link and a one-line summary. Full rules: `3d-printing-library/README.md`.
+**Who pushes Review data straight to `main`:** 3d Modeler, 3d researcher, Print Idea Bot, and any Cursor agent. No pull request for that data. Commit only files inside `3d-printing-library/` (`review.json` and linked test files or exports kept in this folder). Check that `review.json` is valid JSON, leave every other folder alone, and do not bump `versions.json` unless a data date on the page has to move. Message: `hub data: <entry id> <what changed>`. A change to HTML, CSS, JS, `catalog.js`, or a feature version still goes through a pull request, which you squash-merge once it is ready (see the rule at the top of this file), then send Mattheus the live link and a one-line summary. Full rules: `3d-printing-library/README.md`.
