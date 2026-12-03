@@ -4818,41 +4818,6 @@
     "locationSyncedAt": "2026-10-30"
   },
   {
-    "name": "Figo",
-    "address": "1033 N 2nd St, Philadelphia, PA 19123",
-    "neighborhood": "Northern Liberties",
-    "description": "HH: Mon-Fri 3-6 ($5 wine, $6 pizza, $7 apps, $3 peroni)\n* Deals (Mon–Fri 3–6 PM): $5 wine, $6 pizza, $7 apps, $3 Peroni (from your notes; confirm on their happy-hour page).",
-    "social": "https://www.tiktok.com/t/ZP8bp63EN/",
-    "hh_menu": "https://www.figoitalian.com/happy-hour",
-    "instagram": "https://www.instagram.com/figoitalian/",
-    "schedule": {
-      "Monday": {
-        "start": "3:00 PM",
-        "end": "6:00 PM"
-      },
-      "Tuesday": {
-        "start": "3:00 PM",
-        "end": "6:00 PM"
-      },
-      "Wednesday": {
-        "start": "3:00 PM",
-        "end": "6:00 PM"
-      },
-      "Thursday": {
-        "start": "3:00 PM",
-        "end": "6:00 PM"
-      },
-      "Friday": {
-        "start": "3:00 PM",
-        "end": "6:00 PM"
-      }
-    },
-    "lat": 39.967481,
-    "lng": -75.139696,
-    "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
-  },
-  {
     "name": "Superfolie",
     "address": "1602 Spruce St, Philadelphia, PA 19103",
     "neighborhood": "Rittenhouse",
@@ -9783,55 +9748,6 @@
     "tiktok": ""
   },
   {
-    "name": "Copabanana",
-    "id": "copabanana",
-    "address": "344 South Street, Philadelphia, PA 19147",
-    "neighborhood": "South Street",
-    "lat": 39.94152,
-    "lng": -75.149093,
-    "phone": "+1 215-923-6180",
-    "website": "https://copabanana.com/",
-    "hours": {
-      "Monday": {
-        "open": "11:30 AM",
-        "close": "2:00 AM"
-      },
-      "Tuesday": {
-        "open": "11:30 AM",
-        "close": "2:00 AM"
-      },
-      "Wednesday": {
-        "open": "11:30 AM",
-        "close": "2:00 AM"
-      },
-      "Thursday": {
-        "open": "11:30 AM",
-        "close": "2:00 AM"
-      },
-      "Friday": {
-        "open": "11:30 AM",
-        "close": "2:00 AM"
-      },
-      "Saturday": {
-        "open": "11:30 AM",
-        "close": "2:00 AM"
-      },
-      "Sunday": {
-        "open": "11:30 AM",
-        "close": "2:00 AM"
-      }
-    },
-    "hoursSource": "osm",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/1424271155",
-    "review": "pending",
-    "reviewId": "copabanana@39.9415,-75.1491",
-    "instagram": "https://www.instagram.com/copabananaucity/",
-    "facebook": "https://www.facebook.com/Copabanana-114230395275750/",
-    "tiktok": ""
-  },
-  {
     "name": "Oneal's Pub",
     "id": "oneal-s-pub",
     "address": "611 South 3rd Street, Philadelphia, PA 19147",
@@ -10242,41 +10158,6 @@
     "osmId": "node/5861898622",
     "review": "pending",
     "reviewId": "writer-s-block-rehab@39.9463,-75.1635"
-  },
-  {
-    "name": "Howl at the Moon",
-    "id": "howl-at-the-moon",
-    "address": "258 South 15th Street, Philadelphia, PA 19102",
-    "neighborhood": "Rittenhouse",
-    "lat": 39.947698,
-    "lng": -75.166533,
-    "phone": "+1 267-519-2189",
-    "website": "https://www.howlatthemoon.com/",
-    "hours": {
-      "Thursday": {
-        "open": "7:00 PM",
-        "close": "2:00 PM"
-      },
-      "Friday": {
-        "open": "6:00 PM",
-        "close": "2:00 PM"
-      },
-      "Saturday": {
-        "open": "6:00 PM",
-        "close": "2:00 PM"
-      }
-    },
-    "hoursSource": "osm",
-    "hoursNote": "Mo-We,Su \"open for events\"; Th 19:00-26:00; Fr-Sa 18:00-26:00",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/6597387162",
-    "review": "pending",
-    "reviewId": "howl-at-the-moon@39.9477,-75.1665",
-    "instagram": "https://www.instagram.com/howlatthemoon/",
-    "facebook": "https://www.facebook.com/howlatthemoonusa/",
-    "tiktok": "https://www.tiktok.com/@howlatthemoonusa",
-    "happyHourUrl": "https://home.howlatthemoon.com/happy-hour/"
   },
   {
     "name": "Grandma's",
@@ -11425,26 +11306,6 @@
     "osmId": "node/1518109393",
     "review": "pending",
     "reviewId": "fieldhouse-philadelphia@39.9530,-75.1592"
-  },
-  {
-    "name": "Iron Hill Brewery",
-    "id": "iron-hill-brewery",
-    "address": "1150 Market Street, Philadelphia, PA 19107",
-    "neighborhood": "Midtown",
-    "lat": 39.951716,
-    "lng": -75.159577,
-    "phone": "+1-267-507-7365",
-    "website": "https://ironhillbrewery.us/our-locations/center-city/",
-    "source": "osm",
-    "verified": "2026-11-29",
-    "osmId": "node/6448326618",
-    "review": "pending",
-    "reviewId": "iron-hill-brewery@39.9517,-75.1596",
-    "instagram": "https://www.instagram.com/ironhillbrewery/",
-    "facebook": "https://www.facebook.com/IronHillBrewery/",
-    "tiktok": "https://www.tiktok.com/@ironhillbrewery",
-    "hh_menu": "https://ironhillbrewery.us/menu/best-food-menu",
-    "happyHourUrl": "https://ironhillbrewery.us/menu/best-food-menu#happy-hour"
   },
   {
     "name": "The Monto",
@@ -14703,5 +14564,78 @@
     "lat": 39.949519,
     "lng": -75.162202,
     "happyHourUrl": "https://www.instagram.com/sampanphilly/p/Cvxp64WMmvx/"
+  },
+  {
+    "name": "1518 Bar & Grill",
+    "id": "1518-bar-and-grill",
+    "address": "1518 Sansom Street, Philadelphia, PA 19102",
+    "neighborhood": "Rittenhouse",
+    "lat": 39.950239,
+    "lng": -75.166643,
+    "phone": "+1-267-639-6851",
+    "website": "https://1518barandgrill.com/",
+    "instagram": "https://www.instagram.com/1518bargrill/",
+    "cuisine": "Bar and grill",
+    "hours": {
+      "Sunday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Monday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Tuesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Wednesday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Thursday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Friday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      },
+      "Saturday": {
+        "open": "11:00 AM",
+        "close": "2:00 AM"
+      }
+    },
+    "hoursSource": "website",
+    "hoursNote": "Open every day 11:00 AM–2:00 AM. Happy hour Monday–Friday 5:00 PM–7:00 PM (1518barandgrill.com/happy-hour, updated Sep 15, 2026).",
+    "description": "Bar and grill at 15th and Sansom.\n* Deals (Mon–Fri 5 PM–7 PM): $1 off all draft and bottled beer, $7 Merlot and Chardonnay, $7 well drinks. Happy-hour snacks are listed 5 PM–7 PM every day.",
+    "source": "website",
+    "verified": "2026-12-03",
+    "locationSource": "nominatim-address",
+    "locationSyncedAt": "2026-12-03",
+    "happyHourUrl": "https://1518barandgrill.com/happy-hour/",
+    "hh_menu": "https://1518barandgrill.com/happy-hour/",
+    "schedule": {
+      "Monday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Tuesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Wednesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Thursday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Friday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      }
+    }
   }
 ]

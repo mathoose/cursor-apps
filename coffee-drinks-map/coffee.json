@@ -4885,44 +4885,6 @@
     "hours": {}
   },
   {
-    "id": "essen",
-    "name": "Essen Bakery",
-    "neighborhood": "",
-    "address": "1437 East Passyunk Avenue",
-    "lat": 39.9310414,
-    "lng": -75.1618431,
-    "website": "https://www.essenbakery.com/",
-    "instagramUrl": "",
-    "hoursSource": "osm",
-    "hoursNote": "Hours unconfirmed — verify before visiting.",
-    "hours": {
-      "Tuesday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      },
-      "Wednesday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      },
-      "Thursday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      },
-      "Friday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      },
-      "Saturday": {
-        "open": "8:00 AM",
-        "close": "5:00 PM"
-      }
-    },
-    "phone": "+1-215-271-2299",
-    "cuisine": "Bakery",
-    "osmId": "way/439036343",
-    "osmVerified": "2026-11-29"
-  },
-  {
     "id": "frieda",
     "name": "FRIEDA",
     "neighborhood": "",
@@ -5989,19 +5951,6 @@
     "hh_menu": "https://order.toasttab.com/online/the-board-and-brew-philadelphia-behid",
     "osmId": "node/10682285034",
     "osmVerified": "2026-11-29"
-  },
-  {
-    "id": "monkeyelephant",
-    "name": "The Monkey & The Elephant",
-    "neighborhood": "",
-    "address": "2831 West Girard Avenue",
-    "lat": 39.974616,
-    "lng": -75.182911,
-    "website": "",
-    "instagramUrl": "",
-    "hoursSource": "osm",
-    "hoursNote": "Hours unconfirmed — verify before visiting.",
-    "hours": {}
   },
   {
     "id": "timepeace",
