@@ -2,7 +2,7 @@
   "use strict";
 
   var STORAGE_KEY = "local-events-v1";
-  var EVENTS_URL = "events.json?v=13";
+  var EVENTS_URL = "events.json?v=14";
   var ICS = window.LocalEventsICS;
   var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -764,6 +764,11 @@
     PhillyWalkMap.addTiles(eventMap);
     PhillyWalkMap.applyLimits(eventMap);
     eventMap.setMinZoom(12);
+    eventMap.setMaxBounds([
+      [39.878 - 0.04, -75.222 - 0.04],
+      [39.992 + 0.04, -75.114 + 0.04]
+    ]);
+    eventMap.options.maxBoundsViscosity = 0.25;
     PhillyWalkMap.ensurePinPane(eventMap);
     PhillyWalkMap.bindZoomLabels(eventMap);
     PhillyWalkMap.fit(eventMap);
@@ -822,7 +827,7 @@
     requestAnimationFrame(function () {
       if (!eventMap) return;
       eventMap.invalidateSize();
-        if (bounds.length === 1) eventMap.setView(bounds[0], 14);
+      if (bounds.length === 1) eventMap.setView(bounds[0], 14);
       else if (bounds.length) {
         var lats = bounds.map(function (b) { return b[0]; });
         var lngs = bounds.map(function (b) { return b[1]; });
@@ -830,9 +835,33 @@
           Math.min.apply(null, lats), Math.min.apply(null, lngs),
           Math.max.apply(null, lats), Math.max.apply(null, lngs)
         );
-        eventMap.fitBounds(bounds, { padding: [28, 48], maxZoom: span < 2200 ? 15 : 13 });
+        eventMap.fitBounds(bounds, {
+          paddingTopLeft: [64, 72],
+          paddingBottomRight: [64, 68],
+          maxZoom: span < 2200 ? 15 : 12
+        });
       } else PhillyWalkMap.fit(eventMap);
+      requestAnimationFrame(function () { keepLabelsInView(); });
     });
+  }
+
+  function keepLabelsInView() {
+    if (!eventMap || !els.eventMap) return;
+    var box = els.eventMap.getBoundingClientRect();
+    if (box.height < 40) return;
+    var clipped = false;
+    var nodes = els.eventMap.querySelectorAll(".leaflet-tooltip, path.leaflet-interactive");
+    for (var i = 0; i < nodes.length; i++) {
+      var r = nodes[i].getBoundingClientRect();
+      if (r.width < 2) continue;
+      if (r.top < box.top + 2 || r.bottom > box.bottom - 2 || r.left < box.left + 2 || r.right > box.right - 2) {
+        clipped = true;
+        break;
+      }
+    }
+    if (clipped && eventMap.getZoom() > eventMap.getMinZoom()) {
+      eventMap.zoomOut(1, { animate: false });
+    }
   }
   els.sheetClose.addEventListener("click", closeSheet);
   els.sheetShare.addEventListener("click", shareCombined);
