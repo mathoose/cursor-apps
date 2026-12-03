@@ -20,6 +20,7 @@
       "process-guide": { "storageKey": "process-guide-v1" },
       "media-shelf": { "storageKey": "media-shelf-v1" },
       "guest-books": { "storageKey": "guest-books-v1" },
+      "mr-rewatch": { "storageKey": "mr-rewatch-v1" },
       "shopping-list": { "storageKey": "shopping-list-v1" },
       "shared-lists": { "storageKey": "shared-lists-v1" },
       "trip-packing": { "storageKey": "trip-packing-v1" },
@@ -158,6 +159,12 @@
       "name": "Guest Books",
       "subtitle": "Shows, Libby & Hoopla",
       "storageKey": "guest-books-v1"
+    },
+    {
+      "id": "mr-rewatch",
+      "name": "MR Rewatch",
+      "subtitle": "Shows in order",
+      "storageKey": "mr-rewatch-v1"
     },
     {
       "id": "shopping-list",

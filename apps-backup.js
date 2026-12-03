@@ -46,6 +46,7 @@
     "dice-square": "Dice Square",
     "footy-fixtures": "Footy",
     "guest-books": "Guest Books",
+    "mr-rewatch": "MR Rewatch",
   };
 
   var PHOTO_DATABASES = [
@@ -2198,6 +2199,59 @@
           version: 1,
           saved: saved,
           library: existing.library || incoming.library || "",
+        };
+      },
+    },
+    "mr-rewatch": {
+      storageKey: "mr-rewatch-v1",
+      legacyKeys: [],
+      readSlice: function () {
+        var raw = readKey("mr-rewatch-v1");
+        if (!raw) return null;
+        try {
+          var p = JSON.parse(raw);
+          if (!p || typeof p !== "object") return null;
+          var done = p.done && typeof p.done === "object" ? p.done : {};
+          var ids = Object.keys(done).filter(function (id) { return done[id]; });
+          if (!ids.length && !p.current) return null;
+          var clean = {};
+          ids.forEach(function (id) { clean[id] = true; });
+          return { version: 1, done: clean, current: typeof p.current === "string" ? p.current : "" };
+        } catch (e) {
+          return null;
+        }
+      },
+      writeSlice: function (slice) {
+        if (!slice || typeof slice !== "object") return false;
+        var done = slice.done && typeof slice.done === "object" ? slice.done : {};
+        var clean = {};
+        Object.keys(done).forEach(function (id) {
+          if (done[id]) clean[id] = true;
+        });
+        return writeKey("mr-rewatch-v1", JSON.stringify({
+          version: 1,
+          done: clean,
+          current: typeof slice.current === "string" ? slice.current : "",
+        }));
+      },
+      isLegacy: function (obj) {
+        return !!(obj && obj.done && typeof obj.done === "object" && obj.format !== FORMAT);
+      },
+      summarize: function (slice) {
+        var n = slice && slice.done ? Object.keys(slice.done).length : 0;
+        return n + " watched";
+      },
+      mergeSlice: function (existing, incoming) {
+        if (!incoming) return existing;
+        if (!existing) return incoming;
+        var done = Object.assign({}, existing.done || {});
+        Object.keys(incoming.done || {}).forEach(function (id) {
+          if (incoming.done[id]) done[id] = true;
+        });
+        return {
+          version: 1,
+          done: done,
+          current: existing.current || incoming.current || "",
         };
       },
     },
