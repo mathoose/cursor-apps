@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-01",
+  "syncedAt": "2026-12-02",
   "sheetName": "Printer Settings & Test Log",
   "sheetId": "1V82kEttkMTJf6YXFiqIA9vxWGfm8psxAWv2W5Flsz5g",
   "sheetUrl": "https://docs.google.com/spreadsheets/d/1V82kEttkMTJf6YXFiqIA9vxWGfm8psxAWv2W5Flsz5g/edit",
@@ -103,19 +103,19 @@
       "status": "optimal"
     },
     {
-      "date": "",
+      "date": "2026-12-02",
       "printer": "Bambu Lab P1P",
-      "test": "Bowtie / dovetail / taper (later versions)",
-      "version": "v3 taper; later dovetail fit test",
+      "test": "Bowtie / dovetail taper test (later versions)",
+      "version": "Top-matched dovetail fit test (latest; sockets identical at the mouth, +0.05 mm/side at top)",
       "filament": "",
       "nozzle": "",
       "layerHeight": "",
       "keySettings": "",
-      "result": "",
-      "optimalResult": "",
-      "notes": "No result found. After the v2 result he asked for a tighter range (v3). In a later Chief of Staff chat he said of the then-current dovetail test, \"I haven’t tested it yet.\"",
+      "result": "2.5° male in 2.0° female was the best fit; 0.0° male in 0.5° female was also snug",
+      "optimalResult": "2.5° male in 2.0° female",
+      "notes": "Mattheus (2026-12-02): \"The best dovetail is 2.5 degree male in 2.0 degree whole. 0.0 male in 0.5 female was also a snug fit\" (\"whole\" = hole). Replaces the v2 favorite (4° in 2°). Printer not named; the Print Next copy was the P1P file.",
       "testFiles": "Dovetail Fit Test folder",
-      "status": "pending"
+      "status": "optimal"
     },
     {
       "date": "2026-11-30",
