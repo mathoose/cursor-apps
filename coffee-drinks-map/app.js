@@ -3670,7 +3670,7 @@
       renderHomeList();
       refreshOpenViews();
     });
-    $('home-find').addEventListener('click', function () { openFind(loadFind().seen ? 4 : 1); });
+    $('home-find').addEventListener('click', function () { openFind(1); });
     wireFind();
     $('detail-marks').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-bucket]');
@@ -3784,7 +3784,7 @@
     $('find-step-results').hidden = n !== 4;
     var screen = $('screen-find');
     if (screen) screen.classList.toggle('is-results', n === 4);
-    var titles = { 1: 'What are you looking for?', 2: 'Where will you be?', 3: 'When?', 4: 'Places for you' };
+    var titles = { 1: 'What are you looking for?', 2: 'Where will you be?', 3: 'What time?', 4: 'Places for you' };
     $('find-sub').textContent = titles[n] || '';
     if (n === 4) setFindMapExpanded(true);
     if (n === 2) {
@@ -3857,42 +3857,91 @@
     if (bounds.length) findHoodMap.fitBounds(bounds, { padding: [12, 12] });
   }
 
+  function fillTimeSelect(sel) {
+    if (!sel || sel.options.length) return;
+    for (var t = 7 * 60; t <= 23 * 60 + 30; t += 30) {
+      var opt = document.createElement('option');
+      opt.value = String(t);
+      opt.textContent = fmtMinutes(t);
+      sel.appendChild(opt);
+    }
+  }
+
+  function fillDaySelect(sel, shortNames) {
+    if (!sel || sel.options.length) return;
+    DAY_NAMES.forEach(function (name) {
+      var opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = shortNames ? name.slice(0, 3) : name;
+      sel.appendChild(opt);
+    });
+  }
+
+  function defaultPlanRange() {
+    var from = Math.floor(nowMinutes() / 30) * 30;
+    from = Math.max(7 * 60, Math.min(from, 23 * 60));
+    var to = Math.min(from + 120, 23 * 60 + 30);
+    if (to <= from) to = Math.min(from + 30, 23 * 60 + 30);
+    return { day: getTodayDayName(), from: from, to: to };
+  }
+
+  function findRangeQuery() {
+    var row = loadFind();
+    var base = defaultPlanRange();
+    var from = row.from != null ? +row.from : base.from;
+    var to = row.to != null ? +row.to : base.to;
+    from = Math.max(7 * 60, Math.min(from, 23 * 60 + 30));
+    to = Math.max(7 * 60, Math.min(to, 23 * 60 + 30));
+    if (to <= from) to = Math.min(from + 30, 23 * 60 + 30);
+    return { day: row.day || base.day, from: from, to: to };
+  }
+
+  function minutesOverlap(start, end, from, to) {
+    if (start == null || end == null || isNaN(start) || isNaN(end)) return false;
+    if (end <= start) return minutesOverlap(start, 24 * 60, from, to) || minutesOverlap(0, end, from, to);
+    if (to <= from) return minutesOverlap(start, end, from, 24 * 60) || minutesOverlap(start, end, 0, to);
+    return start < to && end > from;
+  }
+
+  function hoursOverlapRange(p, range) {
+    var today = p.hours && p.hours[range.day];
+    if (!today || !today.open || !today.close) return false;
+    return minutesOverlap(parseTime(today.open), parseTime(today.close), range.from, range.to);
+  }
+
+  function hhOverlapRange(p, range) {
+    var slot = p.schedule && p.schedule[range.day];
+    if (!slot || !slot.start || !slot.end) return false;
+    return minutesOverlap(parseTime(slot.start), parseTime(slot.end), range.from, range.to);
+  }
+
+  function rangePlaceState(p, range) {
+    if (hhOverlapRange(p, range)) return 'happy';
+    if (!hasAnyHours(p.hours)) return 'unknown';
+    if (hoursOverlapRange(p, range)) return 'open';
+    return 'closed';
+  }
+
+  function rangeStatusLabel(state) {
+    if (state === 'happy') return 'Happy hour';
+    if (state === 'open') return 'Open';
+    if (state === 'closed') return 'Closed';
+    return 'Hours unknown';
+  }
+
+  function rangePinColor(state) {
+    if (state === 'happy') return COLOR_HH_NOW;
+    if (state === 'open') return COLOR_PIN_OPEN;
+    if (state === 'closed') return COLOR_PIN_CLOSED;
+    return COLOR_PIN_UNKNOWN;
+  }
+
   function fillFindWhen() {
-    var day = $('find-day');
-    if (day && !day.options.length) {
-      DAY_NAMES.forEach(function (name) {
-        var opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = name;
-        if (name === getTodayDayName()) opt.selected = true;
-        day.appendChild(opt);
-      });
-    }
-    function fillTimes(sel, from) {
-      if (!sel) return;
-      var keep = sel.value;
-      sel.innerHTML = '';
-      for (var t = from; t <= 23 * 60 + 30; t += 30) {
-        var opt = document.createElement('option');
-        opt.value = String(t);
-        opt.textContent = fmtMinutes(t);
-        sel.appendChild(opt);
-      }
-      if (keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
-    }
-    fillTimes($('find-time'), 8 * 60);
-    fillTimes($('find-results-time'), 7 * 60);
-    var laterStart = Math.ceil((nowMinutes() + 15) / 30) * 30;
-    fillTimes($('find-later'), laterStart);
-    var resultsDay = $('find-results-day');
-    if (resultsDay && !resultsDay.options.length) {
-      DAY_NAMES.forEach(function (name) {
-        var opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = name.slice(0, 3);
-        resultsDay.appendChild(opt);
-      });
-    }
+    fillDaySelect($('find-day'), false);
+    fillDaySelect($('find-results-day'), true);
+    ['find-from', 'find-to', 'find-results-from', 'find-results-to'].forEach(function (id) {
+      fillTimeSelect($(id));
+    });
   }
 
   function setFindMapExpanded(on) {
@@ -3909,47 +3958,38 @@
     }
   }
 
+  function setSelectValue(sel, value) {
+    if (!sel) return;
+    var next = String(value);
+    if (sel.querySelector('option[value="' + next + '"]')) sel.value = next;
+  }
+
   function syncFindResultsClock() {
-    var when = findWhenQuery();
-    var day = $('find-results-day');
-    var time = $('find-results-time');
-    if (!day || !time || !when) return;
+    var range = findRangeQuery();
     findWhenLock = true;
-    day.value = when.day;
-    var snapped = Math.round(when.minutes / 30) * 30;
-    snapped = Math.max(7 * 60, Math.min(23 * 60 + 30, snapped));
-    if (time.querySelector('option[value="' + snapped + '"]')) time.value = String(snapped);
-    var nowBtn = $('find-results-now');
-    if (nowBtn) nowBtn.setAttribute('aria-pressed', loadFind().when === 'now' ? 'true' : 'false');
+    setSelectValue($('find-results-day'), range.day);
+    setSelectValue($('find-results-from'), range.from);
+    setSelectValue($('find-results-to'), range.to);
+    var closedBtn = $('find-show-closed');
+    if (closedBtn) {
+      var on = !!loadFind().showClosed;
+      closedBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      closedBtn.textContent = on ? 'Hide closed' : 'Show closed';
+    }
     findWhenLock = false;
   }
 
   function paintFindWhen() {
-    var row = loadFind();
-    var mode = row.when || 'now';
-    document.querySelectorAll('#find-when [data-find-when]').forEach(function (btn) {
-      btn.setAttribute('aria-pressed', btn.getAttribute('data-find-when') === mode ? 'true' : 'false');
-    });
-    $('find-when-later').hidden = mode !== 'later';
-    $('find-when-pick').hidden = mode !== 'pick';
-    if (row.day && $('find-day')) $('find-day').value = row.day;
-    if (row.minutes != null && $('find-time') && $('find-time').querySelector('option[value="' + row.minutes + '"]')) {
-      $('find-time').value = String(row.minutes);
-    }
-  }
-
-  function findWhenQuery() {
-    var row = loadFind();
-    if (!row.when || row.when === 'any') return null;
-    if (row.when === 'now') return { day: getTodayDayName(), minutes: nowMinutes() };
-    if (row.when === 'later') return { day: getTodayDayName(), minutes: row.minutes != null ? row.minutes : nowMinutes() };
-    if (row.when === 'pick') return { day: row.day || getTodayDayName(), minutes: row.minutes != null ? row.minutes : 18 * 60 };
-    return null;
+    var range = findRangeQuery();
+    setSelectValue($('find-day'), range.day);
+    setSelectValue($('find-from'), range.from);
+    setSelectValue($('find-to'), range.to);
   }
 
   function renderFindResults(drawMode) {
     var settings = loadFind();
-    var when = findWhenQuery();
+    var range = findRangeQuery();
+    var showClosed = !!settings.showClosed;
     var kinds = settings.kinds || [];
     var hoods = settings.hoods || [];
     var list = allPlaces.filter(function (p) {
@@ -3959,30 +3999,28 @@
       if (findFix) return PhillyWalkMap.haversineMeters(findFix.lat, findFix.lng, p.lat, p.lng) <= 25 * PhillyWalkMap.WALK_M_PER_MIN;
       return false;
     });
+    var rank = { happy: 0, open: 1, unknown: 2, closed: 3 };
+    var closedCount = 0;
     list.forEach(function (p) {
-      p._openRank = 1;
-      if (when) {
-        if (hhAt(p, when.day, when.minutes) || hoursStatusAt(p, when.day, when.minutes) === 'open') p._openRank = 0;
-        else if (hoursStatusAt(p, when.day, when.minutes) === 'closed') p._openRank = 2;
-      }
+      p._rangeState = rangePlaceState(p, range);
+      if (p._rangeState === 'closed') closedCount += 1;
+      p._openRank = rank[p._rangeState];
       p._walk = findFix ? Math.max(1, Math.round(PhillyWalkMap.haversineMeters(findFix.lat, findFix.lng, p.lat, p.lng) / PhillyWalkMap.WALK_M_PER_MIN)) : 999;
     });
+    if (!showClosed) list = list.filter(function (p) { return p._rangeState !== 'closed'; });
     list.sort(function (a, b) {
       return a._openRank - b._openRank || (isMarked(b, 'fav') - isMarked(a, 'fav')) || (reviewScore(b) - reviewScore(a)) || a._walk - b._walk || a.name.localeCompare(b.name);
     });
     var shown = list.slice(0, 40);
     var lead = $('find-results-lead');
-    var whenLabel = 'Any time';
-    if (when) {
-      var clock = (when.day || '').slice(0, 3) + ' · ' + fmtMinutes(when.minutes);
-      whenLabel = settings.when === 'now' ? 'Now · ' + fmtMinutes(when.minutes) : clock;
-    }
-    lead.textContent = (list.length ? 'Showing ' + shown.length + ' of ' + list.length : 'No matches') + ' · ' + whenLabel;
+    var whenLabel = range.day.slice(0, 3) + ' ' + fmtMinutes(range.from) + '–' + fmtMinutes(range.to);
+    var countLabel = list.length ? ('Showing ' + shown.length + ' of ' + list.length) : 'No matches';
+    lead.textContent = countLabel + ' · ' + whenLabel + (!showClosed && closedCount ? ' · closed off' : '');
     syncFindResultsClock();
     $('find-results-list').innerHTML = shown.length ? shown.map(function (p, i) {
       var meta = [];
       if (findFix) meta.push(p._walk + ' min walk');
-      var status = when ? planStatus(p, when.day, when.minutes) : (hoursOpenStatus(p) === 'open' ? 'Open' : '');
+      var status = rangeStatusLabel(p._rangeState);
       if (status) meta.push(status);
       var hood = canonicalNeighborhood(p.neighborhood);
       if (hood) meta.push(hood);
@@ -4009,7 +4047,6 @@
     findResultsLayer.clearLayers();
     var bounds = [];
     var focusLatLng = null;
-    var when = findWhenQuery();
     list.forEach(function (p) {
       if (!hasCoords(p)) return;
       var selected = findFocusKey && findFocusKey === personalKey(p);
@@ -4017,7 +4054,7 @@
         place: p,
         been: hasBeen(p),
         selected: selected,
-        fillColor: when ? planPinColor(p, when.day, when.minutes) : pinColorByHours(p),
+        fillColor: rangePinColor(p._rangeState),
         label: selected ? p.name : '',
         onClick: function () { focusFindPlace(p, true); }
       });
@@ -4068,6 +4105,10 @@
     if (start === 4 && !loadFind().kinds.length) start = 1;
     function go() {
       renderFindHoodList();
+      if (findStep > 1) {
+        if (findStep === 2) ensureFindHoodMap();
+        return;
+      }
       showFindStep(start);
     }
     if (findHoods.length) go();
@@ -4137,30 +4178,16 @@
       if (!row.hoods.length && !findFix) { toast('Pick a neighborhood or use your location'); return; }
       showFindStep(3);
     });
-    $('find-when').addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-find-when]');
-      if (!btn) return;
-      saveFind({ when: btn.getAttribute('data-find-when') });
+    $('find-range-now').addEventListener('click', function () {
+      var range = defaultPlanRange();
+      saveFind({ day: range.day, from: range.from, to: range.to });
       paintFindWhen();
     });
-    $('find-when-skip').addEventListener('click', function () {
-      saveFind({ seen: true, when: 'any' });
-      showFindStep(4);
-    });
     $('find-when-next').addEventListener('click', function () {
-      var mode = loadFind().when || 'now';
-      var patch = { seen: true, when: mode };
-      if (mode === 'later') {
-        var later = $('find-later');
-        if (!later.options.length) { toast('Pick a day instead'); return; }
-        patch.minutes = +later.value;
-        patch.day = getTodayDayName();
-      }
-      if (mode === 'pick') {
-        patch.day = $('find-day').value;
-        patch.minutes = +$('find-time').value;
-      }
-      saveFind(patch);
+      var from = +$('find-from').value;
+      var to = +$('find-to').value;
+      if (to <= from) to = Math.min(from + 30, 23 * 60 + 30);
+      saveFind({ seen: true, day: $('find-day').value, from: from, to: to });
       showFindStep(4);
     });
     $('find-edit').addEventListener('click', function () { showFindStep(1); });
@@ -4169,19 +4196,23 @@
     });
     function applyResultsClock() {
       if (findWhenLock) return;
-      saveFind({
-        seen: true,
-        when: 'pick',
-        day: $('find-results-day').value,
-        minutes: +$('find-results-time').value
-      });
-      renderFindResults('colors');
+      var from = +$('find-results-from').value;
+      var to = +$('find-results-to').value;
+      if (to <= from) to = Math.min(from + 30, 23 * 60 + 30);
+      saveFind({ seen: true, day: $('find-results-day').value, from: from, to: to });
+      renderFindResults('fit');
     }
     $('find-results-day').addEventListener('change', applyResultsClock);
-    $('find-results-time').addEventListener('change', applyResultsClock);
+    $('find-results-from').addEventListener('change', applyResultsClock);
+    $('find-results-to').addEventListener('change', applyResultsClock);
     $('find-results-now').addEventListener('click', function () {
-      saveFind({ seen: true, when: 'now', day: getTodayDayName(), minutes: nowMinutes() });
-      renderFindResults('colors');
+      var range = defaultPlanRange();
+      saveFind({ seen: true, day: range.day, from: range.from, to: range.to });
+      renderFindResults('fit');
+    });
+    $('find-show-closed').addEventListener('click', function () {
+      saveFind({ showClosed: !loadFind().showClosed });
+      renderFindResults('fit');
     });
     $('find-results-list').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-find-idx]');

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v39 -->
+<!-- build: coffee-drinks-map-v40 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=28" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -47,7 +47,7 @@
         <button type="button" class="chip" data-home-filter="been" role="tab" aria-selected="false">Been</button>
         <button type="button" class="chip" data-home-filter="unseen" role="tab" aria-selected="false">Not yet</button>
       </div>
-      <button type="button" class="find-launch" id="home-find">Find a spot</button>
+      <button type="button" class="find-launch" id="home-find">Help me make a plan</button>
       <p class="home-lead" id="home-lead">Open right now. Near me sorts by walk.</p>
       <div class="place-list" id="home-list"></div>
       <p class="home-links">
@@ -105,7 +105,7 @@
         <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <div class="page-titles">
-        <h1>Find a spot</h1>
+        <h1>Make a plan</h1>
         <p class="sub" id="find-sub">What are you looking for?</p>
       </div>
     </header>
@@ -133,27 +133,23 @@
         </div>
       </div>
       <div id="find-step-when" hidden>
-        <h2 class="find-q">When?</h2>
-        <div class="find-choices" id="find-when">
-          <button type="button" data-find-when="now" aria-pressed="true">Now</button>
-          <button type="button" data-find-when="later" aria-pressed="false">Later today</button>
-          <button type="button" data-find-when="pick" aria-pressed="false">Pick a day and time</button>
-        </div>
-        <div id="find-when-later" class="find-when-fields" hidden>
-          <label>Time today
-            <select id="find-later"></select>
-          </label>
-        </div>
-        <div id="find-when-pick" class="find-when-fields" hidden>
+        <h2 class="find-q">What time?</h2>
+        <p class="find-hint">Starts with happy hour and places that are open. Closed stays off the map until you turn it on.</p>
+        <div class="find-when-fields">
           <label>Day
             <select id="find-day"></select>
           </label>
-          <label>Time
-            <select id="find-time"></select>
-          </label>
+          <div class="find-range">
+            <label>From
+              <select id="find-from" aria-label="From"></select>
+            </label>
+            <label>To
+              <select id="find-to" aria-label="To"></select>
+            </label>
+          </div>
         </div>
         <div class="find-actions">
-          <button type="button" class="btn-ghost" id="find-when-skip">Skip</button>
+          <button type="button" class="btn-ghost" id="find-range-now">Now</button>
           <button type="button" class="btn-primary" id="find-when-next">See places</button>
         </div>
       </div>
@@ -164,8 +160,12 @@
         </div>
         <div class="find-results-when">
           <select id="find-results-day" aria-label="Day"></select>
-          <select id="find-results-time" aria-label="Time"></select>
+          <select id="find-results-from" aria-label="From"></select>
+          <select id="find-results-to" aria-label="To"></select>
+        </div>
+        <div class="find-results-when">
           <button type="button" class="text-btn" id="find-results-now">Now</button>
+          <button type="button" class="text-btn" id="find-show-closed" aria-pressed="false">Show closed</button>
           <button type="button" class="text-btn" id="find-map-toggle" aria-pressed="true">Show list</button>
         </div>
         <div id="find-results-map" class="find-results-map"></div>
@@ -544,7 +544,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=30" defer></script>
+  <script src="app.js?v=31" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
