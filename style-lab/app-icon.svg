@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="Style Lab icon">
+  <rect width="180" height="180" fill="#f4ebe3"/>
+  <rect x="28" y="30" width="124" height="120" rx="22" fill="#fffaf6"/>
+  <rect x="46" y="50" width="70" height="12" rx="6" fill="#2c1c12"/>
+  <rect x="46" y="72" width="44" height="8" rx="4" fill="#ead9cc"/>
+  <circle cx="58" cy="116" r="14" fill="#c2410c"/>
+  <circle cx="94" cy="116" r="14" fill="#8b5cf6"/>
+  <circle cx="130" cy="116" r="14" fill="#15803d"/>
+</svg>

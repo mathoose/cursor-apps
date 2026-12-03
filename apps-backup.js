@@ -46,6 +46,7 @@
     "dice-square": "Dice Square",
     "footy-fixtures": "Footy",
     "guest-books": "Guest Books",
+    "style-lab": "Style Lab",
   };
 
   var PHOTO_DATABASES = [
@@ -2281,7 +2282,106 @@
         };
       },
     },
+    "style-lab": {
+      storageKey: "style-lab-v1",
+      legacyKeys: [],
+      readSlice: function () {
+        var raw = readKey("style-lab-v1");
+        if (!raw) return null;
+        try {
+          return cleanStyleLab(JSON.parse(raw));
+        } catch (e) {
+          return null;
+        }
+      },
+      writeSlice: function (slice) {
+        var clean = cleanStyleLab(slice);
+        if (!clean) return false;
+        return writeKey("style-lab-v1", JSON.stringify(clean));
+      },
+      isLegacy: function (obj) {
+        return !!(obj && obj.app === "style-lab" && obj.current && obj.format !== FORMAT);
+      },
+      summarize: function (slice) {
+        var n = slice && Array.isArray(slice.looks) ? slice.looks.length : 0;
+        return n + " saved look" + (n === 1 ? "" : "s");
+      },
+      mergeSlice: function (existing, incoming) {
+        var mine = cleanStyleLab(existing);
+        var theirs = cleanStyleLab(incoming);
+        if (!theirs) return existing;
+        if (!mine) return incoming;
+        var looks = mine.looks.slice();
+        theirs.looks.forEach(function (look) {
+          var at = -1;
+          looks.forEach(function (have, index) {
+            if (have && have.id === look.id) at = index;
+          });
+          if (at < 0) looks.push(look);
+          else if (String(look.savedAt || "") > String(looks[at].savedAt || "")) looks[at] = look;
+        });
+        var current = mine.current;
+        var updatedAt = mine.updatedAt;
+        if (String(theirs.updatedAt || "") > String(mine.updatedAt || "")) {
+          current = theirs.current;
+          updatedAt = theirs.updatedAt;
+        }
+        return {
+          version: 1,
+          app: "style-lab",
+          updatedAt: updatedAt,
+          current: current,
+          looks: looks.slice(-24),
+        };
+      },
+    },
   };
+
+  var STYLE_LAB_BASE = {
+    paper: "warm",
+    accent: "terracotta",
+    density: "cozy",
+    picture: "icon",
+    corners: "soft",
+    type: "system",
+  };
+  var STYLE_LAB_CHOICES = {
+    paper: { warm: 1, cool: 1, dotted: 1, white: 1 },
+    accent: { terracotta: 1, violet: 1, green: 1, blue: 1, ink: 1 },
+    density: { cozy: 1, tight: 1 },
+    picture: { photo: 1, icon: 1, none: 1 },
+    corners: { soft: 1, round: 1, sharp: 1 },
+    type: { system: 1, serif: 1 },
+  };
+
+  function cleanStyleLab(data) {
+    if (!data || typeof data !== "object" || !data.current || typeof data.current !== "object") return null;
+    var current = {};
+    Object.keys(STYLE_LAB_BASE).forEach(function (key) {
+      var value = data.current[key];
+      current[key] = STYLE_LAB_CHOICES[key][value] ? value : STYLE_LAB_BASE[key];
+    });
+    var looks = (Array.isArray(data.looks) ? data.looks : []).map(function (look) {
+      if (!look || typeof look.name !== "string" || !String(look.name).trim() || look.id == null) return null;
+      var clean = {
+        id: String(look.id),
+        name: String(look.name).replace(/\s+/g, " ").trim().slice(0, 40),
+        savedAt: typeof look.savedAt === "string" ? look.savedAt : "",
+      };
+      Object.keys(STYLE_LAB_BASE).forEach(function (key) {
+        var value = look[key];
+        clean[key] = STYLE_LAB_CHOICES[key][value] ? value : STYLE_LAB_BASE[key];
+      });
+      return clean.name ? clean : null;
+    }).filter(Boolean).slice(-24);
+    return {
+      version: 1,
+      app: "style-lab",
+      updatedAt: typeof data.updatedAt === "string" ? data.updatedAt : "",
+      current: current,
+      looks: looks,
+    };
+  }
 
   // Saved rolls match by id; the copy changed most recently wins. The roll being played on
   // this phone stays the one being played.
