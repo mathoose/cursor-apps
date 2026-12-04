@@ -23,24 +23,21 @@
       {
         id: "gridshelf",
         title: "GridShelf",
-        blurb: "Modular cabinet shelf on a 20 mm grid: 12.7 mm panel, press-fit legs (standard, corner, base foot), and a fit-test strip. Print the fit test first.",
+        blurb: "One shelf page. Print the dovetail test and the leg-and-hole test first, then set the clearance. Clearance is the leg length, not including the peg.",
         added: "2026-11-28T18:57:31-05:00",
-        updated: "2026-11-29T01:01:06-05:00",
+        updated: "2026-12-03T16:00:00-05:00",
         thumb: "shelf",
         image: CDN + "gridshelf/iso.png",
-        designer: designer("main", "gridshelf"),
+        designer: "https://htmlpreview.github.io/?https://github.com/mathoose/public-playground/blob/cursor/gridshelf-one-page-4eba/gridshelf/index.html",
         links: {},
         files: [
-          { label: "Fit-test plate (print first)", kind: "stl", href: CDN + "gridshelf/STL/plate_fit_test.stl" },
-          { label: "Shelf 10×6", kind: "stl", href: CDN + "gridshelf/STL/shelf_10x6.stl" },
-          { label: "Leg 100 mm", kind: "stl", href: CDN + "gridshelf/STL/leg_100.stl" },
-          { label: "Base leg 100 mm", kind: "stl", href: CDN + "gridshelf/STL/leg_base_100.stl" },
-          { label: "Base legs plate ×4", kind: "stl", href: CDN + "gridshelf/STL/plate_base100_x4.stl" },
-          { label: "Fit test, P1P", kind: "3mf", href: CDN + "gridshelf/PrintReady/1_fit_test_5pegs_5holes_P1P_PLA_0.2mm.gcode.3mf" },
-          { label: "Base legs 100 mm, P1P", kind: "3mf", href: CDN + "gridshelf/PrintReady/base_100mm_lying_x4_P1P_PLA_0.2mm.gcode.3mf" },
-          { label: "Download everything (ZIP)", kind: "zip", href: CDN + "gridshelf/gridshelf-v4.1-everything.zip" }
+          { label: "Dovetail test plate", kind: "3mf", href: "https://drive.google.com/file/d/12SzOZSg9Lp6WMzb_Z31rqS3_A6Bqmi7v/view?usp=drive_link" },
+          { label: "Leg and hole test plate", kind: "3mf", href: "https://drive.google.com/file/d/1KkYlJ_jgmopMlf9zTWWYuPHL9osObYjO/view?usp=drive_link" },
+          { label: "Shelf plate, panels and keys", kind: "3mf", href: "https://drive.google.com/file/d/19lLYKjcsnkmP_rzImU38I4DOfVfS6Y4z/view?usp=drive_link" },
+          { label: "Warren truss feet, 100 mm", kind: "3mf", href: "https://drive.google.com/file/d/140pVz_muiFS79RzG4jcQGF9hkTIcs_HL/view?usp=drive_link" },
+          { label: "Shelf STLs", kind: "zip", href: "https://drive.google.com/file/d/1IDvSFcTtfuCjr3GgTgiptTGF4ZVhqboI/view" }
         ],
-        testPrint: { requested: "2026-11-29T01:01:06-05:00", by: "agent" }
+        testPrint: { requested: "2026-12-03T16:00:00-05:00", by: "agent" }
       },
       {
         id: "lithophane-ornament",
