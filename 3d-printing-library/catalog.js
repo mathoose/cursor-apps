@@ -21,6 +21,24 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        id: "christmas-bulb",
+        title: "Christmas bulb",
+        blurb: "Green ring tapes over a ceiling-light hole. The colored shell twists off in about one turn, so you can swap colors.",
+        added: "2026-12-03T23:10:00-05:00",
+        updated: "2026-12-03T23:10:00-05:00",
+        thumb: "ornament",
+        image: "https://cdn.jsdelivr.net/gh/mathoose/public-playground@cursor/christmas-bulb-cover-4eba/christmas-bulb/thumb.png",
+        designer: "https://htmlpreview.github.io/?https://github.com/mathoose/public-playground/blob/cursor/christmas-bulb-cover-4eba/christmas-bulb/index.html",
+        links: {},
+        files: [
+          { label: "Green ring", kind: "3mf", href: "https://drive.google.com/file/d/1z24FVI3pLj5tSIILmHVr_R2jhY9Tvzdc/view?usp=drive_link" },
+          { label: "Color shell", kind: "3mf", href: "https://drive.google.com/file/d/1H4LJuowYsU_dTCtm3mUfUWT8R4OIxmIm/view?usp=drive_link" },
+          { label: "Explainer", kind: "pdf", href: "https://drive.google.com/file/d/1aYD-4hSIK4a7E54E2B68l0roIn9dFyOr/view" },
+          { label: "STLs", kind: "zip", href: "https://drive.google.com/file/d/1_smzQ88nMsK6Vaq1wmfrVJjj3mk4brDc/view" }
+        ],
+        testPrint: { requested: "2026-12-03T23:10:00-05:00", by: "agent" }
+      },
+      {
         id: "gridshelf",
         title: "GridShelf",
         blurb: "One shelf page. Print the dovetail test and the leg-and-hole test first, then set the clearance. Clearance is the leg length, not including the peg.",
