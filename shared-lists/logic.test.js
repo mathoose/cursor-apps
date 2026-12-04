@@ -203,4 +203,15 @@ assert.strictEqual(L.listsFromStoredCache(null), null);
 var mergedPacking = L.mergeData(L.emptyData(), fromPacking);
 assert.strictEqual(L.activeLists(mergedPacking).length, 1);
 
+var ordered = L.reorderItems(seed(), "list-a", ["milk", "bread"], t2);
+var orderNames = L.visibleItems(L.findList(ordered, "list-a").items).map(function (it) { return it.text; });
+assert.deepStrictEqual(orderNames, ["Milk", "Bread"]);
+var stillNewestFirst = L.visibleItems(L.findList(seed(), "list-a").items).map(function (it) { return it.text; });
+assert.deepStrictEqual(stillNewestFirst, ["Bread", "Milk"]);
+var filled = L.setListFullness(seed(), "list-a", 140, t2);
+assert.strictEqual(L.findList(filled, "list-a").fullness, 100);
+var olderFull = L.setListFullness(seed(), "list-a", 20, t0);
+var newerFull = L.setListFullness(seed(), "list-a", 80, t2);
+assert.strictEqual(L.findList(L.mergeData(olderFull, newerFull), "list-a").fullness, 80);
+
 console.log("shared-lists logic ok");

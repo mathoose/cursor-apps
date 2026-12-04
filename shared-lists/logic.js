@@ -150,6 +150,23 @@
     return null;
   }
 
+  function normalizePosition(value) {
+    if (value === null || value === undefined || value === "") return null;
+    var n = Number(value);
+    if (!isFinite(n)) return null;
+    return Math.round(n);
+  }
+
+  function normalizeFullness(value) {
+    if (value === null || value === undefined || value === "") return null;
+    var n = Number(value);
+    if (!isFinite(n)) return null;
+    n = Math.round(n);
+    if (n < 0) return 0;
+    if (n > 100) return 100;
+    return n;
+  }
+
   function normalizeKey(text) {
     return normalizeText(text).toLowerCase();
   }
@@ -407,6 +424,7 @@
       deletedAt: it.deletedAt || null,
       detail: normalizeItemDetail(it.detail),
       comments: itemComments(it),
+      position: normalizePosition(it.position),
     };
   }
 
@@ -487,6 +505,7 @@
       size: normalizeSize(list.size),
       repeatDays: normalizeRepeatDays(list.repeatDays),
       cardNotes: normalizeCardNotes(list),
+      fullness: normalizeFullness(list.fullness),
       createdAt: list.createdAt || new Date().toISOString(),
       updatedAt: list.updatedAt || list.createdAt || new Date().toISOString(),
       deletedAt: list.deletedAt || null,
@@ -608,6 +627,10 @@
   function visibleItems(items) {
     return (items || []).filter(function (it) { return it && !it.deletedAt; }).sort(function (a, b) {
       if (!!a.checked !== !!b.checked) return a.checked ? 1 : -1;
+      var ap = typeof a.position === "number";
+      var bp = typeof b.position === "number";
+      if (ap && bp && a.position !== b.position) return a.position - b.position;
+      if (ap !== bp) return ap ? 1 : -1;
       if (!a.checked) return stamp(b.createdAt) - stamp(a.createdAt);
       return stamp(b.checkedAt || b.updatedAt) - stamp(a.checkedAt || a.updatedAt);
     });
@@ -847,6 +870,36 @@
     created.data = mapList(created.data, created.list.id, function () { return created.list; });
     created.data = withMeta(created.data, { groceryStarterUsed: true });
     return { data: created.data, list: created.list, copied: items.length };
+  }
+
+  function setListFullness(data, listId, value, now) {
+    now = now || new Date().toISOString();
+    return mapList(data, listId, function (list) {
+      list.fullness = normalizeFullness(value);
+      list.updatedAt = now;
+      return list;
+    });
+  }
+
+  function reorderItems(data, listId, orderedIds, now) {
+    now = now || new Date().toISOString();
+    var rank = {};
+    (orderedIds || []).forEach(function (id, index) {
+      if (id) rank[String(id)] = index;
+    });
+    return mapList(data, listId, function (list) {
+      var changed = false;
+      list.items = list.items.map(function (it) {
+        if (!Object.prototype.hasOwnProperty.call(rank, it.id)) return it;
+        if (it.position === rank[it.id]) return it;
+        changed = true;
+        it.position = rank[it.id];
+        it.updatedAt = now;
+        return it;
+      });
+      if (changed) list.updatedAt = now;
+      return list;
+    });
   }
 
   function setListTitle(data, listId, title, now) {
@@ -1120,6 +1173,7 @@
         size: shell.size,
         repeatDays: shell.repeatDays,
         cardNotes: mergeCardNotes(left, right),
+        fullness: shell.fullness,
         createdAt: shell.createdAt,
         updatedAt: shell.updatedAt,
         deletedAt: shell.deletedAt,
@@ -1236,6 +1290,8 @@
     setItemStock: setItemStock,
     cycleItemStock: cycleItemStock,
     setListTitle: setListTitle,
+    setListFullness: setListFullness,
+    reorderItems: reorderItems,
     formatLastChanged: formatLastChanged,
     isGroceryList: isGroceryList,
     shopItems: shopItems,
