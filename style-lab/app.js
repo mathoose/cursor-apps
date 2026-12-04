@@ -8,7 +8,7 @@
     corners: "soft",
     type: "system",
     motion: "press",
-    graph: "none",
+    show: "status",
     spring: "still",
     lift: "soft"
   };
@@ -182,26 +182,41 @@
     }
   };
 
-  var GRAPHS = {
-    none: {
-      label: "None",
-      sentence: "No graph.",
-      note: "No chart. The page is the list and the card."
+  var SHOWS = {
+    status: {
+      label: "Status",
+      sentence: "Tell each fact as a name and a short status.",
+      note: "A name, then a short fact. Local Events puts the time on the row."
     },
-    bars: {
-      label: "Bars",
-      sentence: "Include a bar graph.",
-      note: "Bars for a few numbers. The chart kits start here."
+    dots: {
+      label: "Dots",
+      sentence: "Tell each fact with a Habit Journal mark: done, ongoing, or open.",
+      note: "Habit Journal. ✓ done, ◐ ongoing, ✗ open. The mark is the fact."
     },
-    line: {
-      label: "Line",
-      sentence: "Include a line graph.",
-      note: "A line for a trend. Useful when the change over time is the point."
+    week: {
+      label: "Week",
+      sentence: "Tell the week as a row of dots, the way Habit Journal does.",
+      note: "Habit Journal’s week. Seven dots, so a streak is the fact."
     },
-    donut: {
-      label: "Donut",
-      sentence: "Include a donut graph.",
-      note: "A donut for parts of a whole."
+    checks: {
+      label: "Checks",
+      sentence: "Tell each fact with a checkbox, the way Jot lists do.",
+      note: "Jot’s lists. A box you tick. The row is done or it isn’t."
+    },
+    lines: {
+      label: "Lines",
+      sentence: "Tell each fact as one line, the way Jot does.",
+      note: "Jot’s inbox. One line. The sentence is the whole fact."
+    },
+    hours: {
+      label: "Hours",
+      sentence: "Tell the hours in a grid, the way Philly Dates does.",
+      note: "Philly Dates. The name, then the hours. A filled cell means it’s on."
+    },
+    names: {
+      label: "Names",
+      sentence: "Show the name only. Details wait behind a tap, the way Philly Dates does.",
+      note: "Philly Dates. The list is names. The rest waits behind a tap."
     }
   };
 
@@ -254,15 +269,39 @@
     { id: "corners", label: "Corners", book: CORNERS },
     { id: "type", label: "Type", book: TYPES },
     { id: "motion", label: "Motion", book: MOTION },
-    { id: "graph", label: "Graph", book: GRAPHS },
+    { id: "show", label: "Show", book: SHOWS },
     { id: "spring", label: "Spring", book: SPRINGS },
     { id: "lift", label: "Lift", book: LIFTS }
   ];
 
   var ROWS = {
-    habit: { name: "Habit check", meta: "Done" },
-    event: { name: "Local event", meta: "7:30" },
-    pack: { name: "Packing list", meta: "3 left" }
+    habit: {
+      name: "Habit check",
+      meta: "Done",
+      line: "Habit check is done.",
+      mark: "yes",
+      week: [1, 1, 1, 1, 0, 1, 0],
+      check: true,
+      hours: [0, 1, 1, 0, 0]
+    },
+    event: {
+      name: "Local event",
+      meta: "7:30",
+      line: "Local event at 7:30.",
+      mark: "mid",
+      week: [0, 0, 0, 0, 0, 1, 0],
+      check: false,
+      hours: [0, 0, 0, 1, 1]
+    },
+    pack: {
+      name: "Packing list",
+      meta: "3 left",
+      line: "Packing list, 3 left.",
+      mark: "no",
+      week: [1, 0, 1, 0, 1, 0, 0],
+      check: false,
+      hours: [1, 1, 0, 0, 0]
+    }
   };
   var order = ["habit", "event", "pack"];
 
@@ -387,7 +426,7 @@
     if (current.corners !== BASE.corners) parts.push(CORNERS[current.corners].phrase);
     if (current.type !== BASE.type) parts.push(TYPES[current.type].phrase);
     if (current.motion !== BASE.motion) parts.push(MOTION[current.motion].phrase);
-    if (current.graph !== BASE.graph) parts.push(GRAPHS[current.graph].label.toLowerCase() + " graph");
+    if (current.show !== BASE.show) parts.push(SHOWS[current.show].label.toLowerCase() + " for the facts");
     if (current.spring !== BASE.spring) parts.push(SPRINGS[current.spring].label.toLowerCase() + " spring");
     if (current.lift !== BASE.lift) parts.push(LIFTS[current.lift].sentence.replace(/\.$/, "").toLowerCase());
     return parts;
@@ -406,7 +445,7 @@
       ", and " + type.phrase + ". " +
       "Ink stays near-black and taps are 44px. " +
       "Motion is " + MOTION[current.motion].phrase + ". " +
-      GRAPHS[current.graph].sentence + " " +
+      SHOWS[current.show].sentence + " " +
       SPRINGS[current.spring].sentence + " " +
       LIFTS[current.lift].sentence + " " +
       "Keep color, type, and spacing as CSS tokens.";
@@ -433,7 +472,7 @@
       "picture " + current.picture + "\n" +
       "type " + current.type + "\n" +
       "motion " + current.motion + "\n" +
-      "graph " + current.graph + "\n" +
+      "show " + current.show + "\n" +
       "spring " + current.spring + "\n" +
       "lift " + current.lift;
   }
@@ -450,7 +489,8 @@
     sample.dataset.corners = current.corners;
     sample.dataset.type = current.type;
     sample.dataset.motion = current.motion;
-    sample.dataset.graph = current.graph;
+    sample.dataset.show = current.show;
+    sample.querySelector(".sample-btn").textContent = current.show === "names" ? "Details" : "Open";
     sample.dataset.spring = current.spring;
     sample.dataset.lift = current.lift;
     sample.style.setProperty("--bg", paper.bg);
@@ -475,6 +515,33 @@
     renderLooks();
   }
 
+  function dotMark(kind) {
+    var mark = document.createElement("span");
+    mark.className = "mark mark-" + kind;
+    mark.setAttribute("aria-hidden", "true");
+    mark.textContent = kind === "yes" ? "✓" : kind === "mid" ? "◐" : "✗";
+    return mark;
+  }
+
+  function checkMark(on) {
+    var tick = document.createElement("span");
+    tick.className = "tick" + (on ? " on" : "");
+    tick.setAttribute("aria-hidden", "true");
+    return tick;
+  }
+
+  function dotRow(bits, className) {
+    var row = document.createElement("span");
+    row.className = className;
+    row.setAttribute("aria-hidden", "true");
+    bits.forEach(function (bit) {
+      var cell = document.createElement("i");
+      if (bit) cell.className = "on";
+      row.appendChild(cell);
+    });
+    return row;
+  }
+
   function usesDrag(motion) {
     return motion === "drag" || motion === "both";
   }
@@ -490,14 +557,21 @@
       var grip = document.createElement("span");
       grip.className = "grip";
       grip.setAttribute("aria-hidden", "true");
+      var show = state.current.show;
       var name = document.createElement("span");
       name.className = "row-name";
-      name.textContent = item.name;
-      var meta = document.createElement("em");
-      meta.textContent = item.meta;
+      name.textContent = show === "lines" ? item.line : item.name;
       li.appendChild(grip);
+      if (show === "checks") li.appendChild(checkMark(item.check));
+      if (show === "dots") li.appendChild(dotMark(item.mark));
       li.appendChild(name);
-      li.appendChild(meta);
+      if (show === "status") {
+        var meta = document.createElement("em");
+        meta.textContent = item.meta;
+        li.appendChild(meta);
+      }
+      if (show === "week") li.appendChild(dotRow(item.week, "week"));
+      if (show === "hours") li.appendChild(dotRow(item.hours, "slots"));
       if (dragOn) li.addEventListener("pointerdown", startDrag);
       list.appendChild(li);
     });
