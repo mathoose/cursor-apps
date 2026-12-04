@@ -101,10 +101,24 @@
       "title": "Spool Core lid",
       "fromBot": "3d Modeler",
       "requestedAt": "2026-12-03T15:04:00-05:00",
-      "latestRequest": "Print the v3.9 lid and the matching top screw in PLA at 0.2 mm, supports off. Each STL is the only file inside its zip; unzip, then slice. Lid: flat top on the bed, threaded mouth up. Top: ridged plug on the bed, thread up. Screw the lid onto this top (not a v3.8 top). It should close in about one turn. Then press the top’s plug into an 82 mm spool core. Report whether 0.15 mm female on 0.15 mm male starts cleanly, seats on the stop ring without binding or wobble, whether the 0.60 mm ridges seat without splitting the cardboard, and whether any thread face drooped. Say which printer.",
+      "latestRequest": "0.6 mm ridges and a one-turn screw lid.",
       "status": "ready to test",
       "exportUrl": "https://drive.google.com/file/d/1Eu880jTyT94lWihWM670aZjO8fRvbXlT/view?usp=drive_link&filename=spoolcore_v3.9_lid.stl.zip",
       "instructionsUrl": "https://drive.google.com/file/d/1DU_dRRm6ypDz8xcenFmxWi3tb9_gJRhj/view?usp=drive_link&filename=spoolcore_v3.9_lid.pdf",
+      "files": [
+        {
+          "label": "Lid",
+          "url": "https://drive.google.com/file/d/1Eu880jTyT94lWihWM670aZjO8fRvbXlT/view?usp=drive_link"
+        },
+        {
+          "label": "Top screw",
+          "url": "https://drive.google.com/file/d/1v4rVJIA0MDJ1XeM7dQR_fxW1133UAPcR/view?usp=drive_link"
+        },
+        {
+          "label": "Instructions",
+          "url": "https://drive.google.com/file/d/1DU_dRRm6ypDz8xcenFmxWi3tb9_gJRhj/view?usp=drive_link"
+        }
+      ],
       "notes": "Edited the existing v3.6/v3.8 generator. Female clearance 0.15 mm per face (was 0.10). Male clearance 0.15 mm per face (was 0.10). Thread neck 4.0 mm, 1.0 turn at the same 4.0 mm pitch and 30° flanks (was 12.0 mm, 3.0 turns). Ridge bite 0.60 mm on the top plug (was 0.50); fit-plate steps remain 0.30, 0.45, 0.60, 0.75. Lid is watertight, 88.8 × 88.8 × 7.2 mm, steepest downward face 60°. Top is watertight, 88.4 × 88.4 × 18.0 mm, steepest downward face 70° (stop ring). No face over 75°, no islands. Bottom and connector were not rebuilt. Files are in Drive folder Spool Core v3.9 (https://drive.google.com/drive/folders/1xPLWaJ4XS5I_l8KwOkVzTvd0vnrSXGaL), inside Spool Core Container. The lid and top STLs are zipped (one STL each, original name) because a single upload cannot carry the raw mesh. The zip on Drive matches the repo STL byte for byte. Mating top: https://drive.google.com/file/d/1v4rVJIA0MDJ1XeM7dQR_fxW1133UAPcR/view?usp=drive_link&filename=spoolcore_v3.9_top_screw.stl.zip . Overhang map: https://drive.google.com/file/d/1lLUF6Z153rAdgjYIL05Cd6xUZGuZYmRO/view?usp=drive_link&filename=spoolcore_v3.9_overhang_map.png . He slices these himself.",
       "referenceStandard": false
     }

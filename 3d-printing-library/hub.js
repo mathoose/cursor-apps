@@ -18,7 +18,6 @@
   var openMode = null;
   // One row is open at a time, so the rest of the list stays on screen.
   var openRow = null;
-  var moreRow = null;
   var foldOpen = false;
   var draft = {};
   var detailId = null;
@@ -313,28 +312,24 @@
     return "Export";
   }
 
-  function linkLabel(url) {
-    var match = /[?&]filename=([^&]+)/.exec(url);
-    if (!match) return url;
-    try { return decodeURIComponent(match[1]); }
-    catch (e) { return match[1]; }
+  function reviewFiles(entry) {
+    var listed = entry.files || [];
+    var files = [];
+    listed.forEach(function (file) {
+      if (file && file.url && file.label) files.push({ label: file.label, url: file.url });
+    });
+    if (files.length) return files;
+    if (entry.exportUrl) files.push({ label: exportKind(entry.exportUrl), url: entry.exportUrl });
+    if (entry.instructionsUrl) files.push({ label: "Instructions", url: entry.instructionsUrl });
+    return files;
   }
 
-  function notesHtml(text) {
-    if (!text) return "";
-    var re = /https?:\/\/[^\s]+/g;
-    var out = "";
-    var last = 0;
-    var match;
-    while ((match = re.exec(text))) {
-      out += esc(text.slice(last, match.index));
-      var url = match[0].replace(/[),.;]+$/, "");
-      var trail = match[0].slice(url.length);
-      out += '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(linkLabel(url)) + "</a>" + esc(trail);
-      last = match.index + match[0].length;
-    }
-    out += esc(text.slice(last));
-    return '<p class="notes">' + out + "</p>";
+  function reviewFileLinks(entry) {
+    var files = reviewFiles(entry);
+    if (!files.length) return comingChip("Files coming");
+    return '<p class="file-links">' + files.map(function (file) {
+      return '<a href="' + esc(file.url) + '" target="_blank" rel="noopener">' + esc(file.label) + "</a>";
+    }).join("") + "</p>";
   }
 
   function statusClass(status) {
@@ -344,31 +339,29 @@
     return " st-quiet";
   }
 
-  function reviewBody(entry, status, key) {
+  function reviewBody(entry, status) {
     var options = REVIEW_STATUSES.slice();
     if (options.indexOf(status) < 0) options.push(status);
-    var request = entry.latestRequest || "";
-    var more = moreRow === key;
-    var hasMore = !!entry.notes || request.length > 140;
+    var request = (entry.latestRequest || "").trim();
+    // A short latestRequest is the last change. A long one is the print
+    // essay, which lives in the instructions file instead of on this row.
+    var change = request && request.length <= 160
+      ? '<p class="change">' + esc(request) + "</p>"
+      : "";
+    var result = reviewClosed(status) || status === "needs changes"
+      ? ""
+      : '<p class="result">Not printed yet.</p>';
     return (
-      '<div class="actions">' +
-        (entry.exportUrl ? externalLink(entry.exportUrl, exportKind(entry.exportUrl)) : comingChip("Files coming")) +
-        (entry.instructionsUrl ? externalLink(entry.instructionsUrl, "Instructions") : comingChip("Instructions coming")) +
-      "</div>" +
+      reviewFileLinks(entry) +
+      change +
+      result +
       '<label class="status-pick"><span>Status</span>' +
         '<select class="review-status" data-review="' + esc(entry.id) + '" aria-label="Status for ' + esc(entry.title) + '">' +
           options.map(function (name) {
             return '<option value="' + esc(name) + '"' + (name === status ? " selected" : "") + ">" + esc(name) + "</option>";
           }).join("") +
         "</select>" +
-      "</label>" +
-      (request ? '<p class="blurb' + (more ? "" : " clamp") + '">' + esc(request) + "</p>" : "") +
-      (more ? notesHtml(entry.notes) : "") +
-      (hasMore
-        ? '<button type="button" class="more-btn" data-more="' + esc(key) + '" aria-expanded="' + (more ? "true" : "false") + '">' +
-            (more ? "Less" : "More") +
-          "</button>"
-        : "")
+      "</label>"
     );
   }
 
@@ -383,7 +376,7 @@
         "<span>" + esc(entry.fromBot || "A bot") + "</span>" +
         '<time datetime="' + esc(entry.requestedAt || "") + '">' + esc(rel(entry.requestedAt)) + "</time>",
       end: entry.referenceStandard ? '<span class="flag flag-ref">Reference</span>' : "",
-      body: function () { return reviewBody(entry, status, key); }
+      body: function () { return reviewBody(entry, status); }
     });
   }
 
@@ -424,10 +417,7 @@
       if (entry.id === id) wasClosed = reviewClosed(reviewStatusOf(entry));
     });
     // The row moves between the open list and the tested fold, so close it.
-    if (wasClosed !== reviewClosed(status) && openRow === "review:" + id) {
-      openRow = null;
-      moreRow = null;
-    }
+    if (wasClosed !== reviewClosed(status) && openRow === "review:" + id) openRow = null;
     state.review[id] = { status: status, at: new Date().toISOString() };
     if (byId[id] && reviewClosed(status)) {
       state.prints[id] = {
@@ -699,7 +689,6 @@
 
   function closeRows() {
     openRow = null;
-    moreRow = null;
     openId = null;
     openMode = null;
   }
@@ -863,14 +852,6 @@
     var toggle = event.target.closest("[data-toggle]");
     if (toggle) {
       toggleRow(toggle.getAttribute("data-toggle"));
-      return;
-    }
-    var moreBtn = event.target.closest("[data-more]");
-    if (moreBtn) {
-      var moreKey = moreBtn.getAttribute("data-more");
-      moreRow = moreRow === moreKey ? null : moreKey;
-      render();
-      if (!moreRow) keepRowInView(moreKey);
       return;
     }
     var card = event.target.closest("[data-id]");

@@ -9,10 +9,10 @@ Marks stay on the phone in `localStorage` under `3d-printing-library-v1`. That k
 Every list is one short row per item: a title and one line of status. The point is to fit as many items on the screen as possible. Tapping a row opens it in place, and only one row is open at a time.
 
 - A project row opens to its picture, blurb, the first three files, and Archive. The rest of the files are on its detail page.
-- A Review row opens to the files, the status picker, and the first three lines of `latestRequest`. **More** shows the full request and `notes`.
+- A Review row opens to short download links, one line for the last change, and "Not printed yet" until he prints it. The long print steps stay in the instructions file. `notes` are for the next bot and are not shown.
 - A Reminders row opens to Printed it, Skip, Snooze, Archive, and Details.
 
-Keep titles short enough to tell entries apart on their own, and put what to print first in `latestRequest`, because that is all he sees before tapping More.
+Keep titles short enough to tell entries apart on their own. `latestRequest` is the one line he sees, so keep it to the last change (about one sentence). A request longer than that is hidden; the print steps belong in the instructions file.
 
 ## Adding a model
 
@@ -97,11 +97,15 @@ Edit `review.json`. Add one object to `entries`, or update the object with the s
   "title": "Ridge test",
   "fromBot": "3d Modeler",
   "requestedAt": "2026-11-29T19:50:05-05:00",
-  "latestRequest": "The latest thing he was asked, in a sentence or two.",
+  "latestRequest": "The last change, in one short sentence.",
   "status": "ready to test",
   "exportUrl": "https://…/plate.3mf",
   "instructionsUrl": "https://…/explainer.pdf",
-  "notes": "Optional context for the next bot.",
+  "files": [
+    { "label": "Lid", "url": "https://…" },
+    { "label": "Top screw", "url": "https://…" }
+  ],
+  "notes": "Optional context for the next bot. Not shown on the phone.",
   "referenceStandard": true
 }
 ```
@@ -109,8 +113,9 @@ Edit `review.json`. Add one object to `entries`, or update the object with the s
 - `id` stays stable. Updating an entry means editing that object, not adding a second one.
 - `fromBot` is the bot that owns the request.
 - `requestedAt` is when this latest request was made.
-- `latestRequest` is the text he should read.
+- `latestRequest` is the one line under the file links: the last change. Keep it to one short sentence. Longer text is not shown.
+- `files` is the download list, each with a short `label` and a `url`. Those labels are the link text. Without `files`, the row links `exportUrl` and `instructionsUrl`.
 - `status` is one of `not tested yet`, `in progress`, `ready to test`, `tested ok`, `needs changes`. His phone can change it later.
-- `exportUrl` is the 3MF or STL. `instructionsUrl` is the test page. Leave either as `""` until the file exists. The hub then shows **Files coming** or **Instructions coming**.
+- `exportUrl` is the 3MF or STL. `instructionsUrl` is the test page. Leave either as `""` until the file exists. With no `files` and no `exportUrl`, the hub shows **Files coming**.
 - `referenceStandard` is true only for the entry other tests should copy. That is the ridge test. Follow its instruction shape: what to print, a picture of the setup, the steps, and what to report back.
 - When he exports an archive or a review mark and asks you to apply it for everyone, write the phone status back into this file.
