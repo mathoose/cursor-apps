@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v43 -->
+<!-- build: coffee-drinks-map-v44 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=31" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -44,9 +44,9 @@
       <div class="chip-row wrap" id="home-filters" role="tablist" aria-label="Show">
         <button type="button" class="chip active" data-home-filter="open" role="tab" aria-selected="true">Open now</button>
         <button type="button" class="chip" data-home-filter="near" role="tab" aria-selected="false">Near me</button>
-        <button type="button" class="chip" data-home-filter="coffee" role="tab" aria-selected="false">Coffee</button>
-        <button type="button" class="chip" data-home-filter="food" role="tab" aria-selected="false">Food</button>
-        <button type="button" class="chip" data-home-filter="drinks" role="tab" aria-selected="false">Drinks</button>
+        <button type="button" class="chip" data-home-filter="coffee" role="tab" aria-selected="false">☕ Coffee</button>
+        <button type="button" class="chip" data-home-filter="food" role="tab" aria-selected="false">🍽️ Food</button>
+        <button type="button" class="chip" data-home-filter="drinks" role="tab" aria-selected="false">🍺 Drinks</button>
         <button type="button" class="chip" data-home-filter="all" role="tab" aria-selected="false">All</button>
         <button type="button" class="chip" data-home-filter="been" role="tab" aria-selected="false">Been</button>
         <button type="button" class="chip" data-home-filter="unseen" role="tab" aria-selected="false">Not yet</button>
@@ -78,9 +78,9 @@
     <div class="page-body">
       <div class="chip-row wrap" id="review-filters" role="tablist" aria-label="Category">
         <button type="button" class="chip active" data-review-filter="all">All</button>
-        <button type="button" class="chip" data-review-filter="food">Food</button>
-        <button type="button" class="chip" data-review-filter="coffee">Coffee</button>
-        <button type="button" class="chip" data-review-filter="drinks">Bars</button>
+        <button type="button" class="chip" data-review-filter="food">🍽️ Food</button>
+        <button type="button" class="chip" data-review-filter="coffee">☕ Coffee</button>
+        <button type="button" class="chip" data-review-filter="drinks">🍺 Bars</button>
         <button type="button" class="chip" data-review-filter="skipped">Skipped</button>
       </div>
       <label class="review-hood">Neighborhood
@@ -117,9 +117,9 @@
       <div id="find-step-kinds">
         <h2 class="find-q">What are you looking for?</h2>
         <div class="find-choices" id="find-kinds">
-          <button type="button" data-find-kind="coffee" aria-pressed="false">Coffee</button>
-          <button type="button" data-find-kind="food" aria-pressed="false">Food</button>
-          <button type="button" data-find-kind="drinks" aria-pressed="false">Drinks</button>
+          <button type="button" data-find-kind="coffee" aria-pressed="false">☕ Coffee</button>
+          <button type="button" data-find-kind="food" aria-pressed="false">🍽️ Food</button>
+          <button type="button" data-find-kind="drinks" aria-pressed="false">🍺 Drinks</button>
         </div>
         <div class="find-actions">
           <button type="button" class="btn-ghost" id="find-skip">Not now</button>
@@ -131,6 +131,9 @@
         <button type="button" class="been-toggle" id="find-locate">Use my location</button>
         <p class="find-hint" id="find-locate-status"></p>
         <div id="find-hood-map" class="find-hood-map"></div>
+        <div class="find-hood-tools">
+          <button type="button" class="text-btn" id="find-hood-clear" disabled>Clear all</button>
+        </div>
         <div id="find-hood-list" class="find-hood-list"></div>
         <div class="find-actions">
           <button type="button" class="btn-primary" id="find-where-next">Next</button>
@@ -258,9 +261,9 @@
       </label>
       <div class="filter-chips" data-filter-chips role="tablist" aria-label="Show">
         <button type="button" class="chip active" data-filter="all" role="tab" aria-selected="true">All</button>
-        <button type="button" class="chip" data-filter="food" role="tab" aria-selected="false">Food</button>
-        <button type="button" class="chip" data-filter="drinks" role="tab" aria-selected="false">Drinks</button>
-        <button type="button" class="chip" data-filter="coffee" role="tab" aria-selected="false">Coffee</button>
+        <button type="button" class="chip" data-filter="food" role="tab" aria-selected="false">🍽️ Food</button>
+        <button type="button" class="chip" data-filter="drinks" role="tab" aria-selected="false">🍺 Drinks</button>
+        <button type="button" class="chip" data-filter="coffee" role="tab" aria-selected="false">☕ Coffee</button>
         <button type="button" class="chip" data-filter="hh" role="tab" aria-selected="false">Happy hour</button>
         <button type="button" class="chip" data-filter="lunch" role="tab" aria-selected="false">Lunch</button>
         <button type="button" class="chip" data-filter="dinner" role="tab" aria-selected="false">Dinner</button>
@@ -561,7 +564,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=34" defer></script>
+  <script src="app.js?v=35" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
