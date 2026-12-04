@@ -976,13 +976,9 @@ a.pill { text-decoration: none; }
 .place-list { display: flex; flex-direction: column; gap: 10px; }
 #home-list { gap: 6px; }
 #home-list .home-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 8px 4px 4px;
+  padding: 7px 10px;
   border-radius: 12px;
 }
-#home-list .home-copy { flex: 1; min-width: 0; }
 #home-list .home-row .name { font-size: 0.92rem; }
 #home-list .home-row .meta {
   margin-top: 1px;
@@ -991,38 +987,28 @@ a.pill { text-decoration: none; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.home-mini {
-  position: relative;
-  flex: 0 0 72px;
-  width: 72px;
-  height: 48px;
-  border-radius: 8px;
+.home-scroll-map {
+  height: 210px;
+  margin: 0 0 10px;
+  border-radius: 16px;
   overflow: hidden;
   background: #efe6dc;
+  touch-action: none;
 }
-.home-mini-tile {
-  position: absolute;
-  width: 256px;
-  height: 256px;
-  background-repeat: no-repeat;
-  background-size: 256px 256px;
+.home-scroll-map .leaflet-control-attribution {
+  font-size: 9px;
+  background: rgba(255, 250, 246, 0.85);
 }
-.home-pin {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  top: 50%;
-  width: 10px;
-  height: 10px;
-  margin: -5px 0 0 -5px;
-  border: 2px solid #fff;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px rgba(28, 25, 23, 0.28);
-}
-.home-map-credit {
-  margin: 8px 0 0;
-  color: var(--faint);
-  font-size: 0.66rem;
+.cog-row {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  font-weight: 750;
 }
 .place-card {
   display: block;
@@ -1814,7 +1800,8 @@ body.sheet-open .pin-legend { display: none; }
   overflow-wrap: anywhere;
 }
 .detail-desc:empty { display: none; }
-.detail-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 4px; }
+.detail-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.detail-links:empty { display: none; }
 .detail-links a {
   display: inline-block;
   padding: 6px 12px;
