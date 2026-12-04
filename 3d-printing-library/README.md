@@ -4,6 +4,16 @@ Phone home screen for designers and downloads. The home tab is a live feed (newe
 
 Marks stay on the phone in `localStorage` under `3d-printing-library-v1`. That key is in the unified backup (`apps.json` and `apps-backup.js`).
 
+## Layout
+
+Every list is one short row per item: a title and one line of status. The point is to fit as many items on the screen as possible. Tapping a row opens it in place, and only one row is open at a time.
+
+- A project row opens to its picture, blurb, the first three files, and Archive. The rest of the files are on its detail page.
+- A Review row opens to the files, the status picker, and the first three lines of `latestRequest`. **More** shows the full request and `notes`.
+- A Reminders row opens to Printed it, Skip, Snooze, Archive, and Details.
+
+Keep titles short enough to tell entries apart on their own, and put what to print first in `latestRequest`, because that is all he sees before tapping More.
+
 ## Adding a model
 
 Add one object to the `projects` array in `catalog.js`.

@@ -16,12 +16,17 @@
   var filter = "all";
   var openId = null;
   var openMode = null;
+  // One row is open at a time, so the rest of the list stays on screen.
+  var openRow = null;
+  var moreRow = null;
+  var foldOpen = false;
   var draft = {};
   var detailId = null;
   var backTab = "feed";
   var undoSnap = null;
   var undoTimer = null;
 
+  var appEl = document.getElementById("app");
   var view = document.getElementById("view");
   var titleEl = document.getElementById("pageTitle");
   var ledeEl = document.getElementById("pageLede");
@@ -185,14 +190,6 @@
     return "Ready";
   }
 
-  function primaryFile(project) {
-    return (project.files || []).filter(function (f) { return f.kind === "stl" || f.kind === "3mf"; })[0] || null;
-  }
-
-  function filesOf(project, kind) {
-    return (project.files || []).filter(function (f) { return f.kind === kind; });
-  }
-
   function esc(s) {
     return String(s == null ? "" : s)
       .replace(/&/g, "&amp;")
@@ -206,6 +203,75 @@
       ? '<img class="shot" src="' + esc(project.image) + '" alt="" loading="lazy" onerror="this.remove()">'
       : "";
     return '<div class="shot-wrap thumb-' + esc(project.thumb || "box") + '">' + img + "</div>";
+  }
+
+  var CHEVRON = '<svg class="row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+  function thumbHtml(project) {
+    var img = project.image
+      ? '<img class="shot" src="' + esc(project.image) + '" alt="" loading="lazy" onerror="this.remove()">'
+      : "";
+    return '<span class="row-thumb thumb-' + esc(project.thumb || "box") + '">' + img + "</span>";
+  }
+
+  function rowHtml(opts) {
+    var open = openRow === opts.key;
+    return (
+      '<article class="row' + (open ? " is-open" : "") + '"' +
+        (opts.id ? ' data-id="' + esc(opts.id) + '"' : "") +
+        ' data-row="' + esc(opts.key) + '">' +
+        '<button type="button" class="row-head" data-toggle="' + esc(opts.key) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+          (opts.thumb || "") +
+          '<span class="row-main">' +
+            '<span class="row-title">' + esc(opts.title) + "</span>" +
+            '<span class="row-meta">' + opts.meta + "</span>" +
+          "</span>" +
+          '<span class="row-end">' + (opts.end || "") + CHEVRON + "</span>" +
+        "</button>" +
+        (open ? '<div class="row-body">' + opts.body() + "</div>" : "") +
+      "</article>"
+    );
+  }
+
+  function rowsHtml(html) {
+    return '<div class="rows">' + html + "</div>";
+  }
+
+  function sectionHead(title, flag, id) {
+    return (
+      '<div class="section-head">' +
+        "<h2" + (id ? ' id="' + id + '"' : "") + ">" + esc(title) + "</h2>" +
+        (flag || "") +
+      "</div>"
+    );
+  }
+
+  function projectBody(project) {
+    var open = project.href || project.designer;
+    var extra = (project.files || []).length - 3;
+    return (
+      (project.image ? previewHtml(project) : "") +
+      '<p class="blurb">' + esc(project.blurb) + "</p>" +
+      '<div class="actions">' +
+        (open ? '<a class="chip chip-solid" href="' + esc(open) + '"' + (project.href ? "" : ' target="_blank" rel="noopener"') + ">Open</a>" : "") +
+        fileChips(project, 3) +
+        (extra > 0 ? '<button type="button" class="chip" data-act="detail">' + extra + (extra === 1 ? " more file" : " more files") + "</button>" : "") +
+        linkButtons(project) +
+        archiveButton() +
+      "</div>"
+    );
+  }
+
+  function projectRow(project, meta, end) {
+    return rowHtml({
+      key: "p:" + project.id,
+      id: project.id,
+      thumb: thumbHtml(project),
+      title: project.title,
+      meta: meta,
+      end: end,
+      body: function () { return projectBody(project); }
+    });
   }
 
   function linkButtons(project) {
@@ -271,35 +337,54 @@
     return '<p class="notes">' + out + "</p>";
   }
 
-  function reviewCard(entry, closed) {
-    var status = reviewStatusOf(entry);
+  function statusClass(status) {
+    if (status === "ready to test") return "";
+    if (status === "needs changes") return " st-fix";
+    if (status === "in progress") return " st-busy";
+    return " st-quiet";
+  }
+
+  function reviewBody(entry, status, key) {
     var options = REVIEW_STATUSES.slice();
     if (options.indexOf(status) < 0) options.push(status);
+    var request = entry.latestRequest || "";
+    var more = moreRow === key;
+    var hasMore = !!entry.notes || request.length > 140;
     return (
-      '<article class="card review-card' + (closed ? " is-closed" : "") + '">' +
-        '<div class="card-body">' +
-          '<div class="meta">' +
-            "<span>" + esc(entry.fromBot || "A bot") + "</span>" +
-            '<time datetime="' + esc(entry.requestedAt || "") + '">' + esc(rel(entry.requestedAt)) + "</time>" +
-            (entry.referenceStandard ? '<span class="flag flag-ref">Reference</span>' : "") +
-          "</div>" +
-          "<h2>" + esc(entry.title) + "</h2>" +
-          '<p class="blurb">' + esc(entry.latestRequest || "") + "</p>" +
-          notesHtml(entry.notes) +
-          '<label class="status-pick">Status' +
-            '<select class="review-status" data-review="' + esc(entry.id) + '" aria-label="Status for ' + esc(entry.title) + '">' +
-              options.map(function (name) {
-                return '<option value="' + esc(name) + '"' + (name === status ? " selected" : "") + ">" + esc(name) + "</option>";
-              }).join("") +
-            "</select>" +
-          "</label>" +
-          '<div class="actions">' +
-            (entry.exportUrl ? externalLink(entry.exportUrl, exportKind(entry.exportUrl)) : comingChip("Files coming")) +
-            (entry.instructionsUrl ? externalLink(entry.instructionsUrl, "Instructions") : comingChip("Instructions coming")) +
-          "</div>" +
-        "</div>" +
-      "</article>"
+      '<div class="actions">' +
+        (entry.exportUrl ? externalLink(entry.exportUrl, exportKind(entry.exportUrl)) : comingChip("Files coming")) +
+        (entry.instructionsUrl ? externalLink(entry.instructionsUrl, "Instructions") : comingChip("Instructions coming")) +
+      "</div>" +
+      '<label class="status-pick"><span>Status</span>' +
+        '<select class="review-status" data-review="' + esc(entry.id) + '" aria-label="Status for ' + esc(entry.title) + '">' +
+          options.map(function (name) {
+            return '<option value="' + esc(name) + '"' + (name === status ? " selected" : "") + ">" + esc(name) + "</option>";
+          }).join("") +
+        "</select>" +
+      "</label>" +
+      (request ? '<p class="blurb' + (more ? "" : " clamp") + '">' + esc(request) + "</p>" : "") +
+      (more ? notesHtml(entry.notes) : "") +
+      (hasMore
+        ? '<button type="button" class="more-btn" data-more="' + esc(key) + '" aria-expanded="' + (more ? "true" : "false") + '">' +
+            (more ? "Less" : "More") +
+          "</button>"
+        : "")
     );
+  }
+
+  function reviewRow(entry) {
+    var status = reviewStatusOf(entry);
+    var key = "review:" + entry.id;
+    return rowHtml({
+      key: key,
+      title: entry.title,
+      meta:
+        '<span class="row-status' + statusClass(status) + '">' + esc(status) + "</span>" +
+        "<span>" + esc(entry.fromBot || "A bot") + "</span>" +
+        '<time datetime="' + esc(entry.requestedAt || "") + '">' + esc(rel(entry.requestedAt)) + "</time>",
+      end: entry.referenceStandard ? '<span class="flag flag-ref">Reference</span>' : "",
+      body: function () { return reviewBody(entry, status, key); }
+    });
   }
 
   function reviewHtml() {
@@ -314,18 +399,19 @@
     });
     return (
       '<section class="review" aria-labelledby="reviewHeading">' +
-        '<div class="review-head">' +
-          '<h2 id="reviewHeading">Review</h2>' +
+        sectionHead(
+          "Review",
           '<span class="flag' + (open.length ? "" : " flag-quiet") + '">' +
             (open.length ? open.length + " open" : "Clear") +
-          "</span>" +
-        "</div>" +
+          "</span>",
+          "reviewHeading"
+        ) +
         (open.length
-          ? open.map(function (entry) { return reviewCard(entry, false); }).join("")
+          ? rowsHtml(open.map(reviewRow).join(""))
           : '<p class="empty">Nothing is waiting. Tested requests are folded below.</p>') +
         (closed.length
-          ? '<details class="tested-fold"><summary>' + closed.length + " tested</summary>" +
-              closed.map(function (entry) { return reviewCard(entry, true); }).join("") +
+          ? '<details class="tested-fold"' + (foldOpen ? " open" : "") + "><summary>" + closed.length + " tested</summary>" +
+              rowsHtml(closed.map(reviewRow).join("")) +
             "</details>"
           : "") +
       "</section>"
@@ -333,6 +419,15 @@
   }
 
   function setReview(id, status) {
+    var wasClosed = false;
+    reviewEntries.forEach(function (entry) {
+      if (entry.id === id) wasClosed = reviewClosed(reviewStatusOf(entry));
+    });
+    // The row moves between the open list and the tested fold, so close it.
+    if (wasClosed !== reviewClosed(status) && openRow === "review:" + id) {
+      openRow = null;
+      moreRow = null;
+    }
     state.review[id] = { status: status, at: new Date().toISOString() };
     if (byId[id] && reviewClosed(status)) {
       state.prints[id] = {
@@ -361,36 +456,20 @@
       ? '<p class="empty">' + (parked
         ? "The feed is clear. Archived projects are off this list."
         : "The library is empty.") + "</p>"
-      : list.map(function (p) {
-      var badge = visitBadge(p);
-      var file = primaryFile(p);
-      var open = p.href || p.designer;
-      return (
-        '<article class="card" data-id="' + esc(p.id) + '">' +
-          previewHtml(p) +
-          '<div class="card-body">' +
-            '<div class="meta">' +
-              '<time datetime="' + esc(p.updated) + '">' + esc(rel(p.updated)) + "</time>" +
-              (badge ? '<span class="flag">' + esc(badge) + "</span>" : "") +
-              (p.preview ? '<span class="flag flag-quiet">Preview</span>' : "") +
-            "</div>" +
-            '<h2><button type="button" class="title-btn" data-act="detail">' + esc(p.title) + "</button></h2>" +
-            '<p class="status">' + esc(statusLabel(p)) + "</p>" +
-            "<p class=\"blurb\">" + esc(p.blurb) + "</p>" +
-            '<div class="actions">' +
-              (file ? '<a class="chip chip-solid" href="' + esc(file.href) + '" download>' + esc(file.kind === "3mf" ? "3MF" : "STL") + "</a>" : "") +
-              (filesOf(p, "3mf").length && file && file.kind !== "3mf"
-                ? '<a class="chip" href="' + esc(filesOf(p, "3mf")[0].href) + '" download>3MF</a>'
-                : "") +
-              (open ? '<a class="chip" href="' + esc(open) + '"' + (p.href ? "" : ' target="_blank" rel="noopener"') + ">Open</a>" : "") +
-              linkButtons(p) +
-              archiveButton() +
-            "</div>" +
-          "</div>" +
-        "</article>"
-      );
-    }).join("");
-    view.innerHTML = reviewHtml() + feed;
+      : rowsHtml(list.map(function (p) {
+          var badge = visitBadge(p);
+          return projectRow(
+            p,
+            '<span class="row-status">' + esc(statusLabel(p)) + "</span>" +
+              '<time datetime="' + esc(p.updated) + '">' + esc(rel(p.updated)) + "</time>",
+            (badge ? '<span class="flag">' + esc(badge) + "</span>" : "") +
+              (p.preview ? '<span class="flag flag-quiet">Preview</span>' : "")
+          );
+        }).join(""));
+    view.innerHTML =
+      reviewHtml() +
+      sectionHead("Projects", list.length ? '<span class="flag flag-quiet">' + list.length + "</span>" : "") +
+      feed;
   }
 
   function renderReminders() {
@@ -406,75 +485,73 @@
         (snoozed ? '<p class="quiet">' + snoozed + (snoozed === 1 ? " print is" : " prints are") + " snoozed.</p>" : "");
       return;
     }
-    view.innerHTML = list.map(function (p) {
+    view.innerHTML = rowsHtml(list.map(function (p) {
       var who = p.testPrint.by === "agent" ? "an agent" : p.testPrint.by || "someone";
-      var expanded = openId === p.id ? openMode : "";
-      var d = draft[p.id] || { rating: 0, note: "" };
-      return (
-        '<article class="card remind" data-id="' + esc(p.id) + '">' +
-          '<div class="remind-top">' +
-            previewHtml(p) +
-            '<div class="card-body">' +
-              '<h2><button type="button" class="title-btn" data-act="detail">' + esc(p.title) + "</button></h2>" +
-              '<p class="status">' + esc(asked(p.testPrint.requested)) + "</p>" +
-              '<p class="blurb">Asked by ' + esc(who) + ".</p>" +
+      return rowHtml({
+        key: "p:" + p.id,
+        id: p.id,
+        thumb: thumbHtml(p),
+        title: p.title,
+        meta:
+          '<span class="row-status">' + esc(asked(p.testPrint.requested)) + "</span>" +
+          "<span>by " + esc(who) + "</span>",
+        body: function () { return reminderBody(p); }
+      });
+    }).join("")) + (snoozed ? '<p class="quiet">' + snoozed + " snoozed.</p>" : "");
+  }
+
+  function reminderBody(p) {
+    var expanded = openId === p.id ? openMode : "";
+    var d = draft[p.id] || { rating: 0, note: "" };
+    return (
+      '<div class="actions">' +
+        '<button type="button" class="chip chip-solid" data-act="printed">Printed it</button>' +
+        '<button type="button" class="chip" data-act="skip">Skip</button>' +
+        '<button type="button" class="chip" data-act="snooze">Snooze</button>' +
+        archiveButton() +
+        '<button type="button" class="chip" data-act="detail">Details</button>' +
+      "</div>" +
+      (expanded === "printed"
+        ? '<form class="sheet" data-form="printed">' +
+            '<p class="sheet-label">How did it print?</p>' +
+            '<div class="stars" role="radiogroup" aria-label="Rating">' +
+              [1, 2, 3, 4, 5].map(function (n) {
+                return '<button type="button" class="star' + (d.rating >= n ? " on" : "") + '" data-star="' + n + '" aria-label="' + n + '">' + n + "</button>";
+              }).join("") +
             "</div>" +
-          "</div>" +
-          '<div class="actions pad">' +
-            '<button type="button" class="chip chip-solid" data-act="printed">Printed it</button>' +
-            '<button type="button" class="chip" data-act="skip">Skip</button>' +
-            '<button type="button" class="chip" data-act="snooze">Snooze</button>' +
-            archiveButton() +
-          "</div>" +
-          (expanded === "printed"
-            ? '<form class="sheet" data-form="printed">' +
-                '<p class="sheet-label">How did it print?</p>' +
-                '<div class="stars" role="radiogroup" aria-label="Rating">' +
-                  [1, 2, 3, 4, 5].map(function (n) {
-                    return '<button type="button" class="star' + (d.rating >= n ? " on" : "") + '" data-star="' + n + '" aria-label="' + n + '">' + n + "</button>";
-                  }).join("") +
-                "</div>" +
-                '<label class="note-label">Note <input type="text" name="note" maxlength="160" placeholder="Optional" value="' + esc(d.note) + '"></label>' +
-                '<button type="submit" class="chip chip-solid">Save</button>' +
-              "</form>"
-            : "") +
-          (expanded === "snooze"
-            ? '<div class="sheet">' +
-                '<p class="sheet-label">Remind me</p>' +
-                '<div class="actions">' +
-                  '<button type="button" class="chip" data-snooze="1">Tomorrow</button>' +
-                  '<button type="button" class="chip" data-snooze="3">In 3 days</button>' +
-                  '<button type="button" class="chip" data-snooze="7">Next week</button>' +
-                "</div>" +
-              "</div>"
-            : "") +
-        "</article>"
-      );
-    }).join("") + (snoozed ? '<p class="quiet">' + snoozed + " snoozed.</p>" : "");
+            '<label class="note-label">Note <input type="text" name="note" maxlength="160" placeholder="Optional" value="' + esc(d.note) + '"></label>' +
+            '<button type="submit" class="chip chip-solid">Save</button>' +
+          "</form>"
+        : "") +
+      (expanded === "snooze"
+        ? '<div class="sheet">' +
+            '<p class="sheet-label">Remind me</p>' +
+            '<div class="actions">' +
+              '<button type="button" class="chip" data-snooze="1">Tomorrow</button>' +
+              '<button type="button" class="chip" data-snooze="3">In 3 days</button>' +
+              '<button type="button" class="chip" data-snooze="7">Next week</button>' +
+            "</div>" +
+          "</div>"
+        : "")
+    );
+  }
+
+  function fileCount(project) {
+    var n = (project.files || []).length;
+    if (!n) return project.designer || project.href ? "Designer" : "No files yet";
+    return n + (n === 1 ? " file" : " files");
   }
 
   function libraryCards(list) {
     if (!list.length) return '<p class="empty">No match.</p>';
-    return list.map(function (p) {
-      var open = p.href || p.designer;
-      return (
-        '<article class="card" data-id="' + esc(p.id) + '">' +
-          '<div class="card-body">' +
-            '<div class="meta"><span class="status">' + esc(statusLabel(p)) + "</span>" +
-              (p.preview ? '<span class="flag flag-quiet">Preview</span>' : "") +
-            "</div>" +
-            '<h2><button type="button" class="title-btn" data-act="detail">' + esc(p.title) + "</button></h2>" +
-            "<p class=\"blurb\">" + esc(p.blurb) + "</p>" +
-            '<div class="actions">' +
-              (open ? '<a class="chip chip-solid" href="' + esc(open) + '"' + (p.href ? "" : ' target="_blank" rel="noopener"') + ">Open</a>" : "") +
-              fileChips(p) +
-              linkButtons(p) +
-              archiveButton() +
-            "</div>" +
-          "</div>" +
-        "</article>"
+    return rowsHtml(list.map(function (p) {
+      return projectRow(
+        p,
+        '<span class="row-status">' + esc(statusLabel(p)) + "</span>" +
+          "<span>" + esc(fileCount(p)) + "</span>",
+        p.preview ? '<span class="flag flag-quiet">Preview</span>' : ""
       );
-    }).join("");
+    }).join(""));
   }
 
   function archiveWhere(project) {
@@ -491,21 +568,22 @@
       : "Nothing is archived.";
     view.innerHTML =
       '<button type="button" class="back-btn" data-go="library">Library</button>' +
-      (list.length ? list.map(function (p) {
+      (list.length ? rowsHtml(list.map(function (p) {
         return (
-          '<article class="card" data-id="' + esc(p.id) + '">' +
-            '<div class="card-body">' +
-              '<div class="meta"><span class="flag flag-archived">Archived</span>' +
-                '<span>' + esc(archiveWhere(p)) + "</span></div>" +
-              '<h2><button type="button" class="title-btn" data-act="detail">' + esc(p.title) + "</button></h2>" +
-              "<p class=\"blurb\">" + esc(p.blurb) + "</p>" +
-              '<div class="actions">' +
-                '<button type="button" class="chip chip-solid" data-act="restore">Restore</button>' +
-              "</div>" +
+          '<article class="row" data-id="' + esc(p.id) + '">' +
+            '<div class="row-head">' +
+              '<button type="button" class="row-link" data-act="detail">' +
+                thumbHtml(p) +
+                '<span class="row-main">' +
+                  '<span class="row-title">' + esc(p.title) + "</span>" +
+                  '<span class="row-meta"><span>' + esc(archiveWhere(p)) + "</span></span>" +
+                "</span>" +
+              "</button>" +
+              '<button type="button" class="chip chip-solid" data-act="restore">Restore</button>' +
             "</div>" +
           "</article>"
         );
-      }).join("") : '<p class="empty">The archive is clear. Archive a project from the feed and it will show up here.</p>');
+      }).join("")) : '<p class="empty">The archive is clear. Archive a project from the feed and it will show up here.</p>');
   }
 
   function renderDetail() {
@@ -619,13 +697,53 @@
     link.setAttribute("aria-current", tab === "archived" ? "page" : "false");
   }
 
-  function setTab(next) {
-    tab = next;
+  function closeRows() {
+    openRow = null;
+    moreRow = null;
     openId = null;
     openMode = null;
+  }
+
+  function rowEl(key) {
+    var nodes = view.querySelectorAll("[data-row]");
+    for (var i = 0; i < nodes.length; i++) {
+      if (nodes[i].getAttribute("data-row") === key) return nodes[i];
+    }
+    return null;
+  }
+
+  // Opening a row closes the one above it, which can push the new row off
+  // screen or leave its body under the bottom bar.
+  function keepRowInView(key) {
+    var el = rowEl(key);
+    if (!el) return;
+    var rect = el.getBoundingClientRect();
+    var top = parseFloat(window.getComputedStyle(appEl).paddingTop) || 12;
+    var chrome = parseFloat(document.documentElement.style.getPropertyValue("--apps-export-offset")) || 0;
+    var bottom = window.innerHeight - chrome - 8;
+    var delta = 0;
+    if (rect.top < top) delta = rect.top - top;
+    else if (rect.bottom > bottom) delta = Math.min(rect.top - top, rect.bottom - bottom);
+    if (delta) window.scrollBy(0, delta);
+  }
+
+  function toggleRow(key) {
+    var next = openRow === key ? null : key;
+    closeRows();
+    openRow = next;
+    render();
+    if (next) keepRowInView(next);
+  }
+
+  function setTab(next, keepRow) {
+    var row = keepRow ? openRow : null;
+    tab = next;
+    closeRows();
+    openRow = row;
     if (next !== "detail") detailId = null;
     render();
     window.scrollTo(0, 0);
+    if (row) keepRowInView(row);
   }
 
   function openDetail(id) {
@@ -678,8 +796,7 @@
     save();
     tab = "archived";
     detailId = null;
-    openId = null;
-    openMode = null;
+    closeRows();
     showToast(project.title + " archived");
     render();
     window.scrollTo(0, 0);
@@ -721,8 +838,7 @@
       state.review[id] = { status: "tested ok", at: mark.at || new Date().toISOString() };
     }
     save();
-    openId = null;
-    openMode = null;
+    closeRows();
     render();
   }
 
@@ -734,13 +850,27 @@
     }
     var back = event.target.closest("[data-back]");
     if (back) {
-      setTab(backTab || "feed");
+      setTab(backTab || "feed", true);
       return;
     }
     var filterBtn = event.target.closest("[data-filter]");
     if (filterBtn) {
       filter = filterBtn.getAttribute("data-filter");
+      closeRows();
       render();
+      return;
+    }
+    var toggle = event.target.closest("[data-toggle]");
+    if (toggle) {
+      toggleRow(toggle.getAttribute("data-toggle"));
+      return;
+    }
+    var moreBtn = event.target.closest("[data-more]");
+    if (moreBtn) {
+      var moreKey = moreBtn.getAttribute("data-more");
+      moreRow = moreRow === moreKey ? null : moreKey;
+      render();
+      if (!moreRow) keepRowInView(moreKey);
       return;
     }
     var card = event.target.closest("[data-id]");
@@ -783,6 +913,7 @@
         draft[id] = draft[id] || { rating: 0, note: "" };
       }
       render();
+      if (openRow) keepRowInView(openRow);
       return;
     }
     var snooze = event.target.closest("[data-snooze]");
@@ -815,9 +946,16 @@
     setReview(sel.getAttribute("data-review"), sel.value);
   });
 
+  // toggle does not bubble, so listen on the way down.
+  view.addEventListener("toggle", function (event) {
+    var fold = event.target;
+    if (fold && fold.classList && fold.classList.contains("tested-fold")) foldOpen = fold.open;
+  }, true);
+
   view.addEventListener("input", function (event) {
     if (event.target.id !== "q") return;
     query = event.target.value;
+    closeRows();
     var list = document.getElementById("libraryList");
     if (list) list.innerHTML = libraryCards(active().filter(matches));
   });
