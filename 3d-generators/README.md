@@ -35,7 +35,7 @@ Renders use matplotlib, Pillow, and Shapely (build-plate views, cutaways, overha
 | Ridge bite | **0.50 mm** | Logged as the ridge-test result and used on later Spool Cores |
 | Screw / lid fit | **0.10 × 0.10 mm** (lid female +0.10, male top −0.10; 0.20 mm total gap) was snug. A 0.15 × 0.20 pair had more wiggle. Every tested pair screwed together. | Measured |
 | GridShelf leg press-fit | **14.05 mm peg in a 13.95 mm hole** | Logged from an earlier coupon (29 Nov 2026). No result was on file for the later v6.3 five-peg plate. |
-| GridShelf dovetail | **2.5° male in a 2.0° socket** | Measured 2 Dec 2026 on the top-matched plate (+0.05 mm/side at the mouth). The shelf uses this pair. The middle-leg connector is not used. |
+| GridShelf dovetail | **2.5° male in a 2.0° socket** | Measured 2 Dec 2026 on the top-matched plate. That press-in key did not lock the two plates, so the shelf no longer uses it. |
 | Print-in-place pin clearance | **0.15 mm** | **Unproven** for hinge comb v2.2 (the results tally in that package is still blank). A 0.15 mm figure recorded on pin test v3.2 is not a result for the comb, and that cone-pin design was later rejected. |
 
 Angles are measured **from vertical**, the same way the v4 overhang coupons are labeled: 0° is a wall, 45° is a 1:1 slope, 90° would be a flat ceiling. Overhang-map colors: ≤45° · 45–60° · 60–70° · 70–75° · >75° would need support.
@@ -120,7 +120,7 @@ python3 printer-calibration/Suggested-Tests/Dovetail-Fit-Test/generate.py
 python3 printer-calibration/gridshelf-leg-press-fit-v63/build_explainer.py
 ```
 
-Later dovetail plates. The measured winner is 2.5° male in a 2.0° socket. The shelf generator uses that pair:
+Later dovetail plates. The measured press-in pair was 2.5° male in a 2.0° socket. It did not lock the shelf plates, so the shelf generator uses a sliding joiner with a stop instead:
 
 ```bash
 # Four-socket / earlier shelf coupons
@@ -129,8 +129,8 @@ python3 shelf-test/v5-dovetail-test/generate.py
 # Nine-key top-matched plate (0–4°). Needs gridshelf-lib/ on sys.path (already patched).
 python3 shelf-test/top-matched/generate.py
 
-# The shelf itself: two 150×100 mm plates, 2.5° keys in 2.0° sockets, four Warren truss feet.
-# The middle-leg / seam Y-leg connector is not part of this shelf.
+# The shelf itself: two 150×100 mm plates, three flat grid tiles, four Warren truss feet.
+# Each tile drops into a window, then slides until the holes line up and a wall stops it.
 python3 gridshelf-dovetail/build_shelf.py
 ```
 
