@@ -995,6 +995,31 @@ a.pill { text-decoration: none; }
   background: #efe6dc;
   touch-action: none;
 }
+.leaflet-container .map-me {
+  position: absolute;
+  z-index: 500;
+  left: 8px;
+  bottom: 8px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+  font-size: 1.15rem;
+  line-height: 40px;
+  padding: 0;
+  cursor: pointer;
+}
+.leaflet-container .map-me[aria-pressed="true"] { background: #dbeafe; }
+.leaflet-container .map-me:disabled { opacity: 0.6; }
+.find-hood-tools { display: flex; justify-content: flex-end; margin: 2px 0 0; }
+.kind-emojis {
+  margin-left: auto;
+  flex: 0 0 auto;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
 .home-scroll-map .leaflet-control-attribution {
   font-size: 9px;
   background: rgba(255, 250, 246, 0.85);

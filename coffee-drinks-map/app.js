@@ -24,6 +24,7 @@
   var COLOR_FOOD = '#0f766e';
   var DAY_SHORT = { Sunday: 'Sun', Monday: 'Mon', Tuesday: 'Tue', Wednesday: 'Wed', Thursday: 'Thu', Friday: 'Fri', Saturday: 'Sat' };
   var KIND_ORDER = ['coffee', 'food', 'drinks'];
+  var KIND_EMOJI = { coffee: '☕', food: '🍽️', drinks: '🍺' };
   var KIND_TAG = { coffee: 'Coffee', food: 'Food', drinks: 'Drinks' };
   /* A place that sits in two catalogs under one name is one place when the pins are this close. */
   var SAME_PLACE_METERS = 200;
@@ -613,8 +614,15 @@
 
   function kindTagsHtml(p) {
     return KIND_ORDER.filter(function (k) { return p.kinds && p.kinds[k]; }).map(function (k) {
-      return '<span class="tag tag-' + k + '">' + KIND_TAG[k] + '</span>';
+      return '<span class="tag tag-' + k + '">' + KIND_EMOJI[k] + ' ' + KIND_TAG[k] + '</span>';
     }).join('');
+  }
+
+  function kindEmojiHtml(p) {
+    var kinds = KIND_ORDER.filter(function (k) { return p.kinds && p.kinds[k]; });
+    if (!kinds.length) return '';
+    return '<span class="kind-emojis" aria-label="' + kinds.map(function (k) { return KIND_TAG[k]; }).join(', ') + '">' +
+      kinds.map(function (k) { return KIND_EMOJI[k]; }).join('') + '</span>';
   }
 
   /* First match wins, so the specific words sit above the general ones. */
@@ -1449,7 +1457,7 @@
         if (plan.active) metaParts.unshift(planStatus(p, plan.day, plan.at));
         return '<button type="button" class="place-card" data-idx="' + i + '">' +
           '<span class="name"><span class="dot" style="background:' + dot + '"></span>' +
-          '<span class="name-text">' + escapeHtml(p.name) + '</span>' + badge + '</span>' +
+          '<span class="name-text">' + escapeHtml(p.name) + '</span>' + badge + kindEmojiHtml(p) + '</span>' +
           (metaParts.length ? '<span class="meta">' + escapeHtml(metaParts.join(' · ')) + '</span>' : '') +
           cardMarks(p) + '</button>';
       }).join('');
@@ -2091,7 +2099,8 @@
       var color = hhNow(p) ? COLOR_HH_NOW : pinColorByHours(p);
       return '<button type="button" class="place-card home-row" data-home-idx="' + i + '">' +
         '<span class="name"><span class="dot" style="background:' + color + '"></span>' +
-        '<span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) + '</span>' +
+        '<span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) +
+        kindEmojiHtml(p) + '</span>' +
         (meta.length ? '<span class="meta">' + escapeHtml(meta.join(' · ')) + '</span>' : '') +
         '</button>';
     }).join('');
@@ -2099,6 +2108,56 @@
 
   var homeScrollMap = null;
   var homeScrollLayer = null;
+  var homeScrollFramed = false;
+  var homeMe = { marker: null };
+
+  function attachMeButton(map) {
+    if (!map || map._meBtn) return map && map._meBtn;
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'map-me';
+    btn.setAttribute('aria-label', 'Show where I\'m at');
+    btn.textContent = '📍';
+    if (L.DomEvent) {
+      L.DomEvent.disableClickPropagation(btn);
+      L.DomEvent.disableScrollPropagation(btn);
+    }
+    map.getContainer().appendChild(btn);
+    map._meBtn = btn;
+    return btn;
+  }
+
+  function dropMePin(map, store, onFix) {
+    if (!map) return;
+    if (!navigator.geolocation) { toast('Location is not available'); return; }
+    var btn = map._meBtn;
+    if (btn) btn.disabled = true;
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      if (btn) {
+        btn.disabled = false;
+        btn.setAttribute('aria-pressed', 'true');
+      }
+      var lat = pos.coords.latitude;
+      var lng = pos.coords.longitude;
+      if (!store.marker) {
+        store.marker = L.circleMarker([lat, lng], {
+          radius: 9,
+          color: '#1d4ed8',
+          weight: 3,
+          fillColor: '#60a5fa',
+          fillOpacity: 1
+        }).addTo(map);
+      } else {
+        store.marker.setLatLng([lat, lng]);
+      }
+      if (store.marker.bringToFront) store.marker.bringToFront();
+      map.setView([lat, lng], 15);
+      if (onFix) onFix(lat, lng);
+    }, function () {
+      if (btn) btn.disabled = false;
+      toast('Location permission denied');
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  }
 
   function drawHomeScrollMap(rows) {
     var el = $('home-scroll-map');
@@ -2115,9 +2174,17 @@
       PhillyWalkMap.addTiles(homeScrollMap);
       PhillyWalkMap.ensurePinPane(homeScrollMap);
       homeScrollLayer = L.layerGroup().addTo(homeScrollMap);
+      attachMeButton(homeScrollMap).addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropMePin(homeScrollMap, homeMe, function (lat, lng) {
+          homeFix = { lat: lat, lng: lng };
+          homeScrollFramed = true;
+          renderHomeList();
+        });
+      });
     }
     homeScrollLayer.clearLayers();
-    var bounds = [];
     (rows || []).forEach(function (p) {
       if (!hasCoords(p)) return;
       var color = hhNow(p) ? COLOR_HH_NOW : pinColorByHours(p);
@@ -2130,11 +2197,11 @@
       });
       marker.on('click', function () { openDetail(p); });
       homeScrollLayer.addLayer(marker);
-      bounds.push([p.lat, p.lng]);
     });
-    if (bounds.length > 1) homeScrollMap.fitBounds(bounds, { padding: [28, 28], maxZoom: 15 });
-    else if (bounds.length === 1) homeScrollMap.setView(bounds[0], 15);
-    else homeScrollMap.setView([PhillyWalkMap.center.lat, PhillyWalkMap.center.lng], 13);
+    if (!homeScrollFramed) {
+      homeScrollMap.setView([PhillyWalkMap.center.lat, PhillyWalkMap.center.lng], 12);
+      homeScrollFramed = true;
+    }
     setTimeout(function () { if (homeScrollMap) homeScrollMap.invalidateSize(); }, 60);
   }
 
@@ -2298,7 +2365,7 @@
     var status = hhNow(p) ? 'Happy hour now' : openBlurb(p);
     if (status) bits.push(status);
     var mine = personalOf(p);
-    var kindLabels = { coffee: 'Cafe', food: 'Food', drinks: 'Drinks' };
+    var kindLabels = { coffee: '☕ Cafe', food: '🍽️ Food', drinks: '🍺 Drinks' };
     var kindButtons = KIND_ORDER.map(function (kind) {
       var on = !!(p.kinds && p.kinds[kind]);
       return '<button type="button" class="review-kind' + (on ? ' on' : '') + '" data-kind="' + kind + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + kindLabels[kind] + '</button>';
@@ -3778,6 +3845,8 @@
   var findLayers = {};
   var findHoodMap = null;
   var findResultsMap = null;
+  var findMe = { marker: null };
+  var resultsMe = { marker: null };
   var findResultsLayer = null;
   var findMapExpanded = true;
   var findFocusKey = '';
@@ -3846,9 +3915,7 @@
       setTimeout(function () {
         if (!findHoodMap) return;
         findHoodMap.invalidateSize();
-        var bounds = [];
-        findHoods.forEach(function (hood) { hood.ring.forEach(function (pt) { bounds.push(pt); }); });
-        if (bounds.length) findHoodMap.fitBounds(bounds, { padding: [12, 12] });
+        frameFindHoods();
       }, 60);
     }
     if (n === 4) renderFindResults();
@@ -3874,6 +3941,15 @@
     if (status) {
       status.textContent = findFix ? 'Using your location for walk times.' : '';
     }
+    var clear = $('find-hood-clear');
+    if (clear) clear.disabled = !ids.length;
+  }
+
+  function frameFindHoods() {
+    if (!findHoodMap || !findHoods.length) return;
+    var bounds = [];
+    findHoods.forEach(function (hood) { hood.ring.forEach(function (pt) { bounds.push(pt); }); });
+    if (bounds.length) findHoodMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 12 });
   }
 
   function hoodStyle(on) {
@@ -3899,16 +3975,30 @@
     if (findHoodMap || typeof L === 'undefined' || !$('find-hood-map') || !findHoods.length) return;
     findHoodMap = L.map('find-hood-map', { zoomControl: true, attributionControl: false });
     PhillyWalkMap.addTiles(findHoodMap);
-    var bounds = [];
     var selected = loadFind().hoods;
     findHoods.forEach(function (hood) {
       var layer = L.polygon(hood.ring, hoodStyle(selected.indexOf(hood.id) >= 0));
       layer.on('click', function () { toggleFindHood(hood.id); });
       layer.addTo(findHoodMap);
       findLayers[hood.id] = layer;
-      hood.ring.forEach(function (pt) { bounds.push(pt); });
     });
-    if (bounds.length) findHoodMap.fitBounds(bounds, { padding: [12, 12] });
+    frameFindHoods();
+    attachMeButton(findHoodMap).addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      dropMePin(findHoodMap, findMe, function (lat, lng) { applyFindFix(lat, lng, false); });
+    });
+  }
+
+  function applyFindFix(lat, lng, zoomIn) {
+    findFix = { lat: lat, lng: lng };
+    var hit = hoodAt(lat, lng);
+    var ids = loadFind().hoods.slice();
+    if (hit && ids.indexOf(hit.id) < 0) ids.push(hit.id);
+    saveFind({ hoods: ids, locate: true, lat: lat, lng: lng });
+    paintFindHoods();
+    if (zoomIn && findHoodMap) findHoodMap.setView([lat, lng], 15);
+    if (!hit) toast('You are outside these neighborhoods. Walk times will still use this spot.');
   }
 
   function fillTimeSelect(sel) {
@@ -4097,6 +4187,15 @@
       PhillyWalkMap.addTiles(findResultsMap);
       PhillyWalkMap.ensurePinPane(findResultsMap);
       findResultsLayer = L.layerGroup().addTo(findResultsMap);
+      attachMeButton(findResultsMap).addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropMePin(findResultsMap, resultsMe, function (lat, lng) {
+          findFix = { lat: lat, lng: lng };
+          saveFind({ locate: true, lat: lat, lng: lng });
+          renderFindResults('colors');
+        });
+      });
     }
     findResultsLayer.clearLayers();
     var bounds = [];
@@ -4131,7 +4230,7 @@
         return;
       }
       if (mode === 'colors') return;
-      if (bounds.length > 1) findResultsMap.fitBounds(bounds, { padding: [18, 18], maxZoom: 15 });
+      if (bounds.length > 1) findResultsMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 13 });
       else if (bounds.length === 1) findResultsMap.setView(bounds[0], PLACE_ZOOM);
     }, 140);
   }
@@ -4215,17 +4314,13 @@
       if (btn) toggleFindHood(btn.getAttribute('data-hood'));
     });
     $('find-locate').addEventListener('click', function () {
-      if (!navigator.geolocation) { toast('Location is not available'); return; }
-      navigator.geolocation.getCurrentPosition(function (pos) {
-        findFix = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        var hit = hoodAt(findFix.lat, findFix.lng);
-        var ids = loadFind().hoods.slice();
-        if (hit && ids.indexOf(hit.id) < 0) ids.push(hit.id);
-        saveFind({ hoods: ids, locate: true, lat: findFix.lat, lng: findFix.lng });
-        paintFindHoods();
-        if (findHoodMap) findHoodMap.setView([findFix.lat, findFix.lng], 14);
-        if (!hit) toast('You are outside these neighborhoods. Walk times will still use this spot.');
-      }, function () { toast('Location permission denied'); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+      ensureFindHoodMap();
+      if (!findHoodMap) { toast('Location is not available'); return; }
+      dropMePin(findHoodMap, findMe, function (lat, lng) { applyFindFix(lat, lng, false); });
+    });
+    $('find-hood-clear').addEventListener('click', function () {
+      saveFind({ hoods: [] });
+      paintFindHoods();
     });
     $('find-where-next').addEventListener('click', function () {
       var row = loadFind();
