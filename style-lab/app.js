@@ -204,11 +204,11 @@
   var sentenceEl = document.getElementById("sentence");
   var tokensEl = document.getElementById("tokens");
   var copyStatus = document.getElementById("copyStatus");
-  var controls = document.getElementById("controls");
+  var questionSelect = document.getElementById("question");
   var lookList = document.getElementById("lookList");
   var lookName = document.getElementById("lookName");
 
-  buildControls();
+  fillQuestions();
   document.getElementById("sampleRange").addEventListener("input", function (event) {
     document.getElementById("sliderValue").textContent = event.target.value;
   });
@@ -219,52 +219,70 @@
   });
   render();
 
-  function buildControls() {
+  function groupById(id) {
+    for (var i = 0; i < GROUPS.length; i++) {
+      if (GROUPS[i].id === id) return GROUPS[i];
+    }
+    return GROUPS[0];
+  }
+
+  function fillQuestions() {
+    questionSelect.textContent = "";
     GROUPS.forEach(function (group) {
-      var section = document.createElement("section");
-      section.className = "group";
-      section.dataset.group = group.id;
-
-      var title = document.createElement("h2");
-      title.textContent = group.label;
-      section.appendChild(title);
-
-      var choices = document.createElement("div");
-      choices.className = "choices";
-      choices.setAttribute("role", "radiogroup");
-      choices.setAttribute("aria-label", group.label);
-
-      Object.keys(group.book).forEach(function (id) {
-        var option = group.book[id];
-        var button = document.createElement("button");
-        button.type = "button";
-        button.className = "choice";
-        button.dataset.group = group.id;
-        button.dataset.value = id;
-        button.setAttribute("role", "radio");
-        if (option.bg || option.hex || id === "ink") {
-          var swatch = document.createElement("span");
-          swatch.className = "swatch";
-          swatch.style.background = option.bg || option.hex || "#2c1c12";
-          button.appendChild(swatch);
-        }
-        button.appendChild(document.createTextNode(option.label));
-        button.addEventListener("click", function () {
-          state.current[group.id] = id;
-          state.updatedAt = new Date().toISOString();
-          persist();
-          render();
-        });
-        choices.appendChild(button);
-      });
-
-      var note = document.createElement("p");
-      note.className = "note";
-      note.dataset.note = group.id;
-      section.appendChild(choices);
-      section.appendChild(note);
-      controls.appendChild(section);
+      var option = document.createElement("option");
+      option.value = group.id;
+      questionSelect.appendChild(option);
     });
+    questionSelect.addEventListener("change", function () {
+      state.question = questionSelect.value;
+      persist();
+      render();
+    });
+  }
+
+  function renderChoices() {
+    var group = groupById(state.question);
+    var row = document.getElementById("choiceRow");
+    row.setAttribute("aria-label", group.label);
+    row.textContent = "";
+    Object.keys(group.book).forEach(function (id) {
+      var option = group.book[id];
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "choice";
+      button.dataset.value = id;
+      button.setAttribute("role", "radio");
+      var on = id === state.current[group.id];
+      button.classList.toggle("is-on", on);
+      button.setAttribute("aria-checked", on ? "true" : "false");
+      if (option.bg || option.hex || id === "ink") {
+        var swatch = document.createElement("span");
+        swatch.className = "swatch";
+        swatch.style.background = option.bg || option.hex || "#2c1c12";
+        button.appendChild(swatch);
+      }
+      button.appendChild(document.createTextNode(option.label));
+      button.addEventListener("click", function () {
+        state.current[group.id] = id;
+        state.updatedAt = new Date().toISOString();
+        persist();
+        render();
+      });
+      row.appendChild(button);
+    });
+    var chosen = group.book[state.current[group.id]];
+    document.getElementById("choiceNote").textContent = chosen ? chosen.note : "";
+    GROUPS.forEach(function (item) {
+      var picked = item.book[state.current[item.id]];
+      var option = questionSelect.querySelector('option[value="' + item.id + '"]');
+      if (option) option.textContent = item.label + " · " + (picked ? picked.label : "");
+    });
+    questionSelect.value = group.id;
+    var active = row.querySelector(".is-on");
+    if (active) {
+      var left = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
+      row.scrollLeft = Math.max(0, left);
+    }
   }
 
   function paperOf(current) {
@@ -376,16 +394,7 @@
     sentenceEl.textContent = sentenceFor(current);
     tokensEl.textContent = tokenLine(current);
 
-    GROUPS.forEach(function (group) {
-      var chosen = group.book[current[group.id]];
-      var note = document.querySelector('[data-note="' + group.id + '"]');
-      if (note) note.textContent = chosen ? chosen.note : "";
-      document.querySelectorAll('.choice[data-group="' + group.id + '"]').forEach(function (button) {
-        var on = button.dataset.value === current[group.id];
-        button.classList.toggle("is-on", on);
-        button.setAttribute("aria-checked", on ? "true" : "false");
-      });
-    });
+    renderChoices();
 
     renderList();
     renderLooks();
@@ -594,6 +603,7 @@
         app: "style-lab",
         updatedAt: state.updatedAt,
         current: state.current,
+        question: state.question,
         looks: state.looks
       }));
     } catch (e) { /* private mode can refuse storage */ }
@@ -602,6 +612,7 @@
   function load() {
     var empty = {
       updatedAt: new Date().toISOString(),
+      question: "paper",
       current: Object.assign({}, BASE),
       looks: []
     };
@@ -635,6 +646,7 @@
     }).filter(Boolean).slice(-24);
     return {
       updatedAt: typeof data.updatedAt === "string" ? data.updatedAt : new Date().toISOString(),
+      question: groupById(data.question).id,
       current: current,
       looks: looks
     };
