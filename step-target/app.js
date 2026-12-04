@@ -12,6 +12,12 @@
   var state = null;
   var editingISO = null;
   var toastTimer = null;
+  var liveTimer = null;
+  var storageBlocked = false;
+  var dropISO = null;
+  var replaceAll = false;
+  var dirtyToday = false;
+  var dirtyDay = false;
   var els = {};
 
   function defaultState() {
@@ -65,22 +71,121 @@
     };
   }
 
-  function load() {
+  function readStore() {
     try {
       var raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return defaultState();
+      if (!raw) return null;
       return sanitize(JSON.parse(raw));
     } catch (e) {
-      return defaultState();
+      return "corrupt";
     }
   }
 
+  function load() {
+    var stored = readStore();
+    if (stored === "corrupt") {
+      storageBlocked = true;
+      return defaultState();
+    }
+    if (!stored) return defaultState();
+    return stored;
+  }
+
+  /* A save may drop only the one day the user just cleared.
+     Any other missing day is put back, so a bad write cannot erase the log. */
+  function keepStoredDays() {
+    var stored = readStore();
+    if (!stored || stored === "corrupt") return;
+    var restored = false;
+    Object.keys(stored.days).forEach(function (iso) {
+      if (iso === dropISO) return;
+      if (!Object.prototype.hasOwnProperty.call(state.days, iso)) {
+        state.days[iso] = stored.days[iso];
+        restored = true;
+      }
+    });
+    if (restored) toast("Kept steps that were about to be erased");
+  }
+
   function save() {
+    if (storageBlocked) {
+      toast("Saved steps could not be read, so they were left untouched");
+      return false;
+    }
+    if (!replaceAll) keepStoredDays();
+    replaceAll = false;
+    dropISO = null;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      var json = JSON.stringify(state);
+      localStorage.setItem(STORAGE_KEY, json);
+      if (localStorage.getItem(STORAGE_KEY) !== json) throw new Error("check");
+      return true;
     } catch (e) {
       toast("Could not save on this phone");
+      return false;
     }
+  }
+
+  function putSteps(iso, steps, allowShorter) {
+    var has = Object.prototype.hasOwnProperty.call(state.days, iso);
+    var prev = has ? state.days[iso] : null;
+    if (!allowShorter && prev != null && steps < prev && String(steps).length < String(prev).length) return false;
+    if (has && prev === steps) return false;
+    state.days[iso] = steps;
+    return true;
+  }
+
+  function dropSteps(iso) {
+    if (!Object.prototype.hasOwnProperty.call(state.days, iso)) return false;
+    dropISO = iso;
+    delete state.days[iso];
+    return true;
+  }
+
+  /* live: while typing, never delete, and don't replace a saved day with a shorter partial.
+     hide: the app is leaving, so keep a valid number even if it is shorter, and never delete.
+     done: the field was left. A blank field clears the day only if they actually edited it. */
+  function applyField(iso, raw, mode, dirty) {
+    var read = readStepsField(raw);
+    if (read.error) return "error";
+    if (read.empty) {
+      if (mode === "done" && dirty && dropSteps(iso)) return "changed";
+      return "same";
+    }
+    if (putSteps(iso, read.steps, mode !== "live")) return "changed";
+    return "same";
+  }
+
+  function flushShown(mode) {
+    var changed = false;
+    var todayResult = applyField(todayISO(), els.todaySteps.value, mode, dirtyToday);
+    if (todayResult === "error") {
+      if (mode === "done") setError(els.todayError, "Use a whole number from 0 to 250,000.");
+    } else setError(els.todayError, "");
+    if (todayResult === "changed") changed = true;
+    if (mode === "done") dirtyToday = false;
+    if (editingISO && els.dayDialog.open) {
+      var dayResult = applyField(editingISO, els.daySteps.value, mode, dirtyDay);
+      if (dayResult === "error") {
+        if (mode !== "live") setError(els.dayError, "Use a whole number from 0 to 250,000.");
+      } else setError(els.dayError, "");
+      if (dayResult === "changed") changed = true;
+      if (mode === "done") dirtyDay = false;
+    }
+    if (changed) save();
+    return changed;
+  }
+
+  function scheduleLive() {
+    clearTimeout(liveTimer);
+    liveTimer = setTimeout(function () {
+      if (flushShown("live")) render();
+    }, 450);
+  }
+
+  function flushHidden() {
+    clearTimeout(liveTimer);
+    if (flushShown("hide")) render();
   }
 
   function activeInput() {
@@ -610,12 +715,293 @@
     }
   }
 
+  function addExplainText(text, className) {
+    var p = document.createElement("p");
+    if (className) p.className = className;
+    p.textContent = text;
+    els.explainBody.appendChild(p);
+  }
+
+  function addExplainHeading(text) {
+    var h = document.createElement("h3");
+    h.textContent = text;
+    els.explainBody.appendChild(h);
+  }
+
+  function addExplainRows(pairs) {
+    var box = document.createElement("div");
+    box.className = "explain-rows";
+    pairs.forEach(function (pair) {
+      var label = document.createElement("span");
+      label.textContent = pair[0];
+      var value = document.createElement("strong");
+      value.textContent = pair[1];
+      box.appendChild(label);
+      box.appendChild(value);
+    });
+    els.explainBody.appendChild(box);
+  }
+
+  function explainSvg(parts) {
+    var wrap = document.createElement("div");
+    wrap.className = "explain-plot";
+    wrap.innerHTML = parts.join("");
+    els.explainBody.appendChild(wrap);
+  }
+
+  function renderLoggedChart(report) {
+    var logged = report.logged;
+    if (!logged.length) return;
+    var target = report.now.target;
+    var max = target > 0 ? target : 0;
+    logged.forEach(function (day) {
+      if (day.steps > max) max = day.steps;
+      if (day.goal > max) max = day.goal;
+    });
+    var top = C.niceMax([max]);
+    var width = 360;
+    var height = 214;
+    var padL = 46;
+    var padR = 8;
+    var padT = 14;
+    var padB = 26;
+    var plotW = width - padL - padR;
+    var plotH = height - padT - padB;
+    function yOf(value) {
+      return padT + plotH - (value / top) * plotH;
+    }
+    var n = logged.length;
+    var gap = n > 18 ? 2 : 3;
+    var barW = Math.max(2, (plotW - gap * (n - 1)) / n);
+    var labelStep = n > 8 ? Math.ceil(n / 6) : 1;
+    var multiMonth = logged[0].iso.slice(0, 7) !== logged[n - 1].iso.slice(0, 7);
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="Each logged day against that day\'s target">');
+    if (target > 0) {
+      var ty = yOf(target);
+      parts.push('<line x1="' + padL + '" y1="' + ty.toFixed(1) + '" x2="' + (width - padR) + '" y2="' + ty.toFixed(1) + '" stroke="rgba(255,255,255,0.4)" stroke-dasharray="3 4" stroke-width="1.5"/>');
+      parts.push('<text x="' + (padL - 6) + '" y="' + (ty - 4).toFixed(1) + '" text-anchor="end" fill="#8e8e93" font-size="11">' + compactSteps(target) + "</text>");
+    }
+    parts.push('<text x="' + (padL - 6) + '" y="' + (padT + 4) + '" text-anchor="end" fill="#8e8e93" font-size="11">' + compactSteps(top) + "</text>");
+    logged.forEach(function (day, i) {
+      var x = padL + i * (barW + gap);
+      var yStep = yOf(day.steps);
+      var yBase = yOf(0);
+      var color = !(day.goal > 0) ? "#8e8e93" : (day.met ? "#30d158" : "#ff453a");
+      parts.push('<rect x="' + x.toFixed(1) + '" y="' + yStep.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(1, yBase - yStep).toFixed(1) + '" rx="2" fill="' + color + '"/>');
+      if (day.goal > 0) {
+        var gy = yOf(day.goal);
+        parts.push('<line x1="' + (x - 1).toFixed(1) + '" y1="' + gy.toFixed(1) + '" x2="' + (x + barW + 1).toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="#fff" stroke-width="2" stroke-linecap="round"/>');
+      }
+      if (i % labelStep === 0 || i === n - 1) {
+        var date = C.parseISO(day.iso);
+        var dayLabel = multiMonth ? (date.getMonth() + 1) + "/" + date.getDate() : String(date.getDate());
+        var labelX = x + barW / 2;
+        var labelAnchor = "middle";
+        if (i === n - 1) {
+          labelAnchor = "end";
+          labelX = Math.min(width - 2, x + barW);
+        } else if (i === 0) {
+          labelAnchor = "start";
+          labelX = x;
+        }
+        parts.push('<text x="' + labelX.toFixed(1) + '" y="' + (height - 8) + '" text-anchor="' + labelAnchor + '" fill="#8e8e93" font-size="10">' + dayLabel + "</text>");
+      }
+    });
+    parts.push("</svg>");
+    explainSvg(parts);
+    var first = C.parseISO(logged[0].iso);
+    var last = C.parseISO(logged[n - 1].iso);
+    var when = MONTHS_SHORT[first.getMonth()];
+    if (last.getMonth() !== first.getMonth() || last.getFullYear() !== first.getFullYear()) {
+      when += "–" + MONTHS_SHORT[last.getMonth()];
+    }
+    var caption = "Each bar is a day you logged (" + when + "). Green hit that day’s target, red missed. The white tick is the target. The dashed line is " + formatSteps(target) + ", the finish line.";
+    if (report.bare.paceSteps > target) {
+      caption += " The tick sits above the dashed line because the days before " + pretty(report.now.asOf) + " were short.";
+    }
+    addExplainText(caption, "explain-note");
+  }
+
+  function renderPaceChart(report) {
+    var points = [];
+    if (report.bare.paceSteps != null && report.bare.openCount > 0) {
+      points.push({ label: "Start", pace: report.bare.paceSteps });
+    }
+    report.logged.forEach(function (day) {
+      if (day.remainPace == null) return;
+      var date = C.parseISO(day.iso);
+      points.push({ label: (date.getMonth() + 1) + "/" + date.getDate(), pace: day.remainPace });
+    });
+    if (points.length < 2) return;
+    var min = points[0].pace;
+    var max = min;
+    points.forEach(function (point) {
+      if (point.pace < min) min = point.pace;
+      if (point.pace > max) max = point.pace;
+    });
+    if (max === min) {
+      min = Math.max(0, min - 500);
+      max += 500;
+    } else {
+      var pad = Math.max(40, (max - min) * 0.28);
+      min = Math.max(0, min - pad);
+      max += pad;
+    }
+    var width = 360;
+    var height = 168;
+    var padL = 46;
+    var padR = 10;
+    var padT = 16;
+    var padB = 26;
+    var plotW = width - padL - padR;
+    var plotH = height - padT - padB;
+    function xOf(i) {
+      return padL + (points.length === 1 ? plotW / 2 : (plotW * i) / (points.length - 1));
+    }
+    function yOf(value) {
+      return padT + plotH - ((value - min) / (max - min)) * plotH;
+    }
+    var coords = points.map(function (point, i) {
+      return xOf(i).toFixed(1) + "," + yOf(point.pace).toFixed(1);
+    });
+    var parts = [];
+    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="How the remaining target moved after each logged day">');
+    parts.push('<text x="' + (padL - 6) + '" y="' + (padT + 4) + '" text-anchor="end" fill="#8e8e93" font-size="11">' + compactSteps(max) + "</text>");
+    parts.push('<text x="' + (padL - 6) + '" y="' + (padT + plotH).toFixed(1) + '" text-anchor="end" fill="#8e8e93" font-size="11">' + compactSteps(min) + "</text>");
+    parts.push('<polyline points="' + coords.join(" ") + '" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>');
+    var labelStep = points.length > 8 ? Math.ceil(points.length / 5) : 1;
+    points.forEach(function (point, i) {
+      var up = i > 0 && point.pace > points[i - 1].pace;
+      var color = i === 0 ? "#fff" : (up ? "#ff453a" : "#30d158");
+      parts.push('<circle cx="' + xOf(i).toFixed(1) + '" cy="' + yOf(point.pace).toFixed(1) + '" r="3.5" fill="' + color + '"/>');
+      if (i % labelStep === 0 || i === points.length - 1) {
+        var labelX = xOf(i);
+        var labelAnchor = "middle";
+        if (i === points.length - 1) {
+          labelAnchor = "end";
+          labelX = Math.min(width - 2, labelX);
+        } else if (i === 0) {
+          labelAnchor = "start";
+        }
+        parts.push('<text x="' + labelX.toFixed(1) + '" y="' + (height - 8) + '" text-anchor="' + labelAnchor + '" fill="#8e8e93" font-size="10">' + point.label + "</text>");
+      }
+    });
+    parts.push("</svg>");
+    explainSvg(parts);
+    addExplainText("Each dot is the target for the days still open, after that day was logged. Green means the target went down. Red means it went up. Down is catching up.", "explain-note");
+  }
+
+  function renderExplain() {
+    if (!els.explainBody) return;
+    els.explainBody.replaceChildren();
+    var report = C.planReport(activeInput());
+    var now = report.now;
+    var bare = report.bare;
+    var noun = periodNoun(now.period);
+    var finishName = noun === "year" ? "the year" : "this " + noun;
+    if (!now.bounds || now.status === "need-target") {
+      addExplainText("Set a daily target in Settings. This is the check that the finish line and the daily target are using the same math.");
+      return;
+    }
+    if (!now.covered || now.baseline == null) {
+      addExplainText("Enter your average through " + pretty(now.asOf) + ". Blank days up to that date use it. The target for the days after that comes from whatever is still missing.");
+      return;
+    }
+    addExplainText(formatSteps(now.target) + " a day for " + now.totalDays + " days is " + formatSteps(now.targetTotal) + " steps. That is the finish line for " + finishName + ".");
+    if (now.baseline < now.target) {
+      addExplainText("Through " + pretty(now.asOf) + ", a day you leave blank counts as " + formatSteps(now.baseline) + ". That is " + formatSteps(now.target - now.baseline) + " a day under " + formatSteps(now.target) + ", so every later day has to be higher than " + formatSteps(now.target) + ".");
+    } else if (now.baseline > now.target) {
+      addExplainText("Through " + pretty(now.asOf) + ", a day you leave blank counts as " + formatSteps(now.baseline) + ". That is already " + formatSteps(now.baseline - now.target) + " a day over " + formatSteps(now.target) + ", so later days can be lower.");
+    } else {
+      addExplainText("Through " + pretty(now.asOf) + ", a day you leave blank counts as " + formatSteps(now.baseline) + ". That already matches the finish line.");
+    }
+    if (bare.openCount > 0 && bare.paceSteps != null) {
+      addExplainText("Before any day was logged, the " + bare.openCount + " days after " + pretty(now.asOf) + " had to average " + formatSteps(bare.paceSteps) + ". Logging a day swaps that plan for the real number. Beat the day’s target and the number left goes down. Miss it and the number left goes up.");
+    }
+
+    var rows = [
+      ["Finish line", formatSteps(now.targetTotal)],
+      ["Counted so far", formatSteps(now.knownSteps)],
+    ];
+    if (now.openCount > 0 && now.status !== "ahead" && now.gapSteps > 0) {
+      rows.push(["Still to walk", formatSteps(now.gapSteps)]);
+      rows.push(["Days left", String(now.openCount)]);
+      rows.push(["Each open day", formatSteps(now.paceSteps)]);
+    } else if (now.status === "ahead") {
+      rows.push(["Still to walk", "0"]);
+      rows.push(["Days left", String(now.openCount)]);
+      rows.push(["Each open day", "0"]);
+    } else if (now.totalDays) {
+      rows.push(["Finished average", formatSteps(Math.round(now.knownSteps / now.totalDays))]);
+    }
+    addExplainRows(rows);
+
+    var blankSteps = now.baseline * now.unloggedElapsed;
+    var loggedSteps = report.loggedElapsedSteps + report.loggedAfterSteps;
+    if (Math.abs(blankSteps + loggedSteps - now.knownSteps) < 0.5) {
+      var equation = formatSteps(now.baseline) + " × " + now.unloggedElapsed + " blank days";
+      if (loggedSteps) equation += " + " + formatSteps(loggedSteps) + " logged";
+      equation += " = " + formatSteps(now.knownSteps) + ".";
+      addExplainText(equation, "explain-note");
+    }
+    if (now.openCount > 0 && now.paceSteps != null && now.gap > 0.5) {
+      var exact = now.gap / now.openCount;
+      var divide = formatSteps(now.gapSteps) + " ÷ " + now.openCount + " days = " + formatSteps(now.paceSteps);
+      if (now.paceSteps > exact + 0.01) divide += ", rounded up so the finish line is not short";
+      addExplainText(divide + ".", "explain-note");
+    }
+
+    var story = todayStory();
+    if (story.inPeriod && story.goal > 0 && story.steps != null && now.paceSteps != null && now.paceSteps !== story.goal && now.openCount > 0) {
+      addExplainText("Today’s target is " + formatSteps(story.goal) + ". That was set before today’s steps. After today’s " + formatSteps(story.steps) + ", each day still open needs " + formatSteps(now.paceSteps) + ".");
+    }
+
+    if (!report.logged.length) {
+      addExplainText(bare.paceSteps != null
+        ? "No days are logged yet, so each open day still needs " + formatSteps(bare.paceSteps) + "."
+        : "No days are logged yet.");
+    } else {
+      addExplainHeading("Days you logged");
+      renderLoggedChart(report);
+      if (report.logged.length >= 1 && bare.paceSteps != null) {
+        addExplainHeading("Are you catching up?");
+        renderPaceChart(report);
+      }
+      var loggedCount = report.logged.length + (report.logged.length === 1 ? " day" : " days");
+      var scoreParts = [];
+      if (report.beat) scoreParts.push(report.beat + " hit the target");
+      if (report.miss) scoreParts.push(report.miss + " missed");
+      var score = "You have logged " + loggedCount + ".";
+      if (scoreParts.length) score += " " + scoreParts.join(" and ") + ".";
+      addExplainText(score);
+      if (now.openCount > 0 && now.paceSteps != null && bare.paceSteps != null) {
+        var delta = now.paceSteps - bare.paceSteps;
+        if (now.status === "ahead" || now.paceSteps === 0) {
+          addExplainText("The " + formatSteps(now.target) + " finish line is already locked in, even if every open day is 0.");
+        } else if (delta > 0) {
+          addExplainText("Open days now need " + formatSteps(now.paceSteps) + ". That is " + formatSteps(delta) + " more than the original " + formatSteps(bare.paceSteps) + ", so the misses still outweigh the days you hit.");
+        } else if (delta < 0) {
+          addExplainText("Open days now need " + formatSteps(now.paceSteps) + ". That is " + formatSteps(-delta) + " less than the original " + formatSteps(bare.paceSteps) + ", so you are ahead of the plan.");
+        } else {
+          addExplainText("Open days still need " + formatSteps(now.paceSteps) + ", the same as the original plan.");
+        }
+      } else if (now.totalDays && now.openCount === 0) {
+        addExplainText("Every day is logged. " + finishName.charAt(0).toUpperCase() + finishName.slice(1) + " averaged " + formatSteps(Math.round(now.knownSteps / now.totalDays)) + ".");
+      }
+    }
+    if (report.outside) {
+      addExplainText(report.outside + (report.outside === 1 ? " logged day is" : " logged days are") + " outside this " + noun + ", so " + (report.outside === 1 ? "it is" : "they are") + " not in this math.", "explain-note");
+    }
+  }
+
   function render() {
     var result = C.compute(activeInput());
     renderPeriods();
     renderToday(result);
     renderHero(result);
     renderStats(result);
+    renderExplain();
     renderCalendar(result);
     if (els.dayDialog.open && editingISO) renderStory();
   }
@@ -690,13 +1076,16 @@
 
   function commitDay() {
     if (!editingISO) return true;
+    clearTimeout(liveTimer);
     var read = readStepsField(els.daySteps.value);
     if (read.error) {
       setError(els.dayError, read.error);
       return false;
     }
-    if (read.empty) delete state.days[editingISO];
-    else state.days[editingISO] = read.steps;
+    setError(els.dayError, "");
+    dirtyDay = false;
+    if (read.empty) dropSteps(editingISO);
+    else putSteps(editingISO, read.steps, true);
     save();
     return true;
   }
@@ -710,6 +1099,7 @@
 
   function saveToday(event) {
     event.preventDefault();
+    clearTimeout(liveTimer);
     var today = todayISO();
     var read = readStepsField(els.todaySteps.value);
     if (read.error) {
@@ -717,8 +1107,9 @@
       return;
     }
     setError(els.todayError, "");
-    if (read.empty) delete state.days[today];
-    else state.days[today] = read.steps;
+    dirtyToday = false;
+    if (read.empty) dropSteps(today);
+    else putSteps(today, read.steps, true);
     if (today.slice(0, 7) !== state.calMonth) state.calMonth = today.slice(0, 7);
     save();
     render();
@@ -733,8 +1124,10 @@
 
   function clearDay() {
     if (!editingISO) return;
+    clearTimeout(liveTimer);
     els.daySteps.value = "";
-    delete state.days[editingISO];
+    dirtyDay = false;
+    dropSteps(editingISO);
     setError(els.dayError, "");
     save();
     render();
@@ -749,6 +1142,7 @@
   }
 
   function toast(message) {
+    if (!els.toast) return;
     els.toast.hidden = false;
     els.toast.textContent = message;
     clearTimeout(toastTimer);
@@ -794,6 +1188,7 @@
           slice = parsed.data;
         }
         state = sanitize(slice);
+        replaceAll = true;
         save();
         fillSettings();
         render();
@@ -814,7 +1209,7 @@
       "heroKicker", "heroNum", "heroSub", "avgNum", "avgSub", "meter", "meterNow",
       "meterGoal", "meterFill", "sentence", "statTarget", "statLeft", "statGap",
       "statLogged", "calTitle", "calGrid",
-      "legend", "prevMonth", "nextMonth", "settingsDialog", "settingsForm",
+      "legend", "prevMonth", "nextMonth", "explainBody", "settingsDialog", "settingsForm",
       "settingsDone", "asOfInput", "useToday", "settingsPeriod", "weekHint",
       "baselineLabel", "baselineInput", "baselineHint", "targetLabel", "targetInput",
       "settingsError", "exportBtn", "importFile", "dayDialog", "dayForm",
@@ -828,6 +1223,14 @@
   function wire() {
     els.settingsBtn.addEventListener("click", openSettings);
     els.todayForm.addEventListener("submit", saveToday);
+    els.todaySteps.addEventListener("input", function () {
+      dirtyToday = true;
+      scheduleLive();
+    });
+    els.todaySteps.addEventListener("blur", function () {
+      clearTimeout(liveTimer);
+      if (flushShown("done")) render();
+    });
     els.settingsDone.addEventListener("click", function () {
       if (commitSettings()) els.settingsDialog.close();
     });
@@ -861,9 +1264,17 @@
       els.daySteps.focus();
       els.daySteps.select();
     });
-    els.daySteps.addEventListener("input", renderStory);
+    els.daySteps.addEventListener("input", function () {
+      dirtyDay = true;
+      scheduleLive();
+      renderStory();
+    });
     els.daySteps.addEventListener("focus", renderStory);
-    els.daySteps.addEventListener("blur", renderStory);
+    els.daySteps.addEventListener("blur", function () {
+      clearTimeout(liveTimer);
+      if (flushShown("done")) render();
+      else renderStory();
+    });
     els.dayCancel.addEventListener("click", closeDay);
     els.dayClear.addEventListener("click", clearDay);
     els.exportBtn.addEventListener("click", exportJson);
@@ -894,7 +1305,11 @@
     state = load();
     cacheEls();
     wire();
-    save();
+    window.addEventListener("pagehide", flushHidden);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden") flushHidden();
+    });
+    if (storageBlocked) toast("Saved steps could not be read, so they were left untouched");
     render();
   }
 

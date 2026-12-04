@@ -388,6 +388,57 @@
     return Math.ceil(padded / step) * step;
   }
 
+  /* Plain-language check of the plan.
+     `bare` is the math with no logged days: the starting average through
+     the as-of date, and the original target for every day after it.
+     `logged` is each saved day, with the target the speedometer used
+     that day and the target the open days needed after it. */
+  function planReport(input) {
+    input = input || {};
+    var now = compute(input);
+    var bare = compute(copyInput(input, {}));
+    var logged = [];
+    var outside = 0;
+    var loggedElapsedSteps = 0;
+    var loggedAfterSteps = 0;
+    var days = input.days || {};
+    Object.keys(days).sort().forEach(function (iso) {
+      var steps = cleanSteps(days[iso]);
+      if (steps == null) return;
+      if (!now.bounds || iso < now.bounds.start || iso > now.bounds.end) {
+        outside += 1;
+        return;
+      }
+      var story = storyFor(input, iso, steps);
+      if (now.asOf && iso <= now.asOf) loggedElapsedSteps += steps;
+      else loggedAfterSteps += steps;
+      logged.push({
+        iso: iso,
+        steps: steps,
+        goal: story.goal,
+        met: story.met,
+        remainPace: story.remainPace,
+      });
+    });
+    var beat = 0;
+    var miss = 0;
+    logged.forEach(function (day) {
+      if (!(day.goal > 0)) return;
+      if (day.met) beat += 1;
+      else miss += 1;
+    });
+    return {
+      now: now,
+      bare: bare,
+      logged: logged,
+      outside: outside,
+      beat: beat,
+      miss: miss,
+      loggedElapsedSteps: loggedElapsedSteps,
+      loggedAfterSteps: loggedAfterSteps,
+    };
+  }
+
   return {
     STEP_CAP: STEP_CAP,
     isISODate: isISODate,
@@ -404,6 +455,7 @@
     compute: compute,
     chartSeries: chartSeries,
     storyFor: storyFor,
+    planReport: planReport,
     niceMax: niceMax,
   };
 });
