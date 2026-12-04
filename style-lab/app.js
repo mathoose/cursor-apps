@@ -7,7 +7,10 @@
     picture: "icon",
     corners: "soft",
     type: "system",
-    motion: "press"
+    motion: "press",
+    graph: "none",
+    spring: "still",
+    lift: "soft"
   };
 
   var PAPERS = {
@@ -179,6 +182,70 @@
     }
   };
 
+  var GRAPHS = {
+    none: {
+      label: "None",
+      sentence: "No graph.",
+      note: "No chart. The page is the list and the card."
+    },
+    bars: {
+      label: "Bars",
+      sentence: "Include a bar graph.",
+      note: "Bars for a few numbers. The chart kits start here."
+    },
+    line: {
+      label: "Line",
+      sentence: "Include a line graph.",
+      note: "A line for a trend. Useful when the change over time is the point."
+    },
+    donut: {
+      label: "Donut",
+      sentence: "Include a donut graph.",
+      note: "A donut for parts of a whole."
+    }
+  };
+
+  var SPRINGS = {
+    still: {
+      label: "Still",
+      sentence: "The press is still.",
+      note: "The button scales and stops. No spring."
+    },
+    soft: {
+      label: "Soft",
+      sentence: "The press uses a soft spring.",
+      note: "Jelly’s soft spring. The press overshoots a little, then settles."
+    },
+    bouncy: {
+      label: "Bouncy",
+      sentence: "The press uses a bouncy spring.",
+      note: "Jelly’s bouncy spring. The button squashes and springs back."
+    },
+    snappy: {
+      label: "Snappy",
+      sentence: "The press uses a snappy spring.",
+      note: "Jelly’s snappy spring. A fast squash with almost no bounce."
+    }
+  };
+
+  var LIFTS = {
+    none: {
+      label: "Flat",
+      sentence: "Cards are flat.",
+      note: "No shadow. The edge is only the border."
+    },
+    soft: {
+      label: "Soft",
+      sentence: "Cards have a soft shadow.",
+      note: "Jelly’s resting card. A light lift off the paper."
+    },
+    raised: {
+      label: "Raised",
+      sentence: "Cards have a raised shadow.",
+      note: "Jelly’s raised surface. The card sits clearly above the page."
+    }
+  };
+
   var GROUPS = [
     { id: "paper", label: "Paper", book: PAPERS },
     { id: "accent", label: "Accent", book: ACCENTS },
@@ -186,7 +253,10 @@
     { id: "picture", label: "Picture", book: PICTURES },
     { id: "corners", label: "Corners", book: CORNERS },
     { id: "type", label: "Type", book: TYPES },
-    { id: "motion", label: "Motion", book: MOTION }
+    { id: "motion", label: "Motion", book: MOTION },
+    { id: "graph", label: "Graph", book: GRAPHS },
+    { id: "spring", label: "Spring", book: SPRINGS },
+    { id: "lift", label: "Lift", book: LIFTS }
   ];
 
   var ROWS = {
@@ -204,11 +274,10 @@
   var sentenceEl = document.getElementById("sentence");
   var tokensEl = document.getElementById("tokens");
   var copyStatus = document.getElementById("copyStatus");
-  var questionSelect = document.getElementById("question");
   var lookList = document.getElementById("lookList");
   var lookName = document.getElementById("lookName");
 
-  fillQuestions();
+  buildBubbles();
   document.getElementById("sampleRange").addEventListener("input", function (event) {
     document.getElementById("sliderValue").textContent = event.target.value;
   });
@@ -226,63 +295,56 @@
     return GROUPS[0];
   }
 
-  function fillQuestions() {
-    questionSelect.textContent = "";
+  function buildBubbles() {
+    var root = document.getElementById("bubbleRows");
     GROUPS.forEach(function (group) {
-      var option = document.createElement("option");
-      option.value = group.id;
-      questionSelect.appendChild(option);
-    });
-    questionSelect.addEventListener("change", function () {
-      state.question = questionSelect.value;
-      persist();
-      render();
+      var section = document.createElement("section");
+      section.className = "bubble-row";
+      var title = document.createElement("h2");
+      title.textContent = group.label;
+      var row = document.createElement("div");
+      row.className = "choices";
+      row.setAttribute("role", "radiogroup");
+      row.setAttribute("aria-label", group.label);
+      Object.keys(group.book).forEach(function (id) {
+        var option = group.book[id];
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "choice";
+        button.dataset.group = group.id;
+        button.dataset.value = id;
+        button.setAttribute("role", "radio");
+        if (option.bg || option.hex || id === "ink") {
+          var swatch = document.createElement("span");
+          swatch.className = "swatch";
+          swatch.style.background = option.bg || option.hex || "#2c1c12";
+          button.appendChild(swatch);
+        }
+        button.appendChild(document.createTextNode(option.label));
+        button.addEventListener("click", function () {
+          state.current[group.id] = id;
+          state.question = group.id;
+          state.updatedAt = new Date().toISOString();
+          persist();
+          render();
+        });
+        row.appendChild(button);
+      });
+      section.appendChild(title);
+      section.appendChild(row);
+      root.appendChild(section);
     });
   }
 
   function renderChoices() {
-    var group = groupById(state.question);
-    var row = document.getElementById("choiceRow");
-    row.setAttribute("aria-label", group.label);
-    row.textContent = "";
-    Object.keys(group.book).forEach(function (id) {
-      var option = group.book[id];
-      var button = document.createElement("button");
-      button.type = "button";
-      button.className = "choice";
-      button.dataset.value = id;
-      button.setAttribute("role", "radio");
-      var on = id === state.current[group.id];
+    document.querySelectorAll(".choice").forEach(function (button) {
+      var on = button.dataset.value === state.current[button.dataset.group];
       button.classList.toggle("is-on", on);
       button.setAttribute("aria-checked", on ? "true" : "false");
-      if (option.bg || option.hex || id === "ink") {
-        var swatch = document.createElement("span");
-        swatch.className = "swatch";
-        swatch.style.background = option.bg || option.hex || "#2c1c12";
-        button.appendChild(swatch);
-      }
-      button.appendChild(document.createTextNode(option.label));
-      button.addEventListener("click", function () {
-        state.current[group.id] = id;
-        state.updatedAt = new Date().toISOString();
-        persist();
-        render();
-      });
-      row.appendChild(button);
     });
+    var group = groupById(state.question);
     var chosen = group.book[state.current[group.id]];
-    document.getElementById("choiceNote").textContent = chosen ? chosen.note : "";
-    GROUPS.forEach(function (item) {
-      var picked = item.book[state.current[item.id]];
-      var option = questionSelect.querySelector('option[value="' + item.id + '"]');
-      if (option) option.textContent = item.label + " · " + (picked ? picked.label : "");
-    });
-    questionSelect.value = group.id;
-    var active = row.querySelector(".is-on");
-    if (active) {
-      var left = active.offsetLeft - (row.clientWidth - active.offsetWidth) / 2;
-      row.scrollLeft = Math.max(0, left);
-    }
+    document.getElementById("choiceNote").textContent = chosen ? group.label + ". " + chosen.note : "";
   }
 
   function paperOf(current) {
@@ -325,6 +387,9 @@
     if (current.corners !== BASE.corners) parts.push(CORNERS[current.corners].phrase);
     if (current.type !== BASE.type) parts.push(TYPES[current.type].phrase);
     if (current.motion !== BASE.motion) parts.push(MOTION[current.motion].phrase);
+    if (current.graph !== BASE.graph) parts.push(GRAPHS[current.graph].label.toLowerCase() + " graph");
+    if (current.spring !== BASE.spring) parts.push(SPRINGS[current.spring].label.toLowerCase() + " spring");
+    if (current.lift !== BASE.lift) parts.push(LIFTS[current.lift].sentence.replace(/\.$/, "").toLowerCase());
     return parts;
   }
 
@@ -339,7 +404,11 @@
       ". Accent is " + accent.phrase + " (" + accent.hex + "). " +
       "Use " + density.phrase + ", " + picture.phrase + ", " + corners.phrase +
       ", and " + type.phrase + ". " +
-      "Ink stays near-black, taps are 44px, and motion is " + MOTION[current.motion].phrase + ". " +
+      "Ink stays near-black and taps are 44px. " +
+      "Motion is " + MOTION[current.motion].phrase + ". " +
+      GRAPHS[current.graph].sentence + " " +
+      SPRINGS[current.spring].sentence + " " +
+      LIFTS[current.lift].sentence + " " +
       "Keep color, type, and spacing as CSS tokens.";
   }
 
@@ -363,7 +432,10 @@
       "density " + current.density + "\n" +
       "picture " + current.picture + "\n" +
       "type " + current.type + "\n" +
-      "motion " + current.motion;
+      "motion " + current.motion + "\n" +
+      "graph " + current.graph + "\n" +
+      "spring " + current.spring + "\n" +
+      "lift " + current.lift;
   }
 
   function render() {
@@ -378,6 +450,9 @@
     sample.dataset.corners = current.corners;
     sample.dataset.type = current.type;
     sample.dataset.motion = current.motion;
+    sample.dataset.graph = current.graph;
+    sample.dataset.spring = current.spring;
+    sample.dataset.lift = current.lift;
     sample.style.setProperty("--bg", paper.bg);
     sample.style.setProperty("--surface", paper.surface);
     sample.style.setProperty("--ink", paper.ink);

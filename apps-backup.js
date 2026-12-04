@@ -2402,6 +2402,9 @@
     corners: "soft",
     type: "system",
     motion: "press",
+    graph: "none",
+    spring: "still",
+    lift: "soft",
   };
   var STYLE_LAB_CHOICES = {
     paper: { warm: 1, cool: 1, dotted: 1, white: 1 },
@@ -2411,6 +2414,9 @@
     corners: { soft: 1, round: 1, sharp: 1 },
     type: { system: 1, serif: 1 },
     motion: { press: 1, slider: 1, drag: 1, both: 1 },
+    graph: { none: 1, bars: 1, line: 1, donut: 1 },
+    spring: { still: 1, soft: 1, bouncy: 1, snappy: 1 },
+    lift: { none: 1, soft: 1, raised: 1 },
   };
 
   function cleanStyleLab(data) {
