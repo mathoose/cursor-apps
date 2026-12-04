@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v3 -->
+  <!-- build: style-lab-v4 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="top">
@@ -23,7 +23,7 @@
       </a>
       <div class="titles">
         <h1>Style Lab</h1>
-        <p class="sub">Choices stay under the sample.</p>
+        <p class="sub">Tap a bubble. The sample stays up top.</p>
       </div>
     </div>
   </header>
@@ -44,6 +44,14 @@
             <p>A short note under the name.</p>
           </div>
         </article>
+        <div class="sample-graph" aria-hidden="true">
+          <div class="bars"><span></span><span></span><span></span><span></span><span></span></div>
+          <svg class="line" viewBox="0 0 120 48" preserveAspectRatio="none">
+            <polyline points="2,38 24,28 48,32 72,14 96,22 118,8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+          </svg>
+          <div class="donut"></div>
+        </div>
+        <button type="button" class="sample-btn">Open</button>
         <label class="sample-slider">
           <span class="sample-slider-label">How full</span>
           <strong class="sample-slider-value" id="sliderValue">60</strong>
@@ -51,15 +59,12 @@
         </label>
         <p class="sample-drag-hint">Hold a row and drag it.</p>
         <ul class="sample-list" id="sampleList"></ul>
-        <button type="button" class="sample-btn">Open</button>
       </div>
     </section>
 
-    <section class="ask" aria-label="Style question">
-      <label class="ask-label" for="question">Question</label>
-      <select id="question"></select>
-      <div id="choiceRow" class="choices" role="radiogroup"></div>
+    <section class="bubbles" aria-label="Style choices">
       <p id="choiceNote" class="note"></p>
+      <div id="bubbleRows"></div>
     </section>
     </div>
 
@@ -85,7 +90,7 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
