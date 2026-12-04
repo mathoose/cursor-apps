@@ -14,16 +14,17 @@
   var WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
   var WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
-  // Year grid geometry, in viewBox units. One day box is CELL × CELL.
-  // The month letters, the day boxes, and the tallies are three stacked drawings that share
-  // one width, so the letters and tallies can stay on screen while the days scroll.
+  // Year grid geometry, in viewBox units. Month columns are CELL wide and line up across the
+  // month letters, the day rows, and the tally. Day rows are shorter than they are wide when
+  // that is what it takes to fit all 31 on screen; yearGeom stores the row height in use.
   var CELL = 100;
   var YEAR_LEFT = 100;
   var YEAR_EDGE = 6;
   var YEAR_W = YEAR_LEFT + 12 * CELL + YEAR_EDGE;
   var YEAR_BODY_H = 31 * CELL + YEAR_EDGE * 2;
   var YEAR_HEAD_H = 84;
-  var YEAR_FOOT_H = 96;
+  var YEAR_FOOT_H = 108;
+  var yearGeom = { cellH: CELL, bodyH: YEAR_BODY_H };
 
   var PLUS_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
   var CHECK_SVG = '<svg class="page-row-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -120,16 +121,19 @@
       stampPath(shapeId, color, 0, 0, L.SHAPE_BOX) + "</svg>";
   }
 
-  function cellStamps(stamps, originX, originY, popIndex) {
+  function cellStamps(stamps, originX, originY, popIndex, cellW, cellH) {
+    cellW = cellW || CELL;
+    cellH = cellH || cellW;
     var size = state.stampSize;
+    var box = Math.min(cellW, cellH);
     var out = "";
     for (var i = 0; i < stamps.length; i++) {
       var path = stampPath(
         stamps[i].s,
         stamps[i].c,
-        originX + L.clampCenter(stamps[i].x, size) * CELL,
-        originY + L.clampCenter(stamps[i].y, size) * CELL,
-        size * CELL
+        originX + L.clampCenter(stamps[i].x, size) * cellW,
+        originY + L.clampCenter(stamps[i].y, size) * cellH,
+        size * box
       );
       out += i === popIndex ? '<g class="pop">' + path + "</g>" : path;
     }
@@ -436,56 +440,105 @@
     els.monthKey.innerHTML = keyChips(page, L.comboCounts(page, L.iso(year, month, 1).slice(0, 8)), false);
   }
 
-  function renderYear() {
+  // Shrink a long count so the whole number stays inside its month column.
+  function tallyFont(value) {
+    var len = String(value).length;
+    var size = Math.floor(90 / (len * 0.62));
+    if (size > 54) size = 54;
+    if (size < 26) size = 26;
+    return size;
+  }
+
+  function yearBodyMarkup(cellH) {
     var page = activePage();
     var year = yearCursor;
     var now = L.parseISO(todayISO());
-    var tallies = L.yearTallies(page, year);
     var top = YEAR_EDGE;
-    var month;
-    var day;
-
-    els.yearTitle.textContent = String(year);
-    els.yearTotal.textContent = plural(L.sum(tallies), "stamp");
-
+    var dayFont = Math.max(20, Math.min(50, cellH * 0.72));
     var cells = "";
     var stamps = "";
+    var month;
+    var day;
     for (month = 0; month < 12; month++) {
       var last = L.daysInMonth(year, month);
       var x = YEAR_LEFT + month * CELL;
       for (day = 1; day <= 31; day++) {
-        var y = top + (day - 1) * CELL;
+        var y = top + (day - 1) * cellH;
         if (day > last) {
-          cells += '<rect class="yr-void" x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + CELL + '"/>';
+          cells += '<rect class="yr-void" x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + cellH + '"/>';
           continue;
         }
         if (year === now.year && month === now.month && day === now.day) {
-          cells += '<rect class="yr-today" x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + CELL + '"/>';
+          cells += '<rect class="yr-today" x="' + x + '" y="' + y + '" width="' + CELL + '" height="' + cellH + '"/>';
         }
-        stamps += cellStamps(L.dayStamps(page, L.iso(year, month, day)), x, y, -1);
+        stamps += cellStamps(L.dayStamps(page, L.iso(year, month, day)), x, y, -1, CELL, cellH);
       }
     }
 
     var lines = "";
     for (month = 1; month < 12; month++) {
-      lines += "M" + (YEAR_LEFT + month * CELL) + " " + top + "v" + 31 * CELL;
+      lines += "M" + (YEAR_LEFT + month * CELL) + " " + top + "v" + 31 * cellH;
     }
     for (day = 1; day < 31; day++) {
-      lines += "M" + YEAR_LEFT + " " + (top + day * CELL) + "h" + 12 * CELL;
+      lines += "M" + YEAR_LEFT + " " + (top + day * cellH) + "h" + 12 * CELL;
     }
+
+    var days = "";
+    for (day = 1; day <= 31; day++) {
+      days += '<text class="yr-day" x="' + (YEAR_LEFT - 12) + '" y="' + (top + (day - 1) * cellH + cellH / 2) +
+        '" dominant-baseline="middle" style="font-size:' + num(dayFont) + 'px">' + day + "</text>";
+    }
+
+    return '<rect class="yr-paper" x="' + YEAR_LEFT + '" y="' + top + '" width="' + 12 * CELL + '" height="' +
+      31 * cellH + '"/>' + cells + stamps +
+      '<path class="yr-lines" vector-effect="non-scaling-stroke" d="' + lines + '"/>' +
+      '<rect class="yr-frame" vector-effect="non-scaling-stroke" x="' + YEAR_LEFT + '" y="' + top + '" width="' +
+      12 * CELL + '" height="' + 31 * cellH + '"/>' + days;
+  }
+
+  // Row height follows the space under the month letters, so the drawing fills that box
+  // without squashing the tally or the month columns.
+  function paintYearBody() {
+    var body = els.yearGrid.querySelector(".year-body");
+    if (!body || view !== "year") return;
+    var rect = body.getBoundingClientRect();
+    if (rect.width < 8 || rect.height < 8) return;
+    var cellH = ((YEAR_W * rect.height) / rect.width - YEAR_EDGE * 2) / 31;
+    if (!(cellH > 1)) return;
+    yearGeom.cellH = cellH;
+    yearGeom.bodyH = YEAR_EDGE * 2 + 31 * cellH;
+    body.setAttribute("viewBox", "0 0 " + YEAR_W + " " + yearGeom.bodyH);
+    body.setAttribute("preserveAspectRatio", "none");
+    body.innerHTML = yearBodyMarkup(cellH);
+  }
+
+  var yearLayoutQueued = false;
+  function queueYearLayout() {
+    if (yearLayoutQueued) return;
+    yearLayoutQueued = true;
+    requestAnimationFrame(function () {
+      yearLayoutQueued = false;
+      paintYearBody();
+    });
+  }
+
+  function renderYear() {
+    var page = activePage();
+    var year = yearCursor;
+    var tallies = L.yearTallies(page, year);
+    var month;
+
+    els.yearTitle.textContent = String(year);
+    els.yearTotal.textContent = plural(L.sum(tallies), "stamp");
 
     var letters = "";
     var totals = "";
-    var days = "";
     for (month = 0; month < 12; month++) {
       var cx = YEAR_LEFT + month * CELL + CELL / 2;
+      var count = tallies[month];
       letters += '<text class="yr-month" x="' + cx + '" y="62">' + MONTHS[month][0] + "</text>";
-      totals += '<text class="yr-tally' + (tallies[month] ? "" : " zero") + '" x="' + cx + '" y="60">' +
-        tallies[month] + "</text>";
-    }
-    for (day = 1; day <= 31; day++) {
-      days += '<text class="yr-day" x="' + (YEAR_LEFT - 20) + '" y="' + (top + (day - 1) * CELL + CELL / 2) +
-        '" dy="0.35em">' + day + "</text>";
+      totals += '<text class="yr-tally' + (count ? "" : " zero") + '" x="' + cx + '" y="' + (YEAR_FOOT_H / 2) +
+        '" dominant-baseline="middle" style="font-size:' + tallyFont(count) + 'px">' + count + "</text>";
     }
 
     var summary = year + " on " + page.name + ". Stamps by month: " + MONTH_SHORT.map(function (name, index) {
@@ -493,21 +546,23 @@
     }).join(", ") + ".";
 
     els.yearGrid.innerHTML =
+      '<div class="year-stack">' +
       '<div class="year-head" data-year-part="head"><svg viewBox="0 0 ' + YEAR_W + " " + YEAR_HEAD_H +
       '" aria-hidden="true">' + letters + "</svg></div>" +
       '<svg class="year-body" data-year-part="body" viewBox="0 0 ' + YEAR_W + " " + YEAR_BODY_H +
-      '" role="img" aria-label="' + esc(summary) + '">' +
-      '<rect class="yr-paper" x="' + YEAR_LEFT + '" y="' + top + '" width="' + 12 * CELL + '" height="' + 31 * CELL + '"/>' +
-      cells + stamps +
-      '<path class="yr-lines" vector-effect="non-scaling-stroke" d="' + lines + '"/>' +
-      '<rect class="yr-frame" vector-effect="non-scaling-stroke" x="' + YEAR_LEFT + '" y="' + top + '" width="' +
-      12 * CELL + '" height="' + 31 * CELL + '"/>' +
-      days + "</svg>" +
+      '" preserveAspectRatio="none" role="img" aria-label="' + esc(summary) + '"></svg>' +
       '<div class="year-foot" data-year-part="foot"><svg viewBox="0 0 ' + YEAR_W + " " + YEAR_FOOT_H +
-      '" aria-hidden="true"><text class="yr-sum" x="' + (YEAR_LEFT - 20) + '" y="60">=</text>' + totals + "</svg></div>";
+      '" aria-hidden="true"><text class="yr-sum" x="' + (YEAR_LEFT - 12) + '" y="' + (YEAR_FOOT_H / 2) +
+      '" dominant-baseline="middle">=</text>' + totals + "</svg></div>" +
+      "</div>";
 
-    els.yearJump.hidden = year === now.year;
+    els.yearJump.hidden = year === nowYear();
     els.yearKey.innerHTML = keyChips(page, L.comboCounts(page, String(year)), false);
+    queueYearLayout();
+  }
+
+  function nowYear() {
+    return L.parseISO(todayISO()).year;
   }
 
   function renderDayTitle() {
@@ -533,7 +588,6 @@
     }
   }
 
-  // The year view pins its month letters just under the app header.
   function syncHeaderHeight() {
     document.documentElement.style.setProperty("--header-h", els.appHeader.offsetHeight + "px");
   }
@@ -547,6 +601,7 @@
     els.viewToday.hidden = view !== "today";
     els.viewMonth.hidden = view !== "month";
     els.viewYear.hidden = view !== "year";
+    document.body.classList.toggle("stamp-year-view", view === "year");
     refresh();
     window.scrollTo(0, 0);
   }
@@ -895,7 +950,7 @@
         setView("month");
         return;
       }
-      var day = Math.floor((((event.clientY - rect.top) / rect.height) * YEAR_BODY_H - YEAR_EDGE) / CELL) + 1;
+      var day = Math.floor((((event.clientY - rect.top) / rect.height) * yearGeom.bodyH - YEAR_EDGE) / yearGeom.cellH) + 1;
       if (day < 1 || day > L.daysInMonth(yearCursor, month)) return;
       openDay(L.iso(yearCursor, month, day));
     });
@@ -1002,8 +1057,18 @@
 
     [els.dayDialog, els.pagesDialog, els.settingsDialog].forEach(closeOnBackdrop);
 
-    window.addEventListener("resize", syncHeaderHeight);
+    window.addEventListener("resize", function () {
+      syncHeaderHeight();
+      queueYearLayout();
+    });
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", queueYearLayout);
     if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncHeaderHeight).observe(els.appHeader);
+    if (typeof MutationObserver !== "undefined") {
+      new MutationObserver(queueYearLayout).observe(document.body, {
+        attributes: true,
+        attributeFilter: ["style", "class"],
+      });
+    }
 
     // The app can sit open past midnight; coming back to it moves Today to the new date.
     document.addEventListener("visibilitychange", function () {

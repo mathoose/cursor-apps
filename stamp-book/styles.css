@@ -566,20 +566,95 @@ button.key-chip.active {
   height: auto;
 }
 
-/* Month letters and month tallies stay on screen while the 31 rows scroll between them. */
-.year-head,
-.year-foot {
-  position: sticky;
-  z-index: 2;
+/* The open year fills the screen: every day is in view, and the tally row is the bottom edge. */
+body.stamp-year-view {
+  overflow: hidden;
+  height: 100dvh;
+  /* The shell pads the body for the Export bar. The year app already clears that bar,
+     and body padding here would clip the tally. */
+  padding-bottom: 0 !important;
+}
+
+body.stamp-year-view .app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  max-height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+}
+
+body.stamp-year-view .app-header { flex: none; }
+
+body.stamp-year-view .main-panel {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  /* The app padding already clears the Export bar. Extra padding here would lift the tally. */
+  padding-bottom: 0 !important;
+}
+
+body.stamp-year-view #viewYear {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+body.stamp-year-view #viewYear .nav-row,
+body.stamp-year-view #viewYear .jump-btn { flex: none; }
+
+body.stamp-year-view #viewYear .jump-btn { margin: 0 auto 8px; }
+
+body.stamp-year-view #viewYear .key-block {
+  flex: none;
+  max-height: 7.75rem;
+  margin: 0 0 6px;
+  overflow: auto;
+}
+
+body.stamp-year-view #viewYear .key-block:empty {
+  display: none;
+  margin: 0;
+}
+
+body.stamp-year-view .year-grid {
+  flex: 1 1 auto;
+  display: flex;
+  min-height: 0;
+}
+
+body.stamp-year-view .year-stack {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+body.stamp-year-view .year-head,
+body.stamp-year-view .year-foot {
+  position: static;
+  flex: 0 0 auto;
+  width: 100%;
+  z-index: auto;
   background: var(--bg);
 }
 
-.year-head { top: var(--header-h, 0px); }
+/* The day rows take whatever height is left, so all 31 stay on screen and the tally stays at the bottom. */
+body.stamp-year-view .year-body {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 0;
+  min-height: 0;
+}
 
-.year-foot {
-  /* Sit above the shared Export bar so tallies are never covered. */
-  bottom: var(--apps-export-offset, 0px);
-  padding-bottom: 0;
+body.stamp-year-view .app-version-footer {
+  flex: none;
+  margin: 0;
+  padding: 2px 16px 0;
 }
 
 .yr-paper { fill: var(--paper); }
