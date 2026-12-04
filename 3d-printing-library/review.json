@@ -13,6 +13,18 @@
       "referenceStandard": true
     },
     {
+      "id": "christmas-bulb",
+      "title": "Christmas bulb",
+      "fromBot": "3d Modeler",
+      "requestedAt": "2026-12-03T23:10:00-05:00",
+      "latestRequest": "Print the green ring and one color shell in PLA at 0.2 mm, supports off. The ring's flat face goes on the bed. The shell's tip goes on the bed. Put double-sided tape on the flat face and press it over the ceiling hole. Take the bulb out first, then put it back through the 68 mm opening. Twist the shell on until it stops, about one turn. Report whether the tape face sat flat, whether the shell started by hand and stopped in one turn, and whether it stayed on. If the hole is wider than about 140 mm, or the glass is wider than 68 mm, send those sizes.",
+      "status": "ready to test",
+      "exportUrl": "https://drive.google.com/file/d/1z24FVI3pLj5tSIILmHVr_R2jhY9Tvzdc/view?usp=drive_link&filename=ChristmasBulb_plate1_ring.3mf",
+      "instructionsUrl": "https://drive.google.com/file/d/1aYD-4hSIK4a7E54E2B68l0roIn9dFyOr/view",
+      "notes": "Two-piece cover for a ceiling light. The ring is 160 mm across, 4 mm thick, with a 68 mm hole and a 28 mm octagon socket. The shell is a hollow bulb, 128 mm across and 159 mm tall, wall 1.7 mm, and screws on with a two-start thread (8 mm lead, 10 mm long, 0.15 mm clearance per face). One turn seats it against a lip, and one turn the other way takes it off. Print the shell again for each color. Color shell: https://drive.google.com/file/d/1H4LJuowYsU_dTCtm3mUfUWT8R4OIxmIm/view. Picture: https://drive.google.com/file/d/1h2412qy7rR8mXTd0G6hweZEUcIb7VOdm/view. STL zip: https://drive.google.com/file/d/1_smzQ88nMsK6Vaq1wmfrVJjj3mk4brDc/view. Folder: https://drive.google.com/drive/folders/1YDLLLF96YWAlpBYvUQ1V32oeeISiom-_",
+      "referenceStandard": false
+    },
+    {
       "id": "gridshelf-dovetail-shelf",
       "title": "GridShelf",
       "fromBot": "3d Modeler",

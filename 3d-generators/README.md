@@ -162,6 +162,7 @@ Swap plans are the `swaps.txt` files next to each piece. `my_spools.csv` is the 
 | `pin-test/` | Rejected cone-pin iterations (do not use as the pin test) |
 | `hueforge/` | Filament library, swap plans, magnet/tile builders |
 | `gridshelf-lib/` | The GridShelf Python modules that `shelf-test/top-matched` imports |
+| `christmas-bulb/` | Ceiling cover: tape-on ring and a two-start twist-off bulb shell. `python3 christmas-bulb/build_bulb.py` |
 
 The live review list for outstanding requests, last asks, exports, and instructions is https://mathoose.github.io/cursor-apps/3d-printing-library/.
 
