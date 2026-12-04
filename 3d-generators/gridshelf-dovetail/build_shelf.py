@@ -1,25 +1,22 @@
 #!/usr/bin/env python3
-"""GridShelf with press-in dovetail connectors.
+"""GridShelf with sliding joiners that lock both plates.
 
-Follows the bowtie-connector guide (two panels, flush butt, half a pocket
-in each edge, a separate key pressed in from above) and the measured fit:
-2.5° male in a 2.0° socket, top-matched, +0.05 mm per side at the mouth.
+The press-in dovetail keys lifted back out, so the two plates did not stay
+locked. Each joiner is a separate piece that reaches into both plates.
+It drops into a window on the seam, then slides along the seam until a
+wall stops it. Past that wall the head is buried behind solid plastic, so
+the plates cannot pull apart and the joiner cannot slide through.
 
-The middle-leg / seam Y-leg connector is not part of this shelf. The two
-dovetails hold the seam. Corner feet use the tested 14.05 mm peg in the
-13.95 mm hole so the shelf stands.
+Corner feet stay the Warren truss from the lightened-leg study, with the
+tested 14.05 mm peg in the 13.95 mm hole.
 
 Each plate is 150 × 100 mm. They butt on the 150 mm edge, so the shelf
 is 150 × 200 mm, 12.7 mm thick, 100 mm clear underneath.
-
-The feet are the Warren truss from the lightened-leg study (concept #2):
-the truss that saved the most material and kept the most strength.
 """
 from __future__ import annotations
 
 import json
 import math
-import os
 import sys
 import zipfile
 from pathlib import Path
@@ -33,19 +30,45 @@ LIB = Path(__file__).resolve().parents[1] / "gridshelf-lib"
 sys.path.insert(0, str(LIB))
 
 import build as B
-import draft_joint as DJ
 from render_core import render as rc_render
 
-# Winning pair from the top-matched dovetail test (2 Dec 2026):
-# 2.5° male in a 2.0° socket. Every key shares the printed 4° key's top.
-# +0.05 mm per side is the gap between that shared top and the socket mouth.
-MALE = 2.5
-FEMALE = 2.0
-REF_MALE = 4.0
-KEY_H = DJ.KEY_THICKNESS
-TOP_CLEARANCE = 0.05
-KEY_TOP_OFF = DJ.flare(REF_MALE, KEY_H)
-MOUTH_OFF = KEY_TOP_OFF + TOP_CLEARANCE
+# Sliding joiner. Local x runs along the seam, toward the stop.
+# Local y is across the seam: +y into plate A, -y into plate B.
+# Local z is up from the pocket floor.
+CLEAR = 0.20
+NECK_X = 6.0
+NECK_Y = 2.6
+HEAD_X = 8.0
+HEAD_Y0 = 2.6
+HEAD_Y1 = 8.2
+MALE_H = 5.2
+TAB_Z = 12.5          # neck top; sits 3 mm above the 12.7 mm panel
+TRAVEL = 6.0
+OVERHANG = 3.2        # how far the head leads the neck, so it passes the groove
+LEAD_GAP = 0.20
+FLOOR_Z = 3.2
+POCKET_H = 6.0
+ROOF_COVER = 3.6      # cantilever of the roof over the head, from the inner end
+DETENT_H = 0.45
+DETENT_LEN = 1.4
+NOTCH_DEPTH = 0.75
+CHAMFER = 1.0
+
+NECK_DROP_X0 = CLEAR
+NECK_SEAT_X0 = NECK_DROP_X0 + TRAVEL
+HEAD_DROP_X0 = NECK_DROP_X0 + NECK_X - HEAD_X + OVERHANG
+HEAD_SEAT_X0 = HEAD_DROP_X0 + TRAVEL
+GROOVE_X0 = 0.0
+GROOVE_X1 = NECK_SEAT_X0 + NECK_X + CLEAR
+GROOVE_Y = NECK_Y + CLEAR
+POCKET_X0 = HEAD_DROP_X0 - CLEAR
+POCKET_X1 = HEAD_SEAT_X0 + HEAD_X + LEAD_GAP
+POCKET_Y0 = HEAD_Y0 - CLEAR
+POCKET_Y1 = HEAD_Y1 + CLEAR
+WINDOW_X0 = HEAD_DROP_X0 - 0.40
+WINDOW_X1 = HEAD_DROP_X0 + HEAD_X + 0.60
+SLOT_LEN = POCKET_X1
+
 LABEL_STRAIGHT = 0.4
 ROOF_DEG = 30.0
 ROOF_H = 2.2
@@ -54,52 +77,12 @@ DEG_ID = 0.26
 DEG_GAP = 0.10
 
 
-def key_floor_offset(male: float) -> float:
-    return KEY_TOP_OFF - DJ.flare(male, KEY_H)
+def box(x0, x1, y0, y1, z0, z1) -> Manifold:
+    return Manifold.cube((x1 - x0, y1 - y0, z1 - z0), False).translate((x0, y0, z0))
 
 
-def pocket_offset_at(female: float, height_from_floor: float) -> float:
-    return MOUTH_OFF - DJ.flare(female, DJ.POCKET_DEPTH - float(height_from_floor))
-
-
-def key_profile_at(theta: float, height: float) -> CrossSection:
-    off = key_floor_offset(theta) + DJ.flare(theta, height)
-    bot = DJ.nominal_cs()
-    if off <= 1e-12:
-        return bot
-    return bot.offset(off, DJ.JoinType.Round)
-
-
-def pocket_profile_at(theta: float, height_from_floor: float) -> CrossSection:
-    return DJ.nominal_cs().offset(pocket_offset_at(theta, height_from_floor), DJ.JoinType.Round)
-
-
-def key_solid(male_draft: float) -> Manifold:
-    bot = key_profile_at(male_draft, 0.0)
-    top = key_profile_at(male_draft, KEY_H)
-    return DJ.loft_stack([
-        (0.0, DJ.rings_of(bot)[0]),
-        (KEY_H, DJ.rings_of(top)[0]),
-    ])
-
-
-def pocket_cutter(female_draft: float, z_floor: float = 0.0) -> Manifold:
-    pbot = pocket_profile_at(female_draft, 0.0)
-    pmouth = pocket_profile_at(female_draft, DJ.POCKET_DEPTH)
-    z_mouth = z_floor + DJ.POCKET_DEPTH
-    r_bot = DJ.rings_of(pbot)[0]
-    r_mouth = DJ.rings_of(pmouth)[0]
-    return DJ.loft_stack([
-        (z_floor - 0.03, r_bot),
-        (z_floor, r_bot),
-        (z_mouth, r_mouth),
-        (z_mouth + 0.4, r_mouth),
-    ])
-
-
-def clearance_at(male: float, female: float, h_from_floor: float) -> float:
-    key_h = min(float(h_from_floor), KEY_H)
-    return pocket_offset_at(female, h_from_floor) - (key_floor_offset(male) + DJ.flare(male, key_h))
+def _y_pair(y0, y1):
+    return (y0, y1) if y0 <= y1 else (y1, y0)
 
 
 def _circle(cx, cy, r, n=48, ccw=True):
@@ -197,7 +180,28 @@ def _centers(length, n):
 
 HOLE_X = _centers(PLATE_L, 7)          # 15, 35, …, 135
 HOLE_Y = _centers(PLATE_D, 5)          # 10, 30, 50, 70, 90
-CONN_X = [HOLE_X[i] for i in (0, 3, 6)]
+CONN_IDX = (0, 3, 6)
+CONN_X = [HOLE_X[i] for i in CONN_IDX]
+
+
+def entry_for(idx):
+    """Low-x end of the slot. Every joiner slides toward +x, into the stop."""
+    half = B.HOLE_DEFAULT / 2.0
+    left = 3.5
+    right = PLATE_L - 3.5
+    if idx > 0:
+        left = max(left, HOLE_X[idx - 1] + half)
+    if idx < len(HOLE_X) - 1:
+        right = min(right, HOLE_X[idx + 1] - half)
+    entry = left + 2.0
+    if entry + SLOT_LEN + 2.2 > right:
+        raise RuntimeError(
+            f"joiner slot at x={HOLE_X[idx]:.1f} does not fit between {left:.2f} and {right:.2f}"
+        )
+    return entry
+
+
+ENTRY_X = [entry_for(i) for i in CONN_IDX]
 
 
 def _ccw(poly):
@@ -337,83 +341,136 @@ def place(m, x, y, z=0.0):
     return m.translate((-b[0] + x, -b[1] + y, -b[2] + z))
 
 
+def _notch_x():
+    """Notch in the seated joiner, wide enough to clear the detent ramp."""
+    center = NECK_SEAT_X0 + NECK_X / 2.0
+    steep = center + 0.55
+    ramp0 = steep - DETENT_LEN - DETENT_H
+    return ramp0 - 0.25, steep + 0.30
+
+
+def joiner_local():
+    """Seated joiner. Local +y is the head that lands in plate A."""
+    neck = box(NECK_SEAT_X0, NECK_SEAT_X0 + NECK_X, -NECK_Y, NECK_Y, 0.0, TAB_Z)
+    heads = []
+    x0 = HEAD_SEAT_X0
+    x1 = HEAD_SEAT_X0 + HEAD_X
+    for sign in (1.0, -1.0):
+        y0, y1 = _y_pair(sign * HEAD_Y0, sign * HEAD_Y1)
+        heads.append(box(x0, x1, y0, y1, 0.0, MALE_H))
+    m = B.union([neck, *heads])
+    nx0, nx1 = _notch_x()
+    m = m - box(nx0, nx1, -(NECK_Y + 0.3), NECK_Y + 0.3, -0.05, NOTCH_DEPTH)
+    # Lead-in on the top front of each head, so it noses under the roof.
+    for sign in (1.0, -1.0):
+        y0, y1 = _y_pair(sign * HEAD_Y0, sign * HEAD_Y1)
+        pts = []
+        for y in (y0 - 0.05, y1 + 0.05):
+            pts += [
+                (x1 - CHAMFER, y, MALE_H + 0.2),
+                (x1 + 0.2, y, MALE_H + 0.2),
+                (x1 + 0.2, y, MALE_H - CHAMFER),
+            ]
+        m = m - Manifold.hull_points(np.array(pts, float))
+    # Arrow on the pinch tab, pointing the way it slides.
+    cx = NECK_SEAT_X0 + NECK_X / 2.0
+    arrow = CrossSection([np.array([
+        (cx + 1.6, 0.0),
+        (cx - 1.2, 1.15),
+        (cx - 1.2, -1.15),
+    ], float)], FillRule.Positive).extrude(0.45).translate((0, 0, TAB_Z - 0.4))
+    return m - arrow
+
+
+def rib_local():
+    """Floor rib in the neck groove. The steep face is on +x, so it resists sliding back."""
+    center = NECK_SEAT_X0 + NECK_X / 2.0
+    steep = center + 0.55
+    flat0 = steep - DETENT_LEN
+    ramp0 = flat0 - DETENT_H
+    z0 = 0.0
+    z1 = DETENT_H
+    poly = [(ramp0, z0), (flat0, z1), (steep, z1), (steep, z0)]
+    # Stay inside the neck. The groove is 0.2 mm deeper, and the head starts there.
+    return prism_y(poly, -0.01, NECK_Y - 0.05)
+
+
+def prism_y(poly_xz, y0, y1):
+    pts = [(x, y, z) for y in (y0, y1) for x, z in poly_xz]
+    return Manifold.hull_points(np.array(pts, float))
+
+
+def map_into_plate(m, entry, seam, sign):
+    """Local +y goes into the plate. sign is -1 for A (inward is -Y) and +1 for B."""
+    if sign < 0:
+        m = m.mirror((0, 1, 0))
+    return m.translate((entry, seam, FLOOR_Z))
+
+
+def slot_cutters(entry, seam, sign):
+    """Voids for one plate, plus the detent rib that is added back after the cut."""
+    z_through = B.T - FLOOR_Z + 0.5
+    groove = box(GROOVE_X0, GROOVE_X1, -0.04, GROOVE_Y, -0.04, z_through)
+    pocket = box(POCKET_X0, POCKET_X1, POCKET_Y0, POCKET_Y1, -0.04, POCKET_H)
+    window = box(WINDOW_X0, WINDOW_X1, POCKET_Y0, POCKET_Y1, POCKET_H - 0.02, z_through)
+    # Leave a roof only over the outer part of the head, past the drop window.
+    open_strip = box(
+        POCKET_X0, POCKET_X1, POCKET_Y0, POCKET_Y1 - ROOF_COVER, POCKET_H - 0.02, z_through,
+    )
+    cuts = [map_into_plate(c, entry, seam, sign) for c in (groove, pocket, window, open_strip)]
+    rib = map_into_plate(rib_local(), entry, seam, sign)
+    return cuts, rib
+
+
 def panel_body(side):
     """side 'A' mates on +Y (north). side 'B' mates on -Y (south)."""
     body = B.hull_levels((0, PLATE_L, 0, PLATE_D), B.PANEL_R, B.panel_levels())
     edge_y = HOLE_Y[-1] if side == "A" else HOLE_Y[0]
     skip = {(round(x, 3), round(edge_y, 3)) for x in CONN_X}
-    holes = []
-    for x in HOLE_X:
-        for y in HOLE_Y:
-            if (round(x, 3), round(y, 3)) in skip:
-                continue
-            holes.append(B.hole_cutter(x, y))
+    holes = [B.hole_cutter(x, y) for x in HOLE_X for y in HOLE_Y
+             if (round(x, 3), round(y, 3)) not in skip]
     body = body - B.union(holes)
     seam_y = PLATE_D if side == "A" else 0.0
-    z_floor = B.T - DJ.POCKET_DEPTH
+    sign = -1.0 if side == "A" else 1.0
     cuts = []
-    for cx in CONN_X:
-        # Bowtie X is across the seam. Rz(-90) maps that onto panel Y.
-        # The bowtie is symmetric, so the same cutter serves both edges:
-        # one wing lands in the panel, the other wing falls outside the solid.
-        cut = pocket_cutter(FEMALE, z_floor=z_floor)
-        cut = cut.rotate((0.0, 0.0, -90.0)).translate((cx, seam_y, 0.0))
-        cuts.append(cut)
+    ribs = []
+    for entry in ENTRY_X:
+        c, rib = slot_cutters(entry, seam_y, sign)
+        cuts.extend(c)
+        ribs.append(rib)
     body = body - B.union(cuts)
-    # Letter on the bed, in the first solid cell (the omitted edge hole).
+    body = body + B.union(ribs)
     lx = CONN_X[0]
-    ly = edge_y
-    # Shift the letter toward the interior so it stays clear of the pocket
-    # in plan and of the outer round-over. The pocket does not reach the bed.
-    if side == "A":
-        ly -= 6.0
-    else:
-        ly += 6.0
+    ly = edge_y - 6.0 if side == "A" else edge_y + 6.0
     body = body - angle_label_on_bed(side, lx, ly, cap=6.0)
     return body
 
 
-def key_body():
-    m = key_solid(MALE)
-    m = m - angle_label_on_bed(f"{MALE:.1f}°", 0.0, 0.0, cap=2.6)
-    return m
+def joiner_print():
+    return joiner_local()
 
 
-def seated_key(cx, seam_y):
-    """Narrow end on the pocket floor, wide end 0.2 mm under the top face."""
-    k = key_solid(MALE)
-    z_floor = B.T - DJ.POCKET_DEPTH
-    return k.rotate((0.0, 0.0, -90.0)).translate((cx, seam_y, z_floor))
-
-
-def profile_span(cs):
-    ring = DJ.rings_of(cs)[0]
-    return float(ring[:, 0].max() - ring[:, 0].min()), float(ring[:, 1].max() - ring[:, 1].min())
+def joiner_at(entry, seam_y, slide=0.0, lift=0.0):
+    """Assembled pose. slide=0 is home against the stop. Negative slide backs toward the window."""
+    m = joiner_local().mirror((0, 1, 0))
+    return m.translate((entry + slide, seam_y, FLOOR_Z + lift))
 
 
 def measure_joint():
-    """Plan sizes of the winning pair, in the bowtie frame (X across, Y along)."""
-    top = key_profile_at(MALE, KEY_H)
-    floor = key_profile_at(MALE, 0.0)
-    mouth = pocket_profile_at(FEMALE, DJ.POCKET_DEPTH)
-    top_x, top_y = profile_span(top)
+    head_end = HEAD_SEAT_X0 + HEAD_X
     return {
-        "male_deg": MALE,
-        "female_deg": FEMALE,
-        "key_top_span_across_mm": round(top_x, 3),
-        "key_top_flared_along_mm": round(top_y, 3),
-        "key_top_waist_mm": round(_waist(top), 3),
-        "key_floor_span_across_mm": round(profile_span(floor)[0], 3),
-        "clearance_per_side_mm": {
-            "floor_0.0": round(clearance_at(MALE, FEMALE, 0.0), 4),
-            "mid_2.4": round(clearance_at(MALE, FEMALE, 2.4), 4),
-            "key_top_4.8": round(clearance_at(MALE, FEMALE, 4.8), 4),
-            "mouth_5.0": round(clearance_at(MALE, FEMALE, 5.0), 4),
-        },
-        "key_tall_mm": DJ.KEY_THICKNESS,
-        "pocket_deep_mm": DJ.POCKET_DEPTH,
-        "floor_solid_mm": round(B.T - DJ.POCKET_DEPTH, 3),
-        "key_below_face_mm": round(DJ.POCKET_DEPTH - DJ.KEY_THICKNESS, 3),
+        "joint": "sliding joiner, stop at the end",
+        "clearance_per_side_mm": CLEAR,
+        "travel_mm": TRAVEL,
+        "head_mm": [HEAD_X, round(HEAD_Y1 - HEAD_Y0, 3), MALE_H],
+        "neck_mm": [NECK_X, NECK_Y * 2, TAB_Z],
+        "lock_overhang_mm": round(head_end - GROOVE_X1, 3),
+        "lead_gap_mm": LEAD_GAP,
+        "roof_cantilever_mm": ROOF_COVER,
+        "roof_mm": round(B.T - FLOOR_Z - POCKET_H, 3),
+        "tab_above_panel_mm": round(FLOOR_Z + TAB_Z - B.T, 3),
+        "slot_len_mm": round(SLOT_LEN, 3),
+        "entries_mm": [round(x, 3) for x in ENTRY_X],
         "panel_thick_mm": B.T,
         "connector_pitch_mm": round(CONN_X[1] - CONN_X[0], 3),
         "plate_mm": [PLATE_L, PLATE_D],
@@ -422,34 +479,24 @@ def measure_joint():
     }
 
 
-def _waist(cs):
-    """Width along Y at the seam (x ≈ 0)."""
-    ring = DJ.rings_of(cs)[0]
-    near = ring[np.abs(ring[:, 0]) < 0.4]
-    if len(near) < 2:
-        return float("nan")
-    return float(near[:, 1].max() - near[:, 1].min())
-
-
-def wall_report(panel, side):
-    """Distance from the key top outline to the next hole, and the plain edge wall."""
+def wall_report(side):
+    """Gap from the head pocket to the next hole, and the plain edge wall."""
     seam_y = PLATE_D if side == "A" else 0.0
-    cx = CONN_X[0]
-    top = key_profile_at(MALE, KEY_H)
-    ring = DJ.rings_of(top)[0]
-    # Rz(-90): (x, y) -> (y, -x), then translate to (cx, seam_y)
-    world = np.column_stack([ring[:, 1] + cx, -ring[:, 0] + seam_y])
-    # Next hole along the seam is the following cell, same edge row.
+    sign = -1.0 if side == "A" else 1.0
+    entry = ENTRY_X[0]
+    # Inner corner of the head pocket, on the stop side.
+    px = entry + POCKET_X1
+    py = seam_y + sign * POCKET_Y1
     edge_y = HOLE_Y[-1] if side == "A" else HOLE_Y[0]
-    hole_c = np.array([HOLE_X[1], edge_y])
     half = B.HOLE_DEFAULT / 2.0
-    # Closest point of the key outline to that hole's square.
     gap = 1e9
-    for p in world:
-        dx = 0.0 if abs(p[0] - hole_c[0]) <= half else abs(p[0] - hole_c[0]) - half
-        dy = 0.0 if abs(p[1] - hole_c[1]) <= half else abs(p[1] - hole_c[1]) - half
-        gap = min(gap, math.hypot(dx, dy))
-    # Plain edge wall: a kept hole on the mating row, measured to the seam.
+    for hx in HOLE_X:
+        for hy in HOLE_Y:
+            if (round(hx, 3), round(hy, 3)) == (round(CONN_X[0], 3), round(edge_y, 3)):
+                continue
+            dx = 0.0 if abs(px - hx) <= half else abs(px - hx) - half
+            dy = 0.0 if abs(py - hy) <= half else abs(py - hy) - half
+            gap = min(gap, math.hypot(max(dx, 0.0), max(dy, 0.0)))
     edge_wall = abs(seam_y - edge_y) - half
     return {"wall_to_next_hole_mm": round(gap, 2), "plain_edge_wall_mm": round(edge_wall, 2)}
 
@@ -462,7 +509,10 @@ def overhang_report(m, name):
     # 75° from vertical → downward normal steeper than sin(75°).
     limit = -math.sin(math.radians(75.0))
     area = t.area_faces
-    bad = (n[:, 2] < limit) & ~on_bed & (area > 0.02)
+    # The joiner roof is a short horizontal cantilever (ROOF_COVER), which
+    # prints as a bridge. Steep sloped overhangs still count.
+    ceiling = n[:, 2] < -0.98
+    bad = (n[:, 2] < limit) & ~ceiling & ~on_bed & (area > 0.02)
     worst = float(n[:, 2].min()) if len(n) else 0.0
     worst_deg = math.degrees(math.asin(min(1.0, max(0.0, -worst))))
     return {
@@ -547,13 +597,14 @@ def assemble():
     B_world = Bp.translate((0.0, PLATE_D, 0.0))
     A_world = A
     seam_y = PLATE_D
-    keys = [seated_key(cx, seam_y) for cx in CONN_X]
+    seated = [joiner_at(entry, seam_y) for entry in ENTRY_X]
+    dropped = [joiner_at(entry, seam_y, slide=-TRAVEL) for entry in ENTRY_X]
     shelf_z = LEG_H
     panels = [
         A_world.translate((0, 0, shelf_z)),
         B_world.translate((0, 0, shelf_z)),
     ]
-    keys_up = [k.translate((0, 0, shelf_z)) for k in keys]
+    joiners_up = [k.translate((0, 0, shelf_z)) for k in seated]
     delta = B.FIT[B.FIT_DEFAULT]
     # Outer corners of the assembled shelf. The seam-edge holes at the
     # connectors are solid, so the feet use the far row of each plate.
@@ -571,10 +622,11 @@ def assemble():
         "B": Bp,
         "A_world": A_world,
         "B_world": B_world,
-        "keys_print": [key_body() for _ in CONN_X],
-        "keys_seated": keys,
+        "joiners_print": [joiner_print() for _ in CONN_X],
+        "joiners_seated": seated,
+        "joiners_dropped": dropped,
         "panels_up": panels,
-        "keys_up": keys_up,
+        "joiners_up": joiners_up,
         "legs": legs,
         "leg_print": B.lying(foot),
         "leg_saved_pct": round(100.0 * (1.0 - float(foot.volume()) / float(solid.volume())), 1),
@@ -585,21 +637,19 @@ def assemble():
 
 def checks(parts, dims):
     problems = []
-    clr = dims["clearance_per_side_mm"]
-    if abs(clr["mouth_5.0"] - 0.05) > 0.002:
-        problems.append(f"mouth clearance {clr['mouth_5.0']} is not +0.05")
-    if clr["key_top_4.8"] <= 0 or clr["floor_0.0"] <= 0:
-        problems.append(f"pair interferes: {clr}")
-    # Guide top size, shared by every top-matched key including 2.5°.
-    if abs(dims["key_top_span_across_mm"] - 12.671) > 0.05:
-        problems.append(f"span {dims['key_top_span_across_mm']} != 12.67")
-    if abs(dims["key_below_face_mm"] - 0.2) > 0.01:
-        problems.append("key is not 0.2 mm below the face")
-    if abs(dims["floor_solid_mm"] - 7.7) > 0.05:
-        problems.append("floor is not 7.7 mm")
+    if dims["lock_overhang_mm"] < 2.5:
+        problems.append(f"head does not pass the groove far enough ({dims['lock_overhang_mm']} mm)")
+    if dims["roof_cantilever_mm"] > 4.0:
+        problems.append("roof cantilever is over 4 mm")
+    if abs(dims["tab_above_panel_mm"] - 3.0) > 0.05:
+        problems.append(f"pinch tab is {dims['tab_above_panel_mm']} mm above the panel")
+    if WINDOW_X1 < HEAD_DROP_X0 + HEAD_X:
+        problems.append("drop window does not clear the head")
+    if HEAD_DROP_X0 < WINDOW_X0:
+        problems.append("head starts before the drop window")
 
-    for name, panel, side in (("A", parts["A_world"], "A"), ("B", parts["B_world"], "B")):
-        walls = wall_report(panel, side)
+    for name, side in (("A", "A"), ("B", "B")):
+        walls = wall_report(side)
         dims[f"walls_{side}"] = walls
         if walls["wall_to_next_hole_mm"] < 4.0:
             problems.append(f"{name} wall to next hole is {walls['wall_to_next_hole_mm']} mm")
@@ -611,17 +661,39 @@ def checks(parts, dims):
     if seam_gap > 0.5:
         problems.append(f"panels overlap by {seam_gap:.3f} mm3")
 
-    for i, key in enumerate(parts["keys_seated"]):
-        for name, panel in (("A", parts["A_world"]), ("B", parts["B_world"])):
-            vol = intersect_vol(key, panel)
-            dims[f"key{i}_{name}_overlap_mm3"] = round(vol, 4)
-            if vol > 0.05:
-                problems.append(f"key {i} intersects panel {name} by {vol:.3f} mm3")
+    both = B.union([parts["A_world"], parts["B_world"]])
+    for i, joiner in enumerate(parts["joiners_seated"]):
+        vol = intersect_vol(joiner, both)
+        dims[f"joiner{i}_seated_overlap_mm3"] = round(vol, 4)
+        if vol > 0.05:
+            problems.append(f"seated joiner {i} intersects the panels by {vol:.3f} mm3")
+        # Past the stop: the head runs into the end wall.
+        jammed = joiner.translate((1.2, 0, 0))
+        hit = intersect_vol(jammed, both)
+        dims[f"joiner{i}_past_stop_mm3"] = round(hit, 2)
+        if hit < 2.0:
+            problems.append(f"joiner {i} does not hit a stop ({hit:.2f} mm3)")
+        # Pulling it back out of plate A (toward +Y) runs the head into the wall
+        # beside the neck groove.
+        pulled = intersect_vol(joiner.translate((0, 1.0, 0)), parts["A_world"])
+        dims[f"joiner{i}_pull_A_mm3"] = round(pulled, 2)
+        if pulled < 2.0:
+            problems.append(f"joiner {i} pulls out of plate A ({pulled:.2f} mm3)")
+        lifted = intersect_vol(joiner.translate((0, 0, 1.5)), both)
+        dims[f"joiner{i}_lift_mm3"] = round(lifted, 2)
+        if lifted < 1.0:
+            problems.append(f"joiner {i} lifts out from under the roof ({lifted:.2f} mm3)")
+
+    for i, joiner in enumerate(parts["joiners_dropped"]):
+        vol = intersect_vol(joiner, both)
+        dims[f"joiner{i}_drop_overlap_mm3"] = round(vol, 4)
+        if vol > 0.05:
+            problems.append(f"joiner {i} does not fit the drop window ({vol:.3f} mm3)")
 
     for name, m in (
         ("panel A", parts["A"]),
         ("panel B", parts["B"]),
-        ("key", parts["keys_print"][0]),
+        ("joiner", parts["joiners_print"][0]),
         ("leg", parts["leg_print"]),
     ):
         rep = overhang_report(m, name)
@@ -634,17 +706,17 @@ def checks(parts, dims):
 
 
 def section_mesh(parts):
-    """Cut through the first connector, looking along the seam, both panels and the key."""
-    cx = CONN_X[0]
+    """Horizontal cut through the seated heads, so the stop and the buried head are visible."""
     shelf_z = LEG_H
-    box = Manifold.cube((80, 160, 40), False).translate((cx, -10, shelf_z - 2))
+    z0 = shelf_z + FLOOR_Z + 1.4
+    slab = Manifold.cube((PLATE_L + 30, PLATE_D * 2 + 30, 2.4), False).translate((-15, -15, z0))
     out = []
     for m, c in (
         (parts["panels_up"][0], BLUE),
         (parts["panels_up"][1], ORANGE),
-        (parts["keys_up"][0], GOLD),
+        *[(k, GOLD) for k in parts["joiners_up"]],
     ):
-        cut = m ^ box
+        cut = m ^ slab
         if not cut.is_empty() and cut.volume() > 1.0:
             out.append((cut, c))
     return out
@@ -656,28 +728,24 @@ def render_all(parts):
     assembled = [
         (parts["panels_up"][0], BLUE),
         (parts["panels_up"][1], ORANGE),
-        (parts["keys_up"][0], GOLD),
-        (parts["keys_up"][1], GOLD),
-    ] + [(k, GOLD) for k in parts["keys_up"][2:]] + [(leg, LEG_C) for leg in parts["legs"]]
+    ] + [(k, GOLD) for k in parts["joiners_up"]] + [(leg, LEG_C) for leg in parts["legs"]]
     center = (PLATE_L / 2, PLATE_D, shelf_z * 0.55)
     im = rend(assembled, PREV / "assembled_raw.png", az=-38, el=24, size=1200, center=center)
     crop_pad(im).save(PREV / "assembled.png")
 
-    # Exploded: panels butted, keys lifted.
-    lifted = []
-    for k in parts["keys_seated"]:
-        lifted.append((k.translate((0, 0, 18)), GOLD))
+    # Above the drop windows, before the slide toward the stop.
+    lifted = [(k.translate((0, 0, 18)), GOLD) for k in parts["joiners_dropped"]]
     exploded = [
         (parts["A_world"], BLUE),
         (parts["B_world"], ORANGE),
     ] + lifted
     im = rend(exploded, PREV / "exploded_raw.png", az=-40, el=28, size=1200,
-              center=(PLATE_L / 2, PLATE_D, 14))
+              center=(PLATE_L / 2, PLATE_D, 16))
     crop_pad(im).save(PREV / "exploded.png")
 
     sec = section_mesh(parts)
-    im = rend(sec, PREV / "section_raw.png", az=-90, el=0, size=1000,
-              center=(CONN_X[0] + 8, PLATE_D, shelf_z + 6))
+    im = rend(sec, PREV / "section_raw.png", az=-90, el=55, size=1100,
+              center=(PLATE_L / 2, PLATE_D, shelf_z + 6))
     crop_pad(im, pad=20).save(PREV / "section.png")
     return {
         "assembled": PREV / "assembled.png",
@@ -696,7 +764,7 @@ def pack_plates(parts):
     key_x = panel_a.bounding_box()[3] + GAP
     keys = []
     y = MARGIN
-    for key in parts["keys_print"]:
+    for key in parts["joiners_print"]:
         p = place(key, key_x, y)
         keys.append(p)
         y = p.bounding_box()[4] + GAP
@@ -740,17 +808,16 @@ def compose_pdf(images, dims):
 
     y = 48
     y = text("GridShelf", y, 22, True, MUTED)
-    y = text("Assemble the dovetail shelf", y, 48, True)
-    y = text("Two plates, three keys, four Warren truss feet. No middle leg.", y, 26, False, MUTED)
+    y = text("Lock the two plates", y, 48, True)
+    y = text("Two plates, three sliding joiners, four Warren truss feet.", y, 26, False, MUTED)
     y += 8
 
-    clr = dims["clearance_per_side_mm"]
     facts = (
         f"150 × 200 mm shelf  ·  12.7 mm thick  ·  100 mm clear underneath\n"
         f"Each plate is 150 × 100 mm. They butt on the 150 mm edge.\n"
-        f"Keys are 2.5° in a 2.0° socket  ·  {clr['mouth_5.0']:+.2f} mm per side at the mouth\n"
+        f"Each joiner drops in, then slides until a wall stops it.\n"
         f"Feet are the Warren truss: {dims['leg_saved_pct']:.0f}% lighter than a solid foot, same 100 mm height.\n"
-        f"PLA, 0.20 mm, supports off. Letters and 2.5° are on the bed."
+        f"PLA, 0.20 mm, supports off. Letters are on the bed. The arrow points the way the joiner slides."
     )
     for line in facts.split("\n"):
         y = text(line, y, 24)
@@ -758,7 +825,7 @@ def compose_pdf(images, dims):
     y += 10
     y = text("1   What to print", y, 32, True)
     y = text("Open each plate in OrcaSlicer or Bambu Studio. Do not add supports.", y, 24)
-    y = text("Plate 1 is the two 150 × 100 mm panels and three keys. Plate 2 is the four truss feet.", y, 24)
+    y = text("Plate 1 is the two 150 × 100 mm panels and three joiners. Plate 2 is the four truss feet.", y, 24)
     y += 6
 
     def paste(path, y, max_h):
@@ -772,10 +839,10 @@ def compose_pdf(images, dims):
     y = paste(images["exploded"], y, 460)
     y = text("2   Join the panels", y, 32, True)
     steps = [
-        "Set both panels pockets up. The letter (A or B) stays on the underside.",
-        "Butt the 150 mm edges that are missing three holes. Those solid squares hide the pockets. The seam is flush, with no gap.",
-        "Each pair of half-pockets becomes one bowtie. Press each key straight down, narrow end first. The 2.5° label goes in first.",
-        "Stop when the key sits just under the top face (0.2 mm). It should seat by hand. It does not slide along the seam.",
+        "Set both panels with the windows up. The letter (A or B) stays on the underside.",
+        "Butt the 150 mm edges that are missing three holes. The seam is flush, with no gap. The windows line up across that seam.",
+        "Hold a joiner by the tab. The arrow points along the seam. Drop both heads into the window. It should go in by hand.",
+        "Slide it the way the arrow points until it stops. A small rib clicks into the notch. The wall at the end is the lock: it cannot slide through, and the plates cannot pull apart.",
     ]
     for i, line in enumerate(steps, 1):
         d.ellipse((x0, y + 4, x0 + 28, y + 32), fill=(28, 32, 38))
@@ -801,15 +868,16 @@ def compose_pdf(images, dims):
     y = text("The peg is 14.05 mm across the ribs in the 13.95 mm hole. The foot is the flat end. Turn it right side up.", y, 24)
     y += 8
     y = paste(images["assembled"], y, 520)
-    y = text("The three dovetails hold the seam. There is no middle leg and no connector test to print.", y, 24, False, MUTED)
+    y = text("Report back: did each joiner drop in and slide home by hand, did it stop and stay,", y, 24, False, MUTED)
+    y = text("and can you pull the plates apart once all three are home?", y, 24, False, MUTED)
 
     # If the page overflowed, the last paste would have gone past H. Guard.
     if y > H - 20:
         raise RuntimeError(f"instruction page overflowed to y={y}")
-    png = PREV / "GridShelf_dovetail_assembly.png"
-    pdf = PREV / "GridShelf_dovetail_assembly.pdf"
+    png = PREV / "GridShelf_joiner_assembly.png"
+    pdf = PREV / "GridShelf_joiner_assembly.pdf"
     page.save(png)
-    page.save(pdf, "PDF", resolution=150.0, title="GridShelf dovetail shelf — assembly")
+    page.save(pdf, "PDF", resolution=150.0, title="GridShelf sliding joiner — assembly")
     print(f"  pdf {pdf.name}", flush=True)
     return pdf, png
 
@@ -826,22 +894,24 @@ def main():
     dims["leg"] = "Warren truss base foot, 100 mm clear"
     checks(parts, dims)
     print("=== stl ===", flush=True)
-    save_stl(parts["A"], STL / "GridShelf_dovetail_panel_A.stl")
-    save_stl(parts["B"], STL / "GridShelf_dovetail_panel_B.stl")
-    save_stl(parts["keys_print"][0], STL / "GridShelf_dovetail_key_2.5deg.stl")
-    save_stl(parts["leg_print"], STL / "GridShelf_dovetail_foot_100.stl")
+    for old in STL.glob("*"):
+        old.unlink()
+    save_stl(parts["A"], STL / "GridShelf_joiner_panel_A.stl")
+    save_stl(parts["B"], STL / "GridShelf_joiner_panel_B.stl")
+    save_stl(parts["joiners_print"][0], STL / "GridShelf_joiner.stl")
+    save_stl(parts["leg_print"], STL / "GridShelf_joiner_foot_100.stl")
 
     plate1, plate2 = pack_plates(parts)
-    names1 = ["Panel A", "Panel B"] + ["Key 2.5°"] * len(parts["keys_print"])
+    names1 = ["Panel A", "Panel B"] + ["Joiner"] * len(parts["joiners_print"])
     write_3mf([(n, to_tm(m)) for n, m in zip(names1, plate1)],
-              STL / "GridShelf_dovetail_plate1_panels.3mf")
+              STL / "GridShelf_joiner_plate1_panels.3mf")
     write_3mf([(f"Foot {i}", to_tm(m)) for i, m in enumerate(plate2, 1)],
-              STL / "GridShelf_dovetail_plate2_feet.3mf")
+              STL / "GridShelf_joiner_plate2_feet.3mf")
 
     images = render_all(parts)
     pdf, png = compose_pdf(images, dims)
     (OUT / "report.json").write_text(json.dumps(dims, indent=2) + "\n")
-    zpath = OUT / "GridShelf_dovetail_shelf_STLs.zip"
+    zpath = OUT / "GridShelf_joiner_shelf_STLs.zip"
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
         for p in sorted(STL.glob("*.stl")):
             z.write(p, p.name)
