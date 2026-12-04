@@ -206,11 +206,11 @@
 
   var CHEVRON = '<svg class="row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
-  function thumbHtml(project) {
+  function previewBand(project) {
     var img = project.image
       ? '<img class="shot" src="' + esc(project.image) + '" alt="" loading="lazy" onerror="this.remove()">'
       : "";
-    return '<span class="row-thumb thumb-' + esc(project.thumb || "box") + '">' + img + "</span>";
+    return '<span class="row-preview thumb-' + esc(project.thumb || "box") + '">' + img + "</span>";
   }
 
   function rowHtml(opts) {
@@ -219,8 +219,8 @@
       '<article class="row' + (open ? " is-open" : "") + '"' +
         (opts.id ? ' data-id="' + esc(opts.id) + '"' : "") +
         ' data-row="' + esc(opts.key) + '">' +
-        '<button type="button" class="row-head" data-toggle="' + esc(opts.key) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
-          (opts.thumb || "") +
+        '<button type="button" class="row-head' + (opts.preview ? " has-preview" : "") + '" data-toggle="' + esc(opts.key) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+          (opts.preview || opts.thumb || "") +
           '<span class="row-main">' +
             '<span class="row-title">' + esc(opts.title) + "</span>" +
             '<span class="row-meta">' + opts.meta + "</span>" +
@@ -249,7 +249,6 @@
     var open = project.href || project.designer;
     var extra = (project.files || []).length - 3;
     return (
-      (project.image ? previewHtml(project) : "") +
       '<p class="blurb">' + esc(project.blurb) + "</p>" +
       '<div class="actions">' +
         (open ? '<a class="chip chip-solid" href="' + esc(open) + '"' + (project.href ? "" : ' target="_blank" rel="noopener"') + ">Open</a>" : "") +
@@ -265,7 +264,7 @@
     return rowHtml({
       key: "p:" + project.id,
       id: project.id,
-      thumb: thumbHtml(project),
+      preview: previewBand(project),
       title: project.title,
       meta: meta,
       end: end,
@@ -480,7 +479,7 @@
       return rowHtml({
         key: "p:" + p.id,
         id: p.id,
-        thumb: thumbHtml(p),
+        preview: previewBand(p),
         title: p.title,
         meta:
           '<span class="row-status">' + esc(asked(p.testPrint.requested)) + "</span>" +
@@ -561,9 +560,9 @@
       (list.length ? rowsHtml(list.map(function (p) {
         return (
           '<article class="row" data-id="' + esc(p.id) + '">' +
-            '<div class="row-head">' +
+            '<div class="row-head has-preview">' +
+              previewBand(p) +
               '<button type="button" class="row-link" data-act="detail">' +
-                thumbHtml(p) +
                 '<span class="row-main">' +
                   '<span class="row-title">' + esc(p.title) + "</span>" +
                   '<span class="row-meta"><span>' + esc(archiveWhere(p)) + "</span></span>" +
