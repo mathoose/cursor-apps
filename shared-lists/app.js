@@ -7,6 +7,8 @@
   var POLL_MS = 2000;
   var importedPacking = false;
 
+  var dragState = { active: false, row: null, pointerId: 0 };
+
   var state = {
     view: "join",
     code: "",
@@ -422,7 +424,7 @@
     var blurb = latest
       ? '<p class="note-blurb">' + esc(latest.text) + ' <span class="note-blurb-time">' + esc(L.formatLastChanged(latest.createdAt)) + "</span></p>"
       : "";
-    return '<article class="note note-small tone-' + esc(list.color) + '"><button type="button" class="note-open" data-action="open-list" data-id="' + esc(list.id) + '"><span class="tape" aria-hidden="true"></span><strong>' + esc(L.displayTitle(list)) + "</strong>" + blurb + '<span class="note-meta">' + esc(meta) + '</span></button><button type="button" class="note-copy" data-action="copy-list" data-id="' + esc(list.id) + '">Copy</button></article>';
+    return '<article class="note note-card"><button type="button" class="note-open" data-action="open-list" data-id="' + esc(list.id) + '"><span class="card-photo tone-' + esc(list.color) + '" aria-hidden="true"></span><span class="note-copy-block"><strong>' + esc(L.displayTitle(list)) + "</strong>" + blurb + '<span class="note-meta">' + esc(meta) + "</span></span></button><button type=\"button\" class=\"note-copy\" data-action=\"copy-list\" data-id=\"" + esc(list.id) + '">Copy</button></article>';
   }
 
   function renderRoom() {
@@ -435,7 +437,7 @@
     }
     var groups = L.groupLists(state.data);
     if (!groups.length) {
-      $("roomLists").innerHTML = '<p class="empty">The desk is empty. Tap <strong>New list</strong> to tear off a note.</p>';
+      $("roomLists").innerHTML = '<p class="empty">No lists yet. Tap <strong>New list</strong>.</p>';
       return;
     }
     var html = "";
@@ -488,10 +490,11 @@
     var emojiHtml = emoji
       ? '<span class="item-emoji" aria-hidden="true">' + emoji + "</span>"
       : '<span class="item-emoji item-emoji-empty" aria-hidden="true"></span>';
-    return '<div class="item-row' + done + sometimes + '">'
+    return '<div class="item-row' + done + sometimes + '" data-item-id="' + esc(it.id) + '">'
+      + '<button type="button" class="grip" aria-label="Drag to reorder"></button>'
       + '<button type="button" class="check' + on + '" data-action="toggle" data-list="' + esc(listId) + '" data-id="' + esc(it.id) + '" aria-label="' + (it.checked ? "Mark not done" : "Mark done") + '"></button>'
-      + grocery
       + '<div class="item-body">' + emojiHtml + '<div class="item-copy"><span class="item-text">' + esc(it.text) + "</span>" + comments + "</div></div>"
+      + grocery
       + '<button type="button" class="item-note-btn" data-action="edit-item-note" data-list="' + esc(listId) + '" data-id="' + esc(it.id) + '">' + noteLabel + "</button>"
       + '<button type="button" class="remove" data-action="remove" data-list="' + esc(listId) + '" data-id="' + esc(it.id) + '">Remove</button>'
       + "</div>";
@@ -568,6 +571,27 @@
     });
   }
 
+  function displayedFullness(list) {
+    if (list && typeof list.fullness === "number") return list.fullness;
+    var counts = L.counts(list);
+    var total = counts.open + counts.done;
+    if (!total) return 0;
+    return Math.round((counts.done / total) * 100);
+  }
+
+  function paintFullness(list) {
+    var range = $("fullRange");
+    var label = $("fullValue");
+    if (!range) return;
+    if (document.activeElement === range) {
+      if (label) label.textContent = range.value;
+      return;
+    }
+    var n = displayedFullness(list);
+    range.value = String(n);
+    if (label) label.textContent = String(n);
+  }
+
   function renderItems() {
     if (state.view !== "list") return;
     var list = L.findList(state.data, state.listId);
@@ -579,7 +603,7 @@
     var title = $("listTitle");
     if (document.activeElement !== title) title.value = list.title || "";
     var paper = $("paper");
-    paper.className = "paper tone-" + list.color + " paper-small";
+    paper.className = "paper tone-" + list.color;
     var mark = $("colorMark");
     mark.className = "color-mark swatch-" + list.color;
     var pop = $("colorPop");
@@ -602,9 +626,15 @@
       actMark.setAttribute("aria-expanded", "false");
     }
     syncPaperPopScrim();
-    $("cardNoteThread").innerHTML = cardNoteThreadHtml(list);
     var c = L.counts(list);
     var repeat = L.repeatLabel(list.repeatDays);
+    paintFullness(list);
+    var meta = $("listMeta");
+    if (meta) {
+      var repeatText = repeat ? repeat + " · " : "";
+      meta.textContent = repeatText + c.open + " open" + (c.done ? " · " + c.done + " done" : "");
+    }
+    $("cardNoteThread").innerHTML = cardNoteThreadHtml(list);
     var items = L.isGroceryList(list) ? L.shopItems(list) : L.visibleItems(list.items);
     var skipped = L.isGroceryList(list)
       ? L.visibleItems(list.items).filter(function (it) { return it.usual === "no"; })
@@ -631,7 +661,7 @@
       skipped.forEach(function (it) { html += itemRow(list, it, false); });
       html += "</div>";
     }
-    $("itemList").innerHTML = html;
+    if (!dragState.active) $("itemList").innerHTML = html;
     var addPast = $("addPastBtn");
     if (addPast && window.TripPackingLogic) {
       var missing = list.category === "packing" ? window.TripPackingLogic.missingPast(state.data, list.id) : [];
@@ -1225,6 +1255,70 @@
   $("listTitle").addEventListener("change", function () {
     mutate(L.setListTitle(state.data, state.listId, $("listTitle").value));
   });
+
+  var fullRange = $("fullRange");
+  if (fullRange) {
+    fullRange.addEventListener("input", function () {
+      var label = $("fullValue");
+      if (label) label.textContent = fullRange.value;
+    });
+    fullRange.addEventListener("change", function () {
+      if (state.view !== "list" || !state.listId) return;
+      mutate(L.setListFullness(state.data, state.listId, fullRange.value));
+    });
+  }
+
+  function finishDrag(e) {
+    if (!dragState.active || !dragState.row) return;
+    if (e && e.pointerId !== dragState.pointerId) return;
+    var row = dragState.row;
+    var section = row.parentElement;
+    row.classList.remove("is-dragging");
+    dragState.active = false;
+    dragState.row = null;
+    if (!section) return;
+    var ids = [];
+    section.querySelectorAll(".item-row[data-item-id]").forEach(function (el) {
+      ids.push(el.getAttribute("data-item-id"));
+    });
+    if (state.listId && ids.length) mutate(L.reorderItems(state.data, state.listId, ids));
+  }
+
+  function moveDragRow(clientY) {
+    var row = dragState.row;
+    if (!row || !row.parentElement) return;
+    var section = row.parentElement;
+    var rows = section.querySelectorAll(".item-row[data-item-id]");
+    var before = null;
+    Array.prototype.forEach.call(rows, function (el) {
+      if (el === row || before) return;
+      var box = el.getBoundingClientRect();
+      if (clientY < box.top + box.height / 2) before = el;
+    });
+    if (before) section.insertBefore(row, before);
+    else section.appendChild(row);
+  }
+
+  document.addEventListener("pointerdown", function (e) {
+    var grip = e.target.closest && e.target.closest(".grip");
+    if (!grip || state.view !== "list") return;
+    if (e.button !== undefined && e.button !== 0) return;
+    var row = grip.closest(".item-row[data-item-id]");
+    if (!row || !row.parentElement) return;
+    dragState.active = true;
+    dragState.row = row;
+    dragState.pointerId = e.pointerId;
+    row.classList.add("is-dragging");
+    try { grip.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+    e.preventDefault();
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (!dragState.active || e.pointerId !== dragState.pointerId) return;
+    e.preventDefault();
+    moveDragRow(e.clientY);
+  });
+  document.addEventListener("pointerup", finishDrag);
+  document.addEventListener("pointercancel", finishDrag);
 
   $("cardNoteForm").addEventListener("submit", function (e) {
     e.preventDefault();

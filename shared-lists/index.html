@@ -8,15 +8,12 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Joint list" />
   <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#5c3b22" />
-  <!-- build: shared-lists-v20 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <meta name="theme-color" content="#eef1f4" />
+  <!-- build: shared-lists-v21 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <header class="app-header">
@@ -35,11 +32,14 @@
 
   <main>
     <section id="viewJoin" hidden>
-      <div class="card">
-        <p class="eyebrow">Joint list</p>
-        <h2>One list, on both phones</h2>
-        <p>Sign in with Cursor. Add lists and items here, including a packing trip. On each packing item, tap Where and say the last place you saw it. The other phone sees that comment.</p>
-        <p class="field-hint" id="codeHint">Opening the list…</p>
+      <div class="card join-card">
+        <div class="card-photo" aria-hidden="true"></div>
+        <div class="card-copy">
+          <p class="eyebrow">Joint list</p>
+          <h2>One list, on both phones</h2>
+          <p>Sign in with Cursor. Add lists and items here, including a packing trip. On each packing item, tap Where and say the last place you saw it. The other phone sees that comment.</p>
+          <p class="field-hint" id="codeHint">Opening the list…</p>
+        </div>
       </div>
     </section>
 
@@ -57,19 +57,36 @@
     <section id="viewList" hidden>
       <button type="button" class="back-to-desk" id="backLists">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-        <span>Back to all notes</span>
+        <span>All lists</span>
       </button>
-      <div id="paper" class="paper tone-butter paper-small">
-      <div class="paper-tools">
-        <button type="button" class="activity-mark" id="activityMark" aria-label="Activity on this note" aria-expanded="false" aria-controls="activityPop">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14h3l2-7 4 14 2-7h5"/></svg>
-        </button>
-        <button type="button" class="color-mark swatch-butter" id="colorMark" aria-label="Change note color" aria-expanded="false" aria-controls="colorPop"></button>
+      <div id="paper" class="paper tone-butter">
+        <div class="card-photo" aria-hidden="true"></div>
+        <div class="paper-main">
+          <div class="paper-tools">
+            <button type="button" class="activity-mark" id="activityMark" aria-label="Activity on this note" aria-expanded="false" aria-controls="activityPop">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 14h3l2-7 4 14 2-7h5"/></svg>
+            </button>
+            <button type="button" class="color-mark swatch-butter" id="colorMark" aria-label="Change note color" aria-expanded="false" aria-controls="colorPop"></button>
+          </div>
+          <label class="sr-only" for="listTitle">List name</label>
+          <input id="listTitle" class="title-input title-input-full" type="text" maxlength="80" placeholder="List name" autocomplete="off" />
+          <p id="listMeta" class="list-meta"></p>
+          <div id="activityPop" class="activity-pop" hidden role="dialog" aria-label="Activity"></div>
+          <div id="colorPop" class="color-pop" hidden role="dialog" aria-label="Note colors"></div>
+        </div>
+        <button type="button" class="paper-pop-scrim" id="paperPopScrim" hidden tabindex="-1" aria-label="Close panel"></button>
       </div>
-      <label class="sr-only" for="listTitle">List name</label>
-      <input id="listTitle" class="title-input title-input-full" type="text" maxlength="80" placeholder="List name" autocomplete="off" />
-      <div id="activityPop" class="activity-pop" hidden role="dialog" aria-label="Activity"></div>
-      <div id="colorPop" class="color-pop" hidden role="dialog" aria-label="Note colors"></div>
+      <label class="full-slider">
+        <span class="full-slider-label">How full</span>
+        <strong class="full-slider-value" id="fullValue">0</strong>
+        <input id="fullRange" type="range" min="0" max="100" value="0" aria-label="How full" />
+      </label>
+      <p class="drag-hint">Hold a row and drag it.</p>
+      <form id="addForm" class="add-row">
+        <input id="addInput" type="text" maxlength="140" placeholder="Add an item" autocomplete="off" enterkeyhint="done" />
+        <button type="submit" class="add-btn" aria-label="Add item">+</button>
+      </form>
+      <div id="itemList"></div>
       <div class="card-notes-block">
         <p class="field-label">Comments</p>
         <div id="cardNoteThread" class="card-note-thread" aria-live="polite"></div>
@@ -81,18 +98,11 @@
           <button type="submit" class="btn btn-secondary card-note-post">Post comment</button>
         </form>
       </div>
-      <form id="addForm" class="add-row">
-        <input id="addInput" type="text" maxlength="140" placeholder="Add an item" autocomplete="off" enterkeyhint="done" />
-        <button type="submit" class="add-btn" aria-label="Add item">+</button>
-      </form>
-      <div id="itemList"></div>
       <div id="historyBlock"></div>
       <button type="button" class="btn btn-secondary" id="addPastBtn" data-action="add-past-to-list" hidden>Add from past packed</button>
       <div class="list-actions">
         <button type="button" class="btn btn-secondary" id="copyListBtn">Copy list</button>
         <button type="button" class="btn btn-quiet danger-text" id="deleteListBtn">Delete list</button>
-      </div>
-      <button type="button" class="paper-pop-scrim" id="paperPopScrim" hidden tabindex="-1" aria-label="Close panel"></button>
       </div>
     </section>
   </main>
@@ -102,11 +112,11 @@
     <div class="sheet-card" id="sheetBody" role="dialog" aria-modal="true"></div>
   </div>
   <div id="toast" class="toast" hidden></div>
-  <footer class="app-version-footer"><p class="app-version" aria-label="App version">v20 · Nov 30, 2026</p></footer>
+  <footer class="app-version-footer"><p class="app-version" aria-label="App version">v21 · Dec 4, 2026</p></footer>
 
-  <script src="logic.js?v=20"></script>
-  <script src="../trip-packing/logic.js?v=20"></script>
-  <script src="app.js?v=20"></script>
+  <script src="logic.js?v=21"></script>
+  <script src="../trip-packing/logic.js?v=21"></script>
+  <script src="app.js?v=21"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
