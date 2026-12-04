@@ -1302,6 +1302,7 @@
       mode.map = L.map(cfg.mapId, {
         zoomControl: false,
         attributionControl: true,
+        preferCanvas: true,
         minZoom: PhillyWalkMap.minZoom,
         maxZoom: 19,
         maxBounds: PhillyWalkMap.panLatLngBounds(),
@@ -1319,9 +1320,6 @@
         onError: function (msg) { toast(msg); }
       });
       mode.map.on('click', function (e) { mode.mapClick(e); });
-      mode.map.on('moveend', function () {
-        if (!hereActive() && !plan.active) renderPins();
-      });
     }
 
     function searchQuery() {
@@ -1340,20 +1338,11 @@
       if (!mode.layer) return;
       mode.layer.clearLayers();
       var active = hereActive();
-      var bounds = (!plan.active && !active && mode.map && mode.map.getBounds) ? mode.map.getBounds().pad(0.25) : null;
       var list = filteredPlaces().filter(function (p) {
         if (plan.active) return planWithin(p.lat, p.lng);
         if (active) return mode.here.isWithin(p.lat, p.lng);
-        return !bounds || bounds.contains([p.lat, p.lng]);
+        return true;
       });
-      if (!plan.active && !active && list.length > 220 && mode.map) {
-        var center = mode.map.getCenter();
-        list.forEach(function (p) {
-          p._viewM = PhillyWalkMap.haversineMeters(center.lat, center.lng, p.lat, p.lng);
-        });
-        list.sort(function (a, b) { return a._viewM - b._viewM; });
-        list = list.slice(0, 220);
-      }
       list.forEach(function (p) {
         var pin = addPlacePin([p.lat, p.lng], {
           place: p,
