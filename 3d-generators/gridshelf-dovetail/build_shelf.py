@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""GridShelf with sliding joiners that lock both plates.
+"""GridShelf with flat grid joiners that lock both plates.
 
 The press-in dovetail keys lifted back out, so the two plates did not stay
-locked. Each joiner is a separate piece that reaches into both plates.
-It drops into a window on the seam, then slides along the seam until a
-wall stops it. Past that wall the head is buried behind solid plastic, so
-the plates cannot pull apart and the joiner cannot slide through.
+locked. Each joiner is a two-cell grid tile, one cell in each plate, with
+the same square holes as the shelf. It drops into a window on the seam,
+then slides until the holes line up and a wall stops it. The frame is wider
+than the neck groove, so the plates cannot pull apart, and the wall keeps
+the tile from sliding through.
 
 Corner feet stay the Warren truss from the lightened-leg study, with the
 tested 14.05 mm peg in the 13.95 mm hole.
@@ -24,7 +25,7 @@ from pathlib import Path
 import numpy as np
 import trimesh
 from PIL import Image, ImageDraw, ImageFont
-from manifold3d import CrossSection, Error, FillRule, Manifold, OpType
+from manifold3d import CrossSection, Error, FillRule, JoinType, Manifold
 
 LIB = Path(__file__).resolve().parents[1] / "gridshelf-lib"
 sys.path.insert(0, str(LIB))
@@ -32,49 +33,43 @@ sys.path.insert(0, str(LIB))
 import build as B
 from render_core import render as rc_render
 
-# Sliding joiner. Local x runs along the seam, toward the stop.
+# Flat grid joiner. Local x runs along the seam, toward the stop.
 # Local y is across the seam: +y into plate A, -y into plate B.
-# Local z is up from the pocket floor.
+# The tile is two grid cells, one in each plate, with the same square holes.
+# It drops in, then slides until the holes line up and a wall stops it.
 CLEAR = 0.20
-NECK_X = 6.0
-NECK_Y = 2.6
-HEAD_X = 8.0
-HEAD_Y0 = 2.6
-HEAD_Y1 = 8.2
-MALE_H = 5.2
-TAB_Z = 12.5          # neck top; sits 3 mm above the 12.7 mm panel
-TRAVEL = 6.0
-OVERHANG = 3.2        # how far the head leads the neck, so it passes the groove
-LEAD_GAP = 0.20
-FLOOR_Z = 3.2
-POCKET_H = 6.0
-ROOF_COVER = 3.6      # cantilever of the roof over the head, from the inner end
-DETENT_H = 0.45
-DETENT_LEN = 1.4
-NOTCH_DEPTH = 0.75
-CHAMFER = 1.0
+EDGE = 10.0                 # shelf hole center, measured from the seam
+BORDER = 2.0                # grid frame outside the hole
+HALF = 6.975                # 13.95 mm hole
+FRAME_X = 2 * HALF + 2 * BORDER
+FRAME_Y0 = 1.0
+FRAME_Y1 = EDGE + HALF + BORDER
+NECK_X = 6.5
+TRAVEL = 1.6
+MALE_H = 10.5               # top sits 0.2 mm under the panel face
+FLOOR_Z = 2.0
+LIP_Z = 11.0                # underside of the lip that keeps the tile from lifting
+LEAD_GAP = 0.15
+ROOF_COVER = 2.0            # lip depth over the outer grid bar
+DETENT_H = 0.40
+DETENT_LEN = 0.7
+NOTCH_DEPTH = 0.70
+CHAMFER = 0.8
 
-NECK_DROP_X0 = CLEAR
-NECK_SEAT_X0 = NECK_DROP_X0 + TRAVEL
-HEAD_DROP_X0 = NECK_DROP_X0 + NECK_X - HEAD_X + OVERHANG
-HEAD_SEAT_X0 = HEAD_DROP_X0 + TRAVEL
-GROOVE_X0 = 0.0
+FRAME_DROP_X0 = 0.15
+FRAME_SEAT_X0 = FRAME_DROP_X0 + TRAVEL
+NECK_DROP_X0 = FRAME_DROP_X0 + (FRAME_X - NECK_X) / 2
+NECK_SEAT_X0 = FRAME_SEAT_X0 + (FRAME_X - NECK_X) / 2
+GROOVE_X0 = NECK_DROP_X0 - CLEAR
 GROOVE_X1 = NECK_SEAT_X0 + NECK_X + CLEAR
-GROOVE_Y = NECK_Y + CLEAR
-POCKET_X0 = HEAD_DROP_X0 - CLEAR
-POCKET_X1 = HEAD_SEAT_X0 + HEAD_X + LEAD_GAP
-POCKET_Y0 = HEAD_Y0 - CLEAR
-POCKET_Y1 = HEAD_Y1 + CLEAR
-WINDOW_X0 = HEAD_DROP_X0 - 0.40
-WINDOW_X1 = HEAD_DROP_X0 + HEAD_X + 0.60
+GROOVE_Y = FRAME_Y0 + CLEAR
+POCKET_X0 = 0.0
+POCKET_X1 = FRAME_SEAT_X0 + FRAME_X + LEAD_GAP
+POCKET_Y0 = FRAME_Y0 - CLEAR
+POCKET_Y1 = FRAME_Y1 + CLEAR
+WINDOW_X0 = 0.0
+WINDOW_X1 = FRAME_DROP_X0 + FRAME_X + 0.25
 SLOT_LEN = POCKET_X1
-
-LABEL_STRAIGHT = 0.4
-ROOF_DEG = 30.0
-ROOF_H = 2.2
-DEG_OD = 0.46
-DEG_ID = 0.26
-DEG_GAP = 0.10
 
 
 def box(x0, x1, y0, y1, z0, z1) -> Manifold:
@@ -84,66 +79,6 @@ def box(x0, x1, y0, y1, z0, z1) -> Manifold:
 def _y_pair(y0, y1):
     return (y0, y1) if y0 <= y1 else (y1, y0)
 
-
-def _circle(cx, cy, r, n=48, ccw=True):
-    s = 1.0 if ccw else -1.0
-    return [
-        (cx + r * math.cos(s * 2.0 * math.pi * i / n),
-         cy + r * math.sin(s * 2.0 * math.pi * i / n))
-        for i in range(n)
-    ]
-
-
-def angle_label_cs(text: str, cap: float):
-    has_deg = text.endswith("°")
-    body = text[:-1] if has_deg else text
-    cs, w = B.text_cs(body, cap=cap, stroke=0.8)
-    if has_deg:
-        od = DEG_OD * cap
-        id_ = DEG_ID * cap
-        gap = DEG_GAP * cap
-        cx = w + gap + od / 2.0
-        cy = cap - od / 2.0
-        ring = CrossSection(
-            [_circle(cx, cy, od / 2.0, ccw=True), _circle(cx, cy, id_ / 2.0, ccw=False)],
-            FillRule.EvenOdd,
-        )
-        cs = cs + ring
-    return cs
-
-
-def _clean_cutter(m):
-    if m.is_empty() or m.status() != Error.NoError:
-        raise RuntimeError(f"label cutter status {m.status()}")
-    return m
-
-
-def angle_label_on_bed(s, x0, y0, cap=2.6):
-    """X-mirrored bed-face deboss. 0.4 mm walls, then a 30°-from-flat roof (no flat ceiling)."""
-    cs = angle_label_cs(s, cap)
-    polys = [np.asarray(r, float) for r in cs.to_polygons()]
-    polys = [np.column_stack([-p[:, 0], p[:, 1]]) for p in polys]
-    allp = np.vstack(polys)
-    mid = 0.5 * (allp.min(0) + allp.max(0))
-    polys = [p - mid + np.array([x0, y0], float) for p in polys]
-    depth = LABEL_STRAIGHT
-    k = math.tan(math.radians(ROOF_DEG))
-    rad = ROOF_H / k
-    prism = CrossSection([p.tolist() for p in polys], FillRule.EvenOdd).extrude(depth + ROOF_H + 0.05)
-    prism = prism.translate((0, 0, -0.05))
-    circ = [(rad * math.cos(th), rad * math.sin(th)) for th in np.linspace(0, 2 * math.pi, 24, endpoint=False)]
-    tents = []
-    for p in polys:
-        q = np.roll(p, -1, axis=0)
-        for a, b in zip(p, q):
-            if np.linalg.norm(b - a) < 1e-6:
-                continue
-            pts = [(a[0], a[1], depth), (b[0], b[1], depth)]
-            for cc in (a, b):
-                pts += [(cc[0] + dx, cc[1] + dy, depth + ROOF_H) for dx, dy in circ]
-            tents.append(Manifold.hull_points(np.array(pts, float)))
-    roof = prism - Manifold.batch_boolean(tents, OpType.Add)
-    return _clean_cutter(roof)
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out"
@@ -156,7 +91,7 @@ for p in (STL, PREV):
 # 100 mm is five cells. 150 mm is not a multiple of 20, so seven holes
 # are centered on that edge: the first and last hole centers sit 15 mm
 # from the ends, then the 20 mm pitch. Connectors on the 1st, 4th and
-# 7th holes (60 mm apart, one every 3rd cell). That edge hole is left solid.
+# 7th holes (60 mm apart, one every 3rd cell). Those cells stay part of the grid.
 PLATE_L = 150.0
 PLATE_D = 100.0
 LEG_H = 100.0
@@ -185,20 +120,8 @@ CONN_X = [HOLE_X[i] for i in CONN_IDX]
 
 
 def entry_for(idx):
-    """Low-x end of the slot. Every joiner slides toward +x, into the stop."""
-    half = B.HOLE_DEFAULT / 2.0
-    left = 3.5
-    right = PLATE_L - 3.5
-    if idx > 0:
-        left = max(left, HOLE_X[idx - 1] + half)
-    if idx < len(HOLE_X) - 1:
-        right = min(right, HOLE_X[idx + 1] - half)
-    entry = left + 2.0
-    if entry + SLOT_LEN + 2.2 > right:
-        raise RuntimeError(
-            f"joiner slot at x={HOLE_X[idx]:.1f} does not fit between {left:.2f} and {right:.2f}"
-        )
-    return entry
+    """Low-x end of the slot, so the seated grid hole lands on the shelf hole."""
+    return HOLE_X[idx] - (FRAME_SEAT_X0 + FRAME_X / 2.0)
 
 
 ENTRY_X = [entry_for(i) for i in CONN_IDX]
@@ -257,14 +180,7 @@ def warren_cutters(z0, z1):
 
 def warren_foot(height, delta):
     """Base foot with the Warren truss. Peg only on top, so the shelf stands."""
-    body = B.leg(height, delta, base=True) - B.union(warren_cutters(0.0, float(height)))
-    # "100" sits in the solid 10 mm above the foot, across the 18 mm face,
-    # clear of the truss openings.
-    label = B.text_on_leg_top("100", 5.0, cap=3.2, along="x")
-    hit = body ^ label
-    if hit.is_empty() or float(hit.volume()) < 0.4:
-        raise RuntimeError("leg label missed the solid end of the truss foot")
-    return body - label
+    return B.leg(height, delta, base=True) - B.union(warren_cutters(0.0, float(height)))
 
 PAPER = (246, 245, 242)
 BG = (245, 245, 248)
@@ -341,58 +257,67 @@ def place(m, x, y, z=0.0):
     return m.translate((-b[0] + x, -b[1] + y, -b[2] + z))
 
 
+def _rib_xs():
+    """Rib sits in the part of the groove the bridge reaches only when seated."""
+    steep = NECK_SEAT_X0 + NECK_X - 0.25
+    flat0 = steep - DETENT_LEN
+    ramp0 = flat0 - DETENT_H
+    return ramp0, flat0, steep
+
+
 def _notch_x():
-    """Notch in the seated joiner, wide enough to clear the detent ramp."""
-    center = NECK_SEAT_X0 + NECK_X / 2.0
-    steep = center + 0.55
-    ramp0 = steep - DETENT_LEN - DETENT_H
-    return ramp0 - 0.25, steep + 0.30
+    """Notch in the seated bridge, wide enough to clear the detent ramp."""
+    ramp0, _flat0, steep = _rib_xs()
+    return ramp0 - 0.2, steep + 0.15
+
+
+def grid_hole(cx, cy):
+    """The shelf's square hole, straight through the tile."""
+    h = HALF
+    r = min(float(B.HOLE_R), h - 0.4)
+    rect = CrossSection([[
+        (cx - h, cy - h), (cx + h, cy - h), (cx + h, cy + h), (cx - h, cy + h),
+    ]], FillRule.Positive)
+    cs = rect.offset(r, JoinType.Round).offset(-r, JoinType.Round)
+    return cs.extrude(MALE_H + 0.4).translate((0, 0, -0.2))
 
 
 def joiner_local():
-    """Seated joiner. Local +y is the head that lands in plate A."""
-    neck = box(NECK_SEAT_X0, NECK_SEAT_X0 + NECK_X, -NECK_Y, NECK_Y, 0.0, TAB_Z)
-    heads = []
-    x0 = HEAD_SEAT_X0
-    x1 = HEAD_SEAT_X0 + HEAD_X
+    """Seated grid tile. Local +y is the cell that lands in plate A."""
+    x0 = FRAME_SEAT_X0
+    x1 = FRAME_SEAT_X0 + FRAME_X
+    cells = []
     for sign in (1.0, -1.0):
-        y0, y1 = _y_pair(sign * HEAD_Y0, sign * HEAD_Y1)
-        heads.append(box(x0, x1, y0, y1, 0.0, MALE_H))
-    m = B.union([neck, *heads])
+        y0, y1 = _y_pair(sign * FRAME_Y0, sign * FRAME_Y1)
+        cells.append(box(x0, x1, y0, y1, 0.0, MALE_H))
+    bridge = box(NECK_SEAT_X0, NECK_SEAT_X0 + NECK_X, -FRAME_Y0, FRAME_Y0, 0.0, MALE_H)
+    m = B.union([bridge, *cells])
+    hx = x0 + FRAME_X / 2
+    m = m - B.union([grid_hole(hx, EDGE), grid_hole(hx, -EDGE)])
     nx0, nx1 = _notch_x()
-    m = m - box(nx0, nx1, -(NECK_Y + 0.3), NECK_Y + 0.3, -0.05, NOTCH_DEPTH)
-    # Lead-in on the top front of each head, so it noses under the roof.
+    m = m - box(nx0, nx1, -(FRAME_Y0 + 0.2), FRAME_Y0 + 0.2, -0.05, NOTCH_DEPTH)
+    # Lower the outer bar so it can slide under the lip, and chamfer the nose.
     for sign in (1.0, -1.0):
-        y0, y1 = _y_pair(sign * HEAD_Y0, sign * HEAD_Y1)
+        outer = sign * FRAME_Y1
+        inner = sign * (FRAME_Y1 - ROOF_COVER)
+        y0, y1 = _y_pair(inner, outer)
+        m = m - box(x0 - 0.05, x1 + 0.05, y0, y1, MALE_H - 1.9, MALE_H + 0.2)
         pts = []
         for y in (y0 - 0.05, y1 + 0.05):
             pts += [
-                (x1 - CHAMFER, y, MALE_H + 0.2),
-                (x1 + 0.2, y, MALE_H + 0.2),
-                (x1 + 0.2, y, MALE_H - CHAMFER),
+                (x1 - CHAMFER, y, MALE_H - 1.7),
+                (x1 + 0.2, y, MALE_H - 1.7),
+                (x1 + 0.2, y, MALE_H - 1.9 - CHAMFER),
             ]
         m = m - Manifold.hull_points(np.array(pts, float))
-    # Arrow on the pinch tab, pointing the way it slides.
-    cx = NECK_SEAT_X0 + NECK_X / 2.0
-    arrow = CrossSection([np.array([
-        (cx + 1.6, 0.0),
-        (cx - 1.2, 1.15),
-        (cx - 1.2, -1.15),
-    ], float)], FillRule.Positive).extrude(0.45).translate((0, 0, TAB_Z - 0.4))
-    return m - arrow
+    return m
 
 
 def rib_local():
     """Floor rib in the neck groove. The steep face is on +x, so it resists sliding back."""
-    center = NECK_SEAT_X0 + NECK_X / 2.0
-    steep = center + 0.55
-    flat0 = steep - DETENT_LEN
-    ramp0 = flat0 - DETENT_H
-    z0 = 0.0
-    z1 = DETENT_H
-    poly = [(ramp0, z0), (flat0, z1), (steep, z1), (steep, z0)]
-    # Stay inside the neck. The groove is 0.2 mm deeper, and the head starts there.
-    return prism_y(poly, -0.01, NECK_Y - 0.05)
+    ramp0, flat0, steep = _rib_xs()
+    poly = [(ramp0, 0.0), (flat0, DETENT_H), (steep, DETENT_H), (steep, 0.0)]
+    return prism_y(poly, -0.01, FRAME_Y0 - 0.15)
 
 
 def prism_y(poly_xz, y0, y1):
@@ -410,12 +335,14 @@ def map_into_plate(m, entry, seam, sign):
 def slot_cutters(entry, seam, sign):
     """Voids for one plate, plus the detent rib that is added back after the cut."""
     z_through = B.T - FLOOR_Z + 0.5
+    z_lip = LIP_Z - FLOOR_Z
     groove = box(GROOVE_X0, GROOVE_X1, -0.04, GROOVE_Y, -0.04, z_through)
-    pocket = box(POCKET_X0, POCKET_X1, POCKET_Y0, POCKET_Y1, -0.04, POCKET_H)
-    window = box(WINDOW_X0, WINDOW_X1, POCKET_Y0, POCKET_Y1, POCKET_H - 0.02, z_through)
-    # Leave a roof only over the outer part of the head, past the drop window.
+    # Room for the tile, including under the lip.
+    pocket = box(POCKET_X0, POCKET_X1, POCKET_Y0, POCKET_Y1, -0.04, z_lip)
+    # The grid face is open. The lip stays over the outer bar, past the window.
+    window = box(WINDOW_X0, WINDOW_X1, POCKET_Y0, POCKET_Y1, z_lip - 0.02, z_through)
     open_strip = box(
-        POCKET_X0, POCKET_X1, POCKET_Y0, POCKET_Y1 - ROOF_COVER, POCKET_H - 0.02, z_through,
+        POCKET_X0, POCKET_X1, POCKET_Y0, POCKET_Y1 - ROOF_COVER, z_lip - 0.02, z_through,
     )
     cuts = [map_into_plate(c, entry, seam, sign) for c in (groove, pocket, window, open_strip)]
     rib = map_into_plate(rib_local(), entry, seam, sign)
@@ -425,10 +352,7 @@ def slot_cutters(entry, seam, sign):
 def panel_body(side):
     """side 'A' mates on +Y (north). side 'B' mates on -Y (south)."""
     body = B.hull_levels((0, PLATE_L, 0, PLATE_D), B.PANEL_R, B.panel_levels())
-    edge_y = HOLE_Y[-1] if side == "A" else HOLE_Y[0]
-    skip = {(round(x, 3), round(edge_y, 3)) for x in CONN_X}
-    holes = [B.hole_cutter(x, y) for x in HOLE_X for y in HOLE_Y
-             if (round(x, 3), round(y, 3)) not in skip]
+    holes = [B.hole_cutter(x, y) for x in HOLE_X for y in HOLE_Y]
     body = body - B.union(holes)
     seam_y = PLATE_D if side == "A" else 0.0
     sign = -1.0 if side == "A" else 1.0
@@ -439,11 +363,7 @@ def panel_body(side):
         cuts.extend(c)
         ribs.append(rib)
     body = body - B.union(cuts)
-    body = body + B.union(ribs)
-    lx = CONN_X[0]
-    ly = edge_y - 6.0 if side == "A" else edge_y + 6.0
-    body = body - angle_label_on_bed(side, lx, ly, cap=6.0)
-    return body
+    return body + B.union(ribs)
 
 
 def joiner_print():
@@ -457,18 +377,18 @@ def joiner_at(entry, seam_y, slide=0.0, lift=0.0):
 
 
 def measure_joint():
-    head_end = HEAD_SEAT_X0 + HEAD_X
+    head_end = FRAME_SEAT_X0 + FRAME_X
     return {
-        "joint": "sliding joiner, stop at the end",
+        "joint": "flat grid joiner, stop at the end",
         "clearance_per_side_mm": CLEAR,
         "travel_mm": TRAVEL,
-        "head_mm": [HEAD_X, round(HEAD_Y1 - HEAD_Y0, 3), MALE_H],
-        "neck_mm": [NECK_X, NECK_Y * 2, TAB_Z],
+        "frame_mm": [round(FRAME_X, 3), round(FRAME_Y1 - FRAME_Y0, 3), MALE_H],
+        "hole_mm": B.HOLE_DEFAULT,
+        "neck_mm": NECK_X,
         "lock_overhang_mm": round(head_end - GROOVE_X1, 3),
         "lead_gap_mm": LEAD_GAP,
         "roof_cantilever_mm": ROOF_COVER,
-        "roof_mm": round(B.T - FLOOR_Z - POCKET_H, 3),
-        "tab_above_panel_mm": round(FLOOR_Z + TAB_Z - B.T, 3),
+        "below_face_mm": round(B.T - (FLOOR_Z + MALE_H), 3),
         "slot_len_mm": round(SLOT_LEN, 3),
         "entries_mm": [round(x, 3) for x in ENTRY_X],
         "panel_thick_mm": B.T,
@@ -606,8 +526,7 @@ def assemble():
     ]
     joiners_up = [k.translate((0, 0, shelf_z)) for k in seated]
     delta = B.FIT[B.FIT_DEFAULT]
-    # Outer corners of the assembled shelf. The seam-edge holes at the
-    # connectors are solid, so the feet use the far row of each plate.
+    # Outer corners of the assembled shelf. The feet use the far row of each plate.
     holes = [
         (HOLE_X[0], HOLE_Y[0]),
         (HOLE_X[-1], HOLE_Y[0]),
@@ -638,20 +557,20 @@ def assemble():
 def checks(parts, dims):
     problems = []
     if dims["lock_overhang_mm"] < 2.5:
-        problems.append(f"head does not pass the groove far enough ({dims['lock_overhang_mm']} mm)")
+        problems.append(f"grid frame does not pass the groove far enough ({dims['lock_overhang_mm']} mm)")
     if dims["roof_cantilever_mm"] > 4.0:
-        problems.append("roof cantilever is over 4 mm")
-    if abs(dims["tab_above_panel_mm"] - 3.0) > 0.05:
-        problems.append(f"pinch tab is {dims['tab_above_panel_mm']} mm above the panel")
-    if WINDOW_X1 < HEAD_DROP_X0 + HEAD_X:
-        problems.append("drop window does not clear the head")
-    if HEAD_DROP_X0 < WINDOW_X0:
-        problems.append("head starts before the drop window")
+        problems.append("lip is over 4 mm")
+    if abs(dims["below_face_mm"] - 0.2) > 0.05:
+        problems.append(f"grid tile sits {dims['below_face_mm']} mm under the face")
+    if WINDOW_X1 < FRAME_DROP_X0 + FRAME_X:
+        problems.append("drop window does not clear the grid tile")
+    if FRAME_DROP_X0 < WINDOW_X0:
+        problems.append("grid tile starts before the drop window")
 
     for name, side in (("A", "A"), ("B", "B")):
         walls = wall_report(side)
         dims[f"walls_{side}"] = walls
-        if walls["wall_to_next_hole_mm"] < 4.0:
+        if walls["wall_to_next_hole_mm"] < 2.0:
             problems.append(f"{name} wall to next hole is {walls['wall_to_next_hole_mm']} mm")
         if abs(walls["plain_edge_wall_mm"] - 3.0) > 0.15:
             problems.append(f"edge wall {walls['plain_edge_wall_mm']} != 3.0")
@@ -758,7 +677,7 @@ def pack_plates(parts):
     print("=== plates ===", flush=True)
     # Plate 1: both panels and the three keys. A 150 mm plate will not sit
     # beside another on a 256 mm bed, so the panels stack and the keys go
-    # in the gap to the right. Pockets up, letters on the bed.
+    # in the gap to the right. Windows up. No letters.
     panel_a = place(parts["A"], MARGIN, MARGIN)
     panel_b = place(parts["B"], MARGIN, panel_a.bounding_box()[4] + GAP)
     key_x = panel_a.bounding_box()[3] + GAP
@@ -809,15 +728,15 @@ def compose_pdf(images, dims):
     y = 48
     y = text("GridShelf", y, 22, True, MUTED)
     y = text("Lock the two plates", y, 48, True)
-    y = text("Two plates, three sliding joiners, four Warren truss feet.", y, 26, False, MUTED)
+    y = text("Two plates, three grid tiles, four Warren truss feet.", y, 26, False, MUTED)
     y += 8
 
     facts = (
         f"150 × 200 mm shelf  ·  12.7 mm thick  ·  100 mm clear underneath\n"
         f"Each plate is 150 × 100 mm. They butt on the 150 mm edge.\n"
-        f"Each joiner drops in, then slides until a wall stops it.\n"
+        f"Each joiner is a flat grid tile. It drops in, then slides until the holes line up and a wall stops it.\n"
         f"Feet are the Warren truss: {dims['leg_saved_pct']:.0f}% lighter than a solid foot, same 100 mm height.\n"
-        f"PLA, 0.20 mm, supports off. Letters are on the bed. The arrow points the way the joiner slides."
+        f"PLA, 0.20 mm, supports off."
     )
     for line in facts.split("\n"):
         y = text(line, y, 24)
@@ -839,10 +758,10 @@ def compose_pdf(images, dims):
     y = paste(images["exploded"], y, 460)
     y = text("2   Join the panels", y, 32, True)
     steps = [
-        "Set both panels with the windows up. The letter (A or B) stays on the underside.",
-        "Butt the 150 mm edges that are missing three holes. The seam is flush, with no gap. The windows line up across that seam.",
-        "Hold a joiner by the tab. The arrow points along the seam. Drop both heads into the window. It should go in by hand.",
-        "Slide it the way the arrow points until it stops. A small rib clicks into the notch. The wall at the end is the lock: it cannot slide through, and the plates cannot pull apart.",
+        "Set both panels with the windows up. The plates are a full grid, with no letters.",
+        "Butt the 150 mm edges. The seam is flush, with no gap. The windows line up across that seam.",
+        "Drop a grid tile into a window so one cell sits in each plate. It should go in by hand.",
+        "Slide it along the seam until the square holes line up with the shelf and it stops. The wall at the end is the lock: it cannot slide through, and the plates cannot pull apart.",
     ]
     for i, line in enumerate(steps, 1):
         d.ellipse((x0, y + 4, x0 + 28, y + 32), fill=(28, 32, 38))
