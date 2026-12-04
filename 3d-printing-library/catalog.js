@@ -21,6 +21,18 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        id: "closet-cubby",
+        title: "Closet cubby",
+        blurb: "A bin for a wire closet shelf. Type the width, depth, height, and the front rod, then download the STL. The hooks drop over the rod.",
+        added: "2026-12-03T23:40:00-05:00",
+        updated: "2026-12-03T23:40:00-05:00",
+        thumb: "bin",
+        image: CDN + "closet-cubby/thumb.png",
+        designer: designer("cursor/closet-cubby-4eba", "closet-cubby"),
+        links: {},
+        files: []
+      },
+      {
         id: "gridshelf",
         title: "GridShelf",
         blurb: "One shelf page. Print the dovetail test and the leg-and-hole test first, then set the clearance. Clearance is the leg length, not including the peg.",
