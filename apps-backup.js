@@ -2405,19 +2405,32 @@
     show: "status",
     spring: "still",
     lift: "soft",
+    start: "phone",
   };
   var STYLE_LAB_CHOICES = {
-    paper: { warm: 1, cool: 1, dotted: 1, white: 1 },
-    accent: { terracotta: 1, violet: 1, green: 1, blue: 1, ink: 1 },
+    paper: { guide: 1, warm: 1, cool: 1, dotted: 1, white: 1 },
+    accent: { guide: 1, terracotta: 1, violet: 1, green: 1, blue: 1, ink: 1 },
     density: { cozy: 1, tight: 1 },
     picture: { photo: 1, icon: 1, none: 1 },
-    corners: { soft: 1, round: 1, sharp: 1 },
-    type: { system: 1, serif: 1 },
+    corners: { soft: 1, small: 1, round: 1, sharp: 1 },
+    type: { system: 1, serif: 1, rounded: 1 },
     motion: { press: 1, slider: 1, drag: 1, both: 1 },
     show: { status: 1, dots: 1, week: 1, checks: 1, lines: 1, hours: 1, names: 1 },
     spring: { still: 1, soft: 1, bouncy: 1, snappy: 1 },
     lift: { none: 1, soft: 1, raised: 1 },
+    start: {
+      phone: 1, apple: 1, material: 1, govuk: 1, ft: 1, duolingo: 1, carbon: 1,
+      mailchimp: 1, polaris: 1, wise: 1, guardian: 1, primer: 1, uswds: 1,
+    },
   };
+
+  // A guide's paper and accent only mean something while that guide is the start.
+  function settleStyleLabStart(look) {
+    if (look.start !== "phone") return look;
+    if (look.paper === "guide") look.paper = STYLE_LAB_BASE.paper;
+    if (look.accent === "guide") look.accent = STYLE_LAB_BASE.accent;
+    return look;
+  }
 
   function cleanStyleLab(data) {
     if (!data || typeof data !== "object" || !data.current || typeof data.current !== "object") return null;
@@ -2426,6 +2439,7 @@
       var value = data.current[key];
       current[key] = STYLE_LAB_CHOICES[key][value] ? value : STYLE_LAB_BASE[key];
     });
+    settleStyleLabStart(current);
     var looks = (Array.isArray(data.looks) ? data.looks : []).map(function (look) {
       if (!look || typeof look.name !== "string" || !String(look.name).trim() || look.id == null) return null;
       var clean = {
@@ -2437,10 +2451,11 @@
         var value = look[key];
         clean[key] = STYLE_LAB_CHOICES[key][value] ? value : STYLE_LAB_BASE[key];
       });
+      settleStyleLabStart(clean);
       return clean.name ? clean : null;
     }).filter(Boolean).slice(-24);
     var question = "paper";
-    if (data.question && STYLE_LAB_CHOICES[data.question]) question = data.question;
+    if (data.question && data.question !== "start" && STYLE_LAB_CHOICES[data.question]) question = data.question;
     return {
       version: 1,
       app: "style-lab",
