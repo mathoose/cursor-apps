@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v5 -->
+  <!-- build: style-lab-v6 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <header class="top">
@@ -23,12 +23,21 @@
       </a>
       <div class="titles">
         <h1>Style Lab</h1>
-        <p class="sub">How the page tells you something.</p>
+        <p class="sub">Pick a square, then change any bubble.</p>
       </div>
     </div>
   </header>
 
   <main>
+    <section class="start" aria-labelledby="startTitle">
+      <div class="start-head">
+        <h2 id="startTitle">Start from a style guide <span id="guideCount" class="start-count"></span></h2>
+        <button type="button" id="moreGuides" class="more">Show 4 more</button>
+      </div>
+      <div id="guideGrid" class="guide-grid" role="radiogroup" aria-labelledby="startTitle"></div>
+      <p class="note"><span id="guideNote"></span> <a id="guideLink" class="guide-link" target="_blank" rel="noopener" hidden>Read the guide</a></p>
+    </section>
+
     <div class="studio">
     <section class="stage" aria-label="Sample page">
       <div id="sample" class="sample">
@@ -72,7 +81,7 @@
 
     <section class="saves" aria-labelledby="savesTitle">
       <h2 id="savesTitle">Saved looks</h2>
-      <p class="fine">Name a look you might use again. It stays on this phone.</p>
+      <p class="fine">Save a look to come back to it. You can keep up to 24. They stay on this phone.</p>
       <form id="saveForm" class="save-form" autocomplete="off">
         <label class="sr-only" for="lookName">Name this look</label>
         <input id="lookName" type="text" maxlength="40" placeholder="Cafe, poster, notebook…" enterkeyhint="done" />
@@ -84,7 +93,7 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

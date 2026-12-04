@@ -10,10 +10,142 @@
     motion: "press",
     show: "status",
     spring: "still",
-    lift: "soft"
+    lift: "soft",
+    start: "phone"
+  };
+
+  var FONTS = {
+    system: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+    serif: '"Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif',
+    rounded: 'ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif'
+  };
+
+  // Paper and accent colors come from each guide's public pages, checked Dec 4, 2026.
+  // Muted, border, and soft tones are close matches so the sample stays readable.
+  var GUIDES = {
+    apple: {
+      label: "Apple",
+      name: "Apple’s Human Interface Guidelines",
+      url: "https://developer.apple.com/design/human-interface-guidelines",
+      note: "Grouped lists on a gray page, system blue, the system font, and 44-point touch targets.",
+      paper: { phrase: "Apple’s grouped gray", bg: "#f2f2f7", surface: "#ffffff", ink: "#000000", muted: "#6e6e73", border: "#c6c6c8" },
+      accent: { phrase: "Apple’s system blue", hex: "#007aff", soft: "#e0efff", on: "#ffffff" },
+      look: { density: "cozy", corners: "small", type: "system", lift: "none", spring: "still" }
+    },
+    material: {
+      label: "Material 3",
+      name: "Google’s Material 3",
+      url: "https://m3.material.io",
+      note: "Google’s guide. Fully rounded buttons, a purple baseline color, and soft tonal surfaces.",
+      paper: { phrase: "Material’s near-white", bg: "#fffbfe", surface: "#ffffff", ink: "#1c1b1f", muted: "#625b71", border: "#e7e0ec" },
+      accent: { phrase: "Material’s baseline purple", hex: "#6750a4", soft: "#eaddff", on: "#ffffff" },
+      look: { density: "cozy", corners: "round", type: "system", lift: "soft", spring: "soft" }
+    },
+    govuk: {
+      label: "GOV.UK",
+      name: "the GOV.UK Design System",
+      url: "https://design-system.service.gov.uk",
+      note: "Square corners, a green button, and near-black text on white.",
+      paper: { phrase: "GOV.UK white", bg: "#ffffff", surface: "#f4f8fb", ink: "#0b0c0c", muted: "#484949", border: "#cecece" },
+      accent: { phrase: "GOV.UK green", hex: "#0f7a52", soft: "#cfe4dc", on: "#ffffff" },
+      look: { density: "cozy", corners: "sharp", type: "system", lift: "none", spring: "still" }
+    },
+    ft: {
+      label: "FT",
+      name: "the Financial Times’ Origami",
+      url: "https://o3.origami.ft.com",
+      note: "The FT’s pink paper, a serif for headlines, and teal for links.",
+      paper: { phrase: "FT pink", bg: "#fff1e5", surface: "#fff9f5", ink: "#33302e", muted: "#66605c", border: "#e6d9ce" },
+      accent: { phrase: "FT teal", hex: "#0d7680", soft: "#f2dfce", on: "#ffffff" },
+      look: { density: "cozy", corners: "sharp", type: "serif", lift: "none", spring: "still" }
+    },
+    duolingo: {
+      label: "Duolingo",
+      name: "Duolingo’s shape language",
+      url: "https://blog.duolingo.com/shape-language-duolingos-art-style/",
+      note: "Feather green on white, and rounded shapes with no points.",
+      paper: { phrase: "Duolingo white", bg: "#ffffff", surface: "#ffffff", ink: "#4b4b4b", muted: "#777777", border: "#e5e5e5" },
+      accent: { phrase: "Feather green", hex: "#58cc02", soft: "#d7ffb8", on: "#ffffff", text: "#3f9400" },
+      look: { density: "cozy", corners: "soft", type: "rounded", lift: "raised", spring: "bouncy" }
+    },
+    carbon: {
+      label: "Carbon",
+      name: "IBM’s Carbon",
+      url: "https://carbondesignsystem.com",
+      note: "IBM’s guide. Square corners, one blue, and gray layers in place of shadows.",
+      paper: { phrase: "Carbon white", bg: "#ffffff", surface: "#f4f4f4", ink: "#161616", muted: "#525252", border: "#e0e0e0" },
+      accent: { phrase: "Carbon’s Blue 60", hex: "#0f62fe", soft: "#d0e2ff", on: "#ffffff" },
+      look: { density: "tight", corners: "sharp", type: "system", lift: "none", spring: "still" }
+    },
+    mailchimp: {
+      label: "Mailchimp",
+      name: "Mailchimp’s brand guide",
+      url: "https://mailchimp.com/about/brand-assets/",
+      note: "Cavendish yellow, Peppercorn ink, and a serif called Means for headlines.",
+      paper: { phrase: "Mailchimp white", bg: "#ffffff", surface: "#f6f6f4", ink: "#241c15", muted: "#5d5245", border: "#dedddc" },
+      accent: { phrase: "Cavendish yellow", hex: "#ffe01b", soft: "#fff6b8", on: "#241c15", text: "#241c15" },
+      look: { density: "cozy", corners: "soft", type: "serif", lift: "none", spring: "still" }
+    },
+    polaris: {
+      label: "Polaris",
+      name: "Shopify’s Polaris",
+      url: "https://shopify.dev/docs/api/polaris",
+      note: "Shopify’s guide. White cards on a gray page, a near-black button, and 8 to 12px corners.",
+      paper: { phrase: "Polaris gray", bg: "#f1f1f1", surface: "#ffffff", ink: "#303030", muted: "#616161", border: "#e3e3e3" },
+      accent: { phrase: "Polaris near-black", hex: "#303030", soft: "#ebebeb", on: "#ffffff" },
+      look: { density: "tight", corners: "small", type: "system", lift: "soft", spring: "still" }
+    },
+    wise: {
+      label: "Wise",
+      name: "Wise’s design guide",
+      url: "https://wise.design",
+      note: "Bright Green on white, Forest Green for words on it, and pill buttons.",
+      paper: { phrase: "Wise white", bg: "#ffffff", surface: "#ecefeb", ink: "#0e0f0c", muted: "#454745", border: "#e2e2e1" },
+      accent: { phrase: "Wise’s Bright Green", hex: "#9fe870", soft: "#ecefeb", on: "#163300", text: "#163300" },
+      look: { density: "cozy", corners: "round", type: "system", lift: "none", spring: "still" }
+    },
+    guardian: {
+      label: "Guardian",
+      name: "the Guardian’s design guide",
+      url: "https://design.theguardian.com",
+      note: "Navy pill buttons, a serif for headlines, and plain white pages.",
+      paper: { phrase: "Guardian white", bg: "#ffffff", surface: "#f6f6f6", ink: "#121212", muted: "#707070", border: "#dcdcdc" },
+      accent: { phrase: "Guardian navy", hex: "#052962", soft: "#c1d8fc", on: "#ffffff" },
+      look: { density: "cozy", corners: "round", type: "serif", lift: "none", spring: "still" }
+    },
+    primer: {
+      label: "Primer",
+      name: "GitHub’s Primer",
+      url: "https://primer.style",
+      note: "GitHub’s guide. 6px corners, thin gray borders, and a green main button.",
+      paper: { phrase: "Primer white", bg: "#ffffff", surface: "#f6f8fa", ink: "#1f2328", muted: "#59636e", border: "#d1d9e0" },
+      accent: { phrase: "Primer green", hex: "#1f883d", soft: "#dafbe1", on: "#ffffff" },
+      look: { density: "tight", corners: "small", type: "system", lift: "none", spring: "still" }
+    },
+    uswds: {
+      label: "USWDS",
+      name: "the U.S. Web Design System",
+      url: "https://designsystem.digital.gov",
+      note: "The U.S. government’s guide. A serif for headings, a sans for the rest, and one blue.",
+      paper: { phrase: "USWDS white", bg: "#ffffff", surface: "#f0f0f0", ink: "#1b1b1b", muted: "#565c65", border: "#dfe1e2" },
+      accent: { phrase: "USWDS blue", hex: "#005ea2", soft: "#d9e8f6", on: "#ffffff" },
+      look: { density: "cozy", corners: "sharp", type: "serif", lift: "none", spring: "still" }
+    }
+  };
+  var ROUNDS = [
+    ["apple", "material", "govuk", "ft"],
+    ["duolingo", "carbon", "mailchimp", "polaris"],
+    ["wise", "guardian", "primer", "uswds"]
+  ];
+  var MINI_RADIUS = { sharp: "1px", small: "5px", soft: "10px", round: "16px" };
+  var MINI_SHADOW = {
+    none: "none",
+    soft: "0 3px 8px rgba(0, 0, 0, 0.08)",
+    raised: "0 6px 12px rgba(0, 0, 0, 0.18)"
   };
 
   var PAPERS = {
+    guide: { label: "Guide" },
     warm: {
       label: "Warm",
       phrase: "warm cream",
@@ -57,6 +189,7 @@
   };
 
   var ACCENTS = {
+    guide: { label: "Guide" },
     terracotta: {
       label: "Terracotta",
       phrase: "terracotta",
@@ -132,6 +265,12 @@
       px: "16px",
       note: "The cards your apps already use."
     },
+    small: {
+      label: "Small",
+      phrase: "8px corners",
+      px: "8px",
+      note: "Polaris and Primer. A tool’s corner, tighter than your apps."
+    },
     round: {
       label: "Round",
       phrase: "28px corners",
@@ -156,6 +295,11 @@
       label: "Serif",
       phrase: "a serif",
       note: "A reading face. Feels like a site you sit with, rather than a utility."
+    },
+    rounded: {
+      label: "Rounded",
+      phrase: "the rounded system font",
+      note: "The phone’s font with round ends. Duolingo sets its words in a round face."
     }
   };
 
@@ -304,9 +448,11 @@
     }
   };
   var order = ["habit", "event", "pack"];
+  var KEYS = GROUPS.map(function (group) { return group.id; }).concat("start");
 
   var state = load();
   var copyTimer = 0;
+  var round = 0;
 
   var sample = document.getElementById("sample");
   var shiftEl = document.getElementById("shift");
@@ -317,6 +463,13 @@
   var lookName = document.getElementById("lookName");
 
   buildBubbles();
+  buildGuides();
+  showRoundOf(state.current.start);
+  document.getElementById("moreGuides").addEventListener("click", function () {
+    round = (round + 1) % ROUNDS.length;
+    buildGuides();
+    renderGuides();
+  });
   document.getElementById("sampleRange").addEventListener("input", function (event) {
     document.getElementById("sliderValue").textContent = event.target.value;
   });
@@ -353,13 +506,17 @@
         button.dataset.group = group.id;
         button.dataset.value = id;
         button.setAttribute("role", "radio");
-        if (option.bg || option.hex || id === "ink") {
+        if (option.bg || option.hex || id === "ink" || id === "guide") {
           var swatch = document.createElement("span");
           swatch.className = "swatch";
           swatch.style.background = option.bg || option.hex || "#2c1c12";
           button.appendChild(swatch);
         }
-        button.appendChild(document.createTextNode(option.label));
+        var text = document.createElement("span");
+        text.className = "choice-label";
+        text.textContent = option.label;
+        button.appendChild(text);
+        if (id === "guide") button.hidden = true;
         button.addEventListener("click", function () {
           state.current[group.id] = id;
           state.question = group.id;
@@ -381,46 +538,191 @@
       button.classList.toggle("is-on", on);
       button.setAttribute("aria-checked", on ? "true" : "false");
     });
+    var guide = guideOf(state.current);
+    document.querySelectorAll('.choice[data-value="guide"]').forEach(function (button) {
+      button.hidden = !guide;
+      if (!guide) return;
+      button.querySelector(".choice-label").textContent = guide.label;
+      button.querySelector(".swatch").style.background =
+        button.dataset.group === "paper" ? guide.paper.bg : guide.accent.hex;
+    });
     var group = groupById(state.question);
-    var chosen = group.book[state.current[group.id]];
-    document.getElementById("choiceNote").textContent = chosen ? group.label + ". " + chosen.note : "";
+    var value = state.current[group.id];
+    var note = group.book[value] ? group.book[value].note : "";
+    if (value === "guide" && guide) {
+      note = group.id === "paper"
+        ? guide.paper.phrase + ", " + guide.paper.bg + "."
+        : guide.accent.phrase + ", " + guide.accent.hex + ".";
+    }
+    document.getElementById("choiceNote").textContent = note ? group.label + ". " + note : "";
+  }
+
+  function buildGuides() {
+    var grid = document.getElementById("guideGrid");
+    grid.textContent = "";
+    ROUNDS[round].forEach(function (id) {
+      var guide = GUIDES[id];
+      var radius = MINI_RADIUS[guide.look.corners];
+      var square = document.createElement("button");
+      square.type = "button";
+      square.className = "guide";
+      square.dataset.guide = id;
+      square.setAttribute("role", "radio");
+      square.setAttribute("aria-label", guide.label);
+      square.style.background = guide.paper.bg;
+      square.style.color = guide.paper.ink;
+      square.style.fontFamily = FONTS[guide.look.type];
+
+      var name = document.createElement("strong");
+      name.className = "guide-name";
+      name.textContent = guide.label;
+
+      var card = document.createElement("span");
+      card.className = "guide-card";
+      card.style.background = guide.paper.surface;
+      card.style.borderColor = guide.paper.border;
+      card.style.borderRadius = radius;
+      card.style.boxShadow = MINI_SHADOW[guide.look.lift];
+      var lineOne = document.createElement("i");
+      lineOne.style.background = guide.paper.ink;
+      var lineTwo = document.createElement("i");
+      lineTwo.style.background = guide.paper.muted;
+      card.appendChild(lineOne);
+      card.appendChild(lineTwo);
+
+      var button = document.createElement("span");
+      button.className = "guide-btn";
+      button.textContent = "Open";
+      button.style.background = guide.accent.hex;
+      button.style.color = guide.accent.on;
+      button.style.borderRadius = guide.look.corners === "round" ? "999px" : radius;
+      button.style.boxShadow = MINI_SHADOW[guide.look.lift];
+
+      square.appendChild(name);
+      square.appendChild(card);
+      square.appendChild(button);
+      square.addEventListener("click", function () { applyGuide(id); });
+      grid.appendChild(square);
+    });
+  }
+
+  function renderGuides() {
+    var guide = guideOf(state.current);
+    document.querySelectorAll(".guide").forEach(function (square) {
+      var on = square.dataset.guide === state.current.start;
+      square.classList.toggle("is-on", on);
+      square.setAttribute("aria-checked", on ? "true" : "false");
+    });
+    document.getElementById("guideCount").textContent = "Set " + (round + 1) + " of " + ROUNDS.length;
+    var note = document.getElementById("guideNote");
+    var link = document.getElementById("guideLink");
+    if (guide) {
+      note.textContent = "Started from " + guide.label + ". " + guide.note;
+      link.href = guide.url;
+      link.setAttribute("aria-label", "Read " + guide.name);
+      link.hidden = false;
+    } else {
+      note.textContent = "A square is a place to start. Change any bubble after.";
+      link.hidden = true;
+    }
+  }
+
+  function applyGuide(id) {
+    var guide = GUIDES[id];
+    state.current.start = id;
+    state.current.paper = "guide";
+    state.current.accent = "guide";
+    Object.keys(guide.look).forEach(function (key) {
+      state.current[key] = guide.look[key];
+    });
+    state.question = "paper";
+    state.updatedAt = new Date().toISOString();
+    persist();
+    render();
+  }
+
+  function showRoundOf(start) {
+    ROUNDS.forEach(function (ids, index) {
+      if (ids.indexOf(start) < 0 || index === round) return;
+      round = index;
+      buildGuides();
+    });
+  }
+
+  function guideOf(current) {
+    return GUIDES[current.start] || null;
   }
 
   function paperOf(current) {
-    return PAPERS[current.paper] || PAPERS.warm;
+    var guide = guideOf(current);
+    if (current.paper === "guide" && guide) {
+      return {
+        label: guide.label,
+        phrase: guide.paper.phrase,
+        bg: guide.paper.bg,
+        surface: guide.paper.surface,
+        ink: guide.paper.ink,
+        muted: guide.paper.muted,
+        border: guide.paper.border
+      };
+    }
+    return PAPERS[current.paper] && current.paper !== "guide" ? PAPERS[current.paper] : PAPERS.warm;
   }
 
   function accentOf(current) {
-    var accent = ACCENTS[current.accent] || ACCENTS.terracotta;
+    var guide = guideOf(current);
     var paper = paperOf(current);
+    if (current.accent === "guide" && guide) {
+      return {
+        label: guide.label,
+        phrase: guide.accent.phrase,
+        hex: guide.accent.hex,
+        soft: guide.accent.soft,
+        on: guide.accent.on,
+        text: guide.accent.text || guide.accent.hex
+      };
+    }
+    var accent = ACCENTS[current.accent] && current.accent !== "guide" ? ACCENTS[current.accent] : ACCENTS.terracotta;
     if (current.accent === "ink") {
       return {
         label: accent.label,
         phrase: accent.phrase,
         hex: paper.ink,
         soft: paper.border,
-        note: accent.note
+        on: paper.bg,
+        text: paper.ink
       };
     }
-    return accent;
+    return {
+      label: accent.label,
+      phrase: accent.phrase,
+      hex: accent.hex,
+      soft: accent.soft,
+      on: "#ffffff",
+      text: accent.hex
+    };
   }
 
   function sameAsBase(current) {
-    return GROUPS.every(function (group) {
-      return current[group.id] === BASE[group.id];
+    return KEYS.every(function (key) {
+      return current[key] === BASE[key];
     });
   }
 
   function sameLook(a, b) {
-    return GROUPS.every(function (group) {
-      return a[group.id] === b[group.id];
+    return KEYS.every(function (key) {
+      return a[key] === b[key];
     });
   }
 
   function differences(current) {
     var parts = [];
+    var guide = guideOf(current);
+    if (guide) parts.push("started from " + guide.name);
     if (current.paper !== BASE.paper) parts.push(paperOf(current).phrase + " paper");
-    if (current.accent !== BASE.accent) parts.push(ACCENTS[current.accent].label.toLowerCase() + " accent");
+    if (current.accent !== BASE.accent) {
+      parts.push((current.accent === "guide" ? accentOf(current).phrase : accentOf(current).label.toLowerCase()) + " accent");
+    }
     if (current.density !== BASE.density) parts.push(DENSITY[current.density].phrase);
     if (current.picture !== BASE.picture) parts.push(PICTURES[current.picture].phrase);
     if (current.corners !== BASE.corners) parts.push(CORNERS[current.corners].phrase);
@@ -439,7 +741,11 @@
     var picture = PICTURES[current.picture];
     var corners = CORNERS[current.corners];
     var type = TYPES[current.type];
-    return "Build this in my phone-app style. Paper is " + paper.phrase +
+    var guide = guideOf(current);
+    var opening = guide
+      ? "Start from " + guide.name + " (" + guide.url + "), then follow these choices where they differ."
+      : "Build this in my phone-app style.";
+    return opening + " Paper is " + paper.phrase +
       ". Accent is " + accent.phrase + " (" + accent.hex + "). " +
       "Use " + density.phrase + ", " + picture.phrase + ", " + corners.phrase +
       ", and " + type.phrase + ". " +
@@ -460,13 +766,16 @@
   function copyText(current) {
     var paper = paperOf(current);
     var accent = accentOf(current);
+    var guide = guideOf(current);
     return sentenceFor(current) + "\n\n" +
+      (guide ? "start " + guide.url + "\n" : "") +
       "paper " + paper.bg + "\n" +
       "surface " + paper.surface + "\n" +
       "ink " + paper.ink + "\n" +
       "muted " + paper.muted + "\n" +
       "border " + paper.border + "\n" +
       "accent " + accent.hex + "\n" +
+      "on-accent " + accent.on + "\n" +
       "radius " + CORNERS[current.corners].px + "\n" +
       "density " + current.density + "\n" +
       "picture " + current.picture + "\n" +
@@ -500,6 +809,8 @@
     sample.style.setProperty("--border", paper.border);
     sample.style.setProperty("--accent", accent.hex);
     sample.style.setProperty("--accent-soft", accent.soft);
+    sample.style.setProperty("--on-accent", accent.on);
+    sample.style.setProperty("--accent-text", accent.text);
 
     if (sameAsBase(current)) {
       shiftEl.textContent = "This is the style your phone apps already use.";
@@ -510,6 +821,7 @@
     tokensEl.textContent = tokenLine(current);
 
     renderChoices();
+    renderGuides();
 
     renderList();
     renderLooks();
@@ -660,9 +972,10 @@
       load.className = "look" + (sameLook(look, state.current) ? " is-on" : "");
       load.textContent = look.name;
       load.addEventListener("click", function () {
-        GROUPS.forEach(function (group) {
-          state.current[group.id] = look[group.id];
+        KEYS.forEach(function (key) {
+          state.current[key] = look[key];
         });
+        showRoundOf(look.start);
         state.updatedAt = new Date().toISOString();
         persist();
         render();
@@ -687,7 +1000,11 @@
   }
 
   function autoName(current) {
-    return paperOf(current).label + " · " + (ACCENTS[current.accent] || ACCENTS.terracotta).label;
+    var guide = guideOf(current);
+    var parts = guide ? [guide.label] : [];
+    if (current.paper !== "guide") parts.push(paperOf(current).label);
+    if (current.accent !== "guide") parts.push(accentOf(current).label);
+    return parts.join(" · ");
   }
 
   function saveLook() {
@@ -774,6 +1091,14 @@
     }
   }
 
+  // A guide's paper and accent only mean something while that guide is the start.
+  function settleStart(target, start) {
+    target.start = GUIDES[start] ? start : "phone";
+    if (target.start !== "phone") return;
+    if (target.paper === "guide") target.paper = BASE.paper;
+    if (target.accent === "guide") target.accent = BASE.accent;
+  }
+
   function normalize(data) {
     if (!data || typeof data !== "object") return null;
     var current = Object.assign({}, BASE);
@@ -781,6 +1106,7 @@
       var value = data.current && data.current[group.id];
       if (group.book[value]) current[group.id] = value;
     });
+    settleStart(current, data.current && data.current.start);
     var looks = (Array.isArray(data.looks) ? data.looks : []).map(function (look) {
       if (!look || typeof look.name !== "string" || !look.name.trim()) return null;
       var clean = {
@@ -791,6 +1117,7 @@
       GROUPS.forEach(function (group) {
         clean[group.id] = group.book[look[group.id]] ? look[group.id] : BASE[group.id];
       });
+      settleStart(clean, look.start);
       return clean.name ? clean : null;
     }).filter(Boolean).slice(-24);
     return {
