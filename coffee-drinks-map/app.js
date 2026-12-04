@@ -2073,6 +2073,7 @@
     homeRows = shown;
     var box = $('home-list');
     if (!box) return;
+    drawHomeScrollMap(shown);
     if (!shown.length) {
       box.innerHTML = '<p class="empty-state">' +
         (homeFilter === 'near' && !homeFix ? 'Allow location to see a 20 minute walk.' : 'Nothing in this list.') +
@@ -2089,51 +2090,52 @@
       if (hood) meta.push(hood);
       var color = hhNow(p) ? COLOR_HH_NOW : pinColorByHours(p);
       return '<button type="button" class="place-card home-row" data-home-idx="' + i + '">' +
-        homeMiniHtml(p.lat, p.lng, color) +
-        '<span class="home-copy">' +
-        '<span class="name"><span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) + '</span>' +
+        '<span class="name"><span class="dot" style="background:' + color + '"></span>' +
+        '<span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) + '</span>' +
         (meta.length ? '<span class="meta">' + escapeHtml(meta.join(' · ')) + '</span>' : '') +
-        '</span></button>';
+        '</button>';
     }).join('');
   }
 
-  /* A street-level snapshot, centered on the pin, without a full map per row. */
-  function homeMiniHtml(lat, lng, color) {
-    var z = 16;
-    var w = 72;
-    var h = 48;
-    var n = Math.pow(2, z);
-    var latRad = lat * Math.PI / 180;
-    var xf = (lng + 180) / 360 * n;
-    var yf = (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n;
-    var tx = Math.floor(xf);
-    var ty = Math.floor(yf);
-    var originLeft = w / 2 - (xf - tx) * 256;
-    var originTop = h / 2 - (yf - ty) * 256;
-    var shifts = [[0, 0]];
-    var needL = originLeft > 0;
-    var needR = originLeft + 256 < w;
-    var needT = originTop > 0;
-    var needB = originTop + 256 < h;
-    if (needL) shifts.push([-1, 0]);
-    if (needR) shifts.push([1, 0]);
-    if (needT) shifts.push([0, -1]);
-    if (needB) shifts.push([0, 1]);
-    if (needL && needT) shifts.push([-1, -1]);
-    if (needR && needT) shifts.push([1, -1]);
-    if (needL && needB) shifts.push([-1, 1]);
-    if (needR && needB) shifts.push([1, 1]);
-    var html = '<span class="home-mini" aria-hidden="true">';
-    shifts.forEach(function (d) {
-      var x = tx + d[0];
-      var y = ty + d[1];
-      var sub = 'abc'[Math.abs(x + y) % 3];
-      html += '<span class="home-mini-tile" style="left:' + (originLeft + d[0] * 256).toFixed(1) +
-        'px;top:' + (originTop + d[1] * 256).toFixed(1) +
-        'px;background-image:url(https://' + sub + '.tile.openstreetmap.org/' + z + '/' + x + '/' + y + '.png)"></span>';
+  var homeScrollMap = null;
+  var homeScrollLayer = null;
+
+  function drawHomeScrollMap(rows) {
+    var el = $('home-scroll-map');
+    if (!el || typeof L === 'undefined' || typeof PhillyWalkMap === 'undefined') return;
+    if (!homeScrollMap) {
+      homeScrollMap = L.map(el, {
+        zoomControl: true,
+        attributionControl: true,
+        dragging: true,
+        touchZoom: true,
+        scrollWheelZoom: true,
+        doubleClickZoom: true
+      });
+      PhillyWalkMap.addTiles(homeScrollMap);
+      PhillyWalkMap.ensurePinPane(homeScrollMap);
+      homeScrollLayer = L.layerGroup().addTo(homeScrollMap);
+    }
+    homeScrollLayer.clearLayers();
+    var bounds = [];
+    (rows || []).forEach(function (p) {
+      if (!hasCoords(p)) return;
+      var color = hhNow(p) ? COLOR_HH_NOW : pinColorByHours(p);
+      var marker = L.circleMarker([p.lat, p.lng], {
+        radius: 7,
+        color: '#fff',
+        weight: 2,
+        fillColor: color,
+        fillOpacity: 1
+      });
+      marker.on('click', function () { openDetail(p); });
+      homeScrollLayer.addLayer(marker);
+      bounds.push([p.lat, p.lng]);
     });
-    html += '<span class="home-pin" style="background:' + color + '"></span></span>';
-    return html;
+    if (bounds.length > 1) homeScrollMap.fitBounds(bounds, { padding: [28, 28], maxZoom: 15 });
+    else if (bounds.length === 1) homeScrollMap.setView(bounds[0], 15);
+    else homeScrollMap.setView([PhillyWalkMap.center.lat, PhillyWalkMap.center.lng], 13);
+    setTimeout(function () { if (homeScrollMap) homeScrollMap.invalidateSize(); }, 60);
   }
 
   function locateHome() {
@@ -3696,7 +3698,18 @@
     });
 
     $('schedule-back').addEventListener('click', function () { goScreen(scheduleReturn); });
-    $('open-schedule').addEventListener('click', function () { openSchedule('screen-eat'); });
+    function openCog() { $('cog-overlay').hidden = false; }
+    function closeCog() { $('cog-overlay').hidden = true; }
+    $('home-cog').addEventListener('click', openCog);
+    $('eat-cog').addEventListener('click', openCog);
+    $('cog-close').addEventListener('click', closeCog);
+    $('cog-overlay').addEventListener('click', function (e) {
+      if (e.target.id === 'cog-overlay') closeCog();
+    });
+    $('cog-schedule').addEventListener('click', function () {
+      closeCog();
+      openSchedule(currentScreen === 'screen-eat' ? 'screen-eat' : 'screen-home');
+    });
     $('detail-close').addEventListener('click', closeDetail);
     $('detail-note').addEventListener('input', function (e) {
       if (!detailPlace) return;

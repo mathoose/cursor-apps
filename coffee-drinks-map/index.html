@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v42 -->
+<!-- build: coffee-drinks-map-v43 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=29" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -28,11 +28,15 @@
         <p class="sub" id="home-sub">Open now</p>
       </div>
       <div class="header-actions">
+        <button type="button" class="icon-btn" id="home-cog" aria-label="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+        </button>
         <button type="button" class="pill-btn" id="pick-review">Review</button>
         <button type="button" class="pill-btn" id="home-map">Map</button>
       </div>
     </header>
     <div class="page-body">
+      <div id="home-scroll-map" class="home-scroll-map" role="application" aria-label="Places on the map"></div>
       <label class="home-search">
         <span class="visually-hidden">Search places</span>
         <input type="search" id="home-search" placeholder="Search places…" autocomplete="off" enterkeyhint="search" />
@@ -50,7 +54,6 @@
       <button type="button" class="find-launch" id="home-find">Help me make a plan</button>
       <p class="home-lead" id="home-lead">Open right now. Near me sorts by walk.</p>
       <div class="place-list" id="home-list"></div>
-      <p class="home-map-credit">Map tiles © OpenStreetMap</p>
       <p class="home-links">
         <button type="button" id="home-here">I’m here</button>
         <button type="button" id="pick-saved">Places to try</button>
@@ -243,7 +246,9 @@
         <h1>Food &amp; Drinks</h1>
         <p class="sub" data-sub>Loading…</p>
       </div>
-      <button type="button" class="hh-btn" id="open-schedule">Active happy hours</button>
+      <button type="button" class="icon-btn" id="eat-cog" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+      </button>
       <button type="button" class="pill-btn decide-launch" id="eat-decide">Decide</button>
     </header>
     <main>
@@ -422,6 +427,17 @@
     </div>
   </div>
 
+  <div class="overlay" id="cog-overlay" role="dialog" aria-modal="true" hidden>
+    <div class="sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <h2 class="sheet-title">Settings</h2>
+        <button type="button" class="text-btn" id="cog-close">Close</button>
+      </div>
+      <button type="button" class="cog-row" id="cog-schedule">Happy hour table</button>
+    </div>
+  </div>
+
   <div class="overlay" id="detail-overlay" role="dialog" aria-modal="true" hidden>
     <div class="sheet">
       <div class="sheet-handle"></div>
@@ -431,6 +447,7 @@
       </div>
       <div class="tag-row" id="detail-kinds"></div>
       <p class="detail-meta" id="detail-meta"></p>
+      <div class="detail-links" id="detail-links"></div>
       <div class="rate-row">
         <span class="rate-label">Your rating</span>
         <div class="stars" id="detail-stars" role="group" aria-label="Your rating"></div>
@@ -465,7 +482,6 @@
       </label>
       <button type="button" class="been-toggle" id="detail-been" aria-pressed="false">I’ve been there</button>
       <p class="been-date" id="detail-been-date" hidden></p>
-      <div class="detail-links" id="detail-links"></div>
       <a class="btn-primary maps-link" id="detail-maps" target="_blank" rel="noopener">Open in Maps</a>
     </div>
   </div>
@@ -545,7 +561,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=33" defer></script>
+  <script src="app.js?v=34" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
