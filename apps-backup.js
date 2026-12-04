@@ -2376,14 +2376,17 @@
         });
         var current = mine.current;
         var updatedAt = mine.updatedAt;
+        var question = mine.question || "paper";
         if (String(theirs.updatedAt || "") > String(mine.updatedAt || "")) {
           current = theirs.current;
           updatedAt = theirs.updatedAt;
+          question = theirs.question || question;
         }
         return {
           version: 1,
           app: "style-lab",
           updatedAt: updatedAt,
+          question: question,
           current: current,
           looks: looks.slice(-24),
         };
@@ -2430,10 +2433,13 @@
       });
       return clean.name ? clean : null;
     }).filter(Boolean).slice(-24);
+    var question = "paper";
+    if (data.question && STYLE_LAB_CHOICES[data.question]) question = data.question;
     return {
       version: 1,
       app: "style-lab",
       updatedAt: typeof data.updatedAt === "string" ? data.updatedAt : "",
+      question: question,
       current: current,
       looks: looks,
     };
