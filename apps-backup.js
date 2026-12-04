@@ -2402,7 +2402,7 @@
     corners: "soft",
     type: "system",
     motion: "press",
-    graph: "none",
+    show: "status",
     spring: "still",
     lift: "soft",
   };
@@ -2414,7 +2414,7 @@
     corners: { soft: 1, round: 1, sharp: 1 },
     type: { system: 1, serif: 1 },
     motion: { press: 1, slider: 1, drag: 1, both: 1 },
-    graph: { none: 1, bars: 1, line: 1, donut: 1 },
+    show: { status: 1, dots: 1, week: 1, checks: 1, lines: 1, hours: 1, names: 1 },
     spring: { still: 1, soft: 1, bouncy: 1, snappy: 1 },
     lift: { none: 1, soft: 1, raised: 1 },
   };

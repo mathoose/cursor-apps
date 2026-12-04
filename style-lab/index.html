@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v4 -->
+  <!-- build: style-lab-v5 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <header class="top">
@@ -23,7 +23,7 @@
       </a>
       <div class="titles">
         <h1>Style Lab</h1>
-        <p class="sub">Tap a bubble. The sample stays up top.</p>
+        <p class="sub">How the page tells you something.</p>
       </div>
     </div>
   </header>
@@ -44,13 +44,6 @@
             <p>A short note under the name.</p>
           </div>
         </article>
-        <div class="sample-graph" aria-hidden="true">
-          <div class="bars"><span></span><span></span><span></span><span></span><span></span></div>
-          <svg class="line" viewBox="0 0 120 48" preserveAspectRatio="none">
-            <polyline points="2,38 24,28 48,32 72,14 96,22 118,8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
-          </svg>
-          <div class="donut"></div>
-        </div>
         <button type="button" class="sample-btn">Open</button>
         <label class="sample-slider">
           <span class="sample-slider-label">How full</span>
@@ -58,6 +51,7 @@
           <input id="sampleRange" type="range" min="0" max="100" value="60" aria-label="How full" />
         </label>
         <p class="sample-drag-hint">Hold a row and drag it.</p>
+        <div class="hour-head" aria-hidden="true"><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
         <ul class="sample-list" id="sampleList"></ul>
       </div>
     </section>
@@ -90,7 +84,7 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
