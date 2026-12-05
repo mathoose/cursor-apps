@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-03T08:21:27-05:00",
-  "as_of_label": "Thursday, Dec 3, 2026, 8:21 AM Eastern (America/New_York)",
+  "as_of": "2026-12-05T08:17:29-05:00",
+  "as_of_label": "Saturday, Dec 5, 2026, 8:17 AM Eastern (America/New_York)",
   "intended_store": {
     "id": "2771",
     "name": "Acme Markets Snyder Ave",
@@ -17,8 +17,8 @@
   "weekly_ad": {
     "source": "Flipp item search (backflipp.wishabi.com) for postal code 19148",
     "weekly_ad": "flyer 8232659 not seen in today's item search",
-    "big_book": "flyer 8227537, still listed in Flipp item search",
-    "confirmed": "Big Book of Savings (flyer 8227537), valid Nov 6, 2026–Dec 3, 2026: Starbucks Coffee or Cold Brew $11.99 ea. Weekly Ad (flyer 8232659): no Acme coffee/cold-brew item appeared in Flipp item search. Starbucks Coffee or Cold Brew $11.99 (ea) on flyer 8227537 (Nov 6, 2026–Dec 3, 2026) matches PDP sale on Starbucks Cold Brew Signature Black Concentrate 32 fl oz ($13.99 -> $11.99)"
+    "big_book": "flyer 8227537 not seen in today's item search",
+    "confirmed": "Weekly Ad (flyer 8232659): no Acme coffee/cold-brew item appeared in Flipp item search. Starbucks Coffee & Cold Brew $11.99 (ea) on flyer 8239919 (Dec 4, 2026–Jan 1, 2027) matches PDP sale on Starbucks Cold Brew Signature Black Concentrate 32 fl oz ($13.99 -> $11.99)"
   },
   "products": [
     {
@@ -69,11 +69,11 @@
       "name": "Black Unsweet Cold Brew Medium Roast 48 fl oz",
       "size_oz": 48,
       "reg_price": 7.99,
-      "sale_price": null,
+      "sale_price": 6.99,
       "url": "https://www.acmemarkets.com/shop/pd/stok-black-unsweet-cold-brew-medium-roast-iced-coffee-48-fl-oz/960192382",
       "typ": "rtd",
       "prepared_oz": 48,
-      "promo_end": null,
+      "promo_end": "2026-12-17",
       "shelf": "Iced & Nitro Coffee",
       "image": "https://images.albertsons-media.com/is/image/ABS/960192382"
     },
@@ -101,7 +101,7 @@
       "url": "https://www.acmemarkets.com/shop/pd/starbucks-cold-brew-signature-black-concentrate-bottle-32-fl-oz/960551137",
       "typ": "concentrate",
       "prepared_oz": 64,
-      "promo_end": "2026-12-03",
+      "promo_end": "2026-12-10",
       "shelf": "Cold Brew Coffee",
       "image": "https://images.albertsons-media.com/is/image/ABS/960551137"
     },
@@ -181,11 +181,11 @@
       "name": "Black Extra Bold Unsweet Cold Brew Dark Roast 48 fl oz",
       "size_oz": 48,
       "reg_price": 7.99,
-      "sale_price": null,
+      "sale_price": 6.99,
       "url": "https://www.acmemarkets.com/shop/pd/stok-black-extra-bold-unsweet-cold-brew-dark-roast-iced-coffee-48-fl-oz/970012114",
       "typ": "rtd",
       "prepared_oz": 48,
-      "promo_end": null,
+      "promo_end": "2026-12-17",
       "shelf": "Iced & Nitro Coffee",
       "image": "https://images.albertsons-media.com/is/image/ABS/970012114"
     },
@@ -264,12 +264,12 @@
       "brand": "Califia Farms",
       "name": "Pure Black Unsweetened Medium Roast Cold Brew 48 fl oz",
       "size_oz": 48,
-      "reg_price": 6.99,
-      "sale_price": 6.49,
+      "reg_price": null,
+      "sale_price": null,
       "url": "https://www.acmemarkets.com/shop/pd/califia-farms-pure-black-unsweetened-medium-roast-cold-brew-coffee-48-fl-oz/960286566",
       "typ": "rtd",
       "prepared_oz": 48,
-      "promo_end": "2026-12-03",
+      "promo_end": null,
       "shelf": "Iced & Nitro Coffee",
       "image": "https://images.albertsons-media.com/is/image/ABS/960286566"
     },
@@ -278,12 +278,12 @@
       "brand": "Califia Farms",
       "name": "Pure Black Blonde Roast Cold Brew 48 fl oz",
       "size_oz": 48,
-      "reg_price": 6.99,
-      "sale_price": 6.49,
+      "reg_price": null,
+      "sale_price": null,
       "url": "https://www.acmemarkets.com/shop/pd/califia-farms-pure-black-blonde-roast-cold-brew-coffee-48-fl-oz/960286567",
       "typ": "rtd",
       "prepared_oz": 48,
-      "promo_end": "2026-12-03",
+      "promo_end": null,
       "shelf": "Iced & Nitro Coffee",
       "image": "https://images.albertsons-media.com/is/image/ABS/960286567"
     },
