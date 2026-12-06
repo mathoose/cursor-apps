@@ -526,6 +526,7 @@
   }
 
   function isLivePlace(p) {
+    if (p.closed === 'permanently') return false;
     return p.review !== 'pending' || reviewDecision(p) === 'add';
   }
 
@@ -581,6 +582,18 @@
           if (!hasAnyHours(target.hours) && hasAnyHours(raw.hours)) {
             target.hours = raw.hours;
             target.hoursNote = raw.hoursNote || target.hoursNote;
+          }
+          if (Array.isArray(raw.sourceInstagrams)) {
+            var seenSrc = {};
+            target.sourceInstagrams = (target.sourceInstagrams || []).concat(raw.sourceInstagrams).filter(function (s) {
+              if (!s || !s.url || seenSrc[s.url]) return false;
+              seenSrc[s.url] = true;
+              return true;
+            });
+          }
+          if (raw.closed && !target.closed) {
+            target.closed = raw.closed;
+            target.closedNote = raw.closedNote || target.closedNote;
           }
           var extra = String(raw.description || '').trim();
           if (extra && !isBoilerplate(extra) && String(target.description || '').indexOf(extra) < 0) {
@@ -973,7 +986,8 @@
     $('detail-name').textContent = name;
     $('detail-kinds').innerHTML = kindTagsHtml(place) +
       (cuisineLabel(place) ? '<span class="tag tag-plain">' + escapeHtml(cuisineLabel(place)) + '</span>' : '') +
-      (place.loose ? '<span class="tag tag-plain">Not on the map</span>' : '');
+      (place.loose ? '<span class="tag tag-plain">Not on the map</span>' : '') +
+      (place.closed ? '<span class="tag tag-plain">' + (place.closed === 'permanently' ? 'Permanently closed' : 'Temporarily closed') + '</span>' : '');
     $('detail-meta').textContent = [canonicalNeighborhood(place.neighborhood), place.address, place.priceLevel].filter(Boolean).join(' · ');
     var hhRow = $('detail-hh-row');
     if (hasSchedule(place)) {
@@ -990,7 +1004,32 @@
     var hhDraft = happyHourDraft(place);
     if (hhDraft && descParts.join('\n').indexOf(hhDraft) < 0) descParts.push(hhDraft);
     if (place.hoursNote && place.hoursNote !== place.description && descParts.join('\n').indexOf(place.hoursNote) < 0) descParts.push(place.hoursNote);
+    if (place.closedNote) descParts.push(place.closedNote);
     $('detail-desc').textContent = descParts.join('\n\n');
+    var srcBox = $('detail-sources');
+    if (srcBox) {
+      srcBox.innerHTML = '';
+      var srcs = Array.isArray(place.sourceInstagrams) ? place.sourceInstagrams : [];
+      srcBox.hidden = !srcs.length;
+      if (srcs.length) {
+        var srcHead = document.createElement('p');
+        srcHead.className = 'detail-sources-head';
+        srcHead.textContent = srcs.length === 1 ? 'Source Instagram' : 'Source Instagrams (' + srcs.length + ')';
+        srcBox.appendChild(srcHead);
+        var srcLinks = document.createElement('div');
+        srcLinks.className = 'detail-links';
+        srcs.forEach(function (s, i) {
+          if (!s || !s.url) return;
+          var a = document.createElement('a');
+          a.href = s.url;
+          a.target = '_blank';
+          a.rel = 'noopener';
+          a.textContent = s.author ? '@' + s.author : 'Instagram post ' + (i + 1);
+          srcLinks.appendChild(a);
+        });
+        srcBox.appendChild(srcLinks);
+      }
+    }
     var links = $('detail-links');
     links.innerHTML = '';
     var ig = place.instagram || place.instagramUrl;
@@ -2404,7 +2443,7 @@
 
   function reviewPool() {
     return catalogPlaces.filter(function (p) {
-      if (p.review !== 'pending') return false;
+      if (p.review !== 'pending' || p.closed) return false;
       var decision = reviewDecision(p);
       if (reviewFilter === 'skipped') return decision === 'skip';
       if (decision === 'add' || decision === 'skip') return false;
@@ -2484,6 +2523,16 @@
     setTimeout(function () { if (reviewMap) reviewMap.invalidateSize(); }, 30);
   }
 
+  function sliderSourceHtml(p) {
+    var srcs = Array.isArray(p.sourceInstagrams) ? p.sourceInstagrams : [];
+    if (!srcs.length) return '';
+    return '<div class="review-links slider-sources">' + srcs.map(function (s, i) {
+      if (!s || !s.url) return '';
+      return '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' +
+        escapeHtml(s.author ? '@' + s.author : 'Instagram post ' + (i + 1)) + '</a>';
+    }).join('') + '</div>';
+  }
+
   function renderReview() {
     if (sliderMode === 'ranked') { setSliderMode('ranked'); return; }
     var list = currentPool();
@@ -2504,6 +2553,9 @@
     if (reviewIndex >= list.length) reviewIndex = list.length - 1;
     if (reviewIndex < 0) reviewIndex = 0;
     var p = list[reviewIndex];
+    if ($('review-count')) $('review-count').textContent = (reviewIndex + 1) + ' of ' + list.length;
+    if ($('review-prev')) $('review-prev').disabled = reviewIndex <= 0;
+    if ($('review-next')) $('review-next').disabled = reviewIndex >= list.length - 1;
     var decision = reviewDecision(p);
     var bits = [];
     var hood = canonicalNeighborhood(p.neighborhood);
@@ -2539,6 +2591,7 @@
         '<h2>' + escapeHtml(p.name) + '</h2>' +
         (bits.length ? '<p class="review-meta">' + escapeHtml(bits.join(' · ')) + '</p>' : '') +
         (p.address ? '<p class="review-meta">' + escapeHtml(p.address) + '</p>' : '') +
+        sliderSourceHtml(p) +
         sliderFavRowHtml(p) +
         '<label class="review-personal personal-note">Note' +
         '<input type="text" id="review-note" maxlength="160" placeholder="Short note, stays on this phone" value="' + escapeHtml(mine.note || '') + '">' +
@@ -2562,6 +2615,7 @@
       '<textarea id="review-hh" rows="4" maxlength="800" placeholder="Days, times, and the deals">' + escapeHtml(hhText) + '</textarea>' +
       '</label>' +
       (decision === 'maybe' ? '<p class="review-score">Marked maybe</p>' : '') +
+      sliderSourceHtml(p) +
       sliderFavRowHtml(p) +
       '<label class="review-personal personal-note">Note' +
       '<input type="text" id="review-note" maxlength="160" placeholder="Short note, stays on this phone" value="' + escapeHtml(mine.note || '') + '">' +
@@ -4588,9 +4642,9 @@
 
   function loadCatalog() {
     return Promise.all([
-      fetch('coffee.json?v=7').then(function (r) { return r.ok ? r.json() : []; }),
-      fetch('drinks.json?v=16').then(function (r) { return r.ok ? r.json() : []; }),
-      fetch('food.json?v=17').then(function (r) { return r.ok ? r.json() : []; })
+      fetch('coffee.json?v=8').then(function (r) { return r.ok ? r.json() : []; }),
+      fetch('drinks.json?v=17').then(function (r) { return r.ok ? r.json() : []; }),
+      fetch('food.json?v=18').then(function (r) { return r.ok ? r.json() : []; })
     ]).then(function (triple) {
       /* Drinks first, then coffee, then food: when one place is in two files, the hand-placed pin wins. */
       buildPlaces([

@@ -14,10 +14,10 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="vendor/leaflet.css?v=15" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=15" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body class="picking">
-  <!-- build: local-events-v15 -->
+  <!-- build: local-events-v16 -->
   <header class="app-header">
     <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -33,6 +33,10 @@
       <h2 id="hoodTitle">Where will you be?</h2>
       <p class="hood-lead">Tap a neighborhood on the map or in the list. You can pick more than one.</p>
       <div id="hoodMap" class="hood-map"></div>
+      <div class="hood-tools">
+        <span id="hoodPicked" class="hood-picked"></span>
+        <button type="button" id="hoodClear" class="text-btn" disabled>Clear all</button>
+      </div>
       <div id="hoodList" class="hood-list"></div>
       <button type="button" id="hoodGo" class="hood-go">See all events</button>
     </section>
@@ -106,6 +110,6 @@
   <script src="vendor/leaflet.js?v=15"></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=15"></script>
   <script src="ics.js?v=15"></script>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

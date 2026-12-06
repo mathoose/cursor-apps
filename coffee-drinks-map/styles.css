@@ -385,7 +385,7 @@ button { touch-action: manipulation; cursor: pointer; }
 .find-actions { display: flex; gap: 8px; margin-top: 14px; }
 .find-actions .btn-primary, .find-actions .btn-ghost { flex: 1; min-height: 48px; }
 .find-hood-map { height: 240px; border-radius: 16px; overflow: hidden; margin: 10px 0; background: #efe6dc; }
-.find-hood-list { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; max-height: 220px; overflow: auto; }
+.find-hood-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; max-height: 220px; overflow: auto; }
 .find-hood-list button {
   text-align: left;
   min-height: 44px;
@@ -562,7 +562,21 @@ button { touch-action: manipulation; cursor: pointer; }
   gap: 8px;
   margin-top: 12px;
 }
-.review-nav { grid-template-columns: 1fr 1fr; }
+.review-nav {
+  grid-template-columns: 1fr auto 1.4fr;
+  align-items: center;
+  position: sticky;
+  z-index: 30;
+  bottom: calc(8px + var(--apps-export-offset, 64px));
+  padding: 8px;
+  border-radius: 18px;
+  background: var(--surface, #fff);
+  box-shadow: var(--shadow);
+}
+.review-count { font-weight: 750; color: var(--muted); white-space: nowrap; }
+.review-nav .review-next { background: var(--ink); border-color: var(--ink); color: #fff7ed; }
+.review-nav button:disabled { opacity: 0.45; }
+.slider-sources { margin: 8px 0; }
 .review-actions button, .review-nav button {
   min-height: 48px;
   border-radius: 14px;
@@ -1825,6 +1839,8 @@ body.sheet-open .pin-legend { display: none; }
   overflow-wrap: anywhere;
 }
 .detail-desc:empty { display: none; }
+.detail-sources { margin: 0 0 4px; }
+.detail-sources-head { margin: 0 0 6px; font-size: 0.85rem; font-weight: 650; color: var(--muted); }
 .detail-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
 .detail-links:empty { display: none; }
 .detail-links a {
