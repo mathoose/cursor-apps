@@ -1,6 +1,19 @@
 {
   "projects": [
     {
+      "name": "Closet cubby",
+      "image": "review-images/closet-cubby.png",
+      "order": [
+        "closet-cubby"
+      ],
+      "adjusters": [
+        {
+          "label": "Closet cubby designer",
+          "url": "https://htmlpreview.github.io/?https://github.com/mathoose/public-playground/blob/cursor/closet-cubby-4eba/closet-cubby/index.html"
+        }
+      ]
+    },
+    {
       "name": "Christmas bulb",
       "image": "review-images/christmas-bulb.png",
       "order": [
@@ -75,6 +88,26 @@
     }
   ],
   "entries": [
+    {
+      "id": "closet-cubby",
+      "title": "Closet cubby",
+      "project": "Closet cubby",
+      "fromBot": "3d Modeler",
+      "requestedAt": "2026-12-06T16:53:00-05:00",
+      "latestRequest": "Wire closet bin. Set the size and the front rod, then download the STL.",
+      "status": "ready to test",
+      "image": "review-images/closet-cubby.png",
+      "exportUrl": "https://htmlpreview.github.io/?https://github.com/mathoose/public-playground/blob/cursor/closet-cubby-4eba/closet-cubby/index.html",
+      "instructionsUrl": "https://htmlpreview.github.io/?https://github.com/mathoose/public-playground/blob/cursor/closet-cubby-4eba/closet-cubby/index.html",
+      "adjusters": [
+        {
+          "label": "Closet cubby designer",
+          "url": "https://htmlpreview.github.io/?https://github.com/mathoose/public-playground/blob/cursor/closet-cubby-4eba/closet-cubby/index.html"
+        }
+      ],
+      "notes": "Open bin for a wire closet shelf. Hex walls, solid floor, two hooks that drop over the front rod. The designer takes width, depth, height, and rod diameter (default 6 mm, opening 0.8 mm wider). Depth is the bin under the shelf. Print PLA at 0.2 mm, floor down, hooks up, no supports. The gray bar in the preview is the rod and is not in the STL.",
+      "referenceStandard": false
+    },
     {
       "id": "christmas-bulb",
       "title": "Christmas bulb",
