@@ -2283,3 +2283,7 @@ body.on-map:has(.screen-map.here-open) .app-version-footer { display: none; }
 .hood-tile { position: absolute; width: 256px; height: 256px; max-width: none; }
 
 .addr-pin { text-decoration: none; font-size: 0.95rem; }
+
+.hh-menu-link { display: inline-block; margin-top: 8px; font-weight: 750; color: #9a3412; }
+
+#find-slider { flex: 1; min-height: 0; overflow: auto; }

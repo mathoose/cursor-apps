@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v55 -->
+<!-- build: coffee-drinks-map-v56 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=40" />
+  <link rel="stylesheet" href="styles.css?v=41" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -207,9 +207,18 @@
           <button type="button" class="text-btn" id="find-results-now">Now</button>
           <button type="button" class="text-btn" id="find-show-closed" aria-pressed="false">Show closed</button>
           <button type="button" class="text-btn" id="find-map-toggle" aria-pressed="false">🗺️ Expand map</button>
+          <button type="button" class="text-btn" id="find-slider-toggle" aria-pressed="false">🃏 Slider view</button>
         </div>
         <div id="find-results-map" class="find-results-map"></div>
         <div id="find-results-list" class="place-list find-results-list"></div>
+        <div id="find-slider" hidden>
+          <div id="find-slider-card"></div>
+          <div class="home-slider-nav">
+            <button type="button" class="btn-ghost" id="find-slider-prev">Prev</button>
+            <span id="find-slider-count"></span>
+            <button type="button" class="btn-primary" id="find-slider-next">Next</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -507,7 +516,6 @@
       </button>
       <div class="hh-card" id="detail-hh-row" hidden>
         <div id="detail-hh"></div>
-        <button type="button" class="text-btn hh-card-link" id="detail-hh-link">Happy hour page</button>
       </div>
       <div class="detail-visits" id="detail-visits" hidden></div>
       <div class="detail-hours" id="detail-hours" hidden></div>
@@ -598,7 +606,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=46" defer></script>
+  <script src="app.js?v=47" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
