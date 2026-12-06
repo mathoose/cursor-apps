@@ -332,10 +332,14 @@
     }
     var cols = col('Drink deals', '🍺', deals.drinks) + col('Food deals', '🍽️', deals.food) +
       (!deals.drinks.length && !deals.food.length ? col('Deals', '🏷️', deals.other) : '');
+    var hhLink = p.happyHourUrl || p.menu_pdf || p.hh_menu || '';
+    var src = !hhLink && Array.isArray(p.sourceInstagrams) && p.sourceInstagrams[0] ? p.sourceInstagrams[0].url : '';
+    var linkHtml = hhLink ? '<a class="hh-menu-link" href="' + escapeHtml(hhLink) + '" target="_blank" rel="noopener">📖 Happy hour menu</a>' :
+      src ? '<a class="hh-menu-link" href="' + escapeHtml(src) + '" target="_blank" rel="noopener">📸 Happy hour post</a>' : '';
     return '<div class="hh-head"><span class="hh-title">🍻 Happy hour</span>' +
       '<span class="hh-status' + (now ? ' on' : '') + '">' + escapeHtml(status) + '</span></div>' +
       '<p class="hh-when">' + escapeHtml(hhScheduleSummary(p)) + '</p>' +
-      (cols ? '<div class="hh-cols">' + cols + '</div>' : '');
+      (cols ? '<div class="hh-cols">' + cols + '</div>' : '') + linkHtml;
   }
 
   function renderHoursBlock(hours) {
@@ -805,7 +809,6 @@
     if (menu) out += '<a href="' + escapeHtml(menu) + '" target="_blank" rel="noopener">📖 Menu</a>';
     if (p.website && p.website !== p.hh_menu) out += '<a href="' + escapeHtml(p.website) + '" target="_blank" rel="noopener">🌐 Website</a>';
     if (p.phone) out += '<a href="tel:' + escapeHtml(String(p.phone).replace(/[^\d+]/g, '')) + '">📞 Call</a>';
-    if (p.happyHourUrl) out += '<a href="' + escapeHtml(p.happyHourUrl) + '" target="_blank" rel="noopener">🍻 Happy hour</a>';
     var mu = appleMapsUrl(p, p.name || 'Place');
     if (mu) out += '<a href="' + escapeHtml(mu) + '" target="_blank" rel="noopener">📍 Maps</a>';
     return out;
@@ -1151,7 +1154,7 @@
     var site = place.website && place.website !== place.hh_menu ? place.website : '';
     var feature = place.featureUrl && place.featureUrl !== ig ? [place.featureUrl, place.featureLabel || 'Link'] : null;
     var menu = place.hh_menu || place.menu;
-    [[menu, '📖 Menu'], [site, '🌐 Website'], [place.phone, '📞 Call'], [place.facebook, 'Facebook'], [place.happyHourUrl, '🍻 Happy hour'], feature].forEach(function (pair) {
+    [[menu, '📖 Menu'], [site, '🌐 Website'], [place.phone, '📞 Call'], [place.facebook, 'Facebook'], feature].forEach(function (pair) {
       if (!pair || !pair[0]) return;
       var a = document.createElement('a');
       a.href = pair[1] === '📞 Call' ? ('tel:' + String(pair[0]).replace(/[^\d+]/g, '')) : pair[0];
@@ -2340,25 +2343,14 @@
     }
     return out;
   }
-  function renderHomeSlider() {
-    var card = $('home-slider-card');
-    if (!card) return;
-    var list = homeListAll;
-    if (!list.length) {
-      card.innerHTML = '<p class="empty-state">Nothing matches those filters.</p>';
-      $('home-slider-count').textContent = '0 of 0';
-      return;
-    }
-    homeSliderIdx = Math.max(0, Math.min(homeSliderIdx, list.length - 1));
-    var p = list[homeSliderIdx];
+  function sliderCardHtml(p) {
     var hood = canonicalNeighborhood(p.neighborhood);
     var status = hhNow(p) ? '🍻 Happy hour now' : (hoursOpenStatus(p) === 'open' ? '🟢 Open' : (hoursOpenStatus(p) === 'closed' ? '🔴 Closed' : ''));
     var tags = quickTags(p);
     var tagHtml = [['savory', '🧂 Savory'], ['sweet', '🍰 Sweet'], ['sitdown', '🪑 Sit down'], ['takeout', '🥡 Take out']]
       .filter(function (t) { return tags[t[0]]; })
       .map(function (t) { return '<span class="tag tag-plain">' + t[1] + '</span>'; }).join('');
-    card.innerHTML =
-      '<article class="home-slider-card">' +
+    return '<article class="home-slider-card">' +
       '<div class="hood-photo">' + hoodTileStyle(p) + '<span class="hood-pin">📍</span>' +
       (hood ? '<span class="hood-badge">' + escapeHtml(hood) + '</span>' : '') +
       '<span class="hood-emoji">' + menuEmoji(p) + '</span></div>' +
@@ -2373,9 +2365,43 @@
       '<button type="button" class="mark-btn' + (isMarked(p, 'want') ? ' on' : '') + '" data-home-mark="want" aria-pressed="' + isMarked(p, 'want') + '"><span class="mark-emoji">👀</span><span class="mark-label">Want to try</span></button>' +
       '<button type="button" class="mark-btn" data-home-detail="1"><span class="mark-emoji">ℹ️</span><span class="mark-label">Details</span></button>' +
       '</div></article>';
+  }
+  function renderHomeSlider() {
+    var card = $('home-slider-card');
+    if (!card) return;
+    var list = homeListAll;
+    if (!list.length) {
+      card.innerHTML = '<p class="empty-state">Nothing matches those filters.</p>';
+      $('home-slider-count').textContent = '0 of 0';
+      return;
+    }
+    homeSliderIdx = Math.max(0, Math.min(homeSliderIdx, list.length - 1));
+    card.innerHTML = sliderCardHtml(list[homeSliderIdx]);
     $('home-slider-count').textContent = (homeSliderIdx + 1) + ' of ' + list.length;
     $('home-slider-prev').disabled = homeSliderIdx <= 0;
     $('home-slider-next').disabled = homeSliderIdx >= list.length - 1;
+  }
+  var findSliderIdx = 0, findSliderOn = false;
+  function renderFindSlider() {
+    var rows = $('find-results-list')._rows || [];
+    var card = $('find-slider-card');
+    if (!rows.length) { card.innerHTML = '<p class="empty-state">No places.</p>'; $('find-slider-count').textContent = '0 of 0'; return; }
+    findSliderIdx = Math.max(0, Math.min(findSliderIdx, rows.length - 1));
+    card.innerHTML = sliderCardHtml(rows[findSliderIdx]);
+    $('find-slider-count').textContent = (findSliderIdx + 1) + ' of ' + rows.length;
+    $('find-slider-prev').disabled = findSliderIdx <= 0;
+    $('find-slider-next').disabled = findSliderIdx >= rows.length - 1;
+  }
+  function setFindSlider(on) {
+    findSliderOn = !!on;
+    $('find-slider').hidden = !findSliderOn;
+    $('find-results-map').hidden = findSliderOn;
+    $('find-results-list').hidden = findSliderOn;
+    var btn = $('find-slider-toggle');
+    btn.textContent = findSliderOn ? '📋 List view' : '🃏 Slider view';
+    btn.setAttribute('aria-pressed', findSliderOn ? 'true' : 'false');
+    if (findSliderOn) renderFindSlider();
+    else if (findResultsMap) setTimeout(function () { findResultsMap.invalidateSize(); }, 60);
   }
   function setHomeView(v) {
     homeView = v;
@@ -4315,12 +4341,6 @@
       refreshMarkButtons();
       refreshOpenViews();
     });
-    $('detail-hh-link').addEventListener('click', function () {
-      var name = detailPlace ? detailPlace.name : '';
-      var back = currentScreen === 'screen-schedule' ? scheduleReturn : currentScreen;
-      closeDetail();
-      openSchedule(back, name);
-    });
     $('detail-visits').addEventListener('click', function (e) {
       var del = e.target.closest('[data-del-visit]');
       if (!del || !window.confirm('Remove this order?')) return;
@@ -4691,6 +4711,7 @@
     $('find-results-list')._rows = shown;
     $('find-results-list')._draw = drawMode || 'fit';
     drawFindResults(shown, $('find-results-list')._draw);
+    if (findSliderOn) renderFindSlider();
   }
 
   function drawFindResults(list, mode) {
@@ -4855,6 +4876,17 @@
     $('find-edit').addEventListener('click', function () { showFindStep(1); });
     $('find-map-toggle').addEventListener('click', function () {
       setFindMapExpanded(!findMapExpanded);
+    });
+    $('find-slider-toggle').addEventListener('click', function () { setFindSlider(!findSliderOn); });
+    $('find-slider-prev').addEventListener('click', function () { findSliderIdx--; renderFindSlider(); });
+    $('find-slider-next').addEventListener('click', function () { findSliderIdx++; renderFindSlider(); });
+    $('find-slider-card').addEventListener('click', function (e) {
+      var rows = $('find-results-list')._rows || [];
+      var p = rows[findSliderIdx];
+      if (!p) return;
+      var mark = e.target.closest('[data-home-mark]');
+      if (mark) { toggleMark(p, mark.getAttribute('data-home-mark')); renderFindSlider(); refreshOpenViews(); return; }
+      if (e.target.closest('[data-home-detail]')) openDetail(p);
     });
     function applyResultsClock() {
       if (findWhenLock) return;
