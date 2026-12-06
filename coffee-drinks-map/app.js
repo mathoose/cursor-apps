@@ -2325,14 +2325,18 @@
 
 
   function hoodTileStyle(p) {
-    var z = 15, n = Math.pow(2, z);
+    var z = 16, n = Math.pow(2, z);
     var x = (p.lng + 180) / 360 * n;
     var latRad = p.lat * Math.PI / 180;
     var y = (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n;
     var tx = Math.floor(x), ty = Math.floor(y);
-    var px = Math.round((x - tx) * 512), py = Math.round((y - ty) * 512);
-    return '<img class="hood-tile" alt="" src="https://tile.openstreetmap.org/' + z + '/' + tx + '/' + ty + '.png" ' +
-      'style="left:calc(50% - ' + px + 'px);top:calc(50% - ' + py + 'px)">';
+    var px = Math.round((x - tx) * 256), py = Math.round((y - ty) * 256);
+    var out = '';
+    for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) {
+      out += '<img class="hood-tile" alt="" src="https://tile.openstreetmap.org/' + z + '/' + (tx + dx) + '/' + (ty + dy) + '.png" ' +
+        'style="left:calc(50% - ' + (px - dx * 256) + 'px);top:calc(50% - ' + (py - dy * 256) + 'px)">';
+    }
+    return out;
   }
   function renderHomeSlider() {
     var card = $('home-slider-card');
