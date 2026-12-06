@@ -1100,7 +1100,9 @@
       (cuisineLabel(place) ? '<span class="tag tag-plain">' + escapeHtml(cuisineLabel(place)) + '</span>' : '') +
       (place.loose ? '<span class="tag tag-plain">Not on the map</span>' : '') +
       (place.closed ? '<span class="tag tag-plain">' + (place.closed === 'permanently' ? 'Permanently closed' : 'Temporarily closed') + '</span>' : '');
-    $('detail-meta').textContent = [canonicalNeighborhood(place.neighborhood), place.address, place.priceLevel].filter(Boolean).join(' · ');
+    var metaText = [canonicalNeighborhood(place.neighborhood), place.address, place.priceLevel].filter(Boolean).join(' · ');
+    var addrUrl = appleMapsUrl(place, name);
+    $('detail-meta').innerHTML = escapeHtml(metaText) + (addrUrl ? ' <a class="addr-pin" href="' + addrUrl + '" target="_blank" rel="noopener" title="Open in Apple Maps" aria-label="Open in Apple Maps">📍</a>' : '');
     var hhRow = $('detail-hh-row');
     if (hasSchedule(place)) {
       $('detail-hh').innerHTML = hhCardHtml(place);

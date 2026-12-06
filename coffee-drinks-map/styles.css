@@ -1855,11 +1855,13 @@ body.sheet-open .pin-legend { display: none; }
 .detail-desc:empty { display: none; }
 .detail-sources { margin: 0 0 4px; }
 .detail-sources-head { margin: 0 0 6px; font-size: 0.85rem; font-weight: 650; color: var(--muted); }
-.detail-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.detail-links { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; align-items: center; }
 .detail-links:empty { display: none; }
 .detail-links a {
-  display: inline-block;
-  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  line-height: 1.25;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: #fff;
@@ -2279,3 +2281,5 @@ body.on-map:has(.screen-map.here-open) .app-version-footer { display: none; }
   font-weight: 800; border-radius: 999px; padding: 8px 16px; min-height: 40px; }
 
 .hood-tile { position: absolute; width: 256px; height: 256px; max-width: none; }
+
+.addr-pin { text-decoration: none; font-size: 0.95rem; }
