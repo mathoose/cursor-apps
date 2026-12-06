@@ -2406,10 +2406,11 @@
     spring: "still",
     lift: "soft",
     start: "phone",
+    idea: "",
   };
   var STYLE_LAB_CHOICES = {
-    paper: { guide: 1, warm: 1, cool: 1, dotted: 1, white: 1 },
-    accent: { guide: 1, terracotta: 1, violet: 1, green: 1, blue: 1, ink: 1 },
+    paper: { guide: 1, warm: 1, cool: 1, dotted: 1, white: 1, sage: 1 },
+    accent: { guide: 1, terracotta: 1, violet: 1, green: 1, blue: 1, ink: 1, orange: 1 },
     density: { cozy: 1, tight: 1 },
     picture: { photo: 1, icon: 1, none: 1 },
     corners: { soft: 1, small: 1, round: 1, sharp: 1 },
@@ -2420,8 +2421,9 @@
     lift: { none: 1, soft: 1, raised: 1 },
     start: {
       phone: 1, apple: 1, material: 1, govuk: 1, ft: 1, duolingo: 1, carbon: 1,
-      mailchimp: 1, polaris: 1, wise: 1, guardian: 1, primer: 1, uswds: 1,
+      mailchimp: 1, polaris: 1, wise: 1, guardian: 1, primer: 1, uswds: 1, threads: 1,
     },
+    idea: { "": 1, lamp: 1, sage: 1, orange: 1, dial: 1 },
   };
 
   // A guide's paper and accent only mean something while that guide is the start.

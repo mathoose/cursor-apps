@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v6 -->
+  <!-- build: style-lab-v7 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="top">
@@ -23,12 +23,30 @@
       </a>
       <div class="titles">
         <h1>Style Lab</h1>
-        <p class="sub">Pick a square, then change any bubble.</p>
+        <p class="sub">Start from Design Threads, then change any bubble.</p>
       </div>
     </div>
   </header>
 
   <main>
+    <section class="threads" aria-labelledby="threadsTitle">
+      <h2 id="threadsTitle">From Design Threads</h2>
+      <button type="button" id="threadsBase" class="threads-base" aria-pressed="false">
+        <span class="threads-preview" aria-hidden="true">
+          <span class="threads-name">Design Threads</span>
+          <span class="threads-pill">Open</span>
+        </span>
+        <span class="threads-copy">
+          <strong>Use the search as the start</strong>
+          <span>White page, black pill, gray dates.</span>
+        </span>
+      </button>
+      <p class="note">A start, not a lock. <a class="guide-link" href="https://www.threads.com/search?serp_type=community_feed_attachment&amp;q=Design%20Threads" target="_blank" rel="noopener">Open the search</a></p>
+      <h3 id="ideaTitle" class="idea-kicker">One-off ideas</h3>
+      <div id="ideaGrid" class="guide-grid" role="group" aria-labelledby="ideaTitle"></div>
+      <p class="note"><span id="ideaNote"></span> <a id="ideaLink" class="guide-link" target="_blank" rel="noopener" hidden>See the post</a></p>
+    </section>
+
     <section class="start" aria-labelledby="startTitle">
       <div class="start-head">
         <h2 id="startTitle">Start from a style guide <span id="guideCount" class="start-count"></span></h2>
@@ -93,7 +111,7 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
