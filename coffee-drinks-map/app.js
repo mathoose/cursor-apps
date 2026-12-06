@@ -756,6 +756,61 @@
     return label;
   }
 
+
+  var MENU_EMOJI = [
+    [/pizza|pizzeria/, '🍕'], [/sushi|omakase/, '🍣'], [/ramen/, '🍜'], [/pho|vietnamese|banh mi/, '🍜'],
+    [/taco|taqueria|mexican|burrito/, '🌮'], [/burger/, '🍔'], [/sandwich|hoagie|deli/, '🥪'],
+    [/cheesesteak|steaks/, '🥩'], [/steakhouse/, '🥩'], [/fried chicken|chicken/, '🍗'],
+    [/oyster|seafood/, '🦪'], [/bbq|barbecue|smokehouse/, '🍖'], [/pasta|italian|trattoria|osteria/, '🍝'],
+    [/salad/, '🥗'], [/breakfast|brunch|diner|pancake/, '🍳'], [/bagel/, '🥯'], [/pretzel/, '🥨'],
+    [/donut/, '🍩'], [/ice cream|gelato|water ice/, '🍦'], [/bakery|pastr|cake|dessert/, '🥐'],
+    [/bubble tea|boba/, '🧋'], [/thai/, '🍛'], [/indian|tandoor|curry/, '🍛'], [/chinese|dim sum|dumpling/, '🥟'],
+    [/korean/, '🍚'], [/japanese|izakaya/, '🍱'], [/greek|gyro|mediterranean|falafel/, '🥙'],
+    [/french|bistro|creperie/, '🥐'], [/wine/, '🍷'], [/brewery|beer garden|brewpub/, '🍺'],
+    [/cocktail|rooftop|speakeasy/, '🍸'], [/coffee|roaster|cafe|café/, '☕']
+  ];
+  function menuEmoji(p) {
+    var text = ((p.cuisine || '') + ' ' + (cuisineLabel(p) || '') + ' ' + (p.name || '')).toLowerCase();
+    for (var i = 0; i < MENU_EMOJI.length; i++) if (MENU_EMOJI[i][0].test(text)) return MENU_EMOJI[i][1];
+    return p.kinds && p.kinds.coffee ? '☕' : (p.kinds && p.kinds.drinks ? '🍺' : '🍽️');
+  }
+  var SWEET_RE = /donut|bakery|pastr|ice cream|gelato|water ice|dessert|cake|chocolate|bubble tea|boba|cookie|candy|froyo|sweet/;
+  var TAKEOUT_RE = /pizza|sandwich|hoagie|deli|burger|cheesesteak|taco|taqueria|bakery|donut|bagel|coffee|bubble tea|boba|fried chicken|pretzel|ice cream|water ice|pho|takeout|take-out|take out|pickup|counter/;
+  var SITDOWN_RE = /italian|trattoria|osteria|french|bistro|steakhouse|sushi|omakase|japanese|izakaya|thai|indian|mexican|cantina|american|seafood|mediterranean|greek|korean|vietnamese|chinese|brewery|wine|brunch|diner|tavern|pub|restaurant|seating|reservations|dining room/;
+  function quickTags(p) {
+    var text = ((p.name || '') + ' ' + (p.cuisine || '') + ' ' + (cuisineLabel(p) || '') + ' ' + (p.description || '')).toLowerCase();
+    var sweet = SWEET_RE.test(text);
+    var tags = {};
+    if (sweet) tags.sweet = true;
+    if ((p.kinds.food || p.kinds.drinks) && !(sweet && !p.kinds.drinks && /donut|ice cream|gelato|water ice|bubble tea|boba|candy/.test(text))) tags.savory = true;
+    if (TAKEOUT_RE.test(text) || p.kinds.coffee) tags.takeout = true;
+    if ((p.kinds.food || p.kinds.drinks) && (SITDOWN_RE.test(text) || p.kinds.drinks)) tags.sitdown = true;
+    return tags;
+  }
+  var IG_LOGO = '<svg class="social-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.4" fill="currentColor"/></svg>';
+  var TT_LOGO = '<svg class="social-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.6 4.1 3.9v3c-1.6 0-3-.5-4.1-1.3v6.6c0 3.4-2.4 5.8-5.7 5.8A5.6 5.6 0 1 1 10.9 9.4c.3 0 .7 0 1 .1v3.2a2.5 2.5 0 1 0 1.7 2.4V3h3z"/></svg>';
+  function socialLinksHtml(p) {
+    var out = '';
+    var ig = p.instagram || p.instagramUrl;
+    if (ig) out += '<a class="social-btn ig" href="' + escapeHtml(ig) + '" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">' + IG_LOGO + '</a>';
+    if (p.tiktok) out += '<a class="social-btn tt" href="' + escapeHtml(p.tiktok) + '" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok">' + TT_LOGO + '</a>';
+    (Array.isArray(p.sourceInstagrams) ? p.sourceInstagrams : []).forEach(function (s) {
+      if (s && s.url) out += '<a class="social-btn ig source" href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener" aria-label="Source Instagram' + (s.author ? ' @' + escapeHtml(s.author) : '') + '" title="' + (s.author ? '@' + escapeHtml(s.author) : 'Source Instagram') + '">' + IG_LOGO + '</a>';
+    });
+    return out;
+  }
+  function placeLinksHtml(p) {
+    var out = '';
+    var menu = p.hh_menu || p.menu;
+    if (menu) out += '<a href="' + escapeHtml(menu) + '" target="_blank" rel="noopener">📖 Menu</a>';
+    if (p.website && p.website !== p.hh_menu) out += '<a href="' + escapeHtml(p.website) + '" target="_blank" rel="noopener">🌐 Website</a>';
+    if (p.phone) out += '<a href="tel:' + escapeHtml(String(p.phone).replace(/[^\d+]/g, '')) + '">📞 Call</a>';
+    if (p.happyHourUrl) out += '<a href="' + escapeHtml(p.happyHourUrl) + '" target="_blank" rel="noopener">🍻 Happy hour</a>';
+    var mu = appleMapsUrl(p, p.name || 'Place');
+    if (mu) out += '<a href="' + escapeHtml(mu) + '" target="_blank" rel="noopener">📍 Maps</a>';
+    return out;
+  }
+
   function snippet(p, max) {
     var lines = String(p.description || '').split('\n').map(function (l) {
       return l.replace(/^\*\s*/, '').trim();
@@ -1079,7 +1134,10 @@
           a.href = s.url;
           a.target = '_blank';
           a.rel = 'noopener';
-          a.textContent = s.author ? '@' + s.author : 'Instagram post ' + (i + 1);
+          a.className = 'social-btn ig source';
+          a.title = s.author ? '@' + s.author : 'Instagram post ' + (i + 1);
+          a.setAttribute('aria-label', a.title);
+          a.innerHTML = IG_LOGO;
           srcLinks.appendChild(a);
         });
         srcBox.appendChild(srcLinks);
@@ -1091,17 +1149,29 @@
     var site = place.website && place.website !== place.hh_menu ? place.website : '';
     var feature = place.featureUrl && place.featureUrl !== ig ? [place.featureUrl, place.featureLabel || 'Link'] : null;
     var menu = place.hh_menu || place.menu;
-    [[menu, 'Menu'], [site, 'Website'], [place.phone, 'Call'], [ig, 'Instagram'], [place.facebook, 'Facebook'], [place.tiktok, 'TikTok'], [place.happyHourUrl, 'Happy hour'], feature].forEach(function (pair) {
+    [[menu, '📖 Menu'], [site, '🌐 Website'], [place.phone, '📞 Call'], [place.facebook, 'Facebook'], [place.happyHourUrl, '🍻 Happy hour'], feature].forEach(function (pair) {
       if (!pair || !pair[0]) return;
       var a = document.createElement('a');
-      a.href = pair[1] === 'Call' ? ('tel:' + String(pair[0]).replace(/[^\d+]/g, '')) : pair[0];
-      if (pair[1] !== 'Call') {
+      a.href = pair[1] === '📞 Call' ? ('tel:' + String(pair[0]).replace(/[^\d+]/g, '')) : pair[0];
+      if (pair[1] !== '📞 Call') {
         a.target = '_blank';
         a.rel = 'noopener';
       }
       a.textContent = pair[1];
       links.appendChild(a);
     });
+    if (ig) {
+      var iga = document.createElement('a');
+      iga.href = ig; iga.target = '_blank'; iga.rel = 'noopener';
+      iga.className = 'social-btn ig'; iga.title = 'Instagram'; iga.setAttribute('aria-label', 'Instagram');
+      iga.innerHTML = IG_LOGO; links.appendChild(iga);
+    }
+    if (place.tiktok) {
+      var tta = document.createElement('a');
+      tta.href = place.tiktok; tta.target = '_blank'; tta.rel = 'noopener';
+      tta.className = 'social-btn tt'; tta.title = 'TikTok'; tta.setAttribute('aria-label', 'TikTok');
+      tta.innerHTML = TT_LOGO; links.appendChild(tta);
+    }
     var maps = $('detail-maps');
     var mu = appleMapsUrl(place, name);
     maps.hidden = !mu;
@@ -2105,6 +2175,10 @@
   var homeFilter = 'open';
   var homeFix = null;
   var homeRows = [];
+  var homeQuick = {};
+  var homeView = 'maplist';
+  var homeSliderIdx = 0;
+  var homeListAll = [];
 
   function syncHomeChips() {
     document.querySelectorAll('#home-filters [data-home-filter]').forEach(function (b) {
@@ -2130,6 +2204,11 @@
       if (homeFilter === 'unseen') return !hasBeen(p);
       if (homeFilter === 'open') return hoursOpenStatus(p) === 'open' || hhNow(p);
       return true;
+    }).filter(function (p) {
+      var on = Object.keys(homeQuick).filter(function (k) { return homeQuick[k]; });
+      if (!on.length) return true;
+      var tags = quickTags(p);
+      return on.every(function (k) { return tags[k]; });
     });
     if (homeFix) {
       list.forEach(function (p) {
@@ -2162,6 +2241,8 @@
       else lead.textContent = '';
     }
     homeRows = shown;
+    homeListAll = list;
+    if (homeView === 'slider') renderHomeSlider();
     var box = $('home-list');
     if (!box) return;
     drawHomeScrollMap(shown);
@@ -2176,7 +2257,7 @@
       if (homeFix && p._walk) meta.push(p._walk + ' min walk');
       var status = hhNow(p) ? 'Happy hour' : (hoursOpenStatus(p) === 'open' ? 'Open' : (hoursOpenStatus(p) === 'closed' ? 'Closed' : ''));
       if (status) meta.push(status);
-      if (cuisineLabel(p)) meta.push(cuisineLabel(p));
+      if (cuisineLabel(p)) meta.push(menuEmoji(p) + ' ' + cuisineLabel(p));
       var hood = canonicalNeighborhood(p.neighborhood);
       if (hood) meta.push(hood);
       var color = hhNow(p) ? COLOR_HH_NOW : pinColorByHours(p);
@@ -2240,6 +2321,72 @@
       if (btn) btn.disabled = false;
       toast('Location permission denied');
     }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+  }
+
+
+  function hoodTileStyle(p) {
+    var z = 15, n = Math.pow(2, z);
+    var x = (p.lng + 180) / 360 * n;
+    var latRad = p.lat * Math.PI / 180;
+    var y = (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n;
+    var tx = Math.floor(x), ty = Math.floor(y);
+    var px = Math.round((x - tx) * 512), py = Math.round((y - ty) * 512);
+    return 'background-image:url(https://tile.openstreetmap.org/' + z + '/' + tx + '/' + ty + '.png);' +
+      'background-size:512px 512px;background-position:calc(50% - ' + px + 'px) calc(50% - ' + py + 'px);';
+  }
+  function renderHomeSlider() {
+    var card = $('home-slider-card');
+    if (!card) return;
+    var list = homeListAll;
+    if (!list.length) {
+      card.innerHTML = '<p class="empty-state">Nothing matches those filters.</p>';
+      $('home-slider-count').textContent = '0 of 0';
+      return;
+    }
+    homeSliderIdx = Math.max(0, Math.min(homeSliderIdx, list.length - 1));
+    var p = list[homeSliderIdx];
+    var hood = canonicalNeighborhood(p.neighborhood);
+    var status = hhNow(p) ? '🍻 Happy hour now' : (hoursOpenStatus(p) === 'open' ? '🟢 Open' : (hoursOpenStatus(p) === 'closed' ? '🔴 Closed' : ''));
+    var tags = quickTags(p);
+    var tagHtml = [['savory', '🧂 Savory'], ['sweet', '🍰 Sweet'], ['sitdown', '🪑 Sit down'], ['takeout', '🥡 Take out']]
+      .filter(function (t) { return tags[t[0]]; })
+      .map(function (t) { return '<span class="tag tag-plain">' + t[1] + '</span>'; }).join('');
+    card.innerHTML =
+      '<article class="home-slider-card">' +
+      '<div class="hood-photo" style="' + hoodTileStyle(p) + '"><span class="hood-pin">📍</span>' +
+      (hood ? '<span class="hood-badge">' + escapeHtml(hood) + '</span>' : '') +
+      '<span class="hood-emoji">' + menuEmoji(p) + '</span></div>' +
+      '<h2>' + escapeHtml(p.name) + '</h2>' +
+      '<p class="review-meta">' + escapeHtml([status, cuisineLabel(p) ? menuEmoji(p) + ' ' + cuisineLabel(p) : '', hood, p.address].filter(Boolean).join(' · ')) + '</p>' +
+      (tagHtml ? '<div class="tag-row">' + tagHtml + '</div>' : '') +
+      (snippet(p, 220) ? '<p class="home-slider-desc">' + escapeHtml(snippet(p, 220)) + '</p>' : '') +
+      (hasSchedule(p) ? '<div class="hh-card">' + hhCardHtml(p) + '</div>' : '') +
+      '<div class="detail-links home-slider-links">' + placeLinksHtml(p) + socialLinksHtml(p) + '</div>' +
+      '<div class="mark-row">' +
+      '<button type="button" class="mark-btn' + (isMarked(p, 'fav') ? ' on' : '') + '" data-home-mark="fav" aria-pressed="' + isMarked(p, 'fav') + '"><span class="mark-emoji">⭐</span><span class="mark-label">Favorite</span></button>' +
+      '<button type="button" class="mark-btn' + (isMarked(p, 'want') ? ' on' : '') + '" data-home-mark="want" aria-pressed="' + isMarked(p, 'want') + '"><span class="mark-emoji">👀</span><span class="mark-label">Want to try</span></button>' +
+      '<button type="button" class="mark-btn" data-home-detail="1"><span class="mark-emoji">ℹ️</span><span class="mark-label">Details</span></button>' +
+      '</div></article>';
+    $('home-slider-count').textContent = (homeSliderIdx + 1) + ' of ' + list.length;
+    $('home-slider-prev').disabled = homeSliderIdx <= 0;
+    $('home-slider-next').disabled = homeSliderIdx >= list.length - 1;
+  }
+  function setHomeView(v) {
+    homeView = v;
+    document.querySelectorAll('#home-view [data-home-view]').forEach(function (b) {
+      var on = b.getAttribute('data-home-view') === v;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var slider = v === 'slider';
+    $('home-slider').hidden = !slider;
+    $('home-scroll-map').hidden = slider;
+    $('home-list').hidden = slider;
+    $('home-find').hidden = slider;
+    var links = document.querySelector('.home-links');
+    if (links) links.hidden = slider;
+    if (slider) renderHomeSlider();
+    else renderHomeList();
   }
 
   function drawHomeScrollMap(rows) {
@@ -2583,8 +2730,8 @@
     if (!srcs.length) return '';
     return '<div class="review-links slider-sources">' + srcs.map(function (s, i) {
       if (!s || !s.url) return '';
-      return '<a href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' +
-        escapeHtml(s.author ? '@' + s.author : 'Instagram post ' + (i + 1)) + '</a>';
+      var t = s.author ? '@' + s.author : 'Instagram post ' + (i + 1);
+      return '<a class="social-btn ig source" href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener" title="' + escapeHtml(t) + '" aria-label="' + escapeHtml(t) + '">' + IG_LOGO + '</a>';
     }).join('') + '</div>';
   }
 
@@ -4081,7 +4228,44 @@
       syncHomeChips();
       renderHomeList();
     });
-    $('home-search').addEventListener('input', renderHomeList);
+    $('home-search').addEventListener('input', function () { homeSliderIdx = 0; renderHomeList(); });
+    $('home-quick').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-quick]');
+      if (!btn) return;
+      var k = btn.getAttribute('data-quick');
+      homeQuick[k] = !homeQuick[k];
+      btn.classList.toggle('active', !!homeQuick[k]);
+      btn.setAttribute('aria-pressed', homeQuick[k] ? 'true' : 'false');
+      homeSliderIdx = 0;
+      renderHomeList();
+    });
+    $('home-view').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-home-view]');
+      if (btn) setHomeView(btn.getAttribute('data-home-view'));
+    });
+    $('home-slider-prev').addEventListener('click', function () { homeSliderIdx--; renderHomeSlider(); });
+    $('home-slider-next').addEventListener('click', function () { homeSliderIdx++; renderHomeSlider(); });
+    var homeTouchX = null;
+    $('home-slider').addEventListener('touchstart', function (e) {
+      if (e.target.closest('button, a')) { homeTouchX = null; return; }
+      homeTouchX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    $('home-slider').addEventListener('touchend', function (e) {
+      if (homeTouchX == null) return;
+      var dx = e.changedTouches[0].clientX - homeTouchX;
+      homeTouchX = null;
+      if (dx < -50) homeSliderIdx = Math.min(homeListAll.length - 1, homeSliderIdx + 1);
+      else if (dx > 50) homeSliderIdx = Math.max(0, homeSliderIdx - 1);
+      else return;
+      renderHomeSlider();
+    }, { passive: true });
+    $('home-slider-card').addEventListener('click', function (e) {
+      var p = homeListAll[homeSliderIdx];
+      if (!p) return;
+      var mark = e.target.closest('[data-home-mark]');
+      if (mark) { toggleMark(p, mark.getAttribute('data-home-mark')); renderHomeSlider(); refreshOpenViews(); return; }
+      if (e.target.closest('[data-home-detail]')) openDetail(p);
+    });
     $('home-list').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-home-idx]');
       if (!btn) return;
@@ -4173,7 +4357,7 @@
   var findMe = { marker: null };
   var resultsMe = { marker: null };
   var findResultsLayer = null;
-  var findMapExpanded = true;
+  var findMapExpanded = false;
   var findFocusKey = '';
   var findWhenLock = false;
   var findFix = null;
@@ -4419,7 +4603,7 @@
     if (box) box.classList.toggle('map-expanded', findMapExpanded);
     var btn = $('find-map-toggle');
     if (btn) {
-      btn.textContent = findMapExpanded ? 'Show list' : 'Expand map';
+      btn.textContent = findMapExpanded ? '📋 Show more list' : '🗺️ Expand map';
       btn.setAttribute('aria-pressed', findMapExpanded ? 'true' : 'false');
     }
     if (findResultsMap) {
@@ -4563,7 +4747,6 @@
   function focusFindPlace(p, openSheet) {
     if (!p) return;
     findFocusKey = personalKey(p);
-    if (!findMapExpanded) setFindMapExpanded(true);
     renderFindResults('pan');
     var row = document.querySelector('#find-results-list .find-row.on');
     if (row && row.scrollIntoView) row.scrollIntoView({ block: 'nearest' });
@@ -4612,9 +4795,10 @@
 
   function wireFind() {
     $('find-back').addEventListener('click', function () {
-      if (findStep > 1 && findStep < 4) showFindStep(findStep - 1);
+      if (findStep > 1) showFindStep(findStep - 1);
       else openHome();
     });
+    $('find-results-back').addEventListener('click', function () { showFindStep(3); });
     $('find-skip').addEventListener('click', function () {
       saveFind({ seen: true });
       openHome();
