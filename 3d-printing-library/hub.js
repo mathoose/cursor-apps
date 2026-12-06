@@ -311,7 +311,9 @@
   }
 
   function isFitTest(entry) {
-    return /-test$/.test(String(entry.id || ""));
+    if (entry.kind === "test") return true;
+    if (String(entry.id || "").indexOf("-test") >= 0) return true;
+    return /test/i.test(String(entry.title || ""));
   }
 
   function pieceFile(entry) {
