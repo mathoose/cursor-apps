@@ -296,8 +296,12 @@
   }
 
   function applyRemote(remoteData, revision) {
-    var merged = L.pruneData(L.mergeData(state.data, ensureEurope(remoteData, revision)));
-    var aheadOfRemote = !L.sameData(merged, remoteData);
+    var remote = remoteData && typeof remoteData === "object" ? remoteData : L.emptyData();
+    var phoneHadLists = L.activeLists(state.data).length > 0;
+    // Keep lists already on this phone. Europe is only seeded when both sides are empty.
+    var incoming = phoneHadLists ? remote : ensureEurope(remote, revision);
+    var merged = L.pruneData(L.mergeData(state.data, incoming));
+    var aheadOfRemote = !L.sameData(merged, remote);
     state.data = merged;
     state.revision = Number(revision) || 0;
     if (aheadOfRemote) {

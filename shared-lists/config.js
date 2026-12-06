@@ -1,18 +1,8 @@
 /* Joint list sync settings.
-   GitHub Pages cannot run shared-lists/server.mjs.
-   The old Supabase project (nhgvockbcuwacwwoqsiq) was deleted — that hostname
-   does not exist — so the URL and key below stay empty until a new project
-   is connected. The app ignores that retired host if it is pasted back in.
-
-   To sync both phones from the GitHub Pages app:
-   1. Create a Supabase project.
-   2. Run shared-lists/supabase-household.sql in the SQL editor.
-   3. Paste the project URL and the anon / publishable key here.
-
-   apiUrl is only for a running list server (the Cursor published app or
-   node server.mjs). Leave it empty on GitHub Pages. */
+   The anon key is a public client value. apiUrl stays empty on GitHub Pages
+   so the page calls Supabase directly. A published list server can set apiUrl. */
 window.SHARED_LISTS_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://ezdurvqypjrnwvnrcjor.supabase.co",
+  supabaseAnonKey: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY",
   apiUrl: ""
 };

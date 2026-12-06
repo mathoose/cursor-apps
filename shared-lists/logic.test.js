@@ -184,6 +184,16 @@ var serverEmpty = {
 var rescued = L.mergeData(seed(), serverEmpty);
 assert.strictEqual(L.visibleItems(L.findList(rescued, "list-a").items).length, 2);
 
+var phoneOnly = L.addItem(L.createList(L.emptyData(), {
+  id: "phone-list",
+  category: "todo",
+  title: "On this phone",
+  now: t0,
+}).data, "phone-list", "Passport", t1, "passport").data;
+var firstSync = L.mergeData(phoneOnly, { lists: [] });
+assert.strictEqual(L.findList(firstSync, "phone-list").title, "On this phone");
+assert.strictEqual(L.visibleItems(L.findList(firstSync, "phone-list").items)[0].text, "Passport");
+
 var packingCache = {
   version: 1,
   activeCode: "TRIP",
