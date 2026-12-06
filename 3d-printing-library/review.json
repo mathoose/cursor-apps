@@ -15,8 +15,8 @@
       },
       "adjusters": [
         {
-          "label": "Spool Core designer (v3.5, Drive)",
-          "url": "https://drive.google.com/file/d/1L1RPAKhvMONWj0yHJAvtngY-_n2Th1z7/view"
+          "label": "Spool Core designer (latest, Drive)",
+          "url": "https://drive.google.com/file/d/1IieA1mIJYhEfTUmNiWX9uO_hazWcyZY9/view"
         }
       ],
       "notes": "Spool Core v3.5 ridge fit plate. This is the instruction format other tests should follow: what to print, the picture, the steps, and what to report back.",
@@ -131,8 +131,8 @@
       },
       "adjusters": [
         {
-          "label": "Spool Core designer (v3.5, Drive)",
-          "url": "https://drive.google.com/file/d/1L1RPAKhvMONWj0yHJAvtngY-_n2Th1z7/view"
+          "label": "Spool Core designer (latest, Drive)",
+          "url": "https://drive.google.com/file/d/1IieA1mIJYhEfTUmNiWX9uO_hazWcyZY9/view"
         }
       ],
       "notes": "v2 thread-only test (no cardboard ridges, no inner lips). Own thread design (not copied): 4.0 mm pitch, single start, right-hand, 1.5 mm deep symmetric trapezoid with 30-degree flanks (60-degree overhang printed upright), 1.134 mm crest/root flats, male major 83.40 at zero gap. Top: Ø88.4 x 3 mm flat stop base, 12 mm threaded neck, straight Ø70 bore. Lid: plain Ø104 x 11 mm threaded sleeve that stops on the base. Clearance is a normal offset on every thread face: lid grows L, top shrinks T; measured gaps 0.20/0.25/0.30/0.35 mm, all four pairs turn 2.5 turns with zero overlap, a -0.10 mm control interferes (292 mm3). Every face on every part is 60 degrees or less from vertical (only sub-1e-6 mm2 numerical slivers are steeper); bed-face label pockets have 35-degree sloped ceilings (55-degree overhang). Labels DejaVu Sans Bold, cap 5.2 mm, mirrored on the bed, counters verified open. Explainer follows the ridge-test format. Build plate image: https://drive.google.com/file/d/1k7OGgnu14hGUT8bkqba20YPlgSiNsQ0l/view . Snapmaker U1 plain G-code: https://drive.google.com/file/d/1G-MvxanvJLWIM3Z7hIIu6LFes9I2JFtv/view . Companion PNG: https://drive.google.com/file/d/1wCHN3YC1_OTuGuMXdHzwdDVDFIU0HAmM/view . STLs: https://drive.google.com/file/d/1QxGObpeOJErjdO7XdaO-WSr-bXaox_6X/view . Folder: https://drive.google.com/drive/folders/16-2rYtXNw_5FaSCknUvrow5eSlULdWmn",
@@ -234,6 +234,12 @@
         "label": "Spool Core Container",
         "url": "https://drive.google.com/drive/folders/1zx9ZdDt2SV-d5xpO9v31GWsNCaYCW4TI"
       },
+      "adjusters": [
+        {
+          "label": "Spool Core designer (latest, Drive)",
+          "url": "https://drive.google.com/file/d/1IieA1mIJYhEfTUmNiWX9uO_hazWcyZY9/view"
+        }
+      ],
       "notes": "Rebuilt from the v3.9 settings with a new v4.0 generator. All four pieces (lid, top screw, bottom, connector) plus a full plate, each with STL, P1P .gcode.3mf and U1 .gcode. Screw: 4.0 mm pitch, 30° flanks, 4.0 mm neck = one pitch = one turn (v3.8 was 12 mm, 3 turns). Checked on the real geometry in 15° steps: no overlap over the full 360°, and the threads let go 335° off the stop ring (0.93 turn), so it closes in under one turn. Clearance back to 0.10 mm per face on both lid and top (v3.9 used 0.15); the one-turn neck needed no extra slack. Ridge bite 0.60 mm on every plug (bottom and connector were 0.50), tip Ø 83.20 in the 82 mm core; connector ridge roots now bury 0.54 mm into the stop ring. Bottom label BASE 82 caps raised from 4.0 to 5.2 mm so the thinnest stroke is 0.96 mm (was about 0.74); lid label LID is 0.96 mm. Top screw and connector have open bores and no bed label, as in v3.8/v3.9. Sizes (mm): lid 88.7 × 88.7 × 7.2, top 88.4 × 88.4 × 18.0, bottom 89.0 × 89.0 × 14.4, connector 88.4 × 88.4 × 26.0, plate 185.7 × 185.9. Steepest downward face: lid 60°, top 70°, bottom 55°, connector 70°. No face over 75°, no islands, zero support in P1P and U1 slices; the only bridge-flagged layers are the 55° sloped letter roofs in the label pockets. Files are in Drive folder Spool Core v4.0 (https://drive.google.com/drive/folders/1pbUXAQldb5ZxwPHQt_Un6xkuIOsa5Z6l), inside Spool Core Container; images are in its Previews subfolder. Latest designer replaced in Print Hub root. Overhang map: https://drive.google.com/file/d/10DvKvyJWmyn4H1pvXqSDEBnYb8IwmawM/view?usp=drive_link&filename=spoolcore_v4.0_overhang_map.png . He slices these himself.",
       "referenceStandard": false
     }
