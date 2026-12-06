@@ -23,21 +23,20 @@
       {
         id: "gridshelf",
         title: "GridShelf",
-        blurb: "One shelf page. Print the dovetail test and the leg-and-hole test first, then set the clearance. Clearance is the leg length, not including the peg.",
+        blurb: "One shelf page. The two plates lock with a flat grid tile that slides until the holes line up and a wall stops it. Then set the clearance. Clearance is the leg length, not including the peg.",
         added: "2026-11-28T18:57:31-05:00",
-        updated: "2026-12-03T16:00:00-05:00",
+        updated: "2026-12-06T17:10:00-05:00",
         thumb: "shelf",
         image: CDN + "gridshelf/iso.png",
-        designer: "https://htmlpreview.github.io/?https://github.com/mathoose/public-playground/blob/cursor/gridshelf-one-page-4eba/gridshelf/index.html",
+        designer: "https://htmlpreview.github.io/?https://github.com/mathoose/public-playground/blob/cursor/gridshelf-slide-lock-4eba/gridshelf/index.html",
         links: {},
         files: [
-          { label: "Dovetail test plate", kind: "3mf", href: "https://drive.google.com/file/d/12SzOZSg9Lp6WMzb_Z31rqS3_A6Bqmi7v/view?usp=drive_link" },
+          { label: "Panels and grid tiles", kind: "3mf", href: "https://drive.google.com/file/d/1J6n9meTIuLX63BO4KL05aau49pMEK6wY/view?usp=drive_link" },
+          { label: "Warren truss feet, 100 mm", kind: "3mf", href: "https://drive.google.com/file/d/1b-GSVrD04VSezGKlETjqUSxrfDSUWLrN/view?usp=drive_link" },
           { label: "Leg and hole test plate", kind: "3mf", href: "https://drive.google.com/file/d/1KkYlJ_jgmopMlf9zTWWYuPHL9osObYjO/view?usp=drive_link" },
-          { label: "Shelf plate, panels and keys", kind: "3mf", href: "https://drive.google.com/file/d/19lLYKjcsnkmP_rzImU38I4DOfVfS6Y4z/view?usp=drive_link" },
-          { label: "Warren truss feet, 100 mm", kind: "3mf", href: "https://drive.google.com/file/d/140pVz_muiFS79RzG4jcQGF9hkTIcs_HL/view?usp=drive_link" },
-          { label: "Shelf STLs", kind: "zip", href: "https://drive.google.com/file/d/1IDvSFcTtfuCjr3GgTgiptTGF4ZVhqboI/view" }
+          { label: "Shelf STLs", kind: "zip", href: "https://drive.google.com/file/d/1nJ7eoiSXGEc1LoEFQOVl96dF8j6qX7_4/view" }
         ],
-        testPrint: { requested: "2026-12-03T16:00:00-05:00", by: "agent" }
+        testPrint: { requested: "2026-12-06T17:10:00-05:00", by: "agent" }
       },
       {
         id: "lithophane-ornament",
