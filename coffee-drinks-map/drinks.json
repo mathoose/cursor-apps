@@ -1060,7 +1060,7 @@
   {
     "name": "Human Robot",
     "cuisine": "Brewery",
-    "address": "1646 S 12th St, Philadelphia, PA 19148 (listed ZIP 19122 is wrong)",
+    "address": "1646 S 12th St, Philadelphia, PA 19148",
     "neighborhood": "East Passyunk",
     "description": "Bar. I dont think theres food. Beer is fine. They have tables outside.",
     "social": "",
@@ -1100,8 +1100,8 @@
     "hoursSource": "google",
     "googlePlaceId": "ChIJeb64ypzHxokR37gfkTbyOOA",
     "hoursNote": "Monday: 4:00 – 11:00 PM; Tuesday: 4:00 – 11:00 PM; Wednesday: 4:00 – 11:00 PM; Thursday: 4:00 – 11:00 PM; Friday: 2:00 PM – 12:00 AM; Saturday: 12:00 PM – 12:00 AM; Sunday: 12:00 – 9:00 PM",
-    "lat": 39.9291,
-    "lng": -75.1632
+    "lat": 39.928923,
+    "lng": -75.165109
   },
   {
     "name": "Dance Robot",
@@ -3313,8 +3313,8 @@
     "hoursSource": "google",
     "googlePlaceId": "ChIJaZ9HQJPJxokRRb9EIqdwmJE",
     "hoursNote": "Monday: 12:00 – 9:00 PM; Tuesday: 12:00 – 9:00 PM; Wednesday: 12:00 – 9:00 PM; Thursday: 12:00 – 9:00 PM; Friday: 12:00 – 10:00 PM; Saturday: 4:30 – 10:00 PM; Sunday: 4:30 – 9:00 PM",
-    "lat": 39.9489,
-    "lng": -75.1548
+    "lat": 39.948117,
+    "lng": -75.153715
   },
   {
     "name": "Independence beer garden",
@@ -3496,8 +3496,8 @@
     "hoursSource": "google",
     "googlePlaceId": "ChIJx540zf_HxokRJFnX_eTNZoM",
     "hoursNote": "Monday: Closed; Tuesday: 4:00 – 10:00 PM; Wednesday: 4:00 – 10:00 PM; Thursday: 4:00 – 10:00 PM; Friday: 4:00 – 11:00 PM; Saturday: 4:00 – 11:00 PM; Sunday: Closed",
-    "lat": 39.950612,
-    "lng": -75.16722,
+    "lat": 39.950494,
+    "lng": -75.166638,
     "locationSource": "photon-osm-manual",
     "locationSyncedAt": "2026-10-06"
   },
@@ -5990,7 +5990,9 @@
         "url": "https://www.instagram.com/reel/DShw5_FDcdo/",
         "author": "bon_nappetit"
       }
-    ]
+    ],
+    "lat": 40.04547,
+    "lng": -75.42217
   },
   {
     "name": "Secondhand ranch",
@@ -6143,8 +6145,8 @@
         "end": "7:00 PM"
       }
     },
-    "lat": 39.9678,
-    "lng": -75.1448,
+    "lat": 39.968176,
+    "lng": -75.139599,
     "sourceInstagrams": [
       {
         "url": "https://www.instagram.com/reel/DWWO3AoDeWx/",
@@ -7781,15 +7783,15 @@
   },
   {
     "name": "Trattoria Carina",
-    "address": "Listed 21 S 16th St; official Trattoria Carina is 2201 Spruce St, Philadelphia, PA 19103",
+    "address": "2201 Spruce St, Philadelphia, PA 19103",
     "neighborhood": "Rittenhouse",
     "description": "",
     "social": "https://www.instagram.com/reel/DXIM5pUCKyF/?igsh=MW0wcHo2YmhxZ2RheA==",
     "hh_menu": "https://www.trattoriacarina.com/",
     "instagram": "",
     "schedule": {},
-    "lat": 39.948,
-    "lng": -75.1788,
+    "lat": 39.948734,
+    "lng": -75.177936,
     "sourceInstagrams": [
       {
         "url": "https://www.instagram.com/reel/C8cD7vbukVs/",
@@ -7971,15 +7973,15 @@
   },
   {
     "name": "Emmet",
-    "address": "Official site: 161 W Girard Ave, Philadelphia, PA 19123 (listed 1500 N 5th St is likely wrong)",
+    "address": "161 W Girard Ave, Philadelphia, PA 19123",
     "neighborhood": "Kensington",
     "description": "",
     "social": "",
     "hh_menu": "https://www.emmettphilly.com/",
     "instagram": "https://www.instagram.com/emmettphilly/",
     "schedule": {},
-    "lat": 39.9695,
-    "lng": -75.1368,
+    "lat": 39.969464,
+    "lng": -75.13832,
     "sourceInstagrams": [
       {
         "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
