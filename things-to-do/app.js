@@ -97,6 +97,8 @@
     hoodMap: document.getElementById("hoodMap"),
     hoodList: document.getElementById("hoodList"),
     hoodGo: document.getElementById("hoodGo"),
+    hoodClear: document.getElementById("hoodClear"),
+    hoodPicked: document.getElementById("hoodPicked"),
     eventsScreen: document.getElementById("eventsScreen"),
     dock: document.getElementById("bottomDock")
   };
@@ -956,8 +958,13 @@
   }
 
   function updateHoodGo() {
-    if (!els.hoodGo) return;
-    els.hoodGo.textContent = selectedHoods.length ? "See events" : "See all events";
+    if (els.hoodGo) els.hoodGo.textContent = selectedHoods.length ? "See events" : "See all events";
+    if (els.hoodClear) els.hoodClear.disabled = !selectedHoods.length;
+    if (els.hoodPicked) {
+      els.hoodPicked.textContent = selectedHoods.length
+        ? selectedHoods.length + (selectedHoods.length === 1 ? " neighborhood picked" : " neighborhoods picked")
+        : "";
+    }
   }
 
   function paintHoods() {
@@ -986,10 +993,12 @@
       var btn = el("button", "");
       btn.type = "button";
       btn.setAttribute("data-hood", hood.id);
-      btn.appendChild(document.createTextNode(hood.name));
-      if (hood.also) btn.appendChild(el("span", "hood-alias", hood.also));
+      var main = el("span", "hood-main");
+      main.appendChild(el("span", "hood-name", hood.name));
+      if (hood.also) main.appendChild(el("span", "hood-alias", hood.also));
+      btn.appendChild(main);
       var n = hoodCount(hood);
-      btn.appendChild(el("span", "hood-count", n === 1 ? "1 event" : n + " events"));
+      btn.appendChild(el("span", "hood-count", String(n)));
       if (!n) btn.classList.add("empty");
       els.hoodList.appendChild(btn);
     });
@@ -1070,6 +1079,11 @@
     });
   }
   if (els.hoodGo) els.hoodGo.addEventListener("click", openEvents);
+  if (els.hoodClear) els.hoodClear.addEventListener("click", function () {
+    selectedHoods = [];
+    savePrefs();
+    paintHoods();
+  });
   var hoodBack = document.getElementById("hoodBack");
   if (hoodBack) hoodBack.addEventListener("click", showHoodScreen);
 

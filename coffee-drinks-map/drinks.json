@@ -76,7 +76,17 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.948276,
-    "lngPrevious": -75.170834
+    "lngPrevious": -75.170834,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYcUSJ5tJIO/",
+        "author": "j2dajones"
+      }
+    ]
   },
   {
     "name": "Mona",
@@ -147,7 +157,13 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.950004,
-    "lngPrevious": -75.158803
+    "lngPrevious": -75.158803,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DMxsgYFt-zz/",
+        "author": "monaphiladelphia"
+      }
+    ]
   },
   {
     "name": "Vintage Wine Bar",
@@ -217,7 +233,13 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.951834,
-    "lngPrevious": -75.161519
+    "lngPrevious": -75.161519,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DATQz3VvAf5/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Darling Jack's Tavern",
@@ -287,7 +309,13 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.951439,
-    "lngPrevious": -75.161619
+    "lngPrevious": -75.161619,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DSyJi4Jkly6/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Moriarty's Irish Pub",
@@ -358,7 +386,13 @@
     "tiktok": "",
     "phone": "+1 215-627-7676",
     "website": "https://moriartyspub.com",
-    "osmId": "node/7976943939"
+    "osmId": "node/7976943939",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/CoK17NEp1z0/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Double Knot",
@@ -438,7 +472,21 @@
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.951934,
     "lngPrevious": -75.161419,
-    "happyHourUrl": "https://www.instagram.com/doubleknot_phl/reel/C8un_j9ptNg/"
+    "happyHourUrl": "https://www.instagram.com/doubleknot_phl/reel/C8un_j9ptNg/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C8un_j9ptNg/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYcUSJ5tJIO/",
+        "author": "j2dajones"
+      }
+    ]
   },
   {
     "name": "The Bread Room",
@@ -485,7 +533,13 @@
     "lat": 39.949369,
     "lng": -75.155166,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DR472oSkWh_/",
+        "author": "jacobdoesphilly"
+      }
+    ]
   },
   {
     "name": "Botld",
@@ -547,7 +601,21 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.94655,
-    "lngPrevious": -75.16263
+    "lngPrevious": -75.16263,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DJk4GLxtHzD/",
+        "author": "amira.wya"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DW1kllhDeyc/",
+        "author": "tipsyscoop"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DX5EqcTRWv-/",
+        "author": "zaacck"
+      }
+    ]
   },
   {
     "name": "Giuseppe & Sons",
@@ -627,7 +695,21 @@
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.950612,
     "lngPrevious": -75.16726,
-    "happyHourUrl": "https://www.instagram.com/giuseppesons/reel/DF_LHfPxnxl/"
+    "happyHourUrl": "https://www.instagram.com/giuseppesons/reel/DF_LHfPxnxl/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/CxyICVDLc0w/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DF_LHfPxnxl/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "The black Sheep Pub & Restaurant",
@@ -643,7 +725,9 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.950824,
-    "lngPrevious": -75.168644
+    "lngPrevious": -75.168644,
+    "closed": "temporarily",
+    "closedNote": "Matched Places search result 'The Black Sheep Pub & Restaurant' at 247 S 17th St (strict, name_score 1.0, 5m from app pin); search Operating Status: POSSIBLY TEMPORARILY CLOSED; places details NOT fetched (429 before details stage) - provisional Web check: temporarily closed after May 2026 fire, rebuilding; Nov 2026 update says still closed, unofficial Feb ETA (rittenhouseramblings.com/2026/11/30/rittenhouse-square-new-openings-november-2026/)."
   },
   {
     "name": "Almyra Restaurant",
@@ -722,7 +806,13 @@
     "lng": -75.168719,
     "locationSource": "photon-osm",
     "locationSyncedAt": "2026-10-06",
-    "happyHourUrl": "https://www.instagram.com/almyraphl/p/DEYF1rmpHnj/"
+    "happyHourUrl": "https://www.instagram.com/almyraphl/p/DEYF1rmpHnj/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DEYF1rmpHnj/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Midnight & The Wicked",
@@ -771,7 +861,13 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.950753,
-    "lngPrevious": -75.168143
+    "lngPrevious": -75.168143,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DIO94_POm9b/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "The Franklin Mortgage & Investment",
@@ -821,7 +917,13 @@
     "latPrevious": 39.9486,
     "lngPrevious": -75.171,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DIO94_POm9b/",
+        "author": "ericlordie"
+      }
+    ]
   },
   {
     "name": "Ranstead Room",
@@ -867,7 +969,21 @@
     "latPrevious": 39.9512,
     "lngPrevious": -75.1744,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DBK5_JxNKV-/",
+        "author": "amira.wya"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIO94_POm9b/",
+        "author": "ericlordie"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Rosy's Taco Bar",
@@ -929,7 +1045,17 @@
     "googlePlaceId": "ChIJb3-BC6TJxokRsN76Mg--3s4",
     "hoursNote": "Monday: 4:00 – 10:00 PM; Tuesday: 4:00 – 10:00 PM; Wednesday: 4:00 – 10:00 PM; Thursday: 4:00 – 10:00 PM; Friday: 4:00 PM – 2:00 AM; Saturday: 12:00 PM – 2:00 AM; Sunday: 12:00 – 10:00 PM",
     "lat": 39.9418,
-    "lng": -75.1522
+    "lng": -75.1522,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DJFZ7FMywzp/",
+        "author": "ericlordie"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXXqakLDeY5/",
+        "author": "zaacck"
+      }
+    ]
   },
   {
     "name": "Human Robot",
@@ -1035,7 +1161,13 @@
     "lat": 39.950705,
     "lng": -75.169396,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DPXmLQpjHGq/",
+        "author": "drstpaul"
+      }
+    ]
   },
   {
     "name": "Dear Daphni",
@@ -1113,7 +1245,13 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.948994,
-    "lngPrevious": -75.174576
+    "lngPrevious": -75.174576,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DFgh6HnxiEj/",
+        "author": "thelibertylook"
+      }
+    ]
   },
   {
     "name": "Tequilas Restaurant",
@@ -1180,7 +1318,13 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.948531,
-    "lngPrevious": -75.167004
+    "lngPrevious": -75.167004,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DJ9Jr1hRZHm/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Brauhaus Schmitz",
@@ -1251,7 +1395,49 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.941395,
-    "lngPrevious": -75.159137
+    "lngPrevious": -75.159137,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/C_1uYiDpoPa/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/p/DdTq2XqDeAj/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C_dNhfKxzbi/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAQtbS0pROO/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DHTNcNFx_ks/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIZC9X3xLXa/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DJHKCIqRPzd/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DW8w3z6D1YJ/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DdpR6NPh-xQ/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "O'Neals",
@@ -1304,11 +1490,32 @@
     "name": "Cavannaugh's headhouse",
     "address": "421 S 2nd St, Philadelphia, PA 19147",
     "neighborhood": "Old City",
-    "description": "10/10\n* great food (fish and chips, chili tater tots)\n* Officially Cavanaugh's Headhouse",
+    "description": "10/10\n* great food (fish and chips, chili tater tots)\n* Officially Cavanaugh's Headhouse\nHappy hour: Officially Cavanaugh's Headhouse. $2 off signature cocktails, $4 Michelob Ultra cans, $10 guac & chips, $15 large wings, $8 shrimp.",
     "social": "",
     "hh_menu": "https://www.cavsheadhouse.com/",
     "instagram": "",
-    "schedule": {},
+    "schedule": {
+      "Monday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Tuesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Wednesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Thursday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Friday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      }
+    },
     "hours": {
       "Sunday": {
         "open": "12:00 PM",
@@ -1347,7 +1554,8 @@
     "latPrevious": 39.9424,
     "lngPrevious": -75.145,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "happyHourUrl": "https://www.cavsheadhouse.com/sports"
   },
   {
     "name": "Paddy Whacks Irish sports pup",
@@ -1401,7 +1609,13 @@
     "website": "http://paddywhackspub.com/2nd/homepage.php",
     "osmId": "node/1606862187",
     "osmVerified": "2026-11-29",
-    "facebook": "https://www.facebook.com/PaddyWhacks/"
+    "facebook": "https://www.facebook.com/PaddyWhacks/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "name": "Marsha's South Street",
@@ -1451,7 +1665,13 @@
     "locationSyncedAt": "2026-10-06",
     "website": "https://www.marshassouthstreet.com",
     "osmId": "node/13426985662",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DOyPaAqkY6r/",
+        "author": "phillyinqsports"
+      }
+    ]
   },
   {
     "name": "Bistro Romano",
@@ -1491,7 +1711,17 @@
     "lat": 39.94185,
     "lng": -75.144721,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DT6J4bBEq1P/",
+        "author": "zaacck"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DZdUV4UpmXb/",
+        "author": "movemetophiladelphia"
+      }
+    ]
   },
   {
     "name": "Bok Bar",
@@ -1533,7 +1763,39 @@
     "locationSource": "osm-poi",
     "locationSyncedAt": "2026-10-06",
     "osmId": "node/9247339141",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DZ3S25ZGh1g/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C7U0j-Qps9p/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C8SCb0juvPM/",
+        "author": "carter.kale2"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C_22QFkPw60/",
+        "author": "cass_andthecity"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIZAgkGx-XA/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXCM3zhEfgD/",
+        "author": "cass_andthecity"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DZz-Ze7AbN8/",
+        "author": "phillyinquirer"
+      }
+    ],
+    "closed": "temporarily",
+    "closedNote": "Matched Places search result 'Bok Bar' at 800 Mifflin St (strict, name_score 1.0, 22m from app pin); search Operating Status: POSSIBLY TEMPORARILY CLOSED; places details NOT fetched (429 before details stage) - provisional Web check: seasonal rooftop, last day 2026-11-01, official site 'in hibernation... open again in the spring' (bok-bar.com)."
   },
   {
     "name": "Ristorante Pesto",
@@ -1619,7 +1881,17 @@
     "latPrevious": 39.9718,
     "lngPrevious": -75.1348,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DJ78v-Op8LT/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Love and Honey Fried Chicken",
@@ -1666,7 +1938,13 @@
     "lat": 39.967412,
     "lng": -75.136905,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUE5VhYDjK6/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Percy Diner and Bar",
@@ -1726,7 +2004,17 @@
     "lat": 39.9754,
     "lng": -75.134436,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DJ7G4hkRLDY/",
+        "author": "sarahsellsphilly"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DU_r9cUj4Tx/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "Amy's Pastelillos",
@@ -1761,7 +2049,17 @@
     "lat": 39.977505,
     "lng": -75.128385,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DchIcpflOpW/",
+        "author": "priyas_plates"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DLKwJTsAsqh/",
+        "author": "215phillyfood"
+      }
+    ]
   },
   {
     "name": "Picnic",
@@ -1833,7 +2131,25 @@
     "lat": 39.98222,
     "lng": -75.127601,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C9ljp8Wpur2/",
+        "author": "jashamilton_"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DBNQj_9NCya/",
+        "author": "amira.wya"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DOTRyrxEtna/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYcUSJ5tJIO/",
+        "author": "j2dajones"
+      }
+    ]
   },
   {
     "name": "Front Street Cafe",
@@ -1903,7 +2219,17 @@
     "latPrevious": 39.9698,
     "lngPrevious": -75.1412,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DJu3wD5vvAM/",
+        "author": "fullondanielle"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DLKwJTsAsqh/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Attico Rooftoop",
@@ -1956,7 +2282,37 @@
     "lat": 39.948549,
     "lng": -75.163998,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C7U0j-Qps9p/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C9SPAZyRuRG/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIbYnFYNVHD/",
+        "author": "amira.wya"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DJu3wD5vvAM/",
+        "author": "fullondanielle"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DLKwJTsAsqh/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DZa60aRJfW1/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "Good dog bar",
@@ -2227,7 +2583,17 @@
     "locationSource": "photon-osm",
     "locationSyncedAt": "2026-10-06",
     "osmId": "way/909177967",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DRszA0LjJP4/",
+        "author": "dinewithdom_"
+      }
+    ]
   },
   {
     "name": "Loco Pez",
@@ -2301,7 +2667,17 @@
     "lat": 39.943909,
     "lng": -75.175384,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DXILMDBkTDy/",
+        "author": "its.kadence"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Loco Pez (Fishtown)",
@@ -2375,7 +2751,17 @@
     "lat": 39.976827,
     "lng": -75.127226,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DXILMDBkTDy/",
+        "author": "its.kadence"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Glory Beer and Kitchen",
@@ -2522,7 +2908,13 @@
     "happyHourUrl": "https://www.cubalibrerestaurant.com/en/philadelphia/menus/happy-hour/",
     "phone": "+1-215-627-0666",
     "website": "https://cubalibrerestaurant.com/en/philadelphia/",
-    "osmId": "node/12228634290"
+    "osmId": "node/12228634290",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DaiPVdeFjkm/",
+        "author": "pao_onthego"
+      }
+    ]
   },
   {
     "name": "Khyber pass pub",
@@ -2594,7 +2986,13 @@
     "phone": "+1-215-238-5888",
     "website": "https://www.khyberpasspub.com/",
     "osmId": "node/12228634297",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Revolution House",
@@ -2708,7 +3106,9 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.950925,
-    "lngPrevious": -75.143404
+    "lngPrevious": -75.143404,
+    "closed": "permanently",
+    "closedNote": "City Cast Philly reported Old City's JJ Bootleggers was saying goodbye after 12 years."
   },
   {
     "name": "National Mechanics",
@@ -2842,7 +3242,13 @@
     "latPrevious": 39.9498,
     "lngPrevious": -75.1418,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DP1lifGEQPP/",
+        "author": "ericlordie"
+      }
+    ]
   },
   {
     "name": "Umami",
@@ -3128,7 +3534,13 @@
     "lat": 39.95233,
     "lng": -75.143346,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DVzVUOXkVje/",
+        "author": "ericlordie"
+      }
+    ]
   },
   {
     "name": "Indo Spice Restaurant",
@@ -3177,7 +3589,13 @@
     "latPrevious": 39.9278,
     "lngPrevious": -75.1688,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUDsk0bEQhi/",
+        "author": "jacobdoesphilly"
+      }
+    ]
   },
   {
     "name": "Drury Beer Garden (DBG)",
@@ -3247,7 +3665,13 @@
     "latPrevious": 39.9502,
     "lngPrevious": -75.1628,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWzi5JeEde1/",
+        "author": "zaacck"
+      }
+    ]
   },
   {
     "name": "Amada Restaurant",
@@ -3821,7 +4245,17 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.952731,
-    "lngPrevious": -75.176399
+    "lngPrevious": -75.176399,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DBK5_JxNKV-/",
+        "author": "amira.wya"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Lion Sports Bar",
@@ -3970,7 +4404,13 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.961422,
-    "lngPrevious": -75.156005
+    "lngPrevious": -75.156005,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DZDrDnAgHFo/",
+        "author": "phillyfoodandbarrs"
+      }
+    ]
   },
   {
     "name": "Kelliann’s Bar & Grill",
@@ -4121,7 +4561,25 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.964982,
-    "lngPrevious": -75.161107
+    "lngPrevious": -75.161107,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAzouXcNyLk/",
+        "author": "amira.wya"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DU-1_EjjbUi/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DU6vo2dDXUd/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DW3x-5EDVNV/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "The International",
@@ -4189,7 +4647,13 @@
     "lat": 39.974954,
     "lng": -75.134527,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C8IDvtPuzde/",
+        "author": "bswift_13"
+      }
+    ]
   },
   {
     "name": "Via Locusta",
@@ -4315,7 +4779,13 @@
     "lat": 39.930256,
     "lng": -75.148251,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DV9aH73kSvp/",
+        "author": "ericlordie"
+      }
+    ]
   },
   {
     "name": "La jefe cafe",
@@ -4456,7 +4926,17 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.94785,
-    "lngPrevious": -75.161588
+    "lngPrevious": -75.161588,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C-QFQ1SRZo7/",
+        "author": "foodbythegram"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DWynQJ7DfhK/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "The black taxi",
@@ -4526,7 +5006,21 @@
     "locationSource": "osm-poi",
     "locationSyncedAt": "2026-10-06",
     "osmId": "way/750988129",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DIDF_U3uyr1/",
+        "author": "ericlordie"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DUDsk0bEQhi/",
+        "author": "jacobdoesphilly"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DWHg7O2kbpY/",
+        "author": "thesamboners"
+      }
+    ]
   },
   {
     "name": "Píer bar",
@@ -4594,7 +5088,17 @@
     "lat": 39.967483,
     "lng": -75.171151,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DV6KpqiEb2w/",
+        "author": "milliephanatic"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DW3x-5EDVNV/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "The Dandelion",
@@ -4667,7 +5171,17 @@
     "phone": "+1 215 558 2500",
     "website": "https://thedandelionpub.com/",
     "osmId": "way/336505649",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      }
+    ]
   },
   {
     "name": "Assembly rooftop lounge",
@@ -4737,7 +5251,25 @@
     "latPrevious": 39.9569,
     "lngPrevious": -75.1708,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C7U0j-Qps9p/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DEzribvxZVE/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DGwYjP4pB99/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIbYnFYNVHD/",
+        "author": "amira.wya"
+      }
+    ]
   },
   {
     "name": "The wayward",
@@ -4956,7 +5488,17 @@
     "latPrevious": 39.9502,
     "lngPrevious": -75.1728,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DDaZ6P7R68H/",
+        "author": "pancakes.and.protein.shakes"
+      }
+    ]
   },
   {
     "name": "Hi-Lo taco",
@@ -5020,7 +5562,13 @@
     "lat": 39.948863,
     "lng": -75.159579,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DYcUSJ5tJIO/",
+        "author": "j2dajones"
+      }
+    ]
   },
   {
     "name": "Strangelove's",
@@ -5101,7 +5649,13 @@
     "website": "http://strangelovesbeerbar.com",
     "osmId": "node/5366495321",
     "osmVerified": "2026-11-29",
-    "facebook": "https://www.facebook.com/Strangelovesbeerbar/"
+    "facebook": "https://www.facebook.com/Strangelovesbeerbar/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DZa60aRJfW1/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "Monks bar",
@@ -5147,7 +5701,17 @@
     "googlePlaceId": "ChIJo8Mj5DrGxokRzOysJp3HPrw",
     "hoursNote": "Monday: 5:00 – 11:45 PM; Tuesday: 11:30 AM – 11:45 PM; Wednesday: 11:30 AM – 11:45 PM; Thursday: 11:30 AM – 11:45 PM; Friday: 11:30 AM – 11:45 PM; Saturday: 11:30 AM – 11:45 PM; Sunday: 11:30 AM – 11:45 PM",
     "lat": 39.9477,
-    "lng": -75.168
+    "lng": -75.168,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DU39XJAEUjp/",
+        "author": "ericlordie"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DUmUB2XDtyB/",
+        "author": "phillydateideas"
+      }
+    ]
   },
   {
     "name": "The lodge",
@@ -5277,7 +5841,13 @@
     "lat": 39.953465,
     "lng": -75.196057,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DU-1_EjjbUi/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Saloon",
@@ -5320,7 +5890,17 @@
     "lat": 39.93989,
     "lng": -75.154642,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DU-1_EjjbUi/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Helm",
@@ -5355,7 +5935,13 @@
     "lat": 39.971558,
     "lng": -75.144521,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DU1sY2aDTUQ/",
+        "author": "neemznibs"
+      }
+    ]
   },
   {
     "name": "Terrain cafe",
@@ -5398,7 +5984,13 @@
     },
     "hoursSource": "google",
     "googlePlaceId": "ChIJDRSmLruUxokRNblXFbc2VmE",
-    "hoursNote": "Monday: 11:00 AM – 8:00 PM; Tuesday: 11:00 AM – 8:00 PM; Wednesday: 11:00 AM – 8:00 PM; Thursday: 11:00 AM – 8:00 PM; Friday: 9:00 AM – 9:00 PM; Saturday: 9:00 AM – 9:00 PM; Sunday: 9:00 AM – 8:00 PM"
+    "hoursNote": "Monday: 11:00 AM – 8:00 PM; Tuesday: 11:00 AM – 8:00 PM; Wednesday: 11:00 AM – 8:00 PM; Thursday: 11:00 AM – 8:00 PM; Friday: 9:00 AM – 9:00 PM; Saturday: 9:00 AM – 9:00 PM; Sunday: 9:00 AM – 8:00 PM",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DShw5_FDcdo/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Secondhand ranch",
@@ -5464,7 +6056,13 @@
     "googlePlaceId": "ChIJ6776_VnJxokRdL6426YG6k8",
     "hoursNote": "Monday: 3:00 PM – 12:00 AM; Tuesday: 3:00 PM – 12:00 AM; Wednesday: 3:00 PM – 12:00 AM; Thursday: 3:00 PM – 12:00 AM; Friday: 11:30 AM – 2:00 AM; Saturday: 11:30 AM – 2:00 AM; Sunday: 11:30 AM – 12:00 AM",
     "lat": 39.9688,
-    "lng": -75.1348
+    "lng": -75.1348,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DSIY8V1DrXA/",
+        "author": "foxybrownthrift"
+      }
+    ]
   },
   {
     "name": "LMNO",
@@ -5499,7 +6097,21 @@
     "lat": 39.976171,
     "lng": -75.133711,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C8IDvtPuzde/",
+        "author": "bswift_13"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DWUdB9mD444/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Terra Grill",
@@ -5532,7 +6144,13 @@
       }
     },
     "lat": 39.9678,
-    "lng": -75.1448
+    "lng": -75.1448,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWWO3AoDeWx/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Fork restaurant",
@@ -5564,7 +6182,17 @@
     "lat": 39.949988,
     "lng": -75.146106,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWcftnDkUR2/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DaTU77axkWD/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "Madi's coffee roaster (the Curtis)",
@@ -5576,7 +6204,13 @@
     "instagram": "",
     "schedule": {},
     "lat": 39.9484,
-    "lng": -75.1522
+    "lng": -75.1522,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DLfH4ggRIez/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Balcony bar (Curtain Call)",
@@ -5604,7 +6238,13 @@
     "lat": 39.946746,
     "lng": -75.165739,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DKztUSRx0Wh/",
+        "author": "amira.wya"
+      }
+    ]
   },
   {
     "name": "48 record bar",
@@ -5646,7 +6286,21 @@
       }
     },
     "hoursSource": "official",
-    "hoursNote": "Hours from 48recordbar.com: Tue–Fri 5 PM–2 AM, Sat 4 PM–2 AM, Sun 5 PM–2 AM. Closed Monday."
+    "hoursNote": "Hours from 48recordbar.com: Tue–Fri 5 PM–2 AM, Sat 4 PM–2 AM, Sun 5 PM–2 AM. Closed Monday.",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C9D6vzOv7C-/",
+        "author": "thecityspoon"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DKmpPQGu96R/",
+        "author": "ericlordie"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Doom",
@@ -5660,7 +6314,13 @@
     "lat": 39.959198,
     "lng": -75.149685,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DKmpPQGu96R/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Poison heart",
@@ -5676,7 +6336,13 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.961903,
-    "lngPrevious": -75.154067
+    "lngPrevious": -75.154067,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DKmpPQGu96R/",
+        "author": "ericlordie"
+      }
+    ]
   },
   {
     "name": "Mi vida",
@@ -5714,7 +6380,13 @@
     "latPrevious": 39.9515,
     "lngPrevious": -75.1608,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DVt2u8xj6ZL/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "Rhythm and spirits",
@@ -5747,7 +6419,21 @@
       }
     },
     "lat": 39.9542,
-    "lng": -75.1678
+    "lng": -75.1678,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DQz2cQiEbNZ/",
+        "author": "heymayorlyn"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DWRYQe2kbqX/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DZa60aRJfW1/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "Lucky duck",
@@ -5805,7 +6491,21 @@
       }
     },
     "hoursSource": "listing",
-    "hoursNote": "Hours from the place note. Closed Monday."
+    "hoursNote": "Hours from the place note. Closed Monday.",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DV03O-gDcTH/",
+        "author": "navidaberg"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DWPgIrvEbQ1/",
+        "author": "josheatsphilly"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DWRYQe2kbqX/",
+        "author": "phillyfoodladies"
+      }
+    ]
   },
   {
     "name": "Leo",
@@ -5833,7 +6533,13 @@
     "lat": 39.946746,
     "lng": -75.165739,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DPUw459jTOx/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Watkins Drinkery",
@@ -5878,7 +6584,13 @@
     "locationSource": "osm-poi",
     "locationSyncedAt": "2026-10-06",
     "osmId": "node/1749989684",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DO69VMJktt6/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Lucky 13 Pub",
@@ -5955,7 +6667,13 @@
     "instagram": "https://www.instagram.com/aqimero/",
     "schedule": {},
     "lat": 39.9514,
-    "lng": -75.1642
+    "lng": -75.1642,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWwDOqODqr6/",
+        "author": "movemetophiladelphia"
+      }
+    ]
   },
   {
     "name": "Samurai Asian Fusion",
@@ -6051,7 +6769,13 @@
       }
     },
     "hoursSource": "official",
-    "hoursNote": "Official hours in the place note: closed Sun–Mon, Tue–Thu 5–10 PM, Fri–Sat 5 PM–midnight."
+    "hoursNote": "Official hours in the place note: closed Sun–Mon, Tue–Thu 5–10 PM, Fri–Sat 5 PM–midnight.",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DV7CuX2jehI/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "El techo",
@@ -6103,7 +6827,37 @@
       }
     },
     "hoursSource": "listing",
-    "hoursNote": "Hours from the place note. Closed Monday and Tuesday. Sunday is brunch 11 AM–4 PM."
+    "hoursNote": "Hours from the place note. Closed Monday and Tuesday. Sunday is brunch 11 AM–4 PM.",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C7U0j-Qps9p/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C8cD7vbukVs/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DGwOuGopKOx/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DGwYjP4pB99/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIbYnFYNVHD/",
+        "author": "amira.wya"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DVtArG0lE58/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Bar 1010",
@@ -6162,7 +6916,17 @@
       }
     },
     "hoursSource": "official",
-    "hoursNote": "Official hours in the place note. Closed Monday."
+    "hoursNote": "Official hours in the place note. Closed Monday.",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DchIcpflOpW/",
+        "author": "priyas_plates"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DUqUYVejSjX/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "The Rittenhouse",
@@ -6176,7 +6940,13 @@
     "lat": 39.949864,
     "lng": -75.173475,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUPEVf1DXrn/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Drinkers pub",
@@ -6188,7 +6958,13 @@
     "instagram": "https://www.instagram.com/drinkerspub/",
     "schedule": {},
     "lat": 39.952,
-    "lng": -75.1724
+    "lng": -75.1724,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWrzbYWEcve/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Green Elephant",
@@ -6221,7 +6997,15 @@
       }
     },
     "lat": 39.9482,
-    "lng": -75.1664
+    "lng": -75.1664,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWkQHm6jaA6/",
+        "author": ""
+      }
+    ],
+    "closed": "permanently",
+    "closedNote": "Green Elephant was a St. Patrick's Day pop-up at 1500 Locust open through at least March 17, 2024; the space later became The Elephant Restaurant & Bar."
   },
   {
     "name": "El Vez",
@@ -6289,7 +7073,13 @@
       }
     },
     "hoursSource": "osm",
-    "hoursNote": "OSM opening_hours for El Vez (0 m): Mo-Th 11:30-22:00; Fr 11:30-24:00; Sa 11:30-15:00,16:00-24:00; Su 11:30-15:00,16:00-22:00"
+    "hoursNote": "OSM opening_hours for El Vez (0 m): Mo-Th 11:30-22:00; Fr 11:30-24:00; Sa 11:30-15:00,16:00-24:00; Su 11:30-15:00,16:00-22:00",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWhhKOuEXv9/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Static",
@@ -6354,7 +7144,13 @@
     "hoursSource": "press",
     "hoursNote": "Opening hours from the Philadelphia Inquirer (Nov 2025). Happy hour from @static_phl.",
     "lat": 39.946678,
-    "lng": -75.160909
+    "lng": -75.160909,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWe7MdCEZf0/",
+        "author": "zaacck"
+      }
+    ]
   },
   {
     "name": "Homegrown 215",
@@ -6400,7 +7196,13 @@
       }
     },
     "hoursSource": "listing",
-    "hoursNote": "Hours already in the place note: Mon–Fri 7 AM–4 PM, Sat–Sun 8 AM–4 PM."
+    "hoursNote": "Hours already in the place note: Mon–Fri 7 AM–4 PM, Sat–Sun 8 AM–4 PM.",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWe7MdCEZf0/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Noir",
@@ -6586,7 +7388,17 @@
     "osmId": "node/12862925001",
     "osmVerified": "2026-11-29",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DchIcpflOpW/",
+        "author": "priyas_plates"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Garage",
@@ -6637,7 +7449,13 @@
     "website": "https://www.garagephilly.com/copy-of-passyunk-1",
     "osmId": "way/334890739",
     "osmVerified": "2026-11-29",
-    "facebook": "https://www.facebook.com/garagephilly/"
+    "facebook": "https://www.facebook.com/garagephilly/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "name": "Happy Birthday Bar",
@@ -6653,7 +7471,13 @@
     "locationSource": "osm-poi",
     "locationSyncedAt": "2026-10-06",
     "osmId": "node/4267167928",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "The Dive",
@@ -6776,7 +7600,13 @@
     "hoursSource": "official",
     "hoursNote": "Bar hours from royaltavern.com. Sat–Sun open at 11 AM for brunch. Kitchen until 1 AM.",
     "osmId": "node/1475234787",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUDsk0bEQhi/",
+        "author": "jacobdoesphilly"
+      }
+    ]
   },
   {
     "name": "Grace and Proper",
@@ -6823,7 +7653,13 @@
       }
     },
     "hoursSource": "listing",
-    "hoursNote": "Hours from the place note. Closed Tuesday."
+    "hoursNote": "Hours from the place note. Closed Tuesday.",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "The continental",
@@ -6835,7 +7671,15 @@
     "instagram": "",
     "schedule": {},
     "lat": 39.9499,
-    "lng": -75.1436
+    "lng": -75.1436,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DIbYnFYNVHD/",
+        "author": "amira.wya"
+      }
+    ],
+    "closed": "permanently",
+    "closedNote": "OCF Realty reported Continental Old City at 138 Market St permanently closed in October 2020; OpenTable also marks Continental Old City permanently closed. Continental Midtown at 1801 Chestnut St is a separate branch and remains open, which does not make this Old City entry open."
   },
   {
     "name": "Stratus Lounge",
@@ -6866,7 +7710,21 @@
       }
     },
     "hoursSource": "listing",
-    "hoursNote": "Hours from the place note: Thu 5 PM–midnight, Fri 5 PM–2 AM, Sat 8 PM–2 AM."
+    "hoursNote": "Hours from the place note: Thu 5 PM–midnight, Fri 5 PM–2 AM, Sat 8 PM–2 AM.",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C6TtTi-LEQy/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DGwYjP4pB99/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIbYnFYNVHD/",
+        "author": "amira.wya"
+      }
+    ]
   },
   {
     "name": "Mug Coffee",
@@ -6913,7 +7771,13 @@
     "latPrevious": 39.9548,
     "lngPrevious": -75.1428,
     "locationSource": "nominatim-address",
-    "locationSyncedAt": "2026-10-30"
+    "locationSyncedAt": "2026-10-30",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DXIJfKkEfY8/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Trattoria Carina",
@@ -6925,7 +7789,21 @@
     "instagram": "",
     "schedule": {},
     "lat": 39.948,
-    "lng": -75.1788
+    "lng": -75.1788,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C8cD7vbukVs/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DW3x-5EDVNV/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXIM5pUCKyF/",
+        "author": "itsbellajmarie"
+      }
+    ]
   },
   {
     "name": "Mish Mish",
@@ -7017,7 +7895,17 @@
     "lat": 39.952876,
     "lng": -75.173491,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DH8eOpLR8oq/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DUbtLzJkjhY/",
+        "author": "zaacck"
+      }
+    ]
   },
   {
     "name": "Tempo",
@@ -7031,19 +7919,55 @@
     "lat": 39.928617,
     "lng": -75.164594,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DXSo2rjjiiL/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Yamaga Kappo",
-    "address": "Listed 1734 Sansom St; official Yanaga Kappo Izakaya is 637 N 3rd St, Philadelphia, PA 19123",
+    "address": "637 N 3rd St, Philadelphia, PA 19123",
     "neighborhood": "Rittenhouse",
-    "description": "",
+    "description": "Happy hour: Officially Yanaga Kappo Izakaya, 637 N 3rd St. $6 rotating draft, $9 house wine, $12 rotating cocktail, $10 sake-wide, bites from $3.",
     "social": "https://www.tiktok.com/t/ZP8pm7NsM/",
     "hh_menu": "https://www.ykisushi.com/",
     "instagram": "https://www.instagram.com/yanaga_kappo_izakaya/",
-    "schedule": {},
+    "schedule": {
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "10:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Saturday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Sunday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
     "lat": 39.9638,
-    "lng": -75.1448
+    "lng": -75.1448,
+    "happyHourUrl": "https://www.ykisushi.com/s/YKIFULLMENU_12_4.pdf"
   },
   {
     "name": "Emmet",
@@ -7055,7 +7979,13 @@
     "instagram": "https://www.instagram.com/emmettphilly/",
     "schedule": {},
     "lat": 39.9695,
-    "lng": -75.1368
+    "lng": -75.1368,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Her place",
@@ -7069,7 +7999,13 @@
     "lat": 39.95077,
     "lng": -75.170171,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Kalaya",
@@ -7084,7 +8020,25 @@
     "lat": 39.975633,
     "lng": -75.133092,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DchIcpflOpW/",
+        "author": "priyas_plates"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Vernick Fish",
@@ -7152,7 +8106,17 @@
       }
     },
     "hoursSource": "listing",
-    "hoursNote": "Place note: bar walk-ins from 4:30 PM, dinner until 10 PM."
+    "hoursNote": "Place note: bar walk-ins from 4:30 PM, dinner until 10 PM.",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Royal Izakaya and Omikase",
@@ -7167,7 +8131,17 @@
     "lng": -75.146586,
     "locationSource": "photon-osm",
     "locationSyncedAt": "2026-10-06",
-    "osmId": "node/6376963589"
+    "osmId": "node/6376963589",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Emelia",
@@ -7179,7 +8153,13 @@
     "instagram": "https://www.instagram.com/emiliaphilly/",
     "schedule": {},
     "lat": 39.9822,
-    "lng": -75.1342
+    "lng": -75.1342,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Kiddo restaurant",
@@ -7210,7 +8190,13 @@
     "lat": 39.944977,
     "lng": -75.161234,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DH_kTDgRepA/",
+        "author": "drstpaul"
+      }
+    ]
   },
   {
     "name": "Post haste",
@@ -7222,7 +8208,13 @@
     "instagram": "",
     "schedule": {},
     "lat": 39.9708,
-    "lng": -75.1348
+    "lng": -75.1348,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DYfiqlHKhX8/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Picolina",
@@ -7238,7 +8230,13 @@
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.940152,
-    "lngPrevious": -75.148166
+    "lngPrevious": -75.148166,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DYkVg87xOLA/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Alice",
@@ -7252,7 +8250,17 @@
     "lat": 39.961937,
     "lng": -75.155893,
     "locationSource": "photon-osm-manual",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DZ3S25ZGh1g/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYnRNpiKB1f/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Tattooed Mom",
@@ -7398,7 +8406,9 @@
     "hoursSource": "official",
     "hoursNote": "Kitchen Mon–Thu 5–10 · Fri–Sat 5–11 · Bar later · Sun kitchen closed on site listing",
     "lat": 39.940631,
-    "lng": -75.147643
+    "lng": -75.147643,
+    "closed": "permanently",
+    "closedNote": "OpenTable listing states last dinner service was 11/3/18; Yelp title also marks it CLOSED."
   },
   {
     "name": "Dock Street South",
@@ -7582,7 +8592,13 @@
     "hoursSource": "official",
     "hoursNote": "Tue–Thu 4–9pm · Fri–Sat 4–10pm · Sun–Mon closed",
     "lat": 39.937539,
-    "lng": -75.178786
+    "lng": -75.178786,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DaBirY8xbGX/",
+        "author": "zaacck"
+      }
+    ]
   },
   {
     "name": "Triangle Tavern",
@@ -7721,7 +8737,17 @@
     "hoursSource": "official",
     "hoursNote": "Sun–Thu 5–9 · Fri–Sat 5–10 (site)",
     "lat": 39.925989,
-    "lng": -75.167802
+    "lng": -75.167802,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DWbUJzXgHTN/",
+        "author": "theshainalevin"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DY7PHuAx-KM/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Bob & Barbara's",
@@ -7943,7 +8969,9 @@
     "hoursSource": "google",
     "hoursNote": "Yelp listing: Sun–Thu ~4:30–9:30 · Fri 4:30–10 · Sat 1–10 — confirm same-day",
     "lat": 39.928908,
-    "lng": -75.164778
+    "lng": -75.164778,
+    "closed": "permanently",
+    "closedNote": "PhillyVoice reported Bing Bing Dim Sum would shut down after dinner service on July 21, 2024; Yelp also marks it CLOSED."
   },
   {
     "name": "Madira Bar & Grill",
@@ -8008,7 +9036,9 @@
     "hoursSource": "official",
     "hoursNote": "Hours vary by listing; confirm on madirabar.com / Instagram",
     "lat": 39.935982,
-    "lng": -75.179182
+    "lng": -75.179182,
+    "closed": "permanently",
+    "closedNote": "Listing information for Madira at the exact address states Operating Status: Permanently Closed, despite stale aggregator listings."
   },
   {
     "name": "Banshee",
@@ -8352,7 +9382,9 @@
     "hoursSource": "listing",
     "hoursNote": "OpenTable hours (updated 2025): dinner Tue–Thu 4 PM–midnight, Fri–Sat 4 PM–1 AM, Sun 5–10 PM. Closed Monday.",
     "lat": 39.968482,
-    "lng": -75.176981
+    "lng": -75.176981,
+    "closed": "permanently",
+    "closedNote": "BeerAdvocate listing for Bridgid's at the exact address is marked Closed; latest reviews found were from 2018."
   },
   {
     "name": "Jack's Firehouse",
@@ -8396,7 +9428,13 @@
     "hoursSource": "official",
     "hoursNote": "Lunch Mon–Fri noon–4, brunch Sat–Sun 11–3, dinner Mon–Thu until 9, Fri–Sat until 10, Sun until 8 (jacksfirehouse.com).",
     "lat": 39.967131,
-    "lng": -75.173274
+    "lng": -75.173274,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DW3x-5EDVNV/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Urban Saloon",
@@ -8444,7 +9482,13 @@
     "phone": "+1-215-232-5359",
     "website": "https://www.urbansaloon.com/",
     "osmId": "way/1314520584",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "name": "Hilltown Tavern Fairmount",
@@ -8558,7 +9602,9 @@
     "lat": 39.964681,
     "lng": -75.166044,
     "osmId": "way/250700251",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "closed": "permanently",
+    "closedNote": "Listing information at the exact address states Operating Status: Permanently Closed; it was already described as temporarily closed in 2021."
   },
   {
     "name": "The Belgian Cafe",
@@ -8573,7 +9619,15 @@
     "hoursSource": "osm",
     "hoursNote": "Pinned to 2047 Green Street. Opening hours not confirmed.",
     "lat": 39.965471,
-    "lng": -75.172386
+    "lng": -75.172386,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUmUB2XDtyB/",
+        "author": "phillydateideas"
+      }
+    ],
+    "closed": "permanently",
+    "closedNote": "Yelp title marks The Belgian Café CLOSED (updated November 2026) at 601 N 21st St, and the space is described as formerly the Belgian Cafe."
   },
   {
     "name": "Rembrandt's",
@@ -8588,7 +9642,9 @@
     "hoursSource": "osm",
     "hoursNote": "Pinned to 741 N 23rd Street. Opening hours not confirmed.",
     "lat": 39.968554,
-    "lng": -75.17485
+    "lng": -75.17485,
+    "closed": "permanently",
+    "closedNote": "Philly Chit Chat reported Frankie Ann's, formerly Rembrandt's at 741 N 23rd St, had closed and the former Rembrandt's space was looking for a new operator."
   },
   {
     "name": "The Fairview Philly",
@@ -8636,7 +9692,9 @@
     "phone": "+1-215-796-7900",
     "osmId": "node/2572265673",
     "osmVerified": "2026-11-29",
-    "facebook": "https://www.facebook.com/theFairviewPhilly/"
+    "facebook": "https://www.facebook.com/theFairviewPhilly/",
+    "closed": "permanently",
+    "closedNote": "Listing information for The Fairview at the exact address states Operating Status: Permanently Closed."
   },
   {
     "name": "Cherry Street Tavern",
@@ -8705,11 +9763,32 @@
     "name": "Tir na nOg",
     "address": "1600 Arch St, Philadelphia, PA 19103",
     "neighborhood": "Fairmount",
-    "description": "Irish pub at 16th and Arch, on the south edge of Logan Square.",
+    "description": "Irish pub at 16th and Arch, on the south edge of Logan Square.\nHappy hour: $8 featured snacks, $6 select/featured beers, signature cocktails/wines $8 on events page ($9 cocktails on menu page - official site discrepancy). Wed pub quiz: happy-hour priced drinks till 9pm.",
     "social": "",
     "hh_menu": "https://tirnanogphilly.com/",
     "instagram": "",
-    "schedule": {},
+    "schedule": {
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      }
+    },
     "hours": {
       "Sunday": {
         "open": "9:00 AM",
@@ -8748,7 +9827,8 @@
     "website": "https://tirnanogphilly.com/",
     "osmId": "node/2457180088",
     "osmVerified": "2026-11-29",
-    "facebook": "https://www.facebook.com/tnnphilly/"
+    "facebook": "https://www.facebook.com/tnnphilly/",
+    "happyHourUrl": "https://www.tirnanogphilly.com/events"
   },
   {
     "name": "Bulletin Bar",
@@ -8845,11 +9925,36 @@
     "name": "2637 Brew",
     "address": "2637 W Girard Ave, Philadelphia, PA 19130",
     "neighborhood": "Brewerytown",
-    "description": "Brewerytown taproom on Girard Avenue. Closed Monday.",
+    "description": "Brewerytown taproom on Girard Avenue. Closed Monday.\nHappy hour: Tue-Fri $2 off drafts, $7 house wine, $7 bar bites. Sat-Sun weekend HH $4 Kenwood Lager, $5 Fireball, $6 rose/brut, $7 mimosa.",
     "social": "",
     "hh_menu": "https://2637brew.com/",
     "instagram": "",
-    "schedule": {},
+    "schedule": {
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Saturday": {
+        "start": "3:00 PM",
+        "end": "5:00 PM"
+      },
+      "Sunday": {
+        "start": "3:00 PM",
+        "end": "5:00 PM"
+      }
+    },
     "hours": {
       "Tuesday": {
         "open": "4:00 PM",
@@ -8879,7 +9984,8 @@
     "hoursSource": "osm",
     "hoursNote": "OpenStreetMap opening_hours. Closed Monday.",
     "lat": 39.97428,
-    "lng": -75.18018
+    "lng": -75.18018,
+    "happyHourUrl": "http://2637brew.com/-specials"
   },
   {
     "name": "Rybrew",
@@ -8959,7 +10065,13 @@
     "hoursSource": "official",
     "hoursNote": "Site hours are the kitchen window; Graffiti Bar stays open one hour later every night.",
     "lat": 39.94945,
-    "lng": -75.16232
+    "lng": -75.16232,
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C689IZGuwYn/",
+        "author": "amira.wya"
+      }
+    ]
   },
   {
     "name": "Meetinghouse",
@@ -9006,7 +10118,13 @@
     "lng": -75.123004,
     "cuisine": "Beer bar",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "New Deck Tavern",
@@ -9066,7 +10184,13 @@
     "hoursNote": "Mon closed · Tue–Wed 11am–12am · Thu–Sat 11am–1am · Sun 12pm–11pm (newdecktavern.com)",
     "lat": 39.953463,
     "lng": -75.192574,
-    "locationSource": "nominatim-address"
+    "locationSource": "nominatim-address",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DgIyBD-SSou/",
+        "author": "happyhour.philly"
+      }
+    ]
   },
   {
     "name": "Tap Room on 19th",
@@ -9406,7 +10530,13 @@
     "verified": "2026-11-29",
     "osmId": "way/439036335",
     "review": "pending",
-    "reviewId": "pub-on-passyunk-east@39.9308,-75.1621"
+    "reviewId": "pub-on-passyunk-east@39.9308,-75.1621",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Grumpy's Tavern",
@@ -9419,7 +10549,13 @@
     "verified": "2026-11-29",
     "osmId": "way/428817661",
     "review": "pending",
-    "reviewId": "grumpy-s-tavern@39.9299,-75.1596"
+    "reviewId": "grumpy-s-tavern@39.9299,-75.1596",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DYnjfZjOIaA/",
+        "author": "beancrash215"
+      }
+    ]
   },
   {
     "name": "Cartesian Brewing",
@@ -9944,7 +11080,13 @@
     "verified": "2026-11-29",
     "osmId": "node/4175144191",
     "review": "pending",
-    "reviewId": "dirty-franks@39.9454,-75.1628"
+    "reviewId": "dirty-franks@39.9454,-75.1628",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DGtgeXxSCya/",
+        "author": "ericlordie"
+      }
+    ]
   },
   {
     "name": "A Man Full of Trouble",
@@ -9957,7 +11099,13 @@
     "verified": "2026-11-29",
     "osmId": "node/13987029531",
     "review": "pending",
-    "reviewId": "a-man-full-of-trouble@39.9445,-75.1446"
+    "reviewId": "a-man-full-of-trouble@39.9445,-75.1446",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DG6Yk6RSG2i/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "name": "Monk's Cafe",
@@ -10007,7 +11155,17 @@
     "instagram": "https://www.instagram.com/monkscafephilly/",
     "facebook": "https://www.facebook.com/Monks-Cafe-303948509760396/",
     "tiktok": "",
-    "hh_menu": "https://monkscafe.com/menu"
+    "hh_menu": "https://monkscafe.com/menu",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DU39XJAEUjp/",
+        "author": "ericlordie"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DUmUB2XDtyB/",
+        "author": "phillydateideas"
+      }
+    ]
   },
   {
     "name": "ASCII Cup XLI",
@@ -10062,7 +11220,13 @@
     "review": "pending",
     "reviewId": "misconduct-tavern@39.9487,-75.1666",
     "instagram": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "name": "Walnut Garden",
@@ -10112,7 +11276,13 @@
     "review": "pending",
     "reviewId": "walnut-garden@39.9497,-75.1697",
     "tiktok": "",
-    "hh_menu": "https://www.walnutphl.com/menu"
+    "hh_menu": "https://www.walnutphl.com/menu",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DZa60aRJfW1/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "Fado",
@@ -10126,7 +11296,13 @@
     "verified": "2026-11-29",
     "osmId": "node/2457190028",
     "review": "pending",
-    "reviewId": "fado@39.9483,-75.1664"
+    "reviewId": "fado@39.9483,-75.1664",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "name": "Woody's Bar",
@@ -10157,7 +11333,13 @@
     "verified": "2026-11-29",
     "osmId": "node/5861898622",
     "review": "pending",
-    "reviewId": "writer-s-block-rehab@39.9463,-75.1635"
+    "reviewId": "writer-s-block-rehab@39.9463,-75.1635",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Grandma's",
@@ -10208,7 +11390,13 @@
     "reviewId": "grandma-s@39.9490,-75.1624",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DchIcpflOpW/",
+        "author": "priyas_plates"
+      }
+    ]
   },
   {
     "name": "Varga",
@@ -10349,7 +11537,13 @@
     "osmId": "node/14272095904",
     "review": "pending",
     "reviewId": "bodega@39.9491,-75.1616",
-    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/CsCMNH2JOUh/"
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/CsCMNH2JOUh/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/CsCMNH2JOUh/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Fergie's Pub",
@@ -10461,7 +11655,13 @@
     "reviewId": "the-plough-the-stars@39.9487,-75.1439",
     "facebook": "https://www.facebook.com/ploughandthestars/",
     "tiktok": "",
-    "hh_menu": "https://ploughstars.com/menu"
+    "hh_menu": "https://ploughstars.com/menu",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "The Olde Bar",
@@ -10509,7 +11709,13 @@
     "osmId": "node/6625360703",
     "review": "pending",
     "reviewId": "the-olde-bar@39.9469,-75.1441",
-    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/CrL_2-Tpfxq/"
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/CrL_2-Tpfxq/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/CrL_2-Tpfxq/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Buffalo Billiards",
@@ -10550,7 +11756,13 @@
     "review": "pending",
     "reviewId": "buffalo-billiards@39.9481,-75.1433",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "name": "Society Commons",
@@ -10914,7 +12126,17 @@
     "verified": "2026-11-29",
     "osmId": "node/4175142992",
     "review": "pending",
-    "reviewId": "oscar-s-tavern@39.9504,-75.1668"
+    "reviewId": "oscar-s-tavern@39.9504,-75.1668",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DGtgeXxSCya/",
+        "author": "ericlordie"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Bar Bombon",
@@ -10966,7 +12188,13 @@
     "reviewId": "bar-bombon@39.9506,-75.1704",
     "facebook": "",
     "tiktok": "",
-    "happyHourUrl": "https://barbombon.com/wp-content/uploads/2026/08/BBB_Happy-Hour-Menu_DIGITAL_08.2026.pdf"
+    "happyHourUrl": "https://barbombon.com/wp-content/uploads/2026/08/BBB_Happy-Hour-Menu_DIGITAL_08.2026.pdf",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DZa60aRJfW1/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "Cleavers",
@@ -11151,7 +12379,13 @@
     "osmId": "node/3527163511",
     "instagram": "https://www.instagram.com/tradesmansphl/",
     "review": "pending",
-    "reviewId": "tradesman-s@39.9506,-75.1627"
+    "reviewId": "tradesman-s@39.9506,-75.1627",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "name": "Brü Craft & Wurst",
@@ -11292,7 +12526,13 @@
     "instagram": "https://www.instagram.com/mcgillinsoldealehouse/",
     "facebook": "https://www.facebook.com/McGillins/",
     "tiktok": "",
-    "hh_menu": "https://mcgillins.com/menu/"
+    "hh_menu": "https://mcgillins.com/menu/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "name": "Fieldhouse Philadelphia",
@@ -11385,7 +12625,13 @@
     "osmId": "node/11068025194",
     "facebook": "https://www.facebook.com/victorytaproomPHL/",
     "review": "pending",
-    "reviewId": "victory-brewing-company@39.9562,-75.1687"
+    "reviewId": "victory-brewing-company@39.9562,-75.1687",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C8cD7vbukVs/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Uptown Beer Garden",
@@ -11402,7 +12648,13 @@
     "reviewId": "uptown-beer-garden@39.9534,-75.1657",
     "instagram": "https://www.instagram.com/uptownbeergarden/",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DZa60aRJfW1/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "Bar Ly",
@@ -11439,7 +12691,13 @@
     "verified": "2026-11-29",
     "osmId": "node/6417151886",
     "review": "pending",
-    "reviewId": "bar-ly@39.9541,-75.1576"
+    "reviewId": "bar-ly@39.9541,-75.1576",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "name": "KTV",
@@ -11650,7 +12908,13 @@
     "reviewId": "rodin-garden-bar@39.9618,-75.1740",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DY8SZAoAlbB/",
+        "author": "thelonebruncher"
+      }
+    ]
   },
   {
     "name": "Triple Bottom Brewing",
@@ -11692,7 +12956,13 @@
     "review": "pending",
     "reviewId": "triple-bottom-brewing@39.9621,-75.1534",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAD9LnPN51A/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Finnigan's Wake",
@@ -12128,7 +13398,45 @@
     "reviewId": "frankford-hall@39.9695,-75.1347",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAQtbS0pROO/",
+        "author": "koryaversa"
+      }
+    ],
+    "schedule": {
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Sunday": {
+        "start": "8:00 PM",
+        "end": "10:00 PM"
+      }
+    },
+    "happyHourUrl": "https://roamrecs.com/guide/best-happy-hours-philadelphia",
+    "description": "Happy hour: $6 half-liters, $6 pretzel bites (RoamRecs checked Oct 2026; Paint the Town Nov 17 2026 same times). Official site text did not state schedule."
   },
   {
     "name": "R&D Cocktail Bar",
@@ -12202,7 +13510,13 @@
     "verified": "2026-11-29",
     "osmId": "node/12068573588",
     "review": "pending",
-    "reviewId": "fishtown-tavern@39.9705,-75.1343"
+    "reviewId": "fishtown-tavern@39.9705,-75.1343",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Garage Fishtown",
@@ -12491,7 +13805,33 @@
     "lng": -75.16686,
     "locationSource": "osm-poi",
     "locationSyncedAt": "2026-10-06",
-    "happyHourUrl": "https://www.instagram.com/harpcrown/p/CyOx54QvM9D/"
+    "happyHourUrl": "https://www.instagram.com/harpcrown/p/CyOx54QvM9D/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C920wujJLQ4/",
+        "author": "harpcrown"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C_0PmxkuYwk/",
+        "author": "amira.wya"
+      },
+      {
+        "url": "https://www.instagram.com/reel/CyOx54QvM9D/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DJY9_oiOP91/",
+        "author": "milasfoodtour"
+      }
+    ]
   },
   {
     "name": "Enswell",
@@ -12559,7 +13899,29 @@
     "lat": 39.94725,
     "lng": -75.167748,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DKrlHUgxnzA/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXE21oIkSHH/",
+        "author": "berryinthebrotherly"
+      }
+    ]
   },
   {
     "name": "Wilder",
@@ -12627,7 +13989,21 @@
     "lat": 39.951443,
     "lng": -75.174049,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DKm4xbvRrPT/",
+        "author": "drstpaul"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbWluKTRiCx/",
+        "author": "eatadelphia__"
+      }
+    ]
   },
   {
     "name": "Bridget Foy's",
@@ -12776,7 +14152,13 @@
     "lat": 39.96727,
     "lng": -75.140207,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWFeyCKAlHU/",
+        "author": "amira.wya"
+      }
+    ]
   },
   {
     "name": "Sassafras Bar",
@@ -12840,7 +14222,17 @@
     "lat": 39.9488,
     "lng": -75.144112,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C9D6vzOv7C-/",
+        "author": "thecityspoon"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Pearl and Mary Oyster Bar",
@@ -12916,7 +14308,13 @@
     "lat": 39.949747,
     "lng": -75.162104,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DaFthrGBn4J/",
+        "author": "patricemoniqueinnyc"
+      }
+    ]
   },
   {
     "name": "Village Whiskey",
@@ -13059,7 +14457,13 @@
     "lat": 39.953477,
     "lng": -75.168208,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DF51oWKB1L4/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Southgate",
@@ -13127,7 +14531,13 @@
     "lat": 39.945559,
     "lng": -75.171787,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DbvxILhRGbD/",
+        "author": "djour.philly"
+      }
+    ]
   },
   {
     "name": "Barcelona Wine Bar",
@@ -13197,7 +14607,17 @@
     "lat": 39.928085,
     "lng": -75.165332,
     "locationSource": "photon-osm-manual",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DWbUJzXgHTN/",
+        "author": "theshainalevin"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Pistolas del sur",
@@ -13265,7 +14685,13 @@
     "lat": 39.925872,
     "lng": -75.168392,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DBO_kf2RQyG/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Sidecar",
@@ -13334,7 +14760,17 @@
     "lng": -75.179451,
     "locationSource": "photon-osm",
     "locationSyncedAt": "2026-10-06",
-    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/CvaaI_SpzEs/"
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/CvaaI_SpzEs/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/CvaaI_SpzEs/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DDaZ6P7R68H/",
+        "author": "pancakes.and.protein.shakes"
+      }
+    ]
   },
   {
     "name": "Fringe Bar",
@@ -13520,7 +14956,17 @@
     "lat": 39.950302,
     "lng": -75.166539,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DanWB-cJ4eP/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Ios Restobar",
@@ -13657,7 +15103,13 @@
     "lat": 39.964171,
     "lng": -75.140547,
     "locationSource": "photon-osm",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/Da0AME1vKRM/",
+        "author": "koryaversa"
+      }
+    ]
   },
   {
     "name": "Restaurant Aleksandar",
@@ -13867,7 +15319,19 @@
     "lat": 39.951961,
     "lng": -75.183796,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DKAwgvSO_18/",
+        "author": ""
+      }
+    ],
+    "closed": "permanently",
+    "closedNote": "OpenTable, Wanderlog and Postcard listings mark Walnut Street Cafe at 2929 Walnut St Permanently Closed, despite social posts showing it operating in July 2026, indicating closure after that."
   },
   {
     "name": "Middle child",
@@ -13912,7 +15376,21 @@
     "hoursSource": "osm",
     "hoursNote": "OSM opening_hours for Middle Child (0 m): Tu-Fr 09:00-15:00; Sa-Su 08:00-15:00",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C-lqzb3JEmK/",
+        "author": "jacobdoesphilly"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DWbXtl9jkjN/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Piccolina",
@@ -13958,7 +15436,13 @@
       }
     },
     "hoursSource": "osm",
-    "hoursNote": "OSM opening_hours for Piccolina (0 m): Mo-Fr 12:00-22:00; Sa-Su 10:00-22:00"
+    "hoursNote": "OSM opening_hours for Piccolina (0 m): Mo-Fr 12:00-22:00; Sa-Su 10:00-22:00",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUnsffrgFsl/",
+        "author": "theshainalevin"
+      }
+    ]
   },
   {
     "name": "Griddle and rice",
@@ -14007,7 +15491,21 @@
     "hoursNote": "OSM opening_hours for Griddle & Rice (2 m): Mo-Su 07:00-19:00",
     "cuisine": "Breakfast",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DchIcpflOpW/",
+        "author": "priyas_plates"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DU32IJgEe5J/",
+        "author": "pancakes.and.protein.shakes"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Stateside",
@@ -14063,7 +15561,9 @@
     "locationSource": "photon-osm",
     "locationSyncedAt": "2026-10-06",
     "osmId": "way/439036321",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "closed": "temporarily",
+    "closedNote": "Matched Places search result 'Ember & Ash' at 1520 Passyunk Ave (strict, name_score 1.0, 19m from app pin); search Operating Status: POSSIBLY TEMPORARILY CLOSED; places details NOT fetched (429 before details stage) - provisional Web check: search result repeats Operating Status Temporarily Closed; no independent closure news found, Toast listing still shows Wed/Thu/Sun hours - treat as provisional."
   },
   {
     "name": "Sunset Social/Cira Green",
@@ -14109,7 +15609,17 @@
       }
     },
     "hoursSource": "osm",
-    "hoursNote": "OSM opening_hours for Sunset Social (0 m): Mo-We 15:00-22:00; Th 15:00-21:30; Fr 15:00-23:00; Sa 12:00-23:00; Su 12:00-22:00"
+    "hoursNote": "OSM opening_hours for Sunset Social (0 m): Mo-We 15:00-22:00; Th 15:00-21:30; Fr 15:00-23:00; Sa 12:00-23:00; Su 12:00-22:00",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIZAgkGx-XA/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "name": "Friday Saturday Sunday",
@@ -14124,7 +15634,17 @@
     "lat": 39.94895,
     "lng": -75.176039,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Queen & Rook Game Cafe",
@@ -14194,7 +15714,17 @@
     "website": "https://queenandrookcafe.com/",
     "cuisine": "American",
     "osmId": "node/12191875444",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C7FaM-tpdNY/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DdpR6NPh-xQ/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "American Sardine Bar",
@@ -14264,7 +15794,13 @@
     "website": "https://americansardinebar.com/",
     "cuisine": "American",
     "osmId": "way/484960727",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DWbUJzXgHTN/",
+        "author": "theshainalevin"
+      }
+    ]
   },
   {
     "name": "Pizzata Pizzeria & Birreria",
@@ -14331,7 +15867,13 @@
     "lat": 39.928721,
     "lng": -75.165125,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DW3x-5EDVNV/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Harper's Garden",
@@ -14399,7 +15941,21 @@
     "lat": 39.952318,
     "lng": -75.169769,
     "locationSource": "osm-poi",
-    "locationSyncedAt": "2026-10-06"
+    "locationSyncedAt": "2026-10-06",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DWbUJzXgHTN/",
+        "author": "theshainalevin"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DdovxsypqkQ/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Bishop's Collar",
@@ -14488,7 +16044,13 @@
     "hoursNote": "Mon–Fri noon–2 AM, Sat–Sun 11 AM–2 AM (mccrossens.com).",
     "lat": 39.963098,
     "lng": -75.170939,
-    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/ChnOb8iJ5BJ/"
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/ChnOb8iJ5BJ/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/ChnOb8iJ5BJ/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Sampan",
@@ -14563,7 +16125,17 @@
     "hoursNote": "Kitchen Sun–Tue 4–10, Wed–Thu 4–11, Fri–Sat 4–midnight. Dining-room bar stays open one hour later (sampanphilly.com).",
     "lat": 39.949519,
     "lng": -75.162202,
-    "happyHourUrl": "https://www.instagram.com/sampanphilly/p/Cvxp64WMmvx/"
+    "happyHourUrl": "https://www.instagram.com/sampanphilly/p/Cvxp64WMmvx/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/Cvxp64WMmvx/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "1518 Bar & Grill",

@@ -121,8 +121,27 @@
     },
     "hoursSource": "official",
     "hoursNote": "Tue closed. Dinner hours above; Sat–Sun brunch 10:30am–2pm (not all-afternoon). Confirm on Instagram.",
-    "description": "Fitler Square neighborhood grill from Amanda Shulman and Alex Kemp (Her Place, My Loup): comfort classics, kids menu, weekend brunch.",
-    "meal": "both"
+    "description": "Fitler Square neighborhood grill from Amanda Shulman and Alex Kemp (Her Place, My Loup): comfort classics, kids menu, weekend brunch.\nHappy hour: Weekdays 4-5pm, closed Tuesdays. $8 HH food, $2 off drafts incl. draft cocktails, $10 glass of red.",
+    "meal": "both",
+    "schedule": {
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "5:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "5:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "5:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "5:00 PM"
+      }
+    },
+    "happyHourUrl": "https://www.pinestreetgrill.com/faqs/"
   },
   {
     "id": "ambrosia",
@@ -171,7 +190,25 @@
     "hh_menu": "https://www.ambrosiabyob.com/menus/",
     "cuisine": "Italian",
     "osmId": "node/6682051476",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DHJCKSHRfkz/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DM-Yw4yRvRO/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DU-1_EjjbUi/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DW3x-5EDVNV/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "id": "lorenzo-and-sons-pizza",
@@ -269,7 +306,21 @@
     "cuisine": "Mexican",
     "osmId": "node/12921980901",
     "osmVerified": "2026-11-29",
-    "facebook": "https://www.facebook.com/cafeychocolatepa/"
+    "facebook": "https://www.facebook.com/cafeychocolatepa/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DPRZBKfkVZJ/",
+        "author": "djour.philly"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DUYI1CdkRa5/",
+        "author": "jacobdoesphilly"
+      }
+    ]
   },
   {
     "id": "tesiny",
@@ -306,7 +357,17 @@
     "hoursSource": "official",
     "hoursNote": "Tue–Sat 5–10pm · Sun–Mon closed",
     "description": "South Philly seafood / cocktail room. Dinner only.",
-    "meal": "dinner"
+    "meal": "dinner",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DVWxnNzD7-C/",
+        "author": "tinytabletours"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DVzVUOXkVje/",
+        "author": "ericlordie"
+      }
+    ]
   },
   {
     "id": "agricola",
@@ -341,7 +402,15 @@
     "meal": "dinner",
     "cuisine": "Pizza",
     "osmId": "node/12360068768",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUy-o8Vjhtm/",
+        "author": "drstpaul"
+      }
+    ],
+    "closed": "temporarily",
+    "closedNote": "Matched Places search result 'Agricola' at 1180 S 10th St (strict, name_score 1.0, 1m from app pin); search Operating Status: POSSIBLY TEMPORARILY CLOSED; places details NOT fetched (429 before details stage) - provisional Web check: multiple listings mark Temporarily Closed (findmeglutenfree, Restaurantji, RestaurantGuru), conflicting stale hours elsewhere."
   },
   {
     "id": "casablanca",
@@ -381,7 +450,13 @@
     "phone": "+1-267-324-5165",
     "cuisine": "Mediterranean",
     "osmId": "node/12360481092",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DV3f-WFEc4h/",
+        "author": "milliephanatic"
+      }
+    ]
   },
   {
     "id": "paffuto",
@@ -546,7 +621,13 @@
     "description": "Mexican restaurant on 10th Street — lunch through dinner.",
     "meal": "both",
     "osmId": "node/13909468401",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DZdi0fKqtgT/",
+        "author": "drstpaul"
+      }
+    ]
   },
   {
     "id": "mawn",
@@ -579,7 +660,13 @@
     "hoursSource": "official",
     "hoursNote": "Dinner Wed–Sat 4:30–9pm (reservations). Walk-in lunch Thu–Sat 11am–2:30pm. Afternoon gap. Confirm on Instagram.",
     "description": "James Beard Cambodian noodle house on 9th Street. Tiny BYOB; dinner books out — lunch is the walk-in play.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "id": "fiorella",
@@ -624,7 +711,13 @@
     "hoursSource": "official",
     "hoursNote": "Sun–Thu 4–9pm · Fri–Sat 4–10pm",
     "description": "Marc Vetri pasta restaurant on Christian Street. Dinner only.",
-    "meal": "dinner"
+    "meal": "dinner",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "id": "the-dutch",
@@ -801,7 +894,17 @@
     "hoursSource": "instagram",
     "hoursNote": "Handle is @thebakery.phl (not .ph). Mon–Fri 7am–2pm · Sat–Sun 8am–2pm. Friday pizza nights / After Hours dinners — confirm on Instagram.",
     "description": "3rd & Wolf donuts, coffee, and breakfast sandwiches. Rocco Weiss revived a century-old cake-donut recipe; pizza nights via IG.",
-    "meal": "lunch"
+    "meal": "lunch",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DaVN7KrTrDL/",
+        "author": "jenicainphilly"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DeP9Bb4SGtN/",
+        "author": "mattjames919"
+      }
+    ]
   },
   {
     "id": "horseman-wellness-club",
@@ -837,7 +940,13 @@
     "hoursSource": "listings",
     "hoursNote": "Mon–Tue closed · Wed–Sat 8am–4pm · Sun 8am–3pm (listings). Confirm on Instagram.",
     "description": "Whole-food cafe / meal-prep shop: grass-fed cooking, breakfast and lunch. Closed early week.",
-    "meal": "lunch"
+    "meal": "lunch",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DeP9Bb4SGtN/",
+        "author": "mattjames919"
+      }
+    ]
   },
   {
     "id": "cafe-tinto-olney",
@@ -917,7 +1026,17 @@
     "hoursSource": "listings",
     "hoursNote": "Mon–Sat ~6am–3pm · Sunday typically closed. Location also posts as @cafetinto.fishtown; occasional 3–6pm happy hour — confirm on IG.",
     "description": "Fishtown panadería: Colombian pastries, empanadas, arepas, breakfast. Separate pin from the Olney original.",
-    "meal": "lunch"
+    "meal": "lunch",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DZ-zpY_ttQL/",
+        "author": "roam.and.savor"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DeP9Bb4SGtN/",
+        "author": "mattjames919"
+      }
+    ]
   },
   {
     "id": "angelos-pizzeria",
@@ -957,7 +1076,13 @@
     "phone": "+1-215-922-0000",
     "cuisine": "Pizza",
     "osmId": "node/7142841685",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C-h_VHmO3e_/",
+        "author": "jacobdoesphilly"
+      }
+    ]
   },
   {
     "id": "south-philly-barbacoa",
@@ -1092,7 +1217,13 @@
     "description": "The post calls the new breakfast sandwich fantastic. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "meal": "both",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "vernick-food-drink",
@@ -1148,7 +1279,17 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Rittenhouse. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C8cD7vbukVs/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      }
+    ]
   },
   {
     "id": "la-jefa",
@@ -1248,7 +1389,17 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Rittenhouse. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXE21oIkSHH/",
+        "author": "berryinthebrotherly"
+      }
+    ]
   },
   {
     "id": "el-merkury",
@@ -1292,7 +1443,13 @@
     "meal": "both",
     "phone": "+1-267-457-5952",
     "osmId": "node/11300340569",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DXolAgijcAr/",
+        "author": "jacobdoesphilly"
+      }
+    ]
   },
   {
     "id": "malai",
@@ -1308,7 +1465,13 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Rittenhouse. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWSUBFAjgMn/",
+        "author": "phillydateideas"
+      }
+    ]
   },
   {
     "id": "my-loup",
@@ -1324,7 +1487,13 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Rittenhouse. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      }
+    ]
   },
   {
     "id": "bottega-rittenhouse",
@@ -1346,16 +1515,47 @@
     "name": "Uchi Philadelphia",
     "cuisine": "Sushi",
     "neighborhood": "Rittenhouse",
-    "address": "1800, Market Street, Philadelphia, PA, 19103",
-    "lat": 39.952834,
-    "lng": -75.170303,
+    "address": "1620 Sansom St, Philadelphia, PA 19103",
+    "lat": 39.95044,
+    "lng": -75.16817,
     "website": "",
     "instagramUrl": "",
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Rittenhouse. Verify hours before visiting.",
-    "meal": "both"
+    "description": "Popular pick in Rittenhouse. Verify hours before visiting.\nHappy hour: Daily, bar and dining room: $120 nine-course happy-hour omakase for two, discounted tastings/temaki/nigiri/sashimi/desserts. Official address 1620 Sansom St Suite C1 (app address generic).",
+    "meal": "both",
+    "schedule": {
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Saturday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Sunday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "happyHourUrl": "https://uchi.uchirestaurants.com/location/sushi-philadelphia/"
   },
   {
     "id": "bar-cicci",
@@ -1434,7 +1634,13 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in East Passyunk. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      }
+    ]
   },
   {
     "id": "townsend",
@@ -1450,7 +1656,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in East Passyunk. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "temporarily",
+    "closedNote": "Matched Places search result 'Townsend EPX' at 1623 Passyunk Ave (strict, name_score 0.95, 279m from app pin); search Operating Status: POSSIBLY TEMPORARILY CLOSED; places details NOT fetched (429 before details stage) - provisional Web check: temporarily closed after May 2026 fire next door, no reopening date announced (philadelphia-shopping.com/shops/townsend)."
   },
   {
     "id": "hardena",
@@ -1466,7 +1674,13 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in East Passyunk. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DPRZBKfkVZJ/",
+        "author": "djour.philly"
+      }
+    ]
   },
   {
     "id": "noord",
@@ -1482,7 +1696,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in East Passyunk. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Tasting Collective: 'Sadly, Noord closed in October 2021' (former address 1046 Tasker St)."
   },
   {
     "id": "dumpling-daughter",
@@ -1513,7 +1729,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in East Passyunk. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Gayot listing headed 'THIS RESTAURANT IS CLOSED' for Brigantessa, 1520 E. Passyunk Ave."
   },
   {
     "id": "won-jung-gak",
@@ -1598,16 +1816,39 @@
     "name": "Barbuzzo",
     "cuisine": "Mediterranean",
     "neighborhood": "East Passyunk",
-    "address": "1430, East Passyunk Avenue, Philadelphia, PA, 19148",
-    "lat": 39.931738,
-    "lng": -75.162649,
+    "address": "110 South 13th Street, Philadelphia, PA 19107",
+    "lat": 39.950026,
+    "lng": -75.162049,
     "website": "",
     "instagramUrl": "",
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in East Passyunk. Verify hours before visiting.",
-    "meal": "both"
+    "description": "Popular pick in East Passyunk. Verify hours before visiting.\nHappy hour: $5 rotating craft ale, $6 Stateside seltzer, $7 red sangria/house wine, $8 Aperol Spritz, $4 olives, $6 arancini/papas fritas, $8 burger, $10 margherita. Real address 110 S 13th St, Philadelphia, PA 19107 (app live address wrong; pending duplicate has it and this PDF).",
+    "meal": "both",
+    "schedule": {
+      "Monday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Tuesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Wednesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Thursday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Friday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      }
+    },
+    "happyHourUrl": "https://barbuzzo.com/Pdfs/HAPPYHOUR41225.pdf"
   },
   {
     "id": "angelina",
@@ -1637,16 +1878,18 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in East Passyunk. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "temporarily",
+    "closedNote": "Matched Places search result 'Pop's Homemade Water Ice' at 1337 W Oregon Ave (strict, name_score 1.0, 4m from app pin); search Operating Status: POSSIBLY TEMPORARILY CLOSED; places details NOT fetched (429 before details stage) - provisional Web check: seasonal; 2026-10-23 post said Sunday would be last day for the season."
   },
   {
     "id": "sabrina-s-cafe",
     "name": "Sabrina's Cafe",
     "cuisine": "Brunch",
     "neighborhood": "East Passyunk",
-    "address": "910, Christian Street, Philadelphia, PA, 19147",
-    "lat": 39.938968,
-    "lng": -75.158269,
+    "address": "2101 South Street, Philadelphia, PA 19146",
+    "lat": 39.945188,
+    "lng": -75.177063,
     "website": "https://www.sabrinascafe.com/",
     "instagramUrl": "",
     "hours": {
@@ -1680,7 +1923,13 @@
     "osmVerified": "2026-11-29",
     "instagram": "https://www.instagram.com/sabrinascafe/",
     "facebook": "https://www.facebook.com/SabrinasCafe/",
-    "tiktok": "https://www.tiktok.com/@realsabrinascafe"
+    "tiktok": "https://www.tiktok.com/@realsabrinascafe",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      }
+    ]
   },
   {
     "id": "greenstreet-coffee-co",
@@ -1757,7 +2006,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Pennsport. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "PhillyVoice: Queen Village Dmitri's (795 S 3rd St) shut for good after 30 years; Northern Liberties location also later marked permanently closed."
   },
   {
     "id": "popi-s-italian-restaurant",
@@ -1790,7 +2041,13 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Pennsport. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DTblLfWjvB2/",
+        "author": "phillydateideas"
+      }
+    ]
   },
   {
     "id": "johnny-chang-s",
@@ -1835,7 +2092,13 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Pennsport. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "id": "royal-boucherie",
@@ -1871,11 +2134,32 @@
     },
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Pennsport. Verify hours before visiting.",
+    "description": "Popular pick in Pennsport. Verify hours before visiting.\nHappy hour: $2 oysters, $15 oysters+bubbles, $3 Miller High Life, $5 select draft, $7 house wine, $10 specialty cocktails, $3 olives/pickles, $6 frites, $7 sliders/fromage, $9 fried-chicken sandwich.",
     "meal": "both",
     "phone": "+1-267-606-6313",
     "osmId": "node/12228634298",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DaTU77axkWD/",
+        "author": "josheatsphilly"
+      }
+    ],
+    "schedule": {
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "happyHourUrl": "https://www.royalboucherie.com/menus/"
   },
   {
     "id": "famous-4th-street-delicatessen",
@@ -1891,7 +2175,17 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Pennsport. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C-QFQ1SRZo7/",
+        "author": "foodbythegram"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C-lqzb3JEmK/",
+        "author": "jacobdoesphilly"
+      }
+    ]
   },
   {
     "id": "jim-s-south-st",
@@ -2195,7 +2489,13 @@
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Point Breeze. Verify hours before visiting.",
     "meal": "both",
-    "osmId": "node/8290414492"
+    "osmId": "node/8290414492",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DPRZBKfkVZJ/",
+        "author": "djour.philly"
+      }
+    ]
   },
   {
     "id": "d-angelo-s-seafood",
@@ -2256,7 +2556,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Point Breeze. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "DoorDash/Visit Philly: Sate Kampar (East Passyunk) closed in 2020 after rent hike; successor Kampar at 611 S 7th St is a different name and was temporarily closed after a fire."
   },
   {
     "id": "tiffin",
@@ -2334,7 +2636,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Point Breeze. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "OpenTable (updated 2026) lists Aksum as Permanently Closed; listing for 4630 Baltimore Ave also shows Permanently Closed."
   },
   {
     "id": "le-viet",
@@ -2395,7 +2699,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Point Breeze. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "PhillyVoice: Martha (2113 E York St, East Kensington) closed in 2024 after nine years; space now Mixteca."
   },
   {
     "id": "jim-s-steaks",
@@ -2492,7 +2798,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in South Street. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Postcard/listing for Nomad Pizza at 611 S 7th St marked Permanently Closed; space taken over by Kampar."
   },
   {
     "id": "effie-s-restaurant",
@@ -2508,7 +2816,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in South Street. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Do215 2024 closures list includes Effie's; OpenTable marks Effie's Restaurant Permanently Closed (1127 Pine St)."
   },
   {
     "id": "angelina-s",
@@ -2523,7 +2833,17 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in South Street. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAW9cdlpFZ_/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbZGmPgThts/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "id": "creperie-beau-monde",
@@ -2538,7 +2858,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in South Street. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Listing for Creperie Beau Monde and L'Etage at 624 S 6th St shows Operating Status: Permanently Closed; OpenTable page is not bookable and last dining review shown is March 2020."
   },
   {
     "id": "south-street-souvlaki",
@@ -2668,7 +2990,13 @@
     "meal": "both",
     "phone": "+1-215-232-9000",
     "osmId": "way/871032990",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DW3x-5EDVNV/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "id": "london-grill",
@@ -2683,7 +3011,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Fairmount. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "City of Philadelphia historic nomination states the building at 2301 Fairmount Ave operated as a bar/restaurant until the closing of its most recent tenant, the London Grill, in 2019; Yelp listing is marked CLOSED."
   },
   {
     "id": "kensington-quarters",
@@ -2700,7 +3030,9 @@
     "description": "Popular pick in Fairmount. Verify hours before visiting.",
     "meal": "both",
     "osmId": "node/6377043003",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "closed": "permanently",
+    "closedNote": "PhillyVoice reported Kensington Quarters would close March 16 after 10 years in Fishtown, serving final plates that day; OpenTable now marks it Permanently Closed."
   },
   {
     "id": "prohibition-taproom",
@@ -2764,7 +3096,13 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Fairmount. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "id": "kite-key",
@@ -2814,7 +3152,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Fairmount. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Figs closed for good in spring 2026 after 25 years; chef/owner sold it in May 2026 and the space reopened as Valentina Italian Ristorante."
   },
   {
     "id": "honey-s-sit-n-eat",
@@ -2884,7 +3224,13 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Fairmount. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DDaZ6P7R68H/",
+        "author": "pancakes.and.protein.shakes"
+      }
+    ]
   },
   {
     "id": "eulogy-belgian-tavern",
@@ -2900,7 +3246,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Fairmount. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Listing shows Operating Status: Permanently Closed at 136 Chestnut St; 2017 NBC10 report said owners were closing Eulogy Belgian Tavern and selling it."
   },
   {
     "id": "bar-hygge",
@@ -2940,12 +3288,31 @@
     },
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Fairmount. Verify hours before visiting.",
+    "description": "Popular pick in Fairmount. Verify hours before visiting.\nHappy hour: Deals not stated in official menus page text.",
     "meal": "both",
     "phone": "+12157652274",
     "hh_menu": "https://www.barhygge.com/menus",
     "osmId": "node/12879671820",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "schedule": {
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "happyHourUrl": "https://www.barhygge.com/menus"
   },
   {
     "id": "bufad",
@@ -2961,7 +3328,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Fairmount. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "PhillyVoice headline: 'Bufad Pizza is now officially closed'; Postcard listing also marks Bufad Permanently closed."
   },
   {
     "id": "jack-mcshea-s",
@@ -2992,23 +3361,54 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Fairmount. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUmUB2XDtyB/",
+        "author": "phillydateideas"
+      }
+    ],
+    "closed": "permanently",
+    "closedNote": "Yelp title marks The Belgian Café CLOSED (updated November 2026) at 601 N 21st St, and the space is described as formerly the Belgian Cafe."
   },
   {
     "id": "urban-farmer",
     "name": "Urban Farmer",
     "cuisine": "Steakhouse",
     "neighborhood": "Fairmount",
-    "address": "700, North 22nd Street, Philadelphia, Pennsylvania, 19130",
-    "lat": 39.967558,
-    "lng": -75.174033,
+    "address": "1850 Benjamin Franklin Pkwy, Philadelphia, PA 19103",
+    "lat": 39.95719,
+    "lng": -75.16972,
     "website": "",
     "instagramUrl": "",
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Fairmount. Verify hours before visiting.",
-    "meal": "both"
+    "description": "Popular pick in Fairmount. Verify hours before visiting.\nHappy hour: Philadelphia (Logan, 1850 Benjamin Franklin Pkwy; app address differs): $15 cheesesteak spring rolls, $9 house wine, $6 house beer, half-price wine bottles; Dosage Nov 2025 also $10 smash burger.",
+    "meal": "both",
+    "schedule": {
+      "Sunday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "happyHourUrl": "https://www.urbanfarmersteakhouse.com/location/urban-farmer-philadelphia/"
   },
   {
     "id": "the-couch-tomato-cafe",
@@ -3073,7 +3473,13 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Northern Liberties. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DWbUJzXgHTN/",
+        "author": "theshainalevin"
+      }
+    ]
   },
   {
     "id": "libertine",
@@ -3088,7 +3494,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Northern Liberties. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Libertine's former space at 261 S 13th St is now Fia Philadelphia (OpenTable listing for that address under the old Libertine URL); Restaurantji marks Libertine CLOSED at 261 S 13th St."
   },
   {
     "id": "jerry-s-bar",
@@ -3102,12 +3510,44 @@
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Northern Liberties. Verify hours before visiting.",
+    "description": "Popular pick in Northern Liberties. Verify hours before visiting.\nHappy hour: IN APP TEXT, NO SCHEDULE: app has happyHourUrl Instagram reel, no times. Official: $5 draft/house wine/Old Fashioned/City Wide/mocktail, $20 specialty-cocktail pitcher, rotating tapas.",
     "meal": "both",
     "phone": "+1-267-273-1632",
     "osmId": "way/1252128785",
     "osmVerified": "2026-11-29",
-    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/C-nxAhEpx4J/"
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/C-nxAhEpx4J/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C-nxAhEpx4J/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DaFthrGBn4J/",
+        "author": "patricemoniqueinnyc"
+      }
+    ],
+    "schedule": {
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "7:00 PM"
+      }
+    }
   },
   {
     "id": "cafe-la-maude",
@@ -3147,7 +3587,17 @@
     "meal": "both",
     "phone": "+1-267-318-7869",
     "osmId": "way/1141832479",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DWbUJzXgHTN/",
+        "author": "theshainalevin"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      }
+    ]
   },
   {
     "id": "urban-village-brewing",
@@ -3194,7 +3644,35 @@
     "meal": "both",
     "phone": "+1-267-687-1961",
     "osmId": "node/5257945846",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWFeyCKAlHU/",
+        "author": "amira.wya"
+      }
+    ],
+    "schedule": {
+      "Monday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      }
+    }
   },
   {
     "id": "wm-mulherin-s-sons",
@@ -3209,11 +3687,48 @@
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Northern Liberties. Verify hours before visiting.",
+    "description": "Popular pick in Northern Liberties. Verify hours before visiting.\nHappy hour: Deals not stated on official page opened.",
     "meal": "both",
     "phone": "+1-215-291-1355",
     "osmId": "way/974767892",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DY7PHuAx-KM/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ],
+    "schedule": {
+      "Monday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Tuesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Wednesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Thursday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Friday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      }
+    },
+    "happyHourUrl": "https://www.wmmulherinssons.com/fishtown"
   },
   {
     "id": "stock",
@@ -3229,7 +3744,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Northern Liberties. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "PhillyVoice: chef Tyler Akin permanently closed both Stock locations in 2022, after all three of his restaurants closed in 2020 due to the pandemic."
   },
   {
     "id": "winkel",
@@ -3245,7 +3762,13 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Northern Liberties. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      }
+    ]
   },
   {
     "id": "cafe-ole",
@@ -3275,7 +3798,21 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Northern Liberties. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYcPWS5xOo2/",
+        "author": "momosandler"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DboPKYxJl8Z/",
+        "author": "wanderingpassports_"
+      }
+    ]
   },
   {
     "id": "spot-gourmet-burger",
@@ -3296,9 +3833,9 @@
     "id": "pizza-brain",
     "name": "Pizza Brain",
     "neighborhood": "Northern Liberties",
-    "address": "Philadelphia, Pennsylvania, 19123",
-    "lat": 39.965049,
-    "lng": -75.141855,
+    "address": "990 Spring Garden St, Philadelphia, PA 19123",
+    "lat": 39.96125,
+    "lng": -75.15412,
     "website": "",
     "instagramUrl": "",
     "hours": {},
@@ -3320,7 +3857,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Northern Liberties. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Listing shows Operating Status: Permanently Closed at 117 Chestnut St; BeerAdvocate marks it Closed and Brewbound lists it as out of business."
   },
   {
     "id": "suraya",
@@ -3336,7 +3875,21 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Fishtown. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DDClJQoxUmu/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/p/DWbUJzXgHTN/",
+        "author": "theshainalevin"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DY7PHuAx-KM/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "id": "riverwards-produce",
@@ -3367,7 +3920,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Fishtown. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "2025 report calls Cheu Fishtown a shuttered favorite of the team behind new restaurant Banshee; it was also listed among Philadelphia establishments closed in 2024."
   },
   {
     "id": "fette-sau",
@@ -3382,10 +3937,41 @@
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Fishtown. Verify hours before visiting.",
+    "description": "Popular pick in Fishtown. Verify hours before visiting.\nHappy hour: $2 off draft pints and specialty cocktails, $3 deviled eggs, $4 chicken legs/slaw, $8 burnt-ends or sausage sandwich.",
     "meal": "both",
     "osmId": "node/3306928574",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "schedule": {
+      "Monday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Tuesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Wednesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Thursday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Friday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Saturday": {
+        "start": "2:00 PM",
+        "end": "4:00 PM"
+      },
+      "Sunday": {
+        "start": "2:00 PM",
+        "end": "4:00 PM"
+      }
+    },
+    "happyHourUrl": "https://fettesauphilly.com/menus/happy-hour/"
   },
   {
     "id": "memphis-taproom",
@@ -3415,7 +4001,21 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Fishtown. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DdTq2XqDeAj/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C8IDvtPuzde/",
+        "author": "bswift_13"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAQtbS0pROO/",
+        "author": "koryaversa"
+      }
+    ]
   },
   {
     "id": "frankford-hall",
@@ -3431,7 +4031,17 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Fishtown. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAQtbS0pROO/",
+        "author": "koryaversa"
+      }
+    ]
   },
   {
     "id": "blue-catfish",
@@ -3461,7 +4071,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Fishtown. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "PhillyVoice reported Little Baby's Ice Cream closing all locations by end of November 2019, shutting its Philadelphia shops Nov 27, 2019; Yelp listing is marked CLOSED."
   },
   {
     "id": "reanimator-coffee",
@@ -3499,16 +4111,35 @@
     "name": "Sally",
     "cuisine": "Pizza",
     "neighborhood": "Fishtown",
-    "address": "Philadelphia, Pennsylvania, 19125",
-    "lat": 39.973256,
-    "lng": -75.130408,
+    "address": "2229 Spruce Street, Philadelphia, PA 19103",
+    "lat": 39.948824,
+    "lng": -75.178891,
     "website": "",
     "instagramUrl": "",
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Fishtown. Verify hours before visiting.",
-    "meal": "both"
+    "description": "Popular pick in Fishtown. Verify hours before visiting.\nHappy hour: AMBIGUOUS IDENTITY: official Sally is 2229 Spruce St, Philadelphia, PA 19103 (sourdough pizza/natural wine); app pin says Philadelphia, PA 19125 / Fishtown. Deals not stated on official homepage. Resolve pin before attaching.",
+    "meal": "both",
+    "schedule": {
+      "Monday": {
+        "start": "4:30 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:30 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:30 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:30 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "happyHourUrl": "http://sallyphl.com/"
   },
   {
     "id": "la-colombe-coffee-roasters",
@@ -3648,7 +4279,13 @@
     "hoursSource": "osm",
     "hoursNote": "OSM hours: Mo, We-Fr 07:00-13:00; Sa-Su 08:00-14:00",
     "description": "Listed in Fishtown (OpenStreetMap / local picks). Verify hours and menu.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DG9MDg3vEIZ/",
+        "author": "bytatianaariel"
+      }
+    ]
   },
   {
     "id": "persimmon-coffee",
@@ -3692,8 +4329,35 @@
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Listed in Fishtown (OpenStreetMap / local picks). Verify hours and menu.",
-    "meal": "both"
+    "description": "Listed in Fishtown (OpenStreetMap / local picks). Verify hours and menu.\nHappy hour: $2 off drafts/wine by glass/featured cocktails, $5 well drinks, $5 HH food (chicken & waffle slider, bang bang broccoli, fries).",
+    "meal": "both",
+    "schedule": {
+      "Sunday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Monday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Tuesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Wednesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Thursday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Friday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      }
+    },
+    "happyHourUrl": "https://cedarpointbarandkitchen.com/happy-hour-specials/"
   },
   {
     "id": "kura-revolving-sushi-bar",
@@ -3715,16 +4379,35 @@
     "name": "Tria Rittenhouse",
     "cuisine": "Wine bar",
     "neighborhood": "Rittenhouse",
-    "address": "1800, Market Street, Philadelphia, PA, 19103",
-    "lat": 39.952834,
-    "lng": -75.170303,
+    "address": "123 S 18th St, Philadelphia, PA 19103",
+    "lat": 39.95096,
+    "lng": -75.17027,
     "website": "",
     "instagramUrl": "",
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Rittenhouse. Verify hours before visiting.",
-    "meal": "both"
+    "description": "Popular pick in Rittenhouse. Verify hours before visiting.\nHappy hour: Deals not stated on official page. Official address 123 S 18th St, Philadelphia, PA 19103 (app address generic/wrong).",
+    "meal": "both",
+    "schedule": {
+      "Monday": {
+        "start": "2:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "2:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "2:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "2:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "happyHourUrl": "https://triaphilly.com/"
   },
   {
     "id": "buena-onda",
@@ -3766,16 +4449,45 @@
     "name": "Tequilas",
     "cuisine": "Mexican",
     "neighborhood": "Rittenhouse",
-    "address": "1800, Market Street, Philadelphia, PA, 19103",
-    "lat": 39.952834,
-    "lng": -75.170303,
+    "address": "1602 Locust St, Philadelphia, PA 19103",
+    "lat": 39.94839,
+    "lng": -75.1681,
     "website": "",
     "instagramUrl": "",
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Rittenhouse. Verify hours before visiting.",
-    "meal": "both"
+    "description": "Popular pick in Rittenhouse. Verify hours before visiting.\nHappy hour: Schedule listing-sourced (215 Happy Hour); official HH menu confirms deals but states no days/times: $5 Numero Uno lager, $10 highball/sangria/house wine, $11 Margarita de los Valles, $7 totopos. Real address 1602 Locust St (app generic).",
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DJ9Jr1hRZHm/",
+        "author": "bon_nappetit"
+      }
+    ],
+    "schedule": {
+      "Monday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Tuesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Wednesday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Thursday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      },
+      "Friday": {
+        "start": "5:00 PM",
+        "end": "7:00 PM"
+      }
+    },
+    "happyHourUrl": "https://215happyhour.com/"
   },
   {
     "id": "isgro-pastries",
@@ -3791,7 +4503,13 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in South Street. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DPzfwDSj4O6/",
+        "author": "tinytabletours"
+      }
+    ]
   },
   {
     "id": "termini-brothers-bakery",
@@ -3807,7 +4525,13 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in South Street. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DO8ejTNjTnM/",
+        "author": "koryaversa"
+      }
+    ]
   },
   {
     "id": "buddakan",
@@ -3952,7 +4676,9 @@
     "phone": "+1 215-454-6798",
     "cuisine": "Italian Pizza",
     "osmId": "node/4115073190",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "closed": "temporarily",
+    "closedNote": "Restaurantji listing (updated about 12 days before Dec 5, 2026) marks D'Oliva evoo Pizza & Grill at 1009 N Bodine St as TEMPORARILY CLOSED; another listing summary says Possibly Temporarily Closed. No permanent-closure announcement found."
   },
   {
     "id": "urban-village-brewing-company",
@@ -4085,7 +4811,13 @@
     "osmVerified": "2026-11-29",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      }
+    ]
   },
   {
     "id": "starbucks-39-947882",
@@ -4100,7 +4832,9 @@
     "hoursSource": "osm",
     "hoursNote": "OSM hours: 05:30-20:00",
     "description": "Starbucks (Rittenhouse). Chain location from OpenStreetMap.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "This specific branch closed in September 2025 in Starbucks' Philadelphia closures (1801 Spruce St listed); the space has since become Blank Street Coffee, and the Starbucks listing is marked Permanently Closed."
   },
   {
     "id": "chipotle-39-94956",
@@ -4196,7 +4930,9 @@
     "phone": "+1 215-279-6845",
     "cuisine": "Mexican",
     "osmId": "node/8591458717",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "closed": "permanently",
+    "closedNote": "Listing for Chipotle Mexican Grill at 1625 Chestnut St shows Operating Status: Permanently Closed, and TripAdvisor marks this location CLOSED; stale delivery/menu pages still show old hours."
   },
   {
     "id": "dunkin-39-951218",
@@ -4538,7 +5274,29 @@
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
     "featureLabel": "Breakfast sandwiches",
     "osmId": "way/1316543905",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DV6KpqiEb2w/",
+        "author": "milliephanatic"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DW7FWKrEcjy/",
+        "author": "phillyfoodladies"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXpZA73EppT/",
+        "author": "pancakes.and.protein.shakes"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DcUTVQvoRCr/",
+        "author": "__summoeats"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "breakfast-at-sulimays",
@@ -4585,7 +5343,17 @@
     "meal": "lunch",
     "cuisine": "Diner",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DXsTATDEjtT/",
+        "author": "215phillyfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "fiore-fine-foods",
@@ -4631,7 +5399,13 @@
     "meal": "lunch",
     "cuisine": "Italian",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "middle-child-clubhouse",
@@ -4677,7 +5451,13 @@
     "meal": "both",
     "cuisine": "Sandwiches",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "The Pizza Pub",
@@ -5143,7 +5923,13 @@
     "verified": "2026-11-29",
     "osmId": "node/2002976664",
     "review": "pending",
-    "reviewId": "city-pizza@39.9215,-75.1485"
+    "reviewId": "city-pizza@39.9215,-75.1485",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DaFthrGBn4J/",
+        "author": "patricemoniqueinnyc"
+      }
+    ]
   },
   {
     "name": "Happy Dragon",
@@ -5692,7 +6478,17 @@
     "reviewId": "le-virt@39.9260,-75.1678",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DWbUJzXgHTN/",
+        "author": "theshainalevin"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DY7PHuAx-KM/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Fuel South Philly",
@@ -6013,7 +6809,17 @@
     "reviewId": "stargazy@39.9268,-75.1673",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DchIcpflOpW/",
+        "author": "priyas_plates"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DUDsk0bEQhi/",
+        "author": "jacobdoesphilly"
+      }
+    ]
   },
   {
     "name": "Oriental Chinese Restaurant",
@@ -6384,7 +7190,13 @@
     "reviewId": "hardena@39.9284,-75.1713",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DPRZBKfkVZJ/",
+        "author": "djour.philly"
+      }
+    ]
   },
   {
     "name": "Los Cuatro Soles",
@@ -6522,7 +7334,17 @@
     "verified": "2026-11-29",
     "osmId": "node/11931575315",
     "review": "pending",
-    "reviewId": "milk-jawn@39.9310,-75.1619"
+    "reviewId": "milk-jawn@39.9310,-75.1619",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C8SCb0juvPM/",
+        "author": "carter.kale2"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DWFeyCKAlHU/",
+        "author": "amira.wya"
+      }
+    ]
   },
   {
     "name": "Supérette",
@@ -6693,7 +7515,13 @@
     "verified": "2026-11-29",
     "osmId": "node/3496961797",
     "review": "pending",
-    "reviewId": "el-maguey@39.9297,-75.1616"
+    "reviewId": "el-maguey@39.9297,-75.1616",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWr7Iz8kVvb/",
+        "author": "pancakes.and.protein.shakes"
+      }
+    ]
   },
   {
     "name": "Cosmi's Deli",
@@ -7467,7 +8295,13 @@
     "instagram": "https://www.instagram.com/phogathanhthanhofficial/",
     "facebook": "https://www.facebook.com/phogathanhthanhofficial/",
     "review": "pending",
-    "reviewId": "pho-ga-thanh-thanh@39.9368,-75.1619"
+    "reviewId": "pho-ga-thanh-thanh@39.9368,-75.1619",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUDsk0bEQhi/",
+        "author": "jacobdoesphilly"
+      }
+    ]
   },
   {
     "name": "El Jarocho",
@@ -7681,7 +8515,13 @@
     "verified": "2026-11-29",
     "osmId": "way/472436907",
     "review": "pending",
-    "reviewId": "plaza-garibaldi@39.9368,-75.1594"
+    "reviewId": "plaza-garibaldi@39.9368,-75.1594",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DPzfwDSj4O6/",
+        "author": "tinytabletours"
+      }
+    ]
   },
   {
     "name": "Paloma",
@@ -8293,7 +9133,17 @@
     "reviewId": "kampar@39.9413,-75.1539",
     "instagram": "https://www.instagram.com/kamparphilly/",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DDClJQoxUmu/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DagP33HhyNy/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Vegan Tree",
@@ -8696,7 +9546,13 @@
     "instagram": "https://www.instagram.com/crybabypasta/",
     "facebook": "",
     "tiktok": "",
-    "hh_menu": "https://crybabypasta.com/menu/"
+    "hh_menu": "https://crybabypasta.com/menu/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DbWluKTRiCx/",
+        "author": "eatadelphia__"
+      }
+    ]
   },
   {
     "name": "Pizzeria Stella",
@@ -8902,7 +9758,17 @@
     "verified": "2026-11-29",
     "osmId": "node/14190233632",
     "review": "pending",
-    "reviewId": "the-twisted-tail@39.9418,-75.1453"
+    "reviewId": "the-twisted-tail@39.9418,-75.1453",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DXE_16tmKx2/",
+        "author": "penny_gsell"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYcUSJ5tJIO/",
+        "author": "j2dajones"
+      }
+    ]
   },
   {
     "name": "Chart House",
@@ -9078,7 +9944,13 @@
     "reviewId": "sabrina-s-cafe@39.9452,-75.1771",
     "instagram": "https://www.instagram.com/sabrinascafe/",
     "facebook": "https://www.facebook.com/SabrinasCafe/",
-    "tiktok": "https://www.tiktok.com/@realsabrinascafe"
+    "tiktok": "https://www.tiktok.com/@realsabrinascafe",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      }
+    ]
   },
   {
     "name": "Ten Stone",
@@ -9272,7 +10144,17 @@
     "reviewId": "pub-kitchen@39.9457,-75.1748",
     "instagram": "https://www.instagram.com/pubandkitchen/",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DDaZ6P7R68H/",
+        "author": "pancakes.and.protein.shakes"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Loco Pez",
@@ -9291,7 +10173,17 @@
     "reviewId": "loco-pez@39.9439,-75.1754",
     "instagram": "https://www.instagram.com/locopez/",
     "facebook": "https://www.facebook.com/locopeztacos/",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DXILMDBkTDy/",
+        "author": "its.kadence"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Sawatdee",
@@ -9987,7 +10879,21 @@
     "reviewId": "trattoria-carina@39.9487,-75.1779",
     "instagram": "https://www.instagram.com/trattoriacarina/",
     "facebook": "https://www.facebook.com/trattoriacarina/",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C8cD7vbukVs/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DW3x-5EDVNV/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXIM5pUCKyF/",
+        "author": "itsbellajmarie"
+      }
+    ]
   },
   {
     "name": "Pizzata Pizzeria",
@@ -10006,7 +10912,13 @@
     "reviewId": "pizzata-pizzeria@39.9494,-75.1778",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DW3x-5EDVNV/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "UNI Japanese Cuisine",
@@ -10217,7 +11129,17 @@
     "review": "pending",
     "reviewId": "parc@39.9491,-75.1708",
     "instagram": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C8cD7vbukVs/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      }
+    ]
   },
   {
     "name": "Jasmine Rice",
@@ -10272,7 +11194,13 @@
     "reviewId": "rouge@39.9497,-75.1706",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Pizzeria Vetri",
@@ -10438,7 +11366,13 @@
     "reviewId": "malai@39.9480,-75.1712",
     "instagram": "https://www.instagram.com/malai_icecream/",
     "facebook": "https://www.facebook.com/malaiicecream/",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWSUBFAjgMn/",
+        "author": "phillydateideas"
+      }
+    ]
   },
   {
     "name": "Cappelli",
@@ -10630,7 +11564,13 @@
     "reviewId": "green-eggs-cafe@39.9483,-75.1624",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      }
+    ]
   },
   {
     "name": "Estia",
@@ -10702,7 +11642,13 @@
     "review": "pending",
     "reviewId": "el-vez@39.9497,-75.1619",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWhhKOuEXv9/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Charlie Was a Sinner",
@@ -10721,7 +11667,17 @@
     "instagram": "",
     "facebook": "",
     "tiktok": "",
-    "hh_menu": "https://charliewasasinner.com/menu/MCO_CWAS_Veganuary_LandingPage_8.5x11-03.pdf"
+    "hh_menu": "https://charliewasasinner.com/menu/MCO_CWAS_Veganuary_LandingPage_8.5x11-03.pdf",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DchIcpflOpW/",
+        "author": "priyas_plates"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "The Cheesecake Factory",
@@ -10860,7 +11816,17 @@
     "verified": "2026-11-29",
     "osmId": "node/11360882069",
     "review": "pending",
-    "reviewId": "alice@39.9485,-75.1660"
+    "reviewId": "alice@39.9485,-75.1660",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DZ3S25ZGh1g/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYnRNpiKB1f/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Monster Vegan",
@@ -10958,7 +11924,13 @@
     "reviewId": "grandma-s@39.9490,-75.1624",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DchIcpflOpW/",
+        "author": "priyas_plates"
+      }
+    ]
   },
   {
     "name": "The Hayes",
@@ -11023,7 +11995,13 @@
     "reviewId": "hi-lo-taco@39.9489,-75.1596",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DYcUSJ5tJIO/",
+        "author": "j2dajones"
+      }
+    ]
   },
   {
     "name": "Vedge",
@@ -11635,7 +12613,21 @@
     "reviewId": "talula-s-garden@39.9472,-75.1535",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DWbUJzXgHTN/",
+        "author": "theshainalevin"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DY7PHuAx-KM/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Fat Salmon",
@@ -12141,7 +13133,13 @@
     "reviewId": "forsythia@39.9486,-75.1454",
     "instagram": "https://www.instagram.com/forsythia_philly/",
     "facebook": "https://www.facebook.com/forsythiaphilly/",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Buddakan",
@@ -12260,7 +13258,17 @@
     "reviewId": "zahav@39.9463,-75.1452",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DDClJQoxUmu/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "European Republic",
@@ -12294,7 +13302,13 @@
     "reviewId": "positano-coast-by-aldo-lamberti@39.9468,-75.1448",
     "instagram": "https://www.instagram.com/positanocoastphilly/",
     "facebook": "https://www.facebook.com/PositanoCoast/",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DY5cp0_R63F/",
+        "author": "zaacck"
+      }
+    ]
   },
   {
     "name": "Malooga",
@@ -12344,7 +13358,17 @@
     "reviewId": "malooga@39.9483,-75.1438",
     "instagram": "https://www.instagram.com/MaloogaCatering/",
     "facebook": "",
-    "tiktok": "https://www.tiktok.com/@maloogacatering"
+    "tiktok": "https://www.tiktok.com/@maloogacatering",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUDsk0bEQhi/",
+        "author": "jacobdoesphilly"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DaTU77axkWD/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "Oishii",
@@ -12388,7 +13412,13 @@
     "verified": "2026-11-29",
     "osmId": "node/12229584186",
     "review": "pending",
-    "reviewId": "oishii@39.9483,-75.1439"
+    "reviewId": "oishii@39.9483,-75.1439",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C92QIjqxYnp/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Society Commons",
@@ -12424,7 +13454,13 @@
     "instagram": "https://www.instagram.com/lasbugambiliasphilly/",
     "facebook": "https://www.facebook.com/127159290676688/",
     "tiktok": "",
-    "happyHourUrl": "https://lasbugambiliasphilly.com/philadelphia-old-city-las-bugambilias-happy-hours-specials"
+    "happyHourUrl": "https://lasbugambiliasphilly.com/philadelphia-old-city-las-bugambilias-happy-hours-specials",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C-bEicRPFqo/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "The Franklin Fountain",
@@ -12716,7 +13752,17 @@
     "verified": "2026-11-29",
     "osmId": "node/13372634220",
     "review": "pending",
-    "reviewId": "rosy-s-taco-bar@39.9510,-75.1784"
+    "reviewId": "rosy-s-taco-bar@39.9510,-75.1784",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DJFZ7FMywzp/",
+        "author": "ericlordie"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXXqakLDeY5/",
+        "author": "zaacck"
+      }
+    ]
   },
   {
     "name": "Erawan",
@@ -13215,7 +14261,13 @@
     "reviewId": "condesa@39.9526,-75.1714",
     "instagram": "https://www.instagram.com/eltechophilly/",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DIbYnFYNVHD/",
+        "author": "amira.wya"
+      }
+    ]
   },
   {
     "name": "Banh",
@@ -13286,7 +14338,13 @@
     "instagram": "",
     "facebook": "",
     "tiktok": "",
-    "hh_menu": "https://bolophl.com/wp-content/uploads/2024/07/Bolo-Dining-Menu.pdf"
+    "hh_menu": "https://bolophl.com/wp-content/uploads/2024/07/Bolo-Dining-Menu.pdf",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DZdi0fKqtgT/",
+        "author": "drstpaul"
+      }
+    ]
   },
   {
     "name": "Good Day Deli",
@@ -13625,7 +14683,13 @@
     "instagram": "https://www.instagram.com/vedaphilly/",
     "tiktok": "https://www.tiktok.com/@vedaphilly",
     "hh_menu": "https://order.toasttab.com/online/veda-modern-indian-bistro",
-    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/Cu46dScplfK/"
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/Cu46dScplfK/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/Cu46dScplfK/",
+        "author": "happyhour.philly"
+      }
+    ]
   },
   {
     "name": "Crazy Sushi",
@@ -14074,7 +15138,13 @@
     "reviewId": "bar-bombon@39.9506,-75.1704",
     "facebook": "",
     "tiktok": "",
-    "happyHourUrl": "https://barbombon.com/wp-content/uploads/2026/08/BBB_Happy-Hour-Menu_DIGITAL_08.2026.pdf"
+    "happyHourUrl": "https://barbombon.com/wp-content/uploads/2026/08/BBB_Happy-Hour-Menu_DIGITAL_08.2026.pdf",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DZa60aRJfW1/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "Marathon - 16th & Sansom",
@@ -14241,7 +15311,13 @@
     "review": "pending",
     "reviewId": "the-continental-mid-town@39.9518,-75.1704",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DIbYnFYNVHD/",
+        "author": "amira.wya"
+      }
+    ]
   },
   {
     "name": "Au Bon Pain",
@@ -14680,7 +15756,13 @@
     "review": "pending",
     "reviewId": "green-eggs-cafe@39.9522,-75.1699",
     "instagram": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      }
+    ]
   },
   {
     "name": "Kismet Bagels",
@@ -14874,7 +15956,13 @@
     "facebook": "https://www.facebook.com/people/",
     "review": "pending",
     "reviewId": "borromini@39.9503,-75.1709",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DW3x-5EDVNV/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Spread Bagelry",
@@ -15165,7 +16253,13 @@
     "reviewId": "fogo-de-ch-o@39.9509,-75.1629",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DdUrWdxxYTq/",
+        "author": "zaacck"
+      }
+    ]
   },
   {
     "name": "Brü Craft & Wurst",
@@ -15233,7 +16327,13 @@
     "reviewId": "dbg@39.9500,-75.1624",
     "facebook": "https://www.facebook.com/drurybeergarden/",
     "tiktok": "",
-    "hh_menu": "https://dbgphilly.com/menu"
+    "hh_menu": "https://dbgphilly.com/menu",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWzi5JeEde1/",
+        "author": "zaacck"
+      }
+    ]
   },
   {
     "name": "Time",
@@ -15551,7 +16651,13 @@
     "reviewId": "amma-s-south-indian-cuisine@39.9511,-75.1664",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWSUBFAjgMn/",
+        "author": "phillydateideas"
+      }
+    ]
   },
   {
     "name": "Express Breakfast & Lunch",
@@ -16105,7 +17211,13 @@
     "reviewId": "beck-s-cajun-cafe@39.9533,-75.1593",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DHV5HkfRkqE/",
+        "author": "koryaversa"
+      }
+    ]
   },
   {
     "name": "Down Home Diner",
@@ -16172,7 +17284,13 @@
     "verified": "2026-11-29",
     "osmId": "node/8591448501",
     "review": "pending",
-    "reviewId": "the-original-turkey@39.9533,-75.1593"
+    "reviewId": "the-original-turkey@39.9533,-75.1593",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DPRZBKfkVZJ/",
+        "author": "djour.philly"
+      }
+    ]
   },
   {
     "name": "Umi Seafood and Sushi Bar",
@@ -16393,7 +17511,13 @@
     "verified": "2026-11-29",
     "osmId": "node/12613401501",
     "review": "pending",
-    "reviewId": "kichi-omakase@39.9499,-75.1604"
+    "reviewId": "kichi-omakase@39.9499,-75.1604",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DDClJQoxUmu/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Van Leeuwen",
@@ -16874,7 +17998,13 @@
     "reviewId": "city-pizza@39.9505,-75.1457",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DaFthrGBn4J/",
+        "author": "patricemoniqueinnyc"
+      }
+    ]
   },
   {
     "name": "Sonny's Famous Steaks",
@@ -17007,7 +18137,13 @@
     "instagram": "https://www.instagram.com/forkrestaurant/",
     "facebook": "",
     "tiktok": "",
-    "hh_menu": "https://forkrestaurant.com/menu/"
+    "hh_menu": "https://forkrestaurant.com/menu/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DaTU77axkWD/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "Tomo Sushi & Ramen",
@@ -17985,7 +19121,13 @@
     "verified": "2026-11-29",
     "osmId": "node/13334209330",
     "review": "pending",
-    "reviewId": "sahbyy-food@39.9552,-75.1845"
+    "reviewId": "sahbyy-food@39.9552,-75.1845",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DVeQE6Yjx0g/",
+        "author": "tinytabletours"
+      }
+    ]
   },
   {
     "name": "Dunkin'",
@@ -18334,7 +19476,13 @@
     "osmId": "node/11068025194",
     "facebook": "https://www.facebook.com/victorytaproomPHL/",
     "review": "pending",
-    "reviewId": "victory-brewing-company@39.9562,-75.1687"
+    "reviewId": "victory-brewing-company@39.9562,-75.1687",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C8cD7vbukVs/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "The Mulberry on Arch",
@@ -18384,7 +19532,13 @@
     "instagram": "https://www.instagram.com/themulberryphl/",
     "facebook": "",
     "tiktok": "",
-    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/CwihnIlJvqy/"
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/CwihnIlJvqy/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/CwihnIlJvqy/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Rex Pizza",
@@ -18655,7 +19809,13 @@
     "facebook": "",
     "tiktok": "",
     "hh_menu": "https://yamitsuki1028.wixsite.com/yamitsukiramen/menu",
-    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/C8Xbi6DJjb5/"
+    "happyHourUrl": "https://www.instagram.com/happyhour.philly/reel/C8Xbi6DJjb5/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C8Xbi6DJjb5/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Dunkin'",
@@ -18797,7 +19957,13 @@
     "reviewId": "dutch-eating-place@39.9537,-75.1591",
     "instagram": "https://www.instagram.com/dutcheatingplace/",
     "facebook": "https://www.facebook.com/dutcheatingplace/",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUDsk0bEQhi/",
+        "author": "jacobdoesphilly"
+      }
+    ]
   },
   {
     "name": "Lee How Fook",
@@ -18886,7 +20052,13 @@
     "review": "pending",
     "reviewId": "bai-wei@39.9555,-75.1574",
     "instagram": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C-qnrJuPjAP/",
+        "author": "cass_andthecity"
+      }
+    ]
   },
   {
     "name": "Carmen's Cheesesteaks Hoagies",
@@ -19041,7 +20213,17 @@
     "verified": "2026-11-29",
     "osmId": "node/8591448498",
     "review": "pending",
-    "reviewId": "sang-kee-peking-duck@39.9535,-75.1593"
+    "reviewId": "sang-kee-peking-duck@39.9535,-75.1593",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C92QIjqxYnp/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      }
+    ]
   },
   {
     "name": "Shanghai Gourmet",
@@ -19248,7 +20430,17 @@
     "reviewId": "sang-kee-peking-duck-house@39.9564,-75.1542",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C92QIjqxYnp/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      }
+    ]
   },
   {
     "name": "David's Mai Lai Wah",
@@ -19908,7 +21100,13 @@
     "instagram": "",
     "facebook": "",
     "tiktok": "",
-    "hh_menu": "https://www.nanzhounoodlehouse.com/menu.html"
+    "hh_menu": "https://www.nanzhounoodlehouse.com/menu.html",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DVWxnNzD7-C/",
+        "author": "tinytabletours"
+      }
+    ]
   },
   {
     "name": "M Kee",
@@ -19973,7 +21171,13 @@
     "reviewId": "dim-sum-garden@39.9554,-75.1567",
     "instagram": "https://www.instagram.com/dimsumgarden/",
     "facebook": "https://www.facebook.com/shanghai.dimsumgarden/",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C8SCb0juvPM/",
+        "author": "carter.kale2"
+      }
+    ]
   },
   {
     "name": "Mango Mango Dessert",
@@ -20360,7 +21564,13 @@
     "reviewId": "terakawa-ramen@39.9554,-75.1545",
     "facebook": "https://www.facebook.com/TerakawaRamen/",
     "tiktok": "",
-    "hh_menu": "https://terakawaramen.com/menu/"
+    "hh_menu": "https://terakawaramen.com/menu/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUDsk0bEQhi/",
+        "author": "jacobdoesphilly"
+      }
+    ]
   },
   {
     "name": "Vietnam House",
@@ -20743,7 +21953,17 @@
     "reviewId": "morgan-s-pier@39.9550,-75.1389",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DIZAgkGx-XA/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DdpR6NPh-xQ/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Dave & Buster's",
@@ -20793,7 +22013,13 @@
     "reviewId": "dave-buster-s@39.9561,-75.1377",
     "instagram": "https://www.instagram.com/daveandbusters/",
     "facebook": "https://www.facebook.com/daveandbusters/",
-    "tiktok": "https://www.tiktok.com/@daveandbusters"
+    "tiktok": "https://www.tiktok.com/@daveandbusters",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DaFthrGBn4J/",
+        "author": "patricemoniqueinnyc"
+      }
+    ]
   },
   {
     "name": "Poke Burri",
@@ -20844,7 +22070,13 @@
     "reviewId": "poke-burri@39.9606,-75.1891",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DZEE9HQRxPi/",
+        "author": "thecityspoon"
+      }
+    ]
   },
   {
     "name": "Reflections Café",
@@ -22334,7 +23566,13 @@
     "reviewId": "madison-k-cookies@39.9631,-75.1411",
     "instagram": "https://www.instagram.com/madisonkcookies/",
     "facebook": "https://www.facebook.com/madisonkcookies/",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWFeyCKAlHU/",
+        "author": "amira.wya"
+      }
+    ]
   },
   {
     "name": "Bar 1010",
@@ -22383,7 +23621,17 @@
     "reviewId": "bar-1010@39.9620,-75.1410",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DchIcpflOpW/",
+        "author": "priyas_plates"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DUqUYVejSjX/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Yanaga Kappo-Izakaya",
@@ -22535,7 +23783,13 @@
     "reviewId": "pietramala@39.9615,-75.1415",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      }
+    ]
   },
   {
     "name": "Cescaphe at the Water Works",
@@ -22838,7 +24092,17 @@
     "instagram": "https://www.instagram.com/pierbarphilly/",
     "facebook": "",
     "tiktok": "",
-    "happyHourUrl": "https://pierbarphilly.com/philadelphia-fairmount-pier-bar-happy-hours-specials"
+    "happyHourUrl": "https://pierbarphilly.com/philadelphia-fairmount-pier-bar-happy-hours-specials",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DV6KpqiEb2w/",
+        "author": "milliephanatic"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DW3x-5EDVNV/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Fairmount Flavors",
@@ -23030,7 +24294,25 @@
     "instagram": "https://www.instagram.com/osteriaphilly/",
     "facebook": "https://www.facebook.com/OsteriaPhiladelphia/",
     "tiktok": "",
-    "hh_menu": "https://www.osteriaphilly.com/menu-2024"
+    "hh_menu": "https://www.osteriaphilly.com/menu-2024",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAzouXcNyLk/",
+        "author": "amira.wya"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DU-1_EjjbUi/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DU6vo2dDXUd/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DW3x-5EDVNV/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "South Restaurant & Jazz Club",
@@ -23197,7 +24479,13 @@
     "reviewId": "el-saz-n-rd@39.9668,-75.1403",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DT0dzvsEQ5k/",
+        "author": "jacobdoesphilly"
+      }
+    ]
   },
   {
     "name": "Luna Marre",
@@ -23281,7 +24569,21 @@
     "osmId": "node/5426889294",
     "instagram": "https://www.instagram.com/mamajuanacafephilly/",
     "review": "pending",
-    "reviewId": "mamajuana@39.9649,-75.1348"
+    "reviewId": "mamajuana@39.9649,-75.1348",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DaiPVdeFjkm/",
+        "author": "pao_onthego"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DGdP0lgRR9e/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DJHKCIqRPzd/",
+        "author": "koryaversa"
+      }
+    ]
   },
   {
     "name": "Bad Brother",
@@ -23534,7 +24836,13 @@
     "instagram": "https://www.instagram.com/pizzeriabeddiaphilly/",
     "facebook": "",
     "tiktok": "",
-    "hh_menu": "https://www.pizzeriabeddia.com/menu"
+    "hh_menu": "https://www.pizzeriabeddia.com/menu",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DWbUJzXgHTN/",
+        "author": "theshainalevin"
+      }
+    ]
   },
   {
     "name": "Humpty Dumplings",
@@ -23554,7 +24862,17 @@
     "instagram": "https://www.instagram.com/humptysdumplings/",
     "facebook": "https://www.facebook.com/HumptysDumplings/",
     "tiktok": "",
-    "hh_menu": "https://humptysdumplings.com/menu/"
+    "hh_menu": "https://humptysdumplings.com/menu/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C92QIjqxYnp/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DHV5HkfRkqE/",
+        "author": "koryaversa"
+      }
+    ]
   },
   {
     "name": "Kostas Restaurant",
@@ -23788,7 +25106,13 @@
     "instagram": "https://www.instagram.com/helmphilly/",
     "facebook": "",
     "tiktok": "",
-    "hh_menu": "http://helmphilly.com/menu/"
+    "hh_menu": "http://helmphilly.com/menu/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DU1sY2aDTUQ/",
+        "author": "neemznibs"
+      }
+    ]
   },
   {
     "name": "Liberty Kitchen",
@@ -23806,7 +25130,13 @@
     "instagram": "https://www.instagram.com/libertykitchenphl/",
     "facebook": "",
     "tiktok": "",
-    "hh_menu": "https://www.libertykitchenphl.com/menu"
+    "hh_menu": "https://www.libertykitchenphl.com/menu",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C7SbqqDguvh/",
+        "author": "itsmelmiller"
+      }
+    ]
   },
   {
     "name": "Jaxx Steaks Taproom",
@@ -23901,7 +25231,13 @@
     "cuisine": "Bagels",
     "description": "Bagel sandwiches inside Billy Penn Studios. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "ground-up-cafe-coffee",
@@ -24035,7 +25371,13 @@
     "cuisine": "Deli",
     "description": "Breakfast sandwich on an English muffin. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "a-la-mousse",
@@ -24253,7 +25595,17 @@
     },
     "cuisine": "Coffee Shop",
     "osmId": "node/13608609612",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUq2DJJElB6/",
+        "author": "shauti.eats"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DboPKYxJl8Z/",
+        "author": "wanderingpassports_"
+      }
+    ]
   },
   {
     "id": "metropolitan-bakery",
@@ -24338,11 +25690,36 @@
       }
     },
     "cuisine": "Biscuits",
-    "description": "Biscuit breakfast sandwiches at the Gerritt Street bakery. The post ranks them in the top 3. On the pancakes.and.protein.shakes breakfast sandwich list.",
+    "description": "Biscuit breakfast sandwiches at the Gerritt Street bakery. The post ranks them in the top 3. On the pancakes.and.protein.shakes breakfast sandwich list.\nHappy hour: Aperitivo at 1211 Gerritt St location only (not Pine St pin): seasonal bites, cocktails, beer, wine; prices not in extracted menu. No Tuesday aperitivo.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
     "featureLabel": "Breakfast sandwiches",
     "osmId": "node/12363563739",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ],
+    "schedule": {
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "happyHourUrl": "https://www.mightybreadco.com/menu/aperitivo/"
   },
   {
     "id": "schmear-bagel-parlor-food",
@@ -24525,7 +25902,13 @@
     "cuisine": "Bagels",
     "description": "Bacon, egg, and cheese, plus a long list of creative bagel sandwiches. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "bart-s-bagels-west-philly",
@@ -24571,7 +25954,13 @@
     "cuisine": "Bagels",
     "description": "Bacon, egg, and cheese, plus a long list of creative bagel sandwiches. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "cleo-bagels-food",
@@ -24612,7 +26001,21 @@
     "cuisine": "Bagels",
     "description": "Fluffy egg sandwich on a malt-boiled bagel. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUDsk0bEQhi/",
+        "author": "jacobdoesphilly"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DWhJogJkQqA/",
+        "author": "tinytabletours"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "sunshine-sandwich-shop",
@@ -24657,7 +26060,13 @@
     "cuisine": "Sandwiches",
     "description": "Bacon, egg, and cheese on a Kaiser, bodega style. Salt, pepper, and ketchup if you want them. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "erby-s-bakery",
@@ -24700,7 +26109,13 @@
     "cuisine": "Bakery",
     "description": "Bakery case and breakfast sandwiches. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "mighty-bread-pine-st",
@@ -24745,7 +26160,13 @@
     "cuisine": "Biscuits",
     "description": "Grab-and-go biscuit sandwiches. The Gerritt Street bakery is the other Mighty Bread pin. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "green-line-cafe-queen-village",
@@ -25202,7 +26623,17 @@
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.948276,
     "lngPrevious": -75.170834,
-    "id": "prunella"
+    "id": "prunella",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYcUSJ5tJIO/",
+        "author": "j2dajones"
+      }
+    ]
   },
   {
     "name": "Double Knot",
@@ -25283,7 +26714,21 @@
     "latPrevious": 39.951934,
     "lngPrevious": -75.161419,
     "id": "double-knot",
-    "happyHourUrl": "https://www.instagram.com/doubleknot_phl/reel/C8un_j9ptNg/"
+    "happyHourUrl": "https://www.instagram.com/doubleknot_phl/reel/C8un_j9ptNg/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C8un_j9ptNg/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYcUSJ5tJIO/",
+        "author": "j2dajones"
+      }
+    ]
   },
   {
     "name": "Giuseppe & Sons",
@@ -25364,7 +26809,21 @@
     "latPrevious": 39.950612,
     "lngPrevious": -75.16726,
     "id": "giuseppe-sons",
-    "happyHourUrl": "https://www.instagram.com/giuseppesons/reel/DF_LHfPxnxl/"
+    "happyHourUrl": "https://www.instagram.com/giuseppesons/reel/DF_LHfPxnxl/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/CxyICVDLc0w/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DF_LHfPxnxl/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Almyra Restaurant",
@@ -25444,7 +26903,13 @@
     "locationSource": "photon-osm",
     "locationSyncedAt": "2026-10-06",
     "id": "almyra-restaurant",
-    "happyHourUrl": "https://www.instagram.com/almyraphl/p/DEYF1rmpHnj/"
+    "happyHourUrl": "https://www.instagram.com/almyraphl/p/DEYF1rmpHnj/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DEYF1rmpHnj/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "The Franklin Mortgage & Investment",
@@ -25495,7 +26960,13 @@
     "lngPrevious": -75.171,
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
-    "id": "the-franklin-mortgage-investment"
+    "id": "the-franklin-mortgage-investment",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DIO94_POm9b/",
+        "author": "ericlordie"
+      }
+    ]
   },
   {
     "name": "Ranstead Room",
@@ -25542,7 +27013,21 @@
     "lngPrevious": -75.1744,
     "locationSource": "nominatim-address",
     "locationSyncedAt": "2026-10-30",
-    "id": "ranstead-room"
+    "id": "ranstead-room",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DBK5_JxNKV-/",
+        "author": "amira.wya"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIO94_POm9b/",
+        "author": "ericlordie"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Human Robot",
@@ -25657,7 +27142,13 @@
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.948531,
     "lngPrevious": -75.167004,
-    "id": "tequilas-restaurant"
+    "id": "tequilas-restaurant",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DJ9Jr1hRZHm/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Brauhaus Schmitz",
@@ -25729,7 +27220,49 @@
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.941395,
     "lngPrevious": -75.159137,
-    "id": "brauhaus-schmitz"
+    "id": "brauhaus-schmitz",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/C_1uYiDpoPa/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/p/DdTq2XqDeAj/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C_dNhfKxzbi/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C_k5YFBpivU/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAQtbS0pROO/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DHTNcNFx_ks/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIZC9X3xLXa/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DJHKCIqRPzd/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DW8w3z6D1YJ/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DdpR6NPh-xQ/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Bistro Romano",
@@ -25770,7 +27303,17 @@
     "lng": -75.144721,
     "locationSource": "photon-osm",
     "locationSyncedAt": "2026-10-06",
-    "id": "bistro-romano"
+    "id": "bistro-romano",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DT6J4bBEq1P/",
+        "author": "zaacck"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DZdUV4UpmXb/",
+        "author": "movemetophiladelphia"
+      }
+    ]
   },
   {
     "name": "Bok Bar",
@@ -25813,7 +27356,39 @@
     "locationSyncedAt": "2026-10-06",
     "osmId": "node/9247339141",
     "osmVerified": "2026-11-29",
-    "id": "bok-bar"
+    "id": "bok-bar",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DZ3S25ZGh1g/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C7U0j-Qps9p/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C8SCb0juvPM/",
+        "author": "carter.kale2"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C_22QFkPw60/",
+        "author": "cass_andthecity"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIZAgkGx-XA/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXCM3zhEfgD/",
+        "author": "cass_andthecity"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DZz-Ze7AbN8/",
+        "author": "phillyinquirer"
+      }
+    ],
+    "closed": "temporarily",
+    "closedNote": "Matched Places search result 'Bok Bar' at 800 Mifflin St (strict, name_score 1.0, 22m from app pin); search Operating Status: POSSIBLY TEMPORARILY CLOSED; places details NOT fetched (429 before details stage) - provisional Web check: seasonal rooftop, last day 2026-11-01, official site 'in hibernation... open again in the spring' (bok-bar.com)."
   },
   {
     "name": "Attico Rooftoop",
@@ -25872,7 +27447,37 @@
     "tiktok": "",
     "phone": "+1 267-519-0965",
     "website": "https://atticorooftop.com/",
-    "osmId": "node/12497429201"
+    "osmId": "node/12497429201",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C7U0j-Qps9p/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C9SPAZyRuRG/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIbYnFYNVHD/",
+        "author": "amira.wya"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DJu3wD5vvAM/",
+        "author": "fullondanielle"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DLKwJTsAsqh/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DZa60aRJfW1/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "Loco Pez (Fishtown)",
@@ -25947,7 +27552,17 @@
     "lng": -75.127226,
     "locationSource": "osm-poi",
     "locationSyncedAt": "2026-10-06",
-    "id": "loco-pez-fishtown"
+    "id": "loco-pez-fishtown",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DXILMDBkTDy/",
+        "author": "its.kadence"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Tuna Bar",
@@ -26164,7 +27779,17 @@
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.952731,
     "lngPrevious": -75.176399,
-    "id": "el-rey"
+    "id": "el-rey",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DBK5_JxNKV-/",
+        "author": "amira.wya"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "La Chinesca",
@@ -26240,7 +27865,13 @@
     "locationSyncedAt": "2026-10-30",
     "latPrevious": 39.961422,
     "lngPrevious": -75.156005,
-    "id": "la-chinesca"
+    "id": "la-chinesca",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DZDrDnAgHFo/",
+        "author": "phillyfoodandbarrs"
+      }
+    ]
   },
   {
     "name": "Via Locusta",
@@ -26394,7 +28025,17 @@
     "website": "https://thedandelionpub.com/",
     "osmId": "way/336505649",
     "osmVerified": "2026-11-29",
-    "id": "the-dandelion"
+    "id": "the-dandelion",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      }
+    ]
   },
   {
     "name": "Monks bar",
@@ -26441,7 +28082,17 @@
     "hoursNote": "Monday: 5:00 – 11:45 PM; Tuesday: 11:30 AM – 11:45 PM; Wednesday: 11:30 AM – 11:45 PM; Thursday: 11:30 AM – 11:45 PM; Friday: 11:30 AM – 11:45 PM; Saturday: 11:30 AM – 11:45 PM; Sunday: 11:30 AM – 11:45 PM",
     "lat": 39.9477,
     "lng": -75.168,
-    "id": "monks-bar"
+    "id": "monks-bar",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DU39XJAEUjp/",
+        "author": "ericlordie"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DUmUB2XDtyB/",
+        "author": "phillydateideas"
+      }
+    ]
   },
   {
     "name": "Louie Louie",
@@ -26516,7 +28167,13 @@
     "lng": -75.196057,
     "locationSource": "photon-osm",
     "locationSyncedAt": "2026-10-06",
-    "id": "louie-louie"
+    "id": "louie-louie",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DU-1_EjjbUi/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Fork restaurant",
@@ -26549,7 +28206,17 @@
     "lng": -75.146106,
     "locationSource": "photon-osm",
     "locationSyncedAt": "2026-10-06",
-    "id": "fork-restaurant"
+    "id": "fork-restaurant",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWcftnDkUR2/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DaTU77axkWD/",
+        "author": "josheatsphilly"
+      }
+    ]
   },
   {
     "name": "El techo",
@@ -26602,7 +28269,37 @@
     },
     "hoursSource": "listing",
     "hoursNote": "Hours from the place note. Closed Monday and Tuesday. Sunday is brunch 11 AM–4 PM.",
-    "id": "el-techo"
+    "id": "el-techo",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C7U0j-Qps9p/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C8cD7vbukVs/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DGwOuGopKOx/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DGwYjP4pB99/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIbYnFYNVHD/",
+        "author": "amira.wya"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DVtArG0lE58/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Superette",
@@ -26678,7 +28375,17 @@
     "osmVerified": "2026-11-29",
     "id": "superette",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DchIcpflOpW/",
+        "author": "priyas_plates"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DbGT1pHhQn_/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Stratus Lounge",
@@ -26710,7 +28417,21 @@
     },
     "hoursSource": "listing",
     "hoursNote": "Hours from the place note: Thu 5 PM–midnight, Fri 5 PM–2 AM, Sat 8 PM–2 AM.",
-    "id": "stratus-lounge"
+    "id": "stratus-lounge",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C6TtTi-LEQy/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DGwYjP4pB99/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DIbYnFYNVHD/",
+        "author": "amira.wya"
+      }
+    ]
   },
   {
     "name": "Kanella Grill",
@@ -26744,7 +28465,25 @@
     "lng": -75.133092,
     "locationSource": "photon-osm",
     "locationSyncedAt": "2026-10-06",
-    "id": "kalaya"
+    "id": "kalaya",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DchIcpflOpW/",
+        "author": "priyas_plates"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Vernick Fish",
@@ -26813,7 +28552,17 @@
     },
     "hoursSource": "listing",
     "hoursNote": "Place note: bar walk-ins from 4:30 PM, dinner until 10 PM.",
-    "id": "vernick-fish"
+    "id": "vernick-fish",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Dock Street South",
@@ -26969,7 +28718,13 @@
     "cuisine": "Beer bar",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
     "featureLabel": "Breakfast sandwiches",
-    "id": "meetinghouse"
+    "id": "meetinghouse",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "New Deck Tavern",
@@ -27030,7 +28785,13 @@
     "lat": 39.953463,
     "lng": -75.192574,
     "locationSource": "nominatim-address",
-    "id": "new-deck-tavern"
+    "id": "new-deck-tavern",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DgIyBD-SSou/",
+        "author": "happyhour.philly"
+      }
+    ]
   },
   {
     "name": "Saint Benjamin Brewing Co",
@@ -27111,7 +28872,37 @@
     "instagram": "",
     "facebook": "",
     "tiktok": "",
-    "hh_menu": "http://www.urbanvillagebrewing.com/menu"
+    "hh_menu": "http://www.urbanvillagebrewing.com/menu",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWFeyCKAlHU/",
+        "author": "amira.wya"
+      }
+    ],
+    "schedule": {
+      "Monday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "happyHourUrl": "https://www.urbanvillagebrewing.com/wspecialseekly",
+    "description": "Happy hour: $5 beers, discounted cocktails/snacks/pizza (official). Listing detail: $4 Money pilsner, $6 spritz/sangria/house wine, $8 Old Fashioned, $3-10 food. Covers duplicate app entry 'Urban Village Brewing' (food) at same address."
   },
   {
     "name": "Goose Island Philadelphia",
@@ -27554,7 +29345,13 @@
     "phone": "+1-215-627-0666",
     "website": "https://cubalibrerestaurant.com/en/philadelphia/",
     "osmId": "node/12228634290",
-    "id": "cuba-libre"
+    "id": "cuba-libre",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DaiPVdeFjkm/",
+        "author": "pao_onthego"
+      }
+    ]
   },
   {
     "name": "Cantinas los caballitos",
@@ -27695,8 +29492,31 @@
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in South Street. Verify hours before visiting.",
-    "meal": "both"
+    "description": "Popular pick in South Street. Verify hours before visiting.\nHappy hour: Weekdays 4-6pm; deals not stated on official page opened.",
+    "meal": "both",
+    "schedule": {
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "happyHourUrl": "https://johnnybrendas.com/menu-2/"
   },
   {
     "id": "milkboy",
@@ -27727,8 +29547,31 @@
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Northern Liberties. Verify hours before visiting.",
-    "meal": "both"
+    "description": "Popular pick in Northern Liberties. Verify hours before visiting.\nHappy hour: $5 Love City Pilsner/Founder's Lager, $6 Pinot Noir/Grigio, $5 Purple Rain/Berry Sangria ($21 pitchers), $5 small bites. Official HH menu PDF dated 7.22.26.",
+    "meal": "both",
+    "schedule": {
+      "Monday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "4:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "happyHourUrl": "https://silkcityphilly.com/wp-content/uploads/2026/07/Silk-HH-MENU-7.22.26-.pdf"
   },
   {
     "id": "yards-brewing",
@@ -27742,8 +29585,41 @@
     "hours": {},
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
-    "description": "Popular pick in Northern Liberties. Verify hours before visiting.",
-    "meal": "both"
+    "description": "Popular pick in Northern Liberties. Verify hours before visiting.\nHappy hour: $5 select beers, $9 select cocktails/wine, $6 snacks, $12 Philly Wing Pounders.",
+    "meal": "both",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DAQtbS0pROO/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DJHKCIqRPzd/",
+        "author": "koryaversa"
+      }
+    ],
+    "schedule": {
+      "Monday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      },
+      "Tuesday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      },
+      "Wednesday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      },
+      "Thursday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      },
+      "Friday": {
+        "start": "3:00 PM",
+        "end": "6:00 PM"
+      }
+    },
+    "happyHourUrl": "https://yardsbrewing.com/pages/taproom"
   },
   {
     "id": "la-colombe-coffee",
@@ -27803,7 +29679,9 @@
     "hoursSource": "osm",
     "hoursNote": "OSM hours: Mo-Fr 06:00-18:00; Sa 07:00-17:00; Su 06:30-15:30",
     "description": "Starbucks (Rittenhouse). Chain location from OpenStreetMap.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "1500 Market St was among six Philadelphia Starbucks stores closed in September 2025; a fall 2026 follow-up says the space was still empty as of Sept 30, 2026."
   },
   {
     "id": "starbucks-39-94965",
@@ -27848,7 +29726,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Starbucks (Rittenhouse). Chain location from OpenStreetMap.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Listing for Starbucks at 337-341 S Broad St shows Operating Status: Permanently Closed; nearby South Broad branches (e.g. 1002 S Broad St) are separate active stores."
   },
   {
     "id": "starbucks-39-960895",
@@ -27907,7 +29787,13 @@
     "cuisine": "Sandwiches",
     "description": "Chinese-Cuban breakfast sandwiches. The post calls them slept on. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "drip-vietnamese-cafe",
@@ -27952,7 +29838,17 @@
     },
     "cuisine": "Vietnamese",
     "osmId": "node/6899331049",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DV6KpqiEb2w/",
+        "author": "milliephanatic"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DboPKYxJl8Z/",
+        "author": "wanderingpassports_"
+      }
+    ]
   },
   {
     "id": "almaz-cafe",
@@ -28149,7 +30045,17 @@
     "lng": -75.165332,
     "locationSource": "photon-osm-manual",
     "locationSyncedAt": "2026-10-06",
-    "id": "barcelona-wine-bar"
+    "id": "barcelona-wine-bar",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DWbUJzXgHTN/",
+        "author": "theshainalevin"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Han Dynasty",
@@ -28285,7 +30191,17 @@
     "lng": -75.166539,
     "locationSource": "osm-poi",
     "locationSyncedAt": "2026-10-06",
-    "id": "oyster-house"
+    "id": "oyster-house",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DanWB-cJ4eP/",
+        "author": "foodsweatnbeers"
+      }
+    ]
   },
   {
     "name": "Standard tap",
@@ -28355,7 +30271,13 @@
     "lng": -75.140547,
     "locationSource": "photon-osm",
     "locationSyncedAt": "2026-10-06",
-    "id": "standard-tap"
+    "id": "standard-tap",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/Da0AME1vKRM/",
+        "author": "koryaversa"
+      }
+    ]
   },
   {
     "name": "DanDan Rittenhouse",
@@ -28479,7 +30401,21 @@
     "hoursNote": "OSM opening_hours for Middle Child (0 m): Tu-Fr 09:00-15:00; Sa-Su 08:00-15:00",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
     "featureLabel": "Breakfast sandwiches",
-    "id": "middle-child"
+    "id": "middle-child",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C-lqzb3JEmK/",
+        "author": "jacobdoesphilly"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DWbXtl9jkjN/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Griddle and rice",
@@ -28529,7 +30465,21 @@
     "cuisine": "Breakfast",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
     "featureLabel": "Breakfast sandwiches",
-    "id": "griddle-and-rice"
+    "id": "griddle-and-rice",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DchIcpflOpW/",
+        "author": "priyas_plates"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DU32IJgEe5J/",
+        "author": "pancakes.and.protein.shakes"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "name": "Friday Saturday Sunday",
@@ -28545,7 +30495,17 @@
     "lng": -75.176039,
     "locationSource": "osm-poi",
     "locationSyncedAt": "2026-10-06",
-    "id": "friday-saturday-sunday"
+    "id": "friday-saturday-sunday",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DQ9pyFWEcUA/",
+        "author": "phillyinqfood"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Queen & Rook Game Cafe",
@@ -28616,7 +30576,17 @@
     "cuisine": "American",
     "osmId": "node/12191875444",
     "osmVerified": "2026-11-29",
-    "id": "queen-rook-game-cafe"
+    "id": "queen-rook-game-cafe",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C7FaM-tpdNY/",
+        "author": "phlbucketlist"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DdpR6NPh-xQ/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "American Sardine Bar",
@@ -28687,7 +30657,13 @@
     "cuisine": "American",
     "osmId": "way/484960727",
     "osmVerified": "2026-11-29",
-    "id": "american-sardine-bar"
+    "id": "american-sardine-bar",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DWbUJzXgHTN/",
+        "author": "theshainalevin"
+      }
+    ]
   },
   {
     "name": "Sampan",
@@ -28763,7 +30739,17 @@
     "lat": 39.949519,
     "lng": -75.162202,
     "id": "sampan",
-    "happyHourUrl": "https://www.instagram.com/sampanphilly/p/Cvxp64WMmvx/"
+    "happyHourUrl": "https://www.instagram.com/sampanphilly/p/Cvxp64WMmvx/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/Cvxp64WMmvx/",
+        "author": ""
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "1518 Bar & Grill",
