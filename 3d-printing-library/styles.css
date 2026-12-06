@@ -271,6 +271,25 @@ h1 {
   display: inline-flex;
   align-items: center;
 }
+.file-links.has-tools {
+  align-items: center;
+  gap: 8px;
+}
+.file-links a.chip {
+  color: var(--text);
+  text-decoration: none;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
+}
 .row-body .change {
   color: var(--text);
   font-size: 0.875rem;

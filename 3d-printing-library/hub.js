@@ -323,12 +323,43 @@
     return files;
   }
 
+  function reviewToolLinks(entry) {
+    var links = [];
+    var folder = entry.projectFolder;
+    if (folder && folder.url && folder.label) {
+      links.push({ label: "📁 " + folder.label + " folder", url: folder.url });
+    }
+    var adjusters = entry.adjusters;
+    if (Array.isArray(adjusters)) {
+      adjusters.forEach(function (item) {
+        if (item && item.url && item.label) {
+          links.push({ label: "Adjust: " + item.label, url: item.url });
+        }
+      });
+    }
+    return links;
+  }
+
+  function reviewToolHtml(tools) {
+    return tools.map(function (file) {
+      return '<a class="chip" href="' + esc(file.url) + '" target="_blank" rel="noopener">' + esc(file.label) + "</a>";
+    }).join("");
+  }
+
   function reviewFileLinks(entry) {
     var files = reviewFiles(entry);
-    if (!files.length) return comingChip("Files coming");
-    return '<p class="file-links">' + files.map(function (file) {
-      return '<a href="' + esc(file.url) + '" target="_blank" rel="noopener">' + esc(file.label) + "</a>";
-    }).join("") + "</p>";
+    var tools = reviewToolLinks(entry);
+    if (!files.length) {
+      return comingChip("Files coming") + (tools.length
+        ? '<p class="file-links has-tools">' + reviewToolHtml(tools) + "</p>"
+        : "");
+    }
+    return '<p class="file-links' + (tools.length ? " has-tools" : "") + '">' +
+      files.map(function (file) {
+        return '<a href="' + esc(file.url) + '" target="_blank" rel="noopener">' + esc(file.label) + "</a>";
+      }).join("") +
+      reviewToolHtml(tools) +
+    "</p>";
   }
 
   function statusClass(status) {

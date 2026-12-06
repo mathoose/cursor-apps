@@ -9,7 +9,7 @@ Marks stay on the phone in `localStorage` under `3d-printing-library-v1`. That k
 Every list is one short row per item: a title and one line of status. The point is to fit as many items on the screen as possible. Tapping a row opens it in place, and only one row is open at a time.
 
 - A project row shows its picture, then the title and one status line. It opens to the blurb, the first three files, and Archive. The rest of the files are on its detail page.
-- A Review row opens to short download links, one line for the last change, and "Not printed yet" until he prints it. The long print steps stay in the instructions file. `notes` are for the next bot and are not shown.
+- A Review row opens to short download links, one line for the last change, and "Not printed yet" until he prints it. When the entry has `projectFolder` or `adjusters`, those sit beside the file links as buttons. The long print steps stay in the instructions file. `notes` are for the next bot and are not shown.
 - A Reminders row opens to Printed it, Skip, Snooze, Archive, and Details.
 
 Keep titles short enough to tell entries apart on their own. `latestRequest` is the one line he sees, so keep it to the last change (about one sentence). A request longer than that is hidden; the print steps belong in the instructions file.
@@ -105,6 +105,10 @@ Edit `review.json`. Add one object to `entries`, or update the object with the s
     { "label": "Lid", "url": "https://…" },
     { "label": "Top screw", "url": "https://…" }
   ],
+  "projectFolder": { "label": "Spool Core Container", "url": "https://drive.google.com/drive/folders/…" },
+  "adjusters": [
+    { "label": "Spool Core designer", "url": "https://…" }
+  ],
   "notes": "Optional context for the next bot. Not shown on the phone.",
   "referenceStandard": true
 }
@@ -115,6 +119,8 @@ Edit `review.json`. Add one object to `entries`, or update the object with the s
 - `requestedAt` is when this latest request was made.
 - `latestRequest` is the one line under the file links: the last change. Keep it to one short sentence. Longer text is not shown.
 - `files` is the download list, each with a short `label` and a `url`. Those labels are the link text. Without `files`, the row links `exportUrl` and `instructionsUrl`.
+- `projectFolder` is optional. It is the project's top-level Google Drive folder, so the phone can open the whole project directory rather than one file. Shape: `{ "label": "GridShelf", "url": "https://drive.google.com/drive/folders/…" }`. The hub shows one button, **📁 GridShelf folder**, beside the file links, and it opens in a new tab. Use that top-level folder, not a subfolder that only holds one test. Leave the field off when there is no folder yet.
+- `adjusters` is optional. It is the list of HTML adjuster pages for that project. Each item is `{ "label": "GridShelf designer", "url": "https://…" }`. The hub shows one button per item, **Adjust: GridShelf designer**, beside the file links, and each opens in a new tab. Leave the field off, or use `[]`, when the project has no adjuster. A row with neither field looks the same as before.
 - `status` is one of `not tested yet`, `in progress`, `ready to test`, `tested ok`, `needs changes`. His phone can change it later.
 - `exportUrl` is the 3MF or STL. `instructionsUrl` is the test page. Leave either as `""` until the file exists. With no `files` and no `exportUrl`, the hub shows **Files coming**.
 - `referenceStandard` is true only for the entry other tests should copy. That is the ridge test. Follow its instruction shape: what to print, a picture of the setup, the steps, and what to report back.
