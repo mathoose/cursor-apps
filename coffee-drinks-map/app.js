@@ -4699,9 +4699,9 @@
 
   function loadCatalog() {
     return Promise.all([
-      fetch('coffee.json?v=8').then(function (r) { return r.ok ? r.json() : []; }),
-      fetch('drinks.json?v=17').then(function (r) { return r.ok ? r.json() : []; }),
-      fetch('food.json?v=18').then(function (r) { return r.ok ? r.json() : []; })
+      fetch('coffee.json?v=9').then(function (r) { return r.ok ? r.json() : []; }),
+      fetch('drinks.json?v=18').then(function (r) { return r.ok ? r.json() : []; }),
+      fetch('food.json?v=19').then(function (r) { return r.ok ? r.json() : []; })
     ]).then(function (triple) {
       /* Drinks first, then coffee, then food: when one place is in two files, the hand-placed pin wins. */
       buildPlaces([

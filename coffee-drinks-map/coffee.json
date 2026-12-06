@@ -318,7 +318,7 @@
   {
     "id": "cambridge-street-coffee",
     "name": "Cambridge Street Coffee House",
-    "neighborhood": "Fairmount",
+    "neighborhood": "Francisville",
     "address": "1733 Ridge Ave, Philadelphia, PA 19130",
     "lat": 39.971446,
     "lng": -75.165697,
@@ -3715,7 +3715,7 @@
   {
     "id": "three-graces-coffee",
     "name": "Three Graces Coffee Co.",
-    "neighborhood": "East Passyunk",
+    "neighborhood": "Queen Village",
     "address": "719 E Passyunk Ave, Philadelphia, PA 19147",
     "lat": 39.939879,
     "lng": -75.151379,
@@ -4265,7 +4265,7 @@
   {
     "id": "3js",
     "name": "3J's Cafe",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "317 Market Street",
     "lat": 39.950418,
     "lng": -75.146297,
@@ -4314,7 +4314,7 @@
   {
     "id": "alamousse",
     "name": "A La Mousse",
-    "neighborhood": "",
+    "neighborhood": "Chinatown",
     "address": "145 North 11th Street",
     "lat": 39.9553873,
     "lng": -75.1573713,
@@ -4361,7 +4361,7 @@
   {
     "id": "alchemy",
     "name": "Alchemy Coffee — 21st St",
-    "neighborhood": "",
+    "neighborhood": "Rittenhouse",
     "address": "119 South 21st Street",
     "lat": 39.9511208,
     "lng": -75.1755697,
@@ -4413,7 +4413,7 @@
   {
     "id": "alifbrewminimarket",
     "name": "Alif Brew & Mini Market",
-    "neighborhood": "",
+    "neighborhood": "Cedar Park",
     "address": "4501 Baltimore Avenue",
     "lat": 39.9491631,
     "lng": -75.2131402,
@@ -4432,7 +4432,7 @@
   {
     "id": "anthonysitalianchocolate",
     "name": "Anthony's Italian Coffee & Chocolate House",
-    "neighborhood": "",
+    "neighborhood": "Bella Vista",
     "address": "903 South 9th Street",
     "lat": 39.938851,
     "lng": -75.157766,
@@ -4478,7 +4478,7 @@
   {
     "id": "aroma",
     "name": "Aroma Bakery & Coffee",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "160 North 3rd Street",
     "lat": 39.9538302,
     "lng": -75.1449906,
@@ -4524,7 +4524,7 @@
   {
     "id": "avril50",
     "name": "Avril 50",
-    "neighborhood": "",
+    "neighborhood": "University City",
     "address": "3406 Sansom Street",
     "lat": 39.95345,
     "lng": -75.192535,
@@ -4585,7 +4585,7 @@
   {
     "id": "blackturtle",
     "name": "Black Turtle Coffee",
-    "neighborhood": "",
+    "neighborhood": "Rittenhouse",
     "address": "2100 Chestnut Street",
     "lat": 39.9521965,
     "lng": -75.1755702,
@@ -4630,7 +4630,7 @@
   {
     "id": "buzz",
     "name": "Buzz Cafe",
-    "neighborhood": "",
+    "neighborhood": "Kensington",
     "address": "1800 North Howard Street",
     "lat": 39.9774003,
     "lng": -75.1350262,
@@ -4669,7 +4669,7 @@
   {
     "id": "lamaude",
     "name": "Cafe La Maude",
-    "neighborhood": "",
+    "neighborhood": "Northern Liberties",
     "address": "816 North 4th Street",
     "lat": 39.9642631,
     "lng": -75.1445163,
@@ -4717,7 +4717,7 @@
   {
     "id": "ole",
     "name": "Cafe Ole",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "147 North 3rd Street",
     "lat": 39.9535265,
     "lng": -75.1448286,
@@ -4763,7 +4763,7 @@
   {
     "id": "pendawa",
     "name": "Cafe Pendawa",
-    "neighborhood": "",
+    "neighborhood": "Newbold",
     "address": "South Mole Street",
     "lat": 39.9297138,
     "lng": -75.1713926,
@@ -4778,7 +4778,7 @@
   {
     "id": "squareone",
     "name": "Cafe Square One",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "311 Market Street",
     "lat": 39.950396,
     "lng": -75.1460394,
@@ -4823,7 +4823,7 @@
   {
     "id": "walnut",
     "name": "Cafe Walnut",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "703 Walnut Street",
     "lat": 39.948017,
     "lng": -75.1528374,
@@ -4869,7 +4869,7 @@
   {
     "id": "lutecia",
     "name": "Café Lutecia",
-    "neighborhood": "",
+    "neighborhood": "Fitler Square",
     "address": "2301 Lombard Street",
     "lat": 39.946557,
     "lng": -75.179609,
@@ -4910,7 +4910,7 @@
   {
     "id": "capricciocretpark",
     "name": "Capriccio Cafe and Bar at Cret Park",
-    "neighborhood": "",
+    "neighborhood": "Fairmount",
     "address": "110 North 16th Street",
     "lat": 39.955436,
     "lng": -75.1665004,
@@ -4957,7 +4957,7 @@
   {
     "id": "cinemug",
     "name": "Cinemug",
-    "neighborhood": "",
+    "neighborhood": "East Passyunk",
     "address": "1607 South Broad Street",
     "lat": 39.93023,
     "lng": -75.1681511,
@@ -4987,7 +4987,7 @@
   {
     "id": "too",
     "name": "Coffee House Too",
-    "neighborhood": "",
+    "neighborhood": "Fishtown",
     "address": "Belgrade Street",
     "lat": 39.9767782,
     "lng": -75.1237378,
@@ -5000,7 +5000,7 @@
   {
     "id": "courdi",
     "name": "Cour di Cafe",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "Market Street",
     "lat": 39.949583,
     "lng": -75.142318,
@@ -5045,7 +5045,7 @@
   {
     "id": "dibrunobros",
     "name": "Di Bruno Bros. Cafe",
-    "neighborhood": "",
+    "neighborhood": "Rittenhouse",
     "address": "Chestnut Street",
     "lat": 39.9515374,
     "lng": -75.1699753,
@@ -5060,7 +5060,7 @@
   {
     "id": "dolcecaffe",
     "name": "Dolce & Caffe",
-    "neighborhood": "",
+    "neighborhood": "Northern Liberties",
     "address": "708 North 2nd Street",
     "lat": 39.962218,
     "lng": -75.1413908,
@@ -5091,7 +5091,7 @@
   {
     "id": "frieda",
     "name": "FRIEDA",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "320 Walnut Street",
     "lat": 39.9471048,
     "lng": -75.147055,
@@ -5137,7 +5137,7 @@
   {
     "id": "fitz4th",
     "name": "Fitz on 4th",
-    "neighborhood": "",
+    "neighborhood": "Queen Village",
     "address": "743 South 4th Street",
     "lat": 39.9391202,
     "lng": -75.1496669,
@@ -5175,7 +5175,7 @@
   {
     "id": "fitzwater",
     "name": "Fitzwater Cafe",
-    "neighborhood": "",
+    "neighborhood": "Bella Vista",
     "address": "728 South 7th Street",
     "lat": 39.9405146,
     "lng": -75.1546003,
@@ -5220,7 +5220,7 @@
   {
     "id": "getagatocat",
     "name": "Get a Gato Cat Café",
-    "neighborhood": "",
+    "neighborhood": "Bella Vista",
     "address": "638 Christian Street",
     "lat": 39.9379475,
     "lng": -75.1547374,
@@ -5280,7 +5280,7 @@
   {
     "id": "greenland",
     "name": "Greenland Café",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "North 9th Street",
     "lat": 39.9550207,
     "lng": -75.1541961,
@@ -5295,7 +5295,7 @@
   {
     "id": "gryphon",
     "name": "Gryphon Cafe",
-    "neighborhood": "",
+    "neighborhood": "Old Kensington",
     "address": "West Oxford Street",
     "lat": 39.9742004,
     "lng": -75.134979,
@@ -5314,7 +5314,7 @@
   {
     "id": "highergrounds",
     "name": "Higher Grounds Cafe",
-    "neighborhood": "",
+    "neighborhood": "Northern Liberties",
     "address": "631 North 3rd Street",
     "lat": 39.9621018,
     "lng": -75.1430344,
@@ -5330,7 +5330,7 @@
   {
     "id": "jacobs",
     "name": "Jacob's Cafe",
-    "neighborhood": "",
+    "neighborhood": "Center City East",
     "address": "North 12th Street",
     "lat": 39.953338,
     "lng": -75.159423,
@@ -5343,7 +5343,7 @@
   {
     "id": "knockbox",
     "name": "Knockbox Cafe",
-    "neighborhood": "",
+    "neighborhood": "Spruce Hill",
     "address": "405 South 45th Street",
     "lat": 39.9514588,
     "lng": -75.2123237,
@@ -5356,7 +5356,7 @@
   {
     "id": "konditori",
     "name": "Konditori",
-    "neighborhood": "",
+    "neighborhood": "Rittenhouse",
     "address": "40 South 17th Street",
     "lat": 39.951858,
     "lng": -75.168803,
@@ -5373,7 +5373,7 @@
   {
     "id": "lastdrop",
     "name": "Last Drop Cafe",
-    "neighborhood": "",
+    "neighborhood": "Midtown",
     "address": "1300 Pine Street",
     "lat": 39.945219,
     "lng": -75.163094,
@@ -5419,7 +5419,7 @@
   {
     "id": "lecat",
     "name": "Le Cat Cafe",
-    "neighborhood": "",
+    "neighborhood": "Fairmount",
     "address": "2713 Cambridge Street",
     "lat": 39.9736642,
     "lng": -75.1808836,
@@ -5447,7 +5447,7 @@
   {
     "id": "lorettas",
     "name": "Loretta's",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "410 South 2nd Street",
     "lat": 39.9428409,
     "lng": -75.1455734,
@@ -5568,7 +5568,7 @@
   {
     "id": "motw",
     "name": "MOTW Coffee",
-    "neighborhood": "",
+    "neighborhood": "Fairmount",
     "address": "2101 Market Street",
     "lat": 39.9540486,
     "lng": -75.1754608,
@@ -5623,7 +5623,7 @@
   {
     "id": "metropolitan",
     "name": "Metropolitan Bakery",
-    "neighborhood": "",
+    "neighborhood": "Center City East",
     "address": "51 North 12th Street",
     "lat": 39.9537093,
     "lng": -75.1586647,
@@ -5718,7 +5718,7 @@
   {
     "id": "milkcratevinyl",
     "name": "Milkcrate Cafe & Vinyl",
-    "neighborhood": "",
+    "neighborhood": "Cedar Park",
     "address": "4435 Baltimore Avenue",
     "lat": 39.9492252,
     "lng": -75.2127726,
@@ -5748,7 +5748,7 @@
   {
     "id": "munchies",
     "name": "Munchie’s Cafe",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "Chestnut Street",
     "lat": 39.9494512,
     "lng": -75.1536697,
@@ -5779,7 +5779,7 @@
   {
     "id": "olivier",
     "name": "Olivier Cafe",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "50 South 3rd Street",
     "lat": 39.9488869,
     "lng": -75.1460763,
@@ -5824,7 +5824,7 @@
   {
     "id": "java",
     "name": "Philadelphia Java Co.",
-    "neighborhood": "",
+    "neighborhood": "Queen Village",
     "address": "East Moyamensing Avenue",
     "lat": 39.9360593,
     "lng": -75.146911,
@@ -5839,7 +5839,7 @@
   {
     "id": "rim",
     "name": "RIM Cafe",
-    "neighborhood": "",
+    "neighborhood": "East Passyunk",
     "address": "1172 South 9th Street",
     "lat": 39.9343882,
     "lng": -75.1589746,
@@ -5923,7 +5923,7 @@
   {
     "id": "richies",
     "name": "Richie's Cafe",
-    "neighborhood": "",
+    "neighborhood": "Kensington",
     "address": "1801 North 10th Street",
     "lat": 39.9797683,
     "lng": -75.1502076,
@@ -5936,7 +5936,7 @@
   {
     "id": "schmearbagelparlor",
     "name": "Schmear Bagel Parlor",
-    "neighborhood": "",
+    "neighborhood": "Graduate Hospital",
     "address": "2001 Fitzwater Street",
     "lat": 39.9431093,
     "lng": -75.175552,
@@ -5985,7 +5985,7 @@
   {
     "id": "shibam",
     "name": "Shibam Coffee",
-    "neighborhood": "",
+    "neighborhood": "Mantua",
     "address": "3748 Lancaster Avenue",
     "lat": 39.9599189,
     "lng": -75.196631,
@@ -5998,7 +5998,7 @@
   {
     "id": "sistercities",
     "name": "Sister Cities Cafe",
-    "neighborhood": "",
+    "neighborhood": "Fairmount",
     "address": "North 18th Street",
     "lat": 39.9579148,
     "lng": -75.169169,
@@ -6042,7 +6042,7 @@
   {
     "id": "socialeatery",
     "name": "Social House Eatery and Cafe",
-    "neighborhood": "",
+    "neighborhood": "Graduate Hospital",
     "address": "2100 South Street",
     "lat": 39.945,
     "lng": -75.1771,
@@ -6086,7 +6086,7 @@
   {
     "id": "stephens",
     "name": "Stephen's Cafe",
-    "neighborhood": "",
+    "neighborhood": "Fairmount",
     "address": "Aspen Street",
     "lat": 39.9685724,
     "lng": -75.1750178,
@@ -6101,7 +6101,7 @@
   {
     "id": "sundaygirl",
     "name": "Sunday Girl",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "263 North 3rd Street",
     "lat": 39.9557523,
     "lng": -75.1443607,
@@ -6157,7 +6157,7 @@
   {
     "id": "boardbrew",
     "name": "The Board and Brew",
-    "neighborhood": "",
+    "neighborhood": "University City",
     "address": "3200 Chestnut Street",
     "lat": 39.9539238,
     "lng": -75.1893598,
@@ -6203,7 +6203,7 @@
   {
     "id": "timepeace",
     "name": "Time & Peace",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "36 South 7th Street",
     "lat": 39.9498259,
     "lng": -75.1523903,
@@ -6219,7 +6219,7 @@
   {
     "id": "tophat",
     "name": "Top Hat Coffee Lounge",
-    "neighborhood": "",
+    "neighborhood": "University City",
     "address": "3131 Walnut Street",
     "lat": 39.9523299,
     "lng": -75.1870879,
@@ -6268,7 +6268,7 @@
   {
     "id": "torchwood",
     "name": "Torchwood Cafe",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "303 North 3rd Street",
     "lat": 39.9559945,
     "lng": -75.1443065,
@@ -10092,7 +10092,7 @@
   {
     "id": "almaz",
     "name": "Almaz Cafe",
-    "neighborhood": "",
+    "neighborhood": "Rittenhouse",
     "address": "140 South 20th Street",
     "lat": 39.950684,
     "lng": -75.173896,
@@ -10126,7 +10126,7 @@
   {
     "id": "nourish",
     "name": "Nourish",
-    "neighborhood": "",
+    "neighborhood": "Old Kensington",
     "address": "177 West Girard Avenue",
     "lat": 39.9695484,
     "lng": -75.1389096,

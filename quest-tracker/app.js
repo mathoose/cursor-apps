@@ -111,7 +111,7 @@
 
   /* ---------- UI ---------- */
   var $ = function (id) { return document.getElementById(id); };
-  var state = { items: [], dates: [], sort: 'per_bar', asc: true, favs: {}, chart: null };
+  var state = { items: [], dates: [], sort: 'per_bar', asc: true, favs: {}, chart: null, favChart: null };
   function money(v) { return v == null ? '—' : '$' + v.toFixed(2); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function loadFavs() {
@@ -152,14 +152,56 @@
     var cur = state.items.filter(function (i) { return i.current; });
     var good = cur.filter(function (i) { return tier(i.per_bar) === 'good'; });
     var best = sortItems(cur, 'per_bar', true);
-    var bestSns = sortItems(cur.filter(function (i) { return i.sns15_bar != null; }), 'sns15', true)[0];
     $('summary').innerHTML =
-      '<div class="stat"><b>' + good.length + ' / ' + cur.length + '</b><span>at or under $2.00/bar</span></div>' +
-      '<div class="stat"><b>' + (best[0] ? money(best[0].per_bar) : '—') + '</b><span>cheapest per bar</span></div>' +
-      '<div class="stat"><b>' + (bestSns ? money(bestSns.sns15_bar) : '—') + '</b><span>best with S&amp;S 15%</span></div>';
-    $('bestList').innerHTML = best.slice(0, 5).map(function (i) {
-      return '<li><a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(label(i)) + '</a> — ' + money(i.price) + ' · <b>' + money(i.per_bar) + '/bar</b>' + (i.sns15_bar != null ? ' (' + money(i.sns15_bar) + ' w/ S&amp;S)' : '') + '</li>';
+      '<div class="stat big"><b>' + (best[0] ? money(best[0].per_bar) : '—') + '</b><span>cheapest /bar today</span></div>' +
+      '<div class="stat"><b>' + good.length + ' / ' + cur.length + '</b><span>≤ $2.00/bar</span></div>' +
+      '<div class="stat"><b>' + Object.keys(state.favs).length + ' ★</b><span>favorites tracked</span></div>';
+    $('bestList').innerHTML = best.slice(0, 6).map(function (i) {
+      return '<a class="deal-card" href="' + esc(i.url) + '" target="_blank" rel="noopener">' + thumbHtml(i) +
+        '<span class="deal-name">' + esc(label(i)) + '</span>' +
+        '<span class="pill ' + tier(i.per_bar) + '">' + money(i.per_bar) + '/bar</span>' +
+        '<span class="deal-price">' + money(i.price) + ' · 12-pack</span></a>';
     }).join('');
+  }
+  function lowWithin(it, days) {
+    if (!state.dates.length) return null;
+    var latest = new Date(state.dates[state.dates.length - 1] + 'T00:00:00');
+    var vals = it.history.filter(function (h) {
+      return (latest - new Date(h.date + 'T00:00:00')) / 86400000 < days;
+    }).map(function (h) { return h.per_bar; });
+    return vals.length ? Math.min.apply(null, vals) : null;
+  }
+  function renderFavChart() {
+    var favs = state.items.filter(function (i) { return state.favs[i.asin] && i.current; });
+    var fallback = !favs.length;
+    var list = fallback ? sortItems(state.items.filter(function (i) { return i.current; }), 'per_bar', true).slice(0, 5) : favs;
+    $('favChartNote').textContent = fallback
+      ? 'Star flavors below to track them here — showing the 5 cheapest meanwhile.'
+      : 'Per bar: today vs lowest in the last 7 and 14 days.';
+    if (typeof Chart === 'undefined' || !list.length) return;
+    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+    var grid = dark ? '#2b303b' : '#e2e8f0', ink = dark ? '#cbd5e1' : '#475569';
+    var ds = [
+      { label: 'Today', data: list.map(function (i) { return cents(i.per_bar); }), backgroundColor: '#2563eb', borderRadius: 4 },
+      { label: 'Low · 7 days', data: list.map(function (i) { return cents(lowWithin(i, 7)); }), backgroundColor: '#16a34a', borderRadius: 4 },
+      { label: 'Low · 14 days', data: list.map(function (i) { return cents(lowWithin(i, 14)); }), backgroundColor: '#f59e0b', borderRadius: 4 }
+    ];
+    if (state.favChart) state.favChart.destroy();
+    state.favChart = new Chart($('favChart'), {
+      type: 'bar',
+      data: { labels: list.map(function (i) { return i.flavor; }), datasets: ds },
+      options: {
+        indexAxis: 'y', responsive: true, maintainAspectRatio: false, animation: false,
+        scales: {
+          x: { ticks: { color: ink, callback: function (v) { return '$' + Number(v).toFixed(2); } }, grid: { color: grid } },
+          y: { ticks: { color: ink, font: { size: 11 } }, grid: { display: false } }
+        },
+        plugins: {
+          legend: { labels: { color: ink, boxWidth: 14, font: { size: 11 } } },
+          tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': $' + Number(c.parsed.x).toFixed(2) + '/bar'; } } }
+        }
+      }
+    });
   }
   function renderTable() {
     var q = $('q').value.trim().toLowerCase(), line = $('lineFilter').value;
@@ -260,7 +302,7 @@
       if (state.favs[a]) delete state.favs[a]; else state.favs[a] = true;
       saveFavs();
       var keep = $('chartPick').value;
-      renderTable(); renderBanner(); fillChartPick(keep);
+      renderTable(); renderBanner(); renderSummary(); renderFavChart(); fillChartPick(keep);
     });
     $('chartPick').addEventListener('change', renderChart);
   }
@@ -276,7 +318,7 @@
         var lines = Array.from(new Set(state.items.map(function (i) { return i.line; })));
         lines.sort(function (a, b) { return LINE_ORDER.indexOf(a) - LINE_ORDER.indexOf(b); });
         $('lineFilter').innerHTML = '<option value="">All lines</option>' + lines.map(function (l) { return '<option>' + esc(l) + '</option>'; }).join('');
-        renderBanner(); renderSummary(); renderTable();
+        renderBanner(); renderSummary(); renderFavChart(); renderTable();
         var favFirst = state.items.filter(function (i) { return state.favs[i.asin]; })[0];
         var cheapest = sortItems(state.items.filter(function (i) { return i.current; }), 'per_bar', true)[0];
         fillChartPick((favFirst || cheapest || {}).asin);
