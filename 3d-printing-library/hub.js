@@ -315,7 +315,14 @@
     var listed = entry.files || [];
     var files = [];
     listed.forEach(function (file) {
-      if (file && file.url && file.label) files.push({ label: file.label, url: file.url });
+      if (!file || !file.url || !file.label) return;
+      files.push({
+        label: file.label,
+        url: file.url,
+        p1p3mf: file.p1p3mf || "",
+        u1gcode: file.u1gcode || "",
+        stl: file.stl || ""
+      });
     });
     if (files.length) return files;
     if (entry.exportUrl) files.push({ label: exportKind(entry.exportUrl), url: entry.exportUrl });
@@ -323,12 +330,63 @@
     return files;
   }
 
+  function reviewFileFormats(file) {
+    var formats = [];
+    if (file.p1p3mf) formats.push({ label: "P1P 3MF", url: file.p1p3mf });
+    if (file.u1gcode) formats.push({ label: "U1 gcode", url: file.u1gcode });
+    if (file.stl) formats.push({ label: "STL", url: file.stl });
+    return formats;
+  }
+
+  function reviewFileHtml(file) {
+    var main = '<a href="' + esc(file.url) + '" target="_blank" rel="noopener">' + esc(file.label) + "</a>";
+    var formats = reviewFileFormats(file);
+    if (!formats.length) return main;
+    var subs = formats.map(function (fmt) {
+      return '<a href="' + esc(fmt.url) + '" target="_blank" rel="noopener">' + esc(fmt.label) + "</a>";
+    }).join('<span class="file-dot" aria-hidden="true">·</span>');
+    return '<span class="file-item">' + main + '<span class="file-subs">' + subs + "</span></span>";
+  }
+
+  function reviewToolLinks(entry) {
+    var links = [];
+    var folder = entry.projectFolder;
+    if (folder && folder.url && folder.label) {
+      links.push({ label: "📁 " + folder.label + " folder", url: folder.url });
+    }
+    var adjusters = entry.adjusters;
+    if (Array.isArray(adjusters)) {
+      adjusters.forEach(function (item) {
+        if (item && item.url && item.label) {
+          links.push({ label: "Adjust: " + item.label, url: item.url });
+        }
+      });
+    }
+    return links;
+  }
+
+  function reviewToolHtml(tools) {
+    return tools.map(function (file) {
+      return '<a class="chip" href="' + esc(file.url) + '" target="_blank" rel="noopener">' + esc(file.label) + "</a>";
+    }).join("");
+  }
+
   function reviewFileLinks(entry) {
     var files = reviewFiles(entry);
-    if (!files.length) return comingChip("Files coming");
-    return '<p class="file-links">' + files.map(function (file) {
-      return '<a href="' + esc(file.url) + '" target="_blank" rel="noopener">' + esc(file.label) + "</a>";
-    }).join("") + "</p>";
+    var tools = reviewToolLinks(entry);
+    var formats = files.some(function (file) { return reviewFileFormats(file).length; });
+    var klass = "file-links" +
+      (tools.length ? " has-tools" : "") +
+      (formats ? " has-formats" : "");
+    if (!files.length) {
+      return comingChip("Files coming") + (tools.length
+        ? '<p class="' + klass + '">' + reviewToolHtml(tools) + "</p>"
+        : "");
+    }
+    return '<p class="' + klass + '">' +
+      files.map(reviewFileHtml).join("") +
+      reviewToolHtml(tools) +
+    "</p>";
   }
 
   function statusClass(status) {
