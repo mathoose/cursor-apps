@@ -580,18 +580,51 @@
     }
     function beside(t) {
       var at = Math.max(0, Math.min(1, t));
-      var spot = gaugePoint(cx, cy, radius + 18, at);
-      var anchor = at < 0.4 ? "end" : "start";
+      var spot = gaugePoint(cx, cy, radius + 36, at);
+      var anchor = at < 0.42 ? "end" : "start";
       return {
-        x: spot[0] + (anchor === "end" ? -6 : 6),
+        x: spot[0],
         y: spot[1],
         anchor: anchor,
       };
     }
-    function stackText(x, y, anchor, lines, size) {
-      parts.push('<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" fill="#fff" font-size="' + (size || 15) + '" font-weight="700">');
+    function measure(text, font) {
+      var w = 0;
+      var i;
+      for (i = 0; i < text.length; i += 1) {
+        var c = text.charAt(i);
+        if (c === " ") w += font * 0.34;
+        else if (c === "," || c === "." || c === "%") w += font * 0.42;
+        else if (c >= "0" && c <= "9") w += font * 0.62;
+        else w += font * 0.58;
+      }
+      return w;
+    }
+    function callout(x, y, anchor, lines, size, withTrophy) {
+      var font = size || 15;
+      var gap = Math.round(font * 0.95);
+      var padX = 12;
+      var padY = 8;
+      var icon = withTrophy ? 26 : 0;
+      var maxW = 0;
+      lines.forEach(function (line) {
+        var w = measure(line, font);
+        if (w > maxW) maxW = w;
+      });
+      var boxW = maxW + padX * 2 + icon;
+      var boxH = font + (lines.length - 1) * gap + padY * 2;
+      var top = y - font * 0.8 - padY;
+      var left = anchor === "end" ? x - boxW + padX : x - padX;
+      var bubble = Math.min(20, boxH / 2);
+      parts.push('<rect x="' + left.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + boxW.toFixed(1) + '" height="' + boxH.toFixed(1) + '" rx="' + bubble.toFixed(1) + '" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="1.75"/>');
+      if (withTrophy) {
+        var medalX = anchor === "end" ? left + boxW - padX - 12 : left + padX + 12;
+        trophy(medalX, top + boxH / 2 + 2);
+      }
+      var textX = anchor === "end" ? left + boxW - padX - icon : left + padX + icon;
+      parts.push('<text x="' + textX.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + anchor + '" fill="#fff" font-size="' + font + '" font-weight="700">');
       lines.forEach(function (line, i) {
-        parts.push('<tspan x="' + x.toFixed(1) + '"' + (i ? ' dy="16"' : "") + ">" + line + "</tspan>");
+        parts.push('<tspan x="' + textX.toFixed(1) + '"' + (i ? ' dy="' + gap + '"' : "") + ">" + line + "</tspan>");
       });
       parts.push("</text>");
     }
@@ -606,18 +639,21 @@
     var goalWhere = scale.goalT == null ? null : (scale.goalT > 0.98 ? 1 : scale.goalT);
     var goalSide = goalWhere == null ? null : beside(goalWhere);
     var stepSide = steps != null && scale.percent != null ? beside(tNeedle) : null;
-    if (goalSide && stepSide && Math.abs(goalWhere - tNeedle) < 0.2) {
-      if (tNeedle >= goalWhere) stepSide.y += 24;
-      else goalSide.y += 24;
+    if (goalSide && stepSide && goalSide.anchor === stepSide.anchor && Math.abs(goalSide.y - stepSide.y) < 82) {
+      var mid = (goalSide.y + stepSide.y) / 2;
+      if (stepSide.y >= goalSide.y) {
+        goalSide.y = mid - 42;
+        stepSide.y = mid + 42;
+      } else {
+        stepSide.y = mid - 42;
+        goalSide.y = mid + 42;
+      }
     }
     if (goal > 0 && goalSide) {
-      var medalX = goalSide.anchor === "start" ? goalSide.x + 10 : goalSide.x - 10;
-      var labelX = goalSide.anchor === "start" ? goalSide.x + 26 : goalSide.x - 26;
-      trophy(medalX, goalSide.y - 4);
-      stackText(labelX, goalSide.y - 2, goalSide.anchor, ["target", formatSteps(goal) + " steps"]);
+      callout(goalSide.x, goalSide.y, goalSide.anchor, ["target", formatSteps(goal) + " steps"], 15, true);
     }
     if (stepSide) {
-      stackText(stepSide.x, stepSide.y - 6, stepSide.anchor, [formatSteps(steps) + " steps", formatPercent(scale.percent)], 17);
+      callout(stepSide.x, stepSide.y - 4, stepSide.anchor, [formatSteps(steps) + " steps", formatPercent(scale.percent)], 17, false);
     }
     var tip = gaugePoint(cx, cy, radius - 40, tNeedle);
     parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + tip[0].toFixed(2) + '" y2="' + tip[1].toFixed(2) + '" stroke="#fff" stroke-width="6" stroke-linecap="round"/>');
