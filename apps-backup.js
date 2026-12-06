@@ -48,6 +48,7 @@
     "guest-books": "Guest Books",
     "left-reckoning": "Left Reckoning",
     "style-lab": "Style Lab",
+    "honeymoon-directory": "Honeymoon Directory",
   };
 
   var PHOTO_DATABASES = [
@@ -127,6 +128,25 @@
   }
 
   var APP_REGISTRY = {
+    "honeymoon-directory": {
+      storageKey: "honeymoon-directory-v1",
+      legacyKeys: [],
+      readSlice: function () {
+        var raw = readKey("honeymoon-directory-v1");
+        if (!raw) return null;
+        try { var p = JSON.parse(raw); return p && typeof p === "object" ? p : null; } catch (e) { return null; }
+      },
+      writeSlice: function (slice) {
+        if (!slice || typeof slice !== "object") return false;
+        return writeKey("honeymoon-directory-v1", JSON.stringify(slice));
+      },
+      isLegacy: function (obj) { return !!(obj && obj.notes && obj.favorites && obj.format !== FORMAT); },
+      summarize: function (slice) {
+        var n = slice && Array.isArray(slice.favorites) ? slice.favorites.length : 0;
+        var r = slice && Array.isArray(slice.reviewed) ? slice.reviewed.length : 0;
+        return n + " favorites, " + r + " reviewed";
+      },
+    },
     "habit-journal": {
       storageKey: "habit-journal-v2",
       legacyKeys: ["habit-journal-v1"],
