@@ -215,18 +215,21 @@
 
   function rowHtml(opts) {
     var open = openRow === opts.key;
+    var shot = opts.shot || "";
+    var head =
+      '<button type="button" class="row-head' + (opts.preview ? " has-preview" : "") + '" data-toggle="' + esc(opts.key) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+        (opts.preview || opts.thumb || "") +
+        '<span class="row-main">' +
+          '<span class="row-title">' + esc(opts.title) + "</span>" +
+          '<span class="row-meta">' + opts.meta + "</span>" +
+        "</span>" +
+        '<span class="row-end">' + (opts.end || "") + CHEVRON + "</span>" +
+      "</button>";
     return (
-      '<article class="row' + (open ? " is-open" : "") + '"' +
+      '<article class="row' + (open ? " is-open" : "") + (shot ? " has-shot" : "") + '"' +
         (opts.id ? ' data-id="' + esc(opts.id) + '"' : "") +
         ' data-row="' + esc(opts.key) + '">' +
-        '<button type="button" class="row-head' + (opts.preview ? " has-preview" : "") + '" data-toggle="' + esc(opts.key) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
-          (opts.preview || opts.thumb || "") +
-          '<span class="row-main">' +
-            '<span class="row-title">' + esc(opts.title) + "</span>" +
-            '<span class="row-meta">' + opts.meta + "</span>" +
-          "</span>" +
-          '<span class="row-end">' + (opts.end || "") + CHEVRON + "</span>" +
-        "</button>" +
+        (shot ? '<div class="row-face">' + shot + head + "</div>" : head) +
         (open ? '<div class="row-body">' + opts.body() + "</div>" : "") +
       "</article>"
     );
@@ -297,96 +300,41 @@
     }).join("");
   }
 
-  function comingChip(label) {
-    return '<span class="chip chip-wait">' + esc(label) + "</span>";
-  }
-
   function externalLink(url, label) {
     return '<a class="chip' + (label === "3MF" || label === "STL" ? " chip-solid" : "") + '" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
   }
 
-  function exportKind(url) {
-    if (/\.3mf/i.test(url)) return "3MF";
-    if (/\.stl/i.test(url)) return "STL";
-    return "Export";
+  function isFitTest(entry) {
+    return /-test$/.test(String(entry.id || ""));
   }
 
-  function reviewFiles(entry) {
-    var listed = entry.files || [];
-    var files = [];
-    listed.forEach(function (file) {
-      if (!file || !file.url || !file.label) return;
-      files.push({
-        label: file.label,
-        url: file.url,
-        p1p3mf: file.p1p3mf || "",
-        u1gcode: file.u1gcode || "",
-        stl: file.stl || ""
-      });
-    });
-    if (files.length) return files;
-    if (entry.exportUrl) files.push({ label: exportKind(entry.exportUrl), url: entry.exportUrl });
-    if (entry.instructionsUrl) files.push({ label: "Instructions", url: entry.instructionsUrl });
-    return files;
-  }
-
-  function reviewFileFormats(file) {
-    var formats = [];
-    if (file.p1p3mf) formats.push({ label: "P1P 3MF", url: file.p1p3mf });
-    if (file.u1gcode) formats.push({ label: "U1 gcode", url: file.u1gcode });
-    if (file.stl) formats.push({ label: "STL", url: file.stl });
-    return formats;
-  }
-
-  function reviewFileHtml(file) {
-    var main = '<a href="' + esc(file.url) + '" target="_blank" rel="noopener">' + esc(file.label) + "</a>";
-    var formats = reviewFileFormats(file);
-    if (!formats.length) return main;
-    var subs = formats.map(function (fmt) {
-      return '<a href="' + esc(fmt.url) + '" target="_blank" rel="noopener">' + esc(fmt.label) + "</a>";
-    }).join('<span class="file-dot" aria-hidden="true">·</span>');
-    return '<span class="file-item">' + main + '<span class="file-subs">' + subs + "</span></span>";
-  }
-
-  function reviewToolLinks(entry) {
-    var links = [];
+  function reviewLinks(entry) {
+    var html = "";
     var folder = entry.projectFolder;
     if (folder && folder.url && folder.label) {
-      links.push({ label: "📁 " + folder.label + " folder", url: folder.url });
+      html += '<a class="chip" href="' + esc(folder.url) + '" target="_blank" rel="noopener">📁 ' + esc(folder.label) + " folder</a>";
+    }
+    if (isFitTest(entry) && entry.exportUrl) {
+      html += '<a class="fit-file" href="' + esc(entry.exportUrl) + '" target="_blank" rel="noopener">Fit test file</a>';
     }
     var adjusters = entry.adjusters;
     if (Array.isArray(adjusters)) {
       adjusters.forEach(function (item) {
         if (item && item.url && item.label) {
-          links.push({ label: "Adjust: " + item.label, url: item.url });
+          html += '<a class="chip" href="' + esc(item.url) + '" target="_blank" rel="noopener">Adjust: ' + esc(item.label) + "</a>";
         }
       });
     }
-    return links;
+    if (!html) return "";
+    return '<p class="file-links has-tools">' + html + "</p>";
   }
 
-  function reviewToolHtml(tools) {
-    return tools.map(function (file) {
-      return '<a class="chip" href="' + esc(file.url) + '" target="_blank" rel="noopener">' + esc(file.label) + "</a>";
-    }).join("");
-  }
-
-  function reviewFileLinks(entry) {
-    var files = reviewFiles(entry);
-    var tools = reviewToolLinks(entry);
-    var formats = files.some(function (file) { return reviewFileFormats(file).length; });
-    var klass = "file-links" +
-      (tools.length ? " has-tools" : "") +
-      (formats ? " has-formats" : "");
-    if (!files.length) {
-      return comingChip("Files coming") + (tools.length
-        ? '<p class="' + klass + '">' + reviewToolHtml(tools) + "</p>"
-        : "");
-    }
-    return '<p class="' + klass + '">' +
-      files.map(reviewFileHtml).join("") +
-      reviewToolHtml(tools) +
-    "</p>";
+  function reviewShot(entry) {
+    if (!entry.image) return "";
+    var src = esc(entry.image);
+    return '<a class="review-shot" href="' + src + '" target="_blank" rel="noopener">' +
+      '<img src="' + src + '" alt="' + esc(entry.title || "") + '" loading="lazy">' +
+    "</a>";
   }
 
   function statusClass(status) {
@@ -409,7 +357,7 @@
       ? ""
       : '<p class="result">Not printed yet.</p>';
     return (
-      reviewFileLinks(entry) +
+      reviewLinks(entry) +
       change +
       result +
       '<label class="status-pick"><span>Status</span>' +
@@ -427,6 +375,7 @@
     var key = "review:" + entry.id;
     return rowHtml({
       key: key,
+      shot: reviewShot(entry),
       title: entry.title,
       meta:
         '<span class="row-status' + statusClass(status) + '">' + esc(status) + "</span>" +
