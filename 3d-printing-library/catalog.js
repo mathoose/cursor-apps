@@ -21,6 +21,18 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        id: "closet-cubby",
+        title: "Closet cubby",
+        blurb: "A bin for a wire closet shelf. Type the width, depth, height, and the front rod, then download the STL. The hooks drop over the rod.",
+        added: "2026-12-06T17:30:00-05:00",
+        updated: "2026-12-06T17:30:00-05:00",
+        thumb: "bin",
+        image: "review-images/closet-cubby.png",
+        designer: designer("cursor/closet-cubby-4eba", "closet-cubby"),
+        links: {},
+        files: []
+      },
+      {
         id: "christmas-bulb",
         title: "Christmas bulb",
         blurb: "Green ring tapes over a ceiling-light hole. The colored shell twists off in about one turn, so you can swap colors.",
