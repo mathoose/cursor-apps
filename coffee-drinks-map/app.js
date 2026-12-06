@@ -2238,6 +2238,155 @@
   var reviewMap = null;
   var reviewMarker = null;
   var reviewTouchX = 0;
+  var sliderMode = 'review';
+  var reviewContextLayer = null;
+
+  /* Favorite order for the card slider, on this phone. Favorites themselves
+     stay in the existing marks store, so map stars keep working. */
+  var SLIDER_KEY = 'coffee-drinks-slider-v1';
+
+  function loadSlider() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(SLIDER_KEY) || '{}');
+      return { rank: Array.isArray(parsed.rank) ? parsed.rank : [] };
+    } catch (e) { return { rank: [] }; }
+  }
+
+  function saveSlider(data) {
+    try { localStorage.setItem(SLIDER_KEY, JSON.stringify(data)); }
+    catch (e) { toast('Could not save on this phone'); }
+  }
+
+  function placeByPersonalKey(key) {
+    var found = null;
+    catalogPlaces.forEach(function (p) { if (!found && personalKey(p) === key) found = p; });
+    return found;
+  }
+
+  /* Ranked favorites: saved order first, then any other favorites by name. */
+  function rankedFavorites() {
+    var seen = {};
+    var out = [];
+    loadSlider().rank.forEach(function (key) {
+      var p = placeByPersonalKey(key);
+      if (p && isMarked(p, 'fav') && !seen[key]) { seen[key] = true; out.push(p); }
+    });
+    catalogPlaces.filter(function (p) { return isMarked(p, 'fav'); })
+      .sort(function (x, y) { return x.name.localeCompare(y.name); })
+      .forEach(function (p) {
+        var key = personalKey(p);
+        if (!seen[key]) { seen[key] = true; out.push(p); }
+      });
+    return out;
+  }
+
+  function rankOf(p) {
+    if (!isMarked(p, 'fav')) return 0;
+    var key = personalKey(p);
+    var list = rankedFavorites();
+    for (var i = 0; i < list.length; i++) {
+      if (personalKey(list[i]) === key) return i + 1;
+    }
+    return 0;
+  }
+
+  function toggleSliderFav(p) {
+    toggleMark(p, 'fav');
+    var data = loadSlider();
+    var key = personalKey(p);
+    data.rank = data.rank.filter(function (k) { return k !== key; });
+    if (isMarked(p, 'fav')) data.rank.push(key);
+    saveSlider(data);
+  }
+
+  function moveRank(p, dir) {
+    var list = rankedFavorites().map(personalKey);
+    var at = list.indexOf(personalKey(p));
+    var to = at + dir;
+    if (at < 0 || to < 0 || to >= list.length) return;
+    list.splice(at, 1);
+    list.splice(to, 0, personalKey(p));
+    saveSlider({ rank: list });
+  }
+
+  function sliderFavRowHtml(p) {
+    var fav = isMarked(p, 'fav');
+    var rank = rankOf(p);
+    var total = rankedFavorites().length;
+    return '<div class="slider-fav-row">' +
+      '<button type="button" class="slider-fav-btn' + (fav ? ' on' : '') + '" data-slider-fav="1" aria-pressed="' + (fav ? 'true' : 'false') + '">' +
+      (fav ? '⭐ Favorite' : '☆ Favorite') + '</button>' +
+      (fav ? '<span class="slider-rank-badge">#' + rank + '</span>' +
+        '<button type="button" class="slider-rank-btn" data-rank-move="-1" aria-label="Rank higher"' + (rank <= 1 ? ' disabled' : '') + '>↑</button>' +
+        '<button type="button" class="slider-rank-btn" data-rank-move="1" aria-label="Rank lower"' + (rank >= total ? ' disabled' : '') + '>↓</button>' : '') +
+      '</div>';
+  }
+
+  function eatPool() {
+    return allPlaces.filter(function (p) {
+      if (!p.kinds.food) return false;
+      if (isMarked(p, 'nope')) return false;
+      if (reviewHood && canonicalNeighborhood(p.neighborhood) !== reviewHood) return false;
+      return true;
+    }).sort(function (x, y) {
+      var openX = (hhNow(x) || hoursOpenStatus(x) === 'open') ? 0 : 1;
+      var openY = (hhNow(y) || hoursOpenStatus(y) === 'open') ? 0 : 1;
+      return openX - openY || (rankOf(x) || 999) - (rankOf(y) || 999) ||
+        reviewScore(y) - reviewScore(x) || x.name.localeCompare(y.name);
+    });
+  }
+
+  function currentPool() {
+    return sliderMode === 'eat' ? eatPool() : reviewPool();
+  }
+
+  function renderRanked() {
+    var list = rankedFavorites();
+    var box = $('ranked-list');
+    if (!box) return;
+    if (!list.length) {
+      box.innerHTML = '<p class="empty-state">No favorites yet. Star places in To review or Find food and they will line up here.</p>';
+      return;
+    }
+    box.innerHTML = list.map(function (p, i) {
+      var note = personalOf(p).note || '';
+      var hood = canonicalNeighborhood(p.neighborhood);
+      return '<div class="ranked-row" data-ranked-key="' + escapeHtml(personalKey(p)) + '">' +
+        '<span class="slider-rank-badge">#' + (i + 1) + '</span>' +
+        '<div class="ranked-main"><div class="ranked-name">' + escapeHtml(p.name) + '</div>' +
+        ((hood || note) ? '<div class="ranked-note">' + escapeHtml([hood, note].filter(Boolean).join(' · ')) + '</div>' : '') +
+        '</div>' +
+        '<button type="button" class="slider-rank-btn" data-ranked-move="-1" aria-label="Rank higher"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+        '<button type="button" class="slider-rank-btn" data-ranked-move="1" aria-label="Rank lower"' + (i === list.length - 1 ? ' disabled' : '') + '>↓</button>' +
+        '<button type="button" class="slider-rank-btn" data-ranked-remove="1" aria-label="Remove favorite">✕</button>' +
+        '</div>';
+    }).join('');
+  }
+
+  function setSliderMode(mode) {
+    sliderMode = mode;
+    reviewIndex = 0;
+    document.querySelectorAll('#slider-modes [data-slider-mode]').forEach(function (b) {
+      var on = b.getAttribute('data-slider-mode') === mode;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var ranked = mode === 'ranked';
+    if ($('review-filters')) $('review-filters').hidden = ranked || mode === 'eat';
+    if ($('ranked-list')) $('ranked-list').hidden = !ranked;
+    if ($('review-actions')) $('review-actions').hidden = mode !== 'review';
+    if ($('eat-actions')) $('eat-actions').hidden = mode !== 'eat';
+    if ($('review-title')) $('review-title').textContent =
+      mode === 'eat' ? 'Find food' : (ranked ? 'Ranked favorites' : 'Review');
+    if (ranked) {
+      if ($('review-deck')) $('review-deck').hidden = true;
+      if ($('review-empty')) $('review-empty').hidden = true;
+      if ($('review-sub')) $('review-sub').textContent = rankedFavorites().length + ' favorites';
+      renderRanked();
+    } else {
+      renderReview();
+    }
+  }
 
   function reviewScore(p) {
     var n = 0;
@@ -2304,6 +2453,15 @@
       keyboard: false
     });
     PhillyWalkMap.addTiles(reviewMap);
+    /* Faint dots for the other live places, so zooming out shows where
+       this card sits relative to everything else. */
+    reviewContextLayer = L.layerGroup().addTo(reviewMap);
+    allPlaces.forEach(function (p) {
+      if (!hasCoords(p)) return;
+      L.circleMarker([p.lat, p.lng], {
+        radius: 3, color: '#78716c', weight: 1, fillColor: '#a8a29e', fillOpacity: 0.55
+      }).addTo(reviewContextLayer);
+    });
   }
 
   function showReviewPin(p) {
@@ -2327,14 +2485,16 @@
   }
 
   function renderReview() {
-    var list = reviewPool();
+    if (sliderMode === 'ranked') { setSliderMode('ranked'); return; }
+    var list = currentPool();
     var empty = $('review-empty');
     var deck = $('review-deck');
     if (!list.length) {
       if (deck) deck.hidden = true;
       if (empty) {
         empty.hidden = false;
-        empty.textContent = reviewFilter === 'skipped' ? 'No skipped places in this neighborhood.' : 'Nothing left in this pile.';
+        empty.textContent = sliderMode === 'eat' ? 'No food places here.' :
+          (reviewFilter === 'skipped' ? 'No skipped places in this neighborhood.' : 'Nothing left in this pile.');
       }
       if ($('review-sub')) $('review-sub').textContent = '0 left';
       return;
@@ -2372,6 +2532,25 @@
         open + '</span></label>';
     }).join('');
     var hhText = happyHourDraft(p);
+    if (sliderMode === 'eat') {
+      $('review-card').innerHTML =
+        '<article class="review-card">' +
+        '<p class="review-score">' + kindTagsHtml(p) + ' · ' + (reviewIndex + 1) + ' of ' + list.length + '</p>' +
+        '<h2>' + escapeHtml(p.name) + '</h2>' +
+        (bits.length ? '<p class="review-meta">' + escapeHtml(bits.join(' · ')) + '</p>' : '') +
+        (p.address ? '<p class="review-meta">' + escapeHtml(p.address) + '</p>' : '') +
+        sliderFavRowHtml(p) +
+        '<label class="review-personal personal-note">Note' +
+        '<input type="text" id="review-note" maxlength="160" placeholder="Short note, stays on this phone" value="' + escapeHtml(mine.note || '') + '">' +
+        '</label>' +
+        '<button type="button" class="been-toggle' + (mine.been ? ' on' : '') + '" data-been="1" aria-pressed="' + (mine.been ? 'true' : 'false') + '">' +
+        (mine.been ? 'Been there · ' + escapeHtml(formatBeenDate(mine.beenAt)) : 'I’ve been there') +
+        '</button>' +
+        '</article>';
+      if ($('review-sub')) $('review-sub').textContent = list.length + ' food places';
+      showReviewPin(p);
+      return;
+    }
     $('review-card').innerHTML =
       '<article class="review-card">' +
       '<p class="review-score"><span class="review-kinds">' + kindButtons + '</span> · ' + reviewScore(p) + ' info · ' + (reviewIndex + 1) + ' of ' + list.length + '</p>' +
@@ -2383,6 +2562,7 @@
       '<textarea id="review-hh" rows="4" maxlength="800" placeholder="Days, times, and the deals">' + escapeHtml(hhText) + '</textarea>' +
       '</label>' +
       (decision === 'maybe' ? '<p class="review-score">Marked maybe</p>' : '') +
+      sliderFavRowHtml(p) +
       '<label class="review-personal personal-note">Note' +
       '<input type="text" id="review-note" maxlength="160" placeholder="Short note, stays on this phone" value="' + escapeHtml(mine.note || '') + '">' +
       '</label>' +
@@ -2482,11 +2662,10 @@
     a.remove();
   }
 
-  function openReview() {
+  function openReview(mode) {
     showScreen('screen-review');
     fillReviewHoods();
-    reviewIndex = 0;
-    renderReview();
+    setSliderMode(mode === 'eat' || mode === 'ranked' ? mode : 'review');
     if (!reviewFix && navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(function (pos) {
         reviewFix = { lat: pos.coords.latitude, lng: pos.coords.longitude };
@@ -3638,7 +3817,26 @@
       }
     });
 
-    $('pick-review').addEventListener('click', openReview);
+    $('pick-review').addEventListener('click', function () { openReview('review'); });
+    if ($('pick-eat-slider')) $('pick-eat-slider').addEventListener('click', function () { openReview('eat'); });
+    $('slider-modes').addEventListener('click', function (e) {
+      var modeBtn = e.target.closest('[data-slider-mode]');
+      if (modeBtn) setSliderMode(modeBtn.getAttribute('data-slider-mode'));
+    });
+    $('ranked-list').addEventListener('click', function (e) {
+      var row = e.target.closest('[data-ranked-key]');
+      if (!row) return;
+      var place = placeByPersonalKey(row.getAttribute('data-ranked-key'));
+      if (!place) return;
+      var moveBtn = e.target.closest('[data-ranked-move]');
+      if (moveBtn) moveRank(place, parseInt(moveBtn.getAttribute('data-ranked-move'), 10));
+      else if (e.target.closest('[data-ranked-remove]')) toggleSliderFav(place);
+      else return;
+      if ($('review-sub')) $('review-sub').textContent = rankedFavorites().length + ' favorites';
+      renderRanked();
+      renderHomeList();
+      refreshOpenViews();
+    });
     $('review-back').addEventListener('click', openHome);
     $('review-export').addEventListener('click', exportReview);
     $('review-filters').addEventListener('click', function (e) {
@@ -3661,12 +3859,12 @@
     $('review-deck').addEventListener('click', function (e) {
       var kindBtn = e.target.closest('[data-kind]');
       if (kindBtn) {
-        var currentKind = reviewPool()[reviewIndex];
+        var currentKind = currentPool()[reviewIndex];
         if (currentKind) setReviewKind(currentKind, kindBtn.getAttribute('data-kind'));
         return;
       }
       if (e.target.closest('[data-been]')) {
-        var current = reviewPool()[reviewIndex];
+        var current = currentPool()[reviewIndex];
         if (!current) return;
         var row = personalOf(current);
         if (row.been) savePersonal(current, { been: false, beenAt: '' });
@@ -3676,11 +3874,38 @@
         refreshOpenViews();
         return;
       }
+      var currentCard = currentPool()[reviewIndex];
+      if (e.target.closest('[data-slider-fav]') && currentCard) {
+        toggleSliderFav(currentCard);
+        renderReview();
+        renderHomeList();
+        refreshOpenViews();
+        return;
+      }
+      var rankBtn = e.target.closest('[data-rank-move]');
+      if (rankBtn && currentCard) {
+        moveRank(currentCard, parseInt(rankBtn.getAttribute('data-rank-move'), 10));
+        renderReview();
+        return;
+      }
+      var eatBtn = e.target.closest('[data-eat-action]');
+      if (eatBtn && currentCard) {
+        var eatAction = eatBtn.getAttribute('data-eat-action');
+        if (eatAction === 'fav') toggleSliderFav(currentCard);
+        if (eatAction === 'want') toggleMark(currentCard, 'want');
+        if (eatAction === 'pass') {
+          reviewIndex = Math.min(currentPool().length - 1, reviewIndex + 1);
+        }
+        renderReview();
+        renderHomeList();
+        refreshOpenViews();
+        return;
+      }
       var btn = e.target.closest('[data-decision]');
       if (btn) decideReview(btn.getAttribute('data-decision'));
     });
     $('review-deck').addEventListener('input', function (e) {
-      var current = reviewPool()[reviewIndex];
+      var current = currentPool()[reviewIndex];
       if (!current) return;
       if (e.target.id === 'review-note') savePersonal(current, { note: e.target.value });
       if (e.target.id === 'review-hh') savePersonal(current, { hhNote: e.target.value });
@@ -3688,7 +3913,7 @@
     $('review-deck').addEventListener('change', function (e) {
       var input = e.target.closest('[data-link]');
       if (!input) return;
-      var current = reviewPool()[reviewIndex];
+      var current = currentPool()[reviewIndex];
       if (!current) return;
       var key = input.getAttribute('data-link');
       var value = input.value.trim();
@@ -3703,7 +3928,7 @@
       renderReview();
     });
     $('review-next').addEventListener('click', function () {
-      var list = reviewPool();
+      var list = currentPool();
       reviewIndex = Math.min(Math.max(0, list.length - 1), reviewIndex + 1);
       renderReview();
     });
@@ -3717,7 +3942,7 @@
     $('review-deck').addEventListener('touchend', function (e) {
       if (reviewTouchX == null) return;
       var dx = e.changedTouches[0].clientX - reviewTouchX;
-      var list = reviewPool();
+      var list = currentPool();
       if (dx < -50) reviewIndex = Math.min(list.length - 1, reviewIndex + 1);
       else if (dx > 50) reviewIndex = Math.max(0, reviewIndex - 1);
       else return;
