@@ -4418,7 +4418,7 @@
     if (screen) screen.classList.toggle('is-results', n === 4);
     var titles = { 1: 'What are you looking for?', 2: 'Where will you be?', 3: 'What time?', 4: 'Places for you' };
     $('find-sub').textContent = titles[n] || '';
-    if (n === 4) setFindMapExpanded(true);
+    if (n === 4) setFindMapExpanded(false);
     if (n === 2) {
       ensureFindHoodMap();
       setTimeout(function () {
@@ -4456,9 +4456,7 @@
 
   function frameFindHoods() {
     if (!findHoodMap || !findHoods.length) return;
-    var bounds = [];
-    findHoods.forEach(function (hood) { hood.ring.forEach(function (pt) { bounds.push(pt); }); });
-    if (bounds.length) findHoodMap.fitBounds(bounds, { padding: [36, 36], maxZoom: 12 });
+    findHoodMap.setView([39.946, -75.158], 12);
   }
 
   function hoodStyle(on) {
