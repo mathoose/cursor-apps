@@ -101,6 +101,8 @@
 
   var REVIEW_STATUSES = ["not tested yet", "in progress", "ready to test", "tested ok", "needs changes"];
   var reviewEntries = [];
+  var reviewProjects = [];
+  var projectClosed = {};
 
   function reviewSaved(id) {
     return state.review && state.review[id];
@@ -216,6 +218,7 @@
   function rowHtml(opts) {
     var open = openRow === opts.key;
     var shot = opts.shot || "";
+    var aside = opts.aside || "";
     var head =
       '<button type="button" class="row-head' + (opts.preview ? " has-preview" : "") + '" data-toggle="' + esc(opts.key) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
         (opts.preview || opts.thumb || "") +
@@ -225,11 +228,14 @@
         "</span>" +
         '<span class="row-end">' + (opts.end || "") + CHEVRON + "</span>" +
       "</button>";
+    var face = shot
+      ? '<div class="row-face">' + shot + '<div class="row-stack">' + head + aside + "</div></div>"
+      : head;
     return (
       '<article class="row' + (open ? " is-open" : "") + (shot ? " has-shot" : "") + '"' +
         (opts.id ? ' data-id="' + esc(opts.id) + '"' : "") +
         ' data-row="' + esc(opts.key) + '">' +
-        (shot ? '<div class="row-face">' + shot + head + "</div>" : head) +
+        face +
         (open ? '<div class="row-body">' + opts.body() + "</div>" : "") +
       "</article>"
     );
@@ -308,16 +314,18 @@
     return /-test$/.test(String(entry.id || ""));
   }
 
-  function reviewLinks(entry) {
+  function pieceFile(entry) {
+    if (!isFitTest(entry) || !entry.exportUrl) return "";
+    return '<a class="fit-file" href="' + esc(entry.exportUrl) + '" target="_blank" rel="noopener">Fit test file</a>';
+  }
+
+  function projectTools(project) {
     var html = "";
-    var folder = entry.projectFolder;
-    if (folder && folder.url && folder.label) {
-      html += '<a class="chip" href="' + esc(folder.url) + '" target="_blank" rel="noopener">📁 ' + esc(folder.label) + " folder</a>";
+    var folder = project.projectFolder;
+    if (folder && folder.url) {
+      html += '<a class="chip" href="' + esc(folder.url) + '" target="_blank" rel="noopener">📁 ' + esc(folder.label || project.name) + " folder</a>";
     }
-    if (isFitTest(entry) && entry.exportUrl) {
-      html += '<a class="fit-file" href="' + esc(entry.exportUrl) + '" target="_blank" rel="noopener">Fit test file</a>';
-    }
-    var adjusters = entry.adjusters;
+    var adjusters = project.adjusters;
     if (Array.isArray(adjusters)) {
       adjusters.forEach(function (item) {
         if (item && item.url && item.label) {
@@ -326,7 +334,59 @@
       });
     }
     if (!html) return "";
-    return '<p class="file-links has-tools">' + html + "</p>";
+    return '<div class="project-tools">' + html + "</div>";
+  }
+
+  function reviewGroups() {
+    var byName = {};
+    var list = [];
+    function ensure(name, seed) {
+      if (byName[name]) return byName[name];
+      var group = {
+        name: name,
+        image: (seed && (seed.image || seed.projectImage)) || "",
+        projectFolder: (seed && seed.projectFolder) || null,
+        adjusters: seed && Array.isArray(seed.adjusters) ? seed.adjusters : [],
+        order: seed && Array.isArray(seed.order) ? seed.order.slice() : [],
+        pieces: []
+      };
+      byName[name] = group;
+      list.push(group);
+      return group;
+    }
+    reviewProjects.forEach(function (project) {
+      if (project && project.name) ensure(project.name, project);
+    });
+    reviewEntries.forEach(function (entry) {
+      var name = entry.project || "Other";
+      var group = byName[name];
+      if (!group) {
+        group = ensure(name, {
+          projectFolder: entry.projectFolder,
+          adjusters: entry.adjusters
+        });
+      }
+      group.pieces.push(entry);
+    });
+    list.forEach(function (group) {
+      var order = group.order;
+      group.pieces.sort(function (a, b) {
+        var ia = order.indexOf(a.id);
+        var ib = order.indexOf(b.id);
+        if (ia < 0) ia = order.length;
+        if (ib < 0) ib = order.length;
+        return ia - ib;
+      });
+      if (!group.image) {
+        for (var i = 0; i < group.pieces.length; i++) {
+          if (group.pieces[i].image) {
+            group.image = group.pieces[i].image;
+            break;
+          }
+        }
+      }
+    });
+    return list.filter(function (group) { return group.pieces.length; });
   }
 
   function reviewShot(entry) {
@@ -357,7 +417,6 @@
       ? ""
       : '<p class="result">Not printed yet.</p>';
     return (
-      reviewLinks(entry) +
       change +
       result +
       '<label class="status-pick"><span>Status</span>' +
@@ -376,6 +435,7 @@
     return rowHtml({
       key: key,
       shot: reviewShot(entry),
+      aside: pieceFile(entry),
       title: entry.title,
       meta:
         '<span class="row-status' + statusClass(status) + '">' + esc(status) + "</span>" +
@@ -386,44 +446,52 @@
     });
   }
 
+  function projectCard(group) {
+    var openN = 0;
+    group.pieces.forEach(function (entry) {
+      if (!reviewClosed(reviewStatusOf(entry))) openN++;
+    });
+    var total = group.pieces.length;
+    var collapsed = !!projectClosed[group.name];
+    return (
+      '<section class="rows project-card' + (collapsed ? " is-collapsed" : "") + '" data-project="' + esc(group.name) + '">' +
+        '<div class="project-head">' +
+          reviewShot({ image: group.image, title: group.name }) +
+          '<button type="button" class="project-toggle" data-project-toggle="' + esc(group.name) + '" aria-expanded="' + (collapsed ? "false" : "true") + '" aria-label="' + esc(group.name) + ", " + openN + " open of " + total + '">' +
+            '<span class="row-main">' +
+              '<span class="row-title">' + esc(group.name) + "</span>" +
+              '<span class="row-meta">' + openN + "/" + total + " open</span>" +
+            "</span>" +
+            '<span class="row-end">' + CHEVRON + "</span>" +
+          "</button>" +
+        "</div>" +
+        projectTools(group) +
+        group.pieces.map(reviewRow).join("") +
+      "</section>"
+    );
+  }
+
   function reviewHtml() {
     if (!reviewEntries.length) return "";
-    var open = [];
-    var closed = [];
-    reviewEntries.slice().sort(function (a, b) {
-      return Date.parse(b.requestedAt) - Date.parse(a.requestedAt);
-    }).forEach(function (entry) {
-      if (reviewClosed(reviewStatusOf(entry))) closed.push(entry);
-      else open.push(entry);
+    var openCount = 0;
+    reviewEntries.forEach(function (entry) {
+      if (!reviewClosed(reviewStatusOf(entry))) openCount++;
     });
     return (
       '<section class="review" aria-labelledby="reviewHeading">' +
         sectionHead(
           "Review",
-          '<span class="flag' + (open.length ? "" : " flag-quiet") + '">' +
-            (open.length ? open.length + " open" : "Clear") +
+          '<span class="flag' + (openCount ? "" : " flag-quiet") + '">' +
+            (openCount ? openCount + " open" : "Clear") +
           "</span>",
           "reviewHeading"
         ) +
-        (open.length
-          ? rowsHtml(open.map(reviewRow).join(""))
-          : '<p class="empty">Nothing is waiting. Tested requests are folded below.</p>') +
-        (closed.length
-          ? '<details class="tested-fold"' + (foldOpen ? " open" : "") + "><summary>" + closed.length + " tested</summary>" +
-              rowsHtml(closed.map(reviewRow).join("")) +
-            "</details>"
-          : "") +
+        reviewGroups().map(projectCard).join("") +
       "</section>"
     );
   }
 
   function setReview(id, status) {
-    var wasClosed = false;
-    reviewEntries.forEach(function (entry) {
-      if (entry.id === id) wasClosed = reviewClosed(reviewStatusOf(entry));
-    });
-    // The row moves between the open list and the tested fold, so close it.
-    if (wasClosed !== reviewClosed(status) && openRow === "review:" + id) openRow = null;
     state.review[id] = { status: status, at: new Date().toISOString() };
     if (byId[id] && reviewClosed(status)) {
       state.prints[id] = {
@@ -855,6 +923,19 @@
       render();
       return;
     }
+    var projectToggle = event.target.closest("[data-project-toggle]");
+    if (projectToggle) {
+      var name = projectToggle.getAttribute("data-project-toggle");
+      projectClosed[name] = !projectClosed[name];
+      if (projectClosed[name] && openRow && openRow.indexOf("review:") === 0) {
+        var pieceId = openRow.slice("review:".length);
+        reviewEntries.forEach(function (entry) {
+          if (entry.id === pieceId && (entry.project || "Other") === name) openRow = null;
+        });
+      }
+      render();
+      return;
+    }
     var toggle = event.target.closest("[data-toggle]");
     if (toggle) {
       toggleRow(toggle.getAttribute("data-toggle"));
@@ -969,6 +1050,7 @@
   fetch("review.json")
     .then(function (res) { return res.json(); })
     .then(function (data) {
+      reviewProjects = data && Array.isArray(data.projects) ? data.projects : [];
       reviewEntries = data && Array.isArray(data.entries) ? data.entries : [];
       if (tab === "feed") render();
     })
