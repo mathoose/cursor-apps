@@ -1,125 +1,324 @@
 {
+  "projects": [
+    {
+      "name": "GridShelf",
+      "image": "review-images/gridshelf-dovetail-shelf.jpg",
+      "order": [
+        "gridshelf-dovetail-shelf",
+        "leg-press-fit-test"
+      ],
+      "projectFolder": {
+        "label": "GridShelf",
+        "url": "https://drive.google.com/drive/folders/1u3lHB_W1b5xuY3-8XBrP4gdudB-b3ifM"
+      },
+      "adjusters": [
+        {
+          "label": "GridShelf designer",
+          "url": "https://htmlpreview.github.io/?https://github.com/mathoose/public-playground/blob/cursor/gridshelf-slide-lock-4eba/gridshelf/index.html"
+        },
+        {
+          "label": "GridShelf designer (latest file, Drive)",
+          "url": "https://drive.google.com/file/d/18QaiPA1vH5fk2UICfrEgXkhe-Yz3FgpO/view"
+        }
+      ]
+    },
+    {
+      "name": "Spool Core",
+      "image": "review-images/spool-core-v40.jpg",
+      "order": [
+        "spool-core-v40",
+        "ridge-test",
+        "spool-screw-test-v3"
+      ],
+      "projectFolder": {
+        "label": "Spool Core Container",
+        "url": "https://drive.google.com/drive/folders/1zx9ZdDt2SV-d5xpO9v31GWsNCaYCW4TI"
+      },
+      "adjusters": [
+        {
+          "label": "Spool Core designer (latest, Drive)",
+          "url": "https://drive.google.com/file/d/1IieA1mIJYhEfTUmNiWX9uO_hazWcyZY9/view"
+        }
+      ]
+    },
+    {
+      "name": "Printer Calibration",
+      "image": "review-images/dovetail-test.jpg",
+      "order": [
+        "dovetail-test",
+        "dovetail-top-matched-test",
+        "overhang-test",
+        "pin-test"
+      ],
+      "projectFolder": {
+        "label": "Tests",
+        "url": "https://drive.google.com/drive/folders/1wtGiYhsev4cRN98yS71sJNA3kyXKm42N"
+      },
+      "adjusters": []
+    }
+  ],
   "entries": [
     {
       "id": "ridge-test",
       "title": "Ridge test",
+      "project": "Spool Core",
+      "kind": "test",
       "fromBot": "3d Modeler",
       "requestedAt": "2026-11-29T19:50:05-05:00",
       "latestRequest": "Print plate A in PLA at 0.2 mm, supports off: four ridge rings (bites 0.30, 0.45, 0.60, and 0.75 mm) with flanges on the bed and plugs up. Seat them in the 82 mm spool core from loosest to tightest. Report which bite fully seats by hand without splitting the rim, whether the flange sat flat, and whether the ridges scored the cardboard.",
       "status": "ready to test",
+      "image": "review-images/ridge-test.jpg",
       "exportUrl": "https://drive.google.com/file/d/1jwNtLf4vJLoodG-rZOaCKcKjSjMJDM2e/view?usp=drive_link&filename=spoolcore_v3.5_fit_test_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/1HdFenuhuwfaE5XLEXKFJhuzwNDa3BoAA/view",
+      "projectFolder": {
+        "label": "Spool Core Container",
+        "url": "https://drive.google.com/drive/folders/1zx9ZdDt2SV-d5xpO9v31GWsNCaYCW4TI"
+      },
+      "adjusters": [
+        {
+          "label": "Spool Core designer (latest, Drive)",
+          "url": "https://drive.google.com/file/d/1IieA1mIJYhEfTUmNiWX9uO_hazWcyZY9/view"
+        }
+      ],
       "notes": "Spool Core v3.5 ridge fit plate. This is the instruction format other tests should follow: what to print, the picture, the steps, and what to report back.",
       "referenceStandard": true
     },
     {
       "id": "gridshelf-dovetail-shelf",
       "title": "GridShelf",
+      "project": "GridShelf",
       "fromBot": "3d Modeler",
-      "requestedAt": "2026-12-03T14:24:00-05:00",
-      "latestRequest": "This is the one GridShelf page. Print the dovetail test and the leg-and-hole test first. The pair that worked is a 2.5° male in a 2.0° socket, and a 14.05 mm peg in a 13.95 mm hole. Then print both shelf plates in PLA at 0.2 mm, supports off. Plate 1 is two 150 × 100 mm panels and three 2.5° keys. Plate 2 is four 100 mm Warren truss feet. Letters and the 2.5° mark are on the bed. Butt the 150 mm edges that are missing three holes, flush, no gap. Press each key straight down, narrow end first, until it sits just under the top. Turn the shelf over and press a truss foot into each corner hole. Clearance is the leg length, not including the peg.",
+      "requestedAt": "2026-12-06T17:10:00-05:00",
+      "latestRequest": "The press-in keys did not lock the plates. Each joiner is a flat grid tile that drops in, slides until the holes line up, and stops at a wall.",
       "status": "ready to test",
-      "exportUrl": "https://drive.google.com/file/d/19lLYKjcsnkmP_rzImU38I4DOfVfS6Y4z/view?usp=drive_link&filename=GridShelf_dovetail_plate1_panels.3mf",
-      "instructionsUrl": "https://drive.google.com/file/d/1B0uddNAi7gUpf3ogJAWuQChOHRw_uB8m/view",
-      "notes": "The shelf from the bowtie-connector guide, resized. Two 150 × 100 mm plates butt flush on the 150 mm edge into a 150 × 200 mm shelf. 100 mm is five cells. 150 mm is not a multiple of 20, so seven holes are centered on that edge (first and last hole centers are 15 mm from the ends, then the 20 mm pitch). Half-bowtie pockets on the 1st, 4th and 7th holes (60 mm apart); the edge hole beside each connector is left solid. Winning fit: 2.5° male in a 2.0° socket, top-matched, +0.05 mm/side at the mouth, key 4.8 mm in a 5.0 mm blind pocket, 7.7 mm floor, key top 0.2 mm under the face. Measured wall to the next hole 6.9 mm, plain edge wall 3.0 mm. Feet are the Warren truss from the lightened-leg study (concept #2, the truss that saved the most material and kept the most strength: about 28% lighter than a solid 18×18 mm leg, about 59% of the solid stiffness on the weaker axis). These are base feet of that truss, peg only on top, 100 mm clear; the printed foot is 29% lighter than the solid foot it replaces. Peg is the tested 14.05 mm in the 13.95 mm hole. The middle-leg / seam Y-leg connector test stays scrapped; the three dovetails hold the seam. Plate 2 (feet): https://drive.google.com/file/d/140pVz_muiFS79RzG4jcQGF9hkTIcs_HL/view?usp=drive_link&filename=GridShelf_dovetail_plate2_feet.3mf. STL zip: https://drive.google.com/file/d/1IDvSFcTtfuCjr3GgTgiptTGF4ZVhqboI/view. Assembled: https://drive.google.com/file/d/1nMny2XEoXuu7YJP4YLQVmv9s2CI0Iu4W/view. Exploded: https://drive.google.com/file/d/1cyWJ0Gqw37a2C-3LjD5FZGwuwI-eFcFc/view. Folder: https://drive.google.com/drive/folders/1o4dCTli4zKzu7rUCuSlXgCNvLPU5yIiV",
+      "image": "review-images/gridshelf-dovetail-shelf.jpg",
+      "exportUrl": "https://drive.google.com/file/d/1J6n9meTIuLX63BO4KL05aau49pMEK6wY/view?usp=drive_link&filename=GridShelf_joiner_plate1_panels.3mf",
+      "instructionsUrl": "https://drive.google.com/file/d/12lBcw1GRPnygZGQvmtHm49kFFhPke_-y/view",
+      "projectFolder": {
+        "label": "GridShelf",
+        "url": "https://drive.google.com/drive/folders/1u3lHB_W1b5xuY3-8XBrP4gdudB-b3ifM"
+      },
+      "adjusters": [
+        {
+          "label": "GridShelf designer",
+          "url": "https://htmlpreview.github.io/?https://github.com/mathoose/public-playground/blob/cursor/gridshelf-slide-lock-4eba/gridshelf/index.html"
+        },
+        {
+          "label": "GridShelf designer (latest file, Drive)",
+          "url": "https://drive.google.com/file/d/18QaiPA1vH5fk2UICfrEgXkhe-Yz3FgpO/view"
+        }
+      ],
+      "notes": "Flat grid tile replaces the press-in 2.5\u00b0 key, which did not lock the plates. Two 150 \u00d7 100 mm plates keep every hole and butt flush on the 150 mm edge into a 150 \u00d7 200 mm shelf. No letters on the plates or the feet. Each joiner is two grid cells, one in each plate, with the same 13.95 mm square holes. It drops into a window, then slides 1.6 mm until the holes line up and a wall stops it. The frame is 17.95 mm wide and the neck groove is 6.5 mm, so the tile cannot pull out through the seam. A 2 mm lip over the outer bar keeps it from lifting. The tile sits 0.2 mm under the face. A 0.40 mm rib clicks into a notch so it stays. Clearance is 0.20 mm per side. Wall to the next hole 4.4 mm. Feet stay the Warren truss base foot, 100 mm clear, 29% lighter than solid, peg 14.05 mm in the 13.95 mm hole. Plate 2 (feet): https://drive.google.com/file/d/1b-GSVrD04VSezGKlETjqUSxrfDSUWLrN/view. Explainer picture: https://drive.google.com/file/d/1fwCf0c0HSMTO9i3ym3M6ab4-q5OwmNm0/view. STL zip: https://drive.google.com/file/d/1nJ7eoiSXGEc1LoEFQOVl96dF8j6qX7_4/view. Folder: https://drive.google.com/drive/folders/1o4dCTli4zKzu7rUCuSlXgCNvLPU5yIiV",
       "referenceStandard": false
     },
     {
       "id": "dovetail-test",
       "title": "Dovetail test",
+      "project": "Printer Calibration",
+      "kind": "test",
       "fromBot": "3d Modeler",
       "requestedAt": "2026-11-30T08:40:00-05:00",
-      "latestRequest": "Print the dovetail fit plate in PLA at 0.2 mm, supports off, labels on the bed: one female bar with four half-sockets (0.5°, 1.0°, 1.5°, 2.0°) open at the edge, and four double-ended male keys (2.5°, 3.0°, 3.5°, 4.0°). Start on the 2° mismatch diagonal (2.5°-in-0.5°, 3.0°-in-1.0°, 3.5°-in-1.5°, 4.0°-in-2.0°), then try the other pairs. Report which pairs seated by hand (press, snug, loose, or will not go), whether that diagonal was the tightest that still fully seated, and any wobble.",
+      "latestRequest": "Print the dovetail fit plate in PLA at 0.2 mm, supports off, labels on the bed: one female bar with four half-sockets (0.5\u00b0, 1.0\u00b0, 1.5\u00b0, 2.0\u00b0) open at the edge, and four double-ended male keys (2.5\u00b0, 3.0\u00b0, 3.5\u00b0, 4.0\u00b0). Start on the 2\u00b0 mismatch diagonal (2.5\u00b0-in-0.5\u00b0, 3.0\u00b0-in-1.0\u00b0, 3.5\u00b0-in-1.5\u00b0, 4.0\u00b0-in-2.0\u00b0), then try the other pairs. Report which pairs seated by hand (press, snug, loose, or will not go), whether that diagonal was the tightest that still fully seated, and any wobble.",
       "status": "ready to test",
+      "image": "review-images/dovetail-test.jpg",
       "exportUrl": "https://drive.google.com/file/d/10nkkHEQfZNC1VFoFYuKkfLrm7Wz87rZz/view?usp=drive_link&filename=GridShelf_dovetail_fit_test_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/13FWkdh5xGqdkueGZFpjywQXlzIR706Nr/view",
-      "notes": "Current Z-draft fit test: one female bar, four half-sockets 0.5–2.0°, four double-ended male keys 2.5–4.0°, 0.15 mm/side at the floor, 5.0 mm pockets, 4.8 mm keys, 25° plan flank, no flank chamfer. Bed-face labels are DejaVu Sans Bold with no outward offset; the degree sign is a ring, and counters in 0, 4 and ° stay open (verified on mesh outlines). Explainer follows the ridge-test format. Companion PNG: https://drive.google.com/file/d/16mJnX0abayYYIPX8HFrTOUAv6VJKsE66/view. Labels close-up: https://drive.google.com/file/d/1bbO-GEN5N-A9o6ptrd7DTpaVVVP_icBC/view. STL zip: https://drive.google.com/file/d/1NPbz67fIGscc7itfC7i1Wg-spJVL8Mji/view. Replaces the two-block 0.5°/2.5° joiner test (that 3MF and its explainer were trashed). Y-leg files were left alone. The Google Doc “Dovetail test (v5)” (16GVnFHRzv6LO2S3Y4UR__DFcB46Otb5ww3SrOGf_Zns) and the older dovetail-test-plate.3mf/.stl remain superseded and were not deleted.",
+      "projectFolder": {
+        "label": "GridShelf",
+        "url": "https://drive.google.com/drive/folders/1u3lHB_W1b5xuY3-8XBrP4gdudB-b3ifM"
+      },
+      "adjusters": [
+        {
+          "label": "GridShelf designer",
+          "url": "https://htmlpreview.github.io/?https://github.com/mathoose/public-playground/blob/cursor/gridshelf-one-page-4eba/gridshelf/index.html"
+        },
+        {
+          "label": "GridShelf designer (latest file, Drive)",
+          "url": "https://drive.google.com/file/d/18QaiPA1vH5fk2UICfrEgXkhe-Yz3FgpO/view"
+        }
+      ],
+      "notes": "Current Z-draft fit test: one female bar, four half-sockets 0.5\u20132.0\u00b0, four double-ended male keys 2.5\u20134.0\u00b0, 0.15 mm/side at the floor, 5.0 mm pockets, 4.8 mm keys, 25\u00b0 plan flank, no flank chamfer. Bed-face labels are DejaVu Sans Bold with no outward offset; the degree sign is a ring, and counters in 0, 4 and \u00b0 stay open (verified on mesh outlines). Explainer follows the ridge-test format. Companion PNG: https://drive.google.com/file/d/16mJnX0abayYYIPX8HFrTOUAv6VJKsE66/view. Labels close-up: https://drive.google.com/file/d/1bbO-GEN5N-A9o6ptrd7DTpaVVVP_icBC/view. STL zip: https://drive.google.com/file/d/1NPbz67fIGscc7itfC7i1Wg-spJVL8Mji/view. Replaces the two-block 0.5\u00b0/2.5\u00b0 joiner test (that 3MF and its explainer were trashed). Y-leg files were left alone. The Google Doc \u201cDovetail test (v5)\u201d (16GVnFHRzv6LO2S3Y4UR__DFcB46Otb5ww3SrOGf_Zns) and the older dovetail-test-plate.3mf/.stl remain superseded and were not deleted.",
       "referenceStandard": false
     },
     {
       "id": "dovetail-top-matched-test",
-      "title": "Top-matched dovetail test (9 keys, 0–4°)",
+      "title": "Top-matched dovetail test (9 keys, 0\u20134\u00b0)",
+      "project": "Printer Calibration",
+      "kind": "test",
       "fromBot": "3d Modeler",
       "requestedAt": "2026-11-30T19:34:11-05:00",
-      "latestRequest": "Print the top-matched dovetail fit plate in PLA at 0.2 mm, supports off, labels on the bed: one female bar with four half-sockets (0.5°, 1.0°, 1.5°, 2.0°) open at the edge, and nine double-ended male keys from 0.0° to 4.0° in 0.5° steps. The bar is 6.4 mm tall, with 1.4 mm of solid under the socket floors. All four sockets are identical at the mouth (z = 5.0 mm) and narrow toward the floor by their own draft. All nine keys share one top size (waist 7.029 mm, span 12.671 mm, 4.8 mm tall) and narrow toward the floor by their draft; the 0° key is straight. Every pair has +0.05 mm/side clearance at the socket mouth versus the shared key top. Keys with less draft than their socket will press at the floor (about −0.125 mm/side for 0° in 2.0°); that is expected. Start with 4.0°-in-2.0°, then try the other pairs, including the shallower keys. Report which pairs seated by hand (press, snug, loose, or will not go), how the top and floor play compared across keys, and any wobble.",
+      "latestRequest": "Print the top-matched dovetail fit plate in PLA at 0.2 mm, supports off, labels on the bed: one female bar with four half-sockets (0.5\u00b0, 1.0\u00b0, 1.5\u00b0, 2.0\u00b0) open at the edge, and nine double-ended male keys from 0.0\u00b0 to 4.0\u00b0 in 0.5\u00b0 steps. The bar is 6.4 mm tall, with 1.4 mm of solid under the socket floors. All four sockets are identical at the mouth (z = 5.0 mm) and narrow toward the floor by their own draft. All nine keys share one top size (waist 7.029 mm, span 12.671 mm, 4.8 mm tall) and narrow toward the floor by their draft; the 0\u00b0 key is straight. Every pair has +0.05 mm/side clearance at the socket mouth versus the shared key top. Keys with less draft than their socket will press at the floor (about \u22120.125 mm/side for 0\u00b0 in 2.0\u00b0); that is expected. Start with 4.0\u00b0-in-2.0\u00b0, then try the other pairs, including the shallower keys. Report which pairs seated by hand (press, snug, loose, or will not go), how the top and floor play compared across keys, and any wobble.",
       "status": "ready to test",
+      "image": "review-images/dovetail-top-matched-test.jpg",
       "exportUrl": "https://drive.google.com/file/d/12SzOZSg9Lp6WMzb_Z31rqS3_A6Bqmi7v/view?usp=drive_link&filename=GridShelf_dovetail_top_matched_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/1SWacmjdazM-AyP3FsW3BkrIU5MMjG_uJ/view",
-      "notes": "Top-matched variant of the 4-socket Z-draft fit test, in Suggested Tests/Dovetail Fit Test/Top-matched (+0.05 top, 9 keys 0-4°) (folder 1R7lg9Js0sJaE9VBkUgqeYgL8pku81cTQ) on the mathoose3dprints Drive. The floor-matched files in the parent folder, and the existing hub row (dovetail-test), were left untouched. Sockets 0.5–2.0° (unchanged), keys 0.0–4.0° in 0.5° steps, 5.0 mm pockets, 4.8 mm keys, 25° plan flank. All sockets are identical at the mouth; +0.05 mm/side is defined against the shared key top (the printed 4° key's top). At the key top (z = 4.8 mm) clearance is +0.0483 / +0.0465 / +0.0448 / +0.0430 mm/side in the 0.5 / 1.0 / 1.5 / 2.0° sockets. Shallower keys press at the floor (0° in 2.0° is −0.1246 mm/side). Female bar is 6.4 mm tall with 1.4 mm solid under the socket floors. Ten separate bodies, packed to fit the P1P 256 mm and U1 270 mm beds with a 6 mm margin. Bed-face labels are a 0.4 mm straight wall plus a 30°-from-flat roof (60° from vertical) so they leave ≥0.6 mm of solid in the 1.4 mm floor. Bed chamfer is 0.5 mm at 50° from the bed. Explainer follows the ridge-test format. Companion PNG: https://drive.google.com/file/d/1U_M6MM_iuk82q83l13HYSW7VATeEdcZp/view. U1 gcode: https://drive.google.com/file/d/1NQm6e1KUIPGXQt-O8PvV7ixpqapVRHY_/view. STL zip: https://drive.google.com/file/d/18rKakt4L8kMR7wKCXHYbnei3-jdHbdAl/view. Build plate: https://drive.google.com/file/d/1lqB9PmYlq8Wnrlv7JNykkPk8aqdLOHad/view. P1P slice preview: https://drive.google.com/file/d/126m8RGOBO5vIkxlJQMe7YspT4ZKMe52Y/view. U1 slice preview: https://drive.google.com/file/d/1_WuFyQu4eaTM1fJQU8KPuwco3K_tkbeO/view. Pairing matrix PNG: https://drive.google.com/file/d/1o4qmHXHAGiS9cMfbJdNqIIJIkLpxAAPk/view. CSV: https://drive.google.com/file/d/1UPhUjyhcBtZBJerw8V2W0WZ1j7k5DPgc/view. JSON: https://drive.google.com/file/d/15eblLZ1vQm82cSMQ69DzzMLzkKvrFKDx/view. Folder: https://drive.google.com/drive/folders/1R7lg9Js0sJaE9VBkUgqeYgL8pku81cTQ",
+      "projectFolder": {
+        "label": "GridShelf",
+        "url": "https://drive.google.com/drive/folders/1u3lHB_W1b5xuY3-8XBrP4gdudB-b3ifM"
+      },
+      "adjusters": [
+        {
+          "label": "GridShelf designer",
+          "url": "https://htmlpreview.github.io/?https://github.com/mathoose/public-playground/blob/cursor/gridshelf-one-page-4eba/gridshelf/index.html"
+        },
+        {
+          "label": "GridShelf designer (latest file, Drive)",
+          "url": "https://drive.google.com/file/d/18QaiPA1vH5fk2UICfrEgXkhe-Yz3FgpO/view"
+        }
+      ],
+      "notes": "Top-matched variant of the 4-socket Z-draft fit test, in Suggested Tests/Dovetail Fit Test/Top-matched (+0.05 top, 9 keys 0-4\u00b0) (folder 1R7lg9Js0sJaE9VBkUgqeYgL8pku81cTQ) on the mathoose3dprints Drive. The floor-matched files in the parent folder, and the existing hub row (dovetail-test), were left untouched. Sockets 0.5\u20132.0\u00b0 (unchanged), keys 0.0\u20134.0\u00b0 in 0.5\u00b0 steps, 5.0 mm pockets, 4.8 mm keys, 25\u00b0 plan flank. All sockets are identical at the mouth; +0.05 mm/side is defined against the shared key top (the printed 4\u00b0 key's top). At the key top (z = 4.8 mm) clearance is +0.0483 / +0.0465 / +0.0448 / +0.0430 mm/side in the 0.5 / 1.0 / 1.5 / 2.0\u00b0 sockets. Shallower keys press at the floor (0\u00b0 in 2.0\u00b0 is \u22120.1246 mm/side). Female bar is 6.4 mm tall with 1.4 mm solid under the socket floors. Ten separate bodies, packed to fit the P1P 256 mm and U1 270 mm beds with a 6 mm margin. Bed-face labels are a 0.4 mm straight wall plus a 30\u00b0-from-flat roof (60\u00b0 from vertical) so they leave \u22650.6 mm of solid in the 1.4 mm floor. Bed chamfer is 0.5 mm at 50\u00b0 from the bed. Explainer follows the ridge-test format. Companion PNG: https://drive.google.com/file/d/1U_M6MM_iuk82q83l13HYSW7VATeEdcZp/view. U1 gcode: https://drive.google.com/file/d/1NQm6e1KUIPGXQt-O8PvV7ixpqapVRHY_/view. STL zip: https://drive.google.com/file/d/18rKakt4L8kMR7wKCXHYbnei3-jdHbdAl/view. Build plate: https://drive.google.com/file/d/1lqB9PmYlq8Wnrlv7JNykkPk8aqdLOHad/view. P1P slice preview: https://drive.google.com/file/d/126m8RGOBO5vIkxlJQMe7YspT4ZKMe52Y/view. U1 slice preview: https://drive.google.com/file/d/1_WuFyQu4eaTM1fJQU8KPuwco3K_tkbeO/view. Pairing matrix PNG: https://drive.google.com/file/d/1o4qmHXHAGiS9cMfbJdNqIIJIkLpxAAPk/view. CSV: https://drive.google.com/file/d/1UPhUjyhcBtZBJerw8V2W0WZ1j7k5DPgc/view. JSON: https://drive.google.com/file/d/15eblLZ1vQm82cSMQ69DzzMLzkKvrFKDx/view. Folder: https://drive.google.com/drive/folders/1R7lg9Js0sJaE9VBkUgqeYgL8pku81cTQ",
       "referenceStandard": false
     },
     {
       "id": "overhang-test",
       "title": "Overhang test",
+      "project": "Printer Calibration",
+      "kind": "test",
       "fromBot": "3d Modeler",
       "requestedAt": "2026-11-30T08:54:00-05:00",
-      "latestRequest": "Print the overhang fit plates in PLA at 0.2 mm, supports off, labels on the bed. U1 S plate: 65°, 70°, 75°, 80°, 82°, and 84°, starting at 65° — send the plain .gcode, not the 3mf. P1P B plate: 75°, 80°, 82°, and 84°, starting at 75°. Report the steepest clean angle on each printer, the first angle that drooped or curled if any, and photos of the undersides.",
+      "latestRequest": "Print the overhang fit plates in PLA at 0.2 mm, supports off, labels on the bed. U1 S plate: 65\u00b0, 70\u00b0, 75\u00b0, 80\u00b0, 82\u00b0, and 84\u00b0, starting at 65\u00b0 \u2014 send the plain .gcode, not the 3mf. P1P B plate: 75\u00b0, 80\u00b0, 82\u00b0, and 84\u00b0, starting at 75\u00b0. Report the steepest clean angle on each printer, the first angle that drooped or curled if any, and photos of the undersides.",
       "status": "tested ok",
+      "image": "review-images/overhang-test.jpg",
       "exportUrl": "https://drive.google.com/file/d/1wrpS5G33XX1N5QnW3nUfqTVxPh-pmd2e/view?usp=drive_link&filename=overhang_test_v4_B_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/1oqByNFm4QA6fCpsbyFQQOMFryRNn67_J/view",
-      "notes": "Result: max clean overhang 75° on both P1P and U1. Overhang test v4, 30 Nov 2026: 80° and steeper failed. U1 plain G-code (do not send or re-slice the U1 3mf): https://drive.google.com/file/d/1KtO1S1xo4ktncBMtWIgjWjHGMIuMzhVv/view?usp=drivesdk. Companion PNG: https://drive.google.com/file/d/13b5UwhYE5EuimqF5XQD47V8JrnQMiWLC/view. U1 inspect-only 3mf: https://drive.google.com/file/d/1ctMK5xDVgl0slLe8NAGYKAY4hXqq7jge/view.",
+      "projectFolder": {
+        "label": "Overhang Test",
+        "url": "https://drive.google.com/drive/folders/1qaCw6pMjCQ7nAuRZtIiSinc0Z6TkJAQa"
+      },
+      "notes": "Result: max clean overhang 75\u00b0 on both P1P and U1. Overhang test v4, 30 Nov 2026: 80\u00b0 and steeper failed. U1 plain G-code (do not send or re-slice the U1 3mf): https://drive.google.com/file/d/1KtO1S1xo4ktncBMtWIgjWjHGMIuMzhVv/view?usp=drivesdk. Companion PNG: https://drive.google.com/file/d/13b5UwhYE5EuimqF5XQD47V8JrnQMiWLC/view. U1 inspect-only 3mf: https://drive.google.com/file/d/1ctMK5xDVgl0slLe8NAGYKAY4hXqq7jge/view.",
       "referenceStandard": false
     },
     {
-      "id": "spool-screw-test",
-      "title": "Spool screw test",
+      "id": "spool-screw-test-v3",
+      "title": "Spool screw test v3 (one-turn, v4.0 thread)",
+      "project": "Spool Core",
+      "kind": "test",
       "fromBot": "3d Modeler",
-      "requestedAt": "2026-11-30T11:12:00-05:00",
-      "latestRequest": "Print the screw fit plate in PLA at 0.2 mm, supports off, labels on the bed: two lid rings (L 0.10, L 0.20) and two threaded tops (T 0.10, T 0.15), all flat-side down. Screw each lid onto each top, loosest first (gap = L + T: 0.35, 0.30, 0.25, 0.20 mm). Report for each pair: smooth, snug, binds, or loose; whether it runs all the way down onto the top's base; any wobble once seated; whether any thread face or label pocket printed droopy; and which printer you used.",
+      "requestedAt": "2026-12-06T12:23:00-05:00",
+      "latestRequest": "Update the spool screw fit test to match Spool Core v4.0's one-turn screw: 4.0 mm pitch, 30\u00b0 flanks, 4.0 mm neck = one pitch, threads release about 335\u00b0 off the stop, 0.10 mm clearance per face on lid and top. Small short lid ring + top ring, separate bodies. 0.10 is the main clearance; 0.15 is a useful bracket. Debossed mirrored bed-face labels, 75\u00b0 max overhang, no flat ceilings, verified by slicing. STL, P1P .gcode.3mf, U1 .gcode, build-plate image, layer slice previews, and an instructions PDF in the ridge-test format with a How it slices section.",
       "status": "ready to test",
-      "exportUrl": "https://drive.google.com/file/d/1u77iCIjL00BzjfiDWNowc4ChV0aqpBax/view?usp=drive_link&filename=spoolcore_screw_fit_test_P1P_PLA_0.2mm.gcode.3mf",
-      "instructionsUrl": "https://drive.google.com/file/d/1e8C1jou5zz0vdlZMG79gXL7F9Uia-3Cc/view",
-      "notes": "v2 thread-only test (no cardboard ridges, no inner lips). Own thread design (not copied): 4.0 mm pitch, single start, right-hand, 1.5 mm deep symmetric trapezoid with 30-degree flanks (60-degree overhang printed upright), 1.134 mm crest/root flats, male major 83.40 at zero gap. Top: Ø88.4 x 3 mm flat stop base, 12 mm threaded neck, straight Ø70 bore. Lid: plain Ø104 x 11 mm threaded sleeve that stops on the base. Clearance is a normal offset on every thread face: lid grows L, top shrinks T; measured gaps 0.20/0.25/0.30/0.35 mm, all four pairs turn 2.5 turns with zero overlap, a -0.10 mm control interferes (292 mm3). Every face on every part is 60 degrees or less from vertical (only sub-1e-6 mm2 numerical slivers are steeper); bed-face label pockets have 35-degree sloped ceilings (55-degree overhang). Labels DejaVu Sans Bold, cap 5.2 mm, mirrored on the bed, counters verified open. Explainer follows the ridge-test format. Build plate image: https://drive.google.com/file/d/1k7OGgnu14hGUT8bkqba20YPlgSiNsQ0l/view . Snapmaker U1 plain G-code: https://drive.google.com/file/d/1G-MvxanvJLWIM3Z7hIIu6LFes9I2JFtv/view . Companion PNG: https://drive.google.com/file/d/1wCHN3YC1_OTuGuMXdHzwdDVDFIU0HAmM/view . STLs: https://drive.google.com/file/d/1QxGObpeOJErjdO7XdaO-WSr-bXaox_6X/view . Folder: https://drive.google.com/drive/folders/16-2rYtXNw_5FaSCknUvrow5eSlULdWmn",
+      "image": "review-images/spool-screw-test-v3.jpg",
+      "exportUrl": "https://drive.google.com/file/d/1coyNpLe8CmU44o8opTQ0D6sQAfMcHIzO/view?usp=drive_link&filename=spoolcore_screw_fit_test_v3_P1P_PLA_0.2mm.gcode.3mf",
+      "instructionsUrl": "https://drive.google.com/file/d/1ZLoPMui28Z4C9Av1lWAZ1xORJoVAlvGo/view?usp=drive_link&filename=screw_fit_explainer_v3.pdf",
+      "projectFolder": {
+        "label": "Spool Core Container",
+        "url": "https://drive.google.com/drive/folders/1zx9ZdDt2SV-d5xpO9v31GWsNCaYCW4TI"
+      },
+      "adjusters": [],
+      "notes": "Replaces the hub row spool-screw-test. Short thread-only plate that uses the exact Spool Core v4.0 screw: 4.0 mm pitch, 1.5 mm deep, 30\u00b0 flanks (60\u00b0 overhang upright), overlapping-hull helix, fade-in starting 0.6 mm above the stop over 120\u00b0, 2.0 mm 45\u00b0 male top chamfer, 4.0 mm neck = one pitch = one turn. Checked on these rings in 15\u00b0 steps: zero overlap over the full screw path, and the threads let go 335\u00b0 off the stop (0.93 turn), same as v4.0. Clearance 0.10 mm per face on lid and top is the main pair (0.20 mm gap, the v4.0 default); 0.15 mm is a bracket (the v3.9 clearance), giving four pairings 0.20 / 0.25 / 0.25 / 0.30 mm. Measured min gaps 0.200 / 0.250 / 0.250 / 0.300 mm; a \u22120.10 mm control collides (50.6 mm\u00b3). No ridges and no inner lips. Top: \u00d888.4 \u00d7 3 mm flat stop base (production stop-ring seating face) and a 4 mm neck, 7.0 mm tall, straight \u00d870 bore. Lid: open sleeve \u00d8104 \u00d7 5.2 mm (widened so a 5.2 mm cap label fits on the bed). Labels DejaVu Sans Bold, cap 5.2 mm, mirrored on the bed, counters open, thinnest straight stroke 0.89 mm; pocket ceilings slope 35\u00b0 from flat (55\u00b0 overhang), no flat ceilings. Every real face (\u22651e-4 mm\u00b2) is 60.1\u00b0 or less; slivers over 75\u00b0 are under 1e-5 mm\u00b2. Plate 214 \u00d7 206 \u00d7 7.0 mm, four separate bodies, 6 mm apart. Sliced PLA, 0.2 mm, supports off, 35 layers, on P1P (.gcode.3mf) and U1 (plain .gcode starting with HEADER_BLOCK_START); zero support moves. The slicer flags a little overhang wall and 'bridge' at z \u2248 1.0 mm (the letter-pocket roofs) and a bridge at the lid mouths (z 4.4 mm). Files are in Screw Fit Test / v3 (https://drive.google.com/drive/folders/14oLpIajKQD7jEOZK5f33UNsdXPz548OF), inside the Spool Core project, next to the ridge test. U1 gcode: https://drive.google.com/file/d/1kFNcJvCpnm6xh1frA27j7MXci0m35h8i/view?usp=drive_link&filename=spoolcore_screw_fit_test_v3_U1_PLA_0.2mm.gcode . Companion PNG: https://drive.google.com/file/d/1rLQ7dAT6mMSMke1bTZioIaUV8CF6wl9J/view . Build plate: https://drive.google.com/file/d/1bdfWb4SIPQ17l1FBhJ_x0bYema2g3FtB/view . STLs: https://drive.google.com/file/d/1OxZSKXOAc2RXTBV-O19uNth2_Ct2pwSu/view?usp=drive_link&filename=spoolcore_screw_fit_test_v3_STLs.zip . P1P layer previews: https://drive.google.com/file/d/1uOKJspNAV-d_Og9TlYAY_ebAFzUH_x1y/view . U1 layer previews: https://drive.google.com/file/d/1MbtZ3nxk0trgReFgHMD1LVaMKX7wMFLs/view . He slices these himself.",
       "referenceStandard": false
     },
     {
       "id": "leg-press-fit-test",
       "title": "Leg press-fit test",
+      "project": "GridShelf",
+      "kind": "test",
       "fromBot": "3d Researcher",
       "requestedAt": "2026-11-30T12:35:00-05:00",
       "latestRequest": "Print the leg press-fit plate in PLA at 0.2 mm, supports off: one coupon with five holes (13.85, 13.90, 13.95, 14.00, 14.05 mm) and five labeled pegs (14.15, 14.10, 14.05, 14.00, 13.95 mm across the crush ribs). Labels are on the top as-printed face and read left to right from above; do not auto-arrange. Start with the 14.05 peg in the 13.95 hole. Report whether that default pair fully seated by hand (press, snug, loose, or will not go), any wobble or cracking, and the tightest pair that still fully seated.",
       "status": "ready to test",
+      "image": "review-images/leg-press-fit-test.jpg",
       "exportUrl": "https://drive.google.com/file/d/1KkYlJ_jgmopMlf9zTWWYuPHL9osObYjO/view?usp=drive_link&filename=GridShelf_v63_leg_press_fit_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/1dhl9mC2rv_Llc71lVdTdgPDefTVB9TDZ/view",
+      "projectFolder": {
+        "label": "GridShelf",
+        "url": "https://drive.google.com/drive/folders/1u3lHB_W1b5xuY3-8XBrP4gdudB-b3ifM"
+      },
+      "adjusters": [
+        {
+          "label": "GridShelf designer",
+          "url": "https://htmlpreview.github.io/?https://github.com/mathoose/public-playground/blob/cursor/gridshelf-one-page-4eba/gridshelf/index.html"
+        },
+        {
+          "label": "GridShelf designer (latest file, Drive)",
+          "url": "https://drive.google.com/file/d/18QaiPA1vH5fk2UICfrEgXkhe-Yz3FgpO/view"
+        }
+      ],
       "notes": "GridShelf v6.3 (universal peg standard) 5-hole / 5-peg plate for the modular storage legs. Peg number is the size across the crush ribs, not the 13.40 mm body. Peg length 6.00 mm; holes are through 12.70 mm with a 0.50 mm lead-in. Default / v5 winner is 14.05 in 13.95 (ribs interfere 0.10 mm across, 0.05 mm per side). Labels are debossed 0.5 mm into the top as-printed face, not the bed. Later GridShelf versions (v6.4-v6.6) did not replace this plate. The 3MF was sliced at 0.20 mm Standard @BBL P1P (Bambu PLA Basic profile, 2 walls, 15% infill, supports off, ~42.07 g, 1 h 27 min total); Elegoo PLA is the usual filament. Companion PNG: https://drive.google.com/file/d/1gBvPg3rwXVLdIf3SbjqKzJfnZyqUSil8/view. STLs: https://drive.google.com/file/d/15lsh4j53B8An-zjXt8yEg5MD23d3VXRO/view. Companion peg gauge (default pair only): https://drive.google.com/file/d/1fCd02HhNalkpkkrTgtRdmPNlKH0UInQS/view?usp=drive_link&filename=GridShelf_v63_peg_gauge_P1P_PLA_0.2mm.gcode.3mf. Folder: https://drive.google.com/drive/folders/1spITSRFNzIEw4ht_0l6ystcwqBb9tNoK",
       "referenceStandard": false
     },
     {
       "id": "pin-test",
       "title": "Print-in-place pin test",
+      "project": "Printer Calibration",
+      "kind": "test",
       "fromBot": "3d Modeler",
       "requestedAt": "2026-11-30T13:00:00-05:00",
-      "latestRequest": "Print the pin test plate in PLA at 0.2 mm, supports off, labels on the bed, and do not auto-arrange: one body bar with four full hinge leaves on each side, already assembled. Every pin is a 45° cone in a matching 45° cone socket. Side A (bar label 0.20) has 0.20 mm clearance, side B (bar label 0.15) has 0.15 mm; leaf labels 1.5 / 2.0 / 2.5 / 3.0 are how far the cone reaches into the leaf. Break each leaf free and swing it past 90°. Report for each of the 8 leaves: broke free easily, needed force, or fused, and wobble none, slight or a lot; which side felt better; whether pin flanks, socket ceilings and label pockets printed clean; and which printer you used.",
+      "latestRequest": "Print the pin test plate in PLA at 0.2 mm, supports off, labels on the bed, and do not auto-arrange: one body bar with four full hinge leaves on each side, already assembled. Every pin is a 45\u00b0 cone in a matching 45\u00b0 cone socket. Side A (bar label 0.20) has 0.20 mm clearance, side B (bar label 0.15) has 0.15 mm; leaf labels 1.5 / 2.0 / 2.5 / 3.0 are how far the cone reaches into the leaf. Break each leaf free and swing it past 90\u00b0. Report for each of the 8 leaves: broke free easily, needed force, or fused, and wobble none, slight or a lot; which side felt better; whether pin flanks, socket ceilings and label pockets printed clean; and which printer you used.",
       "status": "ready to test",
+      "image": "review-images/pin-test.jpg",
       "exportUrl": "https://drive.google.com/file/d/14d1sFi0XkCPJsAmpn4nkMKrxqwK26A1M/view?usp=drive_link&filename=PIP_cone_pin_test_v3.2_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/1ldObRjdATnPfYsk_P_bHKRxIYshuOYEr/view",
-      "notes": "v3.2 45° cone pin test (side B clearance changed 0.30 → 0.15 mm at Mattheus' request; side A 0.20), built on the v2 hinge-comb layout (bar + full 3-knuckle leaves on both sides), now with the two sides at different clearances as in the video youtu.be/wFejArLliwg: cone pins on the bar's knuckles point into 45° cone sockets in each leaf knuckle. Knuckle Ø10 with teardrop feet, cone base Ø7.0, half-angle 45°, depths 1.5/2.0/2.5/3.0 mm, 5 mm bar and leaves, plate 77.6 x 67 x 10 mm. Clearance is a normal offset on every mating face (cone flank, cone tip, knuckle ends, barrel edges); measured 0.20 / 0.15 mm, zero overlap, leaves captured (0.28 / 0.21 mm lift play), swing 0–150° clear. Rev 3.1 after the 75° check: in v3 the debossed label pockets had ~0.3 mm-tall ceilings that Orca printed as flat bridges/overhang walls (P1P 16 Bridge + 4 Overhang wall, U1 70 + 208, all over the labels; hinges had none). Pockets are now 0.4 mm deep with a 60° roof (30° overhang, no flat ceiling). Slicer view, every 0.2 mm layer: nothing hangs past the layer below by more than 0.25 mm (51°, one corner where a knuckle foot meets its bed V-groove); hinges, cones and sockets 45°; 0 area beyond 75°. Orca now: 0 Overhang wall and 0 supports on both printers; its remaining Bridge lines (P1P 63, U1 131 blocks) are only the closing layers over the labels, 98% / 97% sitting on plastic, widest gap 0.15 mm. Explainer section 3 'How it slices' shows six layers and two side cuts with every overhang in red and its angle. Labels DejaVu Sans Bold cap 5.6 mm, mirrored on the bed, strokes ≥0.8 mm, counters open. Sliced G-code checked toolpath by toolpath (arcs included): no extrusion crosses or sits in any hinge gap on either printer; same-layer bead gaps A 0.18–0.19 / B 0.13–0.14 mm. Caveat on side B: on the 45° cone flanks the 0.2 mm layer steps of pin and socket meet edge to edge (P1P +0.002 mm, U1 −0.003 mm in plan, since 0.15×√2 = 0.212 is barely over one layer), leaving ~0.08 mm of air only through bead rounding, so B may be stiff or need a snap; ~0.18 mm is the smallest value that keeps the steps clearly apart. Explainer follows the ridge-test format. Snapmaker U1 plain G-code: https://drive.google.com/file/d/1sW-tRFXZr45PEFgOyCghynmsnH7Wn-yA/view . Build plate image: https://drive.google.com/file/d/1v6dsbLK6lF4znuOIY-LgtL1K2jQ_vL_N/view . Companion PNG: https://drive.google.com/file/d/1pcRzv4y4jyC0ITF3lq5n0MkV-Er4G-N-/view . STLs: https://drive.google.com/file/d/1t8ysvdYts5vz0SCbNuF-55XPrWnanKsO/view . Folder: https://drive.google.com/drive/folders/1IOVgRkmxWj7GKSGEGm2M0kK2ME6S0XBb . Replaces the v1 17-coupon pin test (its plate 3MF and zip were trashed). The v2–v2.2 hinge comb (angle 45–70° vs cone depth, 0.15 mm) stays in Drive untouched.",
+      "projectFolder": {
+        "label": "Print-in-Place Pin Test",
+        "url": "https://drive.google.com/drive/folders/1YQi0WpdSS0E3TJk3TfYGQT6Kj0Z8cklD"
+      },
+      "notes": "v3.2 45\u00b0 cone pin test (side B clearance changed 0.30 \u2192 0.15 mm at Mattheus' request; side A 0.20), built on the v2 hinge-comb layout (bar + full 3-knuckle leaves on both sides), now with the two sides at different clearances as in the video youtu.be/wFejArLliwg: cone pins on the bar's knuckles point into 45\u00b0 cone sockets in each leaf knuckle. Knuckle \u00d810 with teardrop feet, cone base \u00d87.0, half-angle 45\u00b0, depths 1.5/2.0/2.5/3.0 mm, 5 mm bar and leaves, plate 77.6 x 67 x 10 mm. Clearance is a normal offset on every mating face (cone flank, cone tip, knuckle ends, barrel edges); measured 0.20 / 0.15 mm, zero overlap, leaves captured (0.28 / 0.21 mm lift play), swing 0\u2013150\u00b0 clear. Rev 3.1 after the 75\u00b0 check: in v3 the debossed label pockets had ~0.3 mm-tall ceilings that Orca printed as flat bridges/overhang walls (P1P 16 Bridge + 4 Overhang wall, U1 70 + 208, all over the labels; hinges had none). Pockets are now 0.4 mm deep with a 60\u00b0 roof (30\u00b0 overhang, no flat ceiling). Slicer view, every 0.2 mm layer: nothing hangs past the layer below by more than 0.25 mm (51\u00b0, one corner where a knuckle foot meets its bed V-groove); hinges, cones and sockets 45\u00b0; 0 area beyond 75\u00b0. Orca now: 0 Overhang wall and 0 supports on both printers; its remaining Bridge lines (P1P 63, U1 131 blocks) are only the closing layers over the labels, 98% / 97% sitting on plastic, widest gap 0.15 mm. Explainer section 3 'How it slices' shows six layers and two side cuts with every overhang in red and its angle. Labels DejaVu Sans Bold cap 5.6 mm, mirrored on the bed, strokes \u22650.8 mm, counters open. Sliced G-code checked toolpath by toolpath (arcs included): no extrusion crosses or sits in any hinge gap on either printer; same-layer bead gaps A 0.18\u20130.19 / B 0.13\u20130.14 mm. Caveat on side B: on the 45\u00b0 cone flanks the 0.2 mm layer steps of pin and socket meet edge to edge (P1P +0.002 mm, U1 \u22120.003 mm in plan, since 0.15\u00d7\u221a2 = 0.212 is barely over one layer), leaving ~0.08 mm of air only through bead rounding, so B may be stiff or need a snap; ~0.18 mm is the smallest value that keeps the steps clearly apart. Explainer follows the ridge-test format. Snapmaker U1 plain G-code: https://drive.google.com/file/d/1sW-tRFXZr45PEFgOyCghynmsnH7Wn-yA/view . Build plate image: https://drive.google.com/file/d/1v6dsbLK6lF4znuOIY-LgtL1K2jQ_vL_N/view . Companion PNG: https://drive.google.com/file/d/1pcRzv4y4jyC0ITF3lq5n0MkV-Er4G-N-/view . STLs: https://drive.google.com/file/d/1t8ysvdYts5vz0SCbNuF-55XPrWnanKsO/view . Folder: https://drive.google.com/drive/folders/1IOVgRkmxWj7GKSGEGm2M0kK2ME6S0XBb . Replaces the v1 17-coupon pin test (its plate 3MF and zip were trashed). The v2\u2013v2.2 hinge comb (angle 45\u201370\u00b0 vs cone depth, 0.15 mm) stays in Drive untouched.",
       "referenceStandard": false
     },
     {
-      "id": "spool-core-lid-v39",
-      "title": "Spool Core lid",
+      "id": "spool-core-v40",
+      "title": "Spool Core v4.0 (lid, top screw, bottom, connector)",
+      "project": "Spool Core",
       "fromBot": "3d Modeler",
-      "requestedAt": "2026-12-03T15:04:00-05:00",
-      "latestRequest": "0.6 mm ridges and a one-turn screw lid.",
+      "requestedAt": "2026-12-06T10:04:00-05:00",
+      "latestRequest": "One-turn screw closing, 0.1 mm screw tolerance, 0.6 mm ridges, all four pieces plus a full plate.",
       "status": "ready to test",
-      "exportUrl": "https://drive.google.com/file/d/1Eu880jTyT94lWihWM670aZjO8fRvbXlT/view?usp=drive_link&filename=spoolcore_v3.9_lid.stl.zip",
-      "instructionsUrl": "https://drive.google.com/file/d/1DU_dRRm6ypDz8xcenFmxWi3tb9_gJRhj/view?usp=drive_link&filename=spoolcore_v3.9_lid.pdf",
+      "image": "review-images/spool-core-v40.jpg",
+      "exportUrl": "https://drive.google.com/file/d/1VSEKdoMSPG4uiEPVa7OA8tzJK4ABzHKN/view?usp=drive_link&filename=spoolcore_v4.0_plate_P1P_PLA_0.2mm.gcode.3mf",
+      "instructionsUrl": "https://drive.google.com/file/d/1DJ3doJmULi2L-NbY5jVFUrB-5uu1K7KX/view?usp=drive_link&filename=spoolcore_v4.0_instructions.pdf",
       "files": [
         {
           "label": "Lid",
-          "url": "https://drive.google.com/file/d/1Eu880jTyT94lWihWM670aZjO8fRvbXlT/view?usp=drive_link"
+          "url": "https://drive.google.com/file/d/1r9sXVsB4_44d5lynNX2kGR2PdS4MwM50/view?usp=drive_link&filename=spoolcore_v4.0_lid_P1P_PLA_0.2mm.gcode.3mf",
+          "p1p3mf": "https://drive.google.com/file/d/1r9sXVsB4_44d5lynNX2kGR2PdS4MwM50/view?usp=drive_link&filename=spoolcore_v4.0_lid_P1P_PLA_0.2mm.gcode.3mf",
+          "u1gcode": "https://drive.google.com/file/d/1F7jGR8RoL59UGiIZ8EBpC5xdHLbDoNIF/view?usp=drive_link&filename=spoolcore_v4.0_lid_U1_PLA_0.2mm.gcode",
+          "stl": "https://drive.google.com/file/d/1I_9T_hBYS6F-SNYPHfxBtpgnL_GiFBYb/view?usp=drive_link&filename=spoolcore_v4.0_lid.stl"
         },
         {
           "label": "Top screw",
-          "url": "https://drive.google.com/file/d/1v4rVJIA0MDJ1XeM7dQR_fxW1133UAPcR/view?usp=drive_link"
+          "url": "https://drive.google.com/file/d/1ZdvymYFJVgzarvcZD6Pj2Nd7uLeh0p0g/view?usp=drive_link&filename=spoolcore_v4.0_top_screw_P1P_PLA_0.2mm.gcode.3mf",
+          "p1p3mf": "https://drive.google.com/file/d/1ZdvymYFJVgzarvcZD6Pj2Nd7uLeh0p0g/view?usp=drive_link&filename=spoolcore_v4.0_top_screw_P1P_PLA_0.2mm.gcode.3mf",
+          "u1gcode": "https://drive.google.com/file/d/1dkIHcQpTruLmkphylXcyBu8WfDcAB7vp/view?usp=drive_link&filename=spoolcore_v4.0_top_screw_U1_PLA_0.2mm.gcode",
+          "stl": "https://drive.google.com/file/d/1wRhpnsR4-x97hgX0tN73RU7FehsNOkdX/view?usp=drive_link&filename=spoolcore_v4.0_top_screw.stl"
+        },
+        {
+          "label": "Bottom",
+          "url": "https://drive.google.com/file/d/1U2pFb7IViLoa8Yers0oJ43DGINl-jJzf/view?usp=drive_link&filename=spoolcore_v4.0_bottom_P1P_PLA_0.2mm.gcode.3mf",
+          "p1p3mf": "https://drive.google.com/file/d/1U2pFb7IViLoa8Yers0oJ43DGINl-jJzf/view?usp=drive_link&filename=spoolcore_v4.0_bottom_P1P_PLA_0.2mm.gcode.3mf",
+          "u1gcode": "https://drive.google.com/file/d/1M8YlKCt-JWSMxhXsx02L3XFu6P00q-uO/view?usp=drive_link&filename=spoolcore_v4.0_bottom_U1_PLA_0.2mm.gcode",
+          "stl": "https://drive.google.com/file/d/1-9VXvTzaC8SYmBx1SP-dSWrUSW_UO530/view?usp=drive_link&filename=spoolcore_v4.0_bottom.stl"
+        },
+        {
+          "label": "Connector",
+          "url": "https://drive.google.com/file/d/1xJo0ZB4v0jL4GUk5gQaBmpeVIldOqtzl/view?usp=drive_link&filename=spoolcore_v4.0_connector_P1P_PLA_0.2mm.gcode.3mf",
+          "p1p3mf": "https://drive.google.com/file/d/1xJo0ZB4v0jL4GUk5gQaBmpeVIldOqtzl/view?usp=drive_link&filename=spoolcore_v4.0_connector_P1P_PLA_0.2mm.gcode.3mf",
+          "u1gcode": "https://drive.google.com/file/d/1AnlE4v85ZEOVefoDsaiDiWonGSSGdsGj/view?usp=drive_link&filename=spoolcore_v4.0_connector_U1_PLA_0.2mm.gcode",
+          "stl": "https://drive.google.com/file/d/1JwkwN3I80FHwkw_8CYNMJV9P_4gwkDNv/view?usp=drive_link&filename=spoolcore_v4.0_connector.stl"
+        },
+        {
+          "label": "Full plate",
+          "url": "https://drive.google.com/file/d/1VSEKdoMSPG4uiEPVa7OA8tzJK4ABzHKN/view?usp=drive_link&filename=spoolcore_v4.0_plate_P1P_PLA_0.2mm.gcode.3mf",
+          "p1p3mf": "https://drive.google.com/file/d/1VSEKdoMSPG4uiEPVa7OA8tzJK4ABzHKN/view?usp=drive_link&filename=spoolcore_v4.0_plate_P1P_PLA_0.2mm.gcode.3mf",
+          "u1gcode": "https://drive.google.com/file/d/1gubdVRvZ_-R6qVx7gc_9G0FuWdJWXXvx/view?usp=drive_link&filename=spoolcore_v4.0_plate_U1_PLA_0.2mm.gcode",
+          "stl": "https://drive.google.com/file/d/1kXr4IxCw2FEBuGXu07xblmXIII-DzwYX/view?usp=drive_link&filename=spoolcore_v4.0_plate.stl"
         },
         {
           "label": "Instructions",
-          "url": "https://drive.google.com/file/d/1DU_dRRm6ypDz8xcenFmxWi3tb9_gJRhj/view?usp=drive_link"
+          "url": "https://drive.google.com/file/d/1DJ3doJmULi2L-NbY5jVFUrB-5uu1K7KX/view?usp=drive_link"
         }
       ],
-      "notes": "Edited the existing v3.6/v3.8 generator. Female clearance 0.15 mm per face (was 0.10). Male clearance 0.15 mm per face (was 0.10). Thread neck 4.0 mm, 1.0 turn at the same 4.0 mm pitch and 30° flanks (was 12.0 mm, 3.0 turns). Ridge bite 0.60 mm on the top plug (was 0.50); fit-plate steps remain 0.30, 0.45, 0.60, 0.75. Lid is watertight, 88.8 × 88.8 × 7.2 mm, steepest downward face 60°. Top is watertight, 88.4 × 88.4 × 18.0 mm, steepest downward face 70° (stop ring). No face over 75°, no islands. Bottom and connector were not rebuilt. Files are in Drive folder Spool Core v3.9 (https://drive.google.com/drive/folders/1xPLWaJ4XS5I_l8KwOkVzTvd0vnrSXGaL), inside Spool Core Container. The lid and top STLs are zipped (one STL each, original name) because a single upload cannot carry the raw mesh. The zip on Drive matches the repo STL byte for byte. Mating top: https://drive.google.com/file/d/1v4rVJIA0MDJ1XeM7dQR_fxW1133UAPcR/view?usp=drive_link&filename=spoolcore_v3.9_top_screw.stl.zip . Overhang map: https://drive.google.com/file/d/1lLUF6Z153rAdgjYIL05Cd6xUZGuZYmRO/view?usp=drive_link&filename=spoolcore_v3.9_overhang_map.png . He slices these himself.",
+      "projectFolder": {
+        "label": "Spool Core Container",
+        "url": "https://drive.google.com/drive/folders/1zx9ZdDt2SV-d5xpO9v31GWsNCaYCW4TI"
+      },
+      "adjusters": [
+        {
+          "label": "Spool Core designer (latest, Drive)",
+          "url": "https://drive.google.com/file/d/1IieA1mIJYhEfTUmNiWX9uO_hazWcyZY9/view"
+        }
+      ],
+      "notes": "Rebuilt from the v3.9 settings with a new v4.0 generator. All four pieces (lid, top screw, bottom, connector) plus a full plate, each with STL, P1P .gcode.3mf and U1 .gcode. Screw: 4.0 mm pitch, 30\u00b0 flanks, 4.0 mm neck = one pitch = one turn (v3.8 was 12 mm, 3 turns). Checked on the real geometry in 15\u00b0 steps: no overlap over the full 360\u00b0, and the threads let go 335\u00b0 off the stop ring (0.93 turn), so it closes in under one turn. Clearance back to 0.10 mm per face on both lid and top (v3.9 used 0.15); the one-turn neck needed no extra slack. Ridge bite 0.60 mm on every plug (bottom and connector were 0.50), tip \u00d8 83.20 in the 82 mm core; connector ridge roots now bury 0.54 mm into the stop ring. Bottom label BASE 82 caps raised from 4.0 to 5.2 mm so the thinnest stroke is 0.96 mm (was about 0.74); lid label LID is 0.96 mm. Top screw and connector have open bores and no bed label, as in v3.8/v3.9. Sizes (mm): lid 88.7 \u00d7 88.7 \u00d7 7.2, top 88.4 \u00d7 88.4 \u00d7 18.0, bottom 89.0 \u00d7 89.0 \u00d7 14.4, connector 88.4 \u00d7 88.4 \u00d7 26.0, plate 185.7 \u00d7 185.9. Steepest downward face: lid 60\u00b0, top 70\u00b0, bottom 55\u00b0, connector 70\u00b0. No face over 75\u00b0, no islands, zero support in P1P and U1 slices; the only bridge-flagged layers are the 55\u00b0 sloped letter roofs in the label pockets. Files are in Drive folder Spool Core v4.0 (https://drive.google.com/drive/folders/1pbUXAQldb5ZxwPHQt_Un6xkuIOsa5Z6l), inside Spool Core Container; images are in its Previews subfolder. Latest designer replaced in Print Hub root. Overhang map: https://drive.google.com/file/d/10DvKvyJWmyn4H1pvXqSDEBnYb8IwmawM/view?usp=drive_link&filename=spoolcore_v4.0_overhang_map.png . He slices these himself.",
       "referenceStandard": false
     }
   ]

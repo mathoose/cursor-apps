@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Honeymoon Directory</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Honeymoon">
+<meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0f2a2e">
+<link rel="icon" href="app-icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="app-icon.svg">
+<link rel="stylesheet" href="../apps-shell.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="styles.css?v=1">
+</head><body>
+<header>
+<a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+<div><h1>Honeymoon Directory</h1><p>Lisbon &amp; Sintra · Apr 18–23, 2027 · hotel prices Dec 5, 2026 snapshot</p></div>
+</header>
+<nav class="tabs"><button id="tabDir" class="on">Directory</button><button id="tabRank">Ranking</button></nav>
+<main id="directoryView">
+<button id="reviewBtn" class="review-cta">▶ Review the cards <span id="reviewCount"></span></button>
+<input id="search" type="search" placeholder="Search places, cafés, hotels…" aria-label="Search">
+<div id="toggles" class="toggles"></div>
+<div id="map" aria-label="Map of honeymoon places and stays"></div>
+<p class="hint">Tap a pin or row for details, reels and booking links. Notes, favorites and reviewed marks save on this phone/browser only — they don't sync with the Muse space.</p>
+<div id="list"></div>
+<button id="resetReviewed" class="ghost">Reset reviewed cards</button>
+</main>
+<main id="rankingView" hidden><h2>Favorite ranking</h2><p class="hint">Use ↑ ↓ to order favorites. Favorite places from the directory or cards.</p><div id="ranking"></div></main>
+<section id="slider" hidden>
+<div class="slider-head"><button id="backDir" class="ghost">← Back to directory</button><strong id="sliderTitle">Review cards</strong></div>
+<div id="card"></div>
+<div class="bottom-dock review-bar">
+<button id="prevBtn">‹ Prev</button><span id="counter"></span><button id="nextBtn" class="next">Next card ›</button>
+</div>
+</section>
+<div id="detail" hidden></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="data.js?v=1"></script><script src="app.js?v=1"></script>
+<script src="../apps-backup.js"></script><script src="../apps-photo-picker.js"></script><script src="../apps-shell.js" defer></script>
+</body></html>

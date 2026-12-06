@@ -152,7 +152,88 @@ h1 {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
-.row.is-open > .row-head { background: rgba(255, 255, 255, 0.035); }
+.row.is-open > .row-head,
+.row.is-open > .row-face { background: rgba(255, 255, 255, 0.035); }
+.row-face {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0 4px 6px;
+}
+.row-stack {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.row.has-shot .row-head {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 2px 8px 2px 2px;
+}
+.row-stack .fit-file {
+  align-self: flex-start;
+  margin: 0 8px 4px 2px;
+  color: var(--mint);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  touch-action: manipulation;
+}
+.review-shot {
+  flex: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4f6fb;
+  display: block;
+}
+.project-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0 4px 6px;
+}
+.project-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 2px 8px 2px 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.project-card:not(.is-collapsed) .project-toggle .row-chev { transform: rotate(90deg); }
+.project-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 10px 8px 12px;
+}
+.project-head + .row,
+.project-tools + .row { border-top: 1px solid var(--line); }
+.project-card.is-collapsed .project-tools,
+.project-card.is-collapsed > .row { display: none; }
+.review-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
 .row-link {
   display: flex;
   align-items: center;
@@ -270,6 +351,25 @@ h1 {
   min-height: 32px;
   display: inline-flex;
   align-items: center;
+}
+.file-links.has-tools {
+  align-items: center;
+  gap: 8px;
+}
+.file-links a.chip {
+  color: var(--text);
+  text-decoration: none;
+  min-height: 40px;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  white-space: normal;
 }
 .row-body .change {
   color: var(--text);

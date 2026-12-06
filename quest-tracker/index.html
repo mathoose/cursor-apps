@@ -12,7 +12,7 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="topbar">
@@ -29,14 +29,19 @@
     <div id="favBanner" class="banner" hidden></div>
     <div id="error" class="banner banner-error" hidden></div>
 
-    <section class="card">
-      <h2>Best deals today</h2>
+    <section class="card hero-card">
       <div id="summary" class="summary"></div>
-      <ol id="bestList" class="best-list"></ol>
+      <div id="bestList" class="deal-row"></div>
     </section>
 
     <section class="card">
-      <h2>Price per bar over time</h2>
+      <h2>★ Favorites — today vs lows</h2>
+      <div class="chart-box fav-chart-box"><canvas id="favChart"></canvas></div>
+      <p class="note" id="favChartNote"></p>
+    </section>
+
+    <section class="card">
+      <h2>Price history</h2>
       <label class="field">Flavor
         <select id="chartPick"></select>
       </label>
@@ -45,14 +50,29 @@
     </section>
 
     <section class="card">
-      <h2>All 12-packs</h2>
+      <div class="section-head">
+        <h2>All 12-packs</h2>
+        <div class="view-toggle" role="tablist" aria-label="View">
+          <button id="viewList" class="on" type="button">List</button>
+          <button id="viewSlider" type="button">Slider</button>
+        </div>
+      </div>
       <div class="filters">
         <input type="search" id="q" placeholder="Search flavor…" autocomplete="off" />
         <select id="lineFilter"><option value="">All lines</option></select>
         <label class="chk"><input type="checkbox" id="favOnly" /> ★ only</label>
         <label class="chk"><input type="checkbox" id="dealOnly" /> ≤ $2 only</label>
       </div>
-      <p class="legend"><span class="pill good">≤ $2.00</span><span class="pill mid">$2.01–2.25</span><span class="pill bad">&gt; $2.25</span> per bar · tap a header to sort</p>
+      <div id="sliderView" hidden>
+        <div id="sliderCard" class="slider-card"></div>
+        <div class="slider-nav">
+          <button id="sliderPrev" type="button">‹ Prev</button>
+          <span id="sliderCount"></span>
+          <button id="sliderNext" class="primary" type="button">Next ›</button>
+        </div>
+      </div>
+      <div id="listView">
+      <p class="legend"><span class="pill good">≤ $2</span><span class="pill mid">≤ $2.25</span><span class="pill bad">&gt; $2.25</span> /bar</p>
       <div class="table-scroll">
         <table id="tbl">
           <thead>
@@ -68,18 +88,16 @@
           <tbody id="tbody"></tbody>
         </table>
       </div>
-      <p class="note">S&amp;S = Subscribe &amp; Save (5% / 15% with 5+ subscriptions), shown per bar when Amazon offers it. "Low seen" is the lowest per-bar price in this app's daily history. Camel = camelcamelcamel all-time low/avg (obvious data errors hidden).</p>
+      <p class="note">S&amp;S 15% per bar · Low seen = lowest in daily history.</p>
+      </div>
     </section>
 
-    <section class="card note-card">
-      <h2>About the data</h2>
-      <p class="note">Prices come from Amazon US product pages, read once a day and appended to <code>data/prices.csv</code>. Amazon prices change during the day, so tap through before buying. Unavailable packs are left out.</p>
-    </section>
+    <p class="note foot">Amazon US, checked daily — tap through before buying.</p>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

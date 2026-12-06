@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v45 -->
+<!-- build: coffee-drinks-map-v56 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=31" />
+  <link rel="stylesheet" href="styles.css?v=41" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -31,8 +31,8 @@
         <button type="button" class="icon-btn" id="home-cog" aria-label="Settings">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
         </button>
-        <button type="button" class="pill-btn" id="pick-review">Review</button>
-        <button type="button" class="pill-btn" id="home-map">Map</button>
+        <button type="button" class="pill-btn" id="pick-review">🃏 Review</button>
+        <button type="button" class="pill-btn" id="home-map">🗺️ Map</button>
       </div>
     </header>
     <div class="page-body">
@@ -42,22 +42,41 @@
         <input type="search" id="home-search" placeholder="Search places…" autocomplete="off" enterkeyhint="search" />
       </label>
       <div class="chip-row wrap" id="home-filters" role="tablist" aria-label="Show">
-        <button type="button" class="chip active" data-home-filter="open" role="tab" aria-selected="true">Open now</button>
-        <button type="button" class="chip" data-home-filter="near" role="tab" aria-selected="false">Near me</button>
+        <button type="button" class="chip active" data-home-filter="open" role="tab" aria-selected="true">🟢 Open now</button>
+        <button type="button" class="chip" data-home-filter="near" role="tab" aria-selected="false">📍 Near me</button>
         <button type="button" class="chip" data-home-filter="coffee" role="tab" aria-selected="false">☕ Coffee</button>
         <button type="button" class="chip" data-home-filter="food" role="tab" aria-selected="false">🍽️ Food</button>
         <button type="button" class="chip" data-home-filter="drinks" role="tab" aria-selected="false">🍺 Drinks</button>
-        <button type="button" class="chip" data-home-filter="all" role="tab" aria-selected="false">All</button>
-        <button type="button" class="chip" data-home-filter="been" role="tab" aria-selected="false">Been</button>
-        <button type="button" class="chip" data-home-filter="unseen" role="tab" aria-selected="false">Not yet</button>
+        <button type="button" class="chip" data-home-filter="all" role="tab" aria-selected="false">✨ All</button>
+        <button type="button" class="chip" data-home-filter="been" role="tab" aria-selected="false">✅ Been</button>
+        <button type="button" class="chip" data-home-filter="unseen" role="tab" aria-selected="false">👀 Not yet</button>
       </div>
-      <button type="button" class="find-launch" id="home-find">Help me make a plan</button>
+      <div class="chip-row wrap" id="home-quick" aria-label="Quick filters">
+        <button type="button" class="chip" data-quick="savory" aria-pressed="false">🧂 Savory</button>
+        <button type="button" class="chip" data-quick="sweet" aria-pressed="false">🍰 Sweet</button>
+        <button type="button" class="chip" data-quick="sitdown" aria-pressed="false">🪑 Sit down</button>
+        <button type="button" class="chip" data-quick="takeout" aria-pressed="false">🥡 Take out</button>
+      </div>
+      <div class="home-view-toggle" id="home-view" role="tablist" aria-label="View">
+        <button type="button" class="active" data-home-view="maplist" role="tab" aria-selected="true">🗺️ Map + List</button>
+        <button type="button" data-home-view="slider" role="tab" aria-selected="false">🃏 Slider</button>
+      </div>
+      <div id="home-slider" hidden>
+        <div id="home-slider-card"></div>
+        <div class="review-nav home-slider-nav">
+          <button type="button" id="home-slider-prev">Prev</button>
+          <span class="review-count" id="home-slider-count" aria-live="polite"></span>
+          <button type="button" id="home-slider-next" class="review-next">Next</button>
+        </div>
+      </div>
+      <button type="button" class="find-launch" id="home-find">🧭 Help me make a plan</button>
       <p class="home-lead" id="home-lead">Open right now. Near me sorts by walk.</p>
       <div class="place-list" id="home-list"></div>
       <p class="home-links">
         <button type="button" id="home-here">I’m here</button>
         <button type="button" id="pick-saved">Places to try</button>
         <button type="button" id="pick-decide">Decide</button>
+        <button type="button" id="pick-eat-slider">Find food cards</button>
         <button type="button" id="pick-eat">All places</button>
         <button type="button" id="pick-coffee">Cafes</button>
       </p>
@@ -70,12 +89,17 @@
         <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
       </button>
       <div class="page-titles">
-        <h1>Review</h1>
+        <h1 id="review-title">Review</h1>
         <p class="sub" id="review-sub">New places</p>
       </div>
       <button type="button" class="pill-btn" id="review-export">Export places</button>
     </header>
     <div class="page-body">
+      <div class="chip-row wrap" id="slider-modes" role="tablist" aria-label="Card slider mode">
+        <button type="button" class="chip active" data-slider-mode="review" role="tab" aria-selected="true">To review</button>
+        <button type="button" class="chip" data-slider-mode="eat" role="tab" aria-selected="false">🍽️ Find food</button>
+        <button type="button" class="chip" data-slider-mode="ranked" role="tab" aria-selected="false">⭐ Ranked</button>
+      </div>
       <div class="chip-row wrap" id="review-filters" role="tablist" aria-label="Category">
         <button type="button" class="chip active" data-review-filter="all">All</button>
         <button type="button" class="chip" data-review-filter="food">🍽️ Food</button>
@@ -89,17 +113,24 @@
       <div id="review-deck">
         <div id="review-map" class="review-map" aria-hidden="true"></div>
         <div id="review-card"></div>
-        <div class="review-actions">
+        <div class="review-actions" id="review-actions">
           <button type="button" data-decision="skip">Skip</button>
           <button type="button" data-decision="maybe">Maybe</button>
           <button type="button" class="review-add" data-decision="add">Add</button>
         </div>
+        <div class="review-actions" id="eat-actions" hidden>
+          <button type="button" data-eat-action="pass">Pass</button>
+          <button type="button" data-eat-action="want">👀 Want to try</button>
+          <button type="button" class="review-add" data-eat-action="fav">⭐ Favorite</button>
+        </div>
         <div class="review-nav">
-          <button type="button" id="review-prev">Previous</button>
-          <button type="button" id="review-next">Next</button>
+          <button type="button" id="review-prev">Prev</button>
+          <span class="review-count" id="review-count" aria-live="polite"></span>
+          <button type="button" id="review-next" class="review-next">Next</button>
         </div>
       </div>
       <p class="empty-state" id="review-empty" hidden>Nothing left in this pile.</p>
+      <div id="ranked-list" hidden></div>
     </div>
   </section>
 
@@ -132,6 +163,7 @@
         <p class="find-hint" id="find-locate-status"></p>
         <div id="find-hood-map" class="find-hood-map"></div>
         <div class="find-hood-tools">
+          <span class="find-hood-hint">👆 Tap map to highlight</span>
           <button type="button" class="text-btn" id="find-hood-clear" disabled>Clear all</button>
         </div>
         <div id="find-hood-list" class="find-hood-list"></div>
@@ -160,10 +192,11 @@
           <button type="button" class="btn-primary" id="find-when-next">See places</button>
         </div>
       </div>
-      <div id="find-step-results" class="map-expanded" hidden>
+      <div id="find-step-results" hidden>
         <div class="find-results-bar">
+          <button type="button" class="find-back-btn" id="find-results-back">‹ Back</button>
           <p class="find-hint" id="find-results-lead"></p>
-          <button type="button" class="text-btn" id="find-edit">Edit</button>
+          <button type="button" class="text-btn" id="find-edit">✏️ Edit plan</button>
         </div>
         <div class="find-results-when">
           <select id="find-results-day" aria-label="Day"></select>
@@ -173,10 +206,19 @@
         <div class="find-results-when">
           <button type="button" class="text-btn" id="find-results-now">Now</button>
           <button type="button" class="text-btn" id="find-show-closed" aria-pressed="false">Show closed</button>
-          <button type="button" class="text-btn" id="find-map-toggle" aria-pressed="true">Show list</button>
+          <button type="button" class="text-btn" id="find-map-toggle" aria-pressed="false">🗺️ Expand map</button>
+          <button type="button" class="text-btn" id="find-slider-toggle" aria-pressed="false">🃏 Slider view</button>
         </div>
         <div id="find-results-map" class="find-results-map"></div>
         <div id="find-results-list" class="place-list find-results-list"></div>
+        <div id="find-slider" hidden>
+          <div id="find-slider-card"></div>
+          <div class="home-slider-nav">
+            <button type="button" class="btn-ghost" id="find-slider-prev">Prev</button>
+            <span id="find-slider-count"></span>
+            <button type="button" class="btn-primary" id="find-slider-next">Next</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -267,8 +309,8 @@
         <button type="button" class="chip" data-filter="hh" role="tab" aria-selected="false">Happy hour</button>
         <button type="button" class="chip" data-filter="lunch" role="tab" aria-selected="false">Lunch</button>
         <button type="button" class="chip" data-filter="dinner" role="tab" aria-selected="false">Dinner</button>
-        <button type="button" class="chip" data-filter="been" role="tab" aria-selected="false">Been</button>
-        <button type="button" class="chip" data-filter="unseen" role="tab" aria-selected="false">Not yet</button>
+        <button type="button" class="chip" data-filter="been" role="tab" aria-selected="false">✅ Been</button>
+        <button type="button" class="chip" data-filter="unseen" role="tab" aria-selected="false">👀 Not yet</button>
       </div>
       <div id="map-eat" class="map" role="application" aria-label="Food and drinks map"></div>
       <div class="list-view" data-list-view hidden>
@@ -472,19 +514,19 @@
       <button type="button" class="btn-here" id="detail-here">
         <span class="here-now-dot" aria-hidden="true"></span>I’m here · log my order
       </button>
-      <div class="detail-hh-row" id="detail-hh-row" hidden>
-        <p class="detail-hh" id="detail-hh"></p>
-        <button type="button" class="text-btn" id="detail-hh-link">Happy hour page</button>
+      <div class="hh-card" id="detail-hh-row" hidden>
+        <div id="detail-hh"></div>
       </div>
       <div class="detail-visits" id="detail-visits" hidden></div>
       <div class="detail-hours" id="detail-hours" hidden></div>
-      <div id="detail-map" class="place-mini-map" hidden></div>
       <p class="detail-desc" id="detail-desc"></p>
+      <div class="detail-sources" id="detail-sources" hidden></div>
       <label class="personal-note">Your note
         <textarea id="detail-note" maxlength="240" rows="2" placeholder="A short note, just on this phone"></textarea>
       </label>
       <button type="button" class="been-toggle" id="detail-been" aria-pressed="false">I’ve been there</button>
       <p class="been-date" id="detail-been-date" hidden></p>
+      <div id="detail-map" class="place-mini-map" hidden></div>
       <a class="btn-primary maps-link" id="detail-maps" target="_blank" rel="noopener">Open in Maps</a>
     </div>
   </div>
@@ -564,7 +606,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=36" defer></script>
+  <script src="app.js?v=47" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

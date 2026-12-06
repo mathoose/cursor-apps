@@ -39,7 +39,13 @@
         "open": "8:00 AM",
         "close": "6:00 PM"
       }
-    }
+    },
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DV6KpqiEb2w/",
+        "author": "milliephanatic"
+      }
+    ]
   },
   {
     "id": "ants-pants-cafe",
@@ -170,7 +176,13 @@
     "cuisine": "Bagels",
     "description": "Bagel sandwiches inside Billy Penn Studios. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "brown-street-coffee",
@@ -306,7 +318,7 @@
   {
     "id": "cambridge-street-coffee",
     "name": "Cambridge Street Coffee House",
-    "neighborhood": "Fairmount",
+    "neighborhood": "Francisville",
     "address": "1733 Ridge Ave, Philadelphia, PA 19130",
     "lat": 39.971446,
     "lng": -75.165697,
@@ -343,7 +355,13 @@
         "open": "8:00 AM",
         "close": "6:00 PM"
       }
-    }
+    },
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DcHEmSbJrnA/",
+        "author": "berryinthebrotherly"
+      }
+    ]
   },
   {
     "id": "chapterhouse",
@@ -474,7 +492,13 @@
     "phone": "+1-267-270-9731",
     "cuisine": "Coffee Shop",
     "osmId": "node/12228584501",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DboPKYxJl8Z/",
+        "author": "wanderingpassports_"
+      }
+    ]
   },
   {
     "id": "cuor-di-caffe",
@@ -781,7 +805,13 @@
         "open": "7:00 AM",
         "close": "3:00 PM"
       }
-    }
+    },
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DV6KpqiEb2w/",
+        "author": "milliephanatic"
+      }
+    ]
   },
   {
     "id": "forin-south",
@@ -823,7 +853,13 @@
         "open": "8:00 AM",
         "close": "3:00 PM"
       }
-    }
+    },
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DV6KpqiEb2w/",
+        "author": "milliephanatic"
+      }
+    ]
   },
   {
     "id": "function-coffee-labs",
@@ -1409,7 +1445,17 @@
     },
     "phone": "+1 267-800-7200",
     "osmId": "node/10896228920",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXE21oIkSHH/",
+        "author": "berryinthebrotherly"
+      }
+    ]
   },
   {
     "id": "la-colombe-fishtown",
@@ -1583,7 +1629,17 @@
         "open": "7:00 AM",
         "close": "5:00 PM"
       }
-    }
+    },
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/Db891VEpoJX/",
+        "author": "berryinthebrotherly"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DcHEmSbJrnA/",
+        "author": "berryinthebrotherly"
+      }
+    ]
   },
   {
     "id": "la-petite-tasse",
@@ -1932,7 +1988,13 @@
         "open": "8:00 AM",
         "close": "6:00 PM"
       }
-    }
+    },
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DLfH4ggRIez/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "id": "madis-university-city",
@@ -2019,7 +2081,13 @@
     },
     "cuisine": "Coffee Shop",
     "osmId": "node/11899305069",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "id": "menagerie-old-city",
@@ -2065,7 +2133,13 @@
     "phone": "+1-510-835-8000",
     "cuisine": "Coffee Shop",
     "osmId": "node/3042654512",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "id": "milkcrate-fishtown",
@@ -2323,7 +2397,13 @@
     "phone": "+1-215-629-9292",
     "cuisine": "Coffee Shop",
     "osmId": "node/3026099184",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DboPKYxJl8Z/",
+        "author": "wanderingpassports_"
+      }
+    ]
   },
   {
     "id": "one-shot-coffee",
@@ -2369,7 +2449,21 @@
     "phone": "+1 215-627-1620",
     "cuisine": "Coffee Shop",
     "osmId": "node/12068595226",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DYcPWS5xOo2/",
+        "author": "momosandler"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DboPKYxJl8Z/",
+        "author": "wanderingpassports_"
+      }
+    ]
   },
   {
     "id": "ox-coffee",
@@ -2600,7 +2694,13 @@
         "close": "5:00 PM"
       }
     },
-    "osmId": "node/8132980317"
+    "osmId": "node/8132980317",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "id": "reanimator-fishtown",
@@ -2859,7 +2959,13 @@
         "open": "7:00 AM",
         "close": "2:00 PM"
       }
-    }
+    },
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DVWTncljuzg/",
+        "author": "phillybrandgirl"
+      }
+    ]
   },
   {
     "id": "rival-bros-jefferson",
@@ -3164,7 +3270,13 @@
     },
     "cuisine": "Coffee Shop",
     "osmId": "way/1125503903",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DY9j5BjBnye/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "id": "sandpiper-cafe",
@@ -3250,7 +3362,13 @@
     "cuisine": "Deli",
     "description": "Breakfast sandwich on an English muffin. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "schmear-passyunk",
@@ -3514,7 +3632,25 @@
         "open": "8:00 AM",
         "close": "6:00 PM"
       }
-    }
+    },
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DJHKCIqRPzd/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXE21oIkSHH/",
+        "author": "berryinthebrotherly"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DboPKYxJl8Z/",
+        "author": "wanderingpassports_"
+      }
+    ]
   },
   {
     "id": "the-ground-gotham",
@@ -3556,12 +3692,30 @@
         "open": "8:00 AM",
         "close": "4:00 PM"
       }
-    }
+    },
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DJHKCIqRPzd/",
+        "author": "koryaversa"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXE21oIkSHH/",
+        "author": "berryinthebrotherly"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DboPKYxJl8Z/",
+        "author": "wanderingpassports_"
+      }
+    ]
   },
   {
     "id": "three-graces-coffee",
     "name": "Three Graces Coffee Co.",
-    "neighborhood": "East Passyunk",
+    "neighborhood": "Queen Village",
     "address": "719 E Passyunk Ave, Philadelphia, PA 19147",
     "lat": 39.939879,
     "lng": -75.151379,
@@ -3686,7 +3840,13 @@
     "phone": "+1-267-469-0038",
     "cuisine": "Coffee Shop",
     "osmId": "node/12461599432",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DV6KpqiEb2w/",
+        "author": "milliephanatic"
+      }
+    ]
   },
   {
     "id": "two-persons",
@@ -3867,7 +4027,13 @@
     "phone": "+1-215-419-5052",
     "cuisine": "Coffee Shop",
     "osmId": "node/9385011517",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C-QFQ1SRZo7/",
+        "author": "foodbythegram"
+      }
+    ]
   },
   {
     "id": "vessel",
@@ -4084,12 +4250,22 @@
     },
     "phone": "+1 267-773-8081",
     "osmId": "way/1314520670",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DV6KpqiEb2w/",
+        "author": "milliephanatic"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DcHEmSbJrnA/",
+        "author": "berryinthebrotherly"
+      }
+    ]
   },
   {
     "id": "3js",
     "name": "3J's Cafe",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "317 Market Street",
     "lat": 39.950418,
     "lng": -75.146297,
@@ -4138,7 +4314,7 @@
   {
     "id": "alamousse",
     "name": "A La Mousse",
-    "neighborhood": "",
+    "neighborhood": "Chinatown",
     "address": "145 North 11th Street",
     "lat": 39.9553873,
     "lng": -75.1573713,
@@ -4185,7 +4361,7 @@
   {
     "id": "alchemy",
     "name": "Alchemy Coffee — 21st St",
-    "neighborhood": "",
+    "neighborhood": "Rittenhouse",
     "address": "119 South 21st Street",
     "lat": 39.9511208,
     "lng": -75.1755697,
@@ -4226,12 +4402,18 @@
     "cuisine": "Coffee Shop",
     "osmId": "node/13297034679",
     "osmVerified": "2026-11-29",
-    "instagram": "https://www.instagram.com/alchemycoffee215/"
+    "instagram": "https://www.instagram.com/alchemycoffee215/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DZ3S25ZGh1g/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "id": "alifbrewminimarket",
     "name": "Alif Brew & Mini Market",
-    "neighborhood": "",
+    "neighborhood": "Cedar Park",
     "address": "4501 Baltimore Avenue",
     "lat": 39.9491631,
     "lng": -75.2131402,
@@ -4239,12 +4421,18 @@
     "instagramUrl": "",
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — verify before visiting.",
-    "hours": {}
+    "hours": {},
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DX5HNGUJmx4/",
+        "author": "t.pierve"
+      }
+    ]
   },
   {
     "id": "anthonysitalianchocolate",
     "name": "Anthony's Italian Coffee & Chocolate House",
-    "neighborhood": "",
+    "neighborhood": "Bella Vista",
     "address": "903 South 9th Street",
     "lat": 39.938851,
     "lng": -75.157766,
@@ -4290,7 +4478,7 @@
   {
     "id": "aroma",
     "name": "Aroma Bakery & Coffee",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "160 North 3rd Street",
     "lat": 39.9538302,
     "lng": -75.1449906,
@@ -4336,7 +4524,7 @@
   {
     "id": "avril50",
     "name": "Avril 50",
-    "neighborhood": "",
+    "neighborhood": "University City",
     "address": "3406 Sansom Street",
     "lat": 39.95345,
     "lng": -75.192535,
@@ -4390,12 +4578,14 @@
     "phone": "+1 215-964-9974",
     "cuisine": "Coffee Shop",
     "osmId": "node/5595449225",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "closed": "permanently",
+    "closedNote": "Rittenhouse Ramblings reported Bagels & Co. at 1526 Sansom St quietly closed amid parent company Glu Hospitality challenges; listing information also marks this branch Permanently Closed. Other Bagels & Co. branches remain open."
   },
   {
     "id": "blackturtle",
     "name": "Black Turtle Coffee",
-    "neighborhood": "",
+    "neighborhood": "Rittenhouse",
     "address": "2100 Chestnut Street",
     "lat": 39.9521965,
     "lng": -75.1755702,
@@ -4440,7 +4630,7 @@
   {
     "id": "buzz",
     "name": "Buzz Cafe",
-    "neighborhood": "",
+    "neighborhood": "Kensington",
     "address": "1800 North Howard Street",
     "lat": 39.9774003,
     "lng": -75.1350262,
@@ -4461,7 +4651,9 @@
     "instagramUrl": "",
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — verify before visiting.",
-    "hours": {}
+    "hours": {},
+    "closed": "permanently",
+    "closedNote": "Hidden until identified — could not verify a Philadelphia location."
   },
   {
     "id": "excellence",
@@ -4479,7 +4671,7 @@
   {
     "id": "lamaude",
     "name": "Cafe La Maude",
-    "neighborhood": "",
+    "neighborhood": "Northern Liberties",
     "address": "816 North 4th Street",
     "lat": 39.9642631,
     "lng": -75.1445163,
@@ -4512,12 +4704,22 @@
     "phone": "+1-267-318-7869",
     "cuisine": "French",
     "osmId": "way/1141832479",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DWbUJzXgHTN/",
+        "author": "theshainalevin"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      }
+    ]
   },
   {
     "id": "ole",
     "name": "Cafe Ole",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "147 North 3rd Street",
     "lat": 39.9535265,
     "lng": -75.1448286,
@@ -4563,7 +4765,7 @@
   {
     "id": "pendawa",
     "name": "Cafe Pendawa",
-    "neighborhood": "",
+    "neighborhood": "Newbold",
     "address": "South Mole Street",
     "lat": 39.9297138,
     "lng": -75.1713926,
@@ -4578,7 +4780,7 @@
   {
     "id": "squareone",
     "name": "Cafe Square One",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "311 Market Street",
     "lat": 39.950396,
     "lng": -75.1460394,
@@ -4623,7 +4825,7 @@
   {
     "id": "walnut",
     "name": "Cafe Walnut",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "703 Walnut Street",
     "lat": 39.948017,
     "lng": -75.1528374,
@@ -4669,7 +4871,7 @@
   {
     "id": "lutecia",
     "name": "Café Lutecia",
-    "neighborhood": "",
+    "neighborhood": "Fitler Square",
     "address": "2301 Lombard Street",
     "lat": 39.946557,
     "lng": -75.179609,
@@ -4710,7 +4912,7 @@
   {
     "id": "capricciocretpark",
     "name": "Capriccio Cafe and Bar at Cret Park",
-    "neighborhood": "",
+    "neighborhood": "Fairmount",
     "address": "110 North 16th Street",
     "lat": 39.955436,
     "lng": -75.1665004,
@@ -4757,7 +4959,7 @@
   {
     "id": "cinemug",
     "name": "Cinemug",
-    "neighborhood": "",
+    "neighborhood": "East Passyunk",
     "address": "1607 South Broad Street",
     "lat": 39.93023,
     "lng": -75.1681511,
@@ -4780,12 +4982,14 @@
     "instagramUrl": "",
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — verify before visiting.",
-    "hours": {}
+    "hours": {},
+    "closed": "permanently",
+    "closedNote": "Listing information for Cloud Coffee, the mobile coffee shop at 12th & Norris / 2001 N 13th St, states Operating Status: Permanently Closed."
   },
   {
     "id": "too",
     "name": "Coffee House Too",
-    "neighborhood": "",
+    "neighborhood": "Fishtown",
     "address": "Belgrade Street",
     "lat": 39.9767782,
     "lng": -75.1237378,
@@ -4798,7 +5002,7 @@
   {
     "id": "courdi",
     "name": "Cour di Cafe",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "Market Street",
     "lat": 39.949583,
     "lng": -75.142318,
@@ -4843,7 +5047,7 @@
   {
     "id": "dibrunobros",
     "name": "Di Bruno Bros. Cafe",
-    "neighborhood": "",
+    "neighborhood": "Rittenhouse",
     "address": "Chestnut Street",
     "lat": 39.9515374,
     "lng": -75.1699753,
@@ -4858,7 +5062,7 @@
   {
     "id": "dolcecaffe",
     "name": "Dolce & Caffe",
-    "neighborhood": "",
+    "neighborhood": "Northern Liberties",
     "address": "708 North 2nd Street",
     "lat": 39.962218,
     "lng": -75.1413908,
@@ -4882,12 +5086,14 @@
     "instagramUrl": "",
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — verify before visiting.",
-    "hours": {}
+    "hours": {},
+    "closed": "permanently",
+    "closedNote": "Listing information at 1447 N American St states Operating Status: Permanently Closed, despite activity/events in spring 2025, indicating closure after that."
   },
   {
     "id": "frieda",
     "name": "FRIEDA",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "320 Walnut Street",
     "lat": 39.9471048,
     "lng": -75.147055,
@@ -4933,7 +5139,7 @@
   {
     "id": "fitz4th",
     "name": "Fitz on 4th",
-    "neighborhood": "",
+    "neighborhood": "Queen Village",
     "address": "743 South 4th Street",
     "lat": 39.9391202,
     "lng": -75.1496669,
@@ -4971,7 +5177,7 @@
   {
     "id": "fitzwater",
     "name": "Fitzwater Cafe",
-    "neighborhood": "",
+    "neighborhood": "Bella Vista",
     "address": "728 South 7th Street",
     "lat": 39.9405146,
     "lng": -75.1546003,
@@ -5016,7 +5222,7 @@
   {
     "id": "getagatocat",
     "name": "Get a Gato Cat Café",
-    "neighborhood": "",
+    "neighborhood": "Bella Vista",
     "address": "638 Christian Street",
     "lat": 39.9379475,
     "lng": -75.1547374,
@@ -5076,7 +5282,7 @@
   {
     "id": "greenland",
     "name": "Greenland Café",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "North 9th Street",
     "lat": 39.9550207,
     "lng": -75.1541961,
@@ -5091,7 +5297,7 @@
   {
     "id": "gryphon",
     "name": "Gryphon Cafe",
-    "neighborhood": "",
+    "neighborhood": "Old Kensington",
     "address": "West Oxford Street",
     "lat": 39.9742004,
     "lng": -75.134979,
@@ -5099,12 +5305,18 @@
     "instagramUrl": "",
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — verify before visiting.",
-    "hours": {}
+    "hours": {},
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "id": "highergrounds",
     "name": "Higher Grounds Cafe",
-    "neighborhood": "",
+    "neighborhood": "Northern Liberties",
     "address": "631 North 3rd Street",
     "lat": 39.9621018,
     "lng": -75.1430344,
@@ -5120,7 +5332,7 @@
   {
     "id": "jacobs",
     "name": "Jacob's Cafe",
-    "neighborhood": "",
+    "neighborhood": "Center City East",
     "address": "North 12th Street",
     "lat": 39.953338,
     "lng": -75.159423,
@@ -5133,7 +5345,7 @@
   {
     "id": "knockbox",
     "name": "Knockbox Cafe",
-    "neighborhood": "",
+    "neighborhood": "Spruce Hill",
     "address": "405 South 45th Street",
     "lat": 39.9514588,
     "lng": -75.2123237,
@@ -5146,7 +5358,7 @@
   {
     "id": "konditori",
     "name": "Konditori",
-    "neighborhood": "",
+    "neighborhood": "Rittenhouse",
     "address": "40 South 17th Street",
     "lat": 39.951858,
     "lng": -75.168803,
@@ -5163,7 +5375,7 @@
   {
     "id": "lastdrop",
     "name": "Last Drop Cafe",
-    "neighborhood": "",
+    "neighborhood": "Midtown",
     "address": "1300 Pine Street",
     "lat": 39.945219,
     "lng": -75.163094,
@@ -5209,7 +5421,7 @@
   {
     "id": "lecat",
     "name": "Le Cat Cafe",
-    "neighborhood": "",
+    "neighborhood": "Fairmount",
     "address": "2713 Cambridge Street",
     "lat": 39.9736642,
     "lng": -75.1808836,
@@ -5230,12 +5442,14 @@
     "instagramUrl": "",
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — verify before visiting.",
-    "hours": {}
+    "hours": {},
+    "closed": "permanently",
+    "closedNote": "Owner had to close Leotah's Place in 2014 after L&I shut the building down; Franny Lou's Porch later opened across the street under a different name."
   },
   {
     "id": "lorettas",
     "name": "Loretta's",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "410 South 2nd Street",
     "lat": 39.9428409,
     "lng": -75.1455734,
@@ -5275,7 +5489,13 @@
     },
     "osmId": "node/6421220597",
     "osmVerified": "2026-11-29",
-    "instagram": "https://www.instagram.com/lorettasphilly/"
+    "instagram": "https://www.instagram.com/lorettasphilly/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DboPKYxJl8Z/",
+        "author": "wanderingpassports_"
+      }
+    ]
   },
   {
     "id": "luckyou",
@@ -5317,7 +5537,9 @@
         "open": "10:00 AM",
         "close": "8:00 PM"
       }
-    }
+    },
+    "closed": "permanently",
+    "closedNote": "Listing information for Luckyou Cozy Cafe at 3737 Lancaster Ave states Operating Status: Permanently Closed."
   },
   {
     "id": "luckycup",
@@ -5348,7 +5570,7 @@
   {
     "id": "motw",
     "name": "MOTW Coffee",
-    "neighborhood": "",
+    "neighborhood": "Fairmount",
     "address": "2101 Market Street",
     "lat": 39.9540486,
     "lng": -75.1754608,
@@ -5388,12 +5610,22 @@
     },
     "cuisine": "Coffee Shop",
     "osmId": "node/13608609612",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUq2DJJElB6/",
+        "author": "shauti.eats"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DboPKYxJl8Z/",
+        "author": "wanderingpassports_"
+      }
+    ]
   },
   {
     "id": "metropolitan",
     "name": "Metropolitan Bakery",
-    "neighborhood": "",
+    "neighborhood": "Center City East",
     "address": "51 North 12th Street",
     "lat": 39.9537093,
     "lng": -75.1586647,
@@ -5477,12 +5709,18 @@
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
     "featureLabel": "Breakfast sandwiches",
     "osmId": "node/12363563739",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "milkcratevinyl",
     "name": "Milkcrate Cafe & Vinyl",
-    "neighborhood": "",
+    "neighborhood": "Cedar Park",
     "address": "4435 Baltimore Avenue",
     "lat": 39.9492252,
     "lng": -75.2127726,
@@ -5505,12 +5743,14 @@
     "hoursNote": "Hours unconfirmed — verify before visiting.",
     "hours": {},
     "osmId": "node/6556392897",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "closed": "permanently",
+    "closedNote": "Listing for Mr. 8 Art Center (cafe/restaurant secondary categories) at 1008 Arch St shows Operating Status: Permanently Closed."
   },
   {
     "id": "munchies",
     "name": "Munchie’s Cafe",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "Chestnut Street",
     "lat": 39.9494512,
     "lng": -75.1536697,
@@ -5534,12 +5774,14 @@
     "instagramUrl": "",
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — verify before visiting.",
-    "hours": {}
+    "hours": {},
+    "closed": "permanently",
+    "closedNote": "July 2024 roundup says Bleri's Beanery is sliding into the just recently closed OCF Coffee House at 1745 South St; Bisnow reported all OCF Philly shops permanently closed."
   },
   {
     "id": "olivier",
     "name": "Olivier Cafe",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "50 South 3rd Street",
     "lat": 39.9488869,
     "lng": -75.1460763,
@@ -5584,7 +5826,7 @@
   {
     "id": "java",
     "name": "Philadelphia Java Co.",
-    "neighborhood": "",
+    "neighborhood": "Queen Village",
     "address": "East Moyamensing Avenue",
     "lat": 39.9360593,
     "lng": -75.146911,
@@ -5599,7 +5841,7 @@
   {
     "id": "rim",
     "name": "RIM Cafe",
-    "neighborhood": "",
+    "neighborhood": "East Passyunk",
     "address": "1172 South 9th Street",
     "lat": 39.9343882,
     "lng": -75.1589746,
@@ -5676,12 +5918,14 @@
     "osmId": "node/6223870592",
     "osmVerified": "2026-11-29",
     "instagram": "https://www.instagram.com/redparasolcafe/",
-    "facebook": "https://www.facebook.com/benandbetsys/"
+    "facebook": "https://www.facebook.com/benandbetsys/",
+    "closed": "permanently",
+    "closedNote": "Listing for Red Parasol Cafe at 220 Market St shows Operating Status: Permanently Closed."
   },
   {
     "id": "richies",
     "name": "Richie's Cafe",
-    "neighborhood": "",
+    "neighborhood": "Kensington",
     "address": "1801 North 10th Street",
     "lat": 39.9797683,
     "lng": -75.1502076,
@@ -5694,7 +5938,7 @@
   {
     "id": "schmearbagelparlor",
     "name": "Schmear Bagel Parlor",
-    "neighborhood": "",
+    "neighborhood": "Graduate Hospital",
     "address": "2001 Fitzwater Street",
     "lat": 39.9431093,
     "lng": -75.175552,
@@ -5743,7 +5987,7 @@
   {
     "id": "shibam",
     "name": "Shibam Coffee",
-    "neighborhood": "",
+    "neighborhood": "Mantua",
     "address": "3748 Lancaster Avenue",
     "lat": 39.9599189,
     "lng": -75.196631,
@@ -5756,7 +6000,7 @@
   {
     "id": "sistercities",
     "name": "Sister Cities Cafe",
-    "neighborhood": "",
+    "neighborhood": "Fairmount",
     "address": "North 18th Street",
     "lat": 39.9579148,
     "lng": -75.169169,
@@ -5800,7 +6044,7 @@
   {
     "id": "socialeatery",
     "name": "Social House Eatery and Cafe",
-    "neighborhood": "",
+    "neighborhood": "Graduate Hospital",
     "address": "2100 South Street",
     "lat": 39.945,
     "lng": -75.1771,
@@ -5844,7 +6088,7 @@
   {
     "id": "stephens",
     "name": "Stephen's Cafe",
-    "neighborhood": "",
+    "neighborhood": "Fairmount",
     "address": "Aspen Street",
     "lat": 39.9685724,
     "lng": -75.1750178,
@@ -5859,7 +6103,7 @@
   {
     "id": "sundaygirl",
     "name": "Sunday Girl",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "263 North 3rd Street",
     "lat": 39.9557523,
     "lng": -75.1443607,
@@ -5891,7 +6135,13 @@
     },
     "osmId": "node/12609054941",
     "osmVerified": "2026-11-29",
-    "instagram": "https://www.instagram.com/sundaygirl_philly/"
+    "instagram": "https://www.instagram.com/sundaygirl_philly/",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DboPKYxJl8Z/",
+        "author": "wanderingpassports_"
+      }
+    ]
   },
   {
     "id": "artistspallet",
@@ -5909,7 +6159,7 @@
   {
     "id": "boardbrew",
     "name": "The Board and Brew",
-    "neighborhood": "",
+    "neighborhood": "University City",
     "address": "3200 Chestnut Street",
     "lat": 39.9539238,
     "lng": -75.1893598,
@@ -5955,7 +6205,7 @@
   {
     "id": "timepeace",
     "name": "Time & Peace",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "36 South 7th Street",
     "lat": 39.9498259,
     "lng": -75.1523903,
@@ -5971,7 +6221,7 @@
   {
     "id": "tophat",
     "name": "Top Hat Coffee Lounge",
-    "neighborhood": "",
+    "neighborhood": "University City",
     "address": "3131 Walnut Street",
     "lat": 39.9523299,
     "lng": -75.1870879,
@@ -6020,7 +6270,7 @@
   {
     "id": "torchwood",
     "name": "Torchwood Cafe",
-    "neighborhood": "",
+    "neighborhood": "Old City",
     "address": "303 North 3rd Street",
     "lat": 39.9559945,
     "lng": -75.1443065,
@@ -6095,7 +6345,9 @@
         "open": "8:00 AM",
         "close": "10:30 PM"
       }
-    }
+    },
+    "closed": "permanently",
+    "closedNote": "Listing for Tribe Cafe at 2310 N Broad St shows Operating Status: Permanently Closed (stale DoorDash menu still circulates)."
   },
   {
     "id": "aurora-cafe",
@@ -6183,7 +6435,13 @@
     "cuisine": "Bagels",
     "description": "Bacon, egg, and cheese, plus a long list of creative bagel sandwiches. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "barts-bagels-west-philly",
@@ -6229,7 +6487,13 @@
     "cuisine": "Bagels",
     "description": "Bacon, egg, and cheese, plus a long list of creative bagel sandwiches. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "cleo-bagels",
@@ -6270,7 +6534,21 @@
     "cuisine": "Bagels",
     "description": "Fluffy egg sandwich on a malt-boiled bagel. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DUDsk0bEQhi/",
+        "author": "jacobdoesphilly"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DWhJogJkQqA/",
+        "author": "tinytabletours"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "sunshine-sandwich",
@@ -6315,7 +6593,13 @@
     "cuisine": "Sandwiches",
     "description": "Bacon, egg, and cheese on a Kaiser, bodega style. Salt, pepper, and ketchup if you want them. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "erbys-bakery",
@@ -6358,7 +6642,13 @@
     "cuisine": "Bakery",
     "description": "Bakery case and breakfast sandwiches. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "caphe-roasters",
@@ -6403,7 +6693,17 @@
     "cuisine": "Coffee",
     "description": "Càphê Roasters. Breakfast sandwiches with the coffee. The post says all of them are superb. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DboPKYxJl8Z/",
+        "author": "wanderingpassports_"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "mighty-bread-pine",
@@ -6448,7 +6748,13 @@
     "cuisine": "Biscuits",
     "description": "Grab-and-go biscuit sandwiches. The Gerritt Street bakery is the other Mighty Bread pin. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "reanimator-west",
@@ -7235,7 +7541,13 @@
     "review": "pending",
     "reviewId": "for-n-cafe@39.9412,-75.1467",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DV6KpqiEb2w/",
+        "author": "milliephanatic"
+      }
+    ]
   },
   {
     "name": "Bleri’s Beanery Cafe",
@@ -7501,7 +7813,13 @@
     "verified": "2026-11-29",
     "osmId": "node/14018006721",
     "review": "pending",
-    "reviewId": "bower-cafe@39.9491,-75.1613"
+    "reviewId": "bower-cafe@39.9491,-75.1613",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Starbucks",
@@ -7649,7 +7967,13 @@
     "reviewId": "talula-s-daily@39.9473,-75.1535",
     "instagram": "",
     "facebook": "",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DY7PHuAx-KM/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Eggcellent Cafe",
@@ -7794,7 +8118,13 @@
     "instagram": "https://www.instagram.com/goodkarmaphilly/",
     "facebook": "https://www.facebook.com/111634712206565/",
     "tiktok": "",
-    "happyHourUrl": "https://www.thegoodkarmacafe.com/philadelphia-center-city-good-karma-cafe-happy-hours-specials"
+    "happyHourUrl": "https://www.thegoodkarmacafe.com/philadelphia-center-city-good-karma-cafe-happy-hours-specials",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Tea House Cafe",
@@ -9203,7 +9533,13 @@
     "verified": "2026-11-29",
     "osmId": "way/338020209",
     "review": "pending",
-    "reviewId": "ray-s-cafe-tea-house@39.9546,-75.1543"
+    "reviewId": "ray-s-cafe-tea-house@39.9546,-75.1543",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C_-s9GiJdnV/",
+        "author": "bon_nappetit"
+      }
+    ]
   },
   {
     "name": "Kung Fu Tea",
@@ -9348,7 +9684,13 @@
     "reviewId": "madison-k-cookies@39.9631,-75.1411",
     "instagram": "https://www.instagram.com/madisonkcookies/",
     "facebook": "https://www.facebook.com/madisonkcookies/",
-    "tiktok": ""
+    "tiktok": "",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DWFeyCKAlHU/",
+        "author": "amira.wya"
+      }
+    ]
   },
   {
     "name": "Balcony Café",
@@ -9374,7 +9716,13 @@
     "verified": "2026-11-29",
     "osmId": "way/435981433",
     "review": "pending",
-    "reviewId": "divine-lorraine-hotel@39.9668,-75.1601"
+    "reviewId": "divine-lorraine-hotel@39.9668,-75.1601",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/C-aYbAuxPhd/",
+        "author": "phlbucketlist"
+      }
+    ]
   },
   {
     "name": "Cosmic Cafe",
@@ -9479,7 +9827,13 @@
     "cuisine": "Sandwiches",
     "description": "Chinese-Cuban breakfast sandwiches. The post calls them slept on. On the pancakes.and.protein.shakes breakfast sandwich list.",
     "featureUrl": "https://www.instagram.com/p/DfahF-UIwb7/",
-    "featureLabel": "Breakfast sandwiches"
+    "featureLabel": "Breakfast sandwiches",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/reel/DfahF-UIwb7/",
+        "author": ""
+      }
+    ]
   },
   {
     "id": "drip-vietnamese",
@@ -9524,7 +9878,17 @@
     },
     "cuisine": "Vietnamese",
     "osmId": "node/6899331049",
-    "osmVerified": "2026-11-29"
+    "osmVerified": "2026-11-29",
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DV6KpqiEb2w/",
+        "author": "milliephanatic"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DboPKYxJl8Z/",
+        "author": "wanderingpassports_"
+      }
+    ]
   },
   {
     "id": "enswell",
@@ -9578,7 +9942,29 @@
         "open": "8:00 AM",
         "close": "3:00 PM"
       }
-    }
+    },
+    "sourceInstagrams": [
+      {
+        "url": "https://www.instagram.com/p/DKrlHUgxnzA/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/C_LNjs0RJCo/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DAYzN3nJgvd/",
+        "author": "bon_nappetit"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DEp4luQO0zt/",
+        "author": "alex_pagano_"
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXE21oIkSHH/",
+        "author": "berryinthebrotherly"
+      }
+    ]
   },
   {
     "id": "musette-fairmount",
@@ -9708,7 +10094,7 @@
   {
     "id": "almaz",
     "name": "Almaz Cafe",
-    "neighborhood": "",
+    "neighborhood": "Rittenhouse",
     "address": "140 South 20th Street",
     "lat": 39.950684,
     "lng": -75.173896,
@@ -9742,7 +10128,7 @@
   {
     "id": "nourish",
     "name": "Nourish",
-    "neighborhood": "",
+    "neighborhood": "Old Kensington",
     "address": "177 West Girard Avenue",
     "lat": 39.9695484,
     "lng": -75.1389096,

@@ -9,7 +9,7 @@ Marks stay on the phone in `localStorage` under `3d-printing-library-v1`. That k
 Every list is one short row per item: a title and one line of status. The point is to fit as many items on the screen as possible. Tapping a row opens it in place, and only one row is open at a time.
 
 - A project row shows its picture, then the title and one status line. It opens to the blurb, the first three files, and Archive. The rest of the files are on its detail page.
-- A Review row opens to short download links, one line for the last change, and "Not printed yet" until he prints it. The long print steps stay in the instructions file. `notes` are for the next bot and are not shown.
+- Review is grouped by project. Each project is one card: a photo, the project name, how many pieces are still open, the folder, and the adjuster buttons. It collapses. Under that, each piece or test is a short row with a small photo, the title, and the status. A test row also has one Fit test file link. Opening a piece shows the last change and "Not printed yet" until he prints it. The long print steps stay in the instructions file. `notes` and the `files` list are for the next bot and are not shown.
 - A Reminders row opens to Printed it, Skip, Snooze, Archive, and Details.
 
 Keep titles short enough to tell entries apart on their own. `latestRequest` is the one line he sees, so keep it to the last change (about one sentence). A request longer than that is hidden; the print steps belong in the instructions file.
@@ -74,7 +74,7 @@ Export includes this list. When you apply someone's exported archive so it is hi
 
 ## Review requests
 
-Bot requests that still need a look sit in `review.json`, and the hub shows them at the top of the home feed. A phone status override is stored in `3d-printing-library-v1` under `review` and is included in Export. `tested ok` and `done` fold out of the open list. If an entry `id` matches a library project, that project stays off the Reminders tab so the same test is not listed twice. Marking it tested ok there also marks the reminder printed.
+Bot requests that still need a look sit in `review.json`, and the hub shows them at the top of the home feed, grouped by project. A phone status override is stored in `3d-printing-library-v1` under `review` and is included in Export. `tested ok` and `done` stay on the project card and count in the total, not in the open count. If an entry `id` matches a library project, that project stays off the Reminders tab so the same test is not listed twice. Marking it tested ok there also marks the reminder printed.
 
 ### How a bot adds or updates an entry
 
@@ -89,33 +89,69 @@ Before pushing, check that `review.json` is valid JSON. Do not change files outs
 
 HTML, CSS, JS, catalog logic, version bumps for a feature, and anything outside this folder still go through a pull request. On this repo the bot merges that PR once checks pass, then sends Mattheus the live GitHub Pages link and a one-line summary.
 
-Edit `review.json`. Add one object to `entries`, or update the object with the same `id`.
+Edit `review.json`. Projects live in the `projects` array. Pieces and tests live in `entries`. Add one object to `entries`, or update the object with the same `id`, and set `project` to a name in `projects`.
 
 ```json
 {
-  "id": "ridge-test",
-  "title": "Ridge test",
-  "fromBot": "3d Modeler",
-  "requestedAt": "2026-11-29T19:50:05-05:00",
-  "latestRequest": "The last change, in one short sentence.",
-  "status": "ready to test",
-  "exportUrl": "https://…/plate.3mf",
-  "instructionsUrl": "https://…/explainer.pdf",
-  "files": [
-    { "label": "Lid", "url": "https://…" },
-    { "label": "Top screw", "url": "https://…" }
+  "projects": [
+    {
+      "name": "Spool Core",
+      "image": "review-images/spool-core-v40.jpg",
+      "order": ["spool-core-v40", "ridge-test"],
+      "projectFolder": { "label": "Spool Core Container", "url": "https://drive.google.com/drive/folders/…" },
+      "adjusters": [
+        { "label": "Spool Core designer", "url": "https://…" }
+      ]
+    }
   ],
-  "notes": "Optional context for the next bot. Not shown on the phone.",
-  "referenceStandard": true
+  "entries": [
+    {
+      "id": "ridge-test",
+      "title": "Ridge test",
+      "project": "Spool Core",
+      "kind": "test",
+      "fromBot": "3d Modeler",
+      "requestedAt": "2026-11-29T19:50:05-05:00",
+      "latestRequest": "The last change, in one short sentence.",
+      "status": "ready to test",
+      "image": "review-images/ridge-test.jpg",
+      "exportUrl": "https://…/plate.3mf",
+      "instructionsUrl": "https://…/explainer.pdf",
+      "files": [
+        { "label": "Lid", "url": "https://…" }
+      ],
+      "projectFolder": { "label": "Spool Core Container", "url": "https://drive.google.com/drive/folders/…" },
+      "adjusters": [
+        { "label": "Spool Core designer", "url": "https://…" }
+      ],
+      "notes": "Optional context for the next bot. Not shown on the phone.",
+      "referenceStandard": true
+    }
+  ]
 }
 ```
 
+To add a new project, add one object to `projects`:
+
+- `name` is the card header, and the value an entry puts in `project`.
+- `order` is the piece ids, first piece first. A new entry whose id is not in `order` yet still shows, at the end of that card.
+- `image` is optional, a path relative to this folder. Leave it off and the hub uses the first piece's image. Tapping the picture opens the full image. Thumbnails are about 60px square, rounded, contained on a light background.
+- `projectFolder` is the top-level Google Drive folder. Shape: `{ "label": "GridShelf", "url": "https://drive.google.com/drive/folders/…" }`. The hub shows one button on the card, **📁 GridShelf folder**, and it opens in a new tab. Use the top-level folder, not a subfolder that only holds one test.
+- `adjusters` is the list of HTML adjuster pages. Each item is `{ "label": "GridShelf designer", "url": "https://…" }`. The hub shows one button per item on the card, **Adjust: GridShelf designer**. Use `[]` when the project has no adjuster.
+
+The folder and the adjusters are rendered once, on the project card. A piece row does not repeat them.
+
 - `id` stays stable. Updating an entry means editing that object, not adding a second one.
+- `project` is the `name` of the card this piece belongs to. Set it on every entry.
+- `kind` is `"test"` on a fit test. Leave it off a finished piece, such as the shelf or the spool core. The phone shows **Fit test file** when `kind` is `"test"`, or when the `id` contains `-test`, or when the title contains "test".
 - `fromBot` is the bot that owns the request.
 - `requestedAt` is when this latest request was made.
-- `latestRequest` is the one line under the file links: the last change. Keep it to one short sentence. Longer text is not shown.
-- `files` is the download list, each with a short `label` and a `url`. Those labels are the link text. Without `files`, the row links `exportUrl` and `instructionsUrl`.
-- `status` is one of `not tested yet`, `in progress`, `ready to test`, `tested ok`, `needs changes`. His phone can change it later.
-- `exportUrl` is the 3MF or STL. `instructionsUrl` is the test page. Leave either as `""` until the file exists. With no `files` and no `exportUrl`, the hub shows **Files coming**.
+- `latestRequest` is the one line he sees after opening the piece: the last change. Keep it to one short sentence. Longer text is not shown.
+- `image` on an entry is that piece's thumbnail, same size and tap behavior as the project photo. Leave it off when there is no photo yet.
+- `exportUrl` is the fit-test file. A fit-test row shows one link, **Fit test file**, to `exportUrl`. Set `kind` to `"test"` on that row. The shelf and the spool core are pieces, so they do not show that link.
+- `projectFolder` and `adjusters` can stay on the entry too. The phone reads them from the project object. They stay on the entry so an older copy of the page can still find them.
+- `files` stays in the JSON for the next bot. Each item has a short `label` and a `url`, and may include `p1p3mf`, `u1gcode`, and `stl`. The phone does not list those files, and it does not show a separate 3MF or Instructions button. `instructionsUrl` is the test page for the next bot and is not a button on the row. Leave `exportUrl` or `instructionsUrl` as `""` until the file exists.
+- `status` is one of `not tested yet`, `in progress`, `ready to test`, `tested ok`, `needs changes`. His phone can change it later. The card header shows how many pieces are still open, out of the total, like `2/3 open`.
+- The card collapses. The header stays: photo, name, and the open count.
 - `referenceStandard` is true only for the entry other tests should copy. That is the ridge test. Follow its instruction shape: what to print, a picture of the setup, the steps, and what to report back.
 - When he exports an archive or a review mark and asks you to apply it for everyone, write the phone status back into this file.
