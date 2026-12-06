@@ -2331,8 +2331,8 @@
     var y = (1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2 * n;
     var tx = Math.floor(x), ty = Math.floor(y);
     var px = Math.round((x - tx) * 512), py = Math.round((y - ty) * 512);
-    return 'background-image:url(https://tile.openstreetmap.org/' + z + '/' + tx + '/' + ty + '.png);' +
-      'background-size:512px 512px;background-position:calc(50% - ' + px + 'px) calc(50% - ' + py + 'px);';
+    return '<img class="hood-tile" alt="" src="https://tile.openstreetmap.org/' + z + '/' + tx + '/' + ty + '.png" ' +
+      'style="left:calc(50% - ' + px + 'px);top:calc(50% - ' + py + 'px)">';
   }
   function renderHomeSlider() {
     var card = $('home-slider-card');
@@ -2353,7 +2353,7 @@
       .map(function (t) { return '<span class="tag tag-plain">' + t[1] + '</span>'; }).join('');
     card.innerHTML =
       '<article class="home-slider-card">' +
-      '<div class="hood-photo" style="' + hoodTileStyle(p) + '"><span class="hood-pin">📍</span>' +
+      '<div class="hood-photo">' + hoodTileStyle(p) + '<span class="hood-pin">📍</span>' +
       (hood ? '<span class="hood-badge">' + escapeHtml(hood) + '</span>' : '') +
       '<span class="hood-emoji">' + menuEmoji(p) + '</span></div>' +
       '<h2>' + escapeHtml(p.name) + '</h2>' +
@@ -4884,8 +4884,8 @@
   function loadCatalog() {
     return Promise.all([
       fetch('coffee.json?v=9').then(function (r) { return r.ok ? r.json() : []; }),
-      fetch('drinks.json?v=18').then(function (r) { return r.ok ? r.json() : []; }),
-      fetch('food.json?v=19').then(function (r) { return r.ok ? r.json() : []; })
+      fetch('drinks.json?v=19').then(function (r) { return r.ok ? r.json() : []; }),
+      fetch('food.json?v=20').then(function (r) { return r.ok ? r.json() : []; })
     ]).then(function (triple) {
       /* Drinks first, then coffee, then food: when one place is in two files, the hand-placed pin wins. */
       buildPlaces([
