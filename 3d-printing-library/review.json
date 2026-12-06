@@ -181,39 +181,60 @@
       "referenceStandard": false
     },
     {
-      "id": "spool-core-lid-v39",
-      "title": "Spool Core lid",
+      "id": "spool-core-v40",
+      "title": "Spool Core v4.0 (lid, top screw, bottom, connector)",
       "fromBot": "3d Modeler",
-      "requestedAt": "2026-12-03T15:04:00-05:00",
-      "latestRequest": "0.6 mm ridges and a one-turn screw lid.",
+      "requestedAt": "2026-12-06T10:04:00-05:00",
+      "latestRequest": "One-turn screw closing, 0.1 mm screw tolerance, 0.6 mm ridges, all four pieces plus a full plate.",
       "status": "ready to test",
-      "exportUrl": "https://drive.google.com/file/d/1Eu880jTyT94lWihWM670aZjO8fRvbXlT/view?usp=drive_link&filename=spoolcore_v3.9_lid.stl.zip",
-      "instructionsUrl": "https://drive.google.com/file/d/1DU_dRRm6ypDz8xcenFmxWi3tb9_gJRhj/view?usp=drive_link&filename=spoolcore_v3.9_lid.pdf",
+      "exportUrl": "https://drive.google.com/file/d/1VSEKdoMSPG4uiEPVa7OA8tzJK4ABzHKN/view?usp=drive_link&filename=spoolcore_v4.0_plate_P1P_PLA_0.2mm.gcode.3mf",
+      "instructionsUrl": "https://drive.google.com/file/d/1DJ3doJmULi2L-NbY5jVFUrB-5uu1K7KX/view?usp=drive_link&filename=spoolcore_v4.0_instructions.pdf",
       "files": [
         {
           "label": "Lid",
-          "url": "https://drive.google.com/file/d/1Eu880jTyT94lWihWM670aZjO8fRvbXlT/view?usp=drive_link"
+          "url": "https://drive.google.com/file/d/1r9sXVsB4_44d5lynNX2kGR2PdS4MwM50/view?usp=drive_link&filename=spoolcore_v4.0_lid_P1P_PLA_0.2mm.gcode.3mf",
+          "p1p3mf": "https://drive.google.com/file/d/1r9sXVsB4_44d5lynNX2kGR2PdS4MwM50/view?usp=drive_link&filename=spoolcore_v4.0_lid_P1P_PLA_0.2mm.gcode.3mf",
+          "u1gcode": "https://drive.google.com/file/d/1F7jGR8RoL59UGiIZ8EBpC5xdHLbDoNIF/view?usp=drive_link&filename=spoolcore_v4.0_lid_U1_PLA_0.2mm.gcode",
+          "stl": "https://drive.google.com/file/d/1I_9T_hBYS6F-SNYPHfxBtpgnL_GiFBYb/view?usp=drive_link&filename=spoolcore_v4.0_lid.stl"
         },
         {
           "label": "Top screw",
-          "url": "https://drive.google.com/file/d/1v4rVJIA0MDJ1XeM7dQR_fxW1133UAPcR/view?usp=drive_link"
+          "url": "https://drive.google.com/file/d/1ZdvymYFJVgzarvcZD6Pj2Nd7uLeh0p0g/view?usp=drive_link&filename=spoolcore_v4.0_top_screw_P1P_PLA_0.2mm.gcode.3mf",
+          "p1p3mf": "https://drive.google.com/file/d/1ZdvymYFJVgzarvcZD6Pj2Nd7uLeh0p0g/view?usp=drive_link&filename=spoolcore_v4.0_top_screw_P1P_PLA_0.2mm.gcode.3mf",
+          "u1gcode": "https://drive.google.com/file/d/1dkIHcQpTruLmkphylXcyBu8WfDcAB7vp/view?usp=drive_link&filename=spoolcore_v4.0_top_screw_U1_PLA_0.2mm.gcode",
+          "stl": "https://drive.google.com/file/d/1wRhpnsR4-x97hgX0tN73RU7FehsNOkdX/view?usp=drive_link&filename=spoolcore_v4.0_top_screw.stl"
+        },
+        {
+          "label": "Bottom",
+          "url": "https://drive.google.com/file/d/1U2pFb7IViLoa8Yers0oJ43DGINl-jJzf/view?usp=drive_link&filename=spoolcore_v4.0_bottom_P1P_PLA_0.2mm.gcode.3mf",
+          "p1p3mf": "https://drive.google.com/file/d/1U2pFb7IViLoa8Yers0oJ43DGINl-jJzf/view?usp=drive_link&filename=spoolcore_v4.0_bottom_P1P_PLA_0.2mm.gcode.3mf",
+          "u1gcode": "https://drive.google.com/file/d/1M8YlKCt-JWSMxhXsx02L3XFu6P00q-uO/view?usp=drive_link&filename=spoolcore_v4.0_bottom_U1_PLA_0.2mm.gcode",
+          "stl": "https://drive.google.com/file/d/1-9VXvTzaC8SYmBx1SP-dSWrUSW_UO530/view?usp=drive_link&filename=spoolcore_v4.0_bottom.stl"
+        },
+        {
+          "label": "Connector",
+          "url": "https://drive.google.com/file/d/1xJo0ZB4v0jL4GUk5gQaBmpeVIldOqtzl/view?usp=drive_link&filename=spoolcore_v4.0_connector_P1P_PLA_0.2mm.gcode.3mf",
+          "p1p3mf": "https://drive.google.com/file/d/1xJo0ZB4v0jL4GUk5gQaBmpeVIldOqtzl/view?usp=drive_link&filename=spoolcore_v4.0_connector_P1P_PLA_0.2mm.gcode.3mf",
+          "u1gcode": "https://drive.google.com/file/d/1AnlE4v85ZEOVefoDsaiDiWonGSSGdsGj/view?usp=drive_link&filename=spoolcore_v4.0_connector_U1_PLA_0.2mm.gcode",
+          "stl": "https://drive.google.com/file/d/1JwkwN3I80FHwkw_8CYNMJV9P_4gwkDNv/view?usp=drive_link&filename=spoolcore_v4.0_connector.stl"
+        },
+        {
+          "label": "Full plate",
+          "url": "https://drive.google.com/file/d/1VSEKdoMSPG4uiEPVa7OA8tzJK4ABzHKN/view?usp=drive_link&filename=spoolcore_v4.0_plate_P1P_PLA_0.2mm.gcode.3mf",
+          "p1p3mf": "https://drive.google.com/file/d/1VSEKdoMSPG4uiEPVa7OA8tzJK4ABzHKN/view?usp=drive_link&filename=spoolcore_v4.0_plate_P1P_PLA_0.2mm.gcode.3mf",
+          "u1gcode": "https://drive.google.com/file/d/1gubdVRvZ_-R6qVx7gc_9G0FuWdJWXXvx/view?usp=drive_link&filename=spoolcore_v4.0_plate_U1_PLA_0.2mm.gcode",
+          "stl": "https://drive.google.com/file/d/1kXr4IxCw2FEBuGXu07xblmXIII-DzwYX/view?usp=drive_link&filename=spoolcore_v4.0_plate.stl"
         },
         {
           "label": "Instructions",
-          "url": "https://drive.google.com/file/d/1DU_dRRm6ypDz8xcenFmxWi3tb9_gJRhj/view?usp=drive_link"
+          "url": "https://drive.google.com/file/d/1DJ3doJmULi2L-NbY5jVFUrB-5uu1K7KX/view?usp=drive_link"
         }
       ],
       "projectFolder": {
         "label": "Spool Core Container",
         "url": "https://drive.google.com/drive/folders/1zx9ZdDt2SV-d5xpO9v31GWsNCaYCW4TI"
       },
-      "adjusters": [
-        {
-          "label": "Spool Core designer (v3.5, Drive)",
-          "url": "https://drive.google.com/file/d/1L1RPAKhvMONWj0yHJAvtngY-_n2Th1z7/view"
-        }
-      ],
-      "notes": "Edited the existing v3.6/v3.8 generator. Female clearance 0.15 mm per face (was 0.10). Male clearance 0.15 mm per face (was 0.10). Thread neck 4.0 mm, 1.0 turn at the same 4.0 mm pitch and 30° flanks (was 12.0 mm, 3.0 turns). Ridge bite 0.60 mm on the top plug (was 0.50); fit-plate steps remain 0.30, 0.45, 0.60, 0.75. Lid is watertight, 88.8 × 88.8 × 7.2 mm, steepest downward face 60°. Top is watertight, 88.4 × 88.4 × 18.0 mm, steepest downward face 70° (stop ring). No face over 75°, no islands. Bottom and connector were not rebuilt. Files are in Drive folder Spool Core v3.9 (https://drive.google.com/drive/folders/1xPLWaJ4XS5I_l8KwOkVzTvd0vnrSXGaL), inside Spool Core Container. The lid and top STLs are zipped (one STL each, original name) because a single upload cannot carry the raw mesh. The zip on Drive matches the repo STL byte for byte. Mating top: https://drive.google.com/file/d/1v4rVJIA0MDJ1XeM7dQR_fxW1133UAPcR/view?usp=drive_link&filename=spoolcore_v3.9_top_screw.stl.zip . Overhang map: https://drive.google.com/file/d/1lLUF6Z153rAdgjYIL05Cd6xUZGuZYmRO/view?usp=drive_link&filename=spoolcore_v3.9_overhang_map.png . He slices these himself.",
+      "notes": "Rebuilt from the v3.9 settings with a new v4.0 generator. All four pieces (lid, top screw, bottom, connector) plus a full plate, each with STL, P1P .gcode.3mf and U1 .gcode. Screw: 4.0 mm pitch, 30° flanks, 4.0 mm neck = one pitch = one turn (v3.8 was 12 mm, 3 turns). Checked on the real geometry in 15° steps: no overlap over the full 360°, and the threads let go 335° off the stop ring (0.93 turn), so it closes in under one turn. Clearance back to 0.10 mm per face on both lid and top (v3.9 used 0.15); the one-turn neck needed no extra slack. Ridge bite 0.60 mm on every plug (bottom and connector were 0.50), tip Ø 83.20 in the 82 mm core; connector ridge roots now bury 0.54 mm into the stop ring. Bottom label BASE 82 caps raised from 4.0 to 5.2 mm so the thinnest stroke is 0.96 mm (was about 0.74); lid label LID is 0.96 mm. Top screw and connector have open bores and no bed label, as in v3.8/v3.9. Sizes (mm): lid 88.7 × 88.7 × 7.2, top 88.4 × 88.4 × 18.0, bottom 89.0 × 89.0 × 14.4, connector 88.4 × 88.4 × 26.0, plate 185.7 × 185.9. Steepest downward face: lid 60°, top 70°, bottom 55°, connector 70°. No face over 75°, no islands, zero support in P1P and U1 slices; the only bridge-flagged layers are the 55° sloped letter roofs in the label pockets. Files are in Drive folder Spool Core v4.0 (https://drive.google.com/drive/folders/1pbUXAQldb5ZxwPHQt_Un6xkuIOsa5Z6l), inside Spool Core Container; images are in its Previews subfolder. Latest designer replaced in Print Hub root. Overhang map: https://drive.google.com/file/d/10DvKvyJWmyn4H1pvXqSDEBnYb8IwmawM/view?usp=drive_link&filename=spoolcore_v4.0_overhang_map.png . He slices these himself.",
       "referenceStandard": false
     }
   ]
