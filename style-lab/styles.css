@@ -171,6 +171,99 @@ main {
 }
 .more:active { transform: scale(0.98); }
 
+.threads {
+  background: var(--lab-surface);
+  border: 1px solid var(--lab-line);
+  border-radius: 16px;
+  padding: 12px;
+  margin: 0 0 12px;
+}
+.threads h2 {
+  margin: 0 0 8px;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lab-muted);
+}
+.threads-base {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 10px;
+  border: 1.5px solid var(--lab-line);
+  border-radius: 14px;
+  background: #fff;
+}
+.threads-base.is-on {
+  border-color: var(--lab-ink);
+  box-shadow: 0 0 0 2px var(--lab-ink);
+}
+.threads-base:active { transform: scale(0.98); }
+.threads-preview {
+  flex: none;
+  width: 108px;
+  background: #fff;
+  color: #000;
+  border: 1px solid #efefef;
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.threads-name {
+  color: #737373;
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+.threads-pill {
+  height: 22px;
+  border-radius: 999px;
+  background: #000;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+.threads-copy { min-width: 0; }
+.threads-copy strong {
+  display: block;
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+.threads-copy span {
+  display: block;
+  margin-top: 2px;
+  color: var(--lab-muted);
+  font-size: 0.85rem;
+}
+.idea-kicker {
+  margin: 12px 0 8px;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lab-muted);
+}
+.idea {
+  min-width: 0;
+  padding: 10px;
+  border: 1.5px solid var(--lab-line);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+.idea.is-on {
+  border-color: var(--lab-ink);
+  box-shadow: 0 0 0 2px var(--lab-ink);
+}
+.idea:active { transform: scale(0.98); }
+
 .stage {
   position: sticky;
   top: 0;
@@ -566,7 +659,7 @@ main {
   background: var(--lab-accent-soft);
 }
 .choice[hidden] { display: none; }
-.guide:focus-visible, .more:focus-visible, .guide-link:focus-visible,
+.guide:focus-visible, .more:focus-visible, .guide-link:focus-visible, .threads-base:focus-visible, .idea:focus-visible,
 .choice:focus-visible, .copy:focus-visible, .save-form button:focus-visible, .look:focus-visible, .look-x:focus-visible {
   outline: 2px solid var(--lab-ink);
   outline-offset: 2px;

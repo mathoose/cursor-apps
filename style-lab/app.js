@@ -11,7 +11,8 @@
     show: "status",
     spring: "still",
     lift: "soft",
-    start: "phone"
+    start: "phone",
+    idea: ""
   };
 
   var FONTS = {
@@ -130,6 +131,15 @@
       paper: { phrase: "USWDS white", bg: "#ffffff", surface: "#f0f0f0", ink: "#1b1b1b", muted: "#565c65", border: "#dfe1e2" },
       accent: { phrase: "USWDS blue", hex: "#005ea2", soft: "#d9e8f6", on: "#ffffff" },
       look: { density: "cozy", corners: "sharp", type: "serif", lift: "none", spring: "still" }
+    },
+    threads: {
+      label: "Threads",
+      name: "the Design Threads search",
+      url: "https://www.threads.com/search?serp_type=community_feed_attachment&q=Design%20Threads",
+      note: "The search page itself. A white page, a black pill, gray dates, and a photo with a short line under the name.",
+      paper: { phrase: "Threads white", bg: "#ffffff", surface: "#ffffff", ink: "#000000", muted: "#737373", border: "#efefef" },
+      accent: { phrase: "a black pill", hex: "#000000", soft: "#f3f3f3", on: "#ffffff", text: "#000000" },
+      look: { density: "cozy", corners: "round", type: "system", lift: "none", spring: "still", picture: "photo", show: "status", motion: "press" }
     }
   };
   var ROUNDS = [
@@ -137,6 +147,38 @@
     ["duolingo", "carbon", "mailchimp", "polaris"],
     ["wise", "guardian", "primer", "uswds"]
   ];
+  // One-off ideas from posts in that search, opened Dec 5, 2026.
+  // Sage #91a583 and copper #bf7b58 are sampled from the post pictures.
+  var IDEAS = {
+    lamp: {
+      label: "Lamp",
+      url: "https://www.threads.com/@designed.by.saif/post/DYpoDyfDMSQ",
+      note: "A tungsten lamp on a white wall, from @designed.by.saif. Only the paper turns warm.",
+      sentence: "Only the paper is warm, from a lamp-lit desk.",
+      patch: { paper: "warm" }
+    },
+    sage: {
+      label: "Sage",
+      url: "https://www.threads.com/@sandro.ieva/post/DS4bbDfDR31",
+      note: "A radio screen from @sandro.ieva. Sage paper, black type, and dots for the facts.",
+      sentence: "Sage paper, no second color, and dots for the facts, from a radio screen.",
+      patch: { paper: "sage", accent: "ink", show: "dots" }
+    },
+    orange: {
+      label: "Orange",
+      url: "https://www.threads.com/@sandro.ieva/post/DS4bbDfDR31",
+      note: "A clock screen from the same post. One copper color for the number that matters. Only the accent changes.",
+      sentence: "One copper accent, from a clock screen.",
+      patch: { accent: "orange" }
+    },
+    dial: {
+      label: "Dial",
+      url: "https://www.threads.com/@sandro.ieva/post/DS4bbDfDR31",
+      note: "A round dial from the same post. Corners go round, and the page gets a slider.",
+      sentence: "Round corners and a slider, from a round dial.",
+      patch: { corners: "round", motion: "slider" }
+    }
+  };
   var MINI_RADIUS = { sharp: "1px", small: "5px", soft: "10px", round: "16px" };
   var MINI_SHADOW = {
     none: "none",
@@ -185,6 +227,16 @@
       muted: "#6b6b66",
       border: "#e6e6e1",
       note: "A blank page. The accent has to carry the mood."
+    },
+    sage: {
+      label: "Sage",
+      phrase: "sage",
+      bg: "#91a583",
+      surface: "#f3f6f0",
+      ink: "#1c2416",
+      muted: "#3e4a38",
+      border: "#d5e0cc",
+      note: "The sage field from a radio screen on Design Threads."
     }
   };
 
@@ -224,6 +276,15 @@
       hex: "",
       soft: "#f3efe8",
       note: "No second color. Type and shape do the work."
+    },
+    orange: {
+      label: "Orange",
+      phrase: "copper orange",
+      hex: "#bf7b58",
+      soft: "#f6e6da",
+      on: "#1a120c",
+      text: "#8a4e2c",
+      note: "One copper number on a clock screen from Design Threads."
     }
   };
 
@@ -448,7 +509,7 @@
     }
   };
   var order = ["habit", "event", "pack"];
-  var KEYS = GROUPS.map(function (group) { return group.id; }).concat("start");
+  var KEYS = GROUPS.map(function (group) { return group.id; }).concat(["start", "idea"]);
 
   var state = load();
   var copyTimer = 0;
@@ -464,7 +525,11 @@
 
   buildBubbles();
   buildGuides();
+  buildIdeas();
   showRoundOf(state.current.start);
+  document.getElementById("threadsBase").addEventListener("click", function () {
+    applyGuide("threads");
+  });
   document.getElementById("moreGuides").addEventListener("click", function () {
     round = (round + 1) % ROUNDS.length;
     buildGuides();
@@ -519,6 +584,7 @@
         if (id === "guide") button.hidden = true;
         button.addEventListener("click", function () {
           state.current[group.id] = id;
+          settleIdea(state.current);
           state.question = group.id;
           state.updatedAt = new Date().toISOString();
           persist();
@@ -616,7 +682,8 @@
     document.getElementById("guideCount").textContent = "Set " + (round + 1) + " of " + ROUNDS.length;
     var note = document.getElementById("guideNote");
     var link = document.getElementById("guideLink");
-    if (guide) {
+    var showing = ROUNDS[round].indexOf(state.current.start) >= 0;
+    if (guide && showing) {
       note.textContent = "Started from " + guide.label + ". " + guide.note;
       link.href = guide.url;
       link.setAttribute("aria-label", "Read " + guide.name);
@@ -632,10 +699,106 @@
     state.current.start = id;
     state.current.paper = "guide";
     state.current.accent = "guide";
+    state.current.idea = "";
     Object.keys(guide.look).forEach(function (key) {
       state.current[key] = guide.look[key];
     });
     state.question = "paper";
+    state.updatedAt = new Date().toISOString();
+    persist();
+    render();
+  }
+
+  function buildIdeas() {
+    var grid = document.getElementById("ideaGrid");
+    Object.keys(IDEAS).forEach(function (id) {
+      var idea = IDEAS[id];
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "idea";
+      button.dataset.idea = id;
+      button.setAttribute("aria-label", idea.label);
+      var skin = id === "sage" ? PAPERS.sage : id === "lamp" ? PAPERS.warm : PAPERS.white;
+      button.style.background = skin.bg;
+      button.style.color = skin.ink;
+      var name = document.createElement("strong");
+      name.className = "guide-name";
+      name.textContent = idea.label;
+      var card = document.createElement("span");
+      card.className = "guide-card";
+      var pill = document.createElement("span");
+      pill.className = "guide-btn";
+      pill.textContent = "Open";
+      paintIdea(id, card, pill);
+      button.appendChild(name);
+      button.appendChild(card);
+      button.appendChild(pill);
+      button.addEventListener("click", function () { applyIdea(id); });
+      grid.appendChild(button);
+    });
+  }
+
+  function paintIdea(id, card, pill) {
+    var paper = id === "sage" ? PAPERS.sage : id === "lamp" ? PAPERS.warm : PAPERS.white;
+    var accent = id === "orange" ? ACCENTS.orange : id === "lamp" ? ACCENTS.terracotta : null;
+    card.style.background = paper.surface;
+    card.style.borderColor = paper.border;
+    card.style.borderRadius = id === "dial" ? "16px" : "8px";
+    if (id === "sage") {
+      card.textContent = "";
+      card.style.background = paper.bg;
+      [0, 1].forEach(function () {
+        var dot = document.createElement("i");
+        dot.style.background = paper.ink;
+        dot.style.width = "46%";
+        card.appendChild(dot);
+      });
+    } else {
+      card.textContent = "";
+      var line = document.createElement("i");
+      line.style.background = paper.ink;
+      card.appendChild(line);
+    }
+    pill.style.background = accent ? accent.hex : paper.ink;
+    pill.style.color = accent ? (accent.on || "#ffffff") : paper.bg;
+    pill.style.borderRadius = id === "dial" || id === "threads" ? "999px" : "8px";
+    if (id === "dial") pill.style.borderRadius = "999px";
+  }
+
+  function renderIdeas() {
+    document.querySelectorAll(".idea").forEach(function (button) {
+      var idea = IDEAS[button.dataset.idea];
+      var on = patchMatches(state.current, idea);
+      button.classList.toggle("is-on", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    var base = document.getElementById("threadsBase");
+    var onBase = state.current.start === "threads";
+    base.classList.toggle("is-on", onBase);
+    base.setAttribute("aria-pressed", onBase ? "true" : "false");
+    var note = document.getElementById("ideaNote");
+    var link = document.getElementById("ideaLink");
+    var idea = ideaOf(state.current);
+    if (idea && patchMatches(state.current, idea)) {
+      note.textContent = idea.note;
+      link.href = idea.url;
+      link.hidden = false;
+    } else if (onBase) {
+      note.textContent = GUIDES.threads.note;
+      link.hidden = true;
+    } else {
+      note.textContent = "A tap changes one thing. The rest of the look stays.";
+      link.hidden = true;
+    }
+  }
+
+  function applyIdea(id) {
+    var idea = IDEAS[id];
+    Object.keys(idea.patch).forEach(function (key) {
+      state.current[key] = idea.patch[key];
+    });
+    state.current.idea = id;
+    state.question = Object.keys(idea.patch)[0];
     state.updatedAt = new Date().toISOString();
     persist();
     render();
@@ -698,9 +861,24 @@
       phrase: accent.phrase,
       hex: accent.hex,
       soft: accent.soft,
-      on: "#ffffff",
-      text: accent.hex
+      on: accent.on || "#ffffff",
+      text: accent.text || accent.hex
     };
+  }
+
+  function ideaOf(current) {
+    return IDEAS[current.idea] || null;
+  }
+
+  function patchMatches(current, idea) {
+    return Object.keys(idea.patch).every(function (key) {
+      return current[key] === idea.patch[key];
+    });
+  }
+
+  function settleIdea(target) {
+    var idea = IDEAS[target.idea];
+    if (!idea || !patchMatches(target, idea)) target.idea = "";
   }
 
   function sameAsBase(current) {
@@ -719,6 +897,8 @@
     var parts = [];
     var guide = guideOf(current);
     if (guide) parts.push("started from " + guide.name);
+    var idea = ideaOf(current);
+    if (idea && patchMatches(current, idea)) parts.push("the " + idea.label.toLowerCase() + " idea");
     if (current.paper !== BASE.paper) parts.push(paperOf(current).phrase + " paper");
     if (current.accent !== BASE.accent) {
       parts.push((current.accent === "guide" ? accentOf(current).phrase : accentOf(current).label.toLowerCase()) + " accent");
@@ -742,9 +922,13 @@
     var corners = CORNERS[current.corners];
     var type = TYPES[current.type];
     var guide = guideOf(current);
+    var idea = ideaOf(current);
     var opening = guide
       ? "Start from " + guide.name + " (" + guide.url + "), then follow these choices where they differ."
       : "Build this in my phone-app style.";
+    var oneOff = idea && patchMatches(current, idea)
+      ? " One-off from Design Threads (" + idea.url + "): " + idea.sentence
+      : "";
     return opening + " Paper is " + paper.phrase +
       ". Accent is " + accent.phrase + " (" + accent.hex + "). " +
       "Use " + density.phrase + ", " + picture.phrase + ", " + corners.phrase +
@@ -753,7 +937,7 @@
       "Motion is " + MOTION[current.motion].phrase + ". " +
       SHOWS[current.show].sentence + " " +
       SPRINGS[current.spring].sentence + " " +
-      LIFTS[current.lift].sentence + " " +
+      LIFTS[current.lift].sentence + oneOff + " " +
       "Keep color, type, and spacing as CSS tokens.";
   }
 
@@ -769,6 +953,7 @@
     var guide = guideOf(current);
     return sentenceFor(current) + "\n\n" +
       (guide ? "start " + guide.url + "\n" : "") +
+      (ideaOf(current) && patchMatches(current, ideaOf(current)) ? "idea " + ideaOf(current).url + "\n" : "") +
       "paper " + paper.bg + "\n" +
       "surface " + paper.surface + "\n" +
       "ink " + paper.ink + "\n" +
@@ -822,6 +1007,7 @@
 
     renderChoices();
     renderGuides();
+    renderIdeas();
 
     renderList();
     renderLooks();
@@ -1001,9 +1187,12 @@
 
   function autoName(current) {
     var guide = guideOf(current);
-    var parts = guide ? [guide.label] : [];
-    if (current.paper !== "guide") parts.push(paperOf(current).label);
-    if (current.accent !== "guide") parts.push(accentOf(current).label);
+    var idea = ideaOf(current);
+    var parts = [];
+    if (guide) parts.push(guide.label);
+    if (idea && patchMatches(current, idea)) parts.push(idea.label);
+    if (current.paper !== "guide" && !(idea && idea.patch.paper)) parts.push(paperOf(current).label);
+    if (current.accent !== "guide" && !(idea && idea.patch.accent)) parts.push(accentOf(current).label);
     return parts.join(" · ");
   }
 
@@ -1107,6 +1296,8 @@
       if (group.book[value]) current[group.id] = value;
     });
     settleStart(current, data.current && data.current.start);
+    current.idea = data.current && IDEAS[data.current.idea] ? data.current.idea : "";
+    settleIdea(current);
     var looks = (Array.isArray(data.looks) ? data.looks : []).map(function (look) {
       if (!look || typeof look.name !== "string" || !look.name.trim()) return null;
       var clean = {
@@ -1118,6 +1309,8 @@
         clean[group.id] = group.book[look[group.id]] ? look[group.id] : BASE[group.id];
       });
       settleStart(clean, look.start);
+      clean.idea = IDEAS[look.idea] ? look.idea : "";
+      settleIdea(clean);
       return clean.name ? clean : null;
     }).filter(Boolean).slice(-24);
     return {
