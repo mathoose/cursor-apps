@@ -281,6 +281,63 @@
     return 'Happy hour today ' + fmtClock(parseTime(today.start)) + ' – ' + fmtClock(parseTime(today.end));
   }
 
+  function hhScheduleSummary(p) {
+    if (!hasSchedule(p)) return '';
+    var groups = [];
+    DAY_NAMES.forEach(function (day) {
+      var s = p.schedule[day];
+      if (!s) return;
+      var label = fmtClock(parseTime(s.start)) + ' – ' + fmtClock(parseTime(s.end));
+      var last = groups[groups.length - 1];
+      if (last && last.label === label && DAY_NAMES.indexOf(day) === DAY_NAMES.indexOf(last.days[last.days.length - 1]) + 1) last.days.push(day);
+      else groups.push({ label: label, days: [day] });
+    });
+    return groups.map(function (g) {
+      var days = g.days.length === 7 ? 'Daily' :
+        g.days.length > 1 ? g.days[0].slice(0, 3) + '–' + g.days[g.days.length - 1].slice(0, 3) :
+        g.days[0].slice(0, 3);
+      return days + ' ' + g.label;
+    }).join(' · ');
+  }
+
+  function hhDeals(p) {
+    var text = [p.description || '', happyHourDraft(p) || ''].join('\n');
+    var m = text.match(/Deals \([^)]*\):\s*([^\n]+)/) || text.match(/Happy hour:\s*([^\n]+)/);
+    if (!m) return { drinks: [], food: [], other: [] };
+    var drinkRe = /beer|wine|cocktail|draft|draught|marg|spritz|sangria|lager|ale|cider|well|rail|shot|prosecco|cava|champagne|mocktail|drink|pint|can|bottle|highball|martini|cosmo|aperol|negroni|old fashioned|mule|paloma|daiquiri|mojito|whiskey|bourbon|vodka|gin|rum|tequila|mezcal|sake|soju/i;
+    var foodRe = /taco|nacho|quesadilla|wing|burger|fries|bite|snack|app|mezze|oyster|roll|robata|pizza|flatbread|sandwich|salad|soup|guac|chips|dip|hummus|pretzel|popcorn|meatball|slider|dumpling|empanada|croquette|feta|cheese|charcuterie|board|plate|kitchen|food|eat|shrimp|ceviche|totopos|queso|wings|tots|calamari|galette|spanakopita|tyri|sausage|curly/i;
+    var out = { drinks: [], food: [], other: [] };
+    m[1].split(/;|,(?![^()]*\))/).forEach(function (part) {
+      var item = part.trim().replace(/\.$/, '');
+      if (!item || item.length > 90) return;
+      if (drinkRe.test(item) && !foodRe.test(item)) out.drinks.push(item);
+      else if (foodRe.test(item) && !drinkRe.test(item)) out.food.push(item);
+      else if (drinkRe.test(item)) out.drinks.push(item);
+      else out.other.push(item);
+    });
+    return out;
+  }
+
+  function hhCardHtml(p) {
+    if (!hasSchedule(p)) return '';
+    var now = hhNow(p);
+    var status = now ? 'On now · until ' + fmtClock(parseTime(hhToday(p).end)) :
+      hhToday(p) ? 'Today ' + fmtClock(parseTime(hhToday(p).start)) + ' – ' + fmtClock(parseTime(hhToday(p).end)) :
+      'No happy hour today';
+    var deals = hhDeals(p);
+    function col(title, icon, items) {
+      if (!items.length) return '';
+      return '<div class="hh-col"><h4>' + icon + ' ' + title + '</h4><ul>' +
+        items.slice(0, 6).map(function (i) { return '<li>' + escapeHtml(i) + '</li>'; }).join('') + '</ul></div>';
+    }
+    var cols = col('Drink deals', '🍺', deals.drinks) + col('Food deals', '🍽️', deals.food) +
+      (!deals.drinks.length && !deals.food.length ? col('Deals', '🏷️', deals.other) : '');
+    return '<div class="hh-head"><span class="hh-title">🍻 Happy hour</span>' +
+      '<span class="hh-status' + (now ? ' on' : '') + '">' + escapeHtml(status) + '</span></div>' +
+      '<p class="hh-when">' + escapeHtml(hhScheduleSummary(p)) + '</p>' +
+      (cols ? '<div class="hh-cols">' + cols + '</div>' : '');
+  }
+
   function renderHoursBlock(hours) {
     var el = $('detail-hours');
     el.innerHTML = '';
@@ -991,9 +1048,7 @@
     $('detail-meta').textContent = [canonicalNeighborhood(place.neighborhood), place.address, place.priceLevel].filter(Boolean).join(' · ');
     var hhRow = $('detail-hh-row');
     if (hasSchedule(place)) {
-      var hhEl = $('detail-hh');
-      hhEl.textContent = hhBlurb(place) || 'No happy hour today';
-      hhEl.classList.toggle('on', hhNow(place));
+      $('detail-hh').innerHTML = hhCardHtml(place);
       hhRow.hidden = false;
     } else {
       hhRow.hidden = true;
@@ -2592,6 +2647,7 @@
         (bits.length ? '<p class="review-meta">' + escapeHtml(bits.join(' · ')) + '</p>' : '') +
         (p.address ? '<p class="review-meta">' + escapeHtml(p.address) + '</p>' : '') +
         sliderSourceHtml(p) +
+        (hasSchedule(p) ? '<div class="hh-card">' + hhCardHtml(p) + '</div>' : '') +
         sliderFavRowHtml(p) +
         '<label class="review-personal personal-note">Note' +
         '<input type="text" id="review-note" maxlength="160" placeholder="Short note, stays on this phone" value="' + escapeHtml(mine.note || '') + '">' +
@@ -2616,6 +2672,7 @@
       '</label>' +
       (decision === 'maybe' ? '<p class="review-score">Marked maybe</p>' : '') +
       sliderSourceHtml(p) +
+      (hasSchedule(p) ? '<div class="hh-card">' + hhCardHtml(p) + '</div>' : '') +
       sliderFavRowHtml(p) +
       '<label class="review-personal personal-note">Note' +
       '<input type="text" id="review-note" maxlength="160" placeholder="Short note, stays on this phone" value="' + escapeHtml(mine.note || '') + '">' +
