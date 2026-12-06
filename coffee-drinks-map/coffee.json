@@ -4651,7 +4651,9 @@
     "instagramUrl": "",
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — verify before visiting.",
-    "hours": {}
+    "hours": {},
+    "closed": "permanently",
+    "closedNote": "Hidden until identified — could not verify a Philadelphia location."
   },
   {
     "id": "excellence",

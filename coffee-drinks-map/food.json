@@ -1779,7 +1779,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in East Passyunk. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Hidden until identified — could not verify a Philadelphia location."
   },
   {
     "id": "a-mano",
@@ -2527,7 +2529,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Point Breeze. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Hidden until identified — could not verify a Philadelphia location."
   },
   {
     "id": "dutch-co",
@@ -2542,7 +2546,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Point Breeze. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Hidden until identified — could not verify a Philadelphia location."
   },
   {
     "id": "sate-kampar",
@@ -3213,7 +3219,9 @@
     "hoursSource": "osm",
     "hoursNote": "Hours unconfirmed — check website or Google before visiting.",
     "description": "Popular pick in Fairmount. Verify hours before visiting.",
-    "meal": "both"
+    "meal": "both",
+    "closed": "permanently",
+    "closedNote": "Hidden until identified — could not verify a Philadelphia location."
   },
   {
     "id": "billy-murphy-s-irish-saloon",
