@@ -109,6 +109,7 @@ Edit `review.json`. Projects live in the `projects` array. Pieces and tests live
       "id": "ridge-test",
       "title": "Ridge test",
       "project": "Spool Core",
+      "kind": "test",
       "fromBot": "3d Modeler",
       "requestedAt": "2026-11-29T19:50:05-05:00",
       "latestRequest": "The last change, in one short sentence.",
@@ -142,11 +143,12 @@ The folder and the adjusters are rendered once, on the project card. A piece row
 
 - `id` stays stable. Updating an entry means editing that object, not adding a second one.
 - `project` is the `name` of the card this piece belongs to. Set it on every entry.
+- `kind` is `"test"` on a fit test. Leave it off a finished piece, such as the shelf or the spool core. The phone shows **Fit test file** when `kind` is `"test"`, or when the `id` contains `-test`, or when the title contains "test".
 - `fromBot` is the bot that owns the request.
 - `requestedAt` is when this latest request was made.
 - `latestRequest` is the one line he sees after opening the piece: the last change. Keep it to one short sentence. Longer text is not shown.
 - `image` on an entry is that piece's thumbnail, same size and tap behavior as the project photo. Leave it off when there is no photo yet.
-- `exportUrl` is the fit-test file. A fit-test row is one whose `id` ends in `-test`. That row shows one link, **Fit test file**, to `exportUrl`. A piece whose id does not end in `-test` (the shelf, the spool core) does not show that link.
+- `exportUrl` is the fit-test file. A fit-test row shows one link, **Fit test file**, to `exportUrl`. Set `kind` to `"test"` on that row. The shelf and the spool core are pieces, so they do not show that link.
 - `projectFolder` and `adjusters` can stay on the entry too. The phone reads them from the project object. They stay on the entry so an older copy of the page can still find them.
 - `files` stays in the JSON for the next bot. Each item has a short `label` and a `url`, and may include `p1p3mf`, `u1gcode`, and `stl`. The phone does not list those files, and it does not show a separate 3MF or Instructions button. `instructionsUrl` is the test page for the next bot and is not a button on the row. Leave `exportUrl` or `instructionsUrl` as `""` until the file exists.
 - `status` is one of `not tested yet`, `in progress`, `ready to test`, `tested ok`, `needs changes`. His phone can change it later. The card header shows how many pieces are still open, out of the total, like `2/3 open`.
