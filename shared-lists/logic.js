@@ -1240,6 +1240,29 @@
     return found ? carried : null;
   }
 
+  // One grocery list from the retired Our Groceries cache (shopping-list-v1).
+  function groceryFromShoppingStore(raw) {
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.items)) return null;
+    var items = raw.items.filter(function (it) {
+      return it && normalizeText(it.text);
+    });
+    if (!items.length) return null;
+    var created = createList(emptyData(), {
+      id: "imported-groceries",
+      category: "grocery",
+      title: "Groceries",
+      now: items[0].createdAt || new Date().toISOString(),
+    });
+    var data = created.data;
+    items.forEach(function (it) {
+      var when = it.createdAt || undefined;
+      var added = addItem(data, "imported-groceries", it.text, when, it.id);
+      data = added.data;
+      if (it.checked && added.item) data = toggleItem(data, "imported-groceries", added.item.id, when);
+    });
+    return data;
+  }
+
   return {
     CATEGORIES: CATEGORIES,
     COLORS: COLORS,
@@ -1307,6 +1330,7 @@
     pruneData: pruneData,
     displayTitle: displayTitle,
     listsFromStoredCache: listsFromStoredCache,
+    groceryFromShoppingStore: groceryFromShoppingStore,
     stamp: stamp,
   };
 });
