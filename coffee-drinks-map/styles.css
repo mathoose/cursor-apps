@@ -1035,7 +1035,8 @@ a.pill { text-decoration: none; }
 }
 .leaflet-container .map-me[aria-pressed="true"] { background: #dbeafe; }
 .leaflet-container .map-me:disabled { opacity: 0.6; }
-.find-hood-tools { display: flex; justify-content: flex-end; margin: 2px 0 0; }
+.find-hood-tools { display: flex; justify-content: space-between; align-items: center; margin: 2px 0 0; }
+.find-hood-hint { color: var(--muted); font-size: 0.8rem; font-weight: 700; }
 .kind-emojis {
   margin-left: auto;
   flex: 0 0 auto;
