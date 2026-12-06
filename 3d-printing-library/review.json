@@ -7,6 +7,7 @@
       "requestedAt": "2026-11-29T19:50:05-05:00",
       "latestRequest": "Print plate A in PLA at 0.2 mm, supports off: four ridge rings (bites 0.30, 0.45, 0.60, and 0.75 mm) with flanges on the bed and plugs up. Seat them in the 82 mm spool core from loosest to tightest. Report which bite fully seats by hand without splitting the rim, whether the flange sat flat, and whether the ridges scored the cardboard.",
       "status": "ready to test",
+      "image": "review-images/ridge-test.jpg",
       "exportUrl": "https://drive.google.com/file/d/1jwNtLf4vJLoodG-rZOaCKcKjSjMJDM2e/view?usp=drive_link&filename=spoolcore_v3.5_fit_test_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/1HdFenuhuwfaE5XLEXKFJhuzwNDa3BoAA/view",
       "projectFolder": {
@@ -29,6 +30,7 @@
       "requestedAt": "2026-12-03T14:24:00-05:00",
       "latestRequest": "This is the one GridShelf page. Print the dovetail test and the leg-and-hole test first. The pair that worked is a 2.5° male in a 2.0° socket, and a 14.05 mm peg in a 13.95 mm hole. Then print both shelf plates in PLA at 0.2 mm, supports off. Plate 1 is two 150 × 100 mm panels and three 2.5° keys. Plate 2 is four 100 mm Warren truss feet. Letters and the 2.5° mark are on the bed. Butt the 150 mm edges that are missing three holes, flush, no gap. Press each key straight down, narrow end first, until it sits just under the top. Turn the shelf over and press a truss foot into each corner hole. Clearance is the leg length, not including the peg.",
       "status": "ready to test",
+      "image": "review-images/gridshelf-dovetail-shelf.jpg",
       "exportUrl": "https://drive.google.com/file/d/19lLYKjcsnkmP_rzImU38I4DOfVfS6Y4z/view?usp=drive_link&filename=GridShelf_dovetail_plate1_panels.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/1B0uddNAi7gUpf3ogJAWuQChOHRw_uB8m/view",
       "projectFolder": {
@@ -55,6 +57,7 @@
       "requestedAt": "2026-11-30T08:40:00-05:00",
       "latestRequest": "Print the dovetail fit plate in PLA at 0.2 mm, supports off, labels on the bed: one female bar with four half-sockets (0.5°, 1.0°, 1.5°, 2.0°) open at the edge, and four double-ended male keys (2.5°, 3.0°, 3.5°, 4.0°). Start on the 2° mismatch diagonal (2.5°-in-0.5°, 3.0°-in-1.0°, 3.5°-in-1.5°, 4.0°-in-2.0°), then try the other pairs. Report which pairs seated by hand (press, snug, loose, or will not go), whether that diagonal was the tightest that still fully seated, and any wobble.",
       "status": "ready to test",
+      "image": "review-images/dovetail-test.jpg",
       "exportUrl": "https://drive.google.com/file/d/10nkkHEQfZNC1VFoFYuKkfLrm7Wz87rZz/view?usp=drive_link&filename=GridShelf_dovetail_fit_test_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/13FWkdh5xGqdkueGZFpjywQXlzIR706Nr/view",
       "projectFolder": {
@@ -81,6 +84,7 @@
       "requestedAt": "2026-11-30T19:34:11-05:00",
       "latestRequest": "Print the top-matched dovetail fit plate in PLA at 0.2 mm, supports off, labels on the bed: one female bar with four half-sockets (0.5°, 1.0°, 1.5°, 2.0°) open at the edge, and nine double-ended male keys from 0.0° to 4.0° in 0.5° steps. The bar is 6.4 mm tall, with 1.4 mm of solid under the socket floors. All four sockets are identical at the mouth (z = 5.0 mm) and narrow toward the floor by their own draft. All nine keys share one top size (waist 7.029 mm, span 12.671 mm, 4.8 mm tall) and narrow toward the floor by their draft; the 0° key is straight. Every pair has +0.05 mm/side clearance at the socket mouth versus the shared key top. Keys with less draft than their socket will press at the floor (about −0.125 mm/side for 0° in 2.0°); that is expected. Start with 4.0°-in-2.0°, then try the other pairs, including the shallower keys. Report which pairs seated by hand (press, snug, loose, or will not go), how the top and floor play compared across keys, and any wobble.",
       "status": "ready to test",
+      "image": "review-images/dovetail-top-matched-test.jpg",
       "exportUrl": "https://drive.google.com/file/d/12SzOZSg9Lp6WMzb_Z31rqS3_A6Bqmi7v/view?usp=drive_link&filename=GridShelf_dovetail_top_matched_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/1SWacmjdazM-AyP3FsW3BkrIU5MMjG_uJ/view",
       "projectFolder": {
@@ -107,6 +111,7 @@
       "requestedAt": "2026-11-30T08:54:00-05:00",
       "latestRequest": "Print the overhang fit plates in PLA at 0.2 mm, supports off, labels on the bed. U1 S plate: 65°, 70°, 75°, 80°, 82°, and 84°, starting at 65° — send the plain .gcode, not the 3mf. P1P B plate: 75°, 80°, 82°, and 84°, starting at 75°. Report the steepest clean angle on each printer, the first angle that drooped or curled if any, and photos of the undersides.",
       "status": "tested ok",
+      "image": "review-images/overhang-test.jpg",
       "exportUrl": "https://drive.google.com/file/d/1wrpS5G33XX1N5QnW3nUfqTVxPh-pmd2e/view?usp=drive_link&filename=overhang_test_v4_B_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/1oqByNFm4QA6fCpsbyFQQOMFryRNn67_J/view",
       "projectFolder": {
@@ -123,6 +128,7 @@
       "requestedAt": "2026-11-30T11:12:00-05:00",
       "latestRequest": "Print the screw fit plate in PLA at 0.2 mm, supports off, labels on the bed: two lid rings (L 0.10, L 0.20) and two threaded tops (T 0.10, T 0.15), all flat-side down. Screw each lid onto each top, loosest first (gap = L + T: 0.35, 0.30, 0.25, 0.20 mm). Report for each pair: smooth, snug, binds, or loose; whether it runs all the way down onto the top's base; any wobble once seated; whether any thread face or label pocket printed droopy; and which printer you used.",
       "status": "ready to test",
+      "image": "review-images/spool-screw-test.jpg",
       "exportUrl": "https://drive.google.com/file/d/1u77iCIjL00BzjfiDWNowc4ChV0aqpBax/view?usp=drive_link&filename=spoolcore_screw_fit_test_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/1e8C1jou5zz0vdlZMG79gXL7F9Uia-3Cc/view",
       "projectFolder": {
@@ -145,6 +151,7 @@
       "requestedAt": "2026-11-30T12:35:00-05:00",
       "latestRequest": "Print the leg press-fit plate in PLA at 0.2 mm, supports off: one coupon with five holes (13.85, 13.90, 13.95, 14.00, 14.05 mm) and five labeled pegs (14.15, 14.10, 14.05, 14.00, 13.95 mm across the crush ribs). Labels are on the top as-printed face and read left to right from above; do not auto-arrange. Start with the 14.05 peg in the 13.95 hole. Report whether that default pair fully seated by hand (press, snug, loose, or will not go), any wobble or cracking, and the tightest pair that still fully seated.",
       "status": "ready to test",
+      "image": "review-images/leg-press-fit-test.jpg",
       "exportUrl": "https://drive.google.com/file/d/1KkYlJ_jgmopMlf9zTWWYuPHL9osObYjO/view?usp=drive_link&filename=GridShelf_v63_leg_press_fit_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/1dhl9mC2rv_Llc71lVdTdgPDefTVB9TDZ/view",
       "projectFolder": {
@@ -171,6 +178,7 @@
       "requestedAt": "2026-11-30T13:00:00-05:00",
       "latestRequest": "Print the pin test plate in PLA at 0.2 mm, supports off, labels on the bed, and do not auto-arrange: one body bar with four full hinge leaves on each side, already assembled. Every pin is a 45° cone in a matching 45° cone socket. Side A (bar label 0.20) has 0.20 mm clearance, side B (bar label 0.15) has 0.15 mm; leaf labels 1.5 / 2.0 / 2.5 / 3.0 are how far the cone reaches into the leaf. Break each leaf free and swing it past 90°. Report for each of the 8 leaves: broke free easily, needed force, or fused, and wobble none, slight or a lot; which side felt better; whether pin flanks, socket ceilings and label pockets printed clean; and which printer you used.",
       "status": "ready to test",
+      "image": "review-images/pin-test.jpg",
       "exportUrl": "https://drive.google.com/file/d/14d1sFi0XkCPJsAmpn4nkMKrxqwK26A1M/view?usp=drive_link&filename=PIP_cone_pin_test_v3.2_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/1ldObRjdATnPfYsk_P_bHKRxIYshuOYEr/view",
       "projectFolder": {
@@ -187,6 +195,7 @@
       "requestedAt": "2026-12-06T10:04:00-05:00",
       "latestRequest": "One-turn screw closing, 0.1 mm screw tolerance, 0.6 mm ridges, all four pieces plus a full plate.",
       "status": "ready to test",
+      "image": "review-images/spool-core-v40.jpg",
       "exportUrl": "https://drive.google.com/file/d/1VSEKdoMSPG4uiEPVa7OA8tzJK4ABzHKN/view?usp=drive_link&filename=spoolcore_v4.0_plate_P1P_PLA_0.2mm.gcode.3mf",
       "instructionsUrl": "https://drive.google.com/file/d/1DJ3doJmULi2L-NbY5jVFUrB-5uu1K7KX/view?usp=drive_link&filename=spoolcore_v4.0_instructions.pdf",
       "files": [
