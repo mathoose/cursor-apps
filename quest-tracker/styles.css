@@ -71,3 +71,17 @@ code { font-size: .85em; }
   .banner { color: #bbf7d0; border-color: #166534; }
   tr.group td { color: #93c5fd; }
 }
+
+.hero-card { background: linear-gradient(135deg, #1f3a5f, #2563eb); color: #fff; }
+.hero-card .stat { background: rgba(255,255,255,.14); }
+.hero-card .stat span { color: rgba(255,255,255,.8); }
+.stat.big b { font-size: 1.9rem; }
+.deal-row { display: flex; gap: 10px; overflow-x: auto; padding: 4px 2px 8px; -webkit-overflow-scrolling: touch; }
+.deal-card { flex: 0 0 118px; display: flex; flex-direction: column; gap: 5px; align-items: flex-start;
+  background: rgba(255,255,255,.96); color: var(--ink); border-radius: 12px; padding: 10px; text-decoration: none; }
+.deal-card .thumb, .deal-card .thumb-fallback { width: 72px; height: 72px; align-self: center; border: 0; background: transparent; }
+.deal-name { font-weight: 700; font-size: .82rem; line-height: 1.2; min-height: 2em; }
+.deal-price { color: var(--muted); font-size: .75rem; }
+.fav-chart-box { height: 300px; }
+.foot { text-align: center; padding-bottom: 8px; }
+@media (prefers-color-scheme: dark) { .deal-card { background: #232833; color: var(--ink); } }

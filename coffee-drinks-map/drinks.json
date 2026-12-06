@@ -4335,7 +4335,7 @@
     "name": "La Chinesca",
     "cuisine": "Mexican-Chinese",
     "address": "1036 Spring Garden St, Philadelphia, PA 19123",
-    "neighborhood": "Northern Liberties",
+    "neighborhood": "Callowhill",
     "description": "Mexicali / Chinese-Mexican fusion in a former Jiffy Lube, with indoor bar plus front and back patios. Official happy hour is Sun–Fri 4–6 PM (not Saturday). Separate late-night food menu Fri–Sat 10–11 PM is not labeled as happy hour.\n* Deals (Sun–Fri 4 PM–6 PM): Happy-hour food: fried wonton chips $6; chilled cucumbers $7; mushroom taco $6; carnitas taco $6; fish taco al pastor $6; chorizo & shrimp egg roll $6. Drink specials listed without prices (Tecate, Citywide Tecate + tequila, sauvignon blanc / rosé / red blend, Fill It Regular, On Empty, spiked blood orange lemonade, Gear Shift) — drink prices unconfirmed.",
     "social": "",
     "hh_menu": "https://www.lachinescaphl.com/menu",
@@ -4737,7 +4737,7 @@
   {
     "name": "Repes on the row",
     "address": "1400 S 2nd St, Philadelphia, PA 19147",
-    "neighborhood": "Queen Village",
+    "neighborhood": "Pennsport",
     "description": "live music 3x a week\n* https://www.instagram.com/reel/DV9aH73kSvp/?igsh=MWdyZDNpZWZ1bTRwNQ==",
     "social": "",
     "hh_menu": "",
@@ -6305,7 +6305,7 @@
   {
     "name": "Doom",
     "address": "421 N 7th St, Philadelphia, PA 19123",
-    "neighborhood": "Fairmount",
+    "neighborhood": "Callowhill",
     "description": "cocktail bar\n* high ceilings",
     "social": "https://www.instagram.com/reel/DKmpPQGu96R/?igsh=MTR0NmhwYm1mNDIyZQ==",
     "hh_menu": "https://www.doom.bar/",
@@ -6325,7 +6325,7 @@
   {
     "name": "Poison heart",
     "address": "931 Spring Garden St, Philadelphia, PA 19123",
-    "neighborhood": "Fairmount",
+    "neighborhood": "Callowhill",
     "description": "cocktail bar\n* dark interior",
     "social": "https://www.instagram.com/reel/DKmpPQGu96R/?igsh=MTR0NmhwYm1mNDIyZQ==",
     "hh_menu": "https://www.poisonheartbar.com/",
@@ -7273,15 +7273,15 @@
   },
   {
     "name": "Stogie Joe's Tavern",
-    "address": "1803 E Passyunk Ave listed; official site says 1801 E Passyunk Ave, Philadelphia, PA 19148",
+    "address": "1801 E Passyunk Ave, Philadelphia, PA 19148",
     "neighborhood": "East Passyunk",
     "description": "Tavern food and pizza at 1801 E Passyunk Ave.\n* Hours from the official site. Happy hour is not listed there; Instagram is @stogiejoestavern.",
     "social": "",
     "hh_menu": "https://stogiejoestavern.com/",
     "instagram": "https://www.instagram.com/stogiejoestavern/",
     "schedule": {},
-    "lat": 39.929,
-    "lng": -75.1542,
+    "lat": 39.9275622,
+    "lng": -75.1659862,
     "hours": {
       "Monday": {
         "open": "11:00 AM",
@@ -7930,7 +7930,7 @@
   {
     "name": "Yamaga Kappo",
     "address": "637 N 3rd St, Philadelphia, PA 19123",
-    "neighborhood": "Rittenhouse",
+    "neighborhood": "Northern Liberties",
     "description": "Happy hour: Officially Yanaga Kappo Izakaya, 637 N 3rd St. $6 rotating draft, $9 house wine, $12 rotating cocktail, $10 sake-wide, bites from $3.",
     "social": "https://www.tiktok.com/t/ZP8pm7NsM/",
     "hh_menu": "https://www.ykisushi.com/",
@@ -7965,8 +7965,8 @@
         "end": "6:00 PM"
       }
     },
-    "lat": 39.9638,
-    "lng": -75.1448,
+    "lat": 39.9621949,
+    "lng": -75.1429765,
     "happyHourUrl": "https://www.ykisushi.com/s/YKIFULLMENU_12_4.pdf"
   },
   {
@@ -8145,15 +8145,15 @@
   },
   {
     "name": "Emelia",
-    "address": "Listed 1218 Spruce St; official Emilia is 2406 Frankford Ave, Philadelphia, PA 19125",
-    "neighborhood": "Midtown",
+    "address": "2406 Frankford Ave, Philadelphia, PA 19125",
+    "neighborhood": "Kensington",
     "description": "",
     "social": "",
     "hh_menu": "https://www.emiliaphilly.com/",
     "instagram": "https://www.instagram.com/emiliaphilly/",
     "schedule": {},
-    "lat": 39.9822,
-    "lng": -75.1342,
+    "lat": 39.9817758,
+    "lng": -75.1275505,
     "sourceInstagrams": [
       {
         "url": "https://www.instagram.com/reel/DYexdoQtH8-/",
@@ -8241,7 +8241,7 @@
   {
     "name": "Alice",
     "address": "1041 Spring Garden St, Philadelphia, PA 19123",
-    "neighborhood": "Northern Liberties",
+    "neighborhood": "Callowhill",
     "description": "",
     "social": "https://www.instagram.com/reel/DYnRNpiKB1f/?igsh=MXYzNmo3dXRvbmdzOA==",
     "hh_menu": "",
