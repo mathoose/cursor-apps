@@ -214,4 +214,21 @@ var olderFull = L.setListFullness(seed(), "list-a", 20, t0);
 var newerFull = L.setListFullness(seed(), "list-a", 80, t2);
 assert.strictEqual(L.findList(L.mergeData(olderFull, newerFull), "list-a").fullness, 80);
 
+var groceries = L.groceryFromShoppingStore({
+  items: [
+    { id: "milk", text: "Milk", checked: false, createdAt: t0 },
+    { id: "eggs", text: "Eggs", checked: true, createdAt: t1 },
+    { id: "blank", text: "  ", checked: false },
+  ],
+});
+assert.ok(groceries);
+var groceryList = L.findList(groceries, "imported-groceries");
+assert.strictEqual(L.displayTitle(groceryList), "Groceries");
+assert.strictEqual(groceryList.category, "grocery");
+assert.deepStrictEqual(L.visibleItems(groceryList.items).map(function (it) {
+  return it.text + (it.checked ? ":done" : "");
+}), ["Milk", "Eggs:done"]);
+assert.strictEqual(L.groceryFromShoppingStore({ items: [] }), null);
+assert.strictEqual(L.groceryFromShoppingStore(null), null);
+
 console.log("shared-lists logic ok");

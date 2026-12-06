@@ -5,7 +5,10 @@
   var STORAGE_KEY = "shared-lists-v1";
   var PACKING_KEY = "trip-packing-v1";
   var POLL_MS = 2000;
+  var GROCERY_KEY = "shopping-list-v1";
+  var RETIRED_SUPABASE_HOST = "nhgvockbcuwacwwoqsiq.supabase.co";
   var importedPacking = false;
+  var importedGrocery = false;
 
   var dragState = { active: false, row: null, pointerId: 0 };
 
@@ -32,11 +35,41 @@
 
   function $(id) { return document.getElementById(id); }
 
+  function supabaseConfig() {
+    var c = window.SHARED_LISTS_CONFIG || {};
+    var url = String(c.supabaseUrl || "").trim().replace(/\/$/, "");
+    var key = String(c.supabaseAnonKey || "").trim();
+    if (!url || !key) return null;
+    // That project was deleted. DNS for the host is NXDOMAIN, so calling it
+    // only produces the "check your connection" error.
+    if (url.indexOf(RETIRED_SUPABASE_HOST) !== -1) return null;
+    return { url: url, key: key };
+  }
+
+  function nodeApiBase() {
+    var fromWindow = String(window.OUR_LISTS_API || "").trim();
+    var fromConfig = String((window.SHARED_LISTS_CONFIG && window.SHARED_LISTS_CONFIG.apiUrl) || "").trim();
+    var configured = (fromWindow || fromConfig).replace(/\/$/, "");
+    if (configured) return configured;
+    var host = location.hostname;
+    // GitHub Pages cannot run server.mjs. POST /api/open is a 405 HTML page,
+    // which is not a JSON sync response.
+    if (host === "mathoose.github.io") return "";
+    if ((host === "localhost" || host === "127.0.0.1") && String(location.port) !== "8787") return "";
+    return ".";
+  }
+
+  function syncMode() {
+    if (nodeApiBase()) return "node";
+    if (supabaseConfig()) return "supabase";
+    return "";
+  }
+
   function apiUrl(path) {
-    var configured = String(window.OUR_LISTS_API || "").trim().replace(/\/$/, "");
+    var base = nodeApiBase();
     var rel = String(path || "").replace(/^\//, "");
-    if (!configured) return rel;
-    return configured + "/" + rel;
+    if (!base || base === ".") return rel;
+    return base + "/" + rel;
   }
 
   function esc(s) {
@@ -56,7 +89,7 @@
   }
 
   function freshCache() {
-    return { version: 3, profile: { displayName: "" }, household: { revision: 0, data: L.emptyData() }, tripPackingImported: false };
+    return { version: 3, profile: { displayName: "" }, household: { revision: 0, data: L.emptyData() }, tripPackingImported: false, groceryImported: false };
   }
 
   function importPackingLists(cache) {
@@ -69,6 +102,23 @@
       var base = cache.household && cache.household.data ? cache.household.data : L.emptyData();
       var merged = L.mergeData(base, carried);
       if (!L.sameData(base, merged)) importedPacking = true;
+      cache.household = cache.household || { revision: 0, data: L.emptyData() };
+      cache.household.data = merged;
+    }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cache)); } catch (e2) { /* private mode */ }
+    return cache;
+  }
+
+  function importGroceryLists(cache) {
+    if (cache.groceryImported) return cache;
+    var raw = null;
+    try { raw = JSON.parse(localStorage.getItem(GROCERY_KEY) || "null"); } catch (e) { raw = null; }
+    cache.groceryImported = true;
+    var carried = L.groceryFromShoppingStore(raw);
+    if (carried) {
+      var base = cache.household && cache.household.data ? cache.household.data : L.emptyData();
+      var merged = L.mergeData(base, carried);
+      if (!L.sameData(base, merged)) importedGrocery = true;
       cache.household = cache.household || { revision: 0, data: L.emptyData() };
       cache.household.data = merged;
     }
@@ -93,7 +143,7 @@
     p.rooms = {};
     p.activeCode = "";
     p.version = 3;
-    return importPackingLists(p);
+    return importGroceryLists(importPackingLists(p));
   }
 
   function profileName() {
@@ -154,16 +204,24 @@
     if (el) el.textContent = state.status;
   }
 
-  function rpc(path, body) {
-    return fetch(apiUrl(path), {
+  function postJson(url, body, sb) {
+    var headers = { "Content-Type": "application/json" };
+    if (sb) {
+      headers.apikey = sb.key;
+      headers.Authorization = "Bearer " + sb.key;
+    }
+    return fetch(url, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+      headers: headers,
+      body: JSON.stringify(body || {}),
     }).then(function (res) {
       return res.text().then(function (text) {
         var payload = null;
         try { payload = text ? JSON.parse(text) : null; } catch (e) { payload = null; }
-        if (!res.ok || !payload || typeof payload !== "object") {
+        if (typeof payload === "string") {
+          try { payload = JSON.parse(payload); } catch (e2) { payload = null; }
+        }
+        if (!res.ok || !payload || typeof payload !== "object" || Array.isArray(payload)) {
           var err = new Error("sync");
           err.status = res.status;
           err.payload = payload;
@@ -171,16 +229,48 @@
         }
         return payload;
       });
+    }).catch(function (err) {
+      if (err && typeof err.status === "number") throw err;
+      var net = new Error("sync");
+      net.status = 0;
+      throw net;
     });
+  }
+
+  function rpc(path, body) {
+    var mode = syncMode();
+    if (!mode) {
+      var missing = new Error("sync");
+      missing.status = 404;
+      missing.reason = "no-backend";
+      return Promise.reject(missing);
+    }
+    if (mode === "node") return postJson(apiUrl(path), body, null);
+    var sb = supabaseConfig();
+    var name = path === "api/save" ? "save_household" : "open_household";
+    var args = name === "save_household"
+      ? { p_data: body && body.data, p_revision: body && body.revision }
+      : {};
+    return postJson(sb.url + "/rest/v1/rpc/" + name, args, sb);
   }
 
   function explainSyncError(err) {
     if (err && err.status === 401) return "Sign in with Cursor to open this list.";
     if (err && err.status === 429) return "Too many tries. Wait a minute and try again.";
-    if (err && err.status === 404) {
-      return "This page can’t start the shared list. Open Joint list where the list server is running.";
+    if (err && err.reason === "no-backend") return "On this phone only — shared list is offline";
+    var blob = JSON.stringify(err && err.payload || "");
+    if (err && (err.status === 404 || /PGRST202|function/i.test(blob))) {
+      return "Run shared-lists/supabase-household.sql in the Supabase SQL editor, then try again.";
     }
-    return "Can’t reach the shared list. Check your connection and try again.";
+    if (err && err.status === 405) return "On this phone only — this page has no list server";
+    return "On this phone only — shared list is offline";
+  }
+
+  function offlineLabel(err) {
+    if (err && (err.reason === "no-backend" || err.status === 405)) return explainSyncError(err);
+    if (state.dirty) return "Offline — saved on this phone";
+    if (L.activeLists(state.data).length) return "Offline";
+    return explainSyncError(err);
   }
 
   function ensureEurope(data, revision) {
@@ -234,12 +324,8 @@
         showSignedOut(explainSyncError(err));
         return;
       }
-      if (L.activeLists(state.data).length) {
-        showHousehold();
-        setStatus(state.dirty ? "Offline — saved on this phone" : "Offline");
-        return;
-      }
-      showSignedOut(explainSyncError(err));
+      showHousehold();
+      setStatus(offlineLabel(err));
     });
   }
 
@@ -1351,8 +1437,10 @@
       state.data = L.normalizeData(cache.household.data);
       state.revision = cache.household.revision || 0;
     }
-    showSignedOut("Opening the list…");
+    showHousehold();
+    setStatus(syncMode() ? "Opening the list…" : "On this phone only — shared list is offline");
     if (importedPacking) toast("Added packing lists from this phone");
+    if (importedGrocery) toast("Added groceries from this phone");
     pull();
   }
 
