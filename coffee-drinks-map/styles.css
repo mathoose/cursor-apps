@@ -2278,4 +2278,4 @@ body.on-map:has(.screen-map.here-open) .app-version-footer { display: none; }
 .find-back-btn { flex: 0 0 auto; border: 1px solid var(--border); background: var(--ink); color: #fff7ed;
   font-weight: 800; border-radius: 999px; padding: 8px 16px; min-height: 40px; }
 
-.hood-tile { position: absolute; width: 512px; height: 512px; max-width: none; }
+.hood-tile { position: absolute; width: 256px; height: 256px; max-width: none; }
