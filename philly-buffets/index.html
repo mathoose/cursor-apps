@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="vendor/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="top">
@@ -23,19 +23,17 @@
       </a>
       <div class="top-titles">
         <h1>Philly Buffets</h1>
-        <p class="sub">Indian buffets &amp; all-you-can-eat sushi · when each one runs</p>
-      </div>
-      <div class="top-actions">
-        <button type="button" class="btn" id="map-btn">Map</button>
+        <p class="sub">🍛 Indian buffets &amp; 🍣 AYCE sushi · plan the week</p>
       </div>
     </div>
     <div class="search-row">
       <input type="search" id="search" placeholder="Search by name or neighborhood…" autocomplete="off" enterkeyhint="search" />
     </div>
     <div class="view-toggle" role="tablist" aria-label="View">
-      <button type="button" class="view-btn on" data-view="day">Day</button>
-      <button type="button" class="view-btn" data-view="week">Week</button>
-      <button type="button" class="view-btn" data-view="list">All places</button>
+      <button type="button" class="view-btn on" data-view="week">📅 Week table</button>
+      <button type="button" class="view-btn" data-view="map">🗺️ Map</button>
+      <button type="button" class="view-btn" data-view="day">Day</button>
+      <button type="button" class="view-btn" data-view="list">All</button>
     </div>
   </header>
 
@@ -44,8 +42,8 @@
 
     <div class="cat-chips" id="cat-chips" role="group" aria-label="Category">
       <button type="button" class="chip on" data-cat="">Both</button>
-      <button type="button" class="chip" data-cat="indian">Indian buffet</button>
-      <button type="button" class="chip" data-cat="sushi">AYCE sushi</button>
+      <button type="button" class="chip" data-cat="indian">🍛 Indian buffet</button>
+      <button type="button" class="chip" data-cat="sushi">🍣 AYCE sushi</button>
     </div>
 
     <div class="quick-filters">
@@ -76,10 +74,12 @@
       </label>
     </section>
 
+    <div class="hero" id="hero"></div>
     <div class="summary" id="summary"></div>
     <div id="view-day"></div>
     <div id="view-week" hidden></div>
     <div id="view-list" hidden></div>
+    <div id="view-map" hidden><div id="map" class="map inline-map"></div><div id="map-list"></div></div>
 
     <section class="leads" id="leads"></section>
     <p class="foot-note" id="foot-note"></p>
@@ -101,18 +101,9 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="map-modal" role="dialog" aria-modal="true" aria-labelledby="map-title">
-    <div class="modal map-modal">
-      <div class="modal-header">
-        <div><h2 id="map-title">Map</h2><div class="modal-meta">Green = running at the selected day/time · grey = not running</div></div>
-        <button type="button" class="modal-close" id="map-close" aria-label="Close">&times;</button>
-      </div>
-      <div id="map" class="map"></div>
-    </div>
-  </div>
 
   <script src="vendor/leaflet.js"></script>
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
   <script src="../apps-shell.js" defer></script>
