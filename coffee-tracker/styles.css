@@ -79,3 +79,5 @@ td.sale { color: var(--bad); font-weight: 700; }
 #tbl { font-size: .85rem; }
 #tbl th, #tbl td { padding: 7px 4px; }
 #tbl td.flavor { min-width: 150px; }
+.filters select { flex: 0 1 auto; min-height: 36px; padding: 6px 8px; font-size: .9rem; }
+tr.group .group-count { font-weight: 500; opacity: .75; }

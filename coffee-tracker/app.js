@@ -1,4 +1,4 @@
-/* Cold Brew Deals — reads data/prices.csv + data/snapshot.json at load. */
+/* Grocery Prices (cold brew + Chobani 20g cups) — reads data/prices.csv + data/snapshot.json at load. */
 (function () {
   'use strict';
   var STORE_KEY = 'coffee-tracker-v1';
@@ -61,6 +61,8 @@
         per_oz: last.per_oz, prep_per_oz: prepOz ? last.price / prepOz : null, onSale: last.sale != null && last.sale < (last.reg || Infinity),
         promoEnd: last.sale != null ? (m.promo_end || null) : null, url: m.url || null, type: m.typ || null, shelf: m.shelf || null,
         image: m.image || null, imageLocal: 'data/img/' + id + '.jpg',
+        category: m.category || 'Cold Brew', packCount: m.pack_count > 1 ? m.pack_count : null,
+        per_cup: m.pack_count > 1 ? last.price / m.pack_count : null,
         date: last.date, current: last.date === latest, low: low, prevLow: prevLow, days: h.length, history: h
       };
     });
@@ -137,21 +139,53 @@
       '<div class="stat"><b>' + (best ? oz(best.per_oz) : '—') + '</b><span>cheapest per oz' + (best ? ' (' + esc(best.brand) + ')' : '') + '</span></div>';
     $('saleList').innerHTML = sale.map(function (i) {
       return '<li>' + link(i, title(i)) + ' — <b>' + money(i.sale) + '</b> <s>' + money(i.reg) + '</s>' + (i.promoEnd ? ' · thru ' + esc(shortDate(i.promoEnd)) : '') + '</li>';
-    }).join('') || '<li>No cold brew on sale today.</li>';
+    }).join('') || '<li>Nothing on sale today.</li>';
   }
   function renderTable() {
     var q = $('q').value.trim().toLowerCase(), favOnly = $('favOnly').checked, saleOnly = $('saleOnly').checked;
+    var cat = $('cat') ? $('cat').value : '';
     var list = sortItems(state.items.filter(function (i) {
       if (!i.current) return false;
-      if (q && title(i).toLowerCase().indexOf(q) < 0) return false;
+      if (q && (title(i) + ' ' + i.category).toLowerCase().indexOf(q) < 0) return false;
       if (favOnly && !state.favs[i.id]) return false;
       if (saleOnly && !i.onSale) return false;
+      if (cat && i.category !== cat) return false;
       return true;
     }), state.sort, state.asc);
-    $('tbody').innerHTML = list.map(function (i) {
+    var cats = categoryOrder(state.items);
+    var grouped = cats.length > 1 && !cat;
+    if (grouped) list = cats.reduce(function (acc, c) { return acc.concat(list.filter(function (i) { return i.category === c; })); }, []);
+    var lastCat = null, html = '';
+    list.forEach(function (i) {
+      if (grouped && i.category !== lastCat) {
+        lastCat = i.category;
+        var n = list.filter(function (x) { return x.category === i.category; }).length;
+        html += '<tr class="group"><td colspan="5">' + esc(i.category) + ' <span class="group-count">(' + n + ')</span></td></tr>';
+      }
+      html += rowHtml(i);
+    });
+    $('tbody').innerHTML = html || '<tr><td colspan="5" class="note">Nothing matches.</td></tr>';
+    markSortHeaders();
+  }
+  /* Categories in snapshot order (Cold Brew first, then Yogurt, ...). */
+  function categoryOrder(items) {
+    var out = [];
+    items.forEach(function (i) { if (i.current && out.indexOf(i.category) < 0) out.push(i.category); });
+    return out;
+  }
+  function fillCategories() {
+    var sel = $('cat');
+    if (!sel) return;
+    var cats = categoryOrder(state.items), keep = sel.value;
+    sel.innerHTML = '<option value="">All categories</option>' + cats.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
+    sel.hidden = cats.length < 2;
+    if (keep && cats.indexOf(keep) >= 0) sel.value = keep;
+  }
+  function rowHtml(i) {
       var sub = [];
       if (!/oz/i.test(i.name)) sub.push(i.size + ' fl oz');
       if (i.type === 'concentrate') sub.push('concentrate' + (i.prep_per_oz != null ? ' · ' + oz(i.prep_per_oz) + '/prepared oz' : ''));
+      if (i.per_cup != null) sub.push(money(i.per_cup) + '/cup');
       return '<tr>' +
         '<td><button class="star' + (state.favs[i.id] ? ' on' : '') + '" data-id="' + esc(i.id) + '" aria-label="Favorite ' + esc(title(i)) + '">' + (state.favs[i.id] ? '★' : '☆') + '</button></td>' +
         '<td class="flavor">' + thumbHtml(i) + '<div class="flavor-text">' + (i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.brand) + '</a>' : '<b>' + esc(i.brand) + '</b>') +
@@ -160,7 +194,8 @@
         '<td class="num' + (i.onSale ? ' sale' : '') + '">' + money(i.price) + (i.onSale ? '<span class="was">' + money(i.reg) + '</span>' : '') + '</td>' +
         '<td class="num">' + oz(i.per_oz) + '</td>' +
         '<td class="num">' + oz(i.low) + '</td></tr>';
-    }).join('') || '<tr><td colspan="5" class="note">Nothing matches.</td></tr>';
+  }
+  function markSortHeaders() {
     document.querySelectorAll('th[data-sort]').forEach(function (th) {
       th.classList.toggle('sorted', th.dataset.sort === state.sort);
       th.classList.toggle('asc', th.dataset.sort === state.sort && state.asc);
@@ -198,7 +233,7 @@
     state.chart = new Chart($('chart'), cfg);
   }
   function wire() {
-    ['q', 'favOnly', 'saleOnly'].forEach(function (id) { $(id).addEventListener('input', renderTable); $(id).addEventListener('change', renderTable); });
+    ['q', 'favOnly', 'saleOnly', 'cat'].filter(function (id) { return $(id); }).forEach(function (id) { $(id).addEventListener('input', renderTable); $(id).addEventListener('change', renderTable); });
     document.querySelectorAll('th[data-sort]').forEach(function (th) {
       th.addEventListener('click', function () {
         var k = th.dataset.sort;
@@ -227,6 +262,7 @@
         var built = buildItems(normRows(parseCSV(res[0])), res[1]);
         state.items = built.items; state.dates = built.dates;
         $('asOf').textContent = 'prices as of ' + fmtDate(built.latestDate);
+        fillCategories();
         renderBanner(); renderSummary(); renderTable();
         var fav = state.items.filter(function (i) { return state.favs[i.id]; })[0];
         fillChartPick((fav || sortItems(state.items, 'per_oz', true)[0] || {}).id);
