@@ -869,3 +869,12 @@ dialog.story-dialog.met::backdrop { background: #1b8f3c; }
 .lg-finish { border-top: 2px dashed rgba(255,255,255,.45); }
 .lg-hit { height: 10px !important; width: 10px !important; background: #30d158; border-radius: 2px; }
 .lg-miss { height: 10px !important; width: 10px !important; background: #ff453a; border-radius: 2px; }
+
+.chart-overlay{position:fixed;inset:0;z-index:1200;background:#111;overflow:auto;padding:14px}
+.chart-overlay-head{display:flex;justify-content:space-between;align-items:center;font-size:18px;margin-bottom:10px}
+.chart-overlay-head button{background:rgba(255,255,255,.1);color:inherit;border:0;border-radius:10px;padding:9px 13px;font-size:16px;margin-left:8px}
+.chart-overlay-body svg{width:100%;height:auto}
+.chart-settings{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:rgba(255,255,255,.06);border-radius:14px;padding:12px;margin-bottom:12px}
+.chart-settings label{font-size:.72rem;color:#8e8e93;display:grid;gap:3px;font-weight:650}
+.chart-settings input{background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:8px;font-size:.9rem;width:132px}
+.chart-settings button{border:0;border-radius:9px;padding:9px 14px;font-weight:800;background:#ff7a1a;color:#fff}
