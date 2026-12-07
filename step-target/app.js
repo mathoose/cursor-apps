@@ -791,8 +791,36 @@
     els.explainBody.appendChild(wrap);
   }
 
+  var chartRange = { from: "", to: "", expanded: false };
+  function renderChartControls(report) {
+    var all = report.logged;
+    var bar = document.createElement("div");
+    bar.className = "chart-controls";
+    bar.innerHTML = '<label>From <input type="date" id="chartFrom"></label><label>To <input type="date" id="chartTo"></label>' +
+      '<button type="button" id="chartExpand">' + (chartRange.expanded ? "Shrink" : "⛶ Expand") + '</button>' +
+      (chartRange.from || chartRange.to ? '<button type="button" id="chartReset">All dates</button>' : '');
+    els.explainBody.appendChild(bar);
+    var from = bar.querySelector("#chartFrom"), to = bar.querySelector("#chartTo");
+    from.min = all[0].iso; from.max = all[all.length - 1].iso; from.value = chartRange.from || all[0].iso;
+    to.min = all[0].iso; to.max = all[all.length - 1].iso; to.value = chartRange.to || all[all.length - 1].iso;
+    from.addEventListener("change", function () { chartRange.from = from.value; renderExplain(); });
+    to.addEventListener("change", function () { chartRange.to = to.value; renderExplain(); });
+    bar.querySelector("#chartExpand").addEventListener("click", function () { chartRange.expanded = !chartRange.expanded; renderExplain(); });
+    var reset = bar.querySelector("#chartReset");
+    if (reset) reset.addEventListener("click", function () { chartRange.from = ""; chartRange.to = ""; renderExplain(); });
+    var legend = document.createElement("div");
+    legend.className = "chart-legend";
+    legend.innerHTML = '<span><i class="lg-goal"></i>Daily goal</span><span><i class="lg-finish"></i>' + formatSteps(report.now.target) + ' finish line</span>' +
+      '<span><i class="lg-hit"></i>Hit goal</span><span><i class="lg-miss"></i>Missed</span>';
+    els.explainBody.appendChild(legend);
+  }
+
   function renderLoggedChart(report) {
-    var logged = report.logged;
+    renderChartControls(report);
+    var logged = report.logged.filter(function (d) {
+      return (!chartRange.from || d.iso >= chartRange.from) && (!chartRange.to || d.iso <= chartRange.to);
+    });
+    if (!logged.length) { addExplainText("No logged days in that date range.", "explain-note"); return; }
     if (!logged.length) return;
     var target = report.now.target;
     var max = target > 0 ? target : 0;
@@ -802,7 +830,7 @@
     });
     var top = C.niceMax([max]);
     var width = 360;
-    var height = 214;
+    var height = chartRange.expanded ? 360 : 214;
     var padL = 46;
     var padR = 8;
     var padT = 14;
@@ -858,80 +886,57 @@
     if (last.getMonth() !== first.getMonth() || last.getFullYear() !== first.getFullYear()) {
       when += "–" + MONTHS_SHORT[last.getMonth()];
     }
-    var caption = "Each bar is a day you logged (" + when + "). Green hit that day’s target, red missed. The white tick is the target. The dashed line is " + formatSteps(target) + ", the finish line.";
+    var caption = "Each bar is a day you logged (" + when + "). The white line across each bar is that day’s daily goal.";
     if (report.bare.paceSteps > target) {
       caption += " The tick sits above the dashed line because the days before " + pretty(report.now.asOf) + " were short.";
     }
     addExplainText(caption, "explain-note");
   }
 
-  function renderPaceChart(report) {
-    var points = [];
-    if (report.bare.paceSteps != null && report.bare.openCount > 0) {
-      points.push({ label: "Start", pace: report.bare.paceSteps });
-    }
+  function renderRemainingChart(report) {
+    var now = report.now;
+    var counted = now.knownSteps - report.logged.reduce(function (s, d) { return s + d.steps; }, 0);
+    var points = [{ label: "Start", remaining: Math.max(0, now.targetTotal - counted) }];
     report.logged.forEach(function (day) {
-      if (day.remainPace == null) return;
+      counted += day.steps;
       var date = C.parseISO(day.iso);
-      points.push({ label: (date.getMonth() + 1) + "/" + date.getDate(), pace: day.remainPace });
+      points.push({ label: (date.getMonth() + 1) + "/" + date.getDate(), remaining: Math.max(0, now.targetTotal - counted), steps: day.steps });
     });
     if (points.length < 2) return;
-    var min = points[0].pace;
-    var max = min;
-    points.forEach(function (point) {
-      if (point.pace < min) min = point.pace;
-      if (point.pace > max) max = point.pace;
-    });
-    if (max === min) {
-      min = Math.max(0, min - 500);
-      max += 500;
-    } else {
-      var pad = Math.max(40, (max - min) * 0.28);
-      min = Math.max(0, min - pad);
-      max += pad;
-    }
-    var width = 360;
-    var height = 168;
-    var padL = 46;
-    var padR = 10;
-    var padT = 16;
-    var padB = 26;
-    var plotW = width - padL - padR;
-    var plotH = height - padT - padB;
-    function xOf(i) {
-      return padL + (points.length === 1 ? plotW / 2 : (plotW * i) / (points.length - 1));
-    }
-    function yOf(value) {
-      return padT + plotH - ((value - min) / (max - min)) * plotH;
-    }
-    var coords = points.map(function (point, i) {
-      return xOf(i).toFixed(1) + "," + yOf(point.pace).toFixed(1);
-    });
+    var goal = now.paceSteps != null ? now.paceSteps : now.target;
+    var max = points[0].remaining, min = points[points.length - 1].remaining;
+    var pad = Math.max(1000, (max - min) * 0.12);
+    var yMax = max + pad, yMin = Math.max(0, min - pad);
+    var width = 360, height = 190, padL = 52, padR = 46, padT = 18, padB = 26;
+    var plotW = width - padL - padR, plotH = height - padT - padB;
+    function xOf(i) { return padL + (plotW * i) / (points.length - 1); }
+    function yOf(v) { return padT + plotH - ((v - yMin) / (yMax - yMin)) * plotH; }
+    // daily-goal dotted line on its own scale: goal mapped between 0 and 2x goal
+    var goalY = padT + plotH - 0.5 * plotH;
+    var coords = points.map(function (p, i) { return xOf(i).toFixed(1) + "," + yOf(p.remaining).toFixed(1); });
     var parts = [];
-    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="How the remaining target moved after each logged day">');
-    parts.push('<text x="' + (padL - 6) + '" y="' + (padT + 4) + '" text-anchor="end" fill="#8e8e93" font-size="11">' + compactSteps(max) + "</text>");
-    parts.push('<text x="' + (padL - 6) + '" y="' + (padT + plotH).toFixed(1) + '" text-anchor="end" fill="#8e8e93" font-size="11">' + compactSteps(min) + "</text>");
+    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="Steps remaining, dropping by each logged day">');
+    parts.push('<text x="' + (padL - 6) + '" y="' + (padT + 4) + '" text-anchor="end" fill="#8e8e93" font-size="11">' + compactSteps(Math.round(yMax)) + "</text>");
+    parts.push('<text x="' + (padL - 6) + '" y="' + (padT + plotH).toFixed(1) + '" text-anchor="end" fill="#8e8e93" font-size="11">' + compactSteps(Math.round(yMin)) + "</text>");
+    parts.push('<polygon points="' + padL + "," + (padT + plotH) + " " + coords.join(" ") + " " + (padL + plotW) + "," + (padT + plotH) + '" fill="rgba(255,122,26,0.16)"/>');
     parts.push('<polyline points="' + coords.join(" ") + '" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>');
+    parts.push('<line x1="' + padL + '" y1="' + goalY.toFixed(1) + '" x2="' + (padL + plotW) + '" y2="' + goalY.toFixed(1) + '" stroke="#fff" stroke-dasharray="2 5" stroke-width="2" stroke-linecap="round"/>');
+    parts.push('<text x="' + (padL + plotW + 5) + '" y="' + (goalY - 4).toFixed(1) + '" fill="#fff" font-size="10">Daily</text>');
+    parts.push('<text x="' + (padL + plotW + 5) + '" y="' + (goalY + 8).toFixed(1) + '" fill="#fff" font-size="10">goal</text>');
+    parts.push('<text x="' + (padL + plotW + 5) + '" y="' + (goalY + 20).toFixed(1) + '" fill="#8e8e93" font-size="10">' + compactSteps(goal) + "</text>");
     var labelStep = points.length > 8 ? Math.ceil(points.length / 5) : 1;
-    points.forEach(function (point, i) {
-      var up = i > 0 && point.pace > points[i - 1].pace;
-      var color = i === 0 ? "#fff" : (up ? "#ff453a" : "#30d158");
-      parts.push('<circle cx="' + xOf(i).toFixed(1) + '" cy="' + yOf(point.pace).toFixed(1) + '" r="3.5" fill="' + color + '"/>');
+    points.forEach(function (p, i) {
+      parts.push('<circle cx="' + xOf(i).toFixed(1) + '" cy="' + yOf(p.remaining).toFixed(1) + '" r="3.5" fill="' + (i === points.length - 1 ? "#30d158" : "#ff7a1a") + '"/>');
       if (i % labelStep === 0 || i === points.length - 1) {
-        var labelX = xOf(i);
-        var labelAnchor = "middle";
-        if (i === points.length - 1) {
-          labelAnchor = "end";
-          labelX = Math.min(width - 2, labelX);
-        } else if (i === 0) {
-          labelAnchor = "start";
-        }
-        parts.push('<text x="' + labelX.toFixed(1) + '" y="' + (height - 8) + '" text-anchor="' + labelAnchor + '" fill="#8e8e93" font-size="10">' + point.label + "</text>");
+        var anchor = i === points.length - 1 ? "end" : (i === 0 ? "start" : "middle");
+        parts.push('<text x="' + xOf(i).toFixed(1) + '" y="' + (height - 8) + '" text-anchor="' + anchor + '" fill="#8e8e93" font-size="10">' + p.label + "</text>");
       }
     });
+    var lastP = points[points.length - 1];
+    parts.push('<text x="' + xOf(points.length - 1).toFixed(1) + '" y="' + (yOf(lastP.remaining) - 10).toFixed(1) + '" text-anchor="end" fill="#30d158" font-size="12" font-weight="700">' + formatSteps(Math.round(lastP.remaining)) + " left</text>");
     parts.push("</svg>");
     explainSvg(parts);
-    addExplainText("Each dot is the target for the days still open, after that day was logged. Green means the target went down. Red means it went up. Down is catching up.", "explain-note");
+    addExplainText("The orange line is steps still remaining to average " + formatSteps(now.target) + " a day. Each logged day removes its steps from the total. The dotted line is your current daily goal: " + formatSteps(goal) + " a day for the days still open.", "explain-note");
   }
 
   function renderExplain() {
@@ -1007,8 +1012,8 @@
       addExplainHeading("Days you logged");
       renderLoggedChart(report);
       if (report.logged.length >= 1 && bare.paceSteps != null) {
-        addExplainHeading("Are you catching up?");
-        renderPaceChart(report);
+        addExplainHeading("Steps remaining to average " + formatSteps(now.target) + " a day this " + noun);
+        renderRemainingChart(report);
       }
       var loggedCount = report.logged.length + (report.logged.length === 1 ? " day" : " days");
       var scoreParts = [];
