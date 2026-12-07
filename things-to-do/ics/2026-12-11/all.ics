@@ -84,15 +84,18 @@ LOCATION:Independence Blue Cross RiverRink\, 101 S Columbus Boulevard\, Phi
  ladelphia\, PA 19106
 DESCRIPTION:Skating\, fire pits\, and the holiday tree on the Delaware\, th
  rough Feb 28.\nPrice: Free to enter\nWalking in is free. Skating is $5 and
-  skate rental is $12. Reserve ahead. These are the regular hours from the 
- season announcement\; the longer holiday schedule starts Dec 19. Independe
- nce Blue Cross members get free skate admission for themselves and up to t
- hree guests with a member ID. Military personnel and first responders get 
- the same in person with a valid ID. Skate rental is not included.\nTickets
+  skate rental is $12. Reserve ahead. The waterfront says skating closes 30
+  minutes before the park closes. Independence Blue Cross cardholders and e
+ mployees can get up to four skating admissions with a member card on site\
+ ; skate rental is not included. Regular hours are Monday–Thursday 1:00 P
+ M–11:00 PM\, Friday 1:00 PM–1:00 AM\, Saturday 11:00 AM–1:00 AM\, an
+ d Sunday 11:00 AM–11:00 PM. Holiday week December 19–January 2 is 11:0
+ 0 AM–1:00 AM\, except the posted Christmas Eve\, Christmas Day\, and New
+  Year’s Eve exceptions.\nTickets: https://www.delawareriverwaterfront.co
+ m/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets\nWebsite
  : https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink
- -winterfest/ice-skating-tickets\nWebsite: https://www.delawareriverwaterfr
- ont.com/where-to-go/blue-cross-riverrink-winterfest\nSource: https://news.
- ibx.com/newsroom/press-release/ibx-riverrink-winterfest-2026/
+ -winterfest\nSource: https://www.delawareriverwaterfront.com/where-to-go/b
+ lue-cross-riverrink-winterfest/hours-of-operation
 URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
  k-winterfest
 STATUS:CONFIRMED
@@ -175,6 +178,28 @@ DESCRIPTION:Sing Silent Night under the glass roof\, then stay for the big
  /tickets-and-events/free-events/silent-night
 URL:https://www.ensembleartsphilly.org/tickets-and-events/free-events/silen
  t-night
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:wanamaker-wait-20261211@mathoose-local-events
+DTSTAMP:20261211T120000Z
+DTSTART;TZID=America/New_York:20261211T170000
+DTEND;TZID=America/New_York:20261211T200000
+SUMMARY:While We Wait Wanamaker Light Show
+LOCATION:Independence Visitor Center\, 599 Market Street\, Philadelphia\, P
+ A 19106
+DESCRIPTION:A free projected Wanamaker light show at the Independence Visit
+ or Center while the Grand Court show is paused.\nPrice: Free\nVisit Philad
+ elphia\, updated December 4\, 2026\, says this free 30-foot projection run
+ s December 10–23 from 5:00 to 8:00 PM\, first come\, first served\, with
+  screenings every half hour. Julie Andrews narrates. Organ performances ar
+ e on select days\; the page does not list which days. The Grand Court show
+  at the Wanamaker Building is still paused. The visitor center also hosts 
+ daily Dickens Village screenings and a holiday market\; separate clock tim
+ es for those are not posted.\nTickets: Walk in\nWebsite: https://www.visit
+ philly.com/things-to-do/events/wanamaker-light-show/\nSource: https://www.
+ visitphilly.com/things-to-do/events/wanamaker-light-show/
+URL:https://www.visitphilly.com/things-to-do/events/wanamaker-light-show/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

@@ -83,4 +83,4 @@ node things-to-do/build-ics.js
 
 ## Last refresh
 
-Dec 3, 2026, covering Dec 3 through Dec 17. Open Streets: West Walnut is Sunday, Dec 6, on the Center City District page. The Wanamaker show is the notice at the top of the app, not a calendar event.
+Dec 7, 2026, covering Dec 7 through Dec 21. The Grand Court Wanamaker show stays paused through 2027. While We Wait, the free projection at the Independence Visitor Center, runs Dec 10–23 and is on the daily list. RiverRink holiday-week hours, 11 AM–1 AM, start Dec 19.

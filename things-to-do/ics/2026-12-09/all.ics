@@ -84,15 +84,18 @@ LOCATION:Independence Blue Cross RiverRink\, 101 S Columbus Boulevard\, Phi
  ladelphia\, PA 19106
 DESCRIPTION:Skating\, fire pits\, and the holiday tree on the Delaware\, th
  rough Feb 28.\nPrice: Free to enter\nWalking in is free. Skating is $5 and
-  skate rental is $12. Reserve ahead. These are the regular hours from the 
- season announcement\; the longer holiday schedule starts Dec 19. Independe
- nce Blue Cross members get free skate admission for themselves and up to t
- hree guests with a member ID. Military personnel and first responders get 
- the same in person with a valid ID. Skate rental is not included.\nTickets
+  skate rental is $12. Reserve ahead. The waterfront says skating closes 30
+  minutes before the park closes. Independence Blue Cross cardholders and e
+ mployees can get up to four skating admissions with a member card on site\
+ ; skate rental is not included. Regular hours are Monday–Thursday 1:00 P
+ M–11:00 PM\, Friday 1:00 PM–1:00 AM\, Saturday 11:00 AM–1:00 AM\, an
+ d Sunday 11:00 AM–11:00 PM. Holiday week December 19–January 2 is 11:0
+ 0 AM–1:00 AM\, except the posted Christmas Eve\, Christmas Day\, and New
+  Year’s Eve exceptions.\nTickets: https://www.delawareriverwaterfront.co
+ m/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets\nWebsite
  : https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink
- -winterfest/ice-skating-tickets\nWebsite: https://www.delawareriverwaterfr
- ont.com/where-to-go/blue-cross-riverrink-winterfest\nSource: https://news.
- ibx.com/newsroom/press-release/ibx-riverrink-winterfest-2026/
+ -winterfest\nSource: https://www.delawareriverwaterfront.com/where-to-go/b
+ lue-cross-riverrink-winterfest/hours-of-operation
 URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
  k-winterfest
 STATUS:CONFIRMED
@@ -133,6 +136,27 @@ DESCRIPTION:A ticketed cocktail tasting inside Christmas Village.\nPrice: T
  ly.com/things-to-do/attractions/christmas-village-in-philadelphia/
 URL:https://www.visitphilly.com/things-to-do/attractions/christmas-village-
  in-philadelphia/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:campus-philly-20261209@mathoose-local-events
+DTSTAMP:20261209T120000Z
+DTSTART;TZID=America/New_York:20261209T170000
+DTEND;TZID=America/New_York:20261209T220000
+SUMMARY:Campus Philly Night Out
+LOCATION:Independence Blue Cross RiverRink\, 101 S Columbus Boulevard\, Phi
+ ladelphia\, PA 19106
+DESCRIPTION:College students skate under the Winterfest lights with a signu
+ p code for free skating admission.\nPrice: Free skating admission\nDelawar
+ e River Waterfront lists free ice skating admission for college students f
+ rom 5:00–10:00 PM and says to sign up for a discount code. The page mark
+ s admission with an asterisk and does not explain it\, and it does not say
+  skate rental is included.\nTickets: https://www.delawareriverwaterfront.c
+ om/what-to-do/campus-philly-night-out\nWebsite: https://www.delawareriverw
+ aterfront.com/what-to-do/campus-philly-night-out\nSource: https://www.dela
+ wareriverwaterfront.com/what-to-do/campus-philly-night-out
+URL:https://www.delawareriverwaterfront.com/what-to-do/campus-philly-night-
+ out
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

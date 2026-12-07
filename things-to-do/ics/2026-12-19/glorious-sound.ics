@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:glorious-sound-20261219@mathoose-local-events
+DTSTAMP:20261219T120000Z
+DTSTART;TZID=America/New_York:20261219T190000
+DTEND;TZID=America/New_York:20261219T210000
+SUMMARY:The Glorious Sound of Christmas
+LOCATION:Marian Anderson Hall\, Kimmel Center\, 300 S Broad Street\, Philad
+ elphia\, PA 19102
+DESCRIPTION:The Philadelphia Orchestra’s holiday concert\, with chorus an
+ d narrator Charlotte Blake Alston.\nPrice: Tickets required\nThe Orchestra
+ ’s July 30\, 2026 calendar lists Dec 17\, Dec 18\, and Dec 19 at 7:00 PM
+  and Dec 20 at 2:00 PM. It does not post an end time. The calendar file us
+ es two hours. Anthony Parnther conducts\, with Charlotte Blake Alston and 
+ the Mendelssohn Chorus of Philadelphia.\nTickets: https://philorch.ensembl
+ eartsphilly.org/tickets-and-events/2026-27-season/the-glorious-sound-of-ch
+ ristmas\nWebsite: https://philorch.ensembleartsphilly.org/tickets-and-even
+ ts/2026-27-season/the-glorious-sound-of-christmas\nSource: https://res.clo
+ udinary.com/dwjhoulgv/image/upload/fl_attachment/v1785418106/2627_Concert_
+ Schedule_07302026
+URL:https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-seas
+ on/the-glorious-sound-of-christmas
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
