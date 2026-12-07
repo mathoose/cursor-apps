@@ -791,28 +791,68 @@
     els.explainBody.appendChild(wrap);
   }
 
-  var chartRange = { from: "", to: "", expanded: false };
+  var chartRange = { from: "", to: "", yMin: "", yMax: "" };
   function renderChartControls(report) {
     var all = report.logged;
     var bar = document.createElement("div");
     bar.className = "chart-controls";
     bar.innerHTML = '<label>From <input type="date" id="chartFrom"></label><label>To <input type="date" id="chartTo"></label>' +
-      '<button type="button" id="chartExpand">' + (chartRange.expanded ? "Shrink" : "⛶ Expand") + '</button>' +
-      (chartRange.from || chartRange.to ? '<button type="button" id="chartReset">All dates</button>' : '');
+      '<button type="button" id="chartExpand">⛶ Expand</button><button type="button" id="chartCog" aria-label="Chart settings">⚙️</button>' +
+      (chartRange.from || chartRange.to || chartRange.yMin || chartRange.yMax ? '<button type="button" id="chartReset">Reset</button>' : '');
     els.explainBody.appendChild(bar);
     var from = bar.querySelector("#chartFrom"), to = bar.querySelector("#chartTo");
-    from.min = all[0].iso; from.max = all[all.length - 1].iso; from.value = chartRange.from || all[0].iso;
-    to.min = all[0].iso; to.max = all[all.length - 1].iso; to.value = chartRange.to || all[all.length - 1].iso;
+    var endIso = report.now.bounds ? report.now.bounds.end : all[all.length - 1].iso;
+    from.min = all[0].iso; from.max = endIso; from.value = chartRange.from || all[0].iso;
+    to.min = all[0].iso; to.max = endIso; to.value = chartRange.to || endIso;
     from.addEventListener("change", function () { chartRange.from = from.value; renderExplain(); });
     to.addEventListener("change", function () { chartRange.to = to.value; renderExplain(); });
-    bar.querySelector("#chartExpand").addEventListener("click", function () { chartRange.expanded = !chartRange.expanded; renderExplain(); });
+    bar.querySelector("#chartExpand").addEventListener("click", function () { openChartOverlay(report); });
+    bar.querySelector("#chartCog").addEventListener("click", function () { openChartOverlay(report, true); });
     var reset = bar.querySelector("#chartReset");
-    if (reset) reset.addEventListener("click", function () { chartRange.from = ""; chartRange.to = ""; renderExplain(); });
+    if (reset) reset.addEventListener("click", function () { chartRange = { from: "", to: "", yMin: "", yMax: "" }; renderExplain(); });
     var legend = document.createElement("div");
     legend.className = "chart-legend";
     legend.innerHTML = '<span><i class="lg-goal"></i>Daily goal</span><span><i class="lg-finish"></i>' + formatSteps(report.now.target) + ' finish line</span>' +
       '<span><i class="lg-hit"></i>Hit goal</span><span><i class="lg-miss"></i>Missed</span>';
     els.explainBody.appendChild(legend);
+  }
+
+
+  function openChartOverlay(report, showSettings) {
+    var old = document.getElementById("chartOverlay"); if (old) old.remove();
+    var endIso = report.now.bounds ? report.now.bounds.end : "";
+    var ov = document.createElement("div");
+    ov.id = "chartOverlay"; ov.className = "chart-overlay";
+    var svg = els.explainBody.querySelector(".explain-plot svg");
+    ov.innerHTML = '<div class="chart-overlay-head"><strong>Days you logged</strong>' +
+      '<span><button type="button" id="ovCog" aria-label="Chart settings">⚙️</button>' +
+      '<button type="button" id="ovClose" aria-label="Close">✕</button></span></div>' +
+      '<div class="chart-settings" id="ovSettings"' + (showSettings ? "" : " hidden") + '>' +
+      '<label>From <input type="date" id="ovFrom" max="' + endIso + '"></label>' +
+      '<label>To <input type="date" id="ovTo" max="' + endIso + '"></label>' +
+      '<label>Y min <input type="number" id="ovYMin" inputmode="numeric" placeholder="0"></label>' +
+      '<label>Y max <input type="number" id="ovYMax" inputmode="numeric" placeholder="auto"></label>' +
+      '<button type="button" id="ovApply">Apply</button><button type="button" id="ovReset">Reset</button></div>' +
+      '<div class="chart-overlay-body">' + (svg ? svg.outerHTML : "") + '</div>' +
+      '<p class="explain-note">White line = daily goal. Dashed = ' + formatSteps(report.now.target) + ' finish line.</p>';
+    document.body.appendChild(ov);
+    ov.querySelector("#ovFrom").value = chartRange.from || report.logged[0].iso;
+    ov.querySelector("#ovTo").value = chartRange.to || endIso;
+    ov.querySelector("#ovYMin").value = chartRange.yMin;
+    ov.querySelector("#ovYMax").value = chartRange.yMax;
+    ov.querySelector("#ovClose").onclick = function () { ov.remove(); };
+    ov.querySelector("#ovCog").onclick = function () { var s = ov.querySelector("#ovSettings"); s.hidden = !s.hidden; };
+    ov.querySelector("#ovApply").onclick = function () {
+      chartRange.from = ov.querySelector("#ovFrom").value;
+      chartRange.to = ov.querySelector("#ovTo").value;
+      chartRange.yMin = ov.querySelector("#ovYMin").value;
+      chartRange.yMax = ov.querySelector("#ovYMax").value;
+      renderExplain(); openChartOverlay(C.planReport(activeInput()), true);
+    };
+    ov.querySelector("#ovReset").onclick = function () {
+      chartRange = { from: "", to: "", yMin: "", yMax: "" };
+      renderExplain(); openChartOverlay(C.planReport(activeInput()), true);
+    };
   }
 
   function renderLoggedChart(report) {
@@ -828,9 +868,10 @@
       if (day.steps > max) max = day.steps;
       if (day.goal > max) max = day.goal;
     });
-    var top = C.niceMax([max]);
+    var top = chartRange.yMax ? +chartRange.yMax : C.niceMax([max]);
+    var yBottom = chartRange.yMin ? +chartRange.yMin : 0;
     var width = 360;
-    var height = chartRange.expanded ? 360 : 214;
+    var height = 214;
     var padL = 46;
     var padR = 8;
     var padT = 14;
@@ -838,7 +879,7 @@
     var plotW = width - padL - padR;
     var plotH = height - padT - padB;
     function yOf(value) {
-      return padT + plotH - (value / top) * plotH;
+      return padT + plotH - ((value - yBottom) / (top - yBottom)) * plotH;
     }
     var n = logged.length;
     var gap = n > 18 ? 2 : 3;
@@ -856,7 +897,7 @@
     logged.forEach(function (day, i) {
       var x = padL + i * (barW + gap);
       var yStep = yOf(day.steps);
-      var yBase = yOf(0);
+      var yBase = yOf(yBottom);
       var color = !(day.goal > 0) ? "#8e8e93" : (day.met ? "#30d158" : "#ff453a");
       parts.push('<rect x="' + x.toFixed(1) + '" y="' + yStep.toFixed(1) + '" width="' + barW.toFixed(1) + '" height="' + Math.max(1, yBase - yStep).toFixed(1) + '" rx="2" fill="' + color + '"/>');
       if (day.goal > 0) {
@@ -895,48 +936,59 @@
 
   function renderRemainingChart(report) {
     var now = report.now;
+    var endIso = now.bounds ? now.bounds.end : report.logged[report.logged.length - 1].iso;
     var counted = now.knownSteps - report.logged.reduce(function (s, d) { return s + d.steps; }, 0);
-    var points = [{ label: "Start", remaining: Math.max(0, now.targetTotal - counted) }];
+    var points = [{ iso: report.logged[0].iso, label: "Start", remaining: Math.max(0, now.targetTotal - counted) }];
     report.logged.forEach(function (day) {
       counted += day.steps;
       var date = C.parseISO(day.iso);
-      points.push({ label: (date.getMonth() + 1) + "/" + date.getDate(), remaining: Math.max(0, now.targetTotal - counted), steps: day.steps });
+      points.push({ iso: day.iso, label: (date.getMonth() + 1) + "/" + date.getDate(), remaining: Math.max(0, now.targetTotal - counted) });
     });
     if (points.length < 2) return;
     var goal = now.paceSteps != null ? now.paceSteps : now.target;
-    var max = points[0].remaining, min = points[points.length - 1].remaining;
-    var pad = Math.max(1000, (max - min) * 0.12);
-    var yMax = max + pad, yMin = Math.max(0, min - pad);
-    var width = 360, height = 190, padL = 52, padR = 46, padT = 18, padB = 26;
+    var fromIso = chartRange.from || points[0].iso;
+    var toIso = chartRange.to || endIso;
+    if (toIso > endIso) toIso = endIso;
+    var t0 = C.parseISO(fromIso).getTime(), t1 = C.parseISO(toIso).getTime();
+    if (t1 <= t0) t1 = t0 + 86400000;
+    var shown = points.filter(function (p) { return p.iso >= fromIso && p.iso <= toIso; });
+    if (!shown.length) shown = points.slice(-1);
+    var lastP = points[points.length - 1];
+    var yMax = chartRange.yMax ? +chartRange.yMax : Math.ceil((points[0].remaining * 1.05) / 100000) * 100000;
+    var yMin = chartRange.yMin ? +chartRange.yMin : 0;
+    var width = 360, height = 200, padL = 52, padR = 14, padT = 20, padB = 28;
     var plotW = width - padL - padR, plotH = height - padT - padB;
-    function xOf(i) { return padL + (plotW * i) / (points.length - 1); }
+    function xOf(iso) { return padL + plotW * (C.parseISO(iso).getTime() - t0) / (t1 - t0); }
     function yOf(v) { return padT + plotH - ((v - yMin) / (yMax - yMin)) * plotH; }
-    // daily-goal dotted line on its own scale: goal mapped between 0 and 2x goal
-    var goalY = padT + plotH - 0.5 * plotH;
-    var coords = points.map(function (p, i) { return xOf(i).toFixed(1) + "," + yOf(p.remaining).toFixed(1); });
+    var coords = shown.map(function (p) { return xOf(p.iso).toFixed(1) + "," + yOf(p.remaining).toFixed(1); });
+    var endDate = C.parseISO(endIso);
+    var endLabel = (endDate.getMonth() + 1) + "/" + endDate.getDate();
     var parts = [];
-    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="Steps remaining, dropping by each logged day">');
+    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="Steps remaining, run rate to zero by ' + endLabel + '">');
     parts.push('<text x="' + (padL - 6) + '" y="' + (padT + 4) + '" text-anchor="end" fill="#8e8e93" font-size="11">' + compactSteps(Math.round(yMax)) + "</text>");
     parts.push('<text x="' + (padL - 6) + '" y="' + (padT + plotH).toFixed(1) + '" text-anchor="end" fill="#8e8e93" font-size="11">' + compactSteps(Math.round(yMin)) + "</text>");
-    parts.push('<polygon points="' + padL + "," + (padT + plotH) + " " + coords.join(" ") + " " + (padL + plotW) + "," + (padT + plotH) + '" fill="rgba(255,122,26,0.16)"/>');
-    parts.push('<polyline points="' + coords.join(" ") + '" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>');
-    parts.push('<line x1="' + padL + '" y1="' + goalY.toFixed(1) + '" x2="' + (padL + plotW) + '" y2="' + goalY.toFixed(1) + '" stroke="#fff" stroke-dasharray="2 5" stroke-width="2" stroke-linecap="round"/>');
-    parts.push('<text x="' + (padL + plotW + 5) + '" y="' + (goalY - 4).toFixed(1) + '" fill="#fff" font-size="10">Daily</text>');
-    parts.push('<text x="' + (padL + plotW + 5) + '" y="' + (goalY + 8).toFixed(1) + '" fill="#fff" font-size="10">goal</text>');
-    parts.push('<text x="' + (padL + plotW + 5) + '" y="' + (goalY + 20).toFixed(1) + '" fill="#8e8e93" font-size="10">' + compactSteps(goal) + "</text>");
-    var labelStep = points.length > 8 ? Math.ceil(points.length / 5) : 1;
-    points.forEach(function (p, i) {
-      parts.push('<circle cx="' + xOf(i).toFixed(1) + '" cy="' + yOf(p.remaining).toFixed(1) + '" r="3.5" fill="' + (i === points.length - 1 ? "#30d158" : "#ff7a1a") + '"/>');
-      if (i % labelStep === 0 || i === points.length - 1) {
-        var anchor = i === points.length - 1 ? "end" : (i === 0 ? "start" : "middle");
-        parts.push('<text x="' + xOf(i).toFixed(1) + '" y="' + (height - 8) + '" text-anchor="' + anchor + '" fill="#8e8e93" font-size="10">' + p.label + "</text>");
-      }
+    parts.push('<line x1="' + padL + '" y1="' + yOf(0).toFixed(1) + '" x2="' + (padL + plotW) + '" y2="' + yOf(0).toFixed(1) + '" stroke="rgba(255,255,255,0.25)"/>');
+    if (coords.length > 1) parts.push('<polyline points="' + coords.join(" ") + '" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>');
+    // dotted run-rate: from last actual point down to 0 at period end (Dec 31)
+    if (toIso >= endIso && lastP.iso < endIso) {
+      parts.push('<line x1="' + xOf(lastP.iso).toFixed(1) + '" y1="' + yOf(lastP.remaining).toFixed(1) + '" x2="' + xOf(endIso).toFixed(1) + '" y2="' + yOf(0).toFixed(1) + '" stroke="#fff" stroke-dasharray="2 5" stroke-width="2.5" stroke-linecap="round"/>');
+      parts.push('<circle cx="' + xOf(endIso).toFixed(1) + '" cy="' + yOf(0).toFixed(1) + '" r="4" fill="#30d158"/>');
+      var midX = (xOf(lastP.iso) + xOf(endIso)) / 2, midY = (yOf(lastP.remaining) + yOf(0)) / 2;
+      parts.push('<text x="' + midX.toFixed(1) + '" y="' + (midY - 8).toFixed(1) + '" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">run rate ' + compactSteps(goal) + '/day</text>');
+    }
+    shown.forEach(function (p, i) {
+      parts.push('<circle cx="' + xOf(p.iso).toFixed(1) + '" cy="' + yOf(p.remaining).toFixed(1) + '" r="3.5" fill="#ff7a1a"/>');
     });
-    var lastP = points[points.length - 1];
-    parts.push('<text x="' + xOf(points.length - 1).toFixed(1) + '" y="' + (yOf(lastP.remaining) - 10).toFixed(1) + '" text-anchor="end" fill="#30d158" font-size="12" font-weight="700">' + formatSteps(Math.round(lastP.remaining)) + " left</text>");
+    parts.push('<circle cx="' + xOf(lastP.iso).toFixed(1) + '" cy="' + yOf(lastP.remaining).toFixed(1) + '" r="4.5" fill="#30d158"/>');
+    parts.push('<text x="' + xOf(lastP.iso).toFixed(1) + '" y="' + (yOf(lastP.remaining) - 10).toFixed(1) + '" text-anchor="middle" fill="#30d158" font-size="12" font-weight="700">' + formatSteps(Math.round(lastP.remaining)) + " left</text>");
+    // x labels: from, last actual, end
+    [[fromIso, "start"], [lastP.iso, "middle"], [toIso, "end"]].forEach(function (pair) {
+      var d = C.parseISO(pair[0]);
+      parts.push('<text x="' + xOf(pair[0]).toFixed(1) + '" y="' + (height - 8) + '" text-anchor="' + pair[1] + '" fill="#8e8e93" font-size="10">' + (d.getMonth() + 1) + "/" + d.getDate() + "</text>");
+    });
     parts.push("</svg>");
     explainSvg(parts);
-    addExplainText("The orange line is steps still remaining to average " + formatSteps(now.target) + " a day. Each logged day removes its steps from the total. The dotted line is your current daily goal: " + formatSteps(goal) + " a day for the days still open.", "explain-note");
+    addExplainText("Orange is steps remaining; each logged day removes its steps. The dotted line is the run rate you need — " + formatSteps(goal) + " a day — to reach 0 by " + endLabel + ".", "explain-note");
   }
 
   function renderExplain() {
