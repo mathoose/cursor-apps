@@ -8,20 +8,20 @@ try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof sav
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function $(id){return document.getElementById(id)} function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function hasTag(c,t){return (c.tags||[]).indexOf(t)>=0}
-function tagHtml(c){return hasTag(c,"rooftop")?' <span class="tag">Rooftop</span>':""}
+function tagHtml(c){return (hasTag(c,"rooftop")?' <span class="tag">Rooftop</span>':"")+(hasTag(c,"airbnb")?' <span class="tag tag-airbnb">Airbnb</span>':"")}
 function addrHtml(c){return c.address?'<p class="addr">'+esc(c.address)+"</p>":""}
 function isFav(id){return state.favorites.indexOf(id)>=0} function isRev(id){return state.reviewed.indexOf(id)>=0}
 function toggleFav(id){var i=state.favorites.indexOf(id);if(i>=0)state.favorites.splice(i,1);else state.favorites.push(id);save();renderAll();}
-var active={site:1,sintra:1,coffee:1,food:1,trip:1,stay:1}, rooftopOnly=0, query="";
+var active={site:1,sintra:1,coffee:1,food:1,trip:1,stay:1}, rooftopOnly=0, airbnbOnly=0, query="";
 var map=L.map("map").setView([38.7223,-9.1393],12);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
 var markers={}, selectedId=null;
 function pinIcon(c,i,sel){
- var col=CATS[catOf(c)][1], label=c.kind==="hotel"?(c.hotel&&c.hotel.total?"$"+Math.round(c.hotel.total):"—"):(i+1);
+ var col=CATS[catOf(c)][1], label=c.kind==="hotel"?(c.hotel&&c.hotel.total?((c.approx?"~":"")+"$"+Math.round(c.hotel.total)):"—"):(i+1);
  return L.divIcon({className:"",html:'<div class="pin'+(sel?" pin-sel":"")+'" style="--c:'+col+'">'+label+"</div>",iconSize:null});
 }
 cards.forEach(function(c,i){
- var m=L.marker([c.lat,c.lng],{icon:pinIcon(c,i,false)}).addTo(map); m.on("click",function(){showDetail(c)}); markers[c.id]=m;
+ var m=L.marker([c.lat,c.lng],{icon:pinIcon(c,i,false),title:c.name+(c.hotel&&c.hotel.segment?" · "+c.hotel.segment:"")+(c.approx?" · approx location":"")}).addTo(map); m.on("click",function(){showDetail(c)}); markers[c.id]=m;
 });
 function highlightPin(c){
  selectedId=c.id;
@@ -29,13 +29,15 @@ function highlightPin(c){
  map.panTo([c.lat,c.lng]);
  Array.prototype.forEach.call($("list").querySelectorAll(".row"),function(r){r.classList.toggle("row-sel",r.querySelector(".row-main").dataset.id===c.id);});
 }
-function visible(c){return active[catOf(c)]&&(!rooftopOnly||hasTag(c,"rooftop"))&&(!query||(c.name+" "+c.categoryLabel+" "+(c.note||"")+" "+(c.address||"")+" "+(c.tags||[]).join(" ")).toLowerCase().indexOf(query)>=0)}
+function visible(c){return active[catOf(c)]&&(!rooftopOnly||hasTag(c,"rooftop"))&&(!airbnbOnly||hasTag(c,"airbnb"))&&(!query||(c.name+" "+c.categoryLabel+" "+(c.note||"")+" "+(c.address||"")+" "+(c.tags||[]).join(" ")+" "+((c.hotel&&(c.hotel.segment+" "+c.hotel.address))||"")).toLowerCase().indexOf(query)>=0)}
 function price(c){if(c.kind!=="hotel"||!c.hotel)return"";return c.hotel.unavailable?"Unavailable":("$"+c.hotel.total.toFixed(2))}
 function renderToggles(){$("toggles").innerHTML=Object.keys(CATS).map(function(k){return '<button data-cat="'+k+'" class="'+(active[k]?"":"off")+'" style="--c:'+CATS[k][1]+'">'+CATS[k][0]+"</button>"}).join("")+
- '<button data-rooftop="1" aria-pressed="'+(rooftopOnly?"true":"false")+'" class="'+(rooftopOnly?"roof-on":"off")+'" style="--c:#e11d48">Rooftop · '+cards.filter(function(c){return hasTag(c,"rooftop")}).length+"</button>";
+ '<button data-rooftop="1" aria-pressed="'+(rooftopOnly?"true":"false")+'" class="'+(rooftopOnly?"roof-on":"off")+'" style="--c:#e11d48">Rooftop · '+cards.filter(function(c){return hasTag(c,"rooftop")}).length+"</button>"+
+ '<button data-airbnb="1" aria-pressed="'+(airbnbOnly?"true":"false")+'" class="'+(airbnbOnly?"roof-on":"off")+'" style="--c:#ff385c">Airbnb · '+cards.filter(function(c){return hasTag(c,"airbnb")}).length+"</button>";
  Array.prototype.forEach.call($("toggles").children,function(b){b.onclick=function(){
- var allOn=Object.keys(CATS).every(function(k){return active[k]})&&!rooftopOnly;
- if(b.dataset.rooftop){rooftopOnly=!rooftopOnly;if(rooftopOnly)active.food=1;}
+ var allOn=Object.keys(CATS).every(function(k){return active[k]})&&!rooftopOnly&&!airbnbOnly;
+ if(b.dataset.rooftop){rooftopOnly=!rooftopOnly;if(rooftopOnly){active.food=1;airbnbOnly=0;}}
+ else if(b.dataset.airbnb){airbnbOnly=!airbnbOnly;if(airbnbOnly){active.stay=1;rooftopOnly=0;}}
  else if(allOn){Object.keys(CATS).forEach(function(k){active[k]=k===b.dataset.cat?1:0});}
  else active[b.dataset.cat]=!active[b.dataset.cat];
  renderAll()}});}
@@ -45,7 +47,7 @@ function renderList(){
  Object.keys(CATS).forEach(function(k){
   var rows=cards.map(function(c,i){return{c:c,i:i}}).filter(function(x){return catOf(x.c)===k&&visible(x.c)});
   if(!rows.length)return; html+='<section class="group"><h2 style="color:'+CATS[k][1]+'">'+CATS[k][0]+" · "+rows.length+"</h2>";
-  rows.forEach(function(x){var c=x.c;html+='<div class="row"><button class="row-main" data-id="'+c.id+'"><span class="num" style="--c:'+CATS[k][1]+'">'+(x.i+1)+'</span><span class="grow"><strong>'+esc(c.name)+"</strong>"+tagHtml(c)+"<small>"+esc(c.categoryLabel)+(isRev(c.id)?" · reviewed":"")+'</small></span>'+(price(c)?'<span class="price">'+price(c)+"</span>":"")+(isFav(c.id)?'<span class="fav">♥</span>':"")+"</button>"+reelLinks(c)+"</div>"});
+  rows.forEach(function(x){var c=x.c;html+='<div class="row"><button class="row-main" data-id="'+c.id+'"><span class="num" style="--c:'+CATS[k][1]+'">'+(x.i+1)+'</span><span class="grow"><strong>'+esc(c.name)+"</strong>"+tagHtml(c)+"<small>"+esc(c.categoryLabel)+(isRev(c.id)?" · reviewed":"")+'</small></span>'+(price(c)?'<span class="price">'+price(c)+(c.hotel&&c.hotel.segment?'<small>'+esc(c.hotel.segment)+"</small>":"")+"</span>":"")+(isFav(c.id)?'<span class="fav">♥</span>':"")+"</button>"+reelLinks(c)+"</div>"});
   html+="</section>";
  });
  $("list").innerHTML=html||"<p>No matches.</p>";
@@ -62,13 +64,15 @@ function hotelHtml(c){if(c.kind!=="hotel"||!c.hotel)return"";var h=c.hotel;
  return "<p><strong>"+esc(h.address)+"</strong><br>"+esc(h.nightsLabel)+"<br>"+
  (h.unavailable?"Unavailable in Dec 5, 2026 snapshot. Last seen $"+h.lastSeen:"<strong>$"+h.total.toFixed(2)+"</strong> total"+(h.freeCancel?" · free-cancel $"+h.freeCancel.toFixed(2):""))+
  "<br>★ "+h.rating+" ("+h.reviews+" reviews)"+(h.breakfast?" · "+esc(h.breakfast):"")+
+ (h.terrace?"<br>"+esc(h.terrace):"")+
  (h.cancelText?"<br>"+esc(h.cancelText):"")+(h.cancelDeadline?"<br>Free cancellation until "+esc(h.cancelDeadline):"")+
- (h.flag?"<br>"+esc(h.flag):"")+"</p><p class='hint'>Dec 5, 2026 Expedia snapshot — prices may change; nothing booked.</p>"}
+ (h.flag?"<br>"+esc(h.flag):"")+"</p><p class='hint'>"+(h.airbnb?"Dec 7, 2026 Airbnb snapshot — USD total incl. fees; prices may change; nothing booked. Approx location — exact address hidden until booking.":"Dec 5, 2026 Expedia snapshot — prices may change; nothing booked.")+"</p>"}
 function detailActions(c){
  return '<div class="actions"><button class="pink" data-act="fav">'+(isFav(c.id)?"♥ Favorited":"♡ Favorite")+'</button>'+
  '<button data-act="review">Review this card</button>'+
  '<button class="plain" data-act="rev">'+(isRev(c.id)?"Reviewed ✓ (undo)":"Mark reviewed")+"</button>"+
  (c.kind==="hotel"&&c.hotel&&c.hotel.expedia?'<a target="_blank" rel="noopener" href="'+esc(c.hotel.expedia)+'">Reserve on Expedia</a>':"")+
+ (c.kind==="hotel"&&c.hotel&&c.hotel.airbnb?'<a target="_blank" rel="noopener" href="'+esc(c.hotel.airbnb)+'">Reserve on Airbnb</a>':"")+
  '<a class="plain" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+c.lat+","+c.lng+'">Google Maps</a></div>';
 }
 function wireActions(root,c,after){
@@ -115,7 +119,7 @@ function renderCard(){
  cardMap=L.map("cardMap",{scrollWheelZoom:false}).setView([c.lat,c.lng],13);
  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(cardMap);
  cards.forEach(function(o){if(o.id!==c.id)L.circleMarker([o.lat,o.lng],{radius:3,color:CATS[catOf(o)][1],weight:1,fillOpacity:.5}).addTo(cardMap)});
- L.marker([c.lat,c.lng]).addTo(cardMap);
+ L.marker([c.lat,c.lng],{title:c.name+(c.approx?" · approx location":"")}).addTo(cardMap);
  box.querySelector("#cardNote").oninput=function(e){state.notes[c.id]=e.target.value;save()};
  wireActions(box,c,function(){
    if(isRev(c.id)){queue=cards.filter(function(x){return !isRev(x.id)});renderCard();renderList();}
