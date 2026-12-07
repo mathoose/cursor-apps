@@ -2207,6 +2207,7 @@
       }
       if (homeFilter === 'been') return hasBeen(p);
       if (homeFilter === 'unseen') return !hasBeen(p);
+      if (homeFilter === 'hhnow') return hhNow(p);
       if (homeFilter === 'open') return hoursOpenStatus(p) === 'open' || hhNow(p);
       return true;
     }).filter(function (p) {
@@ -2225,6 +2226,7 @@
     }
     var labels = {
       open: 'Open now',
+      hhnow: 'Happy hour now',
       near: 'Within a 20 min walk',
       coffee: 'Coffee',
       food: 'Food',
@@ -2239,6 +2241,7 @@
     if (lead) {
       if (homeFilter === 'near' && !homeFix) lead.textContent = 'Finding you…';
       else if (list.length > shown.length) lead.textContent = 'Showing ' + shown.length + ' of ' + list.length + '. Search to narrow.';
+      else if (homeFilter === 'hhnow') lead.textContent = 'Happy hour running right now.' + (homeFix ? ' Sorted by walk.' : '');
       else if (homeFilter === 'open') lead.textContent = 'Open right now.' + (homeFix ? ' Sorted by walk.' : ' Near me sorts by walk.');
       else if (homeFilter === 'near') lead.textContent = 'Places inside a 20 minute walk.';
       else if (homeFilter === 'been') lead.textContent = 'Places you marked as been there.';
