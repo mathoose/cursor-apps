@@ -15,17 +15,30 @@ function toggleFav(id){var i=state.favorites.indexOf(id);if(i>=0)state.favorites
 var active={site:1,sintra:1,coffee:1,food:1,trip:1,stay:1}, rooftopOnly=0, query="";
 var map=L.map("map").setView([38.7223,-9.1393],12);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
-var markers={};
-cards.forEach(function(c,i){
+var markers={}, selectedId=null;
+function pinIcon(c,i,sel){
  var col=CATS[catOf(c)][1], label=c.kind==="hotel"?(c.hotel&&c.hotel.total?"$"+Math.round(c.hotel.total):"—"):(i+1);
- var icon=L.divIcon({className:"",html:'<div class="pin" style="--c:'+col+'">'+label+"</div>",iconSize:null});
- var m=L.marker([c.lat,c.lng],{icon:icon}).addTo(map); m.on("click",function(){showDetail(c)}); markers[c.id]=m;
+ return L.divIcon({className:"",html:'<div class="pin'+(sel?" pin-sel":"")+'" style="--c:'+col+'">'+label+"</div>",iconSize:null});
+}
+cards.forEach(function(c,i){
+ var m=L.marker([c.lat,c.lng],{icon:pinIcon(c,i,false)}).addTo(map); m.on("click",function(){showDetail(c)}); markers[c.id]=m;
 });
+function highlightPin(c){
+ selectedId=c.id;
+ cards.forEach(function(o,i){markers[o.id].setIcon(pinIcon(o,i,o.id===c.id));markers[o.id].setZIndexOffset(o.id===c.id?1000:0);});
+ map.panTo([c.lat,c.lng]);
+ Array.prototype.forEach.call($("list").querySelectorAll(".row"),function(r){r.classList.toggle("row-sel",r.querySelector(".row-main").dataset.id===c.id);});
+}
 function visible(c){return active[catOf(c)]&&(!rooftopOnly||hasTag(c,"rooftop"))&&(!query||(c.name+" "+c.categoryLabel+" "+(c.note||"")+" "+(c.address||"")+" "+(c.tags||[]).join(" ")).toLowerCase().indexOf(query)>=0)}
 function price(c){if(c.kind!=="hotel"||!c.hotel)return"";return c.hotel.unavailable?"Unavailable":("$"+c.hotel.total.toFixed(2))}
 function renderToggles(){$("toggles").innerHTML=Object.keys(CATS).map(function(k){return '<button data-cat="'+k+'" class="'+(active[k]?"":"off")+'" style="--c:'+CATS[k][1]+'">'+CATS[k][0]+"</button>"}).join("")+
  '<button data-rooftop="1" aria-pressed="'+(rooftopOnly?"true":"false")+'" class="'+(rooftopOnly?"roof-on":"off")+'" style="--c:#e11d48">Rooftop · '+cards.filter(function(c){return hasTag(c,"rooftop")}).length+"</button>";
- Array.prototype.forEach.call($("toggles").children,function(b){b.onclick=function(){if(b.dataset.rooftop){rooftopOnly=!rooftopOnly;if(rooftopOnly)active.food=1;}else active[b.dataset.cat]=!active[b.dataset.cat];renderAll()}});}
+ Array.prototype.forEach.call($("toggles").children,function(b){b.onclick=function(){
+ var allOn=Object.keys(CATS).every(function(k){return active[k]})&&!rooftopOnly;
+ if(b.dataset.rooftop){rooftopOnly=!rooftopOnly;if(rooftopOnly)active.food=1;}
+ else if(allOn){Object.keys(CATS).forEach(function(k){active[k]=k===b.dataset.cat?1:0});}
+ else active[b.dataset.cat]=!active[b.dataset.cat];
+ renderAll()}});}
 function renderList(){
  cards.forEach(function(c){var m=markers[c.id];if(visible(c)){if(!map.hasLayer(m))m.addTo(map)}else if(map.hasLayer(m))map.removeLayer(m)});
  var html="";
@@ -36,7 +49,10 @@ function renderList(){
   html+="</section>";
  });
  $("list").innerHTML=html||"<p>No matches.</p>";
- Array.prototype.forEach.call($("list").querySelectorAll(".row-main"),function(b){b.onclick=function(){showDetail(byId(b.dataset.id))}});
+ Array.prototype.forEach.call($("list").querySelectorAll(".row-main"),function(b){b.onclick=function(){
+ var c=byId(b.dataset.id);
+ if(selectedId===c.id)showDetail(c);else highlightPin(c);
+}});
  var left=cards.filter(function(c){return !isRev(c.id)}).length;
  $("reviewCount").textContent="· "+left+" to review";
 }
@@ -109,8 +125,9 @@ function renderCard(){
 function resetReviewed(){state.reviewed=[];save();queue=cards.slice();pos=0;renderAll();if(!$("slider").hidden)renderCard();}
 function renderRanking(){
  var favs=state.favorites.map(byId).filter(Boolean);
- $("ranking").innerHTML=favs.length?favs.map(function(c,i){return '<div class="rankrow"><strong>#'+(i+1)+'</strong><span class="grow"><strong>'+esc(c.name)+"</strong><br><small>"+esc(c.categoryLabel)+'</small>'+tagHtml(c)+'</span><button data-up="'+i+'">↑</button><button data-down="'+i+'">↓</button></div>'}).join(""):"<p>No favorites yet.</p>";
- Array.prototype.forEach.call($("ranking").querySelectorAll("button"),function(b){b.onclick=function(){
+ $("ranking").innerHTML=favs.length?favs.map(function(c,i){return '<div class="rankrow"><strong>#'+(i+1)+'</strong><button class="rank-link grow" data-open="'+c.id+'"><strong>'+esc(c.name)+"</strong><br><small>"+esc(c.categoryLabel)+'</small>'+tagHtml(c)+'</button>'+reelLinks(c)+'<button data-up="'+i+'">↑</button><button data-down="'+i+'">↓</button></div>'}).join(""):"<p>No favorites yet.</p>";
+ Array.prototype.forEach.call($("ranking").querySelectorAll("[data-open]"),function(b){b.onclick=function(){showDetail(byId(b.dataset.open))}});
+ Array.prototype.forEach.call($("ranking").querySelectorAll("[data-up],[data-down]"),function(b){b.onclick=function(){
   var i=+(b.dataset.up!==undefined?b.dataset.up:b.dataset.down),j=b.dataset.up!==undefined?i-1:i+1;
   if(j<0||j>=state.favorites.length)return;var t=state.favorites[i];state.favorites[i]=state.favorites[j];state.favorites[j]=t;save();renderRanking();}});
 }
