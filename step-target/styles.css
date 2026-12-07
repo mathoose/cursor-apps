@@ -878,3 +878,8 @@ dialog.story-dialog.met::backdrop { background: #1b8f3c; }
 .chart-settings label{font-size:.72rem;color:#8e8e93;display:grid;gap:3px;font-weight:650}
 .chart-settings input{background:rgba(255,255,255,.08);color:inherit;border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:8px;font-size:.9rem;width:132px}
 .chart-settings button{border:0;border-radius:9px;padding:9px 14px;font-weight:800;background:#ff7a1a;color:#fff}
+
+.chart-overlay{padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.chart-overlay-head{position:sticky;top:0;background:#111;padding:10px 0;z-index:2}
+.chart-close-bottom{width:100%;padding:16px;border:0;border-radius:14px;background:#ff7a1a;color:#fff;font-size:17px;font-weight:800;margin-top:16px}
+.lg-avg{display:inline-block;width:16px;height:3px;background:#ff7a1a;vertical-align:middle;margin-right:5px;border-radius:2px}
