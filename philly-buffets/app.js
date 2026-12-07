@@ -204,8 +204,8 @@
         if (!ss.length) return '<td class="cell-off' + (d === sel.today ? ' today-col' : '') + '">—</td>';
         var runNow = d === sel.today && ss.some(function (s) { return slotRunning(s, d, nyNow().min); });
         return '<td class="' + (runNow ? 'cell-now' : 'cell-on') + (d === sel.today ? ' today-col' : '') + '">' + ss.map(function (s) {
-          var short = s.start == null ? 'time ?' : fmtMin(toMin(s.start)).replace(':00', '').replace(' AM', 'a').replace(' PM', 'p') + '–' + fmtMin(toMin(s.end)).replace(':00', '').replace(' AM', 'a').replace(' PM', 'p');
-          return '<span class="cell-time">' + esc(short) + '</span><span class="cell-price">' + esc(s.priceNote ? money(s.price) + '+' : money(s.price)) + '</span>' + (!(s.verified && s.hoursVerified) || s.start == null ? '<span class="cell-unv">⚠</span>' : '');
+          var short = s.start == null ? 'time ?' : fmtMin(toMin(s.start)).replace(':00', '').replace(/ [AP]M/, '') + '–' + fmtMin(toMin(s.end)).replace(':00', '').replace(/ [AP]M/, '');
+          return '<span class="cell-time">' + esc(short) + '</span><span class="cell-price">' + esc(s.price == null ? '?' : '$' + Math.round(s.price) + (s.priceNote ? '+' : '')) + '</span>' + (!(s.verified && s.hoursVerified) || s.start == null ? '<span class="cell-unv">⚠</span>' : '');
         }).join('<hr style="border:0;border-top:1px solid var(--border);margin:3px 0">') + '</td>';
       }).join('');
       return '<tr><td><button type="button" class="wk-name" data-open="' + esc(p.id) + '">' + (isFav(p.id) ? '★ ' : '') + esc(p.name) + '</button><div class="card-sub">' + CAT_LABEL[p.category] + '</div></td>' + tds + '</tr>';
