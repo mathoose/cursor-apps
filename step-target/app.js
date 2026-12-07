@@ -813,7 +813,7 @@
     var legend = document.createElement("div");
     legend.className = "chart-legend";
     legend.innerHTML = '<span><i class="lg-goal"></i>Daily goal</span><span><i class="lg-finish"></i>' + formatSteps(report.now.target) + ' finish line</span>' +
-      '<span><i class="lg-hit"></i>Hit goal</span><span><i class="lg-miss"></i>Missed</span><span><i class="lg-avg"></i>Yearly average</span>';
+      '<span><i class="lg-hit"></i>Hit goal</span><span><i class="lg-miss"></i>Missed</span>';
     els.explainBody.appendChild(legend);
   }
 
@@ -834,7 +834,7 @@
       '<label>Y max <input type="number" id="ovYMax" inputmode="numeric" placeholder="auto"></label>' +
       '<button type="button" id="ovApply">Apply</button><button type="button" id="ovReset">Reset</button></div>' +
       '<div class="chart-overlay-body">' + (svg ? svg.outerHTML : "") + '</div>' +
-      '<p class="explain-note">White line = daily goal. Orange line = yearly average. Dashed = ' + formatSteps(report.now.target) + ' finish line.</p>' +
+      '<p class="explain-note">White line = daily goal. Dashed = ' + formatSteps(report.now.target) + ' finish line.</p>' +
       '<button type="button" id="ovCloseBottom" class="chart-close-bottom">✕ Close expanded view</button>';
     document.body.appendChild(ov);
     ov.querySelector("#ovFrom").value = chartRange.from || report.logged[0].iso;
@@ -922,31 +922,6 @@
       }
     });
 
-    // Orange yearly-average line: cumulative average from period start to each logged day
-    var baselineSteps = report.now.knownSteps - report.logged.reduce(function (s, d) { return s + d.steps; }, 0);
-    var startMs = report.now.bounds ? C.parseISO(report.now.bounds.start).getTime() : C.parseISO(report.logged[0].iso).getTime();
-    var cum = baselineSteps, avgPts = [], lastAvg = null, lastAvgDay = null;
-    report.logged.forEach(function (day) {
-      cum += day.steps;
-      var days = Math.round((C.parseISO(day.iso).getTime() - startMs) / 86400000) + 1;
-      var avg = days > 0 ? cum / days : 0;
-      var idx = logged.indexOf(day);
-      if (idx >= 0) {
-        var ax = padL + idx * (barW + gap) + barW / 2;
-        avgPts.push(ax.toFixed(1) + "," + yOf(avg).toFixed(1));
-        parts.push('<circle cx="' + ax.toFixed(1) + '" cy="' + yOf(avg).toFixed(1) + '" r="3" fill="#ff7a1a" stroke="#111" stroke-width="1"/>');
-        lastAvg = avg; lastAvgDay = day;
-      }
-    });
-    if (avgPts.length > 1) parts.splice(parts.length - avgPts.length, 0, '<polyline points="' + avgPts.join(" ") + '" fill="none" stroke="#ff7a1a" stroke-width="2.5" stroke-linejoin="round"/>');
-    if (lastAvg != null) {
-      var lx = padL + (n - 1) * (barW + gap) + barW / 2, ly = yOf(lastAvg);
-      var ld = C.parseISO(lastAvgDay.iso);
-      var label = (ld.getMonth() + 1) + "/" + ld.getDate() + " avg " + formatSteps(Math.round(lastAvg));
-      var bw = label.length * 6.2 + 14, bx = Math.max(padL, Math.min(width - padR - bw, lx - bw + 10)), by = Math.max(2, ly - 34);
-      parts.push('<rect x="' + bx.toFixed(1) + '" y="' + by.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="20" rx="10" fill="#ff7a1a"/>');
-      parts.push('<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + (by + 14).toFixed(1) + '" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">' + label + "</text>");
-    }
     parts.push("</svg>");
     explainSvg(parts);
     var first = C.parseISO(logged[0].iso);
@@ -1098,8 +1073,6 @@
       addExplainHeading("Days you logged");
       renderLoggedChart(report);
       if (report.logged.length >= 1 && bare.paceSteps != null) {
-        addExplainHeading("Steps remaining to average " + formatSteps(now.target) + " a day this " + noun);
-        renderRemainingChart(report);
       }
       var loggedCount = report.logged.length + (report.logged.length === 1 ? " day" : " days");
       var scoreParts = [];

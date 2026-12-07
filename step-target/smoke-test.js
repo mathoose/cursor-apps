@@ -12,10 +12,10 @@ check("expanded view has bottom close button", app.includes('id="ovCloseBottom"'
 check("close buttons wired", app.includes('ovCloseBottom").onclick'));
 check("overlay respects safe-area top", css.includes("env(safe-area-inset-top)"));
 check("overlay head sticky (close always reachable)", /\.chart-overlay-head\{[^}]*position:sticky/.test(css));
-check("second chart has zoom button", app.includes('id="remainExpand"'));
+check("second chart removed", !app.includes("renderRemainingChart(report);") || !app.includes("Steps remaining to average"));
 check("cog settings present", app.includes('id="ovCog"') && app.includes('id="ovYMin"') && app.includes('id="ovYMax"'));
-check("yearly average line present", app.includes("Yearly average") && app.includes("avg "));
-check("run-rate to period end present", app.includes("run rate"));
+check("yearly average removed", !app.includes("Yearly average"));
+check("run-rate math text present", app.includes("rounded up"));
 check("index references current app.js", /app\.js\?v=\d+/.test(html));
 if (fails) { console.error(fails + " smoke test(s) failed"); process.exit(1); }
 console.log("All smoke tests passed");
