@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:skate-santa-20261213@mathoose-local-events
+DTSTAMP:20261213T120000Z
+DTSTART;TZID=America/New_York:20261213T140000
+DTEND;TZID=America/New_York:20261213T160000
+SUMMARY:Skate with Santa and Mrs. Claus
+LOCATION:Independence Blue Cross RiverRink\, 101 S Columbus Boulevard\, Phi
+ ladelphia\, PA 19106
+DESCRIPTION:Santa and Mrs. Claus skate the RiverRink. Visitors can skate wi
+ th them or say hello off the ice.\nPrice: Skating admission\nWinterfest li
+ sts Santa and Mrs. Claus on the ice from 2:00–4:00 PM and does not post 
+ a separate ticket. Regular skating admission is $5 and skate rental is $12
+ .\nTickets: https://www.delawareriverwaterfront.com/where-to-go/blue-cross
+ -riverrink-winterfest/ice-skating-tickets\nWebsite: https://www.delawareri
+ verwaterfront.com/what-to-do/skate-with-santa-and-mrsclaus\nSource: https:
+ //www.delawareriverwaterfront.com/what-to-do/skate-with-santa-and-mrsclaus
+URL:https://www.delawareriverwaterfront.com/what-to-do/skate-with-santa-and
+ -mrsclaus
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

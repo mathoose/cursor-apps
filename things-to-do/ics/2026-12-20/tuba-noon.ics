@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:tuba-noon-20261220@mathoose-local-events
+DTSTAMP:20261220T120000Z
+DTSTART;TZID=America/New_York:20261220T120000
+DTEND;TZID=America/New_York:20261220T130000
+SUMMARY:TubaChristmas
+LOCATION:Commonwealth Plaza\, Kimmel Center\, 300 S Broad Street\, Philadel
+ phia\, PA 19102
+DESCRIPTION:Tuba\, sousaphone\, and euphonium players fill Commonwealth Pla
+ za with holiday tunes. Jay Krush conducts.\nPrice: Free\nFree for the audi
+ ence. TubaChristmas Philly lists the performances as 12:00–1:00 PM and 6
+ :00–7:00 PM. A $15 registration fee applies to players\, not listeners.\
+ nTickets: Walk in\nWebsite: https://phillytubachristmas.com/\nSource: http
+ s://phillytubachristmas.com/
+URL:https://phillytubachristmas.com/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
