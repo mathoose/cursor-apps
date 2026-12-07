@@ -7,9 +7,12 @@ var state={notes:{},favorites:["place-pena-palace","place-quinta-da-regaleira"],
 try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object")state=Object.assign(state,saved);}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function $(id){return document.getElementById(id)} function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function hasTag(c,t){return (c.tags||[]).indexOf(t)>=0}
+function tagHtml(c){return hasTag(c,"rooftop")?' <span class="tag">Rooftop</span>':""}
+function addrHtml(c){return c.address?'<p class="addr">'+esc(c.address)+"</p>":""}
 function isFav(id){return state.favorites.indexOf(id)>=0} function isRev(id){return state.reviewed.indexOf(id)>=0}
 function toggleFav(id){var i=state.favorites.indexOf(id);if(i>=0)state.favorites.splice(i,1);else state.favorites.push(id);save();renderAll();}
-var active={site:1,sintra:1,coffee:1,food:1,trip:1,stay:1}, query="";
+var active={site:1,sintra:1,coffee:1,food:1,trip:1,stay:1}, rooftopOnly=0, query="";
 var map=L.map("map").setView([38.7223,-9.1393],12);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap contributors"}).addTo(map);
 var markers={};
@@ -18,21 +21,22 @@ cards.forEach(function(c,i){
  var icon=L.divIcon({className:"",html:'<div class="pin" style="--c:'+col+'">'+label+"</div>",iconSize:null});
  var m=L.marker([c.lat,c.lng],{icon:icon}).addTo(map); m.on("click",function(){showDetail(c)}); markers[c.id]=m;
 });
-function visible(c){return active[catOf(c)]&&(!query||(c.name+" "+c.categoryLabel+" "+(c.note||"")).toLowerCase().indexOf(query)>=0)}
+function visible(c){return active[catOf(c)]&&(!rooftopOnly||hasTag(c,"rooftop"))&&(!query||(c.name+" "+c.categoryLabel+" "+(c.note||"")+" "+(c.address||"")+" "+(c.tags||[]).join(" ")).toLowerCase().indexOf(query)>=0)}
 function price(c){if(c.kind!=="hotel"||!c.hotel)return"";return c.hotel.unavailable?"Unavailable":("$"+c.hotel.total.toFixed(2))}
-function renderToggles(){$("toggles").innerHTML=Object.keys(CATS).map(function(k){return '<button data-cat="'+k+'" class="'+(active[k]?"":"off")+'" style="--c:'+CATS[k][1]+'">'+CATS[k][0]+"</button>"}).join("");
- Array.prototype.forEach.call($("toggles").children,function(b){b.onclick=function(){active[b.dataset.cat]=!active[b.dataset.cat];renderAll()}});}
+function renderToggles(){$("toggles").innerHTML=Object.keys(CATS).map(function(k){return '<button data-cat="'+k+'" class="'+(active[k]?"":"off")+'" style="--c:'+CATS[k][1]+'">'+CATS[k][0]+"</button>"}).join("")+
+ '<button data-rooftop="1" aria-pressed="'+(rooftopOnly?"true":"false")+'" class="'+(rooftopOnly?"roof-on":"off")+'" style="--c:#e11d48">Rooftop · '+cards.filter(function(c){return hasTag(c,"rooftop")}).length+"</button>";
+ Array.prototype.forEach.call($("toggles").children,function(b){b.onclick=function(){if(b.dataset.rooftop){rooftopOnly=!rooftopOnly;if(rooftopOnly)active.food=1;}else active[b.dataset.cat]=!active[b.dataset.cat];renderAll()}});}
 function renderList(){
  cards.forEach(function(c){var m=markers[c.id];if(visible(c)){if(!map.hasLayer(m))m.addTo(map)}else if(map.hasLayer(m))map.removeLayer(m)});
  var html="";
  Object.keys(CATS).forEach(function(k){
   var rows=cards.map(function(c,i){return{c:c,i:i}}).filter(function(x){return catOf(x.c)===k&&visible(x.c)});
   if(!rows.length)return; html+='<section class="group"><h2 style="color:'+CATS[k][1]+'">'+CATS[k][0]+" · "+rows.length+"</h2>";
-  rows.forEach(function(x){var c=x.c;html+='<button class="row" data-id="'+c.id+'"><span class="num" style="--c:'+CATS[k][1]+'">'+(x.i+1)+'</span><span class="grow"><strong>'+esc(c.name)+"</strong><small>"+esc(c.categoryLabel)+(isRev(c.id)?" · reviewed":"")+'</small></span>'+(price(c)?'<span class="price">'+price(c)+"</span>":"")+(isFav(c.id)?'<span class="fav">♥</span>':"")+"</button>"});
+  rows.forEach(function(x){var c=x.c;html+='<div class="row"><button class="row-main" data-id="'+c.id+'"><span class="num" style="--c:'+CATS[k][1]+'">'+(x.i+1)+'</span><span class="grow"><strong>'+esc(c.name)+"</strong>"+tagHtml(c)+"<small>"+esc(c.categoryLabel)+(isRev(c.id)?" · reviewed":"")+'</small></span>'+(price(c)?'<span class="price">'+price(c)+"</span>":"")+(isFav(c.id)?'<span class="fav">♥</span>':"")+"</button>"+reelLinks(c)+"</div>"});
   html+="</section>";
  });
  $("list").innerHTML=html||"<p>No matches.</p>";
- Array.prototype.forEach.call($("list").querySelectorAll(".row"),function(b){b.onclick=function(){showDetail(byId(b.dataset.id))}});
+ Array.prototype.forEach.call($("list").querySelectorAll(".row-main"),function(b){b.onclick=function(){showDetail(byId(b.dataset.id))}});
  var left=cards.filter(function(c){return !isRev(c.id)}).length;
  $("reviewCount").textContent="· "+left+" to review";
 }
@@ -61,7 +65,7 @@ function wireActions(root,c,after){
 }
 function showDetail(c){
  var d=$("detail");d.hidden=false;
- d.innerHTML='<button class="close" aria-label="Close">×</button><div class="cat" style="--c:'+CATS[catOf(c)][1]+'">'+esc(c.categoryLabel)+"</div><h2>"+esc(c.name)+"</h2><p>"+esc(c.note)+"</p>"+hotelHtml(c)+
+ d.innerHTML='<button class="close" aria-label="Close">×</button><div class="cat" style="--c:'+CATS[catOf(c)][1]+'">'+esc(c.categoryLabel)+tagHtml(c)+"</div><h2>"+esc(c.name)+"</h2>"+addrHtml(c)+"<p>"+esc(c.note)+"</p>"+hotelHtml(c)+
  ((c.reels||[]).length?"<p>Reels "+reelLinks(c)+"</p>":"")+detailActions(c)+
  '<label>Quick note<textarea id="detailNote" placeholder="Quick note…">'+esc(state.notes[c.id]||"")+"</textarea></label>";
  d.querySelector(".close").onclick=function(){d.hidden=true};
@@ -88,7 +92,7 @@ function renderCard(){
  var c=queue[pos];
  $("counter").textContent=(pos+1)+" of "+queue.length+" left";
  $("prevBtn").disabled=pos===0;$("nextBtn").disabled=pos>=queue.length-1;
- box.innerHTML='<div class="cardbox"><div class="cat" style="--c:'+CATS[catOf(c)][1]+'">'+esc(c.categoryLabel)+"</div><h2>"+esc(c.name)+"</h2><p>"+esc(c.note)+"</p>"+hotelHtml(c)+
+ box.innerHTML='<div class="cardbox"><div class="cat" style="--c:'+CATS[catOf(c)][1]+'">'+esc(c.categoryLabel)+tagHtml(c)+"</div><h2>"+esc(c.name)+"</h2>"+addrHtml(c)+"<p>"+esc(c.note)+"</p>"+hotelHtml(c)+
  ((c.reels||[]).length?"<p>Reels "+reelLinks(c)+"</p>":"")+'<div id="cardMap"></div>'+detailActions(c)+
  '<label>Quick note<textarea id="cardNote" placeholder="Quick note…">'+esc(state.notes[c.id]||"")+"</textarea></label></div>";
  if(cardMap){cardMap.remove();cardMap=null}
@@ -105,7 +109,7 @@ function renderCard(){
 function resetReviewed(){state.reviewed=[];save();queue=cards.slice();pos=0;renderAll();if(!$("slider").hidden)renderCard();}
 function renderRanking(){
  var favs=state.favorites.map(byId).filter(Boolean);
- $("ranking").innerHTML=favs.length?favs.map(function(c,i){return '<div class="rankrow"><strong>#'+(i+1)+'</strong><span class="grow"><strong>'+esc(c.name)+"</strong><br><small>"+esc(c.categoryLabel)+'</small></span><button data-up="'+i+'">↑</button><button data-down="'+i+'">↓</button></div>'}).join(""):"<p>No favorites yet.</p>";
+ $("ranking").innerHTML=favs.length?favs.map(function(c,i){return '<div class="rankrow"><strong>#'+(i+1)+'</strong><span class="grow"><strong>'+esc(c.name)+"</strong><br><small>"+esc(c.categoryLabel)+'</small>'+tagHtml(c)+'</span><button data-up="'+i+'">↑</button><button data-down="'+i+'">↓</button></div>'}).join(""):"<p>No favorites yet.</p>";
  Array.prototype.forEach.call($("ranking").querySelectorAll("button"),function(b){b.onclick=function(){
   var i=+(b.dataset.up!==undefined?b.dataset.up:b.dataset.down),j=b.dataset.up!==undefined?i-1:i+1;
   if(j<0||j>=state.favorites.length)return;var t=state.favorites[i];state.favorites[i]=state.favorites[j];state.favorites[j]=t;save();renderRanking();}});
