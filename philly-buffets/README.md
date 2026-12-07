@@ -2,8 +2,9 @@
 
 Indian buffets and all-you-can-eat (AYCE) sushi in Philadelphia, built around **when** each deal runs.
 
-- **Day view** (default): pick a day and time (or "right now", Philly time). Shows what is running, what starts later that day, and what has no published buffet hours. Cheapest first. Running places get an **Available now** badge.
-- **Week view**: place × day grid with hours and price per slot. Red = running right now. ⚠ = not confirmed on the restaurant's own site.
+- **Week view** (default): place × day grid: pick a day and time (or "right now", Philly time). Shows what is running, what starts later that day, and what has no published buffet hours. Cheapest first. Running places get an **Available now** badge.
+- **Map view**: inline map toggled from the Week table; green = running at selected time, cards below.
+- **Day view**: pick a day/time.
 - **All places**: favorites first, then cheapest. Tap a name for the full schedule, fees/limits, deals, and source links.
 - Filters: Indian buffet / AYCE sushi, neighborhood, max price, available now, favorites only, hide unverified times. Map button shows green pins for places running at the selected time.
 - Favorites are stored in `localStorage` key `philly-buffets-v1` and included in the unified backup.

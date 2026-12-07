@@ -9,7 +9,7 @@
   var CAT_LABEL = { indian: 'Indian buffet', sushi: 'AYCE sushi' };
 
   var data = { places: [], leads: [], checked: '' };
-  var state = { view: 'day', day: 0, time: 'now', cat: '', hood: '', maxPrice: '', q: '', now: false, fav: false, verified: false };
+  var state = { view: 'week', day: 0, time: 'now', cat: '', hood: '', maxPrice: '', q: '', now: false, fav: false, verified: false };
   var store = { version: 1, favs: [] };
   var mapObj = null, mapMarkers = [], openId = null;
 
@@ -201,9 +201,9 @@
     var rows = list.map(function (p) {
       var tds = MON_FIRST.map(function (d) {
         var ss = slotsOnDay(p, d);
-        if (!ss.length) return '<td class="cell-off">—</td>';
+        if (!ss.length) return '<td class="cell-off' + (d === sel.today ? ' today-col' : '') + '">—</td>';
         var runNow = d === sel.today && ss.some(function (s) { return slotRunning(s, d, nyNow().min); });
-        return '<td class="' + (runNow ? 'cell-now' : 'cell-on') + '">' + ss.map(function (s) {
+        return '<td class="' + (runNow ? 'cell-now' : 'cell-on') + (d === sel.today ? ' today-col' : '') + '">' + ss.map(function (s) {
           var short = s.start == null ? 'time ?' : fmtMin(toMin(s.start)).replace(':00', '').replace(' AM', 'a').replace(' PM', 'p') + '–' + fmtMin(toMin(s.end)).replace(':00', '').replace(' AM', 'a').replace(' PM', 'p');
           return '<span class="cell-time">' + esc(short) + '</span><span class="cell-price">' + esc(s.priceNote ? money(s.price) + '+' : money(s.price)) + '</span>' + (!(s.verified && s.hoursVerified) || s.start == null ? '<span class="cell-unv">⚠</span>' : '');
         }).join('<hr style="border:0;border-top:1px solid var(--border);margin:3px 0">') + '</td>';
@@ -228,13 +228,26 @@
     }).join('');
     $('foot-note').textContent = 'Prices and hours checked ' + data.checked + ' from each restaurant’s own site where possible. Buffets change often — confirm by phone before a trip. Times are Philadelphia time.';
   }
+  function renderHero() {
+    var n = nyNow(), list = filtered();
+    var running = list.filter(function (p) { return statusAt(p, n.day, n.min).k === 'running'; });
+    var cheap = list.length ? Math.min.apply(null, list.map(cheapest)) : null;
+    var next = null;
+    list.forEach(function (p) { var nx = nextRun(p, n.day, n.min); if (nx && (!next || nx.dayOff < next.dayOff || (nx.dayOff === next.dayOff && toMin(nx.slot.start) < toMin(next.slot.start)))) next = { p: p, dayOff: nx.dayOff, day: nx.day, slot: nx.slot }; });
+    $('hero').innerHTML =
+      '<div class="hero-stat"><b>' + running.length + '</b><span>running now</span></div>' +
+      '<div class="hero-stat"><b>' + (cheap == null ? '—' : money(cheap)) + '</b><span>cheapest buffet</span></div>' +
+      '<div class="hero-stat wide"><b>' + (next ? esc(next.p.name.split('–')[0].split(' - ')[0]) : '—') + '</b><span>' + (next ? 'next · ' + (next.dayOff === 0 ? 'today' : DAY_ABBR[next.day]) + ' ' + esc(fmtMin(toMin(next.slot.start))) + ' · ' + esc(slotPrice(next.slot)) : 'no upcoming') + '</span></div>';
+  }
   function render() {
     $('day-controls').hidden = state.view !== 'day';
     $('view-day').hidden = state.view !== 'day';
     $('view-week').hidden = state.view !== 'week';
     $('view-list').hidden = state.view !== 'list';
+    $('view-map').hidden = state.view !== 'map';
+    renderHero();
     renderDayChips();
-    if (state.view === 'day') renderDay(); else if (state.view === 'week') renderWeek(); else renderList();
+    if (state.view === 'day') renderDay(); else if (state.view === 'week') renderWeek(); else if (state.view === 'map') renderMap(); else renderList();
     renderLeads();
     Array.prototype.forEach.call(document.querySelectorAll('.view-btn'), function (b) { b.classList.toggle('on', b.getAttribute('data-view') === state.view); });
   }
@@ -268,8 +281,7 @@
   function closeModal() { $('modal').classList.remove('open'); openId = null; }
 
   /* ---------- map ---------- */
-  function openMap() {
-    $('map-modal').classList.add('open');
+  function renderMap() {
     if (typeof L === 'undefined') { $('map').innerHTML = '<p style="padding:14px">Map library didn’t load. The list views still work.</p>'; return; }
     if (!mapObj) {
       mapObj = L.map('map').setView([39.9505, -75.175], 13);
@@ -282,12 +294,13 @@
       var color = st === 'running' ? '#2e7d32' : st === 'later' || st === 'maybe' ? '#b45309' : '#888';
       var m = L.circleMarker([p.lat, p.lng], { radius: 11, color: '#fff', weight: 2, fillColor: color, fillOpacity: 0.95 }).addTo(mapObj);
       m.bindTooltip(p.name + ' · ' + priceRange(p), { direction: 'top' });
-      m.on('click', function () { closeMap(); openModal(p.id); });
+      m.on('click', function () { openModal(p.id); });
       mapMarkers.push(m); pts.push([p.lat, p.lng]);
     });
+    $('summary').textContent = '🟢 running at the selected time · 🟠 starts later · grey = not running · tap a pin or row';
+    $('map-list').innerHTML = filtered().sort(function (a, b) { return cheapest(a) - cheapest(b); }).map(function (p) { return card(p, sel, true); }).join('');
     setTimeout(function () { mapObj.invalidateSize(); if (pts.length) mapObj.fitBounds(pts, { padding: [30, 30], maxZoom: 15 }); }, 60);
   }
-  function closeMap() { $('map-modal').classList.remove('open'); }
 
   /* ---------- events ---------- */
   function wire() {
@@ -306,8 +319,6 @@
     $('modal-fav').addEventListener('click', function () { if (openId) { toggleFav(openId); $('modal-fav').textContent = isFav(openId) ? '★' : '☆'; render(); } });
     $('modal-close').addEventListener('click', closeModal);
     $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeModal(); });
-    $('map-btn').addEventListener('click', openMap);
-    $('map-close').addEventListener('click', closeMap);
     $('search').addEventListener('input', function () { state.q = this.value.trim().toLowerCase(); render(); });
     $('neighborhood').addEventListener('change', function () { state.hood = this.value; render(); });
     $('max-price').addEventListener('change', function () { state.maxPrice = this.value; render(); });
@@ -315,7 +326,7 @@
     $('filter-now').addEventListener('change', function () { state.now = this.checked; if (this.checked) { state.day = nyNow().day; state.time = 'now'; $('time').value = 'now'; } render(); });
     $('filter-fav').addEventListener('change', function () { state.fav = this.checked; render(); });
     $('filter-verified').addEventListener('change', function () { state.verified = this.checked; render(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); closeMap(); } });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); } });
     setInterval(function () { if (state.time === 'now') render(); }, 60000);
   }
 
@@ -323,7 +334,7 @@
     loadStore();
     state.day = nyNow().day;
     var qp = new URLSearchParams(location.search);
-    if (['day', 'week', 'list'].indexOf(qp.get('view')) !== -1) state.view = qp.get('view');
+    if (['day', 'week', 'list', 'map'].indexOf(qp.get('view')) !== -1) state.view = qp.get('view');
     if (qp.get('day') !== null && +qp.get('day') >= 0 && +qp.get('day') <= 6) state.day = +qp.get('day');
     if (qp.get('time') && /^[0-9]+$/.test(qp.get('time'))) state.time = qp.get('time');
     fetch('buffets.json?v=1').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
@@ -331,7 +342,7 @@
       var hoods = {}; data.places.forEach(function (p) { hoods[p.neighborhood] = 1; });
       $('neighborhood').innerHTML = '<option value="">All neighborhoods</option>' + Object.keys(hoods).sort().map(function (h) { return '<option>' + esc(h) + '</option>'; }).join('');
       buildTimeOptions(); wire(); render();
-      if (qp.get('map') === '1') openMap();
+      if (qp.get('map') === '1') { state.view = 'map'; render(); }
     }).catch(function (err) {
       $('load-error').hidden = false;
       $('load-error').textContent = 'Could not load buffets.json (' + err.message + '). Open this page over https.';
