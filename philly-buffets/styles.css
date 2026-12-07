@@ -123,3 +123,20 @@ table.week td.today-col { box-shadow: inset 0 0 0 2px var(--accent); }
 table.week td { padding: 8px 5px; }
 .inline-map { height: 52vh; min-height: 320px; border-radius: 18px; overflow: hidden; border: 1px solid var(--border); margin-bottom: 10px; }
 .chip { padding: 8px 13px; }
+
+/* v3 fit-to-screen table */
+.more-filters { margin-bottom: 8px; }
+.more-filters summary { font-size: .85rem; font-weight: 700; color: var(--muted); padding: 4px 0; cursor: pointer; }
+.hero { margin-bottom: 6px; }
+.hero-stat { padding: 7px 10px; border-radius: 13px; }
+.hero-stat b { font-size: 1.05rem; }
+.hero-stat.wide b { font-size: .88rem; }
+.week-wrap { overflow: visible; }
+table.week { min-width: 0; width: 100%; table-layout: fixed; font-size: .68rem; }
+table.week th, table.week td { padding: 5px 2px; overflow: hidden; }
+table.week th:first-child, table.week td:first-child { width: 27%; min-width: 0; }
+.wk-name { font-size: .72rem; line-height: 1.15; }
+table.week .card-sub { font-size: .62rem; }
+.cell-time { font-size: .64rem; letter-spacing: -.02em; }
+.cell-price { font-size: .72rem; }
+.summary { margin-bottom: 6px; font-size: .8rem; }
