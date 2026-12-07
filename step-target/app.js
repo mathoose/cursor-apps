@@ -554,15 +554,16 @@
     var value = steps == null ? 0 : steps;
     var scale = gaugeScale(goal, value);
     var width = 460;
-    var height = 214;
     var cx = 188;
     var cy = 132;
     var radius = 100;
+    var minY = cy - radius - 14;
+    var maxY = cy + 14;
     var tNeedle = scale.max > 0 ? Math.max(0, Math.min(1, value / scale.max)) : 0;
     var label = steps == null ? "No steps yet" : formatSteps(steps) + " steps";
     if (scale.percent != null) label += ", " + formatPercent(scale.percent) + " of the goal";
     var parts = [];
-    parts.push('<svg viewBox="0 0 ' + width + " " + height + '" role="img" aria-label="' + label + '">');
+    parts.push("");
     parts.push('<path d="' + gaugeArc(cx, cy, radius, 0, 1) + '" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="18" stroke-linecap="round"/>');
     if (tNeedle > 0.012) {
       parts.push('<path d="' + gaugeArc(cx, cy, radius, 0, tNeedle) + '" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round"/>');
@@ -614,6 +615,8 @@
       var boxW = maxW + padX * 2 + icon;
       var boxH = font + (lines.length - 1) * gap + padY * 2;
       var top = y - font * 0.8 - padY;
+      if (top < minY) minY = top;
+      if (top + boxH > maxY) maxY = top + boxH;
       var left = anchor === "end" ? x - boxW + padX : x - padX;
       var bubble = Math.min(20, boxH / 2);
       parts.push('<rect x="' + left.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + boxW.toFixed(1) + '" height="' + boxH.toFixed(1) + '" rx="' + bubble.toFixed(1) + '" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="1.75"/>');
@@ -658,6 +661,9 @@
     var tip = gaugePoint(cx, cy, radius - 40, tNeedle);
     parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + tip[0].toFixed(2) + '" y2="' + tip[1].toFixed(2) + '" stroke="#fff" stroke-width="6" stroke-linecap="round"/>');
     parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#fff"/>');
+    var viewTop = Math.floor(minY - 6);
+    var viewHeight = Math.ceil(maxY + 10 - viewTop);
+    parts[0] = '<svg viewBox="0 ' + viewTop + " " + width + " " + viewHeight + '" role="img" aria-label="' + label + '">';
     parts.push("</svg>");
     els.gauge.innerHTML = parts.join("");
     return scale;
