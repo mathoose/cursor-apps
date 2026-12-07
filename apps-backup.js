@@ -37,6 +37,7 @@
     "city-axes": "City Axes",
     "done-today": "Done Today",
     "things-to-do": "Local Events",
+    "philly-buffets": "Philly Buffets",
     "shared-lists": "Joint list",
     "step-target": "Steps",
     "stock-purchases": "Stock Purchases",
@@ -128,6 +129,43 @@
   }
 
   var APP_REGISTRY = {
+    "philly-buffets": {
+      storageKey: "philly-buffets-v1",
+      legacyKeys: [],
+      readSlice: function () {
+        var raw = readKey("philly-buffets-v1");
+        if (!raw) return null;
+        try {
+          var p = JSON.parse(raw);
+          if (!p || !Array.isArray(p.favs)) return null;
+          return { version: 1, favs: p.favs.filter(function (x) { return typeof x === "string"; }) };
+        } catch (e) {
+          return null;
+        }
+      },
+      writeSlice: function (slice) {
+        if (!slice || !Array.isArray(slice.favs)) return false;
+        return writeKey("philly-buffets-v1", JSON.stringify({ version: 1, favs: slice.favs.filter(function (x) { return typeof x === "string"; }) }));
+      },
+      isLegacy: function (obj) {
+        return !!(obj && obj.format !== FORMAT && Array.isArray(obj.favs));
+      },
+      summarize: function (slice) {
+        var n = slice && slice.favs ? slice.favs.length : 0;
+        return n + " favorite" + (n === 1 ? "" : "s");
+      },
+      mergeSlice: function (existing, incoming) {
+        if (!incoming) return existing;
+        if (!existing) return incoming;
+        var seen = {};
+        var favs = (existing.favs || []).concat(incoming.favs || []).filter(function (id) {
+          if (seen[id]) return false;
+          seen[id] = 1;
+          return true;
+        });
+        return { version: 1, favs: favs };
+      },
+    },
     "honeymoon-directory": {
       storageKey: "honeymoon-directory-v1",
       legacyKeys: [],
