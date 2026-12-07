@@ -134,6 +134,9 @@
       "things-to-do": {
         "storageKey": "things-to-do-v1"
       },
+      "philly-buffets": {
+        "storageKey": "philly-buffets-v1"
+      },
       "stock-purchases": {
         "storageKey": "stock-purchases-v1"
       },
@@ -404,6 +407,12 @@
       "id": "coffee-tracker",
       "name": "Cold Brew Deals",
       "subtitle": "Acme Snyder Ave prices"
+    },
+    {
+      "id": "philly-buffets",
+      "name": "Philly Buffets",
+      "subtitle": "Indian buffets & AYCE sushi",
+      "storageKey": "philly-buffets-v1"
     },
     {
       "id": "style-lab",
