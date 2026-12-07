@@ -26,3 +26,8 @@ textarea{width:100%;min-height:74px;border-radius:12px;border:1px solid #c9bda6;
 .review-bar .next{flex:1;background:#e11d78;color:#fff;font-size:19px;padding:17px}
 .review-bar span{color:#fff;font-weight:800;white-space:nowrap}
 .rankrow{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:11px;margin:7px 0;border:1px solid #e2d8c4}.rankrow .grow{flex:1}.rankrow button{padding:8px 11px;border-radius:9px;border:1px solid #c9bda6;background:#fff;font-weight:800}
+
+#map{height:38vh;min-height:260px;position:sticky;top:8px;z-index:500}
+.pin-sel{transform:scale(1.45);outline:3px solid #fff;box-shadow:0 0 0 4px #e11d78,0 2px 10px #0008}
+.row-sel{border-color:#e11d78;box-shadow:0 0 0 2px #e11d78 inset}
+.rank-link{text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
