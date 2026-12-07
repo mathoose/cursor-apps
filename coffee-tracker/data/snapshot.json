@@ -33,7 +33,8 @@
       "prepared_oz": 64,
       "promo_end": null,
       "shelf": "Cold Brew Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/971286762"
+      "image": "https://images.albertsons-media.com/is/image/ABS/971286762",
+      "category": "Cold Brew"
     },
     {
       "product_id": "971378554",
@@ -47,7 +48,8 @@
       "prepared_oz": 48,
       "promo_end": "2026-12-31",
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/971378554"
+      "image": "https://images.albertsons-media.com/is/image/ABS/971378554",
+      "category": "Cold Brew"
     },
     {
       "product_id": "971378556",
@@ -61,7 +63,8 @@
       "prepared_oz": 48,
       "promo_end": "2026-12-31",
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/971378556"
+      "image": "https://images.albertsons-media.com/is/image/ABS/971378556",
+      "category": "Cold Brew"
     },
     {
       "product_id": "960192382",
@@ -75,7 +78,8 @@
       "prepared_oz": 48,
       "promo_end": "2026-12-17",
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/960192382"
+      "image": "https://images.albertsons-media.com/is/image/ABS/960192382",
+      "category": "Cold Brew"
     },
     {
       "product_id": "970570968",
@@ -89,7 +93,8 @@
       "prepared_oz": 62,
       "promo_end": null,
       "shelf": "Cold Brew Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/970570968"
+      "image": "https://images.albertsons-media.com/is/image/ABS/970570968",
+      "category": "Cold Brew"
     },
     {
       "product_id": "960551137",
@@ -103,7 +108,8 @@
       "prepared_oz": 64,
       "promo_end": "2026-12-10",
       "shelf": "Cold Brew Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/960551137"
+      "image": "https://images.albertsons-media.com/is/image/ABS/960551137",
+      "category": "Cold Brew"
     },
     {
       "product_id": "970951216",
@@ -117,7 +123,8 @@
       "prepared_oz": 48,
       "promo_end": null,
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/970951216"
+      "image": "https://images.albertsons-media.com/is/image/ABS/970951216",
+      "category": "Cold Brew"
     },
     {
       "product_id": "970024529",
@@ -131,7 +138,8 @@
       "prepared_oz": 40,
       "promo_end": "2026-12-17",
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/970024529"
+      "image": "https://images.albertsons-media.com/is/image/ABS/970024529",
+      "category": "Cold Brew"
     },
     {
       "product_id": "971194272",
@@ -145,7 +153,8 @@
       "prepared_oz": 11,
       "promo_end": "2026-12-17",
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/971194272"
+      "image": "https://images.albertsons-media.com/is/image/ABS/971194272",
+      "category": "Cold Brew"
     },
     {
       "product_id": "960147471",
@@ -159,7 +168,8 @@
       "prepared_oz": 10,
       "promo_end": null,
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/960147471"
+      "image": "https://images.albertsons-media.com/is/image/ABS/960147471",
+      "category": "Cold Brew"
     },
     {
       "product_id": "960324366",
@@ -173,7 +183,8 @@
       "prepared_oz": 7,
       "promo_end": null,
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/960324366"
+      "image": "https://images.albertsons-media.com/is/image/ABS/960324366",
+      "category": "Cold Brew"
     },
     {
       "product_id": "970012114",
@@ -187,7 +198,8 @@
       "prepared_oz": 48,
       "promo_end": "2026-12-17",
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/970012114"
+      "image": "https://images.albertsons-media.com/is/image/ABS/970012114",
+      "category": "Cold Brew"
     },
     {
       "product_id": "960324499",
@@ -201,7 +213,8 @@
       "prepared_oz": 40,
       "promo_end": "2026-12-17",
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/960324499"
+      "image": "https://images.albertsons-media.com/is/image/ABS/960324499",
+      "category": "Cold Brew"
     },
     {
       "product_id": "970093795",
@@ -215,7 +228,8 @@
       "prepared_oz": 40,
       "promo_end": null,
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/970093795"
+      "image": "https://images.albertsons-media.com/is/image/ABS/970093795",
+      "category": "Cold Brew"
     },
     {
       "product_id": "960111804",
@@ -229,7 +243,8 @@
       "prepared_oz": 48,
       "promo_end": "2026-12-17",
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/960111804"
+      "image": "https://images.albertsons-media.com/is/image/ABS/960111804",
+      "category": "Cold Brew"
     },
     {
       "product_id": "960286723",
@@ -243,7 +258,8 @@
       "prepared_oz": 48,
       "promo_end": "2026-12-17",
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/960286723"
+      "image": "https://images.albertsons-media.com/is/image/ABS/960286723",
+      "category": "Cold Brew"
     },
     {
       "product_id": "960548235",
@@ -257,7 +273,8 @@
       "prepared_oz": 48,
       "promo_end": "2026-12-17",
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/960548235"
+      "image": "https://images.albertsons-media.com/is/image/ABS/960548235",
+      "category": "Cold Brew"
     },
     {
       "product_id": "960286566",
@@ -271,7 +288,8 @@
       "prepared_oz": 48,
       "promo_end": null,
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/960286566"
+      "image": "https://images.albertsons-media.com/is/image/ABS/960286566",
+      "category": "Cold Brew"
     },
     {
       "product_id": "960286567",
@@ -285,7 +303,8 @@
       "prepared_oz": 48,
       "promo_end": null,
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/960286567"
+      "image": "https://images.albertsons-media.com/is/image/ABS/960286567",
+      "category": "Cold Brew"
     },
     {
       "product_id": "971252940",
@@ -299,7 +318,8 @@
       "prepared_oz": 11,
       "promo_end": null,
       "shelf": "Cold Brew Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/971252940"
+      "image": "https://images.albertsons-media.com/is/image/ABS/971252940",
+      "category": "Cold Brew"
     },
     {
       "product_id": "971286761",
@@ -313,7 +333,8 @@
       "prepared_oz": 64,
       "promo_end": null,
       "shelf": "Cold Brew Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/971286761"
+      "image": "https://images.albertsons-media.com/is/image/ABS/971286761",
+      "category": "Cold Brew"
     },
     {
       "product_id": "960517616",
@@ -327,7 +348,168 @@
       "prepared_oz": 8,
       "promo_end": null,
       "shelf": "Iced & Nitro Coffee",
-      "image": "https://images.albertsons-media.com/is/image/ABS/960517616"
+      "image": "https://images.albertsons-media.com/is/image/ABS/960517616",
+      "category": "Cold Brew"
+    },
+    {
+      "product_id": "971078631",
+      "brand": "Chobani",
+      "name": "20g Protein Vanilla Greek Yogurt Cup 6.7 oz",
+      "size_oz": 6.7,
+      "reg_price": 2.79,
+      "sale_price": 2.29,
+      "url": "https://www.acmemarkets.com/shop/pd/chobani-20g-protein-vanilla-6-7-oz/971078631",
+      "typ": "cup",
+      "prepared_oz": null,
+      "promo_end": "2026-12-10",
+      "shelf": "Greek Yogurt",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971078631",
+      "category": "Yogurt",
+      "pack_count": 1
+    },
+    {
+      "product_id": "971078622",
+      "brand": "Chobani",
+      "name": "20g Protein Strawberry Kiwi Greek Yogurt Cup 6.7 oz",
+      "size_oz": 6.7,
+      "reg_price": 2.79,
+      "sale_price": 2.29,
+      "url": "https://www.acmemarkets.com/shop/pd/chobani-20g-protein-strawberry-kiwi-6-7-oz/971078622",
+      "typ": "cup",
+      "prepared_oz": null,
+      "promo_end": "2026-12-10",
+      "shelf": "Greek Yogurt",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971078622",
+      "category": "Yogurt",
+      "pack_count": 1
+    },
+    {
+      "product_id": "971078629",
+      "brand": "Chobani",
+      "name": "20g Protein Mango Greek Yogurt Cup 6.7 oz",
+      "size_oz": 6.7,
+      "reg_price": 2.79,
+      "sale_price": 2.29,
+      "url": "https://www.acmemarkets.com/shop/pd/chobani-20g-protein-mango-6-7-oz/971078629",
+      "typ": "cup",
+      "prepared_oz": null,
+      "promo_end": "2026-12-10",
+      "shelf": "Greek Yogurt",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971078629",
+      "category": "Yogurt",
+      "pack_count": 1
+    },
+    {
+      "product_id": "971077367",
+      "brand": "Chobani",
+      "name": "20g Protein Raspberry Lemon Greek Yogurt Cup 6.7 oz",
+      "size_oz": 6.7,
+      "reg_price": 2.79,
+      "sale_price": 2.29,
+      "url": "https://www.acmemarkets.com/shop/pd/chobani-20g-protein-raspberry-lemon-6-7-oz/971077367",
+      "typ": "cup",
+      "prepared_oz": null,
+      "promo_end": "2026-12-10",
+      "shelf": "Greek Yogurt",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971077367",
+      "category": "Yogurt",
+      "pack_count": 1
+    },
+    {
+      "product_id": "971078628",
+      "brand": "Chobani",
+      "name": "20g Protein Cherry Berry Greek Yogurt Cup 6.7 oz",
+      "size_oz": 6.7,
+      "reg_price": 2.79,
+      "sale_price": 2.29,
+      "url": "https://www.acmemarkets.com/shop/pd/chobani-20g-protein-cherry-berry-6-7-oz/971078628",
+      "typ": "cup",
+      "prepared_oz": null,
+      "promo_end": "2026-12-10",
+      "shelf": "Greek Yogurt",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971078628",
+      "category": "Yogurt",
+      "pack_count": 1
+    },
+    {
+      "product_id": "971307759",
+      "brand": "Chobani",
+      "name": "20g Protein Vanilla Greek Yogurt 4-pack (4 x 6.7 oz)",
+      "size_oz": 26.8,
+      "reg_price": 8.99,
+      "sale_price": 8.49,
+      "url": "https://www.acmemarkets.com/shop/pd/chobani-20g-protein-lowfat-greek-yogurt-vanilla-4-6-7-oz-4-6-7oz/971307759",
+      "typ": "multipack",
+      "prepared_oz": null,
+      "promo_end": "2026-12-31",
+      "shelf": "Greek Yogurt",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971307759",
+      "category": "Yogurt",
+      "pack_count": 4
+    },
+    {
+      "product_id": "971320862",
+      "brand": "Chobani",
+      "name": "20g Protein Strawberry Kiwi Greek Yogurt 4-pack (4 x 6.7 oz)",
+      "size_oz": 26.8,
+      "reg_price": 8.99,
+      "sale_price": 8.49,
+      "url": "https://www.acmemarkets.com/shop/pd/chobani-20g-protein-lowfat-greek-yogurt-strawberry-kiwi-4-6-7oz-26-8-oz-4-6-7oz/971320862",
+      "typ": "multipack",
+      "prepared_oz": null,
+      "promo_end": "2026-12-31",
+      "shelf": "Greek Yogurt",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971320862",
+      "category": "Yogurt",
+      "pack_count": 4
+    },
+    {
+      "product_id": "971320864",
+      "brand": "Chobani",
+      "name": "20g Protein Mango Greek Yogurt 4-pack (4 x 6.7 oz)",
+      "size_oz": 26.8,
+      "reg_price": 8.99,
+      "sale_price": 8.49,
+      "url": "https://www.acmemarkets.com/shop/pd/chobani-20g-protein-lowfat-greek-yogurt-mango-6-7oz-4pk-4-6-7oz/971320864",
+      "typ": "multipack",
+      "prepared_oz": null,
+      "promo_end": "2026-12-31",
+      "shelf": "Greek Yogurt",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971320864",
+      "category": "Yogurt",
+      "pack_count": 4
+    },
+    {
+      "product_id": "971320857",
+      "brand": "Chobani",
+      "name": "20g Protein Raspberry Lemon Greek Yogurt 4-pack (4 x 6.7 oz)",
+      "size_oz": 26.8,
+      "reg_price": 8.99,
+      "sale_price": 8.49,
+      "url": "https://www.acmemarkets.com/shop/pd/chobani-20g-protein-lowfat-greek-yogurt-raspberry-lemon-6-7oz-4pk-4-6-7oz/971320857",
+      "typ": "multipack",
+      "prepared_oz": null,
+      "promo_end": "2026-12-31",
+      "shelf": "Greek Yogurt",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971320857",
+      "category": "Yogurt",
+      "pack_count": 4
+    },
+    {
+      "product_id": "971307758",
+      "brand": "Chobani",
+      "name": "20g Protein Cherry Berry Greek Yogurt 4-pack (4 x 6.7 oz)",
+      "size_oz": 26.8,
+      "reg_price": 8.99,
+      "sale_price": 8.49,
+      "url": "https://www.acmemarkets.com/shop/pd/chobani-20g-protein-lowfat-greek-yogurt-cherry-berry-4-6-7-oz-4-6-7oz/971307758",
+      "typ": "multipack",
+      "prepared_oz": null,
+      "promo_end": "2026-12-31",
+      "shelf": "Greek Yogurt",
+      "image": "https://images.albertsons-media.com/is/image/ABS/971307758",
+      "category": "Yogurt",
+      "pack_count": 4
     }
   ]
 }

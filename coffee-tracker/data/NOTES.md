@@ -65,3 +65,30 @@ Chameleon Espresso 10 oz and Bizzy 48 oz remain in the catalog; they have been i
 prices.csv is append-only for a daily routine. Columns: date, store, product_id, brand, name, size_oz, reg_price, sale_price, per_oz.
 per_oz is packaged price ÷ size (current/sale price when on sale). Concentrates also have a prepared yield in snapshot.json.
 Leave historical rows in place, including SToK flavors that are no longer in snapshot.json.
+
+## Grocery Prices + Chobani 20g Protein cups (owner request, 2026-12-07)
+On Monday, Dec 7, 2026, Mattheus asked: "add chobani 20 gram navy cup prices to the coffee prices app and have it say grocery prices". The app is now titled **Grocery Prices** (page title, header, and hub entry in apps.json). The folder and URL stay `coffee-tracker/`.
+
+**This tracker now also covers the Chobani 20g Protein Greek yogurt cups** (the navy/dark blue single-serve cup line). The daily routine should re-fetch these 10 Chobani products along with the cold brew products, using the same PDP method (embedded catalog JSON, storeId 2977): `basePrice` = regular price, `price` = sale price (labeled "Club Price" in `promoDescription`), `promoEndDate` = sale end. Append that day's Chobani rows to prices.csv with the other rows; never rewrite old rows. Keep `category` (and `pack_count` for multipacks) on every snapshot product when refreshing snapshot.json.
+
+The cups are **6.7 oz** each (PDP `dispItemSizeQty` 6.7, `unitOfMeasure` OZ). The 4-packs are 4 x 6.7 oz = 26.8 oz. For multipacks, `size_oz` in the CSV/snapshot is the whole pack (26.8), so `per_oz` = pack price / 26.8; the page also shows a per-cup price from snapshot `pack_count`.
+
+Chobani 20g Protein cups added 2026-12-07 (fetched about 4:48 PM Eastern from acmemarkets.com PDPs):
+- 971078631 Vanilla cup 6.7 oz — $2.79 → $2.29, promo end 2026-12-10. https://www.acmemarkets.com/shop/pd/chobani-20g-protein-vanilla-6-7-oz/971078631
+- 971078622 Strawberry Kiwi cup 6.7 oz — $2.79 → $2.29, promo end 2026-12-10. https://www.acmemarkets.com/shop/pd/chobani-20g-protein-strawberry-kiwi-6-7-oz/971078622
+- 971078629 Mango cup 6.7 oz — $2.79 → $2.29, promo end 2026-12-10. https://www.acmemarkets.com/shop/pd/chobani-20g-protein-mango-6-7-oz/971078629
+- 971077367 Raspberry Lemon cup 6.7 oz — $2.79 → $2.29, promo end 2026-12-10. https://www.acmemarkets.com/shop/pd/chobani-20g-protein-raspberry-lemon-6-7-oz/971077367
+- 971078628 Cherry Berry cup 6.7 oz — $2.79 → $2.29, promo end 2026-12-10. https://www.acmemarkets.com/shop/pd/chobani-20g-protein-cherry-berry-6-7-oz/971078628
+- 971307759 Vanilla 4-pack (4 x 6.7 oz) — $8.99 → $8.49, promo end 2026-12-31. https://www.acmemarkets.com/shop/pd/chobani-20g-protein-lowfat-greek-yogurt-vanilla-4-6-7-oz-4-6-7oz/971307759
+- 971320862 Strawberry Kiwi 4-pack (4 x 6.7 oz) — $8.99 → $8.49, promo end 2026-12-31. https://www.acmemarkets.com/shop/pd/chobani-20g-protein-lowfat-greek-yogurt-strawberry-kiwi-4-6-7oz-26-8-oz-4-6-7oz/971320862
+- 971320864 Mango 4-pack (4 x 6.7 oz) — $8.99 → $8.49, promo end 2026-12-31. https://www.acmemarkets.com/shop/pd/chobani-20g-protein-lowfat-greek-yogurt-mango-6-7oz-4pk-4-6-7oz/971320864
+- 971320857 Raspberry Lemon 4-pack (4 x 6.7 oz) — $8.99 → $8.49, promo end 2026-12-31. https://www.acmemarkets.com/shop/pd/chobani-20g-protein-lowfat-greek-yogurt-raspberry-lemon-6-7oz-4pk-4-6-7oz/971320857
+- 971307758 Cherry Berry 4-pack (4 x 6.7 oz) — $8.99 → $8.49, promo end 2026-12-31. https://www.acmemarkets.com/shop/pd/chobani-20g-protein-lowfat-greek-yogurt-cherry-berry-4-6-7-oz-4-6-7oz/971307758
+
+Finding product IDs: the Acme product sitemaps (https://www.acmemarkets.com/shop/sitemaps/product-sitemap-N.xml, and Safeway's, which shares Albertsons 9-digit IDs) list these; product-sitemap-5 and higher also return 200 with more URLs even though the index lists only 0–4.
+
+Not added (not the single-serve navy cup line): Chobani 20g Protein 32 oz tubs (Plain 971320441, Vanilla 971303072), 20g Protein drinks, and the 20g Protein Flip. Do not auto-add them unless he asks. The SToK rule above is unchanged.
+
+Weekly ad cross-check (Flipp item search, 19148, 2026-12-07): the only Acme Chobani line was "Chobani Greek, Less Sugar, Zero Sugar or Creations Yogurt 4 for $5" (flyer 8242169, Dec 4–10, 2026). It does not name the 20g Protein line, so it was not applied to these prices.
+
+Photos: 160×160 JPEGs saved at `data/img/<product_id>.jpg` from each PDP `imageUrl`.
