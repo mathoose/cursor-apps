@@ -16,6 +16,7 @@ check("second chart removed", !app.includes("renderRemainingChart(report);") || 
 check("cog settings present", app.includes('id="ovCog"') && app.includes('id="ovYMin"') && app.includes('id="ovYMax"'));
 check("yearly average removed", !app.includes("Yearly average"));
 check("run-rate math text present", app.includes("rounded up"));
+check("story popup close fixed visible", css.includes(".story-close{position:fixed"));
 check("index references current app.js", /app\.js\?v=\d+/.test(html));
 if (fails) { console.error(fails + " smoke test(s) failed"); process.exit(1); }
 console.log("All smoke tests passed");

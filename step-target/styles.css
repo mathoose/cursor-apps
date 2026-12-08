@@ -883,3 +883,4 @@ dialog.story-dialog.met::backdrop { background: #1b8f3c; }
 .chart-overlay-head{position:sticky;top:0;background:#111;padding:10px 0;z-index:2}
 .chart-close-bottom{width:100%;padding:16px;border:0;border-radius:14px;background:#ff7a1a;color:#fff;font-size:17px;font-weight:800;margin-top:16px}
 .lg-avg{display:inline-block;width:16px;height:3px;background:#ff7a1a;vertical-align:middle;margin-right:5px;border-radius:2px}
+.story-close{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:10;background:rgba(0,0,0,.35);color:#fff}
