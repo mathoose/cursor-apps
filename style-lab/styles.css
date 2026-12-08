@@ -170,6 +170,27 @@ main {
   white-space: nowrap;
 }
 .more:active { transform: scale(0.98); }
+.more[hidden] { display: none; }
+.genre-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+.genre {
+  min-height: var(--tap);
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1.5px solid var(--lab-line);
+  background: #fff;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+.genre.is-on {
+  border-color: var(--lab-ink);
+  background: var(--lab-accent-soft);
+}
+.genre:active { transform: scale(0.98); }
 
 .threads {
   background: var(--lab-surface);
@@ -287,6 +308,7 @@ main {
   --on-accent: #ffffff;
   --accent-text: #c2410c;
   --radius: 16px;
+  --card-shadow: none;
   --pad: 16px;
   --gap: 12px;
   background-color: var(--bg);
@@ -317,6 +339,13 @@ main {
 .sample[data-type="rounded"] {
   font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif;
 }
+.sample[data-type="mono"] {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+.sample[data-type="condensed"] {
+  font-family: "Arial Narrow", "Helvetica Neue Condensed", "Franklin Gothic Medium", Impact, sans-serif;
+}
+.sample[data-scheme="dark"] { color-scheme: dark; }
 
 .sample-kicker {
   display: block;
@@ -510,10 +539,10 @@ main {
 
 .sample[data-lift="soft"] .sample-card,
 .sample[data-lift="soft"] .sample-list,
-.sample[data-lift="soft"] .sample-btn { box-shadow: 0 8px 20px rgba(44, 28, 18, 0.08); }
+.sample[data-lift="soft"] .sample-btn,
 .sample[data-lift="raised"] .sample-card,
 .sample[data-lift="raised"] .sample-list,
-.sample[data-lift="raised"] .sample-btn { box-shadow: 0 16px 32px rgba(44, 28, 18, 0.18); }
+.sample[data-lift="raised"] .sample-btn { box-shadow: var(--card-shadow); }
 
 .sample[data-show="lines"] .sample-card,
 .sample[data-show="names"] .sample-card,
@@ -659,7 +688,7 @@ main {
   background: var(--lab-accent-soft);
 }
 .choice[hidden] { display: none; }
-.guide:focus-visible, .more:focus-visible, .guide-link:focus-visible, .threads-base:focus-visible, .idea:focus-visible,
+.guide:focus-visible, .more:focus-visible, .genre:focus-visible, .guide-link:focus-visible, .threads-base:focus-visible, .idea:focus-visible,
 .choice:focus-visible, .copy:focus-visible, .save-form button:focus-visible, .look:focus-visible, .look-x:focus-visible {
   outline: 2px solid var(--lab-ink);
   outline-offset: 2px;

@@ -2465,14 +2465,15 @@
     lift: "soft",
     start: "phone",
     idea: "",
+    hallmark: "",
   };
   var STYLE_LAB_CHOICES = {
-    paper: { guide: 1, warm: 1, cool: 1, dotted: 1, white: 1, sage: 1 },
-    accent: { guide: 1, terracotta: 1, violet: 1, green: 1, blue: 1, ink: 1, orange: 1 },
+    paper: { guide: 1, theme: 1, warm: 1, cool: 1, dotted: 1, white: 1, sage: 1 },
+    accent: { guide: 1, theme: 1, terracotta: 1, violet: 1, green: 1, blue: 1, ink: 1, orange: 1 },
     density: { cozy: 1, tight: 1 },
     picture: { photo: 1, icon: 1, none: 1 },
     corners: { soft: 1, small: 1, round: 1, sharp: 1 },
-    type: { system: 1, serif: 1, rounded: 1 },
+    type: { system: 1, serif: 1, rounded: 1, mono: 1, condensed: 1 },
     motion: { press: 1, slider: 1, drag: 1, both: 1 },
     show: { status: 1, dots: 1, week: 1, checks: 1, lines: 1, hours: 1, names: 1 },
     spring: { still: 1, soft: 1, bouncy: 1, snappy: 1 },
@@ -2482,13 +2483,30 @@
       mailchimp: 1, polaris: 1, wise: 1, guardian: 1, primer: 1, uswds: 1, threads: 1,
     },
     idea: { "": 1, lamp: 1, sage: 1, orange: 1, dial: 1 },
+    hallmark: {
+      "": 1,
+      almanac: 1, arcade: 1, atelier: 1, bloom: 1, blueprint: 1, broadside: 1, brutal: 1,
+      carnival: 1, cobalt: 1, console: 1, coral: 1, darkroom: 1, dose: 1, dusk: 1,
+      editorial: 1, formwork: 1, furrow: 1, garden: 1, grid: 1, halftone: 1, hedgerow: 1,
+      hum: 1, ink: 1, kiln: 1, loom: 1, lumen: 1, manifesto: 1, midnight: 1, newsprint: 1,
+      overprint: 1, pasteup: 1, piste: 1, refract: 1, ribbon: 1, rim: 1, riso: 1,
+      solstice: 1, specimen: 1, spore: 1, sport: 1, squeeze: 1, sticker: 1, studio: 1,
+      terminal: 1, terrazzo: 1, ultraviolet: 1, vantage: 1, vellum: 1, wayfind: 1, werkstatt: 1,
+    },
   };
 
   // A guide's paper and accent only mean something while that guide is the start.
+  // A Hallmark theme's paper and accent only mean something while that theme is selected.
   function settleStyleLabStart(look) {
-    if (look.start !== "phone") return look;
-    if (look.paper === "guide") look.paper = STYLE_LAB_BASE.paper;
-    if (look.accent === "guide") look.accent = STYLE_LAB_BASE.accent;
+    if (look.start !== "phone") look.hallmark = "";
+    if (look.start === "phone") {
+      if (look.paper === "guide") look.paper = STYLE_LAB_BASE.paper;
+      if (look.accent === "guide") look.accent = STYLE_LAB_BASE.accent;
+    }
+    if (!look.hallmark) {
+      if (look.paper === "theme") look.paper = STYLE_LAB_BASE.paper;
+      if (look.accent === "theme") look.accent = STYLE_LAB_BASE.accent;
+    }
     return look;
   }
 
