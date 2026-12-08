@@ -12,13 +12,16 @@
     spring: "still",
     lift: "soft",
     start: "phone",
-    idea: ""
+    idea: "",
+    hallmark: ""
   };
 
   var FONTS = {
     system: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     serif: '"Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif',
-    rounded: 'ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif'
+    rounded: 'ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif',
+    mono: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
+    condensed: '"Arial Narrow", "Helvetica Neue Condensed", "Franklin Gothic Medium", Impact, sans-serif'
   };
 
   // Paper and accent colors come from each guide's public pages, checked Dec 4, 2026.
@@ -188,6 +191,7 @@
 
   var PAPERS = {
     guide: { label: "Guide" },
+    theme: { label: "Theme" },
     warm: {
       label: "Warm",
       phrase: "warm cream",
@@ -242,6 +246,7 @@
 
   var ACCENTS = {
     guide: { label: "Guide" },
+    theme: { label: "Theme" },
     terracotta: {
       label: "Terracotta",
       phrase: "terracotta",
@@ -361,6 +366,16 @@
       label: "Rounded",
       phrase: "the rounded system font",
       note: "The phone’s font with round ends. Duolingo sets its words in a round face."
+    },
+    mono: {
+      label: "Mono",
+      phrase: "a mono face",
+      note: "A fixed-width face. The page reads like a terminal."
+    },
+    condensed: {
+      label: "Condensed",
+      phrase: "a condensed face",
+      note: "A narrow display face. Headlines feel like a poster."
     }
   };
 
@@ -509,7 +524,9 @@
     }
   };
   var order = ["habit", "event", "pack"];
-  var KEYS = GROUPS.map(function (group) { return group.id; }).concat(["start", "idea"]);
+  var KEYS = GROUPS.map(function (group) { return group.id; }).concat(["start", "idea", "hallmark"]);
+  var HALL_PAGE = 4;
+  var hallUI = { genre: "editorial", page: 0 };
 
   var state = load();
   var copyTimer = 0;
@@ -526,7 +543,9 @@
   buildBubbles();
   buildGuides();
   buildIdeas();
+  buildHallGenres();
   showRoundOf(state.current.start);
+  showHallOf(state.current.hallmark);
   document.getElementById("threadsBase").addEventListener("click", function () {
     applyGuide("threads");
   });
@@ -534,6 +553,12 @@
     round = (round + 1) % ROUNDS.length;
     buildGuides();
     renderGuides();
+  });
+  document.getElementById("moreHall").addEventListener("click", function () {
+    var genre = hallGenre();
+    hallUI.page = (hallUI.page + 1) % hallPageCount(genre);
+    buildHall();
+    renderHall();
   });
   document.getElementById("sampleRange").addEventListener("input", function (event) {
     document.getElementById("sliderValue").textContent = event.target.value;
@@ -571,7 +596,7 @@
         button.dataset.group = group.id;
         button.dataset.value = id;
         button.setAttribute("role", "radio");
-        if (option.bg || option.hex || id === "ink" || id === "guide") {
+        if (option.bg || option.hex || id === "ink" || id === "guide" || id === "theme") {
           var swatch = document.createElement("span");
           swatch.className = "swatch";
           swatch.style.background = option.bg || option.hex || "#2c1c12";
@@ -581,7 +606,7 @@
         text.className = "choice-label";
         text.textContent = option.label;
         button.appendChild(text);
-        if (id === "guide") button.hidden = true;
+        if (id === "guide" || id === "theme") button.hidden = true;
         button.addEventListener("click", function () {
           state.current[group.id] = id;
           settleIdea(state.current);
@@ -612,6 +637,14 @@
       button.querySelector(".swatch").style.background =
         button.dataset.group === "paper" ? guide.paper.bg : guide.accent.hex;
     });
+    var theme = themeOf(state.current);
+    document.querySelectorAll('.choice[data-value="theme"]').forEach(function (button) {
+      button.hidden = !theme;
+      if (!theme) return;
+      button.querySelector(".choice-label").textContent = theme.label;
+      button.querySelector(".swatch").style.background =
+        button.dataset.group === "paper" ? theme.paper.bg : theme.accent.value;
+    });
     var group = groupById(state.question);
     var value = state.current[group.id];
     var note = group.book[value] ? group.book[value].note : "";
@@ -619,6 +652,11 @@
       note = group.id === "paper"
         ? guide.paper.phrase + ", " + guide.paper.bg + "."
         : guide.accent.phrase + ", " + guide.accent.hex + ".";
+    }
+    if (value === "theme" && theme) {
+      note = group.id === "paper"
+        ? theme.paper.phrase + ", " + theme.paper.bgHex + "."
+        : theme.label + " accent, " + theme.accent.hex + ".";
     }
     document.getElementById("choiceNote").textContent = note ? group.label + ". " + note : "";
   }
@@ -697,6 +735,7 @@
   function applyGuide(id) {
     var guide = GUIDES[id];
     state.current.start = id;
+    state.current.hallmark = "";
     state.current.paper = "guide";
     state.current.accent = "guide";
     state.current.idea = "";
@@ -707,6 +746,166 @@
     state.updatedAt = new Date().toISOString();
     persist();
     render();
+  }
+
+  function hallGenre() {
+    var genres = HALLMARK_CATALOG.genres;
+    for (var i = 0; i < genres.length; i++) {
+      if (genres[i].id === hallUI.genre) return genres[i];
+    }
+    return genres[0];
+  }
+
+  function hallPageCount(genre) {
+    return Math.max(1, Math.ceil(genre.themes.length / HALL_PAGE));
+  }
+
+  function buildHallGenres() {
+    var row = document.getElementById("hallGenres");
+    row.textContent = "";
+    HALLMARK_CATALOG.genres.forEach(function (genre) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "genre";
+      button.dataset.genre = genre.id;
+      button.textContent = genre.label;
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", function () {
+        hallUI.genre = genre.id;
+        hallUI.page = 0;
+        buildHall();
+        renderHall();
+      });
+      row.appendChild(button);
+    });
+  }
+
+  function buildHall() {
+    var grid = document.getElementById("hallGrid");
+    grid.textContent = "";
+    var genre = hallGenre();
+    var start = hallUI.page * HALL_PAGE;
+    genre.themes.slice(start, start + HALL_PAGE).forEach(function (slug) {
+      var theme = HALLMARK_CATALOG.themes[slug];
+      var square = document.createElement("button");
+      square.type = "button";
+      square.className = "guide";
+      square.dataset.hallmark = slug;
+      square.setAttribute("role", "radio");
+      square.setAttribute("aria-label", "Hallmark " + theme.label);
+      square.style.background = theme.paper.bg;
+      square.style.color = theme.paper.ink;
+      square.style.fontFamily = theme.font;
+
+      var name = document.createElement("strong");
+      name.className = "guide-name";
+      name.textContent = theme.label;
+
+      var card = document.createElement("span");
+      card.className = "guide-card";
+      card.style.background = theme.paper.surface;
+      card.style.borderColor = theme.paper.border;
+      card.style.borderRadius = theme.radius;
+      card.style.boxShadow = theme.shadow;
+      var lineOne = document.createElement("i");
+      lineOne.style.background = theme.paper.ink;
+      var lineTwo = document.createElement("i");
+      lineTwo.style.background = theme.paper.muted;
+      card.appendChild(lineOne);
+      card.appendChild(lineTwo);
+
+      var pill = document.createElement("span");
+      pill.className = "guide-btn";
+      pill.textContent = "Open";
+      pill.style.background = theme.accent.value;
+      pill.style.color = theme.accent.on;
+      pill.style.borderRadius = theme.look.corners === "round" ? "999px" : theme.radius;
+      pill.style.boxShadow = theme.shadow;
+
+      square.appendChild(name);
+      square.appendChild(card);
+      square.appendChild(pill);
+      square.addEventListener("click", function () { applyHallmark(slug); });
+      grid.appendChild(square);
+    });
+    document.getElementById("moreHall").hidden = hallPageCount(genre) < 2;
+  }
+
+  function renderHall() {
+    var theme = themeOf(state.current);
+    var genre = hallGenre();
+    document.querySelectorAll(".genre").forEach(function (button) {
+      var on = button.dataset.genre === genre.id;
+      button.classList.toggle("is-on", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll("#hallGrid .guide").forEach(function (square) {
+      var on = !!(theme && square.dataset.hallmark === theme.slug);
+      square.classList.toggle("is-on", on);
+      square.setAttribute("aria-checked", on ? "true" : "false");
+    });
+    document.getElementById("hallCount").textContent =
+      genre.full + " · set " + (hallUI.page + 1) + " of " + hallPageCount(genre);
+    var note = document.getElementById("hallNote");
+    var link = document.getElementById("hallLink");
+    if (theme) {
+      var corner = theme.radius === "0px" ? "square corners" : theme.radius + " corners";
+      note.textContent = theme.label + ". Paper " + theme.paper.bgHex + ", ink " + theme.paper.inkHex +
+        ", accent " + theme.accent.hex + ", " + corner + ", " + theme.face + ".";
+      link.href = theme.url;
+      link.textContent = "Open " + theme.label;
+      link.setAttribute("aria-label", "Open Hallmark’s " + theme.label);
+    } else {
+      note.textContent = "Fifty themes from Hallmark. A square is a place to start.";
+      link.href = "https://www.usehallmark.com/";
+      link.textContent = "Open Hallmark";
+      link.setAttribute("aria-label", "Open Hallmark");
+    }
+  }
+
+  function showHallOf(slug) {
+    var theme = slug && HALLMARK_CATALOG.themes[slug];
+    if (theme) {
+      hallUI.genre = theme.genre;
+      var index = hallGenre().themes.indexOf(slug);
+      hallUI.page = index < 0 ? 0 : Math.floor(index / HALL_PAGE);
+    }
+    buildHall();
+  }
+
+  function applyHallmark(slug) {
+    var theme = HALLMARK_CATALOG.themes[slug];
+    if (!theme) return;
+    state.current.hallmark = slug;
+    state.current.start = "phone";
+    state.current.paper = "theme";
+    state.current.accent = "theme";
+    state.current.idea = "";
+    Object.keys(theme.look).forEach(function (key) {
+      state.current[key] = theme.look[key];
+    });
+    state.question = "paper";
+    state.updatedAt = new Date().toISOString();
+    showHallOf(slug);
+    persist();
+    render();
+  }
+
+  function syncThemeFont(theme, useFace) {
+    var link = document.getElementById("hallmarkFont");
+    if (!theme || !useFace || !theme.fontHref) {
+      if (link) link.parentNode.removeChild(link);
+      sample.style.fontFamily = "";
+      return;
+    }
+    if (!link) {
+      link = document.createElement("link");
+      link.id = "hallmarkFont";
+      link.rel = "stylesheet";
+      document.head.appendChild(link);
+    }
+    if (link.getAttribute("href") !== theme.fontHref) link.setAttribute("href", theme.fontHref);
+    sample.style.fontFamily = theme.font;
   }
 
   function buildIdeas() {
@@ -816,41 +1015,75 @@
     return GUIDES[current.start] || null;
   }
 
+  function themeOf(current) {
+    if (!current || !current.hallmark || typeof HALLMARK_CATALOG === "undefined") return null;
+    return HALLMARK_CATALOG.themes[current.hallmark] || null;
+  }
+
+  function withHex(paper) {
+    return {
+      label: paper.label,
+      phrase: paper.phrase,
+      bg: paper.bg,
+      bgHex: paper.bgHex || paper.bg,
+      surface: paper.surface,
+      surfaceHex: paper.surfaceHex || paper.surface,
+      ink: paper.ink,
+      inkHex: paper.inkHex || paper.ink,
+      muted: paper.muted,
+      mutedHex: paper.mutedHex || paper.muted,
+      border: paper.border,
+      borderHex: paper.borderHex || paper.border
+    };
+  }
+
   function paperOf(current) {
+    var theme = themeOf(current);
+    if (current.paper === "theme" && theme) return withHex(theme.paper);
     var guide = guideOf(current);
-    if (current.paper === "guide" && guide) {
-      return {
-        label: guide.label,
-        phrase: guide.paper.phrase,
-        bg: guide.paper.bg,
-        surface: guide.paper.surface,
-        ink: guide.paper.ink,
-        muted: guide.paper.muted,
-        border: guide.paper.border
-      };
-    }
-    return PAPERS[current.paper] && current.paper !== "guide" ? PAPERS[current.paper] : PAPERS.warm;
+    if (current.paper === "guide" && guide) return withHex(guide.paper);
+    var paper = PAPERS[current.paper] && current.paper !== "guide" && current.paper !== "theme"
+      ? PAPERS[current.paper]
+      : PAPERS.warm;
+    return withHex(paper);
   }
 
   function accentOf(current) {
-    var guide = guideOf(current);
+    var theme = themeOf(current);
     var paper = paperOf(current);
+    if (current.accent === "theme" && theme) {
+      return {
+        label: theme.label,
+        phrase: theme.label,
+        hex: theme.accent.value,
+        hexDisplay: theme.accent.hex,
+        oklch: theme.accent.value,
+        soft: theme.accent.soft,
+        on: theme.accent.on,
+        text: theme.accent.text
+      };
+    }
+    var guide = guideOf(current);
     if (current.accent === "guide" && guide) {
       return {
         label: guide.label,
         phrase: guide.accent.phrase,
         hex: guide.accent.hex,
+        hexDisplay: guide.accent.hex,
         soft: guide.accent.soft,
         on: guide.accent.on,
         text: guide.accent.text || guide.accent.hex
       };
     }
-    var accent = ACCENTS[current.accent] && current.accent !== "guide" ? ACCENTS[current.accent] : ACCENTS.terracotta;
+    var accent = ACCENTS[current.accent] && current.accent !== "guide" && current.accent !== "theme"
+      ? ACCENTS[current.accent]
+      : ACCENTS.terracotta;
     if (current.accent === "ink") {
       return {
         label: accent.label,
         phrase: accent.phrase,
         hex: paper.ink,
+        hexDisplay: paper.inkHex,
         soft: paper.border,
         on: paper.bg,
         text: paper.ink
@@ -860,10 +1093,74 @@
       label: accent.label,
       phrase: accent.phrase,
       hex: accent.hex,
+      hexDisplay: accent.hex,
       soft: accent.soft,
       on: accent.on || "#ffffff",
       text: accent.text || accent.hex
     };
+  }
+
+  function hexChannels(hex) {
+    if (!hex || hex.charAt(0) !== "#") return null;
+    var n = parseInt(hex.slice(1, 7), 16);
+    if (!isFinite(n)) return null;
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  function luminance(hex) {
+    var rgb = hexChannels(hex);
+    if (!rgb) return 0;
+    var lin = rgb.map(function (c) {
+      c = c / 255;
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  }
+
+  function inkLine(paper, nameTheInk) {
+    var hex = paper.inkHex || paper.ink;
+    var rgb = hexChannels(hex);
+    var level = luminance(hex);
+    if (level > 0.62) return "Ink is " + hex + " on the dark paper, and taps are 44px.";
+    if (!nameTheInk && rgb && Math.max.apply(null, rgb) - Math.min.apply(null, rgb) < 40 && level < 0.2) {
+      return "Ink stays near-black and taps are 44px.";
+    }
+    return "Ink is " + hex + ", and taps are 44px.";
+  }
+
+  function radiusOf(current) {
+    var theme = themeOf(current);
+    if (theme && current.corners === theme.look.corners) return theme.radius;
+    return CORNERS[current.corners].px;
+  }
+
+  function cornersPhrase(current) {
+    var theme = themeOf(current);
+    if (theme && current.corners === theme.look.corners) {
+      return theme.radius === "0px" ? "square corners" : theme.radius + " corners";
+    }
+    return CORNERS[current.corners].phrase;
+  }
+
+  function typePhrase(current) {
+    var theme = themeOf(current);
+    if (theme && current.type === theme.look.type) return theme.face;
+    return TYPES[current.type].phrase;
+  }
+
+  function shadowOf(current) {
+    var theme = themeOf(current);
+    if (theme && current.lift === theme.look.lift) return theme.shadow;
+    if (current.lift === "none") return "none";
+    var lightInk = luminance(paperOf(current).inkHex) > 0.62;
+    if (lightInk) {
+      return current.lift === "raised"
+        ? "0 16px 32px color-mix(in srgb, var(--ink) 28%, transparent)"
+        : "0 8px 20px color-mix(in srgb, var(--ink) 16%, transparent)";
+    }
+    return current.lift === "raised"
+      ? "0 16px 32px rgba(44, 28, 18, 0.18)"
+      : "0 8px 20px rgba(44, 28, 18, 0.08)";
   }
 
   function ideaOf(current) {
@@ -895,18 +1192,21 @@
 
   function differences(current) {
     var parts = [];
+    var theme = themeOf(current);
     var guide = guideOf(current);
-    if (guide) parts.push("started from " + guide.name);
+    if (theme) parts.push("started from Hallmark’s " + theme.label);
+    else if (guide) parts.push("started from " + guide.name);
     var idea = ideaOf(current);
     if (idea && patchMatches(current, idea)) parts.push("the " + idea.label.toLowerCase() + " idea");
-    if (current.paper !== BASE.paper) parts.push(paperOf(current).phrase + " paper");
+    if (current.paper !== BASE.paper) parts.push(paperOf(current).phrase + (current.paper === "theme" ? "" : " paper"));
     if (current.accent !== BASE.accent) {
-      parts.push((current.accent === "guide" ? accentOf(current).phrase : accentOf(current).label.toLowerCase()) + " accent");
+      var accent = accentOf(current);
+      parts.push((current.accent === "guide" ? accent.phrase : accent.label.toLowerCase()) + " accent");
     }
     if (current.density !== BASE.density) parts.push(DENSITY[current.density].phrase);
     if (current.picture !== BASE.picture) parts.push(PICTURES[current.picture].phrase);
-    if (current.corners !== BASE.corners) parts.push(CORNERS[current.corners].phrase);
-    if (current.type !== BASE.type) parts.push(TYPES[current.type].phrase);
+    if (current.corners !== BASE.corners) parts.push(cornersPhrase(current));
+    if (current.type !== BASE.type) parts.push(typePhrase(current));
     if (current.motion !== BASE.motion) parts.push(MOTION[current.motion].phrase);
     if (current.show !== BASE.show) parts.push(SHOWS[current.show].label.toLowerCase() + " for the facts");
     if (current.spring !== BASE.spring) parts.push(SPRINGS[current.spring].label.toLowerCase() + " spring");
@@ -919,21 +1219,25 @@
     var accent = accentOf(current);
     var density = DENSITY[current.density];
     var picture = PICTURES[current.picture];
-    var corners = CORNERS[current.corners];
-    var type = TYPES[current.type];
+    var theme = themeOf(current);
     var guide = guideOf(current);
     var idea = ideaOf(current);
-    var opening = guide
-      ? "Start from " + guide.name + " (" + guide.url + "), then follow these choices where they differ."
-      : "Build this in my phone-app style.";
+    var opening = theme
+      ? "Start from Hallmark’s " + theme.label + " (" + theme.url + "), then follow these choices where they differ."
+      : guide
+        ? "Start from " + guide.name + " (" + guide.url + "), then follow these choices where they differ."
+        : "Build this in my phone-app style.";
     var oneOff = idea && patchMatches(current, idea)
       ? " One-off from Design Threads (" + idea.url + "): " + idea.sentence
       : "";
-    return opening + " Paper is " + paper.phrase +
-      ". Accent is " + accent.phrase + " (" + accent.hex + "). " +
-      "Use " + density.phrase + ", " + picture.phrase + ", " + corners.phrase +
-      ", and " + type.phrase + ". " +
-      "Ink stays near-black and taps are 44px. " +
+    var paperWords = current.paper === "theme"
+      ? " Paper is " + paper.phrase + " (" + paper.bgHex + ")."
+      : " Paper is " + paper.phrase + ".";
+    return opening + paperWords +
+      " Accent is " + accent.phrase + " (" + (accent.hexDisplay || accent.hex) + "). " +
+      "Use " + density.phrase + ", " + picture.phrase + ", " + cornersPhrase(current) +
+      ", and " + typePhrase(current) + ". " +
+      inkLine(paper, current.paper === "theme") + " " +
       "Motion is " + MOTION[current.motion].phrase + ". " +
       SHOWS[current.show].sentence + " " +
       SPRINGS[current.spring].sentence + " " +
@@ -944,27 +1248,53 @@
   function tokenLine(current) {
     var paper = paperOf(current);
     var accent = accentOf(current);
-    return paper.bg + " paper · " + accent.hex + " accent · " + CORNERS[current.corners].px + " corners";
+    var theme = themeOf(current);
+    var colors = paper.bgHex + " paper · " + (accent.hexDisplay || accent.hex) + " accent · " + radiusOf(current) + " corners";
+    if (!theme) return colors;
+    return paper.bgHex + " paper · " + paper.inkHex + " ink · " + (accent.hexDisplay || accent.hex) + " accent · " + radiusOf(current) + " corners";
+  }
+
+  function colorLines(name, css, hex) {
+    var shown = hex || css;
+    var lines = name + " " + shown + "\n";
+    if (css && shown && css !== shown) lines += name + "-oklch " + css + "\n";
+    return lines;
   }
 
   function copyText(current) {
     var paper = paperOf(current);
     var accent = accentOf(current);
     var guide = guideOf(current);
+    var theme = themeOf(current);
+    var themeBlock = "";
+    if (theme) {
+      themeBlock = "hallmark " + theme.label + "\n" +
+        "hallmark-url " + theme.url + "\n" +
+        "hallmark-paper " + theme.paper.bgHex + "\n" +
+        "hallmark-paper-oklch " + theme.paper.bg + "\n" +
+        "hallmark-ink " + theme.paper.inkHex + "\n" +
+        "hallmark-ink-oklch " + theme.paper.ink + "\n" +
+        "hallmark-accent " + theme.accent.hex + "\n" +
+        "hallmark-accent-oklch " + theme.accent.value + "\n" +
+        "hallmark-face " + theme.face + "\n" +
+        "hallmark-radius " + theme.radius + "\n";
+    }
     return sentenceFor(current) + "\n\n" +
+      themeBlock +
       (guide ? "start " + guide.url + "\n" : "") +
       (ideaOf(current) && patchMatches(current, ideaOf(current)) ? "idea " + ideaOf(current).url + "\n" : "") +
-      "paper " + paper.bg + "\n" +
-      "surface " + paper.surface + "\n" +
-      "ink " + paper.ink + "\n" +
-      "muted " + paper.muted + "\n" +
-      "border " + paper.border + "\n" +
-      "accent " + accent.hex + "\n" +
+      colorLines("paper", paper.bg, paper.bgHex) +
+      colorLines("surface", paper.surface, paper.surfaceHex) +
+      colorLines("ink", paper.ink, paper.inkHex) +
+      colorLines("muted", paper.muted, paper.mutedHex) +
+      colorLines("border", paper.border, paper.borderHex) +
+      colorLines("accent", accent.oklch || accent.hex, accent.hexDisplay || accent.hex) +
       "on-accent " + accent.on + "\n" +
-      "radius " + CORNERS[current.corners].px + "\n" +
+      "radius " + radiusOf(current) + "\n" +
       "density " + current.density + "\n" +
       "picture " + current.picture + "\n" +
       "type " + current.type + "\n" +
+      (theme && current.type === theme.look.type ? "face " + theme.face + "\n" : "") +
       "motion " + current.motion + "\n" +
       "show " + current.show + "\n" +
       "spring " + current.spring + "\n" +
@@ -996,6 +1326,11 @@
     sample.style.setProperty("--accent-soft", accent.soft);
     sample.style.setProperty("--on-accent", accent.on);
     sample.style.setProperty("--accent-text", accent.text);
+    sample.style.setProperty("--radius", radiusOf(current));
+    sample.style.setProperty("--card-shadow", shadowOf(current));
+    sample.dataset.scheme = luminance(paper.inkHex) > 0.62 ? "dark" : "light";
+    var theme = themeOf(current);
+    syncThemeFont(theme, !!(theme && current.type === theme.look.type));
 
     if (sameAsBase(current)) {
       shiftEl.textContent = "This is the style your phone apps already use.";
@@ -1008,6 +1343,7 @@
     renderChoices();
     renderGuides();
     renderIdeas();
+    renderHall();
 
     renderList();
     renderLooks();
@@ -1162,6 +1498,7 @@
           state.current[key] = look[key];
         });
         showRoundOf(look.start);
+        showHallOf(look.hallmark);
         state.updatedAt = new Date().toISOString();
         persist();
         render();
@@ -1186,13 +1523,15 @@
   }
 
   function autoName(current) {
+    var theme = themeOf(current);
     var guide = guideOf(current);
     var idea = ideaOf(current);
     var parts = [];
-    if (guide) parts.push(guide.label);
+    if (theme) parts.push(theme.label);
+    else if (guide) parts.push(guide.label);
     if (idea && patchMatches(current, idea)) parts.push(idea.label);
-    if (current.paper !== "guide" && !(idea && idea.patch.paper)) parts.push(paperOf(current).label);
-    if (current.accent !== "guide" && !(idea && idea.patch.accent)) parts.push(accentOf(current).label);
+    if (current.paper !== "guide" && current.paper !== "theme" && !(idea && idea.patch.paper)) parts.push(paperOf(current).label);
+    if (current.accent !== "guide" && current.accent !== "theme" && !(idea && idea.patch.accent)) parts.push(accentOf(current).label);
     return parts.join(" · ");
   }
 
@@ -1281,11 +1620,22 @@
   }
 
   // A guide's paper and accent only mean something while that guide is the start.
+  // A Hallmark theme's paper and accent only mean something while that theme is selected.
   function settleStart(target, start) {
     target.start = GUIDES[start] ? start : "phone";
+    if (target.start !== "phone") target.hallmark = "";
     if (target.start !== "phone") return;
     if (target.paper === "guide") target.paper = BASE.paper;
     if (target.accent === "guide") target.accent = BASE.accent;
+  }
+
+  function settleHallmark(target, slug) {
+    if (target.start !== "phone") target.hallmark = "";
+    else target.hallmark = themeOf({ hallmark: slug }) ? slug : "";
+    if (!target.hallmark) {
+      if (target.paper === "theme") target.paper = BASE.paper;
+      if (target.accent === "theme") target.accent = BASE.accent;
+    }
   }
 
   function normalize(data) {
@@ -1296,6 +1646,7 @@
       if (group.book[value]) current[group.id] = value;
     });
     settleStart(current, data.current && data.current.start);
+    settleHallmark(current, data.current && data.current.hallmark);
     current.idea = data.current && IDEAS[data.current.idea] ? data.current.idea : "";
     settleIdea(current);
     var looks = (Array.isArray(data.looks) ? data.looks : []).map(function (look) {
@@ -1309,6 +1660,7 @@
         clean[group.id] = group.book[look[group.id]] ? look[group.id] : BASE[group.id];
       });
       settleStart(clean, look.start);
+      settleHallmark(clean, look.hallmark);
       clean.idea = IDEAS[look.idea] ? look.idea : "";
       settleIdea(clean);
       return clean.name ? clean : null;

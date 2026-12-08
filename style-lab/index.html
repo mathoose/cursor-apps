@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v7 -->
+  <!-- build: style-lab-v8 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <header class="top">
@@ -23,7 +23,7 @@
       </a>
       <div class="titles">
         <h1>Style Lab</h1>
-        <p class="sub">Start from Design Threads, then change any bubble.</p>
+        <p class="sub">Start from Design Threads, a guide, or Hallmark, then change any bubble.</p>
       </div>
     </div>
   </header>
@@ -54,6 +54,16 @@
       </div>
       <div id="guideGrid" class="guide-grid" role="radiogroup" aria-labelledby="startTitle"></div>
       <p class="note"><span id="guideNote"></span> <a id="guideLink" class="guide-link" target="_blank" rel="noopener" hidden>Read the guide</a></p>
+    </section>
+
+    <section class="start hallmark" aria-labelledby="hallTitle">
+      <div class="start-head">
+        <h2 id="hallTitle">Hallmark <span id="hallCount" class="start-count"></span></h2>
+        <button type="button" id="moreHall" class="more">Show 4 more</button>
+      </div>
+      <div id="hallGenres" class="genre-row" role="group" aria-label="Hallmark groups"></div>
+      <div id="hallGrid" class="guide-grid" role="radiogroup" aria-labelledby="hallTitle"></div>
+      <p class="note"><span id="hallNote"></span> <a id="hallLink" class="guide-link" href="https://www.usehallmark.com/" target="_blank" rel="noopener">Open Hallmark</a></p>
     </section>
 
     <div class="studio">
@@ -111,7 +121,8 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="app.js?v=7"></script>
+  <script src="hallmark.js?v=8"></script>
+  <script src="app.js?v=8"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
