@@ -395,11 +395,15 @@
     var showMeter = result.averageSoFar != null && result.target > 0;
     els.meter.hidden = !showMeter;
     if (showMeter) {
-      var ratio = result.averageSoFar / result.target;
-      els.meterNow.textContent = formatSteps(result.averageSoFar) + " now";
+      var startAvg = result.averageSoFar;
+      var countedDays = result.elapsedCount + result.loggedUpcomingCount;
+      var currentAvg = countedDays ? result.knownSteps / countedDays : startAvg;
+      var ratio = result.target > startAvg ? (currentAvg - startAvg) / (result.target - startAvg) : currentAvg / result.target;
+      els.meterNow.textContent = formatSteps(startAvg) + " start";
+      if (els.meterCurrent) els.meterCurrent.textContent = formatSteps(Math.round(currentAvg)) + " now";
       els.meterGoal.textContent = formatSteps(result.target) + " target";
       els.meterFill.style.width = Math.max(0, Math.min(100, ratio * 100)) + "%";
-      els.meterFill.classList.toggle("over", ratio >= 1);
+      els.meterFill.classList.toggle("over", currentAvg >= result.target);
     }
     els.sentence.textContent = sentence(result);
     els.headerSub.textContent = rangeLabel(result) + " · through " + pretty(state.asOf);
@@ -1312,7 +1316,7 @@
     [
       "headerSub", "settingsBtn", "todayCard", "todayDate", "todayForm", "todaySteps",
       "todaySave", "todayError", "todayMeter", "todayFill", "todayStatus",
-      "heroKicker", "heroNum", "heroSub", "avgNum", "avgSub", "meter", "meterNow",
+      "heroKicker", "heroNum", "heroSub", "avgNum", "avgSub", "meter", "meterNow", "meterCurrent",
       "meterGoal", "meterFill", "sentence", "statTarget", "statLeft", "statGap",
       "statLogged", "calTitle", "calGrid",
       "legend", "prevMonth", "nextMonth", "explainBody", "settingsDialog", "settingsForm",
