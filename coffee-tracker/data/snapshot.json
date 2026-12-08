@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-07T08:22:26-05:00",
-  "as_of_label": "Monday, Dec 7, 2026, 8:22 AM Eastern (America/New_York)",
+  "as_of": "2026-12-08T08:25:52-05:00",
+  "as_of_label": "Tuesday, Dec 8, 2026, 8:25 AM Eastern (America/New_York)",
   "intended_store": {
     "id": "2771",
     "name": "Acme Markets Snyder Ave",
@@ -18,7 +18,7 @@
     "source": "Flipp item search (backflipp.wishabi.com) for postal code 19148",
     "weekly_ad": "flyer 8232659 not seen in today's item search",
     "big_book": "flyer 8227537 not seen in today's item search",
-    "confirmed": "Weekly Ad (flyer 8232659): no Acme coffee/cold-brew item appeared in Flipp item search. Starbucks Coffee & Cold Brew $11.99 (ea) on flyer 8239919 (Dec 4, 2026–Jan 1, 2027) matches PDP sale on Starbucks Cold Brew Signature Black Concentrate 32 fl oz ($13.99 -> $11.99)"
+    "confirmed": "Starbucks Coffee & Cold Brew $11.99 (ea) on flyer 8239919 (Dec 4, 2026–Jan 1, 2027) matches PDP sale on Starbucks Cold Brew Signature Black Concentrate 32 fl oz ($13.99 -> $11.99). The only Acme Chobani line in Flipp item search was “Chobani Greek, Less Sugar, Zero Sugar or Creations Yogurt 4 for $5” (flyer 8242169, Dec 4–10, 2026); it does not name the 20g Protein cups, so it was not applied."
   },
   "products": [
     {
