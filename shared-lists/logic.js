@@ -957,6 +957,19 @@
     });
   }
 
+  function renameItem(data, listId, itemId, text, now) {
+    now = now || new Date().toISOString();
+    var clean = String(text || "").trim().slice(0, 140);
+    if (!clean) return data;
+    return mapList(data, listId, function (list) {
+      list.items = list.items.map(function (it) {
+        if (it.id !== itemId || it.deletedAt) return it;
+        it.text = clean; it.updatedAt = now; return it;
+      });
+      list.updatedAt = now; return list;
+    });
+  }
+
   function removeItem(data, listId, itemId, now, actorName) {
     now = now || new Date().toISOString();
     var list = findList(data, listId);
@@ -1322,6 +1335,7 @@
     addItem: addItem,
     toggleItem: toggleItem,
     removeItem: removeItem,
+    renameItem: renameItem,
     earlierLists: earlierLists,
     groupLists: groupLists,
     copyList: copyList,

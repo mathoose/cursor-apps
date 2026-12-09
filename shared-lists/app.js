@@ -586,7 +586,7 @@
       + '<div class="item-body">' + emojiHtml + '<div class="item-copy"><span class="item-text">' + esc(it.text) + "</span>" + comments + "</div></div>"
       + grocery
       + '<button type="button" class="item-note-btn" data-action="edit-item-note" data-list="' + esc(listId) + '" data-id="' + esc(it.id) + '">' + noteLabel + "</button>"
-      + '<button type="button" class="remove" data-action="remove" data-list="' + esc(listId) + '" data-id="' + esc(it.id) + '">Remove</button>'
+      + '<button type="button" class="remove edit-pencil" data-action="edit-item" data-list="' + esc(listId) + '" data-id="' + esc(it.id) + '" aria-label="Edit item">✏️</button>'
       + "</div>";
   }
 
@@ -1017,7 +1017,7 @@
         openProfileSheet(true);
         return;
       }
-      mutate(L.removeItem(state.data, btn.getAttribute("data-list"), id, undefined, profileName()));
+      closeSheet(); mutate(L.removeItem(state.data, btn.getAttribute("data-list"), id, undefined, profileName()));
       return;
     }
     if (action === "save-profile") {
@@ -1145,6 +1145,25 @@
     if (action === "set-weekdays") {
       var listIdWeek = state.listId || btn.getAttribute("data-list");
       mutate(L.setListStyle(state.data, listIdWeek, { repeatDays: L.WEEKDAYS.slice() }), listIdWeek);
+      return;
+    }
+    if (action === "edit-item") {
+      var editList = L.findList(state.data, btn.getAttribute("data-list"));
+      var editItem = editList && editList.items.filter(function (x) { return x.id === id; })[0];
+      if (!editItem) return;
+      openSheet({ kind: "edit-item", html: "<h2>Edit item</h2>"
+        + '<label class="field-label" for="editItemInput">Name</label>'
+        + '<input id="editItemInput" type="text" maxlength="140" value="' + esc(editItem.text) + '" />'
+        + '<button type="button" class="btn btn-primary" data-action="save-item-name" data-list="' + esc(editList.id) + '" data-id="' + esc(id) + '">Save name</button>'
+        + '<button type="button" class="btn btn-quiet danger-text" data-action="remove" data-list="' + esc(editList.id) + '" data-id="' + esc(id) + '">Delete item</button>'
+        + '<button type="button" class="btn btn-quiet" data-action="close-sheet">Cancel</button>' });
+      return;
+    }
+    if (action === "save-item-name") {
+      var newName = $("editItemInput") ? $("editItemInput").value : "";
+      if (!String(newName).trim()) { toast("Name can’t be empty"); return; }
+      closeSheet();
+      mutate(L.renameItem(state.data, btn.getAttribute("data-list"), id, newName), btn.getAttribute("data-list"));
       return;
     }
     if (action === "edit-item-note") {
