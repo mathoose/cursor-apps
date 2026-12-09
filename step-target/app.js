@@ -673,6 +673,23 @@
     return scale;
   }
 
+
+  function streakText(endIso) {
+    if (!Object.prototype.hasOwnProperty.call(state.days, endIso)) return "";
+    function metOf(iso) {
+      var s = C.storyFor(activeInput(), iso, state.days[iso]);
+      return s.goal > 0 ? state.days[iso] >= s.goal : null;
+    }
+    var met = metOf(endIso);
+    if (met == null) return "";
+    var count = 0, iso = endIso;
+    while (Object.prototype.hasOwnProperty.call(state.days, iso) && metOf(iso) === met) {
+      count++;
+      iso = C.formatISO(C.addDays(C.parseISO(iso), -1));
+    }
+    return met ? "🏆 " + count + "-day green streak" : "😢 " + count + "-day short streak";
+  }
+
   function renderStory() {
     if (!editingISO) return;
     var date = C.parseISO(editingISO);
@@ -696,6 +713,7 @@
     els.storyKicker.textContent = copy.kicker;
     els.storyPace.textContent = copy.pace;
     els.storyLine.textContent = copy.line;
+    if (els.storyStreak) els.storyStreak.textContent = streakText(editingISO);
   }
 
   function inRange(iso, start, end) {
@@ -1328,7 +1346,7 @@
       "baselineLabel", "baselineInput", "baselineHint", "targetLabel", "targetInput",
       "settingsError", "exportBtn", "importFile", "dayDialog", "dayForm",
       "storyWeekday", "storyDate", "gauge", "storyResult", "storyVersus", "storyKicker", "storyPace",
-      "storyLine", "dayCancel", "daySteps", "dayError", "dayClear", "toast",
+      "storyLine", "storyStreak", "dayCancel", "daySteps", "dayError", "dayClear", "toast",
     ].forEach(function (id) {
       els[id] = document.getElementById(id);
     });

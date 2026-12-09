@@ -888,3 +888,5 @@ dialog.story-dialog.met::backdrop { background: #1b8f3c; }
 .meter-current{color:var(--orange);font-weight:800}
 
 .day-pct{min-height:.7rem;font-size:.5625rem;font-weight:700;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums;line-height:1}
+
+.story-streak{margin:10px 0 0;font-size:1.05rem;font-weight:800}
