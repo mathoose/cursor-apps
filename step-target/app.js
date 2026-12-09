@@ -738,10 +738,14 @@
       var num = document.createElement("span");
       num.className = "day-num";
       num.textContent = String(date.getDate());
+      var pct = document.createElement("span");
+      pct.className = "day-pct";
+      pct.textContent = logged && dayGoal ? Math.round(state.days[iso] / dayGoal * 100) + "%" : "";
       var steps = document.createElement("span");
       steps.className = "day-steps";
       steps.textContent = logged ? compactSteps(state.days[iso]) : "";
       button.appendChild(num);
+      button.appendChild(pct);
       button.appendChild(steps);
 
       var label = prettyLong(iso);

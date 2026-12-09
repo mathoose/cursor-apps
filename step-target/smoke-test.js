@@ -18,6 +18,7 @@ check("yearly average removed", !app.includes("Yearly average"));
 check("run-rate math text present", app.includes("rounded up"));
 check("story popup close fixed visible", css.includes(".story-close{position:fixed"));
 check("meter start-to-target with current avg", app.includes("startAvg") && app.includes("currentAvg") && html.includes("meterCurrent"));
+check("calendar day percent", app.includes("day-pct") && css.includes(".day-pct"));
 check("index references current app.js", /app\.js\?v=\d+/.test(html));
 if (fails) { console.error(fails + " smoke test(s) failed"); process.exit(1); }
 console.log("All smoke tests passed");
