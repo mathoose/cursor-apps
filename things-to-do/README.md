@@ -83,4 +83,4 @@ node things-to-do/build-ics.js
 
 ## Last refresh
 
-Dec 7, 2026, covering Dec 7 through Dec 21. The Grand Court Wanamaker show stays paused through 2027. While We Wait, the free projection at the Independence Visitor Center, runs Dec 10–23 and is on the daily list. RiverRink holiday-week hours, 11 AM–1 AM, start Dec 19.
+Dec 10, 2026, covering Dec 10 through Dec 24. The Grand Court Wanamaker show stays paused through 2027. While We Wait, the free projection at the Independence Visitor Center, runs Dec 10–23. RiverRink holiday-week hours start Dec 19; Christmas Eve hours are shorter. Deck the Alley was Dec 5 only.

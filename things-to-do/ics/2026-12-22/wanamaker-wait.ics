@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:wanamaker-wait-20261222@mathoose-local-events
+DTSTAMP:20261222T120000Z
+DTSTART;TZID=America/New_York:20261222T170000
+DTEND;TZID=America/New_York:20261222T200000
+SUMMARY:While We Wait Wanamaker Light Show
+LOCATION:Independence Visitor Center\, 599 Market Street\, Philadelphia\, P
+ A 19106
+DESCRIPTION:A free projected Wanamaker light show at the Independence Visit
+ or Center while the Grand Court show is paused.\nPrice: Free\nVisit Philad
+ elphia\, updated December 4\, 2026\, says this free 30-foot projection run
+ s December 10–23 from 5:00 to 8:00 PM\, first come\, first served\, with
+  screenings every half hour. Julie Andrews narrates. Organ performances ar
+ e on select days\; the page does not list which days. The Grand Court show
+  at the Wanamaker Building is still paused. The visitor center also hosts 
+ daily Dickens Village screenings and a holiday market\; separate clock tim
+ es for those are not posted.\nTickets: Walk in\nWebsite: https://www.visit
+ philly.com/things-to-do/events/wanamaker-light-show/\nSource: https://www.
+ visitphilly.com/things-to-do/events/wanamaker-light-show/
+URL:https://www.visitphilly.com/things-to-do/events/wanamaker-light-show/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
