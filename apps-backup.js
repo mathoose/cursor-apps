@@ -50,6 +50,7 @@
     "left-reckoning": "Left Reckoning",
     "style-lab": "Style Lab",
     "honeymoon-directory": "Honeymoon Directory",
+    "democracy-now": "Democracy Now",
   };
 
   var PHOTO_DATABASES = [
@@ -128,6 +129,19 @@
     };
   }
 
+  function dnDates(list) {
+    if (!Array.isArray(list)) return [];
+    var seen = {};
+    var out = [];
+    list.forEach(function (value) {
+      if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value) || seen[value]) return;
+      seen[value] = true;
+      out.push(value);
+    });
+    out.sort();
+    return out;
+  }
+
   var APP_REGISTRY = {
     "philly-buffets": {
       storageKey: "philly-buffets-v1",
@@ -183,6 +197,63 @@
         var n = slice && Array.isArray(slice.favorites) ? slice.favorites.length : 0;
         var r = slice && Array.isArray(slice.reviewed) ? slice.reviewed.length : 0;
         return n + " favorites, " + r + " reviewed";
+      },
+    },
+    "democracy-now": {
+      storageKey: "democracy-now-v1",
+      legacyKeys: [],
+      readSlice: function () {
+        var raw = readKey("democracy-now-v1");
+        if (!raw) return null;
+        try {
+          var p = JSON.parse(raw);
+          if (!p || typeof p !== "object" || !Array.isArray(p.watched)) return null;
+          var noShow = dnDates(p.noShow);
+          var blocked = {};
+          noShow.forEach(function (d) { blocked[d] = true; });
+          var watched = dnDates(p.watched).filter(function (d) { return !blocked[d]; });
+          var start = typeof p.startDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(p.startDate) ? p.startDate : "2022-02-24";
+          if (!watched.length && !noShow.length && start === "2022-02-24") return null;
+          return { version: 1, startDate: start, watched: watched, noShow: noShow };
+        } catch (e) {
+          return null;
+        }
+      },
+      writeSlice: function (slice) {
+        if (!slice || typeof slice !== "object" || !Array.isArray(slice.watched)) return false;
+        var noShow = dnDates(slice.noShow);
+        var blocked = {};
+        noShow.forEach(function (d) { blocked[d] = true; });
+        var watched = dnDates(slice.watched).filter(function (d) { return !blocked[d]; });
+        var start = typeof slice.startDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(slice.startDate) ? slice.startDate : "2022-02-24";
+        return writeKey("democracy-now-v1", JSON.stringify({
+          version: 1,
+          app: "democracy-now",
+          startDate: start,
+          watched: watched,
+          noShow: noShow,
+        }));
+      },
+      isLegacy: function (obj) {
+        return !!(obj && obj.app === "democracy-now" && Array.isArray(obj.watched) && obj.format !== FORMAT);
+      },
+      summarize: function (slice) {
+        var n = slice && slice.watched ? slice.watched.length : 0;
+        return n + " watched";
+      },
+      mergeSlice: function (existing, incoming) {
+        if (!incoming) return existing;
+        if (!existing) return incoming;
+        var noShow = dnDates((existing.noShow || []).concat(incoming.noShow || []));
+        var blocked = {};
+        noShow.forEach(function (d) { blocked[d] = true; });
+        var watched = dnDates((existing.watched || []).concat(incoming.watched || [])).filter(function (d) {
+          return !blocked[d];
+        });
+        var start = existing.startDate && incoming.startDate
+          ? (existing.startDate < incoming.startDate ? existing.startDate : incoming.startDate)
+          : (existing.startDate || incoming.startDate || "2022-02-24");
+        return { version: 1, startDate: start, watched: watched, noShow: noShow };
       },
     },
     "habit-journal": {

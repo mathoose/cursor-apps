@@ -157,6 +157,9 @@
       },
       "honeymoon-directory": {
         "storageKey": "honeymoon-directory-v1"
+      },
+      "democracy-now": {
+        "storageKey": "democracy-now-v1"
       }
     }
   },
@@ -279,6 +282,12 @@
       "name": "Left Reckoning",
       "subtitle": "Shows in order",
       "storageKey": "left-reckoning-v1"
+    },
+    {
+      "id": "democracy-now",
+      "name": "Democracy Now",
+      "subtitle": "Weekday show tracker",
+      "storageKey": "democracy-now-v1"
     },
     {
       "id": "shopping-list",
