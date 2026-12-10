@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Democracy Now</title>
+  <!-- build: democracy-now-v1 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Democracy Now" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#1c140f" />
+  <link rel="icon" href="app-icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
+  <link rel="stylesheet" href="../apps-shell.css" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-row">
+      <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <div class="mast-titles">
+        <p class="kicker">Daily shows</p>
+        <h1>Democracy Now</h1>
+      </div>
+      <button type="button" class="catchup" id="open-tools">Catch up</button>
+    </div>
+    <div class="stats" id="stats">
+      <p>
+        <strong id="stat-month">0</strong>
+        <span id="stat-month-label">this month</span>
+      </p>
+      <p>
+        <strong id="stat-backlog">0</strong>
+        <span id="stat-backlog-label">since Feb ’22</span>
+      </p>
+      <p>
+        <strong id="stat-streak">0</strong>
+        <span>day streak</span>
+      </p>
+    </div>
+    <button type="button" class="next" id="next-unwatched">
+      <span class="next-kicker" id="next-kicker">Oldest unwatched</span>
+      <span class="next-date" id="next-date"></span>
+    </button>
+  </header>
+
+  <main id="app">
+    <h2 id="month-label" class="visually-hidden">This month</h2>
+    <div class="nav">
+      <button type="button" id="prev-month" aria-label="Previous month">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 18l-6-6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <label class="pick">
+        <span class="visually-hidden">Month</span>
+        <select id="month-select"></select>
+      </label>
+      <label class="pick">
+        <span class="visually-hidden">Year</span>
+        <select id="year-select"></select>
+      </label>
+      <button type="button" id="next-month" aria-label="Next month">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button type="button" id="jump-today" class="today-btn">Today</button>
+    </div>
+    <div class="dows" aria-hidden="true">
+      <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+    </div>
+    <div id="grid" class="grid" role="grid" aria-labelledby="month-label"></div>
+    <div class="daybar" id="daybar">
+      <p id="daybar-text">Tap a weekday to mark it watched. Hold a day for no show.</p>
+      <a id="open-show" hidden target="_blank" rel="noopener noreferrer">Open</a>
+      <button type="button" id="toggle-noshow" hidden>No show</button>
+    </div>
+  </main>
+
+  <dialog id="tools" aria-labelledby="tools-title">
+    <form method="dialog">
+      <div class="sheet-head">
+        <h2 id="tools-title">Catch up</h2>
+        <button type="submit" class="text-btn" value="close">Close</button>
+      </div>
+      <label class="field" for="start-date">Backlog starts
+        <input type="date" id="start-date" required />
+      </label>
+      <p class="hint" id="start-preview"></p>
+      <fieldset>
+        <legend>Mark weekdays watched</legend>
+        <div class="dates">
+          <label class="field" for="bulk-from">From
+            <input type="date" id="bulk-from" />
+          </label>
+          <label class="field" for="bulk-to">To
+            <input type="date" id="bulk-to" />
+          </label>
+        </div>
+        <button type="button" id="bulk-apply" class="primary">Mark weekdays watched</button>
+        <p class="hint">Weekends and no-show days are skipped. Nothing is marked until you tap.</p>
+      </fieldset>
+      <div class="io">
+        <button type="button" id="export-json">Export JSON</button>
+        <button type="button" id="import-json">Import JSON</button>
+        <input type="file" id="import-file" accept="application/json,.json" hidden />
+      </div>
+      <p class="hint">Import replaces the progress saved on this phone.</p>
+    </form>
+  </dialog>
+  <p id="toast" role="status" aria-live="polite"></p>
+
+  <script src="../apps-backup.js"></script>
+  <script src="../apps-photo-picker.js"></script>
+  <script src="app.js?v=1" defer></script>
+  <script src="../apps-shell.js" defer></script>
+</body>
+</html>
