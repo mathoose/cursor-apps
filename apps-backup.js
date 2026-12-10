@@ -2487,7 +2487,10 @@
       },
       summarize: function (slice) {
         var n = slice && Array.isArray(slice.looks) ? slice.looks.length : 0;
-        return n + " saved look" + (n === 1 ? "" : "s");
+        var f = slice && Array.isArray(slice.layoutFavs) ? slice.layoutFavs.length : 0;
+        var text = n + " saved look" + (n === 1 ? "" : "s");
+        if (f) text += ", " + f + " layout favorite" + (f === 1 ? "" : "s");
+        return text;
       },
       mergeSlice: function (existing, incoming) {
         var mine = cleanStyleLab(existing);
@@ -2518,10 +2521,34 @@
           question: question,
           current: current,
           looks: looks.slice(-24),
+          layoutView: cleanLayoutView(String(theirs.updatedAt || "") > String(mine.updatedAt || "") ? theirs.layoutView : mine.layoutView),
+          layoutFavs: cleanLayoutFavs((mine.layoutFavs || []).concat(theirs.layoutFavs || [])),
         };
       },
     },
   };
+
+  var STYLE_LAB_LAYOUT_VIEWS = {
+    scroll: 1, tabs: 1, split: 1, bento: 1, table: 1,
+    timeline: 1, dashboard: 1, stack: 1, magazine: 1, calendar: 1,
+  };
+
+  function cleanLayoutView(id) {
+    return STYLE_LAB_LAYOUT_VIEWS[id] ? id : "scroll";
+  }
+
+  function cleanLayoutFavs(list) {
+    if (!Array.isArray(list)) return [];
+    var seen = {};
+    var out = [];
+    list.forEach(function (id) {
+      if (typeof id !== "string" || !/^[a-z][a-z0-9-]{0,20}:[a-z][a-z0-9-]{0,20}$/.test(id)) return;
+      if (seen[id]) return;
+      seen[id] = 1;
+      out.push(id);
+    });
+    return out.slice(0, 80);
+  }
 
   var STYLE_LAB_BASE = {
     paper: "warm",
@@ -2612,6 +2639,8 @@
       question: question,
       current: current,
       looks: looks,
+      layoutView: cleanLayoutView(data.layoutView),
+      layoutFavs: cleanLayoutFavs(data.layoutFavs),
     };
   }
 

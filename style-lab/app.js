@@ -568,6 +568,29 @@
     event.preventDefault();
     saveLook();
   });
+  if (window.StyleLayouts) {
+    StyleLayouts.mount({
+      skin: document.getElementById("layoutSkin"),
+      stage: document.getElementById("layoutStage"),
+      picker: document.getElementById("layoutPicker"),
+      tray: document.getElementById("favTray"),
+      count: document.getElementById("favCount"),
+      copyBtn: document.getElementById("copyFavs"),
+      status: document.getElementById("favStatus"),
+      sample: sample,
+      getFavs: function () { return state.layoutFavs; },
+      getView: function () { return state.layoutView; },
+      setFavs: function (ids) {
+        state.layoutFavs = ids;
+        state.updatedAt = new Date().toISOString();
+        persist();
+      },
+      setView: function (id) {
+        state.layoutView = id;
+        persist();
+      }
+    });
+  }
   render();
 
   function groupById(id) {
@@ -1347,6 +1370,7 @@
 
     renderList();
     renderLooks();
+    if (window.StyleLayouts) StyleLayouts.refresh();
   }
 
   function dotMark(kind) {
@@ -1598,7 +1622,9 @@
         updatedAt: state.updatedAt,
         current: state.current,
         question: state.question,
-        looks: state.looks
+        looks: state.looks,
+        layoutFavs: state.layoutFavs,
+        layoutView: state.layoutView
       }));
     } catch (e) { /* private mode can refuse storage */ }
   }
@@ -1608,7 +1634,9 @@
       updatedAt: new Date().toISOString(),
       question: "paper",
       current: Object.assign({}, BASE),
-      looks: []
+      looks: [],
+      layoutFavs: [],
+      layoutView: "scroll"
     };
     try {
       var raw = localStorage.getItem(KEY);
@@ -1669,7 +1697,9 @@
       updatedAt: typeof data.updatedAt === "string" ? data.updatedAt : new Date().toISOString(),
       question: groupById(data.question).id,
       current: current,
-      looks: looks
+      looks: looks,
+      layoutFavs: window.StyleLayouts ? StyleLayouts.cleanFavs(data.layoutFavs) : [],
+      layoutView: window.StyleLayouts && StyleLayouts.views[data.layoutView] ? data.layoutView : "scroll"
     };
   }
 })();

@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v8 -->
+  <!-- build: style-lab-v9 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <header class="top">
@@ -23,7 +23,7 @@
       </a>
       <div class="titles">
         <h1>Style Lab</h1>
-        <p class="sub">Start from Design Threads, a guide, or Hallmark, then change any bubble.</p>
+        <p class="sub">Start from Design Threads, a guide, or Hallmark. Then try the same log in ten layouts.</p>
       </div>
     </div>
   </header>
@@ -99,6 +99,23 @@
     </section>
     </div>
 
+    <section class="layouts" aria-labelledby="layoutTitle">
+      <h2 id="layoutTitle">Layouts</h2>
+      <p class="note">One bench log, ten arrangements. Heart a part you want to reuse.</p>
+      <div id="layoutPicker" class="layout-picker" role="radiogroup" aria-label="Layout views"></div>
+      <div id="layoutSkin" class="layout-skin">
+        <div id="layoutStage" class="layout-stage" tabindex="0" aria-label="Layout preview"></div>
+        <div class="fav-panel">
+          <div class="fav-head">
+            <h3 id="favTitle">Favorites <span id="favCount"></span></h3>
+            <button type="button" class="copy-fav" id="copyFavs">Copy favorites</button>
+          </div>
+          <p id="favStatus" class="status" role="status"></p>
+          <div id="favTray" class="fav-tray"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="read" aria-live="polite">
       <p id="shift" class="shift"></p>
       <p id="sentence" class="sentence"></p>
@@ -121,8 +138,9 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="hallmark.js?v=8"></script>
-  <script src="app.js?v=8"></script>
+  <script src="hallmark.js?v=9"></script>
+  <script src="layouts.js?v=9"></script>
+  <script src="app.js?v=9"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
