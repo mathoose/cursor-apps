@@ -248,9 +248,15 @@
     if (mode === "node") return postJson(apiUrl(path), body, null);
     var sb = supabaseConfig();
     var name = path === "api/save" ? "save_household" : "open_household";
+    var secret = "";
+    try {
+      var m = /[#&]k=([A-Za-z0-9_-]+)/.exec(location.hash || "");
+      if (m) { secret = m[1]; localStorage.setItem("shared-lists-secret", secret); }
+      else secret = localStorage.getItem("shared-lists-secret") || "";
+    } catch (e) {}
     var args = name === "save_household"
-      ? { p_data: body && body.data, p_revision: body && body.revision }
-      : {};
+      ? { p_data: body && body.data, p_revision: body && body.revision, p_secret: secret }
+      : { p_secret: secret };
     return postJson(sb.url + "/rest/v1/rpc/" + name, args, sb);
   }
 
@@ -260,7 +266,7 @@
     if (err && err.reason === "no-backend") return "On this phone only — shared list is offline";
     var blob = JSON.stringify(err && err.payload || "");
     if (err && (err.status === 404 || /PGRST202|function/i.test(blob))) {
-      return "Run shared-lists/supabase-household.sql in the Supabase SQL editor, then try again.";
+      return "Run shared-lists/supabase-secret.sql in the Supabase SQL editor, then open your secret link.";
     }
     if (err && err.status === 405) return "On this phone only — this page has no list server";
     return "On this phone only — shared list is offline";
@@ -322,7 +328,8 @@
         applyRemote(res.data || L.emptyData(), res.revision);
         return;
       }
-      setStatus("Saved on this phone");
+      if (res && res.status === "bad_secret") setStatus("Open your secret link to see the shared lists");
+      else setStatus("Saved on this phone");
     }).catch(function (err) {
       if (err && err.status === 401) {
         showSignedOut(explainSyncError(err));
