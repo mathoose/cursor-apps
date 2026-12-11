@@ -12,7 +12,7 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="topbar">
@@ -22,17 +22,21 @@
       </a>
       <h1>Grocery Prices</h1>
     </div>
-    <p class="sub">Acme · 29 Snyder Ave, Philadelphia 19148 · <span id="asOf">loading…</span></p>
+    <p class="sub">Acme · Snyder Ave · <span id="asOf">loading…</span></p>
   </header>
 
   <main class="wrap">
     <div id="favBanner" class="banner" hidden></div>
     <div id="error" class="banner banner-error" hidden></div>
 
-    <section class="card">
-      <h2>Today</h2>
+    <section class="card hero">
       <div id="summary" class="summary"></div>
-      <ol id="saleList" class="best-list"></ol>
+      <div id="saleList" class="deal-row"></div>
+    </section>
+    <section class="card">
+      <h2>★ Favorites · ¢/oz</h2>
+      <div class="chart-box"><canvas id="favChart"></canvas></div>
+      <p class="note">Today vs low 7d vs low 14d</p>
     </section>
 
     <section class="card">
@@ -43,7 +47,7 @@
         <label class="chk"><input type="checkbox" id="saleOnly" /> On sale</label>
         <select id="cat" aria-label="Category"><option value="">All categories</option></select>
       </div>
-      <p class="legend">Tap ☆ to favorite · tap a header to sort · per-oz uses the sale price when there is one · multipacks also show the price per cup</p>
+      
       <div class="table-scroll">
         <table id="tbl">
           <thead>
@@ -58,7 +62,7 @@
           <tbody id="tbody"></tbody>
         </table>
       </div>
-      <p class="note">Concentrates also show the cost per prepared ounce (mixed 1:1 with water or milk). "Low /oz" is the lowest per-oz price in this app's daily history.</p>
+      
     </section>
 
     <section class="card">
@@ -70,20 +74,14 @@
       <p class="note" id="chartNote"></p>
     </section>
 
-    <section class="card note-card">
-      <h2>Caveats</h2>
-      <ul class="caveats" id="caveats">
-        <li>Prices come from acmemarkets.com product pages. Acme's site shows one banner-wide price list (it reports the Levittown store, #2977), not a shelf read at Snyder Ave (#2771). Shelf tags may differ.</li>
-        <li>Some of the cold brew shelf could not be read (e.g. Califia, High Brew), so the list may be missing items.</li>
-        <li>Chobani 20g Protein cups are the navy 6.7 oz single-serve cups (five flavors) and their 4-cup multipacks. Per-oz for a 4-pack uses the whole pack (26.8 oz).</li>
-        <li>Sale end dates come from Acme's promo data and the 19148 weekly ad.</li>
-      </ul>
-    </section>
+    <details class="card note-card"><summary>About these prices</summary>
+      <p class="note">Acme online prices (banner-wide, not a Snyder Ave shelf read). Some items may be missing. Sale ends from Acme promo data.</p>
+    </details>
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

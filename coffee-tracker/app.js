@@ -138,8 +138,29 @@
       '<div class="stat"><b>' + sale.length + ' / ' + cur.length + '</b><span>on sale now</span></div>' +
       '<div class="stat"><b>' + (best ? oz(best.per_oz) : '—') + '</b><span>cheapest per oz' + (best ? ' (' + esc(best.brand) + ')' : '') + '</span></div>';
     $('saleList').innerHTML = sale.map(function (i) {
-      return '<li>' + link(i, title(i)) + ' — <b>' + money(i.sale) + '</b> <s>' + money(i.reg) + '</s>' + (i.promoEnd ? ' · thru ' + esc(shortDate(i.promoEnd)) : '') + '</li>';
-    }).join('') || '<li>Nothing on sale today.</li>';
+      return '<div class="deal-card">' + thumbHtml(i) + '<b>' + esc(i.brand) + '</b><span class="deal-name">' + esc(i.name) + '</span>' +
+        '<span class="deal-price">' + money(i.sale) + ' <s>' + money(i.reg) + '</s></span>' +
+        '<span class="deal-oz">' + oz(i.per_oz) + '/oz' + (i.promoEnd ? ' · thru ' + esc(shortDate(i.promoEnd)) : '') + '</span></div>';
+    }).join('') || '<p class="note">Nothing on sale today.</p>';
+    renderFavChart();
+  }
+  function renderFavChart() {
+    var el = $('favChart'); if (!el || typeof Chart === 'undefined') return;
+    var favs = state.items.filter(function (i) { return i.current && state.favs[i.id]; });
+    if (!favs.length) favs = sortItems(state.items.filter(function (i) { return i.current; }), 'per_oz', true).slice(0, 5);
+    function lowDays(it, days) {
+      var cutoff = state.dates[Math.max(0, state.dates.length - days)];
+      var vals = it.history.filter(function (h) { return h.date >= cutoff; }).map(function (h) { return h.per_oz * 100; });
+      return vals.length ? Math.min.apply(null, vals) : null;
+    }
+    if (state.favChart) state.favChart.destroy();
+    state.favChart = new Chart(el, { type: 'bar', data: {
+      labels: favs.map(function (i) { return i.brand; }),
+      datasets: [
+        { label: 'Today', data: favs.map(function (i) { return i.per_oz * 100; }), backgroundColor: '#b45309' },
+        { label: 'Low 7d', data: favs.map(function (i) { return lowDays(i, 7); }), backgroundColor: '#f59e0b' },
+        { label: 'Low 14d', data: favs.map(function (i) { return lowDays(i, 14); }), backgroundColor: '#fcd34d' }
+      ] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { boxWidth: 12 } } }, scales: { y: { title: { display: true, text: '¢/oz' } } } } });
   }
   function renderTable() {
     var q = $('q').value.trim().toLowerCase(), favOnly = $('favOnly').checked, saleOnly = $('saleOnly').checked;
