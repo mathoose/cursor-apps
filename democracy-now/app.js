@@ -33,6 +33,10 @@
   var daybarText = document.getElementById("daybar-text");
   var openShow = document.getElementById("open-show");
   var noshowBtn = document.getElementById("toggle-noshow");
+  var currentBtn = document.getElementById("toggle-current");
+  var currentWrap = document.getElementById("current-time-wrap");
+  var currentTime = document.getElementById("current-time");
+  var currentMinute = document.getElementById("current-minute");
   var dialog = document.getElementById("tools");
   var startInput = document.getElementById("start-date");
   var startPreview = document.getElementById("start-preview");
@@ -107,7 +111,7 @@
   }
 
   function blank() {
-    return { startDate: DEFAULT_START, watched: {}, noShow: {} };
+    return { startDate: DEFAULT_START, watched: {}, noShow: {}, current: null };
   }
 
   function normalize(slice) {
@@ -129,6 +133,9 @@
     out.startDate = start;
     out.watched = watched;
     out.noShow = noShow;
+    if (slice && slice.current && isShowISO(slice.current.iso) && slice.current.iso <= todayISO && !noShow[slice.current.iso]) {
+      out.current = { iso: slice.current.iso, minute: Math.max(0, Math.min(60, Math.round(Number(slice.current.minute) || 0))) };
+    }
     return out;
   }
 
@@ -149,6 +156,7 @@
       startDate: state.startDate,
       watched: Object.keys(state.watched).sort(),
       noShow: Object.keys(state.noShow).sort(),
+      current: state.current || null,
     };
   }
 
@@ -293,6 +301,7 @@
         delete state.watched[iso];
       } else if (canWatch(iso)) {
         state.watched[iso] = true;
+        if (state.current && state.current.iso === iso) state.current = null;
       }
       persist();
     }
@@ -306,6 +315,7 @@
     else {
       state.noShow[iso] = true;
       delete state.watched[iso];
+      if (state.current && state.current.iso === iso) state.current = null;
     }
     persist();
     render();
@@ -366,6 +376,7 @@
       else if (state.watched[iso]) classes.push("is-watched");
       else classes.push("is-unwatched");
       if (iso === todayISO) classes.push("is-today");
+      if (state.current && state.current.iso === iso) classes.push("is-current");
       if (selected === iso) classes.push("is-selected");
 
       if (!show) {
@@ -385,7 +396,7 @@
         '<div class="' + classes.join(" ") + '" data-date="' + iso + '" role="gridcell">' +
           '<button type="button" class="mark" data-date="' + iso + '" aria-pressed="' + (state.watched[iso] ? "true" : "false") + '" aria-label="' + label + ", " + stateWord + '."></button>' +
           '<a class="date-link" href="' + showURL(iso) + '" target="_blank" rel="noopener noreferrer" aria-label="Open the ' + label + ' show">' + dayNum + "</a>" +
-          '<span class="glyph" aria-hidden="true"></span>' +
+          (state.current && state.current.iso === iso ? '<span class="current-badge">▶ ' + state.current.minute + 'm</span>' : '<span class="glyph" aria-hidden="true"></span>') +
         "</div>"
       );
     }
@@ -436,6 +447,8 @@
       daybarText.textContent = "Tap a weekday to mark it watched. Hold a day for no show.";
       openShow.hidden = true;
       noshowBtn.hidden = true;
+      currentBtn.hidden = true;
+      currentWrap.hidden = true;
       return;
     }
     daybar.classList.add("is-picked");
@@ -453,6 +466,13 @@
     var off = !!state.noShow[selected];
     noshowBtn.textContent = off ? "Count this day" : "No show";
     noshowBtn.setAttribute("aria-pressed", off ? "true" : "false");
+    var isCurrent = !!(state.current && state.current.iso === selected);
+    currentBtn.hidden = !(selected <= todayISO && !state.noShow[selected]);
+    currentBtn.textContent = isCurrent ? "▶ Currently watching · " + state.current.minute + "m" : "▶ Currently watching";
+    currentBtn.setAttribute("aria-pressed", isCurrent ? "true" : "false");
+    currentWrap.hidden = !isCurrent;
+    if (isCurrent) { currentTime.value = String(state.current.minute); currentMinute.textContent = String(state.current.minute); }
+    if (isCurrent) daybarText.textContent = label + " · Currently watching · minute " + state.current.minute + " of 60";
   }
 
   function render() {
@@ -613,6 +633,19 @@
   noshowBtn.addEventListener("click", function () {
     if (selected) toggleNoShow(selected);
   });
+  currentBtn.addEventListener("click", function () {
+    if (!selected) return;
+    if (state.current && state.current.iso === selected) state.current = null;
+    else state.current = { iso: selected, minute: 0 };
+    persist(); render();
+  });
+  currentTime.addEventListener("input", function () {
+    if (!state.current) return;
+    state.current.minute = Math.max(0, Math.min(60, Number(currentTime.value) || 0));
+    currentMinute.textContent = String(state.current.minute);
+    persist();
+  });
+  currentTime.addEventListener("change", function () { render(); });
   startInput.addEventListener("change", function () {
     var value = startInput.value;
     if (!isISO(value)) return;

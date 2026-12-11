@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Democracy Now</title>
-  <!-- build: democracy-now-v1 -->
+  <!-- build: democracy-now-v2 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Democracy Now" />
@@ -13,7 +13,7 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="mast">
@@ -74,6 +74,10 @@
       <p id="daybar-text">Tap a weekday to mark it watched. Hold a day for no show.</p>
       <a id="open-show" hidden target="_blank" rel="noopener noreferrer">Open</a>
       <button type="button" id="toggle-noshow" hidden>No show</button>
+      <button type="button" id="toggle-current" hidden>▶ Currently watching</button>
+      <label id="current-time-wrap" hidden>Minute <strong id="current-minute">0</strong>
+        <input type="range" id="current-time" min="0" max="60" step="1" value="0" aria-label="Minute in the show, 0 to 60">
+      </label>
     </div>
   </main>
 
@@ -112,7 +116,7 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="app.js?v=1" defer></script>
+  <script src="app.js?v=2" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

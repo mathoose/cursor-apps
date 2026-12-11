@@ -631,3 +631,8 @@ legend {
   h1 { font-size: 1.2rem; }
   .kicker { display: none; }
 }
+
+.cell.is-current{outline:2px solid #f59e0b;outline-offset:-2px}
+.current-badge{font-size:.62rem;font-weight:800;color:#b45309}
+#current-time-wrap{display:flex;align-items:center;gap:8px;font-size:.85rem}
+#current-time{flex:1;min-width:120px}
