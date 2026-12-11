@@ -525,10 +525,19 @@
   };
   var order = ["habit", "event", "pack"];
   var KEYS = GROUPS.map(function (group) { return group.id; }).concat(["start", "idea", "hallmark"]);
+  var THEME_SEEDS = [
+    { id: "theme-current", name: "Current", paper: "warm", accent: "terracotta", density: "cozy", picture: "icon", corners: "soft", type: "system", motion: "press", show: "status", spring: "still", lift: "soft", start: "phone", idea: "", hallmark: "" },
+    { id: "theme-ink", name: "Ink", paper: "white", accent: "ink", density: "tight", picture: "none", corners: "sharp", type: "condensed", motion: "press", show: "lines", spring: "still", lift: "none", start: "phone", idea: "", hallmark: "" },
+    { id: "theme-night", name: "Night", paper: "theme", accent: "theme", density: "tight", picture: "icon", corners: "soft", type: "system", motion: "press", show: "status", spring: "still", lift: "raised", start: "phone", idea: "", hallmark: "dusk" },
+    { id: "theme-field", name: "Field", paper: "sage", accent: "green", density: "cozy", picture: "icon", corners: "round", type: "rounded", motion: "press", show: "checks", spring: "soft", lift: "soft", start: "phone", idea: "", hallmark: "" }
+  ];
+  var seededThemes = false;
+  var activeThemeId = "";
   var HALL_PAGE = 4;
   var hallUI = { genre: "editorial", page: 0 };
 
   var state = load();
+  if (seededThemes) persist();
   var copyTimer = 0;
   var round = 0;
 
@@ -568,6 +577,47 @@
     event.preventDefault();
     saveLook();
   });
+  var themeName = document.getElementById("themeName");
+  var themeForm = document.getElementById("themeForm");
+  if (themeForm) {
+    themeForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      saveLook(themeName.value);
+      themeName.value = "";
+    });
+  }
+  var themeRename = document.getElementById("themeRename");
+  if (themeRename) {
+    themeRename.addEventListener("click", function () {
+      var look = themeTarget();
+      var name = themeName.value.replace(/\s+/g, " ").trim().slice(0, 40);
+      if (!look || !name) return;
+      state.looks = state.looks.map(function (item) {
+        if (item.id !== look.id) return item;
+        var next = Object.assign({}, item);
+        next.name = name;
+        next.savedAt = new Date().toISOString();
+        return next;
+      });
+      activeThemeId = look.id;
+      state.updatedAt = new Date().toISOString();
+      themeName.value = "";
+      persist();
+      render();
+    });
+  }
+  var themeDelete = document.getElementById("themeDelete");
+  if (themeDelete) {
+    themeDelete.addEventListener("click", function () {
+      var look = themeTarget();
+      if (!look) return;
+      state.looks = state.looks.filter(function (item) { return item.id !== look.id; });
+      if (activeThemeId === look.id) activeThemeId = "";
+      state.updatedAt = new Date().toISOString();
+      persist();
+      render();
+    });
+  }
   if (window.StyleLayouts) {
     StyleLayouts.mount({
       skin: document.getElementById("layoutSkin"),
@@ -581,6 +631,13 @@
       getFavs: function () { return state.layoutFavs; },
       getViewFavs: function () { return state.layoutViewFavs; },
       getView: function () { return state.layoutView; },
+      getDataset: function () { return state.layoutData; },
+      setDataset: function (id) {
+        state.layoutData = id === "bench" ? "bench" : "habits";
+        persist();
+      },
+      dataHabits: document.getElementById("dataHabits"),
+      dataBench: document.getElementById("dataBench"),
       setFavs: function (ids) {
         state.layoutFavs = ids;
         state.updatedAt = new Date().toISOString();
@@ -1376,7 +1433,52 @@
 
     renderList();
     renderLooks();
+    renderThemes();
     if (window.StyleLayouts) StyleLayouts.refresh();
+  }
+
+  function applyLook(look) {
+    KEYS.forEach(function (key) { state.current[key] = look[key]; });
+    showRoundOf(look.start);
+    showHallOf(look.hallmark);
+    activeThemeId = look.id;
+    state.updatedAt = new Date().toISOString();
+    persist();
+    render();
+  }
+
+  function themeTarget() {
+    var found = null;
+    state.looks.forEach(function (look) {
+      if (look.id === activeThemeId) found = look;
+    });
+    if (found) return found;
+    state.looks.forEach(function (look) {
+      if (!found && sameLook(look, state.current)) found = look;
+    });
+    return found;
+  }
+
+  function renderThemes() {
+    var row = document.getElementById("themeRow");
+    if (!row) return;
+    row.textContent = "";
+    state.looks.forEach(function (look) {
+      var button = document.createElement("button");
+      button.type = "button";
+      button.className = "theme-chip" + (sameLook(look, state.current) ? " is-on" : "");
+      button.setAttribute("role", "listitem");
+      button.setAttribute("aria-pressed", sameLook(look, state.current) ? "true" : "false");
+      var swatch = document.createElement("i");
+      swatch.style.background = accentOf(look).hex;
+      button.appendChild(swatch);
+      button.appendChild(document.createTextNode(look.name));
+      var paper = paperOf(look);
+      button.style.background = paper.bg;
+      button.style.color = paper.ink;
+      button.addEventListener("click", function () { applyLook(look); });
+      row.appendChild(button);
+    });
   }
 
   function dotMark(kind) {
@@ -1523,16 +1625,7 @@
       load.type = "button";
       load.className = "look" + (sameLook(look, state.current) ? " is-on" : "");
       load.textContent = look.name;
-      load.addEventListener("click", function () {
-        KEYS.forEach(function (key) {
-          state.current[key] = look[key];
-        });
-        showRoundOf(look.start);
-        showHallOf(look.hallmark);
-        state.updatedAt = new Date().toISOString();
-        persist();
-        render();
-      });
+      load.addEventListener("click", function () { applyLook(look); });
 
       var remove = document.createElement("button");
       remove.type = "button";
@@ -1565,8 +1658,9 @@
     return parts.join(" · ");
   }
 
-  function saveLook() {
-    var name = lookName.value.replace(/\s+/g, " ").trim().slice(0, 40);
+  function saveLook(nameOverride) {
+    var source = typeof nameOverride === "string" ? nameOverride : lookName.value;
+    var name = source.replace(/\s+/g, " ").trim().slice(0, 40);
     if (!name) name = autoName(state.current);
     var existing = null;
     state.looks.forEach(function (look) {
@@ -1584,7 +1678,8 @@
     } else {
       state.looks = state.looks.concat(next).slice(-24);
     }
-    lookName.value = "";
+    activeThemeId = next.id;
+    if (typeof nameOverride !== "string") lookName.value = "";
     state.updatedAt = new Date().toISOString();
     persist();
     render();
@@ -1631,7 +1726,9 @@
         looks: state.looks,
         layoutFavs: state.layoutFavs,
         layoutViewFavs: state.layoutViewFavs,
-        layoutView: state.layoutView
+        layoutView: state.layoutView,
+        layoutData: state.layoutData === "bench" ? "bench" : "habits",
+        themesSeeded: state.themesSeeded === true
       }));
     } catch (e) { /* private mode can refuse storage */ }
   }
@@ -1644,12 +1741,19 @@
       looks: [],
       layoutFavs: [],
       layoutViewFavs: [],
-      layoutView: "scroll"
+      layoutView: "scroll",
+      layoutData: "habits",
+      themesSeeded: false
     };
     try {
       var raw = localStorage.getItem(KEY);
-      if (!raw) return empty;
-      return normalize(JSON.parse(raw)) || empty;
+      if (!raw) {
+        seededThemes = true;
+        return normalize(empty);
+      }
+      var parsed = JSON.parse(raw);
+      if (!parsed.themesSeeded) seededThemes = true;
+      return normalize(parsed) || empty;
     } catch (e) {
       return empty;
     }
@@ -1701,11 +1805,33 @@
       settleIdea(clean);
       return clean.name ? clean : null;
     }).filter(Boolean).slice(-24);
+    if (data.themesSeeded !== true) {
+      var have = {};
+      looks.forEach(function (look) { have[look.id] = 1; });
+      var seeds = THEME_SEEDS.filter(function (seed) { return !have[seed.id]; }).map(function (seed) {
+        var clean = {
+          id: seed.id,
+          name: seed.name,
+          savedAt: "2026-12-11T00:00:00.000Z"
+        };
+        GROUPS.forEach(function (group) {
+          clean[group.id] = group.book[seed[group.id]] ? seed[group.id] : BASE[group.id];
+        });
+        settleStart(clean, seed.start);
+        settleHallmark(clean, seed.hallmark);
+        clean.idea = IDEAS[seed.idea] ? seed.idea : "";
+        settleIdea(clean);
+        return clean;
+      });
+      looks = seeds.concat(looks).slice(0, 24);
+    }
     return {
       updatedAt: typeof data.updatedAt === "string" ? data.updatedAt : new Date().toISOString(),
       question: groupById(data.question).id,
       current: current,
       looks: looks,
+      themesSeeded: true,
+      layoutData: data.layoutData === "bench" ? "bench" : "habits",
       layoutFavs: window.StyleLayouts ? StyleLayouts.cleanFavs(data.layoutFavs) : [],
       layoutViewFavs: window.StyleLayouts ? StyleLayouts.cleanViewFavs(data.layoutViewFavs) : [],
       layoutView: window.StyleLayouts && StyleLayouts.views[data.layoutView] ? data.layoutView : "scroll"
