@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v10 -->
+  <!-- build: style-lab-v11 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <header class="top">
@@ -23,12 +23,28 @@
       </a>
       <div class="titles">
         <h1>Style Lab</h1>
-        <p class="sub">Start from Design Threads, a guide, or Hallmark. Then try the same log in ten layouts.</p>
+        <p class="sub">Pick a theme, then try the habit log in ten layouts.</p>
       </div>
     </div>
   </header>
 
   <main>
+    <section class="themes" aria-labelledby="themeTitle">
+      <div class="start-head">
+        <h2 id="themeTitle">Themes</h2>
+        <div class="theme-actions">
+          <button type="button" id="themeRename">Rename</button>
+          <button type="button" id="themeDelete">Delete</button>
+        </div>
+      </div>
+      <div id="themeRow" class="theme-row" role="list" aria-label="Saved themes"></div>
+      <form id="themeForm" class="save-form" autocomplete="off">
+        <label class="sr-only" for="themeName">Theme name</label>
+        <input id="themeName" type="text" maxlength="40" placeholder="Name this theme" enterkeyhint="done" />
+        <button type="submit">Save theme</button>
+      </form>
+    </section>
+
     <section class="threads" aria-labelledby="threadsTitle">
       <h2 id="threadsTitle">From Design Threads</h2>
       <button type="button" id="threadsBase" class="threads-base" aria-pressed="false">
@@ -100,8 +116,14 @@
     </div>
 
     <section class="layouts" aria-labelledby="layoutTitle">
-      <h2 id="layoutTitle">Layouts</h2>
-      <p class="note">One bench log, ten arrangements. Heart a layout, or a part of one.</p>
+      <div class="layout-head">
+        <h2 id="layoutTitle">Layouts</h2>
+        <div class="data-toggle" role="group" aria-label="Sample data">
+          <button type="button" id="dataHabits" aria-pressed="true">Habits</button>
+          <button type="button" id="dataBench" aria-pressed="false">Bench</button>
+        </div>
+      </div>
+      <p class="note">Habit log by default, Sep 1–Dec 11. Bench is the other set. Heart a layout, or a part of one.</p>
       <div id="layoutPicker" class="layout-picker" role="radiogroup" aria-label="Layout views"></div>
       <div id="layoutSkin" class="layout-skin">
         <div id="layoutStage" class="layout-stage" tabindex="0" aria-label="Layout preview"></div>
@@ -126,7 +148,7 @@
 
     <section class="saves" aria-labelledby="savesTitle">
       <h2 id="savesTitle">Saved looks</h2>
-      <p class="fine">Save a look to come back to it. You can keep up to 24. They stay on this phone.</p>
+      <p class="fine">Same list as Themes. You can keep up to 24. They stay on this phone.</p>
       <form id="saveForm" class="save-form" autocomplete="off">
         <label class="sr-only" for="lookName">Name this look</label>
         <input id="lookName" type="text" maxlength="40" placeholder="Cafe, poster, notebook…" enterkeyhint="done" />
@@ -138,9 +160,10 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="hallmark.js?v=10"></script>
-  <script src="layouts.js?v=10"></script>
-  <script src="app.js?v=10"></script>
+  <script src="hallmark.js?v=11"></script>
+  <script src="layouts.js?v=11"></script>
+  <script src="habit-views.js?v=11"></script>
+  <script src="app.js?v=11"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

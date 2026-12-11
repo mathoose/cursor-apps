@@ -16,6 +16,20 @@
   var VIEW_IDS = {};
   VIEWS.forEach(function (view) { VIEW_IDS[view.id] = 1; });
 
+var HABIT_ABOUT = {
+  scroll: "One long page: range, category filter, totals, the steps line, week and month comparisons, every habit, and category rollups.",
+  tabs: "Pinned, trends, workouts, and yes/no. The tab bar stays while the page under it swaps.",
+  split: "A habit list beside its streak, completion, sparkline, and day heatmap. On a phone the list fills the page until you pick one.",
+  bento: "A packed grid: steps, sleep, weight, water, category mix, a calendar, week and month comparisons, workouts, and every habit.",
+  table: "Category completion, then every habit in a tight table with a sparkline on the row.",
+  timeline: "The last 21 days as counts and a rail of what was logged each day.",
+  dashboard: "Completion, streak, steps, sleep, weight, category rollups, and workout totals.",
+  stack: "Trends, workouts, and yes/no. A closed section keeps a one-line total.",
+  magazine: "A short stat band, best and worst days, small charts, the steps line, and a dense habit index.",
+  calendar: "September through December, colored by how much of each day was done, and the habits for the day you tap."
+};
+VIEWS.forEach(function (view) { view.habitAbout = HABIT_ABOUT[view.id]; });
+
   var DATA = {
     prints: [
       { id: "ridge", name: "Ridge test", date: "2026-11-02", cat: "Test", status: "Done", grams: 18, hours: 2.4, material: "PLA", color: "Natural", note: "Reference standard. 0.2 mm, four walls." },
@@ -73,10 +87,11 @@
     month: "2026-12",
     day: "2026-12-06"
   };
-  var favs = [];
-  var viewFavs = [];
-  var paintingPreview = false;
-  var api = null;
+var favs = [];
+var viewFavs = [];
+var paintingPreview = false;
+var dataset = "habits";
+var api = null;
   var copyTimer = 0;
 
   function el(tag, className, text) {
@@ -473,28 +488,67 @@
     PARTS[viewId + ":" + partId] = { view: viewId, id: partId, name: name, about: about, draw: draw };
   }
 
-  function slot(host, viewId, partId) {
-    var key = viewId + ":" + partId;
-    var meta = PARTS[key];
-    var on = favs.indexOf(key) >= 0;
-    var wrap = el("div", "part" + (on ? " is-faved" : ""));
-    wrap.dataset.part = key;
-    var body = el("div", "part-body");
-    meta.draw(body);
-    var button = el("button", "fav" + (on ? " is-on" : ""));
-    button.type = "button";
-    button.innerHTML = heartMarkup(on);
-    button.setAttribute("aria-pressed", on ? "true" : "false");
-    button.setAttribute("aria-label", (on ? "Unfavorite " : "Favorite ") + meta.name + ", " + viewById(viewId).name);
-    button.addEventListener("click", function (event) {
-      event.stopPropagation();
-      toggleFav(key);
-    });
-    wrap.appendChild(body);
-    if (!paintingPreview) wrap.appendChild(button);
-    else wrap.classList.add("is-bare");
-    host.appendChild(wrap);
+function usingHabits() {
+  return dataset === "habits";
+}
+
+function partLabel(meta) {
+  return usingHabits() && meta.habitName ? meta.habitName : meta.name;
+}
+
+function partAbout(meta) {
+  return usingHabits() && meta.habitAbout ? meta.habitAbout : meta.about;
+}
+
+function partDraw(meta) {
+  if (usingHabits() && meta.drawHabit) return meta.drawHabit;
+  return meta.draw;
+}
+
+function viewAbout(view) {
+  return usingHabits() && view.habitAbout ? view.habitAbout : view.about;
+}
+
+function slot(host, viewId, partId) {
+  var key = viewId + ":" + partId;
+  var meta = PARTS[key];
+  if (!meta || !partDraw(meta)) return null;
+  var on = favs.indexOf(key) >= 0;
+  var wrap = el("div", "part" + (on ? " is-faved" : ""));
+  wrap.dataset.part = key;
+  if (usingHabits() && meta.tile) {
+    meta.tile.split(/\s+/).forEach(function (cls) { if (cls) wrap.classList.add(cls); });
   }
+  var body = el("div", "part-body");
+  partDraw(meta)(body);
+  var button = el("button", "fav" + (on ? " is-on" : ""));
+  button.type = "button";
+  button.innerHTML = heartMarkup(on);
+  button.setAttribute("aria-pressed", on ? "true" : "false");
+  button.setAttribute("aria-label", (on ? "Unfavorite " : "Favorite ") + partLabel(meta) + ", " + viewById(viewId).name);
+  button.addEventListener("click", function (event) {
+    event.stopPropagation();
+    toggleFav(key);
+  });
+  wrap.appendChild(body);
+  if (!paintingPreview) wrap.appendChild(button);
+  else wrap.classList.add("is-bare");
+  host.appendChild(wrap);
+  return wrap;
+}
+
+function defineHabit(viewId, partId, name, about, draw, tile) {
+  var key = viewId + ":" + partId;
+  var meta = PARTS[key];
+  if (!meta) {
+    meta = { view: viewId, id: partId, name: name, about: about, draw: draw };
+    PARTS[key] = meta;
+  }
+  meta.drawHabit = draw;
+  meta.habitName = name;
+  meta.habitAbout = about;
+  if (tile) meta.tile = tile;
+}
 
   function toggleViewFav(id) {
     if (!VIEW_IDS[id]) return;
@@ -992,19 +1046,30 @@
     body.appendChild(list);
   });
 
-  function drawScroll(host) {
-    ["header", "filter", "kpis", "line", "jobs", "spools"].forEach(function (id) { slot(host, "scroll", id); });
+function drawScroll(host) {
+  ["header", "filter", "kpis", "line"].forEach(function (id) { slot(host, "scroll", id); });
+  if (usingHabits()) slot(host, "scroll", "weeks");
+  ["jobs", "spools"].forEach(function (id) { slot(host, "scroll", id); });
+}
+function drawTabs(host) {
+  slot(host, "tabs", "tabbar");
+  if (usingHabits()) {
+    var tab = global.HabitViews ? HabitViews.tab() : "pinned";
+    if (tab === "trends") slot(host, "tabs", "spark");
+    else if (tab === "work") slot(host, "tabs", "bar");
+    else if (tab === "yes") slot(host, "tabs", "gauge");
+    else slot(host, "tabs", "list");
+    return;
   }
-  function drawTabs(host) {
-    slot(host, "tabs", "tabbar");
-    slot(host, "tabs", "header");
-    if (ui.tab === "jobs") slot(host, "tabs", "bar");
-    if (ui.tab === "spools") slot(host, "tabs", "gauge");
-    if (ui.tab === "spend") slot(host, "tabs", "spark");
-    slot(host, "tabs", "list");
-  }
-  function drawSplit(host) {
-    var grid = el("div", "split" + (ui.pane === "detail" ? " is-detail" : ""));
+  slot(host, "tabs", "header");
+  if (ui.tab === "jobs") slot(host, "tabs", "bar");
+  if (ui.tab === "spools") slot(host, "tabs", "gauge");
+  if (ui.tab === "spend") slot(host, "tabs", "spark");
+  slot(host, "tabs", "list");
+}
+function drawSplit(host) {
+  var detailOn = usingHabits() && global.HabitViews ? HabitViews.pane() === "detail" : ui.pane === "detail";
+  var grid = el("div", "split" + (detailOn ? " is-detail" : ""));
     var list = el("div", "split-list");
     var detail = el("div", "split-detail");
     slot(list, "split", "list");
@@ -1015,11 +1080,14 @@
     grid.appendChild(detail);
     host.appendChild(grid);
   }
-  function drawBento(host) {
-    var grid = el("div", "bento");
-    ["hero", "kpi", "spark", "donut", "heat", "card"].forEach(function (id) { slot(grid, "bento", id); });
-    host.appendChild(grid);
-  }
+function drawBento(host) {
+  var grid = el("div", "bento");
+  var ids = usingHabits()
+    ? ["line", "score", "sleep", "weight", "water", "donut", "heat", "week", "month", "best", "worst", "kpi", "streak", "done", "spark", "hero", "work", "pinned", "card"]
+    : ["hero", "kpi", "spark", "donut", "heat", "card"];
+  ids.forEach(function (id) { slot(grid, "bento", id); });
+  host.appendChild(grid);
+}
   function drawTable(host) {
     ["bars", "sort", "table"].forEach(function (id) { slot(host, "table", id); });
   }
@@ -1062,8 +1130,9 @@
       var value = sample.style.getPropertyValue(name);
       if (value) skin.style.setProperty(name, value);
     });
-    skin.style.fontFamily = sample.style.fontFamily || "";
-  }
+skin.style.fontFamily = sample.style.fontFamily || "";
+  skin.dataset.set = dataset;
+}
 
   function paintPicker() {
     Array.prototype.forEach.call(api.picker.children, function (wrap) {
@@ -1122,7 +1191,7 @@
       preview.appendChild(inner);
       var copy = el("div", "fav-copy");
       copy.appendChild(el("strong", null, view.name));
-      copy.appendChild(el("p", null, view.about));
+      copy.appendChild(el("p", null, viewAbout(view)));
       var remove = el("button", "fav-x", "Remove");
       remove.type = "button";
       remove.setAttribute("aria-label", "Unfavorite the " + view.name + " layout");
@@ -1157,14 +1226,14 @@
         var preview = el("div", "fav-preview");
         preview.setAttribute("aria-hidden", "true");
         var inner = el("div", "part-body");
-        meta.draw(inner);
+        partDraw(meta)(inner);
         preview.appendChild(inner);
         var copy = el("div", "fav-copy");
-        copy.appendChild(el("strong", null, meta.name));
-        copy.appendChild(el("p", null, meta.about));
+        copy.appendChild(el("strong", null, partLabel(meta)));
+        copy.appendChild(el("p", null, partAbout(meta)));
         var remove = el("button", "fav-x", "Remove");
         remove.type = "button";
-        remove.setAttribute("aria-label", "Unfavorite " + meta.name);
+        remove.setAttribute("aria-label", "Unfavorite " + partLabel(meta));
         remove.addEventListener("click", function () { toggleFav(key); });
         copy.appendChild(remove);
         item.appendChild(preview);
@@ -1181,7 +1250,9 @@
     if (!views.length && !liked.length) return "No layouts or parts are hearted yet.";
     var lines = [
       "Build a page from these Style Lab layouts.",
-      "The sample is one bench log: 3D-print jobs, filament spools, and spool orders.",
+      usingHabits()
+        ? "The sample is a habit log from Sep 1 to Dec 11, 2026: streaks, completion, steps, sleep, weight, and workouts."
+        : "The sample is one bench log: 3D-print jobs, filament spools, and spool orders.",
       "Use the current Style Lab colors, type, corners, and shadow.",
       ""
     ];
@@ -1189,7 +1260,7 @@
       lines.push("Liked layouts");
       views.forEach(function (id) {
         var view = viewById(id);
-        lines.push("- " + view.name + ": " + view.about);
+        lines.push("- " + view.name + ": " + viewAbout(view));
       });
       lines.push("");
     }
@@ -1201,7 +1272,7 @@
         lines.push(view.name);
         mine.forEach(function (key) {
           var meta = PARTS[key];
-          lines.push("- " + meta.name + ": " + meta.about);
+          lines.push("- " + partLabel(meta) + ": " + partAbout(meta));
         });
         lines.push("");
       });
@@ -1237,23 +1308,54 @@
     done();
   }
 
-  function paint() {
-    if (!api) return;
-    var scroll = api.stage.scrollTop;
-    applySkin();
-    paintPicker();
-    api.stage.textContent = "";
-    api.stage.appendChild(viewHead());
-    DRAW[ui.view](api.stage);
-    paintTray();
-    api.stage.scrollTop = scroll;
-  }
+function paintDataset() {
+  if (!api || !api.dataHabits) return;
+  var habits = usingHabits();
+  api.dataHabits.classList.toggle("is-on", habits);
+  api.dataBench.classList.toggle("is-on", !habits);
+  api.dataHabits.setAttribute("aria-pressed", habits ? "true" : "false");
+  api.dataBench.setAttribute("aria-pressed", habits ? "false" : "true");
+}
 
-  function mount(opts) {
-    api = opts;
-    favs = (opts.getFavs() || []).slice();
-    viewFavs = (opts.getViewFavs() || []).slice();
-    ui.view = VIEW_IDS[opts.getView()] ? opts.getView() : "scroll";
+function chooseDataset(id) {
+  var next = id === "bench" ? "bench" : "habits";
+  if (dataset === next) return;
+  dataset = next;
+  if (api.setDataset) api.setDataset(next);
+  if (api.stage) api.stage.scrollTop = 0;
+  paint();
+}
+
+function paint() {
+  if (!api) return;
+  if (api.getDataset) dataset = api.getDataset() === "bench" ? "bench" : "habits";
+  var scroll = api.stage.scrollTop;
+  applySkin();
+  paintPicker();
+  paintDataset();
+  api.stage.textContent = "";
+  api.stage.appendChild(viewHead());
+  if (usingHabits() && (!global.HabitViews || !HabitViews.ready())) {
+    var msg = global.HabitViews && HabitViews.failed()
+      ? "The habit log didn’t load. Switch to the bench log."
+      : "Loading the habit log…";
+    api.stage.appendChild(el("p", "lay-deck", msg));
+    if (global.HabitViews && !HabitViews.failed()) HabitViews.whenReady(paint);
+  } else {
+    DRAW[ui.view](api.stage);
+  }
+  paintTray();
+  api.stage.scrollTop = scroll;
+}
+
+function mount(opts) {
+  api = opts;
+  favs = (opts.getFavs() || []).slice();
+  viewFavs = (opts.getViewFavs() || []).slice();
+  ui.view = VIEW_IDS[opts.getView()] ? opts.getView() : "scroll";
+  dataset = opts.getDataset && opts.getDataset() === "bench" ? "bench" : "habits";
+  if (opts.dataHabits) opts.dataHabits.addEventListener("click", function () { chooseDataset("habits"); });
+  if (opts.dataBench) opts.dataBench.addEventListener("click", function () { chooseDataset("bench"); });
     opts.picker.textContent = "";
     opts.picker.setAttribute("role", "radiogroup");
     VIEWS.forEach(function (view) {
@@ -1318,6 +1420,7 @@
     refresh: refresh,
     cleanFavs: cleanFavs,
     cleanViewFavs: cleanViewFavs,
+    defineHabit: defineHabit,
     views: VIEW_IDS,
     brief: brief
   };

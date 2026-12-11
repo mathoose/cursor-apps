@@ -2516,6 +2516,7 @@
           updatedAt = theirs.updatedAt;
           question = theirs.question || question;
         }
+        var newer = String(theirs.updatedAt || "") > String(mine.updatedAt || "");
         return {
           version: 1,
           app: "style-lab",
@@ -2523,7 +2524,9 @@
           question: question,
           current: current,
           looks: looks.slice(-24),
-          layoutView: cleanLayoutView(String(theirs.updatedAt || "") > String(mine.updatedAt || "") ? theirs.layoutView : mine.layoutView),
+          themesSeeded: !!(mine.themesSeeded || theirs.themesSeeded),
+          layoutData: cleanLayoutData(newer ? theirs.layoutData : mine.layoutData),
+          layoutView: cleanLayoutView(newer ? theirs.layoutView : mine.layoutView),
           layoutFavs: cleanLayoutFavs((mine.layoutFavs || []).concat(theirs.layoutFavs || [])),
           layoutViewFavs: cleanLayoutViewFavs((mine.layoutViewFavs || []).concat(theirs.layoutViewFavs || [])),
         };
@@ -2538,6 +2541,10 @@
 
   function cleanLayoutView(id) {
     return STYLE_LAB_LAYOUT_VIEWS[id] ? id : "scroll";
+  }
+
+  function cleanLayoutData(id) {
+    return id === "bench" ? "bench" : "habits";
   }
 
   function cleanLayoutFavs(list) {
@@ -2657,6 +2664,8 @@
       layoutView: cleanLayoutView(data.layoutView),
       layoutFavs: cleanLayoutFavs(data.layoutFavs),
       layoutViewFavs: cleanLayoutViewFavs(data.layoutViewFavs),
+      layoutData: cleanLayoutData(data.layoutData),
+      themesSeeded: data.themesSeeded === true,
     };
   }
 
