@@ -538,6 +538,7 @@ dialog.lightbox img {
   flex: 1;
   min-height: 0;
   display: flex;
+  background: #f4efe4;
 }
 .drawer-stage[hidden] { display: none !important; }
 #drawer-canvas {
@@ -545,6 +546,7 @@ dialog.lightbox img {
   height: 100%;
   display: block;
   touch-action: none;
+  background: #f4efe4;
 }
 .view-tools {
   position: absolute;
@@ -554,18 +556,18 @@ dialog.lightbox img {
   gap: 6px;
   z-index: 2;
 }
-.view-tools button, .palette button {
+.view-tools button, .drawer-sheet .palette button {
   min-height: 40px;
   min-width: 40px;
   padding: 6px 10px;
   border-radius: 999px;
-  border: 1px solid var(--cyan-dim);
-  background: rgba(7, 11, 16, 0.88);
-  color: #d8fbff;
+  border: 1.5px solid #3a3228;
+  background: rgba(244, 239, 228, 0.94);
+  color: #3a3228;
   font-size: 0.75rem;
   font-weight: 750;
 }
-.view-tools button[aria-pressed="true"] { background: var(--cyan); color: #041014; }
+.view-tools button[aria-pressed="true"] { background: #3a3228; color: #f6f0e4; }
 .view-status, .view-warn {
   position: absolute;
   left: 8px;
@@ -574,10 +576,10 @@ dialog.lightbox img {
   margin: 0;
   pointer-events: none;
 }
-.view-status { top: 8px; color: #9af6ff; font-family: var(--mono); font-size: 0.68rem; }
+.view-status { top: 8px; color: #3a3228; font-family: var(--mono); font-size: 0.68rem; }
 .view-warn {
   top: 28px;
-  color: #ffd089;
+  color: #8a4b2f;
   font-size: 0.72rem;
 }
 .drawer-sheet {
@@ -590,9 +592,17 @@ dialog.lightbox img {
   overflow: auto;
   padding: 10px;
   border-radius: 16px;
-  background: rgba(7, 11, 16, 0.96);
-  border: 1px solid var(--cyan-dim);
+  background: rgba(246, 240, 228, 0.97);
+  border: 1.5px solid #3a3228;
+  color: #2c241c;
 }
+.drawer-sheet .note, .drawer-sheet .meta, .drawer-sheet .field span { color: #5c5346; }
+.drawer-sheet .field input, .drawer-sheet .field select {
+  background: #fffaf2;
+  color: #2c241c;
+  border-color: #3a3228;
+}
+.drawer-sheet .primary { background: #3a3228; color: #f6f0e4; border-color: transparent; }
 .drawer-sheet[hidden] { display: none !important; }
 .palette { display: flex; flex-wrap: wrap; gap: 6px; }
 .palette button { min-width: 72px; }
