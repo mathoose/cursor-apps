@@ -800,21 +800,54 @@ main {
   padding: 2px 2px 8px;
   margin: 0 0 8px;
 }
-.layout-pick {
+.layout-pick-wrap {
   flex: none;
-  min-height: var(--tap);
-  padding: 0 14px;
+  display: flex;
+  align-items: center;
   border-radius: 999px;
   border: 1.5px solid var(--lab-line);
   background: #fff;
-  font-weight: 650;
-  font-size: 0.9rem;
+  color: var(--lab-ink);
 }
-.layout-pick.is-on {
+.layout-pick-wrap.is-on {
   background: var(--lab-ink);
   color: var(--lab-bg);
   border-color: var(--lab-ink);
 }
+.layout-pick {
+  min-height: var(--tap);
+  padding: 0 2px 0 14px;
+  background: transparent;
+  font-weight: 650;
+  font-size: 0.9rem;
+  color: inherit;
+}
+.layout-heart {
+  width: 40px;
+  height: var(--tap);
+  display: grid;
+  place-items: center;
+  color: var(--lab-muted);
+  padding-right: 4px;
+}
+.layout-heart svg { width: 16px; height: 16px; }
+.layout-pick-wrap.is-on .layout-heart { color: var(--lab-bg); }
+.layout-heart.is-on,
+.layout-pick-wrap.is-on .layout-heart.is-on { color: var(--lab-accent); }
+.layout-view-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.layout-view-name {
+  margin: 0;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+  min-width: 0;
+}
+.part.is-bare { grid-template-columns: minmax(0, 1fr); }
 .layout-skin {
   --bg: #f4ebe3;
   --surface: #fffaf6;
@@ -1179,6 +1212,7 @@ main {
   background: var(--bg);
   pointer-events: none;
 }
+.fav-preview-view { height: 128px; }
 .fav-copy p { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
 .fav-x {
   margin-top: 6px;
@@ -1198,6 +1232,7 @@ main {
 }
 .fav-empty { margin: 8px 0 0; color: var(--muted); }
 .layout-pick:focus-visible,
+.layout-heart:focus-visible,
 .copy-fav:focus-visible {
   outline: 2px solid var(--lab-ink);
   outline-offset: 2px;

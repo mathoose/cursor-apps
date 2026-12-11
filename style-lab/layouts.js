@@ -1,16 +1,16 @@
 /* Style Lab layouts. One bench log, ten arrangements. Favorites live in style-lab-v1. */
 (function (global) {
   var VIEWS = [
-    { id: "scroll", chip: "Scroll", name: "Long scroll" },
-    { id: "tabs", chip: "Tabs", name: "Tabs" },
-    { id: "split", chip: "Split", name: "Sidebar and detail" },
-    { id: "bento", chip: "Bento", name: "Card grid" },
-    { id: "table", chip: "Table", name: "Dense table" },
-    { id: "timeline", chip: "Timeline", name: "Timeline" },
-    { id: "dashboard", chip: "Board", name: "Dashboard" },
-    { id: "stack", chip: "Stack", name: "Stacked sections" },
-    { id: "magazine", chip: "Magazine", name: "Magazine" },
-    { id: "calendar", chip: "Calendar", name: "Calendar" }
+    { id: "scroll", chip: "Scroll", name: "Long scroll", about: "One long page: a header, filters, totals, a weekly line, then job cards and spools." },
+    { id: "tabs", chip: "Tabs", name: "Tabs", about: "Jobs, spools, and spend as tabs. The tab bar stays while the page under it swaps." },
+    { id: "split", chip: "Split", name: "Sidebar and detail", about: "A job list beside its detail. On a phone the list fills the page and a job opens the detail." },
+    { id: "bento", chip: "Bento", name: "Card grid", about: "A mixed grid: a large card, small tiles for a total, a sparkline, a donut, and a calendar, then another card." },
+    { id: "table", chip: "Table", name: "Dense table", about: "A bar chart of hours, then a tight table you sort by column." },
+    { id: "timeline", chip: "Timeline", name: "Timeline", about: "A date range, a thin weekly sparkline, and jobs on a vertical rail." },
+    { id: "dashboard", chip: "Board", name: "Dashboard", about: "KPI tiles, a weekly line, a material donut, category bars, and a filament gauge." },
+    { id: "stack", chip: "Stack", name: "Stacked sections", about: "Sections stacked on one page. Opening one shows its chart and closes the others." },
+    { id: "magazine", chip: "Magazine", name: "Magazine", about: "A full-width hero, a deck, three large figures, a chart feature, and a short row of other jobs." },
+    { id: "calendar", chip: "Calendar", name: "Calendar", about: "A month grid filled by how much filament each day used, and the jobs for the day you tap." }
   ];
 
   var VIEW_IDS = {};
@@ -74,6 +74,8 @@
     day: "2026-12-06"
   };
   var favs = [];
+  var viewFavs = [];
+  var paintingPreview = false;
   var api = null;
   var copyTimer = 0;
 
@@ -489,8 +491,20 @@
       toggleFav(key);
     });
     wrap.appendChild(body);
-    wrap.appendChild(button);
+    if (!paintingPreview) wrap.appendChild(button);
+    else wrap.classList.add("is-bare");
     host.appendChild(wrap);
+  }
+
+  function toggleViewFav(id) {
+    if (!VIEW_IDS[id]) return;
+    var next = viewFavs.slice();
+    var at = next.indexOf(id);
+    if (at >= 0) next.splice(at, 1);
+    else next.push(id);
+    viewFavs = next;
+    api.setViewFavs(next.slice());
+    paint();
   }
 
   function toggleFav(key) {
@@ -1052,22 +1066,86 @@
   }
 
   function paintPicker() {
-    Array.prototype.forEach.call(api.picker.children, function (button) {
-      var on = button.dataset.view === ui.view;
-      button.classList.toggle("is-on", on);
-      button.setAttribute("aria-checked", on ? "true" : "false");
+    Array.prototype.forEach.call(api.picker.children, function (wrap) {
+      var id = wrap.dataset.view;
+      var on = id === ui.view;
+      var liked = viewFavs.indexOf(id) >= 0;
+      var view = viewById(id);
+      wrap.classList.toggle("is-on", on);
+      var radio = wrap.querySelector(".layout-pick");
+      radio.setAttribute("aria-checked", on ? "true" : "false");
+      var heart = wrap.querySelector(".layout-heart");
+      heart.classList.toggle("is-on", liked);
+      heart.innerHTML = heartMarkup(liked);
+      heart.setAttribute("aria-pressed", liked ? "true" : "false");
+      heart.setAttribute("aria-label", (liked ? "Unfavorite the " : "Favorite the ") + view.name + " layout");
     });
+  }
+
+  function viewHead() {
+    var view = viewById(ui.view);
+    var liked = viewFavs.indexOf(ui.view) >= 0;
+    var head = el("div", "layout-view-head");
+    head.appendChild(el("h3", "layout-view-name", view.name));
+    var heart = el("button", "fav" + (liked ? " is-on" : ""));
+    heart.type = "button";
+    heart.innerHTML = heartMarkup(liked);
+    heart.setAttribute("aria-pressed", liked ? "true" : "false");
+    heart.setAttribute("aria-label", (liked ? "Unfavorite the " : "Favorite the ") + view.name + " layout");
+    heart.addEventListener("click", function () { toggleViewFav(ui.view); });
+    head.appendChild(heart);
+    return head;
+  }
+
+  function likedParts() {
+    return favs.filter(function (key) { return PARTS[key]; });
+  }
+
+  function likedViews() {
+    return viewFavs.filter(function (id) { return VIEW_IDS[id]; });
+  }
+
+  function paintViewFavs(tray) {
+    var mine = likedViews();
+    if (!mine.length) return;
+    var group = el("section", "fav-group");
+    group.appendChild(el("h4", "fav-view", "Liked layouts"));
+    mine.forEach(function (id) {
+      var view = viewById(id);
+      var item = el("article", "fav-item");
+      var preview = el("div", "fav-preview fav-preview-view");
+      preview.setAttribute("aria-hidden", "true");
+      var inner = el("div", "part-body");
+      paintingPreview = true;
+      try { DRAW[id](inner); }
+      finally { paintingPreview = false; }
+      preview.appendChild(inner);
+      var copy = el("div", "fav-copy");
+      copy.appendChild(el("strong", null, view.name));
+      copy.appendChild(el("p", null, view.about));
+      var remove = el("button", "fav-x", "Remove");
+      remove.type = "button";
+      remove.setAttribute("aria-label", "Unfavorite the " + view.name + " layout");
+      remove.addEventListener("click", function () { toggleViewFav(id); });
+      copy.appendChild(remove);
+      item.appendChild(preview);
+      item.appendChild(copy);
+      group.appendChild(item);
+    });
+    tray.appendChild(group);
   }
 
   function paintTray() {
     var tray = api.tray;
     tray.textContent = "";
-    var count = api.count;
-    count.textContent = favs.length ? String(favs.length) : "";
-    if (!favs.length) {
-      tray.appendChild(el("p", "fav-empty", "Heart a header, a chart, a card, or a list. Liked parts collect here."));
+    var parts = likedParts();
+    var views = likedViews();
+    api.count.textContent = (views.length + parts.length) ? String(views.length + parts.length) : "";
+    if (!views.length && !parts.length) {
+      tray.appendChild(el("p", "fav-empty", "Heart a layout, or a header, a chart, a card, or a list. They collect here."));
       return;
     }
+    paintViewFavs(tray);
     VIEWS.forEach(function (view) {
       var mine = favs.filter(function (key) { return key.indexOf(view.id + ":") === 0 && PARTS[key]; });
       if (!mine.length) return;
@@ -1098,30 +1176,42 @@
   }
 
   function brief() {
-    var liked = favs.filter(function (key) { return PARTS[key]; });
-    if (!liked.length) return "No layout parts are favorited yet.";
+    var views = likedViews();
+    var liked = likedParts();
+    if (!views.length && !liked.length) return "No layouts or parts are hearted yet.";
     var lines = [
-      "Build a page from these Style Lab layout parts.",
+      "Build a page from these Style Lab layouts.",
       "The sample is one bench log: 3D-print jobs, filament spools, and spool orders.",
       "Use the current Style Lab colors, type, corners, and shadow.",
       ""
     ];
-    VIEWS.forEach(function (view) {
-      var mine = liked.filter(function (key) { return key.indexOf(view.id + ":") === 0; });
-      if (!mine.length) return;
-      lines.push(view.name);
-      mine.forEach(function (key) {
-        var meta = PARTS[key];
-        lines.push("- " + meta.name + ": " + meta.about);
+    if (views.length) {
+      lines.push("Liked layouts");
+      views.forEach(function (id) {
+        var view = viewById(id);
+        lines.push("- " + view.name + ": " + view.about);
       });
       lines.push("");
-    });
+    }
+    if (liked.length) {
+      lines.push("Liked parts");
+      VIEWS.forEach(function (view) {
+        var mine = liked.filter(function (key) { return key.indexOf(view.id + ":") === 0; });
+        if (!mine.length) return;
+        lines.push(view.name);
+        mine.forEach(function (key) {
+          var meta = PARTS[key];
+          lines.push("- " + meta.name + ": " + meta.about);
+        });
+        lines.push("");
+      });
+    }
     return lines.join("\n").trim();
   }
 
   function copyFavs() {
     var text = brief();
-    var empty = !favs.filter(function (key) { return PARTS[key]; }).length;
+    var empty = !likedViews().length && !likedParts().length;
     function done() {
       api.status.textContent = empty ? "Copied. Nothing is hearted yet." : "Copied. Paste it into a design chat.";
       global.clearTimeout(copyTimer);
@@ -1153,8 +1243,7 @@
     applySkin();
     paintPicker();
     api.stage.textContent = "";
-    var heading = el("h3", "sr-only", viewById(ui.view).name);
-    api.stage.appendChild(heading);
+    api.stage.appendChild(viewHead());
     DRAW[ui.view](api.stage);
     paintTray();
     api.stage.scrollTop = scroll;
@@ -1163,13 +1252,15 @@
   function mount(opts) {
     api = opts;
     favs = (opts.getFavs() || []).slice();
+    viewFavs = (opts.getViewFavs() || []).slice();
     ui.view = VIEW_IDS[opts.getView()] ? opts.getView() : "scroll";
     opts.picker.textContent = "";
     opts.picker.setAttribute("role", "radiogroup");
     VIEWS.forEach(function (view) {
+      var wrap = el("div", "layout-pick-wrap");
+      wrap.dataset.view = view.id;
       var button = el("button", "layout-pick", view.chip);
       button.type = "button";
-      button.dataset.view = view.id;
       button.setAttribute("role", "radio");
       button.setAttribute("title", view.name);
       button.addEventListener("click", function () {
@@ -1179,7 +1270,16 @@
         api.setView(view.id);
         paint();
       });
-      opts.picker.appendChild(button);
+      var heart = el("button", "layout-heart");
+      heart.type = "button";
+      heart.innerHTML = heartMarkup(false);
+      heart.addEventListener("click", function (event) {
+        event.stopPropagation();
+        toggleViewFav(view.id);
+      });
+      wrap.appendChild(button);
+      wrap.appendChild(heart);
+      opts.picker.appendChild(wrap);
     });
     opts.copyBtn.addEventListener("click", copyFavs);
   }
@@ -1201,10 +1301,23 @@
     return out.slice(0, 80);
   }
 
+  function cleanViewFavs(list) {
+    if (!Array.isArray(list)) return [];
+    var seen = {};
+    var out = [];
+    list.forEach(function (id) {
+      if (!VIEW_IDS[id] || seen[id]) return;
+      seen[id] = 1;
+      out.push(id);
+    });
+    return out.slice(0, 10);
+  }
+
   global.StyleLayouts = {
     mount: mount,
     refresh: refresh,
     cleanFavs: cleanFavs,
+    cleanViewFavs: cleanViewFavs,
     views: VIEW_IDS,
     brief: brief
   };
