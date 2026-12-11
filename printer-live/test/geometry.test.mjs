@@ -50,6 +50,22 @@ G.profileSlopeDeg().forEach(function (deg) {
 const bin = { x: 0, y: 0, w: 2, h: 1, u: 6, divX: 2, divY: 0, label: false, scoop: false };
 assert.equal(G.binFits(plan, bin), true);
 assert.equal(G.binFileStem(bin), "2x1x6u_div2");
+assert.equal(G.cellsForMm(150), 3);
+assert.equal(G.unitsForMm(150), 21);
+assert.equal(G.fitsTwoDeep(300, 150, 0.5), true);
+const tall = G.planDrawer({ name: "Tall", width: 300, depth: 300, height: 300, clearance: 0.5, bed: "smaller", bedMargin: 5 });
+assert.equal(tall.ok, true);
+const lower = G.placeBin(tall, [], { x: 0, y: 0, w: 1, h: 3, u: 21, snap: true }, null);
+assert.equal(lower.ok, true, lower.warning);
+const upper = G.placeBin(tall, [lower.bin], { x: 0, y: 0, w: 1, h: 3, u: 21, snap: true }, null);
+assert.equal(upper.ok, true, upper.warning);
+assert.equal(upper.bin.z, 21);
+const third = G.placeBin(tall, [lower.bin, upper.bin], { x: 0, y: 0, w: 1, h: 3, u: 21, snap: true }, null);
+assert.equal(third.ok, false);
+assert.match(third.warning, /300 mm/);
+const beside = G.placeBin(tall, [lower.bin], { x: 0, y: 3, w: 1, h: 3, u: 21, snap: true }, null);
+assert.equal(beside.ok, true, beside.warning);
+assert.equal(beside.bin.z, 0);
 assert.equal(G.binsOverlap([bin], { x: 1, y: 0, w: 1, h: 1 }), true);
 assert.equal(G.binsOverlap([bin], { x: 2, y: 0, w: 1, h: 1 }), false);
 

@@ -5,18 +5,29 @@
   var KEY = "printer-live-drawers-v1";
   var G = window.DrawerGeometry;
   var state = load();
-  var step = "measure";
+  var step = "view";
   var selection = null;
   var built = null;
   var previewCtl = null;
+  var showJoints = true;
+  var sheet = "";
+  var pending = null;
+  var selectedBin = null;
+  var viewApi = null;
 
   function load() {
     try {
       var parsed = JSON.parse(localStorage.getItem(KEY) || "");
-      if (parsed && Array.isArray(parsed.drawers) && parsed.drawers.length) return parsed;
+      if (parsed && Array.isArray(parsed.drawers) && parsed.drawers.length) {
+        if (!Array.isArray(parsed.library)) parsed.library = [];
+        parsed.drawers.forEach(function (drawer) {
+          (drawer.bins || []).forEach(function (bin) { if (bin.z == null) bin.z = 0; });
+        });
+        return parsed;
+      }
     } catch (e) { /* fresh */ }
     var first = blank("Example");
-    return { version: 1, activeId: first.id, drawers: [first] };
+    return { version: 1, activeId: first.id, drawers: [first], library: [] };
   }
   function blank(name) {
     return {
@@ -31,12 +42,15 @@
       align: "even",
       filler: "half",
       puzzleFit: 1,
-      bins: name === "Example" ? [{ x: 0, y: 0, w: 2, h: 1, u: 6, divX: 2, divY: 0, label: false, scoop: false }] : [],
+      bins: name === "Example" ? [
+        { x: 2, y: 1, w: 2, h: 2, u: 4, z: 0, divX: 2, divY: 0, label: false, scoop: false },
+        { x: 2, y: 1, w: 2, h: 2, u: 4, z: 4, divX: 0, divY: 0, label: false, scoop: false }
+      ] : [],
       printed: {}
     };
   }
   function save() {
-    var payload = { version: 1, app: "printer-live", activeId: state.activeId, drawers: state.drawers };
+    var payload = { version: 1, app: "printer-live", activeId: state.activeId, drawers: state.drawers, library: state.library || [] };
     localStorage.setItem(KEY, JSON.stringify(payload));
   }
   function active() {
@@ -102,15 +116,159 @@
 
   function render() {
     var root = document.getElementById("drawer-body");
-    if (!root || document.getElementById("panel-drawer").hidden) return;
+    var stage = document.getElementById("drawer-stage");
+    if (!root || !stage || document.getElementById("panel-drawer").hidden) return;
     var drawer = active();
     var model = plan();
+    var viewing = step === "view";
+    stage.hidden = !viewing;
+    root.hidden = viewing;
+    if (viewing) {
+      paintView(drawer, model);
+      return;
+    }
     if (step === "measure") root.innerHTML = measureHtml(drawer, model);
-    else if (step === "plates") root.innerHTML = platesHtml(drawer, model);
-    else if (step === "bins") root.innerHTML = binsHtml(drawer, model);
     else if (step === "files") root.innerHTML = filesHtml(drawer, model);
     else root.innerHTML = listHtml(drawer, model);
     if (step === "files" && built && built.drawerId === drawer.id) mountPreview(built.files[0]);
+  }
+
+  function libraryTypes() {
+    return G.defaultLibrary().concat(state.library || []);
+  }
+
+  function paintView(drawer, model) {
+    var stacked = (drawer.bins || []).filter(function (bin) { return (bin.z || 0) > 0; }).length;
+    var status = document.getElementById("drawer-status");
+    var warn = document.getElementById("drawer-warn");
+    if (status) {
+      status.textContent = model.ok
+        ? model.pieces.length + " plates · " + (drawer.bins || []).length + " bins · " + stacked + " stacked"
+        : model.errors[0];
+    }
+    var overflow = "";
+    if (model.ok) {
+      (drawer.bins || []).forEach(function (bin) {
+        if ((bin.z || 0) + bin.u > model.maxUnits) overflow = "A stack is taller than the " + drawer.height + " mm drawer.";
+      });
+    }
+    if (pending) overflow = overflow || ("Tap the drawer to place " + pending.w + "×" + pending.h + " · " + pending.u + "u");
+    if (warn) {
+      warn.hidden = !overflow;
+      warn.textContent = overflow;
+    }
+    paintSheet(drawer, model);
+    ensureView(drawer, model);
+  }
+
+  function paintSheet(drawer, model) {
+    var el = document.getElementById("drawer-sheet");
+    if (!el) return;
+    if (!sheet) {
+      el.hidden = true;
+      el.innerHTML = "";
+      return;
+    }
+    el.hidden = false;
+    if (sheet === "library") el.innerHTML = libraryHtml();
+    else if (sheet === "height") el.innerHTML = heightHtml();
+    else if (sheet === "custom") el.innerHTML = customHtml();
+    else if (sheet === "edit") el.innerHTML = editHtml(drawer, model);
+  }
+
+  function libraryHtml() {
+    var buttons = libraryTypes().map(function (type) {
+      return '<button type="button" data-type="' + esc(type.id) + '">' + esc(type.name) + "<small> " + esc(type.mm || (type.w + "×" + type.h)) + "</small></button>";
+    }).join("");
+    return '<p class="note">Pick a footprint, then set the height.</p><div class="palette">' + buttons +
+      '<button type="button" data-act="custom">+</button></div><div class="row-actions"><button type="button" data-act="close-sheet">Close</button></div>';
+  }
+
+  function heightHtml() {
+    var mm = (pending && pending.u ? pending.u : 6) * G.UNIT;
+    return '<p class="note">' + esc(pending.name || "Bin") + " · how tall?</p>" +
+      field("Units (7 mm)", num("units", pending.u || 6, "1", "2")) +
+      '<p class="meta" id="height-mm">' + mm + " mm</p>" +
+      '<div class="row-actions"><button type="button" class="primary" data-act="confirm-height">Place</button><button type="button" data-act="close-sheet">Cancel</button></div>';
+  }
+
+  function customHtml() {
+    return '<p class="note">New bin type</p><div class="grid-2">' +
+      field("Name", '<input name="type-name" value="Custom">') +
+      field("Length cells", num("type-w", 2, "1", "1")) +
+      field("Width cells", num("type-h", 1, "1", "1")) +
+      field("Default height units", num("type-u", 6, "1", "2")) +
+      field("Dividers X", num("type-dx", 0, "1", "0")) +
+      field("Dividers Y", num("type-dy", 0, "1", "0")) +
+      "</div>" +
+      '<label class="check"><input type="checkbox" name="type-label"><span>Label tab</span></label>' +
+      '<label class="check"><input type="checkbox" name="type-scoop"><span>Front scoop</span></label>' +
+      '<div class="row-actions"><button type="button" class="primary" data-act="save-type">Save type</button><button type="button" data-act="close-sheet">Cancel</button></div>';
+  }
+
+  function editHtml(drawer) {
+    var bin = drawer.bins[selectedBin];
+    if (!bin) return "";
+    return '<p class="note">Edit bin · ' + ((bin.z || 0) * G.UNIT) + " mm off the plate</p><div class=\"grid-2\">" +
+      field("Length cells", num("edit-w", bin.w, "1", "1")) +
+      field("Width cells", num("edit-h", bin.h, "1", "1")) +
+      field("Height units", num("edit-u", bin.u, "1", "2")) +
+      field("Dividers X", num("edit-dx", bin.divX || 0, "1", "0")) +
+      field("Dividers Y", num("edit-dy", bin.divY || 0, "1", "0")) +
+      "</div>" +
+      '<p class="meta" id="edit-mm">' + (bin.u * G.UNIT) + " mm tall</p>" +
+      '<label class="check"><input type="checkbox" name="edit-label"' + (bin.label ? " checked" : "") + '><span>Label tab</span></label>' +
+      '<label class="check"><input type="checkbox" name="edit-scoop"' + (bin.scoop ? " checked" : "") + '><span>Front scoop</span></label>' +
+      '<div class="row-actions"><button type="button" class="primary" data-act="save-edit">Save</button><button type="button" data-act="duplicate">Duplicate</button><button type="button" data-act="delete-bin">Delete</button><button type="button" data-act="close-sheet">Close</button></div>';
+  }
+
+  function ensureView(drawer, model) {
+    var canvas = document.getElementById("drawer-canvas");
+    if (!canvas) return;
+    var opts = { bins: drawer.bins || [], showJoints: showJoints, selected: selectedBin, resetCamera: false };
+    if (viewApi) {
+      viewApi.update(model, opts);
+      return;
+    }
+    if (viewApi === 0) return;
+    viewApi = 0;
+    import("./drawer-view.mjs").then(function (mod) {
+      viewApi = mod.createDrawerView(canvas, { onPick: onPick });
+      opts.resetCamera = true;
+      viewApi.update(plan(), opts);
+    }).catch(function () {
+      viewApi = null;
+      toast("3D view could not load");
+    });
+  }
+
+  function onPick(hit) {
+    var drawer = active();
+    var model = plan();
+    if (!hit) return;
+    if (pending && (hit.kind === "cell" || hit.kind === "bin")) {
+      var origin = hit.kind === "bin" ? drawer.bins[hit.index] : hit;
+      var draft = {
+        x: origin.x, y: origin.y, w: pending.w, h: pending.h, u: pending.u,
+        divX: pending.divX || 0, divY: pending.divY || 0,
+        label: !!pending.label, scoop: !!pending.scoop, typeId: pending.typeId || "", snap: true
+      };
+      var placed = G.placeBin(model, drawer.bins, draft, null);
+      if (!placed.ok) { toast(placed.warning); return; }
+      drawer.bins.push(placed.bin);
+      pending = null;
+      sheet = "";
+      built = null;
+      save();
+      if (placed.warning) toast(placed.warning);
+      render();
+      return;
+    }
+    if (hit.kind === "bin") {
+      selectedBin = hit.index;
+      sheet = "edit";
+      render();
+    }
   }
 
   function measureHtml(drawer, model) {
@@ -313,9 +471,13 @@
       var group = groups[stem];
       var file = "Drawer-" + G.safeName(drawer.name) + "_Bin_" + stem + ".stl";
       var label = "Drawer-" + drawer.name + " Bin " + stem;
+      var stackedQty = 0;
+      (drawer.bins || []).forEach(function (bin) {
+        if (G.binFileStem(bin) === stem && (bin.z || 0) > 0) stackedQty += 1;
+      });
       items.push({
         key: "bin:" + stem,
-        label: "Bin " + stem,
+        label: "Bin " + stem + (stackedQty ? " · " + stackedQty + " stacked" : ""),
         file: file,
         qty: group.qty,
         minutes: G.estimateBinMinutes(group.bin),
@@ -626,6 +788,130 @@
       if (note) note.textContent = "Preview could not load.";
     });
   }
+
+  document.getElementById("view-reset").addEventListener("click", function () {
+    if (viewApi && viewApi.reset) viewApi.reset();
+  });
+  document.getElementById("view-joints").addEventListener("click", function (e) {
+    showJoints = !showJoints;
+    e.currentTarget.setAttribute("aria-pressed", showJoints ? "true" : "false");
+    if (viewApi && viewApi.setJoints) viewApi.setJoints(showJoints);
+  });
+  document.getElementById("view-add").addEventListener("click", function () {
+    sheet = sheet === "library" ? "" : "library";
+    pending = null;
+    render();
+  });
+  var sheetEl = document.getElementById("drawer-sheet");
+  sheetEl.addEventListener("input", function (e) {
+    if (e.target.name === "units") {
+      var mm = document.getElementById("height-mm");
+      if (mm) mm.textContent = (Number(e.target.value) || 0) * G.UNIT + " mm";
+    }
+    if (e.target.name === "edit-u") {
+      var line = document.getElementById("edit-mm");
+      if (line) line.textContent = (Number(e.target.value) || 0) * G.UNIT + " mm tall";
+    }
+  });
+  sheetEl.addEventListener("click", function (e) {
+    var drawer = active();
+    var model = plan();
+    var act = e.target.closest("[data-act]");
+    var typeBtn = e.target.closest("[data-type]");
+    if (typeBtn) {
+      var type = libraryTypes().filter(function (item) { return item.id === typeBtn.getAttribute("data-type"); })[0];
+      if (!type) return;
+      pending = {
+        name: type.name, w: type.w, h: type.h, u: type.u || 6,
+        divX: type.divX || 0, divY: type.divY || 0,
+        label: !!type.label, scoop: !!type.scoop, typeId: type.id
+      };
+      sheet = "height";
+      render();
+      return;
+    }
+    if (!act) return;
+    var name = act.getAttribute("data-act");
+    if (name === "close-sheet") {
+      sheet = "";
+      pending = null;
+      render();
+    } else if (name === "custom") {
+      sheet = "custom";
+      render();
+    } else if (name === "confirm-height") {
+      pending.u = Math.max(2, Number(sheetEl.querySelector("[name=units]").value) || 2);
+      sheet = "";
+      render();
+      toast("Tap the drawer to place it");
+    } else if (name === "save-type") {
+      var type = {
+        id: "c" + Date.now().toString(36),
+        name: sheetEl.querySelector("[name=type-name]").value || "Custom",
+        w: Math.max(1, Number(sheetEl.querySelector("[name=type-w]").value) || 1),
+        h: Math.max(1, Number(sheetEl.querySelector("[name=type-h]").value) || 1),
+        u: Math.max(2, Number(sheetEl.querySelector("[name=type-u]").value) || 6),
+        divX: Number(sheetEl.querySelector("[name=type-dx]").value) || 0,
+        divY: Number(sheetEl.querySelector("[name=type-dy]").value) || 0,
+        label: !!sheetEl.querySelector("[name=type-label]").checked,
+        scoop: !!sheetEl.querySelector("[name=type-scoop]").checked,
+        custom: true,
+        mm: ""
+      };
+      type.mm = (type.w * G.PITCH) + "×" + (type.h * G.PITCH);
+      state.library = state.library || [];
+      state.library.push(type);
+      pending = { name: type.name, w: type.w, h: type.h, u: type.u, divX: type.divX, divY: type.divY, label: type.label, scoop: type.scoop, typeId: type.id };
+      sheet = "height";
+      save();
+      render();
+    } else if (name === "save-edit" && selectedBin != null) {
+      var prev = drawer.bins[selectedBin];
+      var draft = {
+        x: prev.x, y: prev.y,
+        w: Math.max(1, Number(sheetEl.querySelector("[name=edit-w]").value) || 1),
+        h: Math.max(1, Number(sheetEl.querySelector("[name=edit-h]").value) || 1),
+        u: Math.max(2, Number(sheetEl.querySelector("[name=edit-u]").value) || 2),
+        divX: Number(sheetEl.querySelector("[name=edit-dx]").value) || 0,
+        divY: Number(sheetEl.querySelector("[name=edit-dy]").value) || 0,
+        label: !!sheetEl.querySelector("[name=edit-label]").checked,
+        scoop: !!sheetEl.querySelector("[name=edit-scoop]").checked,
+        typeId: prev.typeId || "",
+        snap: true
+      };
+      var saved = G.placeBin(model, drawer.bins, draft, prev);
+      if (!saved.ok) { toast(saved.warning); return; }
+      drawer.bins[selectedBin] = saved.bin;
+      built = null;
+      save();
+      if (saved.warning) toast(saved.warning);
+      render();
+    } else if (name === "delete-bin" && selectedBin != null) {
+      drawer.bins.splice(selectedBin, 1);
+      selectedBin = null;
+      sheet = "";
+      built = null;
+      save();
+      render();
+    } else if (name === "duplicate" && selectedBin != null) {
+      var source = drawer.bins[selectedBin];
+      var tries = [
+        { x: source.x + source.w, y: source.y, z: source.z || 0, snap: false },
+        { x: source.x, y: source.y + source.h, z: source.z || 0, snap: false },
+        { x: source.x, y: source.y, snap: true }
+      ];
+      var copy = null;
+      for (var i = 0; i < tries.length; i++) {
+        var attempt = G.placeBin(model, drawer.bins, Object.assign({}, source, tries[i]), null);
+        if (attempt.ok) { copy = attempt; break; }
+      }
+      if (!copy) { toast("No room to duplicate"); return; }
+      drawer.bins.push(copy.bin);
+      built = null;
+      save();
+      render();
+    }
+  });
 
   document.getElementById("drawer-steps").addEventListener("click", function (e) {
     var btn = e.target.closest("[data-step]");

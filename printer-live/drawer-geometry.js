@@ -578,15 +578,26 @@
     return plan.grid.filter(function (cell) { return cell.full; });
   }
 
+  function binZ(bin) { return bin && bin.z ? bin.z : 0; }
+
+  function xyOverlap(a, b) {
+    return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+  }
+
   function binsOverlap(bins, candidate, ignore) {
+    var z0 = binZ(candidate);
+    var z1 = z0 + (candidate.u == null ? 100000 : candidate.u);
     return (bins || []).some(function (bin) {
       if (bin === ignore) return false;
-      return candidate.x < bin.x + bin.w && candidate.x + candidate.w > bin.x &&
-        candidate.y < bin.y + bin.h && candidate.y + candidate.h > bin.y;
+      if (!xyOverlap(candidate, bin)) return false;
+      var bz0 = binZ(bin);
+      var bz1 = bz0 + (bin.u == null ? 100000 : bin.u);
+      return z0 < bz1 && z1 > bz0;
     });
   }
 
-  function binFits(plan, bin) {
+  function footprintFits(plan, bin) {
+    if (!(bin.w >= 1 && bin.h >= 1)) return false;
     var cells = fullCells(plan);
     for (var x = bin.x; x < bin.x + bin.w; x++) {
       for (var y = bin.y; y < bin.y + bin.h; y++) {
@@ -596,7 +607,86 @@
         if (!hit) return false;
       }
     }
-    return bin.w >= 1 && bin.h >= 1 && bin.u >= 2 && bin.u <= plan.maxUnits;
+    return true;
+  }
+
+  function binFits(plan, bin) {
+    return footprintFits(plan, bin) && bin.u >= 2 && binZ(bin) >= 0 && binZ(bin) + bin.u <= plan.maxUnits;
+  }
+
+  function snapZ(bins, candidate, ignore) {
+    var levels = {};
+    var top = 0;
+    for (var x = candidate.x; x < candidate.x + candidate.w; x++) {
+      for (var y = candidate.y; y < candidate.y + candidate.h; y++) {
+        var here = 0;
+        (bins || []).forEach(function (bin) {
+          if (bin === ignore) return;
+          if (x < bin.x || x >= bin.x + bin.w || y < bin.y || y >= bin.y + bin.h) return;
+          var z = binZ(bin) + bin.u;
+          if (z > here) here = z;
+        });
+        levels[here] = true;
+        if (here > top) top = here;
+      }
+    }
+    return { z: top, uneven: Object.keys(levels).length > 1 };
+  }
+
+  function placeBin(plan, bins, bin, ignore) {
+    var next = {
+      x: bin.x, y: bin.y, w: bin.w, h: bin.h, u: bin.u,
+      z: bin.z || 0,
+      divX: bin.divX || 0, divY: bin.divY || 0,
+      label: !!bin.label, scoop: !!bin.scoop,
+      typeId: bin.typeId || ""
+    };
+    if (!(next.u >= 2)) return { ok: false, warning: "Height needs at least 2 units." };
+    if (!footprintFits(plan, next)) return { ok: false, warning: "That bin does not fit on the grid." };
+    var snapped = bin.snap ? snapZ(bins, next, ignore) : { z: next.z, uneven: false };
+    if (bin.snap) next.z = snapped.z;
+    var topMm = (next.z + next.u) * UNIT;
+    if (next.z + next.u > plan.maxUnits) {
+      return {
+        ok: false,
+        warning: "Too tall: " + topMm + " mm stacked in a " + plan.config.height + " mm drawer."
+      };
+    }
+    if (binsOverlap(bins, next, ignore)) return { ok: false, warning: "That collides with another bin." };
+    return {
+      ok: true,
+      bin: next,
+      warning: snapped.uneven ? "Uneven stack. It sits on the tallest bin." : ""
+    };
+  }
+
+  function cellsForMm(mm) {
+    return Math.max(1, Math.floor(Number(mm) / PITCH));
+  }
+
+  function unitsForMm(mm) {
+    return Math.max(2, Math.floor(Number(mm) / UNIT));
+  }
+
+  function fitsTwoDeep(depthMm, lengthMm, clearance) {
+    var plate = Number(depthMm) - 2 * (Number(clearance) || 0);
+    var cells = Math.floor(plate / PITCH + 1e-9);
+    return cells >= cellsForMm(lengthMm) * 2;
+  }
+
+  function defaultLibrary() {
+    return [
+      { id: "1x1", w: 1, h: 1, name: "1×1", mm: "42×42" },
+      { id: "1x2", w: 1, h: 2, name: "1×2", mm: "42×84" },
+      { id: "1x3", w: 1, h: 3, name: "1×3", mm: "42×126" },
+      { id: "2x2", w: 2, h: 2, name: "2×2", mm: "84×84" },
+      { id: "2x3", w: 2, h: 3, name: "2×3", mm: "84×126" },
+      { id: "2x4", w: 2, h: 4, name: "2×4", mm: "84×168" },
+      { id: "3x3", w: 3, h: 3, name: "3×3", mm: "126×126" },
+      { id: "mm50", w: 1, h: 1, name: "50 mm", mm: "42×42" },
+      { id: "mm100", w: 1, h: 2, name: "100 mm", mm: "42×84" },
+      { id: "mm150", w: 1, h: 3, name: "150 mm", mm: "42×126" }
+    ];
   }
 
   function cellIndexX(plan, cell) {
@@ -682,7 +772,14 @@
     profileSlopeDeg: profileSlopeDeg,
     fullCells: fullCells,
     binsOverlap: binsOverlap,
+    footprintFits: footprintFits,
     binFits: binFits,
+    snapZ: snapZ,
+    placeBin: placeBin,
+    cellsForMm: cellsForMm,
+    unitsForMm: unitsForMm,
+    fitsTwoDeep: fitsTwoDeep,
+    defaultLibrary: defaultLibrary,
     binFileStem: binFileStem,
     safeName: safeName,
     estimatePlateMinutes: estimatePlateMinutes,
