@@ -338,8 +338,8 @@ main {
 .layout-skin[data-corners="sharp"] { --radius: 2px; }
 .sample[data-density="cozy"] { --pad: 16px; --gap: 12px; }
 .layout-skin[data-density="cozy"] { --pad: 8px; --gap: 6px; }
-.sample[data-density="tight"] { --pad: 8px; --gap: 4px; }
-.layout-skin[data-density="tight"] { --pad: 4px; --gap: 3px; }
+.sample[data-density="tight"] { --pad: 4px; --gap: 2px; }
+.layout-skin[data-density="tight"] { --pad: 2px; --gap: 2px; }
 .sample[data-type="serif"],
 .layout-skin[data-type="serif"] {
   font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
@@ -1608,3 +1608,7 @@ button.h-row { min-height: 44px; }
 .my-tabs button.is-on { background: var(--ink); color: var(--bg); }
 .my-panel { background: var(--surface); }
 .my-panel .lay-card { margin: 0; border-radius: 0; border-left: 0; border-right: 0; }
+
+/* v13: no round bubbles, max-tight */
+.bubbles button,.bubble-row button{border-radius:4px!important;padding:4px 7px!important}
+.sample[data-corners="round"],.layout-skin[data-corners="round"]{--radius:8px}

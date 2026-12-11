@@ -3,7 +3,7 @@
   var BASE = {
     paper: "warm",
     accent: "terracotta",
-    density: "cozy",
+    density: "tight",
     picture: "icon",
     corners: "soft",
     type: "system",
