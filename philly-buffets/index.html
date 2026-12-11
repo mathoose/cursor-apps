@@ -1,113 +1,49 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Philly Buffets</title>
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Philly Buffets" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#b45309" />
-  <link rel="icon" href="app-icon.png" type="image/png" />
-  <link rel="apple-touch-icon" href="app-icon.png" />
-  <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="vendor/leaflet.css" />
-  <link rel="stylesheet" href="styles.css?v=3" />
-</head>
-<body>
-  <header class="top">
-    <div class="top-row">
-      <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-      </a>
-      <div class="top-titles">
-        <h1>Philly Buffets</h1>
-        <p class="sub">🍛 Indian buffets &amp; 🍣 AYCE sushi · plan the week</p>
-      </div>
-    </div>
-    <div class="search-row">
-      <input type="search" id="search" placeholder="Search by name or neighborhood…" autocomplete="off" enterkeyhint="search" />
-    </div>
-    <div class="view-toggle" role="tablist" aria-label="View">
-      <button type="button" class="view-btn on" data-view="week">📅 Week table</button>
-      <button type="button" class="view-btn" data-view="map">🗺️ Map</button>
-      <button type="button" class="view-btn" data-view="day">Day</button>
-      <button type="button" class="view-btn" data-view="list">All</button>
-    </div>
-  </header>
-
-  <main>
-    <div id="load-error" class="error" hidden role="alert"></div>
-
-    <div class="cat-chips" id="cat-chips" role="group" aria-label="Category">
-      <button type="button" class="chip on" data-cat="">Both</button>
-      <button type="button" class="chip" data-cat="indian">🍛 Indian buffet</button>
-      <button type="button" class="chip" data-cat="sushi">🍣 AYCE sushi</button>
-    </div>
-
-    <details class="more-filters"><summary>Filters</summary>
-    <div class="quick-filters">
-      <label class="quick-filter"><input type="checkbox" id="filter-now" /> Available right now</label>
-      <label class="quick-filter"><input type="checkbox" id="filter-fav" /> Favorites only</label>
-      <label class="quick-filter"><input type="checkbox" id="filter-verified" /> Hide unverified times</label>
-    </div>
-
-    <div class="filters">
-      <label>Neighborhood
-        <select id="neighborhood"><option value="">All neighborhoods</option></select>
-      </label>
-      <label>Max price
-        <select id="max-price">
-          <option value="">Any price</option>
-          <option value="20">Up to $20</option>
-          <option value="25">Up to $25</option>
-          <option value="30">Up to $30</option>
-          <option value="35">Up to $35</option>
-        </select>
-      </label>
-    </div>
-    </details>
-
-    <section id="day-controls" class="day-controls">
-      <div class="day-chips" id="day-chips" role="tablist" aria-label="Day of week"></div>
-      <label class="time-pick">Time
-        <select id="time"></select>
-      </label>
-    </section>
-
-    <div class="hero" id="hero"></div>
-    <div class="summary" id="summary"></div>
-    <div id="view-day"></div>
-    <div id="view-week" hidden></div>
-    <div id="view-list" hidden></div>
-    <div id="view-map" hidden><div id="map" class="map inline-map"></div><div id="map-list"></div></div>
-
-    <section class="leads" id="leads"></section>
-    <p class="foot-note" id="foot-note"></p>
-  </main>
-
-  <div class="modal-backdrop" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal">
-      <div class="modal-header">
-        <div>
-          <h2 id="modal-title"></h2>
-          <div class="modal-meta" id="modal-meta"></div>
-        </div>
-        <div class="modal-header-actions">
-          <button type="button" class="modal-fav" id="modal-fav" aria-label="Favorite" title="Favorite">☆</button>
-          <button type="button" class="modal-close" id="modal-close" aria-label="Close">&times;</button>
-        </div>
-      </div>
-      <div class="modal-body" id="modal-body"></div>
-    </div>
-  </div>
-
-
-  <script src="vendor/leaflet.js"></script>
-  <script src="app.js?v=3"></script>
-  <script src="../apps-backup.js"></script>
-  <script src="../apps-photo-picker.js"></script>
-  <script src="../apps-shell.js" defer></script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Philly Buffets</title>
+<meta name="apple-mobile-web-app-capable" content="yes"/><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Philly Buffets"/><meta name="theme-color" content="#b45309"/>
+<link rel="icon" href="app-icon.png"/><link rel="apple-touch-icon" href="app-icon.png"/>
+<link rel="stylesheet" href="../apps-shell.css"/><link rel="stylesheet" href="vendor/leaflet.css"/><link rel="stylesheet" href="styles.css?v=4"/>
+</head><body>
+<header class="top">
+ <div class="top-row"><a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></a>
+ <div class="top-titles"><h1>Philly Buffets <span class="ver">v4</span></h1><p class="sub">🍛 Indian · 🍣 AYCE sushi</p></div></div>
+ <input type="search" id="search" placeholder="Search name or neighborhood…" autocomplete="off"/>
+ <nav class="view-toggle" aria-label="View">
+  <button data-view="week" class="view-btn on">📅 Week</button>
+  <button data-view="cards" class="view-btn">🃏 Cards <span id="cards-count"></span></button>
+  <button data-view="map" class="view-btn">🗺️ Map</button>
+  <button data-view="rank" class="view-btn">★ Rank</button>
+ </nav>
+ <div class="cat-chips" id="cat-chips">
+  <button class="chip on" data-cat="">Both</button>
+  <button class="chip" data-cat="indian">🍛 Indian</button>
+  <button class="chip" data-cat="sushi">🍣 Sushi</button>
+  <button class="chip toggle" id="filter-now">● Now</button>
+  <button class="chip toggle" id="filter-leads">⚠ Leads</button>
+ </div>
+ <div class="day-chips" id="day-chips"></div>
+</header>
+<main>
+ <div id="load-error" class="error" hidden></div>
+ <div class="hero" id="hero"></div>
+ <div class="summary" id="summary"></div>
+ <section id="view-week"></section>
+ <section id="view-cards" hidden></section>
+ <section id="view-map" hidden><div id="map" class="map"></div><div id="map-list"></div></section>
+ <section id="view-rank" hidden></section>
+ <p class="foot" id="foot"></p>
+</main>
+<div class="slider-bar" id="slider-bar" hidden>
+ <button id="prev-btn">‹ Prev</button><span id="slider-pos"></span>
+ <button id="review-btn">✓ Reviewed</button><button id="next-btn">Next ›</button>
+</div>
+<div class="modal-backdrop" id="modal" hidden role="dialog" aria-modal="true">
+ <div class="modal"><button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+ <div id="modal-body"></div></div>
+</div>
+<script src="vendor/leaflet.js"></script><script src="app.js?v=4"></script>
+<script src="../apps-backup.js"></script><script src="../apps-shell.js" defer></script>
+</body></html>

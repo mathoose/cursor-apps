@@ -1,352 +1,94 @@
-/* Philly Buffets — Indian buffets & AYCE sushi in Philadelphia.
-   Structure mirrors philly-dates: JSON catalog + filters + schedule grid + list + map + favorites in localStorage. */
-(function () {
-  'use strict';
-  var STORAGE_KEY = 'philly-buffets-v1';
-  var DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-  var DAY_ABBR = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  var MON_FIRST = [1, 2, 3, 4, 5, 6, 0];
-  var CAT_LABEL = { indian: 'Indian buffet', sushi: 'AYCE sushi' };
-
-  var data = { places: [], leads: [], checked: '' };
-  var state = { view: 'week', day: 0, time: 'now', cat: '', hood: '', maxPrice: '', q: '', now: false, fav: false, verified: false };
-  var store = { version: 1, favs: [] };
-  var mapObj = null, mapMarkers = [], openId = null;
-
-  function $(id) { return document.getElementById(id); }
-  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-
-  /* ---------- storage ---------- */
-  function loadStore() {
-    try {
-      var p = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (p && Array.isArray(p.favs)) store = { version: 1, favs: p.favs.filter(function (x) { return typeof x === 'string'; }) };
-    } catch (e) { /* ignore */ }
-  }
-  function saveStore() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (e) { /* ignore */ } }
-  function isFav(id) { return store.favs.indexOf(id) !== -1; }
-  function toggleFav(id) {
-    var i = store.favs.indexOf(id);
-    if (i === -1) store.favs.push(id); else store.favs.splice(i, 1);
-    saveStore();
-  }
-
-  /* ---------- time (always Philadelphia time) ---------- */
-  function nyNow() {
-    var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
-    var o = {};
-    parts.forEach(function (p) { o[p.type] = p.value; });
-    var h = parseInt(o.hour, 10); if (h === 24) h = 0;
-    return { day: DAY_ABBR.indexOf(o.weekday), min: h * 60 + parseInt(o.minute, 10) };
-  }
-  function toMin(t) { if (t == null) return null; var a = t.split(':'); return parseInt(a[0], 10) * 60 + parseInt(a[1], 10); }
-  function fmtMin(m) {
-    if (m == null) return '?';
-    if (m >= 1440) return 'midnight';
-    var h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'PM' : 'AM';
-    var h12 = h % 12 === 0 ? 12 : h % 12;
-    return h12 + (mm ? ':' + (mm < 10 ? '0' : '') + mm : ':00') + ' ' + ap;
-  }
-  function fmtRange(s) { return s.start == null ? 'time not published' : fmtMin(toMin(s.start)) + '–' + fmtMin(toMin(s.end)); }
-  function fmtDays(days) {
-    var pos = days.map(function (d) { return MON_FIRST.indexOf(d); }).sort(function (a, b) { return a - b; });
-    var runs = [], cur = [pos[0]];
-    for (var i = 1; i < pos.length; i++) { if (pos[i] === pos[i - 1] + 1) cur.push(pos[i]); else { runs.push(cur); cur = [pos[i]]; } }
-    runs.push(cur);
-    return runs.map(function (r) {
-      var a = DAY_ABBR[MON_FIRST[r[0]]], b = DAY_ABBR[MON_FIRST[r[r.length - 1]]];
-      return r.length === 1 ? a : a + '–' + b;
-    }).join(', ');
-  }
-  function money(n) { return n == null ? '?' : '$' + (n % 1 === 0 ? n.toFixed(0) : n.toFixed(2)); }
-  function slotPrice(s) { return s.priceNote ? s.priceNote : money(s.price); }
-
-  /* ---------- schedule logic ---------- */
-  function slotsOnDay(p, day) { return p.slots.filter(function (s) { return s.days.indexOf(day) !== -1; }); }
-  function slotRunning(s, day, min) {
-    if (s.days.indexOf(day) === -1 || s.start == null) return false;
-    return min >= toMin(s.start) && min < toMin(s.end);
-  }
-  function currentSel() {
-    var n = nyNow();
-    return { day: state.day, min: state.time === 'now' ? n.min : parseInt(state.time, 10), isNow: state.time === 'now' && state.day === n.day, today: n.day };
-  }
-  function cheapest(p) { return Math.min.apply(null, p.slots.map(function (s) { return s.price == null ? 999 : s.price; })); }
-  function priceRange(p) {
-    var ps = p.slots.map(function (s) { return s.price; }).filter(function (x) { return x != null; });
-    var lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
-    return lo === hi ? money(lo) : money(lo) + '–' + money(hi);
-  }
-  /* status of place at day/min: running | later | maybe | none */
-  function statusAt(p, day, min) {
-    var run = null, later = null, maybe = null;
-    slotsOnDay(p, day).forEach(function (s) {
-      if (s.start == null) { maybe = maybe || s; return; }
-      if (slotRunning(s, day, min)) run = run || s;
-      else if (toMin(s.start) > min && (!later || toMin(s.start) < toMin(later.start))) later = s;
-    });
-    if (run) return { k: 'running', slot: run };
-    if (later) return { k: 'later', slot: later };
-    if (maybe) return { k: 'maybe', slot: maybe };
-    return { k: 'none' };
-  }
-  function nextRun(p, day, min) {
-    for (var i = 0; i < 8; i++) {
-      var d = (day + i) % 7, best = null;
-      slotsOnDay(p, d).forEach(function (s) {
-        if (s.start == null) return;
-        if (i === 0 && toMin(s.end) <= min) return;
-        var st = i === 0 ? Math.max(toMin(s.start), min) : toMin(s.start);
-        if (!best || st < best.st) best = { st: st, slot: s };
-      });
-      if (best) return { dayOff: i, day: d, slot: best.slot };
-    }
-    return null;
-  }
-
-  /* ---------- filtering ---------- */
-  function passes(p, sel) {
-    if (state.cat && p.category !== state.cat) return false;
-    if (state.hood && p.neighborhood !== state.hood) return false;
-    if (state.q) {
-      var hay = (p.name + ' ' + p.neighborhood + ' ' + p.address).toLowerCase();
-      if (hay.indexOf(state.q) === -1) return false;
-    }
-    if (state.maxPrice && cheapest(p) > parseFloat(state.maxPrice)) return false;
-    if (state.fav && !isFav(p.id)) return false;
-    if (state.verified) {
-      var anyOk = p.slots.some(function (s) { return s.start != null && s.hoursVerified && s.verified; });
-      if (!anyOk) return false;
-    }
-    if (state.now) {
-      var n = nyNow();
-      var ok = slotsOnDay(p, n.day).some(function (s) { return slotRunning(s, n.day, n.min); });
-      if (!ok) return false;
-    }
-    return true;
-  }
-  function filtered() { var sel = currentSel(); return data.places.filter(function (p) { return passes(p, sel); }); }
-
-  /* ---------- rendering helpers ---------- */
-  function slotLine(s, opts) {
-    opts = opts || {};
-    var unv = !(s.verified && s.hoursVerified) || s.start == null;
-    return '<div class="slot-line">' +
-      (opts.days === false ? '' : '<span class="when">' + esc(fmtDays(s.days)) + '</span>') +
-      '<span>' + esc(fmtRange(s)) + '</span>' +
-      '<span class="price">' + esc(slotPrice(s)) + '</span>' +
-      '<span>' + esc(s.label) + '</span>' +
-      (unv ? '<span class="unv">⚠ unverified</span>' : '') + '</div>';
-  }
-  function statusBadges(p, sel) {
-    var st = statusAt(p, sel.day, sel.min), out = '';
-    if (st.k === 'running') out += '<span class="badge now">' + (sel.isNow ? '● Available now' : '● Running') + ' · until ' + esc(fmtMin(toMin(st.slot.end))) + '</span>';
-    else if (st.k === 'later') out += '<span class="badge soon">Starts ' + esc(fmtMin(toMin(st.slot.start))) + '</span>';
-    else if (st.k === 'maybe') out += '<span class="badge warn">Runs ' + esc(DAY_ABBR[sel.day]) + ' · time not published</span>';
-    else {
-      var nx = nextRun(p, sel.day, sel.min);
-      out += '<span class="badge">Not running then' + (nx ? ' · next ' + (nx.dayOff === 0 ? 'later today' : DAY_ABBR[nx.day]) + ' ' + esc(fmtMin(toMin(nx.slot.start))) : '') + '</span>';
-    }
-    return out;
-  }
-  function card(p, sel, daySlotsOnly) {
-    var st = statusAt(p, sel.day, sel.min);
-    var slots = daySlotsOnly ? slotsOnDay(p, sel.day) : p.slots;
-    var flagged = p.flags && p.flags.length;
-    return '<article class="card' + (st.k === 'running' ? ' running' : '') + '" data-id="' + esc(p.id) + '">' +
-      '<div class="card-top"><div style="flex:1"><button type="button" class="card-name" data-open="' + esc(p.id) + '">' + esc(p.name) + '</button>' +
-      '<div class="card-sub">' + esc(p.neighborhood) + ' · ' + esc(p.address.replace(/, Philadelphia.*$/, '')) + '</div></div>' +
-      '<button type="button" class="fav" data-fav="' + esc(p.id) + '" aria-label="Favorite">' + (isFav(p.id) ? '★' : '☆') + '</button></div>' +
-      '<div class="badges"><span class="badge cat-' + p.category + '">' + CAT_LABEL[p.category] + '</span>' +
-      '<span class="badge price">' + esc(priceRange(p)) + '</span>' + statusBadges(p, sel) +
-      (flagged ? '<span class="badge warn">⚠ check details</span>' : '') + '</div>' +
-      slots.map(function (s) { return slotLine(s, { days: !daySlotsOnly }); }).join('') +
-      '<div class="card-actions"><button type="button" data-open="' + esc(p.id) + '">Full schedule &amp; sources</button>' +
-      '<a href="' + esc(p.website) + '" target="_blank" rel="noopener">Website</a>' +
-      (p.phone ? '<a href="tel:' + esc(p.phone.replace(/[^0-9+]/g, '')) + '">Call</a>' : '') + '</div></article>';
-  }
-
-  /* ---------- views ---------- */
-  function renderDayChips() {
-    var n = nyNow();
-    $('day-chips').innerHTML = MON_FIRST.map(function (d) {
-      return '<button type="button" class="day-chip' + (state.day === d ? ' on' : '') + (n.day === d ? ' today' : '') + '" data-day="' + d + '">' + DAY_ABBR[d] + '</button>';
-    }).join('');
-  }
-  function buildTimeOptions() {
-    var html = '<option value="now">Right now (Philly time)</option>';
-    for (var m = 10 * 60; m <= 23 * 60 + 30; m += 30) html += '<option value="' + m + '">' + fmtMin(m) + '</option>';
-    $('time').innerHTML = html;
-    $('time').value = String(state.time);
-  }
-  function renderDay() {
-    var sel = currentSel(), list = filtered();
-    var buckets = { running: [], later: [], maybe: [], none: [] };
-    list.forEach(function (p) { buckets[statusAt(p, sel.day, sel.min).k].push(p); });
-    var timeLabel = state.time === 'now' ? 'now (' + fmtMin(sel.min) + ')' : 'at ' + fmtMin(sel.min);
-    $('summary').textContent = DAY_NAMES[sel.day] + ' ' + timeLabel + ': ' + buckets.running.length + ' running · ' + buckets.later.length + ' starting later that day · ' + buckets.maybe.length + ' with unpublished times';
-    function byPrice(a, b) { return cheapest(a) - cheapest(b); }
-    var html = '';
-    if (buckets.running.length) html += '<div class="section-title">Running ' + (sel.isNow ? 'right now' : 'then') + ' — cheapest first</div>' + buckets.running.sort(byPrice).map(function (p) { return card(p, sel, true); }).join('');
-    else html += '<p class="summary">Nothing is confirmed running at that time. Try another time or day below.</p>';
-    if (buckets.later.length) html += '<div class="section-title">Starts later ' + esc(DAY_NAMES[sel.day]) + '</div>' + buckets.later.sort(function (a, b) { return toMin(statusAt(a, sel.day, sel.min).slot.start) - toMin(statusAt(b, sel.day, sel.min).slot.start); }).map(function (p) { return card(p, sel, true); }).join('');
-    if (buckets.maybe.length) html += '<div class="section-title">Runs this day, hours not published — call first</div>' + buckets.maybe.map(function (p) { return card(p, sel, true); }).join('');
-    if (buckets.none.length) html += '<details class="more"><summary>Not running then (' + buckets.none.length + ')</summary>' + buckets.none.sort(byPrice).map(function (p) { return card(p, sel, false); }).join('') + '</details>';
-    $('view-day').innerHTML = html;
-  }
-  function renderWeek() {
-    var sel = currentSel(), list = filtered().sort(function (a, b) { return cheapest(a) - cheapest(b); });
-    $('summary').textContent = list.length + ' place' + (list.length === 1 ? '' : 's') + ' · tap a name for sources · green = buffet/AYCE runs · red = running right now';
-    var head = '<tr><th>Place</th>' + MON_FIRST.map(function (d) { return '<th class="' + (d === sel.today ? 'today' : '') + '">' + DAY_ABBR[d] + '</th>'; }).join('') + '</tr>';
-    var rows = list.map(function (p) {
-      var tds = MON_FIRST.map(function (d) {
-        var ss = slotsOnDay(p, d);
-        if (!ss.length) return '<td class="cell-off' + (d === sel.today ? ' today-col' : '') + '">—</td>';
-        var runNow = d === sel.today && ss.some(function (s) { return slotRunning(s, d, nyNow().min); });
-        return '<td class="' + (runNow ? 'cell-now' : 'cell-on') + (d === sel.today ? ' today-col' : '') + '">' + ss.map(function (s) {
-          var short = s.start == null ? 'time ?' : fmtMin(toMin(s.start)).replace(':00', '').replace(/ [AP]M/, '') + '–' + fmtMin(toMin(s.end)).replace(':00', '').replace(/ [AP]M/, '');
-          return '<span class="cell-time">' + esc(short) + '</span><span class="cell-price">' + esc(s.price == null ? '?' : '$' + Math.round(s.price) + (s.priceNote ? '+' : '')) + '</span>' + (!(s.verified && s.hoursVerified) || s.start == null ? '<span class="cell-unv">⚠</span>' : '');
-        }).join('<hr style="border:0;border-top:1px solid var(--border);margin:3px 0">') + '</td>';
-      }).join('');
-      return '<tr><td><button type="button" class="wk-name" data-open="' + esc(p.id) + '">' + (isFav(p.id) ? '★ ' : '') + esc(p.name) + '</button><div class="card-sub">' + CAT_LABEL[p.category] + '</div></td>' + tds + '</tr>';
-    }).join('');
-    $('view-week').innerHTML = '<div class="week-wrap"><table class="week"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>' +
-      '<p class="legend">Prices are per person before tax/tip. “$32+” means there is a higher tier (see details). ⚠ = price, days or hours not confirmed on the restaurant’s own site.</p>';
-  }
-  function renderList() {
-    var sel = currentSel();
-    var list = filtered().sort(function (a, b) { return (isFav(b.id) ? 1 : 0) - (isFav(a.id) ? 1 : 0) || cheapest(a) - cheapest(b); });
-    $('summary').textContent = list.length + ' place' + (list.length === 1 ? '' : 's') + ' · favorites first, then cheapest';
-    $('view-list').innerHTML = list.map(function (p) { return card(p, nyNowSel(), false); }).join('') || '<p class="summary">No places match these filters.</p>';
-  }
-  function nyNowSel() { var n = nyNow(); return { day: n.day, min: n.min, isNow: true, today: n.day }; }
-  function renderLeads() {
-    var cat = state.cat;
-    var leads = data.leads.filter(function (l) { return !cat || l.category === cat; });
-    $('leads').innerHTML = '<h2>Couldn’t verify / just outside Philly</h2>' + leads.map(function (l) {
-      return '<div class="lead"><b><a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.name) + '</a></b>' + esc(l.address) + '<br>' + esc(l.text) + '</div>';
-    }).join('');
-    $('foot-note').textContent = 'Prices and hours checked ' + data.checked + ' from each restaurant’s own site where possible. Buffets change often — confirm by phone before a trip. Times are Philadelphia time.';
-  }
-  function renderHero() {
-    var n = nyNow(), list = filtered();
-    var running = list.filter(function (p) { return statusAt(p, n.day, n.min).k === 'running'; });
-    var cheap = list.length ? Math.min.apply(null, list.map(cheapest)) : null;
-    var next = null;
-    list.forEach(function (p) { var nx = nextRun(p, n.day, n.min); if (nx && (!next || nx.dayOff < next.dayOff || (nx.dayOff === next.dayOff && toMin(nx.slot.start) < toMin(next.slot.start)))) next = { p: p, dayOff: nx.dayOff, day: nx.day, slot: nx.slot }; });
-    $('hero').innerHTML =
-      '<div class="hero-stat"><b>' + running.length + '</b><span>running now</span></div>' +
-      '<div class="hero-stat"><b>' + (cheap == null ? '—' : money(cheap)) + '</b><span>cheapest buffet</span></div>' +
-      '<div class="hero-stat wide"><b>' + (next ? esc(next.p.name.split('–')[0].split(' - ')[0]) : '—') + '</b><span>' + (next ? 'next · ' + (next.dayOff === 0 ? 'today' : DAY_ABBR[next.day]) + ' ' + esc(fmtMin(toMin(next.slot.start))) + ' · ' + esc(slotPrice(next.slot)) : 'no upcoming') + '</span></div>';
-  }
-  function render() {
-    $('day-controls').hidden = state.view !== 'day';
-    $('view-day').hidden = state.view !== 'day';
-    $('view-week').hidden = state.view !== 'week';
-    $('view-list').hidden = state.view !== 'list';
-    $('view-map').hidden = state.view !== 'map';
-    renderHero();
-    renderDayChips();
-    if (state.view === 'day') renderDay(); else if (state.view === 'week') renderWeek(); else if (state.view === 'map') renderMap(); else renderList();
-    renderLeads();
-    Array.prototype.forEach.call(document.querySelectorAll('.view-btn'), function (b) { b.classList.toggle('on', b.getAttribute('data-view') === state.view); });
-  }
-
-  /* ---------- detail modal ---------- */
-  function openModal(id) {
-    var p = data.places.filter(function (x) { return x.id === id; })[0];
-    if (!p) return;
-    openId = id;
-    $('modal-title').textContent = p.name;
-    $('modal-meta').innerHTML = esc(CAT_LABEL[p.category]) + ' · ' + esc(p.neighborhood);
-    $('modal-fav').textContent = isFav(id) ? '★' : '☆';
-    var h = '<h3>Buffet / AYCE schedule</h3>' + p.slots.map(function (s) {
-      var unv = !(s.verified && s.hoursVerified) || s.start == null;
-      return '<div class="slot-card"><b>' + esc(s.label) + '</b><br>' + esc(fmtDays(s.days)) + ' · ' + esc(fmtRange(s)) + ' · <b style="color:var(--ok)">' + esc(slotPrice(s)) + '</b>' +
-        (s.note ? '<div class="note">⚠ ' + esc(s.note) + '</div>' : (unv ? '<div class="note">⚠ Not confirmed on the restaurant’s own site.</div>' : '')) +
-        (s.source ? '<div><a href="' + esc(s.source) + '" target="_blank" rel="noopener">Source</a></div>' : '') + '</div>';
-    }).join('');
-    h += '<h3>Restaurant hours</h3><p>' + esc(p.hours) + '</p>';
-    if (p.fees) h += '<h3>Rules, limits &amp; fees</h3><p>' + esc(p.fees) + '</p>';
-    if (p.deals && p.deals.length) h += '<h3>Deals</h3><ul>' + p.deals.map(function (d) { return '<li><a href="' + esc(d.url) + '" target="_blank" rel="noopener">' + esc(d.text) + '</a></li>'; }).join('') + '</ul>';
-    else h += '<h3>Deals</h3><p>No coupon or Groupon-style deal found for the buffet/AYCE (checked ' + esc(data.checked) + ').</p>';
-    if (p.notes) h += '<h3>Notes</h3><p>' + esc(p.notes) + '</p>';
-    if (p.flags && p.flags.length) h += '<h3>Couldn’t fully verify</h3><ul>' + p.flags.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
-    h += '<h3>Where</h3><p>' + esc(p.address) + (p.phone ? ' · <a href="tel:' + esc(p.phone.replace(/[^0-9+]/g, '')) + '">' + esc(p.phone) + '</a>' : '') + '</p>' +
-      '<p><a href="https://maps.apple.com/?q=' + encodeURIComponent(p.name + ' ' + p.address) + '" target="_blank" rel="noopener">Open in Maps</a> · <a href="' + esc(p.website) + '" target="_blank" rel="noopener">Restaurant website</a>' + (p.reserve ? ' · <a href="' + esc(p.reserve) + '" target="_blank" rel="noopener">Reserve</a>' : '') + '</p>';
-    h += '<h3>Sources (checked ' + esc(data.checked) + ')</h3><ul>' + p.sources.map(function (s) { return '<li><a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.label) + '</a></li>'; }).join('') + '</ul>';
-    $('modal-body').innerHTML = h;
-    $('modal').classList.add('open');
-  }
-  function closeModal() { $('modal').classList.remove('open'); openId = null; }
-
-  /* ---------- map ---------- */
-  function renderMap() {
-    if (typeof L === 'undefined') { $('map').innerHTML = '<p style="padding:14px">Map library didn’t load. The list views still work.</p>'; return; }
-    if (!mapObj) {
-      mapObj = L.map('map').setView([39.9505, -75.175], 13);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© OpenStreetMap' }).addTo(mapObj);
-    }
-    mapMarkers.forEach(function (m) { mapObj.removeLayer(m); }); mapMarkers = [];
-    var sel = currentSel(), pts = [];
-    filtered().forEach(function (p) {
-      var st = statusAt(p, sel.day, sel.min).k;
-      var color = st === 'running' ? '#2e7d32' : st === 'later' || st === 'maybe' ? '#b45309' : '#888';
-      var m = L.circleMarker([p.lat, p.lng], { radius: 11, color: '#fff', weight: 2, fillColor: color, fillOpacity: 0.95 }).addTo(mapObj);
-      m.bindTooltip(p.name + ' · ' + priceRange(p), { direction: 'top' });
-      m.on('click', function () { openModal(p.id); });
-      mapMarkers.push(m); pts.push([p.lat, p.lng]);
-    });
-    $('summary').textContent = '🟢 running at the selected time · 🟠 starts later · grey = not running · tap a pin or row';
-    $('map-list').innerHTML = filtered().sort(function (a, b) { return cheapest(a) - cheapest(b); }).map(function (p) { return card(p, sel, true); }).join('');
-    setTimeout(function () { mapObj.invalidateSize(); if (pts.length) mapObj.fitBounds(pts, { padding: [30, 30], maxZoom: 15 }); }, 60);
-  }
-
-  /* ---------- events ---------- */
-  function wire() {
-    document.addEventListener('click', function (e) {
-      var t = e.target.closest ? e.target.closest('[data-open],[data-fav],[data-day],[data-cat],[data-view]') : null;
-      if (!t) return;
-      if (t.hasAttribute('data-open')) openModal(t.getAttribute('data-open'));
-      else if (t.hasAttribute('data-fav')) { toggleFav(t.getAttribute('data-fav')); render(); }
-      else if (t.hasAttribute('data-day')) { state.day = parseInt(t.getAttribute('data-day'), 10); render(); }
-      else if (t.hasAttribute('data-cat') && t.classList.contains('chip')) {
-        state.cat = t.getAttribute('data-cat');
-        Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) { c.classList.toggle('on', c === t); });
-        render();
-      } else if (t.hasAttribute('data-view')) { state.view = t.getAttribute('data-view'); render(); }
-    });
-    $('modal-fav').addEventListener('click', function () { if (openId) { toggleFav(openId); $('modal-fav').textContent = isFav(openId) ? '★' : '☆'; render(); } });
-    $('modal-close').addEventListener('click', closeModal);
-    $('modal').addEventListener('click', function (e) { if (e.target === $('modal')) closeModal(); });
-    $('search').addEventListener('input', function () { state.q = this.value.trim().toLowerCase(); render(); });
-    $('neighborhood').addEventListener('change', function () { state.hood = this.value; render(); });
-    $('max-price').addEventListener('change', function () { state.maxPrice = this.value; render(); });
-    $('time').addEventListener('change', function () { state.time = this.value; render(); });
-    $('filter-now').addEventListener('change', function () { state.now = this.checked; if (this.checked) { state.day = nyNow().day; state.time = 'now'; $('time').value = 'now'; } render(); });
-    $('filter-fav').addEventListener('change', function () { state.fav = this.checked; render(); });
-    $('filter-verified').addEventListener('change', function () { state.verified = this.checked; render(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeModal(); } });
-    setInterval(function () { if (state.time === 'now') render(); }, 60000);
-  }
-
-  function init() {
-    loadStore();
-    state.day = nyNow().day;
-    var qp = new URLSearchParams(location.search);
-    if (['day', 'week', 'list', 'map'].indexOf(qp.get('view')) !== -1) state.view = qp.get('view');
-    if (qp.get('day') !== null && +qp.get('day') >= 0 && +qp.get('day') <= 6) state.day = +qp.get('day');
-    if (qp.get('time') && /^[0-9]+$/.test(qp.get('time'))) state.time = qp.get('time');
-    fetch('buffets.json?v=1').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (j) {
-      data = j;
-      var hoods = {}; data.places.forEach(function (p) { hoods[p.neighborhood] = 1; });
-      $('neighborhood').innerHTML = '<option value="">All neighborhoods</option>' + Object.keys(hoods).sort().map(function (h) { return '<option>' + esc(h) + '</option>'; }).join('');
-      buildTimeOptions(); wire(); render();
-      if (qp.get('map') === '1') { state.view = 'map'; render(); }
-    }).catch(function (err) {
-      $('load-error').hidden = false;
-      $('load-error').textContent = 'Could not load buffets.json (' + err.message + '). Open this page over https.';
-    });
-  }
-  init();
+(function(){'use strict';
+var KEY='philly-buffets-v2',OLD='philly-buffets-v1';
+var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MON=[1,2,3,4,5,6,0],CAT={indian:'🍛 Indian',sushi:'🍣 AYCE sushi'};
+var data={places:[],checked:''},state={view:'week',cat:'',q:'',now:false,leads:true,day:null,idx:0};
+var store={favs:[],notes:{},reviewed:[],ranks:[]},mapObj=null,mini=null,openId=null;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function load(){try{var p=JSON.parse(localStorage.getItem(KEY)||'null');if(p)store={favs:p.favs||[],notes:p.notes||{},reviewed:p.reviewed||[],ranks:p.ranks||[]};else{var o=JSON.parse(localStorage.getItem(OLD)||'null');if(o&&o.favs){store.favs=o.favs;store.ranks=o.favs.slice()}}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+function isFav(id){return store.favs.indexOf(id)>=0}
+function toggleFav(id){var i=store.favs.indexOf(id);if(i<0){store.favs.push(id);if(store.ranks.indexOf(id)<0)store.ranks.push(id)}else{store.favs.splice(i,1);store.ranks=store.ranks.filter(function(x){return x!==id})}save()}
+function ny(){var p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()),o={};p.forEach(function(x){o[x.type]=x.value});return{day:DAYS.indexOf(o.weekday),min:(+o.hour%24)*60+(+o.minute)}}
+function tm(t){if(!t)return null;var a=t.split(':');return +a[0]*60+(+a[1])}
+function fm(m){if(m==null)return'?';if(m>=1440)return'midnight';var h=Math.floor(m/60),mm=m%60;return(h%12||12)+(mm?':'+(mm<10?'0':'')+mm:'')+(h>=12?'pm':'am')}
+function money(n){return n==null?'?':'$'+(n%1?n.toFixed(2):n)}
+function slotsDay(p,d){return(p.slots||[]).filter(function(s){return s.days.indexOf(d)>=0})}
+function running(p,d,m){return slotsDay(p,d).some(function(s){return s.start&&m>=tm(s.start)&&m<tm(s.end)})}
+function cheapest(p){var ps=(p.slots||[]).map(function(s){return s.price}).filter(function(x){return x!=null});return ps.length?Math.min.apply(null,ps):999}
+function priceTxt(p){var ps=(p.slots||[]).map(function(s){return s.price}).filter(function(x){return x!=null});if(!ps.length)return p.priceText||'price ?';var lo=Math.min.apply(null,ps),hi=Math.max.apply(null,ps);return lo===hi?money(lo):money(lo)+'–'+money(hi)}
+function isLead(p){return p.status&&p.status!=='verified'}
+function filtered(){var n=ny();return data.places.filter(function(p){if(state.cat&&p.category!==state.cat)return false;if(!state.leads&&isLead(p))return false;if(state.q&&(p.name+' '+p.neighborhood+' '+p.address).toLowerCase().indexOf(state.q)<0)return false;if(state.now&&!running(p,n.day,n.min))return false;return true})}
+function statusBadge(p){var n=ny(),d=state.day==null?n.day:state.day;if(isLead(p))return'<span class="badge warn">⚠ '+(p.status==='outside'?'just outside Philly':'unverified lead')+'</span>';if(running(p,n.day,n.min))return'<span class="badge now">● running now</span>';var ss=slotsDay(p,d);if(ss.length)return'<span class="badge on">'+DAYS[d]+' '+ss.map(function(s){return s.start?fm(tm(s.start))+'–'+fm(tm(s.end)):'time ?'}).join(' · ')+'</span>';return'<span class="badge">not '+DAYS[d]+'</span>'}
+function slotChips(p){if(!p.slots||!p.slots.length)return'<div class="slot">⚠ '+esc(p.leadNote||'days / price not confirmed')+'</div>';return p.slots.map(function(s){var unv=!(s.verified&&s.hoursVerified)||!s.start;return'<div class="slot"><b>'+esc(s.days.map(function(d){return DAYS[d]}).join(' '))+'</b><span>'+(s.start?fm(tm(s.start))+'–'+fm(tm(s.end)):'time ?')+'</span><span class="price">'+esc(s.priceNote||money(s.price))+'</span>'+(unv?'<span class="unv">⚠</span>':'')+'</div>'}).join('')}
+function sliderList(){return filtered().filter(function(p){return store.reviewed.indexOf(p.id)<0})}
+function hero(){var n=ny(),list=filtered(),run=list.filter(function(p){return running(p,n.day,n.min)});var cheap=list.filter(function(p){return cheapest(p)<999}).sort(function(a,b){return cheapest(a)-cheapest(b)})[0];var ind=data.places.filter(function(p){return p.category==='indian'&&!isLead(p)}).length;var leads=data.places.filter(isLead).length;$('hero').innerHTML='<div><b>'+run.length+'</b><span>running now</span></div><div><b>'+(cheap?money(cheapest(cheap)):'—')+'</b><span>cheapest</span></div><div><b>'+ind+' + '+leads+'</b><span>Indian verified* + leads</span></div>';$('cards-count').textContent='('+sliderList().length+')'}
+function renderDayChips(){var n=ny(),sel=state.day==null?n.day:state.day;$('day-chips').innerHTML=MON.map(function(d){return'<button class="day-chip'+(d===sel?' on':'')+(d===n.day?' today':'')+'" data-day="'+d+'">'+DAYS[d]+'</button>'}).join('')}
+function renderWeek(){var n=ny(),list=filtered().sort(function(a,b){return(isLead(a)?1:0)-(isLead(b)?1:0)||cheapest(a)-cheapest(b)});
+$('summary').textContent=list.length+' places · tap name for card · ⚠ = unconfirmed';
+var head='<tr><th>Place</th>'+MON.map(function(d){return'<th class="'+(d===n.day?'today':'')+'">'+DAYS[d]+'</th>'}).join('')+'</tr>';
+var rows=list.map(function(p){var tds=MON.map(function(d){var ss=slotsDay(p,d);if(!ss.length)return'<td class="off'+(d===n.day?' today-col':'')+'">'+(isLead(p)?'⚠':'—')+'</td>';var now=d===n.day&&running(p,d,n.min);return'<td class="'+(now?'cell-now':'cell-on')+(d===n.day?' today-col':'')+'">'+ss.map(function(s){return'<span class="ct">'+(s.start?fm(tm(s.start)).replace(/am|pm/,'')+'–'+fm(tm(s.end)).replace(/am|pm/,''):'time ?')+'</span><span class="cp">$'+(s.price==null?'?':Math.round(s.price))+'</span>'+((!(s.verified&&s.hoursVerified)||!s.start)?'<span class="cu">⚠</span>':'')}).join('<hr>')+'</td>'}).join('');
+return'<tr class="'+(isLead(p)?'lead-row':'')+'"><td><button class="wk-name" data-open="'+p.id+'">'+(isFav(p.id)?'★ ':'')+esc(p.name)+'</button><div class="sub2">'+CAT[p.category]+' · '+esc(p.neighborhood)+(isLead(p)?' · ⚠ lead':'')+'</div></td>'+tds+'</tr>'}).join('');
+$('view-week').innerHTML='<div class="week-wrap"><table class="week"><thead>'+head+'</thead><tbody>'+rows+'</tbody></table></div><p class="legend">Per person, before tax/tip. Leads are rows too — ⚠ until confirmed on the restaurant’s own site.</p>'}
+function renderCards(){var list=sliderList();if(state.idx>=list.length)state.idx=Math.max(0,list.length-1);
+$('slider-bar').hidden=state.view!=='cards'||!list.length;
+if(!list.length){$('view-cards').innerHTML='<div class="empty">🎉 All reviewed for this filter.<br><button class="btn" id="reset-reviewed">Show reviewed again</button></div>';var r=$('reset-reviewed');if(r)r.onclick=function(){store.reviewed=[];save();render()};return}
+var p=list[state.idx];$('slider-pos').textContent=(state.idx+1)+' / '+list.length;
+$('view-cards').innerHTML='<article class="big-card" id="big-card"><div class="bc-top"><div><h2>'+esc(p.name)+'</h2><div class="sub2">'+CAT[p.category]+' · '+esc(p.neighborhood)+'</div></div><button class="fav big" data-fav="'+p.id+'" aria-label="Favorite">'+(isFav(p.id)?'★':'☆')+'</button></div>'
++'<div class="badges"><span class="badge price">'+esc(priceTxt(p))+'</span>'+statusBadge(p)+'</div>'
++'<div class="mini-map" id="mini-map"></div>'+slotChips(p)
++(p.shortNote?'<p class="short-note">'+esc(p.shortNote)+'</p>':'')
++'<input class="note" id="quick-note" placeholder="Quick note…" value="'+esc(store.notes[p.id]||'')+'"/>'
++'<div class="actions"><button class="btn" data-open="'+p.id+'">Details & sources</button>'
++(p.website?'<a class="btn" target="_blank" rel="noopener" href="'+esc(p.website)+'">Website</a>':'')
++(p.phone?'<a class="btn" href="tel:'+esc(p.phone.replace(/[^0-9+]/g,''))+'">Call</a>':'')
++'<a class="btn" target="_blank" rel="noopener" href="https://maps.apple.com/?q='+encodeURIComponent(p.address)+'">Maps</a></div></article>';
+var note=$('quick-note');note.oninput=function(){store.notes[p.id]=note.value;save()};initMini(p);bindSwipe()}
+function initMini(p){if(mini){mini.remove();mini=null}if(!window.L||p.lat==null)return;mini=L.map('mini-map',{scrollWheelZoom:false}).setView([p.lat,p.lng],13);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(mini);data.places.forEach(function(o){if(o.id!==p.id&&o.lat!=null)L.circleMarker([o.lat,o.lng],{radius:4,color:'#999',fillOpacity:.35,weight:1}).addTo(mini)});L.circleMarker([p.lat,p.lng],{radius:11,color:'#fff',weight:3,fillColor:p.category==='indian'?'#e07b24':'#d64570',fillOpacity:1}).addTo(mini);setTimeout(function(){if(mini)mini.invalidateSize()},50)}
+function bindSwipe(){var el=$('big-card');if(!el)return;var x0=null;el.addEventListener('touchstart',function(e){if(e.target.closest('.mini-map,input,button,a')){x0=null;return}x0=e.touches[0].clientX},{passive:true});el.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0;x0=null;if(dx<-50)next();else if(dx>50)prev()},{passive:true})}
+function next(){var l=sliderList();if(l.length)state.idx=(state.idx+1)%l.length;renderCards();hero()}
+function prev(){var l=sliderList();if(l.length)state.idx=(state.idx-1+l.length)%l.length;renderCards();hero()}
+function renderMap(){var list=filtered();$('summary').textContent=list.length+' pins · tap a row';$('map-list').innerHTML=list.map(function(p){return'<button class="row" data-open="'+p.id+'"><span>'+(isFav(p.id)?'★ ':'')+esc(p.name)+'</span><span class="sub2">'+esc(p.neighborhood)+' · '+esc(priceTxt(p))+(isLead(p)?' ⚠':'')+'</span></button>'}).join('');
+if(!window.L)return;if(!mapObj){mapObj=L.map('map').setView([39.952,-75.165],12);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(mapObj)}
+mapObj.eachLayer(function(l){if(l instanceof L.CircleMarker)mapObj.removeLayer(l)});var pts=[];list.forEach(function(p){if(p.lat==null)return;pts.push([p.lat,p.lng]);L.circleMarker([p.lat,p.lng],{radius:isLead(p)?7:9,color:'#fff',weight:2,fillColor:p.category==='indian'?'#e07b24':'#d64570',fillOpacity:isLead(p)?.55:1}).addTo(mapObj).bindPopup('<b>'+esc(p.name)+'</b><br>'+esc(priceTxt(p))+(isLead(p)?' ⚠ lead':''))});
+if(pts.length)mapObj.fitBounds(pts,{padding:[30,30]});setTimeout(function(){mapObj.invalidateSize()},50)}
+function renderRank(){var favs=store.ranks.filter(isFav).map(function(id){return data.places.find(function(p){return p.id===id})}).filter(Boolean);
+$('summary').textContent=favs.length?'Your favorites, ranked':'Star places in Cards to rank them';
+$('view-rank').innerHTML=favs.length?favs.map(function(p,i){return'<div class="rank-row"><span class="rank-badge">#'+(i+1)+'</span><button class="row grow" data-open="'+p.id+'"><span>'+esc(p.name)+'</span><span class="sub2">'+esc(priceTxt(p))+' · '+esc(p.neighborhood)+'</span></button><button class="btn small" data-up="'+p.id+'">↑</button><button class="btn small" data-down="'+p.id+'">↓</button></div>'}).join(''):'<div class="empty">No favorites yet.<br><button class="btn" id="go-cards">Browse cards</button></div>';
+var g=$('go-cards');if(g)g.onclick=function(){setView('cards')}}
+function openDetail(id){var p=data.places.find(function(x){return x.id===id});if(!p)return;openId=id;
+var src=(p.sources||[]).map(function(s){return'<li><a target="_blank" rel="noopener" href="'+esc(s.url)+'">'+esc(s.label)+'</a></li>'}).join('');
+$('modal-body').innerHTML='<h2>'+esc(p.name)+'</h2><div class="sub2">'+CAT[p.category]+' · '+esc(p.neighborhood)+'</div><div class="badges"><span class="badge price">'+esc(priceTxt(p))+'</span>'+statusBadge(p)+'</div>'+slotChips(p)
++(p.notes?'<p>'+esc(p.notes)+'</p>':'')+(p.hours?'<p><b>Hours</b> '+esc(p.hours)+'</p>':'')+(p.fees?'<p><b>Rules</b> '+esc(p.fees)+'</p>':'')
++((p.deals||[]).map(function(d){return'<p>🎟 <a target="_blank" rel="noopener" href="'+esc(d.url)+'">'+esc(d.text)+'</a></p>'}).join(''))
++'<p>'+esc(p.address)+(p.phone?' · <a href="tel:'+esc(p.phone.replace(/[^0-9+]/g,''))+'">'+esc(p.phone)+'</a>':'')+'</p>'
++'<div class="actions"><button class="btn" data-fav="'+p.id+'">'+(isFav(p.id)?'★ Favorited':'☆ Favorite')+'</button>'
++(p.website?'<a class="btn" target="_blank" rel="noopener" href="'+esc(p.website)+'">Website</a>':'')
++'<a class="btn" target="_blank" rel="noopener" href="https://maps.apple.com/?q='+encodeURIComponent(p.address)+'">Maps</a>'
++(store.reviewed.indexOf(p.id)>=0?'<button class="btn" id="unreview">↩ Back to cards</button>':'')+'</div>'
++(src?'<h3>Sources · checked '+esc(data.checked)+'</h3><ul>'+src+'</ul>':'');
+$('modal').hidden=false;document.body.classList.add('locked');
+var u=$('unreview');if(u)u.onclick=function(){store.reviewed=store.reviewed.filter(function(x){return x!==p.id});save();closeDetail();render()}}
+function closeDetail(){$('modal').hidden=true;document.body.classList.remove('locked');openId=null}
+function setView(v){state.view=v;document.querySelectorAll('.view-btn').forEach(function(b){b.classList.toggle('on',b.dataset.view===v)});render()}
+function render(){renderDayChips();['week','cards','map','rank'].forEach(function(v){$('view-'+v).hidden=state.view!==v});$('slider-bar').hidden=state.view!=='cards';
+if(state.view==='week')renderWeek();else if(state.view==='cards')renderCards();else if(state.view==='map')renderMap();else renderRank();hero();
+$('foot').textContent='Checked '+data.checked+' · ⚠ = not confirmed on restaurant’s own site · notes/favorites save on this phone'}
+document.addEventListener('click',function(e){var v=e.target.closest('[data-view]');if(v){setView(v.dataset.view);return}
+var c=e.target.closest('[data-cat]');if(c){state.cat=c.dataset.cat;state.idx=0;document.querySelectorAll('[data-cat]').forEach(function(b){b.classList.toggle('on',b===c)});render();return}
+var d=e.target.closest('[data-day]');if(d){state.day=+d.dataset.day;render();return}
+var f=e.target.closest('[data-fav]');if(f){toggleFav(f.dataset.fav);render();if(openId)openDetail(openId);return}
+var o=e.target.closest('[data-open]');if(o){openDetail(o.dataset.open);return}
+var up=e.target.closest('[data-up]'),dn=e.target.closest('[data-down]');if(up||dn){var id=up?up.dataset.up:dn.dataset.down,i=store.ranks.indexOf(id),j=up?i-1:i+1;if(j>=0&&j<store.ranks.length){var t=store.ranks[i];store.ranks[i]=store.ranks[j];store.ranks[j]=t;save();renderRank()}return}
+if(e.target.id==='modal')closeDetail()});
+$('modal-close').onclick=closeDetail;
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeDetail();if(state.view==='cards'&&!openId&&e.target.tagName!=='INPUT'){if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()}});
+$('search').oninput=function(e){state.q=e.target.value.trim().toLowerCase();state.idx=0;render()};
+$('filter-now').onclick=function(){state.now=!state.now;this.classList.toggle('on',state.now);state.idx=0;render()};
+$('filter-leads').onclick=function(){state.leads=!state.leads;this.classList.toggle('on',!state.leads);this.textContent=state.leads?'⚠ Leads':'⚠ Leads off';state.idx=0;render()};
+$('next-btn').onclick=next;$('prev-btn').onclick=prev;
+$('review-btn').onclick=function(){var l=sliderList(),p=l[state.idx];if(!p)return;store.reviewed.push(p.id);save();if(state.idx>=sliderList().length)state.idx=Math.max(0,sliderList().length-1);render()};
+load();
+fetch('buffets.json?v=4').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(j){data=j;(j.leads||[]).forEach(function(l,i){data.places.push({id:'lead-'+i,name:l.name,category:l.category,status:'lead',neighborhood:l.neighborhood||'',address:l.address,website:l.url,slots:[],leadNote:l.text,shortNote:l.text,sources:[{label:'Lead source',url:l.url}]})});render()}).catch(function(err){$('load-error').hidden=false;$('load-error').textContent='Could not load buffets.json ('+err.message+')'});
+window.__buffetsTest={setView:setView,openDetail:openDetail,closeDetail:closeDetail,next:next,prev:prev,state:state,store:function(){return store},data:function(){return data}};
 })();
