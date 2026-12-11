@@ -2535,11 +2535,12 @@
   };
 
   var STYLE_LAB_LAYOUT_VIEWS = {
-    scroll: 1, tabs: 1, split: 1, bento: 1, table: 1,
+    scroll: 1, tabs: 1, thin: 1, expand: 1, bento: 1, table: 1,
     timeline: 1, dashboard: 1, stack: 1, magazine: 1, calendar: 1,
   };
 
   function cleanLayoutView(id) {
+    if (id === "split") return "thin";
     return STYLE_LAB_LAYOUT_VIEWS[id] ? id : "scroll";
   }
 
@@ -2553,6 +2554,7 @@
     var out = [];
     list.forEach(function (id) {
       if (typeof id !== "string" || !/^[a-z][a-z0-9-]{0,20}:[a-z][a-z0-9-]{0,20}$/.test(id)) return;
+      if (id.indexOf("split:") === 0) return;
       if (seen[id]) return;
       seen[id] = 1;
       out.push(id);
