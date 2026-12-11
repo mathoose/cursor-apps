@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Live Printers</title>
-  <!-- build: printer-live-v1 -->
+  <!-- build: printer-live-v2 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Printers" />
@@ -13,45 +13,108 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
   <main id="app">
     <div class="stage">
-      <div class="hud">
-        <header>
+      <section id="panel-live" class="panel" data-panel="live">
+        <div class="hud">
+          <header>
+            <div class="head-row">
+              <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </a>
+              <div class="titles">
+                <h1>Printers</h1>
+                <p class="kicker">P1P · U1 · read only</p>
+              </div>
+              <p id="conn" class="conn" data-mode="polling" role="status" aria-live="polite">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="conn-label">Polling</span>
+              </p>
+            </div>
+            <div class="filters" role="group" aria-label="Filter updates">
+              <button type="button" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" data-filter="p1p" aria-pressed="false">P1P</button>
+              <button type="button" data-filter="u1" aria-pressed="false">U1</button>
+            </div>
+          </header>
+          <div id="alert" class="alert" role="alert" hidden></div>
+          <div id="cards" class="cards"></div>
+          <section class="feed" aria-label="Printer updates">
+            <div class="feed-head">
+              <h2>Updates</h2>
+              <p class="feed-note">Newest first</p>
+            </div>
+            <div id="timeline" class="timeline"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="panel-ready" class="panel" data-panel="ready" hidden>
+        <header class="hud-head">
           <div class="head-row">
             <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
             </a>
             <div class="titles">
-              <h1>Printers</h1>
-              <p class="kicker">P1P · U1 · read only</p>
+              <h1>Ready</h1>
+              <p class="kicker">Catalog · read only</p>
             </div>
-            <p id="conn" class="conn" data-mode="polling" role="status" aria-live="polite">
+            <p id="ready-conn" class="conn" data-mode="polling" role="status">
               <span class="dot" aria-hidden="true"></span>
-              <span id="conn-label">Polling</span>
+              <span id="ready-conn-label">Polling</span>
             </p>
           </div>
-          <div class="filters" role="group" aria-label="Filter updates">
-            <button type="button" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" data-filter="p1p" aria-pressed="false">P1P</button>
-            <button type="button" data-filter="u1" aria-pressed="false">U1</button>
+        </header>
+        <div id="ready-summary" class="ready-summary" aria-live="polite"></div>
+        <div class="filters" id="ready-printers" role="group" aria-label="Filter by printer">
+          <button type="button" data-printer="all" aria-pressed="true">All</button>
+          <button type="button" data-printer="p1p" aria-pressed="false">P1P</button>
+          <button type="button" data-printer="u1" aria-pressed="false">U1</button>
+          <button type="button" data-printer="any" aria-pressed="false">Any</button>
+        </div>
+        <div class="filters" id="ready-status" role="group" aria-label="Filter by status">
+          <button type="button" data-status="all" aria-pressed="true">All</button>
+          <button type="button" data-status="ready" aria-pressed="false">Ready</button>
+          <button type="button" data-status="queued" aria-pressed="false">Queued</button>
+          <button type="button" data-status="printing" aria-pressed="false">Printing</button>
+          <button type="button" id="ready-done" data-done="0" aria-pressed="false">Show done</button>
+        </div>
+        <div id="ready-list" class="panel-scroll"></div>
+      </section>
+
+      <section id="panel-drawer" class="panel" data-panel="drawer" hidden>
+        <header class="hud-head">
+          <div class="head-row">
+            <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </a>
+            <div class="titles">
+              <h1>Drawer</h1>
+              <p class="kicker">Gridfinity · GridFlock</p>
+            </div>
+          </div>
+          <div class="filters" id="drawer-steps" role="tablist" aria-label="Drawer steps">
+            <button type="button" data-step="measure" aria-pressed="true">Size</button>
+            <button type="button" data-step="plates" aria-pressed="false">Plates</button>
+            <button type="button" data-step="bins" aria-pressed="false">Bins</button>
+            <button type="button" data-step="files" aria-pressed="false">Files</button>
+            <button type="button" data-step="list" aria-pressed="false">Print</button>
           </div>
         </header>
-        <div id="alert" class="alert" role="alert" hidden></div>
-        <div id="cards" class="cards"></div>
-        <section class="feed" aria-label="Printer updates">
-          <div class="feed-head">
-            <h2>Updates</h2>
-            <p class="feed-note">Newest first</p>
-          </div>
-          <div id="timeline" class="timeline"></div>
-        </section>
-      </div>
+        <div id="drawer-body" class="panel-scroll"></div>
+      </section>
     </div>
   </main>
+
+  <nav class="bottom-nav" aria-label="Sections">
+    <button type="button" data-tab="live" aria-pressed="true">Live</button>
+    <button type="button" data-tab="ready" aria-pressed="false">Ready</button>
+    <button type="button" data-tab="drawer" aria-pressed="false">Drawer</button>
+  </nav>
 
   <dialog id="lightbox" class="lightbox" aria-label="Printer snapshot">
     <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
@@ -59,8 +122,12 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-  <script src="format.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="format.js?v=2"></script>
+  <script src="drawer-geometry.js?v=2"></script>
+  <script src="app.js?v=2"></script>
+  <script src="ready.js?v=2"></script>
+  <script src="drawer-ui.js?v=2"></script>
+  <script src="tabs.js?v=2"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
   <script src="../apps-shell.js" defer></script>

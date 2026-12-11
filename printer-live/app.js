@@ -156,7 +156,7 @@
         '<p><span class="k">Done</span> <b class="done" data-finish="' + esc(finishAttr) + '">' + esc(plan.done) + "</b></p>" +
         '<p class="ago" data-time="' + esc(when) + '">' + esc(F.relTime(when, now) || "—") + "</p>" +
         "</div></div></div>" +
-        shotHtml(image, name + " snapshot", true) +
+        '<div class="card-side">' + shotHtml(image, name + " snapshot", true) + sliceHtml(row) + "</div>" +
         "</article>"
       );
     }).join("");
@@ -211,12 +211,36 @@
     });
   }
 
+  function previewHidden(row) {
+    var urls = row && row.preview_urls;
+    if (typeof urls === "string") {
+      if (urls.indexOf("TEST DATA") >= 0 || /"test_data"\s*:\s*true/.test(urls)) return true;
+      try { urls = JSON.parse(urls); } catch (e) { urls = null; }
+    }
+    if (!urls || typeof urls !== "object") return false;
+    var flag = urls.test_data;
+    if (flag === true || flag === "true" || flag === 1 || flag === "1") return true;
+    return typeof urls.note === "string" && urls.note.indexOf("TEST DATA") >= 0;
+  }
+
+  function sliceHtml(row) {
+    if (!row || previewHidden(row)) return "";
+    var iso = safeUrl(row.preview_iso_url);
+    var top = safeUrl(row.preview_top_url);
+    if (!iso && !top) return "";
+    function one(url, label) {
+      if (!url) return '<div class="slice slice-empty"><span>' + esc(label) + "</span></div>";
+      return '<button type="button" class="slice" data-full="' + esc(url) + '" data-alt="' + esc(label) + '" aria-label="' + esc(label) + '"><img src="' + esc(url) + '" alt=""></button>';
+    }
+    return '<div class="slice-previews">' + one(iso, "Iso slice") + one(top, "Top slice") + "</div>";
+  }
+
   function cardsSignature() {
     var images = PRINTERS.map(function (id) {
       return latestImage(id, latestRow(id));
     }).join("|");
     return images + "|" + JSON.stringify(state.latest.map(function (row) {
-      return [row.printer, row.update_id, row.updated_at, row.kind, row.state, row.file, row.percent, row.layer, row.total_layers, row.remaining_min, row.message, row.image_url];
+      return [row.printer, row.update_id, row.updated_at, row.kind, row.state, row.file, row.percent, row.layer, row.total_layers, row.remaining_min, row.message, row.image_url, row.preview_iso_url, row.preview_top_url, previewHidden(row)];
     }));
   }
 
@@ -330,7 +354,7 @@
     }
   }
 
-  document.querySelector(".filters").addEventListener("click", function (e) {
+  document.querySelector("#panel-live .filters").addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-filter]");
     if (!btn) return;
     state.filter = btn.getAttribute("data-filter") || "all";
@@ -341,7 +365,7 @@
     render();
   });
 
-  document.getElementById("app").addEventListener("click", function (e) {
+  document.getElementById("panel-live").addEventListener("click", function (e) {
     var btn = e.target.closest("[data-full]");
     if (!btn) return;
     openShot(btn.getAttribute("data-full"), btn.getAttribute("data-alt"));

@@ -51,6 +51,7 @@
     "style-lab": "Style Lab",
     "honeymoon-directory": "Honeymoon Directory",
     "democracy-now": "Democracy Now",
+    "printer-live": "Live Printers",
   };
 
   var PHOTO_DATABASES = [
@@ -197,6 +198,46 @@
         var n = slice && Array.isArray(slice.favorites) ? slice.favorites.length : 0;
         var r = slice && Array.isArray(slice.reviewed) ? slice.reviewed.length : 0;
         return n + " favorites, " + r + " reviewed";
+      },
+    },
+    "printer-live": {
+      storageKey: "printer-live-drawers-v1",
+      legacyKeys: [],
+      readSlice: function () {
+        var raw = readKey("printer-live-drawers-v1");
+        if (!raw) return null;
+        try {
+          var p = JSON.parse(raw);
+          if (!p || !Array.isArray(p.drawers) || !p.drawers.length) return null;
+          return { version: 1, activeId: p.activeId || p.drawers[0].id, drawers: p.drawers };
+        } catch (e) {
+          return null;
+        }
+      },
+      writeSlice: function (slice) {
+        if (!slice || !Array.isArray(slice.drawers)) return false;
+        return writeKey("printer-live-drawers-v1", JSON.stringify({
+          version: 1,
+          app: "printer-live",
+          activeId: slice.activeId || (slice.drawers[0] && slice.drawers[0].id) || "",
+          drawers: slice.drawers,
+        }));
+      },
+      isLegacy: function (obj) {
+        return !!(obj && obj.app === "printer-live" && Array.isArray(obj.drawers) && obj.format !== FORMAT);
+      },
+      summarize: function (slice) {
+        var n = slice && slice.drawers ? slice.drawers.length : 0;
+        return n + " drawer" + (n === 1 ? "" : "s");
+      },
+      mergeSlice: function (existing, incoming) {
+        if (!incoming || !incoming.drawers) return existing;
+        if (!existing || !existing.drawers) return incoming;
+        var map = {};
+        existing.drawers.forEach(function (row) { if (row && row.id) map[row.id] = row; });
+        incoming.drawers.forEach(function (row) { if (row && row.id) map[row.id] = row; });
+        var drawers = Object.keys(map).map(function (id) { return map[id]; });
+        return { version: 1, activeId: incoming.activeId || existing.activeId, drawers: drawers };
       },
     },
     "democracy-now": {

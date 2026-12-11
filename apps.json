@@ -152,6 +152,9 @@
       "3d-printing-library": {
         "storageKey": "3d-printing-library-v1"
       },
+      "printer-live": {
+        "storageKey": "printer-live-drawers-v1"
+      },
       "style-lab": {
         "storageKey": "style-lab-v1"
       },
@@ -346,7 +349,8 @@
     {
       "id": "printer-live",
       "name": "Live Printers",
-      "subtitle": "P1P & U1, live"
+      "subtitle": "P1P & U1, live",
+      "storageKey": "printer-live-drawers-v1"
     },
     {
       "id": "draft-board",
