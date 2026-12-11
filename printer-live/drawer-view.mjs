@@ -1,0 +1,301 @@
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
+
+var G = window.DrawerGeometry;
+
+export function createDrawerView(canvas, hooks) {
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.setClearColor(0x070b10, 1);
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(38, 1, 0.5, 8000);
+  scene.add(new THREE.AmbientLight(0x9fb4c0, 0.85));
+  var key = new THREE.DirectionalLight(0xffffff, 1.15);
+  key.position.set(-80, -220, 260);
+  scene.add(key);
+  var fill = new THREE.DirectionalLight(0x3ef0ff, 0.35);
+  fill.position.set(120, 40, 80);
+  scene.add(fill);
+
+  var root = new THREE.Group();
+  scene.add(root);
+  var walls = new THREE.Group();
+  var plates = new THREE.Group();
+  var joints = new THREE.Group();
+  var bins = new THREE.Group();
+  var pickers = new THREE.Group();
+  root.add(walls, plates, joints, bins, pickers);
+
+  var wallMat = new THREE.MeshStandardMaterial({ color: 0x314552, roughness: 0.62, metalness: 0.08 });
+  var backMat = new THREE.MeshStandardMaterial({ color: 0x466070, roughness: 0.55, metalness: 0.06 });
+  var plateMat = new THREE.MeshStandardMaterial({ color: 0x1c4d58, roughness: 0.55, metalness: 0.12 });
+  var jointMat = new THREE.MeshStandardMaterial({ color: 0xffb020, roughness: 0.4, metalness: 0.05 });
+  var binMat = new THREE.MeshStandardMaterial({ color: 0xd7b56a, roughness: 0.48, metalness: 0.08 });
+  var lipMat = new THREE.MeshStandardMaterial({ color: 0xf2e2b0, roughness: 0.4 });
+  var pickMat = new THREE.MeshBasicMaterial({ visible: false });
+  var seamMat = new THREE.LineBasicMaterial({ color: 0x9af6ff });
+
+  var target = new THREE.Vector3();
+  var home = { yaw: Math.PI * 0.82, pitch: 0.36, radius: 420 };
+  var cam = { yaw: home.yaw, pitch: home.pitch, radius: home.radius };
+  var pointers = {};
+  var pinch = null;
+  var tap = null;
+  var running = true;
+  var showJoints = true;
+  var model = null;
+
+  function resize() {
+    var w = canvas.clientWidth || 320;
+    var h = canvas.clientHeight || 320;
+    if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) {
+      renderer.setSize(w, h, false);
+    }
+    camera.aspect = w / Math.max(1, h);
+    camera.updateProjectionMatrix();
+  }
+
+  function applyCamera() {
+    var cp = Math.cos(cam.pitch);
+    camera.position.set(
+      target.x + cam.radius * cp * Math.sin(cam.yaw),
+      target.y + cam.radius * cp * Math.cos(cam.yaw),
+      target.z + cam.radius * Math.sin(cam.pitch)
+    );
+    camera.lookAt(target);
+  }
+
+  function reset() {
+    cam.yaw = home.yaw;
+    cam.pitch = home.pitch;
+    cam.radius = home.radius;
+    applyCamera();
+  }
+
+  function clear(group) {
+    while (group.children.length) {
+      var child = group.children.pop();
+      child.traverse(function (obj) {
+        if (obj.geometry) obj.geometry.dispose();
+      });
+    }
+  }
+
+  function box(w, d, h, mat) {
+    var mesh = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.4, w), Math.max(0.4, d), Math.max(0.4, h)), mat);
+    return mesh;
+  }
+
+  function addWalls(cfg) {
+    var t = 4;
+    var W = cfg.width;
+    var D = cfg.depth;
+    var H = cfg.height;
+    function put(mesh, x, y, z) {
+      mesh.position.set(x, y, z);
+      walls.add(mesh);
+    }
+    put(box(W, D, t, wallMat), W / 2, D / 2, -t / 2);
+    put(box(t, D, H, wallMat), -t / 2, D / 2, H / 2);
+    put(box(t, D, H, wallMat), W + t / 2, D / 2, H / 2);
+    put(box(W + t * 2, t, H, backMat), W / 2, D + t / 2, H / 2);
+  }
+
+  function worldPoly(piece, local, clearance) {
+    return local.map(function (p) {
+      return [
+        clearance + piece.x + piece.w / 2 + p[0],
+        clearance + piece.y + piece.d / 2 + p[1]
+      ];
+    });
+  }
+
+  function addJoint(points) {
+    if (points.length < 3) return;
+    var shape = new THREE.Shape();
+    shape.moveTo(points[0][0], points[0][1]);
+    for (var i = 1; i < points.length; i++) shape.lineTo(points[i][0], points[i][1]);
+    shape.closePath();
+    var geo = new THREE.ExtrudeGeometry(shape, { depth: G.PLATE_H, bevelEnabled: false });
+    joints.add(new THREE.Mesh(geo, jointMat));
+  }
+
+  function rebuild(next, opts) {
+    model = next;
+    showJoints = !opts || opts.showJoints !== false;
+    clear(walls);
+    clear(plates);
+    clear(joints);
+    clear(bins);
+    clear(pickers);
+    if (!next || !next.ok) return;
+    var cfg = next.config;
+    addWalls(cfg);
+    var clearance = cfg.clearance;
+    next.pieces.forEach(function (piece) {
+      var mesh = box(piece.w, piece.d, G.PLATE_H, plateMat);
+      mesh.position.set(clearance + piece.x + piece.w / 2, clearance + piece.y + piece.d / 2, G.PLATE_H / 2);
+      plates.add(mesh);
+      var seam = [
+        piece.x, piece.y, G.PLATE_H + 0.3,
+        piece.x + piece.w, piece.y, G.PLATE_H + 0.3,
+        piece.x + piece.w, piece.y + piece.d, G.PLATE_H + 0.3,
+        piece.x, piece.y + piece.d, G.PLATE_H + 0.3,
+        piece.x, piece.y, G.PLATE_H + 0.3
+      ];
+      var pts = [];
+      for (var i = 0; i < seam.length; i += 3) {
+        pts.push(clearance + seam[i], clearance + seam[i + 1], seam[i + 2]);
+      }
+      var geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+      joints.add(new THREE.Line(geo, seamMat));
+      if (piece.connector.north || piece.connector.east || piece.connector.south || piece.connector.west) {
+        G.connectorsFor(piece, cfg.puzzleFit).forEach(function (conn) {
+          if (conn.role !== "male") return;
+          addJoint(worldPoly(piece, conn.points, clearance));
+        });
+      }
+    });
+    joints.visible = showJoints;
+    G.fullCells(next).forEach(function (cell) {
+      var x = G.cellIndexX(next, cell);
+      var y = G.cellIndexY(next, cell);
+      var pick = box(cell.w * 0.96, cell.d * 0.96, 8, pickMat);
+      pick.position.set(clearance + cell.x + cell.w / 2, clearance + cell.y + cell.d / 2, 4);
+      pick.userData = { kind: "cell", x: x, y: y };
+      pickers.add(pick);
+    });
+    (opts.bins || []).forEach(function (bin, index) {
+      var rect = binRect(next, bin);
+      if (!rect) return;
+      var h = bin.u * G.UNIT;
+      var z0 = (bin.z || 0) * G.UNIT;
+      var body = box(rect.w - 0.8, rect.d - 0.8, Math.max(2, h - 1.2), binMat.clone());
+      if (opts.selected === index) body.material.emissive = new THREE.Color(0x1c6b4a);
+      body.position.set(clearance + rect.x + rect.w / 2, clearance + rect.y + rect.d / 2, z0 + (h - 1.2) / 2);
+      body.userData = { kind: "bin", index: index };
+      bins.add(body);
+      var lip = box(rect.w - 0.3, rect.d - 0.3, 1.4, lipMat);
+      lip.position.set(body.position.x, body.position.y, z0 + h - 0.7);
+      lip.userData = { kind: "bin", index: index };
+      bins.add(lip);
+    });
+    target.set(cfg.width * 0.4, cfg.depth * 0.4, Math.max(24, cfg.height * 0.4));
+    home.radius = Math.max(cfg.width, cfg.depth) * 0.92;
+    home.yaw = Math.PI * 0.8;
+    home.pitch = 0.46;
+    if (opts.resetCamera) {
+      cam.radius = home.radius;
+      cam.yaw = home.yaw;
+      cam.pitch = home.pitch;
+    }
+    applyCamera();
+    var host = canvas.parentElement;
+    if (host) {
+      var stacked = (opts.bins || []).filter(function (bin) { return (bin.z || 0) > 0; }).length;
+      host.setAttribute("data-ready", "1");
+      host.setAttribute("data-bins", String((opts.bins || []).length));
+      host.setAttribute("data-stacked", String(stacked));
+      host.setAttribute("data-joints", showJoints ? "shown" : "hidden");
+    }
+  }
+
+  function binRect(plan, bin) {
+    var cells = G.fullCells(plan).filter(function (cell) {
+      var x = G.cellIndexX(plan, cell);
+      var y = G.cellIndexY(plan, cell);
+      return x >= bin.x && x < bin.x + bin.w && y >= bin.y && y < bin.y + bin.h;
+    });
+    if (!cells.length) return null;
+    var x0 = Math.min.apply(null, cells.map(function (c) { return c.x; }));
+    var y0 = Math.min.apply(null, cells.map(function (c) { return c.y; }));
+    var x1 = Math.max.apply(null, cells.map(function (c) { return c.x + c.w; }));
+    var y1 = Math.max.apply(null, cells.map(function (c) { return c.y + c.d; }));
+    return { x: x0, y: y0, w: x1 - x0, d: y1 - y0 };
+  }
+
+  function pick(clientX, clientY) {
+    var rect = canvas.getBoundingClientRect();
+    var ndc = new THREE.Vector2(
+      ((clientX - rect.left) / rect.width) * 2 - 1,
+      -((clientY - rect.top) / rect.height) * 2 + 1
+    );
+    var ray = new THREE.Raycaster();
+    ray.setFromCamera(ndc, camera);
+    var hits = ray.intersectObjects(bins.children.concat(pickers.children), false);
+    if (!hits.length || !hooks.onPick) return;
+    hooks.onPick(hits[0].object.userData);
+  }
+
+  function pointerCount() { return Object.keys(pointers).length; }
+
+  canvas.addEventListener("pointerdown", function (e) {
+    canvas.setPointerCapture(e.pointerId);
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    tap = { x: e.clientX, y: e.clientY, moved: false };
+    if (pointerCount() === 2) {
+      var ids = Object.keys(pointers);
+      var a = pointers[ids[0]];
+      var b = pointers[ids[1]];
+      pinch = { dist: Math.hypot(a.x - b.x, a.y - b.y), radius: cam.radius };
+    }
+  });
+  canvas.addEventListener("pointermove", function (e) {
+    if (!pointers[e.pointerId]) return;
+    var prev = pointers[e.pointerId];
+    var dx = e.clientX - prev.x;
+    var dy = e.clientY - prev.y;
+    pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) tap.moved = true;
+    if (pointerCount() >= 2) {
+      var ids = Object.keys(pointers);
+      var a = pointers[ids[0]];
+      var b = pointers[ids[1]];
+      var dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (!pinch) pinch = { dist: dist, radius: cam.radius };
+      cam.radius = Math.max(80, Math.min(4000, pinch.radius * (pinch.dist / Math.max(20, dist))));
+      applyCamera();
+      return;
+    }
+    cam.yaw -= dx * 0.008;
+    cam.pitch = Math.max(-0.2, Math.min(1.15, cam.pitch + dy * 0.006));
+    applyCamera();
+  });
+  function endPointer(e) {
+    var wasTap = tap && !tap.moved && pointerCount() === 1;
+    delete pointers[e.pointerId];
+    if (pointerCount() < 2) pinch = null;
+    if (wasTap) pick(e.clientX, e.clientY);
+    if (!pointerCount()) tap = null;
+  }
+  canvas.addEventListener("pointerup", endPointer);
+  canvas.addEventListener("pointercancel", endPointer);
+  canvas.addEventListener("wheel", function (e) {
+    e.preventDefault();
+    cam.radius = Math.max(80, Math.min(4000, cam.radius * (e.deltaY > 0 ? 1.08 : 0.92)));
+    applyCamera();
+  }, { passive: false });
+
+  function frame() {
+    if (!running) return;
+    resize();
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+
+  return {
+    update: rebuild,
+    reset: reset,
+    setJoints: function (on) {
+      showJoints = !!on;
+      joints.visible = showJoints;
+      var host = canvas.parentElement;
+      if (host) host.setAttribute("data-joints", showJoints ? "shown" : "hidden");
+    },
+    dispose: function () {
+      running = false;
+      renderer.dispose();
+    }
+  };
+}

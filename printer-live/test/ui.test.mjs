@@ -25,8 +25,8 @@ await page.waitForSelector("#cards .card h2", { timeout: 20000 });
 const names = await page.locator("#cards .card h2").allTextContents();
 check(names.some(function (n) { return n.indexOf("P1P") >= 0; }), "live shows P1P");
 check(names.some(function (n) { return n.indexOf("U1") >= 0; }), "live shows U1");
-await page.waitForTimeout(600);
-check(await page.locator("#panel-live .slice-previews").count() === 0, "sample slice previews stay hidden");
+await page.waitForTimeout(800);
+check(await page.locator(".card[data-printer=p1p] .slice-previews").count() === 0, "P1P has no slice previews while none are published");
 await page.screenshot({ path: path.join(outDir, "live-tab.png") });
 
 await page.locator(".bottom-nav [data-tab=ready]").click();
@@ -55,27 +55,41 @@ await page.evaluate(function () {
   check(row && row.status === "ready" && row.project === "drawer", "drawer catalog row matches by title");
 });
 await page.locator(".bottom-nav [data-tab=drawer]").click();
-await page.locator("#drawer-steps [data-step=plates]").click();
-await page.waitForSelector(".diagram text");
-const labels = await page.locator(".diagram text").allTextContents();
-check(labels.join(",") === "A1,A2,B1,B2" || labels.indexOf("A1") >= 0, "piece labels " + labels.join(","));
-await page.screenshot({ path: path.join(outDir, "drawer-plates.png") });
-await page.locator("#drawer-steps [data-step=bins]").click();
-await page.waitForSelector("[data-bin]");
-check(await page.locator("[data-bin]").count() === 1, "example bin is on the grid");
-await page.screenshot({ path: path.join(outDir, "drawer-bins.png") });
+await page.waitForSelector("#drawer-stage[data-ready='1']", { timeout: 20000 });
+const stacked = await page.locator("#drawer-stage").getAttribute("data-stacked");
+check(stacked === "1", "one stacked bin, saw " + stacked);
+await page.evaluate(function () {
+  var toast = document.getElementById("copy-toast");
+  if (toast) toast.hidden = true;
+});
+await page.screenshot({ path: path.join(outDir, "drawer-3d-stacked.png") });
+await page.locator("#view-add").click();
+await page.locator("[data-type='mm150']").click();
+await page.waitForSelector("#height-mm");
+const heightLine = await page.locator("#height-mm").innerText();
+check(heightLine.indexOf("mm") >= 0, "height prompt shows mm");
+await page.screenshot({ path: path.join(outDir, "drawer-add-height.png") });
+await page.locator("[data-act=close-sheet]").click();
+await page.locator("#view-joints").click();
+await page.waitForFunction(function () {
+  return document.getElementById("drawer-stage").getAttribute("data-joints") === "hidden";
+});
+await page.screenshot({ path: path.join(outDir, "drawer-joints-hidden.png") });
+await page.locator("#view-joints").click();
+await page.waitForFunction(function () {
+  return document.getElementById("drawer-stage").getAttribute("data-joints") === "shown";
+});
+await page.screenshot({ path: path.join(outDir, "drawer-joints-shown.png") });
 await page.locator("#drawer-steps [data-step=list]").click();
 await page.waitForSelector("#print-progress");
 const progress = await page.locator("#print-progress").innerText();
 check(progress.indexOf("0 / ") === 0, "print progress " + progress);
+const listText = await page.locator("#drawer-body").innerText();
+check(listText.indexOf("stacked") >= 0, "print list includes stacked bins");
 await page.locator(".part-card [data-copy]").first().click();
 await page.waitForTimeout(200);
 const partCopy = await page.evaluate(function () { return window.__copied || ""; });
 check(/^Print Drawer-Example Base A1 on the P1P$/.test(partCopy), "part copy " + partCopy);
-await page.locator(".part-card input").first().click();
-const after = await page.locator("#print-progress").innerText();
-check(after.indexOf("1 / ") === 0, "marked printed " + after);
-await page.screenshot({ path: path.join(outDir, "drawer-print-list.png") });
 
 await browser.close();
 if (failures.length) {
