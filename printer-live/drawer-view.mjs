@@ -2,18 +2,93 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 
 var G = window.DrawerGeometry;
 
+function canvasTex(draw, size) {
+  var c = document.createElement("canvas");
+  c.width = size;
+  c.height = size;
+  draw(c.getContext("2d"), size);
+  var tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function paperBackground() {
+  return canvasTex(function (g, size) {
+    g.fillStyle = "#f4efe4";
+    g.fillRect(0, 0, size, size);
+    var img = g.getImageData(0, 0, size, size);
+    var data = img.data;
+    for (var i = 0; i < data.length; i += 4) {
+      var n = (Math.random() - 0.5) * 16;
+      data[i] = Math.max(0, Math.min(255, data[i] + n));
+      data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + n * 0.9));
+      data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + n * 0.7));
+    }
+    g.putImageData(img, 0, 0);
+    g.strokeStyle = "rgba(90, 70, 45, 0.045)";
+    g.lineWidth = 1;
+    for (var k = 0; k < 28; k++) {
+      var y = Math.random() * size;
+      g.beginPath();
+      g.moveTo(0, y);
+      g.bezierCurveTo(size * 0.3, y + (Math.random() - 0.5) * 6, size * 0.7, y + (Math.random() - 0.5) * 6, size, y);
+      g.stroke();
+    }
+  }, 256);
+}
+
+function hatchMap() {
+  return canvasTex(function (g, size) {
+    g.fillStyle = "#ffffff";
+    g.fillRect(0, 0, size, size);
+    g.globalAlpha = 0.22;
+    for (var i = 0; i < 46; i++) {
+      g.strokeStyle = i % 3 === 0 ? "rgba(255,255,255,0.9)" : "rgba(50, 38, 24, 0.55)";
+      g.lineWidth = 1 + (i % 3);
+      g.beginPath();
+      var y = (i / 46) * size + (Math.random() - 0.5) * 2;
+      g.moveTo(0, y);
+      g.bezierCurveTo(size * 0.35, y + (Math.random() - 0.5) * 5, size * 0.7, y + (Math.random() - 0.5) * 5, size, y);
+      g.stroke();
+    }
+  }, 128);
+}
+
+function toonGradient() {
+  var c = document.createElement("canvas");
+  c.width = 4;
+  c.height = 1;
+  var g = c.getContext("2d");
+  ["#5e5a55", "#8d8880", "#c4beb4", "#ffffff"].forEach(function (color, i) {
+    g.fillStyle = color;
+    g.fillRect(i, 0, 1, 1);
+  });
+  var tex = new THREE.CanvasTexture(c);
+  tex.magFilter = THREE.NearestFilter;
+  tex.minFilter = THREE.NearestFilter;
+  tex.colorSpace = THREE.NoColorSpace;
+  return tex;
+}
+
 export function createDrawerView(canvas, hooks) {
   var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
-  renderer.setClearColor(0x070b10, 1);
+  renderer.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
+  var paper = paperBackground();
+  var gradient = toonGradient();
+  var hatch = hatchMap();
+  renderer.setClearColor(0xf4efe4, 1);
   var scene = new THREE.Scene();
+  scene.background = paper;
   var camera = new THREE.PerspectiveCamera(38, 1, 0.5, 8000);
-  scene.add(new THREE.AmbientLight(0x9fb4c0, 0.85));
-  var key = new THREE.DirectionalLight(0xffffff, 1.15);
-  key.position.set(-80, -220, 260);
+  scene.add(new THREE.AmbientLight(0xfff6ea, 0.62));
+  var key = new THREE.DirectionalLight(0xfff8f0, 1.05);
+  key.position.set(-140, -220, 340);
   scene.add(key);
-  var fill = new THREE.DirectionalLight(0x3ef0ff, 0.35);
-  fill.position.set(120, 40, 80);
+  var fill = new THREE.DirectionalLight(0xf0e2cc, 0.28);
+  fill.position.set(180, 60, 80);
   scene.add(fill);
 
   var root = new THREE.Group();
@@ -25,14 +100,26 @@ export function createDrawerView(canvas, hooks) {
   var pickers = new THREE.Group();
   root.add(walls, plates, joints, bins, pickers);
 
-  var wallMat = new THREE.MeshStandardMaterial({ color: 0x314552, roughness: 0.62, metalness: 0.08 });
-  var backMat = new THREE.MeshStandardMaterial({ color: 0x466070, roughness: 0.55, metalness: 0.06 });
-  var plateMat = new THREE.MeshStandardMaterial({ color: 0x1c4d58, roughness: 0.55, metalness: 0.12 });
-  var jointMat = new THREE.MeshStandardMaterial({ color: 0xffb020, roughness: 0.4, metalness: 0.05 });
-  var binMat = new THREE.MeshStandardMaterial({ color: 0xd7b56a, roughness: 0.48, metalness: 0.08 });
-  var lipMat = new THREE.MeshStandardMaterial({ color: 0xf2e2b0, roughness: 0.4 });
+  var PASTELS = [0xf0c9a0, 0xb7c9a8, 0xa9c4d4, 0xd4c4de, 0xe8b7b7, 0xead89a];
+  function toon(color, map, repeat) {
+    var mapped = map;
+    if (map && repeat) {
+      mapped = map.clone();
+      mapped.wrapS = THREE.RepeatWrapping;
+      mapped.wrapT = THREE.RepeatWrapping;
+      mapped.repeat.set(repeat[0], repeat[1]);
+      mapped.needsUpdate = true;
+    }
+    var mat = new THREE.MeshToonMaterial({ color: color, map: mapped, gradientMap: gradient });
+    return mat;
+  }
+  var wallMat = toon(0xd7b48a, hatch, [3, 2]);
+  var backMat = toon(0xc49a6c, hatch, [4, 2]);
+  var plateMat = toon(0xf7f1e4, hatch, [4, 3]);
+  var jointMat = toon(0xd08948, hatch, [1, 1]);
+  var inkMat = new THREE.MeshBasicMaterial({ color: 0x2c241c, side: THREE.BackSide });
+  var pencilMat = new THREE.LineBasicMaterial({ color: 0x4e463c });
   var pickMat = new THREE.MeshBasicMaterial({ visible: false });
-  var seamMat = new THREE.LineBasicMaterial({ color: 0x9af6ff });
 
   var target = new THREE.Vector3();
   // Straight on at the open front (no side yaw), looking down about 25°.
@@ -121,13 +208,59 @@ export function createDrawerView(canvas, hooks) {
       var child = group.children.pop();
       child.traverse(function (obj) {
         if (obj.geometry) obj.geometry.dispose();
+        if (obj.material && obj.material.userData && obj.material.userData.ephemeral) {
+          if (obj.material.map) obj.material.map.dispose();
+          obj.material.dispose();
+        }
       });
     }
   }
 
-  function box(w, d, h, mat) {
+  function outlineGeo(geometry, thickness) {
+    var geo = geometry.clone();
+    var pos = geo.attributes.position;
+    var norm = geo.attributes.normal;
+    for (var i = 0; i < pos.count; i++) {
+      pos.setXYZ(
+        i,
+        pos.getX(i) + norm.getX(i) * thickness,
+        pos.getY(i) + norm.getY(i) * thickness,
+        pos.getZ(i) + norm.getZ(i) * thickness
+      );
+    }
+    return geo;
+  }
+
+  function addInk(mesh, thickness) {
+    var ink = new THREE.Mesh(outlineGeo(mesh.geometry, thickness), inkMat);
+    ink.raycast = function () {};
+    mesh.add(ink);
+  }
+
+  function addPencilEdges(mesh) {
+    var edges = new THREE.EdgesGeometry(mesh.geometry, 28);
+    var pos = edges.attributes.position;
+    for (var i = 0; i < pos.count; i++) {
+      var x = pos.getX(i);
+      var y = pos.getY(i);
+      var z = pos.getZ(i);
+      var j = wobble(x + z, y) * 0.2;
+      pos.setXYZ(i, x + j, y + j * 0.3, z);
+    }
+    var line = new THREE.LineSegments(edges, pencilMat);
+    line.raycast = function () {};
+    mesh.add(line);
+  }
+
+  function box(w, d, h, mat, ink) {
     var mesh = new THREE.Mesh(new THREE.BoxGeometry(Math.max(0.4, w), Math.max(0.4, d), Math.max(0.4, h)), mat);
+    addInk(mesh, ink == null ? 0.9 : ink);
+    addPencilEdges(mesh);
     return mesh;
+  }
+
+  function wobble(x, y) {
+    return Math.sin(x * 0.17 + y * 0.09) * 0.35 + Math.sin(x * 0.05) * 0.2;
   }
 
   function addWalls(cfg) {
@@ -161,7 +294,38 @@ export function createDrawerView(canvas, hooks) {
     for (var i = 1; i < points.length; i++) shape.lineTo(points[i][0], points[i][1]);
     shape.closePath();
     var geo = new THREE.ExtrudeGeometry(shape, { depth: G.PLATE_H, bevelEnabled: false });
-    joints.add(new THREE.Mesh(geo, jointMat));
+    geo.computeVertexNormals();
+    var mesh = new THREE.Mesh(geo, jointMat);
+    addInk(mesh, 0.45);
+    joints.add(mesh);
+  }
+
+  function addPencilGrid(plan, clearance) {
+    var z = G.PLATE_H + 0.25;
+    var seen = {};
+    var pts = [];
+    function edge(x0, y0, x1, y1) {
+      var key = [x0, y0, x1, y1].map(function (n) { return n.toFixed(2); }).join(",");
+      var rev = [x1, y1, x0, y0].map(function (n) { return n.toFixed(2); }).join(",");
+      if (seen[key] || seen[rev]) return;
+      seen[key] = true;
+      var lift = wobble(x0, y0);
+      pts.push(x0, y0 + lift, z, x1, y1 + lift, z);
+    }
+    G.fullCells(plan).forEach(function (cell) {
+      var x0 = clearance + cell.x;
+      var y0 = clearance + cell.y;
+      var x1 = x0 + cell.w;
+      var y1 = y0 + cell.d;
+      edge(x0, y0, x1, y0);
+      edge(x1, y0, x1, y1);
+      edge(x1, y1, x0, y1);
+      edge(x0, y1, x0, y0);
+    });
+    if (!pts.length) return;
+    var geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+    plates.add(new THREE.LineSegments(geo, pencilMat));
   }
 
   function rebuild(next, opts) {
@@ -177,15 +341,15 @@ export function createDrawerView(canvas, hooks) {
     addWalls(cfg);
     var clearance = cfg.clearance;
     next.pieces.forEach(function (piece) {
-      var mesh = box(piece.w, piece.d, G.PLATE_H, plateMat);
+      var mesh = box(piece.w, piece.d, G.PLATE_H, plateMat, 0.55);
       mesh.position.set(clearance + piece.x + piece.w / 2, clearance + piece.y + piece.d / 2, G.PLATE_H / 2);
       plates.add(mesh);
       var seam = [
-        piece.x, piece.y, G.PLATE_H + 0.3,
-        piece.x + piece.w, piece.y, G.PLATE_H + 0.3,
-        piece.x + piece.w, piece.y + piece.d, G.PLATE_H + 0.3,
-        piece.x, piece.y + piece.d, G.PLATE_H + 0.3,
-        piece.x, piece.y, G.PLATE_H + 0.3
+        piece.x, piece.y, G.PLATE_H + 0.35,
+        piece.x + piece.w, piece.y, G.PLATE_H + 0.35,
+        piece.x + piece.w, piece.y + piece.d, G.PLATE_H + 0.35,
+        piece.x, piece.y + piece.d, G.PLATE_H + 0.35,
+        piece.x, piece.y, G.PLATE_H + 0.35
       ];
       var pts = [];
       for (var i = 0; i < seam.length; i += 3) {
@@ -193,7 +357,7 @@ export function createDrawerView(canvas, hooks) {
       }
       var geo = new THREE.BufferGeometry();
       geo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
-      joints.add(new THREE.Line(geo, seamMat));
+      joints.add(new THREE.Line(geo, pencilMat));
       if (piece.connector.north || piece.connector.east || piece.connector.south || piece.connector.west) {
         G.connectorsFor(piece, cfg.puzzleFit).forEach(function (conn) {
           if (conn.role !== "male") return;
@@ -202,6 +366,7 @@ export function createDrawerView(canvas, hooks) {
       }
     });
     joints.visible = showJoints;
+    addPencilGrid(next, clearance);
     G.fullCells(next).forEach(function (cell) {
       var x = G.cellIndexX(next, cell);
       var y = G.cellIndexY(next, cell);
@@ -215,12 +380,18 @@ export function createDrawerView(canvas, hooks) {
       if (!rect) return;
       var h = bin.u * G.UNIT;
       var z0 = (bin.z || 0) * G.UNIT;
-      var body = box(rect.w - 0.8, rect.d - 0.8, Math.max(2, h - 1.2), binMat.clone());
-      if (opts.selected === index) body.material.emissive = new THREE.Color(0x1c6b4a);
+      var pastel = PASTELS[index % PASTELS.length];
+      var bodyColor = opts.selected === index ? 0xc46b4a : pastel;
+      var bodyMat = toon(bodyColor, hatch, [1.5, 1.5]);
+      bodyMat.userData.ephemeral = true;
+      var body = box(rect.w - 0.8, rect.d - 0.8, Math.max(2, h - 1.2), bodyMat, opts.selected === index ? 1.4 : 0.8);
       body.position.set(clearance + rect.x + rect.w / 2, clearance + rect.y + rect.d / 2, z0 + (h - 1.2) / 2);
       body.userData = { kind: "bin", index: index };
       bins.add(body);
-      var lip = box(rect.w - 0.3, rect.d - 0.3, 1.4, lipMat);
+      var lipColor = new THREE.Color(bodyColor).lerp(new THREE.Color(0xfff8ee), 0.42);
+      var lipMat = toon(lipColor, null);
+      lipMat.userData.ephemeral = true;
+      var lip = box(rect.w - 0.3, rect.d - 0.3, 1.4, lipMat, 0.45);
       lip.position.set(body.position.x, body.position.y, z0 + h - 0.7);
       lip.userData = { kind: "bin", index: index };
       bins.add(lip);
@@ -341,6 +512,9 @@ export function createDrawerView(canvas, hooks) {
     },
     dispose: function () {
       running = false;
+      paper.dispose();
+      hatch.dispose();
+      gradient.dispose();
       renderer.dispose();
     }
   };
