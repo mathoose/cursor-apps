@@ -344,6 +344,11 @@
       "storageKey": "3d-printing-library-v1"
     },
     {
+      "id": "printer-live",
+      "name": "Live Printers",
+      "subtitle": "P1P & U1, live"
+    },
+    {
       "id": "draft-board",
       "name": "Draft Board",
       "subtitle": "ADP + draft settings",
