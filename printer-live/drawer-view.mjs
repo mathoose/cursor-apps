@@ -35,8 +35,12 @@ export function createDrawerView(canvas, hooks) {
   var seamMat = new THREE.LineBasicMaterial({ color: 0x9af6ff });
 
   var target = new THREE.Vector3();
-  var home = { yaw: Math.PI * 0.82, pitch: 0.36, radius: 420 };
+  // Straight on at the open front (no side yaw), looking down about 25°.
+  var HOME_YAW = Math.PI;
+  var HOME_PITCH = 25 * Math.PI / 180;
+  var home = { yaw: HOME_YAW, pitch: HOME_PITCH, radius: 420 };
   var cam = { yaw: home.yaw, pitch: home.pitch, radius: home.radius };
+  var userMoved = false;
   var pointers = {};
   var pinch = null;
   var tap = null;
@@ -64,11 +68,52 @@ export function createDrawerView(canvas, hooks) {
     camera.lookAt(target);
   }
 
-  function reset() {
-    cam.yaw = home.yaw;
-    cam.pitch = home.pitch;
+  function frameHome() {
+    if (!model || !model.ok) return;
+    resize();
+    var cfg = model.config;
+    target.set(cfg.width / 2, cfg.depth * 0.46, Math.max(12, cfg.height * 0.38));
+    home.yaw = HOME_YAW;
+    home.pitch = HOME_PITCH;
+    var pad = 10;
+    var corners = [];
+    var xs = [-pad, cfg.width + pad];
+    var ys = [-pad, cfg.depth + pad];
+    var zs = [-6, cfg.height + pad];
+    for (var ix = 0; ix < xs.length; ix++) {
+      for (var iy = 0; iy < ys.length; iy++) {
+        for (var iz = 0; iz < zs.length; iz++) corners.push(new THREE.Vector3(xs[ix], ys[iy], zs[iz]));
+      }
+    }
+    function fits(radius) {
+      cam.yaw = HOME_YAW;
+      cam.pitch = HOME_PITCH;
+      cam.radius = radius;
+      applyCamera();
+      camera.updateMatrixWorld();
+      for (var i = 0; i < corners.length; i++) {
+        var p = corners[i].clone().project(camera);
+        if (p.z < -1 || p.z > 1 || Math.abs(p.x) > 0.86 || Math.abs(p.y) > 0.82) return false;
+      }
+      return true;
+    }
+    var lo = 80;
+    var hi = Math.max(cfg.width, cfg.depth, cfg.height) * 6;
+    for (var n = 0; n < 18; n++) {
+      var mid = (lo + hi) / 2;
+      if (fits(mid)) hi = mid;
+      else lo = mid;
+    }
+    home.radius = hi;
+    cam.yaw = HOME_YAW;
+    cam.pitch = HOME_PITCH;
     cam.radius = home.radius;
     applyCamera();
+  }
+
+  function reset() {
+    userMoved = false;
+    frameHome();
   }
 
   function clear(group) {
@@ -180,16 +225,12 @@ export function createDrawerView(canvas, hooks) {
       lip.userData = { kind: "bin", index: index };
       bins.add(lip);
     });
-    target.set(cfg.width * 0.4, cfg.depth * 0.4, Math.max(24, cfg.height * 0.4));
-    home.radius = Math.max(cfg.width, cfg.depth) * 0.92;
-    home.yaw = Math.PI * 0.8;
-    home.pitch = 0.46;
-    if (opts.resetCamera) {
-      cam.radius = home.radius;
-      cam.yaw = home.yaw;
-      cam.pitch = home.pitch;
+    if (!userMoved || (opts && opts.resetCamera)) {
+      userMoved = false;
+      frameHome();
+    } else {
+      applyCamera();
     }
-    applyCamera();
     var host = canvas.parentElement;
     if (host) {
       var stacked = (opts.bins || []).filter(function (bin) { return (bin.z || 0) > 0; }).length;
@@ -248,6 +289,7 @@ export function createDrawerView(canvas, hooks) {
     pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) > 8) tap.moved = true;
     if (pointerCount() >= 2) {
+      userMoved = true;
       var ids = Object.keys(pointers);
       var a = pointers[ids[0]];
       var b = pointers[ids[1]];
@@ -257,6 +299,7 @@ export function createDrawerView(canvas, hooks) {
       applyCamera();
       return;
     }
+    if (Math.abs(dx) + Math.abs(dy) > 0) userMoved = true;
     cam.yaw -= dx * 0.008;
     cam.pitch = Math.max(-0.2, Math.min(1.15, cam.pitch + dy * 0.006));
     applyCamera();
@@ -272,13 +315,16 @@ export function createDrawerView(canvas, hooks) {
   canvas.addEventListener("pointercancel", endPointer);
   canvas.addEventListener("wheel", function (e) {
     e.preventDefault();
+    userMoved = true;
     cam.radius = Math.max(80, Math.min(4000, cam.radius * (e.deltaY > 0 ? 1.08 : 0.92)));
     applyCamera();
   }, { passive: false });
 
   function frame() {
     if (!running) return;
+    var before = camera.aspect;
     resize();
+    if (!userMoved && model && model.ok && Math.abs(camera.aspect - before) > 0.02) frameHome();
     renderer.render(scene, camera);
     requestAnimationFrame(frame);
   }
