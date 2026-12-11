@@ -579,9 +579,15 @@
       status: document.getElementById("favStatus"),
       sample: sample,
       getFavs: function () { return state.layoutFavs; },
+      getViewFavs: function () { return state.layoutViewFavs; },
       getView: function () { return state.layoutView; },
       setFavs: function (ids) {
         state.layoutFavs = ids;
+        state.updatedAt = new Date().toISOString();
+        persist();
+      },
+      setViewFavs: function (ids) {
+        state.layoutViewFavs = ids;
         state.updatedAt = new Date().toISOString();
         persist();
       },
@@ -1624,6 +1630,7 @@
         question: state.question,
         looks: state.looks,
         layoutFavs: state.layoutFavs,
+        layoutViewFavs: state.layoutViewFavs,
         layoutView: state.layoutView
       }));
     } catch (e) { /* private mode can refuse storage */ }
@@ -1636,6 +1643,7 @@
       current: Object.assign({}, BASE),
       looks: [],
       layoutFavs: [],
+      layoutViewFavs: [],
       layoutView: "scroll"
     };
     try {
@@ -1699,6 +1707,7 @@
       current: current,
       looks: looks,
       layoutFavs: window.StyleLayouts ? StyleLayouts.cleanFavs(data.layoutFavs) : [],
+      layoutViewFavs: window.StyleLayouts ? StyleLayouts.cleanViewFavs(data.layoutViewFavs) : [],
       layoutView: window.StyleLayouts && StyleLayouts.views[data.layoutView] ? data.layoutView : "scroll"
     };
   }
