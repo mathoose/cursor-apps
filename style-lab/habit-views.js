@@ -16,8 +16,12 @@
     sort: "pct",
     dir: "desc",
     stack: "trends",
-    day: "2026-12-11"
+    day: "2026-12-11",
+    open: {},
+    all: false,
+    pageTab: "pinned"
   };
+  var pageHost = null;
 
   function parseDay(iso) {
     var p = iso.split("-");
@@ -301,6 +305,11 @@
     return node;
   }
   function repaint() {
+    if (pageHost) {
+      pageHost.textContent = "";
+      drawPage(pageHost);
+      return;
+    }
     if (global.StyleLayouts) global.StyleLayouts.refresh();
   }
   function ink() { return "var(--accent)"; }
@@ -476,12 +485,6 @@ function donut(slices) {
     host.appendChild(bars(STATS.categories.map(function (cat) {
       return { label: cat.label, value: cat.pct };
     }), function (value) { return value + "%"; }));
-    var note = el("p", "h-note");
-    STATS.categories.forEach(function (cat, index) {
-      if (index) note.appendChild(document.createTextNode(" · "));
-      note.appendChild(document.createTextNode(cat.label + " " + cat.done + "/" + cat.logged));
-    });
-    host.appendChild(note);
   }
 
   function stepsChart(host) {
@@ -645,6 +648,203 @@ function donut(slices) {
     host.appendChild(grid);
   }
 
+  function metricMini(label, metric, fmt) {
+    var box = el("div", "h-mini");
+    var top = el("div", "h-mini-top");
+    top.appendChild(el("span", "lay-kicker", label));
+    var last = metric.points.length ? metric.points[metric.points.length - 1] : null;
+    top.appendChild(el("strong", "h-mini-n", last ? fmt(last.value) : "—"));
+    box.appendChild(top);
+    var chart = el("div", "h-mini-chart");
+    chart.appendChild(spark(metric.series, 160, 36, ink()));
+    box.appendChild(chart);
+    var lo = metric.worst ? fmt(metric.worst.value) : "—";
+    var avg = metric.avg != null ? fmt(metric.avg) : "—";
+    var hi = metric.best ? fmt(metric.best.value) : "—";
+    var extra = "";
+    if (metric.lastWeek && metric.prevWeek && metric.prevWeek.sum) {
+      var delta = Math.round(100 * (metric.lastWeek.sum - metric.prevWeek.sum) / metric.prevWeek.sum);
+      extra = (delta > 0 ? "+" : "") + delta + "%";
+    }
+    box.appendChild(el("p", "h-mini-facts", "avg " + avg + " · " + lo + "–" + hi + (extra ? " · " + extra : "")));
+    return box;
+  }
+
+  function dayMini(label, day) {
+    var box = el("div", "h-mini");
+    var top = el("div", "h-mini-top");
+    top.appendChild(el("span", "lay-kicker", label));
+    top.appendChild(el("strong", "h-mini-n", day ? shortDay(day.day) : "—"));
+    box.appendChild(top);
+    if (!day) return box;
+    box.appendChild(el("p", "h-mini-facts", day.done + "/" + day.logged + " · " + Math.round(day.ratio * 100) + "%"));
+    dayValues(day.day).slice(0, 4).forEach(function (bit) {
+      var line = el("p", "h-mini-line");
+      line.appendChild(el("span", null, bit.habit.name));
+      line.appendChild(el("b", null, fmtValue(bit.habit, bit.value)));
+      box.appendChild(line);
+    });
+    return box;
+  }
+
+  function monthBars(metric, fmt, color, mode) {
+    return bars(metric.months.map(function (row) {
+      var value = null;
+      if (row.n) value = mode === "avg" ? row.sum / row.n : row.sum;
+      return { label: monthLabel(row.key), value: value, color: color };
+    }), fmt);
+  }
+
+  function habitItem(habit) {
+    return {
+      id: habit.id,
+      name: habit.name,
+      color: habit.color || "",
+      series: habit.series,
+      streak: habit.streak + "d",
+      pct: habit.logged ? habit.pct + "%" : "—",
+      last: habit.lastLabel,
+      habit: habit
+    };
+  }
+
+  function metricItems() {
+    var week = STATS.steps.lastWeek;
+    var prev = STATS.steps.prevWeek;
+    var delta = week && prev && prev.sum ? Math.round(100 * (week.sum - prev.sum) / prev.sum) : null;
+    return [
+      {
+        id: "m-done",
+        name: "Completion",
+        series: [],
+        streak: "",
+        pct: "",
+        last: STATS.overall.pct + "%",
+        note: STATS.overall.done + " / " + STATS.overall.logged + " logged marks",
+        cats: true
+      },
+      {
+        id: "m-streak",
+        name: "Longest streak",
+        series: [],
+        streak: "",
+        pct: "",
+        last: STATS.longest.streak + "d",
+        note: STATS.longest.name
+      },
+      {
+        id: "m-week",
+        name: "Steps week",
+        series: STATS.steps.weeks.map(function (row) { return row.sum || 0; }),
+        points: STATS.steps.weeks.map(function (row) { return { day: row.start, value: row.sum || 0 }; }),
+        fmt: fmtNum,
+        streak: week ? week.n + "d" : "",
+        pct: delta == null ? "" : (delta > 0 ? "+" : "") + delta + "%",
+        last: week ? fmtNum(week.sum) : "—",
+        note: weekDelta(STATS.steps, fmtNum)
+      },
+      {
+        id: "m-reps",
+        name: "Workout reps",
+        series: [],
+        streak: "",
+        pct: "",
+        last: fmtNum(STATS.workoutTotal),
+        reps: true
+      }
+    ];
+  }
+
+  function lineInner(item) {
+    var frag = document.createDocumentFragment();
+    var name = el("span", "t-name");
+    if (item.color) {
+      var swatch = el("i", "h-swatch");
+      swatch.style.background = item.color;
+      name.appendChild(swatch);
+    }
+    name.appendChild(document.createTextNode(item.name));
+    frag.appendChild(name);
+    var sparkHost = el("span", "t-spark");
+    if (item.series && item.series.length) sparkHost.appendChild(spark(item.series, 52, 14, item.color || ink()));
+    frag.appendChild(sparkHost);
+    frag.appendChild(el("span", "t-num", item.streak || ""));
+    frag.appendChild(el("span", "t-num", item.pct || ""));
+    frag.appendChild(el("span", "t-last", item.last || "—"));
+    return frag;
+  }
+
+  function openPanel(item) {
+    var panel = el("div", "x-panel");
+    if (item.habit) {
+      panel.appendChild(lineChart(item.habit.points, 360, 72, item.habit.color || ink(), function (value) {
+        return fmtValue(item.habit, value);
+      }));
+      oneHabitHeat(panel, item.habit);
+      var nums = item.habit.points.map(function (point) { return point.value; }).filter(function (value) {
+        return typeof value === "number";
+      });
+      var min = nums.length ? Math.min.apply(null, nums) : null;
+      var max = nums.length ? Math.max.apply(null, nums) : null;
+      var avg = nums.length ? nums.reduce(function (sum, value) { return sum + value; }, 0) / nums.length : null;
+      var facts = item.habit.streak + "d streak · " + item.habit.done + "/" + item.habit.logged;
+      if (min != null) {
+        facts += " · min " + fmtValue(item.habit, min) + " · avg " + fmtValue(item.habit, avg) + " · max " + fmtValue(item.habit, max);
+      }
+      if (item.habit.latest) facts += " · last " + shortDay(item.habit.latest);
+      panel.appendChild(el("p", "h-note", facts));
+    } else if (item.points && item.points.length) {
+      panel.appendChild(lineChart(item.points, 360, 72, ink(), item.fmt || fmtNum));
+      if (item.note) panel.appendChild(el("p", "h-note", item.note));
+    } else if (item.cats) {
+      catList(panel);
+    } else if (item.reps) {
+      STATS.workouts.forEach(function (row) {
+        panel.appendChild(el("p", "h-note", row.habit.name + " · " + fmtNum(row.total)));
+      });
+    } else if (item.note) {
+      panel.appendChild(el("p", "h-note", item.note));
+    }
+    return panel;
+  }
+
+  function paintLines(host, items, expandable) {
+    var list = el("div", "t-list");
+    items.forEach(function (item) {
+      var open = !!(expandable && hui.open[item.id]);
+      var wrap = el("div", "t-item" + (open ? " is-open" : ""));
+      if (expandable) {
+        var button = el("button", "t-row");
+        button.type = "button";
+        button.setAttribute("aria-expanded", open ? "true" : "false");
+        button.appendChild(lineInner(item));
+        button.addEventListener("click", function () {
+          hui.open[item.id] = !hui.open[item.id];
+          if (!hui.open[item.id]) hui.all = false;
+          repaint();
+        });
+        wrap.appendChild(button);
+        if (open) wrap.appendChild(openPanel(item));
+      } else {
+        var row = el("div", "t-row");
+        row.appendChild(lineInner(item));
+        wrap.appendChild(row);
+      }
+      list.appendChild(wrap);
+    });
+    host.appendChild(list);
+  }
+
+  function setAll(on, items) {
+    hui.all = on;
+    items.forEach(function (item) { hui.open[item.id] = on; });
+    repaint();
+  }
+
+  function expandItems() {
+    return metricItems().concat(STATS.habits.map(habitItem));
+  }
+
 function section(host, id, title, summary, open) {
   var button = el("button", "acc");
   button.type = "button";
@@ -762,76 +962,44 @@ function section(host, id, title, summary, open) {
       body.appendChild(el("p", "h-note", rangeLine()));
     });
 
-    reg("split", "list", "Habits", "Pick a habit. On a phone the detail replaces the list.", "", function (body) {
-      var list = el("div", "h-pick");
-      filtered().forEach(function (habit) {
-        var button = el("button", "h-row" + (habit.id === hui.habit ? " is-on" : ""));
-        button.type = "button";
-        var swatch = el("i", "h-swatch");
-        swatch.style.background = habit.color || "var(--accent)";
-        button.appendChild(swatch);
-        var copy = el("div", "h-copy");
-        copy.appendChild(el("strong", null, habit.name));
-        copy.appendChild(el("span", null, habit.streak + "d · " + habit.pct + "%"));
-        button.appendChild(copy);
-        button.appendChild(el("b", null, habit.lastLabel));
-        button.addEventListener("click", function () {
-          hui.habit = habit.id;
-          hui.pane = "detail";
-          repaint();
-        });
-        list.appendChild(button);
-      });
-      body.appendChild(list);
+    reg("thin", "metrics", "Totals", "Completion, longest streak, last steps week, and workout reps.", "", function (body) {
+      paintLines(body, metricItems(), false);
     });
-    reg("split", "header", "Habit", "Name, streak, and the last logged value.", "", function (body) {
-      var habit = STATS.byId[hui.habit] || STATS.habits[0];
-      var card = el("div", "lay-card");
-      var back = el("button", "lay-back", "All habits");
-      back.type = "button";
-      back.addEventListener("click", function () { hui.pane = "list"; repaint(); });
-      card.appendChild(back);
-      card.appendChild(el("span", "lay-kicker", habit.catLabel));
-      card.appendChild(el("h3", "lay-title", habit.name));
-      card.appendChild(el("p", "lay-deck", habit.streak + " day streak · last " + habit.lastLabel + (habit.latest ? " · " + shortDay(habit.latest) : "")));
-      body.appendChild(card);
+    reg("thin", "rows", "Habits", "Every habit on one hairline row: sparkline, streak, percent, and last value.", "", function (body) {
+      paintLines(body, STATS.habits.map(habitItem), false);
     });
-    reg("split", "progress", "Completion", "Done marks divided by logged days for this habit.", "", function (body) {
-      var habit = STATS.byId[hui.habit] || STATS.habits[0];
-      body.appendChild(kpi(habit.logged ? habit.pct + "%" : "—", habit.done + " / " + habit.logged, habit.type));
+    reg("expand", "bar", "Expand", "Open every row, or close them.", "", function (body) {
+      var bar = el("div", "x-bar");
+      var items = expandItems();
+      var all = el("button", hui.all ? "is-on" : "", "Expand all");
+      all.type = "button";
+      all.addEventListener("click", function () { setAll(true, items); });
+      var none = el("button", hui.all ? "" : "is-on", "Collapse all");
+      none.type = "button";
+      none.addEventListener("click", function () { setAll(false, items); });
+      bar.appendChild(all);
+      bar.appendChild(none);
+      body.appendChild(bar);
     });
-    reg("split", "mix", "Heatmap", "Each day this habit was logged. Filled means done.", "", function (body) {
-      var habit = STATS.byId[hui.habit] || STATS.habits[0];
-      var card = el("div", "lay-card");
-      card.appendChild(spark(habit.series, 280, 36, habit.color || ink()));
-      oneHabitHeat(card, habit);
-      body.appendChild(card);
+    reg("expand", "metrics", "Totals", "The same totals. Tap a row for the chart or the breakdown.", "", function (body) {
+      paintLines(body, metricItems(), true);
+    });
+    reg("expand", "rows", "Habits", "Tap a habit for its chart, calendar strip, and min, avg, and max.", "", function (body) {
+      paintLines(body, STATS.habits.map(habitItem), true);
     });
 
     reg("bento", "line", "Steps", "Steps trend through Nov 23.", "tile-2", function (body) { stepsChart(body); });
-    reg("bento", "score", "Sleep score", "Latest sleep score and its sparkline.", "tile-1", function (body) {
-      var last = STATS.sleepScore.points[STATS.sleepScore.points.length - 1];
-      var box = kpi("Sleep score", last ? fmtNum(last.value) : "—", last ? shortDay(last.day) : "");
-      box.appendChild(spark(STATS.sleepScore.series, 80, 22, ink()));
-      body.appendChild(box);
+    reg("bento", "score", "Sleep score", "Latest sleep score, sparkline, and min, avg, and max.", "tile-1", function (body) {
+      body.appendChild(metricMini("Score", STATS.sleepScore, fmtNum));
     });
-    reg("bento", "sleep", "Sleep length", "Latest sleep length. Values are hours and minutes.", "tile-1", function (body) {
-      var last = STATS.sleepLen.points[STATS.sleepLen.points.length - 1];
-      var box = kpi("Sleep", last ? fmtDuration(last.value) : "—", last ? shortDay(last.day) : "");
-      box.appendChild(spark(STATS.sleepLen.series, 80, 22, ink()));
-      body.appendChild(box);
+    reg("bento", "sleep", "Sleep length", "Latest sleep length, sparkline, and min, avg, and max.", "tile-1", function (body) {
+      body.appendChild(metricMini("Sleep", STATS.sleepLen, fmtDuration));
     });
-    reg("bento", "weight", "Weight", "Latest weight, high, and low.", "tile-1", function (body) {
-      var last = STATS.weight.points[STATS.weight.points.length - 1];
-      var box = kpi("Weight", last ? Number(last.value).toFixed(1) : "—", STATS.weight.best ? "High " + STATS.weight.best.value.toFixed(1) : "");
-      box.appendChild(spark(STATS.weight.series, 80, 22, ink()));
-      body.appendChild(box);
+    reg("bento", "weight", "Weight", "Latest weight, sparkline, and min, avg, and max.", "tile-1", function (body) {
+      body.appendChild(metricMini("Weight", STATS.weight, function (value) { return Number(value).toFixed(1); }));
     });
-    reg("bento", "water", "Water", "Latest glasses of water.", "tile-1", function (body) {
-      var last = STATS.water.points[STATS.water.points.length - 1];
-      var box = kpi("Water", last ? fmtNum(last.value) : "—", STATS.water.avg != null ? "Avg " + STATS.water.avg.toFixed(1) : "");
-      box.appendChild(spark(STATS.water.series, 80, 22, ink()));
-      body.appendChild(box);
+    reg("bento", "water", "Water", "Latest glasses, sparkline, and min, avg, and max.", "tile-1", function (body) {
+      body.appendChild(metricMini("Water", STATS.water, function (value) { return Number(value).toFixed(1); }));
     });
     reg("bento", "donut", "Categories", "Share of done marks by category.", "tile-2", function (body) {
       var card = el("div", "lay-card");
@@ -864,26 +1032,27 @@ function section(host, id, title, summary, open) {
       var card = el("div", "lay-card");
       card.appendChild(el("span", "lay-kicker", "Steps weeks"));
       card.appendChild(el("p", "h-note", weekDelta(STATS.steps, fmtNum)));
-      card.appendChild(bars(STATS.steps.weeks.slice(-6).map(function (row) {
+      card.appendChild(bars(STATS.steps.weeks.filter(function (row) { return row.n >= 4; }).slice(-6).map(function (row) {
         return { label: shortDay(row.start), value: row.sum, color: "#fdc700" };
       }), fmtNum));
       body.appendChild(card);
     });
-    reg("bento", "month", "Months", "Steps, sleep score, and weight by month.", "tile-2", function (body) {
+    reg("bento", "month", "Months", "Steps, sleep score, and weight by month.", "tile-4", function (body) {
       var card = el("div", "lay-card");
       card.appendChild(el("span", "lay-kicker", "By month"));
-      card.appendChild(bars(STATS.steps.months.map(function (row) {
-        return { label: monthLabel(row.key), value: row.n ? row.sum : null, color: "#fdc700" };
-      }), fmtNum));
+      card.appendChild(el("p", "h-note", "Steps"));
+      card.appendChild(monthBars(STATS.steps, fmtNum, "#fdc700", "sum"));
+      card.appendChild(el("p", "h-note", "Sleep score"));
+      card.appendChild(monthBars(STATS.sleepScore, function (value) { return fmtNum(Math.round(value)); }, "", "avg"));
+      card.appendChild(el("p", "h-note", "Weight"));
+      card.appendChild(monthBars(STATS.weight, function (value) { return Number(value).toFixed(1); }, "", "avg"));
       body.appendChild(card);
     });
-    reg("bento", "best", "Best day", "The day with the most habits done.", "tile-1", function (body) {
-      var day = STATS.bestDay;
-      body.appendChild(kpi("Best day", day ? shortDay(day.day) : "—", day ? day.done + "/" + day.logged : ""));
+    reg("bento", "best", "Best day", "The day with the most habits done, and what was logged.", "tile-2", function (body) {
+      body.appendChild(dayMini("Best day", STATS.bestDay));
     });
-    reg("bento", "worst", "Worst day", "Lowest completion among days with at least four logs.", "tile-1", function (body) {
-      var day = STATS.worstDay;
-      body.appendChild(kpi("Worst day", day ? shortDay(day.day) : "—", day ? day.done + "/" + day.logged : ""));
+    reg("bento", "worst", "Worst day", "Lowest completion among days with at least four logs, and what was logged.", "tile-2", function (body) {
+      body.appendChild(dayMini("Worst day", STATS.worstDay));
     });
     reg("bento", "streak", "Streak", "The longest current streak and which habit holds it.", "tile-1", function (body) {
       body.appendChild(kpi("Streak", STATS.longest.streak + "d", STATS.longest.name));
@@ -899,7 +1068,7 @@ function section(host, id, title, summary, open) {
         ["Reps", fmtNum(STATS.workoutTotal), ""]
       ]));
     });
-    reg("bento", "spark", "Sleep score", "Sleep score from Sep 1 to Dec 11.", "tile-4", function (body) {
+    reg("bento", "spark", "Sleep score", "Sleep score from Sep 1 to Dec 11.", "tile-fill", function (body) {
       var card = el("div", "lay-card");
       card.appendChild(el("span", "lay-kicker", "Sleep score"));
       card.appendChild(lineChart(STATS.sleepScore.points, 280, 64, ink(), fmtNum));
@@ -908,21 +1077,21 @@ function section(host, id, title, summary, open) {
       }
       body.appendChild(card);
     });
-    reg("bento", "hero", "Range", "Sample range, habit count, and logged marks.", "tile-4", function (body) {
+    reg("bento", "hero", "Range", "Sample range, habit count, and logged marks.", "tile-fill", function (body) {
       var card = el("div", "lay-card h-hero");
       card.appendChild(el("strong", null, rangeLine()));
       card.appendChild(el("span", null, "Steps through Nov 23 · sleep and weight through Dec 11"));
       body.appendChild(card);
     });
-    reg("bento", "work", "Workouts", "Each fitness counter, its total, and a sparkline.", "tile-4", function (body) {
+    reg("bento", "work", "Workouts", "Each fitness counter, its total, and a sparkline.", "tile-fill", function (body) {
       workoutList(body);
     });
-    reg("bento", "pinned", "Pinned", "The pinned habits and their last values.", "tile-4", function (body) {
+    reg("bento", "pinned", "Pinned", "The pinned habits and their last values.", "tile-fill", function (body) {
       var card = el("div", "lay-card");
       STATS.pinned.forEach(function (habit) { card.appendChild(habitRow(habit)); });
       body.appendChild(card);
     });
-    reg("bento", "card", "All habits", "A dense index of every habit.", "tile-4", function (body) {
+    reg("bento", "card", "All habits", "A dense index of every habit.", "tile-fill", function (body) {
       var card = el("div", "lay-card");
       STATS.habits.forEach(function (habit) { card.appendChild(habitRow(habit)); });
       body.appendChild(card);
@@ -1093,6 +1262,149 @@ function section(host, id, title, summary, open) {
     });
   }
 
+  function cell(span, fill) {
+    var node = el("div", "my-cell tile-" + span);
+    fill(node);
+    return node;
+  }
+
+  function drawPage(host) {
+    if (!STATS) {
+      host.appendChild(el("p", "h-note", "Habit sample did not load."));
+      return;
+    }
+    var board = el("div", "my");
+    var grid = el("div", "bento my-bento");
+    grid.appendChild(cell(4, function (node) {
+      node.appendChild(kpiRow([
+        ["Done", STATS.overall.pct + "%", STATS.overall.done + "/" + STATS.overall.logged],
+        ["Streak", STATS.longest.streak + "d", STATS.longest.name],
+        ["Steps", STATS.steps.lastWeek ? fmtNum(STATS.steps.lastWeek.sum) : "—", STATS.steps.lastWeek ? shortDay(STATS.steps.lastWeek.start) : ""],
+        ["Reps", fmtNum(STATS.workoutTotal), "fitness"]
+      ]));
+    }));
+    grid.appendChild(cell(2, stepsChart));
+    grid.appendChild(cell(2, function (node) {
+      var card = el("div", "lay-card");
+      card.appendChild(el("span", "lay-kicker", "Sleep score"));
+      card.appendChild(lineChart(STATS.sleepScore.points, 320, 72, ink(), fmtNum));
+      if (STATS.sleepScore.best) {
+        card.appendChild(el("p", "h-note", "Sep 1 – Dec 11 · high " + fmtNum(STATS.sleepScore.best.value) + " · low " + fmtNum(STATS.sleepScore.worst.value)));
+      }
+      node.appendChild(card);
+    }));
+    grid.appendChild(cell(2, function (node) { node.appendChild(metricMini("Sleep", STATS.sleepLen, fmtDuration)); }));
+    grid.appendChild(cell(1, function (node) { node.appendChild(metricMini("Weight", STATS.weight, function (value) { return Number(value).toFixed(1); })); }));
+    grid.appendChild(cell(1, function (node) { node.appendChild(metricMini("Water", STATS.water, function (value) { return Number(value).toFixed(1); })); }));
+    grid.appendChild(cell(2, function (node) {
+      var card = el("div", "lay-card");
+      card.appendChild(el("span", "lay-kicker", "Done by category"));
+      var row = el("div", "h-donut");
+      row.appendChild(donut(STATS.categories.map(function (cat) { return { label: cat.label, value: cat.done }; })));
+      var key = el("div", "h-key");
+      STATS.categories.forEach(function (cat) { key.appendChild(el("span", null, cat.label + " " + cat.pct + "%")); });
+      row.appendChild(key);
+      card.appendChild(row);
+      node.appendChild(card);
+    }));
+    grid.appendChild(cell(2, function (node) {
+      var card = el("div", "lay-card");
+      card.appendChild(el("span", "lay-kicker", "Completion by category"));
+      catList(card);
+      node.appendChild(card);
+    }));
+    grid.appendChild(cell(4, function (node) {
+      var card = el("div", "lay-card");
+      card.appendChild(el("span", "lay-kicker", "Days done"));
+      monthHeat(card);
+      node.appendChild(card);
+    }));
+    grid.appendChild(cell(2, function (node) {
+      var card = el("div", "lay-card");
+      card.appendChild(el("span", "lay-kicker", "Steps weeks"));
+      card.appendChild(el("p", "h-note", weekDelta(STATS.steps, fmtNum)));
+      card.appendChild(bars(STATS.steps.weeks.filter(function (row) { return row.n >= 4; }).slice(-6).map(function (row) {
+        return { label: shortDay(row.start), value: row.sum, color: "#fdc700" };
+      }), fmtNum));
+      node.appendChild(card);
+    }));
+    grid.appendChild(cell(2, function (node) {
+      var card = el("div", "lay-card");
+      card.appendChild(el("span", "lay-kicker", "By month"));
+      card.appendChild(el("p", "h-note", "Steps"));
+      card.appendChild(monthBars(STATS.steps, fmtNum, "#fdc700", "sum"));
+      card.appendChild(el("p", "h-note", "Sleep score"));
+      card.appendChild(monthBars(STATS.sleepScore, function (value) { return fmtNum(Math.round(value)); }, "", "avg"));
+      card.appendChild(el("p", "h-note", "Weight"));
+      card.appendChild(monthBars(STATS.weight, function (value) { return Number(value).toFixed(1); }, "", "avg"));
+      node.appendChild(card);
+    }));
+    grid.appendChild(cell(4, function (node) {
+      node.appendChild(el("p", "lay-kicker", "Workouts"));
+      paintLines(node, STATS.workouts.map(function (row) { return habitItem(row.habit); }), true);
+    }));
+    grid.appendChild(cell(4, function (node) {
+      node.appendChild(el("p", "lay-kicker", "Pinned"));
+      paintLines(node, STATS.pinned.map(habitItem), true);
+    }));
+    grid.appendChild(cell(4, function (node) {
+      var bar = el("div", "x-bar");
+      var items = STATS.habits.map(habitItem);
+      var all = el("button", hui.all ? "is-on" : "", "Expand all");
+      all.type = "button";
+      all.addEventListener("click", function () { setAll(true, items); });
+      var none = el("button", hui.all ? "" : "is-on", "Collapse all");
+      none.type = "button";
+      none.addEventListener("click", function () { setAll(false, items); });
+      bar.appendChild(all);
+      bar.appendChild(el("span", "lay-kicker", "Every habit"));
+      bar.appendChild(none);
+      node.appendChild(bar);
+      paintLines(node, items, true);
+    }));
+    board.appendChild(grid);
+
+    var tabs = el("div", "my-tabs");
+    [
+      ["pinned", "Pinned"],
+      ["trends", "Trends"],
+      ["work", "Workouts"],
+      ["yes", "Yes/no"]
+    ].forEach(function (spec) {
+      var button = el("button", hui.pageTab === spec[0] ? "is-on" : "", spec[1]);
+      button.type = "button";
+      button.addEventListener("click", function () {
+        hui.pageTab = spec[0];
+        repaint();
+      });
+      tabs.appendChild(button);
+    });
+    board.appendChild(tabs);
+
+    var panel = el("div", "my-panel");
+    if (hui.pageTab === "trends") {
+      panel.appendChild(cell(4, stepsChart));
+      [
+        ["Sleep score", STATS.sleepScore, fmtNum],
+        ["Sleep length", STATS.sleepLen, fmtDuration],
+        ["Weight", STATS.weight, function (value) { return Number(value).toFixed(1); }]
+      ].forEach(function (spec) {
+        var card = el("div", "lay-card");
+        card.appendChild(el("span", "lay-kicker", spec[0]));
+        card.appendChild(lineChart(spec[1].points, 320, 64, ink(), spec[2]));
+        panel.appendChild(card);
+      });
+    } else if (hui.pageTab === "work") {
+      paintLines(panel, STATS.workouts.map(function (row) { return habitItem(row.habit); }), true);
+    } else if (hui.pageTab === "yes") {
+      paintLines(panel, STATS.habits.filter(function (habit) { return habit.type === "yesno"; }).map(habitItem), true);
+    } else {
+      paintLines(panel, STATS.pinned.map(habitItem), true);
+    }
+    board.appendChild(panel);
+    host.appendChild(board);
+  }
+
   function settle(data) {
     DATA = data;
     failed = !data;
@@ -1104,7 +1416,8 @@ function section(host, id, title, summary, open) {
     });
   }
 
-  fetch("habit-sample.json").then(function (res) {
+  var sampleUrl = /\/page(\/|$)/.test(location.pathname) ? "../habit-sample.json" : "habit-sample.json";
+  fetch(sampleUrl).then(function (res) {
     if (!res.ok) throw new Error("missing");
     return res.json();
   }).then(settle).catch(function () { settle(null); });
@@ -1120,6 +1433,13 @@ function section(host, id, title, summary, open) {
     },
     tab: function () { return hui.tab; },
     pane: function () { return hui.pane; },
-    stats: function () { return STATS; }
+    stats: function () { return STATS; },
+    renderPage: function (host) {
+      pageHost = host;
+      if (STATS || failed) {
+        host.textContent = "";
+        drawPage(host);
+      }
+    }
   };
 })(window);

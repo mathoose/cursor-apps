@@ -532,12 +532,13 @@
     { id: "theme-field", name: "Field", paper: "sage", accent: "green", density: "cozy", picture: "icon", corners: "round", type: "rounded", motion: "press", show: "checks", spring: "soft", lift: "soft", start: "phone", idea: "", hallmark: "" }
   ];
   var seededThemes = false;
+  var droppedSplit = false;
   var activeThemeId = "";
   var HALL_PAGE = 4;
   var hallUI = { genre: "editorial", page: 0 };
 
   var state = load();
-  if (seededThemes) persist();
+  if (seededThemes || droppedSplit) persist();
   var copyTimer = 0;
   var round = 0;
 
@@ -1832,9 +1833,21 @@
       looks: looks,
       themesSeeded: true,
       layoutData: data.layoutData === "bench" ? "bench" : "habits",
-      layoutFavs: window.StyleLayouts ? StyleLayouts.cleanFavs(data.layoutFavs) : [],
-      layoutViewFavs: window.StyleLayouts ? StyleLayouts.cleanViewFavs(data.layoutViewFavs) : [],
-      layoutView: window.StyleLayouts && StyleLayouts.views[data.layoutView] ? data.layoutView : "scroll"
+      layoutFavs: (function () {
+        var favs = window.StyleLayouts ? StyleLayouts.cleanFavs(data.layoutFavs) : [];
+        if ((data.layoutFavs || []).some(function (id) { return String(id).indexOf("split:") === 0; })) droppedSplit = true;
+        return favs;
+      })(),
+      layoutViewFavs: (function () {
+        var favs = window.StyleLayouts ? StyleLayouts.cleanViewFavs(data.layoutViewFavs) : [];
+        if ((data.layoutViewFavs || []).indexOf("split") >= 0) droppedSplit = true;
+        return favs;
+      })(),
+      layoutView: (function () {
+        var id = data.layoutView === "split" ? "thin" : data.layoutView;
+        if (data.layoutView === "split") droppedSplit = true;
+        return window.StyleLayouts && StyleLayouts.views[id] ? id : "scroll";
+      })()
     };
   }
 })();

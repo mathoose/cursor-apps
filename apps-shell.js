@@ -19,9 +19,13 @@
   }
 
   function versionsUrl() {
-    var path = window.location.pathname;
-    if (/\/[^/]+\/[^/]+\.html$/i.test(path) || /\/[^/]+\/$/.test(path)) {
-      return "../versions.json";
+    var scripts = document.querySelectorAll("script[src]");
+    var i;
+    for (i = 0; i < scripts.length; i++) {
+      var src = scripts[i].getAttribute("src") || "";
+      if (/apps-shell\.js(\?|$)/.test(src)) {
+        return scripts[i].src.replace(/apps-shell\.js(\?.*)?$/, "versions.json");
+      }
     }
     return "versions.json";
   }

@@ -1,9 +1,10 @@
-/* Style Lab layouts. One bench log, ten arrangements. Favorites live in style-lab-v1. */
+/* Style Lab layouts. One bench log, eleven arrangements. Favorites live in style-lab-v1. */
 (function (global) {
   var VIEWS = [
     { id: "scroll", chip: "Scroll", name: "Long scroll", about: "One long page: a header, filters, totals, a weekly line, then job cards and spools." },
     { id: "tabs", chip: "Tabs", name: "Tabs", about: "Jobs, spools, and spend as tabs. The tab bar stays while the page under it swaps." },
-    { id: "split", chip: "Split", name: "Sidebar and detail", about: "A job list beside its detail. On a phone the list fills the page and a job opens the detail." },
+    { id: "thin", chip: "Thin", name: "Thin rows", about: "One job or total per hairline row: name, numbers, and status on a single line." },
+    { id: "expand", chip: "Expand", name: "Expandable rows", about: "The same thin rows. Tap a row to open its note, or expand every row." },
     { id: "bento", chip: "Bento", name: "Card grid", about: "A mixed grid: a large card, small tiles for a total, a sparkline, a donut, and a calendar, then another card." },
     { id: "table", chip: "Table", name: "Dense table", about: "A bar chart of hours, then a tight table you sort by column." },
     { id: "timeline", chip: "Timeline", name: "Timeline", about: "A date range, a thin weekly sparkline, and jobs on a vertical rail." },
@@ -19,7 +20,8 @@
 var HABIT_ABOUT = {
   scroll: "One long page: range, category filter, totals, the steps line, week and month comparisons, every habit, and category rollups.",
   tabs: "Pinned, trends, workouts, and yes/no. The tab bar stays while the page under it swaps.",
-  split: "A habit list beside its streak, completion, sparkline, and day heatmap. On a phone the list fills the page until you pick one.",
+  thin: "One habit or metric per hairline row: name, sparkline, streak, percent, and the latest value.",
+  expand: "The same thin rows. Tap a row for its chart, calendar strip, and stats. Expand all or collapse all.",
   bento: "A packed grid: steps, sleep, weight, water, category mix, a calendar, week and month comparisons, workouts, and every habit.",
   table: "Category completion, then every habit in a tight table with a sparkline on the row.",
   timeline: "The last 21 days as counts and a rail of what was logged each day.",
@@ -85,7 +87,9 @@ VIEWS.forEach(function (view) { view.habitAbout = HABIT_ABOUT[view.id]; });
     dir: "desc",
     stack: "jobs",
     month: "2026-12",
-    day: "2026-12-06"
+    day: "2026-12-06",
+    open: {},
+    expandAll: false
   };
 var favs = [];
 var viewFavs = [];
@@ -763,44 +767,76 @@ function defineHabit(viewId, partId, name, about, draw, tile) {
     body.appendChild(list);
   });
 
-  define("split", "list", "Job list", "A list of jobs. On a phone it fills the page; tap a job for its detail.", function (body) {
-    DATA.prints.forEach(function (print) {
-      var button = el("button", "lay-row" + (print.id === ui.job ? " is-on" : ""));
-      button.type = "button";
-      button.appendChild(jobFace(print));
-      button.addEventListener("click", function () {
-        ui.job = print.id;
-        ui.pane = "detail";
-        paint();
-      });
-      body.appendChild(button);
-    });
+  function benchLine(name, mid, last) {
+    var row = el("div", "t-row");
+    row.appendChild(el("span", "t-name", name));
+    row.appendChild(el("span", "t-spark"));
+    row.appendChild(el("span", "t-num", mid || ""));
+    row.appendChild(el("span", "t-num", ""));
+    row.appendChild(el("span", "t-last", last));
+    return row;
+  }
+  define("thin", "metrics", "Totals", "Jobs, grams, and hours, one per row.", function (body) {
+    var t = totals(DATA.prints);
+    var list = el("div", "t-list");
+    list.appendChild(benchLine("Jobs", "", String(DATA.prints.length)));
+    list.appendChild(benchLine("Grams", "", num(t.grams) + " g"));
+    list.appendChild(benchLine("Hours", "", num(t.hours) + " h"));
+    body.appendChild(list);
   });
-  define("split", "header", "Detail header", "The job name, date, and status, with a way back to the list on a phone.", function (body) {
-    var print = jobById(ui.job);
-    var back = el("button", "lay-back", "All jobs");
-    back.type = "button";
-    back.addEventListener("click", function () {
-      ui.pane = "list";
+  define("thin", "rows", "Jobs", "One job per hairline row.", function (body) {
+    var list = el("div", "t-list");
+    DATA.prints.forEach(function (print) {
+      list.appendChild(benchLine(print.name, print.grams + " g", print.status));
+    });
+    body.appendChild(list);
+  });
+  define("expand", "bar", "Expand", "Open every job, or close them.", function (body) {
+    var bar = el("div", "x-bar");
+    var all = el("button", ui.expandAll ? "is-on" : "", "Expand all");
+    all.type = "button";
+    all.addEventListener("click", function () {
+      ui.expandAll = true;
+      DATA.prints.forEach(function (print) { ui.open[print.id] = true; });
       paint();
     });
-    body.appendChild(back);
-    body.appendChild(el("span", "lay-kicker", print.cat + " · " + print.material));
-    body.appendChild(el("h3", "lay-title", print.name));
-    body.appendChild(el("p", "lay-deck", pretty(print.date) + " · " + print.color + " · " + print.status));
-    body.appendChild(el("p", "lay-deck", print.note));
+    var none = el("button", ui.expandAll ? "" : "is-on", "Collapse all");
+    none.type = "button";
+    none.addEventListener("click", function () {
+      ui.expandAll = false;
+      ui.open = {};
+      paint();
+    });
+    bar.appendChild(all);
+    bar.appendChild(none);
+    body.appendChild(bar);
   });
-  define("split", "progress", "Progress bar", "A bar that shows how far the selected job has printed.", function (body) {
-    var print = jobById(ui.job);
-    var pct = progressOf(print);
-    var card = el("div", "lay-card");
-    card.appendChild(el("span", "lay-kicker", "Printed"));
-    card.appendChild(meter(pct));
-    card.appendChild(el("strong", null, print.status === "Printing" ? "20% of " + print.grams + " g" : print.status));
-    body.appendChild(card);
-  });
-  define("split", "mix", "Material mix", "A donut of filament used by material, beside the open job.", function (body) {
-    body.appendChild(figure("All jobs by material", chartDonut(byMaterial(DATA.prints))));
+  define("expand", "rows", "Jobs", "Tap a job to open its note.", function (body) {
+    var list = el("div", "t-list");
+    DATA.prints.forEach(function (print) {
+      var wrap = el("div", "t-item" + (ui.open[print.id] ? " is-open" : ""));
+      var button = el("button", "t-row");
+      button.type = "button";
+      button.appendChild(el("span", "t-name", print.name));
+      button.appendChild(el("span", "t-spark"));
+      button.appendChild(el("span", "t-num", print.grams + " g"));
+      button.appendChild(el("span", "t-num", num(print.hours) + " h"));
+      button.appendChild(el("span", "t-last", print.status));
+      button.addEventListener("click", function () {
+        ui.open[print.id] = !ui.open[print.id];
+        if (!ui.open[print.id]) ui.expandAll = false;
+        paint();
+      });
+      wrap.appendChild(button);
+      if (ui.open[print.id]) {
+        var panel = el("div", "x-panel");
+        panel.appendChild(el("p", "h-note", print.cat + " · " + print.material + " · " + print.color + " · " + pretty(print.date)));
+        panel.appendChild(el("p", "h-note", print.note));
+        wrap.appendChild(panel);
+      }
+      list.appendChild(wrap);
+    });
+    body.appendChild(list);
   });
 
   define("bento", "hero", "Hero card", "A large card for the newest job, with an icon and the key numbers.", function (body) {
@@ -1067,23 +1103,23 @@ function drawTabs(host) {
   if (ui.tab === "spend") slot(host, "tabs", "spark");
   slot(host, "tabs", "list");
 }
-function drawSplit(host) {
-  var detailOn = usingHabits() && global.HabitViews ? HabitViews.pane() === "detail" : ui.pane === "detail";
-  var grid = el("div", "split" + (detailOn ? " is-detail" : ""));
-    var list = el("div", "split-list");
-    var detail = el("div", "split-detail");
-    slot(list, "split", "list");
-    slot(detail, "split", "header");
-    slot(detail, "split", "progress");
-    slot(detail, "split", "mix");
-    grid.appendChild(list);
-    grid.appendChild(detail);
-    host.appendChild(grid);
-  }
+function drawThin(host) {
+  var list = el("div", "t-board");
+  slot(list, "thin", "metrics");
+  slot(list, "thin", "rows");
+  host.appendChild(list);
+}
+function drawExpand(host) {
+  var list = el("div", "t-board");
+  slot(list, "expand", "bar");
+  if (usingHabits()) slot(list, "expand", "metrics");
+  slot(list, "expand", "rows");
+  host.appendChild(list);
+}
 function drawBento(host) {
   var grid = el("div", "bento");
   var ids = usingHabits()
-    ? ["line", "score", "sleep", "weight", "water", "donut", "heat", "week", "month", "best", "worst", "kpi", "streak", "done", "spark", "hero", "work", "pinned", "card"]
+    ? ["score", "sleep", "weight", "water", "line", "donut", "heat", "week", "month", "best", "worst", "kpi", "streak", "done", "spark", "hero", "work", "pinned", "card"]
     : ["hero", "kpi", "spark", "donut", "heat", "card"];
   ids.forEach(function (id) { slot(grid, "bento", id); });
   host.appendChild(grid);
@@ -1110,7 +1146,8 @@ function drawBento(host) {
   var DRAW = {
     scroll: drawScroll,
     tabs: drawTabs,
-    split: drawSplit,
+    thin: drawThin,
+    expand: drawExpand,
     bento: drawBento,
     table: drawTable,
     timeline: drawTimeline,
@@ -1396,6 +1433,7 @@ function mount(opts) {
     var out = [];
     list.forEach(function (id) {
       if (typeof id !== "string" || !/^[a-z][a-z0-9-]{0,20}:[a-z][a-z0-9-]{0,20}$/.test(id)) return;
+      if (id.indexOf("split:") === 0) return;
       if (seen[id]) return;
       seen[id] = 1;
       out.push(id);

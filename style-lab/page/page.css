@@ -1,0 +1,34 @@
+body.my-page-body {
+  background: var(--bg, var(--lab-bg));
+  color: var(--ink, var(--lab-ink));
+}
+body.my-page-body main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.my-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 32px;
+  padding: calc(4px + env(safe-area-inset-top, 0px)) 8px 4px;
+  border-bottom: 1px solid var(--border, var(--lab-line));
+  background: var(--bg, var(--lab-bg));
+  font-size: 0.75rem;
+}
+.my-bar a { color: inherit; font-weight: 700; text-decoration: none; }
+.my-bar strong {
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted, var(--lab-muted));
+}
+.my-ver {
+  margin: 0;
+  padding: 8px;
+  font-size: 0.68rem;
+  color: var(--muted, var(--lab-muted));
+}
