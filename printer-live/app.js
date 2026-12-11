@@ -1,0 +1,374 @@
+/* Read-only live HUD for the Bambu P1P and Snapmaker U1. */
+(function () {
+  "use strict";
+
+  var URL = "https://ezdurvqypjrnwvnrcjor.supabase.co";
+  // Public anon key. Row security allows read of the printer tables only.
+  var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
+  var POLL_MS = 60000;
+  var PRINTERS = ["p1p", "u1"];
+  var F = window.PrinterFormat;
+
+  var state = {
+    latest: [],
+    updates: [],
+    filter: "all",
+    conn: "polling",
+    channelLive: false,
+    cardsSig: "",
+    feedSig: ""
+  };
+
+  var sb = null;
+  try {
+    if (window.supabase && window.supabase.createClient) {
+      sb = window.supabase.createClient(URL, ANON_KEY, {
+        auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
+      });
+    }
+  } catch (e) {
+    sb = null;
+  }
+
+  var alertEl = document.getElementById("alert");
+  var cardsEl = document.getElementById("cards");
+  var timelineEl = document.getElementById("timeline");
+  var lightbox = document.getElementById("lightbox");
+  var lightboxImg = document.getElementById("lightbox-img");
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function safeUrl(url) {
+    var s = String(url || "").trim();
+    if (/^https:\/\//i.test(s)) return s;
+    return "";
+  }
+
+  function setConn(mode) {
+    state.conn = mode;
+    var el = document.getElementById("conn");
+    var label = document.getElementById("conn-label");
+    if (!el || !label) return;
+    el.setAttribute("data-mode", mode);
+    label.textContent = mode === "live" ? "Live" : mode === "offline" ? "Offline" : "Polling";
+  }
+
+  function noteFetch(ok) {
+    if (!ok) {
+      if (!state.channelLive) setConn("offline");
+      return;
+    }
+    if (state.channelLive) setConn("live");
+    else setConn("polling");
+  }
+
+  function latestRow(id) {
+    for (var i = 0; i < state.latest.length; i++) {
+      if (state.latest[i] && state.latest[i].printer === id) return state.latest[i];
+    }
+    return null;
+  }
+
+  function latestImage(id, row) {
+    var direct = safeUrl(row && row.image_url);
+    if (direct) return direct;
+    var list = F.sortUpdates(state.updates);
+    for (var i = 0; i < list.length; i++) {
+      var item = list[i];
+      if (!item) continue;
+      if (item.printer !== id && item.printer !== "both") continue;
+      var url = safeUrl(item.image_url);
+      if (url) return url;
+    }
+    return "";
+  }
+
+  function ringHtml(percent) {
+    var n = F.percentNumber(percent);
+    var shown = n == null ? 0 : Math.max(0, Math.min(100, n));
+    var label = n == null ? "—" : F.percentText(percent);
+    var unit = n == null ? "" : "<small>%</small>";
+    return (
+      '<div class="ring-wrap">' +
+      '<svg class="ring" viewBox="0 0 42 42" aria-hidden="true">' +
+      '<circle class="ring-track" cx="21" cy="21" r="15.5"></circle>' +
+      '<circle class="ring-value" cx="21" cy="21" r="15.5" pathLength="100" stroke-dasharray="' +
+      shown.toFixed(2) + ' 100"></circle>' +
+      "</svg>" +
+      '<span class="ring-label">' + esc(label) + unit + "</span>" +
+      "</div>"
+    );
+  }
+
+  function shotHtml(url, label, large) {
+    if (!url) {
+      return '<div class="' + (large ? "shot shot-empty" : "thumb thumb-empty") + '" aria-hidden="true"><span>No cam</span></div>';
+    }
+    var cls = large ? "shot" : "thumb";
+    return (
+      '<button type="button" class="' + cls + '" data-full="' + esc(url) + '" data-alt="' + esc(label) + '" aria-label="' + esc(label) + '">' +
+      '<img src="' + esc(url) + '" alt="" ' + (large ? "" : 'loading="lazy" ') + 'decoding="async">' +
+      "</button>"
+    );
+  }
+
+  function paintAlert() {
+    var items = F.alerts(state.latest);
+    if (!items.length) {
+      alertEl.hidden = true;
+      alertEl.innerHTML = "";
+      return;
+    }
+    alertEl.hidden = false;
+    alertEl.innerHTML = items.map(function (item) {
+      var text = item.message ? " · " + item.message : "";
+      return "<p><strong>" + esc(item.short) + "</strong> " + esc(item.label) + esc(text) + "</p>";
+    }).join("");
+  }
+
+  function paintCards() {
+    var now = new Date();
+    cardsEl.innerHTML = PRINTERS.map(function (id) {
+      var row = latestRow(id) || {};
+      var name = F.printerName(id);
+      var file = row.file || "No file";
+      var image = latestImage(id, row);
+      var when = row.updated_at || "";
+      var plan = F.eta(row.remaining_min, when, now);
+      var alertClass = F.isAlertKind(row.kind) ? " is-alert" : "";
+      var finishAttr = plan.finishMs == null ? "" : String(plan.finishMs);
+      return (
+        '<article class="card' + alertClass + '" data-printer="' + esc(id) + '" data-state="' + esc(row.state || "") + '" data-file="' + esc(row.file || "") + '" data-percent="' + esc(row.percent == null ? "" : row.percent) + '">' +
+        '<div class="card-copy">' +
+        '<div class="card-top"><h2>' + esc(name) + '</h2><span class="state" data-state="' + esc(row.state || "") + '">' + esc(F.stateText(row.state)) + "</span></div>" +
+        '<p class="file" title="' + esc(file) + '">' + esc(file) + "</p>" +
+        '<div class="metrics">' +
+        ringHtml(row.percent) +
+        '<div class="readout">' +
+        '<p><span class="k">Layer</span> <b class="layer">' + esc(F.layerText(row.layer, row.total_layers)) + "</b></p>" +
+        '<p><span class="k">Left</span> <b class="left" data-finish="' + esc(finishAttr) + '">' + esc(plan.left) + "</b></p>" +
+        '<p><span class="k">Done</span> <b class="done" data-finish="' + esc(finishAttr) + '">' + esc(plan.done) + "</b></p>" +
+        '<p class="ago" data-time="' + esc(when) + '">' + esc(F.relTime(when, now) || "—") + "</p>" +
+        "</div></div></div>" +
+        shotHtml(image, name + " snapshot", true) +
+        "</article>"
+      );
+    }).join("");
+  }
+
+  function paintFeed() {
+    var now = new Date();
+    var rows = F.filterUpdates(state.updates, state.filter);
+    if (!rows.length) {
+      var note = state.conn === "offline" && !state.updates.length
+        ? "Can't reach the printers."
+        : "No updates for this view.";
+      timelineEl.innerHTML = '<p class="empty">' + esc(note) + "</p>";
+      return;
+    }
+    timelineEl.innerHTML = rows.map(function (row) {
+      var name = F.printerName(row.printer);
+      var image = safeUrl(row.image_url);
+      var message = row.message || F.kindLabel(row.kind);
+      return (
+        '<article class="row" data-printer="' + esc(row.printer || "") + '" data-kind="' + esc(row.kind || "") + '">' +
+        shotHtml(image, name + " snapshot", false) +
+        "<div class=\"row-copy\">" +
+        '<div class="row-top"><span class="who">' + esc(F.printerShort(row.printer)) + "</span>" +
+        '<span class="kind" data-kind="' + esc(row.kind || "") + '">' + esc(F.kindLabel(row.kind)) + "</span></div>" +
+        '<p class="msg">' + esc(message) + "</p>" +
+        "</div>" +
+        '<time class="when" data-time="' + esc(row.created_at || "") + '" datetime="' + esc(row.created_at || "") + '">' +
+        esc(F.relTime(row.created_at, now)) + "</time>" +
+        "</article>"
+      );
+    }).join("");
+  }
+
+  function paintTimes() {
+    var now = new Date();
+    document.querySelectorAll("[data-time]").forEach(function (el) {
+      var iso = el.getAttribute("data-time");
+      if (!iso) return;
+      el.textContent = F.relTime(iso, now) || "—";
+    });
+    document.querySelectorAll("[data-finish]").forEach(function (el) {
+      var ms = Number(el.getAttribute("data-finish"));
+      if (!isFinite(ms) || !el.getAttribute("data-finish")) return;
+      if (el.classList.contains("done")) {
+        el.textContent = F.finishClock(new Date(ms));
+        return;
+      }
+      var leftMin = (ms - now.getTime()) / 60000;
+      if (leftMin < 0) leftMin = 0;
+      el.textContent = F.timeLeft(leftMin);
+    });
+  }
+
+  function cardsSignature() {
+    var images = PRINTERS.map(function (id) {
+      return latestImage(id, latestRow(id));
+    }).join("|");
+    return images + "|" + JSON.stringify(state.latest.map(function (row) {
+      return [row.printer, row.update_id, row.updated_at, row.kind, row.state, row.file, row.percent, row.layer, row.total_layers, row.remaining_min, row.message, row.image_url];
+    }));
+  }
+
+  function feedSignature() {
+    return state.filter + "|" + state.updates.map(function (row) {
+      return [row.id, row.created_at, row.printer, row.kind, row.message, row.image_url].join(":");
+    }).join("|");
+  }
+
+  function render() {
+    var cardsSig = cardsSignature();
+    var feedSig = feedSignature();
+    paintAlert();
+    if (cardsSig !== state.cardsSig) {
+      state.cardsSig = cardsSig;
+      paintCards();
+    }
+    if (feedSig !== state.feedSig) {
+      state.feedSig = feedSig;
+      paintFeed();
+    }
+    paintTimes();
+  }
+
+  function ingestLatest(row) {
+    if (!row || !row.printer) return;
+    var next = state.latest.filter(function (item) { return item.printer !== row.printer; });
+    next.push(row);
+    state.latest = next;
+    render();
+  }
+
+  function ingestUpdate(row) {
+    if (!row || row.id == null) return;
+    var found = false;
+    var next = state.updates.map(function (item) {
+      if (String(item.id) === String(row.id)) {
+        found = true;
+        return row;
+      }
+      return item;
+    });
+    if (!found) next.unshift(row);
+    state.updates = next;
+    render();
+  }
+
+  function load() {
+    if (!sb) {
+      setConn("offline");
+      render();
+      return Promise.resolve();
+    }
+    return Promise.all([
+      sb.from("printer_latest").select("*"),
+      sb.from("printer_updates").select("*").order("created_at", { ascending: false }).limit(100)
+    ]).then(function (results) {
+      var latestRes = results[0];
+      var updatesRes = results[1];
+      if (latestRes.error || updatesRes.error) throw latestRes.error || updatesRes.error;
+      state.latest = latestRes.data || [];
+      state.updates = updatesRes.data || [];
+      noteFetch(true);
+      render();
+    }).catch(function (err) {
+      var el = document.getElementById("conn");
+      if (el) el.setAttribute("data-error", err && err.message ? err.message : "load failed");
+      noteFetch(false);
+      render();
+    });
+  }
+
+  function subscribe() {
+    if (!sb) return;
+    sb.channel("printer-feed")
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "printer_updates" }, function (payload) {
+        ingestUpdate(payload && payload.new);
+      })
+      .on("postgres_changes", { event: "*", schema: "public", table: "printer_latest" }, function (payload) {
+        if (!payload || payload.eventType === "DELETE") return;
+        ingestLatest(payload.new);
+      })
+      .subscribe(function (status) {
+        if (status === "SUBSCRIBED") {
+          state.channelLive = true;
+          setConn("live");
+          return;
+        }
+        if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+          state.channelLive = false;
+          setConn(state.conn === "offline" ? "offline" : "polling");
+        }
+      });
+  }
+
+  function openShot(url, alt) {
+    if (!url || !lightbox || !lightboxImg) return;
+    lightboxImg.src = url;
+    lightboxImg.alt = alt || "Printer snapshot";
+    if (typeof lightbox.showModal === "function" && !lightbox.open) lightbox.showModal();
+    else lightbox.setAttribute("open", "");
+  }
+
+  function closeShot() {
+    if (!lightbox) return;
+    if (typeof lightbox.close === "function" && lightbox.open) lightbox.close();
+    else lightbox.removeAttribute("open");
+    if (lightboxImg) {
+      lightboxImg.removeAttribute("src");
+      lightboxImg.alt = "";
+    }
+  }
+
+  document.querySelector(".filters").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-filter]");
+    if (!btn) return;
+    state.filter = btn.getAttribute("data-filter") || "all";
+    document.querySelectorAll(".filters button").forEach(function (el) {
+      var on = el === btn;
+      el.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    render();
+  });
+
+  document.getElementById("app").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-full]");
+    if (!btn) return;
+    openShot(btn.getAttribute("data-full"), btn.getAttribute("data-alt"));
+  });
+
+  document.getElementById("lightbox-close").addEventListener("click", closeShot);
+  lightboxImg.addEventListener("click", closeShot);
+  lightbox.addEventListener("click", function (e) {
+    if (e.target === lightbox) closeShot();
+  });
+  lightbox.addEventListener("cancel", function (e) {
+    e.preventDefault();
+    closeShot();
+  });
+
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") load();
+  });
+  window.addEventListener("online", function () { load(); });
+  window.addEventListener("offline", function () {
+    state.channelLive = false;
+    setConn("offline");
+  });
+
+  setConn("polling");
+  subscribe();
+  load();
+  setInterval(load, POLL_MS);
+  setInterval(paintTimes, 30000);
+})();
