@@ -4,7 +4,7 @@ const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const html=read('style-lab/index.html'),css=read('style-lab/styles.css'),app=read('style-lab/app.js');
 const versions=JSON.parse(read('versions.json'));
 const ver=versions.apps['style-lab'].split(' ')[0];
-assert.equal(ver,'16');
+assert.equal(ver,'17');
 assert.ok(html.includes('style-lab-v'+ver),'build comment matches versions.json');
 for(const m of html.matchAll(/\?v=(\d+)/g)) assert.equal(m[1],ver,'asset cache-bust matches version');
 assert.ok(html.includes('id="labVersion"')&&html.includes("versions.json"),'header version fetched from versions.json');
@@ -21,6 +21,11 @@ assert.ok(css.includes('.fav-tray{display:flex;flex-wrap:wrap'),'favorites wrap'
 // no-overlap rules + layout math at 320/390
 for(const r of ['overflow-x:clip','.layouts{margin:4px 0 10px','repeat(2,minmax(0,1fr))','.h-mini-top{flex-wrap:wrap','text-overflow:ellipsis']) assert.ok(css.includes(r),'css: '+r);
 assert.ok(!/\.layouts\{[^}]*margin:[^;}]*-16px/.test(css.split('v16:')[1]),'no negative layout margin in v16');
+// v17 split changes view + tight panel
+for(const r of ['body.changes-open{display:grid;grid-template-columns:42% 58%','body.changes-open main{','zoom:.52','body.changes-open .sidebar{','grid-column:2','@media (max-width:340px)','.sidebar .theme-chip{min-height:28px','.sidebar .guide-grid{grid-template-columns:repeat(3,minmax(0,1fr))','.sidebar .save-form button{min-height:30px','-webkit-line-clamp:2']) assert.ok(css.includes(r),'v17 css: '+r);
+assert.ok(html.includes("classList.toggle('changes-open'"),'toggle sets split class');
+assert.ok(html.includes('setOpen(false)'),'Hide/Esc close split');
+for(const w of [360,390,430]){const prev=w*.42,panel=w*.58;assert.ok(prev>=150,`mini preview ${prev}px at ${w}`);const tile=(panel-10-6)/3;assert.ok(tile>=64,`idea tile ${tile}px at ${w}`);const eff=prev/.52;assert.ok(eff>=280,`preview effective layout ${eff}px at ${w}`);}
 for(const w of [320,390]){
   const main=w-12, skin=main-14; // main padding 6+6, skin padding/border
   const kpi=(skin-9)/4; assert.ok(kpi>=62,`kpi cell ${kpi}px at ${w}`);

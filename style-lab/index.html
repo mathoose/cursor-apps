@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v16 -->
+  <!-- build: style-lab-v17 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
   <header class="top">
@@ -22,7 +22,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
       <div class="titles">
-        <h1>Style Lab <span id="labVersion" class="lab-version">v16</span></h1>
+        <h1>Style Lab <span id="labVersion" class="lab-version">v17</span></h1>
         <p class="sub">View first. Tap ☰ Changes to edit.</p><button type="button" id="sidebarToggle" class="sidebar-toggle">☰ Changes</button>
       </div>
     </div>
@@ -219,17 +219,18 @@
   if(lay&&stu)main.insertBefore(stu,lay.nextSibling);
   ['.themes','.threads','.start','.hallmark','.read','.saves'].forEach(function(s){document.querySelectorAll(s).forEach(function(el){side.appendChild(el);});});
   var t=document.getElementById('sidebarToggle'),c=document.getElementById('sidebarClose');
-  t.onclick=function(){side.hidden=!side.hidden;};
-  c.onclick=function(){side.hidden=true;};document.addEventListener('keydown',function(e){if(e.key==='Escape')side.hidden=true;});document.querySelectorAll('[data-ap-tab]').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('[data-ap-tab]').forEach(function(x){x.setAttribute('aria-selected',x===btn?'true':'false');x.classList.toggle('is-on',x===btn);});document.querySelectorAll('[data-ap-panel]').forEach(function(p){p.hidden=p.dataset.apPanel!==btn.dataset.apTab;});try{localStorage.setItem('style-lab-preview-app',btn.dataset.apTab);}catch(e){}};});try{var savedAp=localStorage.getItem('style-lab-preview-app');var savedBtn=savedAp&&document.querySelector('[data-ap-tab="'+savedAp+'"]');if(savedBtn)savedBtn.click();}catch(e){}fetch('../versions.json?'+Date.now()).then(function(r){return r.json();}).then(function(v){var t=v&&v.apps&&v.apps['style-lab'];if(t)document.getElementById('labVersion').textContent='v'+t;}).catch(function(){});
+  function setOpen(open){side.hidden=!open;document.body.classList.toggle('changes-open',open);t.setAttribute('aria-expanded',open?'true':'false');}
+  t.onclick=function(){setOpen(side.hidden);};
+  c.onclick=function(){setOpen(false);};document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});document.querySelectorAll('[data-ap-tab]').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('[data-ap-tab]').forEach(function(x){x.setAttribute('aria-selected',x===btn?'true':'false');x.classList.toggle('is-on',x===btn);});document.querySelectorAll('[data-ap-panel]').forEach(function(p){p.hidden=p.dataset.apPanel!==btn.dataset.apTab;});try{localStorage.setItem('style-lab-preview-app',btn.dataset.apTab);}catch(e){}};});try{var savedAp=localStorage.getItem('style-lab-preview-app');var savedBtn=savedAp&&document.querySelector('[data-ap-tab="'+savedAp+'"]');if(savedBtn)savedBtn.click();}catch(e){}fetch('../versions.json?'+Date.now()).then(function(r){return r.json();}).then(function(v){var t=v&&v.apps&&v.apps['style-lab'];if(t)document.getElementById('labVersion').textContent='v'+t;}).catch(function(){});
   })();
   </script>
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="hallmark.js?v=16"></script>
-  <script src="layouts.js?v=16"></script>
-  <script src="habit-views.js?v=16"></script>
-  <script src="app.js?v=16"></script>
+  <script src="hallmark.js?v=17"></script>
+  <script src="layouts.js?v=17"></script>
+  <script src="habit-views.js?v=17"></script>
+  <script src="app.js?v=17"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

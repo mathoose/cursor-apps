@@ -1718,3 +1718,56 @@ main{width:min(32rem,100%);max-width:100%}
 .ap-note{margin:0;font-size:.84rem;overflow-wrap:anywhere}
 .ap-thumb{width:36px;height:36px;aspect-ratio:1;border-radius:calc(var(--radius)*.7);background:linear-gradient(150deg,var(--ink),var(--accent));display:block}
 .ap-thumb.alt{background:linear-gradient(150deg,var(--accent),var(--accent-soft))}
+
+/* v17: Changes split view — mini whole preview left, tight panel right */
+body.changes-open{display:grid;grid-template-columns:42% 58%;grid-template-rows:auto minmax(0,1fr);height:100dvh;overflow:hidden;padding-bottom:0}
+body.changes-open .top{grid-column:1;grid-row:1;padding:6px 6px 2px;zoom:.62}
+body.changes-open main{grid-column:1;grid-row:2;width:100%;max-width:100%;margin:0;padding:4px;overflow-y:auto;overflow-x:clip;zoom:.52;min-height:0}
+body.changes-open .sidebar-toggle{display:none}
+body.changes-open .sidebar{grid-column:2;grid-row:1/span 2;position:static;width:auto;min-width:0;height:100dvh;overflow-y:auto;overflow-x:clip;padding:5px;box-shadow:-4px 0 14px rgba(0,0,0,.18);border-left:1px solid var(--lab-line)}
+@media (max-width:340px){
+  body.changes-open{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 30dvh minmax(0,1fr)}
+  body.changes-open .top{grid-column:1;grid-row:1}
+  body.changes-open main{grid-column:1;grid-row:2;zoom:.5}
+  body.changes-open .sidebar{grid-column:1;grid-row:3;height:auto;border-left:0;border-top:1px solid var(--lab-line)}
+}
+/* Changes assets: much smaller/tighter, square-ish, many at once */
+.sidebar{font-size:.82rem}
+.sidebar-head{padding:2px 0 4px}
+.sidebar-head strong{font-size:.95rem}
+.sidebar-head button{min-height:28px;padding:3px 7px;font-size:.8rem}
+.example-row{gap:3px;margin-bottom:5px;font-size:.72rem;align-items:center}
+.example-row a{padding:3px 5px}
+.sidebar section{border-radius:6px;padding:6px;margin:0 0 6px}
+.sidebar h2,.sidebar .idea-kicker{font-size:.65rem;margin:0 0 4px}
+.sidebar .start-head{gap:4px;margin:0 0 4px;flex-wrap:wrap}
+.sidebar .start-count{display:inline;margin:0;font-size:.68rem}
+.sidebar .theme-actions{gap:3px}
+.sidebar .theme-actions button,.sidebar .theme-chip{min-height:28px;border-radius:4px;padding:0 7px;font-size:.78rem;gap:5px}
+.sidebar .theme-chip i{width:9px;height:9px}
+.sidebar .theme-row{gap:3px;padding:0 0 5px;flex-wrap:wrap;overflow:visible}
+.sidebar .save-form{gap:3px}
+.sidebar .save-form input{min-height:30px;padding:0 7px;border-radius:4px;font-size:.82rem}
+.sidebar .save-form button{min-height:30px;padding:0 8px;border-radius:4px;font-size:.82rem;white-space:nowrap}
+.sidebar .threads-base{gap:6px;padding:5px;border-radius:6px}
+.sidebar .threads-preview{width:54px;padding:4px;border-radius:4px;gap:3px}
+.sidebar .threads-name{font-size:.58rem;overflow:hidden;text-overflow:ellipsis}
+.sidebar .threads-pill{height:16px;border-radius:4px;font-size:.62rem}
+.sidebar .threads-copy strong{font-size:.78rem}
+.sidebar .threads-copy span{font-size:.68rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sidebar .note,.sidebar .fine{font-size:.72rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sidebar .guide-link{padding:2px 0;margin:0}
+.sidebar .guide-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0 0 4px}
+.sidebar .guide,.sidebar .idea{padding:4px;border-radius:5px;gap:3px;border-width:1px}
+.sidebar .guide-name{font-size:.68rem;line-height:1.15}
+.sidebar .guide-card{height:18px;padding:4px;gap:3px}
+.sidebar .guide-card i{height:3px}
+.sidebar .guide-btn{height:20px;font-size:.64rem;border-radius:3px}
+.sidebar .more,.sidebar .genre{min-height:28px;padding:0 7px;border-radius:4px;font-size:.78rem;border-width:1px}
+.sidebar .genre-row{gap:3px;margin:0 0 5px}
+.sidebar .look-list{gap:3px;margin-top:5px}
+.sidebar .look-row{gap:3px}
+.sidebar .look{min-height:30px;padding:0 7px;border-radius:4px;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar .look-x{width:30px;min-height:30px;border-radius:4px;font-size:.9rem}
+.sidebar .copy{min-height:30px;padding:0 8px;border-radius:4px;font-size:.82rem}
+.sidebar .sentence,.sidebar .shift,.sidebar .tokens{font-size:.74rem;margin:2px 0}
