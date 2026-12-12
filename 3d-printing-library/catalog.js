@@ -27,7 +27,7 @@
         title: "Milwaukee paper towel holder",
         blurb: "Mechanical style holder by CHEMARK (MakerWorld 3533829), sliced for the Snapmaker U1 in PLA. The model files stay on MakerWorld.",
         added: "2026-12-12T00:41:00Z",
-        updated: "2026-12-12T00:41:00Z",
+        updated: "2026-12-12T18:35:00-05:00",
         thumb: "box",
         image: "prints/milwaukee-paper-towel-holder/summary.png",
         imageFit: "contain",
@@ -38,22 +38,22 @@
         gallery: [
           {
             src: "prints/milwaukee-paper-towel-holder/summary.png",
-            alt: "Totals for the Milwaukee paper towel holder: 6 hours 34 minutes, 188.92 grams, three plates",
+            alt: "Totals for the Milwaukee paper towel holder: 6 hours 34 minutes, 188.87 grams, two plates",
             caption: "All plates — time and filament",
             w: 1900,
             h: 820
           },
           {
             src: "prints/milwaukee-paper-towel-holder/plate1-exterior.jpg",
-            alt: "Plate 1 exterior preview of the red base and two arms, 3 hours 34 minutes, 115.09 grams",
-            caption: "Plate 1 exterior — base and two arms",
+            alt: "Plate 1 exterior preview of the red base and two arms with the two red logo discs beside them, 3 hours 38 minutes, 117.19 grams",
+            caption: "Plate 1 exterior — base, two arms, and two logo discs",
             w: 2000,
             h: 1983
           },
           {
             src: "prints/milwaukee-paper-towel-holder/plate1-section.jpg",
-            alt: "Plate 1 feature-colored cross-sections of the base and arms",
-            caption: "Plate 1 cross-section — walls, infill, and supports",
+            alt: "Plate 1 feature-colored cross-sections of the base, arms, and logo discs",
+            caption: "Plate 1 cross-section — walls, infill, discs, and supports",
             w: 2000,
             h: 1489
           },
@@ -70,20 +70,6 @@
             caption: "Plate 2 cross-section — walls, infill, and supports",
             w: 2000,
             h: 1489
-          },
-          {
-            src: "prints/milwaukee-paper-towel-holder/plate3-exterior.jpg",
-            alt: "Plate 3 exterior preview of two red logo discs with white lightning bolts, 4 minutes 42 seconds, 2.15 grams",
-            caption: "Plate 3 exterior — two logo discs",
-            w: 2000,
-            h: 1983
-          },
-          {
-            src: "prints/milwaukee-paper-towel-holder/plate3-section.jpg",
-            alt: "Plate 3 feature-colored cross-sections of the two logo discs",
-            caption: "Plate 3 cross-section — walls and infill",
-            w: 2000,
-            h: 1489
           }
         ],
         print: {
@@ -92,7 +78,7 @@
           material: "PLA",
           walls: "2 walls",
           infill: "15% grid",
-          supports: "Tree supports on plates 1–2",
+          supports: "Tree supports on plate 1",
           toolheads: [
             { id: "T0", name: "Red", hex: "#C12E1F" },
             { id: "T1", name: "White", hex: "#FFFFFF" },
@@ -102,12 +88,12 @@
           plates: [
             {
               name: "Plate 1",
-              parts: "Base + two arms",
-              time: "3h 34m 34s",
-              total: "115.09 g",
+              parts: "Base + two arms + two logo discs",
+              time: "3h 38m 59s",
+              total: "117.19 g",
               filaments: [
-                { name: "Red", grams: "114.67 g" },
-                { name: "White", grams: "0.42 g" }
+                { name: "Red", grams: "116.72 g" },
+                { name: "White", grams: "0.48 g" }
               ]
             },
             {
@@ -118,26 +104,16 @@
               filaments: [
                 { name: "Black", grams: "71.68 g" }
               ]
-            },
-            {
-              name: "Plate 3",
-              parts: "Two logo discs",
-              time: "4m 42s",
-              total: "2.15 g",
-              filaments: [
-                { name: "Red", grams: "2.10 g" },
-                { name: "White", grams: "0.04 g" }
-              ]
             }
           ],
           colors: [
-            { name: "Red", grams: "116.77 g" },
-            { name: "White", grams: "0.46 g" },
+            { name: "Red", grams: "116.72 g" },
+            { name: "White", grams: "0.48 g" },
             { name: "Black", grams: "71.68 g" }
           ],
-          totalTime: "6h 34m 34s",
-          totalWeight: "188.92 g",
-          note: "Plates are separate prints. No prime tower. Tree supports on plates 1 and 2, on the build plate only. Plate 3 needs none.",
+          totalTime: "6h 34m 17s",
+          totalWeight: "188.87 g",
+          note: "Two separate plates. No prime tower. Tree supports on plate 1 only, on the build plate only. Plate 2 needs none.",
           license: "MakerWorld Standard Digital File License. The mesh and G-code stay on MakerWorld."
         }
       },
