@@ -63,6 +63,79 @@
     }
     return '<div class="slice-previews">' + one(iso, "Iso slice") + one(top, "Top slice") + "</div>";
   }
+  /* Finished-goods source per project. Exact verified URLs only.
+     Future catalog rows can carry these as columns (source_platform,
+     source_url, finished_photo_url, instagram_url, tiktok_url), inside
+     raw.source / raw.social, or as plain URLs in notes — all are read. */
+  var PROJECT_SOURCES = {
+    "milwaukee-paper-towel-holder": {
+      platform: "makerworld",
+      url: "https://makerworld.com/en/models/3533829-mechanical-style-paper-towel-holder_milwaukee_prin",
+      finished_photo_url: "https://makerworld.bblmw.com/makerworld/model/DSM00000003533829/design/7ed67bf723681b6e.png?x-oss-process=image/format,webp",
+      photo_position: "50% 0%"
+    }
+  };
+  var PLATFORM_LABEL = { printables: "Printables", makerworld: "MakerWorld", thingiverse: "Thingiverse", other: "Source" };
+  function platformOf(url) {
+    if (/printables\.com/i.test(url)) return "printables";
+    if (/makerworld\.com/i.test(url)) return "makerworld";
+    if (/thingiverse\.com/i.test(url)) return "thingiverse";
+    return "other";
+  }
+  function projectSource(project, rows) {
+    var out = Object.assign({}, PROJECT_SOURCES[project] || {});
+    out.social = Object.assign({}, out.social || {});
+    rows.forEach(function (row) {
+      var raw = row.raw || {};
+      var src = raw.source || {}, soc = raw.social || {};
+      if (row.source_url && !out.url) { out.url = row.source_url; out.platform = row.source_platform || platformOf(row.source_url); }
+      if (src.url && !out.url) { out.url = src.url; out.platform = src.platform || platformOf(src.url); }
+      if ((row.finished_photo_url || src.finished_photo_url) && !out.finished_photo_url)
+        out.finished_photo_url = row.finished_photo_url || src.finished_photo_url;
+      if ((row.instagram_url || soc.instagram_reel_url) && !out.social.instagram)
+        out.social.instagram = row.instagram_url || soc.instagram_reel_url;
+      if ((row.tiktok_url || soc.tiktok_url) && !out.social.tiktok)
+        out.social.tiktok = row.tiktok_url || soc.tiktok_url;
+      String(row.notes || "").replace(/https:\/\/[^\s)]+/g, function (u) {
+        if (/instagram\.com\/(reel|p)\//i.test(u) && !out.social.instagram) out.social.instagram = u;
+        else if (/tiktok\.com\//i.test(u) && !out.social.tiktok) out.social.tiktok = u;
+        else if (/(printables|makerworld|thingiverse)\.com/i.test(u) && !out.url) { out.url = u; out.platform = platformOf(u); }
+        return u;
+      });
+    });
+    out.url = safeUrl(out.url);
+    out.finished_photo_url = safeUrl(out.finished_photo_url);
+    out.social.instagram = safeUrl(out.social.instagram);
+    out.social.tiktok = safeUrl(out.social.tiktok);
+    if (out.url && !out.platform) out.platform = platformOf(out.url);
+    return out;
+  }
+  var LOGO = {
+    makerworld: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5h4l5 8 5-8h4v14h-4V11l-5 7-5-7v8H3z"/></svg>',
+    printables: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 21 7v10l-9 5-9-5V7zm0 3.2L6 8.5l6 3.3 6-3.3zM5 10.4v5.2l6 3.3v-5.2zm14 0-6 3.3v5.2l6-3.3z"/></svg>',
+    thingiverse: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16v4h-6v12h-4V8H4z"/></svg>',
+    other: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 4h6v6h-2V7.4l-7.3 7.3-1.4-1.4L16.6 6H14zM6 5h6v2H8v10h10v-4h2v6H6z"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.4" fill="currentColor"/></svg>',
+    tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.2 1.8 3.6 4.4 3.8v3c-1.7 0-3.2-.5-4.4-1.4v6.3c0 3.4-2.3 5.8-5.6 5.8A5.5 5.5 0 0 1 5.5 15c0-3.2 2.6-5.7 6-5.5v3.1c-1.5-.3-2.9.7-2.9 2.4 0 1.4 1 2.4 2.4 2.4 1.5 0 2.5-1.1 2.5-2.9V3z"/></svg>'
+  };
+  function sourceHero(project, rows) {
+    var s = projectSource(project, rows);
+    if (!s.url && !s.finished_photo_url && !s.social.instagram && !s.social.tiktok) return "";
+    var label = PLATFORM_LABEL[s.platform] || "Source";
+    var links = "";
+    if (s.url) links += '<a class="source-badge" href="' + esc(s.url) + '" target="_blank" rel="noopener" aria-label="Open on ' + esc(label) + '">' + (LOGO[s.platform] || LOGO.other) + "<span>" + esc(label) + "</span></a>";
+    if (s.social.instagram) links += '<a class="social-logo" href="' + esc(s.social.instagram) + '" target="_blank" rel="noopener" aria-label="Watch Instagram reel">' + LOGO.instagram + "</a>";
+    if (s.social.tiktok) links += '<a class="social-logo" href="' + esc(s.social.tiktok) + '" target="_blank" rel="noopener" aria-label="Watch TikTok">' + LOGO.tiktok + "</a>";
+    var photo = "";
+    if (s.finished_photo_url) {
+      var img = '<img src="' + esc(s.finished_photo_url) + '" alt="Finished ' + esc(project.replace(/-/g, " ")) + '" loading="lazy"' +
+        (s.photo_position ? ' style="object-position:' + esc(s.photo_position) + '"' : "") + ">";
+      photo = s.url
+        ? '<a class="finished-photo" href="' + esc(s.url) + '" target="_blank" rel="noopener" aria-label="Finished print — open on ' + esc(label) + '">' + img + "</a>"
+        : '<div class="finished-photo">' + img + "</div>";
+    }
+    return '<div class="project-source">' + photo + '<div class="source-links">' + links + "</div></div>";
+  }
   function copyLine(row) {
     return "Print " + (row.title || "part") + " (" + (row.file_name || "file") + ") on the " + printerWord(row.printer);
   }
@@ -123,7 +196,7 @@
         '<span class="project-name">' + esc(project) + '</span>' +
         '<span class="project-meta">' + groups[project].length + " parts" + (readyN ? " · " + readyN + " ready" : "") + '</span>' +
         '<span class="project-chev" aria-hidden="true">' + (open ? "▾" : "▸") + "</span></button>" +
-        (open ? '<div class="project-body">' + cards + "</div>" : "") + "</section>";
+        (open ? '<div class="project-body">' + sourceHero(project, groups[project]) + cards + "</div>" : "") + "</section>";
     }).join("");
   }
   function upsert(row) {

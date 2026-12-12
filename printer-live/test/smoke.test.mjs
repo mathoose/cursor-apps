@@ -30,6 +30,17 @@ assert.match(ready, /project-head/, "project header row");
 assert.match(ready, /aria-expanded/, "collapsed state exposed");
 assert.match(read("styles.css"), /\.project-name\{[^}]*font-weight:900/, "bold project headers");
 
+// Ready source hero: finished photo first on expand, logo links, no trap
+assert.match(ready, /sourceHero\(project, groups\[project\]\) \+ cards/, "finished photo before plate cards");
+assert.match(ready, /finished_photo_url/, "finished photo field");
+assert.match(ready, /makerworld\.com\/en\/models\/3533829/, "verified Milwaukee MakerWorld link");
+assert.match(ready, /instagram/, "reel URL parsing");
+assert.match(ready, /tiktok/, "TikTok URL parsing");
+assert.match(ready, /aria-label="Watch Instagram reel"/, "IG logo-only link");
+assert.match(ready, /aria-label="Watch TikTok"/, "TikTok logo-only link");
+assert.match(ready, /target="_blank" rel="noopener"/, "source links open out, row stays");
+assert.match(read("styles.css"), /\.finished-photo img\{[^}]*aspect-ratio:4\/3/, "tight finished photo");
+
 // Move/collision logic: one-square move, collision + bounds rejected
 const drawer = { name: "T", width: 335, depth: 350, height: 80, clearance: 0.5, bed: "smaller", bedMargin: 5, align: "even", filler: "half", puzzleFit: 1 };
 const plan = G.planDrawer(drawer);
