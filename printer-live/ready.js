@@ -116,6 +116,31 @@
     }
     return '<div class="slice-previews">' + one(iso, "Iso slice") + one(top, "Top slice") + "</div>";
   }
+  /* Extra images per catalog row, read from raw (no schema change):
+     raw.slice_photos = [{label, url}]  full-size slice / build-plate photos
+     raw.instruction_pages = [url, ...] the instruction sheet, one image per PDF page
+     raw.instruction_label = text shown above the strip */
+  function docStrip(row) {
+    var raw = (row && row.raw && typeof row.raw === "object") ? row.raw : {};
+    var photos = Array.isArray(raw.slice_photos) ? raw.slice_photos : [];
+    var pages = Array.isArray(raw.instruction_pages) ? raw.instruction_pages : [];
+    var items = [];
+    photos.forEach(function (p) {
+      var u = safeUrl(p && p.url);
+      if (u) items.push({ url: u, kind: "photo", tag: String((p && p.tag) || "photo"), alt: (p && p.label) || "Slice photo" });
+    });
+    pages.forEach(function (p, i) {
+      var u = safeUrl(typeof p === "string" ? p : p && p.url);
+      if (u) items.push({ url: u, kind: "page", tag: "p" + (i + 1), alt: "Instruction sheet, page " + (i + 1) + " of " + pages.length });
+    });
+    if (!items.length) return "";
+    var label = pages.length ? (String(raw.instruction_label || "Instruction sheet") + " · " + pages.length + (pages.length === 1 ? " page" : " pages")) : "Photos";
+    return '<div class="doc-block"><p class="doc-label">' + esc(label) + " · tap to enlarge</p>" +
+      '<div class="doc-strip">' + items.map(function (it) {
+        return '<button type="button" class="doc-thumb doc-' + it.kind + '" data-full="' + esc(it.url) + '" data-alt="' + esc(it.alt) + '" data-kind="' + it.kind + '" aria-label="' + esc(it.alt) + '">' +
+          '<img src="' + esc(it.url) + '" alt="" loading="lazy"><span>' + esc(it.tag) + "</span></button>";
+      }).join("") + "</div></div>";
+  }
   /* Finished-goods source per project. Exact verified URLs only.
      Future catalog rows can carry these as columns (source_platform,
      source_url, finished_photo_url, instagram_url, tiktok_url), inside
@@ -243,7 +268,7 @@
           '<span class="badge">' + esc(printerWord(row.printer)) + "</span>" +
           '<button type="button" class="copy-btn" data-copy="' + esc(copyLine(row)) + '">Copy print</button>' + colorBadge(row) + (queued ? '<span class="badge queued">queued → ' + esc(PRINTER_META[queued.printer].name) + "</span>" : "") + "</p>" +
           '<p class="meta queue-assign"><span>Queue:</span>' + Q.PRINTERS.map(function (pr) { return '<button type="button" class="copy-btn" data-q-assign="' + pr + '" data-q-id="' + esc(row.id) + '">→' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") + "</p>" +
-          '<p class="meta">' + esc(mins) + esc(grams) + (row.filament ? " · " + esc(row.filament) : "") + '</p></div></article>'
+          '<p class="meta">' + esc(mins) + esc(grams) + (row.filament ? " · " + esc(row.filament) : "") + '</p></div>' + docStrip(row) + '</article>'
         );
       }).join("");
       var open = !!state.open[project];
@@ -408,6 +433,12 @@
     if (!box || !img) return;
     img.src = shot.getAttribute("data-full");
     img.alt = shot.getAttribute("data-alt") || "Slice preview";
+    box.classList.toggle("lightbox-page", shot.getAttribute("data-kind") === "page");
+    if (!box.__pageReset) {
+      box.__pageReset = true;
+      box.addEventListener("close", function () { box.classList.remove("lightbox-page"); box.scrollTop = 0; });
+    }
+    box.scrollTop = 0;
     if (typeof box.showModal === "function" && !box.open) box.showModal();
   });
 
