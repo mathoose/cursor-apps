@@ -79,7 +79,7 @@ button:active { opacity: 0.72; }
 
 .views {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: repeat(4,1fr);
   gap: 2px;
   margin-top: 4px;
   padding: 2px;
@@ -540,3 +540,33 @@ body.no-data main {
 .chart-expand-panel .heat-grid{min-height:150px}
 .chart-expand-panel .dow{min-height:150px}
 .chart-expand-panel .donut-wrap,.chart-expand-panel .donut-wrap svg{width:96px;height:96px}
+
+/* v4: range bars, daily logging, editable rows — max-tight, square, no overlap */
+.range-row{display:flex;align-items:center;gap:4px;margin:0 0 4px;flex-wrap:wrap}
+.range-lab{font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.range-bar{display:flex;gap:2px;flex-wrap:wrap}
+.range-chip{min-height:24px;padding:0 8px;border:1px solid var(--border);border-radius:3px;background:var(--surface);font-size:11px;font-weight:700;color:var(--muted)}
+.range-chip.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chart-expand-head{flex-wrap:wrap}
+.chart-expand-head h2{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.daily-bar{display:flex;align-items:center;gap:3px;margin:0 0 4px;flex-wrap:wrap}
+.daily-bar input[type="date"]{width:auto;flex:0 1 150px;min-height:28px;padding:2px 4px;font-size:13px}
+.daily-bar .text-btn.is-on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.daily-bar .hint{margin-left:auto}
+.drow{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto auto;align-items:center;gap:3px;min-height:32px;padding:2px 4px;border-top:1px solid var(--border)}
+.drow .nm{font-weight:650}
+.flag{color:var(--accent);font-size:10px}
+.unit{color:var(--muted);font-size:10px;font-weight:400}
+.log-btn{min-height:28px;min-width:44px;padding:0 6px;border:1px solid var(--border);border-radius:3px;background:var(--bg);font-weight:750;font-variant-numeric:tabular-nums}
+.log-btn.plus{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.log-btn.check-btn{grid-column:span 3;min-width:96px}
+.log-btn.check-btn.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.log-val{min-height:28px;min-width:52px;padding:0 4px;border:1px solid var(--border);border-radius:3px;background:var(--surface);font-weight:800;font-variant-numeric:tabular-nums}
+.group-h{grid-template-columns:12px 8px minmax(0,1fr) auto}
+.gname{font-weight:850;text-transform:uppercase;letter-spacing:.03em;font-size:12px}
+.hrow-wrap{display:grid;grid-template-columns:minmax(0,1fr) 30px;align-items:stretch}
+.row-edit{border-left:1px solid var(--border);color:var(--muted);font-size:13px;background:var(--bg)}
+#editSheet{z-index:86}
+#editSheet .chart-close{position:sticky;top:0}
+.sheet-panel .field input[type="text"],.sheet-panel .field input[type="number"]{min-height:34px}
+@media (max-width:380px){.drow{grid-template-columns:8px minmax(0,1fr) auto auto auto}.log-btn{min-width:38px;padding:0 4px}.log-val{min-width:44px}}

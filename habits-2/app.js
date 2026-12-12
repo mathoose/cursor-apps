@@ -33,6 +33,7 @@
     rolling: "Rolling average"
   };
 
+  var RANGE_OPTS = [["7", "1W"], ["30", "30D"], ["90", "90D"], ["ytd", "YTD"], ["365", "1Y"]];
   var FONTS = {
     system: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     serif: '"Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif',
@@ -104,7 +105,11 @@
     armClear: false,
     armDelete: "",
     chartState: {},
-    expandKey: ""
+    expandKey: "",
+    dailyIso: "",
+    dailyFilter: "all",
+    editHabitId: "",
+    editCell: null
   };
   var indexToken = 1;
   var indexSeen = 0;
@@ -177,6 +182,8 @@
       plots: [],
       openGroups: {},
       expanded: [],
+      plotRanges: {},
+      habitConfig: {},
       journal: null
     };
     try {
@@ -188,6 +195,8 @@
       empty.plots = Array.isArray(p.plots) ? p.plots : [];
       empty.openGroups = p.openGroups && typeof p.openGroups === "object" ? p.openGroups : {};
       empty.expanded = Array.isArray(p.expanded) ? p.expanded : [];
+      empty.plotRanges = p.plotRanges && typeof p.plotRanges === "object" ? p.plotRanges : {};
+      empty.habitConfig = p.habitConfig && typeof p.habitConfig === "object" ? p.habitConfig : {};
       empty.journal = p.journal && Array.isArray(p.journal.habits) ? p.journal : null;
     } catch (e) { /* keep empty */ }
     return empty;
@@ -201,6 +210,8 @@
       plots: store.plots,
       openGroups: store.openGroups,
       expanded: store.expanded,
+      plotRanges: store.plotRanges,
+      habitConfig: store.habitConfig,
       journal: store.journal
     };
   }
@@ -350,6 +361,8 @@
       category: String(h.category || "general").toLowerCase().slice(0, 40) || "general",
       pinned: !!h.pinned,
       hidden: !!h.hidden,
+      daily: h.daily == null ? true : !!h.daily,
+      unit: String(h.unit || "").slice(0, 16),
       excludeDays: type === "yesno" ? exclude : []
     };
     if (/^#[0-9a-fA-F]{6}$/.test(String(h.color || ""))) out.color = String(h.color).toLowerCase();
@@ -469,6 +482,77 @@
     if (h && h.color) return h.color;
     return CAT_COLOR[(h && h.category) || "general"] || "#c2410c";
   }
+
+  function globalRange() {
+    var r = store.settings.defaultRange || "30";
+    return ["7", "30", "90", "ytd", "365", "all"].indexOf(r) >= 0 ? r : "30";
+  }
+  function effectiveRange(plot) {
+    var key = plotKey(plot);
+    if (store.plotRanges && store.plotRanges[key]) return store.plotRanges[key];
+    if (plot && plot.rangeOwn && plot.range && plot.range !== "global") return plot.range;
+    if (key === "draft" && plot && plot.range && plot.range !== "global") return plot.range;
+    return globalRange();
+  }
+  function rangeChipsHtml(key, current, act) {
+    return '<div class="range-bar" role="group" aria-label="Date range">' + RANGE_OPTS.map(function (pair) {
+      return '<button type="button" class="range-chip' + (current === pair[0] ? " is-on" : "") + '" data-act="' + act + '" data-key="' + esc(key || "") + '" data-range="' + pair[0] + '" aria-pressed="' + (current === pair[0]) + '">' + pair[1] + "</button>";
+    }).join("") + "</div>";
+  }
+  function globalRangeBarHtml() {
+    return '<div class="range-row"><span class="range-lab">Range</span>' + rangeChipsHtml("", globalRange(), "global-range") + "</div>";
+  }
+  function findHabit(id) {
+    if (!hasJournal()) return null;
+    for (var i = 0; i < store.journal.habits.length; i++) if (store.journal.habits[i].id === id) return store.journal.habits[i];
+    return null;
+  }
+  function applyHabitConfig() {
+    if (!hasJournal() || !store.habitConfig) return;
+    store.journal.habits.forEach(function (h) {
+      var c = store.habitConfig[h.id];
+      if (!c) return;
+      if (c.name) h.name = String(c.name).slice(0, 80);
+      if (c.category) h.category = String(c.category).toLowerCase().slice(0, 40);
+      if (isFinite(+c.step) && +c.step !== 0) h.step = +c.step;
+      if (c.daily != null) h.daily = !!c.daily;
+      if (c.unit != null) h.unit = String(c.unit).slice(0, 16);
+    });
+    // ensure categories exist for configured habits
+    if (!Array.isArray(store.journal.categories)) store.journal.categories = [];
+    var seen = {};
+    store.journal.categories.forEach(function (c) { seen[c.id] = true; });
+    store.journal.habits.forEach(function (h) {
+      if (!seen[h.category]) { seen[h.category] = true; store.journal.categories.push({ id: h.category, label: labelize(h.category) }); }
+    });
+  }
+  function updateHabitConfig(id, cfg) {
+    var h = findHabit(id);
+    if (!h) return null;
+    store.habitConfig[id] = Object.assign({}, store.habitConfig[id] || {}, cfg);
+    applyHabitConfig();
+    bumpIndex(); persist();
+    return h;
+  }
+  function setCellValue(id, iso, value) {
+    if (!hasJournal() || !parseIso(iso)) return null;
+    if (!store.journal.cells || typeof store.journal.cells !== "object") store.journal.cells = {};
+    var key = id + "-" + iso;
+    if (value == null || value === "" || !isFinite(+value)) delete store.journal.cells[key];
+    else store.journal.cells[key] = +value;
+    bumpIndex(); persist();
+    return lookup(id, iso);
+  }
+  function logDelta(id, iso, dir) {
+    var h = findHabit(id);
+    if (!h) return null;
+    var cur = lookup(id, iso);
+    if (h.type === "yesno") return setCellValue(id, iso, cur >= 1 ? 0 : 1);
+    var step = isFinite(+h.step) && +h.step !== 0 ? Math.abs(+h.step) : 1;
+    var next = (cur == null ? 0 : cur) + dir * step;
+    if (next < 0) next = 0;
+    return setCellValue(id, iso, Math.round(next * 1000) / 1000);
+  }
   function isExcluded(habit, date) {
     if (!habit || habit.type !== "yesno" || !habit.excludeDays || !habit.excludeDays.length) return false;
     return habit.excludeDays.indexOf(date.getDay()) >= 0;
@@ -517,10 +601,12 @@
     return formatNum(value);
   }
   function rangeLabel(range) {
-    if (range === "7") return "7d";
-    if (range === "30") return "30d";
-    if (range === "90") return "90d";
-    if (range === "365") return "1y";
+    if (range === "7") return "1W";
+    if (range === "30") return "30D";
+    if (range === "90") return "90D";
+    if (range === "365") return "1Y";
+    if (range === "ytd") return "YTD";
+    if (range === "global") return "Global";
     if (range === "all") return "All";
     if (range === "custom") return "Custom";
     return String(range || "30d");
@@ -528,6 +614,9 @@
   function boundsFor(range, fromIso, toIso) {
     var idx = ensureIndex();
     var to = TODAY;
+    if (range === "ytd") return { from: new Date(TODAY.getFullYear(), 0, 1), to: TODAY };
+    if (range === "global" || !range) range = store.settings.defaultRange || "30";
+    if (range === "ytd") return { from: new Date(TODAY.getFullYear(), 0, 1), to: TODAY };
     if (range === "custom") {
       var a = parseIso(fromIso) || addDays(TODAY, -29);
       var b = parseIso(toIso) || TODAY;
@@ -629,7 +718,7 @@
     return r;
   }
   function statsBundle() {
-    var bounds = boundsFor(store.settings.defaultRange);
+    var bounds = boundsFor(globalRange());
     var map = {};
     visibleHabits().forEach(function (h) { map[h.id] = fullStats(h, bounds.from, bounds.to); });
     return { bounds: bounds, map: map };
@@ -803,7 +892,7 @@
     if (!habits.length) return '<p class="hint">Pick a habit or a category.</p>';
     var chart = CHARTS.indexOf(plot.chart) >= 0 ? plot.chart : "line";
     if (chart === "scatter" && habits.length < 2) return '<p class="hint">Scatter needs two habits.</p>';
-    var bounds = boundsFor(plot.range, plot.from, plot.to);
+    var bounds = boundsFor(effectiveRange(plot), plot.from, plot.to);
     var bucket = plot.bucket === "week" || plot.bucket === "month" ? plot.bucket : "day";
     var agg = plot.agg === "sum" || plot.agg === "pct" ? plot.agg : "avg";
     if (chart === "heatmap") return heatmapChart(habits, bounds) + legendHtml(habits, plot, false);
@@ -1165,7 +1254,7 @@
       habitIds: [],
       categoryId: "",
       chart: "line",
-      range: store.settings.defaultRange || "30",
+      range: "global", rangeOwn: false,
       from: "",
       to: "",
       bucket: "day",
@@ -1191,7 +1280,8 @@
       habitIds: ids,
       categoryId: String(draft.categoryId || "").slice(0, 40),
       chart: chart,
-      range: ["7", "30", "90", "365", "all", "custom"].indexOf(draft.range) >= 0 ? draft.range : "30",
+      range: ["7", "30", "90", "ytd", "365", "all", "custom", "global"].indexOf(draft.range) >= 0 ? draft.range : "30",
+      rangeOwn: draft.rangeOwn != null ? !!draft.rangeOwn : !!(draft.range && draft.range !== "global"),
       from: String(draft.from || "").slice(0, 10),
       to: String(draft.to || "").slice(0, 10),
       bucket: draft.bucket === "week" || draft.bucket === "month" ? draft.bucket : "day",
@@ -1235,14 +1325,14 @@
         if (lookup(h.id, iso) != null) dates[iso] = true;
       });
     });
-    var rl = rangeLabel(store.settings.defaultRange);
-    var html = '<div class="bento">';
+    var rl = rangeLabel(globalRange());
+    var todayIso = isoOf(TODAY);
+    var todayLogged = habits.filter(function (h) { return lookup(h.id, todayIso) != null; }).length;
+    var html = globalRangeBarHtml() + '<div class="bento">';
     html += kpi("Habits", String(habits.length), rl, "tile:habits");
-    html += kpi("Avg done", formatPct(avg), rl + " · mean", "tile:avg");
+    html += '<article class="tile kpi expandable" data-act="goto-daily" role="button" tabindex="0"><span class="k">Today <span class="expand-ic">✎</span></span><strong>' + todayLogged + "/" + habits.length + '</strong><span class="s">logged · tap to log</span></article>';
     html += kpi("Best streak", String(best.streak), best.name || "No streak yet", "tile:streak");
     html += kpi("Days logged", String(Object.keys(dates).length), "Any habit · " + rl, "tile:logged");
-    html += expandTile("w2", "Calendar", "From first log", "tile:calendar", heatGrid(habits));
-    html += expandTile("", "Categories", "", "tile:categories", donutHtml(habits, pack.map));
     html += expandTile("", "Day of week", "", "tile:dow", dowTile(habits, bounds));
     html += expandTile("w2", "Recent", "Last 7 vs prior 7", "tile:recent", trendHtml(habits));
     html += designTileHtml();
@@ -1296,64 +1386,6 @@
     html += '<button type="button" data-act="design-plot">+ Any habits / bars / %</button></div></article>';
     return html;
   }
-  function heatGrid(habits) {
-    var idx = ensureIndex();
-    var end = TODAY;
-    var earliest = addDays(end, -139);
-    var start = idx && idx.min ? parseIso(idx.min) : earliest;
-    if (!start || start < earliest) start = earliest;
-    if (start > end) start = earliest;
-    var back = (start.getDay() - weekStart() + 7) % 7;
-    start = addDays(start, -back);
-    var weeks = Math.max(1, Math.ceil((diffDays(start, end) + 1) / 7));
-    var letters = [];
-    for (var i = 0; i < 7; i++) letters.push(DOW_L[(weekStart() + i) % 7]);
-    var html = '<div class="heat"><div class="heat-labs">' + letters.map(function (l) { return "<span>" + l + "</span>"; }).join("") + '</div><div class="heat-grid" style="aspect-ratio:' + weeks + '/7">';
-    var cursor = start;
-    var guard = 0;
-    while (cursor <= end && guard < 30) {
-      guard += 1;
-      for (var d = 0; d < 7; d++) {
-        var day = addDays(cursor, d);
-        var future = day > TODAY;
-        var rate = future ? null : dayRate(habits, day);
-        var op = rate == null ? 0 : Math.max(rate === 0 ? 0.08 : 0.15, rate);
-        html += '<span class="heat-cell' + (future ? " future" : "") + '" title="' + esc(fmtShort(day) + (rate == null ? "" : " " + Math.round(rate * 100) + "%")) + '">';
-        if (!future && rate != null) html += '<i style="opacity:' + op.toFixed(2) + '"></i>';
-        html += "</span>";
-      }
-      cursor = addDays(cursor, 7);
-    }
-    html += "</div></div>";
-    return html;
-  }
-  function donutHtml(habits, map) {
-    var parts = [];
-    orderedCategories().forEach(function (c) {
-      var members = habits.filter(function (h) { return h.category === c.id; });
-      if (!members.length) return;
-      var hits = 0;
-      members.forEach(function (h) { hits += map[h.id] ? map[h.id].hits : 0; });
-      parts.push({ label: c.label, value: Math.max(hits, 0.001), color: CAT_COLOR[c.id] || "#94a3b8", n: members.length, hits: hits });
-    });
-    var total = parts.reduce(function (s, p) { return s + p.hits; }, 0);
-    var c = 2 * Math.PI * 15;
-    var off = 0;
-    var segs = parts.map(function (p) {
-      var frac = total ? p.hits / total : 1 / parts.length;
-      var len = Math.max(0, frac * c);
-      var el = '<circle cx="20" cy="20" r="15" fill="none" stroke="' + esc(p.color) + '" stroke-width="7" stroke-dasharray="' + len.toFixed(2) + " " + (c - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 20 20)"/>';
-      off += len;
-      return el;
-    }).join("");
-    var avg = 0;
-    habits.forEach(function (h) { avg += map[h.id] ? map[h.id].pct : 0; });
-    avg = habits.length ? avg / habits.length : 0;
-    var list = parts.map(function (p) {
-      return '<li><i style="background:' + esc(p.color) + '"></i><span class="nm">' + esc(p.label) + "</span><b>" + p.n + "</b></li>";
-    }).join("");
-    return '<div class="split"><div class="donut-wrap"><svg viewBox="0 0 40 40">' + segs + '</svg><strong>' + esc(formatPct(avg)) + '</strong></div><ul class="legend">' + list + "</ul></div>";
-  }
   function dowTile(habits, bounds) {
     var rates = [];
     for (var i = 0; i < 7; i++) {
@@ -1401,32 +1433,119 @@
     }).join("") + "</div>";
   }
 
+
+  function dailyHtml() {
+    var iso = ui.dailyIso && parseIso(ui.dailyIso) ? ui.dailyIso : isoOf(TODAY);
+    ui.dailyIso = iso;
+    var date = parseIso(iso);
+    var isToday = iso === isoOf(TODAY);
+    var habits = visibleHabits().filter(function (h) { return ui.dailyFilter !== "daily" || h.daily !== false; });
+    var logged = habits.filter(function (h) { return lookup(h.id, iso) != null; }).length;
+    var html = '<div class="daily-bar">' +
+      '<button type="button" class="text-btn" data-act="daily-day" data-dir="-1" aria-label="Previous day">‹</button>' +
+      '<button type="button" class="text-btn' + (isToday ? " is-on" : "") + '" data-act="daily-today">Today</button>' +
+      '<input type="date" id="dailyDate" value="' + esc(iso) + '" max="' + esc(isoOf(TODAY)) + '" aria-label="Date">' +
+      '<button type="button" class="text-btn" data-act="daily-day" data-dir="1"' + (isToday ? " disabled" : "") + ' aria-label="Next day">›</button>' +
+      '<span class="hint">' + esc(DOW[date.getDay()] + " " + fmtShort(date)) + " · " + logged + "/" + habits.length + " logged</span></div>";
+    html += '<div class="range-row"><span class="range-lab">Show</span><div class="range-bar">' +
+      '<button type="button" class="range-chip' + (ui.dailyFilter !== "daily" ? " is-on" : "") + '" data-act="daily-filter" data-f="all">All</button>' +
+      '<button type="button" class="range-chip' + (ui.dailyFilter === "daily" ? " is-on" : "") + '" data-act="daily-filter" data-f="daily">Daily ⚑</button></div>' +
+      '<button type="button" class="text-btn" data-act="groups" data-open="1">Open all</button><button type="button" class="text-btn" data-act="groups" data-open="0">Close all</button></div>';
+    orderedCategories().forEach(function (c) {
+      var members = habits.filter(function (h) { return h.category === c.id; });
+      if (!members.length) return;
+      var open = store.openGroups[c.id] !== false;
+      html += '<section class="group"><button type="button" class="group-h daily-gh" data-act="toggle-group" data-cat="' + esc(c.id) + '" aria-expanded="' + open + '">' +
+        '<span class="chev">' + (open ? "▾" : "▸") + '</span><i class="dot" style="background:' + esc(CAT_COLOR[c.id] || "#94a3b8") + '"></i>' +
+        '<span class="gname">' + esc(c.label) + '</span><span class="gmeta">' + members.filter(function (h) { return lookup(h.id, iso) != null; }).length + "/" + members.length + "</span></button>";
+      if (open) members.forEach(function (h) {
+        var v = lookup(h.id, iso);
+        var step = isFinite(+h.step) && +h.step !== 0 ? Math.abs(+h.step) : 1;
+        html += '<div class="drow"><i class="dot" style="background:' + esc(habitColor(h)) + '"></i>' +
+          '<span class="nm">' + esc(h.name) + (h.daily !== false ? ' <span class="flag" title="Daily habit">⚑</span>' : "") + (h.unit ? ' <span class="unit">' + esc(h.unit) + "</span>" : "") + "</span>";
+        if (h.type === "yesno") {
+          html += '<button type="button" class="log-btn check-btn' + (v >= 1 ? " is-on" : "") + '" data-act="log-toggle" data-id="' + esc(h.id) + '" aria-pressed="' + (v >= 1) + '">' + (v >= 1 ? "✓ Done" : (v === 0 ? "✗ No" : "○ Tag")) + "</button>";
+        } else {
+          html += '<button type="button" class="log-btn" data-act="log-delta" data-id="' + esc(h.id) + '" data-dir="-1" aria-label="Subtract ' + step + '">−' + esc(formatNum(step)) + "</button>" +
+            '<button type="button" class="log-val" data-act="log-edit" data-id="' + esc(h.id) + '" title="Edit value">' + esc(v == null ? "—" : formatValue(h, v)) + "</button>" +
+            '<button type="button" class="log-btn plus" data-act="log-delta" data-id="' + esc(h.id) + '" data-dir="1" aria-label="Add ' + step + '">+' + esc(formatNum(step)) + "</button>";
+        }
+        html += "</div>";
+      });
+      html += "</section>";
+    });
+    if (!habits.length) html += '<p class="hint">No habits in view.</p>';
+    return html;
+  }
+  function editSheetHtml() {
+    if (ui.editCell) {
+      var h = findHabit(ui.editCell.id);
+      if (!h) return "";
+      var v = lookup(h.id, ui.editCell.iso);
+      return '<div class="sheet-head"><h2>' + esc(h.name) + '</h2><button type="button" class="chart-close" data-act="edit-close" aria-label="Close">✕</button></div>' +
+        '<p class="hint">' + esc(ui.editCell.iso) + (h.unit ? " · " + esc(h.unit) : "") + (h.type === "time" ? " · seconds" : "") + '</p>' +
+        '<label class="field"><span>Value</span><input id="cellValue" type="number" inputmode="decimal" step="any" value="' + (v == null ? "" : v) + '"></label>' +
+        '<div class="form-actions"><button type="button" class="solid-btn" data-act="cell-save">Save</button>' +
+        '<button type="button" class="text-btn" data-act="cell-clear">Clear</button>' +
+        '<button type="button" class="text-btn" data-act="edit-close">Cancel</button></div>';
+    }
+    var habit = findHabit(ui.editHabitId);
+    if (!habit) return "";
+    var cats = orderedCategories();
+    var opts = cats.map(function (c) {
+      return '<option value="' + esc(c.id) + '"' + (habit.category === c.id ? " selected" : "") + ">" + esc(c.label) + "</option>";
+    }).join("");
+    return '<div class="sheet-head"><h2>Edit habit</h2><button type="button" class="chart-close" data-act="edit-close" aria-label="Close">✕</button></div>' +
+      '<label class="field"><span>Name</span><input id="ehName" type="text" maxlength="80" value="' + esc(habit.name) + '"></label>' +
+      '<label class="field"><span>Category</span><select id="ehCat">' + opts + '</select></label>' +
+      '<label class="field"><span>Or new category</span><input id="ehNewCat" type="text" maxlength="40" placeholder="e.g. Morning"></label>' +
+      '<label class="check"><input type="checkbox" id="ehDaily"' + (habit.daily !== false ? " checked" : "") + "> ⚑ Daily habit (shows in Daily ⚑ filter)</label>" +
+      '<label class="field"><span>Counter step per tap</span><input id="ehStep" type="number" inputmode="decimal" step="any" min="0" value="' + esc(habit.step == null ? 1 : habit.step) + '"></label>' +
+      '<label class="field"><span>Unit</span><input id="ehUnit" type="text" maxlength="16" value="' + esc(habit.unit || "") + '" placeholder="reps, min, pages…"></label>' +
+      '<p class="hint">Type: ' + esc(habit.type) + " · saved on this phone, applies to Daily/Bento/Plots</p>" +
+      '<div class="form-actions"><button type="button" class="solid-btn" data-act="habit-save">Save</button>' +
+      '<button type="button" class="text-btn" data-act="edit-close">Cancel</button></div>';
+  }
+  function openEditSheet() {
+    var host = document.getElementById("editSheet");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "editSheet"; host.className = "sheet";
+      host.innerHTML = '<div class="sheet-panel" role="dialog" aria-modal="true"></div>';
+      document.body.appendChild(host);
+      host.addEventListener("click", function (e) { if (e.target === host) closeEditSheet(); });
+    }
+    host.querySelector(".sheet-panel").innerHTML = editSheetHtml();
+    host.hidden = false;
+  }
+  function closeEditSheet() {
+    ui.editHabitId = ""; ui.editCell = null;
+    var host = document.getElementById("editSheet");
+    if (host) { host.hidden = true; host.querySelector(".sheet-panel").innerHTML = ""; }
+  }
   function rowsHtml() {
     var pack = statsBundle();
     var cats = orderedCategories().filter(function (c) {
       return visibleHabits().some(function (h) { return h.category === c.id; });
     });
-    var html = '<div class="row-tools"><button type="button" class="text-btn" data-act="groups" data-open="1">Open all</button><button type="button" class="text-btn" data-act="groups" data-open="0">Close all</button><span class="hint">' + visibleHabits().length + " habits · " + esc(rangeLabel(store.settings.defaultRange)) + "</span></div>";
+    var html = '<div class="row-tools"><button type="button" class="text-btn" data-act="groups" data-open="1">Open all</button><button type="button" class="text-btn" data-act="groups" data-open="0">Close all</button><span class="hint">' + visibleHabits().length + " habits · " + esc(rangeLabel(globalRange())) + "</span></div>";
     cats.forEach(function (c) {
       var members = sortList(visibleHabits().filter(function (h) { return h.category === c.id; }), pack.map);
-      var avg = 0;
-      members.forEach(function (h) { avg += pack.map[h.id].pct; });
-      avg = members.length ? avg / members.length : 0;
       var open = store.openGroups[c.id] !== false;
       html += '<section class="group"><button type="button" class="group-h" data-act="toggle-group" data-cat="' + esc(c.id) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
         '<span class="chev">' + (open ? "▾" : "▸") + '</span><i class="dot" style="background:' + esc(CAT_COLOR[c.id] || "#94a3b8") + '"></i>' +
         '<span class="gname">' + esc(c.label) + "</span>" +
-        '<span class="gmeta">' + members.length + " · " + esc(formatPct(avg)) + "</span>" +
-        '<span class="gbar" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, avg)).toFixed(0) + '%"></i></span></button>';
+        '<span class="gmeta">' + members.length + " habits</span></button>";
       if (open) {
         members.forEach(function (h) {
           var s = pack.map[h.id];
           var exp = store.expanded.indexOf(h.id) >= 0;
-          html += '<div class="' + (h.pinned ? "is-pinned" : "") + '"><button type="button" class="hrow" data-act="toggle-row" data-id="' + esc(h.id) + '" aria-expanded="' + (exp ? "true" : "false") + '">' +
+          html += '<div class="' + (h.pinned ? "is-pinned" : "") + '"><div class="hrow-wrap"><button type="button" class="hrow" data-act="toggle-row" data-id="' + esc(h.id) + '" aria-expanded="' + (exp ? "true" : "false") + '">' +
             '<i class="dot" style="background:' + esc(habitColor(h)) + '"></i>' +
-            '<span class="nm">' + esc(h.name) + "</span>" +
+            '<span class="nm">' + esc(h.name) + (h.daily !== false ? ' <span class="flag">⚑</span>' : "") + "</span>" +
             sparkSvg(s.series, habitColor(h)) +
-            '<span class="hmeta">' + s.streak + "d · " + esc(formatPct(s.pct)) + " · " + esc(formatValue(h, s.last)) + "</span></button>";
+            '<span class="hmeta">' + s.streak + "d · " + esc(formatPct(s.pct)) + " · " + esc(formatValue(h, s.last)) + '</span></button>' +
+            '<button type="button" class="row-edit" data-act="habit-edit" data-id="' + esc(h.id) + '" aria-label="Edit ' + esc(h.name) + '">✎</button></div>';
           if (exp) html += expandedHtml(h, s);
           html += "</div>";
         });
@@ -1438,10 +1557,11 @@
   }
   function expandedHtml(habit, s) {
     var plot = {
+      id: "habit:" + habit.id,
       habitIds: [habit.id],
       categoryId: "",
       chart: habit.type === "yesno" ? "bar" : "line",
-      range: store.settings.defaultRange,
+      range: "global", rangeOwn: false,
       bucket: "day",
       agg: habit.type === "yesno" ? "pct" : "avg",
       smooth: false,
@@ -1515,7 +1635,7 @@
 
   function plotsHtml() {
     var pane = ui.plotPane === "mine" ? "mine" : "build";
-    var html = '<div class="plot-switch" role="tablist">' +
+    var html = globalRangeBarHtml() + '<div class="plot-switch" role="tablist">' +
       '<button type="button" class="text-btn" data-act="plot-pane" data-pane="build" aria-selected="' + (pane === "build" ? "true" : "false") + '">Builder</button>' +
       '<button type="button" class="text-btn" data-act="plot-pane" data-pane="mine" aria-selected="' + (pane === "mine" ? "true" : "false") + '">My plots</button></div>';
     if (pane === "mine") html += mineHtml();
@@ -1536,7 +1656,7 @@
     CHARTS.forEach(function (c) { html += opt(c, CHART_LABEL[c], draft.chart); });
     html += "</select></label>";
     html += '<label class="field"><span>Range</span><select name="range">';
-    [["7", "7 days"], ["30", "30 days"], ["90", "90 days"], ["365", "1 year"], ["all", "All"], ["custom", "Custom"]].forEach(function (pair) {
+    [["global", "Global (" + rangeLabel(globalRange()) + ")"], ["7", "1 week"], ["30", "30 days"], ["90", "90 days"], ["ytd", "YTD"], ["365", "1 year"], ["all", "All"], ["custom", "Custom"]].forEach(function (pair) {
       html += opt(pair[0], pair[1], draft.range);
     });
     html += "</select></label>";
@@ -1576,6 +1696,7 @@
       categoryId: form.categoryId.value,
       chart: form.chart.value,
       range: form.range.value,
+      rangeOwn: form.range.value !== "global",
       from: form.from ? form.from.value : "",
       to: form.to ? form.to.value : "",
       bucket: form.bucket.value,
@@ -1606,7 +1727,7 @@
     var html = '<div class="plot-grid">';
     store.plots.forEach(function (p, i) {
       html += '<article class="tile plot-card"><div class="tile-head"><h3>' + esc(p.name) + "</h3></div>" +
-        '<p class="s">' + esc(CHART_LABEL[p.chart] || "") + " · " + esc(rangeLabel(p.range)) + (p.pinned ? " · pinned" : "") + "</p>" +
+        '<p class="s">' + esc(CHART_LABEL[p.chart] || "") + " · " + esc(rangeLabel(effectiveRange(p))) + (p.pinned ? " · pinned" : "") + "</p>" +
         chartHtml(p, true) +
         '<div class="card-acts">' +
         '<button type="button" data-act="chart-expand" data-key="' + esc(p.id) + '">Expand</button>' +
@@ -1636,7 +1757,7 @@
     html += sel("theme", { label: "Theme", items: [["lab", "Style Lab"], ["current", "Current"], ["ink", "Ink"], ["night", "Night"], ["field", "Field"]] });
     html += sel("density", { label: "Density", items: [["compact", "Compact"], ["ultra", "Ultra"]] });
     html += sel("weekStart", { label: "Week starts", items: [["0", "Sunday"], ["1", "Monday"]] });
-    html += sel("defaultRange", { label: "Default range", items: [["7", "7 days"], ["30", "30 days"], ["90", "90 days"], ["365", "1 year"], ["all", "All"]] });
+    html += sel("defaultRange", { label: "Default range", items: [["7", "1 week"], ["30", "30 days"], ["90", "90 days"], ["ytd", "YTD"], ["365", "1 year"], ["all", "All"]] });
     html += sel("sort", { label: "Sort habits", items: [["category", "Category"], ["name", "Name"], ["streak", "Streak"], ["pct", "% done"]] });
     html += sel("numberFormat", { label: "Numbers", items: [["compact", "Compact"], ["full", "Full"]] });
     html += '<label class="check"><input type="checkbox" data-setting="showHidden"' + (s.showHidden ? " checked" : "") + "> Show hidden habits</label>";
@@ -1676,6 +1797,7 @@
     var y = keep ? window.scrollY : 0;
     var main = document.getElementById("main");
     if (!hasJournal()) main.innerHTML = emptyHtml();
+    else if (ui.view === "daily") main.innerHTML = dailyHtml();
     else if (ui.view === "rows") main.innerHTML = rowsHtml();
     else if (ui.view === "plots") main.innerHTML = plotsHtml();
     else main.innerHTML = bentoHtml();
@@ -1741,6 +1863,9 @@
       if (Array.isArray(own.expanded)) store.expanded = own.expanded;
     }
     store.journal = journal;
+    if (own && own.plotRanges && typeof own.plotRanges === "object") store.plotRanges = own.plotRanges;
+    if (own && own.habitConfig && typeof own.habitConfig === "object") store.habitConfig = own.habitConfig;
+    applyHabitConfig();
     bumpIndex();
     ui.view = store.settings.view || "bento";
     ui.draft = null;
@@ -1763,6 +1888,8 @@
   function clearData() {
     store.journal = null;
     store.plots = [];
+    store.plotRanges = {};
+    store.habitConfig = {};
     store.openGroups = {};
     store.expanded = [];
     ui.draft = null;
@@ -1821,7 +1948,7 @@
       if (habit) return sanitizePlot({
         id: key, name: habit.name, habitIds: [habit.id], categoryId: "",
         chart: habit.type === "yesno" ? "bar" : "line",
-        range: store.settings.defaultRange, bucket: "day",
+        range: "global", rangeOwn: false, bucket: "day",
         agg: habit.type === "yesno" ? "pct" : "avg",
         ma5: true, ma15: false, ma30: false, scale: "raw"
       });
@@ -1833,16 +1960,6 @@
     var habits = bentoOrder(pack.map);
     var bounds = pack.bounds;
     var rl = rangeLabel(store.settings.defaultRange);
-    if (key === "tile:calendar") return { title: "Calendar", body: heatGrid(habits) + '<p class="hint">Darker = more habits done that day · from first log</p>' };
-    if (key === "tile:categories") {
-      var rows = orderedCategories().map(function (c) {
-        var members = habits.filter(function (h) { return h.category === c.id; });
-        if (!members.length) return "";
-        var avg = members.reduce(function (s, h) { return s + pack.map[h.id].pct; }, 0) / members.length;
-        return '<div class="trend-row"><i class="dot" style="background:' + esc(CAT_COLOR[c.id] || "#94a3b8") + '"></i><span class="nm">' + esc(c.label) + " · " + members.length + '</span><span class="delta">' + esc(formatPct(avg)) + "</span></div>";
-      }).join("");
-      return { title: "Categories", body: donutHtml(habits, pack.map) + '<div class="trend">' + rows + "</div>" };
-    }
     if (key === "tile:dow") return { title: "Day of week", body: dowTile(habits, bounds) + '<p class="hint">Avg % done · ' + esc(rl) + "</p>" };
     if (key === "tile:recent") {
       var lastFrom = addDays(TODAY, -6), prevFrom = addDays(TODAY, -13), prevTo = addDays(TODAY, -7);
@@ -1858,7 +1975,7 @@
       var s = pack.map[h.id];
       return '<div class="trend-row"><i class="dot" style="background:' + esc(habitColor(h)) + '"></i><span class="nm">' + esc(h.name) + '</span><span class="delta">' + esc(formatPct(s.pct)) + " · " + s.streak + "d</span></div>";
     }).join("");
-    var titles = { "tile:habits": "Habits", "tile:avg": "Avg done", "tile:streak": "Best streak", "tile:logged": "Days logged" };
+    var titles = { "tile:habits": "Habits", "tile:streak": "Best streak", "tile:logged": "Days logged" };
     return { title: titles[key] || "Bento", body: '<div class="trend">' + list + '</div><p class="hint">' + esc(rl) + " · % done · streak</p>" };
   }
   function repaintChart(key) {
@@ -1916,6 +2033,7 @@
     var plot = isTile ? null : plotForKey(ui.expandKey);
     host.innerHTML = '<div class="chart-expand-panel" role="dialog" aria-modal="true">' +
       '<div class="chart-expand-head"><h2>' + esc(isTile ? tile.title : (plot.name || "Plot")) + '</h2>' +
+      (isTile ? "" : rangeChipsHtml(ui.expandKey, effectiveRange(plot), "plot-range")) +
       '<button type="button" class="chart-close" data-act="chart-close" aria-label="Close">✕</button></div>' +
       (isTile ? tile.body : chartHtml(plot, false)) + "</div>";
   }
@@ -1995,6 +2113,68 @@
         if (t.isConnected && ui.settingsOpen) t.textContent = "Clear data";
       }, 2500);
       return;
+    }
+
+    if (act === "global-range") {
+      store.settings.defaultRange = t.getAttribute("data-range") || "30";
+      store.plotRanges = {};
+      persist(); renderMain({ keepScroll: true }); syncChrome();
+      if (ui.view === "plots" && ui.plotPane !== "mine") paintPreview();
+      return;
+    }
+    if (act === "plot-range") {
+      var rk = t.getAttribute("data-key") || ui.expandKey;
+      store.plotRanges[rk] = t.getAttribute("data-range") || "30";
+      persist(); paintExpand();
+      return;
+    }
+    if (act === "goto-daily") {
+      ui.view = "daily"; store.settings.view = "daily"; persist(); render(); return;
+    }
+    if (act === "daily-day") {
+      var cur = parseIso(ui.dailyIso) || TODAY;
+      var nd = addDays(cur, parseInt(t.getAttribute("data-dir"), 10) || 0);
+      if (nd > TODAY) nd = TODAY;
+      ui.dailyIso = isoOf(nd); renderMain({ keepScroll: true }); return;
+    }
+    if (act === "daily-today") { ui.dailyIso = isoOf(TODAY); renderMain({ keepScroll: true }); return; }
+    if (act === "daily-filter") { ui.dailyFilter = t.getAttribute("data-f") || "all"; renderMain({ keepScroll: true }); return; }
+    if (act === "log-delta" || act === "log-toggle") {
+      logDelta(t.getAttribute("data-id"), ui.dailyIso || isoOf(TODAY), parseInt(t.getAttribute("data-dir"), 10) || 1);
+      renderMain({ keepScroll: true }); return;
+    }
+    if (act === "log-edit") {
+      ui.editCell = { id: t.getAttribute("data-id"), iso: ui.dailyIso || isoOf(TODAY) };
+      ui.editHabitId = ""; openEditSheet(); return;
+    }
+    if (act === "habit-edit") {
+      ui.editHabitId = t.getAttribute("data-id"); ui.editCell = null; openEditSheet(); return;
+    }
+    if (act === "edit-close") { closeEditSheet(); return; }
+    if (act === "cell-save" || act === "cell-clear") {
+      if (ui.editCell) {
+        var inp = document.getElementById("cellValue");
+        setCellValue(ui.editCell.id, ui.editCell.iso, act === "cell-clear" ? null : (inp ? inp.value : null));
+      }
+      closeEditSheet(); renderMain({ keepScroll: true }); return;
+    }
+    if (act === "habit-save") {
+      var nameEl = document.getElementById("ehName");
+      var catEl = document.getElementById("ehCat");
+      var newCatEl = document.getElementById("ehNewCat");
+      var dailyEl = document.getElementById("ehDaily");
+      var stepEl = document.getElementById("ehStep");
+      var unitEl = document.getElementById("ehUnit");
+      var cat = newCatEl && newCatEl.value.trim() ? newCatEl.value.trim().toLowerCase().replace(/\s+/g, "-") : (catEl ? catEl.value : "general");
+      var stepVal = stepEl ? parseFloat(stepEl.value) : 1;
+      updateHabitConfig(ui.editHabitId, {
+        name: nameEl && nameEl.value.trim() ? nameEl.value.trim() : (findHabit(ui.editHabitId) || {}).name,
+        category: cat,
+        daily: dailyEl ? !!dailyEl.checked : true,
+        step: isFinite(stepVal) && stepVal !== 0 ? Math.abs(stepVal) : 1,
+        unit: unitEl ? unitEl.value.trim() : ""
+      });
+      closeEditSheet(); renderMain({ keepScroll: true }); syncChrome(); toast("Habit saved"); return;
     }
     if (act === "groups") {
       var open = t.getAttribute("data-open") === "1";
@@ -2147,11 +2327,16 @@
       if (file) readFile(file);
       return;
     }
+    if (t.id === "dailyDate") {
+      if (parseIso(t.value) && parseIso(t.value) <= TODAY) { ui.dailyIso = t.value; renderMain({ keepScroll: true }); }
+      return;
+    }
     if (t.hasAttribute("data-setting")) {
       var key = t.getAttribute("data-setting");
       if (t.type === "checkbox") store.settings[key] = !!t.checked;
       else if (key === "weekStart") store.settings.weekStart = parseInt(t.value, 10) === 1 ? 1 : 0;
       else store.settings[key] = t.value;
+      if (key === "defaultRange") store.plotRanges = {};
       persist();
       applyLook();
       syncChrome();
@@ -2217,7 +2402,8 @@
       e.preventDefault(); openExpand(e.target.getAttribute("data-key")); return;
     }
     if (e.key !== "Escape") return;
-    if (ui.expandKey) closeExpand();
+    if (ui.editHabitId || ui.editCell) closeEditSheet();
+    else if (ui.expandKey) closeExpand();
     else if (ui.settingsOpen) closeSettings();
   });
   var scrubbing = null;
@@ -2238,6 +2424,7 @@
     if (e.key === "style-lab-v1" && (store.settings.theme || "lab") === "lab") applyLook();
   });
 
+  applyHabitConfig();
   render();
   window.Habits2 = {
     key: KEY,
@@ -2245,6 +2432,17 @@
     chartHtml: chartHtml,
     sanitizePlot: sanitizePlot,
     bentoHtml: bentoHtml,
+    dailyHtml: dailyHtml,
+    rowsHtml: rowsHtml,
+    boundsFor: boundsFor,
+    rangeLabel: rangeLabel,
+    effectiveRange: effectiveRange,
+    globalRange: globalRange,
+    logDelta: logDelta,
+    setCellValue: setCellValue,
+    updateHabitConfig: updateHabitConfig,
+    applyHabitConfig: applyHabitConfig,
+    getStore: function () { return store; },
     hasJournal: hasJournal,
     importParsed: importParsed
   };

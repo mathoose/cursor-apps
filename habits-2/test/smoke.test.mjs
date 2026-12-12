@@ -43,7 +43,7 @@ assert(handlers.keydown,'esc handler');
 // navigation traps: expand close fixed + backdrop + esc in source/css
 assert(src.includes('data-act="chart-close"')&&src.includes('closeExpand'),'close expand');
 assert(css.includes('.chart-close{position:sticky'),'fixed close');
-assert(html.includes('habits-2-v3'),'version bump');
+assert(html.includes('habits-2-v4'),'version bump'); assert(html.includes('data-view="daily"'),'daily tab');
 console.log('smoke ok: points',pts.length,'span',Math.min(...pts),'-',Math.max(...pts),'ylabels',ylabels.join(','));
 
 // v3: stacked % bars (each series % of own high, then stacked -> axis >100, scrub % + raw)
@@ -62,10 +62,52 @@ const san=H.sanitizePlot({name:'x',habitIds:['sq'],chart:'stacked-bar',scale:'pc
 assert(san.stacked===true&&san.pinned===true&&san.chart==='stacked-bar','sanitize');
 // bento: every card expandable + design tile + pinned mini controls
 const bento=H.bentoHtml();
-for(const k of ['tile:calendar','tile:categories','tile:dow','tile:recent','tile:habits','habit:steps','habit:sq']) assert(bento.includes('data-key="'+k+'"'),'bento expand '+k);
+for(const k of ['tile:dow','tile:recent','tile:habits','habit:steps','habit:sq']) assert(bento.includes('data-key="'+k+'"'),'bento expand '+k);
+assert(!bento.includes('tile:calendar')&&!bento.includes('tile:categories')&&!bento.includes('Avg done'),'useless aggregates removed');
+assert(!src.includes('donutHtml')&&!src.includes('heatGrid'),'dead aggregate code removed');
+assert(bento.includes('global-range')&&bento.includes('>1W<')&&bento.includes('>YTD<')&&bento.includes('>1Y<'),'global range bar');
+assert(bento.includes('goto-daily'),'today tile to daily');
 assert(bento.includes('Design a mini plot')&&bento.includes('preset-plot'),'design tile presets');
 assert(bento.includes('Squats + Push-ups')&&bento.includes('Steps + Push-ups'),'preset names');
 assert(bento.includes('mini-tile')&&bento.includes('move-pinned')&&bento.includes('Unpin'),'pinned mini controls');
 // nav traps: close paths for tile/habit expand reuse chart-close/backdrop/esc
 assert(src.includes('tileExpandHtml')&&src.includes('chart-close')&&handlers.keydown,'expand close paths');
 console.log('v3 ok: stacked% axis, bento expand keys, pinned mini');
+
+// v4 range math
+const ytd=H.boundsFor('ytd'); const now=new Date();
+assert(ytd.from.getMonth()===0&&ytd.from.getDate()===1&&ytd.from.getFullYear()===now.getFullYear(),'YTD from Jan1');
+assert(Math.round((H.boundsFor('365').to-H.boundsFor('365').from)/86400000)===364,'1Y span');
+assert(Math.round((H.boundsFor('7').to-H.boundsFor('7').from)/86400000)===6,'1W span');
+assert(H.rangeLabel('ytd')==='YTD'&&H.rangeLabel('7')==='1W','range labels');
+// per-plot override vs global vs own
+const st=H.getStore(); st.settings.defaultRange='30'; st.plotRanges={};
+assert(H.effectiveRange({id:'x1',range:'global'})==='30','follow global');
+st.plotRanges['x1']='90'; assert(H.effectiveRange({id:'x1',range:'global'})==='90','override wins');
+assert(H.effectiveRange({id:'x2',range:'7',rangeOwn:true})==='7','own range');
+assert(H.effectiveRange({id:'mini1',range:'30'})==='30','pinned follows global default');
+st.settings.defaultRange='90'; assert(H.effectiveRange({id:'mini1',range:'30'})==='90','pinned follows global change');
+st.settings.defaultRange='30'; st.plotRanges={};
+// expanded header chips in source
+assert(src.includes('plot-range')&&src.includes('rangeChipsHtml(ui.expandKey'),'expanded range chips');
+// daily logging by step, merge not clobber
+H.updateHabitConfig('pu',{step:5,category:'fitness',daily:true,unit:'reps'});
+const iso=now.toISOString().slice(0,10); const before=st.journal.cells[`steps-${iso}`];
+const puBefore=st.journal.cells[`pu-${iso}`]||0;
+assert(H.logDelta('pu',iso,1)===puBefore+5,'log +step');
+assert(H.logDelta('pu',iso,-1)===puBefore,'log -step');
+assert(st.journal.cells[`steps-${iso}`]===before,'other cells untouched');
+assert(H.setCellValue('pu',iso,42)===42&&H.setCellValue('pu',iso,null)===null,'direct edit + clear');
+assert(H.logDelta('vit',iso,1)===0||H.logDelta('vit',iso,1)===1,'yesno toggle');
+// config persistence shape + category change reflected
+H.updateHabitConfig('sq',{category:'morning',daily:false,step:10,name:'Squats AM'});
+assert(st.habitConfig.sq.category==='morning'&&st.journal.habits.find(h=>h.id==='sq').name==='Squats AM','config applied');
+const rows=H.rowsHtml();
+assert(rows.includes('Morning')&&rows.includes('habit-edit'),'rows category + edit btn');
+assert(!rows.includes('gbar'),'group pct bar removed');
+const daily=H.dailyHtml();
+assert(daily.includes('daily-day')&&daily.includes('daily-today')&&daily.includes('log-delta')&&daily.includes('log-toggle')&&daily.includes('daily-filter'),'daily controls');
+assert(daily.includes('+5'),'step label from config');
+// nav traps: edit sheet close paths
+assert(src.includes('edit-close')&&src.includes('closeEditSheet')&&css.includes('#editSheet'),'edit sheet close');
+console.log('v4 ok: ranges, daily logging, editable rows, aggregates removed');
