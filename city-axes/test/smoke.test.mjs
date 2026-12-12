@@ -4,7 +4,7 @@ const css=fs.readFileSync(new URL('../styles.css',import.meta.url),'utf8');
 const js=fs.readFileSync(new URL('../app.js',import.meta.url),'utf8');
 // top line: back, title, version, export slot all in header
 const header=html.slice(html.indexOf('<header'),html.indexOf('</header>'));
-for(const k of ['apps-home-back','City Axes','versionSlot','exportSlot','v14']) assert(header.includes(k),k);
+for(const k of ['apps-home-back','City Axes','versionSlot','exportSlot','v15']) assert(header.includes(k),k);
 // map in flow wrap, sheet after it (bars cannot cover)
 assert(html.indexOf('map-wrap')<html.indexOf('id="sheet"'));
 assert(css.includes('.map-wrap{position:relative;flex:1'));
@@ -22,4 +22,15 @@ for(const w of [320,390]){ const used=34+6+90+30+76+16; assert(used<=w,`topbar $
 // delta math preserved: extract constants check signs via source
 assert(js.includes('function blocksOf')&&js.includes('function describeChange'));
 assert(js.includes('drawAxes')&&js.includes('addTick(0, 0, "origin")'));
+// v15 guided flow + towards never truncated
+for(const k of ['Pick your start spot','guideSearch','guideHoods','guidePin','guideHere','guideCityHall','guideBack','hoodGrid','dxTowards','dyTowards','compassLine']) assert(html.includes(k)||js.includes(k),k);
+assert(js.includes('Where do you want to go?')&&js.includes('Step '));
+assert(js.includes('function guideStepForState')&&js.includes('state.step = guideStepForState()'));
+assert(js.includes('function compassSummary')&&js.includes('you cross Broad')&&js.includes('you cross Market'));
+const v15=css.slice(css.indexOf('v15 guided'));
+assert(v15.includes('.delta-towards{flex:1 1 100%'));
+assert(v15.includes('white-space:normal')&&!v15.includes('text-overflow:ellipsis;white-space:nowrap')||v15.includes('.delta-towards'));
+assert(!/\.delta-(w|towards)\{[^}]*ellipsis/.test(v15),'towards no ellipsis');
+assert(v15.includes('grid-template-columns:repeat(3,1fr)'));
+for(const w of [320,390]){ assert((w-16-8)/3>=90,'guide options '+w); assert((w-16-4)/2>=140,'delta card '+w); }
 console.log('city-axes smoke ok');

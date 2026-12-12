@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: city-axes-v14 -->
+<!-- build: city-axes-v15 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="vendor/leaflet.css?v=8" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=5" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=15" />
 </head>
 <body class="sheet-compact app-view-directions">
   <header class="topbar">
@@ -26,7 +26,7 @@
       <h1>City Axes</h1>
       <p class="sub">City Hall (0,0) · Market x · Broad y</p>
     </div>
-    <span class="version-slot" id="versionSlot" aria-label="App version">v14</span>
+    <span class="version-slot" id="versionSlot" aria-label="App version">v15</span>
     <span class="export-slot" id="exportSlot"></span>
   </header>
 
@@ -65,10 +65,34 @@
         </div>
       </div>
 
+      <div class="guide directions-only" id="guide">
+        <div class="guide-head">
+          <button type="button" class="guide-back" id="guideBack" hidden aria-label="Back a step">&#8249;</button>
+          <span class="guide-step" id="guideStep">Step 1 of 2</span>
+          <strong class="guide-title" id="guideTitle">Pick your start spot</strong>
+          <span class="guide-dots" id="guideDots" aria-hidden="true"><i class="on"></i><i></i></span>
+        </div>
+        <div class="guide-route" id="guideRoute" hidden>
+          <button type="button" class="guide-point" id="guideStart"></button>
+          <span class="guide-arrow" aria-hidden="true">&#8594;</span>
+          <button type="button" class="guide-point" id="guideEnd"></button>
+        </div>
+        <div class="guide-options" id="guideOptions">
+          <button type="button" class="guide-opt" id="guideSearch">&#128269; Search</button>
+          <button type="button" class="guide-opt" id="guideHoods">Neighborhood</button>
+          <button type="button" class="guide-opt" id="guidePin">&#128205; Pin on map</button>
+          <button type="button" class="guide-opt" id="guideHere">Where am I</button>
+          <button type="button" class="guide-opt" id="guideCityHall">City Hall (0,0)</button>
+        </div>
+        <p class="guide-hint" id="guideHint" hidden></p>
+        <div class="hood-grid" id="hoodGrid" hidden></div>
+      </div>
+
       <div class="change directions-only" id="change" hidden>
+        <p class="compass" id="compassLine"></p>
         <div class="deltas">
-          <div class="delta market"><p class="delta-k">Δx</p><p class="delta-n" id="dxN">0</p><p class="delta-w" id="dxW">east / west</p></div>
-          <div class="delta broad"><p class="delta-k">Δy</p><p class="delta-n" id="dyN">0</p><p class="delta-w" id="dyW">north / south</p></div>
+          <div class="delta market"><p class="delta-k">Δx</p><p class="delta-n" id="dxN">0</p><p class="delta-w" id="dxW">east / west</p><p class="delta-towards" id="dxTowards"></p></div>
+          <div class="delta broad"><p class="delta-k">Δy</p><p class="delta-n" id="dyN">0</p><p class="delta-w" id="dyW">north / south</p><p class="delta-towards" id="dyTowards"></p></div>
         </div>
         <p class="dirs" id="dirLine"></p>
         <p class="meta" id="metaLine"></p>
@@ -123,6 +147,6 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=5"></script>
   <script src="philly-hoods.js?v=3"></script>
-  <script src="app.js?v=14"></script>
+  <script src="app.js?v=15"></script>
 </body>
 </html>

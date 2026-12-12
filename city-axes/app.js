@@ -78,7 +78,9 @@
     locating: false,
     sheet: "compact",
     layers: { hoods: false, landmarks: true, cafes: false, dates: false },
-    query: ""
+    query: "",
+    step: "start",
+    picker: null
   };
 
   var catalog = [];
@@ -239,7 +241,7 @@
     if (!pt || pt.kind === "here") return null;
     if (pt.kind === "place" && pt.id) return { kind: "place", id: pt.id };
     if (pt.kind === "pin" && isFinite(pt.lat) && isFinite(pt.lng)) {
-      return { kind: "pin", lat: pt.lat, lng: pt.lng };
+      return { kind: "pin", lat: pt.lat, lng: pt.lng, label: pt.label || "Dropped pin" };
     }
     return null;
   }
@@ -277,7 +279,7 @@
   function materialize(saved) {
     if (!saved || typeof saved !== "object") return null;
     if (saved.kind === "pin" && isFinite(saved.lat) && isFinite(saved.lng) && inRegion(saved.lat, saved.lng)) {
-      return { kind: "pin", lat: saved.lat, lng: saved.lng, label: "Dropped pin" };
+      return { kind: "pin", lat: saved.lat, lng: saved.lng, label: saved.label || "Dropped pin" };
     }
     if (saved.kind === "place" && saved.id && byId[saved.id]) return pointFromPlace(byId[saved.id]);
     return null;
@@ -352,7 +354,19 @@
 
   function setMode(mode) {
     state.mode = mode === "end" ? "end" : "start";
+    state.step = state.mode;
     renderSheet();
+  }
+  function guideStepForState() {
+    if (state.start && state.end) return "result";
+    return state.start ? "end" : "start";
+  }
+  function setPicker(picker) {
+    state.picker = state.picker === picker ? null : picker;
+    if (state.picker === "search") setSheetLevel("full");
+    renderSheet();
+    if (state.picker === "search") setTimeout(function () { searchInput.focus(); }, 60);
+    if (state.picker === "pin") toast("Tap the map to drop your " + state.step + " pin");
   }
 
   function setSearchPoint(point) {
@@ -386,8 +400,10 @@
     }
     slotTouched[slot] = true;
     state[slot] = point;
-    if (point && slot === "start" && !state.end) setMode("end");
-    else if (point && slot === "end" && !state.start) setMode("start");
+    state.picker = null;
+    state.step = guideStepForState();
+    state.mode = state.step === "result" ? slot : state.step;
+    if (state.step === "result") setSheetLevel("compact");
     save();
     renderSheet();
     renderMapOverlay(true);
@@ -400,6 +416,7 @@
   function clearSlot(slot) {
     slotTouched[slot] = true;
     state[slot] = null;
+    state.step = slot; state.mode = slot; state.picker = null;
     save();
     renderSheet();
     renderMapOverlay(false);
@@ -411,7 +428,7 @@
     slotTouched.end = true;
     state.start = null;
     state.end = null;
-    state.mode = "start";
+    state.mode = "start"; state.step = "start"; state.picker = null;
     framedKey = "";
     searchInput.value = "";
     state.query = "";
@@ -420,7 +437,7 @@
     renderSheet();
     renderMapOverlay(false);
     fitRegion(true);
-    toast("Cleared — tap the map for a new start");
+    toast("Cleared — pick your start spot");
   }
 
   function fitRegion(animate) {
@@ -656,6 +673,7 @@
     var tmp = state.start;
     state.start = state.end;
     state.end = tmp;
+    state.step = guideStepForState(); state.picker = null;
     save();
     renderSheet();
     renderMapOverlay(true);
@@ -677,6 +695,26 @@
     return startYBlocks > 0 ? "towards City Hall" : "towards South Philadelphia";
   }
 
+  function shiftDir(blocks, axis) {
+    if (Math.abs(blocks) < 0.05) return axis === "x" ? "no east\u2013west shift" : "no north\u2013south shift";
+    return axis === "x" ? ("to the " + cardinalDir(blocks, "x")) : cardinalDir(blocks, "y");
+  }
+  function shiftTowards(blocks, axis, startYBlocks) {
+    return axisLandmark(blocks, axis, startYBlocks) || "";
+  }
+  function compassSummary(dx, dy, a, b) {
+    var dirs = [["east",1,0],["northeast",1,1],["north",0,1],["northwest",-1,1],["west",-1,0],["southwest",-1,-1],["south",0,-1],["southeast",1,-1]];
+    var arrows = {east:"\u2192",northeast:"\u2197",north:"\u2191",northwest:"\u2196",west:"\u2190",southwest:"\u2199",south:"\u2193",southeast:"\u2198"};
+    if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) return "You are already there.";
+    var ang = Math.atan2(dy, dx), best = dirs[0], bd = 99;
+    dirs.forEach(function (d) { var diff = Math.abs(Math.atan2(d[2], d[1]) - ang); if (diff > Math.PI) diff = 2*Math.PI-diff; if (diff < bd) { bd = diff; best = d; } });
+    var parts = [arrows[best[0]] + " Head " + best[0] + " overall"];
+    if ((a.x < -0.05 && b.x > 0.05) || (a.x > 0.05 && b.x < -0.05)) parts.push("you cross Broad (x = 0)");
+    if ((a.y < -0.05 && b.y > 0.05) || (a.y > 0.05 && b.y < -0.05)) parts.push("you cross Market (y = 0)");
+    var lm = landmarkSummary(dx, dy, a.y);
+    if (lm) parts.push(lm);
+    return parts.join(" \u00b7 ");
+  }
   function shiftWords(blocks, axis, startYBlocks) {
     if (Math.abs(blocks) < 0.05) {
       return axis === "x" ? "no east\u2013west shift" : "no north\u2013south shift";
@@ -821,8 +859,48 @@
     if (clearBtn) clearBtn.hidden = false;
   }
 
+  function renderGuide() {
+    var step = state.step;
+    var title = document.getElementById("guideTitle");
+    var stepEl = document.getElementById("guideStep");
+    var back = document.getElementById("guideBack");
+    var dots = document.getElementById("guideDots");
+    var options = document.getElementById("guideOptions");
+    var route = document.getElementById("guideRoute");
+    var hint = document.getElementById("guideHint");
+    var grid = document.getElementById("hoodGrid");
+    if (!title) return;
+    title.textContent = step === "start" ? "Pick your start spot" : step === "end" ? "Where do you want to go?" : "Walk this way";
+    stepEl.textContent = step === "result" ? "Result" : "Step " + (step === "start" ? "1" : "2") + " of 2";
+    back.hidden = step === "start";
+    dots.innerHTML = "<i class=\"" + (step !== "end" ? "on" : "") + "\"></i><i class=\"" + (step !== "start" ? "on" : "") + "\"></i>";
+    options.hidden = step === "result";
+    route.hidden = step !== "result";
+    [["guideSearch","search"],["guideHoods","hoods"],["guidePin","pin"]].forEach(function (pair) {
+      document.getElementById(pair[0]).classList.toggle("on", state.picker === pair[1]);
+    });
+    if (step === "result" && state.start && state.end) {
+      [["guideStart", state.start, "Start"],["guideEnd", state.end, "End"]].forEach(function (t) {
+        var b = blocksOf(t[1].lat, t[1].lng);
+        document.getElementById(t[0]).innerHTML = "<span>" + t[2] + " \u270e</span><strong>" + esc(t[1].label) + "</strong><small>(" + formatSigned(b.x) + ", " + formatSigned(b.y) + ")</small>";
+      });
+    }
+    hint.hidden = !(state.picker === "pin" || state.picker === "search");
+    hint.textContent = state.picker === "pin" ? "Tap the map to drop your " + step + " pin." :
+      state.picker === "search" ? "Search below, then tap a result for your " + step + "." : "";
+    grid.hidden = state.picker !== "hoods";
+    if (state.picker === "hoods" && !grid.innerHTML) {
+      grid.innerHTML = NEIGHBORHOOD_ZONES.map(function (z, i) {
+        var b = blocksOf(z.lat, z.lng);
+        return '<button type="button" class="hood-opt" data-hood="' + i + '"><strong>' + esc(z.name) + '</strong><small>(' + formatSigned(b.x) + ", " + formatSigned(b.y) + ")</small></button>";
+      }).join("");
+    }
+    var toolbar = document.querySelector(".sheet-toolbar");
+    if (toolbar) toolbar.style.display = step === "result" || isSearchView() ? "" : "none";
+  }
   function renderSheet() {
     applyAppViewUi();
+    renderGuide();
     fillSearchSpotBody();
     document.getElementById("modeStart").classList.toggle("on", state.mode === "start");
     document.getElementById("modeEnd").classList.toggle("on", state.mode === "end");
@@ -836,17 +914,20 @@
     document.getElementById("endClear").hidden = !state.end;
     document.getElementById("orderX").classList.toggle("on", state.xFirst);
     document.getElementById("orderY").classList.toggle("on", !state.xFirst);
-    searchInput.placeholder = state.mode === "start" ? "Search a start" : "Search an end";
+    searchInput.placeholder = state.step === "end" ? "Search where you want to go" : "Search a start spot";
 
     var change = document.getElementById("change");
-    if (!isSearchView() && state.start && state.end) {
+    if (!isSearchView() && state.step === "result" && state.start && state.end) {
       var d = describeChange(state.start, state.end);
       document.getElementById("dxN").textContent = formatSigned(d.dx);
       document.getElementById("dyN").textContent = formatSigned(d.dy);
       var startBlocks = blocksOf(state.start.lat, state.start.lng);
       var endBlocks = blocksOf(state.end.lat, state.end.lng);
-      document.getElementById("dxW").textContent = shiftWords(d.dx, "x", startBlocks.y);
-      document.getElementById("dyW").textContent = shiftWords(d.dy, "y", startBlocks.y);
+      document.getElementById("dxW").textContent = shiftDir(d.dx, "x");
+      document.getElementById("dxTowards").textContent = shiftTowards(d.dx, "x", startBlocks.y);
+      document.getElementById("dyW").textContent = shiftDir(d.dy, "y");
+      document.getElementById("dyTowards").textContent = shiftTowards(d.dy, "y", startBlocks.y);
+      document.getElementById("compassLine").textContent = compassSummary(d.dx, d.dy, startBlocks, endBlocks);
       document.getElementById("dirLine").textContent = d.sentence;
       document.getElementById("metaLine").textContent = d.meta;
       var transformEl = document.getElementById("transformLine");
@@ -1293,6 +1374,8 @@
   function loadCatalog() {
     LANDMARKS.forEach(function (p) { addPlace(p, "landmark"); });
     applySaved();
+    state.step = guideStepForState();
+    state.mode = state.step === "result" ? "end" : state.step;
     renderPins();
     renderSheet();
     renderMapOverlay(!!(state.start || state.end || state.searchPoint));
@@ -1343,7 +1426,7 @@
       }
       var herePt = { kind: "here", lat: fix.lat, lng: fix.lng, label: "Where I am" };
       if (isSearchView()) setSearchPoint(herePt);
-      else setSlot("start", herePt);
+      else setSlot(state.step === "end" ? "end" : "start", herePt);
     }, function (err) {
       state.locating = false;
       hereBtn.disabled = false;
@@ -1408,6 +1491,25 @@
   }
 
   function bindUi() {
+    document.getElementById("guideSearch").addEventListener("click", function () { setPicker("search"); });
+    document.getElementById("guideHoods").addEventListener("click", function () { setPicker("hoods"); });
+    document.getElementById("guidePin").addEventListener("click", function () { setPicker("pin"); });
+    document.getElementById("guideHere").addEventListener("click", locateHere);
+    document.getElementById("guideCityHall").addEventListener("click", function () {
+      setSlot(state.step === "end" ? "end" : "start", { kind: "place", id: "landmark:city-hall", lat: ORIGIN.lat, lng: ORIGIN.lng, label: "City Hall" });
+    });
+    document.getElementById("guideBack").addEventListener("click", function () {
+      state.step = state.step === "result" ? "end" : "start";
+      state.mode = state.step; state.picker = null; renderSheet();
+    });
+    document.getElementById("guideStart").addEventListener("click", function () { setMode("start"); });
+    document.getElementById("guideEnd").addEventListener("click", function () { setMode("end"); });
+    document.getElementById("hoodGrid").addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-hood]") : null;
+      if (!btn) return;
+      var z = NEIGHBORHOOD_ZONES[Number(btn.getAttribute("data-hood"))];
+      if (z) setSlot(state.step === "end" ? "end" : "start", { kind: "pin", lat: z.lat, lng: z.lng, label: z.name });
+    });
     document.getElementById("modeStart").addEventListener("click", function () { setMode("start"); });
     document.getElementById("modeEnd").addEventListener("click", function () { setMode("end"); });
     document.getElementById("startBody").addEventListener("click", function () { setMode("start"); });
