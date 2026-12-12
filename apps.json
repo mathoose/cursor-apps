@@ -167,6 +167,12 @@
   },
   "apps": [
     {
+      "id": "project-hub",
+      "name": "Project Hub",
+      "subtitle": "Commits & projects",
+      "storageKey": "project-hub-v1"
+    },
+    {
       "id": "habit-journal",
       "name": "Habit Journal",
       "subtitle": "Bullet-style dots",
@@ -366,7 +372,7 @@
     {
       "id": "dynasty-board",
       "name": "Dynasty Board",
-      "subtitle": "SF ranks · 5 sources"
+      "subtitle": "SF ranks \u00b7 5 sources"
     },
     {
       "id": "mobile-viewer",
@@ -423,7 +429,7 @@
     {
       "id": "coffee-tracker",
       "name": "Grocery Prices",
-      "subtitle": "Acme Snyder Ave · cold brew & Chobani 20g cups"
+      "subtitle": "Acme Snyder Ave \u00b7 cold brew & Chobani 20g cups"
     },
     {
       "id": "philly-buffets",
