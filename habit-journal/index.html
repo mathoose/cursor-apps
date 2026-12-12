@@ -11898,5 +11898,53 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
   </script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-shell.js?v=64" defer></script>
+
+<script>
+(function(){
+ var KEY="habit-journal-v2", mode=localStorage.getItem("habit-habits-mode")||"habits";
+ var collapsed=JSON.parse(localStorage.getItem("habit-collapsed-cats")||"{}");
+ function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+ function save(s){localStorage.setItem(KEY,JSON.stringify(s));}
+ function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ function renderBase(panel){
+  var old=panel.querySelector("#habitsBase"); if(old)old.remove();
+  var s=load(); if(!s||!s.habits)return;
+  var wrap=document.createElement("div"); wrap.id="habitsBase";
+  wrap.innerHTML='<div style="display:flex;gap:4px;margin:4px 0"><button data-mode="habits" style="flex:1;padding:6px;border-radius:4px;font-weight:800">Habits</button><button data-mode="logs" style="flex:1;padding:6px;border-radius:4px;font-weight:800">Logs</button></div><div id="habitsBaseList"></div>';
+  panel.prepend(wrap);
+  wrap.querySelectorAll("[data-mode]").forEach(function(b){b.style.background=b.dataset.mode===mode?"#8b7cf6":"#1f2937";b.style.color=b.dataset.mode===mode?"#111":"#e5e7eb";b.onclick=function(){mode=b.dataset.mode;localStorage.setItem("habit-habits-mode",mode);apply(panel)};});
+  var list=wrap.querySelector("#habitsBaseList");
+  if(mode!=="habits"){list.innerHTML="";return;}
+  (s.categories||[]).forEach(function(cat){
+   var sec=document.createElement("section"); sec.dataset.cat=cat.id;
+   var head=document.createElement("button"); head.textContent=(collapsed[cat.id]?"▸ ":"▾ ")+cat.label; head.style.cssText="width:100%;text-align:left;padding:5px 7px;margin:5px 0 2px;border-radius:4px;background:#1f2937;color:#fff;font-weight:800";
+   head.onclick=function(){collapsed[cat.id]=!collapsed[cat.id];localStorage.setItem("habit-collapsed-cats",JSON.stringify(collapsed));renderBase(panel)};
+   sec.appendChild(head);
+   if(!collapsed[cat.id]) s.habits.filter(function(x){return x.category===cat.id}).forEach(function(habit){
+    var row=document.createElement("div"); row.draggable=true; row.dataset.habit=habit.id;
+    row.style.cssText="display:flex;align-items:center;gap:6px;padding:3px 5px;border:1px solid #232936;border-radius:4px;margin:2px 0;"+(habit.hidden?"opacity:.45":"");
+    row.innerHTML='<span title="Drag to category" style="cursor:grab">≡</span><span style="flex:1;font-size:.85rem">'+esc(habit.name)+'</span><label style="font-size:.65rem">step <input type="number" min="1" value="'+(habit.step||1)+'" style="width:44px"></label><button aria-label="Hide or unhide" style="font-size:1rem;background:none;border:0">'+(habit.hidden?"🙈":"👁️")+'</button>';
+    row.querySelector("input").onchange=function(e){var st=load(),t=st.habits.find(function(x){return x.id===habit.id});t.step=Math.max(1,parseInt(e.target.value)||1);save(st);};
+    row.querySelector("button").onclick=function(){var st=load(),t=st.habits.find(function(x){return x.id===habit.id});t.hidden=!t.hidden;save(st);location.reload();};
+    row.ondragstart=function(e){e.dataTransfer.setData("text/plain",habit.id)};
+    sec.appendChild(row);
+   });
+   sec.ondragover=function(e){e.preventDefault()};
+   sec.ondrop=function(e){e.preventDefault();var id=e.dataTransfer.getData("text/plain"),st=load(),t=st.habits.find(function(x){return x.id===id});if(t){t.category=cat.id;save(st);location.reload();}};
+   list.appendChild(sec);
+  });
+ }
+ function apply(panel){
+  renderBase(panel);
+  Array.from(panel.children).forEach(function(ch){if(ch.id!=="habitsBase")ch.style.display=mode==="logs"?"":"none";});
+ }
+ var panel=document.getElementById("panelLog");
+ if(panel){new MutationObserver(function(m){if(!panel.querySelector("#habitsBase"))apply(panel)}).observe(panel,{childList:true});apply(panel);}
+ document.addEventListener("click",function(e){
+  var head=e.target.closest(".today-cat-head"); if(!head)return;
+  var grid=head.nextElementSibling; if(grid){grid.style.display=grid.style.display==="none"?"":"none";head.style.opacity=grid.style.display==="none"?.55:1;}
+ });
+})();
+</script>
 </body>
 </html>
