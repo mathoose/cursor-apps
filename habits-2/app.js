@@ -1,0 +1,1889 @@
+/* Habits 2.0. Starts empty. Never reads or writes habit-journal localStorage.
+   Imported journals live only in habits-2-v1. Style Lab is read for its look. */
+(function () {
+  "use strict";
+
+  var KEY = "habits-2-v1";
+  var TODAY = startOfDay(new Date());
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var DOW_L = ["S", "M", "T", "W", "T", "F", "S"];
+  var CAT_COLOR = {
+    general: "#94a3b8",
+    fitness: "#ff8a3d",
+    health: "#2dd4a8",
+    media: "#f472b6",
+    work: "#60a5fa",
+    home: "#fbbf24",
+    food: "#fb923c",
+    daily: "#38bdf8",
+    mind: "#a78bfa"
+  };
+  var CHARTS = ["line", "bar", "area", "scatter", "heatmap", "dow", "cumulative", "rolling"];
+  var CHART_LABEL = {
+    line: "Line",
+    bar: "Bar",
+    area: "Area",
+    scatter: "Scatter",
+    heatmap: "Heatmap",
+    dow: "Day of week",
+    cumulative: "Cumulative",
+    rolling: "Rolling average"
+  };
+
+  var FONTS = {
+    system: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+    serif: '"Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif',
+    rounded: 'ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif',
+    mono: 'ui-monospace, "SF Mono", Menlo, Consolas, monospace',
+    condensed: '"Arial Narrow", "Helvetica Neue Condensed", "Franklin Gothic Medium", Impact, sans-serif'
+  };
+  var PAPERS = {
+    warm: { bg: "#f4ebe3", surface: "#fffaf6", ink: "#2c1c12", muted: "#7a6456", border: "#ead9cc" },
+    cool: { bg: "#eef1f4", surface: "#ffffff", ink: "#14202b", muted: "#5c6b78", border: "#d5dee6" },
+    dotted: { bg: "#fbfaf5", surface: "#ffffff", ink: "#111111", muted: "#6f6a63", border: "#e4e0d8" },
+    white: { bg: "#ffffff", surface: "#f7f7f5", ink: "#111111", muted: "#6b6b66", border: "#e6e6e1" },
+    sage: { bg: "#91a583", surface: "#f3f6f0", ink: "#1c2416", muted: "#3e4a38", border: "#d5e0cc" }
+  };
+  var ACCENTS = {
+    terracotta: { hex: "#c2410c", soft: "#ffedd5", on: "#fffaf6" },
+    violet: { hex: "#8b5cf6", soft: "#ede9fe", on: "#ffffff" },
+    green: { hex: "#15803d", soft: "#dcfce7", on: "#ffffff" },
+    blue: { hex: "#1d4ed8", soft: "#dbeafe", on: "#ffffff" },
+    ink: { hex: "", soft: "#f3efe8", on: "#ffffff" },
+    orange: { hex: "#bf7b58", soft: "#f6e6da", on: "#1a120c", text: "#8a4e2c" }
+  };
+  var CORNERS = { soft: "16px", small: "8px", round: "28px", sharp: "2px" };
+  var GUIDES = {
+    apple: { paper: { bg: "#f2f2f7", surface: "#ffffff", ink: "#000000", muted: "#6e6e73", border: "#c6c6c8" }, accent: { hex: "#007aff", soft: "#e0efff", on: "#ffffff" } },
+    material: { paper: { bg: "#fffbfe", surface: "#ffffff", ink: "#1c1b1f", muted: "#625b71", border: "#e7e0ec" }, accent: { hex: "#6750a4", soft: "#eaddff", on: "#ffffff" } },
+    govuk: { paper: { bg: "#ffffff", surface: "#f4f8fb", ink: "#0b0c0c", muted: "#484949", border: "#cecece" }, accent: { hex: "#0f7a52", soft: "#cfe4dc", on: "#ffffff" } },
+    ft: { paper: { bg: "#fff1e5", surface: "#fff9f5", ink: "#33302e", muted: "#66605c", border: "#e6d9ce" }, accent: { hex: "#0d7680", soft: "#f2dfce", on: "#ffffff" } },
+    duolingo: { paper: { bg: "#ffffff", surface: "#ffffff", ink: "#4b4b4b", muted: "#777777", border: "#e5e5e5" }, accent: { hex: "#58cc02", soft: "#d7ffb8", on: "#ffffff", text: "#3f9400" } },
+    carbon: { paper: { bg: "#ffffff", surface: "#f4f4f4", ink: "#161616", muted: "#525252", border: "#e0e0e0" }, accent: { hex: "#0f62fe", soft: "#d0e2ff", on: "#ffffff" } },
+    mailchimp: { paper: { bg: "#ffffff", surface: "#f6f6f4", ink: "#241c15", muted: "#5d5245", border: "#dedddc" }, accent: { hex: "#ffe01b", soft: "#fff6b8", on: "#241c15", text: "#241c15" } },
+    polaris: { paper: { bg: "#f1f1f1", surface: "#ffffff", ink: "#303030", muted: "#616161", border: "#e3e3e3" }, accent: { hex: "#303030", soft: "#ebebeb", on: "#ffffff" } },
+    wise: { paper: { bg: "#ffffff", surface: "#ecefeb", ink: "#0e0f0c", muted: "#454745", border: "#e2e2e1" }, accent: { hex: "#9fe870", soft: "#ecefeb", on: "#163300", text: "#163300" } },
+    guardian: { paper: { bg: "#ffffff", surface: "#f6f6f6", ink: "#121212", muted: "#707070", border: "#dcdcdc" }, accent: { hex: "#052962", soft: "#c1d8fc", on: "#ffffff" } },
+    primer: { paper: { bg: "#ffffff", surface: "#f6f8fa", ink: "#1f2328", muted: "#59636e", border: "#d1d9e0" }, accent: { hex: "#1f883d", soft: "#dafbe1", on: "#ffffff" } },
+    uswds: { paper: { bg: "#ffffff", surface: "#f0f0f0", ink: "#1b1b1b", muted: "#565c65", border: "#dfe1e2" }, accent: { hex: "#005ea2", soft: "#d9e8f6", on: "#ffffff" } },
+    threads: { paper: { bg: "#ffffff", surface: "#ffffff", ink: "#000000", muted: "#737373", border: "#efefef" }, accent: { hex: "#000000", soft: "#f3f3f3", on: "#ffffff" } }
+  };
+  var DUSK = {
+    font: '"Wix Madefor Display", ui-sans-serif, system-ui, sans-serif',
+    fontHref: "https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600&family=Wix+Madefor+Text:wght@400;500;600&display=swap",
+    radius: "18px",
+    shadow: "0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 40px 80px -32px oklch(8% 0.02 268 / 0.7)",
+    paper: {
+      bg: "oklch(17.5% 0.014 268)", bgHex: "#0e1017",
+      surface: "oklch(21% 0.016 268)", surfaceHex: "#151820",
+      ink: "oklch(96% 0.006 75)", inkHex: "#f4f1ed",
+      muted: "oklch(70% 0.016 262)", mutedHex: "#999fa9",
+      border: "oklch(30% 0.016 266)", borderHex: "#2a2e36"
+    },
+    accent: { value: "oklch(77% 0.10 274)", hex: "#a0b0f4", soft: "oklch(91% 0.038 274)", on: "oklch(19% 0.035 274)", text: "oklch(77% 0.10 274)" },
+    look: { corners: "soft", type: "system", lift: "raised" }
+  };
+  var THEMES = {
+    current: { paper: "warm", accent: "terracotta", corners: "soft", type: "system", lift: "soft", hallmark: "", start: "" },
+    ink: { paper: "white", accent: "ink", corners: "sharp", type: "condensed", lift: "none", hallmark: "", start: "" },
+    night: { paper: "theme", accent: "theme", corners: "soft", type: "system", lift: "raised", hallmark: "dusk", start: "" },
+    field: { paper: "sage", accent: "green", corners: "round", type: "rounded", lift: "soft", hallmark: "", start: "" }
+  };
+
+  var store = loadStore();
+  var ui = {
+    view: store.settings.view || "bento",
+    plotPane: "build",
+    editingId: null,
+    draft: null,
+    settingsOpen: false,
+    months: {},
+    armClear: false,
+    armDelete: ""
+  };
+  var indexToken = 1;
+  var indexSeen = 0;
+  var indexCache = null;
+  var toastTimer = 0;
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function isoOf(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function parseIso(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return null;
+    return d;
+  }
+  function addDays(d, n) {
+    var x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() + n);
+    return x;
+  }
+  function diffDays(a, b) {
+    return Math.round((startOfDay(b) - startOfDay(a)) / 86400000);
+  }
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function uid() {
+    return "p" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+  function toast(msg) {
+    var el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2200);
+  }
+  function storageSet(key, value) {
+    if (String(key).indexOf("habit-journal") === 0 || String(key).indexOf("style-lab") === 0) {
+      throw new Error("Refusing to write " + key);
+    }
+    localStorage.setItem(key, value);
+  }
+  function weekStart() {
+    return store.settings.weekStart === 1 ? 1 : 0;
+  }
+  function hasJournal() {
+    return !!(store.journal && store.journal.habits && store.journal.habits.length);
+  }
+
+  function defaultSettings() {
+    return {
+      theme: "lab",
+      density: "compact",
+      weekStart: 0,
+      defaultRange: "30",
+      showHidden: false,
+      showNotes: true,
+      numberFormat: "compact",
+      sort: "category",
+      categories: {},
+      view: "bento"
+    };
+  }
+  function loadStore() {
+    var empty = {
+      settings: defaultSettings(),
+      plots: [],
+      openGroups: {},
+      expanded: [],
+      journal: null
+    };
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return empty;
+      var p = JSON.parse(raw);
+      if (!p || typeof p !== "object") return empty;
+      empty.settings = Object.assign(defaultSettings(), p.settings || {});
+      empty.plots = Array.isArray(p.plots) ? p.plots : [];
+      empty.openGroups = p.openGroups && typeof p.openGroups === "object" ? p.openGroups : {};
+      empty.expanded = Array.isArray(p.expanded) ? p.expanded : [];
+      empty.journal = p.journal && Array.isArray(p.journal.habits) ? p.journal : null;
+    } catch (e) { /* keep empty */ }
+    return empty;
+  }
+  function payload() {
+    return {
+      version: 1,
+      app: "habits-2",
+      updatedAt: new Date().toISOString(),
+      settings: store.settings,
+      plots: store.plots,
+      openGroups: store.openGroups,
+      expanded: store.expanded,
+      journal: store.journal
+    };
+  }
+  function persist() {
+    try { storageSet(KEY, JSON.stringify(payload())); }
+    catch (e) { toast("Couldn't save on this phone"); }
+  }
+
+  function withHex(paper) {
+    return {
+      bg: paper.bg,
+      bgHex: paper.bgHex || paper.bg,
+      surface: paper.surface,
+      surfaceHex: paper.surfaceHex || paper.surface,
+      ink: paper.ink,
+      inkHex: paper.inkHex || paper.ink,
+      muted: paper.muted,
+      mutedHex: paper.mutedHex || paper.muted,
+      border: paper.border,
+      borderHex: paper.borderHex || paper.border
+    };
+  }
+  function themeOf(current) {
+    if (!current || !current.hallmark) return null;
+    if (typeof HALLMARK_CATALOG !== "undefined" && HALLMARK_CATALOG.themes && HALLMARK_CATALOG.themes[current.hallmark]) {
+      return HALLMARK_CATALOG.themes[current.hallmark];
+    }
+    if (current.hallmark === "dusk") return DUSK;
+    return null;
+  }
+  function paperOf(current) {
+    var theme = themeOf(current);
+    if (current.paper === "theme" && theme) return withHex(theme.paper);
+    var guide = GUIDES[current.start];
+    if (current.paper === "guide" && guide) return withHex(guide.paper);
+    return withHex(PAPERS[current.paper] || PAPERS.warm);
+  }
+  function accentOf(current, paper) {
+    var theme = themeOf(current);
+    if (current.accent === "theme" && theme) {
+      return { hex: theme.accent.value, soft: theme.accent.soft, on: theme.accent.on || paper.surface, text: theme.accent.text || theme.accent.value };
+    }
+    var guide = GUIDES[current.start];
+    if (current.accent === "guide" && guide) {
+      return { hex: guide.accent.hex, soft: guide.accent.soft, on: guide.accent.on || "#fff", text: guide.accent.text || guide.accent.hex };
+    }
+    if (current.accent === "ink") {
+      return { hex: paper.ink, soft: paper.border, on: paper.bg, text: paper.ink };
+    }
+    var named = ACCENTS[current.accent] || ACCENTS.terracotta;
+    return { hex: named.hex || paper.ink, soft: named.soft, on: named.on || "#fff", text: named.text || named.hex || paper.ink };
+  }
+  function radiusOf(current) {
+    var theme = themeOf(current);
+    if (theme && theme.look && current.corners === theme.look.corners && theme.radius) return theme.radius;
+    return CORNERS[current.corners] || "10px";
+  }
+  function hexChannels(hex) {
+    if (!hex || String(hex).charAt(0) !== "#" || String(hex).length < 7) return null;
+    var n = parseInt(String(hex).slice(1, 7), 16);
+    if (!isFinite(n)) return null;
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  function luminance(hex) {
+    var rgb = hexChannels(hex);
+    if (!rgb) return 0;
+    var lin = rgb.map(function (c) {
+      c = c / 255;
+      return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+  }
+  function shadowOf(current, paper) {
+    var theme = themeOf(current);
+    if (theme && theme.look && current.lift === theme.look.lift && theme.shadow) return theme.shadow;
+    if (current.lift === "none") return "none";
+    var lightInk = luminance(paper.inkHex) > 0.62;
+    if (lightInk) {
+      return current.lift === "raised"
+        ? "0 16px 32px color-mix(in srgb, var(--ink) 28%, transparent)"
+        : "0 8px 20px color-mix(in srgb, var(--ink) 16%, transparent)";
+    }
+    return current.lift === "raised" ? "0 16px 32px rgba(44, 28, 18, 0.18)" : "0 8px 20px rgba(44, 28, 18, 0.08)";
+  }
+  function activeLook() {
+    var id = store.settings.theme || "lab";
+    if (THEMES[id]) return THEMES[id];
+    try {
+      var saved = JSON.parse(localStorage.getItem("style-lab-v1") || "null");
+      if (saved && saved.current && typeof saved.current === "object") return saved.current;
+    } catch (e) { /* fall through */ }
+    return THEMES.current;
+  }
+  function applyLook() {
+    var current = activeLook();
+    var paper = paperOf(current);
+    var accent = accentOf(current, paper);
+    var root = document.documentElement;
+    var pairs = [
+      ["--bg", paper.bg], ["--surface", paper.surface], ["--ink", paper.ink],
+      ["--muted", paper.muted], ["--border", paper.border],
+      ["--accent", accent.hex], ["--accent-soft", accent.soft], ["--on-accent", accent.on],
+      ["--radius", radiusOf(current)], ["--shadow", shadowOf(current, paper)]
+    ];
+    pairs.forEach(function (pair) { root.style.setProperty(pair[0], pair[1]); });
+    var theme = themeOf(current);
+    var face = FONTS[current.type] || FONTS.system;
+    if (theme && theme.look && current.type === theme.look.type && theme.font) face = theme.font;
+    document.body.style.fontFamily = face;
+    document.body.classList.toggle("ultra", store.settings.density === "ultra");
+    document.body.classList.toggle("no-data", !hasJournal());
+    document.documentElement.style.colorScheme = luminance(paper.inkHex) > 0.62 ? "dark" : "light";
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", paper.bgHex || "#f4ebe3");
+    var href = theme && theme.fontHref && theme.look && current.type === theme.look.type ? theme.fontHref : "";
+    var link = document.getElementById("h2font");
+    if (href) {
+      if (!link) {
+        link = document.createElement("link");
+        link.id = "h2font";
+        link.rel = "stylesheet";
+        document.head.appendChild(link);
+      }
+      if (link.getAttribute("href") !== href) link.setAttribute("href", href);
+    } else if (link) {
+      link.parentNode.removeChild(link);
+    }
+  }
+
+  function normalizeHabit(h) {
+    if (!h || typeof h !== "object") return null;
+    var id = String(h.id || "").slice(0, 80);
+    if (!id) return null;
+    var type = h.type === "yesno" || h.type === "number" || h.type === "counter" || h.type === "time" ? h.type : "number";
+    var exclude = [];
+    if (Array.isArray(h.excludeDays)) {
+      h.excludeDays.forEach(function (d) {
+        var n = parseInt(d, 10);
+        if (n >= 0 && n <= 6 && exclude.indexOf(n) < 0) exclude.push(n);
+      });
+    }
+    var out = {
+      id: id,
+      name: String(h.name || "Habit").slice(0, 80),
+      type: type,
+      step: isFinite(+h.step) ? +h.step : 1,
+      category: String(h.category || "general").toLowerCase().slice(0, 40) || "general",
+      pinned: !!h.pinned,
+      hidden: !!h.hidden,
+      excludeDays: type === "yesno" ? exclude : []
+    };
+    if (/^#[0-9a-fA-F]{6}$/.test(String(h.color || ""))) out.color = String(h.color).toLowerCase();
+    return out;
+  }
+  function labelize(id) {
+    var s = String(id || "general").replace(/[_-]+/g, " ");
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  function normalizeJournal(raw) {
+    if (!raw || !Array.isArray(raw.habits)) return null;
+    var habits = [];
+    raw.habits.forEach(function (h) {
+      var n = normalizeHabit(h);
+      if (n) habits.push(n);
+    });
+    if (!habits.length) return null;
+    var cells = {};
+    var notes = {};
+    if (raw.cells && typeof raw.cells === "object") {
+      Object.keys(raw.cells).forEach(function (k) {
+        var v = raw.cells[k];
+        if (typeof v === "number" && isFinite(v)) cells[k] = v;
+      });
+    }
+    if (raw.cellNotes && typeof raw.cellNotes === "object") {
+      Object.keys(raw.cellNotes).forEach(function (k) {
+        var n = raw.cellNotes[k];
+        if (typeof n === "string" && n.trim()) notes[k] = n.trim().slice(0, 160);
+      });
+    }
+    var categories = [];
+    var seen = {};
+    if (Array.isArray(raw.categories)) {
+      raw.categories.forEach(function (c) {
+        if (!c || c.id == null) return;
+        var id = String(c.id).toLowerCase().slice(0, 40);
+        if (!id || seen[id]) return;
+        seen[id] = true;
+        categories.push({ id: id, label: String(c.label || labelize(id)).slice(0, 40) });
+      });
+    }
+    habits.forEach(function (h) {
+      if (!seen[h.category]) {
+        seen[h.category] = true;
+        categories.push({ id: h.category, label: labelize(h.category) });
+      }
+    });
+    return { version: raw.version || 2, habits: habits, cells: cells, cellNotes: notes, categories: categories };
+  }
+  function parseKey(key) {
+    var m = /^(.*)-(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ""));
+    if (!m) return null;
+    var d = parseIso(m[2] + "-" + m[3] + "-" + m[4]);
+    if (!d) return null;
+    return { id: m[1], iso: m[2] + "-" + m[3] + "-" + m[4] };
+  }
+  function ensureIndex() {
+    if (!hasJournal()) return null;
+    if (indexSeen === indexToken && indexCache) return indexCache;
+    var values = {};
+    var notes = {};
+    var min = "";
+    Object.keys(store.journal.cells || {}).forEach(function (key) {
+      var p = parseKey(key);
+      if (!p) return;
+      var v = store.journal.cells[key];
+      if (typeof v !== "number" || !isFinite(v)) return;
+      if (!values[p.id]) values[p.id] = {};
+      values[p.id][p.iso] = v;
+      if (!min || p.iso < min) min = p.iso;
+    });
+    Object.keys(store.journal.cellNotes || {}).forEach(function (key) {
+      var p = parseKey(key);
+      if (!p) return;
+      var n = store.journal.cellNotes[key];
+      if (typeof n !== "string" || !n.trim()) return;
+      if (!notes[p.id]) notes[p.id] = {};
+      notes[p.id][p.iso] = n.trim();
+    });
+    indexCache = { values: values, notes: notes, min: min };
+    indexSeen = indexToken;
+    return indexCache;
+  }
+  function bumpIndex() { indexToken += 1; indexCache = null; }
+  function lookup(id, iso) {
+    var idx = ensureIndex();
+    if (!idx || !idx.values[id]) return null;
+    var v = idx.values[id][iso];
+    return typeof v === "number" ? v : null;
+  }
+  function catOn(id) { return store.settings.categories[id] !== false; }
+  function visibleHabits() {
+    if (!hasJournal()) return [];
+    return store.journal.habits.filter(function (h) {
+      if (!store.settings.showHidden && h.hidden) return false;
+      if (!catOn(h.category)) return false;
+      return true;
+    });
+  }
+  function orderedCategories() {
+    if (!hasJournal()) return [];
+    var list = (store.journal.categories || []).map(function (c) {
+      return { id: c.id, label: c.label || labelize(c.id) };
+    });
+    var seen = {};
+    list.forEach(function (c) { seen[c.id] = true; });
+    store.journal.habits.forEach(function (h) {
+      if (!seen[h.category]) {
+        seen[h.category] = true;
+        list.push({ id: h.category, label: labelize(h.category) });
+      }
+    });
+    return list;
+  }
+  function habitColor(h) {
+    if (h && h.color) return h.color;
+    return CAT_COLOR[(h && h.category) || "general"] || "#c2410c";
+  }
+  function isExcluded(habit, date) {
+    if (!habit || habit.type !== "yesno" || !habit.excludeDays || !habit.excludeDays.length) return false;
+    return habit.excludeDays.indexOf(date.getDay()) >= 0;
+  }
+  function isHit(habit, value) {
+    if (value == null) return false;
+    if (habit.type === "yesno") return value >= 1;
+    return value > 0;
+  }
+  function metric(habit, value) {
+    if (value == null || !isFinite(value)) return null;
+    if (habit.type === "yesno") return value >= 1 ? 1 : 0;
+    if (habit.type === "time") return value / 3600;
+    return value;
+  }
+  function formatNum(n) {
+    if (n == null || !isFinite(n)) return "—";
+    var abs = Math.abs(n);
+    var compact = store.settings.numberFormat !== "full";
+    if (compact && abs >= 10000) {
+      var k = n / 1000;
+      return (abs >= 100000 ? Math.round(k) : Math.round(k * 10) / 10) + "k";
+    }
+    if (abs >= 100) return Math.round(n).toLocaleString("en-US");
+    var r = Math.round(n * 10) / 10;
+    if (Math.abs(r - Math.round(r)) < 0.05) return String(Math.round(r));
+    return r.toFixed(1);
+  }
+  function formatPct(n) {
+    if (!isFinite(n)) return "—";
+    return Math.round(n) + "%";
+  }
+  function formatValue(habit, value) {
+    if (value == null || !isFinite(value)) return "—";
+    if (habit.type === "yesno") {
+      if (value === 2) return "◐";
+      return value >= 1 ? "✓" : "✗";
+    }
+    if (habit.type === "time") {
+      var s = Math.max(0, Math.round(value));
+      var h = Math.floor(s / 3600);
+      var m = Math.floor((s % 3600) / 60);
+      if (h) return h + "h " + m + "m";
+      return m + "m";
+    }
+    return formatNum(value);
+  }
+  function rangeLabel(range) {
+    if (range === "7") return "7d";
+    if (range === "30") return "30d";
+    if (range === "90") return "90d";
+    if (range === "365") return "1y";
+    if (range === "all") return "All";
+    if (range === "custom") return "Custom";
+    return String(range || "30d");
+  }
+  function boundsFor(range, fromIso, toIso) {
+    var idx = ensureIndex();
+    var to = TODAY;
+    if (range === "custom") {
+      var a = parseIso(fromIso) || addDays(TODAY, -29);
+      var b = parseIso(toIso) || TODAY;
+      if (a > b) { var swap = a; a = b; b = swap; }
+      return { from: a, to: b };
+    }
+    if (range === "all") {
+      var min = idx && idx.min ? parseIso(idx.min) : addDays(TODAY, -89);
+      if (!min || min > TODAY) min = addDays(TODAY, -89);
+      return { from: min, to: TODAY };
+    }
+    var n = parseInt(range, 10);
+    if (!isFinite(n) || n < 1) n = 30;
+    return { from: addDays(TODAY, -(n - 1)), to: TODAY };
+  }
+  function eachDay(from, to, fn) {
+    var d = startOfDay(from);
+    var end = startOfDay(to);
+    var guard = 0;
+    while (d <= end && guard < 8000) {
+      fn(d, isoOf(d));
+      d = addDays(d, 1);
+      guard += 1;
+    }
+  }
+  function currentStreak(habit) {
+    var d = new Date(TODAY.getTime());
+    if (!isExcluded(habit, d) && lookup(habit.id, isoOf(d)) == null) d = addDays(d, -1);
+    var n = 0;
+    var guard = 0;
+    while (guard < 5000) {
+      guard += 1;
+      if (isExcluded(habit, d)) { d = addDays(d, -1); continue; }
+      if (!isHit(habit, lookup(habit.id, isoOf(d)))) break;
+      n += 1;
+      d = addDays(d, -1);
+    }
+    return n;
+  }
+  function bestStreak(habit) {
+    var idx = ensureIndex();
+    var start = idx && idx.min ? parseIso(idx.min) : addDays(TODAY, -120);
+    if (!start) start = addDays(TODAY, -120);
+    var run = 0;
+    var best = 0;
+    eachDay(start, TODAY, function (d) {
+      if (isExcluded(habit, d)) return;
+      if (isHit(habit, lookup(habit.id, isoOf(d)))) {
+        run += 1;
+        if (run > best) best = run;
+      } else run = 0;
+    });
+    return best;
+  }
+  function rangeStats(habit, from, to) {
+    var scheduled = 0;
+    var hits = 0;
+    var sum = 0;
+    var logged = 0;
+    var last = null;
+    var series = [];
+    var end = to > TODAY ? TODAY : to;
+    eachDay(from, end, function (d, iso) {
+      if (isExcluded(habit, d)) return;
+      scheduled += 1;
+      var v = lookup(habit.id, iso);
+      var m = v == null ? 0 : metric(habit, v);
+      series.push(v == null ? 0 : m);
+      if (v == null) return;
+      logged += 1;
+      sum += metric(habit, v);
+      if (isHit(habit, v)) hits += 1;
+      last = v;
+    });
+    if (series.length > 120) series = series.slice(series.length - 120);
+    return {
+      pct: scheduled ? (hits / scheduled) * 100 : 0,
+      avg: logged ? sum / logged : 0,
+      logged: logged,
+      scheduled: scheduled,
+      hits: hits,
+      last: last,
+      series: series
+    };
+  }
+  function fullStats(habit, from, to) {
+    var r = rangeStats(habit, from, to);
+    r.streak = currentStreak(habit);
+    r.best = bestStreak(habit);
+    var idx = ensureIndex();
+    var map = idx && idx.values[habit.id];
+    r.last = null;
+    r.lastIso = "";
+    if (map) {
+      Object.keys(map).sort().forEach(function (iso) {
+        if (iso <= isoOf(TODAY)) { r.last = map[iso]; r.lastIso = iso; }
+      });
+    }
+    return r;
+  }
+  function statsBundle() {
+    var bounds = boundsFor(store.settings.defaultRange);
+    var map = {};
+    visibleHabits().forEach(function (h) { map[h.id] = fullStats(h, bounds.from, bounds.to); });
+    return { bounds: bounds, map: map };
+  }
+  function sortList(list, map) {
+    var mode = store.settings.sort;
+    return list.slice().sort(function (a, b) {
+      if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+      if (mode === "streak") return ((map[b.id] ? map[b.id].streak : 0) - (map[a.id] ? map[a.id].streak : 0)) || a.name.localeCompare(b.name);
+      if (mode === "pct") return ((map[b.id] ? map[b.id].pct : 0) - (map[a.id] ? map[a.id].pct : 0)) || a.name.localeCompare(b.name);
+      return a.name.localeCompare(b.name);
+    });
+  }
+  function bentoOrder(map) {
+    var vis = visibleHabits();
+    if (store.settings.sort !== "category") return sortList(vis, map);
+    var out = [];
+    orderedCategories().forEach(function (c) {
+      out = out.concat(sortList(vis.filter(function (h) { return h.category === c.id; }), map));
+    });
+    return out;
+  }
+  function dayRate(habits, date) {
+    if (date > TODAY) return null;
+    var scheduled = 0;
+    var hits = 0;
+    habits.forEach(function (h) {
+      if (isExcluded(h, date)) return;
+      scheduled += 1;
+      if (isHit(h, lookup(h.id, isoOf(date)))) hits += 1;
+    });
+    if (!scheduled) return null;
+    return hits / scheduled;
+  }
+
+  function sparkSvg(series, color) {
+    var vals = (series || []).map(function (v) { return v == null || !isFinite(v) ? 0 : v; });
+    if (!vals.length) vals = [0];
+    var max = Math.max.apply(null, vals.concat([0.001]));
+    var w = 100;
+    var h = 28;
+    var line = [];
+    var poly = ["0," + h];
+    vals.forEach(function (v, i) {
+      var x = vals.length === 1 ? w / 2 : (i / (vals.length - 1)) * w;
+      var y = h - 2 - (v / max) * (h - 4);
+      var pt = x.toFixed(2) + "," + y.toFixed(2);
+      line.push(pt);
+      poly.push(pt);
+    });
+    poly.push(w + "," + h);
+    return '<svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polygon points="' + poly.join(" ") + '" fill="' + esc(color) + '" opacity="0.2"/><polyline points="' + line.join(" ") + '" fill="none" stroke="' + esc(color) + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+  }
+
+  function fmtShort(d) { return MON[d.getMonth()] + " " + d.getDate(); }
+
+  function buildBuckets(from, to, bucket) {
+    var out = [];
+    var end = startOfDay(to);
+    var cursor = startOfDay(from);
+    if (bucket === "week") {
+      var back = (cursor.getDay() - weekStart() + 7) % 7;
+      cursor = addDays(cursor, -back);
+    } else if (bucket === "month") {
+      cursor = new Date(cursor.getFullYear(), cursor.getMonth(), 1);
+    }
+    var guard = 0;
+    while (cursor <= end && guard < 2500) {
+      guard += 1;
+      var next = bucket === "month"
+        ? new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1)
+        : addDays(cursor, bucket === "week" ? 7 : 1);
+      var sliceEnd = addDays(next, -1);
+      if (sliceEnd > end) sliceEnd = end;
+      var sliceStart = cursor < from ? startOfDay(from) : cursor;
+      if (sliceStart <= sliceEnd) {
+        var label = bucket === "month" ? MON[cursor.getMonth()] : fmtShort(sliceStart);
+        out.push({ start: sliceStart, end: sliceEnd, label: label });
+      }
+      cursor = next;
+    }
+    return out;
+  }
+  function aggValue(habit, start, end, agg) {
+    var scheduled = 0;
+    var hits = 0;
+    var sum = 0;
+    var n = 0;
+    var stop = end > TODAY ? TODAY : end;
+    eachDay(start, stop, function (d) {
+      if (isExcluded(habit, d)) return;
+      scheduled += 1;
+      var v = lookup(habit.id, isoOf(d));
+      if (v == null) return;
+      n += 1;
+      sum += metric(habit, v) || 0;
+      if (isHit(habit, v)) hits += 1;
+    });
+    if (!scheduled && !n) return null;
+    if (agg === "pct") return scheduled ? (hits / scheduled) * 100 : 0;
+    if (agg === "avg") return n ? sum / n : null;
+    return n ? sum : (scheduled ? 0 : null);
+  }
+  function moving(values, win) {
+    var half = Math.floor(win / 2);
+    return values.map(function (_, i) {
+      var acc = 0;
+      var c = 0;
+      for (var k = i - half; k <= i + half; k++) {
+        if (k < 0 || k >= values.length || values[k] == null || !isFinite(values[k])) continue;
+        acc += values[k];
+        c += 1;
+      }
+      return c ? acc / c : null;
+    });
+  }
+  function seriesFor(habit, buckets, agg, chart, bucketName) {
+    var vals = buckets.map(function (b) { return aggValue(habit, b.start, b.end, agg); });
+    if (chart === "bar" || chart === "cumulative" || chart === "rolling") {
+      vals = vals.map(function (v) { return v == null || !isFinite(v) ? 0 : v; });
+    }
+    if (chart === "rolling") {
+      var win = bucketName === "month" ? 3 : bucketName === "week" ? 4 : 7;
+      vals = moving(vals, win);
+    }
+    if (chart === "cumulative") {
+      var run = 0;
+      vals = vals.map(function (v) { run += v || 0; return run; });
+    }
+    return vals;
+  }
+  function resolvePlotHabits(plot) {
+    var vis = visibleHabits();
+    if (plot.categoryId) return vis.filter(function (h) { return h.category === plot.categoryId; });
+    var set = {};
+    (plot.habitIds || []).forEach(function (id) { set[id] = true; });
+    return vis.filter(function (h) { return set[h.id]; });
+  }
+  function niceMax(v) {
+    if (!isFinite(v) || v <= 0) return 1;
+    var pow = Math.pow(10, Math.floor(Math.log10(v)));
+    var n = v / pow;
+    var nice = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+    return nice * pow;
+  }
+  function chartHtml(plot, mini) {
+    var habits = resolvePlotHabits(plot);
+    if (!habits.length) return '<p class="hint">Pick a habit or a category.</p>';
+    var chart = CHARTS.indexOf(plot.chart) >= 0 ? plot.chart : "line";
+    if (chart === "scatter" && habits.length < 2) return '<p class="hint">Scatter needs two habits.</p>';
+    var bounds = boundsFor(plot.range, plot.from, plot.to);
+    var bucket = plot.bucket === "week" || plot.bucket === "month" ? plot.bucket : "day";
+    var agg = plot.agg === "sum" || plot.agg === "pct" ? plot.agg : "avg";
+    if (chart === "heatmap") return heatmapChart(habits, bounds) + legendHtml(habits, plot, false);
+    if (chart === "dow") return dowChart(habits, bounds, agg, !!plot.stacked) + legendHtml(habits, plot, false);
+    if (chart === "scatter") return scatterChart(habits[0], habits[1], bounds, mini) + '<p class="chart-legend">' + esc(habits[0].name) + " vs " + esc(habits[1].name) + "</p>";
+    var buckets = buildBuckets(bounds.from, bounds.to, bucket);
+    if (!buckets.length) return '<p class="hint">No days in that range.</p>';
+    var use = habits.length > 8 ? habits.slice(0, 8) : habits;
+    var stacked = !!plot.stacked && (chart === "bar" || chart === "area" || chart === "line");
+    var draw = chart === "line" && stacked ? "area" : chart;
+    if (draw === "cumulative" || draw === "rolling") draw = "line";
+    var series = use.map(function (h) {
+      var vals = seriesFor(h, buckets, agg, chart, bucket);
+      if (plot.smooth && chart !== "bar") vals = moving(vals, 3);
+      return { habit: h, vals: vals, color: habitColor(h) };
+    });
+    var prev = null;
+    if (plot.compare && chart !== "scatter") {
+      var span = diffDays(bounds.from, bounds.to) + 1;
+      var prevTo = addDays(bounds.from, -1);
+      var prevFrom = addDays(prevTo, -(span - 1));
+      var pb = buildBuckets(prevFrom, prevTo, bucket);
+      prev = use.map(function (h) {
+        var vals = seriesFor(h, pb, agg, chart, bucket);
+        if (plot.smooth && chart !== "bar") vals = moving(vals, 3);
+        return vals;
+      });
+    }
+    var goal = isFinite(parseFloat(plot.goal)) ? parseFloat(plot.goal) : null;
+    return lineBarArea(series, buckets, draw, stacked, prev, goal, agg, !!mini) + legendHtml(use, plot, habits.length > 8);
+  }
+  function legendHtml(habits, plot, trimmed) {
+    var bits = habits.map(function (h) {
+      return '<span><i style="background:' + esc(habitColor(h)) + '"></i>' + esc(h.name) + "</span>";
+    }).join("");
+    if (plot.compare) bits += "<span>Dashed: previous</span>";
+    if (trimmed) bits += "<span>First 8 habits</span>";
+    return '<div class="chart-legend">' + bits + "</div>";
+  }
+  function lineBarArea(series, buckets, draw, stacked, prev, goal, agg, mini) {
+    var W = 360;
+    var H = mini ? 92 : 168;
+    var padL = mini ? 4 : 28;
+    var padR = 6;
+    var padT = 8;
+    var padB = mini ? 6 : 18;
+    var plotW = W - padL - padR;
+    var plotH = H - padT - padB;
+    var peak = goal && goal > 0 ? goal : 0;
+    series.forEach(function (s) {
+      s.vals.forEach(function (v) { if (isFinite(v) && v > peak) peak = v; });
+    });
+    if (stacked) {
+      for (var i = 0; i < buckets.length; i++) {
+        var total = 0;
+        series.forEach(function (s) { total += s.vals[i] || 0; });
+        if (total > peak) peak = total;
+      }
+    }
+    if (prev) {
+      prev.forEach(function (vals) {
+        (vals || []).forEach(function (v) { if (isFinite(v) && v > peak) peak = v; });
+      });
+    }
+    if (agg === "pct") peak = Math.max(peak, 100);
+    var yMax = niceMax(peak);
+    function yPos(v) { return padT + (1 - (v / yMax)) * plotH; }
+    function xCenter(i) {
+      var n = buckets.length;
+      if (n <= 1) return padL + plotW / 2;
+      return padL + ((i + 0.5) / n) * plotW;
+    }
+    var svg = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img">';
+    svg += '<line x1="' + padL + '" y1="' + yPos(0) + '" x2="' + (W - padR) + '" y2="' + yPos(0) + '" stroke="var(--border)"/>';
+    if (!mini) {
+      svg += '<line x1="' + padL + '" y1="' + yPos(yMax) + '" x2="' + (W - padR) + '" y2="' + yPos(yMax) + '" stroke="var(--border)"/>';
+      svg += '<text x="' + (padL - 3) + '" y="' + (yPos(yMax) + 3) + '" text-anchor="end" fill="var(--muted)" font-size="9">' + esc(formatNum(yMax)) + "</text>";
+      svg += '<text x="' + xCenter(0) + '" y="' + (H - 4) + '" text-anchor="start" fill="var(--muted)" font-size="9">' + esc(buckets[0].label) + "</text>";
+      svg += '<text x="' + xCenter(buckets.length - 1) + '" y="' + (H - 4) + '" text-anchor="end" fill="var(--muted)" font-size="9">' + esc(buckets[buckets.length - 1].label) + "</text>";
+    }
+    if (goal != null && isFinite(goal)) {
+      var gy = yPos(Math.max(0, Math.min(yMax, goal)));
+      svg += '<line x1="' + padL + '" y1="' + gy + '" x2="' + (W - padR) + '" y2="' + gy + '" stroke="var(--accent)" stroke-dasharray="3 3" stroke-width="1"/>';
+    }
+    if (stacked && (draw === "bar" || draw === "area")) {
+      var base = buckets.map(function () { return 0; });
+      series.forEach(function (s) {
+        var top = s.vals.map(function (v, i) { return base[i] + (v || 0); });
+        if (draw === "bar") {
+          var bw = plotW / buckets.length;
+          top.forEach(function (v, i) {
+            var y1 = yPos(v);
+            var y0 = yPos(base[i]);
+            var x = padL + i * bw + 1;
+            svg += '<rect x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + Math.max(0.5, bw - 2).toFixed(1) + '" height="' + Math.max(0, y0 - y1).toFixed(1) + '" fill="' + esc(s.color) + '"/>';
+          });
+        } else {
+          svg += '<path d="' + bandPath(base, top, xCenter, yPos) + '" fill="' + esc(s.color) + '" opacity="0.85"/>';
+        }
+        base = top;
+      });
+    } else if (draw === "bar") {
+      var group = plotW / buckets.length;
+      var bw2 = group / series.length;
+      series.forEach(function (s, si) {
+        s.vals.forEach(function (v, i) {
+          var y = yPos(v || 0);
+          var h = yPos(0) - y;
+          var x = padL + i * group + si * bw2;
+          svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0.4, bw2 - 1).toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '" fill="' + esc(s.color) + '"/>';
+        });
+      });
+    } else {
+      series.forEach(function (s) {
+        if (draw === "area") {
+          var zeros = s.vals.map(function () { return 0; });
+          svg += '<path d="' + bandPath(zeros, s.vals, xCenter, yPos) + '" fill="' + esc(s.color) + '" opacity="0.22"/>';
+        }
+        svg += '<path d="' + linePath(s.vals, xCenter, yPos) + '" fill="none" stroke="' + esc(s.color) + '" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>';
+      });
+    }
+    if (prev) {
+      prev.forEach(function (vals, si) {
+        var color = series[si] ? series[si].color : "var(--muted)";
+        var n = Math.min(vals.length, buckets.length);
+        var sliced = vals.slice(0, n);
+        while (sliced.length < buckets.length) sliced.push(null);
+        svg += '<path d="' + linePath(sliced, xCenter, yPos) + '" fill="none" stroke="' + esc(color) + '" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>';
+      });
+    }
+    svg += "</svg>";
+    return svg;
+  }
+  function linePath(vals, xCenter, yPos) {
+    var d = "";
+    var pen = false;
+    vals.forEach(function (v, i) {
+      if (v == null || !isFinite(v)) { pen = false; return; }
+      d += (pen ? "L" : "M") + xCenter(i).toFixed(1) + "," + yPos(v).toFixed(1);
+      pen = true;
+    });
+    return d;
+  }
+  function bandPath(bottoms, tops, xCenter, yPos) {
+    var d = "";
+    var started = false;
+    var last = -1;
+    tops.forEach(function (v, i) {
+      if (v == null || !isFinite(v)) return;
+      d += (started ? "L" : "M") + xCenter(i).toFixed(1) + "," + yPos(v).toFixed(1);
+      started = true;
+      last = i;
+    });
+    for (var j = last; j >= 0; j--) {
+      if (tops[j] == null || !isFinite(tops[j])) continue;
+      var b = bottoms[j] == null || !isFinite(bottoms[j]) ? 0 : bottoms[j];
+      d += "L" + xCenter(j).toFixed(1) + "," + yPos(b).toFixed(1);
+    }
+    return d + "Z";
+  }
+  function scatterChart(a, b, bounds, mini) {
+    var pts = [];
+    eachDay(bounds.from, bounds.to > TODAY ? TODAY : bounds.to, function (d) {
+      var xv = lookup(a.id, isoOf(d));
+      var yv = lookup(b.id, isoOf(d));
+      if (xv == null || yv == null) return;
+      pts.push({ x: metric(a, xv) || 0, y: metric(b, yv) || 0 });
+    });
+    if (pts.length > 700) {
+      var step = Math.ceil(pts.length / 700);
+      pts = pts.filter(function (_, i) { return i % step === 0; });
+    }
+    var xmax = 1;
+    var ymax = 1;
+    pts.forEach(function (p) {
+      if (p.x > xmax) xmax = p.x;
+      if (p.y > ymax) ymax = p.y;
+    });
+    xmax = niceMax(xmax);
+    ymax = niceMax(ymax);
+    var W = 360;
+    var H = mini ? 92 : 168;
+    var padL = mini ? 8 : 28;
+    var padB = mini ? 8 : 18;
+    var padT = 8;
+    var padR = 8;
+    function xp(v) { return padL + (v / xmax) * (W - padL - padR); }
+    function yp(v) { return padT + (1 - v / ymax) * (H - padT - padB); }
+    var svg = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img">';
+    svg += '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="var(--border)"/>';
+    svg += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '" stroke="var(--border)"/>';
+    pts.forEach(function (p) {
+      svg += '<circle cx="' + xp(p.x).toFixed(1) + '" cy="' + yp(p.y).toFixed(1) + '" r="2.2" fill="' + esc(habitColor(b)) + '" opacity="0.85"/>';
+    });
+    if (!pts.length) svg += '<text x="' + (W / 2) + '" y="' + (H / 2) + '" text-anchor="middle" fill="var(--muted)" font-size="11">No overlapping days</text>';
+    svg += "</svg>";
+    return svg;
+  }
+  function heatmapChart(habits, bounds) {
+    var days = [];
+    eachDay(bounds.from, bounds.to, function (d) { days.push(d); });
+    if (days.length > 400) days = days.slice(days.length - 400);
+    var html = '<div class="heat-grid" style="grid-template-rows:repeat(7,10px);aspect-ratio:auto;min-height:0">';
+    days.forEach(function (d) {
+      var rate = dayRate(habits, d);
+      var op = rate == null ? 0 : Math.max(0.08, rate);
+      var title = fmtShort(d) + (rate == null ? "" : " · " + Math.round(rate * 100) + "%");
+      html += '<span class="heat-cell' + (d > TODAY ? " future" : "") + '" title="' + esc(title) + '">';
+      if (d <= TODAY && rate != null) html += '<i style="opacity:' + op.toFixed(2) + '"></i>';
+      html += "</span>";
+    });
+    html += "</div>";
+    return html;
+  }
+  function dowChart(habits, bounds, agg, stacked) {
+    var letters = [];
+    for (var i = 0; i < 7; i++) letters.push((weekStart() + i) % 7);
+    var use = habits.length > 4 ? habits.slice(0, 4) : habits;
+    var cols = letters.map(function (dow) {
+      return use.map(function (h) {
+        var scheduled = 0;
+        var hits = 0;
+        var sum = 0;
+        var n = 0;
+        eachDay(bounds.from, bounds.to > TODAY ? TODAY : bounds.to, function (d) {
+          if (d.getDay() !== dow || isExcluded(h, d)) return;
+          scheduled += 1;
+          var v = lookup(h.id, isoOf(d));
+          if (v == null) return;
+          n += 1;
+          sum += metric(h, v) || 0;
+          if (isHit(h, v)) hits += 1;
+        });
+        if (agg === "pct") return scheduled ? (hits / scheduled) * 100 : 0;
+        if (agg === "avg") return n ? sum / n : 0;
+        return sum;
+      });
+    });
+    var peak = 0;
+    cols.forEach(function (col) {
+      if (stacked) {
+        var t = col.reduce(function (s, v) { return s + v; }, 0);
+        if (t > peak) peak = t;
+      } else {
+        col.forEach(function (v) { if (v > peak) peak = v; });
+      }
+    });
+    if (agg === "pct") peak = Math.max(peak, 100);
+    peak = peak || 1;
+    var html = '<div class="dow" style="height:96px">';
+    cols.forEach(function (col, i) {
+      html += '<div class="dow-col"><div class="dow-track" style="display:flex;align-items:' + (stacked ? "flex-end" : "flex-end") + ";gap:1px" + '">';
+      if (stacked) {
+        var total = col.reduce(function (s, v) { return s + v; }, 0);
+        html += '<span style="display:flex;flex-direction:column;justify-content:flex-end;width:100%;height:100%">';
+        col.forEach(function (v, hi) {
+          var h = (v / peak) * 100;
+          html += '<i style="height:' + h.toFixed(1) + "%;background:" + esc(habitColor(use[hi])) + ";min-height:0\"></i>";
+        });
+        html += "</span>";
+        if (!total) html += "";
+      } else {
+        col.forEach(function (v, hi) {
+          html += '<i style="height:' + ((v / peak) * 100).toFixed(1) + "%;background:" + esc(habitColor(use[hi])) + '"></i>';
+        });
+      }
+      html += "</div><span>" + DOW_L[letters[i]] + "</span></div>";
+    });
+    html += "</div>";
+    return html;
+  }
+
+  function blankDraft() {
+    return {
+      name: "",
+      habitIds: [],
+      categoryId: "",
+      chart: "line",
+      range: store.settings.defaultRange || "30",
+      from: "",
+      to: "",
+      bucket: "day",
+      agg: "avg",
+      smooth: false,
+      goal: "",
+      compare: false,
+      stacked: false
+    };
+  }
+  function sanitizePlot(draft) {
+    var chart = CHARTS.indexOf(draft.chart) >= 0 ? draft.chart : "line";
+    var ids = [];
+    (draft.habitIds || []).forEach(function (id) {
+      id = String(id || "").slice(0, 80);
+      if (id && ids.indexOf(id) < 0 && ids.length < 40) ids.push(id);
+    });
+    var goal = parseFloat(draft.goal);
+    return {
+      id: draft.id || uid(),
+      name: String(draft.name || "Plot").trim().slice(0, 60) || "Plot",
+      habitIds: ids,
+      categoryId: String(draft.categoryId || "").slice(0, 40),
+      chart: chart,
+      range: ["7", "30", "90", "365", "all", "custom"].indexOf(draft.range) >= 0 ? draft.range : "30",
+      from: String(draft.from || "").slice(0, 10),
+      to: String(draft.to || "").slice(0, 10),
+      bucket: draft.bucket === "week" || draft.bucket === "month" ? draft.bucket : "day",
+      agg: draft.agg === "sum" || draft.agg === "pct" ? draft.agg : "avg",
+      smooth: !!draft.smooth,
+      goal: isFinite(goal) ? goal : null,
+      compare: !!draft.compare,
+      stacked: !!draft.stacked,
+      pinned: !!draft.pinned
+    };
+  }
+
+  function emptyHtml() {
+    return '<section id="empty" class="empty">' +
+      "<h2>Import habits</h2>" +
+      '<p class="lead">Habits 2.0 starts empty. Import a Habit Journal export or a cursor-apps backup. Nothing is read from Habit Journal automatically.</p>' +
+      '<label class="import-btn">Import JSON file<input id="importFile" type="file" accept=".json,application/json,text/plain" hidden></label>' +
+      '<button type="button" class="ghost-btn" data-act="paste-import" data-from="pasteJson">Import pasted JSON</button>' +
+      '<textarea id="pasteJson" placeholder="Paste Habit Journal JSON or a cursor-apps backup" spellcheck="false"></textarea>' +
+      '<p class="hint">You can also drop a JSON file on this screen. Habits stay on this phone, in Habits 2.0.</p>' +
+      "</section>";
+  }
+  function bentoHtml() {
+    var pack = statsBundle();
+    var habits = bentoOrder(pack.map);
+    var avg = 0;
+    var best = { streak: 0, name: "" };
+    var dates = {};
+    habits.forEach(function (h) {
+      var s = pack.map[h.id];
+      avg += s.pct;
+      if (s.streak > best.streak) best = { streak: s.streak, name: h.name };
+    });
+    avg = habits.length ? avg / habits.length : 0;
+    var bounds = pack.bounds;
+    eachDay(bounds.from, bounds.to > TODAY ? TODAY : bounds.to, function (d, iso) {
+      habits.forEach(function (h) {
+        if (lookup(h.id, iso) != null) dates[iso] = true;
+      });
+    });
+    var rl = rangeLabel(store.settings.defaultRange);
+    var html = '<div class="bento">';
+    html += kpi("Habits", String(habits.length), rl);
+    html += kpi("Avg done", formatPct(avg), rl + " · mean");
+    html += kpi("Best streak", String(best.streak), best.name || "No streak yet");
+    html += kpi("Days logged", String(Object.keys(dates).length), "Any habit · " + rl);
+    html += '<article class="tile w2"><div class="tile-head"><h3>Calendar</h3><span class="s">From first log</span></div>' + heatGrid(habits) + "</article>";
+    html += '<article class="tile"><div class="tile-head"><h3>Categories</h3></div>' + donutHtml(habits, pack.map) + "</article>";
+    html += '<article class="tile"><div class="tile-head"><h3>Day of week</h3></div>' + dowTile(habits, bounds) + "</article>";
+    html += '<article class="tile w2"><div class="tile-head"><h3>Recent</h3><span class="s">Last 7 vs prior 7</span></div>' + trendHtml(habits) + "</article>";
+    store.plots.filter(function (p) { return p.pinned; }).forEach(function (p) {
+      html += '<article class="tile w2"><div class="tile-head"><h3>' + esc(p.name) + '</h3><span class="s">' + esc(CHART_LABEL[p.chart] || p.chart) + "</span></div>" + chartHtml(p, true) + "</article>";
+    });
+    habits.forEach(function (h) {
+      var s = pack.map[h.id];
+      var color = habitColor(h);
+      html += '<article class="tile' + (h.pinned ? " is-pinned" : "") + '">' +
+        '<div class="tile-head"><i class="dot" style="background:' + esc(color) + '"></i><h3>' + esc(h.name) + "</h3></div>" +
+        sparkSvg(s.series, color) +
+        '<div class="meta"><b>' + esc(formatPct(s.pct)) + "</b><span>" + s.streak + "d · avg " + esc(formatNum(s.avg)) + "</span><span>" + esc(formatValue(h, s.last)) + "</span></div>" +
+        "</article>";
+    });
+    html += "</div>";
+    return html;
+  }
+  function kpi(k, n, s) {
+    return '<article class="tile kpi"><span class="k">' + esc(k) + "</span><strong>" + esc(n) + '</strong><span class="s">' + esc(s) + "</span></article>";
+  }
+  function heatGrid(habits) {
+    var idx = ensureIndex();
+    var end = TODAY;
+    var earliest = addDays(end, -139);
+    var start = idx && idx.min ? parseIso(idx.min) : earliest;
+    if (!start || start < earliest) start = earliest;
+    if (start > end) start = earliest;
+    var back = (start.getDay() - weekStart() + 7) % 7;
+    start = addDays(start, -back);
+    var weeks = Math.max(1, Math.ceil((diffDays(start, end) + 1) / 7));
+    var letters = [];
+    for (var i = 0; i < 7; i++) letters.push(DOW_L[(weekStart() + i) % 7]);
+    var html = '<div class="heat"><div class="heat-labs">' + letters.map(function (l) { return "<span>" + l + "</span>"; }).join("") + '</div><div class="heat-grid" style="aspect-ratio:' + weeks + '/7">';
+    var cursor = start;
+    var guard = 0;
+    while (cursor <= end && guard < 30) {
+      guard += 1;
+      for (var d = 0; d < 7; d++) {
+        var day = addDays(cursor, d);
+        var future = day > TODAY;
+        var rate = future ? null : dayRate(habits, day);
+        var op = rate == null ? 0 : Math.max(rate === 0 ? 0.08 : 0.15, rate);
+        html += '<span class="heat-cell' + (future ? " future" : "") + '" title="' + esc(fmtShort(day) + (rate == null ? "" : " " + Math.round(rate * 100) + "%")) + '">';
+        if (!future && rate != null) html += '<i style="opacity:' + op.toFixed(2) + '"></i>';
+        html += "</span>";
+      }
+      cursor = addDays(cursor, 7);
+    }
+    html += "</div></div>";
+    return html;
+  }
+  function donutHtml(habits, map) {
+    var parts = [];
+    orderedCategories().forEach(function (c) {
+      var members = habits.filter(function (h) { return h.category === c.id; });
+      if (!members.length) return;
+      var hits = 0;
+      members.forEach(function (h) { hits += map[h.id] ? map[h.id].hits : 0; });
+      parts.push({ label: c.label, value: Math.max(hits, 0.001), color: CAT_COLOR[c.id] || "#94a3b8", n: members.length, hits: hits });
+    });
+    var total = parts.reduce(function (s, p) { return s + p.hits; }, 0);
+    var c = 2 * Math.PI * 15;
+    var off = 0;
+    var segs = parts.map(function (p) {
+      var frac = total ? p.hits / total : 1 / parts.length;
+      var len = Math.max(0, frac * c);
+      var el = '<circle cx="20" cy="20" r="15" fill="none" stroke="' + esc(p.color) + '" stroke-width="7" stroke-dasharray="' + len.toFixed(2) + " " + (c - len).toFixed(2) + '" stroke-dashoffset="' + (-off).toFixed(2) + '" transform="rotate(-90 20 20)"/>';
+      off += len;
+      return el;
+    }).join("");
+    var avg = 0;
+    habits.forEach(function (h) { avg += map[h.id] ? map[h.id].pct : 0; });
+    avg = habits.length ? avg / habits.length : 0;
+    var list = parts.map(function (p) {
+      return '<li><i style="background:' + esc(p.color) + '"></i><span class="nm">' + esc(p.label) + "</span><b>" + p.n + "</b></li>";
+    }).join("");
+    return '<div class="split"><div class="donut-wrap"><svg viewBox="0 0 40 40">' + segs + '</svg><strong>' + esc(formatPct(avg)) + '</strong></div><ul class="legend">' + list + "</ul></div>";
+  }
+  function dowTile(habits, bounds) {
+    var rates = [];
+    for (var i = 0; i < 7; i++) {
+      var dow = (weekStart() + i) % 7;
+      var acc = 0;
+      var n = 0;
+      eachDay(bounds.from, bounds.to > TODAY ? TODAY : bounds.to, function (d) {
+        if (d.getDay() !== dow) return;
+        var rate = dayRate(habits, d);
+        if (rate == null) return;
+        acc += rate;
+        n += 1;
+      });
+      rates.push({ dow: dow, rate: n ? acc / n : 0 });
+    }
+    var best = rates[0];
+    var worst = rates[0];
+    rates.forEach(function (r) {
+      if (r.rate > best.rate) best = r;
+      if (r.rate < worst.rate) worst = r;
+    });
+    var html = '<div class="dow">';
+    rates.forEach(function (r) {
+      html += '<div class="dow-col"><div class="dow-track"><i style="height:' + Math.max(2, r.rate * 100).toFixed(1) + '%"></i></div><span>' + DOW_L[r.dow] + "</span></div>";
+    });
+    html += '</div><div class="bestline"><span>Best ' + DOW[best.dow] + " " + Math.round(best.rate * 100) + '%</span><span>Worst ' + DOW[worst.dow] + " " + Math.round(worst.rate * 100) + "%</span></div>";
+    return html;
+  }
+  function trendHtml(habits) {
+    var lastFrom = addDays(TODAY, -6);
+    var prevFrom = addDays(TODAY, -13);
+    var prevTo = addDays(TODAY, -7);
+    var rows = habits.map(function (h) {
+      var a = rangeStats(h, lastFrom, TODAY).pct;
+      var b = rangeStats(h, prevFrom, prevTo).pct;
+      return { h: h, delta: a - b };
+    });
+    rows.sort(function (a, b) { return Math.abs(b.delta) - Math.abs(a.delta); });
+    rows = rows.slice(0, 6);
+    if (!rows.length) return '<p class="hint">No habits in view.</p>';
+    return '<div class="trend">' + rows.map(function (r) {
+      var up = r.delta >= 0;
+      var text = (up ? "+" : "") + Math.round(r.delta) + "%";
+      return '<div class="trend-row"><i class="dot" style="background:' + esc(habitColor(r.h)) + '"></i><span class="nm">' + esc(r.h.name) + '</span><span class="delta ' + (up ? "up" : "down") + '">' + text + "</span></div>";
+    }).join("") + "</div>";
+  }
+
+  function rowsHtml() {
+    var pack = statsBundle();
+    var cats = orderedCategories().filter(function (c) {
+      return visibleHabits().some(function (h) { return h.category === c.id; });
+    });
+    var html = '<div class="row-tools"><button type="button" class="text-btn" data-act="groups" data-open="1">Open all</button><button type="button" class="text-btn" data-act="groups" data-open="0">Close all</button><span class="hint">' + visibleHabits().length + " habits · " + esc(rangeLabel(store.settings.defaultRange)) + "</span></div>";
+    cats.forEach(function (c) {
+      var members = sortList(visibleHabits().filter(function (h) { return h.category === c.id; }), pack.map);
+      var avg = 0;
+      members.forEach(function (h) { avg += pack.map[h.id].pct; });
+      avg = members.length ? avg / members.length : 0;
+      var open = store.openGroups[c.id] !== false;
+      html += '<section class="group"><button type="button" class="group-h" data-act="toggle-group" data-cat="' + esc(c.id) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+        '<span class="chev">' + (open ? "▾" : "▸") + '</span><i class="dot" style="background:' + esc(CAT_COLOR[c.id] || "#94a3b8") + '"></i>' +
+        '<span class="gname">' + esc(c.label) + "</span>" +
+        '<span class="gmeta">' + members.length + " · " + esc(formatPct(avg)) + "</span>" +
+        '<span class="gbar" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, avg)).toFixed(0) + '%"></i></span></button>';
+      if (open) {
+        members.forEach(function (h) {
+          var s = pack.map[h.id];
+          var exp = store.expanded.indexOf(h.id) >= 0;
+          html += '<div class="' + (h.pinned ? "is-pinned" : "") + '"><button type="button" class="hrow" data-act="toggle-row" data-id="' + esc(h.id) + '" aria-expanded="' + (exp ? "true" : "false") + '">' +
+            '<i class="dot" style="background:' + esc(habitColor(h)) + '"></i>' +
+            '<span class="nm">' + esc(h.name) + "</span>" +
+            sparkSvg(s.series, habitColor(h)) +
+            '<span class="hmeta">' + s.streak + "d · " + esc(formatPct(s.pct)) + " · " + esc(formatValue(h, s.last)) + "</span></button>";
+          if (exp) html += expandedHtml(h, s);
+          html += "</div>";
+        });
+      }
+      html += "</section>";
+    });
+    if (!cats.length) html += '<p class="hint">Nothing to show. Turn categories back on in settings, or show hidden habits.</p>';
+    return html;
+  }
+  function expandedHtml(habit, s) {
+    var plot = {
+      habitIds: [habit.id],
+      categoryId: "",
+      chart: habit.type === "yesno" ? "bar" : "line",
+      range: store.settings.defaultRange,
+      bucket: "day",
+      agg: habit.type === "yesno" ? "pct" : "avg",
+      smooth: false,
+      compare: false,
+      stacked: false,
+      goal: ""
+    };
+    var cursor = ui.months[habit.id] || { y: TODAY.getFullYear(), m: TODAY.getMonth() };
+    var html = '<div class="exp"><div class="exp-stats">' +
+      "<span>Streak <b>" + s.streak + "</b></span>" +
+      "<span>Best <b>" + s.best + "</b></span>" +
+      "<span>Done <b>" + esc(formatPct(s.pct)) + "</b></span>" +
+      "<span>Avg <b>" + esc(formatNum(s.avg)) + "</b></span>" +
+      "<span>Logged <b>" + s.logged + "/" + s.scheduled + "</b></span>" +
+      "<span>Last <b>" + esc(formatValue(habit, s.last)) + "</b></span></div>";
+    if (store.settings.showNotes) {
+      var notes = notesFor(habit, 4);
+      if (notes.length) {
+        html += '<ul class="notes">' + notes.map(function (n) {
+          return "<li><time>" + esc(fmtShort(parseIso(n.iso) || TODAY)) + "</time><span>" + esc(n.text) + "</span></li>";
+        }).join("") + "</ul>";
+      }
+    }
+    html += monthHtml(habit, cursor.y, cursor.m);
+    html += chartHtml(plot, false);
+    html += "</div>";
+    return html;
+  }
+  function notesFor(habit, limit) {
+    var idx = ensureIndex();
+    if (!idx || !idx.notes[habit.id]) return [];
+    return Object.keys(idx.notes[habit.id]).sort().reverse().slice(0, limit).map(function (iso) {
+      return { iso: iso, text: idx.notes[habit.id][iso] };
+    });
+  }
+  function monthHtml(habit, y, m) {
+    var first = new Date(y, m, 1);
+    var padN = (first.getDay() - weekStart() + 7) % 7;
+    var days = new Date(y, m + 1, 0).getDate();
+    var letters = [];
+    for (var i = 0; i < 7; i++) letters.push(DOW_L[(weekStart() + i) % 7]);
+    var max = 1;
+    for (var d = 1; d <= days; d++) {
+      var v = lookup(habit.id, isoOf(new Date(y, m, d)));
+      var mv = v == null ? 0 : Math.abs(metric(habit, v) || 0);
+      if (mv > max) max = mv;
+    }
+    var html = '<div class="cal-nav"><button type="button" data-act="month" data-id="' + esc(habit.id) + '" data-dir="-1" aria-label="Previous month">‹</button><span>' + MON[m] + " " + y + '</span><button type="button" data-act="month" data-id="' + esc(habit.id) + '" data-dir="1" aria-label="Next month">›</button></div><div class="cal">';
+    letters.forEach(function (l) { html += '<span class="cal-dow">' + l + "</span>"; });
+    for (var p = 0; p < padN; p++) html += '<span class="cal-cell out"></span>';
+    for (var day = 1; day <= days; day++) {
+      var date = new Date(y, m, day);
+      var iso = isoOf(date);
+      var value = lookup(habit.id, iso);
+      var excluded = isExcluded(habit, date);
+      var op = 0;
+      if (!excluded && value != null) {
+        if (habit.type === "yesno") op = value >= 1 ? 0.9 : 0.2;
+        else op = Math.max(0.15, Math.min(1, Math.abs(metric(habit, value) || 0) / max));
+      }
+      var idx = ensureIndex();
+      var note = idx && idx.notes[habit.id] && idx.notes[habit.id][iso];
+      var title = fmtShort(date) + ": " + (excluded ? "skipped" : formatValue(habit, value)) + (note ? " — " + note : "");
+      html += '<span class="cal-cell" title="' + esc(title) + '">';
+      if (op) html += '<i style="opacity:' + op.toFixed(2) + '"></i>';
+      html += "<b>" + day + "</b></span>";
+    }
+    html += "</div>";
+    return html;
+  }
+
+  function plotsHtml() {
+    var pane = ui.plotPane === "mine" ? "mine" : "build";
+    var html = '<div class="plot-switch" role="tablist">' +
+      '<button type="button" class="text-btn" data-act="plot-pane" data-pane="build" aria-selected="' + (pane === "build" ? "true" : "false") + '">Builder</button>' +
+      '<button type="button" class="text-btn" data-act="plot-pane" data-pane="mine" aria-selected="' + (pane === "mine" ? "true" : "false") + '">My plots</button></div>';
+    if (pane === "mine") html += mineHtml();
+    else html += builderHtml();
+    return html;
+  }
+  function builderHtml() {
+    var draft = ui.draft || blankDraft();
+    ui.draft = draft;
+    var habits = visibleHabits();
+    var cats = orderedCategories();
+    function opt(value, label, current) {
+      return '<option value="' + esc(value) + '"' + (String(current) === String(value) ? " selected" : "") + ">" + esc(label) + "</option>";
+    }
+    var html = '<div class="plot-layout"><form id="plotForm" class="tile" autocomplete="off">';
+    html += '<label class="field"><span>Name</span><input name="name" type="text" maxlength="60" value="' + esc(draft.name) + '" placeholder="Morning walk"></label>';
+    html += '<label class="field"><span>Chart</span><select name="chart">';
+    CHARTS.forEach(function (c) { html += opt(c, CHART_LABEL[c], draft.chart); });
+    html += "</select></label>";
+    html += '<label class="field"><span>Range</span><select name="range">';
+    [["7", "7 days"], ["30", "30 days"], ["90", "90 days"], ["365", "1 year"], ["all", "All"], ["custom", "Custom"]].forEach(function (pair) {
+      html += opt(pair[0], pair[1], draft.range);
+    });
+    html += "</select></label>";
+    html += '<div id="customDates"' + (draft.range === "custom" ? "" : " hidden") + '><label class="field"><span>From</span><input name="from" type="date" value="' + esc(draft.from || "") + '"></label><label class="field"><span>To</span><input name="to" type="date" value="' + esc(draft.to || "") + '"></label></div>';
+    html += '<label class="field"><span>Bucket</span><select name="bucket">' + opt("day", "Daily", draft.bucket) + opt("week", "Weekly", draft.bucket) + opt("month", "Monthly", draft.bucket) + "</select></label>";
+    html += '<label class="field"><span>Aggregate</span><select name="agg">' + opt("avg", "Average", draft.agg) + opt("sum", "Sum", draft.agg) + opt("pct", "% done", draft.agg) + "</select></label>";
+    html += '<label class="field"><span>Whole category</span><select name="categoryId">' + opt("", "Pick habits below", draft.categoryId);
+    cats.forEach(function (c) { html += opt(c.id, c.label, draft.categoryId); });
+    html += "</select></label>";
+    html += '<div class="checks">';
+    habits.forEach(function (h) {
+      var on = draft.categoryId ? h.category === draft.categoryId : (draft.habitIds || []).indexOf(h.id) >= 0;
+      html += '<label class="check"><input type="checkbox" name="habit" value="' + esc(h.id) + '" data-cat="' + esc(h.category) + '"' + (on ? " checked" : "") + '><i class="dot" style="background:' + esc(habitColor(h)) + '"></i><span class="nm">' + esc(h.name) + "</span></label>";
+    });
+    html += "</div>";
+    html += '<div class="opts"><label><input type="checkbox" name="smooth"' + (draft.smooth ? " checked" : "") + "> Smooth</label>";
+    html += '<label><input type="checkbox" name="compare"' + (draft.compare ? " checked" : "") + "> Compare previous</label>";
+    html += '<label><input type="checkbox" name="stacked"' + (draft.stacked ? " checked" : "") + "> Stacked</label>";
+    html += '<label>Goal <input name="goal" type="number" inputmode="decimal" step="any" value="' + esc(draft.goal === 0 || draft.goal ? draft.goal : "") + '"></label></div>';
+    html += '<div class="form-actions"><button type="submit" class="solid-btn">' + (ui.editingId ? "Update plot" : "Save plot") + '</button><button type="button" class="text-btn" data-act="new-plot">New</button></div>';
+    html += '</form><div class="plot-stage tile" id="plotPreview"></div></div>';
+    return html;
+  }
+  function readDraftFromForm() {
+    var form = document.getElementById("plotForm");
+    if (!form) return ui.draft || blankDraft();
+    var ids = [];
+    form.querySelectorAll('input[name="habit"]:checked').forEach(function (box) { ids.push(box.value); });
+    var data = {
+      id: ui.editingId || (ui.draft && ui.draft.id) || "",
+      name: form.name.value,
+      habitIds: ids,
+      categoryId: form.categoryId.value,
+      chart: form.chart.value,
+      range: form.range.value,
+      from: form.from ? form.from.value : "",
+      to: form.to ? form.to.value : "",
+      bucket: form.bucket.value,
+      agg: form.agg.value,
+      smooth: form.smooth.checked,
+      goal: form.goal.value,
+      compare: form.compare.checked,
+      stacked: form.stacked.checked,
+      pinned: ui.draft ? !!ui.draft.pinned : false
+    };
+    ui.draft = data;
+    return data;
+  }
+  function paintPreview() {
+    var host = document.getElementById("plotPreview");
+    if (!host) return;
+    var draft = readDraftFromForm();
+    var plot = sanitizePlot(draft);
+    host.innerHTML = "<h3>Preview</h3>" + chartHtml(plot, false);
+  }
+  function mineHtml() {
+    if (!store.plots.length) return '<p class="hint">No saved plots yet. Build one and it stays on this phone.</p>';
+    var html = '<div class="plot-grid">';
+    store.plots.forEach(function (p, i) {
+      html += '<article class="tile plot-card"><div class="tile-head"><h3>' + esc(p.name) + "</h3></div>" +
+        '<p class="s">' + esc(CHART_LABEL[p.chart] || "") + " · " + esc(rangeLabel(p.range)) + (p.pinned ? " · pinned" : "") + "</p>" +
+        chartHtml(p, true) +
+        '<div class="card-acts">' +
+        '<button type="button" data-act="pin" data-id="' + esc(p.id) + '"' + (p.pinned ? ' class="is-on"' : "") + ">" + (p.pinned ? "Pinned" : "Pin") + "</button>" +
+        '<button type="button" data-act="edit" data-id="' + esc(p.id) + '">Edit</button>' +
+        '<button type="button" data-act="dup" data-id="' + esc(p.id) + '">Duplicate</button>' +
+        '<button type="button" data-act="move" data-id="' + esc(p.id) + '" data-dir="-1"' + (i === 0 ? " disabled" : "") + ">Up</button>" +
+        '<button type="button" data-act="move" data-id="' + esc(p.id) + '" data-dir="1"' + (i === store.plots.length - 1 ? " disabled" : "") + ">Down</button>" +
+        '<button type="button" data-act="delete" data-id="' + esc(p.id) + '">' + (ui.armDelete === p.id ? "Confirm" : "Delete") + "</button>" +
+        "</div></article>";
+    });
+    html += "</div>";
+    return html;
+  }
+
+  function settingsHtml() {
+    var s = store.settings;
+    function sel(name, options) {
+      var html = '<label class="field"><span>' + esc(options.label) + '</span><select data-setting="' + name + '">';
+      options.items.forEach(function (item) {
+        html += '<option value="' + esc(item[0]) + '"' + (String(s[name]) === String(item[0]) ? " selected" : "") + ">" + esc(item[1]) + "</option>";
+      });
+      return html + "</select></label>";
+    }
+    var html = '<div class="sheet-head"><h2 id="settingsTitle">Settings</h2><button type="button" class="text-btn" data-act="close-settings">Close</button></div>';
+    html += "<h3>Look</h3>";
+    html += sel("theme", { label: "Theme", items: [["lab", "Style Lab"], ["current", "Current"], ["ink", "Ink"], ["night", "Night"], ["field", "Field"]] });
+    html += sel("density", { label: "Density", items: [["compact", "Compact"], ["ultra", "Ultra"]] });
+    html += sel("weekStart", { label: "Week starts", items: [["0", "Sunday"], ["1", "Monday"]] });
+    html += sel("defaultRange", { label: "Default range", items: [["7", "7 days"], ["30", "30 days"], ["90", "90 days"], ["365", "1 year"], ["all", "All"]] });
+    html += sel("sort", { label: "Sort habits", items: [["category", "Category"], ["name", "Name"], ["streak", "Streak"], ["pct", "% done"]] });
+    html += sel("numberFormat", { label: "Numbers", items: [["compact", "Compact"], ["full", "Full"]] });
+    html += '<label class="check"><input type="checkbox" data-setting="showHidden"' + (s.showHidden ? " checked" : "") + "> Show hidden habits</label>";
+    html += '<label class="check"><input type="checkbox" data-setting="showNotes"' + (s.showNotes ? " checked" : "") + "> Show notes</label>";
+    html += "<h3>Categories</h3>";
+    if (!hasJournal()) html += '<p class="hint">Import habits to choose categories.</p>';
+    else {
+      html += '<div class="cat-list">';
+      orderedCategories().forEach(function (c) {
+        html += '<label class="check"><input type="checkbox" data-cat-toggle="' + esc(c.id) + '"' + (catOn(c.id) ? " checked" : "") + ">" + esc(c.label) + "</label>";
+      });
+      html += "</div>";
+    }
+    html += "<h3>Data</h3>";
+    html += '<p class="hint">Re-import replaces the habits stored in Habits 2.0. Habit Journal on this phone is never written.</p>';
+    html += '<label class="solid-btn">Replace with JSON file<input id="replaceFile" type="file" accept=".json,application/json,text/plain" hidden></label>';
+    html += '<textarea id="settingsPaste" placeholder="Paste JSON to replace" spellcheck="false"></textarea>';
+    html += '<button type="button" class="ghost-btn" data-act="paste-import" data-from="settingsPaste" style="width:100%;margin-top:4px">Replace with pasted JSON</button>';
+    html += '<button type="button" class="text-btn" data-act="export-own" style="margin-top:4px">Export Habits 2.0 JSON</button>';
+    html += '<button type="button" class="text-btn" data-act="clear-arm" style="margin-top:4px">' + (ui.armClear ? "Confirm clear" : "Clear data") + "</button>";
+    return html;
+  }
+
+  function syncChrome() {
+    var views = document.getElementById("views");
+    if (views) views.hidden = !hasJournal();
+    document.querySelectorAll("[data-view]").forEach(function (btn) {
+      btn.setAttribute("aria-selected", btn.getAttribute("data-view") === ui.view ? "true" : "false");
+    });
+    var line = document.getElementById("sourceLine");
+    if (!line) return;
+    if (!hasJournal()) line.textContent = "No habits yet";
+    else line.textContent = "Imported · " + store.journal.habits.length + " habits · " + rangeLabel(store.settings.defaultRange);
+  }
+  function renderMain(opts) {
+    var keep = opts && opts.keepScroll;
+    var y = keep ? window.scrollY : 0;
+    var main = document.getElementById("main");
+    if (!hasJournal()) main.innerHTML = emptyHtml();
+    else if (ui.view === "rows") main.innerHTML = rowsHtml();
+    else if (ui.view === "plots") main.innerHTML = plotsHtml();
+    else main.innerHTML = bentoHtml();
+    if (ui.view === "plots" && ui.plotPane !== "mine" && hasJournal()) paintPreview();
+    window.scrollTo(0, keep ? y : 0);
+  }
+  function render() {
+    applyLook();
+    syncChrome();
+    renderMain();
+    if (ui.settingsOpen) {
+      var panel = document.querySelector(".sheet-panel");
+      if (panel) panel.innerHTML = settingsHtml();
+      document.getElementById("settings").hidden = false;
+    }
+  }
+  function openSettings() {
+    ui.settingsOpen = true;
+    var panel = document.querySelector(".sheet-panel");
+    panel.innerHTML = settingsHtml();
+    document.getElementById("settings").hidden = false;
+  }
+  function closeSettings() {
+    ui.settingsOpen = false;
+    ui.armClear = false;
+    document.getElementById("settings").hidden = true;
+  }
+
+  function parseJsonText(text) {
+    return JSON.parse(String(text || "").replace(/^\uFEFF/, "").trim());
+  }
+  function extractImport(parsed) {
+    if (!parsed || typeof parsed !== "object") return {};
+    var unified = parsed.format === "cursor-apps-backup" && parsed.apps && typeof parsed.apps === "object";
+    if (!unified && window.AppsBackup && AppsBackup.isUnifiedBackup && AppsBackup.isUnifiedBackup(parsed)) unified = true;
+    if (unified) {
+      var apps = parsed.apps || {};
+      var hj = apps["habit-journal"];
+      var own = apps["habits-2"];
+      var journal = null;
+      if (hj && Array.isArray(hj.habits)) journal = hj;
+      else if (own && own.journal && Array.isArray(own.journal.habits)) journal = own.journal;
+      else if (own && Array.isArray(own.habits)) journal = own;
+      return { journal: journal, own: own && own.app === "habits-2" ? own : (own && own.settings ? own : null) };
+    }
+    if (parsed.app === "habits-2") return { journal: parsed.journal || null, own: parsed };
+    if (Array.isArray(parsed.habits)) return { journal: parsed, own: null };
+    return {};
+  }
+  function importParsed(parsed) {
+    var found = extractImport(parsed);
+    var own = found.own;
+    var journalRaw = found.journal || (own && own.journal) || null;
+    var journal = journalRaw ? normalizeJournal(journalRaw) : null;
+    if (!journal) {
+      toast("No habits in that file");
+      return;
+    }
+    if (own && own.settings && typeof own.settings === "object") {
+      store.settings = Object.assign(defaultSettings(), own.settings);
+      if (Array.isArray(own.plots)) store.plots = own.plots;
+      if (own.openGroups && typeof own.openGroups === "object") store.openGroups = own.openGroups;
+      if (Array.isArray(own.expanded)) store.expanded = own.expanded;
+    }
+    store.journal = journal;
+    bumpIndex();
+    ui.view = store.settings.view || "bento";
+    ui.draft = null;
+    ui.editingId = null;
+    persist();
+    closeSettings();
+    toast("Imported " + store.journal.habits.length + " habits");
+    render();
+  }
+  function readFile(file) {
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try { importParsed(parseJsonText(reader.result)); }
+      catch (e) { toast("That file is not JSON"); }
+    };
+    reader.onerror = function () { toast("Couldn't read that file"); };
+    reader.readAsText(file);
+  }
+  function clearData() {
+    store.journal = null;
+    store.plots = [];
+    store.openGroups = {};
+    store.expanded = [];
+    ui.draft = null;
+    ui.editingId = null;
+    ui.months = {};
+    bumpIndex();
+    persist();
+    closeSettings();
+    toast("Cleared");
+    render();
+  }
+  function exportOwn() {
+    var blob = new Blob([JSON.stringify(payload(), null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "habits-2.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function savePlotFromForm() {
+    var draft = readDraftFromForm();
+    if (!String(draft.name || "").trim()) { toast("Name the plot"); return; }
+    var plot = sanitizePlot(draft);
+    var habits = resolvePlotHabits(plot);
+    if (plot.chart === "scatter" && habits.length < 2) { toast("Scatter needs two habits"); return; }
+    if (!habits.length) { toast("Pick a habit or a category"); return; }
+    if (ui.editingId) {
+      var at = -1;
+      store.plots.forEach(function (p, i) { if (p.id === ui.editingId) at = i; });
+      plot.id = ui.editingId;
+      if (at >= 0) {
+        plot.pinned = store.plots[at].pinned;
+        store.plots[at] = plot;
+      } else store.plots.push(plot);
+    } else {
+      plot.id = uid();
+      plot.pinned = false;
+      store.plots.push(plot);
+      ui.editingId = plot.id;
+      ui.draft.id = plot.id;
+    }
+    if (store.plots.length > 40) store.plots = store.plots.slice(store.plots.length - 40);
+    persist();
+    toast("Saved");
+    var btn = document.querySelector("#plotForm button[type=submit]");
+    if (btn) btn.textContent = "Update plot";
+  }
+  function findPlot(id) {
+    for (var i = 0; i < store.plots.length; i++) if (store.plots[i].id === id) return store.plots[i];
+    return null;
+  }
+
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!t) {
+      if (e.target.id === "settings") closeSettings();
+      return;
+    }
+    var act = t.getAttribute("data-act");
+    if (act === "settings") { openSettings(); return; }
+    if (act === "close-settings") { closeSettings(); return; }
+    if (act === "view") {
+      ui.view = t.getAttribute("data-view") || "bento";
+      store.settings.view = ui.view;
+      persist();
+      render();
+      return;
+    }
+    if (act === "paste-import") {
+      var box = document.getElementById(t.getAttribute("data-from"));
+      try { importParsed(parseJsonText(box ? box.value : "")); }
+      catch (err) { toast("That paste is not JSON"); }
+      return;
+    }
+    if (act === "export-own") { exportOwn(); return; }
+    if (act === "clear-arm") {
+      if (ui.armClear) { clearData(); return; }
+      ui.armClear = true;
+      t.textContent = "Confirm clear";
+      setTimeout(function () {
+        ui.armClear = false;
+        if (t.isConnected && ui.settingsOpen) t.textContent = "Clear data";
+      }, 2500);
+      return;
+    }
+    if (act === "groups") {
+      var open = t.getAttribute("data-open") === "1";
+      orderedCategories().forEach(function (c) { store.openGroups[c.id] = open; });
+      persist();
+      renderMain({ keepScroll: true });
+      syncChrome();
+      return;
+    }
+    if (act === "toggle-group") {
+      var cat = t.getAttribute("data-cat");
+      store.openGroups[cat] = store.openGroups[cat] === false;
+      persist();
+      renderMain({ keepScroll: true });
+      return;
+    }
+    if (act === "toggle-row") {
+      var id = t.getAttribute("data-id");
+      var idx = store.expanded.indexOf(id);
+      if (idx >= 0) store.expanded.splice(idx, 1);
+      else store.expanded.push(id);
+      persist();
+      renderMain({ keepScroll: true });
+      return;
+    }
+    if (act === "month") {
+      var hid = t.getAttribute("data-id");
+      var dir = parseInt(t.getAttribute("data-dir"), 10) || 0;
+      var cur = ui.months[hid] || { y: TODAY.getFullYear(), m: TODAY.getMonth() };
+      var next = new Date(cur.y, cur.m + dir, 1);
+      ui.months[hid] = { y: next.getFullYear(), m: next.getMonth() };
+      renderMain({ keepScroll: true });
+      return;
+    }
+    if (act === "plot-pane") {
+      ui.plotPane = t.getAttribute("data-pane") === "mine" ? "mine" : "build";
+      renderMain({ keepScroll: false });
+      return;
+    }
+    if (act === "new-plot") {
+      ui.editingId = null;
+      ui.draft = blankDraft();
+      ui.plotPane = "build";
+      renderMain();
+      return;
+    }
+    if (act === "pin") {
+      var plot = findPlot(t.getAttribute("data-id"));
+      if (!plot) return;
+      plot.pinned = !plot.pinned;
+      persist();
+      renderMain({ keepScroll: true });
+      return;
+    }
+    if (act === "edit") {
+      var edit = findPlot(t.getAttribute("data-id"));
+      if (!edit) return;
+      ui.editingId = edit.id;
+      ui.draft = Object.assign({}, edit, { goal: edit.goal == null ? "" : edit.goal });
+      ui.plotPane = "build";
+      renderMain();
+      return;
+    }
+    if (act === "dup") {
+      var src = findPlot(t.getAttribute("data-id"));
+      if (!src) return;
+      var copy = Object.assign({}, src, { id: uid(), name: (src.name + " copy").slice(0, 60), pinned: false, habitIds: (src.habitIds || []).slice() });
+      var at = store.plots.indexOf(src);
+      store.plots.splice(at + 1, 0, copy);
+      persist();
+      renderMain({ keepScroll: true });
+      toast("Duplicated");
+      return;
+    }
+    if (act === "move") {
+      var mid = t.getAttribute("data-id");
+      var dir = parseInt(t.getAttribute("data-dir"), 10) || 0;
+      var from = -1;
+      store.plots.forEach(function (p, i) { if (p.id === mid) from = i; });
+      var to = from + dir;
+      if (from < 0 || to < 0 || to >= store.plots.length) return;
+      var moved = store.plots[from];
+      store.plots.splice(from, 1);
+      store.plots.splice(to, 0, moved);
+      persist();
+      renderMain({ keepScroll: true });
+      return;
+    }
+    if (act === "delete") {
+      var did = t.getAttribute("data-id");
+      if (ui.armDelete !== did) {
+        ui.armDelete = did;
+        renderMain({ keepScroll: true });
+        setTimeout(function () {
+          if (ui.armDelete === did) { ui.armDelete = ""; renderMain({ keepScroll: true }); }
+        }, 2500);
+        return;
+      }
+      store.plots = store.plots.filter(function (p) { return p.id !== did; });
+      if (ui.editingId === did) { ui.editingId = null; ui.draft = blankDraft(); }
+      ui.armDelete = "";
+      persist();
+      renderMain({ keepScroll: true });
+      toast("Deleted");
+    }
+  });
+
+  document.addEventListener("change", function (e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.id === "importFile" || t.id === "replaceFile") {
+      var file = t.files && t.files[0];
+      t.value = "";
+      if (file) readFile(file);
+      return;
+    }
+    if (t.hasAttribute("data-setting")) {
+      var key = t.getAttribute("data-setting");
+      if (t.type === "checkbox") store.settings[key] = !!t.checked;
+      else if (key === "weekStart") store.settings.weekStart = parseInt(t.value, 10) === 1 ? 1 : 0;
+      else store.settings[key] = t.value;
+      persist();
+      applyLook();
+      syncChrome();
+      renderMain({ keepScroll: true });
+      return;
+    }
+    if (t.hasAttribute("data-cat-toggle")) {
+      var cid = t.getAttribute("data-cat-toggle");
+      if (t.checked) delete store.settings.categories[cid];
+      else store.settings.categories[cid] = false;
+      persist();
+      renderMain({ keepScroll: true });
+      return;
+    }
+    if (t.closest && t.closest("#plotForm")) {
+      if (t.name === "categoryId") {
+        var form = document.getElementById("plotForm");
+        form.querySelectorAll('input[name="habit"]').forEach(function (box) {
+          box.checked = t.value && box.getAttribute("data-cat") === t.value;
+        });
+      } else if (t.name === "habit") {
+        var form2 = document.getElementById("plotForm");
+        if (form2 && form2.categoryId) form2.categoryId.value = "";
+      } else if (t.name === "range") {
+        var custom = document.getElementById("customDates");
+        if (custom) custom.hidden = t.value !== "custom";
+      }
+      paintPreview();
+    }
+  });
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (!t || !t.closest || !t.closest("#plotForm")) return;
+    if (t.name === "goal" || t.name === "from" || t.name === "to" || t.name === "name") paintPreview();
+  });
+  document.addEventListener("submit", function (e) {
+    if (e.target && e.target.id === "plotForm") {
+      e.preventDefault();
+      savePlotFromForm();
+    }
+  });
+  document.addEventListener("dragover", function (e) {
+    if (e.target.closest && e.target.closest("#empty, .sheet-panel")) {
+      e.preventDefault();
+      var zone = e.target.closest("#empty, .sheet-panel");
+      if (zone) zone.classList.add("drop-on");
+    }
+  });
+  document.addEventListener("dragleave", function (e) {
+    var zone = e.target.closest && e.target.closest("#empty, .sheet-panel");
+    if (zone) zone.classList.remove("drop-on");
+  });
+  document.addEventListener("drop", function (e) {
+    var zone = e.target.closest && e.target.closest("#empty, .sheet-panel");
+    if (!zone) return;
+    e.preventDefault();
+    zone.classList.remove("drop-on");
+    var file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (file) readFile(file);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && ui.settingsOpen) closeSettings();
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key === "style-lab-v1" && (store.settings.theme || "lab") === "lab") applyLook();
+  });
+
+  render();
+  window.Habits2 = {
+    key: KEY,
+    hasJournal: hasJournal,
+    importParsed: importParsed
+  };
+})();

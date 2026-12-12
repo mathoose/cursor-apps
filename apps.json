@@ -35,6 +35,9 @@
           "habit-journal-v1"
         ]
       },
+      "habits-2": {
+        "storageKey": "habits-2-v1"
+      },
       "step-target": {
         "storageKey": "step-target-v1"
       },
@@ -172,6 +175,12 @@
       "name": "Habit Journal",
       "subtitle": "Bullet-style dots",
       "storageKey": "habit-journal-v2"
+    },
+    {
+      "id": "habits-2",
+      "name": "Habits 2.0",
+      "subtitle": "Bento, rows, and plots",
+      "storageKey": "habits-2-v1"
     },
     {
       "id": "step-target",
