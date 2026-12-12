@@ -151,3 +151,8 @@ for (const w of [320, 390]) {
   assert.ok(card >= 92, w + "px printer card " + card.toFixed(0) + "px");
 }
 console.log("v9 smoke ok");
+
+// Ready cards: instruction pages + slice photos strip read from raw (v10)
+assert.match(ready, /raw\.instruction_pages/, "ready card reads instruction pages");
+assert.match(ready, /raw\.slice_photos/, "ready card reads slice photos");
+assert.match(ready, /doc-strip/, "doc strip rendered");
