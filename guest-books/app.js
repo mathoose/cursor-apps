@@ -56,7 +56,8 @@
   });
 
   main.addEventListener("click", function (event) {
-    var opener = event.target.closest("[data-open]");
+    if (event.target.closest(".row-actions a")) return;
+    var opener = event.target.closest("[data-save]") ? null : event.target.closest("[data-open]");
     if (opener) {
       var id = opener.getAttribute("data-open");
       openId = openId === id ? "" : id;
@@ -267,17 +268,18 @@
     var open = openId === book.id;
     return (
       '<article class="book book-collapsed' + (open ? " is-open" : "") + '" data-title="' + esc(book.title) + '">' +
-        '<button type="button" class="book-summary" data-open="' + esc(book.id) + '" aria-expanded="' + (open ? "true" : "false") + '">' +
+        '<div class="book-summary" data-open="' + esc(book.id) + '" role="button" tabindex="0" aria-expanded="' + (open ? "true" : "false") + '">' +
           coverHtml(book) +
           '<span class="book-summary-text">' +
             '<span class="book-summary-title">' + esc(book.title) + "</span>" +
             '<span class="book-summary-author">' + esc(book.author) + "</span>" +
+            '<span class="row-actions">' + actionLinks(book) + '<button type="button" class="fav" data-save="' + esc(book.id) + '" aria-pressed="' + !!state.saved[book.id] + '" aria-label="Favorite ' + esc(book.title) + '">' + (state.saved[book.id] ? "★" : "☆") + "</button></span>" +
           "</span>" +
           '<span class="book-summary-end">' +
             (state.saved[book.id] ? '<span class="saved-mark">Saved</span>' : "") +
             '<span class="chevron" aria-hidden="true"></span>' +
           "</span>" +
-        "</button>" +
+        "</div>" +
         (open ? '<div class="book-detail">' + detailHtml(book) + "</div>" : "") +
       "</article>"
     );
