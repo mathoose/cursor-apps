@@ -932,3 +932,9 @@ main { padding: 3px 8px 0; }
 .closed-text { display: flex; flex-direction: column; gap: 1px; padding: 3px 0; white-space: normal; }
 .closed-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .closed-note { font-size: 0.76rem; font-weight: 600; text-decoration: none; opacity: 0.85; overflow-wrap: anywhere; }
+
+/* Jot v10: matrix shows every open jot; category tag on each chip */
+.mcard-meta { display: flex; align-items: center; gap: 4px; margin-top: 3px; font-size: 0.68rem; font-weight: 700; }
+.mcard-dot { width: 9px; height: 9px; flex-shrink: 0; border-radius: 2px; }
+.filter-row { gap: 4px; margin-bottom: 4px; padding-top: 1px; padding-bottom: 2px; }
+.filter-chip { padding: 4px 8px; font-size: 0.8rem; }

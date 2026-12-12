@@ -98,7 +98,8 @@
       reminderShortcut: cleanText(src.reminderShortcut, 60) || DEFAULT_SETTINGS.reminderShortcut,
       timerReady: src.timerReady === true,
       reminderReady: src.reminderReady === true,
-      // "all", "inbox" or a list id. A list that has since been deleted is treated as "all" when it is read.
+      // "all", "uncategorized", "folder:<id>" or "list:<id>". Legacy "inbox"
+      // and bare list ids migrate on read; a deleted target reads as "all".
       matrixFilter: typeof src.matrixFilter === "string" && src.matrixFilter ? src.matrixFilter.slice(0, 80) : DEFAULT_SETTINGS.matrixFilter,
     };
   }
@@ -279,22 +280,75 @@
     });
   }
 
-  /** "all", "inbox" or the id of a list that still exists. */
+  /**
+   * Canonical matrix filter: "all", "uncategorized", "folder:<id|todo>" or
+   * "list:<id>". Legacy saved values migrate: "inbox" (the removed tab) is
+   * now Uncategorized, and a bare list id is that list. Deleted targets
+   * fall back to "all" so nothing silently disappears.
+   */
   function matrixFilter(state, filter) {
-    if (filter === "inbox") return "inbox";
-    return validListId(state, filter) || "all";
+    if (filter === "uncategorized" || filter === "inbox") return "uncategorized";
+    if (typeof filter === "string" && filter.indexOf("folder:") === 0) {
+      var folderId = filter.slice("folder:".length);
+      return folderId === TODO_FOLDER_ID || findFolder(state, folderId) ? "folder:" + folderId : "all";
+    }
+    if (typeof filter === "string" && filter.indexOf("list:") === 0) {
+      var listId = filter.slice("list:".length);
+      return findList(state, listId) ? "list:" + listId : "all";
+    }
+    if (filter && findList(state, filter)) return "list:" + filter;
+    return "all";
   }
 
-  /** Lines not yet checked off, grouped by importance for the matrix. */
-  function matrixItems(state, filter) {
+  /** Filter chips for the matrix: All, Uncategorized, To do, categories, lists. */
+  function matrixCategories(state) {
+    var cats = [
+      { id: "all", name: "All" },
+      { id: "uncategorized", name: "Uncategorized" },
+      { id: "folder:" + TODO_FOLDER_ID, name: "To do" },
+    ];
+    state.folders.forEach(function (f) { cats.push({ id: "folder:" + f.id, name: f.name }); });
+    state.lists.forEach(function (l) { cats.push({ id: "list:" + l.id, name: l.name }); });
+    return cats;
+  }
+
+  /**
+   * Every open jot, grouped by importance: Board stickies (any category or
+   * loose) AND list lines (any list or uncategorized). Closed stickies and
+   * checked lines are excluded. Entries carry kind + category tag so the
+   * matrix can open the right sheet for each.
+   */
+  function matrixEntries(state, filter) {
     var scope = matrixFilter(state, filter);
     var groups = { 3: [], 2: [], 1: [], 0: [] };
+    function push(entry) {
+      if (scope !== "all" && entry.categoryId !== scope) return;
+      groups[cleanPriority(entry.priority)].push(entry);
+    }
+    state.notes.forEach(function (n) {
+      if (n.closedAt) return;
+      var folder = n.folderId && n.folderId !== TODO_FOLDER_ID ? findFolder(state, n.folderId) : null;
+      push({
+        kind: "note", id: n.id, text: n.text, priority: cleanPriority(n.priority), color: n.color,
+        categoryId: n.folderId ? "folder:" + n.folderId : "uncategorized",
+        categoryName: n.folderId === TODO_FOLDER_ID ? "To do" : folder ? folder.name : "Uncategorized",
+      });
+    });
     state.items.forEach(function (it) {
       if (it.done) return;
-      if (scope === "inbox" ? it.listId : scope !== "all" && it.listId !== scope) return;
-      groups[it.priority].push(it);
+      var list = it.listId ? findList(state, it.listId) : null;
+      push({
+        kind: "item", id: it.id, text: it.text, priority: cleanPriority(it.priority),
+        categoryId: list ? "list:" + list.id : "uncategorized",
+        categoryName: list ? list.name : "Uncategorized",
+      });
     });
     return groups;
+  }
+
+  /** Back-compat name: now returns unified matrix entries, not just lines. */
+  function matrixItems(state, filter) {
+    return matrixEntries(state, filter);
   }
 
   function openCount(state, filter) {
@@ -1086,6 +1140,8 @@
     moveItem: moveItem,
     setPriority: setPriority,
     matrixFilter: matrixFilter,
+    matrixCategories: matrixCategories,
+    matrixEntries: matrixEntries,
     matrixItems: matrixItems,
     openCount: openCount,
     takeItems: takeItems,

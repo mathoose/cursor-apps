@@ -225,7 +225,7 @@ assert.strictEqual(J.findList(s, "beach").name, "Beach trip");
 s = J.addItem(s, { id: "p1", text: "sunscreen", listId: "beach", now: t0 });
 s = J.addItem(s, { id: "p2", text: "towel", listId: "beach", now: t0 });
 s = J.addItem(s, { id: "p3", text: "book", listId: "missing-list", now: t0 });
-assert.strictEqual(J.findItem(s, "p3").listId, null, "an unknown list falls back to the Inbox");
+assert.strictEqual(J.findItem(s, "p3").listId, null, "an unknown list falls back to uncategorized");
 s = J.moveItem(s, "p3", "beach");
 assert.deepStrictEqual(J.visibleItems(s, "beach").open.map(function (it) { return it.id; }), ["p3", "p2", "p1"]);
 assert.deepStrictEqual(J.visibleItems(s, null).open.map(function (it) { return it.id; }), ["b", "a"]);
@@ -276,7 +276,7 @@ assert.deepStrictEqual(J.restoreItems(clearedDone.state, clearedDone.removed).it
 var gone = J.removeList(s, "beach");
 assert.strictEqual(J.findList(gone.state, "beach"), null);
 assert.strictEqual(gone.removed.length, 3);
-assert.strictEqual(gone.state.items.length, 2, "Inbox lines survive");
+assert.strictEqual(gone.state.items.length, 2, "uncategorized lines survive");
 var back = J.restoreList(gone.state, gone);
 assert.deepStrictEqual(back.lists, s.lists);
 assert.deepStrictEqual(back.items, s.items);
@@ -473,13 +473,16 @@ var groups = J.matrixItems(ranked, "all");
 assert.deepStrictEqual(J.PRIORITIES, [3, 2, 1, 0]);
 assert.deepStrictEqual(J.PRIORITIES.map(function (p) { return groups[p].map(function (it) { return it.id; }); }), [["m1"], ["m3"], ["m2"], ["m4"]]);
 assert.strictEqual(J.openCount(ranked, "all"), 4);
-var inboxOnly = J.matrixItems(ranked, "inbox");
+var inboxOnly = J.matrixItems(ranked, "inbox"); // legacy filter migrates
 assert.deepStrictEqual([inboxOnly[3].length, inboxOnly[2].length, inboxOnly[1].length, inboxOnly[0].length], [1, 0, 0, 1]);
 assert.strictEqual(J.openCount(ranked, "inbox"), 2);
-var tripOnly = J.matrixItems(ranked, "trip");
+assert.strictEqual(J.openCount(ranked, "uncategorized"), 2);
+var tripOnly = J.matrixItems(ranked, "trip"); // legacy bare list id migrates
 assert.deepStrictEqual([tripOnly[3].length, tripOnly[2].length, tripOnly[1].length, tripOnly[0].length], [0, 1, 1, 0]);
-assert.strictEqual(J.matrixFilter(ranked, "trip"), "trip");
-assert.strictEqual(J.matrixFilter(ranked, "inbox"), "inbox");
+assert.strictEqual(J.matrixFilter(ranked, "trip"), "list:trip");
+assert.strictEqual(J.matrixFilter(ranked, "list:trip"), "list:trip");
+assert.strictEqual(J.matrixFilter(ranked, "inbox"), "uncategorized", "removed Inbox filter migrates to Uncategorized");
+assert.strictEqual(J.matrixFilter(ranked, "folder:gone"), "all");
 assert.strictEqual(J.matrixFilter(ranked, "deleted-list"), "all", "a filter on a list that is gone shows everything");
 assert.strictEqual(J.openCount(ranked, "deleted-list"), 4);
 var checked = J.toggleItem(ranked, "m1", t0);
@@ -572,3 +575,28 @@ assert.deepStrictEqual(J.findNote(legacyClosed, "old").closeHistory, []);
 assert.strictEqual(J.findNote(legacyClosed, "old").mystery, 9, "unknown fields preserved");
 
 console.log("jot logic ok");
+
+// v10 regression (screenshot): categorized Board stickies were missing from Matrix
+var shot = J.emptyState();
+shot = J.addFolder(shot, { id: "print3d", name: "3d printing", now: t0 });
+shot = J.addFolder(shot, { id: "apps", name: "Apps", now: t0 });
+shot = J.addNote(shot, { id: "s1", text: "420 wide x 390 deep - craft", folderId: "print3d", now: t0 });
+shot = J.addNote(shot, { id: "s2", text: "Print new grid shelf", folderId: "print3d", now: t0 });
+shot = J.addNote(shot, { id: "s3", text: "Cold brew and quest prices should be the same", folderId: "apps", now: t0 });
+shot = J.addNote(shot, { id: "s4", text: "Hoopla opens webpage not app", folderId: "apps", now: t0 });
+shot = J.addNote(shot, { id: "s5", text: "urgent loose", priority: 3, now: t0 });
+shot = J.addNote(shot, { id: "s6", text: "closed one", folderId: "apps", now: t0 });
+shot = J.closeNote(shot, "s6", t0, "done");
+shot = J.addItem(shot, { id: "i1", text: "old inbox line", now: t0 });
+var shotGroups = J.matrixEntries(shot, "all");
+assert.deepStrictEqual(shotGroups[0].map(function (e) { return e.id; }), ["s4", "s3", "s2", "s1", "i1"], "all screenshot jots in Someday");
+assert.deepStrictEqual(shotGroups[3].map(function (e) { return e.id; }), ["s5"], "!!! sticky in High");
+assert.deepStrictEqual(shotGroups[0].map(function (e) { return e.categoryName; }),
+  ["Apps", "Apps", "3d printing", "3d printing", "Uncategorized"], "category tags on chips");
+assert.strictEqual(J.openCount(shot, "all"), 6, "closed sticky excluded, inbox line kept");
+assert.deepStrictEqual(J.matrixEntries(shot, "folder:apps")[0].map(function (e) { return e.id; }), ["s4", "s3"]);
+assert.deepStrictEqual(J.matrixEntries(shot, "uncategorized")[0].map(function (e) { return e.id; }), ["i1"]);
+assert.deepStrictEqual(J.matrixCategories(shot).map(function (c) { return c.name; }),
+  ["All", "Uncategorized", "To do", "Apps", "3d printing"], "filter chips: All + categories");
+var movedQ = J.setNotePriority(shot, "s2", 3, t0);
+assert.deepStrictEqual(J.matrixEntries(movedQ, "all")[3].map(function (e) { return e.id; }), ["s5", "s2"], "priority change moves quadrant");

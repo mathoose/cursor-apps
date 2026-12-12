@@ -10,11 +10,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)" />
-  <!-- build: jot-v9 -->
+  <!-- build: jot-v10 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <header class="app-header">
@@ -33,19 +33,6 @@
   <main>
     <div id="nowArea" class="now" aria-live="polite" hidden></div>
 
-    <section id="viewInbox" aria-label="Inbox" hidden>
-      <div class="capture-wrap">
-        <form class="capture" id="inboxCapture" autocomplete="off">
-          <label class="sr-only" for="inboxInput">Jot something down</label>
-          <textarea id="inboxInput" rows="1" maxlength="4000" placeholder="Jot it down…" enterkeyhint="done" autocapitalize="sentences"></textarea>
-          <button type="submit" class="capture-add" aria-label="Save">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-          </button>
-        </form>
-        <div class="suggest" id="inboxSuggest" hidden></div>
-      </div>
-      <div id="inboxItems"></div>
-    </section>
 
     <section id="viewNotes" aria-label="Board">
       <div class="capture-wrap">
@@ -86,7 +73,7 @@
     </section>
 
     <section id="viewMatrix" aria-label="Matrix" hidden>
-      <div class="filter-row" id="matrixFilters" role="group" aria-label="Show lines from"></div>
+      <div class="filter-row" id="matrixFilters" role="group" aria-label="Show jots from"></div>
       <div class="matrix" id="matrixGrid"></div>
       <p class="fine" id="matrixHint">Hold + drag to another box, or tap for importance.</p>
     </section>
@@ -138,10 +125,6 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>
       <span class="nav-btn-label">To do</span>
       <span class="nav-badge" id="todoBadge" hidden>0</span>
-    </button>
-    <button type="button" class="nav-btn" data-view="inbox">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13l2.5-8h11L20 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 13h4.5a3.5 3.5 0 0 0 7 0H20"/></svg>
-      <span class="nav-btn-label">Inbox</span>
     </button>
     <button type="button" class="nav-btn" data-view="lists">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
@@ -251,9 +234,9 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="logic.js?v=9"></script>
+  <script src="logic.js?v=10"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="app.js?v=9"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>

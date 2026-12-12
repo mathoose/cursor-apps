@@ -5,7 +5,7 @@ const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const logic = readFileSync(new URL('../logic.js', import.meta.url), 'utf8');
 // version + cache bust
-assert(html.includes('jot-v9') && html.includes('styles.css?v=9') && html.includes('app.js?v=9'));
+assert(html.includes('jot-v10') && html.includes('styles.css?v=10') && html.includes('app.js?v=10') && html.includes('logic.js?v=10'));
 // navigation traps: every sheet has backdrop + always-visible ✕, Esc wired, Done footers sticky
 assert.equal((html.match(/sheet-backdrop/g) || []).length, 4);
 assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 4);
@@ -79,3 +79,14 @@ assert(app.includes('action: "Undo"') && app.includes('reopenNote'), 'undo resto
 assert(logic.includes('closeHistory') && logic.includes('setCloseNote'), 'history preserved in logic/export notes');
 assert(!app.includes('closeNoteInput").focus') && !app.includes("closeNoteInput').focus"), 'no autofocus keyboard trap');
 for (const w of [320, 390]) { assert(w - 24 - 12 > 260, `close prompt buttons fit at ${w}`); }
+
+// v10: no Inbox tab/view, Matrix shows all open jots with category tags
+assert(!html.includes('data-view="inbox"') && !html.includes('viewInbox') && !html.includes('>Inbox<'), 'Inbox tab removed');
+const navOrder = [...html.matchAll(/data-view="([a-z]+)"/g)].map(m => m[1]);
+assert.deepStrictEqual(navOrder, ['notes', 'todo', 'lists', 'matrix'], 'tabs Board|To do|Lists|Matrix');
+assert(app.includes('view === "inbox") view = "notes"'), 'saved inbox view falls back to Board');
+assert(app.includes('matrixEntries') && app.includes('matrixCategories'), 'matrix uses unified entries + category chips');
+assert(app.includes('"open-note"') && app.includes('"close-note"'), 'sticky chip tap opens sheet, check closes out');
+assert(logic.includes('matrixEntries') && logic.includes('"uncategorized"'), 'logic: all open jots, uncategorized scope');
+assert(css.includes('.mcard-meta') && css.includes('.mcard-dot'), 'category tag styles');
+for (const w of [320, 390]) { assert((w - 20 - 6) / 2 - 32 - 12 > 90, `matrix chip text+tag room at ${w}`); }

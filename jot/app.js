@@ -252,10 +252,10 @@
   // ---- rendering ----
 
   function scopeKey(listId) {
-    return listId || "inbox";
+    return listId || "uncategorized";
   }
 
-  /** Done lines stay in view on a list (you want to see what is packed) and fold away in the Inbox. */
+  /** Done lines stay in view on a list (you want to see what is packed). */
   function doneShown(listId) {
     var key = scopeKey(listId);
     return key in ui.showDone ? ui.showDone[key] : !!listId;
@@ -432,20 +432,30 @@
 
   // ---- matrix ----
 
-  function matrixCard(item, showList) {
-    var list = showList && item.listId ? L.findList(state, item.listId) : null;
-    return h("div", { class: "mcard", "data-id": item.id, "data-drag": "item" }, [
+  function matrixCard(entry) {
+    var isNote = entry.kind === "note";
+    var attrs = { class: "mcard" + (isNote ? " mcard-note" : ""), "data-drag": entry.kind };
+    if (isNote) attrs["data-note"] = entry.id; else attrs["data-id"] = entry.id;
+    return h("div", attrs, [
       h("button", {
         type: "button",
         class: "mcheck",
         role: "checkbox",
         "aria-checked": "false",
-        "aria-label": "Check off: " + item.text,
-        "data-act": "toggle",
+        "aria-label": (isNote ? "Close out: " : "Check off: ") + entry.text,
+        "data-act": isNote ? "close-note" : "toggle",
+        "data-note": isNote ? entry.id : null,
       }, [h("span", { class: "check-ring" }, [icon("check")])]),
-      h("button", { type: "button", class: "mcard-body", "data-act": "open" }, [
-        h("span", { class: "mcard-text", text: item.text }),
-        list && h("span", { class: "mcard-meta", text: list.name }),
+      h("button", {
+        type: "button", class: "mcard-body",
+        "data-act": isNote ? "open-note" : "open",
+        "data-note": isNote ? entry.id : null,
+      }, [
+        h("span", { class: "mcard-text", text: entry.text }),
+        h("span", { class: "mcard-meta" }, [
+          isNote ? h("span", { class: "mcard-dot sticky-" + entry.color }) : null,
+          h("span", { text: entry.categoryName }),
+        ]),
       ]),
     ]);
   }
@@ -454,7 +464,7 @@
     var filter = L.matrixFilter(state, state.settings.matrixFilter);
     var filters = $("matrixFilters");
     clear(filters);
-    [{ id: "all", name: "All" }, { id: "inbox", name: "Inbox" }].concat(state.lists).forEach(function (f) {
+    L.matrixCategories(state).forEach(function (f) {
       var n = L.openCount(state, f.id);
       filters.appendChild(h("button", {
         type: "button",
@@ -465,7 +475,7 @@
       }, [h("span", { text: f.name }), n ? h("span", { class: "filter-count", text: String(n) }) : null]));
     });
 
-    var groups = L.matrixItems(state, filter);
+    var groups = L.matrixEntries(state, filter);
     var grid = $("matrixGrid");
     clear(grid);
     QUADRANTS.forEach(function (q) {
@@ -473,7 +483,7 @@
       var lines = h("div", { class: "quadrant-lines" });
       if (!items.length) lines.appendChild(h("p", { class: "quadrant-empty", text: "Empty" }));
       items.forEach(function (item) {
-        lines.appendChild(matrixCard(item, filter === "all"));
+        lines.appendChild(matrixCard(item));
       });
       grid.appendChild(h("section", { class: "quadrant q" + q.priority, "data-drop": "q:" + q.priority, "aria-label": q.label + " importance" }, [
         h("div", { class: "quadrant-head" }, [
@@ -487,19 +497,20 @@
     $("matrixHint").hidden = !L.openCount(state, filter);
   }
 
-  function setImportance(id, priority) {
-    var item = L.findItem(state, id);
-    if (!item) return;
-    var before = item.priority;
-    var next = L.setPriority(state, id, priority);
-    if (next === state) return;
-    commit(next);
-    var q = QUADRANTS.filter(function (x) { return x.priority === L.findItem(state, id).priority; })[0];
+  function setImportance(id, priority, kind) {
+    var isNote = kind === "note";
+    var found = isNote ? L.findNote(state, id) : L.findItem(state, id);
+    if (!found) return;
+    var before = found.priority || 0;
+    var apply = function (p) {
+      return isNote ? L.setNotePriority(state, id, p, new Date()) : L.setPriority(state, id, p);
+    };
+    if (apply(priority) === state) return;
+    commit(apply(priority));
+    var q = QUADRANTS.filter(function (x) { return x.priority === priority; })[0];
     toast("Moved to " + q.label + " · " + q.title, {
       action: "Undo",
-      onAction: function () {
-        commit(L.setPriority(state, id, before));
-      },
+      onAction: function () { commit(apply(before)); },
     });
   }
 
@@ -689,19 +700,20 @@
       drag.stale = true;
       return;
     }
+    // Inbox tab removed in v10: a saved/legacy inbox view lands on Board.
+    if (["notes", "todo", "lists", "list", "matrix"].indexOf(ui.view) < 0) ui.view = "notes";
     if (ui.view === "list" && !L.findList(state, ui.listId)) {
       ui.view = "lists";
       ui.listId = null;
     }
     var tab = ui.view === "list" ? "lists" : ui.view;
     renderNow();
-    $("viewInbox").hidden = ui.view !== "inbox";
     $("viewNotes").hidden = ui.view !== "notes";
     $("viewTodo").hidden = ui.view !== "todo";
     $("viewMatrix").hidden = ui.view !== "matrix";
     $("viewLists").hidden = ui.view !== "lists";
     $("viewList").hidden = ui.view !== "list";
-    $("headerSub").textContent = { inbox: "Get it out of your head", notes: "Stickies and categories", todo: "Close them out", lists: "Packing, shopping, anything", matrix: "What matters most" }[tab];
+    $("headerSub").textContent = { notes: "Stickies and categories", todo: "Close them out", lists: "Packing, shopping, anything", matrix: "What matters most" }[tab];
     Array.prototype.forEach.call(document.querySelectorAll(".nav-btn"), function (btn) {
       var on = btn.getAttribute("data-view") === tab;
       btn.classList.toggle("active", on);
@@ -711,8 +723,7 @@
     var todoCount = L.todoNotes(state).length;
     $("todoBadge").hidden = !todoCount;
     $("todoBadge").textContent = String(todoCount);
-    if (ui.view === "inbox") renderItems($("inboxItems"), null);
-    else if (ui.view === "notes") renderNotes();
+    if (ui.view === "notes") renderNotes();
     else if (ui.view === "todo") renderTodo();
     else if (ui.view === "matrix") renderMatrix();
     else if (ui.view === "lists") renderListCards();
@@ -722,6 +733,7 @@
   }
 
   function setView(view, listId) {
+    if (view === "inbox") view = "notes"; // removed tab falls back to Board
     ui.view = view;
     ui.listId = view === "list" ? listId : null;
     ui.newFolder = false;
@@ -825,7 +837,7 @@
     var item = L.findItem(state, id);
     if (!item) return;
     commit(L.toggleItem(state, id, new Date()));
-    // On a list the checked line stays in view. In the matrix it is gone, so it gets an Undo like the Inbox.
+    // On a list the checked line stays in view. In the matrix it is gone, so it gets an Undo.
     if (item.done || (item.listId && ui.view !== "matrix")) return;
     toast("Checked off", {
       action: "Undo",
@@ -1080,9 +1092,9 @@
 
     body.appendChild(h("p", { class: "sheet-label", text: "Move to" }));
     var moveRow = h("div", { class: "chip-row" });
-    var inboxChip = sheetChip("Inbox", "move", { list: "" }, !item.listId);
-    inboxChip.disabled = !item.listId;
-    moveRow.appendChild(inboxChip);
+    var uncatChip = sheetChip("Uncategorized", "move", { list: "" }, !item.listId);
+    uncatChip.disabled = !item.listId;
+    moveRow.appendChild(uncatChip);
     state.lists.forEach(function (list) {
       var chip = sheetChip(list.name, "move", { list: list.id }, item.listId === list.id);
       chip.disabled = item.listId === list.id;
@@ -1163,7 +1175,7 @@
         var list = target ? L.findList(state, target) : null;
         commit(L.moveItem(state, id, target));
         closeSheets();
-        toast("Moved to " + (list ? list.name : "Inbox"));
+        toast("Moved to " + (list ? list.name : "Uncategorized"));
         break;
       case "to-note":
         closeSheets();
@@ -1204,7 +1216,7 @@
     }
 
     input.addEventListener("input", grow);
-    // Return saves, as in the Inbox. Shift+Return on a keyboard starts a new line in the same sticky.
+    // Return saves. Shift+Return on a keyboard starts a new line in the same sticky.
     input.addEventListener("keydown", function (e) {
       if (e.key !== "Enter" || e.isComposing) return;
       shiftReturn = e.shiftKey;
@@ -1542,7 +1554,7 @@
     hideToast();
     document.body.appendChild(ghost);
     // Stickies get a panel of folders. A matrix line needs none: its four boxes are already on screen.
-    if (note) document.body.appendChild(dropTray(note, p.y));
+    if (note && ui.view !== "matrix") document.body.appendChild(dropTray(note, p.y));
     document.body.classList.add("dragging");
     p.card.classList.add("lifted");
     drag.active = true;
@@ -1589,11 +1601,11 @@
     drag.quietUntil = Date.now() + 300;
     if (drag.stale) render();
     if (!target) return;
-    if (kind === "item") {
-      if (target.indexOf("q:") === 0) setImportance(noteId, Number(target.slice(2)));
+    if (target.indexOf("q:") === 0) {
+      setImportance(noteId, Number(target.slice(2)), kind);
       return;
     }
-    if (target.indexOf("q:") === 0) return;
+    if (kind === "item") return;
     if (target === "new-folder") {
       ui.pendingNoteId = noteId;
       openNewFolder();
@@ -1830,12 +1842,6 @@
   // ---- wiring ----
 
   function init() {
-    captures.inbox = bindCapture({
-      form: $("inboxCapture"),
-      input: $("inboxInput"),
-      suggest: $("inboxSuggest"),
-      listId: function () { return null; },
-    });
     captures.list = bindCapture({
       form: $("listCapture"),
       input: $("listInput"),
