@@ -226,3 +226,5 @@ body.apps-has-quick-export {
 .app-version-footer{display:flex!important;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
 .apps-quick-export-bar{position:static!important;display:inline-flex!important;background:none!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
 .apps-quick-export{border-radius:999px!important;padding:3px 10px!important;font-size:.72rem!important;font-weight:700!important;border:1px solid rgba(0,0,0,.15)!important}
+/* Fundamental: version+Export row always clear of bottom nav/dock */
+.app-version-footer{position:relative;z-index:5;padding:4px 8px calc(4px + var(--apps-dock-lift,0px))}

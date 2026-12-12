@@ -151,7 +151,10 @@
       return nodes;
     }
 
-    function syncPad() { return;
+    function syncPad() {
+      var lift = dockLift();
+      document.documentElement.style.setProperty("--apps-dock-lift", lift + "px");
+      return;
       var lift = dockLift();
       bar.classList.toggle("is-above-dock", lift > 0);
       bar.style.bottom = lift ? lift + "px" : "0px";
