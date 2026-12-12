@@ -2,6 +2,8 @@
    Future agents: when you add a model, copy an entry below.
    Set testPrint when someone should print it and report back.
    Set archivedAt (or archived: true) to hide a project for everyone.
+   gallery is optional: [{ src, alt, caption, w, h }]. print is optional slice stats.
+   If the license forbids redistribution, commit preview images only — not the 3MF, STL, or G-code.
    See README.md in this folder.
    added / updated are the git timestamps for that project. */
 (function () {
@@ -20,6 +22,125 @@
     github: "https://github.com/mathoose/public-playground/tree/main/3d-printing",
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
+      {
+        id: "milwaukee-paper-towel-holder",
+        title: "Milwaukee paper towel holder",
+        blurb: "Mechanical style holder by CHEMARK (MakerWorld 3533829), sliced for the Snapmaker U1 in PLA. The model files stay on MakerWorld.",
+        added: "2026-12-12T00:41:00Z",
+        updated: "2026-12-12T00:41:00Z",
+        thumb: "box",
+        image: "prints/milwaukee-paper-towel-holder/summary.png",
+        imageFit: "contain",
+        links: {
+          makerworld: "https://makerworld.com/models/3533829"
+        },
+        files: [],
+        gallery: [
+          {
+            src: "prints/milwaukee-paper-towel-holder/summary.png",
+            alt: "Totals for the Milwaukee paper towel holder: 6 hours 34 minutes, 188.92 grams, three plates",
+            caption: "All plates — time and filament",
+            w: 1900,
+            h: 820
+          },
+          {
+            src: "prints/milwaukee-paper-towel-holder/plate1-exterior.jpg",
+            alt: "Plate 1 exterior preview of the red base and two arms, 3 hours 34 minutes, 115.09 grams",
+            caption: "Plate 1 exterior — base and two arms",
+            w: 2000,
+            h: 1983
+          },
+          {
+            src: "prints/milwaukee-paper-towel-holder/plate1-section.jpg",
+            alt: "Plate 1 feature-colored cross-sections of the base and arms",
+            caption: "Plate 1 cross-section — walls, infill, and supports",
+            w: 2000,
+            h: 1489
+          },
+          {
+            src: "prints/milwaukee-paper-towel-holder/plate2-exterior.jpg",
+            alt: "Plate 2 exterior preview of the black tube, caps, and small parts, 2 hours 55 minutes, 71.68 grams",
+            caption: "Plate 2 exterior — tube, caps, and small parts",
+            w: 2000,
+            h: 1983
+          },
+          {
+            src: "prints/milwaukee-paper-towel-holder/plate2-section.jpg",
+            alt: "Plate 2 feature-colored cross-sections of the tube and caps",
+            caption: "Plate 2 cross-section — walls, infill, and supports",
+            w: 2000,
+            h: 1489
+          },
+          {
+            src: "prints/milwaukee-paper-towel-holder/plate3-exterior.jpg",
+            alt: "Plate 3 exterior preview of two red logo discs with white lightning bolts, 4 minutes 42 seconds, 2.15 grams",
+            caption: "Plate 3 exterior — two logo discs",
+            w: 2000,
+            h: 1983
+          },
+          {
+            src: "prints/milwaukee-paper-towel-holder/plate3-section.jpg",
+            alt: "Plate 3 feature-colored cross-sections of the two logo discs",
+            caption: "Plate 3 cross-section — walls and infill",
+            w: 2000,
+            h: 1489
+          }
+        ],
+        print: {
+          printer: "Snapmaker U1",
+          profile: "0.20 mm Standard",
+          material: "PLA",
+          walls: "2 walls",
+          infill: "15% grid",
+          supports: "Tree supports on plates 1–2",
+          toolheads: [
+            { id: "T0", name: "Red", hex: "#C12E1F" },
+            { id: "T1", name: "White", hex: "#FFFFFF" },
+            { id: "T2", name: "Black", hex: "#161616" },
+            { id: "T3", name: "Empty", hex: "" }
+          ],
+          plates: [
+            {
+              name: "Plate 1",
+              parts: "Base + two arms",
+              time: "3h 34m 34s",
+              total: "115.09 g",
+              filaments: [
+                { name: "Red", grams: "114.67 g" },
+                { name: "White", grams: "0.42 g" }
+              ]
+            },
+            {
+              name: "Plate 2",
+              parts: "Tube + caps + small parts",
+              time: "2h 55m 18s",
+              total: "71.68 g",
+              filaments: [
+                { name: "Black", grams: "71.68 g" }
+              ]
+            },
+            {
+              name: "Plate 3",
+              parts: "Two logo discs",
+              time: "4m 42s",
+              total: "2.15 g",
+              filaments: [
+                { name: "Red", grams: "2.10 g" },
+                { name: "White", grams: "0.04 g" }
+              ]
+            }
+          ],
+          colors: [
+            { name: "Red", grams: "116.77 g" },
+            { name: "White", grams: "0.46 g" },
+            { name: "Black", grams: "71.68 g" }
+          ],
+          totalTime: "6h 34m 34s",
+          totalWeight: "188.92 g",
+          note: "Plates are separate prints. No prime tower. Tree supports on plates 1 and 2, on the build plate only. Plate 3 needs none.",
+          license: "MakerWorld Standard Digital File License. The mesh and G-code stay on MakerWorld."
+        }
+      },
       {
         id: "closet-cubby",
         title: "Closet cubby",

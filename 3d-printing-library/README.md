@@ -27,6 +27,9 @@ Add one object to the `projects` array in `catalog.js`.
   updated: "2026-11-29T16:00:00Z", // bump this when the files change
   thumb: "box",                    // CSS preview: beads, stripes, clip, box, wrap, shelf, razor, bag, ornament
   image: "",                       // optional preview URL
+  imageFit: "",                    // "contain" when a wide sheet should not crop
+  gallery: [],                     // optional { src, alt, caption }. Relative to this folder.
+  print: null,                     // optional slice stats: printer, plates, totalTime, totalWeight
   designer: "",                    // designer page URL, if there is one
   href: "",                        // same-site page, if the tool lives in this repo
   preview: false,                  // true while the designer is still on a branch
@@ -44,6 +47,10 @@ Add one object to the `projects` array in `catalog.js`.
 ```
 
 `kind` is `stl`, `3mf`, or `zip`. The feed uses the first STL or 3MF as the quick download.
+
+`gallery` is the set of pictures shown when the row is open and on the project page. Tapping one opens it larger. `print` is the slice line under the blurb: printer, toolheads, one row per plate, and the total.
+
+A model under a license that forbids redistribution (MakerWorld’s Standard Digital File License, for example) gets preview images, `print` stats, and a `links.makerworld` URL. Do not commit its 3MF, STL, or G-code.
 
 ## Test prints
 
