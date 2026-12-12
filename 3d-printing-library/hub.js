@@ -201,18 +201,26 @@
 
   function previewHtml(project) {
     var img = project.image
-      ? '<img class="shot" src="' + esc(project.image) + '" alt="" loading="lazy" onerror="this.remove()">'
+      ? '<img class="shot" src="' + esc(project.image) + '" alt="' + esc(previewAlt(project)) + '" loading="lazy" onerror="this.remove()">'
       : "";
-    return '<div class="shot-wrap thumb-' + esc(project.thumb || "box") + '">' + img + "</div>";
+    var fit = project.imageFit === "contain" ? " shot-contain" : "";
+    return '<div class="shot-wrap thumb-' + esc(project.thumb || "box") + fit + '">' + img + "</div>";
   }
 
   var CHEVRON = '<svg class="row-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 
+  function previewAlt(project) {
+    var first = galleryItems(project)[0];
+    if (first && (first.alt || first.caption)) return first.alt || first.caption;
+    return project.title || "";
+  }
+
   function previewBand(project) {
     var img = project.image
-      ? '<img class="shot" src="' + esc(project.image) + '" alt="" loading="lazy" onerror="this.remove()">'
+      ? '<img class="shot" src="' + esc(project.image) + '" alt="' + esc(previewAlt(project)) + '" loading="lazy" onerror="this.remove()">'
       : "";
-    return '<span class="row-preview thumb-' + esc(project.thumb || "box") + '">' + img + "</span>";
+    var fit = project.imageFit === "contain" ? " shot-contain" : "";
+    return '<span class="row-preview thumb-' + esc(project.thumb || "box") + fit + '">' + img + "</span>";
   }
 
   function rowHtml(opts) {
@@ -259,6 +267,7 @@
     var extra = (project.files || []).length - 3;
     return (
       '<p class="blurb">' + esc(project.blurb) + "</p>" +
+      projectExtra(project) +
       '<div class="actions">' +
         (open ? '<a class="chip chip-solid" href="' + esc(open) + '"' + (project.href ? "" : ' target="_blank" rel="noopener"') + ">Open</a>" : "") +
         fileChips(project, 3) +
@@ -279,6 +288,85 @@
       end: end,
       body: function () { return projectBody(project); }
     });
+  }
+
+  function galleryItems(project) {
+    if (!project || !Array.isArray(project.gallery)) return [];
+    return project.gallery.filter(function (item) { return item && item.src; });
+  }
+
+  function galleryHtml(project, opts) {
+    var items = galleryItems(project);
+    if (!items.length) return "";
+    var skip = opts && opts.skipSrc;
+    var html = "";
+    items.forEach(function (item, i) {
+      if (skip && item.src === skip) return;
+      var label = item.caption || item.alt || "Picture";
+      var size = item.w && item.h ? ' width="' + Number(item.w) + '" height="' + Number(item.h) + '"' : "";
+      html +=
+        '<figure class="gallery-item">' +
+          '<button type="button" class="gallery-open" data-gallery="' + i + '" data-gallery-for="' + esc(project.id) + '" aria-label="View larger: ' + esc(label) + '">' +
+            '<img src="' + esc(item.src) + '" alt="' + esc(item.alt || label) + '"' + size + ' loading="' + (html ? "lazy" : "eager") + '">' +
+          "</button>" +
+          "<figcaption>" + esc(label) + "</figcaption>" +
+        "</figure>";
+    });
+    if (!html) return "";
+    return '<div class="gallery">' + html + "</div>";
+  }
+
+  function printStatsHtml(project) {
+    var print = project && project.print;
+    if (!print) return "";
+    var setup = [print.printer, print.profile, print.material].filter(Boolean).join(" · ");
+    var recipe = [print.walls, print.infill, print.supports].filter(Boolean).join(" · ");
+    var heads = Array.isArray(print.toolheads) ? print.toolheads : [];
+    var plates = Array.isArray(print.plates) ? print.plates : [];
+    var colors = Array.isArray(print.colors) ? print.colors : [];
+    var html = '<section class="print-stats">';
+    if (setup) html += '<p class="print-setup">' + esc(setup) + "</p>";
+    if (recipe) html += '<p class="print-setup">' + esc(recipe) + "</p>";
+    if (heads.length) {
+      html += '<ul class="swatches">' + heads.map(function (head) {
+        var hex = head && head.hex ? head.hex : "";
+        var style = hex ? ' style="background:' + esc(hex) + '"' : "";
+        var label = [head.id, head.name, hex].filter(Boolean).join(" ");
+        return '<li><i class="swatch' + (hex ? "" : " swatch-empty") + '"' + style + ' aria-hidden="true"></i>' + esc(label) + "</li>";
+      }).join("") + "</ul>";
+    }
+    if (plates.length) {
+      html += '<ul class="plates">' + plates.map(function (plate) {
+        var filaments = Array.isArray(plate.filaments) ? plate.filaments : [];
+        var line = [plate.time, plate.total].filter(Boolean).join(" · ");
+        var bits = filaments.map(function (f) {
+          return [f.name, f.grams].filter(Boolean).join(" ");
+        }).filter(Boolean).join(" · ");
+        return (
+          "<li><strong>" + esc(plate.name || "Plate") + "</strong>" +
+          (plate.parts ? "<span>" + esc(plate.parts) + "</span>" : "") +
+          (line ? "<span>" + esc(line) + "</span>" : "") +
+          (bits ? '<span class="filament">' + esc(bits) + "</span>" : "") +
+          "</li>"
+        );
+      }).join("") + "</ul>";
+    }
+    var total = [print.totalTime, print.totalWeight].filter(Boolean).join(" · ");
+    var colorLine = colors.map(function (c) {
+      return [c.name, c.grams].filter(Boolean).join(" ");
+    }).filter(Boolean).join(" · ");
+    if (total) html += '<p class="print-total">Total ' + esc(total) + "</p>";
+    if (colorLine) html += '<p class="filament">' + esc(colorLine) + "</p>";
+    if (print.note) html += '<p class="print-note">' + esc(print.note) + "</p>";
+    if (print.license) html += '<p class="print-note">' + esc(print.license) + "</p>";
+    html += "</section>";
+    return html;
+  }
+
+  function projectExtra(project, opts) {
+    var html = printStatsHtml(project) + galleryHtml(project, opts);
+    if (!html) return "";
+    return '<div class="project-extra">' + html + "</div>";
   }
 
   function linkButtons(project) {
@@ -604,8 +692,10 @@
 
   function fileCount(project) {
     var n = (project.files || []).length;
-    if (!n) return project.designer || project.href ? "Designer" : "No files yet";
-    return n + (n === 1 ? " file" : " files");
+    if (n) return n + (n === 1 ? " file" : " files");
+    if (project.links && project.links.makerworld) return "MakerWorld";
+    if (project.designer || project.href) return "Designer";
+    return "No files yet";
   }
 
   function libraryCards(list) {
@@ -665,13 +755,14 @@
     view.innerHTML =
       '<button type="button" class="back-btn" data-back="1">Back</button>' +
       '<article class="card" data-id="' + esc(project.id) + '">' +
-        previewHtml(project) +
+        (galleryItems(project).length ? "" : previewHtml(project)) +
         '<div class="card-body">' +
           '<div class="meta">' +
             (hidden ? '<span class="flag flag-archived">Archived</span>' : "") +
             '<span class="status">' + esc(hidden ? archiveWhere(project) : statusLabel(project)) + "</span>" +
           "</div>" +
           "<p class=\"blurb\">" + esc(project.blurb) + "</p>" +
+          projectExtra(project) +
           '<div class="actions">' +
             (hidden
               ? '<button type="button" class="chip chip-solid" data-act="restore">Restore</button>'
@@ -689,7 +780,17 @@
     if (filter === "designers" && !(project.designer || project.href)) return false;
     if (filter === "files" && !(project.files && project.files.length)) return false;
     if (!q) return true;
-    var blob = [project.title, project.blurb].concat((project.files || []).map(function (f) { return f.label; })).join(" ").toLowerCase();
+    var extra = [];
+    galleryItems(project).forEach(function (item) {
+      extra.push(item.caption, item.alt);
+    });
+    if (project.print) {
+      extra.push(project.print.printer, project.print.material, project.print.profile);
+      (project.print.plates || []).forEach(function (plate) {
+        extra.push(plate.name, plate.parts);
+      });
+    }
+    var blob = [project.title, project.blurb].concat((project.files || []).map(function (f) { return f.label; }), extra).join(" ").toLowerCase();
     return blob.indexOf(q) >= 0;
   }
 
@@ -907,7 +1008,88 @@
     render();
   }
 
+  var lightboxEl = null;
+  var lbIndex = 0;
+  var lbId = "";
+  var lbImg = null;
+  var lbCap = null;
+
+  function ensureLightbox() {
+    if (lightboxEl) return;
+    lightboxEl = document.createElement("div");
+    lightboxEl.className = "lightbox";
+    lightboxEl.hidden = true;
+    lightboxEl.setAttribute("role", "dialog");
+    lightboxEl.setAttribute("aria-modal", "true");
+    lightboxEl.setAttribute("aria-label", "Picture");
+    lightboxEl.innerHTML =
+      '<div class="lightbox-bar">' +
+        '<button type="button" class="chip" data-lb="prev">Previous</button>' +
+        '<p class="lightbox-cap"></p>' +
+        '<button type="button" class="chip" data-lb="next">Next</button>' +
+        '<button type="button" class="chip chip-solid" data-lb="close">Close</button>' +
+      "</div>" +
+      '<div class="lightbox-stage"><img alt=""></div>';
+    document.body.appendChild(lightboxEl);
+    lbImg = lightboxEl.querySelector("img");
+    lbCap = lightboxEl.querySelector(".lightbox-cap");
+    lightboxEl.addEventListener("click", function (event) {
+      var btn = event.target.closest("[data-lb]");
+      if (!btn) return;
+      var act = btn.getAttribute("data-lb");
+      if (act === "close") closeLightbox();
+      else if (act === "prev") openLightbox(lbId, lbIndex - 1);
+      else if (act === "next") openLightbox(lbId, lbIndex + 1);
+    });
+  }
+
+  function openLightbox(id, index) {
+    var project = byId[id];
+    var items = galleryItems(project);
+    if (!items.length || !isFinite(index)) return;
+    ensureLightbox();
+    if (index < 0) index = items.length - 1;
+    if (index >= items.length) index = 0;
+    lbId = id;
+    lbIndex = index;
+    var item = items[index];
+    lbImg.src = item.src;
+    lbImg.alt = item.alt || item.caption || "";
+    lbImg.width = item.w || 1600;
+    lbImg.height = item.h || 1600;
+    var label = item.caption || item.alt || "Picture";
+    lbCap.textContent = (index + 1) + " of " + items.length + " · " + label;
+    lightboxEl.hidden = false;
+    document.body.style.overflow = "hidden";
+    var stage = lightboxEl.querySelector(".lightbox-stage");
+    if (stage) {
+      stage.scrollTop = 0;
+      stage.scrollLeft = 0;
+    }
+    var closeBtn = lightboxEl.querySelector("[data-lb='close']");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeLightbox() {
+    if (!lightboxEl || lightboxEl.hidden) return;
+    lightboxEl.hidden = true;
+    document.body.style.overflow = "";
+    if (lbImg) lbImg.removeAttribute("src");
+  }
+
+  document.addEventListener("keydown", function (event) {
+    if (!lightboxEl || lightboxEl.hidden) return;
+    if (event.key === "Escape") closeLightbox();
+    else if (event.key === "ArrowRight") openLightbox(lbId, lbIndex + 1);
+    else if (event.key === "ArrowLeft") openLightbox(lbId, lbIndex - 1);
+  });
+
   view.addEventListener("click", function (event) {
+    var shot = event.target.closest("[data-gallery]");
+    if (shot) {
+      openLightbox(shot.getAttribute("data-gallery-for"), Number(shot.getAttribute("data-gallery")));
+      return;
+    }
     var go = event.target.closest("[data-go]");
     if (go) {
       setTab(go.getAttribute("data-go"));
