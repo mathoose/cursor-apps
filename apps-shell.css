@@ -222,3 +222,7 @@ body.apps-has-quick-export {
 .apps-photo-choice-cancel:active {
   background: #e2e8f0;
 }
+/* Export bubble on version row, redder each day (2026-12-12 default) */
+.app-version-footer{display:flex!important;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.apps-quick-export-bar{position:static!important;display:inline-flex!important;background:none!important;border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+.apps-quick-export{border-radius:999px!important;padding:3px 10px!important;font-size:.72rem!important;font-weight:700!important;border:1px solid rgba(0,0,0,.15)!important}

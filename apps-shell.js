@@ -123,11 +123,17 @@
       } catch (e) { /* leave the label unchanged */ }
     });
     bar.appendChild(btn);
-    document.body.appendChild(bar);
+    var footer=document.querySelector(".app-version-footer");
+    if(!footer){footer=document.createElement("footer");footer.className="app-version-footer";document.body.appendChild(footer);}
+    footer.appendChild(bar);
 
     function refresh() {
       var label = exportLineLabel();
-      btn.textContent = label;
+      btn.textContent = "↓ " + label.replace(" since last export","");
+      var days=(window.AppsBackup&&AppsBackup.getDaysSinceLastExport)?AppsBackup.getDaysSinceLastExport():null;
+      var d=days==null?14:Math.min(14,Math.max(0,days));
+      btn.style.background="hsl(0 85% "+(92-d*3.2)+"%)";
+      btn.style.color=d>7?"#fff":"#7f1d1d";
       btn.setAttribute("aria-label", label + ". Downloads a backup of all apps.");
     }
 
@@ -145,7 +151,7 @@
       return nodes;
     }
 
-    function syncPad() {
+    function syncPad() { return;
       var lift = dockLift();
       bar.classList.toggle("is-above-dock", lift > 0);
       bar.style.bottom = lift ? lift + "px" : "0px";
