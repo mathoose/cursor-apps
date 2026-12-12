@@ -3523,6 +3523,12 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
 .habit-edit-spark i{flex:1;min-width:0;border-radius:2px 2px 0 0;display:block}
 .habit-edit-row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .habit-edit-fav.on{background:#ffd34d!important;color:#111827!important;border-color:#ffd34d!important}
+
+/* v87 smaller squares, faint step top-right, no center letter */
+#panelToday .today-cat-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+#panelToday .today-tile .cell .tile-initial{display:none}
+#panelToday .today-tile .cell .tile-step{position:absolute;top:1px;right:3px;z-index:2;font-size:.55rem;font-weight:700;opacity:.45;pointer-events:none;line-height:1}
+#panelToday .today-tile .cell .tile-daily{top:auto;bottom:2px}
 </style>
 </head>
 <body class="habit-journal">
@@ -5674,7 +5680,7 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
     renderHabitEditChangeLog(habitId);
     document.getElementById("habitEditSheet").hidden = false;
     document.body.classList.add("habit-edit-open");
-    document.getElementById("habitEditName").focus();
+    /* no autofocus: keyboard stays closed */
   }
 
   function closeHabitEdit() {
@@ -6894,9 +6900,7 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
     const daily = dailyWhenLabel(habit.dailyWhen);
     let html = '<span class="today-tile-label">' + (habit.pinned ? "★ " : "") + escapeHtml(habit.name) + "</span>";
     if (habit.unit) html += '<span class="today-tile-unit">' + escapeHtml(habit.unit) + "</span>";
-    if (unit) {
-      html += '<span class="today-tile-unit">(' + escapeHtml(unit) + ")</span>";
-    }
+
     if (daily) {
       html += '<span class="today-tile-unit">· ' + escapeHtml(daily) + "</span>";
     }
@@ -8071,9 +8075,9 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
     return "";
   }
   function todayTileInnerHtml(habit, disp, y, m, d) {
-    const initial = escapeHtml((habit.name || "?").trim().charAt(0).toUpperCase() || "?");
     const meta = tileMetaLabel(habit, y, m, d);
-    let html = '<span class="tile-initial" aria-hidden="true">' + initial + "</span>";
+    const step = todayHabitUnitParen(habit);
+    let html = step ? '<span class="tile-step" aria-hidden="true">' + escapeHtml(step) + "</span>" : "";
     if (habit.pinned) html += '<span class="tile-star" aria-hidden="true">★</span>';
     if (normalizeDailyWhen(habit.dailyWhen)) html += '<span class="tile-daily" aria-hidden="true"></span>';
     html += '<span class="tile-count">' + escapeHtml(disp.text) + "</span>";
