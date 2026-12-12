@@ -3678,7 +3678,7 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
       </button>
       <button type="button" class="tab" data-tab="log">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-        Log
+        Habits
       </button>
       <button type="button" class="tab" data-tab="habits">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
@@ -11917,13 +11917,18 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
   if(mode!=="habits"){list.innerHTML="";return;}
   (s.categories||[]).forEach(function(cat){
    var sec=document.createElement("section"); sec.dataset.cat=cat.id;
-   var head=document.createElement("button"); head.textContent=(collapsed[cat.id]?"▸ ":"▾ ")+cat.label; head.style.cssText="width:100%;text-align:left;padding:5px 7px;margin:5px 0 2px;border-radius:4px;background:#1f2937;color:#fff;font-weight:800";
+   var ACC={general:"#94a3b8",health:"#2dd4a8",fitness:"#ff8a3d",mind:"#a78bfa",work:"#60a5fa",home:"#fbbf24",media:"#f472b6",food:"#fb923c",daily:"#a78bfa"};
+   var accent=(s.categoryColors&&s.categoryColors[cat.id])||ACC[cat.id]||"#38bdf8";
+   var head=document.createElement("button"); head.textContent=(collapsed[cat.id]?"▸ ":"▾ ")+cat.label.toUpperCase(); head.style.cssText="width:100%;text-align:left;padding:5px 7px;margin:5px 0 2px;border-radius:4px;background:"+accent+"22;color:"+accent+";border:1px solid "+accent+"66;border-left:4px solid "+accent+";font-weight:800;letter-spacing:.04em";
    head.onclick=function(){collapsed[cat.id]=!collapsed[cat.id];localStorage.setItem("habit-collapsed-cats",JSON.stringify(collapsed));renderBase(panel)};
    sec.appendChild(head);
    if(!collapsed[cat.id]) s.habits.filter(function(x){return x.category===cat.id}).forEach(function(habit){
     var row=document.createElement("div"); row.draggable=true; row.dataset.habit=habit.id;
     row.style.cssText="display:flex;align-items:center;gap:6px;padding:3px 5px;border:1px solid #232936;border-radius:4px;margin:2px 0;"+(habit.hidden?"opacity:.45":"");
-    row.innerHTML='<span title="Drag to category" style="cursor:grab">≡</span><span style="flex:1;font-size:.85rem">'+esc(habit.name)+'</span><label style="font-size:.65rem">step <input type="number" min="1" value="'+(habit.step||1)+'" style="width:44px"></label><button aria-label="Hide or unhide" style="font-size:1rem;background:none;border:0">'+(habit.hidden?"🙈":"👁️")+'</button>';
+    var last=null;Object.keys(s.cells||{}).forEach(function(k){if(k.indexOf(habit.id+"-")===0){var dt=k.slice(habit.id.length+1);if(!last||dt>last)last=dt;}});
+    var dsl=last?Math.round((new Date().setHours(0,0,0,0)-new Date(last+"T00:00:00"))/864e5):null;
+    var dslTxt=dsl==null?"never":dsl===0?"today":dsl+"d ago";
+    row.innerHTML='<span title="Drag to category" style="cursor:grab">≡</span><span style="flex:1;font-size:.85rem">'+esc(habit.name)+' <small style="opacity:.65">'+dslTxt+'</small></span><label style="font-size:.65rem">step <input type="number" min="1" value="'+(habit.step||1)+'" style="width:44px"></label><button aria-label="Hide or unhide" style="font-size:1rem;background:none;border:0">'+(habit.hidden?"🙈":"👁️")+'</button>';
     row.querySelector("input").onchange=function(e){var st=load(),t=st.habits.find(function(x){return x.id===habit.id});t.step=Math.max(1,parseInt(e.target.value)||1);save(st);};
     row.querySelector("button").onclick=function(){var st=load(),t=st.habits.find(function(x){return x.id===habit.id});t.hidden=!t.hidden;save(st);location.reload();};
     row.ondragstart=function(e){e.dataTransfer.setData("text/plain",habit.id)};
