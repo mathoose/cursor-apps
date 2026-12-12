@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: city-axes-v15 -->
+<!-- build: city-axes-v16 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="vendor/leaflet.css?v=8" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=5" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body class="sheet-compact app-view-directions">
   <header class="topbar">
@@ -26,7 +26,7 @@
       <h1>City Axes</h1>
       <p class="sub">City Hall (0,0) · Market x · Broad y</p>
     </div>
-    <span class="version-slot" id="versionSlot" aria-label="App version">v15</span>
+    <span class="version-slot" id="versionSlot" aria-label="App version">v16</span>
     <span class="export-slot" id="exportSlot"></span>
   </header>
 
@@ -43,6 +43,23 @@
       <span id="hereBtnLabel">Where am I</span>
     </button>
     </div>
+
+    <section class="hood-picker" id="hoodPicker" hidden aria-label="Neighborhood map picker">
+      <div class="hood-picker-head">
+        <strong id="hoodPickerTitle">Pick a neighborhood</strong>
+        <span class="hood-picker-hint">Tap a named area, or tap anywhere to drop a pin</span>
+        <div class="hood-picker-toggle" role="group" aria-label="Map or list">
+          <button type="button" id="hoodViewMap" class="on">Map</button>
+          <button type="button" id="hoodViewList">List</button>
+        </div>
+        <button type="button" class="hood-picker-close" id="hoodPickerClose" aria-label="Close neighborhood picker">&#10005;</button>
+      </div>
+      <div class="hood-confirm" id="hoodConfirm" hidden>
+        <span id="hoodConfirmText"></span>
+        <button type="button" id="hoodUse">Use this</button>
+      </div>
+      <div class="hood-grid" id="hoodGrid" hidden></div>
+    </section>
 
     <section class="sheet" id="sheet" aria-label="Grid shift">
       <div class="sheet-grab" aria-hidden="true"></div>
@@ -85,7 +102,6 @@
           <button type="button" class="guide-opt" id="guideCityHall">City Hall (0,0)</button>
         </div>
         <p class="guide-hint" id="guideHint" hidden></p>
-        <div class="hood-grid" id="hoodGrid" hidden></div>
       </div>
 
       <div class="change directions-only" id="change" hidden>
@@ -147,6 +163,6 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=5"></script>
   <script src="philly-hoods.js?v=3"></script>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

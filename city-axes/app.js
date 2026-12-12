@@ -80,7 +80,8 @@
     layers: { hoods: false, landmarks: true, cafes: false, dates: false },
     query: "",
     step: "start",
-    picker: null
+    picker: null,
+    hoodPicker: null
   };
 
   var catalog = [];
@@ -98,6 +99,7 @@
   var waterLayer = null;
   var hoodGeoLayer = null;
   var routeLayer = null;
+  var pickerLayer = null;
   var basemapStyleKey = "";
   var mapRefreshTimer = null;
   var hoodCanvasRenderer = null;
@@ -362,11 +364,174 @@
     return state.start ? "end" : "start";
   }
   function setPicker(picker) {
+    if (picker === "hoods") { openHoodPicker(); return; }
     state.picker = state.picker === picker ? null : picker;
     if (state.picker === "search") setSheetLevel("full");
     renderSheet();
     if (state.picker === "search") setTimeout(function () { searchInput.focus(); }, 60);
     if (state.picker === "pin") toast("Tap the map to drop your " + state.step + " pin");
+  }
+
+
+  /* v16: neighborhood map picker — named polygons on the big map, tap area or anywhere. */
+  function hoodEntries() {
+    var geo = typeof PhillyHoods !== "undefined" ? PhillyHoods.getLoaded() : null;
+    var seen = {};
+    var out = [];
+    if (geo && geo.features && geo.features.length) {
+      geo.features.forEach(function (f) {
+        var name = f.properties && f.properties.name;
+        if (!name || seen[name]) return;
+        var c = PhillyHoods.labelPointForFeature(f);
+        if (!c) return;
+        seen[name] = true;
+        out.push({ name: hoodDisplayName(name), lat: c.lat, lng: c.lng });
+      });
+      out.sort(function (a, b) { return a.name.localeCompare(b.name); });
+      return out;
+    }
+    return NEIGHBORHOOD_ZONES.map(function (z) { return { name: z.name, lat: z.lat, lng: z.lng }; });
+  }
+  function openHoodPicker() {
+    if (state.hoodPicker) { closeHoodPicker(false); return; }
+    var slot = state.step === "end" ? "end" : "start";
+    state.hoodPicker = { slot: slot, view: "map", pending: null, prevHoods: !!state.layers.hoods };
+    state.picker = "hoods";
+    document.body.classList.add("hood-picker-open");
+    document.getElementById("hoodPicker").hidden = false;
+    document.getElementById("hoodPickerTitle").textContent =
+      slot === "end" ? "Where to? Pick a neighborhood" : "Start: pick a neighborhood";
+    if (!state.layers.hoods) { state.layers.hoods = true; }
+    applyHoodLayer();
+    if (typeof PhillyHoods !== "undefined") {
+      PhillyHoods.load().then(function () {
+        drawNeighborhoods(true);
+        renderHoodPickerList();
+      });
+    }
+    renderHoodPicker();
+    renderSheet();
+    setTimeout(function () {
+      if (!map) return;
+      map.invalidateSize();
+      map.setView([39.9505, -75.1575], Math.max(map.getZoom(), 13), { animate: true });
+      drawNeighborhoods(true);
+    }, 60);
+  }
+  function closeHoodPicker(confirmed) {
+    var hp = state.hoodPicker;
+    if (!hp) return;
+    state.hoodPicker = null;
+    if (state.picker === "hoods") state.picker = null;
+    document.body.classList.remove("hood-picker-open");
+    document.getElementById("hoodPicker").hidden = true;
+    if (pickerLayer) pickerLayer.clearLayers();
+    if (state.layers.hoods !== hp.prevHoods) {
+      state.layers.hoods = hp.prevHoods;
+      applyHoodLayer();
+    } else {
+      drawNeighborhoods(true);
+    }
+    if (!confirmed) { renderSheet(); }
+    setTimeout(function () { if (map) map.invalidateSize(); }, 60);
+  }
+  function setHoodPending(pending) {
+    var hp = state.hoodPicker;
+    if (!hp) return;
+    if (hp.pending && pending && hp.pending.label === pending.label &&
+        Math.abs(hp.pending.lat - pending.lat) < 1e-9 && Math.abs(hp.pending.lng - pending.lng) < 1e-9) {
+      confirmHoodPending();
+      return;
+    }
+    hp.pending = pending;
+    renderHoodPicker();
+    drawNeighborhoods(true);
+  }
+  function confirmHoodPending() {
+    var hp = state.hoodPicker;
+    if (!hp || !hp.pending) return;
+    var point = {
+      kind: hp.pending.kind === "hood" ? "place" : "pin",
+      lat: hp.pending.lat,
+      lng: hp.pending.lng,
+      label: hp.pending.label,
+      neighborhood: hp.pending.neighborhood || ""
+    };
+    var slot = hp.slot;
+    closeHoodPicker(true);
+    setSlot(slot, point);
+  }
+  function renderHoodPicker() {
+    var hp = state.hoodPicker;
+    if (!hp) return;
+    document.getElementById("hoodViewMap").classList.toggle("on", hp.view === "map");
+    document.getElementById("hoodViewList").classList.toggle("on", hp.view === "list");
+    var grid = document.getElementById("hoodGrid");
+    grid.hidden = hp.view !== "list";
+    if (hp.view === "list") renderHoodPickerList();
+    var bar = document.getElementById("hoodConfirm");
+    if (!hp.pending) {
+      bar.hidden = true;
+    } else {
+      var b = blocksOf(hp.pending.lat, hp.pending.lng);
+      var text = hp.pending.label + " (" + formatSigned(b.x) + ", " + formatSigned(b.y) + ")";
+      if (hp.pending.kind === "pin" && hp.pending.neighborhood) {
+        text += " \\u00b7 near " + hp.pending.neighborhood;
+      }
+      text += " \\u00b7 tap again or Use this for your " + hp.slot;
+      document.getElementById("hoodConfirmText").textContent = text;
+      bar.hidden = false;
+    }
+    if (pickerLayer) {
+      pickerLayer.clearLayers();
+      if (hp.pending) {
+        L.circleMarker([hp.pending.lat, hp.pending.lng], {
+          radius: 10, color: "#ffffff", weight: 3,
+          fillColor: hp.slot === "end" ? "#c2410c" : "#1d4ed8", fillOpacity: 1, interactive: false
+        }).addTo(pickerLayer);
+      }
+    }
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-hood-name]"), function (btn) {
+      btn.classList.toggle("on", !!(hp.pending && hp.pending.label === btn.getAttribute("data-hood-name")));
+    });
+  }
+  function renderHoodPickerList() {
+    var grid = document.getElementById("hoodGrid");
+    var entries = hoodEntries();
+    grid.innerHTML = entries.map(function (z) {
+      var b = blocksOf(z.lat, z.lng);
+      return '<button type="button" class="hood-opt" data-hood-name="' + esc(z.name) +
+        '" data-lat="' + z.lat + '" data-lng="' + z.lng + '"><strong>' + esc(z.name) +
+        '</strong><small>(' + formatSigned(b.x) + ", " + formatSigned(b.y) + ")</small></button>";
+    }).join("");
+    if (state.hoodPicker && state.hoodPicker.pending) renderHoodPickerSelectionOnly();
+  }
+  function renderHoodPickerSelectionOnly() {
+    var hp = state.hoodPicker;
+    var grid = document.getElementById("hoodGrid");
+    Array.prototype.forEach.call(grid.querySelectorAll("[data-hood-name]"), function (btn) {
+      btn.classList.toggle("on", !!(hp && hp.pending && hp.pending.label === btn.getAttribute("data-hood-name")));
+    });
+  }
+  function hoodPickerMapTap(latlng) {
+    var geo = typeof PhillyHoods !== "undefined" ? PhillyHoods.getLoaded() : null;
+    var hit = null;
+    if (geo && geo.features) {
+      for (var i = 0; i < geo.features.length; i++) {
+        if (PhillyHoods.featureContains(geo.features[i], latlng.lng, latlng.lat)) { hit = geo.features[i]; break; }
+      }
+    }
+    if (hit) {
+      var name = hoodDisplayName(hit.properties.name);
+      var c = PhillyHoods.labelPointForFeature(hit) || latlng;
+      setHoodPending({ kind: "hood", lat: c.lat, lng: c.lng, label: name, neighborhood: name });
+      return;
+    }
+    var near = typeof PhillyHoods !== "undefined" ? PhillyHoods.hoodAt(latlng.lat, latlng.lng) : null;
+    setHoodPending({
+      kind: "pin", lat: latlng.lat, lng: latlng.lng,
+      label: "Dropped pin", neighborhood: near ? hoodDisplayName(near) : ""
+    });
   }
 
   function setSearchPoint(point) {
@@ -568,6 +733,7 @@
   }
 
   function toggleHoodsLayer(ev) {
+    if (state.hoodPicker) return;
     if (ev && ev.stopPropagation) ev.stopPropagation();
     if (ev && ev.preventDefault) ev.preventDefault();
     state.layers.hoods = !state.layers.hoods;
@@ -876,9 +1042,10 @@
     dots.innerHTML = "<i class=\"" + (step !== "end" ? "on" : "") + "\"></i><i class=\"" + (step !== "start" ? "on" : "") + "\"></i>";
     options.hidden = step === "result";
     route.hidden = step !== "result";
-    [["guideSearch","search"],["guideHoods","hoods"],["guidePin","pin"]].forEach(function (pair) {
+    [["guideSearch","search"],["guidePin","pin"]].forEach(function (pair) {
       document.getElementById(pair[0]).classList.toggle("on", state.picker === pair[1]);
     });
+    document.getElementById("guideHoods").classList.toggle("on", !!state.hoodPicker);
     if (step === "result" && state.start && state.end) {
       [["guideStart", state.start, "Start"],["guideEnd", state.end, "End"]].forEach(function (t) {
         var b = blocksOf(t[1].lat, t[1].lng);
@@ -888,13 +1055,7 @@
     hint.hidden = !(state.picker === "pin" || state.picker === "search");
     hint.textContent = state.picker === "pin" ? "Tap the map to drop your " + step + " pin." :
       state.picker === "search" ? "Search below, then tap a result for your " + step + "." : "";
-    grid.hidden = state.picker !== "hoods";
-    if (state.picker === "hoods" && !grid.innerHTML) {
-      grid.innerHTML = NEIGHBORHOOD_ZONES.map(function (z, i) {
-        var b = blocksOf(z.lat, z.lng);
-        return '<button type="button" class="hood-opt" data-hood="' + i + '"><strong>' + esc(z.name) + '</strong><small>(' + formatSigned(b.x) + ", " + formatSigned(b.y) + ")</small></button>";
-      }).join("");
-    }
+    if (grid && !state.hoodPicker) grid.hidden = true;
     var toolbar = document.querySelector(".sheet-toolbar");
     if (toolbar) toolbar.style.display = step === "result" || isSearchView() ? "" : "none";
   }
@@ -1136,6 +1297,8 @@
     if (typeof PhillyHoods === "undefined" || !PhillyHoods.getLoaded()) return;
     var z = map ? map.getZoom() : 13;
     var zBucket = z >= 14 ? "14" : z >= 13 ? "13" : "12";
+    document.body.classList.remove("hood-zoom-12", "hood-zoom-13", "hood-zoom-14");
+    document.body.classList.add("hood-zoom-" + zBucket);
     var styleKey = "hoods-" + zBucket;
     if (!force && hoodGeoLayer && hoodGeoLayer.__styleKey === styleKey) return;
     var geo = PhillyHoods.getLoaded();
@@ -1167,12 +1330,15 @@
         pane: "hoodPane",
         style: function (feat) {
           var name = feat.properties && feat.properties.name;
+          var selected = !!(state.hoodPicker && state.hoodPicker.pending &&
+            state.hoodPicker.pending.kind === "hood" &&
+            state.hoodPicker.pending.label === hoodDisplayName(name));
           return {
             pane: "hoodPane",
-            color: "rgba(255,255,255,0.95)",
-            weight: 1.8,
-            fillColor: PhillyHoods.fillForName(name, "other"),
-            fillOpacity: 0.9
+            color: selected ? "#14532d" : "rgba(255,255,255,0.95)",
+            weight: selected ? 3.5 : 1.8,
+            fillColor: selected ? "#f59e0b" : PhillyHoods.fillForName(name, "other"),
+            fillOpacity: selected ? 0.95 : 0.9
           };
         },
         onEachFeature: function (feat, layer) {
@@ -1446,7 +1612,7 @@
     map.createPane("vectorBasemapPane");
     map.getPane("vectorBasemapPane").style.zIndex = 250;
     map.createPane("hoodPane");
-    map.getPane("hoodPane").style.zIndex = 420;
+    map.getPane("hoodPane").style.zIndex = 390;
     attachTileLayer(0);
     map.setView(
       [PhillyWalkMap.center.lat, PhillyWalkMap.center.lng],
@@ -1462,6 +1628,7 @@
     axisLayer = L.layerGroup().addTo(map);
     tickLayer = L.layerGroup().addTo(map);
     routeLayer = L.layerGroup().addTo(map);
+    pickerLayer = L.layerGroup().addTo(map);
     drawVectorBasemap(true);
     drawAxes();
     applyHoodLayer();
@@ -1481,6 +1648,7 @@
     pinGroups.date = L.layerGroup().addTo(map);
     map.on("click", function (e) {
       if (Date.now() < ignoreMapClickUntil) return;
+      if (state.hoodPicker) { hoodPickerMapTap(e.latlng); return; }
       setMapTarget({
         kind: "pin",
         lat: e.latlng.lat,
@@ -1492,7 +1660,7 @@
 
   function bindUi() {
     document.getElementById("guideSearch").addEventListener("click", function () { setPicker("search"); });
-    document.getElementById("guideHoods").addEventListener("click", function () { setPicker("hoods"); });
+    document.getElementById("guideHoods").addEventListener("click", function () { openHoodPicker(); });
     document.getElementById("guidePin").addEventListener("click", function () { setPicker("pin"); });
     document.getElementById("guideHere").addEventListener("click", locateHere);
     document.getElementById("guideCityHall").addEventListener("click", function () {
@@ -1505,10 +1673,24 @@
     document.getElementById("guideStart").addEventListener("click", function () { setMode("start"); });
     document.getElementById("guideEnd").addEventListener("click", function () { setMode("end"); });
     document.getElementById("hoodGrid").addEventListener("click", function (e) {
-      var btn = e.target.closest ? e.target.closest("[data-hood]") : null;
+      var btn = e.target.closest ? e.target.closest("[data-hood-name]") : null;
       if (!btn) return;
-      var z = NEIGHBORHOOD_ZONES[Number(btn.getAttribute("data-hood"))];
-      if (z) setSlot(state.step === "end" ? "end" : "start", { kind: "pin", lat: z.lat, lng: z.lng, label: z.name });
+      var name = btn.getAttribute("data-hood-name");
+      setHoodPending({ kind: "hood", lat: Number(btn.getAttribute("data-lat")), lng: Number(btn.getAttribute("data-lng")), label: name, neighborhood: name });
+    });
+    document.getElementById("hoodPickerClose").addEventListener("click", function () { closeHoodPicker(false); });
+    document.getElementById("hoodUse").addEventListener("click", confirmHoodPending);
+    document.getElementById("hoodViewMap").addEventListener("click", function () {
+      if (!state.hoodPicker) return;
+      state.hoodPicker.view = "map"; renderHoodPicker();
+      setTimeout(function () { if (map) map.invalidateSize(); }, 40);
+    });
+    document.getElementById("hoodViewList").addEventListener("click", function () {
+      if (!state.hoodPicker) return;
+      state.hoodPicker.view = "list"; renderHoodPicker();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && state.hoodPicker) closeHoodPicker(false);
     });
     document.getElementById("modeStart").addEventListener("click", function () { setMode("start"); });
     document.getElementById("modeEnd").addEventListener("click", function () { setMode("end"); });
