@@ -3,7 +3,8 @@
   var BASE = {
     paper: "warm",
     accent: "terracotta",
-    density: "tight",
+    density: "max",
+    graph: "line",
     picture: "icon",
     corners: "soft",
     type: "system",
@@ -294,6 +295,11 @@
   };
 
   var DENSITY = {
+    max: {
+      label: "Max-tight",
+      phrase: "max-tight rows, minimal empty space",
+      note: "Locked principle: minimal empty space, tight rows, max info in one place."
+    },
     cozy: {
       label: "Cozy",
       phrase: "cozy cards",
@@ -304,6 +310,13 @@
       phrase: "a tight list",
       note: "Rows stack. Use this when you scan a list."
     }
+  };
+
+  var GRAPHS = {
+    line: { label: "Line", phrase: "line graphs with MA toggles", note: "Line + moving averages. Scrub to read values." },
+    bars: { label: "Bars", phrase: "bar graphs", note: "Bars, stacked or grouped. % of high for mixed habits." },
+    dots: { label: "Dots", phrase: "dot plots", note: "Dots only. Lightest ink, streaks read fast." },
+    area: { label: "Area", phrase: "filled area graphs", note: "Filled area under the line. Volume at a glance." }
   };
 
   var PICTURES = {
@@ -485,6 +498,7 @@
     { id: "paper", label: "Paper", book: PAPERS },
     { id: "accent", label: "Accent", book: ACCENTS },
     { id: "density", label: "Density", book: DENSITY },
+    { id: "graph", label: "Graphs", book: GRAPHS },
     { id: "picture", label: "Picture", book: PICTURES },
     { id: "corners", label: "Corners", book: CORNERS },
     { id: "type", label: "Type", book: TYPES },
@@ -548,7 +562,7 @@
   var tokensEl = document.getElementById("tokens");
   var copyStatus = document.getElementById("copyStatus");
   var lookList = document.getElementById("lookList");
-  var lookName = document.getElementById("lookName");
+  var lookName = document.getElementById("lookName") || document.getElementById("themeName");
 
   buildBubbles();
   buildGuides();
@@ -574,7 +588,7 @@
     document.getElementById("sliderValue").textContent = event.target.value;
   });
   document.getElementById("copyBtn").addEventListener("click", copyStyle);
-  document.getElementById("saveForm").addEventListener("submit", function (event) {
+  (document.getElementById("saveForm")||{addEventListener:function(){}}).addEventListener("submit", function (event) {
     event.preventDefault();
     saveLook();
   });
@@ -1291,6 +1305,7 @@
       parts.push((current.accent === "guide" ? accent.phrase : accent.label.toLowerCase()) + " accent");
     }
     if (current.density !== BASE.density) parts.push(DENSITY[current.density].phrase);
+    if (current.graph !== BASE.graph) parts.push(GRAPHS[current.graph].phrase);
     if (current.picture !== BASE.picture) parts.push(PICTURES[current.picture].phrase);
     if (current.corners !== BASE.corners) parts.push(cornersPhrase(current));
     if (current.type !== BASE.type) parts.push(typePhrase(current));
@@ -1379,13 +1394,79 @@
       "on-accent " + accent.on + "\n" +
       "radius " + radiusOf(current) + "\n" +
       "density " + current.density + "\n" +
+      "graph " + current.graph + "\n" +
       "picture " + current.picture + "\n" +
       "type " + current.type + "\n" +
       (theme && current.type === theme.look.type ? "face " + theme.face + "\n" : "") +
       "motion " + current.motion + "\n" +
       "show " + current.show + "\n" +
       "spring " + current.spring + "\n" +
-      "lift " + current.lift;
+      "lift " + current.lift + "\n\n" +
+      "Locked principles (always): minimal empty space; tight rows; max info in one place; no round bubbles; top/bottom bars never cover content (back, Export, version always accessible)." +
+      commentsText();
+  }
+
+  function styleLabel() { return autoName(state.current) || "current style"; }
+  function commentsText() {
+    var keys = Object.keys(state.comments || {}).filter(function (k) { var c = state.comments[k]; return c && (c.fav || c.text); });
+    if (!keys.length) return "";
+    return "\n\nMy comments / favorites:\n" + keys.sort().map(function (k) {
+      var c = state.comments[k];
+      return "- " + k + (c.fav ? " ♥" : "") + (c.text ? ": " + c.text : "") + (c.style ? " [" + c.style + "]" : "");
+    }).join("\n");
+  }
+  function renderComments() {
+    document.querySelectorAll("[data-mock]").forEach(function (sec) {
+      var key = sec.dataset.mock, label = sec.dataset.mockLabel || key;
+      var head = sec.querySelector(".mock-sec-head"); if (!head) return;
+      var c = (state.comments && state.comments[key]) || {};
+      var heart = head.querySelector(".mock-heart"), bubble = head.querySelector(".mock-comment-btn");
+      if (!heart) {
+        heart = document.createElement("button"); heart.type = "button"; heart.className = "mock-heart"; heart.textContent = "♥";
+        heart.setAttribute("aria-label", "Favorite " + label);
+        heart.addEventListener("click", function () {
+          var cur = state.comments[key] || {}; cur.fav = !cur.fav; cur.style = styleLabel(); cur.updatedAt = new Date().toISOString();
+          state.comments[key] = cur; persist(); renderComments();
+        });
+        bubble = document.createElement("button"); bubble.type = "button"; bubble.className = "mock-comment-btn"; bubble.textContent = "💬";
+        bubble.setAttribute("aria-label", "Comment on " + label);
+        bubble.addEventListener("click", function () { toggleCommentEditor(sec, key, label); });
+        head.appendChild(heart); head.appendChild(bubble);
+      }
+      heart.classList.toggle("is-on", !!c.fav);
+      bubble.classList.toggle("has-note", !!c.text);
+      bubble.textContent = c.text ? "💬•" : "💬";
+      var note = sec.querySelector(".mock-note");
+      if (c.text && !note) { note = document.createElement("p"); note.className = "mock-note"; sec.appendChild(note); }
+      if (note) { note.textContent = c.text ? "💬 " + c.text : ""; note.hidden = !c.text; }
+    });
+    var list = document.getElementById("commentList");
+    if (list) {
+      var keys = Object.keys(state.comments || {}).filter(function (k) { var c = state.comments[k]; return c && (c.fav || c.text); });
+      list.innerHTML = keys.length ? "<b>My comments</b>" + keys.sort().map(function (k) {
+        var c = state.comments[k];
+        return "<span>" + k.replace(/</g, "&lt;") + (c.fav ? " ♥" : "") + (c.text ? ": " + c.text.replace(/</g, "&lt;") : "") + "</span>";
+      }).join("") : "";
+    }
+  }
+  function toggleCommentEditor(sec, key, label) {
+    var old = sec.querySelector(".mock-editor");
+    if (old) { old.remove(); return; }
+    var ed = document.createElement("div"); ed.className = "mock-editor";
+    var ta = document.createElement("textarea"); ta.rows = 2; ta.maxLength = 500;
+    ta.placeholder = "Comment on " + label + " in this style…";
+    ta.value = (state.comments[key] && state.comments[key].text) || "";
+    var save = document.createElement("button"); save.type = "button"; save.textContent = "Save comment";
+    var clear = document.createElement("button"); clear.type = "button"; clear.textContent = "Clear";
+    var close = document.createElement("button"); close.type = "button"; close.textContent = "✕"; close.setAttribute("aria-label", "Close comment editor");
+    save.addEventListener("click", function () {
+      var cur = state.comments[key] || {}; cur.text = ta.value.trim(); cur.style = styleLabel(); cur.updatedAt = new Date().toISOString();
+      state.comments[key] = cur; persist(); ed.remove(); renderComments();
+    });
+    clear.addEventListener("click", function () { ta.value = ""; save.click(); });
+    close.addEventListener("click", function () { ed.remove(); });
+    ed.appendChild(ta); ed.appendChild(save); ed.appendChild(clear); ed.appendChild(close);
+    sec.appendChild(ed); ta.focus();
   }
 
   function render() {
@@ -1396,6 +1477,7 @@
     sample.dataset.paper = current.paper;
     sample.dataset.accent = current.accent;
     sample.dataset.density = current.density;
+    sample.dataset.graph = current.graph;
     sample.dataset.picture = current.picture;
     sample.dataset.corners = current.corners;
     sample.dataset.type = current.type;
@@ -1418,7 +1500,7 @@
     sample.dataset.scheme = luminance(paper.inkHex) > 0.62 ? "dark" : "light";
     var apSkin = document.getElementById("appPreviewSkin");
     if (apSkin) {
-      ["paper","accent","density","picture","corners","type","motion","show","spring","lift","scheme"].forEach(function (k) { apSkin.dataset[k] = sample.dataset[k]; });
+      ["paper","accent","density","graph","picture","corners","type","motion","show","spring","lift","scheme"].forEach(function (k) { apSkin.dataset[k] = sample.dataset[k]; });
       ["--bg","--surface","--ink","--muted","--border","--accent","--accent-soft","--on-accent","--accent-text","--radius","--card-shadow"].forEach(function (n) { apSkin.style.setProperty(n, sample.style.getPropertyValue(n)); });
       apSkin.style.fontFamily = sample.style.fontFamily || "";
     }
@@ -1441,6 +1523,7 @@
     renderList();
     renderLooks();
     renderThemes();
+    renderComments();
     if (window.StyleLayouts) StyleLayouts.refresh();
   }
 
@@ -1470,6 +1553,12 @@
     var row = document.getElementById("themeRow");
     if (!row) return;
     row.textContent = "";
+    var phoneChip = document.createElement("button");
+    phoneChip.type = "button";
+    phoneChip.className = "theme-chip" + (sameAsBase(state.current) ? " is-on" : "");
+    phoneChip.textContent = "Phone apps";
+    phoneChip.addEventListener("click", function () { state.current = Object.assign({}, BASE); activeThemeId = ""; state.updatedAt = new Date().toISOString(); persist(); render(); });
+    row.appendChild(phoneChip);
     state.looks.forEach(function (look) {
       var button = document.createElement("button");
       button.type = "button";
@@ -1607,6 +1696,7 @@
   }
 
   function renderLooks() {
+    if (!lookList) return;
     lookList.textContent = "";
 
     var phone = document.createElement("div");
@@ -1731,6 +1821,7 @@
         current: state.current,
         question: state.question,
         looks: state.looks,
+        comments: state.comments,
         layoutFavs: state.layoutFavs,
         layoutViewFavs: state.layoutViewFavs,
         layoutView: state.layoutView,
@@ -1746,6 +1837,7 @@
       question: "paper",
       current: Object.assign({}, BASE),
       looks: [],
+      comments: {},
       layoutFavs: [],
       layoutViewFavs: [],
       layoutView: "scroll",
@@ -1796,7 +1888,8 @@
     settleHallmark(current, data.current && data.current.hallmark);
     current.idea = data.current && IDEAS[data.current.idea] ? data.current.idea : "";
     settleIdea(current);
-    var looks = (Array.isArray(data.looks) ? data.looks : []).map(function (look) {
+    var legacyLooks = [].concat(Array.isArray(data.looks) ? data.looks : [], Array.isArray(data.themes) ? data.themes : [], Array.isArray(data.savedLooks) ? data.savedLooks : [], Array.isArray(data.styles) ? data.styles : []);
+    var looks = legacyLooks.map(function (look) {
       if (!look || typeof look.name !== "string" || !look.name.trim()) return null;
       var clean = {
         id: String(look.id || Date.now().toString(36)),
@@ -1811,7 +1904,14 @@
       clean.idea = IDEAS[look.idea] ? look.idea : "";
       settleIdea(clean);
       return clean.name ? clean : null;
-    }).filter(Boolean).slice(-24);
+    }).filter(Boolean);
+    // v18 one save: dedupe merged themes/looks by name, newest wins, no data loss
+    var byName = {};
+    looks.forEach(function (look) {
+      var k = look.name.toLowerCase();
+      if (!byName[k] || String(look.savedAt) >= String(byName[k].savedAt)) byName[k] = look;
+    });
+    looks = Object.keys(byName).map(function (k) { return byName[k]; }).slice(-24);
     if (data.themesSeeded !== true) {
       var have = {};
       looks.forEach(function (look) { have[look.id] = 1; });
@@ -1837,6 +1937,15 @@
       question: groupById(data.question).id,
       current: current,
       looks: looks,
+      comments: (function () {
+        var out = {};
+        var src = data.comments && typeof data.comments === "object" ? data.comments : {};
+        Object.keys(src).slice(0, 200).forEach(function (k) {
+          var c = src[k]; if (!c || typeof c !== "object") return;
+          out[String(k).slice(0, 80)] = { fav: c.fav === true, text: String(c.text || "").slice(0, 500), style: String(c.style || "").slice(0, 80), updatedAt: String(c.updatedAt || "") };
+        });
+        return out;
+      })(),
       themesSeeded: true,
       layoutData: data.layoutData === "bench" ? "bench" : "habits",
       layoutFavs: (function () {

@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v17 -->
+  <!-- build: style-lab-v18 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <header class="top">
@@ -22,7 +22,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
       <div class="titles">
-        <h1>Style Lab <span id="labVersion" class="lab-version">v17</span></h1>
+        <h1>Style Lab <span id="labVersion" class="lab-version">v18</span></h1>
         <p class="sub">View first. Tap ☰ Changes to edit.</p><button type="button" id="sidebarToggle" class="sidebar-toggle">☰ Changes</button>
       </div>
     </div>
@@ -31,66 +31,69 @@
   <main>
 
     <section class="app-previews" aria-label="App design previews">
-      <div class="ap-head"><h2>App previews</h2><span>same style, 5 apps</span></div>
+      <div class="principles" aria-label="Locked principles"><b>🔒 Always</b><span>Minimal empty space</span><span>Tight rows</span><span>Max info in one place</span><span>No round bubbles</span><span>Top/bottom never cover content</span></div>
+      <div class="ap-head"><h2>App previews</h2><span>this style plotting each app · ♥/💬 any part</span></div>
       <div class="ap-tabs" role="tablist" aria-label="Preview app">
         <button type="button" role="tab" data-ap-tab="habits" aria-selected="true">Habits</button>
         <button type="button" role="tab" data-ap-tab="dates" aria-selected="false">Dates</button>
         <button type="button" role="tab" data-ap-tab="grocery" aria-selected="false">Grocery</button>
         <button type="button" role="tab" data-ap-tab="steps" aria-selected="false">Steps</button>
         <button type="button" role="tab" data-ap-tab="printer" aria-selected="false">Printer</button>
+        <button type="button" role="tab" data-ap-tab="jot" aria-selected="false">Jot</button>
       </div>
       <div id="appPreviewSkin" class="app-skin">
         <div class="ap-panel" data-ap-panel="habits">
           <div class="ap-title"><strong>Today</strong><span>12/34 logged</span></div>
-          <div class="ap-kpis"><div><span>Steps</span><b>37.7k</b></div><div><span>Sleep</span><b>6h21</b></div><div><span>Push-ups</span><b>20</b></div><div><span>Squats</span><b>5</b></div></div>
-          <div class="ap-row"><i></i><span>Push-ups<small>Fitness · daily</small></span><em>20</em><button type="button">+5</button></div>
-          <div class="ap-row"><i></i><span>Night routine<small>Health · daily</small></span><em>✓</em><button type="button">Tag</button></div>
-          <div class="ap-row"><i></i><span>Read before bed<small>Health</small></span><em>—</em><button type="button">Tag</button></div>
+          <div class="mock-sec" data-mock="habits:kpis" data-mock-label="KPI tiles"><div class="mock-sec-head"><span>KPI tiles</span></div><div class="ap-kpis"><div><span>Steps</span><b>37.7k</b></div><div><span>Sleep</span><b>6h21</b></div><div><span>Push-ups</span><b>20</b></div><div><span>Squats</span><b>5</b></div></div></div>
+          <div class="mock-sec" data-mock="habits:plot" data-mock-label="Habit plot · MA5/15/30"><div class="mock-sec-head"><span>Habit plot · MA5/15/30</span></div><svg class="ap-chart" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><g class="g-bars"><rect x="0" y="26" width="4" height="8"/><rect x="14" y="18" width="4" height="16"/><rect x="28" y="22" width="4" height="12"/><rect x="42" y="10" width="4" height="24"/><rect x="56" y="14" width="4" height="20"/><rect x="70" y="6" width="4" height="28"/><rect x="84" y="12" width="4" height="22"/><rect x="96" y="4" width="4" height="30"/></g><path class="g-area" d="M0,34 L2,26 L16,18 L30,22 L44,10 L58,14 L72,6 L86,12 L98,4 L100,34 Z"/><polyline class="g-line" points="2,26 16,18 30,22 44,10 58,14 72,6 86,12 98,4"/><g class="g-dots"><circle cx="2" cy="26" r="1.8"/><circle cx="16" cy="18" r="1.8"/><circle cx="30" cy="22" r="1.8"/><circle cx="44" cy="10" r="1.8"/><circle cx="58" cy="14" r="1.8"/><circle cx="72" cy="6" r="1.8"/><circle cx="86" cy="12" r="1.8"/><circle cx="98" cy="4" r="1.8"/></g></svg><div class="ap-legend"><b>— Daily</b><span>┄ MA5</span><span>┈ MA30</span><em>Raw ⇄ %</em></div></div>
+          <div class="mock-sec" data-mock="habits:rows" data-mock-label="Daily rows"><div class="mock-sec-head"><span>Daily rows</span></div><div class="ap-row"><i></i><span>Push-ups<small>Fitness · daily</small></span><em>20</em><button type="button">+5</button></div><div class="ap-row"><i></i><span>Squats<small>Fitness · daily</small></span><em>5</em><button type="button">+5</button></div><div class="ap-row"><i></i><span>Sleep next to Emily<small>Daily · night</small></span><em>✓</em><button type="button">Tag</button></div></div>
         </div>
         <div class="ap-panel" data-ap-panel="dates" hidden>
-          <div class="ap-title"><strong>Coffee &amp; Drinks</strong><span>Open now</span></div>
-          <div class="ap-chips"><b>☕ Coffee</b><span>Sweet</span><span>Sit down</span><span>Happy hour</span></div>
-          <div class="ap-map" aria-hidden="true"><i style="left:22%;top:34%"></i><i style="left:58%;top:22%"></i><i style="left:74%;top:62%"></i><i style="left:40%;top:72%"></i></div>
-          <div class="ap-row"><i></i><span>Chapterhouse Café<small>South Philly · 0.4 mi</small></span><em>★</em><button type="button">Open</button></div>
-          <div class="ap-row"><i></i><span>Function Coffee Labs<small>Bella Vista · 0.8 mi</small></span><em>★</em><button type="button">Open</button></div>
+          <div class="ap-title"><strong>Coffee &amp; Drinks</strong><span>Open now · 542</span></div>
+          <div class="mock-sec" data-mock="dates:map" data-mock-label="Map + pins"><div class="mock-sec-head"><span>Map + pins</span></div><div class="ap-chips"><b>☕ Coffee</b><span>Sweet</span><span>Sit down</span><span>Happy hour now</span></div><div class="ap-map" aria-hidden="true"><i style="left:22%;top:34%"></i><i style="left:58%;top:22%"></i><i style="left:74%;top:62%"></i><i style="left:40%;top:72%"></i><b class="ap-pin-label" style="left:58%;top:22%">★</b></div></div>
+          <div class="mock-sec" data-mock="dates:slider" data-mock-label="Slider card"><div class="mock-sec-head"><span>Slider card</span></div><div class="ap-slider"><div class="ap-photo"></div><div class="ap-slider-copy"><b>Chapterhouse Café</b><small>South Philly · 0.4 mi · open til 10</small><span>♥ favorite · rank #3 · note…</span></div></div><div class="ap-prevnext"><button type="button">‹ Prev</button><span>12 / 86</span><button type="button">Reviewed ✓</button><button type="button">Next ›</button></div></div>
+          <div class="mock-sec" data-mock="dates:rows" data-mock-label="Place rows"><div class="mock-sec-head"><span>Place rows</span></div><div class="ap-row"><i></i><span>Function Coffee Labs<small>Bella Vista · 0.8 mi</small></span><em>★</em><button type="button">Open</button></div><div class="ap-row"><i></i><span>Paulie Gee’s<small>Fishtown · happy hour 5–7</small></span><em>★</em><button type="button">Open</button></div></div>
         </div>
         <div class="ap-panel" data-ap-panel="grocery" hidden>
           <div class="ap-title"><strong>Grocery Prices</strong><span>14 on sale</span></div>
-          <div class="ap-kpis ap-kpis-2"><div><span>Cheapest</span><b>8.9¢/oz</b></div><div><span>Favorites ↓</span><b>3</b></div></div>
-          <div class="ap-deals">
-            <div class="ap-deal"><div class="ap-photo"></div><span>Chicken breast<small>Acme · thru Tue</small></span><b>$2.49/lb</b></div>
-            <div class="ap-deal"><div class="ap-photo alt"></div><span>Greek yogurt<small>Giant · 32 oz</small></span><b>$3.99</b></div>
-            <div class="ap-deal"><div class="ap-photo"></div><span>Coffee beans<small>ShopRite · 12 oz</small></span><b>$6.49</b></div>
-          </div>
+          <div class="mock-sec" data-mock="grocery:deals" data-mock-label="Deal cards"><div class="mock-sec-head"><span>Deal cards</span></div><div class="ap-kpis ap-kpis-2"><div><span>Cheapest</span><b>8.9¢/oz</b></div><div><span>Favorites ↓</span><b>3</b></div></div><div class="ap-deals"><div class="ap-deal"><div class="ap-photo"></div><span>Chicken breast<small>Acme · thru Tue</small></span><b>$2.49/lb</b></div><div class="ap-deal"><div class="ap-photo alt"></div><span>Greek yogurt<small>Giant · 32 oz</small></span><b>$3.99</b></div><div class="ap-deal"><div class="ap-photo"></div><span>Coffee beans<small>ShopRite · 12 oz</small></span><b>$6.49</b></div></div></div>
+          <div class="mock-sec" data-mock="grocery:chart" data-mock-label="¢/oz chart · today vs low"><div class="mock-sec-head"><span>¢/oz chart · today vs low</span></div><svg class="ap-chart" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><g class="g-bars"><rect x="0" y="10" width="4" height="24"/><rect x="14" y="16" width="4" height="18"/><rect x="28" y="12" width="4" height="22"/><rect x="42" y="20" width="4" height="14"/><rect x="56" y="15" width="4" height="19"/><rect x="70" y="24" width="4" height="10"/><rect x="84" y="19" width="4" height="15"/><rect x="96" y="27" width="4" height="7"/></g><path class="g-area" d="M0,34 L2,10 L16,16 L30,12 L44,20 L58,15 L72,24 L86,19 L98,27 L100,34 Z"/><polyline class="g-line" points="2,10 16,16 30,12 44,20 58,15 72,24 86,19 98,27"/><g class="g-dots"><circle cx="2" cy="10" r="1.8"/><circle cx="16" cy="16" r="1.8"/><circle cx="30" cy="12" r="1.8"/><circle cx="44" cy="20" r="1.8"/><circle cx="58" cy="15" r="1.8"/><circle cx="72" cy="24" r="1.8"/><circle cx="86" cy="19" r="1.8"/><circle cx="98" cy="27" r="1.8"/></g></svg><div class="ap-legend"><b>— Today ¢/oz</b><span>┄ Low 7d</span><span>┈ Low 14d</span></div></div>
+          <div class="mock-sec" data-mock="grocery:favorites" data-mock-label="Favorites rows"><div class="mock-sec-head"><span>Favorites rows</span></div><div class="ap-row"><i></i><span>Quest bars<small>★ favorite · 41¢/oz</small></span><em>↓6%</em><button type="button">Buy</button></div><div class="ap-row"><i></i><span>Cold brew<small>★ favorite · 18¢/oz</small></span><em>—</em><button type="button">Buy</button></div></div>
         </div>
         <div class="ap-panel" data-ap-panel="steps" hidden>
           <div class="ap-title"><strong>Fri · Dec 11</strong><span>🏆 6-day streak</span></div>
-          <div class="ap-big">37,719</div>
-          <div class="ap-gauge"><i style="width:100%"></i></div>
-          <div class="ap-chips"><b>Target 37,561</b><span>100%</span><span>✓ beat goal</span></div>
-          <p class="ap-note">Need <b>37,553/day</b> · Dec 12–31 · 20d → 30k avg</p>
+          <div class="mock-sec" data-mock="steps:gauge" data-mock-label="Big number + gauge"><div class="mock-sec-head"><span>Big number + gauge</span></div><div class="ap-big">37,719</div><div class="ap-gauge"><i style="width:100%"></i></div><div class="ap-chips"><b>🏆 37,561</b><span>100%</span><span>✓ beat goal +158</span></div></div>
+          <div class="mock-sec" data-mock="steps:chart" data-mock-label="Run-rate chart"><div class="mock-sec-head"><span>Run-rate chart</span></div><svg class="ap-chart" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><g class="g-bars"><rect x="0" y="28" width="4" height="6"/><rect x="14" y="24" width="4" height="10"/><rect x="28" y="25" width="4" height="9"/><rect x="42" y="18" width="4" height="16"/><rect x="56" y="16" width="4" height="18"/><rect x="70" y="10" width="4" height="24"/><rect x="84" y="7" width="4" height="27"/><rect x="96" y="3" width="4" height="31"/></g><path class="g-area" d="M0,34 L2,28 L16,24 L30,25 L44,18 L58,16 L72,10 L86,7 L98,3 L100,34 Z"/><polyline class="g-line" points="2,28 16,24 30,25 44,18 58,16 72,10 86,7 98,3"/><g class="g-dots"><circle cx="2" cy="28" r="1.8"/><circle cx="16" cy="24" r="1.8"/><circle cx="30" cy="25" r="1.8"/><circle cx="44" cy="18" r="1.8"/><circle cx="58" cy="16" r="1.8"/><circle cx="72" cy="10" r="1.8"/><circle cx="86" cy="7" r="1.8"/><circle cx="98" cy="3" r="1.8"/></g></svg><div class="ap-legend"><b>— Daily goal</b><span>Need 37,553/day · Dec 12–31</span></div></div>
+          <div class="mock-sec" data-mock="steps:rows" data-mock-label="Day rows"><div class="mock-sec-head"><span>Day rows</span></div><div class="ap-row"><i></i><span>Thu · Dec 10<small>36,980 · 99%</small></span><em>🏆</em><button type="button">›</button></div><div class="ap-row"><i></i><span>Wed · Dec 9<small>38,410 · 102%</small></span><em>🏆</em><button type="button">›</button></div></div>
         </div>
         <div class="ap-panel" data-ap-panel="printer" hidden>
-          <div class="ap-title"><strong>READY</strong><span>3 parts · 3 ready</span></div>
-          <div class="ap-row"><span class="ap-thumb"></span><span>Milwaukee holder, plate 1<small>214.6 min · 115.1 g · PLA red</small></span><em>U1</em><button type="button">Copy</button></div>
-          <div class="ap-row"><span class="ap-thumb alt"></span><span>Milwaukee holder, plate 2<small>175.3 min · 71.7 g · PLA black</small></span><em>U1</em><button type="button">Copy</button></div>
-          <div class="ap-chips"><b>LIVE</b><span>READY</span><span>DRAWER</span></div>
+          <div class="ap-title"><strong>READY</strong><span>All | By printer</span></div>
+          <div class="mock-sec" data-mock="printer:queue" data-mock-label="Printer queue"><div class="mock-sec-head"><span>Printer queue</span></div><div class="ap-queue"><div><b>🖨 P1P</b><span>2 queued · 3h10 · 84g</span></div><div><b>🖨 Snapmaker U1</b><span>1 queued · 2-color</span></div><div><b>Any</b><span>0</span></div></div></div>
+          <div class="mock-sec" data-mock="printer:rows" data-mock-label="READY rows · square thumbs"><div class="mock-sec-head"><span>READY rows · square thumbs</span></div><div class="ap-row"><span class="ap-thumb"></span><span>Milwaukee holder, plate 1<small>214.6 min · 115.1 g · 2 colors</small></span><em>→U1</em><button type="button">Copy</button></div><div class="ap-row"><span class="ap-thumb alt"></span><span>Milwaukee holder, plate 2<small>175.3 min · 71.7 g · PLA black</small></span><em>→P1P</em><button type="button">Copy</button></div></div>
+          <div class="mock-sec" data-mock="printer:drawer" data-mock-label="Drawer designer"><div class="mock-sec-head"><span>Drawer designer</span></div><div class="ap-drawer"><i style="grid-column:span 2"></i><i></i><i></i><i style="grid-column:span 3"></i><i></i><i></i></div><div class="ap-legend"><b>BIN HEIGHT 42mm</b><span>Movement ←↑↓→</span><span>Adjust H±10 L± W±</span></div></div>
+        </div>
+        <div class="ap-panel" data-ap-panel="jot" hidden>
+          <div class="ap-title"><strong>Jot · Board</strong><span>To do 0 · 3d printing 3 · Apps 2</span></div>
+          <div class="mock-sec" data-mock="jot:board" data-mock-label="Post-its · 3 across"><div class="mock-sec-head"><span>Post-its · 3 across</span></div><div class="ap-postits"><div class="p1">420 wide x 390 deep - craft</div><div class="p2">Latest ridge test passed</div><div class="p3">Print new grid shelf</div><div class="p4">Cold brew + Quest prices same app…</div><div class="p5">Hoopla opens webpage not app</div><div class="p6">Close-out note idea ✓</div></div></div>
+          <div class="mock-sec" data-mock="jot:categories" data-mock-label="Categories · caption inline"><div class="mock-sec-head"><span>Categories · caption inline</span></div><div class="ap-cat"><b>▾ 📁 To do</b><span>Empty. Drag a sticky here.</span><em>0</em></div><div class="ap-cat"><b>▾ 📁 3d printing</b><span>Closed ▸ 1 · ✎ note</span><em>3</em></div><div class="ap-cat"><b>▾ 📁 Apps</b><span></span><em>2</em></div></div>
+          <div class="mock-sec" data-mock="jot:todo" data-mock-label="To do rows"><div class="mock-sec-head"><span>To do rows</span></div><div class="ap-row"><i></i><span>Retry export<small>! priority</small></span><em>○</em><button type="button">✓</button></div><div class="ap-row"><i></i><span>Order PLA<small>!! priority</small></span><em>○</em><button type="button">✓</button></div></div>
         </div>
       </div>
+      <div id="commentList" class="comment-list" aria-label="My comments"></div>
     </section>
-    <section class="themes" aria-labelledby="themeTitle">
+    <section class="themes mystyles" aria-labelledby="themeTitle">
       <div class="start-head">
-        <h2 id="themeTitle">Themes</h2>
+        <h2 id="themeTitle">My styles</h2>
         <div class="theme-actions">
           <button type="button" id="themeRename">Rename</button>
           <button type="button" id="themeDelete">Delete</button>
         </div>
       </div>
-      <div id="themeRow" class="theme-row" role="list" aria-label="Saved themes"></div>
+      <p class="fine one-save-note">One save for everything: font, colors, density, corners, graphs. No separate theme vs look.</p><div id="themeRow" class="theme-row" role="list" aria-label="My saved styles"></div>
       <form id="themeForm" class="save-form" autocomplete="off">
-        <label class="sr-only" for="themeName">Theme name</label>
-        <input id="themeName" type="text" maxlength="40" placeholder="Name this theme" enterkeyhint="done" />
-        <button type="submit">Save theme</button>
+        <label class="sr-only" for="themeName">Style name</label>
+        <input id="themeName" type="text" maxlength="40" placeholder="Name this style" enterkeyhint="done" />
+        <button type="submit">Save style</button>
       </form>
     </section>
 
@@ -192,32 +195,21 @@
       <p id="shift" class="shift"></p>
       <p id="sentence" class="sentence"></p>
       <p id="tokens" class="tokens"></p>
-      <button type="button" class="copy" id="copyBtn">Copy this style</button>
+      <button type="button" class="copy" id="copyBtn">Copy style spec</button>
       <p id="copyStatus" class="status" role="status"></p>
     </section>
 
-    <section class="saves" aria-labelledby="savesTitle">
-      <h2 id="savesTitle">Saved looks</h2>
-      <p class="fine">Same list as Themes. You can keep up to 24. They stay on this phone.</p>
-      <form id="saveForm" class="save-form" autocomplete="off">
-        <label class="sr-only" for="lookName">Name this look</label>
-        <input id="lookName" type="text" maxlength="40" placeholder="Cafe, poster, notebook…" enterkeyhint="done" />
-        <button type="submit">Save</button>
-      </form>
-      <div id="lookList" class="look-list"></div>
-    </section>
-  </main>
+    </main>
   <aside id="sidebar" class="sidebar" hidden aria-label="Style changes">
     <div class="sidebar-head"><strong>Changes</strong><button type="button" id="sidebarClose">Hide ✕</button></div>
-    <div class="example-row"><span>Examples:</span><a href="../coffee-drinks-map/">Dates</a><a href="../coffee-tracker/">Grocery Prices</a><a href="../habit-journal/">Habit</a></div>
-  </aside>
+      </aside>
   <script>
   (function(){var main=document.querySelector('main'),side=document.getElementById('sidebar');
   ['.layouts','.studio'].forEach(function(s){var el=document.querySelector(s);if(el)main.insertBefore(el,main.firstChild);});
   // studio after layouts
   var lay=document.querySelector('.layouts'),stu=document.querySelector('.studio');
   if(lay&&stu)main.insertBefore(stu,lay.nextSibling);
-  ['.themes','.threads','.start','.hallmark','.read','.saves'].forEach(function(s){document.querySelectorAll(s).forEach(function(el){side.appendChild(el);});});
+  ['.mystyles','.threads','.start','.hallmark','.read'].forEach(function(s){document.querySelectorAll(s).forEach(function(el){side.appendChild(el);});});
   var t=document.getElementById('sidebarToggle'),c=document.getElementById('sidebarClose');
   function setOpen(open){side.hidden=!open;document.body.classList.toggle('changes-open',open);t.setAttribute('aria-expanded',open?'true':'false');}
   t.onclick=function(){setOpen(side.hidden);};
@@ -227,10 +219,10 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="hallmark.js?v=17"></script>
-  <script src="layouts.js?v=17"></script>
-  <script src="habit-views.js?v=17"></script>
-  <script src="app.js?v=17"></script>
+  <script src="hallmark.js?v=18"></script>
+  <script src="layouts.js?v=18"></script>
+  <script src="habit-views.js?v=18"></script>
+  <script src="app.js?v=18"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
