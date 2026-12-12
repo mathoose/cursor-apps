@@ -43,7 +43,7 @@ assert(handlers.keydown,'esc handler');
 // navigation traps: expand close fixed + backdrop + esc in source/css
 assert(src.includes('data-act="chart-close"')&&src.includes('closeExpand'),'close expand');
 assert(css.includes('.chart-close{position:sticky'),'fixed close');
-assert(html.includes('habits-2-v4'),'version bump'); assert(html.includes('data-view="daily"'),'daily tab');
+assert(html.includes('habits-2-v5')&&html.includes('?v=5'),'version bump'); assert(html.includes('data-view="daily"'),'daily tab');
 console.log('smoke ok: points',pts.length,'span',Math.min(...pts),'-',Math.max(...pts),'ylabels',ylabels.join(','));
 
 // v3: stacked % bars (each series % of own high, then stacked -> axis >100, scrub % + raw)
@@ -111,3 +111,42 @@ assert(daily.includes('+5'),'step label from config');
 // nav traps: edit sheet close paths
 assert(src.includes('edit-close')&&src.includes('closeEditSheet')&&css.includes('#editSheet'),'edit sheet close');
 console.log('v4 ok: ranges, daily logging, editable rows, aggregates removed');
+
+// v5: opens counting (first 3 morning, night every open, 60s gap dedupe, day reset)
+let pr={date:'',opens:0,lastOpenMs:0};
+pr=H.recordOpen(pr,'2026-12-12',1000000); assert(pr.opens===1,'open1');
+pr=H.recordOpen(pr,'2026-12-12',1030000); assert(pr.opens===1,'gap dedupe');
+pr=H.recordOpen(pr,'2026-12-12',1200000); assert(pr.opens===2,'open2');
+pr=H.recordOpen(pr,'2026-12-13',1300000); assert(pr.opens===1&&pr.date==='2026-12-13','day reset');
+assert(H.promptWhenForHour(6)==='morning'&&H.promptWhenForHour(19)==='morning'&&H.promptWhenForHour(20)==='night','night hour 20');
+assert(H.shouldShowPrompt('morning',1,2)&&H.shouldShowPrompt('morning',3,2)&&!H.shouldShowPrompt('morning',4,2),'morning first 3');
+assert(H.shouldShowPrompt('night',1,1)&&H.shouldShowPrompt('night',9,1)&&!H.shouldShowPrompt('night',9,0),'night every open');
+assert(H.normalizeReminder('morning')==='morning'&&H.normalizeReminder('night')==='night'&&H.normalizeReminder('x')==='','reminder normalize');
+// reminder config + prompt items (logged/hidden close out)
+H.updateHabitConfig('vit',{reminder:'morning'});
+H.updateHabitConfig('steps',{reminder:'night'});
+const todayIso=now.toISOString().slice(0,10);
+H.setCellValue('vit',todayIso,null);
+assert(H.promptItems('morning').some(h=>h.id==='vit'),'morning item pending');
+H.setCellValue('vit',todayIso,1);
+assert(!H.promptItems('morning').some(h=>h.id==='vit'),'logged closes out');
+H.setCellValue('steps',todayIso,null);
+assert(H.promptItems('night').some(h=>h.id==='steps'),'night item pending');
+H.setHiddenToday('steps',true);
+assert(H.isHiddenToday('steps')&&!H.promptItems('night').some(h=>h.id==='steps'),'hide closes out');
+assert(H.dailyHtml().includes('Hidden for today'),'hidden section');
+H.setHiddenToday('steps',false);
+// pads: number parsing + digits
+assert(H.parsePadNumber('37,719')===37719&&H.parsePadNumber('179.1')===179.1&&H.parsePadNumber('')===null&&H.parsePadNumber('.')===null,'number parse');
+assert(H.padDigitsNext('37','7')==='377'&&H.padDigitsNext('37.','.')==='37.'&&H.padDigitsNext('377','back')==='37'&&H.padDigitsNext('377','clear')===''&&H.padDigitsNext('','.')==='0.','pad digits');
+// time pad: seconds storage, all entry forms
+assert(H.parseDurationSeconds('6:45')===24300&&H.parseDurationSeconds('6h45')===24300&&H.parseDurationSeconds('6h 45m')===24300,'duration h:m');
+assert(H.parseDurationSeconds('6.75')===24300&&H.parseDurationSeconds('405')===24300&&H.parseDurationSeconds('7')===25200&&H.parseDurationSeconds('45m')===2700,'duration alt forms');
+assert(H.parseDurationSeconds('')===null&&H.parseDurationSeconds('6:75')===null,'duration invalid');
+// wiring: popup/pad close traps, reminder edit, iOS inputmodes, no-overlap css
+for(const a of ['prompt-close','prompt-hide','prompt-toggle','prompt-edit','pad-key','pad-save','pad-clear-value','unhide-today']) assert(src.includes('data-act="'+a+'"')||src.includes('act === "'+a+'"'),'act '+a);
+assert(src.includes('Not now')&&src.includes('closePrompt')&&src.includes('closePad')&&src.includes('visibilitychange'),'prompt close paths');
+assert(src.includes('ehReminder')&&src.includes('Morning — first 3 opens')&&src.includes('every open after 8 PM'),'reminder edit sheet');
+assert(src.includes('inputmode="decimal"')&&src.includes('inputmode="numeric"'),'ios pads');
+assert(css.includes('.prompt-row{')&&css.includes('minmax(0,1fr)')&&css.includes('.pad-grid{'),'tight css');
+console.log('v5 ok: prompt opens/night, hide/logged close-out, number+time pads');

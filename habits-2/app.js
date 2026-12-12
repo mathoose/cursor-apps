@@ -109,7 +109,9 @@
     dailyIso: "",
     dailyFilter: "all",
     editHabitId: "",
-    editCell: null
+    editCell: null,
+    pad: null,
+    promptWhen: ""
   };
   var indexToken = 1;
   var indexSeen = 0;
@@ -184,6 +186,8 @@
       expanded: [],
       plotRanges: {},
       habitConfig: {},
+      dailyPrompt: { date: "", opens: 0, lastOpenMs: 0 },
+      hiddenToday: {},
       journal: null
     };
     try {
@@ -197,6 +201,8 @@
       empty.expanded = Array.isArray(p.expanded) ? p.expanded : [];
       empty.plotRanges = p.plotRanges && typeof p.plotRanges === "object" ? p.plotRanges : {};
       empty.habitConfig = p.habitConfig && typeof p.habitConfig === "object" ? p.habitConfig : {};
+      if (p.dailyPrompt && typeof p.dailyPrompt === "object") empty.dailyPrompt = { date: String(p.dailyPrompt.date || ""), opens: Math.max(0, parseInt(p.dailyPrompt.opens, 10) || 0), lastOpenMs: parseInt(p.dailyPrompt.lastOpenMs, 10) || 0 };
+      empty.hiddenToday = p.hiddenToday && typeof p.hiddenToday === "object" ? p.hiddenToday : {};
       empty.journal = p.journal && Array.isArray(p.journal.habits) ? p.journal : null;
     } catch (e) { /* keep empty */ }
     return empty;
@@ -212,6 +218,8 @@
       expanded: store.expanded,
       plotRanges: store.plotRanges,
       habitConfig: store.habitConfig,
+      dailyPrompt: store.dailyPrompt,
+      hiddenToday: store.hiddenToday,
       journal: store.journal
     };
   }
@@ -341,6 +349,8 @@
     }
   }
 
+  function normalizeReminder(v) { return v === "morning" || v === "night" ? v : ""; }
+  function reminderLabel(v) { return v === "morning" ? "Morning" : v === "night" ? "Night" : ""; }
   function normalizeHabit(h) {
     if (!h || typeof h !== "object") return null;
     var id = String(h.id || "").slice(0, 80);
@@ -362,6 +372,7 @@
       pinned: !!h.pinned,
       hidden: !!h.hidden,
       daily: h.daily == null ? true : !!h.daily,
+      reminder: normalizeReminder(h.reminder || h.dailyWhen),
       unit: String(h.unit || "").slice(0, 16),
       excludeDays: type === "yesno" ? exclude : []
     };
@@ -411,7 +422,11 @@
         categories.push({ id: h.category, label: labelize(h.category) });
       }
     });
-    return { version: raw.version || 2, habits: habits, cells: cells, cellNotes: notes, categories: categories };
+    var outJ = { version: raw.version || 2, habits: habits, cells: cells, cellNotes: notes, categories: categories };
+    if (raw.dailyPrompt && typeof raw.dailyPrompt === "object") outJ.dailyPrompt = { date: String(raw.dailyPrompt.date || ""), opens: Math.max(0, parseInt(raw.dailyPrompt.opens, 10) || 0), lastOpenMs: parseInt(raw.dailyPrompt.lastOpenMs, 10) || 0 };
+    if (raw.todayDismissed && typeof raw.todayDismissed === "object") outJ.hiddenToday = raw.todayDismissed;
+    if (raw.hiddenToday && typeof raw.hiddenToday === "object") outJ.hiddenToday = raw.hiddenToday;
+    return outJ;
   }
   function parseKey(key) {
     var m = /^(.*)-(\d{4})-(\d{2})-(\d{2})$/.exec(String(key || ""));
@@ -517,6 +532,7 @@
       if (isFinite(+c.step) && +c.step !== 0) h.step = +c.step;
       if (c.daily != null) h.daily = !!c.daily;
       if (c.unit != null) h.unit = String(c.unit).slice(0, 16);
+      if (c.reminder != null) h.reminder = normalizeReminder(c.reminder);
     });
     // ensure categories exist for configured habits
     if (!Array.isArray(store.journal.categories)) store.journal.categories = [];
@@ -600,6 +616,263 @@
     }
     return formatNum(value);
   }
+
+  /* v5: daily reminder popup (Habit Journal semantics) + number/time pads.
+     Morning-tagged: first 3 opens of the day. Night/end-of-day-tagged: every
+     open from 8 PM. Closed out = logged today or Hide (hidden for today). */
+  var PROMPT_MORNING_OPENS = 3;
+  var PROMPT_NIGHT_HOUR = 20;
+  var PROMPT_OPEN_GAP_MS = 60 * 1000;
+  function recordOpen(prompt, iso, nowMs) {
+    var cur = prompt && typeof prompt === "object" ? prompt : { date: "", opens: 0, lastOpenMs: 0 };
+    if (cur.date !== iso) cur = { date: iso, opens: 0, lastOpenMs: 0 };
+    if (cur.opens > 0 && nowMs - (cur.lastOpenMs || 0) < PROMPT_OPEN_GAP_MS) return cur;
+    cur.opens += 1;
+    cur.lastOpenMs = nowMs;
+    return cur;
+  }
+  function promptWhenForHour(hour) { return hour >= PROMPT_NIGHT_HOUR ? "night" : "morning"; }
+  function shouldShowPrompt(when, opens, count) {
+    if (!count) return false;
+    if (when === "night") return opens >= 1;
+    return opens >= 1 && opens <= PROMPT_MORNING_OPENS;
+  }
+  function hiddenIdsToday() {
+    var iso = isoOf(TODAY);
+    if (!store.hiddenToday || typeof store.hiddenToday !== "object") store.hiddenToday = {};
+    Object.keys(store.hiddenToday).forEach(function (k) { if (k !== iso) delete store.hiddenToday[k]; });
+    return Array.isArray(store.hiddenToday[iso]) ? store.hiddenToday[iso] : [];
+  }
+  function isHiddenToday(id) { return hiddenIdsToday().indexOf(id) >= 0; }
+  function setHiddenToday(id, hide) {
+    var iso = isoOf(TODAY);
+    var list = hiddenIdsToday().slice();
+    var at = list.indexOf(id);
+    if (hide && at < 0) list.push(id);
+    if (!hide && at >= 0) list.splice(at, 1);
+    if (list.length) store.hiddenToday[iso] = list; else delete store.hiddenToday[iso];
+    persist();
+  }
+  function promptItems(when) {
+    if (!hasJournal()) return [];
+    var iso = isoOf(TODAY);
+    return store.journal.habits.filter(function (h) {
+      if (h.hidden || normalizeReminder(h.reminder) !== when) return false;
+      if (isExcluded(h, TODAY) || isHiddenToday(h.id)) return false;
+      return lookup(h.id, iso) == null;
+    });
+  }
+  function promptRowHtml(h) {
+    var iso = isoOf(TODAY);
+    var v = lookup(h.id, iso);
+    var step = isFinite(+h.step) && +h.step !== 0 ? Math.abs(+h.step) : 1;
+    var cat = orderedCategories().filter(function (c) { return c.id === h.category; })[0];
+    var html = '<div class="prompt-row"><div class="prompt-copy"><div class="prompt-name">' + esc(h.name) + '</div>' +
+      '<div class="prompt-cat">' + esc(cat ? cat.label : labelize(h.category)) + " · " + esc(reminderLabel(h.reminder)) + "</div></div>";
+    if (h.type === "yesno") {
+      html += '<button type="button" class="log-btn check-btn prompt-check" data-act="prompt-toggle" data-id="' + esc(h.id) + '">' + (v >= 1 ? "✓ Done" : (v === 0 ? "✗ No" : "○ Tag")) + "</button>";
+    } else {
+      if (h.type === "counter") html += '<button type="button" class="log-btn plus" data-act="prompt-delta" data-id="' + esc(h.id) + '" aria-label="Add ' + step + '">+' + esc(formatNum(step)) + "</button>";
+      html += '<button type="button" class="log-val prompt-val" data-act="prompt-edit" data-id="' + esc(h.id) + '">' + esc(v == null ? "Log" : formatValue(h, v)) + "</button>";
+    }
+    html += '<button type="button" class="text-btn prompt-hide" data-act="prompt-hide" data-id="' + esc(h.id) + '">Hide</button></div>';
+    return html;
+  }
+  function paintPrompt() {
+    var host = document.getElementById("dailyPrompt");
+    if (!host || host.hidden || !ui.promptWhen) return;
+    var items = promptItems(ui.promptWhen);
+    if (!items.length) { closePrompt(); return; }
+    var night = ui.promptWhen === "night";
+    host.innerHTML = '<div class="prompt-panel" role="dialog" aria-modal="true" aria-label="' + (night ? "Nightly daily" : "Morning daily") + '">' +
+      '<div class="sheet-head"><h2>' + (night ? "Nightly daily" : "Morning daily") + '</h2>' +
+      '<button type="button" class="chart-close" data-act="prompt-close" aria-label="Close">✕</button></div>' +
+      '<p class="hint">' + (night ? "End of day — every open until closed out" : "First " + PROMPT_MORNING_OPENS + " opens") + " · tap to log, Hide when done</p>" +
+      '<div class="prompt-list">' + items.map(promptRowHtml).join("") + "</div>" +
+      '<button type="button" class="ghost-btn prompt-later" data-act="prompt-close">Not now</button></div>';
+  }
+  function openPrompt(when) {
+    var host = document.getElementById("dailyPrompt");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "dailyPrompt"; host.className = "prompt-sheet";
+      document.body.appendChild(host);
+      host.addEventListener("click", function (e) { if (e.target === host) closePrompt(); });
+    }
+    ui.promptWhen = when;
+    host.hidden = false;
+    paintPrompt();
+  }
+  function closePrompt() {
+    ui.promptWhen = "";
+    var host = document.getElementById("dailyPrompt");
+    if (host) { host.hidden = true; host.innerHTML = ""; }
+  }
+  function maybeShowPrompt(isOpen) {
+    if (!hasJournal() || ui.pad || ui.editHabitId || ui.editCell) return;
+    var iso = isoOf(TODAY);
+    if (isOpen) {
+      store.dailyPrompt = recordOpen(store.dailyPrompt, iso, Date.now());
+      persist();
+    }
+    var when = promptWhenForHour(new Date().getHours());
+    var opens = store.dailyPrompt && store.dailyPrompt.date === iso ? store.dailyPrompt.opens : 0;
+    var items = promptItems(when);
+    if (shouldShowPrompt(when, opens, items.length)) openPrompt(when);
+    else if (ui.promptWhen) paintPrompt();
+  }
+  function refreshAfterLog() {
+    renderMain({ keepScroll: true });
+    if (ui.promptWhen) paintPrompt();
+  }
+
+  /* Pads. Number/counter store the raw number. Time stores SECONDS
+     (metric() divides by 3600, formatValue renders h/m) — never minutes. */
+  function parsePadNumber(text) {
+    var t = String(text == null ? "" : text).replace(/,/g, "").trim();
+    if (!/^-?\d*(\.\d*)?$/.test(t) || t === "" || t === "." || t === "-") return null;
+    var n = parseFloat(t);
+    if (!isFinite(n) || Math.abs(n) > 99999999) return null;
+    return Math.round(n * 1000) / 1000;
+  }
+  function parseDurationSeconds(text) {
+    var t = String(text == null ? "" : text).trim().toLowerCase().replace(/\s+/g, "");
+    if (!t) return null;
+    var m = /^(\d+):([0-5]?\d)$/.exec(t) || /^(\d+)h(?:([0-5]?\d)m?)?$/.exec(t);
+    if (m) return (+m[1]) * 3600 + (+(m[2] || 0)) * 60;
+    m = /^(\d+)m$/.exec(t);
+    if (m) return (+m[1]) * 60;
+    var n = parsePadNumber(t);
+    if (n == null || n < 0) return null;
+    if (t.indexOf(".") >= 0) return Math.round(n * 3600); // 6.75 = 6h45
+    if (n > 24) return Math.round(n * 60); // 405 = minutes
+    return Math.round(n * 3600); // 7 = 7h
+  }
+  function padDigitsNext(digits, key) {
+    var d = String(digits || "");
+    if (key === "back") return d.slice(0, -1);
+    if (key === "clear") return "";
+    if (key === ".") {
+      if (d.indexOf(".") >= 0) return d;
+      return d ? d + "." : "0.";
+    }
+    if (!/^[0-9]$/.test(key)) return d;
+    if (d === "0") d = "";
+    var dot = d.indexOf(".");
+    if (dot >= 0 && d.slice(dot + 1).length >= 3) return d;
+    if (dot < 0 && d.length >= 8) return d;
+    return d + key;
+  }
+  function openPad(id, iso, fromPrompt) {
+    var h = findHabit(id);
+    if (!h) return;
+    var v = lookup(id, iso);
+    if (h.type === "time") {
+      var totalMin = v == null ? null : Math.round(v / 60);
+      ui.pad = { id: id, iso: iso, kind: "time", fromPrompt: !!fromPrompt, field: "h",
+        h: totalMin == null ? "" : String(Math.floor(totalMin / 60)),
+        m: totalMin == null ? "" : String(totalMin % 60), digits: "" };
+    } else {
+      ui.pad = { id: id, iso: iso, kind: "number", fromPrompt: !!fromPrompt, field: "n",
+        digits: v == null ? "" : String(v), h: "", m: "" };
+    }
+    ui.editCell = null; ui.editHabitId = "";
+    paintPad();
+  }
+  function closePad() {
+    var back = ui.pad && ui.pad.fromPrompt;
+    ui.pad = null;
+    var host = document.getElementById("padSheet");
+    if (host) { host.hidden = true; host.innerHTML = ""; }
+    if (back && ui.promptWhen) paintPrompt();
+  }
+  function padDisplayText() {
+    var p = ui.pad;
+    if (!p) return "—";
+    if (p.kind === "time") return (p.h || "—") + "h " + (p.m === "" ? "—" : pad(+p.m || 0)) + "m";
+    return p.digits || "—";
+  }
+  function paintPad() {
+    var p = ui.pad;
+    if (!p) return;
+    var h = findHabit(p.id);
+    if (!h) { closePad(); return; }
+    var host = document.getElementById("padSheet");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "padSheet"; host.className = "prompt-sheet pad-sheet";
+      document.body.appendChild(host);
+      host.addEventListener("click", function (e) { if (e.target === host) closePad(); });
+    }
+    var keys = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "clear", "0", "back"];
+    if (p.kind === "number") keys.push(".");
+    var grid = keys.map(function (k) {
+      var label = k === "clear" ? "Clear" : k === "back" ? "⌫" : k;
+      return '<button type="button" class="pad-key' + (k === "clear" || k === "back" ? " pad-act" : "") + '" data-act="pad-key" data-k="' + k + '">' + label + "</button>";
+    }).join("");
+    var head = '<div class="sheet-head"><h2>' + esc(h.name) + '</h2><button type="button" class="chart-close" data-act="pad-close" aria-label="Close">✕</button></div>' +
+      '<p class="hint">' + esc(p.iso) + (h.unit ? " · " + esc(h.unit) : "") + (p.kind === "time" ? " · hours + minutes" : "") + "</p>";
+    var body;
+    if (p.kind === "time") {
+      body = '<div class="pad-time-fields">' +
+        '<button type="button" class="pad-field' + (p.field === "h" ? " is-on" : "") + '" data-act="pad-field" data-f="h"><b>' + esc(p.h || "—") + '</b><span>h</span></button>' +
+        '<button type="button" class="pad-field' + (p.field === "m" ? " is-on" : "") + '" data-act="pad-field" data-f="m"><b>' + esc(p.m === "" ? "—" : pad(+p.m || 0)) + '</b><span>m</span></button></div>' +
+        '<div class="pad-chips">' + [["6:00", 21600], ["6:30", 23400], ["7:00", 25200], ["7:30", 27000], ["8:00", 28800]].map(function (c) {
+          return '<button type="button" class="range-chip" data-act="pad-chip" data-sec="' + c[1] + '">' + c[0] + "</button>";
+        }).join("") + "</div>" +
+        '<label class="field"><span>Or type (6:45 / 6h45 / 6.75)</span><input id="padTyped" type="text" inputmode="numeric" autocomplete="off" value="' + esc(p.h === "" && p.m === "" ? "" : (p.h || 0) + ":" + pad(+p.m || 0)) + '"></label>';
+    } else {
+      body = '<div class="pad-display" aria-live="polite">' + esc(padDisplayText()) + "</div>" +
+        '<label class="field"><span>Or type</span><input id="padTyped" type="text" inputmode="decimal" pattern="[0-9]*[.]?[0-9]*" autocomplete="off" value="' + esc(p.digits) + '"></label>';
+    }
+    host.innerHTML = '<div class="prompt-panel pad-panel" role="dialog" aria-modal="true" aria-label="' + esc(h.name) + '">' + head + body +
+      '<div class="pad-grid">' + grid + "</div>" +
+      '<div class="form-actions"><button type="button" class="solid-btn" data-act="pad-save">Save</button>' +
+      '<button type="button" class="text-btn" data-act="pad-clear-value">Clear value</button>' +
+      '<button type="button" class="text-btn" data-act="pad-close">Cancel</button></div></div>';
+    host.hidden = false;
+  }
+  function padKey(key) {
+    var p = ui.pad;
+    if (!p) return;
+    if (p.kind === "number") {
+      p.digits = padDigitsNext(p.digits, key);
+    } else if (key === "clear") { p.h = ""; p.m = ""; p.field = "h"; }
+    else if (key === "back") {
+      if (p.field === "m" && p.m) p.m = p.m.slice(0, -1);
+      else if (p.field === "m") p.field = "h";
+      else p.h = p.h.slice(0, -1);
+    } else if (/^[0-9]$/.test(key)) {
+      if (p.field === "h") {
+        var nh = (p.h === "0" ? "" : p.h) + key;
+        if (nh.length <= 2 && +nh <= 24) { p.h = nh; p.field = "m"; }
+      } else {
+        var nm = (p.m === "0" ? "" : p.m) + key;
+        if (nm.length <= 2 && +nm <= 59) p.m = nm;
+      }
+    }
+    paintPad();
+  }
+  function savePad() {
+    var p = ui.pad;
+    if (!p) return;
+    var typed = document.getElementById("padTyped");
+    var value = null;
+    if (p.kind === "time") {
+      var fromFields = (p.h === "" && p.m === "") ? null : (+(p.h || 0)) * 3600 + (+(p.m || 0)) * 60;
+      var typedText = typed ? typed.value.trim() : "";
+      var fieldText = p.h === "" && p.m === "" ? "" : (p.h || 0) + ":" + pad(+p.m || 0);
+      value = typedText && typedText !== fieldText ? parseDurationSeconds(typedText) : fromFields;
+    } else {
+      var typedN = typed ? typed.value.trim() : "";
+      value = parsePadNumber(typedN && typedN !== p.digits ? typedN : p.digits);
+    }
+    if (value == null) { toast(p.kind === "time" ? "Enter hours + minutes" : "Enter a number"); return; }
+    setCellValue(p.id, p.iso, value);
+    closePad();
+    refreshAfterLog();
+  }
+
   function rangeLabel(range) {
     if (range === "7") return "1W";
     if (range === "30") return "30D";
@@ -1462,7 +1735,7 @@
         var v = lookup(h.id, iso);
         var step = isFinite(+h.step) && +h.step !== 0 ? Math.abs(+h.step) : 1;
         html += '<div class="drow"><i class="dot" style="background:' + esc(habitColor(h)) + '"></i>' +
-          '<span class="nm">' + esc(h.name) + (h.daily !== false ? ' <span class="flag" title="Daily habit">⚑</span>' : "") + (h.unit ? ' <span class="unit">' + esc(h.unit) + "</span>" : "") + "</span>";
+          '<span class="nm">' + esc(h.name) + (h.daily !== false ? ' <span class="flag" title="Daily habit">⚑</span>' : "") + (h.reminder ? ' <span class="unit">' + esc(reminderLabel(h.reminder)) + "</span>" : "") + (h.unit ? ' <span class="unit">' + esc(h.unit) + "</span>" : "") + "</span>";
         if (h.type === "yesno") {
           html += '<button type="button" class="log-btn check-btn' + (v >= 1 ? " is-on" : "") + '" data-act="log-toggle" data-id="' + esc(h.id) + '" aria-pressed="' + (v >= 1) + '">' + (v >= 1 ? "✓ Done" : (v === 0 ? "✗ No" : "○ Tag")) + "</button>";
         } else {
@@ -1475,6 +1748,16 @@
       html += "</section>";
     });
     if (!habits.length) html += '<p class="hint">No habits in view.</p>';
+    if (isToday) {
+      var hiddenList = hiddenIdsToday().map(findHabit).filter(Boolean);
+      if (hiddenList.length) {
+        html += '<section class="group"><div class="group-h daily-gh"><span class="chev">▸</span><span class="gname">Hidden for today (' + hiddenList.length + ')</span></div>' +
+          hiddenList.map(function (h) {
+            return '<div class="drow"><i class="dot" style="background:' + esc(habitColor(h)) + '"></i><span class="nm">' + esc(h.name) + '</span>' +
+              '<button type="button" class="text-btn" data-act="unhide-today" data-id="' + esc(h.id) + '">Unhide</button></div>';
+          }).join("") + "</section>";
+      }
+    }
     return html;
   }
   function editSheetHtml() {
@@ -1500,6 +1783,10 @@
       '<label class="field"><span>Category</span><select id="ehCat">' + opts + '</select></label>' +
       '<label class="field"><span>Or new category</span><input id="ehNewCat" type="text" maxlength="40" placeholder="e.g. Morning"></label>' +
       '<label class="check"><input type="checkbox" id="ehDaily"' + (habit.daily !== false ? " checked" : "") + "> ⚑ Daily habit (shows in Daily ⚑ filter)</label>" +
+      '<label class="field"><span>Daily reminder popup</span><select id="ehReminder">' +
+      '<option value=""' + (!habit.reminder ? " selected" : "") + '>Off</option>' +
+      '<option value="morning"' + (habit.reminder === "morning" ? " selected" : "") + '>Morning — first 3 opens</option>' +
+      '<option value="night"' + (habit.reminder === "night" ? " selected" : "") + '>Night / end of day — every open after 8 PM</option></select></label>' +
       '<label class="field"><span>Counter step per tap</span><input id="ehStep" type="number" inputmode="decimal" step="any" min="0" value="' + esc(habit.step == null ? 1 : habit.step) + '"></label>' +
       '<label class="field"><span>Unit</span><input id="ehUnit" type="text" maxlength="16" value="' + esc(habit.unit || "") + '" placeholder="reps, min, pages…"></label>' +
       '<p class="hint">Type: ' + esc(habit.type) + " · saved on this phone, applies to Daily/Bento/Plots</p>" +
@@ -1542,7 +1829,7 @@
           var exp = store.expanded.indexOf(h.id) >= 0;
           html += '<div class="' + (h.pinned ? "is-pinned" : "") + '"><div class="hrow-wrap"><button type="button" class="hrow" data-act="toggle-row" data-id="' + esc(h.id) + '" aria-expanded="' + (exp ? "true" : "false") + '">' +
             '<i class="dot" style="background:' + esc(habitColor(h)) + '"></i>' +
-            '<span class="nm">' + esc(h.name) + (h.daily !== false ? ' <span class="flag">⚑</span>' : "") + "</span>" +
+            '<span class="nm">' + esc(h.name) + (h.daily !== false ? ' <span class="flag">⚑</span>' : "") + (h.reminder ? ' <span class="unit">' + esc(reminderLabel(h.reminder)) + "</span>" : "") + "</span>" +
             sparkSvg(s.series, habitColor(h)) +
             '<span class="hmeta">' + s.streak + "d · " + esc(formatPct(s.pct)) + " · " + esc(formatValue(h, s.last)) + '</span></button>' +
             '<button type="button" class="row-edit" data-act="habit-edit" data-id="' + esc(h.id) + '" aria-label="Edit ' + esc(h.name) + '">✎</button></div>';
@@ -1863,6 +2150,10 @@
       if (Array.isArray(own.expanded)) store.expanded = own.expanded;
     }
     store.journal = journal;
+    if (journal.dailyPrompt) store.dailyPrompt = journal.dailyPrompt;
+    if (journal.hiddenToday) store.hiddenToday = journal.hiddenToday;
+    if (own && own.dailyPrompt && typeof own.dailyPrompt === "object") store.dailyPrompt = own.dailyPrompt;
+    if (own && own.hiddenToday && typeof own.hiddenToday === "object") store.hiddenToday = own.hiddenToday;
     if (own && own.plotRanges && typeof own.plotRanges === "object") store.plotRanges = own.plotRanges;
     if (own && own.habitConfig && typeof own.habitConfig === "object") store.habitConfig = own.habitConfig;
     applyHabitConfig();
@@ -1890,6 +2181,9 @@
     store.plots = [];
     store.plotRanges = {};
     store.habitConfig = {};
+    store.dailyPrompt = { date: "", opens: 0, lastOpenMs: 0 };
+    store.hiddenToday = {};
+    closePrompt(); closePad();
     store.openGroups = {};
     store.expanded = [];
     ui.draft = null;
@@ -2143,9 +2437,24 @@
       logDelta(t.getAttribute("data-id"), ui.dailyIso || isoOf(TODAY), parseInt(t.getAttribute("data-dir"), 10) || 1);
       renderMain({ keepScroll: true }); return;
     }
-    if (act === "log-edit") {
-      ui.editCell = { id: t.getAttribute("data-id"), iso: ui.dailyIso || isoOf(TODAY) };
-      ui.editHabitId = ""; openEditSheet(); return;
+    if (act === "log-edit") { openPad(t.getAttribute("data-id"), ui.dailyIso || isoOf(TODAY), false); return; }
+    if (act === "prompt-close") { closePrompt(); return; }
+    if (act === "prompt-hide") { setHiddenToday(t.getAttribute("data-id"), true); toast("Hidden for today"); refreshAfterLog(); return; }
+    if (act === "unhide-today") { setHiddenToday(t.getAttribute("data-id"), false); renderMain({ keepScroll: true }); return; }
+    if (act === "prompt-toggle") { logDelta(t.getAttribute("data-id"), isoOf(TODAY), 1); refreshAfterLog(); return; }
+    if (act === "prompt-delta") { logDelta(t.getAttribute("data-id"), isoOf(TODAY), 1); refreshAfterLog(); return; }
+    if (act === "prompt-edit") { openPad(t.getAttribute("data-id"), isoOf(TODAY), true); return; }
+    if (act === "pad-close") { closePad(); return; }
+    if (act === "pad-key") { padKey(t.getAttribute("data-k")); return; }
+    if (act === "pad-field") { if (ui.pad) { ui.pad.field = t.getAttribute("data-f") === "m" ? "m" : "h"; paintPad(); } return; }
+    if (act === "pad-chip") {
+      if (ui.pad) { var sec = parseInt(t.getAttribute("data-sec"), 10) || 0; ui.pad.h = String(Math.floor(sec / 3600)); ui.pad.m = String(Math.floor((sec % 3600) / 60)); paintPad(); }
+      return;
+    }
+    if (act === "pad-save") { savePad(); return; }
+    if (act === "pad-clear-value") {
+      if (ui.pad) { setCellValue(ui.pad.id, ui.pad.iso, null); closePad(); refreshAfterLog(); toast("Cleared"); }
+      return;
     }
     if (act === "habit-edit") {
       ui.editHabitId = t.getAttribute("data-id"); ui.editCell = null; openEditSheet(); return;
@@ -2165,6 +2474,7 @@
       var dailyEl = document.getElementById("ehDaily");
       var stepEl = document.getElementById("ehStep");
       var unitEl = document.getElementById("ehUnit");
+      var remEl = document.getElementById("ehReminder");
       var cat = newCatEl && newCatEl.value.trim() ? newCatEl.value.trim().toLowerCase().replace(/\s+/g, "-") : (catEl ? catEl.value : "general");
       var stepVal = stepEl ? parseFloat(stepEl.value) : 1;
       updateHabitConfig(ui.editHabitId, {
@@ -2172,7 +2482,8 @@
         category: cat,
         daily: dailyEl ? !!dailyEl.checked : true,
         step: isFinite(stepVal) && stepVal !== 0 ? Math.abs(stepVal) : 1,
-        unit: unitEl ? unitEl.value.trim() : ""
+        unit: unitEl ? unitEl.value.trim() : "",
+        reminder: remEl ? normalizeReminder(remEl.value) : ""
       });
       closeEditSheet(); renderMain({ keepScroll: true }); syncChrome(); toast("Habit saved"); return;
     }
@@ -2401,8 +2712,11 @@
     if ((e.key === "Enter" || e.key === " ") && e.target && e.target.getAttribute && e.target.getAttribute("data-act") === "chart-expand") {
       e.preventDefault(); openExpand(e.target.getAttribute("data-key")); return;
     }
+    if (e.key === "Enter" && ui.pad && e.target && e.target.id === "padTyped") { e.preventDefault(); savePad(); return; }
     if (e.key !== "Escape") return;
-    if (ui.editHabitId || ui.editCell) closeEditSheet();
+    if (ui.pad) closePad();
+    else if (ui.promptWhen) closePrompt();
+    else if (ui.editHabitId || ui.editCell) closeEditSheet();
     else if (ui.expandKey) closeExpand();
     else if (ui.settingsOpen) closeSettings();
   });
@@ -2424,8 +2738,12 @@
     if (e.key === "style-lab-v1" && (store.settings.theme || "lab") === "lab") applyLook();
   });
 
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) maybeShowPrompt(true);
+  });
   applyHabitConfig();
   render();
+  maybeShowPrompt(true);
   window.Habits2 = {
     key: KEY,
     trailingMoving: trailingMoving,
@@ -2444,6 +2762,16 @@
     applyHabitConfig: applyHabitConfig,
     getStore: function () { return store; },
     hasJournal: hasJournal,
-    importParsed: importParsed
+    importParsed: importParsed,
+    recordOpen: recordOpen,
+    shouldShowPrompt: shouldShowPrompt,
+    promptWhenForHour: promptWhenForHour,
+    promptItems: promptItems,
+    parsePadNumber: parsePadNumber,
+    parseDurationSeconds: parseDurationSeconds,
+    padDigitsNext: padDigitsNext,
+    normalizeReminder: normalizeReminder,
+    setHiddenToday: setHiddenToday,
+    isHiddenToday: isHiddenToday
   };
 })();

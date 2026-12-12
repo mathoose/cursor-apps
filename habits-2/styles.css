@@ -570,3 +570,33 @@ body.no-data main {
 #editSheet .chart-close{position:sticky;top:0}
 .sheet-panel .field input[type="text"],.sheet-panel .field input[type="number"]{min-height:34px}
 @media (max-width:380px){.drow{grid-template-columns:8px minmax(0,1fr) auto auto auto}.log-btn{min-width:38px;padding:0 4px}.log-val{min-width:44px}}
+
+/* v5: daily reminder popup + number/time pads — max-tight, square, no overlap */
+.prompt-sheet{position:fixed;inset:0;z-index:88;background:color-mix(in srgb,var(--ink) 45%,transparent);display:flex;align-items:flex-start;justify-content:center;padding:calc(6px + env(safe-area-inset-top,0px)) 4px 4px}
+.prompt-sheet[hidden]{display:none!important}
+.pad-sheet{z-index:89}
+.prompt-panel{width:min(460px,100%);max-height:calc(100dvh - 12px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:6px;box-shadow:var(--shadow)}
+.prompt-panel .hint{margin:0 0 4px}
+.prompt-list{display:grid;gap:3px}
+.prompt-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:3px;padding:4px;border:1px solid var(--border);border-radius:4px;background:var(--bg)}
+.prompt-row:has(.prompt-val){grid-template-columns:minmax(0,1fr) auto auto auto}
+.prompt-copy{min-width:0}
+.prompt-name{font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prompt-cat{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prompt-check{grid-column:auto;min-width:76px}
+.prompt-val{min-width:64px}
+.prompt-hide{min-height:28px;padding:0 8px}
+.prompt-later{width:100%;margin-top:4px;min-height:36px}
+.pad-display{font-size:2rem;font-weight:850;text-align:right;font-variant-numeric:tabular-nums;padding:2px 6px;border:1px solid var(--border);border-radius:4px;background:var(--bg);margin:0 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pad-time-fields{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:0 0 4px}
+.pad-field{display:flex;align-items:baseline;justify-content:center;gap:3px;min-height:52px;border:1px solid var(--border);border-radius:4px;background:var(--bg)}
+.pad-field b{font-size:2rem;font-weight:850;font-variant-numeric:tabular-nums}
+.pad-field span{color:var(--muted);font-weight:750}
+.pad-field.is-on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.pad-chips{display:flex;gap:2px;flex-wrap:wrap;margin:0 0 4px}
+.pad-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0 0 4px}
+.pad-key{min-height:52px;border:1px solid var(--border);border-radius:4px;background:var(--bg);font-size:1.25rem;font-weight:800;font-variant-numeric:tabular-nums}
+.pad-key:active{background:var(--accent-soft)}
+.pad-key.pad-act{font-size:1rem;color:var(--muted)}
+.pad-panel .form-actions .solid-btn{min-height:40px}
+@media (max-width:380px){.prompt-val{min-width:52px}.prompt-check{min-width:64px}.pad-key{min-height:48px}}
