@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Democracy Now</title>
-  <!-- build: democracy-now-v2 -->
+  <!-- build: democracy-now-v3 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Democracy Now" />
@@ -13,7 +13,7 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="mast">
@@ -34,7 +34,7 @@
       </p>
       <p>
         <strong id="stat-backlog">0</strong>
-        <span id="stat-backlog-label">since Feb ’22</span>
+        <span id="stat-backlog-label">left since 1996</span>
       </p>
       <p>
         <strong id="stat-streak">0</strong>
@@ -42,7 +42,7 @@
       </p>
     </div>
     <button type="button" class="next" id="next-unwatched">
-      <span class="next-kicker" id="next-kicker">Oldest unwatched</span>
+      <span class="next-kicker" id="next-kicker">▶ Start oldest · not listened</span>
       <span class="next-date" id="next-date"></span>
     </button>
   </header>
@@ -71,10 +71,10 @@
     </div>
     <div id="grid" class="grid" role="grid" aria-labelledby="month-label"></div>
     <div class="daybar" id="daybar">
-      <p id="daybar-text">Tap a weekday to mark it watched. Hold a day for no show.</p>
+      <p id="daybar-text">Tap a show: ✓ Listened / ✕ Not listened. Hold = no show.</p>
       <a id="open-show" hidden target="_blank" rel="noopener noreferrer">Open</a>
       <button type="button" id="toggle-noshow" hidden>No show</button>
-      <button type="button" id="toggle-current" hidden>▶ Currently watching</button>
+      <button type="button" id="toggle-listened" hidden>✓ Listened</button><button type="button" id="toggle-current" hidden>▶ Currently listening</button>
       <label id="current-time-wrap" hidden>Minute <strong id="current-minute">0</strong>
         <input type="range" id="current-time" min="0" max="60" step="1" value="0" aria-label="Minute in the show, 0 to 60">
       </label>
@@ -92,7 +92,7 @@
       </label>
       <p class="hint" id="start-preview"></p>
       <fieldset>
-        <legend>Mark weekdays watched</legend>
+        <legend>Mark weekdays listened</legend>
         <div class="dates">
           <label class="field" for="bulk-from">From
             <input type="date" id="bulk-from" />
@@ -101,7 +101,7 @@
             <input type="date" id="bulk-to" />
           </label>
         </div>
-        <button type="button" id="bulk-apply" class="primary">Mark weekdays watched</button>
+        <button type="button" id="bulk-apply" class="primary">Mark weekdays listened</button>
         <p class="hint">Weekends and no-show days are skipped. Nothing is marked until you tap.</p>
       </fieldset>
       <div class="io">
@@ -116,7 +116,7 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="app.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

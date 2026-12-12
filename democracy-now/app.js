@@ -3,7 +3,7 @@
 
   var KEY = "democracy-now-v1";
   var PREMIERE = "1996-02-19";
-  var DEFAULT_START = "2022-02-24";
+  var DEFAULT_START = PREMIERE;
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   var MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -34,6 +34,7 @@
   var openShow = document.getElementById("open-show");
   var noshowBtn = document.getElementById("toggle-noshow");
   var currentBtn = document.getElementById("toggle-current");
+  var listenedBtn = document.getElementById("toggle-listened");
   var currentWrap = document.getElementById("current-time-wrap");
   var currentTime = document.getElementById("current-time");
   var currentMinute = document.getElementById("current-minute");
@@ -127,7 +128,7 @@
       if (!isShowISO(iso) || iso > todayISO || noShow[iso]) return;
       watched[iso] = true;
     });
-    var start = slice && isISO(slice.startDate) ? slice.startDate : DEFAULT_START;
+    var start = slice && isISO(slice.startDate) ? slice.startDate : DEFAULT_START; if (start === "2022-02-24") start = PREMIERE;
     if (start < PREMIERE) start = PREMIERE;
     if (start > todayISO) start = todayISO;
     out.startDate = start;
@@ -411,7 +412,7 @@
     var streak = streakCount();
     var viewingNow = viewYear === Number(todayISO.slice(0, 4)) && viewMonth === Number(todayISO.slice(5, 7)) - 1;
     statMonth.textContent = String(watched);
-    statMonthLabel.textContent = viewingNow ? "watched this month" : "watched in " + MONTHS_SHORT[viewMonth];
+    statMonthLabel.textContent = viewingNow ? "listened this month" : "listened in " + MONTHS_SHORT[viewMonth];
     statBacklog.textContent = String(left);
     statBacklogLabel.textContent = "left since " + startPhrase(state.startDate);
     statBacklog.classList.toggle("is-open", left > 0);
@@ -427,7 +428,7 @@
       nextDate.textContent = "Nothing left since " + startPhrase(state.startDate);
     } else {
       nextUnwatched.disabled = false;
-      nextKicker.textContent = "Oldest unwatched";
+      nextKicker.textContent = "▶ Start oldest · not listened";
       nextDate.textContent = nextFmt.format(parseISO(oldest));
     }
   }
@@ -444,10 +445,11 @@
   function renderDayBar() {
     if (!selected || !isShowISO(selected)) {
       daybar.classList.remove("is-picked");
-      daybarText.textContent = "Tap a weekday to mark it watched. Hold a day for no show.";
+      daybarText.textContent = "Tap a show: ✓ Listened / ✕ Not listened. Hold = no show.";
       openShow.hidden = true;
       noshowBtn.hidden = true;
       currentBtn.hidden = true;
+      listenedBtn.hidden = true;
       currentWrap.hidden = true;
       return;
     }
@@ -456,9 +458,9 @@
     var status;
     if (state.noShow[selected]) status = "No show";
     else if (selected > todayISO) status = "Hasn't aired";
-    else if (state.watched[selected]) status = "Watched";
-    else if (selected === todayISO) status = "Today · not watched";
-    else status = "Not watched";
+    else if (state.watched[selected]) status = "✓ Listened";
+    else if (selected === todayISO) status = "Today · not listened";
+    else status = "✕ Not listened";
     daybarText.textContent = label + " · " + status;
     openShow.hidden = false;
     openShow.href = showURL(selected);
@@ -466,13 +468,15 @@
     var off = !!state.noShow[selected];
     noshowBtn.textContent = off ? "Count this day" : "No show";
     noshowBtn.setAttribute("aria-pressed", off ? "true" : "false");
+    listenedBtn.hidden = !(selected <= todayISO && !state.noShow[selected]);
+    listenedBtn.textContent = state.watched[selected] ? "✕ Mark not listened" : "✓ Mark listened";
     var isCurrent = !!(state.current && state.current.iso === selected);
     currentBtn.hidden = !(selected <= todayISO && !state.noShow[selected]);
-    currentBtn.textContent = isCurrent ? "▶ Currently watching · " + state.current.minute + "m" : "▶ Currently watching";
+    currentBtn.textContent = isCurrent ? "▶ Currently listening · " + state.current.minute + "m" : "▶ Currently listening";
     currentBtn.setAttribute("aria-pressed", isCurrent ? "true" : "false");
     currentWrap.hidden = !isCurrent;
     if (isCurrent) { currentTime.value = String(state.current.minute); currentMinute.textContent = String(state.current.minute); }
-    if (isCurrent) daybarText.textContent = label + " · Currently watching · minute " + state.current.minute + " of 60";
+    if (isCurrent) daybarText.textContent = label + " · Currently listening · minute " + state.current.minute + " of 60";
   }
 
   function render() {
@@ -511,7 +515,7 @@
     var count = pendingInRange(fromInput.value, toInput.value);
     if (count.bad) {
       bulkApply.disabled = true;
-      bulkApply.textContent = "Mark weekdays watched";
+      bulkApply.textContent = "Mark weekdays listened";
       return;
     }
     if (!count.fresh) {
@@ -627,8 +631,15 @@
     viewYear = d.getFullYear();
     viewMonth = d.getMonth();
     selected = iso;
-    render();
+    state.current = { iso: iso, minute: (state.current && state.current.iso === iso) ? state.current.minute : 0 };
+    persist(); render();
     window.open(showURL(iso), "_blank", "noopener,noreferrer");
+  });
+  listenedBtn.addEventListener("click", function () {
+    if (!selected) return;
+    if (state.watched[selected]) delete state.watched[selected];
+    else { state.watched[selected] = true; if (state.current && state.current.iso === selected) state.current = null; }
+    persist(); render();
   });
   noshowBtn.addEventListener("click", function () {
     if (selected) toggleNoShow(selected);
