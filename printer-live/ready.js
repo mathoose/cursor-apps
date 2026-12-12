@@ -5,7 +5,60 @@
   var URL = "https://ezdurvqypjrnwvnrcjor.supabase.co";
   var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
   var POLL_MS = 60000;
-  var state = { rows: [], printer: "all", status: "all", showDone: false, started: false, live: false, open: {} };
+  var Q = window.PrinterQueue;
+  var QUEUE_KEY = "printer-live-queue-v1";
+  function loadQueue() { try { return Q.normalize(JSON.parse(localStorage.getItem(QUEUE_KEY) || "null")); } catch (e) { return Q.empty(); } }
+  var state = { rows: [], printer: "all", status: "all", showDone: false, started: false, live: false, open: {}, view: "all", queue: loadQueue() };
+  function saveQueue() { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(state.queue)); } catch (e) {} }
+  var PRINTER_META = {
+    p1p: { name: "P1P", sub: "Bambu Lab", hue: "#3ef0ff" },
+    u1: { name: "Snapmaker U1", sub: "toolchanger · multi-color", hue: "#ffb020" },
+    any: { name: "Any", sub: "either printer", hue: "#7dffa8" }
+  };
+  function printerSvg(hue) {
+    return '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="4" width="36" height="40" rx="3" fill="none" stroke="' + hue + '" stroke-width="2.5"/>' +
+      '<rect x="11" y="9" width="26" height="20" fill="none" stroke="' + hue + '" stroke-width="1.6" opacity=".65"/>' +
+      '<path d="M14 9h20M24 9v7" stroke="' + hue + '" stroke-width="2"/><rect x="20" y="16" width="8" height="5" fill="' + hue + '"/>' +
+      '<path d="M24 21v6M16 33h16M13 38h22" stroke="' + hue + '" stroke-width="2"/><circle cx="37" cy="38" r="1.8" fill="' + hue + '"/></svg>';
+  }
+  function rowById(id) { return state.rows.filter(function (r) { return String(r.id) === String(id); })[0]; }
+  function colorBadge(row) {
+    var n = Q.colorCount(row);
+    return n > 1 ? '<span class="badge colors">' + n + " colors</span>" : n === 1 ? '<span class="badge">1 color</span>' : "";
+  }
+  function paintStrip() {
+    var el = document.getElementById("printer-strip");
+    if (!el) return;
+    el.innerHTML = Q.PRINTERS.map(function (pr) {
+      var t = Q.totals(state.queue, state.rows, pr), m = PRINTER_META[pr];
+      return '<div class="printer-card" data-drop-printer="' + pr + '" tabindex="0" aria-label="Queue for ' + esc(m.name) + '">' +
+        '<span class="printer-pic">' + printerSvg(m.hue) + '</span><span class="printer-meta"><b>' + esc(m.name) + '</b><small>' + esc(m.sub) + '</small>' +
+        '<small class="printer-total">' + t.count + ' queued · ' + esc(hours(t.minutes)) + ' · ' + t.grams + ' g</small></span></div>';
+    }).join("");
+  }
+  function queueHtml() {
+    return Q.PRINTERS.map(function (pr) {
+      var t = Q.totals(state.queue, state.rows, pr), m = PRINTER_META[pr];
+      var items = state.queue[pr].map(function (item, i) {
+        var row = rowById(item.id);
+        if (!row) return "";
+        var others = Q.PRINTERS.filter(function (x) { return x !== pr; }).map(function (x) {
+          return '<button type="button" data-q-move-to="' + x + '" data-q-id="' + esc(item.id) + '" aria-label="Move to ' + esc(PRINTER_META[x].name) + '">→' + esc(PRINTER_META[x].name.replace("Snapmaker ", "")) + "</button>";
+        }).join("");
+        return '<article class="queue-row" draggable="true" data-drag-id="' + esc(item.id) + '">' +
+          '<span class="queue-pos">' + (i + 1) + '</span><div class="queue-copy"><h3>' + esc(row.title || row.file_name || "Untitled") + "</h3>" +
+          '<p class="meta">' + esc(row.project || "") + " · " + (row.est_minutes || 0) + " min · " + (row.filament_g || 0) + " g " + colorBadge(row) + "</p>" +
+          '<input class="queue-note" data-q-note="' + esc(item.id) + '" value="' + esc(item.note) + '" placeholder="Note for this print…" aria-label="Queue note"></div>' +
+          '<div class="queue-btns"><button type="button" data-q-up="' + esc(item.id) + '" aria-label="Move up">↑</button>' +
+          '<button type="button" data-q-down="' + esc(item.id) + '" aria-label="Move down">↓</button>' + others +
+          '<button type="button" data-q-remove="' + esc(item.id) + '" aria-label="Remove from queue">✕</button></div></article>';
+      }).join("");
+      return '<section class="queue-block" data-drop-printer="' + pr + '"><header class="queue-head"><span class="printer-pic small">' + printerSvg(m.hue) + "</span>" +
+        '<b>' + esc(m.name) + ' queue</b><span class="project-meta">' + t.count + ' · ' + esc(hours(t.minutes)) + ' · ' + t.grams + ' g</span>' +
+        '<button type="button" class="copy-btn" data-q-copy="' + pr + '">Copy notes</button></header>' +
+        (items || '<p class="empty">Drop plates here, or tap →' + esc(m.name.replace("Snapmaker ", "")) + " on a plate.</p>") + "</section>";
+    }).join("");
+  }
 
   var sb = null;
   try {
@@ -157,6 +210,8 @@
       '<span class="stat">U1 ready ' + (counts.u1 || 0) + "</span>" +
       '<span class="stat">Any ' + (counts.any || 0) + "</span>" +
       '<span class="stat">' + esc(hours(minutes)) + " ready</span>";
+    paintStrip();
+    if (state.view === "queue") { list.innerHTML = queueHtml(); return; }
     var rows = visible();
     if (!rows.length) {
       list.innerHTML = '<p class="empty">Nothing in this view.</p>';
@@ -178,24 +233,26 @@
         var grams = row.filament_g == null || row.filament_g === "" ? "" : " · " + row.filament_g + " g";
         var mins = row.est_minutes == null ? "" : row.est_minutes + " min";
         var sample = isSample(row) ? '<span class="sample">sample</span>' : "";
+        var queued = Q.find(state.queue, row.id);
         return (
-          '<article class="ready-card" data-id="' + esc(row.id) + '" data-status="' + esc(row.status || "") + '" data-printer="' + esc(row.printer || "") + '">' +
+          '<article class="ready-card" draggable="true" data-drag-id="' + esc(row.id) + '" data-id="' + esc(row.id) + '" data-status="' + esc(row.status || "") + '" data-printer="' + esc(row.printer || "") + '">' +
           slicePair(row) +
           '<div class="ready-copy"><h3>' + esc(row.title || row.file_name || "Untitled") + "</h3>" +
           '<p class="meta">' + sample +
           '<span class="badge" data-status="' + esc(row.status || "") + '">' + esc(row.status || "—") + "</span>" +
           '<span class="badge">' + esc(printerWord(row.printer)) + "</span>" +
-          '<button type="button" class="copy-btn" data-copy="' + esc(copyLine(row)) + '">Copy print</button></p>' +
-          '<p class="meta">' + esc(mins) + esc(grams) + (row.filament ? " · " + esc(row.filament) : "") + "</p></div></article>'
+          '<button type="button" class="copy-btn" data-copy="' + esc(copyLine(row)) + '">Copy print</button>' + colorBadge(row) + (queued ? '<span class="badge queued">queued → ' + esc(PRINTER_META[queued.printer].name) + "</span>" : "") + "</p>" +
+          '<p class="meta queue-assign"><span>Queue:</span>' + Q.PRINTERS.map(function (pr) { return '<button type="button" class="copy-btn" data-q-assign="' + pr + '" data-q-id="' + esc(row.id) + '">→' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") + "</p>" +
+          '<p class="meta">' + esc(mins) + esc(grams) + (row.filament ? " · " + esc(row.filament) : "") + '</p></div></article>'
         );
       }).join("");
       var open = !!state.open[project];
       var readyN = groups[project].filter(function (r) { return r.status === "ready"; }).length;
       return '<section class="project-block' + (open ? " open" : "") + '">' +
-        '<button type="button" class="project-head" data-project="' + esc(project) + '" aria-expanded="' + open + '">' +
+        '<div class="project-headwrap" draggable="true" data-drag-project="' + esc(project) + '"><button type="button" class="project-head" data-project="' + esc(project) + '" aria-expanded="' + open + '">' +
         '<span class="project-name">' + esc(project) + '</span>' +
         '<span class="project-meta">' + groups[project].length + " parts" + (readyN ? " · " + readyN + " ready" : "") + '</span>' +
-        '<span class="project-chev" aria-hidden="true">' + (open ? "▾" : "▸") + "</span></button>" +
+        '<span class="project-chev" aria-hidden="true">' + (open ? "▾" : "▸") + '</span></button><span class="queue-assign project-queue">' + Q.PRINTERS.map(function (pr) { return '<button type="button" class="copy-btn" data-q-project="' + esc(project) + '" data-q-assign="' + pr + '" aria-label="Queue whole project on ' + esc(PRINTER_META[pr].name) + '">→' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") + "</span></div>" +
         (open ? '<div class="project-body">' + sourceHero(project, groups[project]) + cards + "</div>" : "") + "</section>";
     }).join("");
   }
@@ -354,11 +411,95 @@
     if (typeof box.showModal === "function" && !box.open) box.showModal();
   });
 
+  function queueAssign(id, printer) {
+    Q.assign(state.queue, id, printer); saveQueue(); paint();
+    toast("Queued → " + PRINTER_META[printer].name);
+  }
+  document.getElementById("ready-view").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-view]");
+    if (!btn) return;
+    state.view = btn.getAttribute("data-view");
+    document.querySelectorAll("#ready-view button").forEach(function (el) {
+      el.setAttribute("aria-pressed", el === btn ? "true" : "false");
+    });
+    paint();
+  });
+  document.getElementById("ready-list").addEventListener("click", function (e) {
+    var assign = e.target.closest("[data-q-assign]");
+    if (assign) {
+      var printer = assign.getAttribute("data-q-assign");
+      var project = assign.getAttribute("data-q-project");
+      if (project) {
+        state.rows.filter(function (r) { return (r.project || "Ungrouped") === project && r.status !== "done" && r.status !== "archived"; })
+          .forEach(function (r) { Q.assign(state.queue, r.id, printer); });
+        saveQueue(); paint(); toast("Project queued → " + PRINTER_META[printer].name);
+      } else queueAssign(assign.getAttribute("data-q-id"), printer);
+      return;
+    }
+    var up = e.target.closest("[data-q-up]"), down = e.target.closest("[data-q-down]"),
+        rem = e.target.closest("[data-q-remove]"), moveTo = e.target.closest("[data-q-move-to]"),
+        copyQ = e.target.closest("[data-q-copy]");
+    if (up) { Q.move(state.queue, up.getAttribute("data-q-up"), -1); saveQueue(); paint(); }
+    else if (down) { Q.move(state.queue, down.getAttribute("data-q-down"), 1); saveQueue(); paint(); }
+    else if (rem) { Q.remove(state.queue, rem.getAttribute("data-q-remove")); saveQueue(); paint(); }
+    else if (moveTo) queueAssign(moveTo.getAttribute("data-q-id"), moveTo.getAttribute("data-q-move-to"));
+    else if (copyQ) {
+      var pr = copyQ.getAttribute("data-q-copy");
+      var lines = state.queue[pr].map(function (item, i) {
+        var row = rowById(item.id);
+        if (!row) return "";
+        var n = Q.colorCount(row);
+        return (i + 1) + ". " + (row.title || row.file_name) + (n > 1 ? " (" + n + " colors)" : "") +
+          " — " + (row.est_minutes || 0) + " min, " + (row.filament_g || 0) + " g" + (item.note ? " — " + item.note : "");
+      }).filter(Boolean);
+      copyText(PRINTER_META[pr].name + " queue:\n" + (lines.join("\n") || "(empty)"));
+    }
+  });
+  document.getElementById("ready-list").addEventListener("change", function (e) {
+    var note = e.target.closest("[data-q-note]");
+    if (!note) return;
+    Q.setNote(state.queue, note.getAttribute("data-q-note"), note.value);
+    saveQueue(); toast("Note saved");
+  });
+  var dragPayload = null;
+  document.addEventListener("dragstart", function (e) {
+    var card = e.target.closest && e.target.closest("[data-drag-id],[data-drag-project]");
+    if (!card) return;
+    dragPayload = card.getAttribute("data-drag-project")
+      ? { project: card.getAttribute("data-drag-project") }
+      : { id: card.getAttribute("data-drag-id") };
+    if (e.dataTransfer) { e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", JSON.stringify(dragPayload)); } catch (err) {} }
+  });
+  document.addEventListener("dragover", function (e) {
+    var zone = e.target.closest && e.target.closest("[data-drop-printer]");
+    if (!zone || !dragPayload) return;
+    e.preventDefault();
+    zone.classList.add("drop-hot");
+  });
+  document.addEventListener("dragleave", function (e) {
+    var zone = e.target.closest && e.target.closest("[data-drop-printer]");
+    if (zone) zone.classList.remove("drop-hot");
+  });
+  document.addEventListener("drop", function (e) {
+    var zone = e.target.closest && e.target.closest("[data-drop-printer]");
+    if (!zone || !dragPayload) return;
+    e.preventDefault();
+    zone.classList.remove("drop-hot");
+    var printer = zone.getAttribute("data-drop-printer");
+    if (dragPayload.project) {
+      state.rows.filter(function (r) { return (r.project || "Ungrouped") === dragPayload.project && r.status !== "done" && r.status !== "archived"; })
+        .forEach(function (r) { Q.assign(state.queue, r.id, printer); });
+      saveQueue(); paint(); toast("Project queued → " + PRINTER_META[printer].name);
+    } else queueAssign(dragPayload.id, printer);
+    dragPayload = null;
+  });
+
   window.PrinterReady = {
     show: function () { paint(); },
     rows: function () { return state.rows.slice(); },
     matchDrawer: matchDrawer,
-    reload: load
+    reload: load,
+    queue: function () { return state.queue; }
   };
   setConn("polling");
   subscribe();

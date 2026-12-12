@@ -14,6 +14,8 @@
   var pending = null;
   var selectedBin = null;
   var viewApi = null;
+  var undoBins = null;
+  if (!state.settings) state.settings = { hStep: 10 };
 
   function load() {
     try {
@@ -47,7 +49,7 @@
     };
   }
   function save() {
-    var payload = { version: 1, app: "printer-live", activeId: state.activeId, drawers: state.drawers, library: state.library || [] };
+    var payload = { version: 1, app: "printer-live", activeId: state.activeId, drawers: state.drawers, library: state.library || [], settings: state.settings || { hStep: 10 } };
     localStorage.setItem(KEY, JSON.stringify(payload));
   }
   function active() {
@@ -141,6 +143,51 @@
   var CATALOGUE = [
     [1,1],[2,1],[1,2],[2,2],[3,1],[1,3],[2,3],[3,2],[3,3],[4,2],[2,4],[4,4]
   ];
+
+  var OTHER_MODELS = [
+    { id: "pred", name: "Gridfinity Storage Box by Pred", platform: "Printables", downloads: "58.8k downloads",
+      url: "https://www.printables.com/model/543553-gridfinity-storage-box-by-pred-now-parametric",
+      photo: "https://media.printables.com/media/prints/543553/images/4458653_d5337ae3-6bdd-4001-ad56-ae21b014991e/20230817_171603.jpg",
+      note: "Lidded 5×4 case, 6U bins — representative layout",
+      bins: [[0,0,2,2,6],[2,0,2,2,6],[4,0,1,2,6],[5,0,2,3,6],[0,2,2,1,6],[2,2,3,1,6],[0,3,3,2,6],[3,3,4,2,6]] },
+    { id: "ultimate", name: "Ultimate Gridfinity Bins Collection", platform: "MakerWorld", downloads: "53.3k downloads",
+      url: "https://makerworld.com/en/models/47599-ultimate-gridfinity-bins-collection-parametric",
+      photo: "https://makerworld.bblmw.com/makerworld/model/USd2da6c53f14d3c/design/2024-05-10_2248a5197d557.jpg",
+      note: "1×1–6×6 library, label tabs — representative mix",
+      bins: [[0,0,1,1,3],[1,0,2,1,4],[3,0,2,2,6],[5,0,2,2,8],[0,1,1,2,5],[1,1,2,2,6],[0,3,3,2,6],[3,2,2,3,7],[5,2,2,3,5]] },
+    { id: "rugged", name: "Rugged Drawer System", platform: "MakerWorld", downloads: "52.6k downloads · most likes",
+      url: "https://makerworld.com/en/models/810461-rugged-drawer-system-gridfinity-stackable?from=search#profileId-1364128",
+      photo: "https://makerworld.bblmw.com/makerworld/model/US4587cc3e64ea20/design/2025-10-23_5e109d15bc207.png",
+      note: "Stackable drawer frames — representative deep layout",
+      bins: [[0,0,3,2,8],[3,0,2,2,8],[5,0,2,2,8],[0,2,2,3,8],[2,2,3,3,8],[5,2,2,3,8]] },
+    { id: "standard", name: "Standard Gridfinity Bin Set", platform: "MakerWorld", downloads: "46.8k downloads",
+      url: "https://makerworld.com/en/models/889375-standard-gridfinity-bin-set#profileId-845480",
+      photo: "https://makerworld.bblmw.com/makerworld/model/US12ff9b4267aae2/design/2024-12-17_5ffd04252a0ae.jpeg",
+      note: "Single-plate bin set — representative layout",
+      bins: [[0,0,2,2,6],[2,0,2,2,6],[4,0,3,2,6],[0,2,1,1,4],[1,2,3,1,4],[4,2,3,3,6],[0,3,2,2,6],[2,3,2,2,6]] },
+    { id: "pin", name: "Gridfinity Boxes with Pin", platform: "MakerWorld", downloads: "41.2k downloads",
+      url: "https://makerworld.com/en/models/440625-gridfinity-boxes-for-gridfinity-with-pin",
+      photo: "https://makerworld.bblmw.com/makerworld/model/US7ea90424a085d/design/2024-04-23_9c6b2d5458df18.jpg",
+      note: "Pin-locked, H0–H3 heights — representative mix",
+      bins: [[0,0,2,2,6],[2,0,2,2,3],[4,0,2,2,9],[6,0,1,2,6],[0,2,3,2,6],[3,2,2,3,6],[5,2,2,3,3],[0,4,3,1,3]] }
+  ];
+  function loadOtherModel(id) {
+    var model = OTHER_MODELS.filter(function (m) { return m.id === id; })[0];
+    if (!model) return;
+    var drawer = active();
+    if ((drawer.bins || []).length && !window.confirm("Load representative layout from " + model.name + "? Your current bins move to Undo.")) return;
+    undoBins = JSON.parse(JSON.stringify(drawer.bins || []));
+    var placed = [];
+    model.bins.forEach(function (b) {
+      var draft = { x: b[0], y: b[1], w: b[2], h: b[3], u: b[4], z: 0, divX: 0, divY: 0, label: false, scoop: false, snap: false };
+      var r = G.placeBin(plan(), placed, draft, null);
+      if (r.ok) placed.push(r.bin);
+    });
+    drawer.bins = placed;
+    selectedBin = placed.length ? 0 : null;
+    built = null; save(); render();
+    toast(model.name + " loaded — Undo in catalogue");
+  }
   function syncLwh(drawer) {
     [["lwh-l", drawer.width], ["lwh-w", drawer.depth], ["lwh-h", drawer.height]].forEach(function (pair) {
       var el = document.getElementById(pair[0]);
@@ -164,30 +211,57 @@
       return '<button type="button" class="bin-tile" data-cat-type="' + esc(type.id) + '">' +
         footprint(type.w, type.h) + "<b>" + esc(type.name) + "</b><small>" + type.w + "×" + type.h + "</small></button>";
     }).join("");
-    el.innerHTML = '<p class="cat-head">Bins — tap to add</p><div class="cat-grid">' + tiles + custom +
+    var modelOpts = OTHER_MODELS.map(function (m) { return '<option value="' + m.id + '">' + esc(m.name) + " · " + esc(m.downloads) + "</option>"; }).join("");
+    el.innerHTML = '<div class="models-row"><label>Models from others <select id="other-model" aria-label="Models from others">' + modelOpts + '</select></label>' +
+      '<button type="button" id="load-model">Load</button><a id="model-link" target="_blank" rel="noopener" href="' + OTHER_MODELS[0].url + '">Source</a>' +
+      (undoBins ? '<button type="button" id="undo-model">Undo</button>' : "") + "</div>" +
+      '<div class="model-preview" id="model-preview"></div>' +
+      '<p class="cat-head">Bins — tap to add</p><div class="cat-grid">' + tiles + custom +
       '<button type="button" class="bin-tile" data-cat-custom="1"><span class="bin-pic bin-pic-plus">+</span><b>Custom</b><small>new size</small></button></div>';
+  }
+  function paintModelPreview() {
+    var sel = document.getElementById("other-model"), prev = document.getElementById("model-preview"), link = document.getElementById("model-link");
+    if (!sel || !prev) return;
+    var m = OTHER_MODELS.filter(function (x) { return x.id === sel.value; })[0] || OTHER_MODELS[0];
+    if (link) link.href = m.url;
+    prev.innerHTML = '<img src="' + esc(m.photo) + '" alt="Finished ' + esc(m.name) + '" loading="lazy"><span><b>' + esc(m.name) + "</b> · " + esc(m.platform) + " · " + esc(m.downloads) + "<br>" + esc(m.note) + "</span>";
   }
   function paintBinBar(drawer) {
     var el = document.getElementById("bin-bar");
+    var badge = document.getElementById("bin-height-badge");
     if (!el) return;
     var bin = selectedBin != null ? (drawer.bins || [])[selectedBin] : null;
-    if (!bin) { el.hidden = true; el.innerHTML = ""; return; }
+    if (!bin) { el.hidden = true; el.innerHTML = ""; if (badge) badge.hidden = true; return; }
     el.hidden = false;
+    var hmm = G.heightMm(bin), step = (state.settings && state.settings.hStep) || 10;
+    if (badge) {
+      badge.hidden = false;
+      badge.innerHTML = "<small>BIN HEIGHT</small><b>" + hmm + " mm</b><span>" + bin.w + "×" + bin.h + " · " + bin.u + "u</span>";
+    }
     el.innerHTML =
-      '<div class="bin-bar-head"><b>' + bin.w + "×" + bin.h + " · " + bin.u + "u (" + (bin.u * G.UNIT) + ' mm)</b>' +
+      '<div class="bin-bar-head"><b>' + bin.w + "×" + bin.h + ' · <span class="bin-h-big">H ' + hmm + " mm</span> (" + bin.u + 'u)</b>' +
       '<button type="button" class="bar-x" data-bar="close" aria-label="Deselect bin">✕</button></div>' +
-      '<div class="bin-bar-row">' +
-      '<span class="arrow-pad">' +
+      '<div class="bin-sections">' +
+      '<section class="bin-section"><h4>Movement</h4><div class="bin-bar-row"><span class="arrow-pad">' +
       '<button type="button" data-bar="left" aria-label="Move left one square">←</button>' +
       '<button type="button" data-bar="up" aria-label="Move back one square">↑</button>' +
       '<button type="button" data-bar="down" aria-label="Move forward one square">↓</button>' +
       '<button type="button" data-bar="right" aria-label="Move right one square">→</button></span>' +
-      '<button type="button" data-bar="rotate">Rotate</button>' +
-      '<button type="button" data-bar="shorter" aria-label="Shorter">H−</button>' +
-      '<button type="button" data-bar="taller" aria-label="Taller">H+</button>' +
+      '<button type="button" data-bar="rotate">Rotate</button></div></section>' +
+      '<section class="bin-section"><h4>Adjust bin</h4>' +
+      '<div class="bin-bar-row"><label class="h-type">H <input id="bin-h-input" type="number" inputmode="decimal" min="14" step="1" value="' + hmm + '" aria-label="Desired height mm"> mm</label>' +
+      '<button type="button" data-bar="set-height">Set</button>' +
+      '<button type="button" data-bar="shorter" aria-label="Shorter by step">H−' + step + "</button>" +
+      '<button type="button" data-bar="taller" aria-label="Taller by step">H+' + step + "</button>" +
+      '<label class="h-type">Step <input id="h-step-input" type="number" inputmode="decimal" min="1" step="1" value="' + step + '" aria-label="Height step mm"> mm</label></div>' +
+      '<div class="bin-bar-row"><span class="adj-label">L ' + bin.w + '</span><button type="button" data-bar="l-minus" aria-label="Length minus one row">L−</button>' +
+      '<button type="button" data-bar="l-plus" aria-label="Length plus one row">L+</button>' +
+      '<span class="adj-label">W ' + bin.h + '</span><button type="button" data-bar="w-minus" aria-label="Width minus one row">W−</button>' +
+      '<button type="button" data-bar="w-plus" aria-label="Width plus one row">W+</button></div></section>' +
+      '<section class="bin-section"><h4>Bin</h4><div class="bin-bar-row">' +
       '<button type="button" data-bar="duplicate">Copy</button>' +
       '<button type="button" data-bar="edit">Edit</button>' +
-      '<button type="button" data-bar="delete">Delete</button></div>';
+      '<button type="button" data-bar="delete">Delete</button></div></section></div>';
   }
   function tryPlace(draft, ignore) {
     return G.placeBin(plan(), active().bins, draft, ignore || null);
@@ -251,6 +325,7 @@
     }
     syncLwh(drawer);
     paintCatalogue();
+    paintModelPreview();
     paintBinBar(drawer);
     paintSheet(drawer, model);
     ensureView(drawer, model);
@@ -915,7 +990,19 @@
       render();
     });
   });
+  document.getElementById("bin-catalogue").addEventListener("change", function (e) {
+    if (e.target.id === "other-model") paintModelPreview();
+  });
   document.getElementById("bin-catalogue").addEventListener("click", function (e) {
+    if (e.target.closest("#load-model")) {
+      var sel = document.getElementById("other-model");
+      if (sel) loadOtherModel(sel.value);
+      return;
+    }
+    if (e.target.closest("#undo-model") && undoBins) {
+      active().bins = undoBins; undoBins = null; selectedBin = null; built = null; save(); render(); toast("Restored");
+      return;
+    }
     var tile = e.target.closest("[data-cat],[data-cat-type],[data-cat-custom]");
     if (!tile) return;
     if (tile.getAttribute("data-cat-custom")) { sheet = "custom"; render(); return; }
@@ -943,11 +1030,25 @@
       var placed = tryPlace(Object.assign({}, bin, { w: bin.h, h: bin.w, snap: false }), bin);
       if (!placed.ok) { toast(placed.warning); return; }
       drawer.bins[selectedBin] = placed.bin; built = null; save(); render();
-    } else if ((act === "taller" || act === "shorter") && bin) {
-      var u = bin.u + (act === "taller" ? 1 : -1);
-      var p2 = tryPlace(Object.assign({}, bin, { u: u, snap: false }), bin);
+    } else if ((act === "taller" || act === "shorter" || act === "set-height") && bin) {
+      var stepMm = (state.settings && state.settings.hStep) || 10;
+      var target = act === "set-height"
+        ? Number((document.getElementById("bin-h-input") || {}).value)
+        : G.heightMm(bin) + (act === "taller" ? stepMm : -stepMm);
+      if (!(target >= 14)) { toast("Height needs at least 14 mm"); return; }
+      var p2 = tryPlace(Object.assign(G.withHeightMm(bin, target), { snap: false }), bin);
       if (!p2.ok) { toast(p2.warning); return; }
       drawer.bins[selectedBin] = p2.bin; built = null; save(); render();
+    } else if ((act === "l-plus" || act === "l-minus" || act === "w-plus" || act === "w-minus") && bin) {
+      var draft = Object.assign({}, bin, { snap: false });
+      if (act === "l-plus") draft.w += 1;
+      if (act === "l-minus") draft.w -= 1;
+      if (act === "w-plus") draft.h += 1;
+      if (act === "w-minus") draft.h -= 1;
+      if (draft.w < 1 || draft.h < 1) { toast("Bin needs at least 1×1"); return; }
+      var p3 = tryPlace(draft, bin);
+      if (!p3.ok) { toast(p3.warning); return; }
+      drawer.bins[selectedBin] = p3.bin; built = null; save(); render();
     } else if (act === "edit") { sheet = "edit"; render(); }
     else if (act === "delete") {
       drawer.bins.splice(selectedBin, 1);
@@ -956,6 +1057,16 @@
       var before = drawer.bins.length;
       addBin(bin.w, bin.h, { u: bin.u, divX: bin.divX || 0, divY: bin.divY || 0, label: !!bin.label, scoop: !!bin.scoop, typeId: bin.typeId || "" });
       if (drawer.bins.length === before) toast("No room to duplicate");
+    }
+  });
+  document.getElementById("bin-bar").addEventListener("change", function (e) {
+    if (e.target.id === "h-step-input") {
+      var v = Math.max(1, Number(e.target.value) || 10);
+      state.settings = state.settings || {}; state.settings.hStep = v; save(); render(); toast("Height step " + v + " mm");
+    }
+    if (e.target.id === "bin-h-input") {
+      var btn = document.querySelector('[data-bar="set-height"]');
+      if (btn) btn.click();
     }
   });
   document.getElementById("drawer-backdrop").addEventListener("click", function () {

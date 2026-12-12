@@ -378,7 +378,7 @@ export function createDrawerView(canvas, hooks) {
     (opts.bins || []).forEach(function (bin, index) {
       var rect = binRect(next, bin);
       if (!rect) return;
-      var h = bin.u * G.UNIT;
+      var h = G.heightMm ? G.heightMm(bin) : bin.u * G.UNIT;
       var z0 = (bin.z || 0) * G.UNIT;
       var pastel = PASTELS[index % PASTELS.length];
       var bodyColor = opts.selected === index ? 0xc46b4a : pastel;

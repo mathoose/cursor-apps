@@ -633,9 +633,16 @@
     return { z: top, uneven: Object.keys(levels).length > 1 };
   }
 
+  function heightMm(bin) {
+    return bin && bin.hmm > 0 ? Math.round(bin.hmm * 10) / 10 : (bin ? bin.u * UNIT : 0);
+  }
+  function withHeightMm(bin, mm) {
+    var hmm = Math.max(14, Math.round(Number(mm) * 10) / 10 || 14);
+    return Object.assign({}, bin, { hmm: hmm, u: Math.max(2, Math.ceil(hmm / UNIT)) });
+  }
   function placeBin(plan, bins, bin, ignore) {
     var next = {
-      x: bin.x, y: bin.y, w: bin.w, h: bin.h, u: bin.u,
+      x: bin.x, y: bin.y, w: bin.w, h: bin.h, u: bin.u, hmm: bin.hmm || 0,
       z: bin.z || 0,
       divX: bin.divX || 0, divY: bin.divY || 0,
       label: !!bin.label, scoop: !!bin.scoop,
@@ -732,7 +739,7 @@
   function estimateBinMinutes(bin) {
     var w = bin.w * PITCH - 0.5;
     var d = bin.h * PITCH - 0.5;
-    var height = bin.u * UNIT;
+    var height = heightMm(bin);
     var wall = 1.2;
     var shell = (w * d - Math.max(0, w - wall * 2) * Math.max(0, d - wall * 2)) * height;
     var floor = (w - wall * 2) * (d - wall * 2) * 1.0;
@@ -776,6 +783,8 @@
     binFits: binFits,
     snapZ: snapZ,
     placeBin: placeBin,
+    heightMm: heightMm,
+    withHeightMm: withHeightMm,
     cellsForMm: cellsForMm,
     unitsForMm: unitsForMm,
     fitsTwoDeep: fitsTwoDeep,

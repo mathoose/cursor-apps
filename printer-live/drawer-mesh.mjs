@@ -268,7 +268,7 @@ function footStations() {
 }
 
 function binBodySize(bin) {
-  return { w: bin.w * G.PITCH - 0.5, d: bin.h * G.PITCH - 0.5, height: bin.u * G.UNIT };
+  return { w: bin.w * G.PITCH - 0.5, d: bin.h * G.PITCH - 0.5, height: G.heightMm ? G.heightMm(bin) : bin.u * G.UNIT };
 }
 
 export async function buildBinMesh(bin) {
