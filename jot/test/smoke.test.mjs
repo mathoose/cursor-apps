@@ -5,7 +5,7 @@ const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const logic = readFileSync(new URL('../logic.js', import.meta.url), 'utf8');
 // version + cache bust
-assert(html.includes('jot-v6') && html.includes('styles.css?v=6') && html.includes('app.js?v=6'));
+assert(html.includes('jot-v7') && html.includes('styles.css?v=7') && html.includes('app.js?v=7'));
 // navigation traps: every sheet has backdrop + always-visible ✕, Esc wired, Done footers sticky
 assert.equal((html.match(/sheet-backdrop/g) || []).length, 3);
 assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 3);
@@ -23,8 +23,9 @@ for (const w of [320, 390]) {
   const content = w - 20;
   const quad = (content - 6) / 2;
   assert(quad - 12 - 32 > 90, `matrix text room at ${w}`);
-  const stickyCols = Math.floor((content - 4 + 6) / (68 + 6));
-  assert(stickyCols >= 4, `sticky cols at ${w}`);
+  const stickyCol = (w - 38) / 3; // main pad 16 + folder border 2 + grid pad 10 + gaps 10, exactly 3 across
+  assert(stickyCol > 90, `sticky col width at ${w}: ${stickyCol}`);
+  assert(Math.abs(stickyCol * 3 + 38 - w) < 0.01, 'grid fills full width, no right gap');
   assert(content - 38 - 10 > 200, `item text room at ${w}`);
 }
 assert(css.includes('min-width: 0')); // flex children can shrink, no overflow
@@ -54,3 +55,12 @@ assert(app.includes('note-big') && css.includes('textarea#noteText.note-big'), '
 assert(app.includes('Close out sticky'), 'close out lives in expanded view');
 assert(app.includes('todo-check'), 'To do tab rows keep their check');
 assert(app.includes('-unreadable'), 'unreadable data stashed, never overwritten empty');
+
+// v7 minimal empty space: captions inline, no standalone hint rows, 3-across post-its
+assert(app.includes('folder-empty-inline') && app.includes('Empty. Drag a sticky here.'), 'empty caption inline in header row');
+assert(!app.includes('folder-empty"') && !app.includes('loose-empty'), 'no standalone empty-caption rows');
+assert(html.includes('id="boardHint"') && !html.includes('dragHint'), 'board/drag hint merged into Categories header');
+assert(css.includes('grid-template-columns: repeat(3, minmax(0, 1fr))'), 'post-its exactly 3 across full width');
+assert(css.includes('.sticky-text.fit-m { font-size: 0.72rem'), 'post-it text a little smaller');
+assert(css.includes('.app-header .apps-quick-export { height: 36px'), 'export squeezed to header height');
+assert(css.includes('.folder-toggle { min-height: 34px'), 'category row tightened');

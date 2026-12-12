@@ -565,6 +565,7 @@
         h("button", { type: "button", class: "folder-toggle", "data-act": "folder-toggle", "aria-expanded": String(open) }, [
           icon("chevron"), icon("folder"),
           h("span", { class: "folder-name", text: name }),
+          open && !openNotes.length ? h("span", { class: "folder-empty-inline", text: "Empty. Drag a sticky here." }) : null,
           isTodo ? h("span", { class: "todo-tag", text: "TO DO" }) : null,
           h("span", { class: "folder-count", text: String(openNotes.length), "aria-label": plural(openNotes.length, "open sticky") }),
         ]),
@@ -572,7 +573,7 @@
       ]),
     ];
     if (open) {
-      children.push(openNotes.length ? stickyGrid(openNotes) : h("p", { class: "fine folder-empty", text: "Empty. Drag a sticky here." }));
+      if (openNotes.length) children.push(stickyGrid(openNotes));
       children.push(closedDropdown(id || "loose", closed));
     }
     return h("div", { class: "folder" + (open ? " open" : "") + (isTodo ? " folder-todo" : ""), "data-folder": id, "data-drop": "folder:" + id }, children);
@@ -584,7 +585,7 @@
     var box = $("looseNotes");
     clear(box);
     if (!loose.length && !looseClosed.length) {
-      box.appendChild(h("p", { class: "fine loose-empty", text: state.notes.length ? "Board clear. New stickies land here." : "No stickies yet. Type above." }));
+      // No standalone caption row: the hint rides in the Categories header.
     } else {
       if (loose.length) box.appendChild(stickyGrid(loose));
       var looseClosedEl = closedDropdown("loose", looseClosed);
@@ -594,7 +595,9 @@
     $("newFolderBtn").setAttribute("aria-expanded", String(ui.newFolder));
     $("newFolderBtn").textContent = ui.newFolder ? "Cancel" : "New category";
     $("newFolderInput").placeholder = ui.pendingNoteId ? "Name its new category…" : "Name a new category…";
-    $("dragHint").hidden = !state.notes.length;
+    $("boardHint").textContent = !loose.length && !looseClosed.length
+      ? (state.notes.length ? "Board clear · new land here" : "No stickies yet")
+      : "Hold + drag · tap to open";
     var list = $("folderList");
     clear(list);
     list.appendChild(categorySection(L.TODO_FOLDER_ID, "To do", ui.todoCollapsed, true));
@@ -608,7 +611,7 @@
     clear(box);
     var notes = L.todoNotes(state);
     if (!notes.length) {
-      box.appendChild(h("div", { class: "empty" }, [h("strong", { text: "To do clear" }), h("span", { text: "Drag a sticky into To do on the Board, or add one above." })]));
+      box.appendChild(h("div", { class: "empty" }, [h("strong", { text: "To do clear" }), h("span", { text: "Drag one in on Board, or add above." })]));
     }
     notes.forEach(function (note) {
       box.appendChild(h("div", { class: "todo-row" }, [

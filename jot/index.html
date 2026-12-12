@@ -10,11 +10,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)" />
-  <!-- build: jot-v6 -->
+  <!-- build: jot-v7 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
   <header class="app-header">
@@ -60,6 +60,7 @@
       <div id="looseNotes" data-drop="loose"></div>
       <div class="section-head">
         <h2 class="section-title">Categories</h2>
+        <span class="section-hint" id="boardHint"></span>
         <button type="button" class="link" id="newFolderBtn" aria-expanded="false" aria-controls="newFolderForm">New category</button>
       </div>
       <form class="capture capture-small" id="newFolderForm" autocomplete="off" hidden>
@@ -69,7 +70,6 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </form>
-      <p class="fine" id="dragHint" hidden>Hold a sticky, drag it into a category. Tap it to open and close it out.</p>
       <div id="folderList"></div>
     </section>
 
@@ -88,7 +88,7 @@
     <section id="viewMatrix" aria-label="Matrix" hidden>
       <div class="filter-row" id="matrixFilters" role="group" aria-label="Show lines from"></div>
       <div class="matrix" id="matrixGrid"></div>
-      <p class="fine" id="matrixHint">Press and hold a line, then drag it to another box. Or tap it and pick how important it is.</p>
+      <p class="fine" id="matrixHint">Hold + drag to another box, or tap for importance.</p>
     </section>
 
     <section id="viewLists" aria-label="Lists" hidden>
@@ -245,9 +245,9 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="logic.js?v=6"></script>
+  <script src="logic.js?v=7"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
