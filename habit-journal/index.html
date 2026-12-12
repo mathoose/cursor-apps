@@ -11946,5 +11946,24 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
  });
 })();
 </script>
+
+<script>
+(function(){
+ function carets(){
+  document.querySelectorAll(".today-cat-head:not([data-caret])").forEach(function(head){
+   head.dataset.caret="1"; head.style.cursor="pointer";
+   var c=document.createElement("span"); c.className="cat-caret"; c.textContent="▾";
+   c.style.cssText="margin-left:auto;padding:0 4px;font-size:1rem;opacity:.85";
+   head.appendChild(c);
+  });
+ }
+ new MutationObserver(carets).observe(document.body,{childList:true,subtree:true}); carets();
+ document.addEventListener("click",function(e){
+  var head=e.target.closest(".today-cat-head"); if(!head)return;
+  var grid=head.nextElementSibling, c=head.querySelector(".cat-caret");
+  if(grid&&c) c.textContent=grid.style.display==="none"?"▸":"▾";
+ },true);
+})();
+</script>
 </body>
 </html>
