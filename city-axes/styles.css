@@ -834,3 +834,9 @@ body.hood-picker-open .poster-hood-tip{font-size:11px;letter-spacing:.02em;text-
 body.hood-picker-open.hood-zoom-14 .poster-hood-tip{font-size:12.5px}
 body.hood-picker-open.hood-zoom-12 .poster-hood-tip{font-size:10px}
 @media (max-width:360px){.hood-picker-hint{display:none}.hood-picker-head strong{font-size:.82rem}}
+
+/* v17 start/end squares tinted like their pins, distinct from white panel */
+#guideStart,#startPoint{background:#dbeafe;border:1.5px solid #1d4ed8}
+#guideStart span,#startPoint .point-k{color:#1d4ed8}
+#guideEnd,#endPoint{background:#ffedd5;border:1.5px solid #c2410c}
+#guideEnd span,#endPoint .point-k{color:#c2410c}
