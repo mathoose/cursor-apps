@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Live Printers</title>
-  <!-- build: printer-live-v5 -->
+  <!-- build: printer-live-v6 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Printers" />
@@ -13,7 +13,7 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
@@ -104,17 +104,25 @@
             <button type="button" data-step="list" aria-pressed="false">Print</button>
           </div>
         </header>
+        <div id="drawer-lwh" class="drawer-lwh" aria-label="Drawer size in millimetres">
+          <label>L <input id="lwh-l" type="number" inputmode="numeric" min="84" step="1" aria-label="Length mm"></label>
+          <label>W <input id="lwh-w" type="number" inputmode="numeric" min="84" step="1" aria-label="Width mm"></label>
+          <label>H <input id="lwh-h" type="number" inputmode="numeric" min="21" step="1" aria-label="Height mm"></label>
+          <span class="lwh-unit">mm</span>
+        </div>
         <div id="drawer-stage" class="drawer-stage">
           <canvas id="drawer-canvas"></canvas>
           <div class="view-tools">
-            <button type="button" id="view-reset">Reset</button>
+            <button type="button" id="view-reset">Fit</button>
             <button type="button" id="view-joints" aria-pressed="true">Joints</button>
-            <button type="button" id="view-add" aria-label="Add bin">+</button>
           </div>
           <p id="drawer-status" class="view-status"></p>
           <p id="drawer-warn" class="view-warn" hidden></p>
+          <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
           <div id="drawer-sheet" class="drawer-sheet" hidden></div>
         </div>
+        <div id="bin-bar" class="bin-bar" hidden></div>
+        <div id="bin-catalogue" class="bin-catalogue" aria-label="Bin catalogue"></div>
         <div id="drawer-body" class="panel-scroll" hidden></div>
       </section>
     </div>
@@ -132,12 +140,12 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-  <script src="format.js?v=5"></script>
-  <script src="drawer-geometry.js?v=5"></script>
-  <script src="app.js?v=5"></script>
-  <script src="ready.js?v=5"></script>
-  <script src="drawer-ui.js?v=5"></script>
-  <script src="tabs.js?v=5"></script>
+  <script src="format.js?v=6"></script>
+  <script src="drawer-geometry.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+  <script src="ready.js?v=6"></script>
+  <script src="drawer-ui.js?v=6"></script>
+  <script src="tabs.js?v=6"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
   <script src="../apps-shell.js" defer></script>

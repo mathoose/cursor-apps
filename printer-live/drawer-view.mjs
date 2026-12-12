@@ -470,10 +470,10 @@ export function createDrawerView(canvas, hooks) {
       applyCamera();
       return;
     }
-    if (Math.abs(dx) + Math.abs(dy) > 0) userMoved = true;
-    cam.yaw -= dx * 0.008;
-    cam.pitch = Math.max(-0.2, Math.min(1.15, cam.pitch + dy * 0.006));
-    applyCamera();
+    // Camera LOCKED to home angle: single-finger drag never orbits.
+    // Pinch / wheel zoom only; tap still picks bins/cells.
+    cam.yaw = HOME_YAW;
+    cam.pitch = HOME_PITCH;
   });
   function endPointer(e) {
     var wasTap = tap && !tap.moved && pointerCount() === 1;

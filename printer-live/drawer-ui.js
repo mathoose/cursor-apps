@@ -26,26 +26,23 @@
         return parsed;
       }
     } catch (e) { /* fresh */ }
-    var first = blank("Example");
+    var first = blank("Drawer");
     return { version: 1, activeId: first.id, drawers: [first], library: [] };
   }
   function blank(name) {
     return {
       id: "d" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       name: name || "Drawer",
-      width: 400,
-      depth: 300,
-      height: 70,
+      width: 335,
+      depth: 350,
+      height: 80,
       clearance: 0.5,
       bed: "smaller",
       bedMargin: 5,
       align: "even",
       filler: "half",
       puzzleFit: 1,
-      bins: name === "Example" ? [
-        { x: 2, y: 1, w: 2, h: 2, u: 4, z: 0, divX: 2, divY: 0, label: false, scoop: false },
-        { x: 2, y: 1, w: 2, h: 2, u: 4, z: 4, divX: 0, divY: 0, label: false, scoop: false }
-      ] : [],
+      bins: [],
       printed: {}
     };
   }
@@ -123,6 +120,10 @@
     var viewing = step === "view";
     stage.hidden = !viewing;
     root.hidden = viewing;
+    ["drawer-lwh", "bin-catalogue", "bin-bar"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = !viewing || (id === "bin-bar" && selectedBin == null);
+    });
     if (viewing) {
       paintView(drawer, model);
       return;
@@ -137,6 +138,97 @@
     return G.defaultLibrary().concat(state.library || []);
   }
 
+  var CATALOGUE = [
+    [1,1],[2,1],[1,2],[2,2],[3,1],[1,3],[2,3],[3,2],[3,3],[4,2],[2,4],[4,4]
+  ];
+  function syncLwh(drawer) {
+    [["lwh-l", drawer.width], ["lwh-w", drawer.depth], ["lwh-h", drawer.height]].forEach(function (pair) {
+      var el = document.getElementById(pair[0]);
+      if (el && document.activeElement !== el) el.value = pair[1];
+    });
+  }
+  function footprint(w, h) {
+    var cells = "";
+    for (var i = 0; i < w * h; i++) cells += "<i></i>";
+    return '<span class="bin-pic" style="grid-template-columns:repeat(' + w + ',1fr);aspect-ratio:' + w + "/" + h + '">' + cells + "</span>";
+  }
+  function paintCatalogue() {
+    var el = document.getElementById("bin-catalogue");
+    if (!el) return;
+    var tiles = CATALOGUE.map(function (size) {
+      return '<button type="button" class="bin-tile" data-cat="' + size[0] + "x" + size[1] + '">' +
+        footprint(size[0], size[1]) + "<b>" + size[0] + "×" + size[1] + "</b><small>" +
+        (size[0] * G.PITCH) + "×" + (size[1] * G.PITCH) + "</small></button>";
+    }).join("");
+    var custom = (state.library || []).map(function (type) {
+      return '<button type="button" class="bin-tile" data-cat-type="' + esc(type.id) + '">' +
+        footprint(type.w, type.h) + "<b>" + esc(type.name) + "</b><small>" + type.w + "×" + type.h + "</small></button>";
+    }).join("");
+    el.innerHTML = '<p class="cat-head">Bins — tap to add</p><div class="cat-grid">' + tiles + custom +
+      '<button type="button" class="bin-tile" data-cat-custom="1"><span class="bin-pic bin-pic-plus">+</span><b>Custom</b><small>new size</small></button></div>';
+  }
+  function paintBinBar(drawer) {
+    var el = document.getElementById("bin-bar");
+    if (!el) return;
+    var bin = selectedBin != null ? (drawer.bins || [])[selectedBin] : null;
+    if (!bin) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    el.innerHTML =
+      '<div class="bin-bar-head"><b>' + bin.w + "×" + bin.h + " · " + bin.u + "u (" + (bin.u * G.UNIT) + ' mm)</b>' +
+      '<button type="button" class="bar-x" data-bar="close" aria-label="Deselect bin">✕</button></div>' +
+      '<div class="bin-bar-row">' +
+      '<span class="arrow-pad">' +
+      '<button type="button" data-bar="left" aria-label="Move left one square">←</button>' +
+      '<button type="button" data-bar="up" aria-label="Move back one square">↑</button>' +
+      '<button type="button" data-bar="down" aria-label="Move forward one square">↓</button>' +
+      '<button type="button" data-bar="right" aria-label="Move right one square">→</button></span>' +
+      '<button type="button" data-bar="rotate">Rotate</button>' +
+      '<button type="button" data-bar="shorter" aria-label="Shorter">H−</button>' +
+      '<button type="button" data-bar="taller" aria-label="Taller">H+</button>' +
+      '<button type="button" data-bar="duplicate">Copy</button>' +
+      '<button type="button" data-bar="edit">Edit</button>' +
+      '<button type="button" data-bar="delete">Delete</button></div>';
+  }
+  function tryPlace(draft, ignore) {
+    return G.placeBin(plan(), active().bins, draft, ignore || null);
+  }
+  function addBin(w, h, extra) {
+    var drawer = active();
+    var model = plan();
+    var cells = G.fullCells(model);
+    var maxX = 0, maxY = 0;
+    cells.forEach(function (c) {
+      maxX = Math.max(maxX, G.cellIndexX(model, c));
+      maxY = Math.max(maxY, G.cellIndexY(model, c));
+    });
+    for (var y = 0; y <= maxY; y++) {
+      for (var x = 0; x <= maxX; x++) {
+        var draft = Object.assign({ x: x, y: y, w: w, h: h, u: 6, z: 0, divX: 0, divY: 0, label: false, scoop: false, snap: false }, extra || {});
+        var placed = tryPlace(draft, null);
+        if (placed.ok) {
+          drawer.bins.push(placed.bin);
+          selectedBin = drawer.bins.length - 1;
+          pending = null; sheet = ""; built = null;
+          save(); render();
+          toast(w + "×" + h + " added — arrows move it");
+          return;
+        }
+      }
+    }
+    pending = Object.assign({ name: w + "×" + h, w: w, h: h, u: 6, divX: 0, divY: 0 }, extra || {});
+    toast("No free " + w + "×" + h + " spot — tap a bin to stack, or clear space");
+    render();
+  }
+  function moveSelected(dx, dy) {
+    var drawer = active();
+    var bin = drawer.bins[selectedBin];
+    if (!bin) return;
+    var draft = Object.assign({}, bin, { x: bin.x + dx, y: bin.y + dy, snap: false });
+    var placed = tryPlace(draft, bin);
+    if (!placed.ok) { toast(placed.warning); return; }
+    drawer.bins[selectedBin] = placed.bin;
+    built = null; save(); render();
+  }
   function paintView(drawer, model) {
     var stacked = (drawer.bins || []).filter(function (bin) { return (bin.z || 0) > 0; }).length;
     var status = document.getElementById("drawer-status");
@@ -157,6 +249,9 @@
       warn.hidden = !overflow;
       warn.textContent = overflow;
     }
+    syncLwh(drawer);
+    paintCatalogue();
+    paintBinBar(drawer);
     paintSheet(drawer, model);
     ensureView(drawer, model);
   }
@@ -164,16 +259,23 @@
   function paintSheet(drawer, model) {
     var el = document.getElementById("drawer-sheet");
     if (!el) return;
+    var backdrop = document.getElementById("drawer-backdrop");
     if (!sheet) {
       el.hidden = true;
       el.innerHTML = "";
+      if (backdrop) backdrop.hidden = true;
       return;
     }
     el.hidden = false;
-    if (sheet === "library") el.innerHTML = libraryHtml();
-    else if (sheet === "height") el.innerHTML = heightHtml();
-    else if (sheet === "custom") el.innerHTML = customHtml();
-    else if (sheet === "edit") el.innerHTML = editHtml(drawer, model);
+    if (backdrop) backdrop.hidden = false;
+    var inner = "";
+    if (sheet === "library") inner = libraryHtml();
+    else if (sheet === "height") inner = heightHtml();
+    else if (sheet === "custom") inner = customHtml();
+    else if (sheet === "edit") inner = editHtml(drawer, model);
+    el.innerHTML = '<div class="sheet-head"><b>' +
+      (sheet === "edit" ? "Edit bin" : sheet === "custom" ? "Custom bin" : "Add bin") +
+      '</b><button type="button" class="sheet-x" data-act="close-sheet" aria-label="Close">✕</button></div>' + inner;
   }
 
   function libraryHtml() {
@@ -256,6 +358,7 @@
       var placed = G.placeBin(model, drawer.bins, draft, null);
       if (!placed.ok) { toast(placed.warning); return; }
       drawer.bins.push(placed.bin);
+      selectedBin = drawer.bins.length - 1;
       pending = null;
       sheet = "";
       built = null;
@@ -266,7 +369,10 @@
     }
     if (hit.kind === "bin") {
       selectedBin = hit.index;
-      sheet = "edit";
+      sheet = "";
+      render();
+    } else if (hit.kind === "cell") {
+      selectedBin = null;
       render();
     }
   }
@@ -797,10 +903,68 @@
     e.currentTarget.setAttribute("aria-pressed", showJoints ? "true" : "false");
     if (viewApi && viewApi.setJoints) viewApi.setJoints(showJoints);
   });
-  document.getElementById("view-add").addEventListener("click", function () {
-    sheet = sheet === "library" ? "" : "library";
-    pending = null;
-    render();
+  [["lwh-l", "width"], ["lwh-w", "depth"], ["lwh-h", "height"]].forEach(function (pair) {
+    var input = document.getElementById(pair[0]);
+    if (!input) return;
+    input.addEventListener("input", function () {
+      var v = Number(input.value);
+      if (!(v >= 21)) return;
+      active()[pair[1]] = v;
+      built = null;
+      save();
+      render();
+    });
+  });
+  document.getElementById("bin-catalogue").addEventListener("click", function (e) {
+    var tile = e.target.closest("[data-cat],[data-cat-type],[data-cat-custom]");
+    if (!tile) return;
+    if (tile.getAttribute("data-cat-custom")) { sheet = "custom"; render(); return; }
+    var typeId = tile.getAttribute("data-cat-type");
+    if (typeId) {
+      var type = (state.library || []).filter(function (t) { return t.id === typeId; })[0];
+      if (type) addBin(type.w, type.h, { u: type.u || 6, divX: type.divX || 0, divY: type.divY || 0, label: !!type.label, scoop: !!type.scoop, typeId: type.id });
+      return;
+    }
+    var parts = tile.getAttribute("data-cat").split("x");
+    addBin(Number(parts[0]), Number(parts[1]));
+  });
+  document.getElementById("bin-bar").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-bar]");
+    if (!btn || selectedBin == null) return;
+    var drawer = active();
+    var bin = drawer.bins[selectedBin];
+    var act = btn.getAttribute("data-bar");
+    if (act === "close") { selectedBin = null; render(); }
+    else if (act === "left") moveSelected(-1, 0);
+    else if (act === "right") moveSelected(1, 0);
+    else if (act === "up") moveSelected(0, 1);
+    else if (act === "down") moveSelected(0, -1);
+    else if (act === "rotate" && bin) {
+      var placed = tryPlace(Object.assign({}, bin, { w: bin.h, h: bin.w, snap: false }), bin);
+      if (!placed.ok) { toast(placed.warning); return; }
+      drawer.bins[selectedBin] = placed.bin; built = null; save(); render();
+    } else if ((act === "taller" || act === "shorter") && bin) {
+      var u = bin.u + (act === "taller" ? 1 : -1);
+      var p2 = tryPlace(Object.assign({}, bin, { u: u, snap: false }), bin);
+      if (!p2.ok) { toast(p2.warning); return; }
+      drawer.bins[selectedBin] = p2.bin; built = null; save(); render();
+    } else if (act === "edit") { sheet = "edit"; render(); }
+    else if (act === "delete") {
+      drawer.bins.splice(selectedBin, 1);
+      selectedBin = null; sheet = ""; built = null; save(); render();
+    } else if (act === "duplicate" && bin) {
+      var before = drawer.bins.length;
+      addBin(bin.w, bin.h, { u: bin.u, divX: bin.divX || 0, divY: bin.divY || 0, label: !!bin.label, scoop: !!bin.scoop, typeId: bin.typeId || "" });
+      if (drawer.bins.length === before) toast("No room to duplicate");
+    }
+  });
+  document.getElementById("drawer-backdrop").addEventListener("click", function () {
+    sheet = ""; pending = null; render();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && (sheet || selectedBin != null)) {
+      sheet = ""; pending = null; selectedBin = null; render();
+    }
   });
   var sheetEl = document.getElementById("drawer-sheet");
   sheetEl.addEventListener("input", function (e) {
@@ -861,10 +1025,8 @@
       type.mm = (type.w * G.PITCH) + "×" + (type.h * G.PITCH);
       state.library = state.library || [];
       state.library.push(type);
-      pending = { name: type.name, w: type.w, h: type.h, u: type.u, divX: type.divX, divY: type.divY, label: type.label, scoop: type.scoop, typeId: type.id };
-      sheet = "height";
       save();
-      render();
+      addBin(type.w, type.h, { u: type.u, divX: type.divX, divY: type.divY, label: type.label, scoop: type.scoop, typeId: type.id });
     } else if (name === "save-edit" && selectedBin != null) {
       var prev = drawer.bins[selectedBin];
       var draft = {

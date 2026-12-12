@@ -5,7 +5,7 @@
   var URL = "https://ezdurvqypjrnwvnrcjor.supabase.co";
   var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
   var POLL_MS = 60000;
-  var state = { rows: [], printer: "all", status: "all", showDone: false, started: false, live: false };
+  var state = { rows: [], printer: "all", status: "all", showDone: false, started: false, live: false, open: {} };
 
   var sb = null;
   try {
@@ -116,7 +116,14 @@
           '<div class="row-actions"><button type="button" data-copy="' + esc(copyLine(row)) + '">Copy print request</button></div></div></article>'
         );
       }).join("");
-      return '<section class="project-block"><h2>' + esc(project) + "</h2>" + cards + "</section>";
+      var open = !!state.open[project];
+      var readyN = groups[project].filter(function (r) { return r.status === "ready"; }).length;
+      return '<section class="project-block' + (open ? " open" : "") + '">' +
+        '<button type="button" class="project-head" data-project="' + esc(project) + '" aria-expanded="' + open + '">' +
+        '<span class="project-name">' + esc(project) + '</span>' +
+        '<span class="project-meta">' + groups[project].length + " parts" + (readyN ? " · " + readyN + " ready" : "") + '</span>' +
+        '<span class="project-chev" aria-hidden="true">' + (open ? "▾" : "▸") + "</span></button>" +
+        (open ? '<div class="project-body">' + cards + "</div>" : "") + "</section>";
     }).join("");
   }
   function upsert(row) {
@@ -252,6 +259,13 @@
     paint();
   });
   document.getElementById("ready-list").addEventListener("click", function (e) {
+    var head = e.target.closest("[data-project]");
+    if (head) {
+      var key = head.getAttribute("data-project");
+      state.open[key] = !state.open[key];
+      paint();
+      return;
+    }
     var copy = e.target.closest("[data-copy]");
     if (copy) {
       copyText(copy.getAttribute("data-copy"));
