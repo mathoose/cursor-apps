@@ -24,7 +24,7 @@
   function rowById(id) { return state.rows.filter(function (r) { return String(r.id) === String(id); })[0]; }
   function colorBadge(row) {
     var n = Q.colorCount(row);
-    return n > 1 ? '<span class="badge colors">' + n + " colors</span>" : n === 1 ? '<span class="badge">1 color</span>' : "";
+    return n > 1 ? '<span class="badge colors" title="' + n + ' colors">' + n + "c</span>" : n === 1 ? '<span class="badge" title="1 color">1c</span>' : "";
   }
   function paintStrip() {
     var el = document.getElementById("printer-strip");
@@ -116,31 +116,75 @@
     }
     return '<div class="slice-previews">' + one(iso, "Iso slice") + one(top, "Top slice") + "</div>";
   }
-  /* Extra images per catalog row, read from raw (no schema change):
-     raw.slice_photos = [{label, url}]  full-size slice / build-plate photos
-     raw.instruction_pages = [url, ...] the instruction sheet, one image per PDF page
-     raw.instruction_label = text shown above the strip */
-  function docStrip(row) {
+  /* Square thumbnail + viewer. Data per catalog row (all optional):
+     preview_iso_url          square whole-plate thumbnail (THUMB.png from publish.py grids)
+     raw.assets.grid_a / grid_b   12-panel preview grid, 9-panel cross-section grid
+     raw.assets.page_1..page_N   instruction sheet pages, one image per PDF page (publish.py catalog --instructions) */
+  function viewerSets(row) {
     var raw = (row && row.raw && typeof row.raw === "object") ? row.raw : {};
-    var photos = Array.isArray(raw.slice_photos) ? raw.slice_photos : [];
-    var pages = Array.isArray(raw.instruction_pages) ? raw.instruction_pages : [];
-    var items = [];
-    photos.forEach(function (p) {
-      var u = safeUrl(p && p.url);
-      if (u) items.push({ url: u, kind: "photo", tag: String((p && p.tag) || "photo"), alt: (p && p.label) || "Slice photo" });
-    });
-    pages.forEach(function (p, i) {
-      var u = safeUrl(typeof p === "string" ? p : p && p.url);
-      if (u) items.push({ url: u, kind: "page", tag: "p" + (i + 1), alt: "Instruction sheet, page " + (i + 1) + " of " + pages.length });
-    });
-    if (!items.length) return "";
-    var label = pages.length ? (String(raw.instruction_label || "Instruction sheet") + " · " + pages.length + (pages.length === 1 ? " page" : " pages")) : "Photos";
-    return '<div class="doc-block"><p class="doc-label">' + esc(label) + " · tap to enlarge</p>" +
-      '<div class="doc-strip">' + items.map(function (it) {
-        return '<button type="button" class="doc-thumb doc-' + it.kind + '" data-full="' + esc(it.url) + '" data-alt="' + esc(it.alt) + '" data-kind="' + it.kind + '" aria-label="' + esc(it.alt) + '">' +
-          '<img src="' + esc(it.url) + '" alt="" loading="lazy"><span>' + esc(it.tag) + "</span></button>";
-      }).join("") + "</div></div>";
+    var as = raw.assets || {};
+    var sets = [];
+    if (safeUrl(as.grid_a)) sets.push({ id: "a", label: "Preview grid", urls: [safeUrl(as.grid_a)] });
+    if (safeUrl(as.grid_b)) sets.push({ id: "b", label: "Cross-sections", urls: [safeUrl(as.grid_b)] });
+    var pages = Object.keys(as).filter(function (k) { return /^page_\d+$/.test(k); })
+      .sort(function (x, y) { return Number(x.slice(5)) - Number(y.slice(5)); })
+      .map(function (k) { return safeUrl(as[k]); }).filter(Boolean);
+    if (pages.length) sets.push({ id: "p", label: "Instructions (" + pages.length + ")", urls: pages });
+    if (!sets.length) {
+      var legacy = [safeUrl(row.preview_iso_url), safeUrl(row.preview_top_url)].filter(Boolean);
+      if (legacy.length) sets.push({ id: "l", label: "Slice previews", urls: legacy });
+    }
+    return sets;
   }
+  function thumbHtml(row) {
+    var u = safeUrl(row.preview_iso_url) || safeUrl(row.preview_top_url);
+    var has = viewerSets(row).length > 0;
+    if (!u) return '<span class="rthumb rthumb-empty" aria-hidden="true">no<br>preview</span>';
+    return '<button type="button" class="rthumb"' + (has ? ' data-open="' + esc(row.id) + '"' : "") + ' aria-label="Open images for ' + esc(row.title || row.file_name || "this print") + '"><img src="' + esc(u) + '" alt="" loading="lazy"></button>';
+  }
+  var viewer = null;
+  function ensureViewer() {
+    if (viewer) return viewer;
+    viewer = document.createElement("dialog");
+    viewer.id = "ready-viewer";
+    viewer.className = "rviewer";
+    viewer.innerHTML = '<div class="rv-bar"><b class="rv-title"></b><button type="button" class="rv-zoom" data-rv="zoom" aria-pressed="false">Zoom</button><button type="button" class="rv-close" data-rv="close" aria-label="Close">✕</button></div>' +
+      '<div class="rv-tabs"></div><div class="rv-body"></div>';
+    document.body.appendChild(viewer);
+    viewer.addEventListener("click", function (e) {
+      var t = e.target.closest("[data-rv]");
+      if (t) {
+        var k = t.getAttribute("data-rv");
+        if (k === "close") { viewer.close(); return; }
+        if (k === "zoom") { var on = viewer.classList.toggle("zoomed"); t.setAttribute("aria-pressed", on ? "true" : "false"); return; }
+      }
+      var tab = e.target.closest("[data-rv-tab]");
+      if (tab) showSet(Number(tab.getAttribute("data-rv-tab")));
+      else if (e.target === viewer) viewer.close();
+    });
+    return viewer;
+  }
+  var viewerState = { sets: [] };
+  function showSet(i) {
+    var v = ensureViewer(), set = viewerState.sets[i];
+    if (!set) return;
+    v.querySelectorAll(".rv-tabs button").forEach(function (b, n) { b.setAttribute("aria-pressed", n === i ? "true" : "false"); });
+    v.querySelector(".rv-body").innerHTML = set.urls.map(function (u, n) {
+      return '<img src="' + esc(u) + '" alt="' + esc(set.label + (set.urls.length > 1 ? " page " + (n + 1) : "")) + '">';
+    }).join("");
+    v.querySelector(".rv-body").scrollTop = 0;
+  }
+  function openViewer(title, sets) {
+    var v = ensureViewer();
+    viewerState.sets = sets;
+    v.querySelector(".rv-title").textContent = title;
+    v.querySelector(".rv-tabs").innerHTML = sets.map(function (s, i) { return '<button type="button" data-rv-tab="' + i + '" aria-pressed="false">' + esc(s.label) + "</button>"; }).join("");
+    v.classList.remove("zoomed");
+    var z = v.querySelector(".rv-zoom"); if (z) z.setAttribute("aria-pressed", "false");
+    showSet(0);
+    if (typeof v.showModal === "function" && !v.open) v.showModal(); else v.setAttribute("open", "");
+  }
+
   /* Finished-goods source per project. Exact verified URLs only.
      Future catalog rows can carry these as columns (source_platform,
      source_url, finished_photo_url, instagram_url, tiktok_url), inside
@@ -204,15 +248,10 @@
     if (s.url) links += '<a class="source-badge" href="' + esc(s.url) + '" target="_blank" rel="noopener" aria-label="Open on ' + esc(label) + '">' + (LOGO[s.platform] || LOGO.other) + "<span>" + esc(label) + "</span></a>";
     if (s.social.instagram) links += '<a class="social-logo" href="' + esc(s.social.instagram) + '" target="_blank" rel="noopener" aria-label="Watch Instagram reel">' + LOGO.instagram + "</a>";
     if (s.social.tiktok) links += '<a class="social-logo" href="' + esc(s.social.tiktok) + '" target="_blank" rel="noopener" aria-label="Watch TikTok">' + LOGO.tiktok + "</a>";
-    var photo = "";
-    if (s.finished_photo_url) {
-      var img = '<img src="' + esc(s.finished_photo_url) + '" alt="Finished ' + esc(project.replace(/-/g, " ")) + '" loading="lazy"' +
-        (s.photo_position ? ' style="object-position:' + esc(s.photo_position) + '"' : "") + ">";
-      photo = s.url
-        ? '<a class="finished-photo" href="' + esc(s.url) + '" target="_blank" rel="noopener" aria-label="Finished print — open on ' + esc(label) + '">' + img + "</a>"
-        : '<div class="finished-photo">' + img + "</div>";
-    }
-    return '<div class="project-source">' + photo + '<div class="source-links">' + links + "</div></div>";
+    var thumb = s.finished_photo_url
+      ? '<button type="button" class="rthumb" data-open-photo="' + esc(s.finished_photo_url) + '" data-photo-title="' + esc(project.replace(/-/g, " ")) + '" aria-label="Open finished photo"><img src="' + esc(s.finished_photo_url) + '" alt="Finished ' + esc(project.replace(/-/g, " ")) + '" loading="lazy"' + (s.photo_position ? ' style="object-position:' + esc(s.photo_position) + '"' : "") + "></button>"
+      : '<span class="rthumb rthumb-empty" aria-hidden="true">no<br>photo</span>';
+    return '<div class="project-source">' + thumb + '<div class="source-copy"><b>' + esc(label === "Source" ? "Source" : "Original model on " + label) + '</b><div class="source-links">' + links + "</div></div></div>";
   }
   function copyLine(row) {
     return "Print " + (row.title || "part") + " (" + (row.file_name || "file") + ") on the " + printerWord(row.printer);
@@ -257,18 +296,20 @@
       var cards = groups[project].map(function (row) {
         var grams = row.filament_g == null || row.filament_g === "" ? "" : " · " + row.filament_g + " g";
         var mins = row.est_minutes == null ? "" : row.est_minutes + " min";
-        var sample = isSample(row) ? '<span class="sample">sample</span>' : "";
+        var sample = isSample(row) ? '<span class="sample" title="sample / test data">test</span>' : "";
         var queued = Q.find(state.queue, row.id);
         return (
           '<article class="ready-card" draggable="true" data-drag-id="' + esc(row.id) + '" data-id="' + esc(row.id) + '" data-status="' + esc(row.status || "") + '" data-printer="' + esc(row.printer || "") + '">' +
-          slicePair(row) +
-          '<div class="ready-copy"><h3>' + esc(row.title || row.file_name || "Untitled") + "</h3>" +
-          '<p class="meta">' + sample +
-          '<span class="badge" data-status="' + esc(row.status || "") + '">' + esc(row.status || "—") + "</span>" +
-          '<span class="badge">' + esc(printerWord(row.printer)) + "</span>" +
-          '<button type="button" class="copy-btn" data-copy="' + esc(copyLine(row)) + '">Copy print</button>' + colorBadge(row) + (queued ? '<span class="badge queued">queued → ' + esc(PRINTER_META[queued.printer].name) + "</span>" : "") + "</p>" +
-          '<p class="meta queue-assign"><span>Queue:</span>' + Q.PRINTERS.map(function (pr) { return '<button type="button" class="copy-btn" data-q-assign="' + pr + '" data-q-id="' + esc(row.id) + '">→' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") + "</p>" +
-          '<p class="meta">' + esc(mins) + esc(grams) + (row.filament ? " · " + esc(row.filament) : "") + '</p></div>' + docStrip(row) + '</article>'
+          thumbHtml(row) +
+          '<div class="ready-copy"><h3 data-open="' + esc(row.id) + '">' + esc(row.title || row.file_name || "Untitled") + "</h3>" +
+          '<p class="meta line-b">' + sample +
+          (row.status && row.status !== "ready" ? '<span class="badge" data-status="' + esc(row.status) + '">' + esc(row.status) + "</span>" : "") +
+          '<span class="badge">' + esc(printerWord(row.printer)) + "</span>" + colorBadge(row) +
+          (queued ? '<span class="badge queued">→ ' + esc(PRINTER_META[queued.printer].name.replace("Snapmaker ", "")) + "</span>" : "") +
+          '<span class="stats">' + esc(mins.replace(" min", "m")) + esc(grams.replace(" g", "g")) + "</span>" +
+          '<span class="qbtns queue-assign">' + Q.PRINTERS.map(function (pr) { return '<button type="button" class="copy-btn" data-q-assign="' + pr + '" data-q-id="' + esc(row.id) + '">→' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") +
+          '<button type="button" class="copy-btn" data-copy="' + esc(copyLine(row)) + '">Copy</button></span></p></div></article>'
+
         );
       }).join("");
       var open = !!state.open[project];
@@ -426,20 +467,17 @@
       copyText(copy.getAttribute("data-copy"));
       return;
     }
-    var shot = e.target.closest("[data-full]");
-    if (!shot) return;
-    var box = document.getElementById("lightbox");
-    var img = document.getElementById("lightbox-img");
-    if (!box || !img) return;
-    img.src = shot.getAttribute("data-full");
-    img.alt = shot.getAttribute("data-alt") || "Slice preview";
-    box.classList.toggle("lightbox-page", shot.getAttribute("data-kind") === "page");
-    if (!box.__pageReset) {
-      box.__pageReset = true;
-      box.addEventListener("close", function () { box.classList.remove("lightbox-page"); box.scrollTop = 0; });
+    var photo = e.target.closest("[data-open-photo]");
+    if (photo) {
+      openViewer(photo.getAttribute("data-photo-title") || "Finished print", [{ id: "f", label: "Finished photo", urls: [photo.getAttribute("data-open-photo")] }]);
+      return;
     }
-    box.scrollTop = 0;
-    if (typeof box.showModal === "function" && !box.open) box.showModal();
+    var opener = e.target.closest("[data-open]");
+    if (opener) {
+      var row = rowById(opener.getAttribute("data-open"));
+      var sets = row ? viewerSets(row) : [];
+      if (sets.length) openViewer(row.title || row.file_name || "Print", sets);
+    }
   });
 
   function queueAssign(id, printer) {

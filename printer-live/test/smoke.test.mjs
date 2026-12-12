@@ -152,7 +152,9 @@ for (const w of [320, 390]) {
 }
 console.log("v9 smoke ok");
 
-// Ready cards: instruction pages + slice photos strip read from raw (v10)
-assert.match(ready, /raw\.instruction_pages/, "ready card reads instruction pages");
-assert.match(ready, /raw\.slice_photos/, "ready card reads slice photos");
-assert.match(ready, /doc-strip/, "doc strip rendered");
+// v11: tight Ready rows with a square thumbnail + image viewer (no tall strips, no full-width source photo)
+assert.match(ready, /function thumbHtml/, "square thumbnail on every Ready row");
+assert.match(ready, /function openViewer/, "viewer opens from the thumbnail");
+assert.match(ready, /raw\.assets/, "viewer reads grids + instruction pages from raw.assets");
+assert.doesNotMatch(ready, /doc-strip/, "no tall image strip on rows");
+assert.match(ready, /data-open-photo/, "source photo is a small thumbnail that opens the viewer");
