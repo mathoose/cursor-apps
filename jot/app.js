@@ -91,12 +91,23 @@
   // ---- storage ----
 
   function load() {
-    try {
-      var raw = localStorage.getItem(L.STORAGE_KEY);
-      return L.normalizeState(raw ? JSON.parse(raw) : null);
-    } catch (e) {
-      return L.emptyState();
+    var raw = null;
+    try { raw = localStorage.getItem(L.STORAGE_KEY); } catch (e) {}
+    if (raw) {
+      try { return L.normalizeState(JSON.parse(raw)); } catch (e) {
+        // Never let unreadable data be overwritten by an empty state: stash the
+        // raw copy aside first, then fall through to any recovery copy.
+        try { localStorage.setItem(L.STORAGE_KEY + "-unreadable", raw); } catch (e2) {}
+      }
     }
+    var recoveryKeys = [L.STORAGE_KEY + "-backup", "jot-backup", "jot-v1-backup"];
+    for (var i = 0; i < recoveryKeys.length; i++) {
+      try {
+        var rec = localStorage.getItem(recoveryKeys[i]);
+        if (rec) return L.normalizeState(JSON.parse(rec));
+      } catch (e) {}
+    }
+    return L.emptyState();
   }
 
   function save() {
@@ -493,6 +504,16 @@
 
   // ---- stickies and folders ----
 
+  // Bigger type for short stickies so the words fill the post-it; smaller as text grows.
+  function stickyFitClass(text) {
+    var n = String(text || "").length;
+    if (n <= 18) return "fit-xl";
+    if (n <= 40) return "fit-l";
+    if (n <= 80) return "fit-m";
+    if (n <= 150) return "fit-s";
+    return "fit-xs";
+  }
+
   function stickyCard(note) {
     return h("div", {
       class: "sticky sticky-" + note.color + (ui.fresh[note.id] ? " fresh" : ""),
@@ -500,10 +521,9 @@
       "data-drag": "note",
     }, [
       h("button", { type: "button", class: "sticky-main", "data-act": "open-note", "data-note": note.id, "aria-label": "Open sticky" }, [
-        h("span", { class: "sticky-text", text: note.text }),
+        h("span", { class: "sticky-text " + stickyFitClass(note.text), text: note.text }),
         note.priority ? h("span", { class: "sticky-pri", text: "!".repeat(note.priority) }) : null,
       ]),
-      h("button", { type: "button", class: "sticky-close", "data-act": "close-note", "data-note": note.id, "aria-label": "Close out sticky", text: "✓" }),
     ]);
   }
 
@@ -567,7 +587,8 @@
       box.appendChild(h("p", { class: "fine loose-empty", text: state.notes.length ? "Board clear. New stickies land here." : "No stickies yet. Type above." }));
     } else {
       if (loose.length) box.appendChild(stickyGrid(loose));
-      box.appendChild(closedDropdown("loose", looseClosed));
+      var looseClosedEl = closedDropdown("loose", looseClosed);
+      if (looseClosedEl) box.appendChild(looseClosedEl);
     }
     $("newFolderForm").hidden = !ui.newFolder;
     $("newFolderBtn").setAttribute("aria-expanded", String(ui.newFolder));
@@ -601,7 +622,8 @@
     });
     var closedBox = $("todoClosed");
     clear(closedBox);
-    closedBox.appendChild(closedDropdown(L.TODO_FOLDER_ID, L.notesIn(state, L.TODO_FOLDER_ID, true)));
+    var todoClosedEl = closedDropdown(L.TODO_FOLDER_ID, L.notesIn(state, L.TODO_FOLDER_ID, true));
+    if (todoClosedEl) closedBox.appendChild(todoClosedEl);
   }
 
   function renderListDetail() {
@@ -1300,7 +1322,7 @@
     }
 
     body.appendChild(h("label", { class: "sr-only", for: "noteText", text: "Edit this sticky" }));
-    var field = h("textarea", { id: "noteText", class: "sticky-" + note.color, rows: "6", maxlength: "4000" });
+    var field = h("textarea", { id: "noteText", class: "note-big sticky-" + note.color, rows: "8", maxlength: "4000" });
     field.value = note.text;
     body.appendChild(field);
 
@@ -1412,7 +1434,7 @@
   function onDragDown(e) {
     if (drag.active || drag.pending) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    if (e.target.closest(".sticky-close,.closed-btn,.todo-check,.todo-pri")) return;
+    if (e.target.closest(".closed-btn,.todo-check,.todo-pri")) return;
     var card = e.target.closest("[data-drag]");
     if (!card) return;
     var touch = e.pointerType !== "mouse";

@@ -10,11 +10,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)" />
-  <!-- build: jot-v5 -->
+  <!-- build: jot-v6 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <header class="app-header">
@@ -69,7 +69,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
         </button>
       </form>
-      <p class="fine" id="dragHint" hidden>Hold a sticky, drag it into a category. ✓ closes it.</p>
+      <p class="fine" id="dragHint" hidden>Hold a sticky, drag it into a category. Tap it to open and close it out.</p>
       <div id="folderList"></div>
     </section>
 
@@ -245,9 +245,9 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="logic.js?v=5"></script>
+  <script src="logic.js?v=6"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@ const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const logic = readFileSync(new URL('../logic.js', import.meta.url), 'utf8');
 // version + cache bust
-assert(html.includes('jot-v5') && html.includes('styles.css?v=5') && html.includes('app.js?v=5'));
+assert(html.includes('jot-v6') && html.includes('styles.css?v=6') && html.includes('app.js?v=6'));
 // navigation traps: every sheet has backdrop + always-visible ✕, Esc wired, Done footers sticky
 assert.equal((html.match(/sheet-backdrop/g) || []).length, 3);
 assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 3);
@@ -41,3 +41,16 @@ assert(app.includes('folder:" + L.TODO_FOLDER_ID') || app.includes('"folder:" + 
 assert(app.includes('dockExport') && css.includes('.app-header .apps-quick-export-bar { position: static'), 'export docked, not hovering');
 assert(css.includes('main { padding-bottom:') && css.includes('!important'), 'content clears bottom nav');
 assert(logic.includes('TODO_FOLDER_ID') && logic.includes('todoNotes'));
+
+// v6: categories-disappeared crash fixed, post-it has no checkmark, text fills
+assert(!app.includes('appendChild(closedDropdown'), 'no appendChild(null) crash before categories render');
+assert(app.includes('if (looseClosedEl) box.appendChild(looseClosedEl)'));
+assert(app.includes('if (todoClosedEl) closedBox.appendChild(todoClosedEl)'));
+assert(!app.includes('sticky-close'), 'no checkmark button on post-it face');
+assert(!css.includes('.sticky-close'), 'no checkmark strip styles');
+assert(app.includes('stickyFitClass') && css.includes('.sticky-text.fit-xl'), 'auto-fit text fills post-it');
+assert(css.includes('.sticky-main { height: 100%'), 'sticky tap area fills the note');
+assert(app.includes('note-big') && css.includes('textarea#noteText.note-big'), 'tap expands to big post-it');
+assert(app.includes('Close out sticky'), 'close out lives in expanded view');
+assert(app.includes('todo-check'), 'To do tab rows keep their check');
+assert(app.includes('-unreadable'), 'unreadable data stashed, never overwritten empty');

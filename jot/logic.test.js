@@ -516,4 +516,33 @@ assert.strictEqual(J.findNote(legacy, "ln").folderId, "todo", "legacy To-Do fold
 assert.strictEqual(J.notesIn(legacy, null, true).length, 1, "loose closed sticky kept");
 assert.deepStrictEqual(J.normalizeState(JSON.parse(JSON.stringify(b))), b, "v5 state round-trips");
 
+// v6 regression: pre-v5 phone data (screenshot) must all stay visible after migration.
+// v5 bug was render-side (appendChild(null) crash before categories drew); data layer
+// must also never drop folders/stickies, whatever shape ids/extra fields arrive in.
+var preV5 = {
+  version: 1, futureField: { keep: true },
+  folders: [
+    { id: "f-3d", name: "3d printing", createdAt: t0, collapsed: false },
+    { id: 42, name: "Apps", createdAt: t0, collapsed: false, custom: "keep" },
+  ],
+  notes: [
+    { id: "n-loose", text: "420 wide x 390 deep - craft", color: "orange", folderId: null, createdAt: t0 },
+    { id: "n-ridge", text: "Latest ridge test passed, what's next.", color: "pink", folderId: "f-3d", createdAt: t0 },
+    { id: "n-grid", text: "Print new grid shelf", color: "yellow", folderId: "f-3d", createdAt: t0 },
+    { id: "n-cold", text: "Cold brew and quest prices should be the same", color: "green", folderId: 42, createdAt: t0, extra: 1 },
+    { id: "n-hoopla", text: "Hoopla opens webpage not app", color: "blue", folderId: "42", createdAt: t0 },
+  ],
+  items: [], lists: [], timers: [], settings: {},
+};
+var migrated = J.normalizeState(JSON.parse(JSON.stringify(preV5)));
+assert.deepStrictEqual(migrated.folders.map(function (f) { return f.name; }), ["3d printing", "Apps"], "categories survive migration");
+assert.strictEqual(migrated.notes.length, 5, "no stickies dropped");
+assert.deepStrictEqual(J.notesIn(migrated, null, false).map(function (n) { return n.id; }), ["n-loose"], "loose sticky on board");
+assert.deepStrictEqual(J.notesIn(migrated, "f-3d", false).map(function (n) { return n.id; }), ["n-ridge", "n-grid"], "3d printing stickies visible");
+assert.deepStrictEqual(J.notesIn(migrated, "42", false).map(function (n) { return n.id; }), ["n-cold", "n-hoopla"], "Apps stickies visible (numeric folder id coerced)");
+assert.strictEqual(migrated.futureField.keep, true, "unknown top-level fields preserved");
+assert.strictEqual(J.findNote(migrated, "n-cold").extra, 1, "unknown sticky fields preserved");
+assert.strictEqual(migrated.folders[1].custom, "keep", "unknown folder fields preserved");
+assert.deepStrictEqual(J.normalizeState(JSON.parse(JSON.stringify(migrated))), migrated, "migrated state round-trips");
+
 console.log("jot logic ok");

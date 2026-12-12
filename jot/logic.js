@@ -112,94 +112,99 @@
     var lists = [];
     var listIds = {};
     (Array.isArray(src.lists) ? src.lists : []).forEach(function (l) {
-      if (!l || typeof l.id !== "string" || !l.id || listIds[l.id]) return;
+      if (!l || l.id == null || String(l.id) === "" || listIds[String(l.id)]) return;
+      l = assign({}, l, { id: String(l.id) });
       listIds[l.id] = true;
-      lists.push({
+      lists.push(assign({}, l, {
         id: l.id,
         name: cleanText(l.name, MAX_NAME) || "Untitled list",
         createdAt: isoOrNull(l.createdAt) || toIso(),
         expanded: l.expanded === true,
-      });
+      }));
     });
 
     var folders = [];
     var folderIds = {};
     var folderAlias = {};
     (Array.isArray(src.folders) ? src.folders : []).forEach(function (f) {
-      if (!f || typeof f.id !== "string" || !f.id || folderIds[f.id]) return;
+      if (!f || f.id == null || String(f.id) === "" || folderIds[String(f.id)]) return;
+      f = assign({}, f, { id: String(f.id) });
       folderIds[f.id] = true;
       if (f.id === TODO_FOLDER_ID || cleanText(f.name, MAX_NAME).toLowerCase().replace(/[-_]/g, " ") === "to do") {
         folderAlias[f.id] = TODO_FOLDER_ID;
         return;
       }
-      folders.push({
+      folders.push(assign({}, f, {
         id: f.id,
         name: cleanText(f.name, MAX_NAME) || "Untitled folder",
         createdAt: isoOrNull(f.createdAt) || toIso(),
         collapsed: f.collapsed === true,
-      });
+      }));
     });
 
     var notes = [];
     var noteIds = {};
     (Array.isArray(src.notes) ? src.notes : []).forEach(function (n) {
-      if (!n || typeof n.id !== "string" || !n.id || noteIds[n.id]) return;
+      if (!n || n.id == null || String(n.id) === "" || noteIds[String(n.id)]) return;
       var text = cleanNote(n.text);
       if (!text) return;
+      n = assign({}, n, { id: String(n.id), folderId: n.folderId == null ? null : String(n.folderId) });
       noteIds[n.id] = true;
       var createdAt = isoOrNull(n.createdAt) || toIso();
-      notes.push({
+      notes.push(assign({}, n, {
         id: n.id,
         text: text,
         color: NOTE_COLORS.indexOf(n.color) >= 0 ? n.color : NOTE_COLORS[0],
-        folderId: n.folderId === TODO_FOLDER_ID || (typeof n.folderId === "string" && folderAlias[n.folderId]) ? TODO_FOLDER_ID : typeof n.folderId === "string" && folderIds[n.folderId] ? n.folderId : null,
+        folderId: n.folderId === TODO_FOLDER_ID || folderAlias[n.folderId] ? TODO_FOLDER_ID : n.folderId && folderIds[n.folderId] ? n.folderId : null,
         closedAt: isoOrNull(n.closedAt),
         priority: cleanPriority(n.priority),
         createdAt: createdAt,
         updatedAt: isoOrNull(n.updatedAt) || createdAt,
-      });
+      }));
     });
 
     var items = [];
     var itemIds = {};
     (Array.isArray(src.items) ? src.items : []).forEach(function (it) {
-      if (!it || typeof it.id !== "string" || !it.id || itemIds[it.id]) return;
+      if (!it || it.id == null || String(it.id) === "" || itemIds[String(it.id)]) return;
       var text = cleanText(it.text);
       if (!text) return;
+      it = assign({}, it, { id: String(it.id), listId: it.listId == null ? null : String(it.listId) });
       itemIds[it.id] = true;
       var done = it.done === true;
       var remindAt = isoOrNull(it.remindAt);
-      items.push({
+      items.push(assign({}, it, {
         id: it.id,
         text: text,
         done: done,
         createdAt: isoOrNull(it.createdAt) || toIso(),
         doneAt: done ? isoOrNull(it.doneAt) || toIso() : null,
-        listId: typeof it.listId === "string" && listIds[it.listId] ? it.listId : null,
+        listId: it.listId && listIds[it.listId] ? it.listId : null,
         remindAt: remindAt,
         handedOff: !!remindAt && it.handedOff === true,
         priority: cleanPriority(it.priority),
-      });
+      }));
     });
 
     var timers = [];
     var timerIds = {};
     (Array.isArray(src.timers) ? src.timers : []).forEach(function (t) {
-      if (!t || typeof t.id !== "string" || !t.id || timerIds[t.id]) return;
+      if (!t || t.id == null || String(t.id) === "" || timerIds[String(t.id)]) return;
+      t = assign({}, t, { id: String(t.id) });
       var endsAt = isoOrNull(t.endsAt);
       var minutes = Math.round(Number(t.minutes));
       if (!endsAt || !(minutes >= 1) || minutes > MAX_TIMER_MINUTES) return;
       timerIds[t.id] = true;
-      timers.push({
+      timers.push(assign({}, t, {
         id: t.id,
         label: cleanText(t.label, 200),
         minutes: minutes,
         endsAt: endsAt,
         handedOff: t.handedOff === true,
-      });
+      }));
     });
 
-    return {
+    return assign({}, src, {
       version: VERSION,
       items: items,
       lists: lists,
@@ -207,7 +212,7 @@
       folders: folders,
       timers: timers,
       settings: normalizeSettings(src.settings),
-    };
+    });
   }
 
   function findItem(state, id) {
