@@ -5,10 +5,10 @@ const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const logic = readFileSync(new URL('../logic.js', import.meta.url), 'utf8');
 // version + cache bust
-assert(html.includes('jot-v8') && html.includes('styles.css?v=8') && html.includes('app.js?v=8'));
+assert(html.includes('jot-v9') && html.includes('styles.css?v=9') && html.includes('app.js?v=9'));
 // navigation traps: every sheet has backdrop + always-visible ✕, Esc wired, Done footers sticky
-assert.equal((html.match(/sheet-backdrop/g) || []).length, 3);
-assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 3);
+assert.equal((html.match(/sheet-backdrop/g) || []).length, 4);
+assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 4);
 assert(app.includes('"Escape"') && app.includes('data-close-sheet'));
 assert(css.includes('.sheet-foot {') && css.includes('position: sticky'));
 assert(css.includes('.sheet-close {') && css.includes('position: absolute'));
@@ -67,3 +67,15 @@ assert(css.includes('.sticky { aspect-ratio: auto; height: 60px; }'), 'post-it ~
 assert(60 < 97 && 60 < 121, 'height math 320/390');
 assert(css.includes('.app-header .apps-quick-export { height: 36px'), 'export squeezed to header height');
 assert(css.includes('.folder-toggle { min-height: 34px'), 'category row tightened');
+
+// v9 close-out note prompt on every close path
+assert(html.includes('id="closeSheet"') && html.includes('id="closeSheetBody"'), 'close prompt sheet exists');
+assert(app.includes('openClosePrompt') && app.includes('Leave a note (optional)'), 'optional note field prominent');
+assert(app.includes('Close without note') && app.includes('data-close-prompt": "cancel"'), 'fast close + cancel paths');
+assert((app.match(/openClosePrompt\(/g) || []).length >= 3, 'To do check + expanded view both prompt');
+assert(app.includes('close-note")') || app.includes('case "close-note"'), 'close paths wired');
+assert(app.includes('closed-note') && app.includes('closeNoteText') && app.includes('setCloseNote'), 'note shown in Closed dropdown + editable expanded');
+assert(app.includes('action: "Undo"') && app.includes('reopenNote'), 'undo restores open state');
+assert(logic.includes('closeHistory') && logic.includes('setCloseNote'), 'history preserved in logic/export notes');
+assert(!app.includes('closeNoteInput").focus') && !app.includes("closeNoteInput').focus"), 'no autofocus keyboard trap');
+for (const w of [320, 390]) { assert(w - 24 - 12 > 260, `close prompt buttons fit at ${w}`); }

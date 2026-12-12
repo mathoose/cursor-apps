@@ -103,6 +103,16 @@
     };
   }
 
+  function cleanCloseNote(value) {
+    var v = cleanNote(value);
+    return v || null;
+  }
+  function cleanCloseHistory(value) {
+    if (!Array.isArray(value)) return [];
+    return value.filter(function (e) { return e && typeof e === "object" && isoOrNull(e.closedAt); })
+      .map(function (e) { return assign({}, e, { note: cleanCloseNote(e.note), closedAt: isoOrNull(e.closedAt) }); })
+      .slice(-50);
+  }
   function cleanPriority(value) {
     return value === 1 || value === 2 || value === 3 ? value : 0;
   }
@@ -157,6 +167,8 @@
         color: NOTE_COLORS.indexOf(n.color) >= 0 ? n.color : NOTE_COLORS[0],
         folderId: n.folderId === TODO_FOLDER_ID || folderAlias[n.folderId] ? TODO_FOLDER_ID : n.folderId && folderIds[n.folderId] ? n.folderId : null,
         closedAt: isoOrNull(n.closedAt),
+        closeNote: cleanCloseNote(n.closeNote),
+        closeHistory: cleanCloseHistory(n.closeHistory),
         priority: cleanPriority(n.priority),
         createdAt: createdAt,
         updatedAt: isoOrNull(n.updatedAt) || createdAt,
@@ -530,6 +542,8 @@
       color: NOTE_COLORS.indexOf(opts.color) >= 0 ? opts.color : nextNoteColor(state),
       folderId: validFolderId(state, opts.folderId),
       closedAt: null,
+      closeNote: null,
+      closeHistory: [],
       priority: cleanPriority(opts.priority),
       createdAt: now,
       updatedAt: now,
@@ -546,9 +560,11 @@
       var color = NOTE_COLORS.indexOf(patch.color) >= 0 ? patch.color : n.color;
       var priority = "priority" in patch ? cleanPriority(patch.priority) : cleanPriority(n.priority);
       var closedAt = "closedAt" in patch ? isoOrNull(patch.closedAt) : isoOrNull(n.closedAt);
-      if (text === n.text && color === n.color && priority === cleanPriority(n.priority) && closedAt === isoOrNull(n.closedAt)) return n;
+      var closeNote = "closeNote" in patch ? cleanCloseNote(patch.closeNote) : cleanCloseNote(n.closeNote);
+      var closeHistory = "closeHistory" in patch ? cleanCloseHistory(patch.closeHistory) : cleanCloseHistory(n.closeHistory);
+      if (text === n.text && color === n.color && priority === cleanPriority(n.priority) && closedAt === isoOrNull(n.closedAt) && closeNote === cleanCloseNote(n.closeNote) && JSON.stringify(closeHistory) === JSON.stringify(cleanCloseHistory(n.closeHistory))) return n;
       changed = true;
-      return assign({}, n, { text: text, color: color, priority: priority, closedAt: closedAt, updatedAt: toIso(now) });
+      return assign({}, n, { text: text, color: color, priority: priority, closedAt: closedAt, closeNote: closeNote, closeHistory: closeHistory, updatedAt: toIso(now) });
     });
     return changed ? assign({}, state, { notes: notes }) : state;
   }
@@ -589,10 +605,23 @@
       return true;
     });
   }
-  function closeNote(state, id, now) {
+  function closeNote(state, id, now, noteText) {
     var note = findNote(state, id);
     if (!note || note.closedAt) return state;
-    return updateNote(state, id, { closedAt: toIso(now) }, now);
+    var at = toIso(now);
+    var text = cleanCloseNote(noteText);
+    var history = cleanCloseHistory(note.closeHistory).concat([{ note: text, closedAt: at }]);
+    return updateNote(state, id, { closedAt: at, closeNote: text, closeHistory: history }, now);
+  }
+  /** Edit the latest close-out note (expanded view); history's last entry follows. */
+  function setCloseNote(state, id, noteText, now) {
+    var note = findNote(state, id);
+    if (!note) return state;
+    var text = cleanCloseNote(noteText);
+    var history = cleanCloseHistory(note.closeHistory);
+    if (history.length) history[history.length - 1] = assign({}, history[history.length - 1], { note: text });
+    else if (text) history = [{ note: text, closedAt: isoOrNull(note.closedAt) || toIso(now) }];
+    return updateNote(state, id, { closeNote: text, closeHistory: history }, now);
   }
   function reopenNote(state, id, now) {
     var note = findNote(state, id);
@@ -1083,6 +1112,7 @@
     restoreNote: restoreNote,
     notesIn: notesIn,
     closeNote: closeNote,
+    setCloseNote: setCloseNote,
     reopenNote: reopenNote,
     setNotePriority: setNotePriority,
     todoNotes: todoNotes,

@@ -922,3 +922,13 @@ main { padding: 3px 8px 0; }
 .sticky-main { padding: 4px 16px 4px 6px; }
 .sticky-text, .sticky-text.fit-xl, .sticky-text.fit-l, .sticky-text.fit-m, .sticky-text.fit-s, .sticky-text.fit-xs { font-size: 13px; line-height: 1.22; -webkit-line-clamp: 3; }
 .sticky-pri { right: 4px; bottom: 1px; font-size: 0.68rem; }
+
+/* Jot v9: optional close-out note */
+.close-prompt-title { margin: 0; font-size: 1.05rem; font-weight: 850; }
+.close-prompt-sticky { margin: 5px 0 2px; padding: 6px 8px; border-radius: 5px; color: #1d2433; font-weight: 650; overflow-wrap: anywhere; }
+.sheet-card textarea#closeNoteInput { min-height: 64px; font-size: 1rem; }
+.sheet-card textarea#closeNoteText { min-height: 48px; font-size: 0.95rem; }
+.close-history { margin: 4px 0 0; color: var(--muted); font-size: 0.8rem; overflow-wrap: anywhere; }
+.closed-text { display: flex; flex-direction: column; gap: 1px; padding: 3px 0; white-space: normal; }
+.closed-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.closed-note { font-size: 0.76rem; font-weight: 600; text-decoration: none; opacity: 0.85; overflow-wrap: anywhere; }

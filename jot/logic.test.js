@@ -545,4 +545,30 @@ assert.strictEqual(J.findNote(migrated, "n-cold").extra, 1, "unknown sticky fiel
 assert.strictEqual(migrated.folders[1].custom, "keep", "unknown folder fields preserved");
 assert.deepStrictEqual(J.normalizeState(JSON.parse(JSON.stringify(migrated))), migrated, "migrated state round-trips");
 
+// v9 close-out note: optional, saved, exported (notes array), reopen preserves history
+var c = J.emptyState();
+c = J.addNote(c, { id: "c1", text: "ship it", folderId: "todo", now: t0 });
+c = J.closeNote(c, "c1", t0, "  Done via the new shelf  ");
+assert.strictEqual(J.findNote(c, "c1").closeNote, "Done via the new shelf", "close with note saves it");
+assert.strictEqual(J.findNote(c, "c1").closedAt, new Date(t0).toISOString(), "closedAt saved");
+assert.deepStrictEqual(J.findNote(c, "c1").closeHistory, [{ note: "Done via the new shelf", closedAt: new Date(t0).toISOString() }]);
+var exported = JSON.parse(JSON.stringify({ notes: c.notes }));
+assert.strictEqual(exported.notes[0].closeNote, "Done via the new shelf", "export payload includes close note");
+assert.deepStrictEqual(J.normalizeState(JSON.parse(JSON.stringify(c))), c, "close note round-trips normalize/import");
+c = J.reopenNote(c, "c1", t0);
+assert.strictEqual(J.findNote(c, "c1").closedAt, null, "undo/reopen restores open");
+assert.strictEqual(J.findNote(c, "c1").closeNote, "Done via the new shelf", "reopen preserves last note");
+assert.strictEqual(J.findNote(c, "c1").closeHistory.length, 1, "reopen preserves history");
+c = J.closeNote(c, "c1", t0, "");
+assert.strictEqual(J.findNote(c, "c1").closeNote, null, "close without note clears current note");
+assert.strictEqual(J.findNote(c, "c1").closeHistory.length, 2, "history keeps both closes");
+assert.strictEqual(J.findNote(c, "c1").closeHistory[0].note, "Done via the new shelf", "earlier note still in history");
+c = J.setCloseNote(c, "c1", "edited later", t0);
+assert.strictEqual(J.findNote(c, "c1").closeNote, "edited later", "expanded-view edit saves");
+assert.strictEqual(J.findNote(c, "c1").closeHistory[1].note, "edited later", "latest history entry follows edit");
+var legacyClosed = J.normalizeState({ notes: [{ id: "old", text: "x", closedAt: t0, mystery: 9 }] });
+assert.strictEqual(J.findNote(legacyClosed, "old").closeNote, null, "pre-v9 closed sticky gets null note");
+assert.deepStrictEqual(J.findNote(legacyClosed, "old").closeHistory, []);
+assert.strictEqual(J.findNote(legacyClosed, "old").mystery, 9, "unknown fields preserved");
+
 console.log("jot logic ok");

@@ -37,6 +37,7 @@
     sheetOtherTimer: false,
     sheetNoteId: null,
     sheetFolderId: null,
+    closePromptId: null,
     newFolder: false,
     pendingNoteId: null,
     alertKey: "",
@@ -538,8 +539,12 @@
     if (open) {
       var list = h("div", { class: "closed-list" });
       notes.forEach(function (note) {
+        var meta = note.closeNote ? "✎ " + note.closeNote + (note.closedAt ? " · " + shortDate(note.closedAt) : "") : (note.closedAt ? "Closed " + shortDate(note.closedAt) : "");
         list.appendChild(h("div", { class: "closed-row sticky-" + note.color }, [
-          h("button", { type: "button", class: "closed-text", "data-act": "open-note", "data-note": note.id, text: note.text }),
+          h("button", { type: "button", class: "closed-text", "data-act": "open-note", "data-note": note.id }, [
+            h("span", { class: "closed-title", text: note.text }),
+            meta ? h("span", { class: "closed-note", text: meta }) : null,
+          ]),
           h("button", { type: "button", class: "closed-btn", "data-act": "reopen-note", "data-note": note.id, "aria-label": "Reopen sticky", text: "↩" }),
           h("button", { type: "button", class: "closed-btn", "data-act": "delete-note", "data-note": note.id, "aria-label": "Delete sticky", text: "✕" }),
         ]));
@@ -570,6 +575,51 @@
       children.push(closedDropdown(id || "loose", closed));
     }
     return h("div", { class: "folder" + (open ? " open" : "") + (isTodo ? " folder-todo" : ""), "data-folder": id, "data-drop": "folder:" + id }, children);
+  }
+
+  function shortDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) + (d.getFullYear() !== new Date().getFullYear() ? " " + d.getFullYear() : "");
+  }
+
+  // Every close-out path offers an optional note first (v9). One tap on
+  // "Close out" still closes fast; the note field is prominent, not autofocused.
+  function openClosePrompt(noteId) {
+    var note = L.findNote(state, noteId);
+    if (!note || note.closedAt) return;
+    ui.closePromptId = noteId;
+    var body = $("closeSheetBody");
+    clear(body);
+    body.appendChild(h("div", { class: "sheet-handle" }));
+    body.appendChild(h("p", { class: "close-prompt-title", text: "Close out" }));
+    body.appendChild(h("p", { class: "close-prompt-sticky sticky-" + note.color, text: note.text }));
+    body.appendChild(h("label", { class: "sheet-label first", for: "closeNoteInput", text: "Leave a note (optional)" }));
+    var field = h("textarea", { id: "closeNoteInput", rows: "3", maxlength: "4000", placeholder: "Leave a note (optional)…", "aria-label": "Leave a note (optional)" });
+    body.appendChild(field);
+    body.appendChild(h("button", { type: "button", class: "btn btn-primary", "data-close-prompt": "with-note", text: "✓ Close out" }));
+    body.appendChild(h("div", { class: "row-btns" }, [
+      h("button", { type: "button", class: "btn btn-secondary", "data-close-prompt": "without-note", text: "Close without note" }),
+      h("button", { type: "button", class: "btn btn-quiet", "data-close-prompt": "cancel", text: "Cancel" }),
+    ]));
+    showSheet("closeSheet");
+  }
+
+  function doClose(noteId, noteText) {
+    commit(L.closeNote(state, noteId, new Date(), noteText));
+    toast(noteText ? "Closed out · note saved" : "Closed out", { action: "Undo", onAction: function () { commit(L.reopenNote(state, noteId, new Date())); } });
+  }
+
+  function onClosePromptClick(e) {
+    var el = e.target.closest("[data-close-prompt]");
+    if (!el) return;
+    var noteId = ui.closePromptId;
+    var mode = el.getAttribute("data-close-prompt");
+    var field = $("closeNoteInput");
+    var text = mode === "with-note" && field ? field.value : "";
+    closeSheets();
+    if (mode === "cancel" || !noteId) return;
+    doClose(noteId, text);
   }
 
   function renderNotes() {
@@ -832,12 +882,9 @@
       case "open-note":
         openNoteSheet(actEl.getAttribute("data-note"));
         break;
-      case "close-note": {
-        var cn = actEl.getAttribute("data-note");
-        commit(L.closeNote(state, cn, new Date()));
-        toast("Closed out", { action: "Undo", onAction: function () { commit(L.reopenNote(state, cn, new Date())); } });
+      case "close-note":
+        openClosePrompt(actEl.getAttribute("data-note"));
         break;
-      }
       case "reopen-note":
         commit(L.reopenNote(state, actEl.getAttribute("data-note"), new Date()));
         break;
@@ -934,6 +981,8 @@
     $("itemSheet").hidden = true;
     $("noteSheet").hidden = true;
     $("settingsSheet").hidden = true;
+    $("closeSheet").hidden = true;
+    ui.closePromptId = null;
     document.body.classList.remove("sheet-open");
     ui.sheetItemId = null;
     ui.sheetPickTime = false;
@@ -1282,6 +1331,7 @@
   function saveNoteSheet() {
     var next = state;
     if (ui.sheetNoteId && $("noteText")) next = L.updateNote(next, ui.sheetNoteId, { text: $("noteText").value }, new Date());
+    if (ui.sheetNoteId && $("closeNoteText")) next = L.setCloseNote(next, ui.sheetNoteId, $("closeNoteText").value, new Date());
     if (ui.sheetFolderId && $("folderName")) next = L.renameFolder(next, ui.sheetFolderId, $("folderName").value);
     if (next === state) return;
     state = next;
@@ -1358,6 +1408,15 @@
       priRow.appendChild(chip);
     });
     body.appendChild(priRow);
+    if (note.closedAt || note.closeNote || (note.closeHistory && note.closeHistory.length)) {
+      body.appendChild(h("label", { class: "sheet-label", for: "closeNoteText", text: "Close-out note" + (note.closedAt ? " · closed " + shortDate(note.closedAt) : "") }));
+      var closeField = h("textarea", { id: "closeNoteText", rows: "2", maxlength: "4000", placeholder: "Leave a note (optional)…" });
+      closeField.value = note.closeNote || "";
+      body.appendChild(closeField);
+      (note.closeHistory || []).slice(0, -1).forEach(function (entry) {
+        body.appendChild(h("p", { class: "close-history", text: shortDate(entry.closedAt) + " — " + (entry.note || "closed without a note") }));
+      });
+    }
     body.appendChild(h("button", { type: "button", class: "btn btn-secondary", "data-nsheet": note.closedAt ? "reopen" : "close-note", text: note.closedAt ? "↩ Reopen sticky" : "✓ Close out sticky" }));
     body.appendChild(sheetFoot("Delete", "delete"));
   }
@@ -1399,7 +1458,7 @@
         break;
       case "close-note":
         closeSheets();
-        commit(L.closeNote(state, noteId, new Date()));
+        openClosePrompt(noteId);
         break;
       case "reopen":
         closeSheets();
@@ -1798,6 +1857,7 @@
       createFolder();
     });
     $("noteSheetBody").addEventListener("click", onNoteSheetClick);
+    $("closeSheetBody").addEventListener("click", onClosePromptClick);
     $("noteSheetBody").addEventListener("keydown", function (e) {
       if (e.target.id !== "folderName" || e.key !== "Enter" || e.isComposing) return;
       e.preventDefault();
