@@ -890,3 +890,45 @@ dialog.story-dialog.met::backdrop { background: #1b8f3c; }
 .day-pct{min-height:.7rem;font-size:.5625rem;font-weight:700;color:rgba(255,255,255,.75);font-variant-numeric:tabular-nums;line-height:1}
 
 .story-streak{margin:10px 0 0;font-size:1.05rem;font-weight:800}
+
+/* v27 max-tight: squeeze, square-ish, no round bubbles, no overlap */
+.app-header{padding:calc(4px + env(safe-area-inset-top,0px)) 10px 6px}
+.icon-btn{width:36px;height:36px;border-radius:6px}
+.segment{margin-top:6px;padding:2px;border-radius:6px}
+.segment button{height:28px;border-radius:4px}
+.main-panel{padding:2px 8px calc(16px + env(safe-area-inset-bottom,0px))}
+.today-card,.hero,.cal-card,.stats,.explain{border-radius:6px}
+.today-card{padding:8px;margin-bottom:6px}
+.today-row{gap:6px;margin-top:6px}
+.today-row input{height:44px;border-radius:6px;padding:0 10px}
+.today-row button{border-radius:6px;padding:0 12px}
+.today-meter{margin-top:8px}
+.today-status{margin:5px 0 0;font-size:.875rem;font-weight:700}
+.hero{padding:10px}
+.hero-grid{gap:8px}
+.meter{margin-top:10px}
+.meter-track{border-radius:2px}
+.sentence{margin:8px 0 0;font-size:.875rem;font-weight:650}
+.stats{margin-top:6px}
+.stat{padding:8px 10px}
+.stat dd{margin:2px 0 0;font-size:1.125rem}
+.explain{margin-top:6px;padding:10px}
+.cal-card{margin-top:6px;padding:8px}
+.weekdays{margin-top:6px}
+.cal-grid{gap:3px;margin-top:4px}
+.day{min-height:42px;border-radius:4px;padding:3px 1px 2px}
+.legend{margin:5px 2px 0}
+.story{padding:calc(6px + env(safe-area-inset-top,0px)) 12px calc(6px + env(safe-area-inset-bottom,0px));justify-content:center;gap:0}
+.story-head{display:flex;align-items:baseline;justify-content:center;gap:7px;flex-wrap:wrap;max-width:100%}
+.story-weekday{font-size:.95rem;letter-spacing:.12em}
+.story-date{font-size:.95rem;letter-spacing:.12em;text-transform:uppercase}
+.story-result{margin:2px 0 0;font-size:clamp(2.6rem,13vw,3.6rem);font-weight:800;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.story-versus{display:block;margin:2px 0 0;font-size:1rem;font-weight:800}
+.story-versus:empty{display:none}
+.gauge-wrap{width:min(96%,400px);margin:0}
+.story-kicker{margin:2px 0 0;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.story-pace{font-size:clamp(2.2rem,11vw,3rem)}
+.story-line{margin:1px 0 0;font-size:.95rem}
+.story-streak{margin:6px 0 0}
+.story-close{border-radius:6px;width:40px;height:40px}
+.story-clear{margin-top:10px}

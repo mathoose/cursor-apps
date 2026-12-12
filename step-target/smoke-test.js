@@ -21,5 +21,11 @@ check("meter start-to-target with current avg", app.includes("startAvg") && app.
 check("calendar day percent", app.includes("day-pct") && css.includes(".day-pct"));
 check("streak trophy/crying in popup", app.includes("green streak") && app.includes("short streak") && html.includes("storyStreak"));
 check("index references current app.js", /app\.js\?v=\d+/.test(html));
+check("popup date not repeated in result", !app.includes("You got") && !app.includes("beat your goal") && app.includes("dayVersus"));
+check("popup compact need line", app.includes('"need / day"') && app.includes("prettyShort"));
+check("gauge chips square not pills", app.includes("var bubble = 4;"));
+check("popup head one line", html.includes("story-head") && css.includes(".story-head{"));
+check("story versus shown", css.includes(".story-versus{display:block"));
+check("v27 cache bust", html.includes("app.js?v=27") && html.includes("styles.css?v=27"));
 if (fails) { console.error(fails + " smoke test(s) failed"); process.exit(1); }
 console.log("All smoke tests passed");

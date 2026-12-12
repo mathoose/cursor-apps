@@ -262,34 +262,31 @@
     var noun = periodNoun(result.period);
     var target = formatSteps(result.target);
     if (result.status === "need-target") {
-      return "Set a daily step target for this " + noun + ".";
+      return "Set daily target · ⚙";
     }
     if (result.status === "need-baseline") {
       var loggedNote = result.loggedElapsedCount
-        ? " " + dayCount(result.loggedElapsedCount, "day is", "days are") + " already logged."
+        ? " · " + result.loggedElapsedCount + "d logged"
         : "";
-      return "Enter your average through " + pretty(result.asOf) + ", or log each remaining day from " +
-        pretty(result.bounds.start) + " to " + pretty(result.asOf) + "." + loggedNote;
+      return "Enter avg thru " + pretty(result.asOf) + " · ⚙" + loggedNote;
     }
     if (result.status === "done" || result.status === "short") {
       var finalAvg = formatSteps(result.knownSteps / result.totalDays);
       if (result.status === "done") {
-        return "This " + noun + " averaged " + finalAvg + " steps a day. That meets your " + target + " target.";
+        return "✓ " + finalAvg + "/day avg · target " + target;
       }
-      return "This " + noun + " averaged " + finalAvg + " steps a day, " + formatSteps(result.gapSteps) +
-        " steps under a " + target + " daily average.";
+      return finalAvg + "/day avg · " + formatSteps(result.gapSteps) + " under " + target;
     }
     if (result.status === "ahead") {
-      return "A " + target + " average is already locked in for this " + noun + ", even if every open day is 0.";
+      return "✓ " + target + " avg locked in";
     }
     var pace = formatSteps(result.paceSteps);
     var avg = formatSteps(result.averageSoFar);
-    var open = result.openCount === 1 ? "day needs" : result.openCount + " days need";
+    var open = result.openCount + "d";
     var loggedAhead = result.loggedUpcomingCount
-      ? " " + dayCount(result.loggedUpcomingCount, "later day is", "later days are") + " already logged."
+      ? " · +" + result.loggedUpcomingCount + "d logged ahead"
       : "";
-    return "Average so far is " + avg + " through " + pretty(result.asOf) +
-      ". To finish the " + noun + " at " + target + ", the next " + open + " to average " + pace + "." + loggedAhead;
+    return "Avg " + avg + " thru " + pretty(result.asOf) + " · next " + open + " @ " + pace + " → " + target + loggedAhead;
   }
 
   function todayStory() {
@@ -352,9 +349,7 @@
     els.todayFill.classList.remove("met", "short");
     if (!mark) {
       els.todayMeter.hidden = true;
-      els.todayStatus.textContent = steps == null
-        ? "Enter today’s steps. Set a daily target to see if the day is on pace."
-        : formatSteps(steps) + " saved for today.";
+      els.todayStatus.textContent = steps == null ? "Set target · ⚙" : formatSteps(steps) + " saved";
       return;
     }
     els.todayMeter.hidden = false;
@@ -363,7 +358,7 @@
     els.todayFill.style.width = width + "%";
     var noun = mark.name === "pace" ? "pace" : "goal";
     if (steps == null) {
-      els.todayStatus.textContent = "No steps yet. Today’s " + noun + " is " + formatSteps(mark.steps) + ".";
+      els.todayStatus.textContent = noun + " " + formatSteps(mark.steps);
       return;
     }
     var ahead = steps - mark.steps;
@@ -372,17 +367,14 @@
       els.todayCard.classList.add("met");
       els.todayStatus.classList.add("met");
       els.todayFill.classList.add("met");
-      var doneWord = ahead > 0
-        ? formatSteps(ahead) + " ahead."
-        : (mark.name === "pace" ? "On pace." : "Goal met.");
-      els.todayStatus.textContent = pct + "% of the " + formatSteps(mark.steps) + " " + noun + ". " + doneWord;
+      var doneWord = ahead > 0 ? "+" + formatSteps(ahead) : "✓";
+      els.todayStatus.textContent = pct + "% · " + formatSteps(mark.steps) + " " + noun + " · " + doneWord;
       return;
     }
     els.todayCard.classList.add("short");
     els.todayStatus.classList.add("short");
     els.todayFill.classList.add("short");
-    els.todayStatus.textContent = formatSteps(steps) + " of " + formatSteps(mark.steps) +
-      " · " + pct + "% · short " + formatSteps(-ahead) + ".";
+    els.todayStatus.textContent = pct + "% · " + formatSteps(mark.steps) + " " + noun + " · short " + formatSteps(-ahead);
   }
 
   function renderHero(result) {
@@ -406,7 +398,7 @@
       els.meterFill.classList.toggle("over", currentAvg >= result.target);
     }
     els.sentence.textContent = sentence(result);
-    els.headerSub.textContent = rangeLabel(result) + " · through " + pretty(state.asOf);
+    els.headerSub.textContent = rangeLabel(result) + " · thru " + pretty(state.asOf);
   }
 
   function renderStats(result) {
@@ -445,19 +437,27 @@
     return MONTHS_SHORT[date.getMonth()] + " " + ordinal(date.getDate());
   }
 
+  function prettyShort(iso) {
+    var date = C.parseISO(iso);
+    if (!date) return iso || "";
+    return MONTHS_SHORT[date.getMonth()] + " " + date.getDate();
+  }
+
   function targetPhrase(result) {
     var amount = compactSteps(result.target);
-    if (result.period === "year") return amount + " for " + result.bounds.start.slice(0, 4);
-    if (result.period === "month") return amount + " for " + MONTHS[C.parseISO(result.bounds.start).getMonth()];
-    return amount + " for this week";
+    if (result.period === "year") return amount + " avg · " + result.bounds.start.slice(0, 4);
+    if (result.period === "month") return amount + " avg · " + MONTHS_SHORT[C.parseISO(result.bounds.start).getMonth()];
+    return amount + " avg · wk";
   }
 
   function rangePhrase(start, end, count) {
     if (!start || !end || !(count > 0) || start > end) return "";
-    var noun = count === 1 ? "day" : "days";
-    var tally = "(" + count + "\u00a0" + noun + ")";
-    if (start === end) return "on " + prettyOrd(start) + " " + tally;
-    return "from " + prettyOrd(start) + " to " + prettyOrd(end) + " " + tally;
+    var tally = count + "d";
+    if (start === end) return prettyShort(start) + " · " + tally;
+    var a = C.parseISO(start), b = C.parseISO(end);
+    var endText = a.getMonth() === b.getMonth() && a.getFullYear() === b.getFullYear()
+      ? String(b.getDate()) : prettyShort(end);
+    return prettyShort(start) + "\u2013" + endText + " · " + tally;
   }
 
   function remainRange(story) {
@@ -471,47 +471,46 @@
       return {
         kicker: "",
         pace: "",
-        line: "This day sits outside the current " + periodNoun(state.period) + ". The number is saved, and it counts when that period includes it.",
+        line: "Outside this " + periodNoun(state.period) + " · saved",
       };
     }
     if (after.target == null) {
-      return { kicker: "", pace: "", line: "Set a daily target in Settings to see the remaining pace." };
+      return { kicker: "", pace: "", line: "Set target in Settings" };
     }
     if (!after.covered) {
-      return { kicker: "", pace: "", line: "Set your average so far in Settings. Then this day can update the pace." };
+      return { kicker: "", pace: "", line: "Set avg so far in Settings" };
     }
     if (story.blank) {
       var waitingRange = remainRange(story);
-      var waiting = waitingRange
-        ? "Add this day’s steps. The average " + waitingRange + " updates from there."
-        : "Add this day’s steps to update what’s left.";
+      var waiting = waitingRange ? "Add steps · " + waitingRange : "Add steps";
       return { kicker: "", pace: "", line: waiting };
     }
     var phrase = targetPhrase(after);
     if (after.status === "ahead" || after.status === "done" || story.remainPace === 0) {
       var aheadRange = remainRange(story);
-      var aheadLine = aheadRange
-        ? aheadRange.charAt(0).toUpperCase() + aheadRange.slice(1) + " you don’t have to make any of it up."
-        : "You don’t have to make any of it up on the days still open.";
-      return { kicker: "You’re already set", pace: "", line: "to average " + phrase + ". " + aheadLine };
+      return { kicker: "✓ set", pace: "0", line: (aheadRange ? aheadRange + " · " : "") + "→ " + phrase };
     }
     if (story.remainPace == null) {
-      return { kicker: "Short", pace: "", line: "Every day is logged, and the average finished under " + phrase + "." };
+      return { kicker: "short", pace: "", line: "All logged · under " + phrase };
     }
     return {
-      kicker: "You’ll need to average",
-      pace: formatSteps(story.remainPace) + " steps",
-      line: remainRange(story) + " to average " + phrase + ".",
+      kicker: "need / day",
+      pace: formatSteps(story.remainPace),
+      line: remainRange(story) + " → " + phrase,
     };
   }
 
   function dayResult(story) {
     if (story.blank || story.steps == null) return "";
-    var count = "You got " + formatSteps(story.steps) + " steps on " + prettyOrd(story.iso);
-    if (!(story.goal > 0)) return count + ".";
-    if (story.steps > story.goal) return count + "\nand beat your goal.";
-    if (story.steps === story.goal) return count + "\nand met your goal.";
-    return count + "\nand missed your goal.";
+    return formatSteps(story.steps);
+  }
+
+  function dayVersus(story) {
+    if (story.blank || story.steps == null || !(story.goal > 0)) return "";
+    var diff = story.steps - story.goal;
+    if (diff > 0) return "✓ beat goal · +" + formatSteps(diff);
+    if (diff === 0) return "✓ met goal";
+    return "short " + formatSteps(-diff);
   }
 
   function gaugeScale(goal, steps) {
@@ -608,8 +607,8 @@
     function callout(x, y, anchor, lines, size, withTrophy) {
       var font = size || 15;
       var gap = Math.round(font * 0.95);
-      var padX = 12;
-      var padY = 8;
+      var padX = 8;
+      var padY = 5;
       var icon = withTrophy ? 26 : 0;
       var maxW = 0;
       lines.forEach(function (line) {
@@ -622,7 +621,7 @@
       if (top < minY) minY = top;
       if (top + boxH > maxY) maxY = top + boxH;
       var left = anchor === "end" ? x - boxW + padX : x - padX;
-      var bubble = Math.min(20, boxH / 2);
+      var bubble = 4;
       parts.push('<rect x="' + left.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + boxW.toFixed(1) + '" height="' + boxH.toFixed(1) + '" rx="' + bubble.toFixed(1) + '" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="1.75"/>');
       if (withTrophy) {
         var medalX = anchor === "end" ? left + boxW - padX - 12 : left + padX + 12;
@@ -646,21 +645,21 @@
     var goalWhere = scale.goalT == null ? null : (scale.goalT > 0.98 ? 1 : scale.goalT);
     var goalSide = goalWhere == null ? null : beside(goalWhere);
     var stepSide = steps != null && scale.percent != null ? beside(tNeedle) : null;
-    if (goalSide && stepSide && goalSide.anchor === stepSide.anchor && Math.abs(goalSide.y - stepSide.y) < 82) {
+    if (goalSide && stepSide && goalSide.anchor === stepSide.anchor && Math.abs(goalSide.y - stepSide.y) < 44) {
       var mid = (goalSide.y + stepSide.y) / 2;
       if (stepSide.y >= goalSide.y) {
-        goalSide.y = mid - 42;
-        stepSide.y = mid + 42;
+        goalSide.y = mid - 24;
+        stepSide.y = mid + 24;
       } else {
-        stepSide.y = mid - 42;
-        goalSide.y = mid + 42;
+        stepSide.y = mid - 24;
+        goalSide.y = mid + 24;
       }
     }
     if (goal > 0 && goalSide) {
-      callout(goalSide.x, goalSide.y, goalSide.anchor, ["target", formatSteps(goal) + " steps"], 15, true);
+      callout(goalSide.x, goalSide.y, goalSide.anchor, [formatSteps(goal)], 16, true);
     }
     if (stepSide) {
-      callout(stepSide.x, stepSide.y - 4, stepSide.anchor, [formatSteps(steps) + " steps", formatPercent(scale.percent)], 17, false);
+      callout(stepSide.x, stepSide.y - 4, stepSide.anchor, [formatPercent(scale.percent)], 17, false);
     }
     var tip = gaugePoint(cx, cy, radius - 40, tNeedle);
     parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + tip[0].toFixed(2) + '" y2="' + tip[1].toFixed(2) + '" stroke="#fff" stroke-width="6" stroke-linecap="round"/>');
@@ -693,8 +692,8 @@
   function renderStory() {
     if (!editingISO) return;
     var date = C.parseISO(editingISO);
-    els.storyWeekday.textContent = date ? WEEKDAYS[date.getDay()] : "";
-    els.storyDate.textContent = date ? MONTHS_SHORT[date.getMonth()] + " " + date.getDate() + ", " + date.getFullYear() : "";
+    els.storyWeekday.textContent = date ? WEEKDAYS[date.getDay()].slice(0, 3) + " ·" : "";
+    els.storyDate.textContent = date ? MONTHS_SHORT[date.getMonth()] + " " + date.getDate() : "";
     var read = readStepsField(els.daySteps.value);
     var logged = Object.prototype.hasOwnProperty.call(state.days, editingISO);
     var editing = document.activeElement === els.daySteps;
@@ -709,7 +708,7 @@
     renderGauge(story.steps, story.goal);
     els.storyResult.textContent = dayResult(story);
     els.dayDialog.classList.toggle("met", !!story.met);
-    els.storyVersus.textContent = "";
+    els.storyVersus.textContent = dayVersus(story);
     els.storyKicker.textContent = copy.kicker;
     els.storyPace.textContent = copy.pace;
     els.storyLine.textContent = copy.line;
@@ -777,9 +776,9 @@
       els.calGrid.appendChild(button);
     });
     if (result.status === "need-target" || result.status === "need-baseline") {
-      els.legend.textContent = "Logged days show their step count. A dot uses your average. The ring is the average date.";
+      els.legend.textContent = "Dot = avg · ring = avg date";
     } else {
-      els.legend.textContent = "Green met that day's target. Red is short of it. A dot uses your average. The ring is the average date.";
+      els.legend.textContent = "Green met · red short · dot = avg · ring = avg date";
     }
   }
 

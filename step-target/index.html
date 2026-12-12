@@ -12,10 +12,10 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=27" />
 </head>
 <body>
-  <!-- build: step-target-v26 -->
+  <!-- build: step-target-v27 -->
   <div class="app">
     <header class="app-header">
       <div class="header-row">
@@ -24,7 +24,7 @@
         </a>
         <div class="header-titles">
           <h1>Steps</h1>
-          <p id="headerSub">Daily pace to your target</p>
+          <p id="headerSub"></p>
         </div>
         <button type="button" class="icon-btn" id="settingsBtn" aria-label="Settings">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
@@ -101,7 +101,7 @@
       </dl>
 
       <section class="explain" id="explainCard" aria-labelledby="explainTitle">
-        <h2 id="explainTitle">How this adds up</h2>
+        <h2 id="explainTitle">Math</h2>
         <div id="explainBody"></div>
       </section>
 
@@ -173,14 +173,13 @@
       <button type="button" class="story-close" id="dayCancel" aria-label="Close">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
-      <p class="story-weekday" id="storyWeekday"></p>
-      <h2 class="story-date" id="storyDate"></h2>
+      <div class="story-head"><p class="story-weekday" id="storyWeekday"></p><h2 class="story-date" id="storyDate"></h2></div>
       <p class="story-result" id="storyResult"></p>
+      <p class="story-versus" id="storyVersus"></p>
       <div class="gauge-wrap">
         <div class="gauge" id="gauge"></div>
         <input id="daySteps" class="story-steps" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="Steps" aria-label="Steps" />
       </div>
-      <p class="story-versus" id="storyVersus"></p>
       <p class="story-kicker" id="storyKicker"></p>
       <p class="story-pace" id="storyPace"></p>
       <p class="story-line" id="storyLine"></p>
@@ -195,7 +194,7 @@
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
   <script src="calc.js?v=7"></script>
-  <script src="app.js?v=26"></script>
+  <script src="app.js?v=27"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
