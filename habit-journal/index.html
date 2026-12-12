@@ -3835,7 +3835,7 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
   let habitJournalVersionText = "v86 · Dec 12, 2026";
-  let layoutMode = "modern";
+  let layoutMode = "original";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
   const MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -4228,8 +4228,8 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
 
   function loadLayoutMode() {
     try {
-      const v = localStorage.getItem(LAYOUT_KEY);
-      if (v === "modern" || v === "original") layoutMode = v;
+      if (!localStorage.getItem("habit-layout-original-v91")) { localStorage.setItem("habit-layout-original-v91","1"); localStorage.setItem(LAYOUT_KEY,"original"); layoutMode="original"; }
+      else { const v = localStorage.getItem(LAYOUT_KEY); if (v === "modern" || v === "original") layoutMode = v; }
     } catch (e) { /* ok */ }
     applyLayoutMode();
   }
