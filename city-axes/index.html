@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: city-axes-v13 -->
+<!-- build: city-axes-v14 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="vendor/leaflet.css?v=8" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=5" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body class="sheet-compact app-view-directions">
   <header class="topbar">
@@ -24,11 +24,14 @@
     </a>
     <div class="topbar-titles">
       <h1>City Axes</h1>
-      <p class="sub">City Hall is (0, 0) · Market is x · Broad is y</p>
+      <p class="sub">City Hall (0,0) · Market x · Broad y</p>
     </div>
+    <span class="version-slot" id="versionSlot" aria-label="App version">v14</span>
+    <span class="export-slot" id="exportSlot"></span>
   </header>
 
   <main>
+    <div class="map-wrap">
     <div id="map" class="map" role="application" aria-label="Philadelphia grid from City Hall"></div>
     <div class="map-chips" aria-label="Map options">
       <span class="map-chip-label"><i class="swatch market"></i>x Market</span>
@@ -39,12 +42,14 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>
       <span id="hereBtnLabel">Where am I</span>
     </button>
+    </div>
 
     <section class="sheet" id="sheet" aria-label="Grid shift">
       <div class="sheet-grab" aria-hidden="true"></div>
       <div class="app-view-switch" role="tablist" aria-label="Search or directions">
         <button type="button" class="view-btn on" id="viewDirections" role="tab" aria-selected="true">Directions</button>
         <button type="button" class="view-btn" id="viewSearch" role="tab" aria-selected="false">Search</button>
+        <button type="button" class="sheet-toggle" id="sheetToggle" aria-expanded="false">Panel</button>
       </div>
       <div class="sheet-toolbar">
         <div class="directions-only toolbar-row">
@@ -58,21 +63,12 @@
         <div class="search-only toolbar-row">
           <button type="button" class="clear-all-btn" id="clearSearchBtn">Clear spot</button>
         </div>
-        <button type="button" class="sheet-toggle" id="sheetToggle" aria-expanded="false">Show panel</button>
       </div>
 
       <div class="change directions-only" id="change" hidden>
         <div class="deltas">
-          <div class="delta market">
-            <p class="delta-k">Δx</p>
-            <p class="delta-n" id="dxN">0</p>
-            <p class="delta-w" id="dxW">east / west</p>
-          </div>
-          <div class="delta broad">
-            <p class="delta-k">Δy</p>
-            <p class="delta-n" id="dyN">0</p>
-            <p class="delta-w" id="dyW">north / south</p>
-          </div>
+          <div class="delta market"><p class="delta-k">Δx</p><p class="delta-n" id="dxN">0</p><p class="delta-w" id="dxW">east / west</p></div>
+          <div class="delta broad"><p class="delta-k">Δy</p><p class="delta-n" id="dyN">0</p><p class="delta-w" id="dyW">north / south</p></div>
         </div>
         <p class="dirs" id="dirLine"></p>
         <p class="meta" id="metaLine"></p>
@@ -127,6 +123,6 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=5"></script>
   <script src="philly-hoods.js?v=3"></script>
-  <script src="app.js?v=13"></script>
+  <script src="app.js?v=14"></script>
 </body>
 </html>

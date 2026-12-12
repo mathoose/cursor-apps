@@ -1,5 +1,9 @@
 # Agent instructions (cursor-apps)
 
+## Top-line app rule (Mattheus, 2026-12-12) — read first
+
+Top and bottom bars must never cover app content/context. Every app: back-to-main-page control, Export, and visible version always accessible and never overlapping content, sheets, or each other; content gets safe padding/clearance for fixed bars, and tests assert no covered buttons at phone widths (320/390px) in every state (sheet open/closed, popups). Minimal empty space: captions beside titles, grids fill full width, squeeze rows/bars/cards by default, never overlap/clip, no round bubbles.
+
 ## Merge your own pull request
 
 After you open or update a cursor-apps pull request, squash-merge it yourself. Do not ask Mattheus to merge.

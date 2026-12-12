@@ -210,8 +210,8 @@
   }
 
   function mapPadding() {
-    var top = 92;
-    var bottom = Math.max(20, sheetHeight() + 20);
+    var top = 40;
+    var bottom = 24;
     return {
       paddingTopLeft: [24, top],
       paddingBottomRight: [24, bottom]
@@ -574,13 +574,13 @@
     var reveal = document.getElementById("sheetReveal");
     if (btn) {
       if (state.sheet === "hidden") {
-        btn.textContent = "Show panel";
+        btn.textContent = "Panel";
         btn.setAttribute("aria-expanded", "false");
       } else if (state.sheet === "compact") {
-        btn.textContent = "Show panel";
+        btn.textContent = "Panel";
         btn.setAttribute("aria-expanded", "false");
       } else {
-        btn.textContent = "More map";
+        btn.textContent = "Map";
         btn.setAttribute("aria-expanded", "true");
       }
     }
@@ -1144,7 +1144,7 @@
     framedKey = key;
     var z = Math.min(Math.max(map.getZoom(), 13), 14);
     var projected = map.project([state.searchPoint.lat, state.searchPoint.lng], z);
-    projected.y += sheetHeight() * 0.3;
+    projected.y += 12;
     map.setView(map.unproject(projected, z), z, { animate: true });
   }
 
@@ -1197,7 +1197,7 @@
     } else if (pts.length === 1) {
       var z = Math.min(Math.max(map.getZoom(), 12), 13);
       var projected = map.project(pts[0], z);
-      projected.y += sheetHeight() * 0.35;
+      projected.y += 12;
       map.setView(map.unproject(projected, z), z, { animate: true });
     }
   }
@@ -1470,8 +1470,13 @@
     document.getElementById("layerCafes").addEventListener("click", function () { toggleLayer("cafes"); });
     document.getElementById("layerDates").addEventListener("click", function () { toggleLayer("dates"); });
     if (typeof ResizeObserver !== "undefined") {
-      var observer = new ResizeObserver(syncSheetHeight);
+      var observer = new ResizeObserver(function () {
+        syncSheetHeight();
+        if (map) map.invalidateSize();
+      });
       observer.observe(sheet);
+      var wrap = document.querySelector(".map-wrap");
+      if (wrap) observer.observe(wrap);
     }
     window.addEventListener("resize", syncSheetHeight);
   }
@@ -1484,7 +1489,38 @@
     drawPinGroup(source);
   }
 
+
+  /* v14: dock shell Export + version into the top line so bars never cover content. */
+  function dockChrome() {
+    var exportSlot = document.getElementById("exportSlot");
+    var versionSlot = document.getElementById("versionSlot");
+    function move() {
+      var bar = document.querySelector(".apps-quick-export-bar");
+      if (bar && exportSlot && bar.parentNode !== exportSlot) exportSlot.appendChild(bar);
+      var btn = document.getElementById("appsQuickExport");
+      if (btn && btn.textContent.length > 14) {
+        var m = btn.textContent.match(/(\d+) days?/);
+        btn.title = btn.textContent;
+        btn.textContent = "Export" + (m ? " \u00b7" + m[1] + "d" : "");
+      }
+      var footer = document.querySelector(".app-version-footer");
+      if (footer && versionSlot && footer.parentNode !== versionSlot) {
+        versionSlot.textContent = "";
+        versionSlot.appendChild(footer);
+      }
+      document.body.style.paddingBottom = "0px";
+      var main = document.querySelector("main");
+      if (main) main.style.paddingBottom = "0px";
+    }
+    move();
+    if (typeof MutationObserver !== "undefined") {
+      new MutationObserver(move).observe(document.body, { childList: true, subtree: false });
+      setInterval(move, 1500);
+    }
+  }
+
   function boot() {
+    dockChrome();
     savedRaw = readSaved();
     if (savedRaw) {
       if (typeof savedRaw.xFirst === "boolean") state.xFirst = savedRaw.xFirst;
