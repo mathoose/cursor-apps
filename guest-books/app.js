@@ -343,7 +343,7 @@
     if (!libby.audiobook && !libby.ebook) {
       parts.push(link(libbySearch(book), "Libby", "Search Libby for " + book.title));
     }
-    parts.push(link(hooplaSearch(book), "Hoopla", "Search Hoopla for " + book.title, "hoopla"));
+    parts.push('<a href="' + esc(hooplaSearch(book)) + '" data-hoopla="' + esc(hooplaQuery(book)) + '" class="hoopla" aria-label="Search Hoopla app for ' + esc(book.title) + '">Hoopla</a>');
     return parts.join("");
   }
 
@@ -364,10 +364,24 @@
     return "https://libbyapp.com/search/" + libraryCode() + "/search/query-" + encodeURIComponent(book.title) + "/page-1";
   }
 
-  function hooplaSearch(book) {
+  function hooplaQuery(book) {
     var name = book.searchAuthor || String(book.author).split(",")[0];
-    return "https://www.hoopladigital.com/search?q=" + encodeURIComponent(book.title + " " + name);
+    return book.title + " " + name;
   }
+  function hooplaSearch(book) {
+    return "https://www.hoopladigital.com/search?q=" + encodeURIComponent(hooplaQuery(book));
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-hoopla]");
+    if (!a) return;
+    e.preventDefault();
+    var q = encodeURIComponent(a.getAttribute("data-hoopla"));
+    var web = a.href, t = Date.now();
+    window.location.href = "hoopla://search?q=" + q;
+    setTimeout(function () {
+      if (!document.hidden && Date.now() - t < 2500) window.location.href = web;
+    }, 1200);
+  });
 
   function libraryPanel() {
     var code = libraryCode();
