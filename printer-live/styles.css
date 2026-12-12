@@ -958,3 +958,11 @@ dialog.rviewer.zoomed .rv-body img{width:260%;max-width:none}
 #ready-list .project-name{font-size:.78rem;line-height:1.15;overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #ready-list .project-headwrap .project-queue .copy-btn{min-height:22px;padding:0 6px;font-size:.58rem}
 #ready-list .project-block{margin-bottom:3px}
+
+/* v11 compact adjust + style row */
+.bin-sections{display:grid;grid-template-columns:1fr 1.4fr;gap:4px}
+.bin-section{padding:4px!important}.bin-bar-row{gap:4px!important;flex-wrap:wrap}
+.bin-bar-row button{padding:6px 8px!important;min-height:36px}
+.style-row{display:flex;gap:4px;align-items:center;margin:4px 0}
+.style-row button{border:1px solid #555;border-radius:4px;padding:5px 8px}
+.style-row button[aria-pressed="true"]{background:#22d3ee;color:#000;font-weight:800}

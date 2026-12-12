@@ -11,7 +11,8 @@
     finished: "Finished",
     failed: "Failed",
     started: "Started",
-    note: "Note"
+    note: "Note",
+    ready_added: "Added to ready list"
   };
 
   function printerName(id) {

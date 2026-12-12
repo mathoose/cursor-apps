@@ -140,8 +140,12 @@
     return G.defaultLibrary().concat(state.library || []);
   }
 
+  var binStyle = localStorage.getItem("printer-bin-style") || "two";
+  var STYLE_META = { two:{label:"Two-tone",factor:1,url:"https://makerworld.com/models/2205498"}, one:{label:"One-tone",factor:0.97,url:"https://makerworld.com/models/2205498"}, saver:{label:"Material saver",factor:0.62,url:"https://makerworld.com/models/3358369"} };
+  function estGrams(w,h){ return Math.round((8 + w*h*9) * STYLE_META[binStyle].factor); }
+  function estMins(w,h){ return Math.round(estGrams(w,h)*2.2); }
   var CATALOGUE = [
-    [1,1],[2,1],[1,2],[2,2],[3,1],[1,3],[2,3],[3,2],[3,3],[4,2],[2,4],[4,4]
+    [1,1],[2,1],[1,2],[2,2],[3,1],[1,3],[2,3],[3,2],[3,3],[4,2],[2,4],[4,4],[6,4],[3,4]
   ];
 
   var OTHER_MODELS = [
@@ -205,27 +209,18 @@
     var tiles = CATALOGUE.map(function (size) {
       return '<button type="button" class="bin-tile" data-cat="' + size[0] + "x" + size[1] + '">' +
         footprint(size[0], size[1]) + "<b>" + size[0] + "×" + size[1] + "</b><small>" +
-        (size[0] * G.PITCH) + "×" + (size[1] * G.PITCH) + "</small></button>";
+        (size[0] * G.PITCH) + "×" + (size[1] * G.PITCH) + " · ~" + estGrams(size[0],size[1]) + "g · ~" + estMins(size[0],size[1]) + "m</small></button>";
     }).join("");
     var custom = (state.library || []).map(function (type) {
       return '<button type="button" class="bin-tile" data-cat-type="' + esc(type.id) + '">' +
         footprint(type.w, type.h) + "<b>" + esc(type.name) + "</b><small>" + type.w + "×" + type.h + "</small></button>";
     }).join("");
-    var modelOpts = OTHER_MODELS.map(function (m) { return '<option value="' + m.id + '">' + esc(m.name) + " · " + esc(m.downloads) + "</option>"; }).join("");
-    el.innerHTML = '<div class="models-row"><label>Models from others <select id="other-model" aria-label="Models from others">' + modelOpts + '</select></label>' +
-      '<button type="button" id="load-model">Load</button><a id="model-link" target="_blank" rel="noopener" href="' + OTHER_MODELS[0].url + '">Source</a>' +
-      (undoBins ? '<button type="button" id="undo-model">Undo</button>' : "") + "</div>" +
-      '<div class="model-preview" id="model-preview"></div>' +
-      '<p class="cat-head">Bins — tap to add</p><div class="cat-grid">' + tiles + custom +
+    var styleRow = '<div class="style-row" role="group" aria-label="Bin style">' + Object.keys(STYLE_META).map(function(k){return '<button type="button" data-style="'+k+'" aria-pressed="'+(binStyle===k)+'">'+STYLE_META[k].label+'</button>';}).join("") + '<a target="_blank" rel="noopener" href="'+STYLE_META[binStyle].url+'">MakerWorld</a></div>';
+    el.innerHTML = styleRow +
+      '<p class="cat-head">Bins — tap to add · est. grams / time at 6u</p><div class="cat-grid">' + tiles + custom +
       '<button type="button" class="bin-tile" data-cat-custom="1"><span class="bin-pic bin-pic-plus">+</span><b>Custom</b><small>new size</small></button></div>';
   }
-  function paintModelPreview() {
-    var sel = document.getElementById("other-model"), prev = document.getElementById("model-preview"), link = document.getElementById("model-link");
-    if (!sel || !prev) return;
-    var m = OTHER_MODELS.filter(function (x) { return x.id === sel.value; })[0] || OTHER_MODELS[0];
-    if (link) link.href = m.url;
-    prev.innerHTML = '<img src="' + esc(m.photo) + '" alt="Finished ' + esc(m.name) + '" loading="lazy"><span><b>' + esc(m.name) + "</b> · " + esc(m.platform) + " · " + esc(m.downloads) + "<br>" + esc(m.note) + "</span>";
-  }
+  function paintModelPreview() {}
   function paintBinBar(drawer) {
     var el = document.getElementById("bin-bar");
     var badge = document.getElementById("bin-height-badge");
@@ -259,6 +254,7 @@
       '<span class="adj-label">W ' + bin.h + '</span><button type="button" data-bar="w-minus" aria-label="Width minus one row">W−</button>' +
       '<button type="button" data-bar="w-plus" aria-label="Width plus one row">W+</button></div></section>' +
       '<section class="bin-section"><h4>Bin</h4><div class="bin-bar-row">' +
+      '<button type="button" data-bar="stack">⬆ Stack on top</button>' +
       '<button type="button" data-bar="duplicate">Copy</button>' +
       '<button type="button" data-bar="edit">Edit</button>' +
       '<button type="button" data-bar="delete">Delete</button></div></section></div>';
@@ -1015,6 +1011,7 @@
     var parts = tile.getAttribute("data-cat").split("x");
     addBin(Number(parts[0]), Number(parts[1]));
   });
+  document.addEventListener("click", function(e){ var sb=e.target.closest("[data-style]"); if(sb){ binStyle=sb.getAttribute("data-style"); localStorage.setItem("printer-bin-style",binStyle); render(); toast(STYLE_META[binStyle].label+" bins"); }});
   document.getElementById("bin-bar").addEventListener("click", function (e) {
     var btn = e.target.closest("[data-bar]");
     if (!btn || selectedBin == null) return;
@@ -1036,6 +1033,8 @@
         ? Number((document.getElementById("bin-h-input") || {}).value)
         : G.heightMm(bin) + (act === "taller" ? stepMm : -stepMm);
       if (!(target >= 14)) { toast("Height needs at least 14 mm"); return; }
+      var maxMm = drawer.height - 5 - (bin.z || 0) * G.UNIT;
+      if (target > maxMm) { target = maxMm; toast("⚠ Max height " + maxMm + " mm — 5 mm from drawer top"); }
       var p2 = tryPlace(Object.assign(G.withHeightMm(bin, target), { snap: false }), bin);
       if (!p2.ok) { toast(p2.warning); return; }
       drawer.bins[selectedBin] = p2.bin; built = null; save(); render();
@@ -1049,6 +1048,12 @@
       var p3 = tryPlace(draft, bin);
       if (!p3.ok) { toast(p3.warning); return; }
       drawer.bins[selectedBin] = p3.bin; built = null; save(); render();
+    } else if (act === "stack" && bin) {
+      var sd = Object.assign({}, bin, { z: (bin.z || 0) + bin.u, snap: false });
+      var sp = tryPlace(sd, null);
+      if (!sp.ok) { toast(sp.warning || "No room to stack — 5 mm top clearance"); return; }
+      drawer.bins.push(sp.bin); selectedBin = drawer.bins.length - 1; built = null; save(); render();
+      toast("Stacked — sliding top bin");
     } else if (act === "edit") { sheet = "edit"; render(); }
     else if (act === "delete") {
       drawer.bins.splice(selectedBin, 1);

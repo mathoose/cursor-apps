@@ -164,7 +164,8 @@
 
   function paintFeed() {
     var now = new Date();
-    var rows = F.filterUpdates(state.updates, state.filter);
+    var localUps = []; try { localUps = JSON.parse(localStorage.getItem("printer-local-updates") || "[]"); } catch(e) {}
+    var rows = F.filterUpdates(localUps.concat(state.updates), state.filter);
     if (!rows.length) {
       var note = state.conn === "offline" && !state.updates.length
         ? "Can't reach the printers."

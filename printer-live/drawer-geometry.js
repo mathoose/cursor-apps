@@ -368,7 +368,7 @@
       bed: { id: bed.id, name: bed.name, label: bed.label, size: bed.bed, pack: round3(packLimit) },
       pieces: pieces,
       grid: gridCells,
-      maxUnits: Math.max(1, Math.floor(cfg.height / UNIT))
+      maxUnits: Math.max(1, Math.floor((cfg.height - 5) / UNIT))
     };
   }
 
@@ -656,7 +656,7 @@
     if (next.z + next.u > plan.maxUnits) {
       return {
         ok: false,
-        warning: "Too tall: " + topMm + " mm stacked in a " + plan.config.height + " mm drawer."
+        warning: "⚠ 5 mm top clearance: max " + (plan.config.height - 5) + " mm in a " + plan.config.height + " mm drawer (this stack " + topMm + " mm)."
       };
     }
     if (binsOverlap(bins, next, ignore)) return { ok: false, warning: "That collides with another bin." };

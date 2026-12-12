@@ -8,6 +8,7 @@
   var Q = window.PrinterQueue;
   var QUEUE_KEY = "printer-live-queue-v1";
   function loadQueue() { try { return Q.normalize(JSON.parse(localStorage.getItem(QUEUE_KEY) || "null")); } catch (e) { return Q.empty(); } }
+  var localStatus = {}; try { localStatus = JSON.parse(localStorage.getItem("ready-local-status") || "{}"); } catch(e) {}
   var state = { rows: [], printer: "all", status: "all", showDone: false, started: false, live: false, open: {}, view: "all", queue: loadQueue() };
   function saveQueue() { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(state.queue)); } catch (e) {} }
   var PRINTER_META = {
@@ -101,7 +102,7 @@
   }
   function visible() {
     return state.rows.filter(function (row) {
-      if (!state.showDone && (row.status === "done" || row.status === "archived")) return false;
+      var ls = localStatus[row.id]; if (!state.showDone && (ls || row.status === "done" || row.status === "archived")) return false;
       if (state.printer !== "all" && row.printer !== state.printer) return false;
       if (state.status !== "all" && row.status !== state.status) return false;
       return true;
@@ -308,7 +309,9 @@
           (queued ? '<span class="badge queued">→ ' + esc(PRINTER_META[queued.printer].name.replace("Snapmaker ", "")) + "</span>" : "") +
           '<span class="stats">' + esc(mins.replace(" min", "m")) + esc(grams.replace(" g", "g")) + "</span>" +
           '<span class="qbtns queue-assign">' + Q.PRINTERS.map(function (pr) { return '<button type="button" class="copy-btn" data-q-assign="' + pr + '" data-q-id="' + esc(row.id) + '">→' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") +
-          '<button type="button" class="copy-btn" data-copy="' + esc(copyLine(row)) + '">Copy</button></span></p></div></article>'
+          '<button type="button" class="copy-btn" data-copy="' + esc(copyLine(row)) + '">Copy</button>' +
+          '<button type="button" class="copy-btn" data-ready-act="printed" data-ready-id="' + esc(row.id) + '">✓ Printed</button>' +
+          '<button type="button" class="copy-btn" data-ready-act="archived" data-ready-id="' + esc(row.id) + '">Archive</button></span></p></div></article>'
 
         );
       }).join("");
@@ -437,6 +440,7 @@
     });
     paint();
   });
+  document.addEventListener("click", function(e){ var b=e.target.closest("[data-ready-act]"); if(!b) return; localStatus[b.getAttribute("data-ready-id")]=b.getAttribute("data-ready-act"); localStorage.setItem("ready-local-status",JSON.stringify(localStatus)); var ups=[]; try{ups=JSON.parse(localStorage.getItem("printer-local-updates")||"[]");}catch(x){} ups.unshift({printer:"both",kind:"ready_added",message:(b.getAttribute("data-ready-act")==="printed"?"Printed ✓ ":"Archived ")+"ready item",created_at:new Date().toISOString()}); localStorage.setItem("printer-local-updates",JSON.stringify(ups.slice(0,50))); render(); });
   document.getElementById("ready-status").addEventListener("click", function (e) {
     var done = e.target.closest("#ready-done");
     if (done) {
