@@ -526,3 +526,17 @@ body.no-data main {
 .chart-expand-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .chart-expand-head h2{margin:0;font-size:1rem}
 .chart-close{position:sticky;top:0;flex:none;width:36px;height:36px;border:1px solid var(--border);border-radius:3px;background:var(--ink);color:var(--bg);font-weight:800;z-index:6}
+
+/* v3: expandable bento + pinned mini plots */
+.expandable{cursor:pointer}
+.expandable:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.expand-ic{margin-left:auto;color:var(--muted);font-size:11px;flex:none}
+.kpi .expand-ic{float:right}
+.mini-tile{cursor:pointer}
+.mini-tile svg.chart{height:86px}
+.mini-acts{margin-top:2px}
+.mini-acts button{min-height:22px;padding:0 5px;font-size:10px}
+.design-tile .card-acts button{border-color:var(--accent);color:var(--accent);font-weight:700}
+.chart-expand-panel .heat-grid{min-height:150px}
+.chart-expand-panel .dow{min-height:150px}
+.chart-expand-panel .donut-wrap,.chart-expand-panel .donut-wrap svg{width:96px;height:96px}

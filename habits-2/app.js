@@ -19,9 +19,11 @@
     daily: "#38bdf8",
     mind: "#a78bfa"
   };
-  var CHARTS = ["line", "bar", "area", "scatter", "heatmap", "dow", "cumulative", "rolling"];
+  var CHARTS = ["line", "area", "stacked-bar", "grouped-bar", "bar", "scatter", "heatmap", "dow", "cumulative", "rolling"];
   var CHART_LABEL = {
     line: "Line",
+    "stacked-bar": "Stacked bars",
+    "grouped-bar": "Grouped bars",
     bar: "Bar",
     area: "Area",
     scatter: "Scatter",
@@ -769,7 +771,7 @@
   }
   function seriesFor(habit, buckets, agg, chart, bucketName) {
     var vals = buckets.map(function (b) { return aggValue(habit, b.start, b.end, agg); });
-    if (chart === "bar" || chart === "cumulative" || chart === "rolling") {
+    if (chart === "bar" || chart === "stacked-bar" || chart === "grouped-bar" || chart === "cumulative" || chart === "rolling") {
       vals = vals.map(function (v) { return v == null || !isFinite(v) ? 0 : v; });
     }
     if (chart === "rolling") {
@@ -811,12 +813,12 @@
     if (!buckets.length) return '<p class="hint">No days in that range.</p>';
     var use = habits.length > 8 ? habits.slice(0, 8) : habits;
     var st = chartState(plot);
-    var stacked = !!plot.stacked && (chart === "bar" || chart === "area" || chart === "line");
-    var draw = chart === "line" && stacked ? "area" : chart;
+    var stacked = chart === "stacked-bar" || (!!plot.stacked && (chart === "bar" || chart === "area" || chart === "line"));
+    var draw = chart === "stacked-bar" || chart === "grouped-bar" ? "bar" : (chart === "line" && stacked ? "area" : chart);
     if (draw === "cumulative" || draw === "rolling") draw = "line";
     var series = use.map(function (h) {
       var vals = seriesFor(h, buckets, agg, chart, bucket);
-      if (plot.smooth && chart !== "bar") vals = moving(vals, 3);
+      if (plot.smooth && draw !== "bar") vals = moving(vals, 3);
       return { habit: h, vals: vals, rawVals: vals.slice(), color: habitColor(h) };
     });
     var prev = null;
@@ -827,7 +829,7 @@
       var pb = buildBuckets(prevFrom, prevTo, bucket);
       prev = use.map(function (h) {
         var vals = seriesFor(h, pb, agg, chart, bucket);
-        if (plot.smooth && chart !== "bar") vals = moving(vals, 3);
+        if (plot.smooth && draw !== "bar") vals = moving(vals, 3);
         return vals;
       });
     }
@@ -841,7 +843,7 @@
       series.forEach(function (sr) { sr.vals = sr.vals.slice(first, last + 1); sr.rawVals = sr.vals.slice(); });
       if (prev) prev = prev.map(function (vals) { return vals.slice(first, last + 1); });
     }
-    var scalePct = !stacked && agg !== "pct" && (st.scale === "pct" || (st.scale === "auto" && series.length > 1));
+    var scalePct = agg !== "pct" && (st.scale === "pct" || (st.scale === "auto" && series.length > 1));
     if (scalePct) {
       series.forEach(function (sr) {
         var mx = 0; sr.vals.forEach(function (v) { if (isFinite(v) && v > mx) mx = v; });
@@ -914,8 +916,8 @@
         (vals || []).forEach(function (v) { if (isFinite(v) && v > peak) peak = v; });
       });
     }
-    if (agg === "pct") peak = Math.max(peak, 100);
-    var yMax = agg === "pct" ? 100 : niceMax(peak);
+    if (agg === "pct" && !stacked) peak = Math.max(peak, 100);
+    var yMax = agg === "pct" && !stacked ? 100 : niceMax(peak);
     function yPos(v) { return padT + (1 - (v / yMax)) * plotH; }
     function xCenter(i) {
       var n = buckets.length;
@@ -1011,7 +1013,7 @@
       labels: buckets.map(function (b) { return b.label; }),
       padL: padL, plotW: plotW, W: W, bar: draw === "bar", pct: agg === "pct",
       series: series.map(function (sr) {
-        return { name: sr.habit.name, color: sr.color, vals: sr.vals, raw: sr.rawVals || sr.vals,
+        return { name: sr.habit.name, color: sr.color, vals: sr.vals, raw: sr.rawVals || sr.vals, stacked: !!stacked,
           ma: (sr.ma || []).map(function (m) { return { win: m.win, vals: m.vals }; }) };
       })
     };
@@ -1200,7 +1202,7 @@
       scale: draft.scale === "pct" || draft.scale === "raw" ? draft.scale : "auto",
       goal: isFinite(goal) ? goal : null,
       compare: !!draft.compare,
-      stacked: !!draft.stacked,
+      stacked: !!draft.stacked || chart === "stacked-bar",
       pinned: !!draft.pinned
     };
   }
@@ -1235,22 +1237,31 @@
     });
     var rl = rangeLabel(store.settings.defaultRange);
     var html = '<div class="bento">';
-    html += kpi("Habits", String(habits.length), rl);
-    html += kpi("Avg done", formatPct(avg), rl + " · mean");
-    html += kpi("Best streak", String(best.streak), best.name || "No streak yet");
-    html += kpi("Days logged", String(Object.keys(dates).length), "Any habit · " + rl);
-    html += '<article class="tile w2"><div class="tile-head"><h3>Calendar</h3><span class="s">From first log</span></div>' + heatGrid(habits) + "</article>";
-    html += '<article class="tile"><div class="tile-head"><h3>Categories</h3></div>' + donutHtml(habits, pack.map) + "</article>";
-    html += '<article class="tile"><div class="tile-head"><h3>Day of week</h3></div>' + dowTile(habits, bounds) + "</article>";
-    html += '<article class="tile w2"><div class="tile-head"><h3>Recent</h3><span class="s">Last 7 vs prior 7</span></div>' + trendHtml(habits) + "</article>";
-    store.plots.filter(function (p) { return p.pinned; }).forEach(function (p) {
-      html += '<article class="tile w2"><div class="tile-head"><h3>' + esc(p.name) + '</h3><span class="s">' + esc(CHART_LABEL[p.chart] || p.chart) + "</span></div>" + chartHtml(p, true) + "</article>";
+    html += kpi("Habits", String(habits.length), rl, "tile:habits");
+    html += kpi("Avg done", formatPct(avg), rl + " · mean", "tile:avg");
+    html += kpi("Best streak", String(best.streak), best.name || "No streak yet", "tile:streak");
+    html += kpi("Days logged", String(Object.keys(dates).length), "Any habit · " + rl, "tile:logged");
+    html += expandTile("w2", "Calendar", "From first log", "tile:calendar", heatGrid(habits));
+    html += expandTile("", "Categories", "", "tile:categories", donutHtml(habits, pack.map));
+    html += expandTile("", "Day of week", "", "tile:dow", dowTile(habits, bounds));
+    html += expandTile("w2", "Recent", "Last 7 vs prior 7", "tile:recent", trendHtml(habits));
+    html += designTileHtml();
+    var pinnedPlots = store.plots.filter(function (p) { return p.pinned; });
+    pinnedPlots.forEach(function (p, pi) {
+      html += '<article class="tile mini-tile" data-act="chart-expand" data-key="' + esc(p.id) + '" role="button" tabindex="0" aria-label="Expand ' + esc(p.name) + '">' +
+        '<div class="tile-head"><h3>' + esc(p.name) + '</h3><span class="s">' + esc(CHART_LABEL[p.chart] || p.chart) + (p.scale === "pct" ? " · %" : "") + '</span><span class="expand-ic">⛶</span></div>' +
+        chartHtml(p, true) +
+        '<div class="card-acts mini-acts">' +
+        '<button type="button" data-act="edit" data-id="' + esc(p.id) + '">Edit</button>' +
+        '<button type="button" data-act="move-pinned" data-id="' + esc(p.id) + '" data-dir="-1"' + (pi === 0 ? " disabled" : "") + '>↑</button>' +
+        '<button type="button" data-act="move-pinned" data-id="' + esc(p.id) + '" data-dir="1"' + (pi === pinnedPlots.length - 1 ? " disabled" : "") + '>↓</button>' +
+        '<button type="button" data-act="pin" data-id="' + esc(p.id) + '">Unpin</button></div></article>';
     });
     habits.forEach(function (h) {
       var s = pack.map[h.id];
       var color = habitColor(h);
-      html += '<article class="tile' + (h.pinned ? " is-pinned" : "") + '">' +
-        '<div class="tile-head"><i class="dot" style="background:' + esc(color) + '"></i><h3>' + esc(h.name) + "</h3></div>" +
+      html += '<article class="tile expandable' + (h.pinned ? " is-pinned" : "") + '" data-act="chart-expand" data-key="habit:' + esc(h.id) + '" role="button" tabindex="0" aria-label="Expand ' + esc(h.name) + '">' +
+        '<div class="tile-head"><i class="dot" style="background:' + esc(color) + '"></i><h3>' + esc(h.name) + '</h3><span class="expand-ic">⛶</span></div>' +
         sparkSvg(s.series, color) +
         '<div class="meta"><b>' + esc(formatPct(s.pct)) + "</b><span>" + s.streak + "d · avg " + esc(formatNum(s.avg)) + "</span><span>" + esc(formatValue(h, s.last)) + "</span></div>" +
         "</article>";
@@ -1258,8 +1269,32 @@
     html += "</div>";
     return html;
   }
-  function kpi(k, n, s) {
-    return '<article class="tile kpi"><span class="k">' + esc(k) + "</span><strong>" + esc(n) + '</strong><span class="s">' + esc(s) + "</span></article>";
+  function kpi(k, n, s, key) {
+    return '<article class="tile kpi expandable" data-act="chart-expand" data-key="' + esc(key || "") + '" role="button" tabindex="0"><span class="k">' + esc(k) + ' <span class="expand-ic">⛶</span></span><strong>' + esc(n) + '</strong><span class="s">' + esc(s) + "</span></article>";
+  }
+  function expandTile(cls, title, sub, key, body) {
+    return '<article class="tile expandable ' + cls + '" data-act="chart-expand" data-key="' + esc(key) + '" role="button" tabindex="0" aria-label="Expand ' + esc(title) + '">' +
+      '<div class="tile-head"><h3>' + esc(title) + "</h3>" + (sub ? '<span class="s">' + esc(sub) + "</span>" : "") + '<span class="expand-ic">⛶</span></div>' + body + "</article>";
+  }
+  function findHabitByName(names) {
+    var vis = visibleHabits();
+    for (var i = 0; i < names.length; i++) {
+      for (var j = 0; j < vis.length; j++) {
+        if (vis[j].name.toLowerCase() === names[i]) return vis[j];
+      }
+    }
+    return null;
+  }
+  function designTileHtml() {
+    var squats = findHabitByName(["squats", "squat"]);
+    var push = findHabitByName(["push-ups", "push ups", "pushups", "push-up"]);
+    var steps = findHabitByName(["steps", "step"]);
+    var html = '<article class="tile w2 design-tile"><div class="tile-head"><h3>Design a mini plot</h3><span class="s">pin it here</span></div>' +
+      '<div class="card-acts">';
+    if (squats && push) html += '<button type="button" data-act="preset-plot" data-a="' + esc(squats.id) + '" data-b="' + esc(push.id) + '" data-name="Squats + Push-ups %">Squats + Push-ups · stacked %</button>';
+    if (steps && push) html += '<button type="button" data-act="preset-plot" data-a="' + esc(steps.id) + '" data-b="' + esc(push.id) + '" data-name="Steps + Push-ups %">Steps + Push-ups · stacked %</button>';
+    html += '<button type="button" data-act="design-plot">+ Any habits / bars / %</button></div></article>';
+    return html;
   }
   function heatGrid(habits) {
     var idx = ensureIndex();
@@ -1521,11 +1556,11 @@
     html += '<label><input type="checkbox" name="ma15"' + (draft.ma15 ? " checked" : "") + "> MA15</label>";
     html += '<label><input type="checkbox" name="ma30"' + (draft.ma30 ? " checked" : "") + "> MA30</label>";
     html += '<label><input type="checkbox" name="hideDaily"' + (draft.hideDaily ? " checked" : "") + "> Hide daily</label>";
-    html += '<label>Scale <select name="scale">' + opt("auto", "Auto", draft.scale || "auto") + opt("raw", "Raw", draft.scale) + opt("pct", "% of high", draft.scale) + "</select></label>";
+    html += '<label>Scale <select name="scale">' + opt("auto", "Auto", draft.scale || "auto") + opt("raw", "Raw", draft.scale) + opt("pct", "% of high (stacked too)", draft.scale) + "</select></label>";
     html += '<label><input type="checkbox" name="compare"' + (draft.compare ? " checked" : "") + "> Compare previous</label>";
     html += '<label><input type="checkbox" name="stacked"' + (draft.stacked ? " checked" : "") + "> Stacked</label>";
     html += '<label>Goal <input name="goal" type="number" inputmode="decimal" step="any" value="' + esc(draft.goal === 0 || draft.goal ? draft.goal : "") + '"></label></div>';
-    html += '<div class="form-actions"><button type="submit" class="solid-btn">' + (ui.editingId ? "Update plot" : "Save plot") + '</button><button type="button" class="text-btn" data-act="new-plot">New</button></div>';
+    html += '<div class="form-actions"><button type="submit" class="solid-btn">' + (ui.editingId ? "Update plot" : "Save plot") + '</button><button type="button" class="text-btn" data-act="save-pin">Save + pin mini</button><button type="button" class="text-btn" data-act="new-plot">New</button></div>';
     html += '</form><div class="plot-stage tile" id="plotPreview"></div></div>';
     return html;
   }
@@ -1550,7 +1585,7 @@
       hideDaily: form.hideDaily.checked, scale: form.scale.value,
       goal: form.goal.value,
       compare: form.compare.checked,
-      stacked: form.stacked.checked,
+      stacked: form.stacked.checked || form.chart.value === "stacked-bar",
       pinned: ui.draft ? !!ui.draft.pinned : false
     };
     ui.draft = data;
@@ -1749,7 +1784,7 @@
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
-  function savePlotFromForm() {
+  function savePlotFromForm(pinIt) {
     var draft = readDraftFromForm();
     if (!String(draft.name || "").trim()) { toast("Name the plot"); return; }
     var plot = sanitizePlot(draft);
@@ -1761,25 +1796,70 @@
       store.plots.forEach(function (p, i) { if (p.id === ui.editingId) at = i; });
       plot.id = ui.editingId;
       if (at >= 0) {
-        plot.pinned = store.plots[at].pinned;
+        plot.pinned = pinIt ? true : store.plots[at].pinned;
         store.plots[at] = plot;
       } else store.plots.push(plot);
     } else {
       plot.id = uid();
-      plot.pinned = false;
+      plot.pinned = !!pinIt;
       store.plots.push(plot);
       ui.editingId = plot.id;
       ui.draft.id = plot.id;
     }
     if (store.plots.length > 40) store.plots = store.plots.slice(store.plots.length - 40);
     persist();
-    toast("Saved");
+    toast(pinIt ? "Pinned to Bento" : "Saved");
     var btn = document.querySelector("#plotForm button[type=submit]");
     if (btn) btn.textContent = "Update plot";
   }
   function plotForKey(key) {
     if (key === "draft") return sanitizePlot(ui.draft || blankDraft());
+    if (String(key).indexOf("habit:") === 0) {
+      var hid = String(key).slice(6);
+      var habit = null;
+      visibleHabits().forEach(function (h) { if (h.id === hid) habit = h; });
+      if (habit) return sanitizePlot({
+        id: key, name: habit.name, habitIds: [habit.id], categoryId: "",
+        chart: habit.type === "yesno" ? "bar" : "line",
+        range: store.settings.defaultRange, bucket: "day",
+        agg: habit.type === "yesno" ? "pct" : "avg",
+        ma5: true, ma15: false, ma30: false, scale: "raw"
+      });
+    }
     return findPlot(key) || sanitizePlot(ui.draft || blankDraft());
+  }
+  function tileExpandHtml(key) {
+    var pack = statsBundle();
+    var habits = bentoOrder(pack.map);
+    var bounds = pack.bounds;
+    var rl = rangeLabel(store.settings.defaultRange);
+    if (key === "tile:calendar") return { title: "Calendar", body: heatGrid(habits) + '<p class="hint">Darker = more habits done that day · from first log</p>' };
+    if (key === "tile:categories") {
+      var rows = orderedCategories().map(function (c) {
+        var members = habits.filter(function (h) { return h.category === c.id; });
+        if (!members.length) return "";
+        var avg = members.reduce(function (s, h) { return s + pack.map[h.id].pct; }, 0) / members.length;
+        return '<div class="trend-row"><i class="dot" style="background:' + esc(CAT_COLOR[c.id] || "#94a3b8") + '"></i><span class="nm">' + esc(c.label) + " · " + members.length + '</span><span class="delta">' + esc(formatPct(avg)) + "</span></div>";
+      }).join("");
+      return { title: "Categories", body: donutHtml(habits, pack.map) + '<div class="trend">' + rows + "</div>" };
+    }
+    if (key === "tile:dow") return { title: "Day of week", body: dowTile(habits, bounds) + '<p class="hint">Avg % done · ' + esc(rl) + "</p>" };
+    if (key === "tile:recent") {
+      var lastFrom = addDays(TODAY, -6), prevFrom = addDays(TODAY, -13), prevTo = addDays(TODAY, -7);
+      var all = habits.map(function (h) {
+        return { h: h, delta: rangeStats(h, lastFrom, TODAY).pct - rangeStats(h, prevFrom, prevTo).pct };
+      }).sort(function (a, b) { return Math.abs(b.delta) - Math.abs(a.delta); });
+      return { title: "Recent", body: '<div class="trend">' + all.map(function (r) {
+        return '<div class="trend-row"><i class="dot" style="background:' + esc(habitColor(r.h)) + '"></i><span class="nm">' + esc(r.h.name) + '</span><span class="delta ' + (r.delta >= 0 ? "up" : "down") + '">' + (r.delta >= 0 ? "+" : "") + Math.round(r.delta) + "%</span></div>";
+      }).join("") + '</div><p class="hint">Last 7 vs prior 7 · % done</p>' };
+    }
+    var sorted = habits.slice().sort(function (a, b) { return pack.map[b.id].pct - pack.map[a.id].pct; });
+    var list = sorted.map(function (h) {
+      var s = pack.map[h.id];
+      return '<div class="trend-row"><i class="dot" style="background:' + esc(habitColor(h)) + '"></i><span class="nm">' + esc(h.name) + '</span><span class="delta">' + esc(formatPct(s.pct)) + " · " + s.streak + "d</span></div>";
+    }).join("");
+    var titles = { "tile:habits": "Habits", "tile:avg": "Avg done", "tile:streak": "Best streak", "tile:logged": "Days logged" };
+    return { title: titles[key] || "Bento", body: '<div class="trend">' + list + '</div><p class="hint">' + esc(rl) + " · % done · streak</p>" };
   }
   function repaintChart(key) {
     if (ui.expandKey) { paintExpand(); return; }
@@ -1831,11 +1911,13 @@
   function paintExpand() {
     var host = document.getElementById("chartExpand");
     if (!host || !ui.expandKey) return;
-    var plot = plotForKey(ui.expandKey);
+    var isTile = String(ui.expandKey).indexOf("tile:") === 0;
+    var tile = isTile ? tileExpandHtml(ui.expandKey) : null;
+    var plot = isTile ? null : plotForKey(ui.expandKey);
     host.innerHTML = '<div class="chart-expand-panel" role="dialog" aria-modal="true">' +
-      '<div class="chart-expand-head"><h2>' + esc(plot.name || "Plot") + '</h2>' +
+      '<div class="chart-expand-head"><h2>' + esc(isTile ? tile.title : (plot.name || "Plot")) + '</h2>' +
       '<button type="button" class="chart-close" data-act="chart-close" aria-label="Close">✕</button></div>' +
-      chartHtml(plot, false) + "</div>";
+      (isTile ? tile.body : chartHtml(plot, false)) + "</div>";
   }
   function closeExpand() {
     ui.expandKey = "";
@@ -1863,7 +1945,8 @@
     if (read) {
       var rows = data.series.map(function (sr) {
         var v = sr.raw[idx];
-        var txt = v == null || !isFinite(v) ? "—" : formatNum(v);
+        var pv = sr.vals ? sr.vals[idx] : null;
+        var txt = v == null || !isFinite(v) ? "—" : (data.pct && pv != null && isFinite(pv) ? formatNum(pv) + "% (" + formatNum(v) + ")" : formatNum(v));
         var ma = (sr.ma || []).map(function (m) {
           var mv = m.vals[idx];
           return "MA" + m.win + " " + (mv == null || !isFinite(mv) ? "—" : formatNum(mv) + (data.pct ? "%" : ""));
@@ -1962,6 +2045,37 @@
       handleChartAct(act, t);
       return;
     }
+    if (act === "design-plot") {
+      ui.editingId = null;
+      ui.draft = Object.assign(blankDraft(), { chart: "stacked-bar", stacked: true, scale: "pct", agg: "avg" });
+      ui.view = "plots"; ui.plotPane = "build"; store.settings.view = "plots"; persist(); render();
+      return;
+    }
+    if (act === "preset-plot") {
+      ui.editingId = null;
+      ui.draft = Object.assign(blankDraft(), {
+        name: t.getAttribute("data-name") || "Mini plot",
+        habitIds: [t.getAttribute("data-a"), t.getAttribute("data-b")].filter(Boolean),
+        chart: "stacked-bar", stacked: true, scale: "pct", agg: "avg", ma5: false
+      });
+      ui.view = "plots"; ui.plotPane = "build"; store.settings.view = "plots"; persist(); render();
+      return;
+    }
+    if (act === "save-pin") { savePlotFromForm(true); return; }
+    if (act === "move-pinned") {
+      var mpId = t.getAttribute("data-id");
+      var mpDir = parseInt(t.getAttribute("data-dir"), 10) || 0;
+      var pinnedIdx = [];
+      store.plots.forEach(function (p, i) { if (p.pinned) pinnedIdx.push(i); });
+      var pos = -1;
+      pinnedIdx.forEach(function (idx, i) { if (store.plots[idx].id === mpId) pos = i; });
+      var swapPos = pos + mpDir;
+      if (pos < 0 || swapPos < 0 || swapPos >= pinnedIdx.length) return;
+      var a = pinnedIdx[pos], b = pinnedIdx[swapPos];
+      var tmp = store.plots[a]; store.plots[a] = store.plots[b]; store.plots[b] = tmp;
+      persist(); renderMain({ keepScroll: true });
+      return;
+    }
     if (act === "pin") {
       var plot = findPlot(t.getAttribute("data-id"));
       if (!plot) return;
@@ -1975,8 +2089,9 @@
       if (!edit) return;
       ui.editingId = edit.id;
       ui.draft = Object.assign({}, edit, { goal: edit.goal == null ? "" : edit.goal });
+      ui.view = "plots"; store.settings.view = "plots"; persist();
       ui.plotPane = "build";
-      renderMain();
+      render();
       return;
     }
     if (act === "dup") {
@@ -2098,6 +2213,9 @@
     if (file) readFile(file);
   });
   document.addEventListener("keydown", function (e) {
+    if ((e.key === "Enter" || e.key === " ") && e.target && e.target.getAttribute && e.target.getAttribute("data-act") === "chart-expand") {
+      e.preventDefault(); openExpand(e.target.getAttribute("data-key")); return;
+    }
     if (e.key !== "Escape") return;
     if (ui.expandKey) closeExpand();
     else if (ui.settingsOpen) closeSettings();
@@ -2125,6 +2243,8 @@
     key: KEY,
     trailingMoving: trailingMoving,
     chartHtml: chartHtml,
+    sanitizePlot: sanitizePlot,
+    bentoHtml: bentoHtml,
     hasJournal: hasJournal,
     importParsed: importParsed
   };
