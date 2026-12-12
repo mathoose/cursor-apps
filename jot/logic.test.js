@@ -494,4 +494,26 @@ assert.strictEqual(J.updateSettings(ranked, { matrixFilter: "trip" }).settings.m
 assert.strictEqual(J.updateSettings(ranked, { matrixFilter: "" }).settings.matrixFilter, "all");
 assert.strictEqual(J.updateSettings(ranked, { matrixFilter: 7 }).settings.matrixFilter, "all");
 
+// v5 board: built-in To do category, close-out, priority
+var b = J.emptyState();
+b = J.addNote(b, { id: "b1", text: "loose", now: t0 });
+b = J.addNote(b, { id: "b2", text: "do low", folderId: "todo", priority: 1, now: t0 });
+b = J.addNote(b, { id: "b3", text: "do high", folderId: J.TODO_FOLDER_ID, priority: 3, now: t0 });
+assert.deepStrictEqual(J.todoNotes(b).map(function (n) { return n.id; }), ["b3", "b2"], "to-dos sort by priority");
+assert.strictEqual(J.addFolder(b, { id: "fx", name: "To do", now: t0 }), b, "To do is built in, not a new folder");
+b = J.moveNote(b, "b1", "todo");
+assert.strictEqual(J.findNote(b, "b1").folderId, "todo", "drag/move into To do");
+b = J.closeNote(b, "b3", t0);
+assert.deepStrictEqual(J.todoNotes(b).map(function (n) { return n.id; }), ["b2", "b1"], "closed to-do leaves open list");
+assert.deepStrictEqual(J.notesIn(b, "todo", true).map(function (n) { return n.id; }), ["b3"], "closed dropdown source");
+assert.deepStrictEqual(J.notesIn(b, "todo", false).length, 2);
+b = J.reopenNote(b, "b3", t0);
+assert.strictEqual(J.todoNotes(b)[0].id, "b3", "reopen returns to to-do");
+assert.strictEqual(J.removeFolder(b, "todo").folder, null, "built-in To do cannot be deleted");
+var legacy = J.normalizeState({ folders: [{ id: "old", name: "To-Do" }], notes: [{ id: "ln", text: "old todo", folderId: "old" }, { id: "lc", text: "done", folderId: null, closedAt: t0 }] });
+assert.strictEqual(legacy.folders.length, 0);
+assert.strictEqual(J.findNote(legacy, "ln").folderId, "todo", "legacy To-Do folder migrates to built-in");
+assert.strictEqual(J.notesIn(legacy, null, true).length, 1, "loose closed sticky kept");
+assert.deepStrictEqual(J.normalizeState(JSON.parse(JSON.stringify(b))), b, "v5 state round-trips");
+
 console.log("jot logic ok");

@@ -26,7 +26,9 @@
 
   var state = load();
   var ui = {
-    view: "inbox",
+    view: "notes",
+    closedOpen: {},
+    todoCollapsed: false,
     listId: null,
     showDone: {},
     fresh: {},
@@ -492,67 +494,114 @@
   // ---- stickies and folders ----
 
   function stickyCard(note) {
-    return h("button", {
-      type: "button",
+    return h("div", {
       class: "sticky sticky-" + note.color + (ui.fresh[note.id] ? " fresh" : ""),
-      "data-act": "open-note",
       "data-note": note.id,
       "data-drag": "note",
-    }, [h("span", { class: "sticky-text", text: note.text })]);
+    }, [
+      h("button", { type: "button", class: "sticky-main", "data-act": "open-note", "data-note": note.id, "aria-label": "Open sticky" }, [
+        h("span", { class: "sticky-text", text: note.text }),
+        note.priority ? h("span", { class: "sticky-pri", text: "!".repeat(note.priority) }) : null,
+      ]),
+      h("button", { type: "button", class: "sticky-close", "data-act": "close-note", "data-note": note.id, "aria-label": "Close out sticky", text: "✓" }),
+    ]);
   }
 
   function stickyGrid(notes) {
     var grid = h("div", { class: "sticky-grid" });
-    notes.forEach(function (note) {
-      grid.appendChild(stickyCard(note));
-    });
+    notes.forEach(function (note) { grid.appendChild(stickyCard(note)); });
     return grid;
   }
 
+  function closedDropdown(key, notes) {
+    if (!notes.length) return null;
+    var open = !!ui.closedOpen[key];
+    var wrap = h("div", { class: "closed-wrap" }, [
+      h("button", { type: "button", class: "closed-toggle", "data-act": "closed-toggle", "data-key": key, "aria-expanded": String(open) }, [
+        h("span", { text: (open ? "▾ " : "▸ ") + "Closed" }),
+        h("span", { class: "folder-count", text: String(notes.length) }),
+      ]),
+    ]);
+    if (open) {
+      var list = h("div", { class: "closed-list" });
+      notes.forEach(function (note) {
+        list.appendChild(h("div", { class: "closed-row sticky-" + note.color }, [
+          h("button", { type: "button", class: "closed-text", "data-act": "open-note", "data-note": note.id, text: note.text }),
+          h("button", { type: "button", class: "closed-btn", "data-act": "reopen-note", "data-note": note.id, "aria-label": "Reopen sticky", text: "↩" }),
+          h("button", { type: "button", class: "closed-btn", "data-act": "delete-note", "data-note": note.id, "aria-label": "Delete sticky", text: "✕" }),
+        ]));
+      });
+      wrap.appendChild(list);
+    }
+    return wrap;
+  }
+
+  function categorySection(id, name, collapsed, isTodo) {
+    var openNotes = isTodo ? L.todoNotes(state) : L.notesIn(state, id, false);
+    var closed = L.notesIn(state, id, true);
+    var open = !collapsed;
+    var children = [
+      h("div", { class: "folder-head" }, [
+        h("button", { type: "button", class: "folder-toggle", "data-act": "folder-toggle", "aria-expanded": String(open) }, [
+          icon("chevron"), icon("folder"),
+          h("span", { class: "folder-name", text: name }),
+          isTodo ? h("span", { class: "todo-tag", text: "TO DO" }) : null,
+          h("span", { class: "folder-count", text: String(openNotes.length), "aria-label": plural(openNotes.length, "open sticky") }),
+        ]),
+        isTodo ? null : h("button", { type: "button", class: "folder-more", "data-act": "folder-edit", "aria-label": "Rename or delete " + name }, [icon("more")]),
+      ]),
+    ];
+    if (open) {
+      children.push(openNotes.length ? stickyGrid(openNotes) : h("p", { class: "fine folder-empty", text: "Empty. Drag a sticky here." }));
+      children.push(closedDropdown(id || "loose", closed));
+    }
+    return h("div", { class: "folder" + (open ? " open" : "") + (isTodo ? " folder-todo" : ""), "data-folder": id, "data-drop": "folder:" + id }, children);
+  }
+
   function renderNotes() {
-    var loose = L.notesIn(state, null);
+    var loose = L.notesIn(state, null, false);
+    var looseClosed = L.notesIn(state, null, true);
     var box = $("looseNotes");
     clear(box);
-    if (!state.notes.length) {
-      box.appendChild(h("div", { class: "empty" }, [
-        h("strong", { text: "No stickies yet" }),
-        h("span", { text: "Type above and hit return. One sticky per thought." }),
-      ]));
-    } else if (!loose.length) {
-      box.appendChild(h("p", { class: "fine loose-empty", text: "Every sticky is in a folder." }));
+    if (!loose.length && !looseClosed.length) {
+      box.appendChild(h("p", { class: "fine loose-empty", text: state.notes.length ? "Board clear. New stickies land here." : "No stickies yet. Type above." }));
     } else {
-      box.appendChild(stickyGrid(loose));
+      if (loose.length) box.appendChild(stickyGrid(loose));
+      box.appendChild(closedDropdown("loose", looseClosed));
     }
-
     $("newFolderForm").hidden = !ui.newFolder;
     $("newFolderBtn").setAttribute("aria-expanded", String(ui.newFolder));
-    $("newFolderBtn").textContent = ui.newFolder ? "Cancel" : "New folder";
-    $("newFolderInput").placeholder = ui.pendingNoteId ? "Name its new folder…" : "Name a new folder…";
-    $("dragHint").hidden = !state.notes.length || !state.folders.length;
-
+    $("newFolderBtn").textContent = ui.newFolder ? "Cancel" : "New category";
+    $("newFolderInput").placeholder = ui.pendingNoteId ? "Name its new category…" : "Name a new category…";
+    $("dragHint").hidden = !state.notes.length;
     var list = $("folderList");
     clear(list);
-    if (!state.folders.length && !ui.newFolder) {
-      list.appendChild(h("p", { class: "fine", text: "No folders yet. Make one for each kind of thing: Ideas, House, 3D prints." }));
-    }
+    list.appendChild(categorySection(L.TODO_FOLDER_ID, "To do", ui.todoCollapsed, true));
     state.folders.forEach(function (folder) {
-      var notes = L.notesIn(state, folder.id);
-      var open = !folder.collapsed;
-      var inside = null;
-      if (open) inside = notes.length ? stickyGrid(notes) : h("p", { class: "fine folder-empty", text: "Empty. Drag a sticky here." });
-      list.appendChild(h("div", { class: "folder" + (open ? " open" : ""), "data-folder": folder.id, "data-drop": "folder:" + folder.id }, [
-        h("div", { class: "folder-head" }, [
-          h("button", { type: "button", class: "folder-toggle", "data-act": "folder-toggle", "aria-expanded": String(open) }, [
-            icon("chevron"),
-            icon("folder"),
-            h("span", { class: "folder-name", text: folder.name }),
-            h("span", { class: "folder-count", text: String(notes.length), "aria-label": plural(notes.length, "sticky") }),
-          ]),
-          h("button", { type: "button", class: "folder-more", "data-act": "folder-edit", "aria-label": "Rename or delete " + folder.name }, [icon("more")]),
+      list.appendChild(categorySection(folder.id, folder.name, folder.collapsed, false));
+    });
+  }
+
+  function renderTodo() {
+    var box = $("todoItems");
+    clear(box);
+    var notes = L.todoNotes(state);
+    if (!notes.length) {
+      box.appendChild(h("div", { class: "empty" }, [h("strong", { text: "To do clear" }), h("span", { text: "Drag a sticky into To do on the Board, or add one above." })]));
+    }
+    notes.forEach(function (note) {
+      box.appendChild(h("div", { class: "todo-row" }, [
+        h("button", { type: "button", class: "todo-check", "data-act": "close-note", "data-note": note.id, "aria-label": "Close out", text: "✓" }),
+        h("button", { type: "button", class: "todo-text", "data-act": "open-note", "data-note": note.id }, [
+          h("span", { class: "todo-dot sticky-" + note.color }),
+          h("span", { text: note.text }),
         ]),
-        inside,
+        h("button", { type: "button", class: "todo-pri pri-" + (note.priority || 0), "data-act": "todo-priority", "data-note": note.id, "aria-label": "Priority", text: note.priority ? "!".repeat(note.priority) : "!" }),
       ]));
     });
+    var closedBox = $("todoClosed");
+    clear(closedBox);
+    closedBox.appendChild(closedDropdown(L.TODO_FOLDER_ID, L.notesIn(state, L.TODO_FOLDER_ID, true)));
   }
 
   function renderListDetail() {
@@ -580,18 +629,23 @@
     renderNow();
     $("viewInbox").hidden = ui.view !== "inbox";
     $("viewNotes").hidden = ui.view !== "notes";
+    $("viewTodo").hidden = ui.view !== "todo";
     $("viewMatrix").hidden = ui.view !== "matrix";
     $("viewLists").hidden = ui.view !== "lists";
     $("viewList").hidden = ui.view !== "list";
-    $("headerSub").textContent = { inbox: "Get it out of your head", notes: "Stickies and folders", lists: "Packing, shopping, anything", matrix: "What matters most" }[tab];
+    $("headerSub").textContent = { inbox: "Get it out of your head", notes: "Stickies and categories", todo: "Close them out", lists: "Packing, shopping, anything", matrix: "What matters most" }[tab];
     Array.prototype.forEach.call(document.querySelectorAll(".nav-btn"), function (btn) {
       var on = btn.getAttribute("data-view") === tab;
       btn.classList.toggle("active", on);
       if (on) btn.setAttribute("aria-current", "page");
       else btn.removeAttribute("aria-current");
     });
+    var todoCount = L.todoNotes(state).length;
+    $("todoBadge").hidden = !todoCount;
+    $("todoBadge").textContent = String(todoCount);
     if (ui.view === "inbox") renderItems($("inboxItems"), null);
     else if (ui.view === "notes") renderNotes();
+    else if (ui.view === "todo") renderTodo();
     else if (ui.view === "matrix") renderMatrix();
     else if (ui.view === "lists") renderListCards();
     else renderListDetail();
@@ -760,7 +814,31 @@
       case "open-note":
         openNoteSheet(actEl.getAttribute("data-note"));
         break;
+      case "close-note": {
+        var cn = actEl.getAttribute("data-note");
+        commit(L.closeNote(state, cn, new Date()));
+        toast("Closed out", { action: "Undo", onAction: function () { commit(L.reopenNote(state, cn, new Date())); } });
+        break;
+      }
+      case "reopen-note":
+        commit(L.reopenNote(state, actEl.getAttribute("data-note"), new Date()));
+        break;
+      case "delete-note":
+        deleteNote(actEl.getAttribute("data-note"));
+        break;
+      case "closed-toggle": {
+        var key = actEl.getAttribute("data-key");
+        ui.closedOpen[key] = !ui.closedOpen[key];
+        render();
+        break;
+      }
+      case "todo-priority": {
+        var pn = L.findNote(state, actEl.getAttribute("data-note"));
+        if (pn) commit(L.setNotePriority(state, pn.id, ((pn.priority || 0) + 1) % 4, new Date()));
+        break;
+      }
       case "folder-toggle":
+        if (folderId === L.TODO_FOLDER_ID) { ui.todoCollapsed = !ui.todoCollapsed; render(); break; }
         var folder = L.findFolder(state, folderId);
         if (folder) commit(L.setFolderCollapsed(state, folderId, !folder.collapsed));
         break;
@@ -1091,8 +1169,9 @@
     var next = L.moveNote(state, noteId, folderId);
     if (next === state) return;
     commit(next);
-    var folder = L.findFolder(state, L.findNote(state, noteId).folderId);
-    toast(folder ? "Moved to " + folder.name : "Taken out of its folder", {
+    var destId = L.findNote(state, noteId).folderId;
+    var folder = L.findFolder(state, destId);
+    toast(destId === L.TODO_FOLDER_ID ? "Moved to To do" : folder ? "Moved to " + folder.name : "Back on the board", {
       action: "Undo",
       onAction: function () {
         commit(L.moveNote(state, noteId, from));
@@ -1122,7 +1201,7 @@
     commit(next);
     var reminder = "";
     if (item.remindAt && !item.done) reminder = hasAppleReminder(item) ? " Its reminder is still in Reminders." : " Its reminder was cleared.";
-    toast("Now a sticky on Notes." + reminder, {
+    toast("Now a sticky on the Board." + reminder, {
       action: "Undo",
       onAction: function () {
         commit(L.restoreItems(L.takeNote(state, noteId).state, taken.removed));
@@ -1148,6 +1227,12 @@
   function createFolder() {
     var input = $("newFolderInput");
     var id = L.uid("f");
+    if (L.isTodoName(input.value)) {
+      var waitingTodo = ui.pendingNoteId;
+      input.value = ""; ui.newFolder = false; ui.pendingNoteId = null;
+      if (waitingTodo) fileNote(waitingTodo, L.TODO_FOLDER_ID); else { render(); toast("To do is already a category"); }
+      return;
+    }
     var next = L.addFolder(state, { id: id, name: input.value, now: new Date() });
     if (next === state) {
       input.focus();
@@ -1205,12 +1290,12 @@
 
     if (folder) {
       var held = L.notesIn(state, folder.id).length;
-      body.appendChild(h("label", { class: "sheet-label first", for: "folderName", text: "Folder name" }));
+      body.appendChild(h("label", { class: "sheet-label first", for: "folderName", text: "Category name" }));
       var nameField = h("input", { type: "text", id: "folderName", maxlength: "80", autocomplete: "off", enterkeyhint: "done" });
       nameField.value = folder.name;
       body.appendChild(nameField);
-      body.appendChild(h("p", { class: "fine sheet-note", text: held ? "Holds " + plural(held, "sticky") + ". Deleting the folder keeps them, loose." : "Nothing in this folder." }));
-      body.appendChild(sheetFoot("Delete folder", "delete-folder"));
+      body.appendChild(h("p", { class: "fine sheet-note", text: held ? "Holds " + plural(held, "sticky") + ". Deleting the category keeps them on the board." : "Nothing in this folder." }));
+      body.appendChild(sheetFoot("Delete category", "delete-folder"));
       return;
     }
 
@@ -1233,20 +1318,29 @@
     });
     body.appendChild(swatches);
 
-    body.appendChild(h("p", { class: "sheet-label", text: "Folder" }));
+    body.appendChild(h("p", { class: "sheet-label", text: "Category" }));
     var folderRow = h("div", { class: "chip-row" });
-    var none = sheetChip("No folder", "folder", { folder: "" }, !note.folderId, "data-nsheet");
+    var none = sheetChip("Board", "folder", { folder: "" }, !note.folderId, "data-nsheet");
     none.disabled = !note.folderId;
     folderRow.appendChild(none);
+    var todoChip = sheetChip("To do", "folder", { folder: L.TODO_FOLDER_ID }, note.folderId === L.TODO_FOLDER_ID, "data-nsheet");
+    todoChip.disabled = note.folderId === L.TODO_FOLDER_ID;
+    folderRow.appendChild(todoChip);
     state.folders.forEach(function (f) {
       var chip = sheetChip(f.name, "folder", { folder: f.id }, note.folderId === f.id, "data-nsheet");
       chip.disabled = note.folderId === f.id;
       folderRow.appendChild(chip);
     });
     body.appendChild(folderRow);
-    if (!state.folders.length) {
-      body.appendChild(h("p", { class: "fine sheet-note", text: "Make a folder on the Notes page and it shows up here." }));
-    }
+    body.appendChild(h("p", { class: "sheet-label", text: "Priority" }));
+    var priRow = h("div", { class: "chip-row" });
+    [[0, "None"], [1, "!"], [2, "!!"], [3, "!!!"]].forEach(function (opt) {
+      var chip = sheetChip(opt[1], "priority", { priority: String(opt[0]) }, (note.priority || 0) === opt[0], "data-nsheet");
+      chip.disabled = (note.priority || 0) === opt[0];
+      priRow.appendChild(chip);
+    });
+    body.appendChild(priRow);
+    body.appendChild(h("button", { type: "button", class: "btn btn-secondary", "data-nsheet": note.closedAt ? "reopen" : "close-note", text: note.closedAt ? "↩ Reopen sticky" : "✓ Close out sticky" }));
     body.appendChild(sheetFoot("Delete", "delete"));
   }
 
@@ -1259,7 +1353,7 @@
   }
 
   function openFolderSheet(folderId) {
-    if (!L.findFolder(state, folderId)) return;
+    if (folderId === L.TODO_FOLDER_ID || !L.findFolder(state, folderId)) return;
     ui.sheetFolderId = folderId;
     ui.sheetNoteId = null;
     renderNoteSheet();
@@ -1280,6 +1374,18 @@
       case "folder":
         closeSheets();
         fileNote(noteId, el.getAttribute("data-folder") || null);
+        break;
+      case "priority":
+        commit(L.setNotePriority(state, noteId, Number(el.getAttribute("data-priority")), new Date()));
+        renderNoteSheet();
+        break;
+      case "close-note":
+        closeSheets();
+        commit(L.closeNote(state, noteId, new Date()));
+        break;
+      case "reopen":
+        closeSheets();
+        commit(L.reopenNote(state, noteId, new Date()));
         break;
       case "delete":
         closeSheets();
@@ -1306,6 +1412,7 @@
   function onDragDown(e) {
     if (drag.active || drag.pending) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (e.target.closest(".sticky-close,.closed-btn,.todo-check,.todo-pri")) return;
     var card = e.target.closest("[data-drag]");
     if (!card) return;
     var touch = e.pointerType !== "mouse";
@@ -1327,14 +1434,15 @@
   /** The tray opens on the half of the screen the finger is not on, so it never covers the sticky being lifted. */
   function dropTray(note, fingerY) {
     var row = h("div", { class: "drop-row" });
+    if (note.folderId !== L.TODO_FOLDER_ID) row.appendChild(h("div", { class: "drop-chip drop-todo", "data-drop": "folder:" + L.TODO_FOLDER_ID }, [h("span", { text: "✓ To do" })]));
     state.folders.forEach(function (f) {
       if (f.id === note.folderId) return;
       row.appendChild(h("div", { class: "drop-chip", "data-drop": "folder:" + f.id }, [icon("folder"), h("span", { text: f.name })]));
     });
-    if (note.folderId) row.appendChild(h("div", { class: "drop-chip", "data-drop": "loose" }, [h("span", { text: "No folder" })]));
-    row.appendChild(h("div", { class: "drop-chip drop-new", "data-drop": "new-folder" }, [h("span", { text: "+ New folder" })]));
+    if (note.folderId) row.appendChild(h("div", { class: "drop-chip", "data-drop": "loose" }, [h("span", { text: "Board" })]));
+    row.appendChild(h("div", { class: "drop-chip drop-new", "data-drop": "new-folder" }, [h("span", { text: "+ New category" })]));
     return h("div", { class: "drop-tray " + (fingerY > window.innerHeight * 0.55 ? "at-top" : "at-bottom"), id: "dropTray" }, [
-      h("p", { class: "drop-title", text: "Drop it on a folder" }),
+      h("p", { class: "drop-title", text: "Drop it in a category" }),
       row,
     ]);
   }
@@ -1617,6 +1725,31 @@
     reader.readAsText(file);
   }
 
+  function bindTodoCapture() {
+    var form = $("todoCapture"), input = $("todoInput");
+    function saveTodo() {
+      var id = L.uid("n");
+      var next = L.addNote(state, { id: id, text: input.value, folderId: L.TODO_FOLDER_ID, now: new Date() });
+      input.value = "";
+      if (next !== state) { ui.fresh[id] = true; commit(next); }
+      input.focus();
+    }
+    input.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
+      e.preventDefault(); saveTodo();
+    });
+    form.addEventListener("submit", function (e) { e.preventDefault(); saveTodo(); });
+  }
+
+  // Quick-export pill from the app shell hovers over content; dock it in the header.
+  function dockExport() {
+    var bar = document.querySelector(".apps-quick-export-bar");
+    var header = document.querySelector(".app-header");
+    if (!bar || !header || bar.parentNode === header) return;
+    bar.classList.add("export-docked");
+    header.insertBefore(bar, $("settingsBtn"));
+  }
+
   // ---- wiring ----
 
   function init() {
@@ -1634,7 +1767,10 @@
     });
 
     bindNoteCapture();
+    bindTodoCapture();
     bindDrag();
+    dockExport();
+    if (window.MutationObserver) new MutationObserver(dockExport).observe(document.body, { childList: true });
     $("newFolderBtn").addEventListener("click", function () {
       if (ui.newFolder) closeNewFolder();
       else openNewFolder();
@@ -1718,7 +1854,7 @@
     render();
     setInterval(tick, 1000);
     // iPhone will not raise the keyboard without a tap, so only desktop gets focus on open.
-    if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) $("inboxInput").focus();
+    if (window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches) $("noteInput").focus();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

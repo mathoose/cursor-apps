@@ -23,6 +23,7 @@
   };
   // Importance, as in the Focus app: 3 high, 2 medium, 1 low, 0 not set.
   var PRIORITIES = [3, 2, 1, 0];
+  var TODO_FOLDER_ID = "todo";
 
   var WEEKDAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
   var WEEKDAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -123,9 +124,14 @@
 
     var folders = [];
     var folderIds = {};
+    var folderAlias = {};
     (Array.isArray(src.folders) ? src.folders : []).forEach(function (f) {
       if (!f || typeof f.id !== "string" || !f.id || folderIds[f.id]) return;
       folderIds[f.id] = true;
+      if (f.id === TODO_FOLDER_ID || cleanText(f.name, MAX_NAME).toLowerCase().replace(/[-_]/g, " ") === "to do") {
+        folderAlias[f.id] = TODO_FOLDER_ID;
+        return;
+      }
       folders.push({
         id: f.id,
         name: cleanText(f.name, MAX_NAME) || "Untitled folder",
@@ -146,7 +152,9 @@
         id: n.id,
         text: text,
         color: NOTE_COLORS.indexOf(n.color) >= 0 ? n.color : NOTE_COLORS[0],
-        folderId: typeof n.folderId === "string" && folderIds[n.folderId] ? n.folderId : null,
+        folderId: n.folderId === TODO_FOLDER_ID || (typeof n.folderId === "string" && folderAlias[n.folderId]) ? TODO_FOLDER_ID : typeof n.folderId === "string" && folderIds[n.folderId] ? n.folderId : null,
+        closedAt: isoOrNull(n.closedAt),
+        priority: cleanPriority(n.priority),
         createdAt: createdAt,
         updatedAt: isoOrNull(n.updatedAt) || createdAt,
       });
@@ -494,7 +502,10 @@
   }
 
   function validFolderId(state, folderId) {
-    return folderId && findFolder(state, folderId) ? folderId : null;
+    return folderId === TODO_FOLDER_ID || (folderId && findFolder(state, folderId)) ? folderId : null;
+  }
+  function isTodoName(name) {
+    return cleanText(name, MAX_NAME).toLowerCase().replace(/[-_]/g, " ") === "to do";
   }
 
   /** The next sticky takes the color after the newest one, so neighbours differ. */
@@ -513,6 +524,8 @@
       text: text,
       color: NOTE_COLORS.indexOf(opts.color) >= 0 ? opts.color : nextNoteColor(state),
       folderId: validFolderId(state, opts.folderId),
+      closedAt: null,
+      priority: cleanPriority(opts.priority),
       createdAt: now,
       updatedAt: now,
     };
@@ -526,9 +539,11 @@
       if (n.id !== id) return n;
       var text = "text" in patch ? cleanNote(patch.text) || n.text : n.text;
       var color = NOTE_COLORS.indexOf(patch.color) >= 0 ? patch.color : n.color;
-      if (text === n.text && color === n.color) return n;
+      var priority = "priority" in patch ? cleanPriority(patch.priority) : cleanPriority(n.priority);
+      var closedAt = "closedAt" in patch ? isoOrNull(patch.closedAt) : isoOrNull(n.closedAt);
+      if (text === n.text && color === n.color && priority === cleanPriority(n.priority) && closedAt === isoOrNull(n.closedAt)) return n;
       changed = true;
-      return assign({}, n, { text: text, color: color, updatedAt: toIso(now) });
+      return assign({}, n, { text: text, color: color, priority: priority, closedAt: closedAt, updatedAt: toIso(now) });
     });
     return changed ? assign({}, state, { notes: notes }) : state;
   }
@@ -560,15 +575,40 @@
     return assign({}, state, { notes: notes });
   }
 
-  function notesIn(state, folderId) {
+  function notesIn(state, folderId, closed) {
     var target = folderId || null;
-    return state.notes.filter(function (n) { return (n.folderId || null) === target; });
+    return state.notes.filter(function (n) {
+      if ((n.folderId || null) !== target) return false;
+      if (closed === true) return !!n.closedAt;
+      if (closed === false) return !n.closedAt;
+      return true;
+    });
+  }
+  function closeNote(state, id, now) {
+    var note = findNote(state, id);
+    if (!note || note.closedAt) return state;
+    return updateNote(state, id, { closedAt: toIso(now) }, now);
+  }
+  function reopenNote(state, id, now) {
+    var note = findNote(state, id);
+    if (!note || !note.closedAt) return state;
+    return updateNote(state, id, { closedAt: null }, now);
+  }
+  function setNotePriority(state, id, priority, now) {
+    return updateNote(state, id, { priority: priority }, now);
+  }
+  /** Open to-dos, highest priority first, board order within a priority. */
+  function todoNotes(state) {
+    return notesIn(state, TODO_FOLDER_ID, false)
+      .map(function (n, i) { return { n: n, i: i }; })
+      .sort(function (a, b) { return cleanPriority(b.n.priority) - cleanPriority(a.n.priority) || a.i - b.i; })
+      .map(function (x) { return x.n; });
   }
 
   function addFolder(state, opts) {
     opts = opts || {};
     var name = cleanText(opts.name, MAX_NAME);
-    if (!name) return state;
+    if (!name || isTodoName(name)) return state;
     var folder = { id: opts.id || uid("f"), name: name, createdAt: toIso(opts.now), collapsed: false };
     return assign({}, state, { folders: [folder].concat(state.folders) });
   }
@@ -601,6 +641,7 @@
 
   /** Deleting a folder never deletes stickies: they go back to the loose pile. */
   function removeFolder(state, id) {
+    if (id === TODO_FOLDER_ID) return { state: state, folder: null, index: -1, noteIds: [] };
     var index = -1;
     state.folders.forEach(function (f, i) { if (f.id === id) index = i; });
     if (index < 0) return { state: state, folder: null, index: -1, noteIds: [] };
@@ -1026,6 +1067,8 @@
     recheck: recheck,
     setListExpanded: setListExpanded,
     setAllListsExpanded: setAllListsExpanded,
+    TODO_FOLDER_ID: TODO_FOLDER_ID,
+    isTodoName: isTodoName,
     findNote: findNote,
     findFolder: findFolder,
     addNote: addNote,
@@ -1034,6 +1077,10 @@
     takeNote: takeNote,
     restoreNote: restoreNote,
     notesIn: notesIn,
+    closeNote: closeNote,
+    reopenNote: reopenNote,
+    setNotePriority: setNotePriority,
+    todoNotes: todoNotes,
     addFolder: addFolder,
     renameFolder: renameFolder,
     setFolderCollapsed: setFolderCollapsed,
