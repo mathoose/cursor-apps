@@ -220,7 +220,7 @@
       ink: "#111111",
       muted: "#6f6a63",
       border: "rgba(20, 20, 20, 0.12)",
-      note: "Notebook paper. Body Journal uses this. The page feels handwritten."
+      note: "Notebook paper. The page feels handwritten."
     },
     white: {
       label: "White",
@@ -259,7 +259,7 @@
       phrase: "violet",
       hex: "#8b5cf6",
       soft: "#ede9fe",
-      note: "Body Journal’s accent. Softer, and a little dressy."
+      note: "Softer, and a little dressy."
     },
     green: {
       label: "Green",

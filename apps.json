@@ -12,7 +12,6 @@
     "aruba-packing",
     "shopping-list",
     "times-tables",
-    "body-journal",
     "done-today",
     "trip-packing"
   ],
@@ -40,9 +39,6 @@
       },
       "step-target": {
         "storageKey": "step-target-v1"
-      },
-      "body-journal": {
-        "storageKey": "body-journal-v1"
       },
       "adhd-task-tracker": {
         "storageKey": "adhd-tracker-v1"
@@ -193,12 +189,6 @@
       "name": "Stamp Book",
       "subtitle": "Year pages of stamps",
       "storageKey": "stamp-book-v1"
-    },
-    {
-      "id": "body-journal",
-      "name": "Body Journal",
-      "subtitle": "Journal by topic",
-      "storageKey": "body-journal-v1"
     },
     {
       "id": "photo-calendar",
