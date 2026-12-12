@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: hj-today-version-v84 -->
+  <!-- build: habit-journal-v86 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3501,6 +3501,28 @@ body{font-size:15px}
 main,.wrap,.card,section{padding:6px!important;gap:4px!important}
 h1{font-size:1.35rem}h2{font-size:1rem;margin:4px 0}
 table{font-size:.86rem}td,th{padding:3px 5px!important}
+
+/* v86 tile grid: category bands, rich tiles, tap-name settings */
+#panelToday .today-grid{display:flex;flex-direction:column;gap:5px;padding-top:4px}
+#panelToday .today-cat-section{border:1px solid;border-left:4px solid;border-radius:6px;padding:3px 3px 4px;min-width:0}
+#panelToday .today-cat-head{display:flex;align-items:center;gap:5px;padding:1px 1px 3px;margin:0}
+#panelToday .today-cat-chip{font-size:.5625rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#111827;padding:2px 6px;border-radius:3px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+#panelToday .today-cat-count{margin-left:auto;font-size:.5625rem;font-weight:700;color:var(--muted);white-space:nowrap}
+#panelToday .today-cat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:3px;row-gap:5px}
+#panelToday .today-tile .cell{position:relative;overflow:hidden;border-radius:6px!important;font-size:1.05rem}
+#panelToday .today-tile .cell .tile-initial{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:900;opacity:.16;pointer-events:none;line-height:1}
+#panelToday .today-tile .cell .tile-count{position:relative;z-index:1;font-size:1.05rem;font-weight:850;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+#panelToday .today-tile .cell .tile-star{position:absolute;top:1px;left:3px;z-index:2;font-size:.6rem;color:#ffd34d;pointer-events:none;line-height:1}
+#panelToday .today-tile .cell .tile-daily{position:absolute;top:2px;right:3px;z-index:2;width:6px;height:6px;border-radius:2px;background:#ffd34d;pointer-events:none}
+#panelToday .today-tile .cell .tile-meta{position:absolute;left:0;right:0;bottom:1px;z-index:2;font-size:.5rem;font-weight:750;line-height:1;text-align:center;pointer-events:none;opacity:.92;white-space:nowrap;overflow:hidden}
+#panelToday .today-tile-name{width:100%;background:none;border:0;padding:1px 0 0!important;cursor:pointer;font:inherit;color:inherit}
+#panelToday .today-tile-name:active .today-tile-label{text-decoration:underline}
+#panelToday .today-tile-label{font-size:.5625rem}
+.habit-edit-panel{max-height:calc(100dvh - 24px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.habit-edit-spark{display:flex;align-items:flex-end;gap:2px;height:36px;padding:3px;border:1px solid var(--border);border-radius:4px}
+.habit-edit-spark i{flex:1;min-width:0;border-radius:2px 2px 0 0;display:block}
+.habit-edit-row2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.habit-edit-fav.on{background:#ffd34d!important;color:#111827!important;border-color:#ffd34d!important}
 </style>
 </head>
 <body class="habit-journal">
@@ -3549,7 +3571,36 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
       <label class="habit-edit-field">
         <span>Category</span>
         <select id="habitEditCategory"></select>
+        <input type="text" id="habitEditNewCategory" maxlength="32" autocomplete="off" placeholder="…or new category" />
       </label>
+      <div class="habit-edit-row2">
+        <label class="habit-edit-field">
+          <span>Favorite</span>
+          <button type="button" class="habit-hide-btn habit-edit-fav" id="habitEditFav" aria-pressed="false">☆ Favorite</button>
+        </label>
+        <label class="habit-edit-field">
+          <span>Type</span>
+          <input type="text" id="habitEditType" readonly tabindex="-1" />
+        </label>
+      </div>
+      <div class="habit-edit-row2">
+        <label class="habit-edit-field">
+          <span>Unit</span>
+          <input type="text" id="habitEditUnit" maxlength="16" autocomplete="off" placeholder="reps, min…" />
+        </label>
+        <label class="habit-edit-field">
+          <span>Goal / target</span>
+          <input type="number" id="habitEditGoal" min="0" step="any" inputmode="decimal" placeholder="—" />
+        </label>
+      </div>
+      <label class="habit-edit-field" id="habitEditTodayWrap">
+        <span id="habitEditTodayLabel">Today</span>
+        <input type="number" id="habitEditToday" step="any" inputmode="decimal" placeholder="empty = clear" />
+      </label>
+      <div class="habit-edit-field" id="habitEditSparkWrap">
+        <span>Last 14 days</span>
+        <div class="habit-edit-spark" id="habitEditSpark"></div>
+      </div>
       <label class="habit-edit-field">
         <span>Daily reminder</span>
         <select id="habitEditDailyWhen">
@@ -3777,7 +3828,7 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v84 · Nov 28, 2026";
+  let habitJournalVersionText = "v86 · Dec 12, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4624,6 +4675,13 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
     const name = String(h.name || "Habit").slice(0, 40);
     function withColor(out) {
       if (color) out.color = color;
+      // preserve unit/goal and any unknown fields through load/save
+      Object.keys(h).forEach(function (k) {
+        if (!(k in out) && k !== "levels") out[k] = h[k];
+      });
+      if (h.unit) out.unit = String(h.unit).slice(0, 16); else delete out.unit;
+      if (h.goal != null && h.goal !== "" && isFinite(parseFloat(h.goal))) out.goal = parseFloat(h.goal);
+      else delete out.goal;
       return out;
     }
     if (isStepsHabitName(name)) {
@@ -5592,6 +5650,27 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
     if (dailySel) dailySel.value = normalizeDailyWhen(habit.dailyWhen);
     const plotScaleSel = document.getElementById("habitEditPlotScale");
     if (plotScaleSel) plotScaleSel.value = normalizePlotScale(habit.plotScale);
+    const newCatInp = document.getElementById("habitEditNewCategory");
+    if (newCatInp) newCatInp.value = "";
+    const favBtn = document.getElementById("habitEditFav");
+    if (favBtn) {
+      favBtn.classList.toggle("on", !!habit.pinned);
+      favBtn.setAttribute("aria-pressed", String(!!habit.pinned));
+      favBtn.textContent = habit.pinned ? "★ Favorite" : "☆ Favorite";
+    }
+    const typeInp = document.getElementById("habitEditType");
+    if (typeInp) typeInp.value = habit.type || "";
+    const unitInp = document.getElementById("habitEditUnit");
+    if (unitInp) unitInp.value = habit.unit || "";
+    const goalInp = document.getElementById("habitEditGoal");
+    if (goalInp) goalInp.value = habit.goal != null && habit.goal !== "" ? habit.goal : "";
+    const todayInp = document.getElementById("habitEditToday");
+    const todayParts = getTodayDateParts();
+    const todayVal = getCellValue(cellKey(habit.id, todayParts.y, todayParts.m, todayParts.d));
+    if (todayInp) todayInp.value = todayVal == null ? "" : todayVal;
+    const todayLab = document.getElementById("habitEditTodayLabel");
+    if (todayLab) todayLab.textContent = habit.type === "time" ? "Today (seconds)" : habit.type === "yesno" ? "Today (1=yes, 0=no, empty=clear)" : "Today";
+    renderHabitEditSpark(habit);
     renderHabitEditChangeLog(habitId);
     document.getElementById("habitEditSheet").hidden = false;
     document.body.classList.add("habit-edit-open");
@@ -5614,7 +5693,34 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
     }
     const name = document.getElementById("habitEditName").value.trim() || "Habit";
     habit.name = name.slice(0, 40);
-    habit.category = normalizeCategory(document.getElementById("habitEditCategory").value);
+    const newCatLabel = (document.getElementById("habitEditNewCategory") || {}).value || "";
+    if (newCatLabel.trim()) {
+      const label = newCatLabel.trim().slice(0, 32);
+      const existing = state.categories.find(function (c) { return c.label.toLowerCase() === label.toLowerCase(); });
+      if (existing) habit.category = existing.id;
+      else if (state.categories.length < MAX_CATEGORIES) {
+        const id = slugCategoryId(label);
+        state.categories.push({ id: id, label: label });
+        habit.category = id;
+      } else {
+        toast("Maximum " + MAX_CATEGORIES + " categories");
+        return;
+      }
+    } else {
+      habit.category = normalizeCategory(document.getElementById("habitEditCategory").value);
+    }
+    const favBtn = document.getElementById("habitEditFav");
+    if (favBtn) habit.pinned = favBtn.getAttribute("aria-pressed") === "true";
+    const unitVal = ((document.getElementById("habitEditUnit") || {}).value || "").trim().slice(0, 16);
+    if (unitVal) habit.unit = unitVal; else delete habit.unit;
+    const goalRaw = ((document.getElementById("habitEditGoal") || {}).value || "").trim();
+    if (goalRaw === "") delete habit.goal;
+    else if (isFinite(parseFloat(goalRaw)) && parseFloat(goalRaw) >= 0) habit.goal = parseFloat(goalRaw);
+    const todayRaw = ((document.getElementById("habitEditToday") || {}).value || "").trim();
+    const tp = getTodayDateParts();
+    const tKey = cellKey(habit.id, tp.y, tp.m, tp.d);
+    if (todayRaw === "") delete state.cells[tKey];
+    else if (isFinite(parseFloat(todayRaw))) state.cells[tKey] = parseFloat(todayRaw);
     applyDailyWhen(habit, { dailyWhen: document.getElementById("habitEditDailyWhen").value });
     applyPlotScale(habit, { plotScale: document.getElementById("habitEditPlotScale").value });
     if (habit.type === "counter") {
@@ -6737,7 +6843,7 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
       if (value == null || (value <= 0 && habit.type !== "number")) {
         return "background:#151822;border-color:rgba(255,255,255,0.08);color:#fff";
       }
-      const high = Math.max(getAllTimeHigh(habit.id), habit.step || 1, 1);
+      const high = habit.goal > 0 ? habit.goal : Math.max(getAllTimeHigh(habit.id), habit.step || 1, 1);
       const ratio = Math.min(1, value / high);
       const alpha = 0.35 + ratio * 0.65;
       return (
@@ -6786,7 +6892,8 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
   function todayTileLabelHtml(habit) {
     const unit = todayHabitUnitParen(habit);
     const daily = dailyWhenLabel(habit.dailyWhen);
-    let html = '<span class="today-tile-label">' + escapeHtml(habit.name) + "</span>";
+    let html = '<span class="today-tile-label">' + (habit.pinned ? "★ " : "") + escapeHtml(habit.name) + "</span>";
+    if (habit.unit) html += '<span class="today-tile-unit">' + escapeHtml(habit.unit) + "</span>";
     if (unit) {
       html += '<span class="today-tile-unit">(' + escapeHtml(unit) + ")</span>";
     }
@@ -7951,7 +8058,46 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
     });
   }
 
-  function renderTodayCellButton(habit, y, m, d) {
+
+  function tileMetaLabel(habit, y, m, d) {
+    const streak = habitStreak(habit);
+    if (streak >= 2) return "🔥" + streak;
+    const cursor = new Date(y, m, d);
+    for (let i = 1; i <= 60; i++) {
+      cursor.setDate(cursor.getDate() - 1);
+      const v = getCellValue(cellKey(habit.id, cursor.getFullYear(), cursor.getMonth(), cursor.getDate()));
+      if (isCellFilled(habit, v)) return i === 1 ? "yday" : i + "d ago";
+    }
+    return "";
+  }
+  function todayTileInnerHtml(habit, disp, y, m, d) {
+    const initial = escapeHtml((habit.name || "?").trim().charAt(0).toUpperCase() || "?");
+    const meta = tileMetaLabel(habit, y, m, d);
+    let html = '<span class="tile-initial" aria-hidden="true">' + initial + "</span>";
+    if (habit.pinned) html += '<span class="tile-star" aria-hidden="true">★</span>';
+    if (normalizeDailyWhen(habit.dailyWhen)) html += '<span class="tile-daily" aria-hidden="true"></span>';
+    html += '<span class="tile-count">' + escapeHtml(disp.text) + "</span>";
+    if (meta) html += '<span class="tile-meta">' + escapeHtml(meta) + "</span>";
+    return html;
+  }
+  function renderHabitEditSpark(habit) {
+    const el = document.getElementById("habitEditSpark");
+    if (!el) return;
+    const accent = habitAccentColor(habit);
+    const vals = [];
+    const cursor = new Date(); cursor.setHours(0,0,0,0);
+    for (let i = 13; i >= 0; i--) {
+      const dt = new Date(cursor); dt.setDate(dt.getDate() - i);
+      const v = getCellValue(cellKey(habit.id, dt.getFullYear(), dt.getMonth(), dt.getDate()));
+      vals.push(typeof v === "number" && v > 0 ? v : 0);
+    }
+    const high = Math.max.apply(null, vals.concat([1]));
+    el.innerHTML = vals.map(function (v) {
+      const h = v > 0 ? Math.max(12, Math.round((v / high) * 100)) : 4;
+      return '<i style="height:' + h + '%;background:' + accent + (v > 0 ? "" : ";opacity:.25") + '"></i>';
+    }).join("");
+  }
+  function renderTodayCellButton(habit, y, m, d, rich) {
     const dataKey = habit.id + "|" + y + "|" + m + "|" + d;
     const todayCls = isTodayColumn(y, m, d) ? " col-today" : "";
     if (isDayExcluded(habit, y, m, d)) {
@@ -7991,7 +8137,7 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
       " " +
       (value != null ? cellValueLabel(habit, value) : "empty") +
       '">' +
-      escapeHtml(disp.text) +
+      (rich ? todayTileInnerHtml(habit, disp, y, m, d) : escapeHtml(disp.text)) +
       "</button>"
     );
   }
@@ -8022,6 +8168,12 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
         }
         renderToday();
         toast("Showing on Today");
+      };
+    });
+    root.querySelectorAll("[data-habit-name-edit]").forEach(function (btn) {
+      btn.onclick = function (e) {
+        e.stopPropagation();
+        openHabitEdit(btn.getAttribute("data-habit-name-edit"));
       };
     });
     root.querySelectorAll(".cell[data-today]").forEach(function (btn) {
@@ -8077,11 +8229,21 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
       const habits = getTodayHabitsForCategory(cat.id);
       if (!habits.length) return;
       any = true;
-      gridHtml += '<div class="today-cat-head">' + escapeHtml(cat.label) + "</div>";
+      const accent = categoryAccentColor(cat.id);
+      const logged = habits.filter(function (h) {
+        return isCellFilled(h, getCellValue(cellKey(h.id, parts.y, parts.m, parts.d)));
+      }).length;
+      gridHtml +=
+        '<section class="today-cat-section" data-cat-section="' + escapeHtml(cat.id) +
+        '" style="background:' + accent + '14;border-color:' + accent + '59;border-left-color:' + accent + '">';
+      gridHtml +=
+        '<div class="today-cat-head"><span class="today-cat-chip" style="background:' + accent + '">' +
+        escapeHtml(cat.label) + '</span><span class="today-cat-count">' + logged + "/" + habits.length + " logged</span></div>";
+      gridHtml += '<div class="today-cat-grid">';
       habits.forEach(function (habit) {
         gridHtml += '<div class="today-tile" data-habit-card="' + escapeHtml(habit.id) + '">';
         gridHtml += '<div class="today-cell-wrap">';
-        gridHtml += renderTodayCellButton(habit, parts.y, parts.m, parts.d);
+        gridHtml += renderTodayCellButton(habit, parts.y, parts.m, parts.d, true);
         if (viewingToday && canHideFromToday(habit)) {
           gridHtml +=
             '<button type="button" class="today-hide-btn" data-today-hide="' +
@@ -8091,9 +8253,12 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
             '">×</button>';
         }
         gridHtml += "</div>";
-        gridHtml += '<span class="today-tile-name">' + todayTileLabelHtml(habit) + "</span>";
+        gridHtml +=
+          '<button type="button" class="today-tile-name" data-habit-name-edit="' + escapeHtml(habit.id) +
+          '" aria-label="Edit ' + escapeHtml(habit.name) + ' settings">' + todayTileLabelHtml(habit) + "</button>";
         gridHtml += "</div>";
       });
+      gridHtml += "</div></section>";
     });
     gridHtml += "</div>";
     if (any) {
@@ -11471,6 +11636,15 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
   document.getElementById("habitEditClose").addEventListener("click", closeHabitEdit);
   document.getElementById("habitEditBackdrop").addEventListener("click", closeHabitEdit);
   document.getElementById("habitEditSave").addEventListener("click", saveHabitEdit);
+  document.getElementById("habitEditFav").addEventListener("click", function () {
+    const on = this.getAttribute("aria-pressed") !== "true";
+    this.setAttribute("aria-pressed", String(on));
+    this.classList.toggle("on", on);
+    this.textContent = on ? "★ Favorite" : "☆ Favorite";
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && habitEditId) closeHabitEdit();
+  });
   document.getElementById("habitEditHide").addEventListener("click", function () {
     if (!habitEditId) return;
     const habit = state.habits.find(function (h) { return h.id === habitEditId; });

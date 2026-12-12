@@ -533,6 +533,7 @@
       if (c.daily != null) h.daily = !!c.daily;
       if (c.unit != null) h.unit = String(c.unit).slice(0, 16);
       if (c.reminder != null) h.reminder = normalizeReminder(c.reminder);
+      if (c.pinned != null) h.pinned = !!c.pinned;
     });
     // ensure categories exist for configured habits
     if (!Array.isArray(store.journal.categories)) store.journal.categories = [];
@@ -1735,7 +1736,7 @@
         var v = lookup(h.id, iso);
         var step = isFinite(+h.step) && +h.step !== 0 ? Math.abs(+h.step) : 1;
         html += '<div class="drow"><i class="dot" style="background:' + esc(habitColor(h)) + '"></i>' +
-          '<span class="nm">' + esc(h.name) + (h.daily !== false ? ' <span class="flag" title="Daily habit">⚑</span>' : "") + (h.reminder ? ' <span class="unit">' + esc(reminderLabel(h.reminder)) + "</span>" : "") + (h.unit ? ' <span class="unit">' + esc(h.unit) + "</span>" : "") + "</span>";
+          '<button type="button" class="nm nm-edit" data-act="habit-edit" data-id="' + esc(h.id) + '" aria-label="Edit ' + esc(h.name) + ' settings">' + (h.pinned ? "★ " : "") + esc(h.name) + (h.daily !== false ? ' <span class="flag" title="Daily habit">⚑</span>' : "") + (h.reminder ? ' <span class="unit">' + esc(reminderLabel(h.reminder)) + "</span>" : "") + (h.unit ? ' <span class="unit">' + esc(h.unit) + "</span>" : "") + "</button>";
         if (h.type === "yesno") {
           html += '<button type="button" class="log-btn check-btn' + (v >= 1 ? " is-on" : "") + '" data-act="log-toggle" data-id="' + esc(h.id) + '" aria-pressed="' + (v >= 1) + '">' + (v >= 1 ? "✓ Done" : (v === 0 ? "✗ No" : "○ Tag")) + "</button>";
         } else {
@@ -1782,6 +1783,7 @@
       '<label class="field"><span>Name</span><input id="ehName" type="text" maxlength="80" value="' + esc(habit.name) + '"></label>' +
       '<label class="field"><span>Category</span><select id="ehCat">' + opts + '</select></label>' +
       '<label class="field"><span>Or new category</span><input id="ehNewCat" type="text" maxlength="40" placeholder="e.g. Morning"></label>' +
+      '<label class="check"><input type="checkbox" id="ehFav"' + (habit.pinned ? " checked" : "") + "> ★ Favorite</label>" +
       '<label class="check"><input type="checkbox" id="ehDaily"' + (habit.daily !== false ? " checked" : "") + "> ⚑ Daily habit (shows in Daily ⚑ filter)</label>" +
       '<label class="field"><span>Daily reminder popup</span><select id="ehReminder">' +
       '<option value=""' + (!habit.reminder ? " selected" : "") + '>Off</option>' +
@@ -1829,7 +1831,7 @@
           var exp = store.expanded.indexOf(h.id) >= 0;
           html += '<div class="' + (h.pinned ? "is-pinned" : "") + '"><div class="hrow-wrap"><button type="button" class="hrow" data-act="toggle-row" data-id="' + esc(h.id) + '" aria-expanded="' + (exp ? "true" : "false") + '">' +
             '<i class="dot" style="background:' + esc(habitColor(h)) + '"></i>' +
-            '<span class="nm">' + esc(h.name) + (h.daily !== false ? ' <span class="flag">⚑</span>' : "") + (h.reminder ? ' <span class="unit">' + esc(reminderLabel(h.reminder)) + "</span>" : "") + "</span>" +
+            '<span class="nm">' + (h.pinned ? "★ " : "") + esc(h.name) + (h.daily !== false ? ' <span class="flag">⚑</span>' : "") + (h.reminder ? ' <span class="unit">' + esc(reminderLabel(h.reminder)) + "</span>" : "") + "</span>" +
             sparkSvg(s.series, habitColor(h)) +
             '<span class="hmeta">' + s.streak + "d · " + esc(formatPct(s.pct)) + " · " + esc(formatValue(h, s.last)) + '</span></button>' +
             '<button type="button" class="row-edit" data-act="habit-edit" data-id="' + esc(h.id) + '" aria-label="Edit ' + esc(h.name) + '">✎</button></div>';
@@ -2483,7 +2485,8 @@
         daily: dailyEl ? !!dailyEl.checked : true,
         step: isFinite(stepVal) && stepVal !== 0 ? Math.abs(stepVal) : 1,
         unit: unitEl ? unitEl.value.trim() : "",
-        reminder: remEl ? normalizeReminder(remEl.value) : ""
+        reminder: remEl ? normalizeReminder(remEl.value) : "",
+        pinned: (function () { var f = document.getElementById("ehFav"); return f ? !!f.checked : !!((findHabit(ui.editHabitId) || {}).pinned); })()
       });
       closeEditSheet(); renderMain({ keepScroll: true }); syncChrome(); toast("Habit saved"); return;
     }

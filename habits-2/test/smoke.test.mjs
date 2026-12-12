@@ -43,7 +43,7 @@ assert(handlers.keydown,'esc handler');
 // navigation traps: expand close fixed + backdrop + esc in source/css
 assert(src.includes('data-act="chart-close"')&&src.includes('closeExpand'),'close expand');
 assert(css.includes('.chart-close{position:sticky'),'fixed close');
-assert(html.includes('habits-2-v5')&&html.includes('?v=5'),'version bump'); assert(html.includes('data-view="daily"'),'daily tab');
+assert(html.includes('habits-2-v6')&&html.includes('?v=6'),'version bump'); assert(html.includes('data-view="daily"'),'daily tab');
 console.log('smoke ok: points',pts.length,'span',Math.min(...pts),'-',Math.max(...pts),'ylabels',ylabels.join(','));
 
 // v3: stacked % bars (each series % of own high, then stacked -> axis >100, scrub % + raw)
@@ -150,3 +150,16 @@ assert(src.includes('ehReminder')&&src.includes('Morning — first 3 opens')&&sr
 assert(src.includes('inputmode="decimal"')&&src.includes('inputmode="numeric"'),'ios pads');
 assert(css.includes('.prompt-row{')&&css.includes('minmax(0,1fr)')&&css.includes('.pad-grid{'),'tight css');
 console.log('v5 ok: prompt opens/night, hide/logged close-out, number+time pads');
+
+// v6: tap name in Daily opens settings, favorite via config overlay
+H.updateHabitConfig('pu',{pinned:true,category:'fitness'});
+assert(st.habitConfig.pu.pinned===true&&st.journal.habits.find(h=>h.id==='pu').pinned===true,'favorite config round-trip');
+const daily6=H.dailyHtml();
+assert(daily6.includes('nm-edit')&&daily6.includes('data-act="habit-edit"'),'daily name tap edit');
+assert(daily6.includes('★'),'favorite star in daily');
+assert(H.rowsHtml().includes('★'),'favorite star in rows');
+assert(src.includes('ehFav')&&src.includes('c.pinned'),'edit sheet favorite + overlay');
+assert(css.includes('.nm-edit'),'nm-edit css');
+H.updateHabitConfig('pu',{pinned:false});
+assert(st.journal.habits.find(h=>h.id==='pu').pinned===false,'unfavorite');
+console.log('v6 ok: daily tap-name settings, favorite overlay + stars');

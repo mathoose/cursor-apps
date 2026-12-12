@@ -600,3 +600,7 @@ body.no-data main {
 .pad-key.pad-act{font-size:1rem;color:var(--muted)}
 .pad-panel .form-actions .solid-btn{min-height:40px}
 @media (max-width:380px){.prompt-val{min-width:52px}.prompt-check{min-width:64px}.pad-key{min-height:48px}}
+
+/* v6 tap-name settings */
+.drow .nm-edit{background:none;border:0;padding:2px 0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drow .nm-edit:active{text-decoration:underline}
