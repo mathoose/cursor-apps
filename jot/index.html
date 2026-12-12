@@ -10,11 +10,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)" />
-  <!-- build: jot-v3 -->
+  <!-- build: jot-v4 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <header class="app-header">
@@ -138,16 +138,19 @@
 
   <div id="itemSheet" class="sheet" hidden>
     <button type="button" class="sheet-backdrop" data-close-sheet aria-label="Close"></button>
+    <button type="button" class="sheet-close" data-close-sheet aria-label="Close">✕</button>
     <div class="sheet-card" id="itemSheetBody" role="dialog" aria-modal="true" aria-label="Edit"></div>
   </div>
 
   <div id="noteSheet" class="sheet" hidden>
     <button type="button" class="sheet-backdrop" data-close-sheet aria-label="Close"></button>
+    <button type="button" class="sheet-close" data-close-sheet aria-label="Close">✕</button>
     <div class="sheet-card" id="noteSheetBody" role="dialog" aria-modal="true" aria-label="Edit"></div>
   </div>
 
   <div id="settingsSheet" class="sheet" hidden>
     <button type="button" class="sheet-backdrop" data-close-sheet aria-label="Close"></button>
+    <button type="button" class="sheet-close" data-close-sheet aria-label="Close">✕</button>
     <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
       <div class="sheet-handle"></div>
       <h2 id="settingsTitle">Settings</h2>
@@ -225,9 +228,9 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="logic.js?v=3"></script>
+  <script src="logic.js?v=4"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
