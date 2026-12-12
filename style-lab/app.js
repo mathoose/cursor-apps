@@ -1,12 +1,19 @@
 (function () {
   var KEY = "style-lab-v1";
+  // Habits 2.0 (habits-2/styles.css): warm paper, terracotta, system, max-tight, square chips
+  var HABITS2_COLORS = { paper: "#f4ebe3", surface: "#fffaf6", ink: "#2c1c12", muted: "#7a6456", accent: "#c2410c", chart: "#ff8a3d" };
   var BASE = {
     paper: "warm",
     accent: "terracotta",
     density: "max",
     graph: "line",
     picture: "icon",
-    corners: "soft",
+    corners: "small",
+    cornerPx: 8,
+    chipShape: "square",
+    chipSize: "s",
+    starter: "habits2",
+    colors: Object.assign({}, HABITS2_COLORS),
     type: "system",
     motion: "press",
     show: "status",
@@ -538,7 +545,7 @@
     }
   };
   var order = ["habit", "event", "pack"];
-  var KEYS = GROUPS.map(function (group) { return group.id; }).concat(["start", "idea", "hallmark"]);
+  var KEYS = GROUPS.map(function (group) { return group.id; }).concat(["start", "idea", "hallmark", "cornerPx", "chipShape", "chipSize", "starter"]);
   var THEME_SEEDS = [
     { id: "theme-current", name: "Current", paper: "warm", accent: "terracotta", density: "cozy", picture: "icon", corners: "soft", type: "system", motion: "press", show: "status", spring: "still", lift: "soft", start: "phone", idea: "", hallmark: "" },
     { id: "theme-ink", name: "Ink", paper: "white", accent: "ink", density: "tight", picture: "none", corners: "sharp", type: "condensed", motion: "press", show: "lines", spring: "still", lift: "none", start: "phone", idea: "", hallmark: "" },
@@ -555,6 +562,7 @@
   if (seededThemes || droppedSplit) persist();
   var copyTimer = 0;
   var round = 0;
+  var starterPage = 0;
 
   var sample = document.getElementById("sample");
   var shiftEl = document.getElementById("shift");
@@ -565,25 +573,10 @@
   var lookName = document.getElementById("lookName") || document.getElementById("themeName");
 
   buildBubbles();
-  buildGuides();
-  buildIdeas();
-  buildHallGenres();
-  showRoundOf(state.current.start);
-  showHallOf(state.current.hallmark);
-  document.getElementById("threadsBase").addEventListener("click", function () {
-    applyGuide("threads");
-  });
-  document.getElementById("moreGuides").addEventListener("click", function () {
-    round = (round + 1) % ROUNDS.length;
-    buildGuides();
-    renderGuides();
-  });
-  document.getElementById("moreHall").addEventListener("click", function () {
-    var genre = hallGenre();
-    hallUI.page = (hallUI.page + 1) % hallPageCount(genre);
-    buildHall();
-    renderHall();
-  });
+  buildEdit();
+  buildStarters();
+  document.getElementById("starterPrev").addEventListener("click", function () { starterPage = (starterPage + starterPageCount() - 1) % starterPageCount(); buildStarters(); });
+  document.getElementById("starterNext").addEventListener("click", function () { starterPage = (starterPage + 1) % starterPageCount(); buildStarters(); });
   document.getElementById("sampleRange").addEventListener("input", function (event) {
     document.getElementById("sliderValue").textContent = event.target.value;
   });
@@ -681,6 +674,7 @@
   function buildBubbles() {
     var root = document.getElementById("bubbleRows");
     GROUPS.forEach(function (group) {
+      if (["paper","accent","density","graph","corners","type"].indexOf(group.id) >= 0) return; // Edit section covers these
       var section = document.createElement("section");
       section.className = "bubble-row";
       var title = document.createElement("h2");
@@ -710,6 +704,8 @@
         if (id === "guide" || id === "theme") button.hidden = true;
         button.addEventListener("click", function () {
           state.current[group.id] = id;
+          if (group.id === "paper" || group.id === "accent") { state.current.colors = null; state.current.starter = "custom"; }
+          if (group.id === "corners") state.current.cornerPx = { sharp: 0, small: 8, soft: 12, round: 12 }[id];
           settleIdea(state.current);
           state.question = group.id;
           state.updatedAt = new Date().toISOString();
@@ -759,7 +755,7 @@
         ? theme.paper.phrase + ", " + theme.paper.bgHex + "."
         : theme.label + " accent, " + theme.accent.hex + ".";
     }
-    document.getElementById("choiceNote").textContent = note ? group.label + ". " + note : "";
+    var cn = document.getElementById("choiceNote"); if (cn) cn.textContent = note ? group.label + ". " + note : "";
   }
 
   function buildGuides() {
@@ -834,19 +830,12 @@
   }
 
   function applyGuide(id) {
-    var guide = GUIDES[id];
-    state.current.start = id;
-    state.current.hallmark = "";
-    state.current.paper = "guide";
-    state.current.accent = "guide";
-    state.current.idea = "";
-    Object.keys(guide.look).forEach(function (key) {
-      state.current[key] = guide.look[key];
-    });
-    state.question = "paper";
-    state.updatedAt = new Date().toISOString();
-    persist();
-    render();
+    var guide = GUIDES[id]; if (!guide) return;
+    state.current.start = id; state.current.hallmark = ""; state.current.idea = "";
+    state.current.paper = "guide"; state.current.accent = "guide";
+    state.current.type = guide.look.type; state.current.starter = "guide:" + id;
+    state.current.colors = { paper: guide.paper.bg, surface: guide.paper.surface, ink: guide.paper.ink, muted: guide.paper.muted, accent: guide.accent.hex, chart: (state.current.colors && state.current.colors.chart) || guide.accent.hex };
+    state.updatedAt = new Date().toISOString(); persist(); render();
   }
 
   function hallGenre() {
@@ -975,21 +964,12 @@
   }
 
   function applyHallmark(slug) {
-    var theme = HALLMARK_CATALOG.themes[slug];
-    if (!theme) return;
-    state.current.hallmark = slug;
-    state.current.start = "phone";
-    state.current.paper = "theme";
-    state.current.accent = "theme";
-    state.current.idea = "";
-    Object.keys(theme.look).forEach(function (key) {
-      state.current[key] = theme.look[key];
-    });
-    state.question = "paper";
-    state.updatedAt = new Date().toISOString();
-    showHallOf(slug);
-    persist();
-    render();
+    var theme = HALLMARK_CATALOG.themes[slug]; if (!theme) return;
+    state.current.hallmark = slug; state.current.start = "phone"; state.current.idea = "";
+    state.current.paper = "theme"; state.current.accent = "theme";
+    state.current.type = theme.look.type; state.current.starter = "hall:" + slug;
+    state.current.colors = { paper: theme.paper.bgHex, surface: theme.paper.surfaceHex, ink: theme.paper.inkHex, muted: theme.paper.mutedHex, accent: theme.accent.hex, chart: (state.current.colors && state.current.colors.chart) || theme.accent.hex };
+    state.updatedAt = new Date().toISOString(); persist(); render();
   }
 
   function syncThemeFont(theme, useFace) {
@@ -1097,7 +1077,8 @@
     Object.keys(idea.patch).forEach(function (key) {
       state.current[key] = idea.patch[key];
     });
-    state.current.idea = id;
+    state.current.idea = id; state.current.starter = "idea:" + id; state.current.colors = null;
+    state.current.colors = resolvedColors(state.current);
     state.question = Object.keys(idea.patch)[0];
     state.updatedAt = new Date().toISOString();
     persist();
@@ -1139,6 +1120,10 @@
   }
 
   function paperOf(current) {
+    if (current.colors && current.colors.paper) {
+      var c = current.colors;
+      return withHex({ label: "Custom", phrase: "custom paper", bg: c.paper, surface: c.surface, ink: c.ink, muted: c.muted, border: c.muted });
+    }
     var theme = themeOf(current);
     if (current.paper === "theme" && theme) return withHex(theme.paper);
     var guide = guideOf(current);
@@ -1150,6 +1135,12 @@
   }
 
   function accentOf(current) {
+    if (current.colors && current.colors.accent) {
+      var c = current.colors;
+      return { label: "Custom", phrase: "custom accent", hex: c.accent, hexDisplay: c.accent,
+        soft: "color-mix(in srgb, " + c.accent + " 18%, " + c.paper + ")",
+        on: luminance(c.accent) > 0.35 ? "#1a120c" : "#ffffff", text: c.accent };
+    }
     var theme = themeOf(current);
     var paper = paperOf(current);
     if (current.accent === "theme" && theme) {
@@ -1230,6 +1221,7 @@
   }
 
   function radiusOf(current) {
+    if (typeof current.cornerPx === "number") return current.cornerPx + "px";
     var theme = themeOf(current);
     if (theme && current.corners === theme.look.corners) return theme.radius;
     return CORNERS[current.corners].px;
@@ -1279,16 +1271,10 @@
     if (!idea || !patchMatches(target, idea)) target.idea = "";
   }
 
-  function sameAsBase(current) {
-    return KEYS.every(function (key) {
-      return current[key] === BASE[key];
-    });
-  }
-
+  function sameAsBase(current) { return sameLook(current, BASE); }
   function sameLook(a, b) {
-    return KEYS.every(function (key) {
-      return a[key] === b[key];
-    });
+    return KEYS.every(function (key) { return a[key] === b[key]; }) &&
+      JSON.stringify(a.colors || null) === JSON.stringify(b.colors || null);
   }
 
   function differences(current) {
@@ -1392,7 +1378,10 @@
       colorLines("border", paper.border, paper.borderHex) +
       colorLines("accent", accent.oklch || accent.hex, accent.hexDisplay || accent.hex) +
       "on-accent " + accent.on + "\n" +
+      "chart " + ((current.colors && current.colors.chart) || accent.hexDisplay || accent.hex) + "\n" +
       "radius " + radiusOf(current) + "\n" +
+      "chips " + current.chipShape + " " + current.chipSize + "\n" +
+      "starter " + (current.starter || "custom") + "\n" +
       "density " + current.density + "\n" +
       "graph " + current.graph + "\n" +
       "picture " + current.picture + "\n" +
@@ -1496,29 +1485,24 @@
     sample.style.setProperty("--on-accent", accent.on);
     sample.style.setProperty("--accent-text", accent.text);
     sample.style.setProperty("--radius", radiusOf(current));
+    sample.style.setProperty("--chart", (current.colors && current.colors.chart) || accent.hex);
+    sample.style.setProperty("--chip-radius", current.chipShape === "soft" ? "8px" : "3px");
+    sample.style.setProperty("--chip-h", current.chipSize === "m" ? "34px" : "27px");
     sample.style.setProperty("--card-shadow", shadowOf(current));
     sample.dataset.scheme = luminance(paper.inkHex) > 0.62 ? "dark" : "light";
+    var theme0 = themeOf(current);
+    syncThemeFont(theme0, !!(theme0 && current.type === theme0.look.type));
     var apSkin = document.getElementById("appPreviewSkin");
     if (apSkin) {
       ["paper","accent","density","graph","picture","corners","type","motion","show","spring","lift","scheme"].forEach(function (k) { apSkin.dataset[k] = sample.dataset[k]; });
-      ["--bg","--surface","--ink","--muted","--border","--accent","--accent-soft","--on-accent","--accent-text","--radius","--card-shadow"].forEach(function (n) { apSkin.style.setProperty(n, sample.style.getPropertyValue(n)); });
+      ["--bg","--surface","--ink","--muted","--border","--accent","--accent-soft","--on-accent","--accent-text","--radius","--card-shadow","--chart","--chip-radius","--chip-h"].forEach(function (n) { apSkin.style.setProperty(n, sample.style.getPropertyValue(n)); });
       apSkin.style.fontFamily = sample.style.fontFamily || "";
     }
-    var theme = themeOf(current);
-    syncThemeFont(theme, !!(theme && current.type === theme.look.type));
 
-    if (sameAsBase(current)) {
-      shiftEl.textContent = "This is the style your phone apps already use.";
-    } else {
-      shiftEl.textContent = "Different from your phone apps: " + differences(current).join(", ") + ".";
-    }
-    sentenceEl.textContent = sentenceFor(current);
-    tokensEl.textContent = tokenLine(current);
 
     renderChoices();
-    renderGuides();
-    renderIdeas();
-    renderHall();
+    renderStarters();
+    renderEdit();
 
     renderList();
     renderLooks();
@@ -1529,8 +1513,7 @@
 
   function applyLook(look) {
     KEYS.forEach(function (key) { state.current[key] = look[key]; });
-    showRoundOf(look.start);
-    showHallOf(look.hallmark);
+    state.current.colors = look.colors ? Object.assign({}, look.colors) : null;
     activeThemeId = look.id;
     state.updatedAt = new Date().toISOString();
     persist();
@@ -1556,8 +1539,8 @@
     var phoneChip = document.createElement("button");
     phoneChip.type = "button";
     phoneChip.className = "theme-chip" + (sameAsBase(state.current) ? " is-on" : "");
-    phoneChip.textContent = "Phone apps";
-    phoneChip.addEventListener("click", function () { state.current = Object.assign({}, BASE); activeThemeId = ""; state.updatedAt = new Date().toISOString(); persist(); render(); });
+    phoneChip.textContent = "Habits 2.0";
+    phoneChip.addEventListener("click", function () { state.current = cloneBase(); activeThemeId = ""; state.updatedAt = new Date().toISOString(); persist(); render(); });
     row.appendChild(phoneChip);
     state.looks.forEach(function (look) {
       var button = document.createElement("button");
@@ -1704,9 +1687,9 @@
     var phoneBtn = document.createElement("button");
     phoneBtn.type = "button";
     phoneBtn.className = "look" + (sameAsBase(state.current) ? " is-on" : "");
-    phoneBtn.textContent = "Phone apps";
+    phoneBtn.textContent = "Habits 2.0";
     phoneBtn.addEventListener("click", function () {
-      state.current = Object.assign({}, BASE);
+      state.current = cloneBase();
       state.updatedAt = new Date().toISOString();
       persist();
       render();
@@ -1768,6 +1751,7 @@
       name: name,
       savedAt: new Date().toISOString()
     }, state.current);
+    next.colors = state.current.colors ? Object.assign({}, state.current.colors) : null;
     if (existing) {
       state.looks = state.looks.map(function (look) {
         return look.id === existing.id ? next : look;
@@ -1888,6 +1872,7 @@
     settleHallmark(current, data.current && data.current.hallmark);
     current.idea = data.current && IDEAS[data.current.idea] ? data.current.idea : "";
     settleIdea(current);
+    cleanExtra(current, data.current);
     var legacyLooks = [].concat(Array.isArray(data.looks) ? data.looks : [], Array.isArray(data.themes) ? data.themes : [], Array.isArray(data.savedLooks) ? data.savedLooks : [], Array.isArray(data.styles) ? data.styles : []);
     var looks = legacyLooks.map(function (look) {
       if (!look || typeof look.name !== "string" || !look.name.trim()) return null;
@@ -1903,6 +1888,7 @@
       settleHallmark(clean, look.hallmark);
       clean.idea = IDEAS[look.idea] ? look.idea : "";
       settleIdea(clean);
+      cleanExtra(clean, look);
       return clean.name ? clean : null;
     }).filter(Boolean);
     // v18 one save: dedupe merged themes/looks by name, newest wins, no data loss
@@ -1928,6 +1914,7 @@
         settleHallmark(clean, seed.hallmark);
         clean.idea = IDEAS[seed.idea] ? seed.idea : "";
         settleIdea(clean);
+        cleanExtra(clean, seed);
         return clean;
       });
       looks = seeds.concat(looks).slice(0, 24);
@@ -1965,4 +1952,160 @@
       })()
     };
   }
+  function cloneBase() { var b = Object.assign({}, BASE); b.colors = Object.assign({}, HABITS2_COLORS); return b; }
+  function validHex(v) { return typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v) ? v.toLowerCase() : null; }
+  function cleanExtra(target, src) {
+    src = src || {};
+    if ([0,4,8,12].indexOf(src.cornerPx) >= 0) target.cornerPx = src.cornerPx;
+    else {
+      var th = themeOf(target), r = th ? parseInt(th.radius, 10) : NaN;
+      target.cornerPx = isFinite(r) ? (r === 0 ? 0 : r <= 6 ? 4 : r <= 10 ? 8 : 12)
+        : ({ sharp:0, small:8, soft:12, round:12 }[target.corners] != null ? { sharp:0, small:8, soft:12, round:12 }[target.corners] : 8);
+    }
+    target.chipShape = src.chipShape === "soft" ? "soft" : "square";
+    target.chipSize = src.chipSize === "m" ? "m" : "s";
+    target.starter = typeof src.starter === "string" ? src.starter.slice(0, 60) : "custom";
+    var c = src.colors, out = null;
+    if (c && typeof c === "object") {
+      out = {};
+      ["paper","surface","ink","muted","accent","chart"].forEach(function (k) { out[k] = validHex(c[k]); });
+      if (!out.paper || !out.accent) out = null;
+      else { out.surface = out.surface || out.paper; out.ink = out.ink || "#111111"; out.muted = out.muted || out.ink; out.chart = out.chart || out.accent; }
+    }
+    target.colors = out;
+  }
+  function resolvedColors(current) {
+    var p = paperOf(current), a = accentOf(current);
+    return { paper: validHex(p.bgHex) || "#f4ebe3", surface: validHex(p.surfaceHex) || "#fffaf6",
+      ink: validHex(p.inkHex) || "#2c1c12", muted: validHex(p.mutedHex) || "#7a6456",
+      accent: validHex(a.hexDisplay || a.hex) || "#c2410c",
+      chart: (current.colors && validHex(current.colors.chart)) || validHex(a.hexDisplay || a.hex) || "#ff8a3d" };
+  }
+  var COLOR_FIELDS = [["paper","Paper"],["surface","Surface"],["ink","Ink"],["muted","Muted"],["accent","Accent"],["chart","Chart"]];
+  function buildEdit() {
+    var rows = document.getElementById("colorRows"); if (!rows) return;
+    COLOR_FIELDS.forEach(function (f) {
+      var row = document.createElement("label"); row.className = "color-row";
+      var name = document.createElement("span"); name.textContent = f[1];
+      var picker = document.createElement("input"); picker.type = "color"; picker.dataset.color = f[0];
+      picker.setAttribute("aria-label", f[1] + " color");
+      var hex = document.createElement("input"); hex.type = "text"; hex.dataset.hex = f[0];
+      hex.maxLength = 7; hex.spellcheck = false; hex.setAttribute("aria-label", f[1] + " hex");
+      function setColor(v) {
+        v = validHex(v); if (!v) return;
+        if (!state.current.colors) state.current.colors = resolvedColors(state.current);
+        state.current.colors[f[0]] = v; state.current.starter = "custom";
+        state.updatedAt = new Date().toISOString(); persist(); render();
+      }
+      picker.addEventListener("input", function () { setColor(picker.value); });
+      hex.addEventListener("change", function () { setColor(hex.value.charAt(0) === "#" ? hex.value : "#" + hex.value); });
+      row.appendChild(name); row.appendChild(picker); row.appendChild(hex); rows.appendChild(row);
+    });
+    var ctl = document.getElementById("editControls"); if (!ctl) return;
+    var groups = [
+      ["Tightness", "density", [["max","Max-tight"],["tight","Tight"],["cozy","Cozy"]]],
+      ["Corners", "cornerPx", [[0,"0"],[4,"4"],[8,"8"],[12,"12"]]],
+      ["Chips", "chipShape", [["square","Square"],["soft","Soft"]]],
+      ["Chip size", "chipSize", [["s","S"],["m","M"]]],
+      ["Font", "type", [["system","System"],["serif","Serif"],["rounded","Rounded"],["mono","Mono"],["condensed","Condensed"]]],
+      ["Graph", "graph", [["line","Line"],["bars","Bars"],["dots","Dots"],["area","Area"]]]
+    ];
+    groups.forEach(function (g) {
+      var row = document.createElement("div"); row.className = "ctl-row";
+      var name = document.createElement("span"); name.className = "ctl-name"; name.textContent = g[0]; row.appendChild(name);
+      g[2].forEach(function (opt) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "ctl-chip";
+        b.dataset.ctl = g[1]; b.dataset.value = String(opt[0]); b.textContent = opt[1];
+        if (g[1] === "type") b.style.fontFamily = FONTS[opt[0]];
+        b.addEventListener("click", function () {
+          state.current[g[1]] = g[1] === "cornerPx" ? opt[0] : opt[0];
+          if (g[1] === "cornerPx") state.current.corners = opt[0] === 0 ? "sharp" : opt[0] <= 8 ? "small" : "soft";
+          state.updatedAt = new Date().toISOString(); persist(); render();
+        });
+        row.appendChild(b);
+      });
+      ctl.appendChild(row);
+    });
+  }
+  function renderEdit() {
+    var colors = resolvedColors(state.current);
+    document.querySelectorAll("[data-color]").forEach(function (input) {
+      if (document.activeElement !== input) input.value = colors[input.dataset.color];
+    });
+    document.querySelectorAll("[data-hex]").forEach(function (input) {
+      if (document.activeElement !== input) input.value = colors[input.dataset.hex];
+    });
+    document.querySelectorAll(".ctl-chip").forEach(function (b) {
+      var on = String(state.current[b.dataset.ctl]) === b.dataset.value;
+      b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  function starterList() {
+    var list = [{ id: "habits2", label: "Habits 2.0", font: FONTS.system, colors: HABITS2_COLORS,
+      apply: function () { state.current = cloneBase(); } }];
+    Object.keys(GUIDES).forEach(function (id) {
+      var g = GUIDES[id];
+      list.push({ id: "guide:" + id, label: g.label, font: FONTS[g.look.type],
+        colors: { paper: g.paper.bg, surface: g.paper.surface, ink: g.paper.ink, accent: g.accent.hex },
+        apply: function () { applyGuide(id); } });
+    });
+    Object.keys(IDEAS).forEach(function (id) {
+      var skin = id === "sage" ? PAPERS.sage : id === "lamp" ? PAPERS.warm : PAPERS.white;
+      list.push({ id: "idea:" + id, label: IDEAS[id].label, font: FONTS.system,
+        colors: { paper: skin.bg, surface: skin.surface, ink: skin.ink, accent: id === "orange" ? ACCENTS.orange.hex : ACCENTS.terracotta.hex },
+        apply: function () { applyIdea(id); } });
+    });
+    if (typeof HALLMARK_CATALOG !== "undefined") {
+      HALLMARK_CATALOG.genres.forEach(function (genre) {
+        genre.themes.forEach(function (slug) {
+          var t = HALLMARK_CATALOG.themes[slug]; if (!t) return;
+          list.push({ id: "hall:" + slug, label: t.label, font: t.font,
+            colors: { paper: t.paper.bgHex, surface: t.paper.surfaceHex, ink: t.paper.inkHex, accent: t.accent.hex },
+            apply: function () { applyHallmark(slug); } });
+        });
+      });
+    }
+    return list;
+  }
+  var STARTER_PAGE = 12;
+  function starterPageCount() { return Math.max(1, Math.ceil(starterList().length / STARTER_PAGE)); }
+  function buildStarters() {
+    var grid = document.getElementById("starterGrid"); if (!grid) return;
+    var list = starterList();
+    if (starterPage >= starterPageCount()) starterPage = 0;
+    grid.textContent = "";
+    list.slice(starterPage * STARTER_PAGE, starterPage * STARTER_PAGE + STARTER_PAGE).forEach(function (s) {
+      var tile = document.createElement("button"); tile.type = "button"; tile.className = "starter-tile";
+      tile.dataset.starter = s.id; tile.setAttribute("role", "radio"); tile.setAttribute("aria-label", s.label + " starter");
+      tile.style.background = s.colors.paper; tile.style.color = s.colors.ink; tile.style.fontFamily = s.font;
+      var name = document.createElement("strong"); name.textContent = s.label; tile.appendChild(name);
+      var bars = document.createElement("span"); bars.className = "starter-bars";
+      [s.colors.surface, s.colors.ink, s.colors.accent, s.colors.chart || s.colors.accent].forEach(function (c) {
+        var i = document.createElement("i"); i.style.background = c; bars.appendChild(i);
+      });
+      tile.appendChild(bars);
+      tile.addEventListener("click", function () {
+        s.apply(); state.updatedAt = new Date().toISOString(); persist(); render();
+      });
+      grid.appendChild(tile);
+    });
+    document.getElementById("starterCount").textContent = (starterPage + 1) + "/" + starterPageCount();
+    var dots = document.getElementById("starterDots"); dots.textContent = "";
+    for (var p = 0; p < starterPageCount(); p++) {
+      (function (page) {
+        var d = document.createElement("button"); d.type = "button"; d.className = "starter-dot" + (page === starterPage ? " is-on" : "");
+        d.setAttribute("aria-label", "Starter page " + (page + 1));
+        d.addEventListener("click", function () { starterPage = page; buildStarters(); renderStarters(); });
+        dots.appendChild(d);
+      })(p);
+    }
+    renderStarters();
+  }
+  function renderStarters() {
+    document.querySelectorAll(".starter-tile").forEach(function (tile) {
+      var on = tile.dataset.starter === state.current.starter;
+      tile.classList.toggle("is-on", on); tile.setAttribute("aria-checked", on ? "true" : "false");
+    });
+  }
+
 })();

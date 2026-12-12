@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v18 -->
+  <!-- build: style-lab-v19 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=18" />
+  <link rel="stylesheet" href="styles.css?v=19" />
 </head>
 <body>
   <header class="top">
@@ -22,7 +22,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
       <div class="titles">
-        <h1>Style Lab <span id="labVersion" class="lab-version">v18</span></h1>
+        <h1>Style Lab <span id="labVersion" class="lab-version">v19</span></h1>
         <p class="sub">View first. Tap ☰ Changes to edit.</p><button type="button" id="sidebarToggle" class="sidebar-toggle">☰ Changes</button>
       </div>
     </div>
@@ -32,7 +32,7 @@
 
     <section class="app-previews" aria-label="App design previews">
       <div class="principles" aria-label="Locked principles"><b>🔒 Always</b><span>Minimal empty space</span><span>Tight rows</span><span>Max info in one place</span><span>No round bubbles</span><span>Top/bottom never cover content</span></div>
-      <div class="ap-head"><h2>App previews</h2><span>this style plotting each app · ♥/💬 any part</span></div>
+      <div class="ap-head"><h2>Apps</h2><span>♥/💬 any part</span></div>
       <div class="ap-tabs" role="tablist" aria-label="Preview app">
         <button type="button" role="tab" data-ap-tab="habits" aria-selected="true">Habits</button>
         <button type="button" role="tab" data-ap-tab="dates" aria-selected="false">Dates</button>
@@ -89,7 +89,7 @@
           <button type="button" id="themeDelete">Delete</button>
         </div>
       </div>
-      <p class="fine one-save-note">One save for everything: font, colors, density, corners, graphs. No separate theme vs look.</p><div id="themeRow" class="theme-row" role="list" aria-label="My saved styles"></div>
+      <div id="themeRow" class="theme-row" role="list" aria-label="My saved styles"></div>
       <form id="themeForm" class="save-form" autocomplete="off">
         <label class="sr-only" for="themeName">Style name</label>
         <input id="themeName" type="text" maxlength="40" placeholder="Name this style" enterkeyhint="done" />
@@ -97,41 +97,23 @@
       </form>
     </section>
 
-    <section class="threads" aria-labelledby="threadsTitle">
-      <h2 id="threadsTitle">From Design Threads</h2>
-      <button type="button" id="threadsBase" class="threads-base" aria-pressed="false">
-        <span class="threads-preview" aria-hidden="true">
-          <span class="threads-name">Design Threads</span>
-          <span class="threads-pill">Open</span>
-        </span>
-        <span class="threads-copy">
-          <strong>Use the search as the start</strong>
-          <span>White page, black pill, gray dates.</span>
-        </span>
-      </button>
-      <p class="note">A start, not a lock. <a class="guide-link" href="https://www.threads.com/search?serp_type=community_feed_attachment&amp;q=Design%20Threads" target="_blank" rel="noopener">Open the search</a></p>
-      <h3 id="ideaTitle" class="idea-kicker">One-off ideas</h3>
-      <div id="ideaGrid" class="guide-grid" role="group" aria-labelledby="ideaTitle"></div>
-      <p class="note"><span id="ideaNote"></span> <a id="ideaLink" class="guide-link" target="_blank" rel="noopener" hidden>See the post</a></p>
+    <section class="edit" aria-labelledby="editTitle">
+      <h2 id="editTitle">Edit</h2>
+      <div id="colorRows" class="color-rows"></div>
+      <div id="editControls" class="edit-controls"></div>
     </section>
 
-    <section class="start" aria-labelledby="startTitle">
+    <section class="starters" aria-labelledby="starterTitle">
       <div class="start-head">
-        <h2 id="startTitle">Start from a style guide <span id="guideCount" class="start-count"></span></h2>
-        <button type="button" id="moreGuides" class="more">Show 4 more</button>
+        <h2 id="starterTitle">Starters</h2>
+        <div class="starter-pager">
+          <button type="button" id="starterPrev" aria-label="Previous 12 starters">←</button>
+          <span id="starterCount"></span>
+          <button type="button" id="starterNext" aria-label="Next 12 starters">→</button>
+        </div>
       </div>
-      <div id="guideGrid" class="guide-grid" role="radiogroup" aria-labelledby="startTitle"></div>
-      <p class="note"><span id="guideNote"></span> <a id="guideLink" class="guide-link" target="_blank" rel="noopener" hidden>Read the guide</a></p>
-    </section>
-
-    <section class="start hallmark" aria-labelledby="hallTitle">
-      <div class="start-head">
-        <h2 id="hallTitle">Hallmark <span id="hallCount" class="start-count"></span></h2>
-        <button type="button" id="moreHall" class="more">Show 4 more</button>
-      </div>
-      <div id="hallGenres" class="genre-row" role="group" aria-label="Hallmark groups"></div>
-      <div id="hallGrid" class="guide-grid" role="radiogroup" aria-labelledby="hallTitle"></div>
-      <p class="note"><span id="hallNote"></span> <a id="hallLink" class="guide-link" href="https://www.usehallmark.com/" target="_blank" rel="noopener">Open Hallmark</a></p>
+      <div id="starterGrid" class="starter-grid" role="radiogroup" aria-labelledby="starterTitle"></div>
+      <div id="starterDots" class="starter-dots" aria-label="Starter pages"></div>
     </section>
 
     <div class="studio">
@@ -162,7 +144,6 @@
     </section>
 
     <section class="bubbles" aria-label="Style choices">
-      <p id="choiceNote" class="note"></p>
       <div id="bubbleRows"></div>
     </section>
     </div>
@@ -176,7 +157,6 @@
         </div>
         <a class="my-page-link" href="page/">My page</a>
       </div>
-      <p class="note">Habit log by default, Sep 1–Dec 11. Bench is the other set. Heart a layout, or a part of one.</p>
       <div id="layoutPicker" class="layout-picker" role="radiogroup" aria-label="Layout views"></div>
       <div id="layoutSkin" class="layout-skin">
         <div id="layoutStage" class="layout-stage" tabindex="0" aria-label="Layout preview"></div>
@@ -192,9 +172,6 @@
     </section>
 
     <section class="read" aria-live="polite">
-      <p id="shift" class="shift"></p>
-      <p id="sentence" class="sentence"></p>
-      <p id="tokens" class="tokens"></p>
       <button type="button" class="copy" id="copyBtn">Copy style spec</button>
       <p id="copyStatus" class="status" role="status"></p>
     </section>
@@ -205,11 +182,9 @@
       </aside>
   <script>
   (function(){var main=document.querySelector('main'),side=document.getElementById('sidebar');
-  ['.layouts','.studio'].forEach(function(s){var el=document.querySelector(s);if(el)main.insertBefore(el,main.firstChild);});
-  // studio after layouts
-  var lay=document.querySelector('.layouts'),stu=document.querySelector('.studio');
-  if(lay&&stu)main.insertBefore(stu,lay.nextSibling);
-  ['.mystyles','.threads','.start','.hallmark','.read'].forEach(function(s){document.querySelectorAll(s).forEach(function(el){side.appendChild(el);});});
+  var ap=document.querySelector('.app-previews'),lay=document.querySelector('.layouts'),stu=document.querySelector('.studio');
+  [ap,lay,stu].forEach(function(el){if(el)main.appendChild(el);});
+  ['.mystyles','.edit','.starters','.bubbles','.read'].forEach(function(s){document.querySelectorAll(s).forEach(function(el){side.appendChild(el);});});
   var t=document.getElementById('sidebarToggle'),c=document.getElementById('sidebarClose');
   function setOpen(open){side.hidden=!open;document.body.classList.toggle('changes-open',open);t.setAttribute('aria-expanded',open?'true':'false');}
   t.onclick=function(){setOpen(side.hidden);};
@@ -219,10 +194,10 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="hallmark.js?v=18"></script>
-  <script src="layouts.js?v=18"></script>
-  <script src="habit-views.js?v=18"></script>
-  <script src="app.js?v=18"></script>
+  <script src="hallmark.js?v=19"></script>
+  <script src="layouts.js?v=19"></script>
+  <script src="habit-views.js?v=19"></script>
+  <script src="app.js?v=19"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

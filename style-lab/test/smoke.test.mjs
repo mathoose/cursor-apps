@@ -4,7 +4,7 @@ const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const html=read('style-lab/index.html'),css=read('style-lab/styles.css'),app=read('style-lab/app.js');
 const versions=JSON.parse(read('versions.json'));
 const ver=versions.apps['style-lab'].split(' ')[0];
-assert.equal(ver,'18');
+assert.equal(ver,'19');
 assert.ok(html.includes('style-lab-v'+ver),'build comment matches versions.json');
 for(const m of html.matchAll(/\?v=(\d+)/g)) assert.equal(m[1],ver,'asset cache-bust matches version');
 assert.ok(html.includes('id="labVersion"')&&html.includes("versions.json"),'header version fetched from versions.json');
@@ -37,7 +37,7 @@ for(const w of [320,390]){
 // v18: no example links, rich mocks, comments, one save, principles, graph variants
 assert.ok(!html.includes('Examples:'),'example links removed');
 assert.ok(!html.includes('Saved looks')&&!html.includes('Save theme'),'theme/look split removed');
-assert.ok(html.includes('My styles')&&html.includes('Save style')&&html.includes('One save for everything'),'one save UI');
+assert.ok(html.includes('My styles')&&html.includes('Save style'),'one save UI');
 for(const r of ['Minimal empty space','Tight rows','Max info in one place','No round bubbles','Top/bottom never cover content']) assert.ok(html.includes(r),'principle '+r);
 const mocks=[...html.matchAll(/data-mock="([a-z]+:[a-z]+)"/g)].map(m=>m[1]);
 assert.ok(mocks.length>=17,'mock sections '+mocks.length);
@@ -50,3 +50,21 @@ for(const r of ['GRAPHS','data-graph="bars"','data-graph="dots"','data-graph="ar
 assert.ok(css.includes('grid-template-columns:repeat(6,minmax(0,1fr))'),'6 app tabs one row');
 console.log('style-lab smoke ok',tabs.join(','),mocks.length+' mock sections');
 
+
+// v19: habits2 default, apps first, unified 12 starters, color edit, bubbles/tightness, no paragraphs
+assert.ok(app.includes('HABITS2_COLORS')&&app.includes('#f4ebe3')&&app.includes('#c2410c')&&app.includes('#ff8a3d'),'habits2 palette');
+assert.ok(app.includes('starter: "habits2"')&&app.includes('cloneBase')&&html.includes('Habits 2.0')===false||app.includes('Habits 2.0'),'habits2 starter/reset');
+assert.ok(html.indexOf('app-previews')<html.indexOf('class="layouts"'),'apps before layouts in DOM');
+assert.ok(html.includes("['.mystyles','.edit','.starters','.bubbles','.read']"),'changes order');
+assert.ok(!html.includes('Show 4 more')&&!html.includes('From Design Threads')&&!html.includes('Start from a style guide')&&!html.includes('id="hallGrid"'),'starter sections unified');
+assert.ok(html.includes('id="starterGrid"')&&html.includes('id="starterNext"')&&html.includes('id="starterPrev"')&&html.includes('id="starterDots"'),'starter pager');
+assert.ok(app.includes('STARTER_PAGE = 12')&&app.includes('starterPageCount')&&app.includes('starter-bars'),'12-grid paging');
+assert.ok(app.includes('COLOR_FIELDS')&&app.includes('picker.type = "color"')&&app.includes('dataset.hex'),'per-color picker+hex');
+for(const f of ['"paper","Paper"','"surface","Surface"','"ink","Ink"','"muted","Muted"','"accent","Accent"','"chart","Chart"']) assert.ok(app.includes(f),'color field '+f);
+for(const r of ['"Tightness"','"Max-tight"','"Corners"','"Chips"','"Chip size"','"Font"','"Graph"','cornerPx','chipShape','chipSize','--chip-radius','--chip-h','--chart']) assert.ok((app+css).includes(r),'control '+r);
+assert.ok(css.includes('.app-skin[data-density="max"]{--pad:3px')&&css.includes('.app-skin[data-density="cozy"]{--pad:10px'),'tightness vars');
+assert.ok(!html.includes('id="sentence"')&&!html.includes('id="shift"')&&!html.includes('one-save-note')&&!html.includes('Habit log by default'),'paragraphs killed');
+assert.ok(html.includes('Copy style spec'),'copy spec remains');
+assert.ok(app.includes('cleanExtra')&&app.includes('next.colors = state.current.colors'),'colors saved/cloned');
+for(const w of [320,390]){const panel=w*.58;const tile=(panel-12-6)/3;assert.ok(tile>=52,`starter tile ${tile}px at ${w}`);const tab=(w-12-15)/6;assert.ok(tab>=44,`app tab ${tab}px at ${w}`);}
+console.log('style-lab v19 smoke ok');
