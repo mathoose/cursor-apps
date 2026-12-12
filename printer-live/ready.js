@@ -192,7 +192,7 @@
      source_url, finished_photo_url, instagram_url, tiktok_url), inside
      raw.source / raw.social, or as plain URLs in notes — all are read. */
   var PROJECT_SOURCES = {
-    "milwaukee-paper-towel-holder": {
+    "milwaukee-toilet-paper-holder": {
       platform: "makerworld",
       url: "https://makerworld.com/en/models/3533829-mechanical-style-paper-towel-holder_milwaukee_prin",
       finished_photo_url: "https://makerworld.bblmw.com/makerworld/model/DSM00000003533829/design/7ed67bf723681b6e.png?x-oss-process=image/format,webp",

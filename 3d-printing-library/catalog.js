@@ -23,13 +23,13 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
-        id: "milwaukee-paper-towel-holder",
-        title: "Milwaukee paper towel holder",
-        blurb: "Mechanical style holder by CHEMARK (MakerWorld 3533829), sliced for the Snapmaker U1 in PLA. The model files stay on MakerWorld.",
+        id: "milwaukee-toilet-paper-holder",
+        title: "Milwaukee Toilet Paper Holder",
+        blurb: "Mechanical style toilet paper (roll paper) holder by CHEMARK (MakerWorld 3533829), sliced for the Snapmaker U1 in PLA. The model files stay on MakerWorld. Listed on MakerWorld as \"Mechanical Style Paper Towel Holder\".",
         added: "2026-12-12T00:41:00Z",
-        updated: "2026-12-12T18:35:00-05:00",
+        updated: "2026-12-12T18:50:00-05:00",
         thumb: "box",
-        image: "prints/milwaukee-paper-towel-holder/summary.png",
+        image: "prints/milwaukee-toilet-paper-holder/summary.png",
         imageFit: "contain",
         links: {
           makerworld: "https://makerworld.com/models/3533829"
@@ -37,35 +37,35 @@
         files: [],
         gallery: [
           {
-            src: "prints/milwaukee-paper-towel-holder/summary.png",
-            alt: "Totals for the Milwaukee paper towel holder: 6 hours 34 minutes, 188.87 grams, two plates",
+            src: "prints/milwaukee-toilet-paper-holder/summary.png",
+            alt: "Totals for the Milwaukee Toilet Paper Holder: 6 hours 34 minutes, 188.87 grams, two plates",
             caption: "All plates — time and filament",
             w: 1900,
             h: 820
           },
           {
-            src: "prints/milwaukee-paper-towel-holder/plate1-exterior.jpg",
+            src: "prints/milwaukee-toilet-paper-holder/plate1-exterior.jpg",
             alt: "Plate 1 exterior preview of the red base and two arms with the two red logo discs beside them, 3 hours 38 minutes, 117.19 grams",
             caption: "Plate 1 exterior — base, two arms, and two logo discs",
             w: 2000,
             h: 1983
           },
           {
-            src: "prints/milwaukee-paper-towel-holder/plate1-section.jpg",
+            src: "prints/milwaukee-toilet-paper-holder/plate1-section.jpg",
             alt: "Plate 1 feature-colored cross-sections of the base, arms, and logo discs",
             caption: "Plate 1 cross-section — walls, infill, discs, and supports",
             w: 2000,
             h: 1489
           },
           {
-            src: "prints/milwaukee-paper-towel-holder/plate2-exterior.jpg",
+            src: "prints/milwaukee-toilet-paper-holder/plate2-exterior.jpg",
             alt: "Plate 2 exterior preview of the black tube, caps, and small parts, 2 hours 55 minutes, 71.68 grams",
             caption: "Plate 2 exterior — tube, caps, and small parts",
             w: 2000,
             h: 1983
           },
           {
-            src: "prints/milwaukee-paper-towel-holder/plate2-section.jpg",
+            src: "prints/milwaukee-toilet-paper-holder/plate2-section.jpg",
             alt: "Plate 2 feature-colored cross-sections of the tube and caps",
             caption: "Plate 2 cross-section — walls, infill, and supports",
             w: 2000,
