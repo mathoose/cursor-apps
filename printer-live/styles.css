@@ -823,3 +823,52 @@ dialog.lightbox img {
 .source-badge svg{width:18px;height:18px;color:var(--cyan)}
 .social-logo{display:inline-flex;align-items:center;justify-content:center;width:38px;height:36px;border:1px solid var(--cyan-dim);border-radius:4px;color:var(--ink)}
 .social-logo svg{width:20px;height:20px}
+
+/* v8: squeeze empty space — square photo wells, tight Habits-2.0-style boxes, no overlap */
+.hud{padding:calc(4px + env(safe-area-inset-top,0px)) 8px 0;gap:5px}
+.hud-head{padding:calc(4px + env(safe-area-inset-top,0px)) 8px 0}
+.titles h1{font-size:1.02rem}
+.apps-home-back{width:36px;height:36px;border-radius:4px}
+.filters{gap:4px;margin-top:4px}
+.filters button{min-height:28px;padding:2px 9px;border-radius:4px;font-size:.72rem}
+.panel-scroll{padding:5px 8px 48px}
+.ready-summary{gap:4px;padding:5px 8px 0}
+.stat{min-height:26px;padding:2px 7px;border-radius:4px;display:inline-flex;align-items:center}
+.project-block{margin-bottom:4px}
+.project-head{min-height:38px;padding:4px 8px;gap:6px}
+.project-name{font-size:.92rem;line-height:1.15;min-width:0;overflow-wrap:anywhere}
+.project-body{padding:0 4px 4px}
+.project-source{margin-bottom:4px}
+.finished-photo img{aspect-ratio:16/9}
+.source-links{gap:4px;margin-top:4px}
+.source-badge{min-height:30px;padding:2px 8px;font-size:.74rem}
+.source-badge svg{width:16px;height:16px}
+.social-logo{width:34px;height:30px}
+.ready-card,.part-card,.bin-card{gap:6px;margin-bottom:4px;padding:6px;border-radius:4px}
+.ready-card{grid-template-columns:106px minmax(0,1fr);align-items:start}
+.slice-previews{gap:4px;align-items:start}
+.slice,.slice-empty{aspect-ratio:1/1;min-height:0;padding:0;border-radius:4px}
+.slice img{width:100%;height:100%;object-fit:cover}
+.ready-copy{min-width:0}
+.ready-copy h3{font-size:.82rem;line-height:1.2;overflow-wrap:anywhere}
+.meta{margin-top:2px;line-height:1.3;overflow-wrap:anywhere}
+.badge,.sample{padding:0 5px;border-radius:4px}
+.copy-btn{min-height:26px;padding:2px 8px;margin-left:2px;border-radius:4px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.08);color:#d8fbff;font-size:.68rem;font-weight:750;vertical-align:middle;cursor:pointer}
+.row-actions{gap:4px;margin-top:4px}
+.row-actions button{min-height:28px;padding:2px 8px;font-size:.7rem}
+/* LIVE same patterns */
+.cards{gap:5px}
+.card{gap:6px;padding:6px;border-radius:4px}
+.shot{aspect-ratio:1/1;min-height:0;height:auto;align-self:start;border-radius:4px}
+.slice-previews .slice{aspect-ratio:1/1}
+.feed{padding:6px 6px 2px;border-radius:4px}
+.row{gap:6px;padding:4px 1px;grid-template-columns:36px minmax(0,1fr) auto}
+.thumb,.thumb-empty{width:36px;height:36px;border-radius:4px}
+.bottom-nav{gap:4px;padding:4px 8px calc(4px + env(safe-area-inset-bottom,0px))}
+.bottom-nav button{min-height:40px;border-radius:4px}
+.view-tools button{min-height:36px;min-width:36px;padding:4px 8px;border-radius:4px}
+@media (max-width:360px){
+  .ready-card{grid-template-columns:92px minmax(0,1fr)}
+  .card{grid-template-columns:minmax(0,1fr) 68px}
+  .project-meta{font-size:.58rem}
+}

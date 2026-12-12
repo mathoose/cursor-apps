@@ -184,9 +184,9 @@
           '<div class="ready-copy"><h3>' + esc(row.title || row.file_name || "Untitled") + "</h3>" +
           '<p class="meta">' + sample +
           '<span class="badge" data-status="' + esc(row.status || "") + '">' + esc(row.status || "—") + "</span>" +
-          '<span class="badge">' + esc(printerWord(row.printer)) + "</span></p>" +
-          '<p class="meta">' + esc(mins) + esc(grams) + (row.filament ? " · " + esc(row.filament) : "") + "</p>" +
-          '<div class="row-actions"><button type="button" data-copy="' + esc(copyLine(row)) + '">Copy print request</button></div></div></article>'
+          '<span class="badge">' + esc(printerWord(row.printer)) + "</span>" +
+          '<button type="button" class="copy-btn" data-copy="' + esc(copyLine(row)) + '">Copy print</button></p>' +
+          '<p class="meta">' + esc(mins) + esc(grams) + (row.filament ? " · " + esc(row.filament) : "") + "</p></div></article>'
         );
       }).join("");
       var open = !!state.open[project];

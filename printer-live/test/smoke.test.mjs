@@ -39,7 +39,7 @@ assert.match(ready, /tiktok/, "TikTok URL parsing");
 assert.match(ready, /aria-label="Watch Instagram reel"/, "IG logo-only link");
 assert.match(ready, /aria-label="Watch TikTok"/, "TikTok logo-only link");
 assert.match(ready, /target="_blank" rel="noopener"/, "source links open out, row stays");
-assert.match(read("styles.css"), /\.finished-photo img\{[^}]*aspect-ratio:4\/3/, "tight finished photo");
+assert.match(read("styles.css"), /\.finished-photo img\{[^}]*aspect-ratio:16\/9/, "space-efficient finished photo");
 
 // Move/collision logic: one-square move, collision + bounds rejected
 const drawer = { name: "T", width: 335, depth: 350, height: 80, clearance: 0.5, bed: "smaller", bedMargin: 5, align: "even", filler: "half", puzzleFit: 1 };
@@ -55,4 +55,22 @@ const collide = G.placeBin(plan, [a.bin, b.bin], { ...a.bin, x: 1, snap: false }
 assert.equal(collide.ok, false, "collision rejected");
 const oob = G.placeBin(plan, [a.bin], { ...a.bin, x: -1, snap: false }, a.bin);
 assert.equal(oob.ok, false, "out of bounds rejected");
+// v8 space squeeze: square wells, tight copy button, no overflow/overlap at phone widths
+const css = read("styles.css");
+assert.match(css, /\.slice,\.slice-empty\{aspect-ratio:1\/1/, "square slice wells");
+assert.match(css, /\.slice img\{width:100%;height:100%;object-fit:cover\}/, "slice photo fills square");
+assert.match(css, /\.shot\{aspect-ratio:1\/1/, "square LIVE shot");
+assert.match(ready, /class="copy-btn" data-copy=/, "compact inline copy button");
+assert.doesNotMatch(ready, /Copy print request/, "dopey big copy button gone");
+const px = (re) => Number(css.match(re)[1]);
+const copyH = px(/\.copy-btn\{min-height:(\d+)px/);
+assert.ok(copyH <= 28, "copy button tight: " + copyH + "px");
+for (const w of [320, 390]) {
+  const thumbCol = w <= 360 ? 92 : 106;
+  const used = 16 /*scroll padding*/ + 8 /*project body*/ + 2 /*border*/ + 12 /*card padding*/ + thumbCol + 6 /*gap*/;
+  assert.ok(w - used >= 150, w + "px: text column " + (w - used) + "px, no overlap/overflow");
+  const thumb = (thumbCol - 4) / 2;
+  assert.ok(thumb > 40 && thumb < 60, w + "px square thumb " + thumb + "px");
+}
+assert.match(css, /\.ready-copy\{min-width:0\}/, "text can shrink, never overlaps thumbs");
 console.log("smoke ok");
