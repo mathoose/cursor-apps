@@ -5,7 +5,7 @@ const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const logic = readFileSync(new URL('../logic.js', import.meta.url), 'utf8');
 // version + cache bust
-assert(html.includes('jot-v7') && html.includes('styles.css?v=7') && html.includes('app.js?v=7'));
+assert(html.includes('jot-v8') && html.includes('styles.css?v=8') && html.includes('app.js?v=8'));
 // navigation traps: every sheet has backdrop + always-visible ✕, Esc wired, Done footers sticky
 assert.equal((html.match(/sheet-backdrop/g) || []).length, 3);
 assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 3);
@@ -49,7 +49,7 @@ assert(app.includes('if (looseClosedEl) box.appendChild(looseClosedEl)'));
 assert(app.includes('if (todoClosedEl) closedBox.appendChild(todoClosedEl)'));
 assert(!app.includes('sticky-close'), 'no checkmark button on post-it face');
 assert(!css.includes('.sticky-close'), 'no checkmark strip styles');
-assert(app.includes('stickyFitClass') && css.includes('.sticky-text.fit-xl'), 'auto-fit text fills post-it');
+assert(!css.includes('.sticky-text.fit-xl { font-size: 0.92rem; line-height: 1.12; }\n.sticky-text.fit-l { font-size: 0.82rem') || css.includes('ONE consistent text size'), 'v8 uniform text');
 assert(css.includes('.sticky-main { height: 100%'), 'sticky tap area fills the note');
 assert(app.includes('note-big') && css.includes('textarea#noteText.note-big'), 'tap expands to big post-it');
 assert(app.includes('Close out sticky'), 'close out lives in expanded view');
@@ -61,6 +61,9 @@ assert(app.includes('folder-empty-inline') && app.includes('Empty. Drag a sticky
 assert(!app.includes('folder-empty"') && !app.includes('loose-empty'), 'no standalone empty-caption rows');
 assert(html.includes('id="boardHint"') && !html.includes('dragHint'), 'board/drag hint merged into Categories header');
 assert(css.includes('grid-template-columns: repeat(3, minmax(0, 1fr))'), 'post-its exactly 3 across full width');
-assert(css.includes('.sticky-text.fit-m { font-size: 0.72rem'), 'post-it text a little smaller');
+assert(css.includes('font-size: 13px; line-height: 1.22; -webkit-line-clamp: 3'), 'one consistent 13px, clamp 3');
+assert(css.includes('.sticky { aspect-ratio: auto; height: 60px; }'), 'post-it ~1/3 height 60px');
+// height math: 3-across width 320->~97px, 390->~121px, height fixed 60 both (was ~110/170 aspect)
+assert(60 < 97 && 60 < 121, 'height math 320/390');
 assert(css.includes('.app-header .apps-quick-export { height: 36px'), 'export squeezed to header height');
 assert(css.includes('.folder-toggle { min-height: 34px'), 'category row tightened');

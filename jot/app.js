@@ -504,15 +504,8 @@
 
   // ---- stickies and folders ----
 
-  // Bigger type for short stickies so the words fill the post-it; smaller as text grows.
-  function stickyFitClass(text) {
-    var n = String(text || "").length;
-    if (n <= 18) return "fit-xl";
-    if (n <= 40) return "fit-l";
-    if (n <= 80) return "fit-m";
-    if (n <= 150) return "fit-s";
-    return "fit-xs";
-  }
+  // One consistent text size for every post-it (v8).
+  function stickyFitClass() { return ""; }
 
   function stickyCard(note) {
     return h("div", {
