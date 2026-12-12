@@ -1416,6 +1416,12 @@
     sample.style.setProperty("--radius", radiusOf(current));
     sample.style.setProperty("--card-shadow", shadowOf(current));
     sample.dataset.scheme = luminance(paper.inkHex) > 0.62 ? "dark" : "light";
+    var apSkin = document.getElementById("appPreviewSkin");
+    if (apSkin) {
+      ["paper","accent","density","picture","corners","type","motion","show","spring","lift","scheme"].forEach(function (k) { apSkin.dataset[k] = sample.dataset[k]; });
+      ["--bg","--surface","--ink","--muted","--border","--accent","--accent-soft","--on-accent","--accent-text","--radius","--card-shadow"].forEach(function (n) { apSkin.style.setProperty(n, sample.style.getPropertyValue(n)); });
+      apSkin.style.fontFamily = sample.style.fontFamily || "";
+    }
     var theme = themeOf(current);
     syncThemeFont(theme, !!(theme && current.type === theme.look.type));
 

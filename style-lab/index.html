@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v14 -->
+  <!-- build: style-lab-v16 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=14" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <header class="top">
@@ -22,13 +22,62 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
       <div class="titles">
-        <h1>Style Lab</h1>
+        <h1>Style Lab <span id="labVersion" class="lab-version">v16</span></h1>
         <p class="sub">View first. Tap ☰ Changes to edit.</p><button type="button" id="sidebarToggle" class="sidebar-toggle">☰ Changes</button>
       </div>
     </div>
   </header>
 
   <main>
+
+    <section class="app-previews" aria-label="App design previews">
+      <div class="ap-head"><h2>App previews</h2><span>same style, 5 apps</span></div>
+      <div class="ap-tabs" role="tablist" aria-label="Preview app">
+        <button type="button" role="tab" data-ap-tab="habits" aria-selected="true">Habits</button>
+        <button type="button" role="tab" data-ap-tab="dates" aria-selected="false">Dates</button>
+        <button type="button" role="tab" data-ap-tab="grocery" aria-selected="false">Grocery</button>
+        <button type="button" role="tab" data-ap-tab="steps" aria-selected="false">Steps</button>
+        <button type="button" role="tab" data-ap-tab="printer" aria-selected="false">Printer</button>
+      </div>
+      <div id="appPreviewSkin" class="app-skin">
+        <div class="ap-panel" data-ap-panel="habits">
+          <div class="ap-title"><strong>Today</strong><span>12/34 logged</span></div>
+          <div class="ap-kpis"><div><span>Steps</span><b>37.7k</b></div><div><span>Sleep</span><b>6h21</b></div><div><span>Push-ups</span><b>20</b></div><div><span>Squats</span><b>5</b></div></div>
+          <div class="ap-row"><i></i><span>Push-ups<small>Fitness · daily</small></span><em>20</em><button type="button">+5</button></div>
+          <div class="ap-row"><i></i><span>Night routine<small>Health · daily</small></span><em>✓</em><button type="button">Tag</button></div>
+          <div class="ap-row"><i></i><span>Read before bed<small>Health</small></span><em>—</em><button type="button">Tag</button></div>
+        </div>
+        <div class="ap-panel" data-ap-panel="dates" hidden>
+          <div class="ap-title"><strong>Coffee &amp; Drinks</strong><span>Open now</span></div>
+          <div class="ap-chips"><b>☕ Coffee</b><span>Sweet</span><span>Sit down</span><span>Happy hour</span></div>
+          <div class="ap-map" aria-hidden="true"><i style="left:22%;top:34%"></i><i style="left:58%;top:22%"></i><i style="left:74%;top:62%"></i><i style="left:40%;top:72%"></i></div>
+          <div class="ap-row"><i></i><span>Chapterhouse Café<small>South Philly · 0.4 mi</small></span><em>★</em><button type="button">Open</button></div>
+          <div class="ap-row"><i></i><span>Function Coffee Labs<small>Bella Vista · 0.8 mi</small></span><em>★</em><button type="button">Open</button></div>
+        </div>
+        <div class="ap-panel" data-ap-panel="grocery" hidden>
+          <div class="ap-title"><strong>Grocery Prices</strong><span>14 on sale</span></div>
+          <div class="ap-kpis ap-kpis-2"><div><span>Cheapest</span><b>8.9¢/oz</b></div><div><span>Favorites ↓</span><b>3</b></div></div>
+          <div class="ap-deals">
+            <div class="ap-deal"><div class="ap-photo"></div><span>Chicken breast<small>Acme · thru Tue</small></span><b>$2.49/lb</b></div>
+            <div class="ap-deal"><div class="ap-photo alt"></div><span>Greek yogurt<small>Giant · 32 oz</small></span><b>$3.99</b></div>
+            <div class="ap-deal"><div class="ap-photo"></div><span>Coffee beans<small>ShopRite · 12 oz</small></span><b>$6.49</b></div>
+          </div>
+        </div>
+        <div class="ap-panel" data-ap-panel="steps" hidden>
+          <div class="ap-title"><strong>Fri · Dec 11</strong><span>🏆 6-day streak</span></div>
+          <div class="ap-big">37,719</div>
+          <div class="ap-gauge"><i style="width:100%"></i></div>
+          <div class="ap-chips"><b>Target 37,561</b><span>100%</span><span>✓ beat goal</span></div>
+          <p class="ap-note">Need <b>37,553/day</b> · Dec 12–31 · 20d → 30k avg</p>
+        </div>
+        <div class="ap-panel" data-ap-panel="printer" hidden>
+          <div class="ap-title"><strong>READY</strong><span>3 parts · 3 ready</span></div>
+          <div class="ap-row"><span class="ap-thumb"></span><span>Milwaukee holder, plate 1<small>214.6 min · 115.1 g · PLA red</small></span><em>U1</em><button type="button">Copy</button></div>
+          <div class="ap-row"><span class="ap-thumb alt"></span><span>Milwaukee holder, plate 2<small>175.3 min · 71.7 g · PLA black</small></span><em>U1</em><button type="button">Copy</button></div>
+          <div class="ap-chips"><b>LIVE</b><span>READY</span><span>DRAWER</span></div>
+        </div>
+      </div>
+    </section>
     <section class="themes" aria-labelledby="themeTitle">
       <div class="start-head">
         <h2 id="themeTitle">Themes</h2>
@@ -171,16 +220,16 @@
   ['.themes','.threads','.start','.hallmark','.read','.saves'].forEach(function(s){document.querySelectorAll(s).forEach(function(el){side.appendChild(el);});});
   var t=document.getElementById('sidebarToggle'),c=document.getElementById('sidebarClose');
   t.onclick=function(){side.hidden=!side.hidden;};
-  c.onclick=function(){side.hidden=true;};
+  c.onclick=function(){side.hidden=true;};document.addEventListener('keydown',function(e){if(e.key==='Escape')side.hidden=true;});document.querySelectorAll('[data-ap-tab]').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('[data-ap-tab]').forEach(function(x){x.setAttribute('aria-selected',x===btn?'true':'false');x.classList.toggle('is-on',x===btn);});document.querySelectorAll('[data-ap-panel]').forEach(function(p){p.hidden=p.dataset.apPanel!==btn.dataset.apTab;});try{localStorage.setItem('style-lab-preview-app',btn.dataset.apTab);}catch(e){}};});try{var savedAp=localStorage.getItem('style-lab-preview-app');var savedBtn=savedAp&&document.querySelector('[data-ap-tab="'+savedAp+'"]');if(savedBtn)savedBtn.click();}catch(e){}fetch('../versions.json?'+Date.now()).then(function(r){return r.json();}).then(function(v){var t=v&&v.apps&&v.apps['style-lab'];if(t)document.getElementById('labVersion').textContent='v'+t;}).catch(function(){});
   })();
   </script>
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="hallmark.js?v=14"></script>
-  <script src="layouts.js?v=14"></script>
-  <script src="habit-views.js?v=14"></script>
-  <script src="app.js?v=14"></script>
+  <script src="hallmark.js?v=16"></script>
+  <script src="layouts.js?v=16"></script>
+  <script src="habit-views.js?v=16"></script>
+  <script src="app.js?v=16"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
