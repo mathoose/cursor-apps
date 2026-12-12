@@ -3835,7 +3835,7 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
   let habitJournalVersionText = "v86 · Dec 12, 2026";
-  let layoutMode = "original";
+  let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
   const MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -4228,7 +4228,7 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
 
   function loadLayoutMode() {
     try {
-      if (!localStorage.getItem("habit-layout-original-v91")) { localStorage.setItem("habit-layout-original-v91","1"); localStorage.setItem(LAYOUT_KEY,"original"); layoutMode="original"; }
+      if (!localStorage.getItem("habit-layout-modern-v92")) { localStorage.setItem("habit-layout-modern-v92","1"); localStorage.setItem(LAYOUT_KEY,"modern"); layoutMode="modern"; }
       else { const v = localStorage.getItem(LAYOUT_KEY); if (v === "modern" || v === "original") layoutMode = v; }
     } catch (e) { /* ok */ }
     applyLayoutMode();
@@ -7235,74 +7235,21 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
 
   function buildYearCalendarHtml(habit, interactive) {
     const year = state.year;
-    const tag = interactive ? "button" : "span";
-    let html =
-      '<div class="year-cal-board" role="img" aria-label="' +
-      escapeHtml(habit.name) +
-      " " +
-      year +
-      ' calendar">';
+    let html = '<div class="year-long-grid" role="img" aria-label="' + escapeHtml(habit.name) + " " + year + ' grid" style="display:grid;grid-template-columns:22px repeat(31,1fr);gap:1px;width:100%">';
     for (let m = 0; m < 12; m++) {
+      html += '<span style="font-size:.55rem;align-self:center;opacity:.7">' + MONTHS_FULL[m].slice(0,3) + "</span>";
       const dim = daysInMonth(year, m);
-      const firstDow = (new Date(year, m, 1).getDay() + 6) % 7;
-      html += '<section class="year-cal-month">';
-      html += '<h3 class="year-cal-month-name">' + MONTHS_FULL[m].toUpperCase() + "</h3>";
-      html += '<div class="year-cal-dows" aria-hidden="true">';
-      ["M", "T", "W", "T", "F", "S", "S"].forEach(function (letter) {
-        html += '<span class="year-cal-dow">' + letter + "</span>";
-      });
-      html += "</div><div class=\"year-cal-days\">";
-      for (let i = 0; i < firstDow; i++) {
-        html += '<span class="year-cal-day is-gap" aria-hidden="true"></span>';
-      }
-      for (let d = 1; d <= dim; d++) {
+      for (let d = 1; d <= 31; d++) {
+        if (d > dim) { html += '<span></span>'; continue; }
         const excluded = isDayExcluded(habit, year, m, d);
         const value = excluded ? null : getCellValue(cellKey(habit.id, year, m, d));
         const today = isTodayColumn(year, m, d);
-        const cls =
-          "year-cal-day" +
-          (interactive ? " cell" : "") +
-          (excluded ? " is-skip" : "") +
-          (today ? " is-today" : "");
-        const bg = excluded ? "" : "background:" + yearHeatColor(habit, value) + ";";
-        if (interactive) {
-          const dataKey = habit.id + "|" + year + "|" + m + "|" + d;
-          const counterAttr = usesTapStep(habit) ? ' data-counter="1"' : "";
-          const timeAttr = habit.type === "time" ? ' data-time="1"' : "";
-          html +=
-            "<" +
-            tag +
-            ' type="button" class="' +
-            cls +
-            '" data-key="' +
-            dataKey +
-            '"' +
-            counterAttr +
-            timeAttr +
-            (excluded ? " disabled" : "") +
-            ' style="' +
-            bg +
-            '" aria-label="' +
-            escapeHtml(habit.name) +
-            " " +
-            MONTHS_FULL[m] +
-            " " +
-            d +
-            " " +
-            (excluded ? "skipped" : value != null ? escapeHtml(cellValueLabel(habit, value)) : "empty") +
-            '"></' +
-            tag +
-            ">";
-        } else {
-          html += '<span class="' + cls + '" style="' + bg + '"></span>';
-        }
+        const bg = excluded ? "transparent" : yearHeatColor(habit, value);
+        html += '<span title="' + MONTHS_FULL[m] + " " + d + '" style="aspect-ratio:1;border-radius:2px;background:' + bg + (today ? ";outline:2px solid #f59e0b" : "") + '"></span>';
       }
-      html += "</div></section>";
     }
-    html += "</div>";
-    return html;
+    return html + "</div>";
   }
-
   function buildYearWeekHeatmapHtml(habit) {
     const year = state.year;
     const jan1 = new Date(year, 0, 1);
