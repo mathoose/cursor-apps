@@ -12,6 +12,7 @@
 
   var APP_LABELS = {
     "habit-journal": "Habit Journal",
+    "habits-2": "Habits 2.0",
     "body-journal": "Body Journal",
     "adhd-task-tracker": "Focus",
     "aruba-packing": "Closet Picker",
@@ -141,6 +142,141 @@
     });
     out.sort();
     return out;
+  }
+
+  function cleanHabits2Journal(j) {
+    if (!j || typeof j !== "object" || !Array.isArray(j.habits)) return null;
+    var habits = [];
+    j.habits.forEach(function (h) {
+      if (!h || typeof h !== "object") return;
+      var id = String(h.id || "").slice(0, 80);
+      if (!id) return;
+      var type = h.type === "yesno" || h.type === "number" || h.type === "counter" || h.type === "time" ? h.type : "number";
+      var exclude = [];
+      if (Array.isArray(h.excludeDays)) {
+        h.excludeDays.forEach(function (d) {
+          var n = parseInt(d, 10);
+          if (n >= 0 && n <= 6 && exclude.indexOf(n) < 0) exclude.push(n);
+        });
+      }
+      var out = {
+        id: id,
+        name: String(h.name || "Habit").slice(0, 80),
+        type: type,
+        step: isFinite(+h.step) ? +h.step : 1,
+        category: String(h.category || "general").toLowerCase().slice(0, 40) || "general",
+        pinned: !!h.pinned,
+        hidden: !!h.hidden,
+      };
+      if (/^#[0-9a-fA-F]{6}$/.test(String(h.color || ""))) out.color = String(h.color).toLowerCase();
+      if (type === "yesno") out.excludeDays = exclude;
+      habits.push(out);
+    });
+    if (!habits.length) return null;
+    var cells = {};
+    var notes = {};
+    if (j.cells && typeof j.cells === "object") {
+      Object.keys(j.cells).forEach(function (k) {
+        if (typeof j.cells[k] === "number" && isFinite(j.cells[k])) cells[String(k).slice(0, 120)] = j.cells[k];
+      });
+    }
+    if (j.cellNotes && typeof j.cellNotes === "object") {
+      Object.keys(j.cellNotes).forEach(function (k) {
+        if (typeof j.cellNotes[k] === "string" && j.cellNotes[k].trim()) {
+          notes[String(k).slice(0, 120)] = j.cellNotes[k].trim().slice(0, 160);
+        }
+      });
+    }
+    var categories = [];
+    var seen = {};
+    (Array.isArray(j.categories) ? j.categories : []).forEach(function (c) {
+      if (!c || c.id == null) return;
+      var id = String(c.id).toLowerCase().slice(0, 40);
+      if (!id || seen[id]) return;
+      seen[id] = true;
+      categories.push({ id: id, label: String(c.label || id).slice(0, 40) });
+    });
+    return { version: j.version || 2, habits: habits, cells: cells, cellNotes: notes, categories: categories };
+  }
+
+  function cleanHabits2Plot(p) {
+    if (!p || typeof p !== "object") return null;
+    var id = String(p.id || "").slice(0, 40);
+    if (!id) return null;
+    var charts = { line: 1, bar: 1, area: 1, scatter: 1, heatmap: 1, dow: 1, cumulative: 1, rolling: 1 };
+    var ids = [];
+    (Array.isArray(p.habitIds) ? p.habitIds : []).forEach(function (hid) {
+      hid = String(hid || "").slice(0, 80);
+      if (hid && ids.indexOf(hid) < 0 && ids.length < 40) ids.push(hid);
+    });
+    var goal = parseFloat(p.goal);
+    return {
+      id: id,
+      name: String(p.name || "Plot").slice(0, 60),
+      habitIds: ids,
+      categoryId: String(p.categoryId || "").slice(0, 40),
+      chart: charts[p.chart] ? p.chart : "line",
+      range: { "7": 1, "30": 1, "90": 1, "365": 1, all: 1, custom: 1 }[p.range] ? p.range : "30",
+      from: String(p.from || "").slice(0, 10),
+      to: String(p.to || "").slice(0, 10),
+      bucket: p.bucket === "week" || p.bucket === "month" ? p.bucket : "day",
+      agg: p.agg === "sum" || p.agg === "pct" ? p.agg : "avg",
+      smooth: !!p.smooth,
+      goal: isFinite(goal) ? goal : null,
+      compare: !!p.compare,
+      stacked: !!p.stacked,
+      pinned: !!p.pinned,
+    };
+  }
+
+  function cleanHabits2(slice) {
+    if (!slice || typeof slice !== "object") return null;
+    if (slice.app !== "habits-2" && !slice.settings && !slice.journal && !slice.plots) return null;
+    var plots = [];
+    (Array.isArray(slice.plots) ? slice.plots : []).forEach(function (p) {
+      var clean = cleanHabits2Plot(p);
+      if (clean && plots.length < 40) plots.push(clean);
+    });
+    var settings = slice.settings && typeof slice.settings === "object" ? slice.settings : {};
+    var openGroups = {};
+    if (slice.openGroups && typeof slice.openGroups === "object") {
+      Object.keys(slice.openGroups).forEach(function (k) { openGroups[String(k).slice(0, 40)] = !!slice.openGroups[k]; });
+    }
+    var expanded = [];
+    (Array.isArray(slice.expanded) ? slice.expanded : []).forEach(function (id) {
+      id = String(id || "").slice(0, 80);
+      if (id && expanded.length < 80) expanded.push(id);
+    });
+    var themes = { lab: 1, current: 1, ink: 1, night: 1, field: 1 };
+    var ranges = { "7": 1, "30": 1, "90": 1, "365": 1, all: 1 };
+    var sorts = { category: 1, name: 1, streak: 1, pct: 1 };
+    var cats = {};
+    if (settings.categories && typeof settings.categories === "object") {
+      Object.keys(settings.categories).forEach(function (k) {
+        if (settings.categories[k] === false) cats[String(k).slice(0, 40)] = false;
+      });
+    }
+    return {
+      version: 1,
+      app: "habits-2",
+      updatedAt: typeof slice.updatedAt === "string" ? slice.updatedAt : "",
+      settings: {
+        theme: themes[settings.theme] ? settings.theme : "lab",
+        density: settings.density === "ultra" ? "ultra" : "compact",
+        weekStart: settings.weekStart === 1 || settings.weekStart === "1" ? 1 : 0,
+        defaultRange: ranges[settings.defaultRange] ? settings.defaultRange : "30",
+        showHidden: !!settings.showHidden,
+        showNotes: settings.showNotes !== false,
+        numberFormat: settings.numberFormat === "full" ? "full" : "compact",
+        sort: sorts[settings.sort] ? settings.sort : "category",
+        categories: cats,
+        view: settings.view === "rows" || settings.view === "plots" ? settings.view : "bento",
+      },
+      plots: plots,
+      openGroups: openGroups,
+      expanded: expanded,
+      journal: cleanHabits2Journal(slice.journal),
+    };
   }
 
   var APP_REGISTRY = {
@@ -2570,6 +2706,59 @@
           layoutView: cleanLayoutView(newer ? theirs.layoutView : mine.layoutView),
           layoutFavs: cleanLayoutFavs((mine.layoutFavs || []).concat(theirs.layoutFavs || [])),
           layoutViewFavs: cleanLayoutViewFavs((mine.layoutViewFavs || []).concat(theirs.layoutViewFavs || [])),
+        };
+      },
+    },
+    "habits-2": {
+      storageKey: "habits-2-v1",
+      legacyKeys: [],
+      readSlice: function () {
+        var raw = readKey("habits-2-v1");
+        if (!raw) return null;
+        try { return cleanHabits2(JSON.parse(raw)); }
+        catch (e) { return null; }
+      },
+      writeSlice: function (slice) {
+        var clean = cleanHabits2(slice);
+        if (!clean) return false;
+        return writeKey("habits-2-v1", JSON.stringify(clean));
+      },
+      isLegacy: function (obj) {
+        return !!(obj && obj.app === "habits-2" && obj.format !== FORMAT);
+      },
+      summarize: function (slice) {
+        var habits = slice && slice.journal && slice.journal.habits ? slice.journal.habits.length : 0;
+        var marks = slice && slice.journal && slice.journal.cells ? Object.keys(slice.journal.cells).length : 0;
+        var plots = slice && slice.plots ? slice.plots.length : 0;
+        if (!habits && !plots) return "No habits";
+        return habits + " habits, " + marks + " marks, " + plots + " plots";
+      },
+      mergeSlice: function (existing, incoming) {
+        var mine = cleanHabits2(existing);
+        var theirs = cleanHabits2(incoming);
+        if (!theirs) return mine;
+        if (!mine) return theirs;
+        var plots = mine.plots.slice();
+        var at = {};
+        plots.forEach(function (p, i) { at[p.id] = i; });
+        theirs.plots.forEach(function (p) {
+          if (at[p.id] == null) plots.push(p);
+          else plots[at[p.id]] = p;
+        });
+        var newer = String(theirs.updatedAt || "") >= String(mine.updatedAt || "");
+        var journal = mine.journal;
+        var theirMarks = theirs.journal && theirs.journal.cells ? Object.keys(theirs.journal.cells).length : 0;
+        var myMarks = mine.journal && mine.journal.cells ? Object.keys(mine.journal.cells).length : 0;
+        if (!journal || theirMarks > myMarks || (newer && theirs.journal)) journal = theirs.journal || journal;
+        return {
+          version: 1,
+          app: "habits-2",
+          updatedAt: newer ? theirs.updatedAt : mine.updatedAt,
+          settings: newer ? theirs.settings : mine.settings,
+          plots: plots.slice(0, 40),
+          openGroups: newer ? theirs.openGroups : mine.openGroups,
+          expanded: newer ? theirs.expanded : mine.expanded,
+          journal: journal,
         };
       },
     },
