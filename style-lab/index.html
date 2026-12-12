@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v12 -->
+  <!-- build: style-lab-v14 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=13" />
+  <link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
   <header class="top">
@@ -23,7 +23,7 @@
       </a>
       <div class="titles">
         <h1>Style Lab</h1>
-        <p class="sub">Pick a theme, then try the habit log in eleven layouts.</p>
+        <p class="sub">View first. Tap ☰ Changes to edit.</p><button type="button" id="sidebarToggle" class="sidebar-toggle">☰ Changes</button>
       </div>
     </div>
   </header>
@@ -158,13 +158,29 @@
       <div id="lookList" class="look-list"></div>
     </section>
   </main>
+  <aside id="sidebar" class="sidebar" hidden aria-label="Style changes">
+    <div class="sidebar-head"><strong>Changes</strong><button type="button" id="sidebarClose">Hide ✕</button></div>
+    <div class="example-row"><span>Examples:</span><a href="../coffee-drinks-map/">Dates</a><a href="../coffee-tracker/">Grocery Prices</a><a href="../habit-journal/">Habit</a></div>
+  </aside>
+  <script>
+  (function(){var main=document.querySelector('main'),side=document.getElementById('sidebar');
+  ['.layouts','.studio'].forEach(function(s){var el=document.querySelector(s);if(el)main.insertBefore(el,main.firstChild);});
+  // studio after layouts
+  var lay=document.querySelector('.layouts'),stu=document.querySelector('.studio');
+  if(lay&&stu)main.insertBefore(stu,lay.nextSibling);
+  ['.themes','.threads','.start','.hallmark','.read','.saves'].forEach(function(s){document.querySelectorAll(s).forEach(function(el){side.appendChild(el);});});
+  var t=document.getElementById('sidebarToggle'),c=document.getElementById('sidebarClose');
+  t.onclick=function(){side.hidden=!side.hidden;};
+  c.onclick=function(){side.hidden=true;};
+  })();
+  </script>
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="hallmark.js?v=13"></script>
-  <script src="layouts.js?v=13"></script>
-  <script src="habit-views.js?v=13"></script>
-  <script src="app.js?v=13"></script>
+  <script src="hallmark.js?v=14"></script>
+  <script src="layouts.js?v=14"></script>
+  <script src="habit-views.js?v=14"></script>
+  <script src="app.js?v=14"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
