@@ -504,3 +504,25 @@ body.no-data main {
   .group-h { grid-template-columns: 12px 8px 1fr auto; }
   .gbar { display: none; }
 }
+
+/* Graph rework v2: Habit Journal principles, max-tight square */
+.chart-tools{display:flex;flex-wrap:wrap;gap:2px;align-items:center;margin:0 0 2px}
+.chart-chip{min-height:24px;padding:0 7px;border:1px solid var(--border);border-radius:3px;background:var(--bg);font-size:11px;font-weight:650;color:var(--muted)}
+.chart-chip.is-on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.chart-hint{font-size:10px;color:var(--muted);margin-left:auto}
+.chart-wrap{position:relative;touch-action:pan-y;cursor:crosshair;-webkit-user-select:none;user-select:none}
+.chart-wrap svg.chart{width:100%;height:auto;display:block}
+.plot-stage svg.chart{min-height:0}
+.chart-cross{position:absolute;top:0;bottom:14px;width:1px;background:var(--ink);opacity:.55;pointer-events:none}
+.chart-read{position:absolute;top:2px;z-index:5;min-width:120px;max-width:72%;padding:4px 6px;border:1px solid var(--border);border-radius:3px;background:var(--surface);box-shadow:var(--shadow);font-size:11px;pointer-events:none}
+.chart-read i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px}
+.chart-read span{color:var(--muted)}
+.legend-btn{padding:2px 4px;border:1px solid transparent;border-radius:3px;font-size:10px;color:var(--muted);background:none}
+.legend-btn.is-dim{opacity:.35}
+.legend-btn i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:3px;vertical-align:-1px}
+.chart-expand{position:fixed;inset:0;z-index:85;background:color-mix(in srgb,var(--ink) 45%,transparent);display:flex;align-items:flex-start;justify-content:center;padding:calc(6px + env(safe-area-inset-top,0px)) 4px 4px}
+.chart-expand[hidden]{display:none!important}
+.chart-expand-panel{position:relative;width:min(760px,100%);max-height:calc(100dvh - 12px);overflow:auto;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:6px}
+.chart-expand-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chart-expand-head h2{margin:0;font-size:1rem}
+.chart-close{position:sticky;top:0;flex:none;width:36px;height:36px;border:1px solid var(--border);border-radius:3px;background:var(--ink);color:var(--bg);font-weight:800;z-index:6}

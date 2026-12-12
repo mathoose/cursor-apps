@@ -100,7 +100,9 @@
     settingsOpen: false,
     months: {},
     armClear: false,
-    armDelete: ""
+    armDelete: "",
+    chartState: {},
+    expandKey: ""
   };
   var indexToken = 1;
   var indexSeen = 0;
@@ -742,6 +744,29 @@
       return c ? acc / c : null;
     });
   }
+  function trailingMoving(values, win) {
+    return values.map(function (_, i) {
+      var acc = 0, c = 0;
+      for (var k = Math.max(0, i - win + 1); k <= i; k++) {
+        if (values[k] == null || !isFinite(values[k])) continue;
+        acc += values[k]; c += 1;
+      }
+      return c ? acc / c : null;
+    });
+  }
+  function plotKey(plot) { return plot && plot.id ? String(plot.id) : "draft"; }
+  function chartState(plot) {
+    var k = plotKey(plot);
+    if (!ui.chartState[k]) {
+      ui.chartState[k] = {
+        ma5: !!(plot && plot.ma5), ma15: !!(plot && plot.ma15), ma30: !!(plot && plot.ma30),
+        hideDaily: !!(plot && plot.hideDaily),
+        scale: plot && plot.scale === "pct" ? "pct" : (plot && plot.scale === "raw" ? "raw" : "auto"),
+        isolate: ""
+      };
+    }
+    return ui.chartState[k];
+  }
   function seriesFor(habit, buckets, agg, chart, bucketName) {
     var vals = buckets.map(function (b) { return aggValue(habit, b.start, b.end, agg); });
     if (chart === "bar" || chart === "cumulative" || chart === "rolling") {
@@ -785,13 +810,14 @@
     var buckets = buildBuckets(bounds.from, bounds.to, bucket);
     if (!buckets.length) return '<p class="hint">No days in that range.</p>';
     var use = habits.length > 8 ? habits.slice(0, 8) : habits;
+    var st = chartState(plot);
     var stacked = !!plot.stacked && (chart === "bar" || chart === "area" || chart === "line");
     var draw = chart === "line" && stacked ? "area" : chart;
     if (draw === "cumulative" || draw === "rolling") draw = "line";
     var series = use.map(function (h) {
       var vals = seriesFor(h, buckets, agg, chart, bucket);
       if (plot.smooth && chart !== "bar") vals = moving(vals, 3);
-      return { habit: h, vals: vals, color: habitColor(h) };
+      return { habit: h, vals: vals, rawVals: vals.slice(), color: habitColor(h) };
     });
     var prev = null;
     if (plot.compare && chart !== "scatter") {
@@ -805,21 +831,68 @@
         return vals;
       });
     }
-    var goal = isFinite(parseFloat(plot.goal)) ? parseFloat(plot.goal) : null;
-    return lineBarArea(series, buckets, draw, stacked, prev, goal, agg, !!mini) + legendHtml(use, plot, habits.length > 8);
+    // Trim empty head/tail (Habit Journal first-data rule): line spans full width.
+    var first = -1, last = -1;
+    series.forEach(function (sr) { sr.vals.forEach(function (v, i) {
+      if (v != null && isFinite(v)) { if (first < 0 || i < first) first = i; if (i > last) last = i; }
+    }); });
+    if (first > 0 || (last >= 0 && last < buckets.length - 1)) {
+      buckets = buckets.slice(first, last + 1);
+      series.forEach(function (sr) { sr.vals = sr.vals.slice(first, last + 1); sr.rawVals = sr.vals.slice(); });
+      if (prev) prev = prev.map(function (vals) { return vals.slice(first, last + 1); });
+    }
+    var scalePct = !stacked && agg !== "pct" && (st.scale === "pct" || (st.scale === "auto" && series.length > 1));
+    if (scalePct) {
+      series.forEach(function (sr) {
+        var mx = 0; sr.vals.forEach(function (v) { if (isFinite(v) && v > mx) mx = v; });
+        sr.high = mx;
+        sr.vals = sr.vals.map(function (v) { return v == null || !mx ? v : (v / mx) * 100; });
+      });
+      prev = null;
+    }
+    var maWins = [];
+    if (!mini && draw !== "bar") {
+      if (st.ma5) maWins.push(5);
+      if (st.ma15) maWins.push(15);
+      if (st.ma30) maWins.push(30);
+    }
+    series.forEach(function (sr) {
+      sr.ma = maWins.map(function (w) { return { win: w, vals: trailingMoving(sr.vals, w) }; });
+    });
+    var shown = st.isolate ? series.filter(function (sr) { return sr.habit.id === st.isolate; }) : series;
+    if (!shown.length) shown = series;
+    var goal = scalePct ? null : (isFinite(parseFloat(plot.goal)) ? parseFloat(plot.goal) : null);
+    var opts = { state: st, key: plotKey(plot), scalePct: scalePct, agg: agg, hideDaily: !!st.hideDaily && maWins.length > 0 && draw !== "bar" };
+    var body = lineBarArea(shown, buckets, draw, stacked, prev, goal, scalePct ? "pct" : agg, !!mini, opts);
+    if (mini) return body + legendHtml(use, plot, habits.length > 8);
+    return chartToolbar(plot, st, scalePct) + body + legendHtml(use, plot, habits.length > 8, st);
   }
-  function legendHtml(habits, plot, trimmed) {
+  function chartToolbar(plot, st, scalePct) {
+    function chip(field, label, on) {
+      return '<button type="button" class="chart-chip' + (on ? " is-on" : "") + '" data-act="chart-toggle" data-key="' + esc(plotKey(plot)) + '" data-field="' + field + '" aria-pressed="' + !!on + '">' + label + "</button>";
+    }
+    return '<div class="chart-tools">' +
+      chip("ma5", "MA5", st.ma5) + chip("ma15", "MA15", st.ma15) + chip("ma30", "MA30", st.ma30) +
+      chip("hideDaily", "Daily", !st.hideDaily) +
+      chip("scale", scalePct ? "% high" : "Raw", scalePct) +
+      '<button type="button" class="chart-chip" data-act="chart-expand" data-key="' + esc(plotKey(plot)) + '" aria-label="Expand chart">⛶</button>' +
+      '<span class="chart-hint">hold + drag</span></div>';
+  }
+  function legendHtml(habits, plot, trimmed, st) {
     var bits = habits.map(function (h) {
-      return '<span><i style="background:' + esc(habitColor(h)) + '"></i>' + esc(h.name) + "</span>";
+      var dim = st && st.isolate && st.isolate !== h.id;
+      if (!st) return '<span><i style="background:' + esc(habitColor(h)) + '"></i>' + esc(h.name) + "</span>";
+      return '<button type="button" class="legend-btn' + (dim ? " is-dim" : "") + '" data-act="chart-isolate" data-key="' + esc(plotKey(plot)) + '" data-id="' + esc(h.id) + '" title="Tap to isolate"><i style="background:' + esc(habitColor(h)) + '"></i>' + esc(h.name) + "</button>";
     }).join("");
     if (plot.compare) bits += "<span>Dashed: previous</span>";
     if (trimmed) bits += "<span>First 8 habits</span>";
     return '<div class="chart-legend">' + bits + "</div>";
   }
-  function lineBarArea(series, buckets, draw, stacked, prev, goal, agg, mini) {
+  function lineBarArea(series, buckets, draw, stacked, prev, goal, agg, mini, opts) {
+    opts = opts || {};
     var W = 360;
-    var H = mini ? 92 : 168;
-    var padL = mini ? 4 : 28;
+    var H = mini ? 104 : 190;
+    var padL = mini ? 26 : 34;
     var padR = 6;
     var padT = 8;
     var padB = mini ? 6 : 18;
@@ -842,20 +915,33 @@
       });
     }
     if (agg === "pct") peak = Math.max(peak, 100);
-    var yMax = niceMax(peak);
+    var yMax = agg === "pct" ? 100 : niceMax(peak);
     function yPos(v) { return padT + (1 - (v / yMax)) * plotH; }
     function xCenter(i) {
       var n = buckets.length;
       if (n <= 1) return padL + plotW / 2;
       return padL + ((i + 0.5) / n) * plotW;
     }
-    var svg = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img">';
-    svg += '<line x1="' + padL + '" y1="' + yPos(0) + '" x2="' + (W - padR) + '" y2="' + yPos(0) + '" stroke="var(--border)"/>';
-    if (!mini) {
-      svg += '<line x1="' + padL + '" y1="' + yPos(yMax) + '" x2="' + (W - padR) + '" y2="' + yPos(yMax) + '" stroke="var(--border)"/>';
-      svg += '<text x="' + (padL - 3) + '" y="' + (yPos(yMax) + 3) + '" text-anchor="end" fill="var(--muted)" font-size="9">' + esc(formatNum(yMax)) + "</text>";
-      svg += '<text x="' + xCenter(0) + '" y="' + (H - 4) + '" text-anchor="start" fill="var(--muted)" font-size="9">' + esc(buckets[0].label) + "</text>";
-      svg += '<text x="' + xCenter(buckets.length - 1) + '" y="' + (H - 4) + '" text-anchor="end" fill="var(--muted)" font-size="9">' + esc(buckets[buckets.length - 1].label) + "</text>";
+    function xLine(i) {
+      var n = buckets.length;
+      if (n <= 1) return padL + plotW / 2;
+      return padL + (i / (n - 1)) * plotW;
+    }
+    var xPt = draw === "bar" ? xCenter : xLine;
+    var svg = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" role="img">';
+    var ticks = mini ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1];
+    ticks.forEach(function (f) {
+      var v = yMax * f, y = yPos(v);
+      svg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="var(--border)"' + (f ? ' stroke-dasharray="2 3" opacity="0.7"' : "") + "/>";
+      svg += '<text x="' + (padL - 3) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" fill="var(--muted)" font-size="9">' + esc(formatNum(v) + (agg === "pct" ? "%" : "")) + "</text>";
+    });
+    if (!mini && buckets.length) {
+      var nx = Math.min(5, buckets.length);
+      for (var ti = 0; ti < nx; ti++) {
+        var idx = nx === 1 ? 0 : Math.round((ti / (nx - 1)) * (buckets.length - 1));
+        var anchor = ti === 0 ? "start" : (ti === nx - 1 ? "end" : "middle");
+        svg += '<text x="' + xPt(idx).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="' + anchor + '" fill="var(--muted)" font-size="9">' + esc(buckets[idx].label) + "</text>";
+      }
     }
     if (goal != null && isFinite(goal)) {
       var gy = yPos(Math.max(0, Math.min(yMax, goal)));
@@ -874,7 +960,7 @@
             svg += '<rect x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + Math.max(0.5, bw - 2).toFixed(1) + '" height="' + Math.max(0, y0 - y1).toFixed(1) + '" fill="' + esc(s.color) + '"/>';
           });
         } else {
-          svg += '<path d="' + bandPath(base, top, xCenter, yPos) + '" fill="' + esc(s.color) + '" opacity="0.85"/>';
+          svg += '<path d="' + bandPath(base, top, xPt, yPos) + '" fill="' + esc(s.color) + '" opacity="0.85"/>';
         }
         base = top;
       });
@@ -891,11 +977,23 @@
       });
     } else {
       series.forEach(function (s) {
-        if (draw === "area") {
-          var zeros = s.vals.map(function () { return 0; });
-          svg += '<path d="' + bandPath(zeros, s.vals, xCenter, yPos) + '" fill="' + esc(s.color) + '" opacity="0.22"/>';
+        if (!opts.hideDaily) {
+          if (draw === "area") {
+            var zeros = s.vals.map(function () { return 0; });
+            svg += '<path d="' + bandPath(zeros, s.vals, xPt, yPos) + '" fill="' + esc(s.color) + '" opacity="0.22"/>';
+          }
+          svg += '<path d="' + linePath(s.vals, xPt, yPos) + '" fill="none" stroke="' + esc(s.color) + '" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>';
+          if (!mini && buckets.length <= 62) {
+            s.vals.forEach(function (v, i) {
+              if (v == null || !isFinite(v)) return;
+              svg += '<circle cx="' + xPt(i).toFixed(1) + '" cy="' + yPos(v).toFixed(1) + '" r="2" fill="' + esc(s.color) + '"/>';
+            });
+          }
         }
-        svg += '<path d="' + linePath(s.vals, xCenter, yPos) + '" fill="none" stroke="' + esc(s.color) + '" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>';
+        (s.ma || []).forEach(function (m) {
+          var dash = m.win === 5 ? "0.1 4" : (m.win === 15 ? "5 3" : "10 4");
+          svg += '<path d="' + linePath(m.vals, xPt, yPos) + '" fill="none" stroke="' + esc(s.color) + '" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="' + dash + '" opacity="0.95"/>';
+        });
       });
     }
     if (prev) {
@@ -904,11 +1002,21 @@
         var n = Math.min(vals.length, buckets.length);
         var sliced = vals.slice(0, n);
         while (sliced.length < buckets.length) sliced.push(null);
-        svg += '<path d="' + linePath(sliced, xCenter, yPos) + '" fill="none" stroke="' + esc(color) + '" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>';
+        svg += '<path d="' + linePath(sliced, xPt, yPos) + '" fill="none" stroke="' + esc(color) + '" stroke-width="1.2" stroke-dasharray="4 3" opacity="0.7"/>';
       });
     }
     svg += "</svg>";
-    return svg;
+    if (mini) return svg;
+    var scrub = {
+      labels: buckets.map(function (b) { return b.label; }),
+      padL: padL, plotW: plotW, W: W, bar: draw === "bar", pct: agg === "pct",
+      series: series.map(function (sr) {
+        return { name: sr.habit.name, color: sr.color, vals: sr.vals, raw: sr.rawVals || sr.vals,
+          ma: (sr.ma || []).map(function (m) { return { win: m.win, vals: m.vals }; }) };
+      })
+    };
+    return '<div class="chart-wrap" data-scrub="' + esc(JSON.stringify(scrub)) + '">' + svg +
+      '<div class="chart-cross" hidden></div><div class="chart-read" hidden></div></div>';
   }
   function linePath(vals, xCenter, yPos) {
     var d = "";
@@ -1061,6 +1169,7 @@
       bucket: "day",
       agg: "avg",
       smooth: false,
+      ma5: true, ma15: false, ma30: false, hideDaily: false, scale: "auto",
       goal: "",
       compare: false,
       stacked: false
@@ -1086,6 +1195,9 @@
       bucket: draft.bucket === "week" || draft.bucket === "month" ? draft.bucket : "day",
       agg: draft.agg === "sum" || draft.agg === "pct" ? draft.agg : "avg",
       smooth: !!draft.smooth,
+      ma5: !!draft.ma5, ma15: !!draft.ma15, ma30: !!draft.ma30,
+      hideDaily: !!draft.hideDaily,
+      scale: draft.scale === "pct" || draft.scale === "raw" ? draft.scale : "auto",
       goal: isFinite(goal) ? goal : null,
       compare: !!draft.compare,
       stacked: !!draft.stacked,
@@ -1405,7 +1517,11 @@
       html += '<label class="check"><input type="checkbox" name="habit" value="' + esc(h.id) + '" data-cat="' + esc(h.category) + '"' + (on ? " checked" : "") + '><i class="dot" style="background:' + esc(habitColor(h)) + '"></i><span class="nm">' + esc(h.name) + "</span></label>";
     });
     html += "</div>";
-    html += '<div class="opts"><label><input type="checkbox" name="smooth"' + (draft.smooth ? " checked" : "") + "> Smooth</label>";
+    html += '<div class="opts"><label><input type="checkbox" name="ma5"' + (draft.ma5 ? " checked" : "") + "> MA5</label>";
+    html += '<label><input type="checkbox" name="ma15"' + (draft.ma15 ? " checked" : "") + "> MA15</label>";
+    html += '<label><input type="checkbox" name="ma30"' + (draft.ma30 ? " checked" : "") + "> MA30</label>";
+    html += '<label><input type="checkbox" name="hideDaily"' + (draft.hideDaily ? " checked" : "") + "> Hide daily</label>";
+    html += '<label>Scale <select name="scale">' + opt("auto", "Auto", draft.scale || "auto") + opt("raw", "Raw", draft.scale) + opt("pct", "% of high", draft.scale) + "</select></label>";
     html += '<label><input type="checkbox" name="compare"' + (draft.compare ? " checked" : "") + "> Compare previous</label>";
     html += '<label><input type="checkbox" name="stacked"' + (draft.stacked ? " checked" : "") + "> Stacked</label>";
     html += '<label>Goal <input name="goal" type="number" inputmode="decimal" step="any" value="' + esc(draft.goal === 0 || draft.goal ? draft.goal : "") + '"></label></div>';
@@ -1429,13 +1545,18 @@
       to: form.to ? form.to.value : "",
       bucket: form.bucket.value,
       agg: form.agg.value,
-      smooth: form.smooth.checked,
+      smooth: false,
+      ma5: form.ma5.checked, ma15: form.ma15.checked, ma30: form.ma30.checked,
+      hideDaily: form.hideDaily.checked, scale: form.scale.value,
       goal: form.goal.value,
       compare: form.compare.checked,
       stacked: form.stacked.checked,
       pinned: ui.draft ? !!ui.draft.pinned : false
     };
     ui.draft = data;
+    var st = chartState(data);
+    st.ma5 = data.ma5; st.ma15 = data.ma15; st.ma30 = data.ma30;
+    st.hideDaily = data.hideDaily; st.scale = data.scale;
     return data;
   }
   function paintPreview() {
@@ -1453,6 +1574,7 @@
         '<p class="s">' + esc(CHART_LABEL[p.chart] || "") + " · " + esc(rangeLabel(p.range)) + (p.pinned ? " · pinned" : "") + "</p>" +
         chartHtml(p, true) +
         '<div class="card-acts">' +
+        '<button type="button" data-act="chart-expand" data-key="' + esc(p.id) + '">Expand</button>' +
         '<button type="button" data-act="pin" data-id="' + esc(p.id) + '"' + (p.pinned ? ' class="is-on"' : "") + ">" + (p.pinned ? "Pinned" : "Pin") + "</button>" +
         '<button type="button" data-act="edit" data-id="' + esc(p.id) + '">Edit</button>' +
         '<button type="button" data-act="dup" data-id="' + esc(p.id) + '">Duplicate</button>' +
@@ -1655,6 +1777,104 @@
     var btn = document.querySelector("#plotForm button[type=submit]");
     if (btn) btn.textContent = "Update plot";
   }
+  function plotForKey(key) {
+    if (key === "draft") return sanitizePlot(ui.draft || blankDraft());
+    return findPlot(key) || sanitizePlot(ui.draft || blankDraft());
+  }
+  function repaintChart(key) {
+    if (ui.expandKey) { paintExpand(); return; }
+    if (key === "draft" || (ui.draft && ui.draft.id === key)) { paintPreview(); return; }
+    renderMain({ keepScroll: true });
+  }
+  function handleChartAct(act, t) {
+    var key = t.getAttribute("data-key") || "draft";
+    if (act === "chart-close") { closeExpand(); return; }
+    if (act === "chart-expand") { openExpand(key); return; }
+    var plot = plotForKey(key);
+    var st = chartState(plot);
+    if (act === "chart-isolate") {
+      var id = t.getAttribute("data-id");
+      st.isolate = st.isolate === id ? "" : id;
+    } else {
+      var f = t.getAttribute("data-field");
+      if (f === "scale") st.scale = st.scale === "pct" ? "raw" : "pct";
+      else if (f === "hideDaily") st.hideDaily = !st.hideDaily;
+      else st[f] = !st[f];
+      if (key === "draft" && ui.draft) {
+        ui.draft.ma5 = st.ma5; ui.draft.ma15 = st.ma15; ui.draft.ma30 = st.ma30;
+        ui.draft.hideDaily = st.hideDaily; ui.draft.scale = st.scale;
+        var form = document.getElementById("plotForm");
+        if (form) {
+          if (form.ma5) form.ma5.checked = st.ma5;
+          if (form.ma15) form.ma15.checked = st.ma15;
+          if (form.ma30) form.ma30.checked = st.ma30;
+          if (form.hideDaily) form.hideDaily.checked = st.hideDaily;
+          if (form.scale) form.scale.value = st.scale;
+        }
+      }
+    }
+    repaintChart(key);
+  }
+  function openExpand(key) {
+    ui.expandKey = key;
+    var host = document.getElementById("chartExpand");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "chartExpand";
+      host.className = "chart-expand";
+      document.body.appendChild(host);
+      host.addEventListener("click", function (e) { if (e.target === host) closeExpand(); });
+    }
+    host.hidden = false;
+    paintExpand();
+  }
+  function paintExpand() {
+    var host = document.getElementById("chartExpand");
+    if (!host || !ui.expandKey) return;
+    var plot = plotForKey(ui.expandKey);
+    host.innerHTML = '<div class="chart-expand-panel" role="dialog" aria-modal="true">' +
+      '<div class="chart-expand-head"><h2>' + esc(plot.name || "Plot") + '</h2>' +
+      '<button type="button" class="chart-close" data-act="chart-close" aria-label="Close">✕</button></div>' +
+      chartHtml(plot, false) + "</div>";
+  }
+  function closeExpand() {
+    ui.expandKey = "";
+    var host = document.getElementById("chartExpand");
+    if (host) { host.hidden = true; host.innerHTML = ""; }
+  }
+  function scrubAt(wrap, clientX) {
+    var data;
+    try { data = JSON.parse(wrap.getAttribute("data-scrub")); } catch (e) { return; }
+    var rect = wrap.getBoundingClientRect();
+    if (!rect.width || !data.labels.length) return;
+    var frac = (clientX - rect.left) / rect.width;
+    var xSvg = frac * data.W;
+    var n = data.labels.length;
+    var idx;
+    if (n <= 1) idx = 0;
+    else if (data.bar) idx = Math.floor(((xSvg - data.padL) / data.plotW) * n);
+    else idx = Math.round(((xSvg - data.padL) / data.plotW) * (n - 1));
+    idx = Math.max(0, Math.min(n - 1, idx));
+    var xPos = data.bar ? data.padL + ((idx + 0.5) / n) * data.plotW
+      : (n <= 1 ? data.padL + data.plotW / 2 : data.padL + (idx / (n - 1)) * data.plotW);
+    var cross = wrap.querySelector(".chart-cross");
+    var read = wrap.querySelector(".chart-read");
+    if (cross) { cross.hidden = false; cross.style.left = (xPos / data.W * 100) + "%"; }
+    if (read) {
+      var rows = data.series.map(function (sr) {
+        var v = sr.raw[idx];
+        var txt = v == null || !isFinite(v) ? "—" : formatNum(v);
+        var ma = (sr.ma || []).map(function (m) {
+          var mv = m.vals[idx];
+          return "MA" + m.win + " " + (mv == null || !isFinite(mv) ? "—" : formatNum(mv) + (data.pct ? "%" : ""));
+        }).join(" · ");
+        return '<div><i style="background:' + esc(sr.color) + '"></i>' + esc(sr.name) + " <b>" + esc(txt) + "</b>" + (ma ? ' <span>' + esc(ma) + "</span>" : "") + "</div>";
+      }).join("");
+      read.innerHTML = "<strong>" + esc(data.labels[idx]) + "</strong>" + rows;
+      read.hidden = false;
+      read.style.left = Math.max(2, Math.min(58, xPos / data.W * 100)) + "%";
+    }
+  }
   function findPlot(id) {
     for (var i = 0; i < store.plots.length; i++) if (store.plots[i].id === id) return store.plots[i];
     return null;
@@ -1736,6 +1956,10 @@
       ui.draft = blankDraft();
       ui.plotPane = "build";
       renderMain();
+      return;
+    }
+    if (act === "chart-toggle" || act === "chart-isolate" || act === "chart-expand" || act === "chart-close") {
+      handleChartAct(act, t);
       return;
     }
     if (act === "pin") {
@@ -1874,7 +2098,23 @@
     if (file) readFile(file);
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && ui.settingsOpen) closeSettings();
+    if (e.key !== "Escape") return;
+    if (ui.expandKey) closeExpand();
+    else if (ui.settingsOpen) closeSettings();
+  });
+  var scrubbing = null;
+  document.addEventListener("pointerdown", function (e) {
+    var wrap = e.target.closest ? e.target.closest(".chart-wrap[data-scrub]") : null;
+    if (!wrap) return;
+    scrubbing = wrap;
+    try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+    scrubAt(wrap, e.clientX);
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (scrubbing) scrubAt(scrubbing, e.clientX);
+  });
+  ["pointerup", "pointercancel"].forEach(function (ev) {
+    document.addEventListener(ev, function () { scrubbing = null; });
   });
   window.addEventListener("storage", function (e) {
     if (e.key === "style-lab-v1" && (store.settings.theme || "lab") === "lab") applyLook();
@@ -1883,6 +2123,8 @@
   render();
   window.Habits2 = {
     key: KEY,
+    trailingMoving: trailingMoving,
+    chartHtml: chartHtml,
     hasJournal: hasJournal,
     importParsed: importParsed
   };
