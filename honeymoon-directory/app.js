@@ -62,11 +62,11 @@ function byId(id){return cards.filter(function(c){return c.id===id})[0]}
 function reelLinks(c){return (c.reels||[]).map(function(r){return '<a class="ig" target="_blank" rel="noopener" href="'+esc(r.url)+'" title="'+esc(r.title||"Instagram reel")+'">◎</a>'}).join(" ")}
 function hotelHtml(c){if(c.kind!=="hotel"||!c.hotel)return"";var h=c.hotel;
  return "<p><strong>"+esc(h.address)+"</strong><br>"+esc(h.nightsLabel)+"<br>"+
- (h.unavailable?"Unavailable in Dec 9, 2026 snapshot. Last seen $"+h.lastSeen:"<strong>$"+h.total.toFixed(2)+"</strong> total"+(h.freeCancel?" · free-cancel $"+h.freeCancel.toFixed(2):""))+
+ (h.unavailable?"Unavailable in Dec 11, 2026 snapshot. Last seen $"+h.lastSeen:"<strong>$"+h.total.toFixed(2)+"</strong> total"+(h.freeCancel?" · free-cancel $"+h.freeCancel.toFixed(2):""))+
  "<br>★ "+h.rating+" ("+h.reviews+" reviews)"+(h.breakfast?" · "+esc(h.breakfast):"")+
  (h.terrace?"<br>"+esc(h.terrace):"")+
  (h.cancelText?"<br>"+esc(h.cancelText):"")+(h.cancelDeadline?"<br>Free cancellation until "+esc(h.cancelDeadline):"")+
- (h.flag?"<br>"+esc(h.flag):"")+"</p><p class='hint'>"+(h.airbnb?"Dec 9, 2026 Airbnb snapshot — USD total incl. fees; prices may change; nothing booked. Approx location — exact address hidden until booking.":"Dec 9, 2026 Expedia snapshot — prices may change; nothing booked.")+"</p>"}
+ (h.flag?"<br>"+esc(h.flag):"")+"</p><p class='hint'>"+(h.airbnb?"Dec 11, 2026 Airbnb snapshot — USD total incl. fees; prices may change; nothing booked. Approx location — exact address hidden until booking.":"Dec 11, 2026 Expedia snapshot — prices may change; nothing booked.")+"</p>"}
 function detailActions(c){
  return '<div class="actions"><button class="pink" data-act="fav">'+(isFav(c.id)?"♥ Favorited":"♡ Favorite")+'</button>'+
  '<button data-act="review">Review this card</button>'+
