@@ -5,9 +5,19 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v93"));
-assert.ok(html.includes('"v93 · Dec 13, 2026"'));
-assert.ok(html.includes("tile-cold-dot") && html.includes("tile-ice-4"));
+assert.ok(html.includes("build: habit-journal-v94"));
+assert.ok(html.includes('"v94 · Dec 13, 2026"'));
+assert.ok(html.includes("tile-ice-4"));
+// v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
+assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
+assert.ok(!html.includes("tile-daily"), "no reminder dot");
+assert.ok(!html.includes("🟡") && !html.includes("☀️") && !html.includes("🌙"), "no yellow/sun/moon markers");
+// v94: meta label unclipped inside tile
+assert.ok(html.includes(".tile-meta{bottom:3px;line-height:1.3"), "meta raised + line-height");
+assert.ok(html.includes(".tile-meta-many{font-size:.38rem"), "many-emoji shrunk");
+// v94: dock clearance exceeds Mark/Eraser + tabbar height (~120px modern)
+assert.ok(html.includes("body.tab-today.has-mode-bar{padding-bottom:calc(132px"), "today dock clearance");
+assert.ok(html.includes("body.has-mode-bar{padding-bottom:calc(140px"), "dock clearance");
 
 // Extract pure helpers + tileMeta and run with stubs
 const start = html.indexOf("function fireTier");
@@ -66,4 +76,4 @@ for (const w of [390, 320]) {
   const metaW = 5 * 6.4 - 4 * 2.5 + 18; // 5 emoji at .4rem, -2.5px spacing + " 50d"
   assert.ok(metaW < tile, `meta fits tile at ${w}: ${metaW} < ${tile}`);
 }
-console.log("habit-journal v93 smoke ok");
+console.log("habit-journal v94 smoke ok");
