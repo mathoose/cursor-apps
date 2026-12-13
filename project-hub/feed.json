@@ -3,6 +3,32 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "title": "Habit Journal v98",
+   "project": "Habit Journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v98",
+   "summary": "Morning popup every open after 4 AM until closed out",
+   "link": "../habit-journal/",
+   "icon": "../habit-journal/app-icon.png"
+  },
+  {
+   "date": "2026-12-13",
+   "title": "Habits 2.0 v9",
+   "project": "Habits 2.0",
+   "tags": [
+    "app",
+    "habits-2"
+   ],
+   "status": "v9",
+   "summary": "Morning popup every open after 4 AM until closed out",
+   "link": "../habits-2/",
+   "icon": "../habits-2/app-icon.png"
+  },
+  {
+   "date": "2026-12-13",
    "title": "Habit Journal v97",
    "project": "Habit Journal",
    "tags": [

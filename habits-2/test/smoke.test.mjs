@@ -43,7 +43,7 @@ assert(handlers.keydown,'esc handler');
 // navigation traps: expand close fixed + backdrop + esc in source/css
 assert(src.includes('data-act="chart-close"')&&src.includes('closeExpand'),'close expand');
 assert(css.includes('.chart-close{position:sticky'),'fixed close');
-assert(html.includes('habits-2-v8')&&html.includes('?v=8'),'version bump'); assert(html.includes('data-view="daily"'),'daily tab');
+assert(html.includes('habits-2-v9')&&html.includes('?v=9'),'version bump'); assert(html.includes('data-view="daily"'),'daily tab');
 console.log('smoke ok: points',pts.length,'span',Math.min(...pts),'-',Math.max(...pts),'ylabels',ylabels.join(','));
 
 // v3: stacked % bars (each series % of own high, then stacked -> axis >100, scrub % + raw)
@@ -112,14 +112,14 @@ assert(daily.includes('+5'),'step label from config');
 assert(src.includes('edit-close')&&src.includes('closeEditSheet')&&css.includes('#editSheet'),'edit sheet close');
 console.log('v4 ok: ranges, daily logging, editable rows, aggregates removed');
 
-// v5: opens counting (first 3 morning, night every open, 60s gap dedupe, day reset)
+// v5/v9: opens counting (morning every open after 4 AM, night every open, 60s gap dedupe, day reset)
 let pr={date:'',opens:0,lastOpenMs:0};
 pr=H.recordOpen(pr,'2026-12-12',1000000); assert(pr.opens===1,'open1');
 pr=H.recordOpen(pr,'2026-12-12',1030000); assert(pr.opens===1,'gap dedupe');
 pr=H.recordOpen(pr,'2026-12-12',1200000); assert(pr.opens===2,'open2');
 pr=H.recordOpen(pr,'2026-12-13',1300000); assert(pr.opens===1&&pr.date==='2026-12-13','day reset');
-assert(H.promptWhenForHour(6)==='morning'&&H.promptWhenForHour(19)==='morning'&&H.promptWhenForHour(20)==='night','night hour 20');
-assert(H.shouldShowPrompt('morning',1,2)&&H.shouldShowPrompt('morning',3,2)&&!H.shouldShowPrompt('morning',4,2),'morning first 3');
+assert(H.promptWhenForHour(3)===''&&H.promptWhenForHour(4)==='morning'&&H.promptWhenForHour(19)==='morning'&&H.promptWhenForHour(20)==='night','3:59 no popup, 4:00 morning, night hour 20');
+assert(H.shouldShowPrompt('morning',1,2)&&H.shouldShowPrompt('morning',10,2)&&!H.shouldShowPrompt('morning',10,0)&&!H.shouldShowPrompt('',10,2),'morning every open incl 10th, closed-out/before-4am no');
 assert(H.shouldShowPrompt('night',1,1)&&H.shouldShowPrompt('night',9,1)&&!H.shouldShowPrompt('night',9,0),'night every open');
 assert(H.normalizeReminder('morning')==='morning'&&H.normalizeReminder('night')==='night'&&H.normalizeReminder('x')==='','reminder normalize');
 // reminder config + prompt items (logged/hidden close out)
@@ -146,7 +146,7 @@ assert(H.parseDurationSeconds('')===null&&H.parseDurationSeconds('6:75')===null,
 // wiring: popup/pad close traps, reminder edit, iOS inputmodes, no-overlap css
 for(const a of ['prompt-close','prompt-hide','prompt-toggle','prompt-edit','pad-key','pad-save','pad-clear-value','unhide-today']) assert(src.includes('data-act="'+a+'"')||src.includes('act === "'+a+'"'),'act '+a);
 assert(src.includes('Not now')&&src.includes('closePrompt')&&src.includes('closePad')&&src.includes('visibilitychange'),'prompt close paths');
-assert(src.includes('ehReminder')&&src.includes('Morning — first 3 opens')&&src.includes('every open after 8 PM'),'reminder edit sheet');
+assert(src.includes('ehReminder')&&src.includes('Morning — every open after 4 AM')&&src.includes('every open after 8 PM'),'reminder edit sheet');
 assert(src.includes('inputmode="decimal"')&&src.includes('inputmode="numeric"'),'ios pads');
 assert(css.includes('.prompt-row{')&&css.includes('minmax(0,1fr)')&&css.includes('.pad-grid{'),'tight css');
 console.log('v5 ok: prompt opens/night, hide/logged close-out, number+time pads');
@@ -185,3 +185,8 @@ assert(expOut.includes('chart-toggle')&&expOut.includes('chart-isolate')&&expOut
 assert(out.includes('chart-expand')&&out.includes('⛶'),'non-expanded keeps expand btn');
 assert(src.includes('chartHtml(plot, false, true)'),'paintExpand renders expanded variant');
 console.log('v8 ok: no expand btn inside expanded view');
+
+// v9: morning popup every open after 4 AM until closed out; no same-open re-spam
+assert(src.includes('PROMPT_MORNING_HOUR = 4')&&!src.includes('PROMPT_MORNING_OPENS'),'no first-3 limit');
+assert(src.includes('shownOpen === opens'),'rapid toggle dedupe');
+console.log('v9 ok: morning every open after 4 AM');

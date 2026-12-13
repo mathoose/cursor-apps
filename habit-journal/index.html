@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v97 -->
+  <!-- build: habit-journal-v98 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3638,7 +3638,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
         <span>Daily reminder</span>
         <select id="habitEditDailyWhen">
           <option value="">Off</option>
-          <option value="morning">Morning — first 3 opens</option>
+          <option value="morning">Morning — every open after 4 AM</option>
           <option value="night">Night — after 8 PM</option>
         </select>
         <p class="hint exclude-days-hint">Any category. Hide on the morning/night prompt to send them to Hidden for today.</p>
@@ -3866,7 +3866,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v97 · Dec 13, 2026";
+  let habitJournalVersionText = "v98 · Dec 13, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -3889,7 +3889,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
   const STEPS_BASELINE = 5000;
   const STEPS_BASELINE_NAME = "Steps";
   const MAX_NUMBER_VALUE = 999999;
-  const DAILY_MORNING_OPENS = 3;
+  const DAILY_MORNING_HOUR = 4;
   const DAILY_NIGHT_HOUR = 20;
   const DAILY_OPEN_GAP_MS = 60 * 1000;
   const MAX_NUMBER_DECIMALS = 2;
@@ -4971,17 +4971,20 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
       if (h.hidden) return false;
       if (normalizeDailyWhen(h.dailyWhen) !== want) return false;
       if (isDayExcluded(h, parts.y, parts.m, parts.d)) return false;
-      return !isDailyHabitHiddenToday(h);
+      if (isDailyHabitHiddenToday(h)) return false;
+      const val = getCellValue(cellKey(h.id, parts.y, parts.m, parts.d));
+      if (h.type === "yesno") return val === null || val === undefined;
+      return !isCellFilled(h, val);
     });
   }
 
   function recordAppOpen() {
     const key = todayDateKey();
     if (!state.dailyPrompt || typeof state.dailyPrompt !== "object") {
-      state.dailyPrompt = { date: key, opens: 0, lastOpenMs: 0 };
+      state.dailyPrompt = { date: key, opens: 0, lastOpenMs: 0, shownOpen: 0 };
     }
     if (state.dailyPrompt.date !== key) {
-      state.dailyPrompt = { date: key, opens: 0, lastOpenMs: 0 };
+      state.dailyPrompt = { date: key, opens: 0, lastOpenMs: 0, shownOpen: 0 };
     }
     const now = Date.now();
     if (now - (state.dailyPrompt.lastOpenMs || 0) < DAILY_OPEN_GAP_MS && state.dailyPrompt.opens > 0) {
@@ -4994,7 +4997,12 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
   }
 
   function currentDailyPromptWhen() {
-    return new Date().getHours() >= DAILY_NIGHT_HOUR ? "night" : "morning";
+    const hour = new Date().getHours();
+    if (hour >= DAILY_NIGHT_HOUR) return "night";
+    return hour >= DAILY_MORNING_HOUR ? "morning" : "";
+  }
+  function shouldShowDailyPrompt(when, opens, count) {
+    return !!when && opens >= 1 && count > 0;
   }
 
   function closeDailyPrompt() {
@@ -5053,7 +5061,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
       sub.textContent =
         when === "night"
           ? "After 8 PM — tap to log, Hide when done"
-          : "First " + DAILY_MORNING_OPENS + " opens — tap to log, Hide when done";
+          : "After 4 AM — every open until closed out · tap to log, Hide when done";
     }
     const parts = getActualTodayParts();
     let html = "";
@@ -5107,12 +5115,16 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
     const when = currentDailyPromptWhen();
     let opens = state.dailyPrompt && state.dailyPrompt.date === todayDateKey() ? state.dailyPrompt.opens : 0;
     if (isAppOpen) opens = recordAppOpen();
+    if (!when) { closeDailyPrompt(); return; }
     const items = getUnfinishedDailyHabits(when);
     if (!items.length) {
       closeDailyPrompt();
       return;
     }
-    if (when === "morning" && (opens < 1 || opens > DAILY_MORNING_OPENS)) return;
+    if (!shouldShowDailyPrompt(when, opens, items.length)) return;
+    // Already shown this open (Not now / rapid visibility toggle): don't re-spam.
+    if (isAppOpen && state.dailyPrompt && state.dailyPrompt.shownOpen === opens) return;
+    if (state.dailyPrompt) { state.dailyPrompt.shownOpen = opens; save(); }
     openDailyPrompt(when, items);
   }
 
@@ -6169,6 +6181,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
           date: String(p.dailyPrompt.date || ""),
           opens: Math.max(0, parseInt(p.dailyPrompt.opens, 10) || 0),
           lastOpenMs: parseInt(p.dailyPrompt.lastOpenMs, 10) || 0,
+          shownOpen: Math.max(0, parseInt(p.dailyPrompt.shownOpen, 10) || 0),
         };
       }
       const legacyHabits = p.habits.slice();

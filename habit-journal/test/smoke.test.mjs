@@ -5,8 +5,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v97"));
-assert.ok(html.includes('"v97 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v98"));
+assert.ok(html.includes('"v98 · Dec 13, 2026"'));
 assert.ok(html.includes("tile-ice-4"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -82,7 +82,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 4, "4 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v97"));
+assert.ok(html.includes("build: habit-journal-v98"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -117,7 +117,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v97") && html.includes('"v97 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v98") && html.includes('"v98 · Dec 13, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 assert.ok(!html.includes('">Hide</button>'), "no Hide text button in month label");
 assert.ok(html.includes("👁️</button>"), "eye icon hide");
@@ -142,3 +142,13 @@ for (const w of [390, 320]) {
   assert.ok("Slept with Emily · Morning".length > charsPerLine, "tagged name wraps at " + w);
 }
 console.log("habit-journal v97 smoke ok");
+
+// v98: morning popup every open after 4 AM until closed out
+assert.ok(html.includes("const DAILY_MORNING_HOUR = 4"), "4 AM gate");
+assert.ok(!html.includes("DAILY_MORNING_OPENS") && !html.includes("first 3 opens"), "no first-3 limit");
+assert.ok(html.includes("hour >= DAILY_MORNING_HOUR ? \"morning\" : \"\""), "3:59 no popup, 4:00 morning");
+assert.ok(html.includes("return !!when && opens >= 1 && count > 0"), "10th open yes, closed-out (count 0) no");
+assert.ok(html.includes("state.dailyPrompt.shownOpen === opens"), "rapid toggle dedupe");
+const unf = html.slice(html.indexOf("function getUnfinishedDailyHabits"), html.indexOf("function recordAppOpen"));
+assert.ok(unf.includes("isCellFilled(h, val)"), "logged = closed out");
+console.log("habit-journal v98 smoke ok");

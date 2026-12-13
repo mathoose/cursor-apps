@@ -620,9 +620,9 @@
   }
 
   /* v5: daily reminder popup (Habit Journal semantics) + number/time pads.
-     Morning-tagged: first 3 opens of the day. Night/end-of-day-tagged: every
-     open from 8 PM. Closed out = logged today or Hide (hidden for today). */
-  var PROMPT_MORNING_OPENS = 3;
+     Morning-tagged: every open from 4 AM until closed out. Night/end-of-day-
+     tagged: every open from 8 PM. Closed out = logged today or Hide. */
+  var PROMPT_MORNING_HOUR = 4;
   var PROMPT_NIGHT_HOUR = 20;
   var PROMPT_OPEN_GAP_MS = 60 * 1000;
   function recordOpen(prompt, iso, nowMs) {
@@ -633,11 +633,9 @@
     cur.lastOpenMs = nowMs;
     return cur;
   }
-  function promptWhenForHour(hour) { return hour >= PROMPT_NIGHT_HOUR ? "night" : "morning"; }
+  function promptWhenForHour(hour) { if (hour >= PROMPT_NIGHT_HOUR) return "night"; return hour >= PROMPT_MORNING_HOUR ? "morning" : ""; }
   function shouldShowPrompt(when, opens, count) {
-    if (!count) return false;
-    if (when === "night") return opens >= 1;
-    return opens >= 1 && opens <= PROMPT_MORNING_OPENS;
+    return !!when && opens >= 1 && count > 0;
   }
   function hiddenIdsToday() {
     var iso = isoOf(TODAY);
@@ -689,7 +687,7 @@
     host.innerHTML = '<div class="prompt-panel" role="dialog" aria-modal="true" aria-label="' + (night ? "Nightly daily" : "Morning daily") + '">' +
       '<div class="sheet-head"><h2>' + (night ? "Nightly daily" : "Morning daily") + '</h2>' +
       '<button type="button" class="chart-close" data-act="prompt-close" aria-label="Close">✕</button></div>' +
-      '<p class="hint">' + (night ? "End of day — every open until closed out" : "First " + PROMPT_MORNING_OPENS + " opens") + " · tap to log, Hide when done</p>" +
+      '<p class="hint">' + (night ? "End of day — every open until closed out" : "After 4 AM — every open until closed out") + " · tap to log, Hide when done</p>" +
       '<div class="prompt-list">' + items.map(promptRowHtml).join("") + "</div>" +
       '<button type="button" class="ghost-btn prompt-later" data-act="prompt-close">Not now</button></div>';
   }
@@ -719,9 +717,13 @@
     }
     var when = promptWhenForHour(new Date().getHours());
     var opens = store.dailyPrompt && store.dailyPrompt.date === iso ? store.dailyPrompt.opens : 0;
-    var items = promptItems(when);
-    if (shouldShowPrompt(when, opens, items.length)) openPrompt(when);
-    else if (ui.promptWhen) paintPrompt();
+    var items = when ? promptItems(when) : [];
+    // Already shown this open (Not now / rapid visibility toggle): don't re-spam.
+    var alreadyShown = isOpen && store.dailyPrompt && store.dailyPrompt.shownOpen === opens && opens >= 1;
+    if (!alreadyShown && shouldShowPrompt(when, opens, items.length)) {
+      if (store.dailyPrompt) { store.dailyPrompt.shownOpen = opens; persist(); }
+      openPrompt(when);
+    } else if (ui.promptWhen) paintPrompt();
   }
   function refreshAfterLog() {
     renderMain({ keepScroll: true });
@@ -1789,7 +1791,7 @@
       '<label class="check"><input type="checkbox" id="ehDaily"' + (habit.daily !== false ? " checked" : "") + "> ⚑ Daily habit (shows in Daily ⚑ filter)</label>" +
       '<label class="field"><span>Daily reminder popup</span><select id="ehReminder">' +
       '<option value=""' + (!habit.reminder ? " selected" : "") + '>Off</option>' +
-      '<option value="morning"' + (habit.reminder === "morning" ? " selected" : "") + '>Morning — first 3 opens</option>' +
+      '<option value="morning"' + (habit.reminder === "morning" ? " selected" : "") + '>Morning — every open after 4 AM</option>' +
       '<option value="night"' + (habit.reminder === "night" ? " selected" : "") + '>Night / end of day — every open after 8 PM</option></select></label>' +
       '<label class="field"><span>Counter step per tap</span><input id="ehStep" type="number" inputmode="decimal" step="any" min="0" value="' + esc(habit.step == null ? 1 : habit.step) + '"></label>' +
       '<label class="field"><span>Unit</span><input id="ehUnit" type="text" maxlength="16" value="' + esc(habit.unit || "") + '" placeholder="reps, min, pages…"></label>' +
