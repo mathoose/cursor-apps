@@ -305,6 +305,21 @@
       })(),
       openGroups: openGroups,
       expanded: expanded,
+      bentoLayout: (function () {
+        var out = { order: [], width: {}, height: {} };
+        var raw = slice.bentoLayout && typeof slice.bentoLayout === "object" ? slice.bentoLayout : {};
+        (Array.isArray(raw.order) ? raw.order : []).forEach(function (id) {
+          id = String(id || "").slice(0, 80);
+          if (id && out.order.indexOf(id) < 0 && out.order.length < 120) out.order.push(id);
+        });
+        ["width", "height"].forEach(function (k) {
+          if (raw[k] && typeof raw[k] === "object") Object.keys(raw[k]).slice(0, 120).forEach(function (id) {
+            var v = parseInt(raw[k][id], 10);
+            if (k === "width" ? (v === 1 || v === 2) : (v >= 1 && v <= 3)) out[k][String(id).slice(0, 80)] = v;
+          });
+        });
+        return out;
+      })(),
       journal: cleanHabits2Journal(slice.journal),
     };
   }

@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "title": "Habits 2.0 v12: Bento units + daily yes/no rows",
+      "project": "habits-2",
+      "tags": [
+        "app",
+        "habits-2"
+      ],
+      "status": "v12",
+      "summary": "Custom plot cards now same unit height as auto habit cards (Pin/Edit/Unpin moved into expanded view). Arrange sets width and height in units (1x1 to 2x3, dense packing: three small left, one tall right), persisted and in all-apps export. New Daily yes/no card: daily on/off habits with last-7-day green/red/grey boxes, day letters, fire streak; tap box cycles yes/no/unlogged, tap name expands.",
+      "link": "https://mathoose.github.io/cursor-apps/habits-2/",
+      "icon": "habits-2/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
       "title": "Habits 2.0 v11: MA lines on stacked bars + ⚙️ plot style cog",
       "project": "habits-2",
       "tags": [
