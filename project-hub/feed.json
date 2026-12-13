@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "title": "Habits 2.0 v13: hold for N/A on daily yes/no",
+      "project": "habits-2",
+      "tags": [
+        "app",
+        "habits-2"
+      ],
+      "status": "v13",
+      "summary": "Press-and-hold a Daily yes/no box (Bento card or Daily tab) to mark that date N/A, like a skipped weekday for a missing episode: hatched dash box, tap clears, streaks skip it without breaking or counting, %/averages exclude it, morning/night popup does not nag. Stored per date and carried in export.",
+      "link": "https://mathoose.github.io/cursor-apps/habits-2/",
+      "icon": "habits-2/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
       "title": "Jot v12: drag reorder within group",
       "project": "jot",
       "tags": [
@@ -42,14 +55,14 @@
     },
     {
       "date": "2026-12-13",
-      "title": "Habits 2.0 v11: MA lines on stacked bars + ⚙️ plot style cog",
+      "title": "Habits 2.0 v11: MA lines on stacked bars + \u2699\ufe0f plot style cog",
       "project": "habits-2",
       "tags": [
         "app",
         "habits-2"
       ],
       "status": "v11",
-      "summary": "MA5/15/30 now render on stacked/grouped bars (cumulative MA height per series, series color, white halo), bento minis, preview and expanded; axis fits data (240% max -> 250% top, not 500%). ⚙️ cog in expanded/preview: per-series color picker+hex, MA color, line thickness, bar opacity, reset defaults; overrides persist per saved plot and in all-apps export (backup also stopped dropping stacked-bar type/MA/scale).",
+      "summary": "MA5/15/30 now render on stacked/grouped bars (cumulative MA height per series, series color, white halo), bento minis, preview and expanded; axis fits data (240% max -> 250% top, not 500%). \u2699\ufe0f cog in expanded/preview: per-series color picker+hex, MA color, line thickness, bar opacity, reset defaults; overrides persist per saved plot and in all-apps export (backup also stopped dropping stacked-bar type/MA/scale).",
       "link": "https://mathoose.github.io/cursor-apps/habits-2/",
       "icon": "habits-2/app-icon.png"
     },
@@ -88,7 +101,7 @@
         "guest-books"
       ],
       "status": "v15",
-      "summary": "Main list only verified audiobooks (Libby 46, Hoopla 36, Spotify 20; 54 main, 24 Not available), Hoopla /title app links, no search bubbles, grokbot daily logic in DAILY-UPDATE.md, Ongoing/Waitlist covers with %·due / expectation top-right and last-listened.",
+      "summary": "Main list only verified audiobooks (Libby 46, Hoopla 36, Spotify 20; 54 main, 24 Not available), Hoopla /title app links, no search bubbles, grokbot daily logic in DAILY-UPDATE.md, Ongoing/Waitlist covers with %\u00b7due / expectation top-right and last-listened.",
       "link": "https://mathoose.github.io/cursor-apps/guest-books/",
       "icon": "guest-books/app-icon.png"
     },
@@ -101,7 +114,7 @@
         "style-lab"
       ],
       "status": "v25",
-      "summary": "Revisions slider: then→now cards from Dec 13 comments, changes made, update comment with history, reviewed leaves slider; stale comments cleared on changed sections",
+      "summary": "Revisions slider: then\u2192now cards from Dec 13 comments, changes made, update comment with history, reviewed leaves slider; stale comments cleared on changed sections",
       "link": "https://mathoose.github.io/cursor-apps/style-lab/",
       "icon": "style-lab/app-icon.png"
     },
@@ -127,7 +140,7 @@
         "guest-books"
       ],
       "status": "v10",
-      "summary": "Currently reading 📖 + virtual bookshelf: wood rows, spines, dividers, group/subgroup labels, edit/add/move, pull-out opens book",
+      "summary": "Currently reading \ud83d\udcd6 + virtual bookshelf: wood rows, spines, dividers, group/subgroup labels, edit/add/move, pull-out opens book",
       "link": "https://mathoose.github.io/cursor-apps/guest-books/",
       "icon": "guest-books/app-icon.png"
     },
@@ -140,7 +153,7 @@
         "guest-books"
       ],
       "status": "v9",
-      "summary": "Author bubble under grid covers; category headers collapse/expand with counts (persisted); Currently listening shelf + 🎧 toggle, badge and progress %",
+      "summary": "Author bubble under grid covers; category headers collapse/expand with counts (persisted); Currently listening shelf + \ud83c\udfa7 toggle, badge and progress %",
       "link": "https://mathoose.github.io/cursor-apps/guest-books/",
       "icon": "guest-books/app-icon.png"
     },
@@ -153,7 +166,7 @@
         "habits-2"
       ],
       "status": "v10",
-      "summary": "Style Lab comment: + Graph builder bar atop Bento; Arrange mode moves/resizes every Bento card (tap ◀▶, half/full), persisted",
+      "summary": "Style Lab comment: + Graph builder bar atop Bento; Arrange mode moves/resizes every Bento card (tap \u25c0\u25b6, half/full), persisted",
       "link": "https://mathoose.github.io/cursor-apps/habits-2/",
       "icon": "habits-2/app-icon.png"
     },

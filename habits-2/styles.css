@@ -667,3 +667,6 @@ body.no-data main {
 .yn-streak{text-align:right;font-size:11px;font-weight:800;color:#ea580c;white-space:nowrap;font-variant-numeric:tabular-nums}
 .yn-streak.is-zero{color:var(--muted);font-weight:650}
 @media (max-width:380px){.yn-grid{grid-template-columns:minmax(0,1fr) repeat(7,minmax(13px,18px)) 48px}.yn-box{height:18px}}
+.yn-box.is-na{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--ink) 14%,var(--surface)) 0 3px,var(--surface) 3px 6px);border-style:dashed;color:var(--muted)}
+.yn-box,.check-btn{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.yn-box.is-holding,.check-btn.is-holding{outline:2px dashed var(--accent);outline-offset:-2px;transform:scale(.94)}

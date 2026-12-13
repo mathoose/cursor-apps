@@ -601,7 +601,7 @@
     var h = findHabit(id);
     if (!h) return null;
     var cur = lookup(id, iso);
-    if (h.type === "yesno") return setCellValue(id, iso, cur >= 1 ? 0 : 1);
+    if (h.type === "yesno") return setCellValue(id, iso, cur === NA_VALUE ? null : cur >= 1 ? 0 : 1);
     var step = isFinite(+h.step) && +h.step !== 0 ? Math.abs(+h.step) : 1;
     var next = (cur == null ? 0 : cur) + dir * step;
     if (next < 0) next = 0;
@@ -611,6 +611,8 @@
     if (!habit || habit.type !== "yesno" || !habit.excludeDays || !habit.excludeDays.length) return false;
     return habit.excludeDays.indexOf(date.getDay()) >= 0;
   }
+  var NA_VALUE = -1;
+  function isNA(habit, value) { return !!habit && habit.type === "yesno" && value === NA_VALUE; }
   function isHit(habit, value) {
     if (value == null) return false;
     if (habit.type === "yesno") return value >= 1;
@@ -618,7 +620,7 @@
   }
   function metric(habit, value) {
     if (value == null || !isFinite(value)) return null;
-    if (habit.type === "yesno") return value >= 1 ? 1 : 0;
+    if (habit.type === "yesno") return value === NA_VALUE ? null : value >= 1 ? 1 : 0;
     if (habit.type === "time") return value / 3600;
     return value;
   }
@@ -642,6 +644,7 @@
   function formatValue(habit, value) {
     if (value == null || !isFinite(value)) return "—";
     if (habit.type === "yesno") {
+      if (value === NA_VALUE) return "N/A";
       if (value === 2) return "◐";
       return value >= 1 ? "✓" : "✗";
     }
@@ -706,7 +709,7 @@
     var html = '<div class="prompt-row"><div class="prompt-copy"><div class="prompt-name">' + esc(h.name) + '</div>' +
       '<div class="prompt-cat">' + esc(cat ? cat.label : labelize(h.category)) + " · " + esc(reminderLabel(h.reminder)) + "</div></div>";
     if (h.type === "yesno") {
-      html += '<button type="button" class="log-btn check-btn prompt-check" data-act="prompt-toggle" data-id="' + esc(h.id) + '">' + (v >= 1 ? "✓ Done" : (v === 0 ? "✗ No" : "○ Tag")) + "</button>";
+      html += '<button type="button" class="log-btn check-btn prompt-check" data-act="prompt-toggle" data-id="' + esc(h.id) + '">' + (v >= 1 ? "✓ Done" : (v === 0 ? "✗ No" : v === NA_VALUE ? "– N/A" : "○ Tag")) + "</button>";
     } else {
       if (h.type === "counter") html += '<button type="button" class="log-btn plus" data-act="prompt-delta" data-id="' + esc(h.id) + '" aria-label="Add ' + step + '">+' + esc(formatNum(step)) + "</button>";
       html += '<button type="button" class="log-val prompt-val" data-act="prompt-edit" data-id="' + esc(h.id) + '">' + esc(v == null ? "Log" : formatValue(h, v)) + "</button>";
@@ -958,11 +961,12 @@
   function currentStreak(habit) {
     var d = new Date(TODAY.getTime());
     if (!isExcluded(habit, d) && lookup(habit.id, isoOf(d)) == null) d = addDays(d, -1);
+    while (isNA(habit, lookup(habit.id, isoOf(d)))) d = addDays(d, -1);
     var n = 0;
     var guard = 0;
     while (guard < 5000) {
       guard += 1;
-      if (isExcluded(habit, d)) { d = addDays(d, -1); continue; }
+      if (isExcluded(habit, d) || isNA(habit, lookup(habit.id, isoOf(d)))) { d = addDays(d, -1); continue; }
       if (!isHit(habit, lookup(habit.id, isoOf(d)))) break;
       n += 1;
       d = addDays(d, -1);
@@ -976,7 +980,7 @@
     var run = 0;
     var best = 0;
     eachDay(start, TODAY, function (d) {
-      if (isExcluded(habit, d)) return;
+      if (isExcluded(habit, d) || isNA(habit, lookup(habit.id, isoOf(d)))) return;
       if (isHit(habit, lookup(habit.id, isoOf(d)))) {
         run += 1;
         if (run > best) best = run;
@@ -993,7 +997,7 @@
     var series = [];
     var end = to > TODAY ? TODAY : to;
     eachDay(from, end, function (d, iso) {
-      if (isExcluded(habit, d)) return;
+      if (isExcluded(habit, d) || isNA(habit, lookup(habit.id, iso))) return;
       scheduled += 1;
       var v = lookup(habit.id, iso);
       var m = v == null ? 0 : metric(habit, v);
@@ -1025,7 +1029,7 @@
     r.lastIso = "";
     if (map) {
       Object.keys(map).sort().forEach(function (iso) {
-        if (iso <= isoOf(TODAY)) { r.last = map[iso]; r.lastIso = iso; }
+        if (iso <= isoOf(TODAY) && !isNA(habit, map[iso])) { r.last = map[iso]; r.lastIso = iso; }
       });
     }
     return r;
@@ -1059,7 +1063,7 @@
     var scheduled = 0;
     var hits = 0;
     habits.forEach(function (h) {
-      if (isExcluded(h, date)) return;
+      if (isExcluded(h, date) || isNA(h, lookup(h.id, isoOf(date)))) return;
       scheduled += 1;
       if (isHit(h, lookup(h.id, isoOf(date)))) hits += 1;
     });
@@ -1122,7 +1126,7 @@
     var n = 0;
     var stop = end > TODAY ? TODAY : end;
     eachDay(start, stop, function (d) {
-      if (isExcluded(habit, d)) return;
+      if (isExcluded(habit, d) || isNA(habit, lookup(habit.id, isoOf(d)))) return;
       scheduled += 1;
       var v = lookup(habit.id, isoOf(d));
       if (v == null) return;
@@ -1498,7 +1502,7 @@
     eachDay(bounds.from, bounds.to > TODAY ? TODAY : bounds.to, function (d) {
       var xv = lookup(a.id, isoOf(d));
       var yv = lookup(b.id, isoOf(d));
-      if (xv == null || yv == null) return;
+      if (xv == null || yv == null || isNA(a, xv) || isNA(b, yv)) return;
       pts.push({ x: metric(a, xv) || 0, y: metric(b, yv) || 0 });
     });
     if (pts.length > 700) {
@@ -1558,7 +1562,7 @@
         var sum = 0;
         var n = 0;
         eachDay(bounds.from, bounds.to > TODAY ? TODAY : bounds.to, function (d) {
-          if (d.getDay() !== dow || isExcluded(h, d)) return;
+          if (d.getDay() !== dow || isExcluded(h, d) || isNA(h, lookup(h.id, isoOf(d)))) return;
           scheduled += 1;
           var v = lookup(h.id, isoOf(d));
           if (v == null) return;
@@ -1863,7 +1867,7 @@
     var days = [];
     for (var i = 6; i >= 0; i--) days.push(addDays(TODAY, -i));
     var html = '<article class="tile yesno-tile' + (widthCls || " w2 h2") + '" data-card="tile:yesno" data-unit="' + bentoUnit(meta.id, meta.defW, meta.defH) + '">' +
-      '<div class="tile-head"><h3>Daily yes/no</h3><span class="s">last 7 days · tap box</span><span class="expand-ic">✓/✗</span></div>' +
+      '<div class="tile-head"><h3>Daily yes/no</h3><span class="s">last 7 days · tap box · hold = N/A</span><span class="expand-ic">✓/✗</span></div>' +
       '<div class="yn-grid yn-head"><span></span>' + days.map(function (d) {
         return '<span class="' + (isoOf(d) === isoOf(TODAY) ? "is-today" : "") + '">' + DOW_L[d.getDay()] + "</span>";
       }).join("") + '<span class="yn-streak-h">streak</span></div><div class="yn-rows">';
@@ -1874,10 +1878,10 @@
         var iso = isoOf(d);
         var v = lookup(h.id, iso);
         var excluded = isExcluded(h, d);
-        var state = excluded ? "skip" : v == null ? "none" : v >= 1 ? "yes" : "no";
-        var mark = state === "yes" ? "✓" : state === "no" ? "✗" : state === "skip" ? "·" : "";
+        var state = excluded ? "skip" : v == null ? "none" : isNA(h, v) ? "na" : v >= 1 ? "yes" : "no";
+        var mark = state === "yes" ? "✓" : state === "no" ? "✗" : state === "skip" ? "·" : state === "na" ? "–" : "";
         html += '<button type="button" class="yn-box is-' + state + (iso === isoOf(TODAY) ? " is-today" : "") + '" data-act="yn-toggle" data-id="' + esc(h.id) + '" data-iso="' + iso + '"' +
-          (excluded || ui.arranging ? " disabled" : "") + ' aria-label="' + esc(h.name + " " + fmtShort(d) + ": " + (state === "yes" ? "yes" : state === "no" ? "no" : state === "skip" ? "skipped" : "unlogged")) + '">' + mark + "</button>";
+          (excluded || ui.arranging ? " disabled" : "") + ' aria-label="' + esc(h.name + " " + fmtShort(d) + ": " + (state === "yes" ? "yes" : state === "no" ? "no" : state === "skip" ? "skipped" : state === "na" ? "N/A, hold to clear" : "unlogged, hold for N/A")) + '">' + mark + "</button>";
       });
       html += flameLabel(currentStreak(h)) + "</div>";
     });
@@ -1974,7 +1978,7 @@
         html += '<div class="drow"><i class="dot" style="background:' + esc(habitColor(h)) + '"></i>' +
           '<button type="button" class="nm nm-edit" data-act="habit-edit" data-id="' + esc(h.id) + '" aria-label="Edit ' + esc(h.name) + ' settings">' + (h.pinned ? "★ " : "") + esc(h.name) + (h.daily !== false ? ' <span class="flag" title="Daily habit">⚑</span>' : "") + (h.reminder ? ' <span class="unit">' + esc(reminderLabel(h.reminder)) + "</span>" : "") + (h.unit ? ' <span class="unit">' + esc(h.unit) + "</span>" : "") + "</button>";
         if (h.type === "yesno") {
-          html += '<button type="button" class="log-btn check-btn' + (v >= 1 ? " is-on" : "") + '" data-act="log-toggle" data-id="' + esc(h.id) + '" aria-pressed="' + (v >= 1) + '">' + (v >= 1 ? "✓ Done" : (v === 0 ? "✗ No" : "○ Tag")) + "</button>";
+          html += '<button type="button" class="log-btn check-btn' + (v >= 1 ? " is-on" : "") + '" data-act="log-toggle" data-id="' + esc(h.id) + '" aria-pressed="' + (v >= 1) + '">' + (v >= 1 ? "✓ Done" : (v === 0 ? "✗ No" : v === NA_VALUE ? "– N/A" : "○ Tag")) + "</button>";
         } else {
           html += '<button type="button" class="log-btn" data-act="log-delta" data-id="' + esc(h.id) + '" data-dir="-1" aria-label="Subtract ' + step + '">−' + esc(formatNum(step)) + "</button>" +
             '<button type="button" class="log-val" data-act="log-edit" data-id="' + esc(h.id) + '" title="Edit value">' + esc(v == null ? "—" : formatValue(h, v)) + "</button>" +
@@ -2144,7 +2148,7 @@
       var excluded = isExcluded(habit, date);
       var op = 0;
       if (!excluded && value != null) {
-        if (habit.type === "yesno") op = value >= 1 ? 0.9 : 0.2;
+        if (habit.type === "yesno") op = isNA(habit, value) ? 0 : value >= 1 ? 0.9 : 0.2;
         else op = Math.max(0.15, Math.min(1, Math.abs(metric(habit, value) || 0) / max));
       }
       var idx = ensureIndex();
@@ -2672,6 +2676,7 @@
   }
 
   document.addEventListener("click", function (e) {
+    if (Date.now() - holdFiredAt < 600) { holdFiredAt = 0; return; }
     var t = e.target.closest ? e.target.closest("[data-act]") : null;
     if (!t) {
       if (e.target.id === "settings") closeSettings();
@@ -2873,7 +2878,7 @@
       var yiso = t.getAttribute("data-iso") || "";
       if (!yh || !parseIso(yiso) || yiso > isoOf(TODAY)) return;
       var yv = lookup(yh.id, yiso);
-      setCellValue(yh.id, yiso, yv == null ? 1 : yv >= 1 ? 0 : null);
+      setCellValue(yh.id, yiso, yv == null ? 1 : yv >= 1 ? 0 : null); // no(0)/N/A(-1) -> unlogged
       renderMain({ keepScroll: true });
       return;
     }
@@ -3056,6 +3061,30 @@
     else if (ui.arranging) { ui.arranging = false; renderMain({ keepScroll: true }); }
     else if (ui.settingsOpen) closeSettings();
   });
+  var holdTimer = null, holdFiredAt = 0;
+  function cancelHold() { if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } document.querySelectorAll(".is-holding").forEach(function (el) { el.classList.remove("is-holding"); }); }
+  document.addEventListener("pointerdown", function (e) {
+    var t = e.target.closest ? e.target.closest('[data-act="yn-toggle"],[data-act="log-toggle"]') : null;
+    if (!t || t.disabled) return;
+    var h = findHabit(t.getAttribute("data-id"));
+    if (!h || h.type !== "yesno") return;
+    var iso = t.getAttribute("data-iso") || ui.dailyIso || isoOf(TODAY);
+    if (!parseIso(iso) || iso > isoOf(TODAY) || isExcluded(h, parseIso(iso))) return;
+    cancelHold();
+    t.classList.add("is-holding");
+    holdTimer = setTimeout(function () {
+      holdTimer = null; holdFiredAt = Date.now();
+      var cur = lookup(h.id, iso);
+      setCellValue(h.id, iso, cur === NA_VALUE ? null : NA_VALUE);
+      if (navigator.vibrate) try { navigator.vibrate(15); } catch (err) {}
+      toast(cur === NA_VALUE ? "N/A cleared" : "N/A — streak skips this day");
+      renderMain({ keepScroll: true });
+    }, 450);
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { document.addEventListener(ev, cancelHold); });
+  document.addEventListener("contextmenu", function (e) {
+    if (e.target.closest && e.target.closest('[data-act="yn-toggle"],[data-act="log-toggle"]')) e.preventDefault();
+  });
   var scrubbing = null;
   document.addEventListener("pointerdown", function (e) {
     var wrap = e.target.closest ? e.target.closest(".chart-wrap[data-scrub]") : null;
@@ -3083,6 +3112,7 @@
   window.Habits2 = {
     key: KEY,
     trailingMoving: trailingMoving,
+    NA_VALUE: NA_VALUE, isNA: isNA, currentStreak: currentStreak,
     chartHtml: chartHtml,
     sanitizePlot: sanitizePlot,
     sanitizePlotStyle: sanitizePlotStyle,
