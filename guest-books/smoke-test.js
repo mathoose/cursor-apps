@@ -3,7 +3,7 @@ const fs=require("fs"),path=require("path");const d=JSON.parse(fs.readFileSync(p
 const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");
 const css=fs.readFileSync(path.join(__dirname,"styles.css"),"utf8");
 const html=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");
-c("v14 build/cache tags",html.includes("guest-books-v14")&&html.includes("app.js?v=14")&&html.includes("styles.css?v=14"));
+c("v15 build/cache tags",html.includes("guest-books-v15")&&html.includes("app.js?v=15")&&html.includes("styles.css?v=15"));
 c("compact cover 30x45",css.includes(".book-collapsed .cover,.book-collapsed .cover-fallback{width:30px;height:45px}"));
 c("row chips square-ish, no round bubbles",css.includes(".row-actions a,.row-actions .fav")&&!/\.row-actions[^{]*\{[^}]*999px/.test(css));
 c("green/red/grey chip states",css.includes("avail-yes")&&css.includes("#137333")&&css.includes("avail-no")&&css.includes("#b3261e")&&css.includes("avail-unknown"));
@@ -17,7 +17,7 @@ if(f)process.exit(1);console.log("v7 checks passed");
 // v7 audio-only + logo chips
 c("no Libby read/ebook button",!app.includes("Libby read")&&!app.includes("libby.ebook"));
 c("no hoopla:// invalid scheme",!app.includes("hoopla://"));
-c("hoopla web search kept as fallback only",app.includes("hoopladigital.com/search?scope=everything&q="));
+c("no hoopla search bubble",!app.includes("hoopladigital.com/search"));
 c("logo chips with headphones",app.includes("logoChip(\"libby\")")&&app.includes("logoChip(\"hoopla\")")&&app.includes("🎧"));
 if(f)process.exit(1);console.log("audio/logo checks passed");
 
@@ -64,8 +64,8 @@ if(f)process.exit(1);console.log("v10 checks passed");
 
 // v12 hoopla title universal links (AASA includes /title/* and /my/hoopla, not /search)
 c("plain hoopla anchor",app.includes("function hooplaLink")&&app.includes('target="_blank"')&&app.includes('rel="noopener"')&&!app.includes("data-hoopla")&&!app.includes("window.open")&&!app.includes("window.location"));
-c("title id prefers audiobook",app.includes("h.audiobook || h.ebook")&&app.includes("https://www.hoopladigital.com/title/"));
-c("search fallback is marked",app.includes("is-search")&&app.includes("search-mark")&&app.includes("hoopladigital.com/search?scope=everything&q=")&&css.includes(".search-mark{"));
+c("hoopla audiobook id only",app.includes("h.audiobook")&&!app.includes("h.audiobook || h.ebook")&&app.includes("https://www.hoopladigital.com/title/"));
+c("no search-mark bubble",!app.includes("search-mark"));
 c("my hoopla universal link",app.includes("https://www.hoopladigital.com/my/hoopla"));
 c("no hoopla scheme or browse fallback",!app.includes("hoopla://")&&!app.includes("/browse/audiobooks"));
 const withHoopla=d.books.filter(b=>b.hoopla&&(b.hoopla.audiobook||b.hoopla.ebook));
@@ -74,7 +74,7 @@ c("hoopla ids numeric",withHoopla.every(b=>["audiobook","ebook"].every(k=>!b.hoo
 c("bullshit jobs ebook", (d.books.find(b=>b.id==="bullshit-jobs").hoopla||{}).ebook==="12576715"&&!(d.books.find(b=>b.id==="bullshit-jobs").hoopla||{}).audiobook);
 c("debt updated audiobook", (d.books.find(b=>b.id==="debt").hoopla||{}).audiobook==="12161418");
 c("gramsci selections audiobook", (d.books.find(b=>b.id==="selections-prison").hoopla||{}).audiobook==="19669738");
-c("huna stays a search", !d.books.find(b=>b.id==="huna").hoopla);
+c("huna no hoopla bubble", !d.books.find(b=>b.id==="huna").hoopla);
 if(f)process.exit(1);console.log("v12 checks passed");
 
 // v13 owner's Libby shelf, v14 Ongoing / Waitlist groups
@@ -101,3 +101,22 @@ c("hoopla empty line",app.includes("Hoopla: nothing borrowed"));
 c("badge not a round bubble",css.includes("a.lib-badge{")&&!/a\.lib-badge\{[^}]*999px/.test(css));
 c("thin progress bar",css.includes(".mine-bar{")&&css.includes("height:4px")&&!/\.mine-bar\{[^}]*999px/.test(css));
 if(f)process.exit(1);console.log("v14 checks passed");
+
+// v15 verified bubbles + Spotify + Not available + My library redesign
+const hasAudio=b=>!!((b.libby&&b.libby.audiobook)||(b.hoopla&&b.hoopla.audiobook)||(b.spotify&&b.spotify.url));
+c("counts libby46 hoopla36 spotify20",d.books.filter(b=>b.libby&&b.libby.audiobook).length===46&&d.books.filter(b=>b.hoopla&&b.hoopla.audiobook).length===36&&d.books.filter(b=>b.spotify&&b.spotify.url).length===20);
+c("main 54 not-available 24",d.books.filter(hasAudio).length===54&&d.books.filter(b=>!hasAudio(b)).length===24);
+c("spotify urls verified shape",d.books.filter(b=>b.spotify).every(b=>/^https:\/\/open\.spotify\.com\/(album|show)\//.test(b.spotify.url)));
+c("after nations hoopla rescued",d.books.find(b=>b.id==="after-nations").hoopla.audiobook==="19055054");
+c("bubbles only verified",app.includes("if (libby.audiobook)")&&app.includes("function spotifyLink")&&app.includes('if (!id) return "";'));
+c("not available collapsed section",app.includes("notAvailableSection")&&app.includes("Not available")&&app.includes("data-collapse-notavail"));
+c("main sections filter hasAudio",app.includes("books.filter(hasAudio)")&&app.includes("hasAudio(book)"));
+c("availability note detail",app.includes("availabilityNote(book)")&&app.includes("not verified"));
+c("no mine pill in main rows",!app.includes("mine-row")&&!app.includes("grid-mine"));
+c("ongoing cover+% due top-right+bar+last listened",app.includes("mineCover(item)")&&app.includes("mine-meta-right")&&app.includes("data-last-listened")&&app.includes("data-last-now"));
+c("waitlist cover # title expectation right",app.includes("mine-wait")&&app.includes("waitNote(entry)"));
+c("tap cover expands sheet",app.includes('class="mine-cover" data-sheet='));
+c("open in service detail",app.includes("Open in ")&&app.includes("serviceName(mineItem(book))"));
+const daily=fs.readFileSync(path.join(__dirname,"DAILY-UPDATE.md"),"utf8");
+c("grokbot daily logic file",daily.includes("Libby, Hoopla, or Spotify")&&daily.includes("do not add it to the main list")&&daily.includes("/title/<id>"));
+if(f)process.exit(1);console.log("v15 checks passed");

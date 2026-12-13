@@ -607,3 +607,15 @@ a.lib-badge.is-paused{border-color:#9a8f80;color:#5e534c;background:#e8e2d6}
 .shelf-board{height:14px;background:linear-gradient(#8a5a2e,#5a371b);border-radius:0 0 4px 4px;box-shadow:0 5px 8px rgba(0,0,0,.3)}
 .view-toggle button{padding:0 7px}
 
+
+.logo-chip.spotify{background:#1db954!important;border-color:#1db954!important;color:#fff!important}
+.not-available .section-head{opacity:.75}
+.avail-note{font-size:.72rem}
+.mine-track,.mine-wait{display:flex;gap:8px;align-items:center;padding:4px 0}
+.mine-cover{flex:0 0 auto;padding:0;border:0;background:none}
+.mine-cover .cover,.mine-cover .cover-fallback{width:30px;height:45px;object-fit:cover;display:block}
+.mine-track-copy,.mine-wait-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mine-track-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.mine-meta-right{flex:0 0 auto;font-weight:700;font-size:.78rem}
+.mine-last{display:flex;gap:4px;align-items:center;font-size:.7rem;color:var(--muted)}
+.mine-last input{font-size:.7rem;max-width:150px}

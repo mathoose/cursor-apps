@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "title": "Guest Books v15: verified Libby/Hoopla/Spotify bubbles, Not available, My library redesign",
+      "project": "guest-books",
+      "tags": [
+        "app",
+        "guest-books"
+      ],
+      "status": "v15",
+      "summary": "Main list only verified audiobooks (Libby 46, Hoopla 36, Spotify 20; 54 main, 24 Not available), Hoopla /title app links, no search bubbles, grokbot daily logic in DAILY-UPDATE.md, Ongoing/Waitlist covers with %·due / expectation top-right and last-listened.",
+      "link": "https://mathoose.github.io/cursor-apps/guest-books/",
+      "icon": "guest-books/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
       "title": "Style Lab v25",
       "project": "style-lab",
       "tags": [

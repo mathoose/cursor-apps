@@ -72,6 +72,10 @@
 
   main.addEventListener("click", function (event) {
     if (event.target.closest(".row-actions a, a.lib-badge, a.mine-track, a.mine-wait")) return;
+    if (event.target.closest("[data-collapse-notavail]")) {
+      state.collapsed["not-available"] = state.collapsed["not-available"] === false ? true : false;
+      persist(); render(); return;
+    }
     var colBtn = event.target.closest("[data-collapse]");
     if (colBtn) {
       var cid = colBtn.getAttribute("data-collapse");
@@ -122,6 +126,8 @@
       if (sheetId) paintSheet();
       return;
     }
+    var llBtn = event.target.closest("[data-last-now]");
+    if (llBtn) { state.lastListened[llBtn.getAttribute("data-last-now")] = new Date().toISOString(); persist(); render(); return; }
     if (event.target.closest("#refresh-avail")) { checkAvailability(true); return; }
     var apply = event.target.closest("#apply-library");
     if (apply) {
@@ -197,6 +203,8 @@
     if (out) out.textContent = state.progress[id] + "%";
   });
   main.addEventListener("change", function (event) {
+    var ll = event.target.closest("[data-last-listened]");
+    if (ll) { if (ll.value) state.lastListened[ll.getAttribute("data-last-listened")] = new Date(ll.value).toISOString(); persist(); render(); return; }
     var rowLabel = event.target.closest("[data-row-label]");
     if (rowLabel) {
       var row = findRow(rowLabel.getAttribute("data-row-label"));
@@ -255,6 +263,7 @@
         compact: parsed.compact !== false,
         listening: parsed.listening && typeof parsed.listening === "object" ? parsed.listening : {},
         progress: parsed.progress && typeof parsed.progress === "object" ? parsed.progress : {},
+        lastListened: parsed.lastListened && typeof parsed.lastListened === "object" ? parsed.lastListened : {},
         collapsed: parsed.collapsed && typeof parsed.collapsed === "object" ? parsed.collapsed : {},
         reading: parsed.reading && typeof parsed.reading === "object" ? parsed.reading : {},
         read: parsed.read && typeof parsed.read === "object" ? parsed.read : {},
@@ -263,7 +272,7 @@
         layout: ["list","grid","full","shelf"].indexOf(parsed.layout) !== -1 ? parsed.layout : (parsed.compact === false ? "full" : "list"),
       };
     } catch (e) {
-      return { version: 1, saved: {}, library: "", compact: true, layout: "list", listening: {}, progress: {}, collapsed: {}, reading: {}, read: {}, manualBooks: {}, shelf: starterShelf() };
+      return { version: 1, saved: {}, library: "", compact: true, layout: "list", listening: {}, progress: {}, lastListened: {}, collapsed: {}, reading: {}, read: {}, manualBooks: {}, shelf: starterShelf() };
     }
   }
 
@@ -281,6 +290,7 @@
       layout: state.layout || "list",
       listening: state.listening || {},
       progress: state.progress || {},
+      lastListened: state.lastListened || {},
       collapsed: state.collapsed || {},
       reading: state.reading || {},
       read: state.read || {},
@@ -336,7 +346,7 @@
 
     var savedCount = Object.keys(state.saved).filter(function (id) { return state.saved[id]; }).length;
     tagline.textContent = savedCount
-      ? savedCount + " saved · Libby & Hoopla"
+      ? savedCount + " saved · Libby, Hoopla & Spotify"
       : "From the shows, onto your library card";
 
     if (state.layout === "shelf" && !q && shelf !== "mine") {
@@ -351,7 +361,8 @@
     } else if (!books.length) {
       html += '<p class="empty">' + (q ? "Nothing matches that search." : shelf === "listening" ? "Nothing marked listening yet — open a book and tap 🎧 Listening." : shelf === "reading" ? "Nothing marked reading yet — open a book and tap 📖 Reading." : "Nothing on this shelf yet.") + "</p>";
     } else if (q) {
-      html += cards(books.slice().sort(byTitle));
+      html += cards(books.filter(hasAudio).slice().sort(byTitle));
+      html += notAvailableSection(books);
     } else if (shelf === "all") {
       html += mineSection();
       html += listeningSection();
@@ -360,14 +371,18 @@
       html += showSection("democracy-now", "Democracy Now");
       html += otherSection(true);
       html += recommendedSection(true);
+      html += notAvailableSection(catalog.books);
     } else if (shelf === "other") {
       html += otherSection(false);
+      html += notAvailableSection(books);
     } else if (shelf === "listening" || shelf === "reading") {
       html += cards(books.slice().sort(byTitle));
     } else if (shelf === "recommended") {
-      html += cards(books.slice().sort(byOrder));
+      html += cards(books.filter(hasAudio).slice().sort(byOrder));
+      html += notAvailableSection(books);
     } else if (shelf === "majority-report" || shelf === "democracy-now") {
-      html += cards(books.slice().sort(byShelfDate));
+      html += cards(books.filter(hasAudio).slice().sort(byShelfDate));
+      html += notAvailableSection(books);
     } else {
       html += cards(books.slice().sort(byTitle));
     }
@@ -388,8 +403,23 @@
 
   function booksOn(id) {
     return catalog.books.filter(function (book) {
-      return book.shelves.indexOf(id) !== -1;
+      return book.shelves.indexOf(id) !== -1 && hasAudio(book);
     });
+  }
+  function hasAudio(book) {
+    return !!((book.libby && book.libby.audiobook) || (book.hoopla && book.hoopla.audiobook) || spotifyUrl(book));
+  }
+  function spotifyUrl(book) {
+    var sp = book.spotify || {};
+    var url = typeof sp === "string" ? sp : sp.url || sp.audiobook || "";
+    return /^https:\/\/open\.spotify\.com\/(album|show)\//.test(url) ? url : "";
+  }
+  function notAvailableSection(pool) {
+    var list = (pool || []).filter(function (b) { return !hasAudio(b); }).sort(byTitle);
+    if (!list.length) return "";
+    var open = state.collapsed["not-available"] === false;
+    return '<section class="section not-available"><button type="button" class="section-head" data-collapse-notavail aria-expanded="' + open + '"><h2>Not available</h2><span class="section-count">' + list.length + '</span><span class="section-caret" aria-hidden="true">' + (open ? "▾" : "▸") + "</span></button>" +
+      (open ? '<p class="note">No verified audiobook on Libby, Hoopla, or Spotify yet.</p>' + cards(list) : "") + "</section>";
   }
 
   function sectionHead(id, title, count, cls) {
@@ -457,13 +487,13 @@
     var st = availState(libby.audiobook || "");
     return '<button type="button" class="grid-book" data-sheet="' + esc(book.id) + '" data-title="' + esc(book.title) + '" aria-label="Open ' + esc(book.title) + " by " + esc(book.author) + '">' +
       '<span class="grid-cover">' + coverHtml(book) +
-      '<span class="grid-dot dot-' + st + '" data-avail-dot="' + esc(libby.audiobook || "") + '" aria-hidden="true"></span>' +
+       (libby.audiobook ? '<span class="grid-dot dot-' + st + '" data-avail-dot="' + esc(libby.audiobook) + '" aria-hidden="true"></span>' : "") +
       (state.saved[book.id] ? '<span class="grid-star" aria-hidden="true">★</span>' : "") +
       (state.reading[book.id] ? '<span class="grid-reading" aria-hidden="true">📖</span>' : "") +
       (state.listening[book.id] ? '<span class="grid-listening" aria-hidden="true">🎧' + (state.progress[book.id] ? " " + state.progress[book.id] + "%" : "") + "</span>" : "") + "</span>" +
       '<span class="grid-title">' + esc(book.title) + "</span>" +
       '<span class="grid-author">' + esc(shortAuthor(book.author)) + "</span>" +
-      (mineItem(book) ? '<span class="grid-mine">' + esc(mineText(mineItem(book))) + "</span>" : "") + "</button>";
+"</button>";
   }
   function shortAuthor(author) {
     var first = String(author || "").split(",")[0].replace(/\s+and\s+.*$/i, "").trim();
@@ -663,6 +693,7 @@
 
   function mineHref(item) {
     var entry = item.entry || {};
+    if (entry.source === "spotify") return entry.spotifyUrl || entry.url || "#";
     if (entry.source === "hoopla") {
       return entry.hooplaId
         ? "https://www.hoopladigital.com/title/" + encodeURIComponent(entry.hooplaId)
@@ -672,6 +703,10 @@
     return "https://libbyapp.com/shelf/holds";
   }
 
+  function serviceName(item) {
+    var src = item && item.entry && item.entry.source;
+    return src === "hoopla" ? "Hoopla" : src === "spotify" ? "Spotify" : "Libby";
+  }
   function mineBadge(book) {
     var item = mineItem(book);
     if (!item) return "";
@@ -740,35 +775,42 @@
     return (item.book && item.book.title) || (item.entry && item.entry.title) || "Book";
   }
 
+
+  function mineCover(item) {
+    var book = item.book;
+    var inner = book ? coverHtml(book) : '<div class="cover-fallback">' + esc(mineTitle(item)) + "</div>";
+    return book
+      ? '<button type="button" class="mine-cover" data-sheet="' + esc(book.id) + '" aria-label="Open ' + esc(book.title) + '">' + inner + "</button>"
+      : '<span class="mine-cover">' + inner + "</span>";
+  }
+  function lastListenedHtml(item) {
+    var book = item.book; if (!book) return "";
+    var iso = state.lastListened[book.id] || item.entry.lastListened || "";
+    var label = iso ? "last " + formatChecked(iso) : "last listened —";
+    var val = iso ? new Date(iso).toISOString().slice(0, 16) : "";
+    return '<span class="mine-last"><span>' + esc(label) + '</span><input type="datetime-local" value="' + esc(val) + '" data-last-listened="' + esc(book.id) + '" aria-label="Last listened date and time" /><button type="button" class="save" data-last-now="' + esc(book.id) + '">now</button></span>';
+  }
   function ongoingRow(item) {
     var entry = item.entry || {};
     var pct = Math.max(0, Math.min(100, Number(entry.percent) || 0));
     var due = entry.due ? "due " + dueLabel(entry.due) : "";
     var meta = pct + "%" + (due ? " · " + due : "");
-    return '<a class="mine-track" href="' + esc(mineHref(item)) + '" aria-label="' + esc(mineTitle(item) + ", " + meta) + '">' +
-      '<span class="mine-track-title">' + esc(mineTitle(item)) + "</span>" +
-      '<span class="mine-pct">' + pct + "%</span>" +
+    return '<div class="mine-track">' + mineCover(item) +
+      '<span class="mine-track-copy"><span class="mine-track-top"><span class="mine-track-title">' + esc(mineTitle(item)) + '</span><span class="mine-meta-right">' + esc(meta) + "</span></span>" +
       '<span class="mine-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></span>' +
-      (due ? '<span class="mine-due">' + esc(due) + "</span>" : "") +
-      "</a>";
+      lastListenedHtml(item) + "</span></div>";
   }
-
   function waitNote(entry) {
     if (entry.status === "suspended") return "paused";
     return entry.waitLabel || (entry.waitWeeks ? "~" + entry.waitWeeks + " wk" : "");
   }
-
   function waitRow(item) {
     var entry = item.entry || {};
     var note = waitNote(entry);
-    var num = "#" + entry.position;
-    var label = mineTitle(item) + ", " + num + (note ? " " + note : "");
-    return '<a class="mine-wait" href="' + esc(mineHref(item)) + '" aria-label="' + esc(label) + '">' +
-      '<span class="mine-pos' + (entry.status === "suspended" ? " is-paused" : "") + '">' + esc(num) + "</span>" +
-      '<span class="mine-wait-copy"><span class="mine-track-title">' + esc(mineTitle(item)) + "</span>" +
-      (note ? '<span class="mine-due">' + esc(note) + "</span>" : "") + "</span></a>";
+    return '<div class="mine-wait">' + mineCover(item) +
+      '<span class="mine-wait-copy"><span class="mine-track-top"><span class="mine-track-title"><span class="mine-pos' + (entry.status === "suspended" ? " is-paused" : "") + '">#' + esc(entry.position) + "</span> " + esc(mineTitle(item)) + '</span>' +
+      (note ? '<span class="mine-meta-right">' + esc(note) + "</span>" : "") + "</span></span></div>";
   }
-
   function mineGroup(title, items, rowFn) {
     var html = '<h3 class="mine-group">' + esc(title) + "</h3>";
     if (!items.length) return html + '<p class="mine-meta">None right now.</p>';
@@ -809,7 +851,6 @@
             '<span class="row-actions">' + actionLinks(book) + '<button type="button" class="fav" data-save="' + esc(book.id) + '" aria-pressed="' + !!state.saved[book.id] + '" aria-label="Favorite ' + esc(book.title) + '">' + (state.saved[book.id] ? "★" : "☆") + "</button></span>" +
             '<span class="chevron" aria-hidden="true"></span>' +
           "</span>" +
-          (mineItem(book) ? '<span class="mine-row">' + mineBadge(book) + "</span>" : "") +
         "</div>" +
         (open ? '<div class="book-detail">' + detailHtml(book) + "</div>" : "") +
       "</article>"
@@ -818,13 +859,13 @@
 
   function detailHtml(book) {
     return (
-      (mineItem(book) ? '<p class="mine-detail">' + mineBadge(book) + "</p>" : "") +
+      (mineItem(book) ? '<p class="mine-detail"><a class="save open-service" href="' + esc(mineHref(mineItem(book))) + '">Open in ' + esc(serviceName(mineItem(book))) + " · " + esc(mineText(mineItem(book))) + "</a></p>" : "") +
       (book.subtitle ? '<p class="sub">' + esc(book.subtitle) + "</p>" : "") +
       (book.because ? '<p class="because">' + esc(book.because) + "</p>" : "") +
       '<p class="about">' + esc(book.about) + "</p>" +
       heardList(book) +
       (book.libbyNote ? '<p class="note">' + esc(book.libbyNote) + "</p>" : "") +
-      (!hasLibby(book) ? '<p class="note">No audiobook in the Free Library Libby catalog yet. The Libby button still opens a search.</p>' : "") +
+      availabilityNote(book) +
       '<div class="actions">' + actionLinks(book) + saveButton(book) + listeningButton(book) + readingButton(book) + readButton(book) + "</div>" +
       shelfMoveHtml(book) +
       (state.listening[book.id] ? '<label class="progress-row">Progress <input type="range" min="0" max="100" step="1" value="' + (state.progress[book.id] || 0) + '" data-progress="' + esc(book.id) + '" aria-label="Listening progress percent" /> <span data-progress-out>' + (state.progress[book.id] || 0) + "%</span></label>" : "")
@@ -880,12 +921,12 @@
           "<h3>" + esc(book.title) + "</h3>" +
           (book.subtitle ? '<p class="sub">' + esc(book.subtitle) + "</p>" : "") +
           '<p class="byline">' + esc(book.author) + "</p>" +
-          (mineItem(book) ? '<p class="mine-detail">' + mineBadge(book) + "</p>" : "") +
+          (mineItem(book) ? '<p class="mine-detail"><a class="save open-service" href="' + esc(mineHref(mineItem(book))) + '">Open in ' + esc(serviceName(mineItem(book))) + " · " + esc(mineText(mineItem(book))) + "</a></p>" : "") +
           (book.because ? '<p class="because">' + esc(book.because) + "</p>" : "") +
           '<p class="about">' + esc(book.about) + "</p>" +
           heardList(book) +
           (book.libbyNote ? '<p class="note">' + esc(book.libbyNote) + "</p>" : "") +
-          (!hasLibby(book) ? '<p class="note">No audiobook in the Free Library Libby catalog yet. The Libby button still opens a search.</p>' : "") +
+          availabilityNote(book) +
         "</div>" +
         '<div class="actions">' + actionLinks(book) + saveButton(book) + listeningButton(book) + readingButton(book) + readButton(book) + "</div>" +
       "</article>"
@@ -909,13 +950,27 @@
   }
 
   function actionLinks(book) {
+    var out = "";
     var libby = book.libby || {};
-    var st = availState(libby.audiobook || "");
-    var href = libby.audiobook ? libbyTitle(libby.audiobook) : libbySearch(book);
-    return (
-      '<a href="' + esc(href) + '" class="logo-chip avail-' + st + '" data-avail-id="' + esc(libby.audiobook || "") + '" aria-label="Listen to ' + esc(book.title) + ' audiobook in Libby' + availSuffix(st) + '">' + logoChip("libby") + "</a>" +
-      hooplaLink(book)
-    );
+    if (libby.audiobook) {
+      var st = availState(libby.audiobook);
+      out += '<a href="' + esc(libbyTitle(libby.audiobook)) + '" class="logo-chip avail-' + st + '" data-avail-id="' + esc(libby.audiobook) + '" aria-label="Listen to ' + esc(book.title) + ' audiobook in Libby' + availSuffix(st) + '">' + logoChip("libby") + "</a>";
+    }
+    out += hooplaLink(book);
+    out += spotifyLink(book);
+    return out;
+  }
+  function spotifyLink(book) {
+    var url = spotifyUrl(book);
+    if (!url) return "";
+    return '<a href="' + esc(url) + '" class="logo-chip spotify avail-yes" target="_blank" rel="noopener" aria-label="Listen to ' + esc(book.title) + ' audiobook on Spotify">' + logoChip("spotify") + "</a>";
+  }
+  function availabilityNote(book) {
+    var bits = [];
+    bits.push("Libby " + (book.libby && book.libby.audiobook ? "✓" : "—"));
+    bits.push("Hoopla " + (book.hoopla && book.hoopla.audiobook ? "✓" : "not verified"));
+    bits.push("Spotify " + (spotifyUrl(book) ? "✓" : "not verified"));
+    return '<p class="note avail-note">' + esc(bits.join(" · ")) + (hasAudio(book) ? "" : " — no verified audiobook yet, so no bubble.") + "</p>";
   }
 
   function availBar() {
@@ -1028,44 +1083,24 @@
     return "https://libbyapp.com/search/" + libraryCode() + "/search/query-" + encodeURIComponent(book.title) + "/page-1";
   }
 
-  function hooplaQuery(book) {
-    var name = book.searchAuthor || String(book.author).split(",")[0];
-    return book.title + " " + name;
-  }
-  function hooplaSearch(book) {
-    // /search is not in hoopladigital.com's apple-app-site-association, so iOS
-    // opens it in the browser. Used only when the book has no title id.
-    return "https://www.hoopladigital.com/search?scope=everything&q=" + encodeURIComponent(hooplaQuery(book));
-  }
   function hooplaTitleId(book) {
     var h = book.hoopla || {};
-    var raw = h.audiobook || h.ebook || "";
-    var m = String(raw).match(/^(\d+)$/);
+    var m = String(h.audiobook || "").match(/^(\d+)$/);
     return m ? m[1] : "";
-  }
-  function hooplaHref(book) {
-    var id = hooplaTitleId(book);
-    // /title/* is a universal-link path, so a plain tap opens the Hoopla app.
-    return id ? "https://www.hoopladigital.com/title/" + encodeURIComponent(id) : hooplaSearch(book);
   }
   function hooplaLink(book) {
     var id = hooplaTitleId(book);
-    var href = hooplaHref(book);
-    var cls = "logo-chip hoopla avail-unknown" + (id ? "" : " is-search");
-    var aria = id
-      ? "Open " + book.title + " in the Hoopla app"
-      : "Search Hoopla for " + book.title + " — opens a web search, not the app";
-    var inner = id
-      ? logoChip("hoopla")
-      : '<span class="logo-word">hoopla</span><span class="search-mark">search</span>';
-    return '<a href="' + esc(href) + '" class="' + cls + '" target="_blank" rel="noopener" aria-label="' + esc(aria) + '">' + inner + "</a>";
+    if (!id) return "";
+    // /title/* is a universal-link path in hoopladigital.com's AASA, so a
+    // plain tap opens the Hoopla app. /search is not, so no search bubble.
+    return '<a href="https://www.hoopladigital.com/title/' + encodeURIComponent(id) + '" class="logo-chip hoopla avail-unknown" target="_blank" rel="noopener" aria-label="Open ' + esc(book.title) + ' in the Hoopla app">' + logoChip("hoopla") + "</a>";
   }
   function libraryPanel() {
     var code = libraryCode();
     var named = code === catalog.libraryDefault ? catalog.libraryName : code;
     return (
       '<details class="library"><summary>Libby card: ' + esc(named) + "</summary>" +
-      "<p>Libby chip colors are live audiobook availability at your library (green = borrow now, red = waitlist or not in the catalog). Hoopla has no public availability check, so its chip stays grey. A plain Hoopla chip opens that book in the Hoopla app. A chip marked search has no title match yet, so it opens a Hoopla search in the browser. <a class=\"my-hoopla\" href=\"https://www.hoopladigital.com/my/hoopla\" target=\"_blank\" rel=\"noopener\">My Hoopla</a> opens your shelf in the app. These Libby links open the Free Library of Philadelphia. If another card is the one with the book, paste that library’s short code. It is the last word of the Libby page, like freelibrary in libbyapp.com/library/freelibrary.</p>" +
+      "<p>Bubbles show only verified audiobooks: Libby (green = borrow now, red = waitlist), Hoopla (opens the book in the Hoopla app), Spotify. No bubble = not verified on that service. Books with none sit in Not available. <a class=\"my-hoopla\" href=\"https://www.hoopladigital.com/my/hoopla\" target=\"_blank\" rel=\"noopener\">My Hoopla</a> opens your shelf in the app. Libby links open the Free Library of Philadelphia; paste another library short code, like freelibrary, to change card.</p>" +
       '<div class="library-row"><input id="library-code" value="' + esc(code) + '" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Libby library code" />' +
       '<button type="button" id="apply-library">Use this card</button></div></details>'
     );

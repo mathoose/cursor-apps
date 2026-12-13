@@ -116,3 +116,14 @@ Always link the Google Drive files in the reply and on the hub card: the folder,
 Bot requests that he still has to review go in `3d-printing-library/review.json`. Add or update one object in `entries` (`id`, `title`, `fromBot`, `requestedAt`, `latestRequest`, `status`, `exportUrl`, `instructionsUrl`, `notes`, `referenceStandard`). Leave a URL as `""` until the file exists. The ridge test is the reference standard: match its instruction shape.
 
 **Who pushes Review data straight to `main`:** 3d Modeler, 3d researcher, Print Idea Bot, and any Cursor agent. No pull request for that data. Commit only files inside `3d-printing-library/` (`review.json` and linked test files or exports kept in this folder). Check that `review.json` is valid JSON, leave every other folder alone, and do not bump `versions.json` unless a data date on the page has to move. Message: `hub data: <entry id> <what changed>`. A change to HTML, CSS, JS, `catalog.js`, or a feature version still goes through a pull request, which you squash-merge once it is ready (see the rule at the top of this file), then send Mattheus the live link and a one-line summary. Full rules: `3d-printing-library/README.md`.
+
+## Guest Books — daily tracker (grokbot)
+
+Mattheus only listens on Libby, Hoopla, or Spotify. Before adding a book to
+`guest-books/books.json`, verify its **audiobook** on at least one of the
+three and record only verified ids/links (`libby.audiobook`,
+`hoopla.audiobook` title id, `spotify.url`). No verified audiobook = not in
+the main list (app files it under collapsed Not available). Hoopla links must
+be `https://www.hoopladigital.com/title/<id>` (universal link, opens the
+app) — never `/search` (opens browser) or `hoopla://`. Full rules:
+`guest-books/DAILY-UPDATE.md`.
