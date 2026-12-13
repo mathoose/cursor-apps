@@ -132,3 +132,28 @@ details.note-card summary{font-weight:700;cursor:pointer}
 .acme{font-weight:700;color:var(--mid)}
 .chart-box{height:200px;margin-top:10px}
 .hist-list{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:.78rem;color:var(--muted)}
+
+/* v6: favorite rows w/ prominent price, 6x2 deal grid, corner price tones */
+.sec-note{color:var(--muted);font-size:.72rem;font-weight:600}
+.fav-list{display:flex;flex-direction:column}
+.fav-row{display:flex;align-items:center;gap:8px;padding:6px 2px;border-bottom:1px solid var(--line);cursor:pointer;min-height:56px}
+.fav-img{width:44px;height:44px;border-radius:4px}
+.fav-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.fav-main small{color:var(--muted);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav-price{flex:0 0 auto;min-width:96px;display:flex;flex-direction:column;align-items:flex-end;line-height:1.1;text-align:right}
+.fav-price b{font-size:1.45rem;font-weight:900;color:var(--mid);font-variant-numeric:tabular-nums}
+.fav-price s{color:var(--muted);font-size:.75rem}
+.fav-price small{color:var(--muted);font-size:.7rem;white-space:nowrap}
+.fav-row .star{color:#cbd5e1;min-width:32px}.fav-row .star.on{color:#e11d48}
+.deal-legend{color:var(--muted);font-size:.68rem;font-weight:600;display:flex;align-items:center;gap:3px}
+.deal-legend i{display:inline-block;width:9px;height:9px;border-radius:2px}
+.deal-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+.deal{position:relative;border:1px solid var(--line);border-radius:4px;padding:2px;background:#fff;color:#0f172a;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:1px}
+.deal-img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;border:0;border-radius:2px;background:#fff}
+.deal .star{position:absolute;top:0;left:0;min-width:22px;min-height:22px;padding:0;font-size:.85rem;color:#94a3b8;text-shadow:0 0 3px #fff,0 0 3px #fff;z-index:2}
+.deal .star.on{color:#e11d48}
+.deal-price{position:absolute;top:2px;right:2px;z-index:2;font-size:.68rem;font-weight:900;line-height:1.25;padding:1px 3px;border-radius:3px;color:#fff;font-variant-numeric:tabular-nums}
+.tone-low2{background:#15803d}.tone-low{background:#22c55e}.tone-high{background:#f87171}.tone-high2{background:#b91c1c}.tone-mid{background:#94a3b8}
+.deal-brand{font-size:.62rem;font-weight:700;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deal-oz{font-size:.6rem;color:#475569;line-height:1.1;white-space:nowrap}
+.chart-box{height:220px}

@@ -113,7 +113,17 @@
     var minSize=favItems.length?Math.min.apply(null,favItems.map(function(i){return i.size||0;})):0;
     return sortItems(items.filter(function(i){return !favs[i.id]&&(i.size||0)>=minSize;}),'per_oz',true).slice(0,limit||4);
   }
-  var api = { groupCategories: groupCategories, cheapestNonFav: cheapestNonFav, displayCategory: displayCategory, parseCSV: parseCSV, normRows: normRows, buildItems: buildItems, favoriteAlerts: favoriteAlerts, sortItems: sortItems };
+  /* Relative cost: item per-oz vs median per-oz of current items in its category.
+     ratio<=0.85 deep green, <=1 green, <=1.15 light red, >1.15 deep red. */
+  function median(vals){var s=vals.filter(function(v){return v!=null&&isFinite(v);}).slice().sort(function(a,b){return a-b;});
+    if(!s.length)return null;var m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;}
+  function priceTone(item,catItems){
+    var med=median((catItems||[]).filter(function(i){return i.current!==false;}).map(function(i){return i.per_oz;}));
+    if(med==null||!med||item.per_oz==null)return {ratio:null,median:med,cls:'tone-mid'};
+    var r=item.per_oz/med;
+    return {ratio:r,median:med,cls:r<=0.85?'tone-low2':r<=1?'tone-low':r<=1.15?'tone-high':'tone-high2'};
+  }
+  var api = { priceTone: priceTone, median: median, groupCategories: groupCategories, cheapestNonFav: cheapestNonFav, displayCategory: displayCategory, parseCSV: parseCSV, normRows: normRows, buildItems: buildItems, favoriteAlerts: favoriteAlerts, sortItems: sortItems };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   /* ---------- UI ---------- */
@@ -141,13 +151,27 @@
     img.onerror = null; img.removeAttribute('src'); img.classList.add('thumb-fallback');
   };
   function starBtn(i) {
-    return '<button class="star' + (state.favs[i.id] ? ' on' : '') + '" data-star="' + esc(i.id) + '" aria-label="Favorite ' + esc(title(i)) + '">' + (state.favs[i.id] ? '★' : '☆') + '</button>';
+    return '<button class="star' + (state.favs[i.id] ? ' on' : '') + '" data-star="' + esc(i.id) + '" aria-label="Favorite ' + esc(title(i)) + '">' + (state.favs[i.id] ? '♥' : '♡') + '</button>';
   }
-  function cardHtml(i) {
-    return '<div class="pcard" data-open="' + esc(i.id) + '" role="button" tabindex="0">' + starBtn(i) + thumbHtml(i, 'pcard-img') +
-      '<b>' + esc(i.brand) + '</b><span class="pname">' + esc(i.name) + '</span>' +
-      '<span class="pprice">' + money(i.price) + (i.onSale ? ' <s>' + money(i.reg) + '</s>' : '') + '</span>' +
-      '<span class="poz">' + oz(i.per_oz) + '/oz · ' + esc(i.size) + 'oz' + (i.promoEnd ? ' · thru ' + esc(shortDate(i.promoEnd)) : '') + '</span></div>';
+  /* Favorite: full-width row so the current price gets the space (big, right-aligned). */
+  function favRowHtml(i) {
+    return '<div class="fav-row" data-open="' + esc(i.id) + '" role="button" tabindex="0">' + thumbHtml(i, 'fav-img') +
+      '<span class="fav-main"><b>' + esc(i.brand) + '</b>' + (i.onSale ? '<span class="badge">SALE</span>' : '') +
+      '<small>' + esc(i.name) + ' · ' + esc(i.size) + 'oz' + (i.promoEnd ? ' · thru ' + esc(shortDate(i.promoEnd)) : '') + '</small></span>' +
+      '<span class="fav-price"><b>' + money(i.price) + '</b>' +
+      (i.onSale ? '<s>' + money(i.reg) + '</s>' : '') +
+      '<small>' + oz(i.per_oz) + '/oz · low ' + oz(i.low) + '</small></span>' + starBtn(i) + '</div>';
+  }
+  /* Deal mini-card: photo fills the tile, corner box = current price, colored by
+     per-oz vs the category median (green low / red high, see priceTone). Tap = detail. */
+  function dealHtml(i, catItems) {
+    var t = priceTone(i, catItems);
+    var tip = oz(i.per_oz) + '/oz vs ' + oz(t.median) + '/oz category median' + (t.ratio ? ' (' + Math.round(t.ratio * 100) + '%)' : '');
+    return '<div class="deal" data-open="' + esc(i.id) + '" role="button" tabindex="0" title="' + esc(title(i) + ' — ' + tip) + '">' +
+      thumbHtml(i, 'deal-img') + starBtn(i) +
+      '<span class="deal-price ' + t.cls + '">' + money(i.price) + '</span>' +
+      '<span class="deal-brand">' + esc(i.brand) + '</span>' +
+      '<span class="deal-oz">' + oz(i.per_oz) + '/oz</span></div>';
   }
   function rowHtml(i) {
     return '<div class="prow" data-open="' + esc(i.id) + '" role="button" tabindex="0">' + thumbHtml(i, 'prow-img') +
@@ -186,13 +210,13 @@
       if (!open) return '<section class="bento">' + head + '</section>';
       if (g.placeholder) return '<section class="bento open">' + head + '<p class="note pad">Tell me which flavors and I’ll track them here.</p></section>';
       var favs = g.items.filter(function (i) { return state.favs[i.id] && matches(i); });
-      var cheap = cheapestNonFav(g.items.filter(matches), state.favs, 4);
+      var cheap = cheapestNonFav(g.items.filter(matches), state.favs, 12);
       var all = g.items.filter(matches);
       var body = '<div class="bento-body">' +
-        '<div class="sec-line"><span>★ Favorites</span></div>' +
-        (favs.length ? '<div class="card-row">' + favs.map(cardHtml).join('') + '</div>' : '<p class="note">No favorites yet — ☆ any below.</p>') +
-        '<div class="sec-line"><span>Cheapest same size or larger</span><button class="see-more" data-more="' + esc(g.category) + '">' + (state.seeMore[g.category] ? 'see less' : 'see more') + '</button></div>' +
-        (cheap.length ? '<div class="card-row">' + cheap.map(cardHtml).join('') + '</div>' : '<p class="note">Nothing bigger to compare.</p>') +
+        '<div class="sec-line"><span>♥ Favorites</span><span class="sec-note">current price →</span></div>' +
+        (favs.length ? '<div class="fav-list">' + favs.map(favRowHtml).join('') + '</div>' : '<p class="note">No favorites yet — ♡ any below.</p>') +
+        '<div class="sec-line"><span>Deals · cheapest same size+</span><span class="deal-legend"><i class="tone-low"></i>≤ median ¢/oz <i class="tone-high2"></i>&gt; median</span><button class="see-more" data-more="' + esc(g.category) + '">' + (state.seeMore[g.category] ? 'see less' : 'see more') + '</button></div>' +
+        (cheap.length ? '<div class="deal-grid">' + cheap.map(function (i) { return dealHtml(i, g.items); }).join('') + '</div>' : '<p class="note">Nothing bigger to compare.</p>') +
         (state.seeMore[g.category] ? '<div class="sec-line"><span>All ' + esc(g.label) + ' · ' + all.length + '</span></div><div class="plist">' + all.map(rowHtml).join('') + '</div>' : '') +
         '</div>';
       return '<section class="bento open">' + head + body + '</section>';
@@ -221,14 +245,53 @@
     drawHistory(it);
   }
   function closeDetail() { $('sheet').hidden = true; if (state.chart) { state.chart.destroy(); state.chart = null; } }
+  /* Habits-style scrub: drag/tap across the plot -> popup bubble + crosshair + big dot. */
+  var crosshairPlugin = {
+    id: 'scrubCrosshair',
+    afterDatasetsDraw: function (chart) {
+      var act = chart.getActiveElements && chart.getActiveElements();
+      if (!act || !act.length) return;
+      var el = act[0].element, area = chart.chartArea, ctx = chart.ctx;
+      ctx.save();
+      ctx.strokeStyle = 'rgba(180,83,9,.55)'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+      ctx.beginPath(); ctx.moveTo(el.x, area.top); ctx.lineTo(el.x, area.bottom); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(el.x, el.y, 7, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#b45309'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(el.x, el.y, 2.5, 0, Math.PI * 2); ctx.fillStyle = '#b45309'; ctx.fill();
+      ctx.restore();
+    }
+  };
   function drawHistory(it) {
     var el = $('histChart'); if (!el || typeof Chart === 'undefined') return;
     var byDate = {}; it.history.forEach(function (h) { byDate[h.date] = h; });
     if (state.chart) state.chart.destroy();
-    state.chart = new Chart(el, { type: 'line', data: { labels: state.dates.map(function (d) { return d.slice(5).replace('-', '/'); }),
+    var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var tick = dark ? '#cbd5e1' : '#334155', grid = dark ? 'rgba(148,163,184,.18)' : 'rgba(100,116,139,.16)';
+    state.chart = new Chart(el, { type: 'line', plugins: [crosshairPlugin],
+      data: { labels: state.dates.map(function (d) { return d.slice(5).replace('-', '/'); }),
       datasets: [{ label: '¢/oz', data: state.dates.map(function (d) { return byDate[d] ? Math.round(byDate[d].per_oz * 1000) / 10 : null; }),
-        borderColor: '#b45309', backgroundColor: '#b45309', borderWidth: 2.5, pointRadius: 4, spanGaps: true, tension: 0.2 }] },
-      options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } } } });
+        borderColor: '#b45309', backgroundColor: 'rgba(180,83,9,.14)', fill: true, borderWidth: 2.5,
+        pointRadius: 3, pointHoverRadius: 7, pointHitRadius: 14, pointBackgroundColor: '#b45309', spanGaps: true, tension: 0.2 }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false,
+        interaction: { mode: 'index', intersect: false, axis: 'x' },
+        hover: { mode: 'index', intersect: false },
+        events: ['mousemove', 'mouseout', 'click', 'touchstart', 'touchmove', 'touchend'],
+        plugins: { legend: { display: false },
+          tooltip: { enabled: true, displayColors: false, backgroundColor: 'rgba(15,23,42,.94)', titleColor: '#fff',
+            bodyColor: '#fff', titleFont: { size: 13, weight: 'bold' }, bodyFont: { size: 13 },
+            padding: 8, cornerRadius: 4, caretSize: 6,
+            callbacks: {
+              title: function (items) { var d = state.dates[items[0].dataIndex]; return d ? fmtDate(d) : ''; },
+              label: function (item) { var h = byDate[state.dates[item.dataIndex]];
+                return h ? money(h.price) + '  ·  ' + oz(h.per_oz) + '/oz' + (h.sale != null && h.reg != null && h.sale < h.reg ? '  ·  sale (was ' + money(h.reg) + ')' : '') : 'no price'; }
+            } } },
+        scales: {
+          x: { ticks: { color: tick, font: { size: 11 }, maxTicksLimit: 6, maxRotation: 0, autoSkip: true },
+               grid: { color: grid }, title: { display: true, text: 'date', color: tick, font: { size: 11, weight: 'bold' } } },
+          y: { ticks: { color: tick, font: { size: 11 }, maxTicksLimit: 6, callback: function (v) { return v + '¢'; } },
+               grid: { color: grid }, title: { display: true, text: '¢ / oz', color: tick, font: { size: 11, weight: 'bold' } } }
+        } } });
   }
   function toggleFav(id) { if (state.favs[id]) delete state.favs[id]; else state.favs[id] = true; saveState(); renderAll(); }
   function wire() {

@@ -643,12 +643,38 @@
     });
   }
   function mockEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  // Round axis ticks like the Habits apps: step 1/2/2.5/5 x 10^n.
+  function mockNiceTicks(max) {
+    if (!(max > 0)) return [0, 1];
+    var raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(raw))), step = 10 * mag;
+    // Closest nice step to max/4 (not just the next one up, which left
+    // Steps with 0/20k/40k/60k and a third of the plot empty).
+    [1, 2, 2.5, 5, 10].forEach(function (m) {
+      if (Math.abs(Math.log(m * mag / raw)) < Math.abs(Math.log(step / raw))) step = m * mag;
+    });
+    var ticks = [], top = Math.ceil(max / step) * step;
+    for (var v = 0; v <= top + step / 1000; v += step) ticks.push(Math.round(v * 1000) / 1000);
+    return ticks;
+  }
+  function mockAxisFmt(v, h) {
+    if (mockPlot.pct) return Math.round(v) + "%";
+    if (Math.abs(v) >= 1000) { var kv = v / 1000; return (Math.round(kv * 10) / 10).toString().replace(/\.0$/, "") + "k"; }
+    if (h.id === "sleep") return v % 1 === 0 ? v + "h" : h.fmt(v);
+    return String(Math.round(v * 10) / 10).replace(/\.0$/, "");
+  }
   function mockPlotHtml(habitId, expanded) {
     var h = mockHabit(habitId), b = mockBuckets(h, mockPlot.range);
     var vals = b.vals, high = Math.max.apply(null, vals) || 1;
     var scale = mockPlot.pct ? function (v) { return v / high * 100; } : function (v) { return v; };
-    var tw = (typeof state !== "undefined" && state.current) || {}, W = 320, H = Math.round((expanded ? 170 : 118) * (tw.chartHeight || 100) / 100), padL = tw.axisLabels === "off" ? 6 : 30, padR = 6, padT = 8, padB = tw.axisLabels === "off" ? 6 : 16;
-    var shown = vals.map(scale); if (tw.smoothing) { var sm = mockMA(shown, 5), k = tw.smoothing / 100; shown = shown.map(function (v, i) { return v * (1 - k) + sm[i] * k; }); } var top = mockPlot.pct ? 100 : high * 1.08;
+    var tw = (typeof state !== "undefined" && state.current) || {}, W = 320, H = Math.round((expanded ? 170 : 118) * (tw.chartHeight || 100) / 100), padR = 6, padT = 7, padB = tw.axisLabels === "off" ? 6 : 15;
+    var shown = vals.map(scale); if (tw.smoothing) { var sm = mockMA(shown, 5), k = tw.smoothing / 100; shown = shown.map(function (v, i) { return v * (1 - k) + sm[i] * k; }); }
+    // v24 (habits:plot comment): Habits 2.0-style Y axis — round "nice"
+    // ticks (1/2/2.5/5 x 10^n, ~4 of them), k-format, tight gutter sized
+    // to the longest label so text never clips or crowds the plot.
+    var yTicks = mockNiceTicks(mockPlot.pct ? 100 : high * 1.05), top = yTicks[yTicks.length - 1] || 1;
+    var yLabels = yTicks.map(function (v) { return mockAxisFmt(v, h); });
+    var padL = tw.axisLabels === "off" ? 6 :
+      Math.max(16, Math.min(34, Math.max.apply(null, yLabels.map(function (s) { return s.length; })) * 5.2 + 7));
     var pw = W - padL - padR, ph = H - padT - padB, n = shown.length;
     function X(i) { return padL + (n <= 1 ? pw / 2 : i / (n - 1) * pw); }
     function Y(v) { return padT + (1 - v / top) * ph; }
@@ -660,17 +686,23 @@
       { key: "ma30", label: "MA30", on: mockPlot.ma30, cls: "plot-ma30", vals: mockMA(shown, 30) }
     ];
     var vis = lines.filter(function (l) { return l.on && (!mockPlot.isolate || mockPlot.isolate === l.key); });
-    var grid = "", ticks = [0, 0.33, 0.66, 1];
-    (tw.gridlines === "off" ? [] : ticks).forEach(function (f) {
-      var v = top * f, y = Y(v);
-      grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '"/>' +
-        '<text x="' + (padL - 3) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' +
-        (mockPlot.pct ? Math.round(v) + "%" : h.fmt(v)) + "</text>";
+    // Gridlines and axis labels are independent toggles: labels stay
+    // when gridlines are off, and vanish (with the gutter) when axis
+    // labels are off instead of clipping at the left edge.
+    var grid = "";
+    yTicks.forEach(function (v, ti) {
+      var y = Y(v);
+      if (tw.gridlines !== "off") grid += '<line class="' + (v === 0 ? "plot-baseline" : "plot-gridline") +
+        '" x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '"/>';
+      if (tw.axisLabels !== "off") grid += '<text class="plot-ytick" x="' + (padL - 4) + '" y="' +
+        (y + 3).toFixed(1) + '" text-anchor="end">' + yLabels[ti] + "</text>";
     });
     var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    var xlab = (tw.axisLabels === "off" ? [] : [0, 0.33, 0.66, 1]).map(function (f) {
+    var xlab = (tw.axisLabels === "off" ? [] : [0, 0.33, 0.66, 1]).map(function (f, fi) {
       var i = Math.round(f * (n - 1)), d = b.dates[i];
-      return '<text x="' + X(i).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' +
+      // Edge labels anchor inward so they never clip or collide.
+      var anchor = fi === 0 ? "start" : fi === 3 ? "end" : "middle";
+      return '<text class="plot-xtick" x="' + X(i).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="' + anchor + '">' +
         months[d.getMonth()] + " " + d.getDate() + "</text>";
     }).join("");
     var bw = Math.max(1, pw / n * (1 - (tw.barGap || 0) / 100));
@@ -764,13 +796,52 @@
         (tw.legendPos === "off" ? "" : '<div class="ap-legend"><b>■ Squats</b><span>■ Push-ups</span></div>');
     }
     if (kind === "grid") {
-      var vals = mockSeries(mockHabit("pushups")).slice(-84), hi = Math.max.apply(null, vals) || 1;
-      var cells = vals.map(function (v, i) {
-        return '<i style="opacity:' + (0.12 + 0.88 * v / hi).toFixed(2) + '" title="' + Math.round(v) + '"></i>';
+      // v24 (habits:grid comment): a real calendar — week columns x
+      // Sun..Sat rows, month labels on top, day labels on the left,
+      // every cell carries its date + value (title/aria + tap detail).
+      var gh = mockHabit("pushups"), gvals = mockSeries(gh).slice(-84),
+        gdates = mockWindow(84), ghi = Math.max.apply(null, gvals) || 1,
+        gmonths = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+        gdows = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"], weeks = 12;
+      function gdetail(i) {
+        var d = gdates[i];
+        return gdows[d.getDay()] + ", " + gmonths[d.getMonth()] + " " + d.getDate() +
+          " · " + gh.fmt(gvals[i]) + " push-ups";
+      }
+      var glabels = Array.from({ length: weeks }, function (_, w) {
+        // Label the column where a new month first appears.
+        for (var r = 0; r < 7; r++) {
+          var d = gdates[w * 7 + r];
+          if (d.getDate() === 1 || (w === 0 && r === 0)) return gmonths[d.getMonth()];
+        }
+        return "";
+      });
+      glabels.forEach(function (label, w) { // no two labels crowding/overlapping
+        if (label && (glabels[w + 1] || glabels[w + 2])) glabels[w] = "";
+      });
+      var ghead = '<span class="contrib-corner"></span>' + glabels.map(function (label) {
+        return '<span class="contrib-month">' + label + "</span>";
       }).join("");
-      return '<div class="plot-tools"><span class="plot-hint">12 weeks · darker = more</span>' + expandBtn + '</div>' +
-        '<div class="contrib-grid" style="--plot-radius:' + (tw.plotRadius || 0) + 'px">' + cells + '</div>' +
-        (tw.legendPos === "off" ? "" : '<div class="ap-legend"><span>Less</span><b>More</b></div>');
+      var grows = "";
+      for (var row = 0; row < 7; row++) {
+        grows += '<span class="contrib-dow" aria-hidden="true">' + "SMTWTFS"[row] + "</span>";
+        for (var wk = 0; wk < weeks; wk++) {
+          var idx = wk * 7 + row, det = gdetail(idx);
+          grows += '<button type="button" class="contrib-cell' + (idx === 83 ? " is-today" : "") +
+            '" style="opacity:' + (0.12 + 0.88 * gvals[idx] / ghi).toFixed(2) +
+            '" title="' + det + '" aria-label="' + det + '" data-grid-detail="' + det + '"></button>';
+        }
+      }
+      var glegend = '<div class="ap-legend contrib-legend"><span>Less</span>' +
+        [0.12, 0.34, 0.56, 0.78, 1].map(function (o) {
+          return '<i class="contrib-swatch" style="opacity:' + o + '"></i>';
+        }).join("") + "<span>More</span></div>";
+      return '<div class="plot-tools"><span class="plot-hint">12 weeks · tap a day</span>' + expandBtn + '</div>' +
+        (tw.legendPos === "top" ? glegend : "") +
+        '<div class="contrib-wrap"><div class="contrib-grid" role="group" aria-label="Push-ups, last 12 weeks" ' +
+        'style="--plot-radius:' + (tw.plotRadius || 0) + 'px">' + ghead + grows + "</div>" +
+        '<div class="contrib-detail" aria-live="polite">' + gdetail(83) + " (today)</div></div>" +
+        (tw.legendPos === "off" || tw.legendPos === "top" ? "" : glegend);
     }
     if (kind === "donut") {
       var parts = [["Fitness", 34], ["Health", 28], ["Food", 18], ["Daily", 20]], off = 25, circ = 2 * Math.PI * 42;
@@ -866,6 +937,20 @@
     var host = document.createElement("div");
     host.id = "mockExpand"; host.className = "mock-expand app-skin"; host.hidden = true;
     document.body.appendChild(host);
+    function showGridDetail(e) {
+      var c = e.target;
+      while (c && c !== document.body && !(c.getAttribute && c.getAttribute("data-grid-detail"))) c = c.parentNode;
+      if (!c || c === document.body) return;
+      var wrap = c;
+      while (wrap && wrap !== document.body && !(wrap.classList && wrap.classList.contains("contrib-wrap"))) wrap = wrap.parentNode;
+      var line = wrap && wrap.querySelector ? wrap.querySelector(".contrib-detail") : null;
+      if (line) line.textContent = c.getAttribute("data-grid-detail");
+      if (wrap && wrap.querySelectorAll) wrap.querySelectorAll(".contrib-cell.is-sel").forEach(function (x) { x.classList.remove("is-sel"); });
+      if (c.classList) c.classList.add("is-sel");
+    }
+    document.body.addEventListener("click", showGridDetail);
+    document.body.addEventListener("mouseover", showGridDetail);
+    document.body.addEventListener("focusin", showGridDetail);
     document.body.addEventListener("click", function (e) {
       var t = e.target;
       while (t && t !== document.body && !(t.getAttribute && t.getAttribute("data-plot-act"))) t = t.parentNode;
@@ -904,7 +989,7 @@
   }
   if (typeof window !== "undefined") {
     window.__stylePlots = { plotHtml: mockPlotHtml, bentoHtml: mockBentoHtml, variantHtml: variantHtml,
-      expandedHtml: mockExpandedHtml, state: mockPlot, habits: MOCK_HABITS };
+      expandedHtml: mockExpandedHtml, state: mockPlot, habits: MOCK_HABITS, appState: state };
   }
 
   function buildChartControls() {

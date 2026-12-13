@@ -209,3 +209,37 @@ assert.equal((bento.match(/data-plot-act="expand"/g) || []).length, 6, '6 bento 
 assert.ok(bento.includes('avg ') && bento.includes('37') === false || bento.includes('avg '), 'bento footer');
 for (const n of ['Steps','Push-ups','Squats','Sleep','Weight','Coffee','Logged','Streak','Week']) assert.ok(bento.includes(n), 'bento card ' + n);
 console.log('style-lab v22 dom ok: habits2 plots, expanded no expand btn');
+
+// v24 (1) habits:grid calendar: month + day labels, per-cell detail, legend
+const cal = P.variantHtml('grid', false);
+assert.equal((cal.match(/class="contrib-cell/g) || []).length, 84, '84 day cells');
+for (const m of ['>Oct<', '>Nov<', '>Dec<']) assert.ok(cal.includes('contrib-month">' + m.slice(1)), 'month label ' + m);
+assert.equal((cal.match(/class="contrib-dow"/g) || []).length, 7, '7 day-of-week labels');
+for (const d of ['>S<', '>M<', '>T<', '>W<', '>F<']) assert.ok(cal.includes('contrib-dow" aria-hidden="true">' + d.slice(1)), 'dow ' + d);
+assert.ok(cal.includes('title="Sat, Dec 12 · ') && cal.includes('push-ups"'), 'cell title date+value');
+assert.ok(cal.includes('aria-label="Sun, Sep 20 · '), 'first cell Sun Sep 20 (week-aligned)');
+assert.ok(cal.includes('contrib-detail" aria-live="polite">Sat, Dec 12 · ') && cal.includes('(today)'), 'detail line defaults to today');
+assert.equal((cal.match(/contrib-swatch/g) || []).length, 5, 'Less->More 5 swatches');
+assert.ok(cal.includes('>Less<') && cal.includes('>More<'), 'legend Less/More');
+const calExp = P.expandedHtml('var:grid');
+assert.ok(calExp.includes('contrib-cell') && calExp.includes('data-plot-act="close"') && !calExp.includes('data-plot-act="expand"'), 'expanded grid: cells + close, no expand');
+// v24 (2) habits:plot Y axis: nice ticks, k-format, toggles independent
+function yticks(htmlStr) { return [...htmlStr.matchAll(/class="plot-ytick"[^>]*>([^<]+)</g)].map(m => m[1]); }
+const stepsTicks = yticks(P.plotHtml('steps', false));
+assert.ok(stepsTicks.length >= 4 && stepsTicks.length <= 6, 'steps tick count ' + stepsTicks);
+assert.ok(stepsTicks.every(t => t === '0' || /^\d+(\.\d)?k$/.test(t)), 'steps k-format ticks ' + stepsTicks);
+const stepVals = stepsTicks.map(t => t === '0' ? 0 : parseFloat(t) * 1000);
+assert.ok(stepVals.every((v, i) => i === 0 || Math.abs((v - stepVals[i-1]) - (stepVals[1] - stepVals[0])) < 1), 'even nice steps ' + stepVals);
+const puTicks = yticks(P.plotHtml('pushups', false));
+assert.ok(puTicks.every(t => /^\d+$/.test(t)), 'pushups integer ticks ' + puTicks);
+const mainAxis = P.plotHtml('pushups', false);
+assert.ok(mainAxis.includes('class="plot-xtick"') && mainAxis.includes('text-anchor="start"') && mainAxis.includes('text-anchor="end"'), 'x edge labels anchor inward');
+P.appState.current.gridlines = 'off';
+const noGrid = P.plotHtml('pushups', false);
+assert.ok(!noGrid.includes('plot-gridline') && yticks(noGrid).length >= 4, 'gridlines off keeps y labels');
+P.appState.current.gridlines = 'on'; P.appState.current.axisLabels = 'off';
+const noAxis = P.plotHtml('pushups', false);
+assert.ok(yticks(noAxis).length === 0 && !noAxis.includes('plot-xtick') && noAxis.includes('plot-gridline'), 'axis off hides labels, keeps gridlines');
+P.appState.current.axisLabels = 'on';
+assert.ok(yticks(P.plotHtml('pushups', false)).length >= 4, 'axis back on restores labels');
+console.log('style-lab v24 dom ok: calendar grid + nice Y axis, toggles independent');

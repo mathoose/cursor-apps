@@ -12,10 +12,10 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=27" />
+  <link rel="stylesheet" href="styles.css?v=28" />
 </head>
 <body>
-  <!-- build: step-target-v27 -->
+  <!-- build: step-target-v28 -->
   <div class="app">
     <header class="app-header">
       <div class="header-row">
@@ -44,7 +44,7 @@
           <p class="today-date" id="todayDate"></p>
         </div>
         <form id="todayForm" class="today-row">
-          <input id="todaySteps" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="Steps so far" aria-label="Today's steps" />
+          <input id="todaySteps" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="So far" aria-label="Today's steps" />
           <button type="submit" id="todaySave">Update</button>
         </form>
         <p class="form-error" id="todayError" hidden></p>
@@ -59,12 +59,12 @@
       <section class="hero" aria-labelledby="heroKicker">
         <div class="hero-grid">
           <div>
-            <p class="kicker" id="heroKicker">Needed each day</p>
+            <p class="kicker" id="heroKicker">Need / day</p>
             <p class="hero-num" id="heroNum">—</p>
             <p class="hero-sub" id="heroSub"></p>
           </div>
           <div>
-            <p class="kicker quiet">Average so far</p>
+            <p class="kicker quiet">Avg so far</p>
             <p class="side-num" id="avgNum">—</p>
             <p class="hero-sub" id="avgSub"></p>
           </div>
@@ -87,15 +87,15 @@
           <dd id="statTarget">—</dd>
         </div>
         <div class="stat">
-          <dt>Days left</dt>
+          <dt>Left</dt>
           <dd id="statLeft">—</dd>
         </div>
         <div class="stat">
-          <dt>Steps to go</dt>
+          <dt>To go</dt>
           <dd id="statGap">—</dd>
         </div>
         <div class="stat">
-          <dt>Days logged</dt>
+          <dt>Logged</dt>
           <dd id="statLogged">—</dd>
         </div>
       </dl>
@@ -150,7 +150,7 @@
       </div>
       <div class="field">
         <label for="baselineInput" id="baselineLabel">Average so far</label>
-        <input id="baselineInput" inputmode="numeric" autocomplete="off" placeholder="Steps per day" />
+        <input id="baselineInput" inputmode="numeric" autocomplete="off" placeholder="Per day" />
         <p class="hint" id="baselineHint">Days you leave blank through the current date use this average.</p>
       </div>
       <div class="field">
@@ -178,7 +178,7 @@
       <p class="story-versus" id="storyVersus"></p>
       <div class="gauge-wrap">
         <div class="gauge" id="gauge"></div>
-        <input id="daySteps" class="story-steps" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="Steps" aria-label="Steps" />
+        <input id="daySteps" class="story-steps" inputmode="numeric" autocomplete="off" enterkeyhint="done" placeholder="Add" aria-label="Day's steps" />
       </div>
       <p class="story-kicker" id="storyKicker"></p>
       <p class="story-pace" id="storyPace"></p>
@@ -194,7 +194,7 @@
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
   <script src="calc.js?v=7"></script>
-  <script src="app.js?v=27"></script>
+  <script src="app.js?v=28"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

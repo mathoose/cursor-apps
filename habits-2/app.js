@@ -112,7 +112,9 @@
     editCell: null,
     pad: null,
     promptWhen: "",
-    justPinned: ""
+    justPinned: "",
+    arranging: false,
+    bentoIds: []
   };
   var indexToken = 1;
   var indexSeen = 0;
@@ -187,6 +189,7 @@
       expanded: [],
       plotRanges: {},
       habitConfig: {},
+      bentoLayout: { order: [], width: {} },
       dailyPrompt: { date: "", opens: 0, lastOpenMs: 0 },
       hiddenToday: {},
       journal: null
@@ -202,6 +205,7 @@
       empty.expanded = Array.isArray(p.expanded) ? p.expanded : [];
       empty.plotRanges = p.plotRanges && typeof p.plotRanges === "object" ? p.plotRanges : {};
       empty.habitConfig = p.habitConfig && typeof p.habitConfig === "object" ? p.habitConfig : {};
+      empty.bentoLayout = sanitizeBentoLayout(p.bentoLayout);
       if (p.dailyPrompt && typeof p.dailyPrompt === "object") empty.dailyPrompt = { date: String(p.dailyPrompt.date || ""), opens: Math.max(0, parseInt(p.dailyPrompt.opens, 10) || 0), lastOpenMs: parseInt(p.dailyPrompt.lastOpenMs, 10) || 0 };
       empty.hiddenToday = p.hiddenToday && typeof p.hiddenToday === "object" ? p.hiddenToday : {};
       empty.journal = p.journal && Array.isArray(p.journal.habits) ? p.journal : null;
@@ -219,6 +223,7 @@
       expanded: store.expanded,
       plotRanges: store.plotRanges,
       habitConfig: store.habitConfig,
+      bentoLayout: sanitizeBentoLayout(store.bentoLayout),
       dailyPrompt: store.dailyPrompt,
       hiddenToday: store.hiddenToday,
       journal: store.journal
@@ -1584,6 +1589,77 @@
       '<p class="hint">You can also drop a JSON file on this screen. Habits stay on this phone, in Habits 2.0.</p>' +
       "</section>";
   }
+  function sanitizeBentoLayout(raw) {
+    var out = { order: [], width: {} };
+    if (!raw || typeof raw !== "object") return out;
+    if (Array.isArray(raw.order)) raw.order.forEach(function (id) {
+      id = String(id || "");
+      if (id && out.order.indexOf(id) < 0) out.order.push(id);
+    });
+    if (raw.width && typeof raw.width === "object") Object.keys(raw.width).forEach(function (id) {
+      var w = parseInt(raw.width[id], 10);
+      if (w === 1 || w === 2) out.width[id] = w;
+    });
+    return out;
+  }
+  function bentoLayout() {
+    store.bentoLayout = sanitizeBentoLayout(store.bentoLayout);
+    return store.bentoLayout;
+  }
+  // Saved order first; cards not in it (new habit / newly pinned plot) slot in
+  // at their default position instead of sinking below every arranged card.
+  function bentoOrderedIds(defaultIds) {
+    var saved = bentoLayout().order.filter(function (id) { return defaultIds.indexOf(id) >= 0; });
+    if (!saved.length) return defaultIds.slice();
+    var out = saved.slice();
+    defaultIds.forEach(function (id, i) {
+      if (out.indexOf(id) < 0) out.splice(Math.min(i, out.length), 0, id);
+    });
+    return out;
+  }
+  function bentoWidth(id, defW) {
+    var w = bentoLayout().width[id];
+    return w === 1 || w === 2 ? w : (defW === 2 ? 2 : 1);
+  }
+  function moveBentoCard(id, dir, currentIds) {
+    var ids = (currentIds && currentIds.length ? currentIds : ui.bentoIds).slice();
+    var at = ids.indexOf(id);
+    var to = at + (dir < 0 ? -1 : 1);
+    if (at < 0 || to < 0 || to >= ids.length) return false;
+    ids.splice(at, 1); ids.splice(to, 0, id);
+    bentoLayout().order = ids;
+    persist();
+    return true;
+  }
+  function toggleBentoWidth(id, defW) {
+    var next = bentoWidth(id, defW) === 2 ? 1 : 2;
+    bentoLayout().width[id] = next;
+    persist();
+    return next;
+  }
+  function resetBentoLayout() {
+    store.bentoLayout = { order: [], width: {} };
+    persist();
+  }
+  function arrangeActsHtml(id, defW, pos, total) {
+    if (!ui.arranging) return "";
+    var w = bentoWidth(id, defW);
+    return '<div class="card-acts arrange-acts">' +
+      '<button type="button" data-act="bento-move" data-id="' + esc(id) + '" data-dir="-1"' + (pos === 0 ? " disabled" : "") + ' aria-label="Move card earlier">◀</button>' +
+      '<button type="button" data-act="bento-move" data-id="' + esc(id) + '" data-dir="1"' + (pos === total - 1 ? " disabled" : "") + ' aria-label="Move card later">▶</button>' +
+      '<button type="button" data-act="bento-width" data-id="' + esc(id) + '" data-def="' + (defW === 2 ? 2 : 1) + '" aria-label="Toggle card width, now ' + (w === 2 ? "full" : "half") + '">↔ ' + (w === 2 ? "½" : "Full") + "</button></div>";
+  }
+  function builderBarHtml() {
+    return '<div class="builder-bar">' +
+      '<button type="button" class="builder-btn" data-act="design-plot">+ Graph builder</button>' +
+      (ui.arranging
+        ? '<span class="builder-cap">◀▶ move · ↔ width</span>' +
+          '<button type="button" class="arrange-btn" data-act="bento-reset">Reset</button>' +
+          '<button type="button" class="arrange-btn is-on" data-act="arrange-toggle" aria-pressed="true">✓ Done</button>'
+        : '<span class="builder-cap">any habits · chart · range → pin</span>' +
+          '<button type="button" class="arrange-btn" data-act="arrange-toggle" aria-pressed="false">⇅ Arrange</button>') +
+      "</div>";
+  }
   function bentoHtml() {
     var pack = statsBundle();
     var habits = bentoOrder(pack.map);
@@ -1605,44 +1681,74 @@
     var rl = rangeLabel(globalRange());
     var todayIso = isoOf(TODAY);
     var todayLogged = habits.filter(function (h) { return lookup(h.id, todayIso) != null; }).length;
-    var html = globalRangeBarHtml() + '<div class="bento">';
-    html += kpi("Habits", String(habits.length), rl, "tile:habits");
-    html += '<article class="tile kpi expandable" data-act="goto-daily" role="button" tabindex="0"><span class="k">Today <span class="expand-ic">✎</span></span><strong>' + todayLogged + "/" + habits.length + '</strong><span class="s">logged · tap to log</span></article>';
-    html += kpi("Best streak", String(best.streak), best.name || "No streak yet", "tile:streak");
-    html += kpi("Days logged", String(Object.keys(dates).length), "Any habit · " + rl, "tile:logged");
-    html += expandTile("", "Day of week", "", "tile:dow", dowTile(habits, bounds));
-    html += expandTile("w2", "Recent", "Last 7 vs prior 7", "tile:recent", trendHtml(habits));
-    html += designTileHtml();
+    // Every Bento card is arrangeable: built-ins, design/presets, pinned
+    // custom plots and habit cards share one persisted order + width map.
     var pinnedPlots = store.plots.filter(function (p) { return p.pinned; });
-    pinnedPlots.forEach(function (p, pi) {
-      html += '<article class="tile mini-tile' + (ui.justPinned === p.id ? " just-pinned" : "") + '" id="pinned-' + esc(p.id) + '" data-act="chart-expand" data-key="' + esc(p.id) + '" role="button" tabindex="0" aria-label="Expand ' + esc(p.name) + '">' +
-        '<div class="tile-head"><h3>' + esc(p.name) + '</h3><span class="s">' + esc(CHART_LABEL[p.chart] || p.chart) + (p.scale === "pct" ? " · %" : "") + '</span><span class="expand-ic">⛶</span></div>' +
-        chartHtml(p, true) +
-        '<div class="meta"><b>📌</b><span>' + esc(resolvePlotHabits(p).map(function (h) { return h.name; }).join(" + ") || "Custom") + '</span><span>' + esc(rangeLabel(effectiveRange(p))) + '</span></div>' +
-        '<div class="card-acts mini-acts">' +
-        '<button type="button" data-act="edit" data-id="' + esc(p.id) + '">Edit</button>' +
-        '<button type="button" data-act="move-pinned" data-id="' + esc(p.id) + '" data-dir="-1"' + (pi === 0 ? " disabled" : "") + '>↑</button>' +
-        '<button type="button" data-act="move-pinned" data-id="' + esc(p.id) + '" data-dir="1"' + (pi === pinnedPlots.length - 1 ? " disabled" : "") + '>↓</button>' +
-        '<button type="button" data-act="pin" data-id="' + esc(p.id) + '">Unpin</button></div></article>';
+    var cards = [];
+    function addCard(id, defW, make) { cards.push({ id: id, defW: defW, make: make }); }
+    function wcls(meta) { return bentoWidth(meta.id, meta.defW) === 2 ? " w2" : ""; }
+    function openTile(cls, act, key, label, meta, idAttr) {
+      // While arranging, tapping a card must not expand/log — controls only.
+      var tap = ui.arranging ? "" : ' data-act="' + act + '"' + (key ? ' data-key="' + esc(key) + '"' : "") + ' role="button" tabindex="0"';
+      return '<article class="tile' + cls + wcls(meta) + '"' + (idAttr || "") + tap +
+        ' data-card="' + esc(meta.id) + '"' + (label ? ' aria-label="' + esc(label) + '"' : "") + ">";
+    }
+    addCard("tile:habits", 1, function (meta) { return kpi("Habits", String(habits.length), rl, "tile:habits", meta, openTile, arrangeActsHtml); });
+    addCard("tile:today", 1, function (meta) {
+      return openTile(" kpi expandable", "goto-daily", "", "", meta) +
+        '<span class="k">Today <span class="expand-ic">✎</span></span><strong>' + todayLogged + "/" + habits.length + '</strong><span class="s">logged · tap to log</span>' +
+        arrangeActsHtml(meta.id, meta.defW, meta.pos, meta.total) + "</article>";
+    });
+    addCard("tile:streak", 1, function (meta) { return kpi("Best streak", String(best.streak), best.name || "No streak yet", "tile:streak", meta, openTile, arrangeActsHtml); });
+    addCard("tile:logged", 1, function (meta) { return kpi("Days logged", String(Object.keys(dates).length), "Any habit · " + rl, "tile:logged", meta, openTile, arrangeActsHtml); });
+    addCard("tile:dow", 1, function (meta) { return expandTile("Day of week", "", "tile:dow", dowTile(habits, bounds), meta, openTile, arrangeActsHtml); });
+    addCard("tile:recent", 2, function (meta) { return expandTile("Recent", "Last 7 vs prior 7", "tile:recent", trendHtml(habits), meta, openTile, arrangeActsHtml); });
+    addCard("tile:design", 2, function (meta) { return designTileHtml(meta, wcls(meta), arrangeActsHtml); });
+    pinnedPlots.forEach(function (p) {
+      addCard("plot:" + p.id, 1, function (meta) {
+        return openTile(" mini-tile" + (ui.justPinned === p.id ? " just-pinned" : ""), "chart-expand", p.id,
+            "Expand " + p.name, meta, ' id="pinned-' + esc(p.id) + '"') +
+          '<div class="tile-head"><h3>' + esc(p.name) + '</h3><span class="s">' + esc(CHART_LABEL[p.chart] || p.chart) + (p.scale === "pct" ? " · %" : "") + '</span><span class="expand-ic">⛶</span></div>' +
+          chartHtml(p, true) +
+          '<div class="meta"><b>📌</b><span>' + esc(resolvePlotHabits(p).map(function (h) { return h.name; }).join(" + ") || "Custom") + '</span><span>' + esc(rangeLabel(effectiveRange(p))) + '</span></div>' +
+          '<div class="card-acts mini-acts">' +
+          '<button type="button" data-act="edit" data-id="' + esc(p.id) + '">Edit</button>' +
+          '<button type="button" data-act="pin" data-id="' + esc(p.id) + '">Unpin</button></div>' +
+          arrangeActsHtml(meta.id, meta.defW, meta.pos, meta.total) + "</article>";
+      });
     });
     habits.forEach(function (h) {
-      var s = pack.map[h.id];
-      var color = habitColor(h);
-      html += '<article class="tile expandable' + (h.pinned ? " is-pinned" : "") + '" data-act="chart-expand" data-key="habit:' + esc(h.id) + '" role="button" tabindex="0" aria-label="Expand ' + esc(h.name) + '">' +
-        '<div class="tile-head"><i class="dot" style="background:' + esc(color) + '"></i><h3>' + esc(h.name) + '</h3><span class="expand-ic">⛶</span></div>' +
-        sparkSvg(s.series, color) +
-        '<div class="meta"><b>' + esc(formatPct(s.pct)) + "</b><span>" + s.streak + "d · avg " + esc(formatNum(s.avg)) + "</span><span>" + esc(formatValue(h, s.last)) + "</span></div>" +
-        "</article>";
+      addCard("habit:" + h.id, 1, function (meta) {
+        var st = pack.map[h.id];
+        var color = habitColor(h);
+        return openTile(" expandable" + (h.pinned ? " is-pinned" : ""), "chart-expand", "habit:" + h.id, "Expand " + h.name, meta) +
+          '<div class="tile-head"><i class="dot" style="background:' + esc(color) + '"></i><h3>' + esc(h.name) + '</h3><span class="expand-ic">⛶</span></div>' +
+          sparkSvg(st.series, color) +
+          '<div class="meta"><b>' + esc(formatPct(st.pct)) + "</b><span>" + st.streak + "d · avg " + esc(formatNum(st.avg)) + "</span><span>" + esc(formatValue(h, st.last)) + "</span></div>" +
+          arrangeActsHtml(meta.id, meta.defW, meta.pos, meta.total) + "</article>";
+      });
+    });
+    var byId = {};
+    cards.forEach(function (c) { byId[c.id] = c; });
+    var orderedIds = bentoOrderedIds(cards.map(function (c) { return c.id; }));
+    ui.bentoIds = orderedIds;
+    var html = builderBarHtml() + globalRangeBarHtml() + '<div class="bento' + (ui.arranging ? " arranging" : "") + '">';
+    orderedIds.forEach(function (id, pos) {
+      var c = byId[id];
+      html += c.make({ id: c.id, defW: c.defW, pos: pos, total: orderedIds.length });
     });
     html += "</div>";
     return html;
   }
-  function kpi(k, n, s, key) {
-    return '<article class="tile kpi expandable" data-act="chart-expand" data-key="' + esc(key || "") + '" role="button" tabindex="0"><span class="k">' + esc(k) + ' <span class="expand-ic">⛶</span></span><strong>' + esc(n) + '</strong><span class="s">' + esc(s) + "</span></article>";
+  function kpi(k, n, s, key, meta, openTile, acts) {
+    return openTile(" kpi expandable", "chart-expand", key, "", meta) +
+      '<span class="k">' + esc(k) + ' <span class="expand-ic">⛶</span></span><strong>' + esc(n) + '</strong><span class="s">' + esc(s) + "</span>" +
+      acts(meta.id, meta.defW, meta.pos, meta.total) + "</article>";
   }
-  function expandTile(cls, title, sub, key, body) {
-    return '<article class="tile expandable ' + cls + '" data-act="chart-expand" data-key="' + esc(key) + '" role="button" tabindex="0" aria-label="Expand ' + esc(title) + '">' +
-      '<div class="tile-head"><h3>' + esc(title) + "</h3>" + (sub ? '<span class="s">' + esc(sub) + "</span>" : "") + '<span class="expand-ic">⛶</span></div>' + body + "</article>";
+  function expandTile(title, sub, key, body, meta, openTile, acts) {
+    return openTile(" expandable", "chart-expand", key, "Expand " + title, meta) +
+      '<div class="tile-head"><h3>' + esc(title) + "</h3>" + (sub ? '<span class="s">' + esc(sub) + "</span>" : "") + '<span class="expand-ic">⛶</span></div>' + body +
+      acts(meta.id, meta.defW, meta.pos, meta.total) + "</article>";
   }
   function findHabitByName(names) {
     var vis = visibleHabits();
@@ -1653,15 +1759,16 @@
     }
     return null;
   }
-  function designTileHtml() {
+  function designTileHtml(meta, widthCls, acts) {
     var squats = findHabitByName(["squats", "squat"]);
     var push = findHabitByName(["push-ups", "push ups", "pushups", "push-up"]);
     var steps = findHabitByName(["steps", "step"]);
-    var html = '<article class="tile w2 design-tile"><div class="tile-head"><h3>Design a mini plot</h3><span class="s">tap = pin to Bento</span></div>' +
+    var html = '<article class="tile design-tile' + (widthCls || " w2") + '" data-card="' + esc(meta ? meta.id : "tile:design") + '"><div class="tile-head"><h3>Design a mini plot</h3><span class="s">tap = pin to Bento</span></div>' +
       '<div class="card-acts">';
     if (squats && push) html += '<button type="button" data-act="preset-plot" data-a="' + esc(squats.id) + '" data-b="' + esc(push.id) + '" data-name="Squats + Push-ups %">📌 Squats + Push-ups · stacked %</button>';
     if (steps && push) html += '<button type="button" data-act="preset-plot" data-a="' + esc(steps.id) + '" data-b="' + esc(push.id) + '" data-name="Steps + Push-ups %">📌 Steps + Push-ups · stacked %</button>';
-    html += '<button type="button" data-act="design-plot">+ Any habits / bars / %</button></div></article>';
+    html += '<button type="button" data-act="design-plot">+ Graph builder · any habits</button></div>' +
+      (meta && acts ? acts(meta.id, meta.defW, meta.pos, meta.total) : "") + "</article>";
     return html;
   }
   function dowTile(habits, bounds) {
@@ -2164,6 +2271,7 @@
     if (own && own.hiddenToday && typeof own.hiddenToday === "object") store.hiddenToday = own.hiddenToday;
     if (own && own.plotRanges && typeof own.plotRanges === "object") store.plotRanges = own.plotRanges;
     if (own && own.habitConfig && typeof own.habitConfig === "object") store.habitConfig = own.habitConfig;
+    if (own && own.bentoLayout) store.bentoLayout = sanitizeBentoLayout(own.bentoLayout);
     applyHabitConfig();
     bumpIndex();
     ui.view = store.settings.view || "bento";
@@ -2189,6 +2297,8 @@
     store.plots = [];
     store.plotRanges = {};
     store.habitConfig = {};
+    store.bentoLayout = { order: [], width: {} };
+    ui.arranging = false;
     store.dailyPrompt = { date: "", opens: 0, lastOpenMs: 0 };
     store.hiddenToday = {};
     closePrompt(); closePad();
@@ -2576,18 +2686,27 @@
     }
     if (act === "save-plot") { savePlotFromForm(false); return; }
     if (act === "save-pin") { savePlotFromForm(true); return; }
-    if (act === "move-pinned") {
-      var mpId = t.getAttribute("data-id");
-      var mpDir = parseInt(t.getAttribute("data-dir"), 10) || 0;
-      var pinnedIdx = [];
-      store.plots.forEach(function (p, i) { if (p.pinned) pinnedIdx.push(i); });
-      var pos = -1;
-      pinnedIdx.forEach(function (idx, i) { if (store.plots[idx].id === mpId) pos = i; });
-      var swapPos = pos + mpDir;
-      if (pos < 0 || swapPos < 0 || swapPos >= pinnedIdx.length) return;
-      var a = pinnedIdx[pos], b = pinnedIdx[swapPos];
-      var tmp = store.plots[a]; store.plots[a] = store.plots[b]; store.plots[b] = tmp;
-      persist(); renderMain({ keepScroll: true });
+    if (act === "arrange-toggle") {
+      ui.arranging = !ui.arranging;
+      renderMain({ keepScroll: true });
+      if (ui.arranging) toast("Arrange: ◀▶ move · ↔ half/full");
+      return;
+    }
+    if (act === "bento-move") {
+      if (moveBentoCard(t.getAttribute("data-id"), parseInt(t.getAttribute("data-dir"), 10) || 0)) {
+        renderMain({ keepScroll: true });
+      }
+      return;
+    }
+    if (act === "bento-width") {
+      toggleBentoWidth(t.getAttribute("data-id"), parseInt(t.getAttribute("data-def"), 10) || 1);
+      renderMain({ keepScroll: true });
+      return;
+    }
+    if (act === "bento-reset") {
+      resetBentoLayout();
+      renderMain({ keepScroll: true });
+      toast("Bento layout reset");
       return;
     }
     if (act === "pin") {
@@ -2744,6 +2863,7 @@
     else if (ui.promptWhen) closePrompt();
     else if (ui.editHabitId || ui.editCell) closeEditSheet();
     else if (ui.expandKey) closeExpand();
+    else if (ui.arranging) { ui.arranging = false; renderMain({ keepScroll: true }); }
     else if (ui.settingsOpen) closeSettings();
   });
   var scrubbing = null;
@@ -2776,6 +2896,14 @@
     chartHtml: chartHtml,
     sanitizePlot: sanitizePlot,
     bentoHtml: bentoHtml,
+    bentoOrderedIds: bentoOrderedIds,
+    bentoWidth: bentoWidth,
+    moveBentoCard: moveBentoCard,
+    toggleBentoWidth: toggleBentoWidth,
+    resetBentoLayout: resetBentoLayout,
+    sanitizeBentoLayout: sanitizeBentoLayout,
+    setArrangeMode: function (on) { ui.arranging = !!on; },
+    isArranging: function () { return ui.arranging; },
     pinPreset: pinPreset,
     builderHtml: builderHtml,
     mineHtml: mineHtml,

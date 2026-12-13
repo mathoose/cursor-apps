@@ -4,7 +4,7 @@ const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const html=read('style-lab/index.html'),css=read('style-lab/styles.css'),app=read('style-lab/app.js');
 const versions=JSON.parse(read('versions.json'));
 const ver=versions.apps['style-lab'].split(' ')[0];
-assert.equal(ver,'23');
+assert.equal(ver,'24');
 assert.ok(html.includes('style-lab-v'+ver),'build comment matches versions.json');
 for(const m of html.matchAll(/\?v=(\d+)/g)) assert.equal(m[1],ver,'asset cache-bust matches version');
 assert.ok(html.includes('id="labVersion"')&&html.includes("versions.json"),'header version fetched from versions.json');
@@ -83,7 +83,7 @@ assert.ok(html.indexOf('class="starters"')<html.indexOf('class="edit"')&&html.in
 for(const w of [320,390]){const panel=w*.58;const tile=(panel-12-6)/3;assert.ok(tile>=52,`starter tile ${tile}px at ${w}`);const bento=(w-12-14-6)/3;assert.ok(bento>=90,`bento card ${bento}px at ${w}`);const slider=panel-82-40-10;assert.ok(slider>=50,`slider track ${slider}px at ${w}`);}
 console.log('style-lab v20 smoke ok');
 // v21: split toggle, heading vs number, inline row tags, truncation fixes
-assert.equal(ver,'23');
+assert.equal(ver,'24');
 assert.ok(html.includes('data-split="side"')&&html.includes('data-split="horizontal"'),'split toggle buttons');
 assert.ok(html.includes("localStorage.setItem('style-lab-split'")&&html.includes("localStorage.getItem('style-lab-split')"),'split mode persisted');
 assert.ok(html.includes('split-horizontal')&&css.includes('body.changes-open.split-horizontal{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,45dvh) minmax(0,1fr)}'),'horizontal split preview top/Changes bottom');
@@ -109,7 +109,7 @@ for(const w of [320,390]){
 console.log('style-lab v21 smoke ok');
 
 // v22: Habits 2.0-type plots + no expand btn in expanded view
-assert.equal(ver,'23');
+assert.equal(ver,'24');
 for(const r of ['mockPlotHtml','mockBentoHtml','mockExpandedHtml','initMockPlots','data-plot-act','data-scrub','plot-cross','plot-read','legend-btn','hold + drag']) assert.ok(app.includes(r),'v22 plot '+r);
 for(const r of ['"1W"','"30D"','"90D"','"YTD"','"1Y"','"MA5"','"MA15"','"MA30"','"Daily"','% high','Raw']) assert.ok(app.includes(r),'v22 control '+r);
 assert.ok(app.includes('expanded ? "" :')&&app.includes('aria-label="Expand '),'expand btn only when not expanded');
@@ -159,3 +159,11 @@ for(const r of ['gridlines','axisLabels','legendPos','buildChartControls','chart
   assert.ok(globalThis.AppsBackup.summarizeBundle(bundle).includes('♥'),'summary counts hearts');
 }
 console.log('style-lab v23 smoke ok');
+
+// v24: calendar grid (month/day labels, per-cell detail, Less->More) + clean Y axis
+for(const r of ['contrib-cell','contrib-month','contrib-dow','contrib-detail','contrib-legend','data-grid-detail','showGridDetail','mockNiceTicks','mockAxisFmt','plot-ytick','plot-baseline']) assert.ok((app+css).includes(r),'v24 '+r);
+assert.ok(css.includes('.plot-axis text,.plot-grid text{font-size:9px'),'y tick text styled 9px muted (was unstyled)');
+assert.ok(css.includes('grid-template-columns:14px repeat(12,minmax(0,1fr))'),'calendar 12 week cols + day gutter');
+for(const w of [320,390]){ const col=(w-32-14-11*2)/12; assert.ok(col>=14,`contrib cell ${col.toFixed(1)}px tappable-ish at ${w}`); }
+assert.ok(html.includes('style-lab-v24')&&![...html.matchAll(/\?v=(\d+)/g)].some(m=>m[1]!=='24'),'all cache-busts v24');
+console.log('style-lab v24 smoke ok');

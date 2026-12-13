@@ -43,7 +43,7 @@ assert(handlers.keydown,'esc handler');
 // navigation traps: expand close fixed + backdrop + esc in source/css
 assert(src.includes('data-act="chart-close"')&&src.includes('closeExpand'),'close expand');
 assert(css.includes('.chart-close{position:sticky'),'fixed close');
-assert(html.includes('habits-2-v9')&&html.includes('?v=9'),'version bump'); assert(html.includes('data-view="daily"'),'daily tab');
+assert(html.includes('habits-2-v10')&&html.includes('styles.css?v=10')&&html.includes('app.js?v=10'),'version bump v10'); assert(html.includes('data-view="daily"'),'daily tab');
 console.log('smoke ok: points',pts.length,'span',Math.min(...pts),'-',Math.max(...pts),'ylabels',ylabels.join(','));
 
 // v3: stacked % bars (each series % of own high, then stacked -> axis >100, scrub % + raw)
@@ -69,7 +69,7 @@ assert(bento.includes('global-range')&&bento.includes('>1W<')&&bento.includes('>
 assert(bento.includes('goto-daily'),'today tile to daily');
 assert(bento.includes('Design a mini plot')&&bento.includes('preset-plot'),'design tile presets');
 assert(bento.includes('Squats + Push-ups')&&bento.includes('Steps + Push-ups'),'preset names');
-assert(bento.includes('mini-tile')&&bento.includes('move-pinned')&&bento.includes('Unpin'),'pinned mini controls');
+assert(bento.includes('mini-tile')&&bento.includes('Unpin')&&bento.includes('data-act="edit"'),'pinned mini controls');
 // nav traps: close paths for tile/habit expand reuse chart-close/backdrop/esc
 assert(src.includes('tileExpandHtml')&&src.includes('chart-close')&&handlers.keydown,'expand close paths');
 console.log('v3 ok: stacked% axis, bento expand keys, pinned mini');
@@ -190,3 +190,55 @@ console.log('v8 ok: no expand btn inside expanded view');
 assert(src.includes('PROMPT_MORNING_HOUR = 4')&&!src.includes('PROMPT_MORNING_OPENS'),'no first-3 limit');
 assert(src.includes('shownOpen === opens'),'rapid toggle dedupe');
 console.log('v9 ok: morning every open after 4 AM');
+
+// v10: prominent Graph builder on Bento first screen + arrange whole grid
+const cardIds=h=>[...h.matchAll(/data-card="([^"]+)"/g)].map(m=>m[1]);
+let b10=H.bentoHtml();
+assert(b10.indexOf('builder-bar')>-1&&b10.indexOf('builder-bar')<b10.indexOf('global-range')&&b10.indexOf('builder-bar')<b10.indexOf('class="bento"'),'builder bar first on Bento');
+assert(b10.includes('+ Graph builder')&&b10.includes('data-act="design-plot"')&&b10.includes('⇅ Arrange')&&b10.includes('data-act="arrange-toggle"'),'builder + arrange entry');
+assert(!b10.includes('bento-move'),'no arrange controls until Arrange tapped');
+let ids10=cardIds(b10);
+assert.deepEqual(ids10.slice(0,7),['tile:habits','tile:today','tile:streak','tile:logged','tile:dow','tile:recent','tile:design'],'builtin default order '+ids10);
+assert(ids10.includes('plot:mini1')&&ids10.some(i=>i.startsWith('habit:')),'pinned + habit cards arrangeable');
+assert(new Set(ids10).size===ids10.length,'card ids unique');
+// arrange mode: every card (builtin/pinned/habit) gets ◀ ▶ ↔, ends disabled, taps suppressed
+H.setArrangeMode(true); const ba=H.bentoHtml(); const aids=cardIds(ba);
+assert(ba.includes('bento arranging')&&ba.includes('✓ Done')&&ba.includes('data-act="bento-reset"'),'arrange mode bar');
+assert((ba.match(/data-act="bento-move"/g)||[]).length===aids.length*2,'move controls on every card');
+assert((ba.match(/data-act="bento-width"/g)||[]).length===aids.length,'width toggle on every card');
+assert(ba.includes('data-id="'+aids[0]+'" data-dir="-1" disabled'),'first card ◀ disabled');
+assert(ba.includes('data-id="'+aids.at(-1)+'" data-dir="1" disabled'),'last card ▶ disabled');
+assert(!ba.includes('data-act="goto-daily"'),'arranging suppresses card tap actions');
+assert(src.includes('ui.arranging = false; renderMain'),'Esc exits arrange');
+// move persists + repaints in new order; boundaries no-op
+assert(H.moveBentoCard(aids[0],-1,aids)===false,'move past start no-op');
+assert(H.moveBentoCard('tile:recent',-1,aids)===true,'move recent earlier');
+assert(st.bentoLayout.order.indexOf('tile:recent')===aids.indexOf('tile:recent')-1,'order persisted in store');
+assert(cardIds(H.bentoHtml()).indexOf('tile:recent')===aids.indexOf('tile:recent')-1,'repaint shows new order');
+// width half/full persists (habit 1->2, recent default 2->1)
+assert(H.bentoWidth('habit:steps',1)===1&&H.toggleBentoWidth('habit:steps',1)===2,'habit to full');
+assert(new RegExp('class="tile[^"]* w2"[^>]*data-card="habit:steps"').test(H.bentoHtml()),'full habit card w2');
+assert(H.toggleBentoWidth('tile:recent',2)===1,'recent to half');
+assert(!new RegExp('class="tile[^"]* w2"[^>]*data-card="tile:recent"').test(H.bentoHtml()),'half recent drops w2');
+// new card slots at default spot, not below arranged grid; junk layout sanitized
+const withNew=H.bentoOrderedIds([...st.bentoLayout.order.slice(0,3),'plot:new1',...st.bentoLayout.order.slice(3)]);
+assert(withNew.indexOf('plot:new1')===3,'new pinned slots in at default position');
+assert.deepEqual(H.sanitizeBentoLayout({order:['a','a','',7],width:{a:2,b:3,c:'1'}}),{order:['a','7'],width:{a:2,c:1}},'layout sanitize');
+assert.deepEqual(H.sanitizeBentoLayout(null),{order:[],width:{}},'layout sanitize empty');
+// reset + exit arrange restores defaults/taps
+H.resetBentoLayout(); H.setArrangeMode(false);
+assert.deepEqual(cardIds(H.bentoHtml()).slice(0,7),ids10.slice(0,7),'reset restores default order');
+assert(H.bentoHtml().includes('data-act="goto-daily"'),'taps back after Done');
+assert(H.key==='habits-2-v1'&&src.includes('bentoLayout: sanitizeBentoLayout(store.bentoLayout)'),'storage key preserved, layout in payload');
+// empty + one-habit states still render builder/builtins, no crash
+const savedHabits=st.journal.habits;
+st.journal.habits=[]; const bEmpty=H.bentoHtml();
+assert(bEmpty.includes('+ Graph builder')&&cardIds(bEmpty).includes('tile:design')&&!cardIds(bEmpty).some(i=>i.startsWith('habit:')),'zero habits bento');
+st.journal.habits=savedHabits.slice(0,1); const bOne=H.bentoHtml();
+assert(cardIds(bOne).filter(i=>i.startsWith('habit:')).length===1,'one habit bento');
+st.journal.habits=savedHabits;
+// phone width math 320/390: 2 cols, main pad 4+4, gap 4; arrange row fits a half card
+for(const W of [320,390]){const col=(W-8-4)/2; assert(col>140&&2*col+4===W-8,'grid math '+W); assert(34+34+34+2*3<=col-14,'arrange acts fit half card '+W);}
+assert(css.includes('.builder-bar{display:flex')&&css.includes('min-width:0')&&!css.includes('.builder-bar{position:fixed'),'builder bar in-flow, shrinkable caption');
+assert(css.includes('.arrange-acts button')&&css.includes('@media (max-width:380px){.builder-btn'),'tight arrange css');
+console.log('v10 ok: builder bar first, arrange move/width/reset all cards, empty/one states');

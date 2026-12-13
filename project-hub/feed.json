@@ -1,345 +1,410 @@
 {
- "updated": "2026-12-13",
- "entries": [
-  {
-   "date": "2026-12-13",
-   "title": "Guest Books v8",
-   "project": "guest-books",
-   "tags": [
-    "app",
-    "guest-books"
-   ],
-   "status": "v8",
-   "summary": "Rows shrunk with Libby/Hoopla/star chips in the blank right side; new 6-across cover Grid view with Libby status dots, tap cover for detail sheet",
-   "link": "https://mathoose.github.io/cursor-apps/guest-books/",
-   "icon": "guest-books/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Style Lab v23",
-   "project": "style-lab",
-   "tags": [
-    "app",
-    "style-lab"
-   ],
-   "status": "v23",
-   "summary": "Export now includes hearts, comments, layout favorites and My styles; regenerated plots (stacked %, contribution grid, donut, grocery/steps) with chart tweak controls",
-   "link": "https://mathoose.github.io/cursor-apps/style-lab/",
-   "icon": "style-lab/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Printer Live v16",
-   "project": "printer-live",
-   "tags": [
-    "app",
-    "3d-print",
-    "printer-live"
-   ],
-   "status": "v16",
-   "summary": "Photo-first printer queue: build-plate photo leads, tap to expand plate/finished photos, no slugs, small Export bubble",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/#ready",
-   "icon": "printer-live/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Habit Journal v101",
-   "project": "habit-journal",
-   "tags": [
-    "app",
-    "habit-journal"
-   ],
-   "status": "committed",
-   "summary": "Streak flames and ice capped at 3; days in red/orange (fire) or icy blue, sized so 999d fits the tile.",
-   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
-   "icon": "habit-journal/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Mathoose Modeler v1",
-   "project": "mathoose-modeler",
-   "tags": [
-    "app",
-    "3d-print",
-    "mathoose-modeler"
-   ],
-   "status": "v1",
-   "summary": "Builders, test prints and STL/models in one bento app",
-   "link": "../mathoose-modeler/",
-   "icon": "../mathoose-modeler/app-icon.svg"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Habit Journal v100",
-   "project": "Habit Journal",
-   "tags": [
-    "app",
-    "habit-journal"
-   ],
-   "status": "v100",
-   "summary": "GitHub-style square contribution grids, category shading, fit-width Month/Year, vertical expand detail",
-   "link": "../habit-journal/",
-   "icon": "../habit-journal/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Habit Journal v99",
-   "project": "Habit Journal",
-   "tags": [
-    "app",
-    "habit-journal"
-   ],
-   "status": "v99",
-   "summary": "Month labels flush to wall, alternating category shades, no day-cell peek",
-   "link": "../habit-journal/",
-   "icon": "../habit-journal/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Grocery Prices v5",
-   "project": "Grocery Prices",
-   "tags": [
-    "app",
-    "coffee-tracker"
-   ],
-   "status": "v5",
-   "summary": "Bento category rows: favorites, cheapest same/larger, see more, price history",
-   "link": "../coffee-tracker/",
-   "icon": "../coffee-tracker/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Habit Journal v98",
-   "project": "Habit Journal",
-   "tags": [
-    "app",
-    "habit-journal"
-   ],
-   "status": "v98",
-   "summary": "Morning popup every open after 4 AM until closed out",
-   "link": "../habit-journal/",
-   "icon": "../habit-journal/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Habits 2.0 v9",
-   "project": "Habits 2.0",
-   "tags": [
-    "app",
-    "habits-2"
-   ],
-   "status": "v9",
-   "summary": "Morning popup every open after 4 AM until closed out",
-   "link": "../habits-2/",
-   "icon": "../habits-2/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Habit Journal v97",
-   "project": "Habit Journal",
-   "tags": [
-    "app",
-    "habit-journal"
-   ],
-   "status": "v97",
-   "summary": "Tile labels wrap two rows, ellipsis after second line",
-   "link": "../habit-journal/",
-   "icon": "../habit-journal/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Guest Books v7",
-   "project": "Guest Books",
-   "tags": [
-    "app",
-    "guest-books"
-   ],
-   "status": "v7",
-   "summary": "Audiobook-only Libby/Hoopla logo chips, live Libby availability, tight rows",
-   "link": "../guest-books/",
-   "icon": "../guest-books/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Printer Live v15",
-   "project": "Printer Live",
-   "tags": [
-    "app",
-    "printer-live"
-   ],
-   "status": "v15",
-   "summary": "Updates log icons/events, clickable projects, Export bubble fixed",
-   "link": "../printer-live/",
-   "icon": "../printer-live/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Style Lab v22",
-   "project": "Style Lab",
-   "tags": [
-    "app",
-    "style-lab"
-   ],
-   "status": "v22",
-   "summary": "Habits 2.0-type plots, expanded view no redundant expand button",
-   "link": "../style-lab/",
-   "icon": "../style-lab/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Jot v11",
-   "project": "Jot",
-   "tags": [
-    "app",
-    "jot"
-   ],
-   "status": "v11",
-   "summary": "Fully-checked list archive square, Previous lists grab items",
-   "link": "../jot/",
-   "icon": "../jot/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Habits 2.0 v8",
-   "project": "Habits 2.0",
-   "tags": [
-    "app",
-    "habits-2.0"
-   ],
-   "status": "v8",
-   "summary": "Expanded plots no redundant expand button",
-   "link": "../habits-2/",
-   "icon": "../habits-2/app-icon.png"
-  },
-  {
-   "date": "2026-12-13",
-   "title": "Project Hub v3",
-   "project": "Project Hub",
-   "tags": [
-    "app",
-    "project-hub"
-   ],
-   "status": "v3",
-   "summary": "Feed filters + tags, 3D Prints tab, canonical feed.json",
-   "link": "./",
-   "icon": "app-icon.svg"
-  },
-  {
-   "date": "2026-12-12",
-   "title": "City Axes v17",
-   "project": "City Axes",
-   "tags": [
-    "app",
-    "city-axes"
-   ],
-   "status": "v17",
-   "summary": "Schuylkill river ribbon fix, Start/End tinted cards",
-   "link": "../city-axes/",
-   "icon": "../city-axes/app-icon.png"
-  },
-  {
-   "date": "2026-12-12",
-   "title": "Milwaukee Toilet Paper Holder",
-   "project": "Milwaukee Toilet Paper Holder",
-   "tags": [
-    "3d-print",
-    "milwaukee-toilet-paper-holder"
-   ],
-   "status": "Ready",
-   "summary": "U1, 0.20mm PLA, 2 plates, 6h34m, 188.87g",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
-  },
-  {
-   "date": "2026-12-12",
-   "title": "Gridfinity drawer",
-   "project": "Gridfinity drawer",
-   "tags": [
-    "3d-print",
-    "gridfinity-drawer"
-   ],
-   "status": "In progress",
-   "summary": "335x350x80mm drawer, 42mm bins, Printer Live DRAWER",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
-  },
-  {
-   "date": "2026-12-11",
-   "title": "Philly Buffets v4",
-   "project": "Philly Buffets",
-   "tags": [
-    "app",
-    "philly-buffets"
-   ],
-   "status": "v4",
-   "summary": "Week/Cards/Map/Rank redesign, Indian buffet research",
-   "link": "../philly-buffets/",
-   "icon": "../philly-buffets/app-icon.png"
-  },
-  {
-   "date": "2026-12-07",
-   "title": "Closet cubby",
-   "project": "Closet cubby",
-   "tags": [
-    "3d-print",
-    "closet-cubby"
-   ],
-   "status": "Ready",
-   "summary": "Print project ready",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
-  },
-  {
-   "date": "2026-12-07",
-   "title": "Christmas bulb",
-   "project": "Christmas bulb",
-   "tags": [
-    "3d-print",
-    "christmas-bulb"
-   ],
-   "status": "Ready",
-   "summary": "Print project ready, 1/1 open in review",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
-  },
-  {
-   "date": "2026-12-07",
-   "title": "GridShelf",
-   "project": "GridShelf",
-   "tags": [
-    "3d-print",
-    "gridshelf"
-   ],
-   "status": "Test print waiting",
-   "summary": "Open-grid 20mm pitch shelf, test print waiting",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
-  },
-  {
-   "date": "2026-12-07",
-   "title": "Printer Calibration",
-   "project": "Printer Calibration",
-   "tags": [
-    "3d-print",
-    "printer-calibration"
-   ],
-   "status": "In progress",
-   "summary": "Calibration prints, 3/4 open in review",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
-  },
-  {
-   "date": "2026-12-03",
-   "title": "Spool Core",
-   "project": "Spool Core",
-   "tags": [
-    "3d-print",
-    "spool-core"
-   ],
-   "status": "In progress",
-   "summary": "Smooth top screw plug, ridged joiner, part-view PDFs",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
-  }
- ]
+  "updated": "2026-12-13",
+  "entries": [
+    {
+      "date": "2026-12-13",
+      "title": "Habits 2.0 v10",
+      "project": "habits-2",
+      "tags": [
+        "app",
+        "habits-2"
+      ],
+      "status": "v10",
+      "summary": "Style Lab comment: + Graph builder bar atop Bento; Arrange mode moves/resizes every Bento card (tap ◀▶, half/full), persisted",
+      "link": "https://mathoose.github.io/cursor-apps/habits-2/",
+      "icon": "habits-2/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Coffee & Drinks v59",
+      "project": "coffee-drinks-map",
+      "tags": [
+        "app",
+        "coffee-drinks-map"
+      ],
+      "status": "v59",
+      "summary": "Style Lab comment: tight Happy hour now row with menu link, press card for expanded notes/map, Near visited place two-press",
+      "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+      "icon": "coffee-drinks-map/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Grocery Prices v6",
+      "project": "coffee-tracker",
+      "tags": [
+        "app",
+        "coffee-tracker"
+      ],
+      "status": "v6",
+      "summary": "Style Lab comments: favorites rows lead with current price, deals 6x2 photo grid with green/red corner price, Habits-style chart scrub bubble",
+      "link": "https://mathoose.github.io/cursor-apps/coffee-tracker/",
+      "icon": "coffee-tracker/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Steps v28",
+      "project": "step-target",
+      "tags": [
+        "app",
+        "step-target"
+      ],
+      "status": "v28",
+      "summary": "Style Lab comment: tighter gauge, trophy/sad face next to number, redundant steps labels removed",
+      "link": "https://mathoose.github.io/cursor-apps/step-target/",
+      "icon": "step-target/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Style Lab v24",
+      "project": "style-lab",
+      "tags": [
+        "app",
+        "style-lab"
+      ],
+      "status": "v24",
+      "summary": "Style Lab comments: contribution grid month/day labels + cell details, Habits-style clean Y-axis ticks",
+      "link": "https://mathoose.github.io/cursor-apps/style-lab/",
+      "icon": "style-lab/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Guest Books v8",
+      "project": "guest-books",
+      "tags": [
+        "app",
+        "guest-books"
+      ],
+      "status": "v8",
+      "summary": "Rows shrunk with Libby/Hoopla/star chips in the blank right side; new 6-across cover Grid view with Libby status dots, tap cover for detail sheet",
+      "link": "https://mathoose.github.io/cursor-apps/guest-books/",
+      "icon": "guest-books/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Style Lab v23",
+      "project": "style-lab",
+      "tags": [
+        "app",
+        "style-lab"
+      ],
+      "status": "v23",
+      "summary": "Export now includes hearts, comments, layout favorites and My styles; regenerated plots (stacked %, contribution grid, donut, grocery/steps) with chart tweak controls",
+      "link": "https://mathoose.github.io/cursor-apps/style-lab/",
+      "icon": "style-lab/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Printer Live v16",
+      "project": "printer-live",
+      "tags": [
+        "app",
+        "3d-print",
+        "printer-live"
+      ],
+      "status": "v16",
+      "summary": "Photo-first printer queue: build-plate photo leads, tap to expand plate/finished photos, no slugs, small Export bubble",
+      "link": "https://mathoose.github.io/cursor-apps/printer-live/#ready",
+      "icon": "printer-live/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Habit Journal v101",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "committed",
+      "summary": "Streak flames and ice capped at 3; days in red/orange (fire) or icy blue, sized so 999d fits the tile.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Mathoose Modeler v1",
+      "project": "mathoose-modeler",
+      "tags": [
+        "app",
+        "3d-print",
+        "mathoose-modeler"
+      ],
+      "status": "v1",
+      "summary": "Builders, test prints and STL/models in one bento app",
+      "link": "../mathoose-modeler/",
+      "icon": "../mathoose-modeler/app-icon.svg"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Habit Journal v100",
+      "project": "Habit Journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v100",
+      "summary": "GitHub-style square contribution grids, category shading, fit-width Month/Year, vertical expand detail",
+      "link": "../habit-journal/",
+      "icon": "../habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Habit Journal v99",
+      "project": "Habit Journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v99",
+      "summary": "Month labels flush to wall, alternating category shades, no day-cell peek",
+      "link": "../habit-journal/",
+      "icon": "../habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Grocery Prices v5",
+      "project": "Grocery Prices",
+      "tags": [
+        "app",
+        "coffee-tracker"
+      ],
+      "status": "v5",
+      "summary": "Bento category rows: favorites, cheapest same/larger, see more, price history",
+      "link": "../coffee-tracker/",
+      "icon": "../coffee-tracker/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Habit Journal v98",
+      "project": "Habit Journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v98",
+      "summary": "Morning popup every open after 4 AM until closed out",
+      "link": "../habit-journal/",
+      "icon": "../habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Habits 2.0 v9",
+      "project": "Habits 2.0",
+      "tags": [
+        "app",
+        "habits-2"
+      ],
+      "status": "v9",
+      "summary": "Morning popup every open after 4 AM until closed out",
+      "link": "../habits-2/",
+      "icon": "../habits-2/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Habit Journal v97",
+      "project": "Habit Journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v97",
+      "summary": "Tile labels wrap two rows, ellipsis after second line",
+      "link": "../habit-journal/",
+      "icon": "../habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Guest Books v7",
+      "project": "Guest Books",
+      "tags": [
+        "app",
+        "guest-books"
+      ],
+      "status": "v7",
+      "summary": "Audiobook-only Libby/Hoopla logo chips, live Libby availability, tight rows",
+      "link": "../guest-books/",
+      "icon": "../guest-books/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Printer Live v15",
+      "project": "Printer Live",
+      "tags": [
+        "app",
+        "printer-live"
+      ],
+      "status": "v15",
+      "summary": "Updates log icons/events, clickable projects, Export bubble fixed",
+      "link": "../printer-live/",
+      "icon": "../printer-live/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Style Lab v22",
+      "project": "Style Lab",
+      "tags": [
+        "app",
+        "style-lab"
+      ],
+      "status": "v22",
+      "summary": "Habits 2.0-type plots, expanded view no redundant expand button",
+      "link": "../style-lab/",
+      "icon": "../style-lab/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Jot v11",
+      "project": "Jot",
+      "tags": [
+        "app",
+        "jot"
+      ],
+      "status": "v11",
+      "summary": "Fully-checked list archive square, Previous lists grab items",
+      "link": "../jot/",
+      "icon": "../jot/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Habits 2.0 v8",
+      "project": "Habits 2.0",
+      "tags": [
+        "app",
+        "habits-2.0"
+      ],
+      "status": "v8",
+      "summary": "Expanded plots no redundant expand button",
+      "link": "../habits-2/",
+      "icon": "../habits-2/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "Project Hub v3",
+      "project": "Project Hub",
+      "tags": [
+        "app",
+        "project-hub"
+      ],
+      "status": "v3",
+      "summary": "Feed filters + tags, 3D Prints tab, canonical feed.json",
+      "link": "./",
+      "icon": "app-icon.svg"
+    },
+    {
+      "date": "2026-12-12",
+      "title": "City Axes v17",
+      "project": "City Axes",
+      "tags": [
+        "app",
+        "city-axes"
+      ],
+      "status": "v17",
+      "summary": "Schuylkill river ribbon fix, Start/End tinted cards",
+      "link": "../city-axes/",
+      "icon": "../city-axes/app-icon.png"
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Milwaukee Toilet Paper Holder",
+      "project": "Milwaukee Toilet Paper Holder",
+      "tags": [
+        "3d-print",
+        "milwaukee-toilet-paper-holder"
+      ],
+      "status": "Ready",
+      "summary": "U1, 0.20mm PLA, 2 plates, 6h34m, 188.87g",
+      "link": "../printer-live/#ready",
+      "icon": "../printer-live/app-icon.png"
+    },
+    {
+      "date": "2026-12-12",
+      "title": "Gridfinity drawer",
+      "project": "Gridfinity drawer",
+      "tags": [
+        "3d-print",
+        "gridfinity-drawer"
+      ],
+      "status": "In progress",
+      "summary": "335x350x80mm drawer, 42mm bins, Printer Live DRAWER",
+      "link": "../printer-live/#ready",
+      "icon": "../printer-live/app-icon.png"
+    },
+    {
+      "date": "2026-12-11",
+      "title": "Philly Buffets v4",
+      "project": "Philly Buffets",
+      "tags": [
+        "app",
+        "philly-buffets"
+      ],
+      "status": "v4",
+      "summary": "Week/Cards/Map/Rank redesign, Indian buffet research",
+      "link": "../philly-buffets/",
+      "icon": "../philly-buffets/app-icon.png"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Closet cubby",
+      "project": "Closet cubby",
+      "tags": [
+        "3d-print",
+        "closet-cubby"
+      ],
+      "status": "Ready",
+      "summary": "Print project ready",
+      "link": "../printer-live/#ready",
+      "icon": "../printer-live/app-icon.png"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Christmas bulb",
+      "project": "Christmas bulb",
+      "tags": [
+        "3d-print",
+        "christmas-bulb"
+      ],
+      "status": "Ready",
+      "summary": "Print project ready, 1/1 open in review",
+      "link": "../printer-live/#ready",
+      "icon": "../printer-live/app-icon.png"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "GridShelf",
+      "project": "GridShelf",
+      "tags": [
+        "3d-print",
+        "gridshelf"
+      ],
+      "status": "Test print waiting",
+      "summary": "Open-grid 20mm pitch shelf, test print waiting",
+      "link": "../printer-live/#ready",
+      "icon": "../printer-live/app-icon.png"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Printer Calibration",
+      "project": "Printer Calibration",
+      "tags": [
+        "3d-print",
+        "printer-calibration"
+      ],
+      "status": "In progress",
+      "summary": "Calibration prints, 3/4 open in review",
+      "link": "../printer-live/#ready",
+      "icon": "../printer-live/app-icon.png"
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Spool Core",
+      "project": "Spool Core",
+      "tags": [
+        "3d-print",
+        "spool-core"
+      ],
+      "status": "In progress",
+      "summary": "Smooth top screw plug, ridged joiner, part-view PDFs",
+      "link": "../printer-live/#ready",
+      "icon": "../printer-live/app-icon.png"
+    }
+  ]
 }

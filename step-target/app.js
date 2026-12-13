@@ -300,7 +300,7 @@
       return { kicker: "Set a target", num: "—", sub: "Choose a daily average" };
     }
     if (result.status === "need-baseline") {
-      return { kicker: "Needed each day", num: "—", sub: "Add your average so far" };
+      return { kicker: "Need / day", num: "—", sub: "Add avg so far" };
     }
     if (result.status === "done" || result.status === "short") {
       return {
@@ -310,16 +310,16 @@
       };
     }
     if (result.status === "ahead") {
-      return { kicker: "Needed each day", num: "0", sub: "Target already reached" };
+      return { kicker: "Need / day", num: "0", sub: "Target reached" };
     }
     var story = todayStory();
     var todayTarget = story.goal > 0 ? story.goal : result.paceSteps;
-    var sub = "next " + dayCount(result.openCount, "day", "days");
+    var sub = "next " + result.openCount + "d";
     if (story.steps != null && story.remainPace != null) {
-      sub = formatSteps(story.remainPace) + " for the next " + dayCount(result.openCount, "day", "days");
+      sub = formatSteps(story.remainPace) + "/day × " + result.openCount + "d";
     }
     return {
-      kicker: "Today's target",
+      kicker: "Today target",
       num: formatSteps(todayTarget),
       sub: sub,
     };
@@ -368,13 +368,13 @@
       els.todayStatus.classList.add("met");
       els.todayFill.classList.add("met");
       var doneWord = ahead > 0 ? "+" + formatSteps(ahead) : "✓";
-      els.todayStatus.textContent = pct + "% · " + formatSteps(mark.steps) + " " + noun + " · " + doneWord;
+      els.todayStatus.textContent = "🏆 " + pct + "% · " + formatSteps(mark.steps) + " · " + doneWord;
       return;
     }
     els.todayCard.classList.add("short");
     els.todayStatus.classList.add("short");
     els.todayFill.classList.add("short");
-    els.todayStatus.textContent = pct + "% · " + formatSteps(mark.steps) + " " + noun + " · short " + formatSteps(-ahead);
+    els.todayStatus.textContent = "😢 " + pct + "% · " + formatSteps(mark.steps) + " · −" + formatSteps(-ahead);
   }
 
   function renderHero(result) {
@@ -419,7 +419,7 @@
     els.weekHint.hidden = state.period !== "week";
     var noun = periodNoun(state.period);
     els.baselineLabel.textContent = "Average so far this " + noun;
-    els.targetLabel.textContent = noun.charAt(0).toUpperCase() + noun.slice(1) + " target, steps per day";
+    els.targetLabel.textContent = noun.charAt(0).toUpperCase() + noun.slice(1) + " target / day";
   }
 
   function ordinal(n) {
@@ -482,7 +482,7 @@
     }
     if (story.blank) {
       var waitingRange = remainRange(story);
-      var waiting = waitingRange ? "Add steps · " + waitingRange : "Add steps";
+      var waiting = waitingRange ? "Add · " + waitingRange : "Add";
       return { kicker: "", pace: "", line: waiting };
     }
     var phrase = targetPhrase(after);
@@ -502,15 +502,16 @@
 
   function dayResult(story) {
     if (story.blank || story.steps == null) return "";
-    return formatSteps(story.steps);
+    if (!(story.goal > 0)) return formatSteps(story.steps);
+    return (story.steps >= story.goal ? "🏆 " : "😢 ") + formatSteps(story.steps);
   }
 
   function dayVersus(story) {
     if (story.blank || story.steps == null || !(story.goal > 0)) return "";
     var diff = story.steps - story.goal;
-    if (diff > 0) return "✓ beat goal · +" + formatSteps(diff);
-    if (diff === 0) return "✓ met goal";
-    return "short " + formatSteps(-diff);
+    if (diff > 0) return "+" + formatSteps(diff) + " vs goal";
+    if (diff === 0) return "met goal";
+    return "−" + formatSteps(-diff) + " vs goal";
   }
 
   function gaugeScale(goal, steps) {
@@ -656,7 +657,7 @@
       }
     }
     if (goal > 0 && goalSide) {
-      callout(goalSide.x, goalSide.y, goalSide.anchor, [formatSteps(goal)], 16, true);
+      callout(goalSide.x, goalSide.y, goalSide.anchor, [formatSteps(goal)], 16, false);
     }
     if (stepSide) {
       callout(stepSide.x, stepSide.y - 4, stepSide.anchor, [formatPercent(scale.percent)], 17, false);
@@ -686,7 +687,7 @@
       count++;
       iso = C.formatISO(C.addDays(C.parseISO(iso), -1));
     }
-    return met ? "🏆 " + count + "-day green streak" : "😢 " + count + "-day short streak";
+    return count + "d " + (met ? "green" : "short") + " streak";
   }
 
   function renderStory() {

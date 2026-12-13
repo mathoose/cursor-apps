@@ -932,3 +932,14 @@ dialog.story-dialog.met::backdrop { background: #1b8f3c; }
 .story-streak{margin:6px 0 0}
 .story-close{border-radius:6px;width:40px;height:40px}
 .story-clear{margin-top:10px}
+
+/* v28 tighter gauge/home: face beside big number, no repeated steps labels */
+.today-card{padding:6px 8px;margin-bottom:5px}
+.today-row{margin-top:4px}.today-row input{height:40px}.today-meter{margin-top:6px}.today-status{margin:3px 0 0;white-space:nowrap}
+.hero{padding:8px}.hero-grid{gap:6px}.hero-num{font-size:clamp(2.3rem,11vw,3.2rem);white-space:nowrap}.side-num{font-size:1.45rem;white-space:nowrap}.hero-sub{margin:3px 0 0;white-space:nowrap}
+.meter{margin-top:7px}.meter-labels{margin-bottom:3px;white-space:nowrap}.sentence{margin:5px 0 0}
+.stats{margin-top:5px}.stat{padding:6px 8px}.stat dd{white-space:nowrap}
+.story-result{margin:0;font-size:clamp(2.4rem,12vw,3.4rem);white-space:nowrap;max-width:100%}
+.story-versus{margin:1px 0 0;font-size:.95rem;white-space:nowrap}
+.gauge-wrap{width:min(98%,400px)}
+.story-kicker{margin:0}.story-pace{font-size:clamp(2rem,10vw,2.8rem);white-space:nowrap}.story-line{margin:0;white-space:nowrap;max-width:100%}.story-streak{margin:4px 0 0;font-size:.95rem;white-space:nowrap}

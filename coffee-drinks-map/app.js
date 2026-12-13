@@ -1,3 +1,4 @@
+/* coffee-drinks-map v59 · Dec 13, 2026 */
 (function () {
   'use strict';
 
@@ -340,6 +341,127 @@
       '<span class="hh-status' + (now ? ' on' : '') + '">' + escapeHtml(status) + '</span></div>' +
       '<p class="hh-when">' + escapeHtml(hhScheduleSummary(p)) + '</p>' +
       (cols ? '<div class="hh-cols">' + cols + '</div>' : '') + linkHtml;
+  }
+
+  /* Slider cards: one tight happy-hour-now row, and "near <place you know>".
+     Menu link is only an existing catalog/personal link, never invented. */
+  function hhMenuUrl(p) {
+    return linkValue(p, 'happyHour') || p.menu_pdf || linkValue(p, 'menu') || '';
+  }
+
+  function hhNowRowHtml(p) {
+    if (!hhNow(p)) return '';
+    var today = hhToday(p);
+    var when = today ? fmtClock(parseTime(today.start)) + '–' + fmtClock(parseTime(today.end)) : '';
+    var url = hhMenuUrl(p);
+    return '<p class="hh-now-row"><span class="hh-now-text">🍻 Happy hour now' +
+      (when ? ' · ' + escapeHtml(when) : '') + '</span>' +
+      (url ? '<a class="hh-now-menu" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">menu ↗</a>' : '') +
+      '</p>';
+  }
+
+  var NEAR_VISITED_METERS = 805; /* about half a mile */
+
+  function fmtNearDistance(m) {
+    return m < 160 ? Math.round(m * 3.28084 / 10) * 10 + ' ft' : (m / 1609.34).toFixed(1) + ' mi';
+  }
+
+  /* Nearest place within ~0.5 mi that you have been to, noted, favorited,
+     rated, logged an order at, or reviewed. Self excluded. Stores are read
+     once here so a slider repaint does not re-parse localStorage per place. */
+  function nearVisited(p) {
+    if (!p || !hasCoords(p)) return null;
+    var personal = loadPersonal();
+    var review = loadReview();
+    var visitKeys = {};
+    (store.visits || []).forEach(function (v) { if (v && v.key) visitKeys[v.key] = true; });
+    var selfKey = personalKey(p);
+    var best = null;
+    catalogPlaces.forEach(function (q) {
+      if (q === p || !hasCoords(q) || personalKey(q) === selfKey) return;
+      var mine = personal[personalKey(q)] || {};
+      var known = !!(mine.been || mine.note || isMarked(q, 'fav') ||
+        (review[reviewIdOf(q)] && review[reviewIdOf(q)].decision) ||
+        q.keys.some(function (k) { return store.ratings[k] || visitKeys[k]; }));
+      if (!known) return;
+      var m = metersBetween(p, q);
+      if (m <= NEAR_VISITED_METERS && (!best || m < best.meters)) best = { place: q, meters: m };
+    });
+    return best;
+  }
+
+  function nearWhy(q) {
+    var mine = personalOf(q);
+    if (mine.been) return 'been there';
+    if (isMarked(q, 'fav')) return 'favorite' + (rankOf(q) ? ' #' + rankOf(q) : '');
+    if (visitsFor(q).length) return 'logged visit';
+    if (mine.note) return 'your note';
+    if (getRating(q)) return 'rated ' + getRating(q) + '★';
+    if (reviewDecision(q)) return 'reviewed';
+    return 'known place';
+  }
+
+  function nearRowHtml(p) {
+    var near = nearVisited(p);
+    if (!near) return '';
+    var q = near.place;
+    return '<button type="button" class="near-row" data-near-key="' + escapeHtml(personalKey(q)) +
+      '" aria-label="Near ' + escapeHtml(q.name) + '. Press once for details, press again to open ' +
+      escapeHtml(q.name) + '">' +
+      '<span class="near-text">📍 Near <b>' + escapeHtml(q.name) + '</b></span>' +
+      '<span class="near-meta">' + fmtNearDistance(near.meters) + ' · ' + escapeHtml(nearWhy(q)) + ' ›</span></button>';
+  }
+
+  /* Two-press near row: 1st press opens this card expanded with the near
+     banner (and its "open" button); pressing the same near row again after
+     closing opens the nearby place's expanded card. State is session-only. */
+  var nearPressKey = '';
+  function handleNearPress(p, nearPlace) {
+    if (!p || !nearPlace) return;
+    var key = personalKey(p) + '>' + personalKey(nearPlace);
+    if (nearPressKey === key) {
+      nearPressKey = '';
+      openDetail(nearPlace);
+    } else {
+      nearPressKey = key;
+      openDetail(p);
+    }
+  }
+
+  /* Previous comments/notes for the expanded card, from existing stores. */
+  function detailCommentsHtml(place) {
+    var mine = personalOf(place);
+    var bits = [];
+    if (mine.note) bits.push('<p class="detail-comment"><span>Your note</span>' + escapeHtml(mine.note) + '</p>');
+    if (Object.prototype.hasOwnProperty.call(mine, 'hhNote') && mine.hhNote) {
+      bits.push('<p class="detail-comment"><span>Happy hour note</span>' + escapeHtml(mine.hhNote) + '</p>');
+    }
+    visitsFor(place).filter(function (v) { return v.note; }).slice(0, 3).forEach(function (v) {
+      bits.push('<p class="detail-comment"><span>' + escapeHtml(fmtWhen(v.at)) + '</span>' + escapeHtml(v.note) + '</p>');
+    });
+    var tags = [];
+    if (mine.been) tags.push('Been' + (mine.beenAt ? ' · ' + formatBeenDate(mine.beenAt) : ''));
+    if (isMarked(place, 'fav')) tags.push('⭐ Favorite' + (rankOf(place) ? ' #' + rankOf(place) : ''));
+    if (getRating(place)) tags.push(starsText(getRating(place)));
+    if (reviewDecision(place)) tags.push('Reviewed: ' + reviewDecision(place));
+    if (tags.length) bits.push('<p class="detail-comment-tags">' + escapeHtml(tags.join(' · ')) + '</p>');
+    if (!bits.length) return '<p class="detail-comment-none">💬 No previous notes yet</p>';
+    return bits.join('');
+  }
+
+  function renderDetailNearAndComments(place) {
+    var nearBox = $('detail-near');
+    if (nearBox) {
+      var near = nearVisited(place);
+      nearBox.hidden = !near;
+      nearBox.innerHTML = near ?
+        '<span class="near-text">📍 Near <b>' + escapeHtml(near.place.name) + '</b> · ' +
+        fmtNearDistance(near.meters) + ' · ' + escapeHtml(nearWhy(near.place)) + '</span>' +
+        '<button type="button" class="near-open" data-near-open="' + escapeHtml(personalKey(near.place)) +
+        '">Open ' + escapeHtml(near.place.name) + ' ›</button>' : '';
+    }
+    var box = $('detail-comments');
+    if (box) box.innerHTML = detailCommentsHtml(place);
   }
 
   function renderHoursBlock(hours) {
@@ -1182,6 +1304,7 @@
     maps.hidden = !mu;
     if (mu) maps.href = mu;
     paintPersonal(place);
+    renderDetailNearAndComments(place);
     showDetailMap(place);
     refreshMarkButtons();
     refreshDetailStars();
@@ -2348,7 +2471,7 @@
   }
   function sliderCardHtml(p) {
     var hood = canonicalNeighborhood(p.neighborhood);
-    var status = hhNow(p) ? '🍻 Happy hour now' : (hoursOpenStatus(p) === 'open' ? '🟢 Open' : (hoursOpenStatus(p) === 'closed' ? '🔴 Closed' : ''));
+    var status = hhNow(p) ? '' : (hoursOpenStatus(p) === 'open' ? '🟢 Open' : (hoursOpenStatus(p) === 'closed' ? '🔴 Closed' : ''));
     var tags = quickTags(p);
     var tagHtml = [['savory', '🧂 Savory'], ['sweet', '🍰 Sweet'], ['sitdown', '🪑 Sit down'], ['takeout', '🥡 Take out']]
       .filter(function (t) { return tags[t[0]]; })
@@ -2359,9 +2482,10 @@
       '<span class="hood-emoji">' + menuEmoji(p) + '</span></div>' +
       '<h2>' + escapeHtml(p.name) + '</h2>' +
       '<p class="review-meta">' + escapeHtml([status, cuisineLabel(p) ? menuEmoji(p) + ' ' + cuisineLabel(p) : '', hood, p.address].filter(Boolean).join(' · ')) + '</p>' +
+      hhNowRowHtml(p) + nearRowHtml(p) +
       (tagHtml ? '<div class="tag-row">' + tagHtml + '</div>' : '') +
       (snippet(p, 220) ? '<p class="home-slider-desc">' + escapeHtml(snippet(p, 220)) + '</p>' : '') +
-      (hasSchedule(p) ? '<div class="hh-card">' + hhCardHtml(p) + '</div>' : '') +
+      (hasSchedule(p) && !hhNow(p) ? '<div class="hh-card">' + hhCardHtml(p) + '</div>' : '') +
       '<div class="detail-links home-slider-links">' + placeLinksHtml(p) + socialLinksHtml(p) + '</div>' +
       '<div class="mark-row">' +
       '<button type="button" class="mark-btn' + (isMarked(p, 'fav') ? ' on' : '') + '" data-home-mark="fav" aria-pressed="' + isMarked(p, 'fav') + '"><span class="mark-emoji">⭐</span><span class="mark-label">Favorite</span></button>' +
@@ -2514,6 +2638,7 @@
   var reviewMap = null;
   var reviewMarker = null;
   var reviewTouchX = 0;
+  var reviewSwipeAt = 0;
   var sliderMode = 'review';
   var reviewContextLayer = null;
 
@@ -2800,7 +2925,7 @@
     if (reviewFix && hasCoords(p)) {
       bits.push(Math.max(1, Math.round(PhillyWalkMap.haversineMeters(reviewFix.lat, reviewFix.lng, p.lat, p.lng) / PhillyWalkMap.WALK_M_PER_MIN)) + ' min walk');
     }
-    var status = hhNow(p) ? 'Happy hour now' : openBlurb(p);
+    var status = hhNow(p) ? '' : openBlurb(p);
     if (status) bits.push(status);
     var mine = personalOf(p);
     var kindLabels = { coffee: '☕ Cafe', food: '🍽️ Food', drinks: '🍺 Drinks' };
@@ -2828,8 +2953,9 @@
         '<h2>' + escapeHtml(p.name) + '</h2>' +
         (bits.length ? '<p class="review-meta">' + escapeHtml(bits.join(' · ')) + '</p>' : '') +
         (p.address ? '<p class="review-meta">' + escapeHtml(p.address) + '</p>' : '') +
+        hhNowRowHtml(p) + nearRowHtml(p) +
         sliderSourceHtml(p) +
-        (hasSchedule(p) ? '<div class="hh-card">' + hhCardHtml(p) + '</div>' : '') +
+        (hasSchedule(p) && !hhNow(p) ? '<div class="hh-card">' + hhCardHtml(p) + '</div>' : '') +
         sliderFavRowHtml(p) +
         '<label class="review-personal personal-note">Note' +
         '<input type="text" id="review-note" maxlength="160" placeholder="Short note, stays on this phone" value="' + escapeHtml(mine.note || '') + '">' +
@@ -2853,8 +2979,9 @@
       '<textarea id="review-hh" rows="4" maxlength="800" placeholder="Days, times, and the deals">' + escapeHtml(hhText) + '</textarea>' +
       '</label>' +
       (decision === 'maybe' ? '<p class="review-score">Marked maybe</p>' : '') +
+      hhNowRowHtml(p) + nearRowHtml(p) +
       sliderSourceHtml(p) +
-      (hasSchedule(p) ? '<div class="hh-card">' + hhCardHtml(p) + '</div>' : '') +
+      (hasSchedule(p) && !hhNow(p) ? '<div class="hh-card">' + hhCardHtml(p) + '</div>' : '') +
       sliderFavRowHtml(p) +
       '<label class="review-personal personal-note">Note' +
       '<input type="text" id="review-note" maxlength="160" placeholder="Short note, stays on this phone" value="' + escapeHtml(mine.note || '') + '">' +
@@ -4124,7 +4251,7 @@
       var moveBtn = e.target.closest('[data-ranked-move]');
       if (moveBtn) moveRank(place, parseInt(moveBtn.getAttribute('data-ranked-move'), 10));
       else if (e.target.closest('[data-ranked-remove]')) toggleSliderFav(place);
-      else return;
+      else { nearPressKey = ''; openDetail(place); return; }
       if ($('review-sub')) $('review-sub').textContent = rankedFavorites().length + ' favorites';
       renderRanked();
       renderHomeList();
@@ -4150,6 +4277,12 @@
       renderReview();
     });
     $('review-deck').addEventListener('click', function (e) {
+      if (e.target.closest('#review-map')) return; /* dragging the map pans only */
+      var nearBtn = e.target.closest('[data-near-key]');
+      if (nearBtn) {
+        handleNearPress(currentPool()[reviewIndex], placeByPersonalKey(nearBtn.getAttribute('data-near-key')));
+        return;
+      }
       var kindBtn = e.target.closest('[data-kind]');
       if (kindBtn) {
         var currentKind = currentPool()[reviewIndex];
@@ -4195,7 +4328,14 @@
         return;
       }
       var btn = e.target.closest('[data-decision]');
-      if (btn) decideReview(btn.getAttribute('data-decision'));
+      if (btn) { decideReview(btn.getAttribute('data-decision')); return; }
+      /* Pressing the card itself (not a control/link/input) opens it expanded. */
+      if (currentCard && e.target.closest('#review-card') &&
+          !e.target.closest('button, a, input, textarea, select, label') &&
+          Date.now() - reviewSwipeAt > 400) {
+        nearPressKey = '';
+        openDetail(currentCard);
+      }
     });
     $('review-deck').addEventListener('input', function (e) {
       var current = currentPool()[reviewIndex];
@@ -4239,6 +4379,7 @@
       if (dx < -50) reviewIndex = Math.min(list.length - 1, reviewIndex + 1);
       else if (dx > 50) reviewIndex = Math.max(0, reviewIndex - 1);
       else return;
+      reviewSwipeAt = Date.now(); /* the click after a swipe must not open the next card */
       renderReview();
     }, { passive: true });
     $('pick-coffee').addEventListener('click', function () { modes.coffee.show(); });
@@ -4281,6 +4422,7 @@
     $('home-slider-prev').addEventListener('click', function () { homeSliderIdx--; renderHomeSlider(); });
     $('home-slider-next').addEventListener('click', function () { homeSliderIdx++; renderHomeSlider(); });
     var homeTouchX = null;
+    var homeSwipeAt = 0;
     $('home-slider').addEventListener('touchstart', function (e) {
       if (e.target.closest('button, a')) { homeTouchX = null; return; }
       homeTouchX = e.changedTouches[0].clientX;
@@ -4292,14 +4434,21 @@
       if (dx < -50) homeSliderIdx = Math.min(homeListAll.length - 1, homeSliderIdx + 1);
       else if (dx > 50) homeSliderIdx = Math.max(0, homeSliderIdx - 1);
       else return;
+      homeSwipeAt = Date.now();
       renderHomeSlider();
     }, { passive: true });
     $('home-slider-card').addEventListener('click', function (e) {
       var p = homeListAll[homeSliderIdx];
       if (!p) return;
+      var nearBtn = e.target.closest('[data-near-key]');
+      if (nearBtn) { handleNearPress(p, placeByPersonalKey(nearBtn.getAttribute('data-near-key'))); return; }
       var mark = e.target.closest('[data-home-mark]');
       if (mark) { toggleMark(p, mark.getAttribute('data-home-mark')); renderHomeSlider(); refreshOpenViews(); return; }
-      if (e.target.closest('[data-home-detail]')) openDetail(p);
+      if (e.target.closest('[data-home-detail]')) { nearPressKey = ''; openDetail(p); return; }
+      if (!e.target.closest('button, a') && Date.now() - homeSwipeAt > 400) {
+        nearPressKey = '';
+        openDetail(p);
+      }
     });
     $('home-list').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-home-idx]');
@@ -4325,6 +4474,7 @@
     $('detail-note').addEventListener('input', function (e) {
       if (!detailPlace) return;
       savePersonal(detailPlace, { note: e.target.value });
+      renderDetailNearAndComments(detailPlace);
     });
     $('detail-been').addEventListener('click', function () {
       if (!detailPlace) return;
@@ -4332,6 +4482,7 @@
       if (row.been) savePersonal(detailPlace, { been: false, beenAt: '' });
       else savePersonal(detailPlace, { been: true, beenAt: todayISO() });
       paintPersonal(detailPlace);
+      renderDetailNearAndComments(detailPlace);
       renderHomeList();
       refreshOpenViews();
     });
@@ -4342,6 +4493,7 @@
       if (!btn || !detailPlace) return;
       toggleMark(detailPlace, btn.getAttribute('data-bucket'));
       refreshMarkButtons();
+      renderDetailNearAndComments(detailPlace);
       refreshOpenViews();
     });
     $('detail-visits').addEventListener('click', function (e) {
@@ -4353,7 +4505,19 @@
       renderVisits();
     });
     $('detail-overlay').addEventListener('click', function (e) {
+      var nearOpen = e.target.closest('[data-near-open]');
+      if (nearOpen) {
+        var nearPlace = placeByPersonalKey(nearOpen.getAttribute('data-near-open'));
+        nearPressKey = '';
+        if (nearPlace) openDetail(nearPlace);
+        return;
+      }
       if (e.target.id === 'detail-overlay') closeDetail();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape') return;
+      if (!$('detail-overlay').hidden) closeDetail();
+      else if (!$('cog-overlay').hidden) closeCog();
     });
 
     var hhNowEl = $('filter-hh-now');
@@ -4887,9 +5051,12 @@
       var rows = $('find-results-list')._rows || [];
       var p = rows[findSliderIdx];
       if (!p) return;
+      var nearBtn = e.target.closest('[data-near-key]');
+      if (nearBtn) { handleNearPress(p, placeByPersonalKey(nearBtn.getAttribute('data-near-key'))); return; }
       var mark = e.target.closest('[data-home-mark]');
       if (mark) { toggleMark(p, mark.getAttribute('data-home-mark')); renderFindSlider(); refreshOpenViews(); return; }
-      if (e.target.closest('[data-home-detail]')) openDetail(p);
+      if (e.target.closest('[data-home-detail]')) { nearPressKey = ''; openDetail(p); return; }
+      if (!e.target.closest('button, a')) { nearPressKey = ''; openDetail(p); }
     });
     function applyResultsClock() {
       if (findWhenLock) return;

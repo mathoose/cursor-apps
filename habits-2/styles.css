@@ -609,3 +609,16 @@ body.no-data main {
 .pin-bar .text-btn{min-height:44px}
 .pin-actions .pin-btn{flex:1;min-height:44px}
 .mini-tile.just-pinned{outline:3px solid var(--accent);outline-offset:-3px}
+
+/* v10: prominent Graph builder bar + arrange Bento grid — max-tight, square, in-flow (never covers back/Export/version) */
+.builder-bar{display:flex;align-items:center;gap:3px;margin:0 0 4px;min-width:0}
+.builder-btn{flex:none;min-height:32px;padding:0 9px;border:1px solid var(--accent);border-radius:3px;background:var(--accent);color:var(--on-accent);font-size:13px;font-weight:800;white-space:nowrap}
+.builder-cap{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:11px}
+.arrange-btn{flex:none;min-height:32px;padding:0 7px;border:1px solid var(--border);border-radius:3px;background:var(--surface);font-size:12px;font-weight:750;white-space:nowrap}
+.arrange-btn.is-on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bento.arranging .tile{outline:1px dashed var(--accent);outline-offset:-1px;cursor:default}
+.arrange-acts{margin-top:3px}
+.arrange-acts button{min-height:26px;min-width:34px;padding:0 6px;font-size:12px;font-weight:750;border-radius:3px}
+.arrange-acts button:last-child{flex:1}
+.arrange-acts button:disabled{opacity:.35}
+@media (max-width:380px){.builder-btn{padding:0 7px;font-size:12px}.arrange-btn{padding:0 5px;font-size:11px}.builder-cap{font-size:10px}}
