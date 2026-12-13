@@ -3,7 +3,7 @@ const fs=require("fs"),path=require("path");const d=JSON.parse(fs.readFileSync(p
 const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");
 const css=fs.readFileSync(path.join(__dirname,"styles.css"),"utf8");
 const html=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");
-c("v15 build/cache tags",html.includes("guest-books-v15")&&html.includes("app.js?v=15")&&html.includes("styles.css?v=15"));
+c("v16 build/cache tags",html.includes("guest-books-v16")&&html.includes("app.js?v=16")&&html.includes("styles.css?v=16"));
 c("compact cover 30x45",css.includes(".book-collapsed .cover,.book-collapsed .cover-fallback{width:30px;height:45px}"));
 c("row chips square-ish, no round bubbles",css.includes(".row-actions a,.row-actions .fav")&&!/\.row-actions[^{]*\{[^}]*999px/.test(css));
 c("green/red/grey chip states",css.includes("avail-yes")&&css.includes("#137333")&&css.includes("avail-no")&&css.includes("#b3261e")&&css.includes("avail-unknown"));
@@ -102,14 +102,14 @@ c("badge not a round bubble",css.includes("a.lib-badge{")&&!/a\.lib-badge\{[^}]*
 c("thin progress bar",css.includes(".mine-bar{")&&css.includes("height:4px")&&!/\.mine-bar\{[^}]*999px/.test(css));
 if(f)process.exit(1);console.log("v14 checks passed");
 
-// v15 verified bubbles + Spotify + Not available + My library redesign
+// v15 verified bubbles + Spotify + Audiobook not available + My library redesign
 const hasAudio=b=>!!((b.libby&&b.libby.audiobook)||(b.hoopla&&b.hoopla.audiobook)||(b.spotify&&b.spotify.url));
-c("counts libby46 hoopla36 spotify20",d.books.filter(b=>b.libby&&b.libby.audiobook).length===46&&d.books.filter(b=>b.hoopla&&b.hoopla.audiobook).length===36&&d.books.filter(b=>b.spotify&&b.spotify.url).length===20);
+c("counts libby47 hoopla36 spotify21",d.books.filter(b=>b.libby&&b.libby.audiobook).length===47&&d.books.filter(b=>b.hoopla&&b.hoopla.audiobook).length===36&&d.books.filter(b=>b.spotify&&b.spotify.url).length===21);
 c("main 54 not-available 24",d.books.filter(hasAudio).length===54&&d.books.filter(b=>!hasAudio(b)).length===24);
 c("spotify urls verified shape",d.books.filter(b=>b.spotify).every(b=>/^https:\/\/open\.spotify\.com\/(album|show)\//.test(b.spotify.url)));
 c("after nations hoopla rescued",d.books.find(b=>b.id==="after-nations").hoopla.audiobook==="19055054");
 c("bubbles only verified",app.includes("if (libby.audiobook)")&&app.includes("function spotifyLink")&&app.includes('if (!id) return "";'));
-c("not available collapsed section",app.includes("notAvailableSection")&&app.includes("Not available")&&app.includes("data-collapse-notavail"));
+c("audiobook not available collapsed section",app.includes("notAvailableSection")&&app.includes("Audiobook not available")&&app.includes("data-collapse-notavail")&&!app.includes("<h2>Not available</h2>"));
 c("main sections filter hasAudio",app.includes("books.filter(hasAudio)")&&app.includes("hasAudio(book)"));
 c("availability note detail",app.includes("availabilityNote(book)")&&app.includes("not verified"));
 c("no mine pill in main rows",!app.includes("mine-row")&&!app.includes("grid-mine"));
@@ -120,3 +120,13 @@ c("open in service detail",app.includes("Open in ")&&app.includes("serviceName(m
 const daily=fs.readFileSync(path.join(__dirname,"DAILY-UPDATE.md"),"utf8");
 c("grokbot daily logic file",daily.includes("Libby, Hoopla, or Spotify")&&daily.includes("do not add it to the main list")&&daily.includes("/title/<id>"));
 if(f)process.exit(1);console.log("v15 checks passed");
+
+// v16 full audiobook re-audit format assertions
+const bp=d.books.find(b=>b.id==="the-blueprint");
+c("blueprint no libby bubble (FLP not owned), hoopla audiobook verified",!bp.libby.audiobook&&bp.hoopla.audiobook==="19913250"&&!bp.spotify);
+c("pipeline libby audiobook added",d.books.find(b=>b.id==="how-to-blow-up-a-pipeline").libby.audiobook==="11387352");
+c("bullshit jobs spotify album added",d.books.find(b=>b.title==="Bullshit Jobs").spotify.url==="https://open.spotify.com/album/25zMlzZkyTxAhzKXAVggvo");
+c("ebook-only never counts: cold war/veiled/democracy project no audio",["Cold War on Five Continents","The Veiled Prophet","The Democracy Project"].every(t=>!hasAudio(d.books.find(b=>b.title===t))));
+c("no audiobook id equals ebook id same service",d.books.every(b=>(!b.libby||b.libby.audiobook!==b.libby.ebook||!b.libby.audiobook)&&(!b.hoopla||b.hoopla.audiobook!==b.hoopla.ebook||!b.hoopla.audiobook)));
+c("daily format check explicit",daily.includes("type.id")&&daily.includes("kind is")&&daily.includes("Audiobook not available")&&daily.includes("13334477"));
+if(f)process.exit(1);console.log("v16 checks passed");

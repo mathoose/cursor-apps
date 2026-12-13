@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "title": "Guest Books v16: full audiobook re-audit, Audiobook not available",
+      "project": "guest-books",
+      "tags": [
+        "app",
+        "guest-books"
+      ],
+      "status": "v16",
+      "summary": "All 78 re-searched Libby/Hoopla/Spotify audiobook-format only: Libby 47, Hoopla 36, Spotify 21; 54 main, 24 Audiobook not available. Blueprint: no Libby (FLP doesn't own it), Hoopla 19913250 verified audiobook. Pipeline Libby + Bullshit Jobs Spotify added.",
+      "link": "https://mathoose.github.io/cursor-apps/guest-books/",
+      "icon": "guest-books/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
       "title": "Guest Books v15: verified Libby/Hoopla/Spotify bubbles, Not available, My library redesign",
       "project": "guest-books",
       "tags": [

@@ -58,9 +58,13 @@
           "url": "https://www.democracynow.org/shows/2026/12/10"
         }
       ],
-      "libby": {},
+      "libby": {
+        "ebook": "5285053",
+        "audiobook": "11387352"
+      },
       "hoopla": {
-        "audiobook": "17561960"
+        "audiobook": "17561960",
+        "ebook": "13762540"
       },
       "cover": "",
       "searchAuthor": "",
@@ -118,7 +122,9 @@
           "url": "https://www.democracynow.org/shows/2026/11/30"
         }
       ],
-      "libby": {},
+      "libby": {
+        "ebook": "2597174"
+      },
       "cover": "",
       "searchAuthor": "",
       "libbyNote": "",
@@ -207,7 +213,10 @@
       "searchAuthor": "",
       "libbyNote": "",
       "startHere": false,
-      "order": 0
+      "order": 0,
+      "hoopla": {
+        "ebook": "19494592"
+      }
     },
     {
       "id": "princes-and-thieves",
@@ -237,7 +246,7 @@
       "startHere": false,
       "order": 0,
       "spotify": {
-        "url": "https://open.spotify.com/show/6VwJhvMvQGsKaNCEmnlDVp?si=ORh21I0WS161Z0o4mglxUQ&utm_source=copy-link"
+        "url": "https://open.spotify.com/show/6VwJhvMvQGsKaNCEmnlDVp"
       }
     },
     {
@@ -306,6 +315,9 @@
       "order": 0,
       "spotify": {
         "url": "https://open.spotify.com/show/0F9gO6D3ENX7Jjjd6h3xL2"
+      },
+      "hoopla": {
+        "ebook": "19276910"
       }
     },
     {
@@ -371,7 +383,8 @@
         "url": "https://open.spotify.com/show/1NnK8sLUTXqi2S6ZqT6iXN"
       },
       "hoopla": {
-        "audiobook": "19270911"
+        "audiobook": "19270911",
+        "ebook": "19123197"
       }
     },
     {
@@ -602,6 +615,9 @@
       "order": 0,
       "spotify": {
         "url": "https://open.spotify.com/show/025VDwPMPqNepMaJWx4jni"
+      },
+      "hoopla": {
+        "ebook": "19310474"
       }
     },
     {
@@ -795,7 +811,8 @@
         "url": "https://open.spotify.com/show/65YJDDp8PX7KpBIeZMIh7u"
       },
       "hoopla": {
-        "audiobook": "20166345"
+        "audiobook": "20166345",
+        "ebook": "19285667"
       }
     },
     {
@@ -854,7 +871,10 @@
       "searchAuthor": "",
       "libbyNote": "",
       "startHere": false,
-      "order": 0
+      "order": 0,
+      "hoopla": {
+        "ebook": "18706935"
+      }
     },
     {
       "id": "after-nations",
@@ -937,7 +957,10 @@
       "cover": "https://img3.od-cdn.com/ImageType-400/0439-1/%7BBBDE6316-9EF2-4A8D-87AA-E7722916ED01%7DIMG400.JPG",
       "searchAuthor": "",
       "libbyNote": "",
-      "appearances": []
+      "appearances": [],
+      "spotify": {
+        "url": "https://open.spotify.com/album/25zMlzZkyTxAhzKXAVggvo"
+      }
     },
     {
       "id": "debt",
@@ -981,7 +1004,8 @@
         "audiobook": "6011293"
       },
       "hoopla": {
-        "audiobook": "13899026"
+        "audiobook": "13899026",
+        "ebook": "13997130"
       },
       "cover": "https://img2.od-cdn.com/ImageType-400/2390-1/%7BF545BC95-B250-4524-9670-D713A0540266%7DIMG400.JPG",
       "libbyNote": "",
@@ -1005,7 +1029,8 @@
         "audiobook": "4347002"
       },
       "hoopla": {
-        "audiobook": "12238968"
+        "audiobook": "12238968",
+        "ebook": "12764105"
       },
       "cover": "https://img3.od-cdn.com/ImageType-400/1219-1/D81/AC7/B8/%7BD81AC7B8-1AC2-47FB-A70A-C8D1636A5263%7DImg400.jpg",
       "searchAuthor": "",
@@ -1031,7 +1056,10 @@
       "searchAuthor": "",
       "libbyNote": "",
       "startHere": false,
-      "appearances": []
+      "appearances": [],
+      "hoopla": {
+        "ebook": "12834178"
+      }
     },
     {
       "id": "pirate",
@@ -1047,7 +1075,8 @@
         "audiobook": "8958978"
       },
       "hoopla": {
-        "audiobook": "15023432"
+        "audiobook": "15023432",
+        "ebook": "15178452"
       },
       "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/%7B6A0C8BEA-C2B4-4805-8621-D08111DFFC66%7DIMG400.JPG",
       "subtitle": "",
@@ -1596,7 +1625,8 @@
         "audiobook": "4300877"
       },
       "hoopla": {
-        "audiobook": "13284659"
+        "audiobook": "13284659",
+        "ebook": "13982422"
       },
       "cover": "https://img3.od-cdn.com/ImageType-400/2390-1/%7B144FC8EC-F289-4965-ADB9-3802D6D34D1A%7DIMG400.JPG",
       "searchAuthor": "",
@@ -1646,7 +1676,8 @@
         "audiobook": "893713"
       },
       "hoopla": {
-        "audiobook": "11822987"
+        "audiobook": "11822987",
+        "ebook": "14016328"
       },
       "cover": "https://img1.od-cdn.com/ImageType-400/2390-1/%7B64264BEE-694C-4C84-9B50-01308C85A9DB%7DIMG400.JPG",
       "searchAuthor": "",
@@ -1677,6 +1708,9 @@
       "order": 5,
       "spotify": {
         "url": "https://open.spotify.com/show/2RCRUQGghcLbyfhwFae5YU"
+      },
+      "hoopla": {
+        "ebook": "12755387"
       }
     },
     {
@@ -1747,7 +1781,8 @@
         "audiobook": "4377135"
       },
       "hoopla": {
-        "audiobook": "12244070"
+        "audiobook": "12244070",
+        "ebook": "12749685"
       },
       "cover": "https://img3.od-cdn.com/ImageType-400/0111-1/CC1/6A7/DA/%7BCC16A7DA-2DA2-4CCF-B7BE-481FEFB6C960%7DImg400.jpg",
       "searchAuthor": "",
@@ -1893,7 +1928,8 @@
         "audiobook": "3946590"
       },
       "hoopla": {
-        "audiobook": "12369172"
+        "audiobook": "12369172",
+        "ebook": "13992380"
       },
       "cover": "https://img3.od-cdn.com/ImageType-400/2390-1/5B3/A22/91/%7B5B3A2291-12AA-43D2-B4A0-E224AC755C52%7DImg400.jpg",
       "searchAuthor": "",

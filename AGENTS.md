@@ -121,9 +121,12 @@ Bot requests that he still has to review go in `3d-printing-library/review.json`
 
 Mattheus only listens on Libby, Hoopla, or Spotify. Before adding a book to
 `guest-books/books.json`, verify its **audiobook** on at least one of the
-three and record only verified ids/links (`libby.audiobook`,
-`hoopla.audiobook` title id, `spotify.url`). No verified audiobook = not in
-the main list (app files it under collapsed Not available). Hoopla links must
+three — format explicitly verified (OverDrive `type.id`=audiobook and
+owned at freelibrary, Hoopla kind=AUDIOBOOK, Spotify actual audiobook) —
+and record only verified ids/links (`libby.audiobook`,
+`hoopla.audiobook` title id, `spotify.url`). Ebook-only never counts and
+never gets a bubble. No verified audiobook = not in
+the main list (app files it under collapsed Audiobook not available). Hoopla links must
 be `https://www.hoopladigital.com/title/<id>` (universal link, opens the
 app) — never `/search` (opens browser) or `hoopla://`. Full rules:
 `guest-books/DAILY-UPDATE.md`.

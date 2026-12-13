@@ -418,7 +418,7 @@
     var list = (pool || []).filter(function (b) { return !hasAudio(b); }).sort(byTitle);
     if (!list.length) return "";
     var open = state.collapsed["not-available"] === false;
-    return '<section class="section not-available"><button type="button" class="section-head" data-collapse-notavail aria-expanded="' + open + '"><h2>Not available</h2><span class="section-count">' + list.length + '</span><span class="section-caret" aria-hidden="true">' + (open ? "▾" : "▸") + "</span></button>" +
+    return '<section class="section not-available"><button type="button" class="section-head" data-collapse-notavail aria-expanded="' + open + '"><h2>Audiobook not available</h2><span class="section-count">' + list.length + '</span><span class="section-caret" aria-hidden="true">' + (open ? "▾" : "▸") + "</span></button>" +
       (open ? '<p class="note">No verified audiobook on Libby, Hoopla, or Spotify yet.</p>' + cards(list) : "") + "</section>";
   }
 
@@ -1100,7 +1100,7 @@
     var named = code === catalog.libraryDefault ? catalog.libraryName : code;
     return (
       '<details class="library"><summary>Libby card: ' + esc(named) + "</summary>" +
-      "<p>Bubbles show only verified audiobooks: Libby (green = borrow now, red = waitlist), Hoopla (opens the book in the Hoopla app), Spotify. No bubble = not verified on that service. Books with none sit in Not available. <a class=\"my-hoopla\" href=\"https://www.hoopladigital.com/my/hoopla\" target=\"_blank\" rel=\"noopener\">My Hoopla</a> opens your shelf in the app. Libby links open the Free Library of Philadelphia; paste another library short code, like freelibrary, to change card.</p>" +
+      "<p>Bubbles show only verified audiobooks: Libby (green = borrow now, red = waitlist), Hoopla (opens the book in the Hoopla app), Spotify. No bubble = not verified on that service. Books with none sit in Audiobook not available. <a class=\"my-hoopla\" href=\"https://www.hoopladigital.com/my/hoopla\" target=\"_blank\" rel=\"noopener\">My Hoopla</a> opens your shelf in the app. Libby links open the Free Library of Philadelphia; paste another library short code, like freelibrary, to change card.</p>" +
       '<div class="library-row"><input id="library-code" value="' + esc(code) + '" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Libby library code" />' +
       '<button type="button" id="apply-library">Use this card</button></div></details>'
     );
