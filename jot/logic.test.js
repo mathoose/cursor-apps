@@ -600,3 +600,49 @@ assert.deepStrictEqual(J.matrixCategories(shot).map(function (c) { return c.name
   ["All", "Uncategorized", "To do", "Apps", "3d printing"], "filter chips: All + categories");
 var movedQ = J.setNotePriority(shot, "s2", 3, t0);
 assert.deepStrictEqual(J.matrixEntries(movedQ, "all")[3].map(function (e) { return e.id; }), ["s5", "s2"], "priority change moves quadrant");
+
+// v11 archive + grab from previous lists
+var a = J.emptyState();
+a = J.addList(a, { id: "costco", name: "Costco", now: t0 });
+a = J.addItem(a, { id: "a1", text: "Eggs", listId: "costco", now: t0 });
+a = J.addItem(a, { id: "a2", text: "Milk", listId: "costco", now: t0 });
+assert.strictEqual(J.isFullyChecked(a, "costco"), false, "partial list: no archive square");
+a = J.toggleItem(a, "a1", t0);
+assert.strictEqual(J.isFullyChecked(a, "costco"), false, "one open line left");
+a = J.toggleItem(a, "a2", t0);
+assert.strictEqual(J.isFullyChecked(a, "costco"), true, "fully checked shows archive square");
+a = J.addList(a, { id: "empty", name: "Empty", now: t0 });
+assert.strictEqual(J.isFullyChecked(a, "empty"), false, "empty list is not fully checked");
+var archived = J.archiveList(a, "costco", t0);
+assert.strictEqual(J.findList(archived, "costco").archivedAt, new Date(t0).toISOString(), "archived with date");
+assert.deepStrictEqual(J.activeLists(archived).map(function (l) { return l.id; }), ["empty"], "archived leaves active Lists");
+assert.deepStrictEqual(J.archivedLists(archived).map(function (l) { return l.id; }), ["costco"]);
+assert.deepStrictEqual(J.matrixCategories(archived).map(function (c) { return c.name; }),
+  ["All", "Uncategorized", "To do", "Empty"], "archived list has no matrix chip");
+var undone = J.unarchiveList(archived, "costco");
+assert.strictEqual(J.findList(undone, "costco").archivedAt, null, "undo unarchives");
+// archived unchecked lines stay out of the matrix too
+var partialArch = J.archiveList(J.toggleItem(archived, "a1", t0), "costco", t0);
+assert.strictEqual(J.openCount(partialArch, "all"), 0, "archived lines excluded from matrix");
+// grab into a new list: single, all, dedupe, unchecked copies
+var b = J.addList(archived, { id: "costco2", name: "Costco Dec", now: t0 });
+assert.deepStrictEqual(J.previousLists(b, "costco2").map(function (l) { return l.id; }),
+  ["costco", "empty"], "previous: archived first, then other active, never itself");
+var g1 = J.grabItems(b, "costco", "costco2", { itemIds: ["a2"], now: t0, itemId: function (it, n) { return "g" + n; } });
+assert.strictEqual(g1.added, 1, "grab one line");
+assert.strictEqual(J.listItems(g1.state, "costco2")[0].text, "Milk");
+assert.strictEqual(J.listItems(g1.state, "costco2")[0].done, false, "grabbed copy unchecked");
+var gDup = J.grabItems(g1.state, "costco", "costco2", { itemIds: ["a2"], now: t0 });
+assert.strictEqual(gDup.added, 0, "dedupe: already on target");
+var gAll = J.grabItems(g1.state, "costco", "costco2", { now: t0 });
+assert.strictEqual(gAll.added, 1, "grab all adds only the missing line");
+assert.deepStrictEqual(J.listItems(gAll.state, "costco2").map(function (it) { return it.text; }).sort(),
+  ["Eggs", "Milk"], "both lines grabbed");
+assert.strictEqual(J.grabItems(b, "costco", "costco", { now: t0 }).added, 0, "cannot grab into itself");
+assert.strictEqual(J.grabItems(b, "costco", "nope", { now: t0 }).added, 0, "missing target no-op");
+var archRound = J.normalizeState(JSON.parse(JSON.stringify(archived)));
+assert.strictEqual(J.findList(archRound, "costco").archivedAt, new Date(t0).toISOString(), "archivedAt round-trips export/import");
+var legacyList = J.normalizeState({ lists: [{ id: 7, name: "Old", mystery: 1 }], items: [] });
+assert.strictEqual(legacyList.lists[0].archivedAt, null, "pre-v11 list active by default");
+assert.strictEqual(legacyList.lists[0].mystery, 1, "unknown list fields preserved");
+console.log("jot v11 logic ok");

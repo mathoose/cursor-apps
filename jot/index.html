@@ -10,11 +10,11 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f5f1e8" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#14161c" media="(prefers-color-scheme: dark)" />
-  <!-- build: jot-v10 -->
+  <!-- build: jot-v11 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <header class="app-header">
@@ -111,8 +111,10 @@
       <div class="list-actions">
         <button type="button" class="btn btn-secondary" id="uncheckAllBtn">Uncheck all</button>
         <button type="button" class="btn btn-secondary" id="duplicateBtn">Duplicate</button>
+        <button type="button" class="btn btn-secondary" id="archiveListBtn">Archive</button>
         <button type="button" class="btn btn-quiet danger-text" id="deleteListBtn">Delete list</button>
       </div>
+      <div id="previousLists"></div>
     </section>
   </main>
 
@@ -234,9 +236,9 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="logic.js?v=10"></script>
+  <script src="logic.js?v=11"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>

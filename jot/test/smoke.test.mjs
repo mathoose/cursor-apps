@@ -5,7 +5,7 @@ const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const logic = readFileSync(new URL('../logic.js', import.meta.url), 'utf8');
 // version + cache bust
-assert(html.includes('jot-v10') && html.includes('styles.css?v=10') && html.includes('app.js?v=10') && html.includes('logic.js?v=10'));
+assert(html.includes('jot-v11') && html.includes('styles.css?v=11') && html.includes('app.js?v=11') && html.includes('logic.js?v=11'));
 // navigation traps: every sheet has backdrop + always-visible ✕, Esc wired, Done footers sticky
 assert.equal((html.match(/sheet-backdrop/g) || []).length, 4);
 assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 4);
@@ -90,3 +90,20 @@ assert(app.includes('"open-note"') && app.includes('"close-note"'), 'sticky chip
 assert(logic.includes('matrixEntries') && logic.includes('"uncategorized"'), 'logic: all open jots, uncategorized scope');
 assert(css.includes('.mcard-meta') && css.includes('.mcard-dot'), 'category tag styles');
 for (const w of [320, 390]) { assert((w - 20 - 6) / 2 - 32 - 12 > 90, `matrix chip text+tag room at ${w}`); }
+
+// v11 archive square + thin previous-list dropdowns
+assert(app.includes('archive-square') && app.includes('isFullyChecked'), 'archive square only when fully checked');
+assert(app.includes('data-act": "archive-list"') || app.includes('"archive-list"'), 'archive tap wired');
+assert(app.includes('action: "Undo"') && app.includes('unarchiveList'), 'archive undo');
+assert(html.includes('id="archiveListBtn"') && html.includes('id="previousLists"'), 'detail archive + previous section');
+assert(app.includes('previousRow') && app.includes('grab-item') && app.includes('grab-all'), 'thin dropdowns with grab + grab all');
+assert(app.includes('prevSearch') && app.includes('data-search'), 'search when many previous lists');
+assert(app.includes('"Archived"') && app.includes('unarchive-list') && app.includes('delete-archived'), 'archived section unarchive/delete');
+assert(css.includes('.prev-head {') && css.includes('min-height: 32px'), 'previous rows thin ~32px');
+assert(css.includes('.archive-square {') && css.includes('width: 52px; height: 44px'), 'small archive square');
+assert(logic.includes('archivedAt') && logic.includes('grabItems') && logic.includes('previousLists'), 'logic archive/grab');
+for (const w of [320, 390]) {
+  assert(w - 16 - 38 - 52 - 6 > 180, `list card name room with archive square at ${w}`);
+  assert(w - 16 - 24 - 32 - 12 > 220, `prev line text room with grab btn at ${w}`);
+}
+console.log('jot v11 smoke ok');

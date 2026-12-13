@@ -39,6 +39,7 @@
     sheetFolderId: null,
     closePromptId: null,
     newFolder: false,
+    prevOpen: {},
     pendingNoteId: null,
     alertKey: "",
   };
@@ -381,24 +382,111 @@
     return p.done + " of " + p.total + " checked";
   }
 
+  function shortDate(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return months[d.getMonth()] + " " + d.getDate();
+  }
+
+  /**
+   * One thin collapsed dropdown row for a previous/archived list.
+   * With targetId, expanded lines get a + to grab a copy into that list;
+   * in the Archived section the row offers Unarchive/Delete instead.
+   */
+  function previousRow(list, targetId, archivedSection) {
+    var items = L.listItems(state, list.id);
+    var open = !!ui.prevOpen[list.id];
+    var when = list.archivedAt ? shortDate(list.archivedAt) : shortDate(list.createdAt);
+    var meta = [when, plural(items.length, "line")].filter(Boolean).join(" · ");
+    var kids = [
+      h("button", {
+        type: "button", class: "prev-head", "data-act": "prev-toggle", "data-list": list.id,
+        "aria-expanded": String(open),
+        "aria-label": (open ? "Collapse " : "Expand ") + list.name,
+      }, [
+        icon("chevron"),
+        h("span", { class: "prev-name", text: list.name }),
+        h("span", { class: "prev-meta", text: meta }),
+      ]),
+    ];
+    if (open) {
+      var have = {};
+      if (targetId) L.listItems(state, targetId).forEach(function (it) { have[it.text.toLowerCase()] = true; });
+      var lines = h("div", { class: "prev-lines" });
+      if (!items.length) lines.appendChild(h("p", { class: "prev-empty", text: "No lines on this list." }));
+      items.forEach(function (it) {
+        var already = targetId && have[it.text.toLowerCase()];
+        lines.appendChild(h("div", { class: "prev-line" + (it.done ? " done" : "") }, [
+          h("span", { class: "prev-line-text", text: it.text }),
+          targetId ? h("button", {
+            type: "button", class: "grab-btn", "data-act": "grab-item", "data-item": it.id,
+            "aria-label": already ? it.text + " is already on this list" : "Grab " + it.text,
+            text: already ? "✓" : "+",
+          }) : null,
+        ]));
+      });
+      if (targetId && items.length) {
+        lines.appendChild(h("button", {
+          type: "button", class: "grab-all", "data-act": "grab-all", "data-list": list.id,
+          text: "Grab all " + items.length,
+        }));
+      }
+      if (archivedSection) {
+        lines.appendChild(h("div", { class: "prev-actions" }, [
+          h("button", { type: "button", class: "prev-action", "data-act": "unarchive-list", "data-list": list.id, text: "Unarchive" }),
+          h("button", { type: "button", class: "prev-action danger-text", "data-act": "delete-archived", "data-list": list.id, text: "Delete" }),
+        ]));
+      }
+      kids.push(lines);
+    }
+    var searchText = (list.name + " " + items.map(function (it) { return it.text; }).join(" ")).toLowerCase();
+    return h("div", { class: "prev-row" + (open ? " open" : ""), "data-prev": list.id, "data-search": searchText }, kids);
+  }
+
+  /** Thin previous-list dropdowns under the open list: grab lines into it. */
+  function renderPreviousLists(targetId) {
+    var box = $("previousLists");
+    clear(box);
+    var prev = L.previousLists(state, targetId);
+    if (!prev.length) return;
+    box.appendChild(h("div", { class: "section-head prev-section-head" }, [
+      h("h2", { class: "section-title", text: "Previous lists" }),
+      h("span", { class: "section-hint", text: "tap + to grab a line" }),
+    ]));
+    if (prev.length > 6) {
+      box.appendChild(h("input", {
+        type: "search", id: "prevSearch", class: "prev-search",
+        placeholder: "Search previous lists…", "aria-label": "Search previous lists",
+        autocomplete: "off",
+      }));
+    }
+    var rows = h("div", { class: "prev-rows" });
+    prev.forEach(function (list) { rows.appendChild(previousRow(list, targetId, false)); });
+    box.appendChild(rows);
+  }
+
   function renderListCards() {
     var box = $("listCards");
     clear(box);
-    if (!state.lists.length) {
+    var active = L.activeLists(state);
+    var archived = L.archivedLists(state);
+    if (!active.length && !archived.length) {
       box.appendChild(h("div", { class: "empty" }, [
         h("strong", { text: "No lists yet" }),
         h("span", { text: "Name one above: Beach trip, Costco, Weekend bag." }),
       ]));
       return;
     }
-    if (state.lists.length > 1) {
-      var allOpen = state.lists.every(function (l) { return l.expanded; });
+    if (active.length > 1) {
+      var allOpen = active.every(function (l) { return l.expanded; });
       box.appendChild(h("div", { class: "lists-tools" }, [
         h("button", { type: "button", class: "link", "data-act": "lists-toggle-all", "data-open": String(!allOpen), text: allOpen ? "Collapse all" : "Expand all" }),
       ]));
     }
-    state.lists.forEach(function (list) {
+    active.forEach(function (list) {
       var p = L.listProgress(state, list.id);
+      var fully = L.isFullyChecked(state, list.id);
       var meter = null;
       if (p.total) {
         meter = h("span", { class: "meter" }, [h("i")]);
@@ -409,7 +497,7 @@
         lines = h("div", { class: "list-card-lines" });
         renderItems(lines, list.id, true);
       }
-      box.appendChild(h("div", { class: "list-card" + (list.expanded ? " open" : ""), "data-scope": list.id }, [
+      box.appendChild(h("div", { class: "list-card" + (list.expanded ? " open" : "") + (fully ? " fully-checked" : ""), "data-scope": list.id }, [
         h("div", { class: "list-card-head" }, [
           h("button", {
             type: "button",
@@ -424,10 +512,23 @@
             h("span", { text: progressText(p) }),
             meter,
           ]),
+          fully ? h("button", {
+            type: "button", class: "archive-square", "data-act": "archive-list", "data-list": list.id,
+            "aria-label": "Archive " + list.name,
+          }, [h("span", { class: "archive-glyph", text: "▣" }), h("span", { text: "Archive" })]) : null,
         ]),
         lines,
       ]));
     });
+    if (archived.length) {
+      box.appendChild(h("div", { class: "section-head prev-section-head" }, [
+        h("h2", { class: "section-title", text: "Archived" }),
+        h("span", { class: "section-hint", text: plural(archived.length, "list") + " · grab lines from a new list" }),
+      ]));
+      var rows = h("div", { class: "prev-rows" });
+      archived.forEach(function (list) { rows.appendChild(previousRow(list, null, true)); });
+      box.appendChild(rows);
+    }
   }
 
   // ---- matrix ----
@@ -691,7 +792,10 @@
     $("listInput").placeholder = "Add to " + list.name + "…";
     $("listProgress").textContent = p.total ? progressText(p) : "";
     $("uncheckAllBtn").disabled = !p.done;
+    $("archiveListBtn").textContent = list.archivedAt ? "Unarchive" : "Archive";
+    $("archiveListBtn").classList.toggle("archive-ready", L.isFullyChecked(state, list.id));
     renderItems($("listItems"), list.id);
+    renderPreviousLists(list.id);
   }
 
   function render() {
@@ -948,6 +1052,29 @@
       case "open-list":
         setView("list", actEl.getAttribute("data-list"));
         break;
+      case "archive-list":
+        archiveListById(actEl.getAttribute("data-list"));
+        break;
+      case "unarchive-list":
+        unarchiveListById(actEl.getAttribute("data-list"));
+        break;
+      case "delete-archived":
+        deleteArchivedList(actEl.getAttribute("data-list"));
+        break;
+      case "prev-toggle": {
+        var prevId = actEl.getAttribute("data-list");
+        ui.prevOpen[prevId] = !ui.prevOpen[prevId];
+        render();
+        break;
+      }
+      case "grab-item": {
+        var srcRow = actEl.closest("[data-prev]");
+        grabFromPrevious(srcRow && srcRow.getAttribute("data-prev"), [actEl.getAttribute("data-item")]);
+        break;
+      }
+      case "grab-all":
+        grabFromPrevious(actEl.getAttribute("data-list"), null);
+        break;
       case "timer-stop":
         stopTimer(actEl.getAttribute("data-timer"));
         break;
@@ -1095,14 +1222,14 @@
     var uncatChip = sheetChip("Uncategorized", "move", { list: "" }, !item.listId);
     uncatChip.disabled = !item.listId;
     moveRow.appendChild(uncatChip);
-    state.lists.forEach(function (list) {
+    L.activeLists(state).forEach(function (list) {
       var chip = sheetChip(list.name, "move", { list: list.id }, item.listId === list.id);
       chip.disabled = item.listId === list.id;
       moveRow.appendChild(chip);
     });
     moveRow.appendChild(sheetChip("Make it a sticky", "to-note"));
     body.appendChild(moveRow);
-    if (!state.lists.length) {
+    if (!L.activeLists(state).length) {
       body.appendChild(h("p", { class: "fine", text: "Make a list on the Lists tab and it shows up here." }));
     }
 
@@ -1684,7 +1811,8 @@
     state = next;
     save();
     setView("list", id);
-    $("listInput").focus();
+    // With previous lists to grab from, leave the keyboard down so the rows show.
+    if (!L.previousLists(state, id).length) $("listInput").focus();
   }
 
   function renameCurrentList() {
@@ -1715,6 +1843,48 @@
     save();
     setView("list", id);
     toast("Copied with nothing checked");
+  }
+
+  function archiveListById(id) {
+    var list = L.findList(state, id);
+    if (!list || list.archivedAt) return;
+    commit(L.archiveList(state, id, new Date()));
+    if (ui.view === "list" && ui.listId === id) setView("lists");
+    toast("Archived \u201c" + list.name + "\u201d", {
+      action: "Undo",
+      onAction: function () { commit(L.unarchiveList(state, id)); },
+    });
+  }
+
+  function unarchiveListById(id) {
+    var list = L.findList(state, id);
+    if (!list || !list.archivedAt) return;
+    commit(L.unarchiveList(state, id));
+    toast("Unarchived \u201c" + list.name + "\u201d", {
+      action: "Undo",
+      onAction: function () { commit(L.archiveList(state, id, new Date())); },
+    });
+  }
+
+  function deleteArchivedList(id) {
+    var snapshot = L.removeList(state, id);
+    if (!snapshot.list) return;
+    commit(snapshot.state);
+    toast("Deleted \u201c" + snapshot.list.name + "\u201d", {
+      action: "Undo",
+      onAction: function () { commit(L.restoreList(state, snapshot)); },
+    });
+  }
+
+  function grabFromPrevious(sourceId, itemIds) {
+    if (!sourceId || !ui.listId) return;
+    var result = L.grabItems(state, sourceId, ui.listId, { itemIds: itemIds, now: new Date() });
+    if (!result.added) {
+      toast(itemIds ? "Already on this list" : "Nothing new to grab");
+      return;
+    }
+    commit(result.state);
+    toast("Grabbed " + plural(result.added, "line"));
   }
 
   function deleteCurrentList() {
@@ -1906,6 +2076,19 @@
     $("uncheckAllBtn").addEventListener("click", uncheckCurrentList);
     $("duplicateBtn").addEventListener("click", duplicateCurrentList);
     $("deleteListBtn").addEventListener("click", deleteCurrentList);
+    $("archiveListBtn").addEventListener("click", function () {
+      var list = L.findList(state, ui.listId);
+      if (!list) return;
+      if (list.archivedAt) unarchiveListById(list.id);
+      else archiveListById(list.id);
+    });
+    document.querySelector("main").addEventListener("input", function (e) {
+      if (e.target.id !== "prevSearch") return;
+      var q = e.target.value.trim().toLowerCase();
+      Array.prototype.forEach.call(document.querySelectorAll(".prev-row"), function (row) {
+        row.hidden = !!q && row.getAttribute("data-search").indexOf(q) < 0;
+      });
+    });
 
     $("settingsBtn").addEventListener("click", openSettings);
     ["timerReady", "reminderReady", "timerShortcut", "reminderShortcut"].forEach(function (id) {

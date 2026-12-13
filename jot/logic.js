@@ -131,6 +131,7 @@
         name: cleanText(l.name, MAX_NAME) || "Untitled list",
         createdAt: isoOrNull(l.createdAt) || toIso(),
         expanded: l.expanded === true,
+        archivedAt: isoOrNull(l.archivedAt),
       }));
     });
 
@@ -308,7 +309,7 @@
       { id: "folder:" + TODO_FOLDER_ID, name: "To do" },
     ];
     state.folders.forEach(function (f) { cats.push({ id: "folder:" + f.id, name: f.name }); });
-    state.lists.forEach(function (l) { cats.push({ id: "list:" + l.id, name: l.name }); });
+    activeLists(state).forEach(function (l) { cats.push({ id: "list:" + l.id, name: l.name }); });
     return cats;
   }
 
@@ -337,6 +338,7 @@
     state.items.forEach(function (it) {
       if (it.done) return;
       var list = it.listId ? findList(state, it.listId) : null;
+      if (list && list.archivedAt) return; // archived lists leave the matrix
       push({
         kind: "item", id: it.id, text: it.text, priority: cleanPriority(it.priority),
         categoryId: list ? "list:" + list.id : "uncategorized",
@@ -446,7 +448,7 @@
     opts = opts || {};
     var name = cleanText(opts.name, MAX_NAME);
     if (!name) return state;
-    var list = { id: opts.id || uid("l"), name: name, createdAt: toIso(opts.now), expanded: false };
+    var list = { id: opts.id || uid("l"), name: name, createdAt: toIso(opts.now), expanded: false, archivedAt: null };
     return assign({}, state, { lists: [list].concat(state.lists) });
   }
 
@@ -494,6 +496,7 @@
       name: cleanText(source.name + " copy", MAX_NAME),
       createdAt: now,
       expanded: false,
+      archivedAt: null,
     };
     var n = 0;
     var copies = state.items
@@ -558,6 +561,78 @@
       return assign({}, l, { expanded: want });
     });
     return changed ? assign({}, state, { lists: lists }) : state;
+  }
+
+  // ---- archive + grab from previous lists (v11) ----
+
+  function activeLists(state) {
+    return state.lists.filter(function (l) { return !l.archivedAt; });
+  }
+  function archivedLists(state) {
+    return state.lists.filter(function (l) { return !!l.archivedAt; })
+      .slice().sort(function (a, b) { return Date.parse(b.archivedAt) - Date.parse(a.archivedAt); });
+  }
+  /** Every line checked and at least one line: ready for the archive square. */
+  function isFullyChecked(state, listId) {
+    var p = listProgress(state, listId);
+    return p.total > 0 && p.done === p.total;
+  }
+  function setListArchived(state, id, archivedAt) {
+    var changed = false;
+    var lists = state.lists.map(function (l) {
+      if (l.id !== id || (l.archivedAt || null) === archivedAt) return l;
+      changed = true;
+      return assign({}, l, { archivedAt: archivedAt, expanded: archivedAt ? false : l.expanded });
+    });
+    return changed ? assign({}, state, { lists: lists }) : state;
+  }
+  function archiveList(state, id, now) {
+    if (!findList(state, id)) return state;
+    return setListArchived(state, id, toIso(now));
+  }
+  function unarchiveList(state, id) {
+    if (!findList(state, id)) return state;
+    return setListArchived(state, id, null);
+  }
+  /** Previous lists to grab from: archived first (newest archive), then other active lists. */
+  function previousLists(state, excludeId) {
+    var rest = activeLists(state).filter(function (l) { return l.id !== excludeId; });
+    return archivedLists(state).filter(function (l) { return l.id !== excludeId; }).concat(rest);
+  }
+  function listItems(state, listId) {
+    return state.items.filter(function (it) { return it.listId === listId; });
+  }
+  function grabKey(text) { return cleanText(text).toLowerCase(); }
+  /**
+   * Copy lines from a previous list into the target list, unchecked.
+   * Lines whose text is already on the target (checked or not) are skipped.
+   * itemIds (optional) filters to those lines; otherwise the whole list.
+   */
+  function grabItems(state, sourceListId, targetListId, opts) {
+    opts = opts || {};
+    var target = findList(state, targetListId);
+    if (!target || target.archivedAt || !findList(state, sourceListId) || sourceListId === targetListId) {
+      return { state: state, added: 0 };
+    }
+    var have = {};
+    listItems(state, targetListId).forEach(function (it) { have[grabKey(it.text)] = true; });
+    var wanted = opts.itemIds ? {} : null;
+    if (wanted) opts.itemIds.forEach(function (id) { wanted[id] = true; });
+    var now = toIso(opts.now);
+    var copies = [];
+    listItems(state, sourceListId).forEach(function (it) {
+      if (wanted && !wanted[it.id]) return;
+      if (have[grabKey(it.text)]) return;
+      have[grabKey(it.text)] = true;
+      copies.push({
+        id: opts.itemId ? opts.itemId(it, copies.length + 1) : uid("i"),
+        text: it.text, done: false, createdAt: now, doneAt: null,
+        listId: targetListId, remindAt: null, handedOff: false,
+        priority: cleanPriority(it.priority),
+      });
+    });
+    if (!copies.length) return { state: state, added: 0 };
+    return { state: assign({}, state, { items: copies.concat(state.items) }), added: copies.length };
   }
 
   // ---- stickies and folders ----
@@ -1157,6 +1232,14 @@
     recheck: recheck,
     setListExpanded: setListExpanded,
     setAllListsExpanded: setAllListsExpanded,
+    activeLists: activeLists,
+    archivedLists: archivedLists,
+    isFullyChecked: isFullyChecked,
+    archiveList: archiveList,
+    unarchiveList: unarchiveList,
+    previousLists: previousLists,
+    listItems: listItems,
+    grabItems: grabItems,
     TODO_FOLDER_ID: TODO_FOLDER_ID,
     isTodoName: isTodoName,
     findNote: findNote,
