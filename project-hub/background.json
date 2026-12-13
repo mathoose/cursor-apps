@@ -1,0 +1,144 @@
+{
+  "checked": "2026-12-13T10:10:00-05:00",
+  "weeklyLimit": {
+    "usedPct": 10.3,
+    "resetsAt": "2026-12-18T14:41:00-05:00"
+  },
+  "period": "last 7 days (Dec 6–Dec 13)",
+  "routineSharePct": 5,
+  "chatSharePct": 95,
+  "routines": [
+    {
+      "name": "Daily Acme grocery price snapshot",
+      "bot": "Deal Finder",
+      "runsPerWeek": 7,
+      "status": "active",
+      "sharePct": 1,
+      "shareLabel": "1%",
+      "what": "Records Acme grocery prices each day"
+    },
+    {
+      "name": "Daily Quest bar price snapshot",
+      "bot": "Deal Finder",
+      "runsPerWeek": 35,
+      "status": "active",
+      "sharePct": 1,
+      "shareLabel": "1%",
+      "what": "Records Quest bar prices several times a day"
+    },
+    {
+      "name": "Printer watch: adhesion check + foreign object alerts",
+      "bot": "Printer Control",
+      "runsPerWeek": null,
+      "status": "paused",
+      "sharePct": 1,
+      "shareLabel": "1%",
+      "what": "Watched prints for bed adhesion failures and objects on the bed"
+    },
+    {
+      "name": "Daily recap of other bots' work",
+      "bot": "Recap Bot - Daily",
+      "runsPerWeek": 7,
+      "status": "active",
+      "sharePct": 1,
+      "shareLabel": "1%",
+      "what": "Summarizes what the other bots did each day"
+    },
+    {
+      "name": "Etsy Ads $20 budget watch",
+      "bot": "Grok Bot",
+      "runsPerWeek": 7,
+      "status": "active",
+      "sharePct": 1,
+      "shareLabel": "1%",
+      "what": "Checks Etsy Ads spend against the $20 budget"
+    },
+    {
+      "name": "Daily print hub sort",
+      "bot": "3d Modeler",
+      "runsPerWeek": 7,
+      "status": "active",
+      "sharePct": null,
+      "shareLabel": "<1%",
+      "what": "Sorts the 3D print hub each day"
+    },
+    {
+      "name": "Daily Grok Bot usage review",
+      "bot": "Chief of Staff",
+      "runsPerWeek": 7,
+      "status": "active",
+      "sharePct": null,
+      "shareLabel": "<1%",
+      "what": "Reviews daily and weekly Grok Bot usage"
+    },
+    {
+      "name": "Local Events twice-weekly refresh",
+      "bot": "Apps Agent",
+      "runsPerWeek": 2,
+      "status": "active",
+      "sharePct": null,
+      "shareLabel": "<1%",
+      "what": "Refreshes Local Events listings twice a week"
+    },
+    {
+      "name": "Sync printer test results to hub page",
+      "bot": "Printer Hub",
+      "runsPerWeek": 7,
+      "status": "active",
+      "sharePct": null,
+      "shareLabel": "<1%",
+      "what": "Copies printer test results onto the hub page"
+    },
+    {
+      "name": "Guest Books library shelf refresh",
+      "bot": "Chief of Staff",
+      "runsPerWeek": 7,
+      "status": "active",
+      "sharePct": null,
+      "shareLabel": "new",
+      "what": "Refreshes Libby/Hoopla ongoing books and waitlist numbers in Guest Books"
+    }
+  ],
+  "chatByBot": [
+    {
+      "bot": "3d Modeler",
+      "shareLabel": "37%"
+    },
+    {
+      "bot": "Chief of Staff",
+      "shareLabel": "18%"
+    },
+    {
+      "bot": "Printer Control",
+      "shareLabel": "10%"
+    },
+    {
+      "bot": "Printer Files",
+      "shareLabel": "8%"
+    },
+    {
+      "bot": "Deal Finder",
+      "shareLabel": "6%"
+    },
+    {
+      "bot": "Apps Agent",
+      "shareLabel": "6%"
+    },
+    {
+      "bot": "Recap Bot - Daily",
+      "shareLabel": "5%"
+    },
+    {
+      "bot": "Library",
+      "shareLabel": "3%"
+    },
+    {
+      "bot": "3d researcher",
+      "shareLabel": "2%"
+    },
+    {
+      "bot": "others",
+      "shareLabel": "<1%"
+    }
+  ]
+}
