@@ -1,59 +1,71 @@
 {
   "checked": "2026-12-13T09:42:00-05:00",
-  "libby": {
-    "library": "freelibrary",
-    "libraryName": "Free Library of Philadelphia",
-    "cardEnding": "7246",
-    "loans": [
-      {
-        "libbyId": "6787035",
-        "format": "audiobook",
-        "title": "The Assassination of Julius Caesar",
-        "author": "Michael Parenti",
-        "due": "2026-12-27",
-        "percent": 2
-      }
-    ],
-    "holds": [
-      {
-        "libbyId": "265912",
-        "format": "audiobook",
-        "title": "A People's History of the United States",
-        "author": "Howard Zinn",
-        "status": "suspended",
-        "position": 1,
-        "placed": "2026-08-28"
-      },
-      {
-        "libbyId": "5284337",
-        "format": "audiobook",
-        "title": "The Jakarta Method",
-        "author": "Vincent Bevins",
-        "status": "waiting",
-        "position": 22,
-        "waitWeeks": 6,
-        "waitLabel": "~6 wk",
-        "placed": "2026-12-04"
-      },
-      {
-        "libbyId": "12845016",
-        "format": "audiobook",
-        "title": "Gouged",
-        "author": "Lindsay Owens",
-        "status": "waiting",
-        "position": 33,
-        "waitWeeks": 14,
-        "waitLabel": "~14 wk",
-        "placed": "2026-12-03"
-      }
-    ]
-  },
-  "hoopla": {
-    "library": "Sparta Public Library",
-    "region": "NJ",
-    "borrowed": 0,
-    "favorites": 0,
-    "holds": 0,
-    "borrowsLeft": 10
-  }
+  "accounts": [
+    {
+      "source": "libby",
+      "account": "freelibrary",
+      "name": "Free Library of Philadelphia",
+      "cardEnding": "7246"
+    },
+    {
+      "source": "hoopla",
+      "account": "sparta",
+      "name": "Sparta Public Library",
+      "region": "NJ",
+      "borrowed": 0,
+      "favorites": 0,
+      "holds": 0,
+      "borrowsLeft": 10
+    }
+  ],
+  "entries": [
+    {
+      "source": "libby",
+      "account": "freelibrary",
+      "status": "loan",
+      "format": "audiobook",
+      "title": "The Assassination of Julius Caesar",
+      "author": "Michael Parenti",
+      "libbyId": "6787035",
+      "due": "2026-12-27",
+      "percent": 2
+    },
+    {
+      "source": "libby",
+      "account": "freelibrary",
+      "status": "suspended",
+      "format": "audiobook",
+      "title": "A People's History of the United States",
+      "author": "Howard Zinn",
+      "libbyId": "265912",
+      "position": 1,
+      "placed": "2026-08-28"
+    },
+    {
+      "source": "libby",
+      "account": "freelibrary",
+      "status": "waiting",
+      "format": "audiobook",
+      "title": "The Jakarta Method",
+      "author": "Vincent Bevins",
+      "libbyId": "5284337",
+      "position": 22,
+      "waitWeeks": 6,
+      "waitLabel": "~6 wk",
+      "placed": "2026-12-04"
+    },
+    {
+      "source": "libby",
+      "account": "freelibrary",
+      "status": "waiting",
+      "format": "audiobook",
+      "title": "Gouged",
+      "author": "Lindsay Owens",
+      "libbyId": "12845016",
+      "position": 33,
+      "waitWeeks": 14,
+      "waitLabel": "~14 wk",
+      "placed": "2026-12-03"
+    }
+  ]
 }

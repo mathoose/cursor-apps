@@ -71,7 +71,7 @@
   });
 
   main.addEventListener("click", function (event) {
-    if (event.target.closest(".row-actions a, a.lib-badge")) return;
+    if (event.target.closest(".row-actions a, a.lib-badge, a.mine-track, a.mine-wait")) return;
     var colBtn = event.target.closest("[data-collapse]");
     if (colBtn) {
       var cid = colBtn.getAttribute("data-collapse");
@@ -347,8 +347,7 @@
     var intro = !q && state.layout === "full" && catalog.intros && catalog.intros[shelf];
     if (intro) html += '<p class="blurb">' + esc(intro) + "</p>";
     if (shelf === "mine" && !q) {
-      html += mineIntro();
-      html += mineItems.length ? mineCards() : '<p class="empty">Nothing on your Libby card in this check.</p>';
+      html += mineBoard();
     } else if (!books.length) {
       html += '<p class="empty">' + (q ? "Nothing matches that search." : shelf === "listening" ? "Nothing marked listening yet — open a book and tap 🎧 Listening." : shelf === "reading" ? "Nothing marked reading yet — open a book and tap 📖 Reading." : "Nothing on this shelf yet.") + "</p>";
     } else if (q) {
@@ -624,24 +623,23 @@
     mineByBook = {};
     if (!mine || !catalog) return;
     var byLibby = {};
+    var byHoopla = {};
     catalog.books.forEach(function (book) {
       var id = book.libby && book.libby.audiobook;
       if (id) byLibby[String(id)] = book;
+      var hoopla = book.hoopla || {};
+      if (hoopla.audiobook) byHoopla[String(hoopla.audiobook)] = book;
+      if (hoopla.ebook && !byHoopla[String(hoopla.ebook)]) byHoopla[String(hoopla.ebook)] = book;
     });
-    var libby = mine.libby || {};
-    (libby.loans || []).forEach(function (entry) {
-      pushMine("loan", entry, byLibby);
+    (mine.entries || []).forEach(function (entry) {
+      var kind = entry.status === "loan" ? "loan" : "hold";
+      var book = entry.source === "hoopla"
+        ? byHoopla[String(entry.hooplaId || "")] || null
+        : byLibby[String(entry.libbyId || "")] || null;
+      var item = { kind: kind, entry: entry, book: book };
+      mineItems.push(item);
+      if (book && !mineByBook[book.id]) mineByBook[book.id] = item;
     });
-    (libby.holds || []).forEach(function (entry) {
-      pushMine("hold", entry, byLibby);
-    });
-  }
-
-  function pushMine(kind, entry, byLibby) {
-    var book = byLibby[String(entry.libbyId)] || null;
-    var item = { kind: kind, entry: entry, book: book };
-    mineItems.push(item);
-    if (book) mineByBook[book.id] = item;
   }
 
   function mineItem(book) {
@@ -664,7 +662,13 @@
   }
 
   function mineHref(item) {
-    if (item.kind === "loan") return libbyTitle(item.entry.libbyId);
+    var entry = item.entry || {};
+    if (entry.source === "hoopla") {
+      return entry.hooplaId
+        ? "https://www.hoopladigital.com/title/" + encodeURIComponent(entry.hooplaId)
+        : "https://www.hoopladigital.com/my/hoopla";
+    }
+    if (item.kind === "loan") return libbyTitle(entry.libbyId);
     return "https://libbyapp.com/shelf/holds";
   }
 
@@ -695,13 +699,21 @@
     }
   }
 
-  function hooplaStatusLine(h) {
-    if (!h) return "";
-    var borrowed = Number(h.borrowed) || 0;
-    var holds = Number(h.holds) || 0;
-    var favorites = Number(h.favorites) || 0;
-    var left = h.borrowsLeft;
-    if (!borrowed && !holds && !favorites) {
+  function hooplaStatusLine() {
+    var acct = null;
+    ((mine && mine.accounts) || []).forEach(function (item) {
+      if (item.source === "hoopla") acct = item;
+    });
+    if (!acct) return "";
+    var borrowed = mineItems.filter(function (item) {
+      return item.entry.source === "hoopla" && item.kind === "loan";
+    }).length;
+    if (!borrowed && acct.borrowed) borrowed = Number(acct.borrowed) || 0;
+    var holds = mineItems.filter(function (item) {
+      return item.entry.source === "hoopla" && item.kind === "hold";
+    }).length;
+    var left = acct.borrowsLeft;
+    if (!borrowed && !holds && !(Number(acct.favorites) || 0)) {
       return "Hoopla: nothing borrowed" + (left != null ? " · " + left + " left this month" : "");
     }
     var bits = [borrowed + " borrowed"];
@@ -712,27 +724,69 @@
 
   function mineIntro() {
     if (!mine) return "";
-    var libby = mine.libby || {};
+    var libby = null;
+    ((mine.accounts) || []).forEach(function (item) {
+      if (item.source === "libby" && !libby) libby = item;
+    });
     var when = formatChecked(mine.checked);
-    var card = libby.cardEnding ? " · ···" + libby.cardEnding : "";
+    var card = libby && libby.cardEnding ? " · ···" + libby.cardEnding : "";
     var html = '<p class="mine-meta">Checked ' + esc(when) + esc(card) + "</p>";
-    var hoopla = hooplaStatusLine(mine.hoopla);
+    var hoopla = hooplaStatusLine();
     if (hoopla) html += '<p class="mine-meta">' + esc(hoopla) + "</p>";
     return html;
   }
 
-  function mineCards() {
-    return mineItems.map(function (item) {
-      if (item.book) return compactCard(item.book);
-      var entry = item.entry || {};
-      return '<article class="book book-collapsed" data-title="' + esc(entry.title) + '"><div class="book-summary"><div class="cover-fallback">' + esc(entry.title) + '</div><span class="book-summary-text"><span class="book-summary-title">' + esc(entry.title) + '</span><span class="book-summary-author">' + esc(entry.author || "") + '</span></span></div></article>';
-    }).join("");
+  function mineTitle(item) {
+    return (item.book && item.book.title) || (item.entry && item.entry.title) || "Book";
+  }
+
+  function ongoingRow(item) {
+    var entry = item.entry || {};
+    var pct = Math.max(0, Math.min(100, Number(entry.percent) || 0));
+    var due = entry.due ? "due " + dueLabel(entry.due) : "";
+    var meta = pct + "%" + (due ? " · " + due : "");
+    return '<a class="mine-track" href="' + esc(mineHref(item)) + '" aria-label="' + esc(mineTitle(item) + ", " + meta) + '">' +
+      '<span class="mine-track-title">' + esc(mineTitle(item)) + "</span>" +
+      '<span class="mine-pct">' + pct + "%</span>" +
+      '<span class="mine-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></span>' +
+      (due ? '<span class="mine-due">' + esc(due) + "</span>" : "") +
+      "</a>";
+  }
+
+  function waitNote(entry) {
+    if (entry.status === "suspended") return "paused";
+    return entry.waitLabel || (entry.waitWeeks ? "~" + entry.waitWeeks + " wk" : "");
+  }
+
+  function waitRow(item) {
+    var entry = item.entry || {};
+    var note = waitNote(entry);
+    var num = "#" + entry.position;
+    var label = mineTitle(item) + ", " + num + (note ? " " + note : "");
+    return '<a class="mine-wait" href="' + esc(mineHref(item)) + '" aria-label="' + esc(label) + '">' +
+      '<span class="mine-pos' + (entry.status === "suspended" ? " is-paused" : "") + '">' + esc(num) + "</span>" +
+      '<span class="mine-wait-copy"><span class="mine-track-title">' + esc(mineTitle(item)) + "</span>" +
+      (note ? '<span class="mine-due">' + esc(note) + "</span>" : "") + "</span></a>";
+  }
+
+  function mineGroup(title, items, rowFn) {
+    var html = '<h3 class="mine-group">' + esc(title) + "</h3>";
+    if (!items.length) return html + '<p class="mine-meta">None right now.</p>';
+    return html + items.map(rowFn).join("");
+  }
+
+  function mineBoard() {
+    if (!mine) return '<p class="empty">No library check yet.</p>';
+    var ongoing = mineItems.filter(function (item) { return item.kind === "loan"; });
+    var waiting = mineItems.filter(function (item) { return item.kind !== "loan"; });
+    return mineIntro() + mineGroup("Ongoing", ongoing, ongoingRow) + mineGroup("Waitlist", waiting, waitRow);
   }
 
   function mineSection() {
-    if (!mineItems.length) return "";
-    return '<section class="section mine-section">' + sectionHead("mine", "My library", mineItems.length) +
-      (state.collapsed.mine ? "" : mineIntro() + mineCards()) + "</section>";
+    if (!mine) return "";
+    var count = mineItems.length;
+    return '<section class="section mine-section">' + sectionHead("mine", "My library", count) +
+      (state.collapsed.mine ? "" : mineBoard()) + "</section>";
   }
 
   function coverHtml(book) {
