@@ -79,6 +79,9 @@
       "left-reckoning": {
         "storageKey": "left-reckoning-v1"
       },
+      "media-catch-up": {
+        "storageKey": "media-catch-up-v1"
+      },
       "shopping-list": {
         "storageKey": "shopping-list-v1"
       },
@@ -290,6 +293,12 @@
       "name": "Left Reckoning",
       "subtitle": "Shows in order",
       "storageKey": "left-reckoning-v1"
+    },
+    {
+      "id": "media-catch-up",
+      "name": "Media Catch Up",
+      "subtitle": "Shows, manga & podcasts",
+      "storageKey": "media-catch-up-v1"
     },
     {
       "id": "democracy-now",
