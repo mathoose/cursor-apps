@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v95 -->
+  <!-- build: habit-journal-v96 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3535,6 +3535,18 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
 #panelToday .today-tile .cell:has(.tile-ice-3){box-shadow:inset 0 0 0 1px rgba(147,216,255,.5),inset 0 0 10px rgba(147,216,255,.25)}
 #panelToday .today-tile .cell:has(.tile-ice-4){box-shadow:inset 0 0 0 2px rgba(147,216,255,.65),inset 0 0 16px rgba(147,216,255,.4)}
 
+/* v96 month label clean + tight add habit */
+.month-grid .habit-label{padding:2px 4px}
+.habit-label-hide-btn{font-size:.72rem;padding:0 1px;background:transparent!important;border:0!important}
+.add-habit-row{flex-wrap:wrap;gap:4px;margin-top:6px}
+.add-habit-row-top{margin-bottom:8px}
+.add-habit-row input[type="text"],.add-habit-row>input{flex:1 1 100%;height:34px;border-radius:6px;padding:0 8px;font-size:.9rem}
+.add-habit-row select{flex:1 1 0;min-width:0;height:32px;border-radius:6px;padding:0 4px;font-size:.78rem}
+.add-habit-row input[type="number"]{width:52px;height:32px;border-radius:6px;padding:0 4px;font-size:.82rem}
+.add-habit-row .btn{min-width:38px;min-height:32px;height:32px;border-radius:6px;padding:0 10px}
+.add-habit-plus-btn{width:38px;min-width:38px;font-size:1.15rem}
+.add-habit-step-fields{display:flex;gap:3px;align-items:center}
+.add-habit-step-fields input[type="number"]{width:44px}
 /* v94 no tile dots, unclipped meta, dock clearance */
 #panelToday .today-tile .cell .tile-meta{bottom:3px;line-height:1.3;padding-bottom:1px;font-size:.48rem}
 #panelToday .today-tile .cell .tile-meta-many{font-size:.38rem;letter-spacing:-3px}
@@ -3851,7 +3863,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v95 · Dec 13, 2026";
+  let habitJournalVersionText = "v96 · Dec 13, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -5057,7 +5069,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
       html +=
         '<button type="button" class="daily-prompt-hide" data-daily-hide="' +
         escapeHtml(habit.id) +
-        '">Hide</button>';
+        '">👁️</button>';
       html += "</div>";
     });
     list.innerHTML = html;
@@ -5362,12 +5374,6 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
       labelStyle +
       '">';
     html += '<div class="habit-label-row">';
-    html +=
-      '<div class="habit-drag-handle" data-drag-handle="' +
-      escapeHtml(habit.id) +
-      '" aria-label="Drag to reorder ' +
-      escapeHtml(habit.name) +
-      '"><span></span><span></span><span></span></div>';
     html += '<div class="habit-label-text">';
     html += '<div class="habit-label-name-row">';
     html +=
@@ -5384,7 +5390,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
         escapeHtml(habit.id) +
         '" aria-label="Hide ' +
         escapeHtml(habit.name) +
-        '">Hide</button>';
+        '">👁️</button>';
     }
     html += "</div>";
     if (streak > 0) {
@@ -5400,7 +5406,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
         escapeHtml(habit.id) +
         '" aria-label="Hide ' +
         escapeHtml(habit.name) +
-        '">Hide</button>';
+        '">👁️</button>';
       html += "</div>";
     }
     html += "</div>";
@@ -5474,143 +5480,6 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
         }
       };
     }
-  }
-
-  function bindMonthHabitDrag(root) {
-    const scroller = root.querySelector(".month-scroll");
-    if (!scroller) return;
-    let indicator = scroller.querySelector(".month-drop-indicator");
-    if (!indicator) {
-      indicator = document.createElement("div");
-      indicator.className = "month-drop-indicator";
-      scroller.appendChild(indicator);
-    }
-    const labels = Array.prototype.slice.call(root.querySelectorAll(".habit-label[data-habit-row]"));
-    let dragId = null;
-    let dragFromIdx = -1;
-    let holdTimer = null;
-    let dragging = false;
-    let dropIdx = -1;
-
-    function clearDragUi() {
-      dragging = false;
-      dragId = null;
-      dragFromIdx = -1;
-      dropIdx = -1;
-      document.body.classList.remove("month-drag-active");
-      indicator.classList.remove("on");
-      root.querySelectorAll(".drag-slot-glow, .dragging").forEach(function (el) {
-        el.classList.remove("drag-slot-glow", "dragging");
-      });
-    }
-
-    function habitCells(habitId) {
-      return root.querySelectorAll(
-        '.habit-label[data-habit-row="' + habitId + '"], .cell[data-key^="' + habitId + '|"]'
-      );
-    }
-
-    function updateDropUi(idx) {
-      dropIdx = idx;
-      root.querySelectorAll(".drag-slot-glow").forEach(function (el) {
-        el.classList.remove("drag-slot-glow");
-      });
-      if (idx < 0 || idx > labels.length) {
-        indicator.classList.remove("on");
-        return;
-      }
-      const above = labels[Math.max(0, idx - 1)];
-      const below = labels[Math.min(labels.length - 1, idx)];
-      if (above) {
-        habitCells(above.getAttribute("data-habit-row")).forEach(function (el) {
-          el.classList.add("drag-slot-glow");
-        });
-      }
-      if (below && below !== above) {
-        habitCells(below.getAttribute("data-habit-row")).forEach(function (el) {
-          el.classList.add("drag-slot-glow");
-        });
-      }
-      const ref = labels[idx] || labels[labels.length - 1];
-      if (ref) {
-        const grid = root.querySelector(".month-grid");
-        const top = ref.offsetTop + (idx >= labels.length ? ref.offsetHeight : 0);
-        indicator.style.top = top - scroller.scrollTop + (grid ? grid.offsetTop : 0) + "px";
-        indicator.classList.add("on");
-      }
-    }
-
-    function dropIndexFromY(clientY) {
-      for (let i = 0; i < labels.length; i++) {
-        const rect = labels[i].getBoundingClientRect();
-        const mid = rect.top + rect.height / 2;
-        if (clientY < mid) return i;
-      }
-      return labels.length;
-    }
-
-    function startDrag(id) {
-      dragId = id;
-      dragFromIdx = labels.findIndex(function (el) {
-        return el.getAttribute("data-habit-row") === id;
-      });
-      dragging = true;
-      document.body.classList.add("month-drag-active");
-      habitCells(id).forEach(function (el) {
-        el.classList.add("dragging");
-      });
-    }
-
-    function onMove(clientY) {
-      if (!dragging) return;
-      updateDropUi(dropIndexFromY(clientY));
-    }
-
-    function onEnd() {
-      clearTimeout(holdTimer);
-      if (!dragging || !dragId) {
-        clearDragUi();
-        return;
-      }
-      const target = dropIdx < 0 ? dragFromIdx : dropIdx;
-      const id = dragId;
-      clearDragUi();
-      if (target !== dragFromIdx && reorderHabitToIndex(id, target)) {
-        renderMonth();
-      }
-    }
-
-    root.querySelectorAll("[data-drag-handle]").forEach(function (handle) {
-      const id = handle.getAttribute("data-drag-handle");
-
-      handle.addEventListener(
-        "pointerdown",
-        function (e) {
-          if (e.button !== 0) return;
-          e.preventDefault();
-          clearTimeout(holdTimer);
-          holdTimer = setTimeout(function () {
-            startDrag(id);
-            updateDropUi(dragFromIdx);
-          }, 250);
-        },
-        { passive: false }
-      );
-
-      handle.addEventListener("pointermove", function (e) {
-        if (!dragging) return;
-        e.preventDefault();
-        onMove(e.clientY);
-      });
-
-      handle.addEventListener("pointerup", function () {
-        onEnd();
-      });
-
-      handle.addEventListener("pointercancel", function () {
-        onEnd();
-      });
-    });
   }
 
   function bindMonthHabitEdit(root) {
@@ -8284,7 +8153,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
     const hiddenHabits = getHiddenHabitsFiltered();
     let html = renderCategoryFiltersHtml(true);
     html +=
-      '<p class="hint">Tap a name to edit · Hide on each row · pick type when adding · hidden habits below.' +
+      '<p class="hint">Tap a name to edit · 👁️ hides a row · hidden habits below.' +
       eraserNote +
       " Hold a counter cell to subtract. Tap Number or Time cells to type that day’s value. Hold ≡ to drag habits. Use ‹ › on a category chip to reorder filters.</p>";
     html += renderMonthAddBarHtml();
@@ -8327,7 +8196,6 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
     bindCategoryFilters(root);
     bindCells(root);
     bindMonthAddHabit(root);
-    bindMonthHabitDrag(root);
     bindMonthHabitEdit(root);
     bindMonthHabitHide(root);
 
@@ -10938,7 +10806,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
       '<div class="add-cat-row"><input type="text" id="newCategoryName" placeholder="New category" maxlength="32" />' +
       '<button type="button" class="btn btn-primary" id="addCategory">Add</button></div></div>';
     html +=
-      '<p class="hint">Use ‹ › on a Month or Stats category chip to reorder filters. Habits: hold ≡ on Month. Hide habits you don’t track daily.</p>';
+      '<p class="hint">Use ‹ › on a Month or Stats category chip to reorder filters. Tap a habit name to edit, move category, or reorder. Hide habits you don’t track daily.</p>';
 
     html += '<div class="habits-list-filter">';
     html +=
