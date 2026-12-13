@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Project Hub</title><link rel="stylesheet" href="../apps-shell.css">
+<title>Project Hub</title><link rel="icon" href="app-icon.svg"><link rel="apple-touch-icon" href="app-icon.svg"><link rel="stylesheet" href="../apps-shell.css">
 <style>
 body{background:#0b0d12;color:#e5e7eb;font-family:system-ui;margin:0;padding:6px}
 .top{display:flex;align-items:center;gap:8px}.top h1{font-size:1.1rem;margin:2px 0}
@@ -13,9 +13,9 @@ body{background:#0b0d12;color:#e5e7eb;font-family:system-ui;margin:0;padding:6px
 .row a{color:#a78bfa;text-decoration:none;font-size:.68rem}
 .min{flex:1;min-width:0}
 </style></head><body>
-<header class="top"><a class="back" href="https://mathoose.github.io/cursor-apps/" aria-label="Back to apps home">‹</a><h1>Project Hub</h1><span id="sync" style="margin-left:auto;font-size:.7rem;color:#9ca3af"></span></header>
+<header class="top"><a class="back" href="https://mathoose.github.io/cursor-apps/" aria-label="Back to apps home">‹</a><img src="app-icon.svg" alt="" width="28" height="28" style="border-radius:6px"><h1>Project Hub</h1><span id="sync" style="margin-left:auto;font-size:.7rem;color:#9ca3af"></span></header>
 <nav class="tabs"><button aria-pressed="true">Feed</button><button aria-pressed="false" id="tabProjects">Projects</button></nav>
-<main id="list"><p>Loading…</p></main>
+<main id="list"><p>Loading…</p></main><footer class="app-version-footer"><p class="app-version">v2 · Dec 12, 2026</p></footer>
 <script>
 var APPS={};
 fetch('../apps.json').then(r=>r.json()).then(d=>{d.apps.forEach(a=>APPS[a.id]=a.name);load();}).catch(load);
