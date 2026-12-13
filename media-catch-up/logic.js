@@ -33,27 +33,119 @@
       var key = href + "|" + (label || "");
       if (seen[key]) return;
       seen[key] = true;
-      var link = { url: href, label: label || "Watch" };
+      var link = { url: href, label: label || "Watch", marksWatching: true };
       if (range && range.length === 2) link.range = range;
       out.push(link);
     }
     if (row && Array.isArray(row.links)) {
       row.links.forEach(function (link) {
         if (!link) return;
-        var range = link.range;
-        if ((!range || range.length !== 2) && row.rangeLabel) range = null;
         push(link.url || link.youtube || link.id, link.label, Array.isArray(link.range) ? link.range : null);
       });
     }
-    if (row && row.youtube) push(row.youtube, row.youtubeLabel || row.rangeLabel || "YouTube", null);
-    if (row && row.patreon) {
-      var patreon = String(row.patreon).trim();
+    if (row && (row.youtube || row.youtubeUrl)) {
+      push(row.youtube || row.youtubeUrl, row.youtubeLabel || row.rangeLabel || "Watch", null);
+    }
+    if (row && (row.patreon || row.patreonUrl)) {
+      var patreon = String(row.patreon || row.patreonUrl).trim();
       if (/^https?:\/\//i.test(patreon) && !seen[patreon + "|Patreon"]) {
         seen[patreon + "|Patreon"] = true;
-        out.push({ url: patreon, label: "Patreon" });
+        out.push({ url: patreon, label: "Patreon", marksWatching: false });
       }
     }
     return out;
+  }
+
+  function scheduleText(raw) {
+    var schedule = raw.postingSchedule || {};
+    var bits = [];
+    if (schedule.basis) bits.push(schedule.basis);
+    if (schedule.mainEpisode) bits.push("Main episode: " + schedule.mainEpisode);
+    if (schedule.sundayShow) bits.push("Sunday Show: " + schedule.sundayShow);
+    if (schedule.perWeek) bits.push(schedule.perWeek);
+    if (schedule.postgames) bits.push(schedule.postgames);
+    if (schedule.bonuses) bits.push(schedule.bonuses);
+    if (raw.source && raw.source.cutoff && raw.source.cutoff.note) bits.push(raw.source.cutoff.note);
+    if (raw.source && raw.source.caveat) bits.push(raw.source.caveat);
+    if (!bits.length && raw.scheduleNote) bits.push(String(raw.scheduleNote));
+    return bits.join(" ");
+  }
+
+  function keepUpFrom(raw) {
+    var block = raw.keepUpWithCurrent;
+    if (!block || typeof block !== "object") return [];
+    return [
+      ["latestMainEpisode", "Latest main"],
+      ["latestSundayShow", "Latest Sunday"],
+      ["latestBonus", "Latest bonus"],
+      ["lastPostgame", "Last postgame"],
+    ].map(function (pair) {
+      var item = block[pair[0]];
+      if (!item || item.id == null) return null;
+      return {
+        role: pair[1],
+        id: String(item.id),
+        type: item.type || "",
+        title: item.title || "",
+        date: item.date || "",
+        links: normalizeLinks(item),
+      };
+    }).filter(Boolean);
+  }
+
+  function mapRows(raw) {
+    var list = Array.isArray(raw.rows) && raw.rows.length ? raw.rows : (Array.isArray(raw.items) ? raw.items : []);
+    var ids = {};
+    list.forEach(function (item) {
+      if (item && item.id != null) ids[String(item.id)] = true;
+    });
+    return list.map(function (row, index) {
+      row = row || {};
+      var parent = row.parentId || row.parentEpisodeId || "";
+      parent = parent ? String(parent) : "";
+      if (parent && !ids[parent]) parent = "";
+      var number = row.number;
+      if (typeof number !== "number" && typeof row.episodeNumber === "number") number = row.episodeNumber;
+      return {
+        id: String(row.id || raw.id + "-" + index),
+        type: row.type || row.kind || "item",
+        number: typeof number === "number" ? number : null,
+        title: row.title || "",
+        date: row.date || "",
+        dateJp: row.dateJp || "",
+        detail: row.detail || "",
+        part: row.part || null,
+        parentId: parent,
+        durationMinutes: typeof row.durationMinutes === "number" ? row.durationMinutes : null,
+        rangeLabel: row.rangeLabel || "",
+        links: normalizeLinks(row),
+      };
+    });
+  }
+
+  function readingGroupsFrom(raw) {
+    var block = raw.readingGroups;
+    if (!block || !Array.isArray(block.groups)) return null;
+    return {
+      rule: block.rule || "",
+      groups: block.groups.map(function (group) {
+        return {
+          name: group.name || "",
+          note: group.note || "",
+          parts: (group.parts || []).map(function (part) {
+            return {
+              part: part.part,
+              id: part.id == null ? "" : String(part.id),
+              label: part.label || "",
+              title: part.title || "",
+              date: part.date || "",
+              type: part.alsoCountedAs || "reading",
+              links: normalizeLinks(part),
+            };
+          }),
+        };
+      }),
+    };
   }
 
   function prepareSeries(raw) {
@@ -65,32 +157,30 @@
     if (!panels.length && raw.scheduleNote) {
       panels = [{ id: "schedule", title: "Schedule", text: String(raw.scheduleNote) }];
     }
-    var rows = (Array.isArray(raw.rows) ? raw.rows : []).map(function (row, index) {
-      row = row || {};
-      var type = row.type || row.kind || "item";
-      var links = normalizeLinks(row);
-      return {
-        id: String(row.id || id + "-" + index),
-        type: type,
-        number: typeof row.number === "number" ? row.number : null,
-        title: row.title || "",
-        date: row.date || "",
-        dateJp: row.dateJp || "",
-        detail: row.detail || "",
-        part: row.part || null,
-        parentId: row.parentId ? String(row.parentId) : "",
-        rangeLabel: row.rangeLabel || "",
-        links: links,
-      };
-    });
+    var rows = mapRows(raw);
+    if (!panels.length) {
+      var schedule = scheduleText(raw);
+      if (schedule) panels = [{ id: "schedule", title: "Schedule", text: schedule }];
+    }
+    var filterTypes = Array.isArray(raw.filterTypes) ? raw.filterTypes : [];
+    if (!filterTypes.length && Array.isArray(raw.items) && raw.items.length) {
+      filterTypes = [
+        { id: "postgame", label: "Postgames" },
+        { id: "sunday", label: "Sunday" },
+        { id: "bonus", label: "Bonuses" },
+        { id: "reading", label: "Readings" },
+      ];
+    }
     return {
       id: id,
       title: raw.title || "Series",
       kind: raw.kind || "show",
-      placeholder: !!raw.placeholder,
+      placeholder: !!raw.placeholder && !rows.length,
       position: raw.position || null,
       panels: panels,
-      filterTypes: Array.isArray(raw.filterTypes) ? raw.filterTypes : [],
+      filterTypes: filterTypes,
+      keepUp: keepUpFrom(raw),
+      readingGroups: readingGroupsFrom(raw),
       rows: rows,
     };
   }
@@ -288,9 +378,11 @@
     var open = false;
     var behind = 0;
     var total = 0;
+    var latestRow = null;
     (series.rows || []).forEach(function (row) {
       if (isDivider(row)) return;
       total += 1;
+      if (row.date) latestRow = row;
       var item = entry(state, row.id);
       if (item.archived) return;
       if (item.status !== "done") behind += 1;
@@ -298,12 +390,13 @@
       if (item.status === "done") caught += 1;
       else open = true;
     });
+    var latestLabel = series.placeholder ? "Not in yet" : (latestRow ? shortDate(latestRow.date) : total + " items");
     return {
       unit: "item",
       caughtUp: caught,
       caughtLabel: caught + " done",
       latest: total,
-      latestLabel: series.placeholder ? "Not in yet" : total + " items",
+      latestLabel: latestLabel,
       behind: behind,
       behindLabel: series.placeholder ? "Waiting on the list" : behind + " behind",
     };
