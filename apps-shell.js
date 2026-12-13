@@ -213,20 +213,22 @@
       document.body.classList.add("has-bottom-nav");
     }
 
-    var footer = document.createElement("footer");
-    footer.className = "app-version-footer";
-
+    var footer = document.querySelector(".app-version-footer");
+    var fresh = !footer;
+    if (fresh) {
+      footer = document.createElement("footer");
+      footer.className = "app-version-footer";
+    }
     var node = document.createElement("p");
     node.className = "app-version";
     node.setAttribute("aria-label", "App version");
     node.textContent = "v" + versionText;
-    footer.appendChild(node);
-
-    var main = document.querySelector("main");
-    if (main && main.parentNode) {
-      main.parentNode.insertBefore(footer, main.nextSibling);
-    } else {
-      document.body.appendChild(footer);
+    var bar = footer.querySelector(".apps-quick-export-bar");
+    if (bar) footer.insertBefore(node, bar); else footer.appendChild(node);
+    if (fresh) {
+      var main = document.querySelector("main");
+      if (main && main.parentNode) main.parentNode.insertBefore(footer, main.nextSibling);
+      else document.body.appendChild(footer);
     }
   }
 

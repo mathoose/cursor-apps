@@ -113,22 +113,24 @@
 
   function feedThumb(view) {
     var label = view.text || "Update";
-    if (view.thumbMode === "camera" || view.thumbMode === "preview") return shotHtml(view.thumbUrl, label, false);
-    if (view.thumbMode === "file" || view.thumbMode === "file-empty") {
-      var idAttr = view.catalogId != null ? ' data-open-ready="' + esc(view.catalogId) + '"' : "";
-      var aria = ' aria-label="Open ' + esc(label) + '"';
-      if (view.thumbMode === "file-empty" || !view.thumbUrl) {
-        return '<button type="button" class="thumb thumb-empty"' + idAttr + aria + '><span>No pic</span></button>';
+    if (view.thumbUrl) {
+      if (view.catalogId != null || view.project) {
+        var attrs = view.catalogId != null ? ' data-open-ready="' + esc(view.catalogId) + '"' : ' data-open-project="' + esc(view.project) + '"';
+        return '<button type="button" class="thumb"' + attrs + ' aria-label="Open ' + esc(label) + '"><img src="' + esc(view.thumbUrl) + '" alt="" loading="lazy" decoding="async"></button>';
       }
-      return '<button type="button" class="thumb"' + idAttr + aria + '><img src="' + esc(view.thumbUrl) + '" alt="" loading="lazy" decoding="async"></button>';
+      return shotHtml(view.thumbUrl, label, false);
     }
-    var word = view.thumbMode === "none-file" ? "No file" : "No cam";
-    return '<div class="thumb thumb-empty" aria-hidden="true"><span>' + word + "</span></div>";
+    var icon = '<span class="thumb-icon" aria-hidden="true">' + esc(view.icon || "🖨️") + "</span>";
+    if (view.catalogId != null || view.project) {
+      var attrs2 = view.catalogId != null ? ' data-open-ready="' + esc(view.catalogId) + '"' : ' data-open-project="' + esc(view.project) + '"';
+      return '<button type="button" class="thumb thumb-iconbtn"' + attrs2 + ' aria-label="Open ' + esc(label) + '">' + icon + "</button>";
+    }
+    return '<div class="thumb thumb-iconbtn" aria-hidden="true">' + icon + "</div>";
   }
 
   function shotHtml(url, label, large) {
     if (!url) {
-      return '<div class="' + (large ? "shot shot-empty" : "thumb thumb-empty") + '" aria-hidden="true"><span>No cam</span></div>';
+      return '<div class="' + (large ? "shot shot-empty" : "thumb thumb-empty") + '" aria-hidden="true"><span class="thumb-icon">🖨️</span></div>';
     }
     var cls = large ? "shot" : "thumb";
     return (
@@ -157,7 +159,7 @@
     cardsEl.innerHTML = PRINTERS.map(function (id) {
       var row = latestRow(id) || {};
       var name = F.printerName(id);
-      var file = row.file || "No file";
+      var file = row.file || "🖨️ Idle";
       var image = latestImage(id, row);
       var when = row.updated_at || "";
       var plan = F.eta(row.remaining_min, when, now);
@@ -197,9 +199,22 @@
       return;
     }
     timelineEl.innerHTML = views.map(function (view) {
-      var msg = view.catalogId != null
-        ? '<button type="button" class="msg msg-link" data-open-ready="' + esc(view.catalogId) + '">' + esc(view.text) + "</button>"
+      var openAttrs = view.catalogId != null ? ' data-open-ready="' + esc(view.catalogId) + '"'
+        : view.project ? ' data-open-project="' + esc(view.project) + '"' : "";
+      var msg = openAttrs
+        ? '<button type="button" class="msg msg-link"' + openAttrs + ">" + esc(view.text) + "</button>"
         : '<p class="msg">' + esc(view.text) + "</p>";
+      if (view.sourceUrl) msg += '<a class="feed-source" href="' + esc(view.sourceUrl) + '" target="_blank" rel="noopener" aria-label="Open source model">↗</a>';
+      if (view.entries && view.entries.length > 1) {
+        msg += '<details class="feed-names"><summary>' + view.entries.length + ' items</summary>' +
+          view.entries.map(function (e) {
+            var label = e.name || "Name wasn't saved";
+            return e.catalogId != null
+              ? '<button type="button" class="feed-name" data-open-ready="' + esc(e.catalogId) + '">' + esc(label) + "</button>"
+              : e.project ? '<button type="button" class="feed-name" data-open-project="' + esc(e.project) + '">' + esc(label) + "</button>"
+              : '<span class="feed-name">' + esc(label) + "</span>";
+          }).join("") + "</details>";
+      }
       return (
         '<article class="row" data-printer="' + esc(view.printer || "") + '" data-kind="' + esc(view.kind || "") + '"' +
         (view.catalogId != null ? ' data-catalog="' + esc(view.catalogId) + '"' : "") + ">" +
@@ -401,6 +416,11 @@
     if (open) {
       var id = open.getAttribute("data-open-ready");
       if (window.PrinterReady && window.PrinterReady.openItem) window.PrinterReady.openItem(id);
+      return;
+    }
+    var openProj = e.target.closest("[data-open-project]");
+    if (openProj) {
+      if (window.PrinterReady && window.PrinterReady.openProject) window.PrinterReady.openProject(openProj.getAttribute("data-open-project"));
       return;
     }
     var btn = e.target.closest("[data-full]");

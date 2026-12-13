@@ -312,6 +312,7 @@
           '<span class="qbtns queue-assign">' + Q.PRINTERS.map(function (pr) { return '<button type="button" class="copy-btn" data-q-assign="' + pr + '" data-q-id="' + esc(row.id) + '">→' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") +
           '<button type="button" class="copy-btn" data-copy="' + esc(copyLine(row)) + '">Copy</button>' +
           '<button type="button" class="copy-btn" data-ready-act="printed" data-ready-id="' + esc(row.id) + '">✓ Printed</button>' +
+          '<button type="button" class="copy-btn" data-test-result="' + esc(row.id) + '" aria-label="Record test print result">🧪 Test</button>' +
           '<button type="button" class="copy-btn" data-ready-act="archived" data-ready-id="' + esc(row.id) + '">Archive</button></span></p></div></article>'
 
         );
@@ -338,6 +339,7 @@
     });
     if (!found) state.rows.push(row);
     state.rows.sort(function (a, b) { return Number(a.id) - Number(b.id); });
+    if (!found) checkAddedProjects(false);
     paint();
     try { window.dispatchEvent(new Event("printer-catalog")); } catch (e) {}
   }
@@ -349,7 +351,9 @@
     }
     return sb.from("print_catalog").select("*").order("id").then(function (res) {
       if (res.error) throw res.error;
+      var firstLoad = !state.rows.length;
       state.rows = res.data || [];
+      checkAddedProjects(firstLoad && !localStorage.getItem(SEEN_KEY));
       if (!state.live) setConn("polling");
       paint();
       try { window.dispatchEvent(new Event("printer-catalog")); } catch (e) {}
@@ -443,15 +447,28 @@
     });
     paint();
   });
+  function pushLocalUpdate(entry) {
+    var ups = [];
+    try { ups = JSON.parse(localStorage.getItem("printer-local-updates") || "[]"); } catch (x) {}
+    ups.unshift(entry);
+    try { localStorage.setItem("printer-local-updates", JSON.stringify(ups.slice(0, 80))); } catch (x2) {}
+    try { window.dispatchEvent(new Event("printer-feed-dirty")); } catch (e) {}
+  }
+  function projectMeta(project) {
+    var rows = state.rows.filter(function (r) { return (r.project || "Ungrouped") === project; });
+    var s = projectSource(project, rows);
+    var first = rows[0] || {};
+    return { rows: rows, source_url: s.url || "", finished_photo_url: s.finished_photo_url || "",
+      preview_iso_url: first.preview_iso_url || "", preview_top_url: first.preview_top_url || "", first: first };
+  }
   function logReadyUpdate(id, act, again) {
     var row = rowById(id) || {};
     var title = row.title || "";
     var file = row.file_name || "";
     var name = title || file;
     var verb = act === "printed" ? "Printed" : "Archived";
-    var ups = [];
-    try { ups = JSON.parse(localStorage.getItem("printer-local-updates") || "[]"); } catch (x) {}
-    ups.unshift({
+    var meta = projectMeta(row.project || "Ungrouped");
+    pushLocalUpdate({
       printer: row.printer || "both",
       kind: act === "printed" ? "ready_printed" : "ready_archived",
       catalog_id: id,
@@ -459,14 +476,75 @@
       file: file,
       est_minutes: row.est_minutes,
       filament_g: row.filament_g,
-      preview_iso_url: row.preview_iso_url || "",
-      preview_top_url: row.preview_top_url || "",
+      preview_iso_url: row.preview_iso_url || meta.preview_iso_url,
+      preview_top_url: row.preview_top_url || meta.preview_top_url,
+      finished_photo_url: meta.finished_photo_url,
+      source_url: meta.source_url,
+      project: row.project || "",
       again: again || "",
-      message: name ? (verb + " · " + name) : (verb + " — file name wasn't saved"),
+      message: name ? (verb + " · " + name) : (verb + " — name wasn't saved"),
       created_at: new Date().toISOString()
     });
-    try { localStorage.setItem("printer-local-updates", JSON.stringify(ups.slice(0, 50))); } catch (x2) {}
-    try { window.dispatchEvent(new Event("printer-feed-dirty")); } catch (e) {}
+  }
+  function logTestResult(id) {
+    var row = rowById(id) || {};
+    var answer = window.prompt("Test print result for " + (row.title || row.file_name || "this plate") + " — pass or fail, plus a note:", "pass — ");
+    if (answer == null) return;
+    var m = String(answer).trim().match(/^(pass|fail|passed|failed)\b[\s—:-]*(.*)$/i);
+    var result = m ? (/pass/i.test(m[1]) ? "pass" : "fail") : "";
+    var note = m ? m[2].trim() : String(answer).trim();
+    var meta = projectMeta(row.project || "Ungrouped");
+    pushLocalUpdate({
+      printer: row.printer || "both", kind: "test_result", catalog_id: id,
+      title: row.title || "", file: row.file_name || "", project: row.project || "",
+      result: result, note: note,
+      preview_iso_url: row.preview_iso_url || meta.preview_iso_url,
+      finished_photo_url: meta.finished_photo_url, source_url: meta.source_url,
+      message: "Test " + (result || "result") + " · " + (row.title || row.file_name || ""),
+      created_at: new Date().toISOString()
+    });
+    toast("Test result logged 🧪");
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-test-result]");
+    if (b) logTestResult(b.getAttribute("data-test-result"));
+  });
+  /* Whole-project "Added to Ready": seed seen projects silently on first
+     load, then any project that appears later logs one 📦 entry. */
+  var SEEN_KEY = "printer-ready-seen-projects-v1";
+  var addedTimer = null;
+  function checkAddedProjects(seedOnly) {
+    var projects = {};
+    state.rows.forEach(function (r) { projects[r.project || "Ungrouped"] = true; });
+    var seen = null;
+    try { seen = JSON.parse(localStorage.getItem(SEEN_KEY) || "null"); } catch (e) {}
+    if (!seen || seedOnly) {
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify(Object.keys(projects))); } catch (e2) {}
+      return;
+    }
+    var fresh = Object.keys(projects).filter(function (pr) { return seen.indexOf(pr) === -1; });
+    if (!fresh.length) return;
+    clearTimeout(addedTimer);
+    addedTimer = setTimeout(function () {
+      var seenNow = [];
+      try { seenNow = JSON.parse(localStorage.getItem(SEEN_KEY) || "[]"); } catch (e) {}
+      fresh.forEach(function (project) {
+        if (seenNow.indexOf(project) !== -1) return;
+        var meta = projectMeta(project);
+        var mins = meta.rows.reduce(function (a, r) { return a + (Number(r.est_minutes) || 0); }, 0);
+        var grams = meta.rows.reduce(function (a, r) { return a + (Number(r.filament_g) || 0); }, 0);
+        pushLocalUpdate({
+          printer: (meta.first && meta.first.printer) || "both", kind: "ready_added",
+          catalog_id: meta.first ? meta.first.id : null, title: project, project: project,
+          plates: meta.rows.length, est_minutes: Math.round(mins), filament_g: Math.round(grams * 10) / 10,
+          preview_iso_url: meta.preview_iso_url, preview_top_url: meta.preview_top_url,
+          finished_photo_url: meta.finished_photo_url, source_url: meta.source_url,
+          message: "Added to Ready · " + project, created_at: new Date().toISOString()
+        });
+        seenNow.push(project);
+      });
+      try { localStorage.setItem(SEEN_KEY, JSON.stringify(seenNow)); } catch (e3) {}
+    }, 6000);
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-ready-act]");
@@ -653,12 +731,25 @@
     return true;
   }
 
+  function openProject(project) {
+    state.view = "all"; state.printer = "all"; state.status = "all"; state.showDone = true;
+    state.open[project] = true;
+    if (window.PrinterTabs) window.PrinterTabs.show("ready"); else paint();
+    requestAnimationFrame(function () {
+      var heads = document.querySelectorAll("[data-project]");
+      for (var i = 0; i < heads.length; i++) {
+        if (heads[i].getAttribute("data-project") === project) { heads[i].scrollIntoView({ block: "start" }); break; }
+      }
+    });
+    return true;
+  }
   window.PrinterReady = {
     show: function () { paint(); },
     rows: function () { return state.rows.slice(); },
     matchDrawer: matchDrawer,
     reload: load,
     openItem: openItem,
+    openProject: openProject,
     queue: function () { return state.queue; }
   };
   setConn("polling");

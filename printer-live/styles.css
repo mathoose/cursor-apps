@@ -55,7 +55,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   top: 0;
   left: 0;
   right: 0;
-  bottom: calc(var(--apps-export-offset, 64px) + 18px);
+  bottom: calc(var(--apps-dock-lift, 52px) + 30px);
   display: flex;
   justify-content: center;
 }
@@ -973,3 +973,17 @@ dialog.rviewer.zoomed .rv-body img{width:260%;max-width:none}
 .msg-link{width:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
 .thumb[data-open-ready]{cursor:pointer}
 #ready-list .ready-card.is-jump{outline:2px solid var(--cyan);outline-offset:1px;background:rgba(62,240,255,.1)}
+
+/* v15: updates log icons/links + Export bubble on version row, clear of nav/content */
+.app-version-footer{position:fixed;z-index:6;left:0;right:0;bottom:var(--apps-dock-lift,52px);height:28px;margin:0;padding:2px 8px;display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:none;background:rgba(5,8,14,.94)}
+.app-version-footer .apps-quick-export-bar{position:static;display:inline-flex;background:none;border:0;padding:0;margin:0;box-shadow:none;pointer-events:auto}
+.app-version-footer .apps-quick-export{min-height:24px;padding:2px 10px;font-size:.72rem;border-radius:999px;pointer-events:auto}
+.app-version{position:static;margin:0;opacity:.72}
+.thumb-iconbtn{display:flex;align-items:center;justify-content:center;background:#0a1218;border:1px solid rgba(62,240,255,.22)}
+.thumb-icon{font-size:19px;line-height:1}
+.feed-source{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;margin-left:4px;border:1px solid var(--cyan-dim);border-radius:4px;color:var(--cyan);text-decoration:none;font-size:.8rem;vertical-align:middle}
+.feed-names{margin-top:2px}
+.feed-names summary{cursor:pointer;color:var(--muted);font-size:.66rem}
+.feed-name{display:block;width:100%;padding:3px 2px;border:0;background:transparent;color:var(--ink);font:inherit;font-size:.7rem;text-align:left;cursor:pointer}
+.kind[data-kind="ready_added"]{color:#ffe2ad;border-color:rgba(255,176,32,.55)}
+.kind[data-kind="test_result"]{color:#e9d5ff;border-color:rgba(192,132,252,.55)}
