@@ -43,7 +43,7 @@ assert(handlers.keydown,'esc handler');
 // navigation traps: expand close fixed + backdrop + esc in source/css
 assert(src.includes('data-act="chart-close"')&&src.includes('closeExpand'),'close expand');
 assert(css.includes('.chart-close{position:sticky'),'fixed close');
-assert(html.includes('habits-2-v7')&&html.includes('?v=7'),'version bump'); assert(html.includes('data-view="daily"'),'daily tab');
+assert(html.includes('habits-2-v8')&&html.includes('?v=8'),'version bump'); assert(html.includes('data-view="daily"'),'daily tab');
 console.log('smoke ok: points',pts.length,'span',Math.min(...pts),'-',Math.max(...pts),'ylabels',ylabels.join(','));
 
 // v3: stacked % bars (each series % of own high, then stacked -> axis >100, scrub % + raw)
@@ -177,3 +177,11 @@ assert(src.includes('📌 Save &amp; pin to Bento')&&src.includes('data-act="sav
 assert(src.includes('goBentoPinned')&&src.includes('Pin to Bento'),'pin navigates/labels');
 assert(css.includes('.pin-bar')&&css.includes('.just-pinned'),'pin css');
 console.log('v7 ok: preset instant pin, dedupe, Bento card');
+
+// v8: expanded view has NO redundant full-expand button (already expanded)
+const expOut=H.chartHtml(plot,false,true);
+assert(!expOut.includes('chart-expand')&&!expOut.includes('⛶'),'expanded: no expand btn');
+assert(expOut.includes('chart-toggle')&&expOut.includes('chart-isolate')&&expOut.includes('data-scrub='),'expanded keeps toggles/legend/scrub');
+assert(out.includes('chart-expand')&&out.includes('⛶'),'non-expanded keeps expand btn');
+assert(src.includes('chartHtml(plot, false, true)'),'paintExpand renders expanded variant');
+console.log('v8 ok: no expand btn inside expanded view');

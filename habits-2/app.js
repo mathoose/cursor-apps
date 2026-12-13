@@ -1162,7 +1162,7 @@
     var nice = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
     return nice * pow;
   }
-  function chartHtml(plot, mini) {
+  function chartHtml(plot, mini, expanded) {
     var habits = resolvePlotHabits(plot);
     if (!habits.length) return '<p class="hint">Pick a habit or a category.</p>';
     var chart = CHARTS.indexOf(plot.chart) >= 0 ? plot.chart : "line";
@@ -1231,9 +1231,9 @@
     var opts = { state: st, key: plotKey(plot), scalePct: scalePct, agg: agg, hideDaily: !!st.hideDaily && maWins.length > 0 && draw !== "bar" };
     var body = lineBarArea(shown, buckets, draw, stacked, prev, goal, scalePct ? "pct" : agg, !!mini, opts);
     if (mini) return body + legendHtml(use, plot, habits.length > 8);
-    return chartToolbar(plot, st, scalePct) + body + legendHtml(use, plot, habits.length > 8, st);
+    return chartToolbar(plot, st, scalePct, expanded) + body + legendHtml(use, plot, habits.length > 8, st);
   }
-  function chartToolbar(plot, st, scalePct) {
+  function chartToolbar(plot, st, scalePct, expanded) {
     function chip(field, label, on) {
       return '<button type="button" class="chart-chip' + (on ? " is-on" : "") + '" data-act="chart-toggle" data-key="' + esc(plotKey(plot)) + '" data-field="' + field + '" aria-pressed="' + !!on + '">' + label + "</button>";
     }
@@ -1241,7 +1241,7 @@
       chip("ma5", "MA5", st.ma5) + chip("ma15", "MA15", st.ma15) + chip("ma30", "MA30", st.ma30) +
       chip("hideDaily", "Daily", !st.hideDaily) +
       chip("scale", scalePct ? "% high" : "Raw", scalePct) +
-      '<button type="button" class="chart-chip" data-act="chart-expand" data-key="' + esc(plotKey(plot)) + '" aria-label="Expand chart">⛶</button>' +
+      (expanded ? "" : '<button type="button" class="chart-chip" data-act="chart-expand" data-key="' + esc(plotKey(plot)) + '" aria-label="Expand chart">⛶</button>') +
       '<span class="chart-hint">hold + drag</span></div>';
   }
   function legendHtml(habits, plot, trimmed, st) {
@@ -2353,7 +2353,7 @@
       '<div class="chart-expand-head"><h2>' + esc(isTile ? tile.title : (plot.name || "Plot")) + '</h2>' +
       (isTile ? "" : rangeChipsHtml(ui.expandKey, effectiveRange(plot), "plot-range")) +
       '<button type="button" class="chart-close" data-act="chart-close" aria-label="Close">✕</button></div>' +
-      (isTile ? tile.body : chartHtml(plot, false)) + "</div>";
+      (isTile ? tile.body : chartHtml(plot, false, true)) + "</div>";
   }
   function closeExpand() {
     ui.expandKey = "";

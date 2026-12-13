@@ -583,7 +583,257 @@
   var lookList = document.getElementById("lookList");
   var lookName = document.getElementById("lookName") || document.getElementById("themeName");
 
-  [buildStarters, buildEdit, buildSliders].forEach(function (build) {
+  /* v22: Habits 2.0-type plots in the Habits mock — bento mini cards +
+     main plot (MA5/15/30 + Daily toggles, 1W/30D/90D/YTD/1Y, Raw⇄% of
+     high, legend isolate, hold-drag scrub), tap card/⛶ to expand.
+     Expanded view has NO ⛶ (already expanded): ✕ / backdrop / Esc only.
+     Styled purely by the skin vars, so every style control restyles it. */
+  var MOCK_HABITS = [
+    { id: "steps", name: "Steps", base: 26000, trend: 32, amp: 5200, seed: 3, bars: false, fmt: function (v) { return (v / 1000).toFixed(1) + "k"; } },
+    { id: "pushups", name: "Push-ups", base: 12, trend: 0.035, amp: 6, seed: 7, bars: true, fmt: function (v) { return String(Math.round(v)); } },
+    { id: "squats", name: "Squats", base: 6, trend: 0.02, amp: 4, seed: 11, bars: true, fmt: function (v) { return String(Math.round(v)); } },
+    { id: "sleep", name: "Sleep", base: 6.4, trend: 0.001, amp: 0.7, seed: 5, bars: false, fmt: function (v) { var h = Math.floor(v); return h + "h" + String(Math.round((v - h) * 60)).padStart(2, "0"); } },
+    { id: "weight", name: "Weight", base: 188, trend: -0.018, amp: 1.6, seed: 13, bars: false, fmt: function (v) { return String(Math.round(v)); } },
+    { id: "coffee", name: "Coffee", base: 1.4, trend: 0.001, amp: 0.9, seed: 17, bars: true, fmt: function (v) { return String(Math.max(0, Math.round(v))); } }
+  ];
+  var MOCK_RANGES = [["7", "1W"], ["30", "30D"], ["90", "90D"], ["ytd", "YTD"], ["365", "1Y"]];
+  var mockPlot = { habit: "pushups", range: "90", ma5: true, ma15: true, ma30: true,
+    daily: true, pct: false, isolate: "", expanded: "" };
+  function mockSeries(h) {
+    if (h._vals) return h._vals;
+    var vals = [];
+    for (var i = 0; i < 365; i++) {
+      var w = Math.sin(i / 9.3 + h.seed) * 0.55 + Math.sin(i / 3.7 + h.seed * 2) * 0.3 +
+        Math.sin(i * 12.9898 + h.seed * 78.233) * 0.35;
+      vals.push(Math.max(0, h.base + h.trend * i + w * h.amp));
+    }
+    h._vals = vals; return vals;
+  }
+  function mockHabit(id) {
+    for (var i = 0; i < MOCK_HABITS.length; i++) if (MOCK_HABITS[i].id === id) return MOCK_HABITS[i];
+    return MOCK_HABITS[1];
+  }
+  function mockWindow(range) {
+    var days = range === "ytd" ? 346 : parseInt(range, 10) || 90;
+    var end = new Date(2026, 11, 12), out = [];
+    for (var i = days - 1; i >= 0; i--) {
+      var d = new Date(end); d.setDate(d.getDate() - i); out.push(d);
+    }
+    return out;
+  }
+  function mockBuckets(h, range) {
+    var dates = mockWindow(range), all = mockSeries(h);
+    var vals = all.slice(365 - dates.length);
+    if (vals.length <= 62) return { dates: dates, vals: vals };
+    var step = Math.ceil(vals.length / 52), bd = [], bv = [];
+    for (var i = 0; i < vals.length; i += step) {
+      var chunk = vals.slice(i, i + step);
+      bv.push(chunk.reduce(function (a, b) { return a + b; }, 0) / chunk.length);
+      bd.push(dates[Math.min(i + step - 1, dates.length - 1)]);
+    }
+    return { dates: bd, vals: bv };
+  }
+  function mockMA(vals, win) {
+    return vals.map(function (_, i) {
+      var from = Math.max(0, i - win + 1), sum = 0;
+      for (var j = from; j <= i; j++) sum += vals[j];
+      return sum / (i - from + 1);
+    });
+  }
+  function mockEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function mockPlotHtml(habitId, expanded) {
+    var h = mockHabit(habitId), b = mockBuckets(h, mockPlot.range);
+    var vals = b.vals, high = Math.max.apply(null, vals) || 1;
+    var scale = mockPlot.pct ? function (v) { return v / high * 100; } : function (v) { return v; };
+    var shown = vals.map(scale), top = mockPlot.pct ? 100 : high * 1.08;
+    var W = 320, H = expanded ? 170 : 118, padL = 30, padR = 6, padT = 8, padB = 16;
+    var pw = W - padL - padR, ph = H - padT - padB, n = shown.length;
+    function X(i) { return padL + (n <= 1 ? pw / 2 : i / (n - 1) * pw); }
+    function Y(v) { return padT + (1 - v / top) * ph; }
+    function pts(arr) { return arr.map(function (v, i) { return X(i).toFixed(1) + "," + Y(v).toFixed(1); }).join(" "); }
+    var lines = [
+      { key: "daily", label: "Daily", on: mockPlot.daily, cls: "plot-daily g-line", vals: shown },
+      { key: "ma5", label: "MA5", on: mockPlot.ma5, cls: "plot-ma5", vals: mockMA(shown, 5) },
+      { key: "ma15", label: "MA15", on: mockPlot.ma15, cls: "plot-ma15", vals: mockMA(shown, 15) },
+      { key: "ma30", label: "MA30", on: mockPlot.ma30, cls: "plot-ma30", vals: mockMA(shown, 30) }
+    ];
+    var vis = lines.filter(function (l) { return l.on && (!mockPlot.isolate || mockPlot.isolate === l.key); });
+    var grid = "", ticks = [0, 0.33, 0.66, 1];
+    ticks.forEach(function (f) {
+      var v = top * f, y = Y(v);
+      grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '"/>' +
+        '<text x="' + (padL - 3) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' +
+        (mockPlot.pct ? Math.round(v) + "%" : h.fmt(v)) + "</text>";
+    });
+    var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    var xlab = [0, 0.33, 0.66, 1].map(function (f) {
+      var i = Math.round(f * (n - 1)), d = b.dates[i];
+      return '<text x="' + X(i).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' +
+        months[d.getMonth()] + " " + d.getDate() + "</text>";
+    }).join("");
+    var bw = Math.max(2, pw / n * 0.7);
+    var bars = '<g class="g-bars plot-bars">' + shown.map(function (v, i) {
+      return '<rect x="' + (X(i) - bw / 2).toFixed(1) + '" y="' + Y(v).toFixed(1) + '" width="' + bw.toFixed(1) +
+        '" height="' + Math.max(0, Y(0) - Y(v)).toFixed(1) + '"/>';
+    }).join("") + "</g>";
+    var area = '<path class="g-area plot-area" d="M' + X(0).toFixed(1) + "," + Y(0).toFixed(1) + " " +
+      shown.map(function (v, i) { return "L" + X(i).toFixed(1) + "," + Y(v).toFixed(1); }).join(" ") +
+      " L" + X(n - 1).toFixed(1) + "," + Y(0).toFixed(1) + ' Z"/>';
+    var dots = '<g class="g-dots plot-dots">' + shown.map(function (v, i) {
+      return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="2.2"/>';
+    }).join("") + "</g>";
+    var svg = '<svg class="ap-plot" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="' +
+      mockEsc(h.name) + ' plot"><g class="plot-grid">' + grid + '</g><g class="plot-axis">' + xlab + "</g>" +
+      (mockPlot.daily && (!mockPlot.isolate || mockPlot.isolate === "daily") ? bars + area + dots : "") +
+      vis.map(function (l) { return '<polyline class="' + l.cls + '" points="' + pts(l.vals) + '"/>'; }).join("") + "</svg>";
+    function chip(act, val, label, on) {
+      return '<button type="button" class="plot-chip' + (on ? " is-on" : "") + '" data-plot-act="' + act +
+        '" data-plot-val="' + val + '" aria-pressed="' + !!on + '">' + label + "</button>";
+    }
+    var rangeRow = '<div class="plot-tools plot-ranges">' + MOCK_RANGES.map(function (r) {
+      return chip("range", r[0], r[1], mockPlot.range === r[0]);
+    }).join("") + "</div>";
+    var tools = '<div class="plot-tools">' +
+      chip("toggle", "ma5", "MA5", mockPlot.ma5) + chip("toggle", "ma15", "MA15", mockPlot.ma15) +
+      chip("toggle", "ma30", "MA30", mockPlot.ma30) + chip("toggle", "daily", "Daily", mockPlot.daily) +
+      chip("toggle", "pct", mockPlot.pct ? "% high" : "Raw", mockPlot.pct) +
+      (expanded ? "" : '<button type="button" class="plot-chip" data-plot-act="expand" data-plot-val="' + h.id +
+        '" aria-label="Expand ' + mockEsc(h.name) + ' plot">⛶</button>') +
+      '<span class="plot-hint">hold + drag</span></div>';
+    var legend = '<div class="ap-legend plot-legend">' + lines.map(function (l) {
+      var dim = mockPlot.isolate && mockPlot.isolate !== l.key;
+      return '<button type="button" class="legend-btn' + (dim ? " is-dim" : "") + '" data-plot-act="isolate" data-plot-val="' +
+        l.key + '" title="Tap to isolate">' + l.label + "</button>";
+    }).join("") + "</div>";
+    var scrub = JSON.stringify({ labels: b.dates.map(function (d) { return months[d.getMonth()] + " " + d.getDate(); }),
+      vals: vals.map(function (v) { return Math.round(v * 10) / 10; }),
+      ma5: mockMA(vals, 5).map(function (v) { return Math.round(v * 10) / 10; }) }).replace(/"/g, "&quot;");
+    return rangeRow + tools +
+      '<div class="plot-wrap" data-scrub="' + scrub + '" data-fmt="' + h.id + '">' + svg +
+      '<div class="plot-cross" hidden></div><div class="plot-read" hidden></div></div>' + legend;
+  }
+  function mockBentoHtml() {
+    var cards = MOCK_HABITS.map(function (h) {
+      var vals = mockSeries(h).slice(-30);
+      var latest = vals[vals.length - 1];
+      var avg = vals.reduce(function (a, b) { return a + b; }, 0) / vals.length;
+      var hi = Math.max.apply(null, vals), lo = Math.min.apply(null, vals), span = (hi - lo) || 1;
+      var spark;
+      if (h.bars) {
+        spark = "<svg viewBox=\"0 0 60 18\" preserveAspectRatio=\"none\"><g>" + vals.slice(-7).map(function (v, i) {
+          var bh = 3 + (v - lo) / span * 14;
+          return '<rect x="' + (2 + i * 8.4).toFixed(1) + '" y="' + (18 - bh).toFixed(1) + '" width="6" height="' + bh.toFixed(1) + '"/>';
+        }).join("") + "</g></svg>";
+      } else {
+        spark = '<svg viewBox="0 0 60 18" preserveAspectRatio="none"><polyline points="' + vals.map(function (v, i) {
+          return (1 + i / (vals.length - 1) * 58).toFixed(1) + "," + (16 - (v - lo) / span * 14).toFixed(1);
+        }).join(" ") + '"/></svg>';
+      }
+      return '<button type="button" class="bento-card" data-plot-act="expand" data-plot-val="' + h.id +
+        '" aria-label="Expand ' + mockEsc(h.name) + '"><span class="bento-head">' + mockEsc(h.name) +
+        '<i class="expand-ic">⛶</i></span><b>' + h.fmt(latest) + "</b>" + spark +
+        '<small class="bento-foot">avg ' + h.fmt(avg) + " · 30d</small></button>";
+    }).join("");
+    cards += '<div class="bento-card"><span>Logged</span><b>90%</b><div class="bento-bar"><i style="width:90%"></i></div><small class="bento-foot">12/34 today</small></div>' +
+      '<div class="bento-card"><span>Streak</span><b>102d</b><div class="bento-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small class="bento-foot">best run</small></div>' +
+      '<div class="bento-card"><span>Week</span><b>5/7</b><div class="bento-dots"><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i></div><small class="bento-foot">days logged</small></div>';
+    return cards;
+  }
+  function mockExpandedHtml(habitId) {
+    var h = mockHabit(habitId);
+    return '<div class="mock-expand-panel" role="dialog" aria-modal="true" aria-label="' + mockEsc(h.name) + ' plot">' +
+      '<div class="mock-expand-head"><strong>' + mockEsc(h.name) + "</strong>" +
+      '<button type="button" class="plot-chip mock-expand-close" data-plot-act="close" aria-label="Close">✕</button></div>' +
+      mockPlotHtml(habitId, true) + "</div>";
+  }
+  function paintMockPlots() {
+    var plotEl = document.getElementById("mockPlot");
+    if (plotEl) plotEl.innerHTML = mockPlotHtml(mockPlot.habit, false);
+    var bentoEl = document.getElementById("mockBento");
+    if (bentoEl) bentoEl.innerHTML = mockBentoHtml();
+    var host = document.getElementById("mockExpand");
+    if (host) {
+      var skin = document.getElementById("appPreviewSkin");
+      if (skin && host.style) { // overlay lives on body: inherit current style vars
+        ["--bg","--surface","--ink","--muted","--border","--accent","--accent-soft","--on-accent",
+         "--accent-text","--radius","--chart","--chip-radius","--chip-h","--edge-pad","--row-gap",
+         "--mock-font","--heading-scale","--number-scale"].forEach(function (n) {
+          var v = skin.style.getPropertyValue ? skin.style.getPropertyValue(n) : "";
+          if (v) host.style.setProperty(n, v);
+        });
+        host.dataset.graph = skin.dataset.graph || "line";
+        host.style.fontFamily = skin.style.fontFamily || "";
+      }
+      host.hidden = !mockPlot.expanded;
+      host.innerHTML = mockPlot.expanded ? mockExpandedHtml(mockPlot.expanded) : "";
+    }
+  }
+  function mockScrub(wrap, clientX) {
+    var data;
+    try { data = JSON.parse(wrap.getAttribute("data-scrub")); } catch (e) { return; }
+    var rect = wrap.getBoundingClientRect();
+    if (!rect.width || !data.labels.length) return;
+    var frac = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+    var idx = Math.round(frac * (data.labels.length - 1));
+    var h = mockHabit(wrap.getAttribute("data-fmt"));
+    var cross = wrap.querySelector(".plot-cross"), read = wrap.querySelector(".plot-read");
+    if (cross) { cross.hidden = false; cross.style.left = (frac * 100) + "%"; }
+    if (read) {
+      read.innerHTML = "<strong>" + data.labels[idx] + "</strong> " + h.fmt(data.vals[idx]) +
+        " <span>MA5 " + h.fmt(data.ma5[idx]) + "</span>";
+      read.hidden = false;
+      read.style.left = Math.max(2, Math.min(56, frac * 100)) + "%";
+    }
+  }
+  function initMockPlots() {
+    var skin = document.getElementById("appPreviewSkin");
+    if (!skin || skin.dataset.mockPlots) { paintMockPlots(); return; }
+    skin.dataset.mockPlots = "1";
+    var host = document.createElement("div");
+    host.id = "mockExpand"; host.className = "mock-expand app-skin"; host.hidden = true;
+    document.body.appendChild(host);
+    document.body.addEventListener("click", function (e) {
+      var t = e.target;
+      while (t && t !== document.body && !(t.getAttribute && t.getAttribute("data-plot-act"))) t = t.parentNode;
+      if (!t || t === document.body) {
+        if (e.target === host) { mockPlot.expanded = ""; paintMockPlots(); }
+        return;
+      }
+      var act = t.getAttribute("data-plot-act"), val = t.getAttribute("data-plot-val");
+      if (act === "range") mockPlot.range = val;
+      else if (act === "toggle") mockPlot[val] = !mockPlot[val];
+      else if (act === "isolate") mockPlot.isolate = mockPlot.isolate === val ? "" : val;
+      else if (act === "expand") { mockPlot.expanded = val; mockPlot.habit = val; }
+      else if (act === "close") mockPlot.expanded = "";
+      else return;
+      paintMockPlots();
+    });
+    var scrubbing = false;
+    document.body.addEventListener("pointerdown", function (e) {
+      var wrap = e.target;
+      while (wrap && wrap !== document.body && !(wrap.classList && wrap.classList.contains("plot-wrap"))) wrap = wrap.parentNode;
+      if (!wrap || wrap === document.body) return;
+      scrubbing = true; mockScrub(wrap, e.clientX);
+    });
+    document.body.addEventListener("pointermove", function (e) {
+      if (!scrubbing) return;
+      var wrap = document.querySelector(".mock-expand .plot-wrap") || document.querySelector(".plot-wrap");
+      if (wrap) mockScrub(wrap, e.clientX);
+    });
+    ["pointerup", "pointercancel"].forEach(function (ev) {
+      document.body.addEventListener(ev, function () { scrubbing = false; });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && mockPlot.expanded) { mockPlot.expanded = ""; paintMockPlots(); }
+    });
+    paintMockPlots();
+  }
+  if (typeof window !== "undefined") {
+    window.__stylePlots = { plotHtml: mockPlotHtml, bentoHtml: mockBentoHtml,
+      expandedHtml: mockExpandedHtml, state: mockPlot, habits: MOCK_HABITS };
+  }
+
+  [buildStarters, buildEdit, buildSliders, initMockPlots].forEach(function (build) {
     try { build(); } catch (e) { /* one Changes section must not hide the rest */ }
   });
   document.getElementById("starterPrev").addEventListener("click", function () { starterPage = (starterPage + starterPageCount() - 1) % starterPageCount(); buildStarters(); });

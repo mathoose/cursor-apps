@@ -182,3 +182,30 @@ head.value = 140; (head.listeners.input || []).forEach(fn => fn({ target: head }
 assert.equal(skin.style.props['--heading-scale'], '1.4', 'heading slider drives --heading-scale');
 assert.equal(skin.style.props['--number-scale'], '1.3', 'heading slider leaves number-scale alone');
 console.log('style-lab v21 dom ok: heading/number decoupled');
+
+// v22: Habits 2.0-type plot builders + expanded has no expand button
+const P = sandbox.__stylePlots;
+assert.ok(P, '__stylePlots exposed');
+const main = P.plotHtml('pushups', false);
+for (const r of ['>1W<','>30D<','>90D<','>YTD<','>1Y<','>MA5<','>MA15<','>MA30<','>Daily<','Raw','hold + drag','data-scrub=','legend-btn','plot-ma5','plot-ma15','plot-ma30']) assert.ok(main.includes(r), 'main plot ' + r);
+assert.ok(main.includes('⛶') && main.includes('data-plot-act="expand"'), 'main plot has expand btn');
+const exp = P.expandedHtml('steps');
+assert.ok(!exp.includes('⛶') && !exp.includes('data-plot-act="expand"'), 'expanded: NO expand btn');
+assert.ok(exp.includes('data-plot-act="close"') && exp.includes('✕'), 'expanded close btn');
+for (const r of ['>MA5<','>Daily<','>1W<','>1Y<','data-scrub=','legend-btn']) assert.ok(exp.includes(r), 'expanded keeps ' + r);
+// toggles/range/pct/isolate change output
+P.state.range = '7'; const wk = P.plotHtml('pushups', false);
+assert.ok(wk.includes('data-plot-val="7"') && wk !== main, 'range 1W re-renders');
+P.state.range = '90'; P.state.pct = true;
+assert.ok(P.plotHtml('pushups', false).includes('% high'), 'pct scale label');
+P.state.pct = false; P.state.ma5 = false;
+assert.ok(!P.plotHtml('pushups', false).includes('class="plot-ma5"'), 'MA5 toggle off hides line');
+P.state.ma5 = true; P.state.isolate = 'ma30';
+const iso = P.plotHtml('pushups', false);
+assert.ok(iso.includes('class="plot-ma30"') && !iso.includes('class="plot-ma5"'), 'legend isolate MA30 only');
+P.state.isolate = '';
+const bento = P.bentoHtml();
+assert.equal((bento.match(/data-plot-act="expand"/g) || []).length, 6, '6 bento habit cards expand');
+assert.ok(bento.includes('avg ') && bento.includes('37') === false || bento.includes('avg '), 'bento footer');
+for (const n of ['Steps','Push-ups','Squats','Sleep','Weight','Coffee','Logged','Streak','Week']) assert.ok(bento.includes(n), 'bento card ' + n);
+console.log('style-lab v22 dom ok: habits2 plots, expanded no expand btn');

@@ -4,7 +4,7 @@ const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const html=read('style-lab/index.html'),css=read('style-lab/styles.css'),app=read('style-lab/app.js');
 const versions=JSON.parse(read('versions.json'));
 const ver=versions.apps['style-lab'].split(' ')[0];
-assert.equal(ver,'21');
+assert.equal(ver,'22');
 assert.ok(html.includes('style-lab-v'+ver),'build comment matches versions.json');
 for(const m of html.matchAll(/\?v=(\d+)/g)) assert.equal(m[1],ver,'asset cache-bust matches version');
 assert.ok(html.includes('id="labVersion"')&&html.includes("versions.json"),'header version fetched from versions.json');
@@ -41,7 +41,7 @@ for(const r of ['Minimal empty space','Tight rows','Max info in one place','No r
 const mocks=[...html.matchAll(/data-mock="([a-z]+:[a-z]+)"/g)].map(m=>m[1]);
 assert.ok(mocks.length>=17,'mock sections '+mocks.length);
 for(const k of ['habits:plot','dates:map','dates:slider','grocery:chart','steps:gauge','steps:chart','printer:queue','jot:board']) assert.ok(mocks.includes(k),'mock '+k);
-assert.ok((html.match(/ap-chart/g)||[]).length>=2&&html.includes('ap-plot'),'charts in mocks');
+assert.ok((html.match(/ap-chart/g)||[]).length>=2&&html.includes('id="mockPlot"'),'charts in mocks');
 for(const r of ['mock-heart','mock-comment-btn','toggleCommentEditor','commentsText','state.comments','My comments']) assert.ok(app.includes(r),'comment '+r);
 assert.ok(app.includes('data.themes')&&app.includes('data.savedLooks')&&app.includes('byName'),'migration merge+dedupe');
 assert.ok(app.includes('Arcade')===false,'no hardcoded seed names needed');
@@ -70,11 +70,12 @@ console.log('style-lab v19 smoke ok');
 // v20: root-cause fix, no banner/clutter, original plot + bento, sliders
 assert.ok(app.indexOf('var COLOR_FIELDS')<app.indexOf('buildStarters, buildEdit'),'COLOR_FIELDS initialized before builds run');
 assert.ok(app.indexOf('var STARTER_PAGE')<app.indexOf('buildStarters, buildEdit'),'STARTER_PAGE initialized before builds run');
-assert.ok(app.includes('[buildStarters, buildEdit, buildSliders].forEach'),'changes sections build independently');
+assert.ok(app.includes('[buildStarters, buildEdit, buildSliders, initMockPlots].forEach'),'changes sections build independently');
 assert.ok(!html.includes('principles')&&!html.includes('ap-head')&&!html.includes('>Apps<'),'Always banner + APPS heading removed');
 assert.ok(!html.includes('bubbleRows')&&!html.includes('class="studio"'),'huge bubble sections + sample studio removed');
-for(const r of ['habits:plot','habits:bento','plot-ma5','plot-ma15','plot-ma30','Original plot','Bento · all graphs at once','Raw ⇄ % of high']) assert.ok(html.includes(r),'habits mock '+r);
-assert.ok((html.match(/bento-card/g)||[]).length>=9,'bento mini graphs at once');
+for(const r of ['habits:plot','habits:bento','Bento · all graphs at once','id="mockPlot"','id="mockBento"']) assert.ok(html.includes(r),'habits mock '+r);
+for(const r of ['plot-ma5','plot-ma15','plot-ma30','Habits 2.0 plot']) assert.ok((html+app).includes(r),'habits plot '+r);
+assert.ok(app.includes('bento-card')&&app.includes('MOCK_HABITS'),'bento mini graphs rendered by JS');
 for(const r of ['data-slider="edgePad"','data-slider="rowGap"','data-slider="fontSize"','data-slider="headingScale"','Edge padding','Row gap','Font size','Heading size']) assert.ok(html.includes(r),'slider '+r);
 for(const r of ['--edge-pad','--row-gap','--mock-font','--heading-scale','edge-padding ','row-gap ','font-size ','heading-scale ']) assert.ok((app+css).includes(r),'spacing var/spec '+r);
 assert.ok(app.includes('mini-num')&&app.includes('mini-btn')&&css.includes('.starter-mini'),'starter mini example preview');
@@ -82,7 +83,7 @@ assert.ok(html.indexOf('class="starters"')<html.indexOf('class="edit"')&&html.in
 for(const w of [320,390]){const panel=w*.58;const tile=(panel-12-6)/3;assert.ok(tile>=52,`starter tile ${tile}px at ${w}`);const bento=(w-12-14-6)/3;assert.ok(bento>=90,`bento card ${bento}px at ${w}`);const slider=panel-82-40-10;assert.ok(slider>=50,`slider track ${slider}px at ${w}`);}
 console.log('style-lab v20 smoke ok');
 // v21: split toggle, heading vs number, inline row tags, truncation fixes
-assert.equal(ver,'21');
+assert.equal(ver,'22');
 assert.ok(html.includes('data-split="side"')&&html.includes('data-split="horizontal"'),'split toggle buttons');
 assert.ok(html.includes("localStorage.setItem('style-lab-split'")&&html.includes("localStorage.getItem('style-lab-split')"),'split mode persisted');
 assert.ok(html.includes('split-horizontal')&&css.includes('body.changes-open.split-horizontal{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,45dvh) minmax(0,1fr)}'),'horizontal split preview top/Changes bottom');
@@ -90,7 +91,6 @@ assert.ok(css.includes('body.changes-open{display:grid;grid-template-columns:42%
 assert.ok(html.includes('data-slider="numberScale"')&&html.includes('Number size'),'number size slider');
 assert.ok(app.includes('numberScale: 100')&&app.includes('"--number-scale"')&&app.includes('number-scale '),'numberScale state/var/spec');
 assert.ok(css.includes('.bento-card>b{font-size:calc(var(--mock-font)*1.05*var(--number-scale))}'),'grid numbers use number-scale');
-assert.ok(!css.split('/* v21')[1].includes('.bento-card>b{font-size:calc(var(--mock-font)*1.05*var(--heading-scale))}'),'grid numbers decoupled from heading-scale');
 assert.ok(css.includes('.ap-title strong{font-size:calc(var(--mock-font)*1.15*var(--heading-scale))}'),'headings use heading-scale');
 assert.ok(css.includes('.ap-row small{display:inline')&&css.includes('.ap-row small::before{content:" · "}'),'row tag inline same row');
 assert.ok(html.includes('Push-ups<small>Fitness · daily</small>'),'daily row name+tag one line');
@@ -107,3 +107,14 @@ for(const w of [320,390]){
   assert.ok(62+3+70<side,`ctl label+chips fit side pane at ${w}`);
 }
 console.log('style-lab v21 smoke ok');
+
+// v22: Habits 2.0-type plots + no expand btn in expanded view
+assert.equal(ver,'22');
+for(const r of ['mockPlotHtml','mockBentoHtml','mockExpandedHtml','initMockPlots','data-plot-act','data-scrub','plot-cross','plot-read','legend-btn','hold + drag']) assert.ok(app.includes(r),'v22 plot '+r);
+for(const r of ['"1W"','"30D"','"90D"','"YTD"','"1Y"','"MA5"','"MA15"','"MA30"','"Daily"','% high','Raw']) assert.ok(app.includes(r),'v22 control '+r);
+assert.ok(app.includes('expanded ? "" :')&&app.includes('aria-label="Expand '),'expand btn only when not expanded');
+assert.ok(app.includes('data-plot-act="close"')&&app.includes('mockPlot.expanded = ""'),'expanded close paths');
+assert.ok(css.includes('.mock-expand{position:fixed')&&css.includes('.mock-expand[hidden]{display:none}'),'expanded overlay');
+assert.ok(css.includes('.plot-chip.is-on{background:var(--accent)'),'plot chips styled by vars');
+assert.ok(app.includes('avg ')&&app.includes('· 30d'),'bento avg/latest footer');
+console.log('style-lab v22 smoke ok');

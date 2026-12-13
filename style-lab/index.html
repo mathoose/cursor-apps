@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v21 -->
+  <!-- build: style-lab-v22 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=21" />
+  <link rel="stylesheet" href="styles.css?v=22" />
 </head>
 <body>
   <header class="top">
@@ -22,7 +22,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
       <div class="titles">
-        <h1>Style Lab <span id="labVersion" class="lab-version">v21</span></h1>
+        <h1>Style Lab <span id="labVersion" class="lab-version">v22</span></h1>
         <button type="button" id="sidebarToggle" class="sidebar-toggle">☰ Changes</button>
       </div>
     </div>
@@ -42,35 +42,8 @@
       <div id="appPreviewSkin" class="app-skin">
         <div class="ap-panel" data-ap-panel="habits">
           <div class="ap-title"><strong>Today</strong><span>12/34 logged</span></div>
-          <div class="mock-sec" data-mock="habits:plot" data-mock-label="Original plot · MA5/15/30"><div class="mock-sec-head"><span>Original plot · MA5/15/30</span></div>
-            <div class="ap-chips plot-ranges"><span>30D</span><b>90D</b><span>YTD</span><span>1Y</span><em>Raw ⇄ % of high</em></div>
-            <svg class="ap-plot" viewBox="0 0 320 118" preserveAspectRatio="none" role="img" aria-label="Habit plot with daily, MA5, MA15 and MA30 lines">
-              <g class="plot-grid"><line x1="28" y1="8" x2="316" y2="8"/><line x1="28" y1="38" x2="316" y2="38"/><line x1="28" y1="68" x2="316" y2="68"/><line x1="28" y1="98" x2="316" y2="98"/></g>
-              <g class="plot-axis"><text x="24" y="11" text-anchor="end">40</text><text x="24" y="41" text-anchor="end">30</text><text x="24" y="71" text-anchor="end">20</text><text x="24" y="101" text-anchor="end">10</text>
-              <text x="30" y="114">Sep</text><text x="120" y="114">Oct</text><text x="210" y="114">Nov</text><text x="292" y="114">Dec</text></g>
-              <g class="g-bars plot-bars"><rect x="34" y="78" width="7" height="20"/><rect x="70" y="62" width="7" height="36"/><rect x="106" y="70" width="7" height="28"/><rect x="142" y="48" width="7" height="50"/><rect x="178" y="56" width="7" height="42"/><rect x="214" y="36" width="7" height="62"/><rect x="250" y="44" width="7" height="54"/><rect x="286" y="24" width="7" height="74"/></g>
-              <path class="g-area plot-area" d="M32,98 L38,78 L74,62 L110,70 L146,48 L182,56 L218,36 L254,44 L290,24 L314,16 L314,98 Z"/>
-              <polyline class="plot-ma30" points="32,84 74,76 110,72 146,64 182,60 218,52 254,48 290,40 314,36"/>
-              <polyline class="plot-ma15" points="32,80 74,70 110,74 146,58 182,62 218,46 254,50 290,34 314,28"/>
-              <polyline class="plot-ma5" points="32,76 74,64 110,72 146,52 182,58 218,40 254,46 290,28 314,20"/>
-              <polyline class="g-line plot-daily" points="32,88 52,72 74,80 92,60 110,78 128,54 146,66 164,44 182,62 200,40 218,52 236,34 254,50 272,30 290,42 314,18"/>
-              <g class="g-dots plot-dots"><circle cx="74" cy="80" r="2.4"/><circle cx="146" cy="66" r="2.4"/><circle cx="218" cy="52" r="2.4"/><circle cx="314" cy="18" r="2.4"/></g>
-            </svg>
-            <div class="ap-legend plot-legend"><b>— Daily</b><span class="lg-ma5">┄ MA5</span><span class="lg-ma15">┄ MA15</span><span class="lg-ma30">┈ MA30</span><em>hold-drag scrub</em></div>
-          </div>
-          <div class="mock-sec" data-mock="habits:bento" data-mock-label="Bento · all graphs at once"><div class="mock-sec-head"><span>Bento · all graphs at once</span></div>
-            <div class="ap-bento">
-              <div class="bento-card"><span>Steps</span><b>37.7k</b><svg viewBox="0 0 60 18" preserveAspectRatio="none"><polyline points="1,14 12,10 23,12 34,6 45,8 59,2"/></svg></div>
-              <div class="bento-card"><span>Push-ups</span><b>20</b><svg viewBox="0 0 60 18" preserveAspectRatio="none"><g><rect x="2" y="10" width="7" height="8"/><rect x="14" y="7" width="7" height="11"/><rect x="26" y="9" width="7" height="9"/><rect x="38" y="4" width="7" height="14"/><rect x="50" y="2" width="7" height="16"/></g></svg></div>
-              <div class="bento-card"><span>Squats</span><b>5</b><svg viewBox="0 0 60 18" preserveAspectRatio="none"><g><rect x="2" y="12" width="7" height="6"/><rect x="14" y="10" width="7" height="8"/><rect x="26" y="13" width="7" height="5"/><rect x="38" y="8" width="7" height="10"/><rect x="50" y="6" width="7" height="12"/></g></svg></div>
-              <div class="bento-card"><span>Sleep</span><b>6h21</b><svg viewBox="0 0 60 18" preserveAspectRatio="none"><polyline points="1,6 12,9 23,5 34,11 45,8 59,7"/></svg></div>
-              <div class="bento-card"><span>Weight</span><b>182</b><svg viewBox="0 0 60 18" preserveAspectRatio="none"><polyline points="1,4 12,6 23,5 34,9 45,10 59,12"/></svg></div>
-              <div class="bento-card"><span>Coffee</span><b>1</b><svg viewBox="0 0 60 18" preserveAspectRatio="none"><g><rect x="2" y="8" width="7" height="10"/><rect x="14" y="8" width="7" height="10"/><rect x="26" y="4" width="7" height="14"/><rect x="38" y="8" width="7" height="10"/><rect x="50" y="8" width="7" height="10"/></g></svg></div>
-              <div class="bento-card"><span>Logged</span><b>90%</b><div class="bento-bar"><i style="width:90%"></i></div></div>
-              <div class="bento-card"><span>Streak</span><b>102d</b><div class="bento-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-              <div class="bento-card"><span>Week</span><b>5/7</b><div class="bento-dots"><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i></div></div>
-            </div>
-          </div>
+          <div class="mock-sec" data-mock="habits:plot" data-mock-label="Habits 2.0 plot · MA5/15/30"><div class="mock-sec-head"><span>Habits 2.0 plot · MA5/15/30</span></div><div id="mockPlot"></div></div>
+          <div class="mock-sec" data-mock="habits:bento" data-mock-label="Bento · all graphs at once"><div class="mock-sec-head"><span>Bento · all graphs at once</span></div><div id="mockBento" class="ap-bento"></div></div>
           <div class="mock-sec" data-mock="habits:rows" data-mock-label="Daily rows"><div class="mock-sec-head"><span>Daily rows</span></div><div class="ap-row"><i></i><span>Push-ups<small>Fitness · daily</small></span><em>20</em><button type="button">+5</button></div><div class="ap-row"><i></i><span>Squats<small>Fitness · daily</small></span><em>5</em><button type="button">+5</button></div><div class="ap-row"><i></i><span>Sleep next to Emily<small>Daily · night</small></span><em>✓</em><button type="button">Tag</button></div></div>
         </div>
         <div class="ap-panel" data-ap-panel="dates" hidden>
@@ -179,10 +152,10 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="hallmark.js?v=21"></script>
-  <script src="layouts.js?v=21"></script>
-  <script src="habit-views.js?v=21"></script>
-  <script src="app.js?v=21"></script>
+  <script src="hallmark.js?v=22"></script>
+  <script src="layouts.js?v=22"></script>
+  <script src="habit-views.js?v=22"></script>
+  <script src="app.js?v=22"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

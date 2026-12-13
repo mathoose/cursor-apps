@@ -1971,3 +1971,28 @@ body.changes-open.split-horizontal .sidebar{grid-column:1;grid-row:3;height:auto
 /* color rows: 1 column in narrow side pane, 2 when horizontal/full width */
 body.changes-open:not(.split-horizontal) .color-rows{grid-template-columns:minmax(0,1fr)}
 body.changes-open.split-horizontal .color-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* v22: Habits 2.0-type plots — tools/legend/scrub, bento cards expand,
+   expanded overlay has no expand button, only ✕ */
+.plot-tools{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+.plot-chip{min-height:var(--chip-h,27px);padding:2px 7px;border:1.5px solid var(--border);border-radius:var(--chip-radius,3px);background:var(--surface);color:var(--ink);font:inherit;font-size:calc(var(--mock-font)*.78);font-weight:700;white-space:nowrap}
+.plot-chip.is-on{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.plot-hint{margin-left:auto;font-size:calc(var(--mock-font)*.7);color:var(--muted);font-style:italic}
+.plot-wrap{position:relative;touch-action:pan-y}
+.plot-wrap .ap-plot{height:auto;aspect-ratio:320/118}
+.plot-cross{position:absolute;top:0;bottom:0;width:1.5px;background:var(--accent);pointer-events:none}
+.plot-read{position:absolute;top:4px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--chip-radius,3px);padding:2px 6px;font-size:calc(var(--mock-font)*.78);white-space:nowrap;pointer-events:none;color:var(--ink)}
+.plot-read span{color:var(--muted)}
+.plot-legend .legend-btn{border:0;background:none;padding:1px 2px;font:inherit;font-size:calc(var(--mock-font)*.74);font-weight:700;color:var(--accent-text);cursor:pointer}
+.plot-legend .legend-btn.is-dim{opacity:.35}
+button.bento-card{font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-width:0}
+.bento-head{display:flex;justify-content:space-between;align-items:center;gap:2px;font-size:calc(var(--mock-font)*.62);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);overflow:hidden;white-space:nowrap}
+.bento-head .expand-ic{font-style:normal;color:var(--muted)}
+.bento-foot{font-size:calc(var(--mock-font)*.66);color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock-expand{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-start;justify-content:center;padding:12px;background:color-mix(in srgb,var(--ink) 45%,transparent);border:0;border-radius:0;overflow-y:auto}
+.mock-expand[hidden]{display:none}
+.mock-expand-panel{background:var(--bg);color:var(--ink);border:1.5px solid var(--border);border-radius:var(--radius);padding:var(--edge-pad);width:min(560px,100%);display:flex;flex-direction:column;gap:var(--row-gap);box-shadow:var(--card-shadow,0 12px 32px rgba(0,0,0,.25))}
+.mock-expand-head{display:flex;align-items:center;gap:6px}
+.mock-expand-head strong{flex:1;font-size:calc(var(--mock-font)*1.1*var(--heading-scale));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mock-expand .ap-plot{aspect-ratio:320/170}
+.mock-expand-close{flex:none}
