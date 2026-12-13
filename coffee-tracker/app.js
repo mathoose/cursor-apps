@@ -92,202 +92,169 @@
       return (x - y) * dir || (a.brand + a.name).localeCompare(b.brand + b.name);
     });
   }
-  var api = { parseCSV: parseCSV, normRows: normRows, buildItems: buildItems, favoriteAlerts: favoriteAlerts, sortItems: sortItems };
+
+  function displayCategory(c){return c==='Cold Brew'?'Coffee':c;}
+  function groupCategories(items){
+    var out=[],seen={};
+    items.filter(function(i){return i.current;}).forEach(function(i){
+      if(!seen[i.category]){seen[i.category]={category:i.category,label:displayCategory(i.category),items:[]};out.push(seen[i.category]);}
+      seen[i.category].items.push(i);
+    });
+    out.forEach(function(g){
+      g.items=sortItems(g.items,'per_oz',true);
+      g.best=g.items[0]||null;
+      g.saleCount=g.items.filter(function(i){return i.onSale;}).length;
+    });
+    return out;
+  }
+  /* Cheapest non-favorites at least as big as the smallest favorite (all sizes if no favorites). */
+  function cheapestNonFav(items,favs,limit){
+    var favItems=items.filter(function(i){return favs[i.id];});
+    var minSize=favItems.length?Math.min.apply(null,favItems.map(function(i){return i.size||0;})):0;
+    return sortItems(items.filter(function(i){return !favs[i.id]&&(i.size||0)>=minSize;}),'per_oz',true).slice(0,limit||4);
+  }
+  var api = { groupCategories: groupCategories, cheapestNonFav: cheapestNonFav, displayCategory: displayCategory, parseCSV: parseCSV, normRows: normRows, buildItems: buildItems, favoriteAlerts: favoriteAlerts, sortItems: sortItems };
   if (typeof module !== 'undefined' && module.exports) { module.exports = api; return; }
 
   /* ---------- UI ---------- */
   var $ = function (id) { return document.getElementById(id); };
-  var state = { items: [], dates: [], sort: 'per_oz', asc: true, favs: {}, chart: null, snapshot: null };
+  var state = { items: [], dates: [], favs: {}, expanded: {}, seeMore: {}, chart: null, snapshot: null, q: '' };
+  var PLACEHOLDERS = [{ category: 'Quest Bars', label: 'Quest bars', items: [], best: null, saleCount: 0, placeholder: true }];
   function money(v) { return v == null ? '—' : '$' + v.toFixed(2); }
   function oz(v) { return v == null ? '—' : (v < 1 ? (v * 100).toFixed(1) + '¢' : '$' + v.toFixed(2)); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function loadFavs() { try { return (JSON.parse(localStorage.getItem(STORE_KEY) || '{}').favorites) || {}; } catch (e) { return {}; } }
-  function saveFavs() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ favorites: state.favs })); } catch (e) {} }
+  function loadState() { try { var d = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); state.favs = d.favorites || {}; state.expanded = d.expanded || {}; } catch (e) { state.favs = {}; state.expanded = {}; } }
+  function saveState() { try { var d = {}; try { d = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {} d.favorites = state.favs; d.expanded = state.expanded; localStorage.setItem(STORE_KEY, JSON.stringify(d)); } catch (e) {} }
   function fmtDate(d) { if (!d) return ''; var p = d.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }); }
   function title(i) { return i.brand + ' ' + i.name; }
-  function link(i, text) { return i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(text) + '</a>' : esc(text); }
-  function thumbHtml(it) {
+  function thumbHtml(it, cls) {
     var local = it.imageLocal || (it.id ? 'data/img/' + it.id + '.jpg' : '');
     var remote = it.image || '';
     var src = local || remote;
-    if (!src) return '<span class="thumb thumb-fallback" aria-hidden="true"></span>';
+    if (!src) return '<span class="thumb thumb-fallback ' + (cls || '') + '" aria-hidden="true"></span>';
     var fb = (local && remote && local !== remote) ? ' data-fallback="' + esc(remote) + '"' : '';
-    return '<img class="thumb" src="' + esc(src) + '" alt="" width="44" height="44" loading="lazy" decoding="async"' + fb + ' onerror="window.__thumbErr&&__thumbErr(this)">';
+    return '<img class="thumb ' + (cls || '') + '" src="' + esc(src) + '" alt="" loading="lazy" decoding="async"' + fb + ' onerror="window.__thumbErr&&__thumbErr(this)">';
   }
   window.__thumbErr = function (img) {
     var next = img.getAttribute('data-fallback');
     if (next) { img.removeAttribute('data-fallback'); img.src = next; return; }
-    img.onerror = null;
-    img.removeAttribute('src');
-    img.classList.add('thumb-fallback');
+    img.onerror = null; img.removeAttribute('src'); img.classList.add('thumb-fallback');
   };
-
+  function starBtn(i) {
+    return '<button class="star' + (state.favs[i.id] ? ' on' : '') + '" data-star="' + esc(i.id) + '" aria-label="Favorite ' + esc(title(i)) + '">' + (state.favs[i.id] ? '★' : '☆') + '</button>';
+  }
+  function cardHtml(i) {
+    return '<div class="pcard" data-open="' + esc(i.id) + '" role="button" tabindex="0">' + starBtn(i) + thumbHtml(i, 'pcard-img') +
+      '<b>' + esc(i.brand) + '</b><span class="pname">' + esc(i.name) + '</span>' +
+      '<span class="pprice">' + money(i.price) + (i.onSale ? ' <s>' + money(i.reg) + '</s>' : '') + '</span>' +
+      '<span class="poz">' + oz(i.per_oz) + '/oz · ' + esc(i.size) + 'oz' + (i.promoEnd ? ' · thru ' + esc(shortDate(i.promoEnd)) : '') + '</span></div>';
+  }
+  function rowHtml(i) {
+    return '<div class="prow" data-open="' + esc(i.id) + '" role="button" tabindex="0">' + thumbHtml(i, 'prow-img') +
+      '<span class="prow-main"><b>' + esc(i.brand) + '</b>' + (i.onSale ? '<span class="badge">SALE</span>' : '') +
+      '<small>' + esc(i.name) + ' · ' + esc(i.size) + 'oz</small></span>' +
+      '<span class="prow-price"><b>' + money(i.price) + '</b><small>' + oz(i.per_oz) + '/oz · low ' + oz(i.low) + '</small></span>' + starBtn(i) + '</div>';
+  }
   function renderBanner() {
     var alerts = favoriteAlerts(state.items, state.favs, state.dates), b = $('favBanner');
     if (!alerts.length) { b.hidden = true; return; }
-    b.innerHTML = '<button class="x" aria-label="Dismiss">×</button><strong>★ ' + alerts.length + ' favorite' + (alerts.length > 1 ? 's have' : ' has') + ' a deal</strong><ul>' +
-      alerts.map(function (a) { return '<li>' + link(a.item, title(a.item)) + ' — ' + money(a.item.price) + ' (' + esc(a.why.join(', ')) + ')</li>'; }).join('') + '</ul>';
+    b.innerHTML = '<button class="x" aria-label="Dismiss">×</button><strong>★ ' + alerts.length + ' favorite deal' + (alerts.length > 1 ? 's' : '') + '</strong> ' +
+      alerts.map(function (a) { return esc(a.item.brand) + ' ' + money(a.item.price) + ' (' + esc(a.why.join(', ')) + ')'; }).join(' · ');
     b.hidden = false;
     b.querySelector('.x').onclick = function () { b.hidden = true; };
   }
   function renderSummary() {
     var cur = state.items.filter(function (i) { return i.current; });
-    var sale = sortItems(cur.filter(function (i) { return i.onSale; }), 'per_oz', true);
+    var sale = cur.filter(function (i) { return i.onSale; });
     var best = sortItems(cur, 'per_oz', true)[0];
     $('summary').innerHTML =
       '<div class="stat"><b>' + sale.length + ' / ' + cur.length + '</b><span>on sale now</span></div>' +
-      '<div class="stat"><b>' + (best ? oz(best.per_oz) : '—') + '</b><span>cheapest per oz' + (best ? ' (' + esc(best.brand) + ')' : '') + '</span></div>';
-    $('saleList').innerHTML = sale.map(function (i) {
-      return '<div class="deal-card">' + thumbHtml(i) + '<b>' + esc(i.brand) + '</b><span class="deal-name">' + esc(i.name) + '</span>' +
-        '<span class="deal-price">' + money(i.sale) + ' <s>' + money(i.reg) + '</s></span>' +
-        '<span class="deal-oz">' + oz(i.per_oz) + '/oz' + (i.promoEnd ? ' · thru ' + esc(shortDate(i.promoEnd)) : '') + '</span></div>';
-    }).join('') || '<p class="note">Nothing on sale today.</p>';
-    renderFavChart();
+      '<div class="stat"><b>' + (best ? oz(best.per_oz) : '—') + '</b><span>cheapest /oz' + (best ? ' · ' + esc(best.brand) : '') + '</span></div>';
   }
-  function renderFavChart() {
-    var el = $('favChart'); if (!el || typeof Chart === 'undefined') return;
-    var favs = state.items.filter(function (i) { return i.current && state.favs[i.id]; });
-    if (!favs.length) favs = sortItems(state.items.filter(function (i) { return i.current; }), 'per_oz', true).slice(0, 5);
-    function lowDays(it, days) {
-      var cutoff = state.dates[Math.max(0, state.dates.length - days)];
-      var vals = it.history.filter(function (h) { return h.date >= cutoff; }).map(function (h) { return h.per_oz * 100; });
-      return vals.length ? Math.min.apply(null, vals) : null;
-    }
-    if (state.favChart) state.favChart.destroy();
-    state.favChart = new Chart(el, { type: 'bar', data: {
-      labels: favs.map(function (i) { return i.brand; }),
-      datasets: [
-        { label: 'Today', data: favs.map(function (i) { return i.per_oz * 100; }), backgroundColor: '#b45309' },
-        { label: 'Low 7d', data: favs.map(function (i) { return lowDays(i, 7); }), backgroundColor: '#f59e0b' },
-        { label: 'Low 14d', data: favs.map(function (i) { return lowDays(i, 14); }), backgroundColor: '#fcd34d' }
-      ] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { boxWidth: 12 } } }, scales: { y: { title: { display: true, text: '¢/oz' } } } } });
+  function matches(i) { return !state.q || (title(i) + ' ' + i.category).toLowerCase().indexOf(state.q) >= 0; }
+  function renderBento() {
+    var groups = groupCategories(state.items);
+    PLACEHOLDERS.forEach(function (p) { if (!groups.some(function (g) { return g.category === p.category; })) groups.push(p); });
+    $('bento').innerHTML = groups.map(function (g) {
+      var open = !!state.expanded[g.category] || (state.q && g.items.some(matches));
+      var head = '<button class="bento-head" data-cat="' + esc(g.category) + '" aria-expanded="' + open + '">' +
+        (g.best ? thumbHtml(g.best, 'bento-img') : '<span class="thumb thumb-fallback bento-img"></span>') +
+        '<span class="bento-title">' + esc(g.label) + '<small>' + (g.placeholder ? 'not tracked yet' : g.items.length + ' tracked') + '</small></span>' +
+        (g.best ? '<span class="bento-best"><b>' + oz(g.best.per_oz) + '/oz</b><small>best · ' + esc(g.best.brand) + '</small></span>' : '') +
+        (g.saleCount ? '<span class="badge">' + g.saleCount + ' sale</span>' : '') +
+        '<span class="chev">' + (open ? '▾' : '▸') + '</span></button>';
+      if (!open) return '<section class="bento">' + head + '</section>';
+      if (g.placeholder) return '<section class="bento open">' + head + '<p class="note pad">Tell me which flavors and I’ll track them here.</p></section>';
+      var favs = g.items.filter(function (i) { return state.favs[i.id] && matches(i); });
+      var cheap = cheapestNonFav(g.items.filter(matches), state.favs, 4);
+      var all = g.items.filter(matches);
+      var body = '<div class="bento-body">' +
+        '<div class="sec-line"><span>★ Favorites</span></div>' +
+        (favs.length ? '<div class="card-row">' + favs.map(cardHtml).join('') + '</div>' : '<p class="note">No favorites yet — ☆ any below.</p>') +
+        '<div class="sec-line"><span>Cheapest same size or larger</span><button class="see-more" data-more="' + esc(g.category) + '">' + (state.seeMore[g.category] ? 'see less' : 'see more') + '</button></div>' +
+        (cheap.length ? '<div class="card-row">' + cheap.map(cardHtml).join('') + '</div>' : '<p class="note">Nothing bigger to compare.</p>') +
+        (state.seeMore[g.category] ? '<div class="sec-line"><span>All ' + esc(g.label) + ' · ' + all.length + '</span></div><div class="plist">' + all.map(rowHtml).join('') + '</div>' : '') +
+        '</div>';
+      return '<section class="bento open">' + head + body + '</section>';
+    }).join('');
   }
-  function renderTable() {
-    var q = $('q').value.trim().toLowerCase(), favOnly = $('favOnly').checked, saleOnly = $('saleOnly').checked;
-    var cat = $('cat') ? $('cat').value : '';
-    var list = sortItems(state.items.filter(function (i) {
-      if (!i.current) return false;
-      if (q && (title(i) + ' ' + i.category).toLowerCase().indexOf(q) < 0) return false;
-      if (favOnly && !state.favs[i.id]) return false;
-      if (saleOnly && !i.onSale) return false;
-      if (cat && i.category !== cat) return false;
-      return true;
-    }), state.sort, state.asc);
-    var cats = categoryOrder(state.items);
-    var grouped = cats.length > 1 && !cat;
-    if (grouped) list = cats.reduce(function (acc, c) { return acc.concat(list.filter(function (i) { return i.category === c; })); }, []);
-    var lastCat = null, html = '';
-    list.forEach(function (i) {
-      if (grouped && i.category !== lastCat) {
-        lastCat = i.category;
-        var n = list.filter(function (x) { return x.category === i.category; }).length;
-        html += '<tr class="group"><td colspan="5">' + esc(i.category) + ' <span class="group-count">(' + n + ')</span></td></tr>';
-      }
-      html += rowHtml(i);
-    });
-    $('tbody').innerHTML = html || '<tr><td colspan="5" class="note">Nothing matches.</td></tr>';
-    markSortHeaders();
-  }
-  /* Categories in snapshot order (Cold Brew first, then Yogurt, ...). */
-  function categoryOrder(items) {
-    var out = [];
-    items.forEach(function (i) { if (i.current && out.indexOf(i.category) < 0) out.push(i.category); });
-    return out;
-  }
-  function fillCategories() {
-    var sel = $('cat');
-    if (!sel) return;
-    var cats = categoryOrder(state.items), keep = sel.value;
-    sel.innerHTML = '<option value="">All categories</option>' + cats.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
-    sel.hidden = cats.length < 2;
-    if (keep && cats.indexOf(keep) >= 0) sel.value = keep;
-  }
-  function rowHtml(i) {
-      var sub = [];
-      if (!/oz/i.test(i.name)) sub.push(i.size + ' fl oz');
-      if (i.type === 'concentrate') sub.push('concentrate' + (i.prep_per_oz != null ? ' · ' + oz(i.prep_per_oz) + '/prepared oz' : ''));
-      if (i.per_cup != null) sub.push(money(i.per_cup) + '/cup');
-      return '<tr>' +
-        '<td><button class="star' + (state.favs[i.id] ? ' on' : '') + '" data-id="' + esc(i.id) + '" aria-label="Favorite ' + esc(title(i)) + '">' + (state.favs[i.id] ? '★' : '☆') + '</button></td>' +
-        '<td class="flavor">' + thumbHtml(i) + '<div class="flavor-text">' + (i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.brand) + '</a>' : '<b>' + esc(i.brand) + '</b>') +
-          (i.onSale ? '<span class="badge">SALE</span>' + (i.promoEnd ? '<span class="badge end">thru ' + esc(shortDate(i.promoEnd)) + '</span>' : '') : '') +
-          '<small>' + esc([i.name].concat(sub).join(' · ')) + '</small></div></td>' +
-        '<td class="num' + (i.onSale ? ' sale' : '') + '">' + money(i.price) + (i.onSale ? '<span class="was">' + money(i.reg) + '</span>' : '') + '</td>' +
-        '<td class="num">' + oz(i.per_oz) + '</td>' +
-        '<td class="num">' + oz(i.low) + '</td></tr>';
-  }
-  function markSortHeaders() {
-    document.querySelectorAll('th[data-sort]').forEach(function (th) {
-      th.classList.toggle('sorted', th.dataset.sort === state.sort);
-      th.classList.toggle('asc', th.dataset.sort === state.sort && state.asc);
-    });
-  }
-  function fillChartPick(prefer) {
-    var items = sortItems(state.items, 'name', true);
-    $('chartPick').innerHTML = items.map(function (i) { return '<option value="' + esc(i.id) + '">' + (state.favs[i.id] ? '★ ' : '') + esc(title(i)) + '</option>'; }).join('');
-    if (prefer) $('chartPick').value = prefer;
-  }
-  function renderChart() {
-    var it = state.items.filter(function (i) { return i.id === $('chartPick').value; })[0];
+  function renderAll() { renderBanner(); renderSummary(); renderBento(); }
+  function openDetail(id) {
+    var it = state.items.filter(function (i) { return i.id === id; })[0];
     if (!it) return;
-    var labels = state.dates, byDate = {};
-    it.history.forEach(function (h) { byDate[h.date] = h; });
-    var note = it.days + ' day' + (it.days > 1 ? 's' : '') + ' of history. Lowest seen ' + oz(it.low) + '/oz.';
-    if (state.dates.length < 2) note += ' The line fills in as daily prices are added.';
-    $('chartNote').textContent = note;
-    if (typeof Chart === 'undefined') { $('chartNote').textContent = 'Chart library did not load. ' + note; return; }
-    var dark = window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
-    var grid = dark ? '#2b303b' : '#e2e8f0', ink = dark ? '#cbd5e1' : '#475569';
-    var cfg = {
-      type: 'line',
-      data: { labels: labels.map(function (d) { return d.slice(5).replace('-', '/'); }), datasets: [
-        { label: 'Price / oz', data: labels.map(function (d) { return byDate[d] ? r4(byDate[d].per_oz) : null; }), borderColor: '#b45309', backgroundColor: '#b45309', borderWidth: 2.5, pointRadius: 4, spanGaps: true, tension: 0.2 },
-        { label: 'Regular / oz', data: labels.map(function (d) { var h = byDate[d]; return h && h.reg != null && h.size ? r4(h.reg / h.size) : null; }), borderColor: '#94a3b8', backgroundColor: '#94a3b8', borderWidth: 1.5, pointRadius: 3, spanGaps: true, borderDash: [4, 4] }
-      ] },
-      options: {
-        responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: 'index', intersect: false },
-        scales: { y: { ticks: { color: ink, callback: function (v) { return oz(Number(v)); } }, grid: { color: grid } }, x: { ticks: { color: ink }, grid: { color: grid } } },
-        plugins: { legend: { labels: { color: ink, boxWidth: 14, font: { size: 11 } } }, tooltip: { callbacks: { label: function (c) { return c.dataset.label + ': ' + oz(Number(c.parsed.y)); } } } }
-      }
-    };
-    if (state.chart) state.chart.destroy();
-    state.chart = new Chart($('chart'), cfg);
+    var sheet = $('sheet');
+    sheet.innerHTML = '<div class="sheet-card" role="dialog" aria-label="' + esc(title(it)) + '">' +
+      '<button class="sheet-x" aria-label="Close">✕</button>' +
+      '<div class="sheet-top">' + thumbHtml(it, 'sheet-img') + '<div><b>' + esc(it.brand) + '</b><span class="pname">' + esc(it.name) + '</span>' +
+      '<span class="pprice">' + money(it.price) + (it.onSale ? ' <s>' + money(it.reg) + '</s>' : '') + ' · ' + oz(it.per_oz) + '/oz</span>' +
+      '<span class="poz">' + esc(it.size) + 'oz · low ' + oz(it.low) + '/oz · ' + it.days + 'd history' + (it.promoEnd ? ' · sale thru ' + esc(shortDate(it.promoEnd)) : '') + '</span>' +
+      '<span class="sheet-actions">' + starBtn(it) + (it.url ? '<a class="acme" href="' + esc(it.url) + '" target="_blank" rel="noopener">Acme ↗</a>' : '') + '</span></div></div>' +
+      '<div class="chart-box"><canvas id="histChart"></canvas></div>' +
+      '<div class="hist-list">' + it.history.slice().reverse().slice(0, 8).map(function (h) {
+        return '<span>' + esc(shortDate(h.date)) + ' <b>' + money(h.price) + '</b> ' + oz(h.per_oz) + '/oz</span>';
+      }).join('') + '</div></div>';
+    sheet.hidden = false;
+    sheet.querySelector('.sheet-x').onclick = closeDetail;
+    sheet.onclick = function (e) { if (e.target === sheet) closeDetail(); };
+    var star = sheet.querySelector('[data-star]');
+    if (star) star.onclick = function () { toggleFav(id); openDetail(id); };
+    drawHistory(it);
   }
+  function closeDetail() { $('sheet').hidden = true; if (state.chart) { state.chart.destroy(); state.chart = null; } }
+  function drawHistory(it) {
+    var el = $('histChart'); if (!el || typeof Chart === 'undefined') return;
+    var byDate = {}; it.history.forEach(function (h) { byDate[h.date] = h; });
+    if (state.chart) state.chart.destroy();
+    state.chart = new Chart(el, { type: 'line', data: { labels: state.dates.map(function (d) { return d.slice(5).replace('-', '/'); }),
+      datasets: [{ label: '¢/oz', data: state.dates.map(function (d) { return byDate[d] ? Math.round(byDate[d].per_oz * 1000) / 10 : null; }),
+        borderColor: '#b45309', backgroundColor: '#b45309', borderWidth: 2.5, pointRadius: 4, spanGaps: true, tension: 0.2 }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } } } });
+  }
+  function toggleFav(id) { if (state.favs[id]) delete state.favs[id]; else state.favs[id] = true; saveState(); renderAll(); }
   function wire() {
-    ['q', 'favOnly', 'saleOnly', 'cat'].filter(function (id) { return $(id); }).forEach(function (id) { $(id).addEventListener('input', renderTable); $(id).addEventListener('change', renderTable); });
-    document.querySelectorAll('th[data-sort]').forEach(function (th) {
-      th.addEventListener('click', function () {
-        var k = th.dataset.sort;
-        if (state.sort === k) state.asc = !state.asc; else { state.sort = k; state.asc = true; }
-        renderTable();
-      });
+    $('q').addEventListener('input', function () { state.q = $('q').value.trim().toLowerCase(); renderBento(); });
+    $('bento').addEventListener('click', function (e) {
+      var star = e.target.closest('[data-star]');
+      if (star) { e.stopPropagation(); toggleFav(star.dataset.star); return; }
+      var more = e.target.closest('[data-more]');
+      if (more) { state.seeMore[more.dataset.more] = !state.seeMore[more.dataset.more]; renderBento(); return; }
+      var head = e.target.closest('[data-cat]');
+      if (head) { var c = head.dataset.cat; state.expanded[c] = !state.expanded[c]; saveState(); renderBento(); return; }
+      var open = e.target.closest('[data-open]');
+      if (open) openDetail(open.dataset.open);
     });
-    $('tbody').addEventListener('click', function (e) {
-      var b = e.target.closest('.star');
-      if (!b) return;
-      var id = b.dataset.id;
-      if (state.favs[id]) delete state.favs[id]; else state.favs[id] = true;
-      saveFavs();
-      var keep = $('chartPick').value;
-      renderTable(); renderBanner(); fillChartPick(keep);
-    });
-    $('chartPick').addEventListener('change', renderChart);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeDetail(); });
   }
   function fetchText(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.text(); }); }
   function init() {
-    state.favs = loadFavs();
-    wire();
+    loadState(); wire();
     Promise.all([fetchText('data/prices.csv'), fetchText('data/snapshot.json').then(JSON.parse).catch(function () { return null; })])
       .then(function (res) {
         state.snapshot = res[1];
         var built = buildItems(normRows(parseCSV(res[0])), res[1]);
         state.items = built.items; state.dates = built.dates;
         $('asOf').textContent = 'prices as of ' + fmtDate(built.latestDate);
-        fillCategories();
-        renderBanner(); renderSummary(); renderTable();
-        var fav = state.items.filter(function (i) { return state.favs[i.id]; })[0];
-        fillChartPick((fav || sortItems(state.items, 'per_oz', true)[0] || {}).id);
-        renderChart();
+        renderAll();
       })
       .catch(function (err) { $('error').hidden = false; $('error').textContent = 'Could not load prices: ' + err.message; $('asOf').textContent = ''; });
   }

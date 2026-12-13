@@ -90,3 +90,45 @@ tr.group .group-count { font-weight: 500; opacity: .75; }
 .deal-price{font-weight:800;color:#b45309}.deal-price s{color:#9a8b7d;font-weight:400}
 .deal-oz{font-size:.8rem}
 details.note-card summary{font-weight:700;cursor:pointer}
+
+/* v5 bento */
+.wrap{padding:8px 8px 48px}.card{border-radius:8px;padding:8px;margin-bottom:8px}
+#q{width:100%;margin-bottom:8px;min-height:36px;border-radius:8px}
+.bento{background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:6px;overflow:hidden}
+.bento-head{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-height:52px}
+.bento-img{width:40px;height:40px}
+.bento-title{flex:1;font-weight:800;font-size:1rem;display:flex;flex-direction:column;line-height:1.15}
+.bento-title small,.bento-best small{color:var(--muted);font-weight:500;font-size:.72rem}
+.bento-best{display:flex;flex-direction:column;text-align:right;line-height:1.15}
+.chev{color:var(--muted);font-size:1rem}
+.bento-body{padding:0 8px 8px;border-top:1px solid var(--line)}
+.sec-line{display:flex;align-items:center;justify-content:space-between;margin:8px 0 4px;font-weight:700;font-size:.85rem}
+.see-more{background:none;border:1px solid var(--line);border-radius:6px;color:var(--mid);font:inherit;font-size:.75rem;font-weight:700;padding:2px 8px;cursor:pointer}
+.card-row{display:flex;gap:6px;overflow-x:auto;padding:2px;scroll-snap-type:x mandatory}
+.pcard{position:relative;min-width:118px;max-width:118px;scroll-snap-align:start;border:1px solid var(--line);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:2px;background:#fff;color:#0f172a;cursor:pointer}
+.pcard b{color:#0f172a;font-size:.85rem}
+.pcard .star{position:absolute;top:0;right:0;min-width:32px;min-height:32px}
+.pcard-img{width:56px;height:56px;margin:auto}
+.pname{font-size:.74rem;color:#475569;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pprice{font-weight:800;color:#b45309;font-size:.9rem}.pprice s{color:#64748b;font-weight:400}
+.poz{font-size:.72rem;color:#475569}
+.plist{display:flex;flex-direction:column}
+.prow{display:flex;align-items:center;gap:8px;padding:5px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.prow-img{width:36px;height:36px}
+.prow-main{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.prow-main small{color:var(--muted);font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow-price{display:flex;flex-direction:column;text-align:right;line-height:1.2}
+.prow-price small{color:var(--muted);font-size:.7rem}
+.prow .star{min-width:32px;min-height:36px}
+.note.pad{padding:0 8px 8px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet-card{position:relative;background:var(--card);color:var(--ink);width:100%;max-width:560px;max-height:88dvh;overflow:auto;border-radius:12px 12px 0 0;padding:12px}
+.sheet-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer;z-index:2}
+.sheet-top{display:flex;gap:10px}.sheet-top>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.sheet-img{width:84px;height:84px}
+.sheet .pname{color:var(--muted)}.sheet .poz{color:var(--muted)}
+.sheet-actions{display:flex;align-items:center;gap:8px}
+.acme{font-weight:700;color:var(--mid)}
+.chart-box{height:200px;margin-top:10px}
+.hist-list{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:.78rem;color:var(--muted)}

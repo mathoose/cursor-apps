@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "title": "Grocery Prices v5",
+   "project": "Grocery Prices",
+   "tags": [
+    "app",
+    "coffee-tracker"
+   ],
+   "status": "v5",
+   "summary": "Bento category rows: favorites, cheapest same/larger, see more, price history",
+   "link": "../coffee-tracker/",
+   "icon": "../coffee-tracker/app-icon.png"
+  },
+  {
+   "date": "2026-12-13",
    "title": "Habit Journal v98",
    "project": "Habit Journal",
    "tags": [

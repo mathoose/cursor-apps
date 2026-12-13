@@ -12,7 +12,7 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -29,59 +29,19 @@
     <div id="favBanner" class="banner" hidden></div>
     <div id="error" class="banner banner-error" hidden></div>
 
-    <section class="card hero">
-      <div id="summary" class="summary"></div>
-      <div id="saleList" class="deal-row"></div>
-    </section>
-    <section class="card">
-      <h2>★ Favorites · ¢/oz</h2>
-      <div class="chart-box"><canvas id="favChart"></canvas></div>
-      <p class="note">Today vs low 7d vs low 14d</p>
-    </section>
-
-    <section class="card">
-      <h2>All products</h2>
-      <div class="filters">
-        <input type="search" id="q" placeholder="Search brand, name or category…" autocomplete="off" />
-        <label class="chk"><input type="checkbox" id="favOnly" /> ★ only</label>
-        <label class="chk"><input type="checkbox" id="saleOnly" /> On sale</label>
-        <select id="cat" aria-label="Category"><option value="">All categories</option></select>
-      </div>
-      
-      <div class="table-scroll">
-        <table id="tbl">
-          <thead>
-            <tr>
-              <th class="star-col" aria-label="Favorite">★</th>
-              <th data-sort="name">Product</th>
-              <th data-sort="price" class="num">Price</th>
-              <th data-sort="per_oz" class="num">/oz</th>
-              <th data-sort="low" class="num">Low /oz</th>
-            </tr>
-          </thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
-      
-    </section>
-
-    <section class="card">
-      <h2>Price per oz over time</h2>
-      <label class="field">Product
-        <select id="chartPick"></select>
-      </label>
-      <div class="chart-box"><canvas id="chart"></canvas></div>
-      <p class="note" id="chartNote"></p>
-    </section>
+    <section class="card hero"><div id="summary" class="summary"></div></section>
+    <input type="search" id="q" placeholder="Search…" autocomplete="off" aria-label="Search products" />
+    <div id="bento"></div>
 
     <details class="card note-card"><summary>About these prices</summary>
       <p class="note">Acme online prices (banner-wide, not a Snyder Ave shelf read). Some items may be missing. Sale ends from Acme promo data.</p>
     </details>
-  </main>
+    </main>
+  <div id="sheet" class="sheet" hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
