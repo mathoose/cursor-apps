@@ -69,7 +69,7 @@ for (const key of ['habits:plot', 'habits:bento', 'habits:rows', 'dates:map', 'j
   const sec = mk('div', null, 'mock-sec', skin); sec.dataset.mock = key; sec.dataset.mockLabel = key;
   mk('div', null, 'mock-sec-head', sec);
 }
-mk('div', 'commentList'); mk('div', 'themeRow');
+mk('div', 'commentList'); mk('div', 'revisionSlider'); mk('div', 'themeRow');
 mk('input', 'themeName'); mk('form', 'themeForm'); mk('button', 'themeRename'); mk('button', 'themeDelete');
 mk('button', 'starterPrev'); mk('button', 'starterNext'); mk('span', 'starterCount');
 const grid = mk('div', 'starterGrid', 'starter-grid'); mk('div', 'starterDots');
@@ -103,7 +103,12 @@ const legacy = {
     { id: 'a1', name: 'Arcade - sage', savedAt: '2026-12-11T00:00:00Z', ...bumble, accent: 'green', hallmark: 'arcade', type: 'condensed' },
     { id: 'b1', name: 'Bumble bee', savedAt: '2026-12-11T01:00:00Z', ...bumble }
   ],
-  comments: { 'habits:plot': { fav: true, text: 'keep MA lines', style: 'Bumble bee' } },
+  comments: { /* exact v25 screenshot state: 5 live comments left after migration */
+    'dates:rows': { fav: true, text: '', style: 'Hum', updatedAt: '2026-12-13T12:24:50.630Z' },
+    'habits:grid': { fav: false, text: 'This calendar sucks. No details give, no month labels or days.', style: 'Hum', updatedAt: '2026-12-13T16:00:00.000Z' },
+    'jot:board': { fav: true, text: '', style: 'Hum', updatedAt: '2026-12-13T14:11:52.520Z' },
+    'jot:categories': { fav: true, text: 'Very nice, tight, collapsed and expanding. Love dragging the post it’s in.', style: 'Hum', updatedAt: '2026-12-13T14:14:28.986Z' },
+    'printer:drawer': { fav: false, text: 'I like the current view of the drawer designer best.', style: 'Hum', updatedAt: '2026-12-13T12:48:08.180Z' } },
   layoutFavs: [], layoutViewFavs: [], layoutView: 'scroll', layoutData: 'habits'
 };
 const store = { 'style-lab-v1': JSON.stringify(legacy) };
@@ -159,7 +164,7 @@ assert.equal(skin.style.props['--edge-pad'], '11px', 'slider drives --edge-pad')
 const saved = JSON.parse(store['style-lab-v1']);
 assert.equal(saved.current.edgePad, 11, 'edgePad persisted in current');
 assert.equal(saved.looks.length, 2, 'saved styles preserved in storage');
-assert.equal(saved.comments['habits:plot'].text, 'keep MA lines', 'comment preserved');
+assert.equal(saved.comments['jot:categories'].fav, true, 'screenshot comment preserved');
 // starter paging: next page still 12, different first tile
 const firstBefore = grid.children[0].dataset.starter;
 byId.starterNext.click();
@@ -264,3 +269,14 @@ assert.equal(R.state.comments['steps:gauge'].revisionId, rev.id, 'live comment r
 rev.reviewed = true;
 assert.ok(!R.queue().some(r => r.id === rev.id), 'reviewed leaves slider');
 console.log('style-lab v25 revisions dom ok');
+
+// v26 regression: screenshot state — slider must render on FIRST render, all 13 listed
+const sliderHtml = byId.revisionSlider.innerHTML;
+assert.ok(sliderHtml.includes('rev-card') && sliderHtml.includes('THEN') && sliderHtml.includes('NOW'), 'revision slider card renders on load');
+assert.ok(sliderHtml.includes('1 / 13'), 'slider counter 1/13: ' + sliderHtml.slice(-200));
+assert.ok(sliderHtml.includes('Update comment') && sliderHtml.includes('Show reviewed') && sliderHtml.includes('Reset reviewed'), 'update + show/reset visible');
+const listHtml = byId.commentList.innerHTML;
+assert.ok(listHtml.includes('My comments · 13 · 6 ♥'), 'all 13 comments, 6 hearts: ' + listHtml.slice(0, 80));
+assert.ok((listHtml.match(/changed — awaiting/g) || []).length >= 7, 'changed awaiting status rows');
+assert.ok(listHtml.includes('habits:bento') && listHtml.includes('dates:slider') && listHtml.includes('grocery:chart'), 'cleared comments still listed');
+console.log('style-lab v26 revisions screenshot-state ok');

@@ -572,6 +572,7 @@
   var hallUI = { genre: "editorial", page: 0 };
 
   var REVISION_SEED = [{"id": "rev-2026-12-13-habits-rows", "section": "habits:rows", "label": "Daily rows", "date": "2026-12-13", "style": "Custom · Custom", "fav": false, "text": "", "commentUpdatedAt": "2026-12-13T04:59:24.825Z", "changed": false, "changes": ["No change — kept as-is"], "then": "Push-ups · 20 +5 / Squats · 5 +5", "now": "Same tight daily rows", "reviewed": false, "history": [], "updatedAt": "2026-12-13T04:59:24.825Z"}, {"id": "rev-2026-12-13-habits-bento", "section": "habits:bento", "label": "Bento · all graphs at once", "date": "2026-12-13", "style": "Hum", "fav": true, "text": "This is like ideal. So much information. Next level would be having a small graph builder so you can view the data any way you want and arrange thes grid.", "commentUpdatedAt": "2026-12-13T12:24:30.893Z", "changed": true, "changes": ["Habits 2.0 v10: + Graph builder on Bento", "⇅ Arrange: move ◀▶, half/full width, persisted"], "then": "Bento minis, no builder / arrange", "now": "+ Graph builder · ⇅ Arrange · bento minis", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:24:30.893Z"}, {"id": "rev-2026-12-13-dates-slider", "section": "dates:slider", "label": "Slider card", "date": "2026-12-13", "style": "Hum", "fav": true, "text": "Love this, there’s space to add a tight “happy hour now [time] [menu link]” in one row. If I press it should open to an expanded card with previous comments, the location on the map. If it’s close to a place we’ve been to before it can say “near xyz” on first open and second open on card view.", "commentUpdatedAt": "2026-12-13T12:29:15.422Z", "changed": true, "changes": ["Coffee v59: 🍻 Happy hour now row + menu link", "Press → expanded notes/map", "📍 Near visited place: 1st press banner, 2nd opens that card"], "then": "Slider card, no happy-hour row", "now": "🍻 Happy hour now 4–6 · menu ↗ · 📍 Near …", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:29:15.422Z"}, {"id": "rev-2026-12-13-dates-rows", "section": "dates:rows", "label": "Place rows", "date": "2026-12-13", "style": "Hum", "fav": true, "text": "", "commentUpdatedAt": "2026-12-13T12:24:50.630Z", "changed": false, "changes": ["No change — ♥ kept"], "then": "Place rows", "now": "Same place rows ♥", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:24:50.630Z"}, {"id": "rev-2026-12-13-grocery-favorites", "section": "grocery:favorites", "label": "Favorites rows", "date": "2026-12-13", "style": "Hum", "fav": true, "text": "Keep in mind there’s more space on the row for things like current price.", "commentUpdatedAt": "2026-12-13T12:30:02.275Z", "changed": true, "changes": ["Grocery v6: current price prominent right", "Reg price struck through on sale, ¢/oz + low beneath"], "then": "Favorite row, price buried in small text", "now": "Quest bars ★        $2.49  41¢/oz", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:30:02.275Z"}, {"id": "rev-2026-12-13-grocery-deals", "section": "grocery:deals", "label": "Deal cards", "date": "2026-12-13", "style": "Hum", "fav": false, "text": "I’d say the cards can be smaller and I can fit 2 rows of 6 items. Just the photo with a corner box of the current price color coordinated to the price green for low and red for high relative cost.", "commentUpdatedAt": "2026-12-13T12:31:04.884Z", "changed": true, "changes": ["Grocery v6: 6-across × 2-row photo grid", "Corner price green low → red high (¢/oz vs median)"], "then": "Big deal cards, 3 across", "now": "▦▦▦▦▦▦ photos · corner $ green/red", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:31:04.884Z"}, {"id": "rev-2026-12-13-grocery-chart", "section": "grocery:chart", "label": "¢/oz chart", "date": "2026-12-13", "style": "Hum", "fav": false, "text": "Plot is uglies than the habits 2.0. I’d take the habits 2.0 with the pop up bubble and highlighting feature of original habits app.", "commentUpdatedAt": "2026-12-13T12:31:42.870Z", "changed": true, "changes": ["Grocery v6: Habits-style scrub", "Popup bubble date/price + crosshair highlight"], "then": "Plain plot, no scrub bubble", "now": "Scrub → bubble $ · dashed crosshair ●", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:31:42.870Z"}, {"id": "rev-2026-12-13-steps-gauge", "section": "steps:gauge", "label": "Big number + gauge", "date": "2026-12-13", "style": "Hum", "fav": false, "text": "This can be much tighter. Steps repeated so redundant. Instead put trophy or sad face next to number.", "commentUpdatedAt": "2026-12-13T12:47:38.936Z", "changed": true, "changes": ["Steps v28: tighter gauge", "🏆/😢 next to number, redundant “steps” labels removed"], "then": "37,719 steps / steps repeated / gauge", "now": "🏆 37,719 · gauge · need/day", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:47:38.936Z"}, {"id": "rev-2026-12-13-printer-drawer", "section": "printer:drawer", "label": "Drawer designer", "date": "2026-12-13", "style": "Hum", "fav": false, "text": "I like the current view of the drawer designer best.", "commentUpdatedAt": "2026-12-13T12:48:08.180Z", "changed": false, "changes": ["No change — you liked current view"], "then": "Drawer designer", "now": "Same drawer designer", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:48:08.180Z"}, {"id": "rev-2026-12-13-jot-board", "section": "jot:board", "label": "Post-its · 3 across", "date": "2026-12-13", "style": "Hum", "fav": true, "text": "", "commentUpdatedAt": "2026-12-13T14:11:52.520Z", "changed": false, "changes": ["No change — ♥ kept"], "then": "Post-its 3 across", "now": "Same post-its ♥", "reviewed": false, "history": [], "updatedAt": "2026-12-13T14:11:52.520Z"}, {"id": "rev-2026-12-13-jot-categories", "section": "jot:categories", "label": "Categories", "date": "2026-12-13", "style": "Hum", "fav": true, "text": "Very nice, tight, collapsed and expanding. Love dragging the post it’s in.", "commentUpdatedAt": "2026-12-13T14:14:28.986Z", "changed": false, "changes": ["No change — ♥ kept, drag post-its in"], "then": "Categories ▾ collapsed", "now": "Same categories ♥ drag in", "reviewed": false, "history": [], "updatedAt": "2026-12-13T14:14:28.986Z"}, {"id": "rev-2026-12-13-habits-grid", "section": "habits:grid", "label": "Contribution grid", "date": "2026-12-13", "style": "Hum", "fav": false, "text": "This calendar sucks. No details give, no month labels or days.", "commentUpdatedAt": "2026-12-13T14:24:55.223Z", "changed": true, "changes": ["Style Lab v24: month + S–S day labels", "Tap cell date/value detail, Less→More legend"], "then": "Grid squares, no month/day labels", "now": "Oct Nov Dec · S M T W T F S · tap cell", "reviewed": false, "history": [], "updatedAt": "2026-12-13T14:24:55.223Z"}, {"id": "rev-2026-12-13-habits-plot", "section": "habits:plot", "label": "Habits 2.0 plot", "date": "2026-12-13", "style": "Hum", "fav": false, "text": "Y axis text isn’t great. I like the habit apps graphs better.", "commentUpdatedAt": "2026-12-13T14:25:48.923Z", "changed": true, "changes": ["Style Lab v24: clean Y ticks 0/10k/20k, 0–100%", "Tabular labels, gutter fits, toggles independent"], "then": "Y-axis text cramped / messy", "now": "0 · 10k · 20k · 30k clean axis", "reviewed": false, "history": [], "updatedAt": "2026-12-13T14:25:48.923Z"}];
+  var revIndex = 0, revShowReviewed = false; /* v26: init before first render() (was line ~1864, after render at ~1110 -> queue[undefined] threw, empty slider) */
   var state = load();
   var _revBefore = JSON.stringify(state.comments || {});
   state.revisions = cleanRevisions(state.revisions);
@@ -1860,8 +1861,7 @@
     }).join("\n");
   }
 
-  /* v25: revision review — old comments move to history on changed sections */
-  var revIndex = 0, revShowReviewed = false;
+  /* v25/v26: revision review — old comments move to history on changed sections */
   function cleanRevisions(src) {
     var byId = {};
     (Array.isArray(src) ? src : []).forEach(function (r) {
@@ -1879,7 +1879,14 @@
         updatedAt: String(r.updatedAt || "")
       };
     });
-    REVISION_SEED.forEach(function (seed) { if (!byId[seed.id]) byId[seed.id] = JSON.parse(JSON.stringify(seed)); });
+    REVISION_SEED.forEach(function (seed) {
+      if (!byId[seed.id]) { byId[seed.id] = JSON.parse(JSON.stringify(seed)); return; }
+      var r = byId[seed.id];
+      if (seed.fav && !r.history.length && r.text === seed.text) r.fav = true; /* never lose a heart */
+      if (!r.changes.length) r.changes = seed.changes.slice();
+      if (!r.then) r.then = seed.then; if (!r.now) r.now = seed.now;
+      if (!r.label || r.label === r.section) r.label = seed.label;
+    });
     return REVISION_SEED.map(function(seed){return byId[seed.id];}).concat(Object.keys(byId).filter(function(id){return !REVISION_SEED.some(function(x){return x.id===id;});}).map(function(id){return byId[id];}));
   }
   function migrateRevisionComments(comments, revisions) {
@@ -1903,9 +1910,11 @@
   }
   function renderRevisions() {
     var host = document.getElementById("revisionSlider"); if (!host) return;
+    if (!Array.isArray(state.revisions) || state.revisions.length < REVISION_SEED.length) state.revisions = cleanRevisions(state.revisions);
+    if (typeof revIndex !== "number" || !isFinite(revIndex)) revIndex = 0;
     var queue = revisionQueue(), total = (state.revisions || []).length;
     var done = (state.revisions || []).filter(function(r){return r.reviewed;}).length;
-    if (revIndex >= queue.length) revIndex = Math.max(0, queue.length - 1);
+    revIndex = Math.min(Math.max(0, revIndex), Math.max(0, queue.length - 1));
     if (!queue.length) {
       host.innerHTML = '<div class="rev-empty">✓ All ' + total + ' revisions reviewed</div>' +
         '<div class="rev-bar"><button type="button" data-rev-act="show">Show reviewed</button><span>' + done + ' / ' + total + ' reviewed</span><button type="button" data-rev-act="reset">Reset</button></div>';
@@ -1930,6 +1939,7 @@
       '<div class="rev-subbar"><button type="button" data-rev-act="show">' + (revShowReviewed ? 'Hide reviewed' : 'Show reviewed') + '</button><button type="button" data-rev-act="reset">Reset reviewed</button></div>';
     bindRevisionBar(host);
     var card = host.querySelector(".rev-card"), x0 = null;
+    if (!card) return;
     card.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, {passive:true});
     card.addEventListener("touchend", function(e){
       if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
@@ -1979,10 +1989,33 @@
     });
     var list = document.getElementById("commentList");
     if (list) {
-      var keys = Object.keys(state.comments || {}).filter(function (k) { var c = state.comments[k]; return c && (c.fav || c.text); });
-      list.innerHTML = keys.length ? "<b>My comments</b>" + keys.sort().map(function (k) {
+      /* v26: ALL comments incl. changed-section ones held in revisions —
+         clearing them from live comments must not look like they were lost. */
+      var esc2 = function (x) { return String(x || "").replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
+      var seen = {}, rows = [];
+      (state.revisions || []).forEach(function (r) {
+        seen[r.section] = 1;
+        var c = (state.comments || {})[r.section];
+        var status, fav, text;
+        if (c && (c.fav || c.text) && String(c.updatedAt || "") > String(r.commentUpdatedAt || "")) {
+          status = r.history && r.history.length ? "updated ✓ · old in revision history" : "current";
+          fav = !!c.fav || !!r.fav; text = c.text || r.text;
+        } else if (r.changed) {
+          status = "changed — awaiting your update in Revisions ↑";
+          fav = !!r.fav; text = r.text;
+        } else {
+          status = "current"; fav = !!r.fav || !!(c && c.fav); text = (c && c.text) || r.text;
+        }
+        rows.push({ k: r.section, fav: fav, text: text, status: status });
+      });
+      Object.keys(state.comments || {}).sort().forEach(function (k) {
         var c = state.comments[k];
-        return "<span>" + k.replace(/</g, "&lt;") + (c.fav ? " ♥" : "") + (c.text ? ": " + c.text.replace(/</g, "&lt;") : "") + "</span>";
+        if (!seen[k] && c && (c.fav || c.text)) rows.push({ k: k, fav: !!c.fav, text: c.text, status: "current" });
+      });
+      var hearts = rows.filter(function (x) { return x.fav; }).length;
+      list.innerHTML = rows.length ? "<b>My comments · " + rows.length + " · " + hearts + " ♥</b>" + rows.map(function (x) {
+        return "<span>" + esc2(x.k) + (x.fav ? " ♥" : "") + (x.text ? ": " + esc2(x.text) : "") +
+          ' <em class="comment-status">' + esc2(x.status) + "</em></span>";
       }).join("") : "";
     }
   }

@@ -2045,3 +2045,6 @@ button.bento-card{font:inherit;color:var(--ink);text-align:left;cursor:pointer;m
 .rev-bar{position:sticky;bottom:0;background:var(--surface,#fff);border:1px solid var(--border,#ccc);padding:5px;margin-top:6px}
 .rev-bar span{flex:1;text-align:center;font-size:.78rem}.rev-empty{padding:22px;text-align:center;font-weight:800}
 @media(max-width:360px){.rev-then-now{grid-template-columns:1fr 1fr}.rev-head{flex-wrap:wrap}}
+
+/* v26 */
+.comment-status{font-style:normal;font-size:.68rem;opacity:.65;white-space:nowrap}
