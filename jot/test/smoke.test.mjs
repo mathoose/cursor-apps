@@ -5,7 +5,7 @@ const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const logic = readFileSync(new URL('../logic.js', import.meta.url), 'utf8');
 // version + cache bust
-assert(html.includes('jot-v11') && html.includes('styles.css?v=11') && html.includes('app.js?v=11') && html.includes('logic.js?v=11'));
+assert(html.includes('jot-v12') && html.includes('styles.css?v=12') && html.includes('app.js?v=12') && html.includes('logic.js?v=12'));
 // navigation traps: every sheet has backdrop + always-visible ✕, Esc wired, Done footers sticky
 assert.equal((html.match(/sheet-backdrop/g) || []).length, 4);
 assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 4);
@@ -107,3 +107,11 @@ for (const w of [320, 390]) {
   assert(w - 16 - 24 - 32 - 12 > 220, `prev line text room with grab btn at ${w}`);
 }
 console.log('jot v11 smoke ok');
+
+// v12 drag reorder placeholder + arrows fallback, tap/scroll preserved
+assert(app.includes('drag-placeholder') && css.includes('.drag-placeholder'), 'live placeholder gap');
+assert(app.includes('reorderNote') && app.includes('data-grid-folder'), 'drop position wired');
+assert(app.includes('Earlier') && app.includes('nudgeNote'), 'expanded sheet arrows fallback');
+assert(app.includes('HOLD_MS') && app.includes('HOLD_SLOP'), 'hold to lift, swipe still scrolls');
+assert(logic.includes('sortOrder') && logic.includes('reorderNote'), 'persisted sortOrder');
+console.log('jot v12 smoke ok');

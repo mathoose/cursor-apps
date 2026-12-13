@@ -172,10 +172,28 @@
         closeNote: cleanCloseNote(n.closeNote),
         closeHistory: cleanCloseHistory(n.closeHistory),
         priority: cleanPriority(n.priority),
+        sortOrder: typeof n.sortOrder === "number" && isFinite(n.sortOrder) ? n.sortOrder : null,
         createdAt: createdAt,
         updatedAt: isoOrNull(n.updatedAt) || createdAt,
       }));
     });
+
+    // v12 order: legacy notes (no sortOrder) keep their array order within
+    // their group; notes with a saved order keep it, gaps filled after.
+    (function () {
+      var groups = {};
+      notes.forEach(function (n) {
+        var key = (n.folderId || "") + "|" + (n.closedAt ? "c" : "o");
+        (groups[key] = groups[key] || []).push(n);
+      });
+      Object.keys(groups).forEach(function (key) {
+        var g = groups[key];
+        var max = 0;
+        g.forEach(function (n) { if (n.sortOrder != null && n.sortOrder > max) max = n.sortOrder; });
+        var next = g.some(function (n) { return n.sortOrder != null; }) ? max + 1000 : 1000;
+        g.forEach(function (n) { if (n.sortOrder == null) { n.sortOrder = next; next += 1000; } });
+      });
+    })();
 
     var items = [];
     var itemIds = {};
@@ -326,7 +344,7 @@
       if (scope !== "all" && entry.categoryId !== scope) return;
       groups[cleanPriority(entry.priority)].push(entry);
     }
-    state.notes.forEach(function (n) {
+    (scope.indexOf("folder:") === 0 ? sortedNotes(state.notes) : state.notes).forEach(function (n) {
       if (n.closedAt) return;
       var folder = n.folderId && n.folderId !== TODO_FOLDER_ID ? findFolder(state, n.folderId) : null;
       push({
@@ -674,6 +692,13 @@
       closeNote: null,
       closeHistory: [],
       priority: cleanPriority(opts.priority),
+      sortOrder: (function () {
+        var min = 0;
+        state.notes.forEach(function (n) {
+          if ((n.folderId || null) === validFolderId(state, opts.folderId) && !n.closedAt && typeof n.sortOrder === "number" && n.sortOrder < min) min = n.sortOrder;
+        });
+        return min - 1000;
+      })(),
       createdAt: now,
       updatedAt: now,
     };
@@ -698,15 +723,65 @@
     return changed ? assign({}, state, { notes: notes }) : state;
   }
 
+  function sortedNotes(notes) {
+    return notes.map(function (n, i) { return { n: n, i: i }; })
+      .sort(function (a, b) {
+        var ao = typeof a.n.sortOrder === "number" ? a.n.sortOrder : 0;
+        var bo = typeof b.n.sortOrder === "number" ? b.n.sortOrder : 0;
+        return ao - bo || a.i - b.i;
+      }).map(function (x) { return x.n; });
+  }
   /** Files a sticky in a folder, or takes it out when folderId is empty. It lands first in its new place. */
   function moveNote(state, id, folderId) {
+    return reorderNote(state, id, folderId, "__first__");
+  }
+  /**
+   * v12: place a sticky in a group (folderId, or null = loose board) at an
+   * exact position: before beforeId, "__first__" for the top, or null/omitted
+   * for the end. The whole target group is renumbered so order is stable and
+   * exportable; other groups keep their order untouched.
+   */
+  function reorderNote(state, id, folderId, beforeId) {
     var note = findNote(state, id);
-    if (!note) return state;
+    if (!note || note.closedAt) return state;
     var target = validFolderId(state, folderId);
-    if (note.folderId === target) return state;
-    var moved = assign({}, note, { folderId: target });
-    var rest = state.notes.filter(function (n) { return n.id !== id; });
-    return assign({}, state, { notes: [moved].concat(rest) });
+    if (beforeId === "__first__" && (note.folderId || null) === target) return state;
+    var group = sortedNotes(state.notes.filter(function (n) {
+      return n.id !== id && !n.closedAt && (n.folderId || null) === target;
+    }));
+    var at = group.length;
+    if (beforeId === "__first__") at = 0;
+    else if (beforeId) {
+      for (var i = 0; i < group.length; i++) if (group[i].id === beforeId) { at = i; break; }
+    }
+    group.splice(at, 0, note);
+    var order = {};
+    group.forEach(function (n, i) { order[n.id] = (i + 1) * 1000; });
+    var changed = false;
+    var notes = state.notes.map(function (n) {
+      if (!(n.id in order)) return n;
+      var folder = n.id === id ? target : n.folderId;
+      if (n.sortOrder === order[n.id] && (n.folderId || null) === folder) return n;
+      changed = true;
+      return assign({}, n, { folderId: folder, sortOrder: order[n.id] });
+    });
+    if (!changed) return state;
+    // Keep the moved sticky first in the array too (newest-color + legacy readers).
+    notes.sort(function (a, b) { return (a.id === id ? -1 : 0) - (b.id === id ? -1 : 0); });
+    return assign({}, state, { notes: notes });
+  }
+  /** Fallback arrows: swap with the neighbour in the same open group. dir -1 earlier, +1 later. */
+  function nudgeNote(state, id, dir) {
+    var note = findNote(state, id);
+    if (!note || note.closedAt) return state;
+    var group = notesIn(state, note.folderId, false);
+    var i = -1;
+    group.forEach(function (n, j) { if (n.id === id) i = j; });
+    var j = i + (dir < 0 ? -1 : 1);
+    if (i < 0 || j < 0 || j >= group.length) return state;
+    // Moving later = land before the note after the neighbour (or at the end).
+    var beforeId = dir < 0 ? group[j].id : (group[j + 1] ? group[j + 1].id : null);
+    return reorderNote(state, id, note.folderId, beforeId);
   }
 
   function takeNote(state, id) {
@@ -727,12 +802,12 @@
 
   function notesIn(state, folderId, closed) {
     var target = folderId || null;
-    return state.notes.filter(function (n) {
+    return sortedNotes(state.notes.filter(function (n) {
       if ((n.folderId || null) !== target) return false;
       if (closed === true) return !!n.closedAt;
       if (closed === false) return !n.closedAt;
       return true;
-    });
+    }));
   }
   function closeNote(state, id, now, noteText) {
     var note = findNote(state, id);
@@ -760,12 +835,9 @@
   function setNotePriority(state, id, priority, now) {
     return updateNote(state, id, { priority: priority }, now);
   }
-  /** Open to-dos, highest priority first, board order within a priority. */
+  /** Open to-dos in board order (v12: the order he dragged them into). */
   function todoNotes(state) {
-    return notesIn(state, TODO_FOLDER_ID, false)
-      .map(function (n, i) { return { n: n, i: i }; })
-      .sort(function (a, b) { return cleanPriority(b.n.priority) - cleanPriority(a.n.priority) || a.i - b.i; })
-      .map(function (x) { return x.n; });
+    return notesIn(state, TODO_FOLDER_ID, false);
   }
 
   function addFolder(state, opts) {
@@ -809,10 +881,20 @@
     state.folders.forEach(function (f, i) { if (f.id === id) index = i; });
     if (index < 0) return { state: state, folder: null, index: -1, noteIds: [] };
     var noteIds = [];
+    var sortOrders = {};
+    var seq = 0;
     var notes = state.notes.map(function (n) {
       if (n.folderId !== id) return n;
       noteIds.push(n.id);
+      sortOrders[n.id] = n.sortOrder;
       return assign({}, n, { folderId: null });
+    });
+    // Loose group renumbered in array order so freed stickies keep their spots.
+    notes = notes.map(function (n) {
+      if (n.closedAt || n.folderId) return n;
+      if (!(n.id in sortOrders)) sortOrders[n.id] = n.sortOrder;
+      seq += 1000;
+      return n.sortOrder === seq ? n : assign({}, n, { sortOrder: seq });
     });
     var folders = state.folders.filter(function (f) { return f.id !== id; });
     return {
@@ -820,6 +902,7 @@
       folder: state.folders[index],
       index: index,
       noteIds: noteIds,
+      sortOrders: sortOrders,
     };
   }
 
@@ -831,7 +914,9 @@
     var back = {};
     (snapshot.noteIds || []).forEach(function (noteId) { back[noteId] = true; });
     var notes = state.notes.map(function (n) {
-      return back[n.id] && !n.folderId ? assign({}, n, { folderId: snapshot.folder.id }) : n;
+      if (back[n.id] && !n.folderId) return assign({}, n, { folderId: snapshot.folder.id, sortOrder: snapshot.sortOrders && n.id in snapshot.sortOrders ? snapshot.sortOrders[n.id] : n.sortOrder });
+      if (!n.folderId && snapshot.sortOrders && n.id in snapshot.sortOrders) return assign({}, n, { sortOrder: snapshot.sortOrders[n.id] });
+      return n;
     });
     return assign({}, state, { folders: folders, notes: notes });
   }
@@ -1247,6 +1332,9 @@
     addNote: addNote,
     updateNote: updateNote,
     moveNote: moveNote,
+    reorderNote: reorderNote,
+    nudgeNote: nudgeNote,
+    sortedNotes: sortedNotes,
     takeNote: takeNote,
     restoreNote: restoreNote,
     notesIn: notesIn,

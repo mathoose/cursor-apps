@@ -502,16 +502,16 @@ var b = J.emptyState();
 b = J.addNote(b, { id: "b1", text: "loose", now: t0 });
 b = J.addNote(b, { id: "b2", text: "do low", folderId: "todo", priority: 1, now: t0 });
 b = J.addNote(b, { id: "b3", text: "do high", folderId: J.TODO_FOLDER_ID, priority: 3, now: t0 });
-assert.deepStrictEqual(J.todoNotes(b).map(function (n) { return n.id; }), ["b3", "b2"], "to-dos sort by priority");
+assert.deepStrictEqual(J.todoNotes(b).map(function (n) { return n.id; }), ["b3", "b2"], "to-dos in board order (newest first, v12 drag order)");
 assert.strictEqual(J.addFolder(b, { id: "fx", name: "To do", now: t0 }), b, "To do is built in, not a new folder");
 b = J.moveNote(b, "b1", "todo");
 assert.strictEqual(J.findNote(b, "b1").folderId, "todo", "drag/move into To do");
 b = J.closeNote(b, "b3", t0);
-assert.deepStrictEqual(J.todoNotes(b).map(function (n) { return n.id; }), ["b2", "b1"], "closed to-do leaves open list");
+assert.deepStrictEqual(J.todoNotes(b).map(function (n) { return n.id; }), ["b1", "b2"], "closed to-do leaves open list, board order kept");
 assert.deepStrictEqual(J.notesIn(b, "todo", true).map(function (n) { return n.id; }), ["b3"], "closed dropdown source");
 assert.deepStrictEqual(J.notesIn(b, "todo", false).length, 2);
 b = J.reopenNote(b, "b3", t0);
-assert.strictEqual(J.todoNotes(b)[0].id, "b3", "reopen returns to to-do");
+assert.strictEqual(J.todoNotes(b)[0].id, "b1", "reopen returns to to-do in board order");
 assert.strictEqual(J.removeFolder(b, "todo").folder, null, "built-in To do cannot be deleted");
 var legacy = J.normalizeState({ folders: [{ id: "old", name: "To-Do" }], notes: [{ id: "ln", text: "old todo", folderId: "old" }, { id: "lc", text: "done", folderId: null, closedAt: t0 }] });
 assert.strictEqual(legacy.folders.length, 0);
@@ -646,3 +646,25 @@ var legacyList = J.normalizeState({ lists: [{ id: 7, name: "Old", mystery: 1 }],
 assert.strictEqual(legacyList.lists[0].archivedAt, null, "pre-v11 list active by default");
 assert.strictEqual(legacyList.lists[0].mystery, 1, "unknown list fields preserved");
 console.log("jot v11 logic ok");
+
+// v12 drag reorder within group: legacy migration, exact position, cross-group, nudge, todo/matrix order
+var legacyOrder = J.normalizeState({ notes: [
+  { id: "a", text: "walk", folderId: "todo" }, { id: "b", text: "Bathroom", folderId: "todo" },
+  { id: "c", text: "event", folderId: "todo" }, { id: "d", text: "loose" },
+], folders: [] });
+assert.deepStrictEqual(J.todoNotes(legacyOrder).map(function (n) { return n.id; }), ["a", "b", "c"], "legacy no sortOrder keeps array order");
+var movedEnd = J.reorderNote(legacyOrder, "a", "todo", null);
+assert.deepStrictEqual(J.todoNotes(movedEnd).map(function (n) { return n.id; }), ["b", "c", "a"], "drag to end");
+var movedBefore = J.reorderNote(movedEnd, "a", "todo", "c");
+assert.deepStrictEqual(J.todoNotes(movedBefore).map(function (n) { return n.id; }), ["b", "a", "c"], "drop before target");
+var cross = J.reorderNote(movedBefore, "b", null, "d");
+assert.deepStrictEqual(J.notesIn(cross, null, false).map(function (n) { return n.id; }), ["b", "d"], "cross-group inserts at position");
+assert.deepStrictEqual(J.todoNotes(cross).map(function (n) { return n.id; }), ["a", "c"], "source group order kept");
+var nudged = J.nudgeNote(cross, "c", -1);
+assert.deepStrictEqual(J.todoNotes(nudged).map(function (n) { return n.id; }), ["c", "a"], "nudge earlier swaps");
+assert.deepStrictEqual(J.todoNotes(J.nudgeNote(nudged, "c", 1)).map(function (n) { return n.id; }), ["a", "c"], "nudge later swaps back");
+assert.strictEqual(J.nudgeNote(nudged, "c", -1), nudged, "nudge at edge no-op");
+var roundOrder = J.normalizeState(JSON.parse(JSON.stringify(movedBefore)));
+assert.deepStrictEqual(J.todoNotes(roundOrder).map(function (n) { return n.id; }), ["b", "a", "c"], "sortOrder round-trips export/import");
+assert.deepStrictEqual(J.matrixEntries(movedBefore, "folder:todo")[0].map(function (e) { return e.id; }), ["b", "a", "c"], "matrix stable in board order");
+console.log("jot v12 logic ok");

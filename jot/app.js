@@ -633,8 +633,8 @@
     ]);
   }
 
-  function stickyGrid(notes) {
-    var grid = h("div", { class: "sticky-grid" });
+  function stickyGrid(notes, folderId) {
+    var grid = h("div", { class: "sticky-grid", "data-grid-folder": folderId || "" });
     notes.forEach(function (note) { grid.appendChild(stickyCard(note)); });
     return grid;
   }
@@ -683,7 +683,7 @@
       ]),
     ];
     if (open) {
-      if (openNotes.length) children.push(stickyGrid(openNotes));
+      if (openNotes.length) children.push(stickyGrid(openNotes, id));
       children.push(closedDropdown(id || "loose", closed));
     }
     return h("div", { class: "folder" + (open ? " open" : "") + (isTodo ? " folder-todo" : ""), "data-folder": id, "data-drop": "folder:" + id }, children);
@@ -742,7 +742,7 @@
     if (!loose.length && !looseClosed.length) {
       // No standalone caption row: the hint rides in the Categories header.
     } else {
-      if (loose.length) box.appendChild(stickyGrid(loose));
+      if (loose.length) box.appendChild(stickyGrid(loose, null));
       var looseClosedEl = closedDropdown("loose", looseClosed);
       if (looseClosedEl) box.appendChild(looseClosedEl);
     }
@@ -1547,6 +1547,13 @@
       priRow.appendChild(chip);
     });
     body.appendChild(priRow);
+    if (!note.closedAt) {
+      body.appendChild(h("p", { class: "sheet-label", text: "Order in group" }));
+      var ordRow = h("div", { class: "chip-row" });
+      ordRow.appendChild(sheetChip("◀ Earlier", "nudge", { dir: "-1" }, false, "data-nsheet"));
+      ordRow.appendChild(sheetChip("Later ▶", "nudge", { dir: "1" }, false, "data-nsheet"));
+      body.appendChild(ordRow);
+    }
     if (note.closedAt || note.closeNote || (note.closeHistory && note.closeHistory.length)) {
       body.appendChild(h("label", { class: "sheet-label", for: "closeNoteText", text: "Close-out note" + (note.closedAt ? " · closed " + shortDate(note.closedAt) : "") }));
       var closeField = h("textarea", { id: "closeNoteText", rows: "2", maxlength: "4000", placeholder: "Leave a note (optional)…" });
@@ -1593,6 +1600,10 @@
         break;
       case "priority":
         commit(L.setNotePriority(state, noteId, Number(el.getAttribute("data-priority")), new Date()));
+        renderNoteSheet();
+        break;
+      case "nudge":
+        commit(L.nudgeNote(state, noteId, Number(el.getAttribute("data-dir"))));
         renderNoteSheet();
         break;
       case "close-note":
@@ -1658,7 +1669,7 @@
     if (note.folderId) row.appendChild(h("div", { class: "drop-chip", "data-drop": "loose" }, [h("span", { text: "Board" })]));
     row.appendChild(h("div", { class: "drop-chip drop-new", "data-drop": "new-folder" }, [h("span", { text: "+ New category" })]));
     return h("div", { class: "drop-tray " + (fingerY > window.innerHeight * 0.55 ? "at-top" : "at-bottom"), id: "dropTray" }, [
-      h("p", { class: "drop-title", text: "Drop it in a category" }),
+      h("p", { class: "drop-title", text: "Drop on a sticky to reorder · or a category" }),
       row,
     ]);
   }
@@ -1694,6 +1705,14 @@
     drag.offX = p.x - rect.left;
     drag.offY = p.y - rect.top;
     drag.over = null;
+    drag.place = null;
+    drag.placeholder = null;
+    if (note && ui.view === "notes") {
+      var ph = document.createElement("div");
+      ph.className = "sticky drag-placeholder";
+      ph.style.height = rect.height + "px";
+      drag.placeholder = ph;
+    }
     moveDrag(p.x, p.y);
     // The sticky rises to sit just above the finger, so the folder under the finger stays in view.
     ghost.getBoundingClientRect();
@@ -1704,6 +1723,42 @@
   function moveDrag(x, y) {
     drag.ghost.style.transform = "translate(" + Math.round(x - drag.offX) + "px, " + Math.round(y - drag.offY) + "px) rotate(4deg)";
     var under = document.elementFromPoint(x, y);
+    // v12 live placeholder: hovering a sticky (or its grid) shows the gap
+    // where the dragged sticky will land, before/after by finger position.
+    if (drag.placeholder && drag.kind === "note") {
+      var cardEl = under ? under.closest(".sticky[data-note]") : null;
+      var gridEl = under ? under.closest(".sticky-grid") : null;
+      var place = null;
+      if (cardEl && cardEl !== drag.card && gridEl) {
+        var r = cardEl.getBoundingClientRect();
+        var after = (y > r.top + r.height * 0.66) || (y > r.top + r.height / 3 && x > r.left + r.width / 2);
+        place = { folderId: gridEl.getAttribute("data-grid-folder") || null, beforeId: null, el: cardEl, after: after };
+        if (!after) place.beforeId = cardEl.getAttribute("data-note");
+        else {
+          var sib = cardEl.nextElementSibling;
+          while (sib && !sib.classList.contains("sticky")) sib = sib.nextElementSibling;
+          place.beforeId = sib && sib !== drag.card ? sib.getAttribute("data-note") : null;
+          if (sib === drag.card) {
+            var sib2 = sib.nextElementSibling;
+            place.beforeId = sib2 ? sib2.getAttribute("data-note") : null;
+          }
+        }
+      } else if (gridEl) {
+        place = { folderId: gridEl.getAttribute("data-grid-folder") || null, beforeId: null, el: null, after: true, grid: gridEl };
+      }
+      var key = place ? (place.folderId || "") + "|" + (place.beforeId || "end") : "";
+      if (key !== drag.placeKey) {
+        drag.placeKey = key;
+        drag.place = place;
+        if (drag.placeholder.parentNode) drag.placeholder.parentNode.removeChild(drag.placeholder);
+        if (place && place.el) place.el.parentNode.insertBefore(drag.placeholder, place.after ? place.el.nextSibling : place.el);
+        else if (place && place.grid) place.grid.appendChild(drag.placeholder);
+      }
+      if (place) {
+        if (drag.over) { drag.over.classList.remove("drop-over"); drag.over = null; }
+        return;
+      }
+    }
     var target = under ? under.closest("[data-drop]") : null;
     if (target === drag.over) return;
     if (drag.over) drag.over.classList.remove("drop-over");
@@ -1712,6 +1767,11 @@
   }
 
   function endDrag(drop) {
+    var place = drop ? drag.place : null;
+    if (drag.placeholder && drag.placeholder.parentNode) drag.placeholder.parentNode.removeChild(drag.placeholder);
+    drag.placeholder = null;
+    drag.place = null;
+    drag.placeKey = "";
     var target = drop && drag.over ? drag.over.getAttribute("data-drop") : null;
     var noteId = drag.id;
     var kind = drag.kind;
@@ -1727,6 +1787,12 @@
     drag.card = null;
     drag.quietUntil = Date.now() + 300;
     if (drag.stale) render();
+    if (place && kind === "note") {
+      var before = L.findNote(state, noteId);
+      commit(L.reorderNote(state, noteId, place.folderId, place.beforeId));
+      if (before && (before.folderId || null) !== (place.folderId || null)) toast("Moved · in position");
+      return;
+    }
     if (!target) return;
     if (target.indexOf("q:") === 0) {
       setImportance(noteId, Number(target.slice(2)), kind);

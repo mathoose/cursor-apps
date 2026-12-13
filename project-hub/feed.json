@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "title": "Jot v12: drag reorder within group",
+      "project": "jot",
+      "tags": [
+        "app",
+        "jot"
+      ],
+      "status": "v12",
+      "summary": "Hold-drag a sticky within its category (or into another at an exact spot) with a live dashed placeholder showing before/after position. Order persists as sortOrder in storage/export, To do rows follow board order, Matrix stays stable, and the expanded sheet has Earlier/Later arrows as a tap fallback. Tap still opens, swipe still scrolls.",
+      "link": "https://mathoose.github.io/cursor-apps/jot/",
+      "icon": "jot/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
       "title": "Habits 2.0 v12: Bento units + daily yes/no rows",
       "project": "habits-2",
       "tags": [
