@@ -1009,6 +1009,42 @@ a.pill { text-decoration: none; }
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Search hits that are still in review. Grey box stays off the title. */
+#home-list .home-row.is-unconfirmed {
+  position: relative;
+  padding-right: 96px;
+}
+#home-list .home-row.is-unconfirmed .name-text {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+.not-confirmed {
+  display: inline-block;
+  padding: 1px 4px;
+  border: 1px solid #a8a29e;
+  border-radius: 4px;
+  background: #e7e5e4;
+  color: #1c1917;
+  font-size: 0.62rem;
+  font-weight: 750;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+#home-list .home-row .not-confirmed {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+.not-confirmed-row {
+  display: flex;
+  justify-content: flex-end;
+  margin: 8px 0 0;
+}
+.detail-review { margin: 0 0 10px; }
+#detail-kinds .not-confirmed { font-size: 0.68rem; }
 .home-scroll-map {
   height: 210px;
   margin: 0 0 10px;
@@ -2338,4 +2374,8 @@ body.on-map:has(.screen-map.here-open) .app-version-footer { display: none; }
 #detail-close { flex: 0 0 auto; min-height: 36px; font-weight: 850; }
 @media (max-width: 390px) {
   .hh-now-row, .near-row, .detail-near { font-size: 0.75rem; padding-left: 6px; padding-right: 6px; }
+  #home-list .home-row.is-unconfirmed { padding-right: 88px; }
+  #home-list .home-row.is-unconfirmed .kind-emojis { margin-left: 4px; }
+  #home-list .home-row .not-confirmed { font-size: 0.58rem; top: 5px; right: 5px; }
+  .detail-review button { min-height: 44px; font-size: 0.88rem; padding: 0 6px; }
 }

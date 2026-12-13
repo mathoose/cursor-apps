@@ -16219,5 +16219,49 @@
     "end": "7:00 PM"
    }
   }
+ },
+ {
+  "name": "Sacred Vice Brewing",
+  "id": "sacred-vice-brewing",
+  "address": "120 W Berks St, Philadelphia, PA 19122",
+  "neighborhood": "Kensington",
+  "lat": 39.978847,
+  "lng": -75.135736,
+  "cuisine": "Brewery & vinyl bar",
+  "website": "https://sacredvice.com/location/berks-street/",
+  "hours": {
+   "Monday": {
+    "open": "4:00 PM",
+    "close": "10:00 PM"
+   },
+   "Wednesday": {
+    "open": "4:00 PM",
+    "close": "10:00 PM"
+   },
+   "Thursday": {
+    "open": "4:00 PM",
+    "close": "11:00 PM"
+   },
+   "Friday": {
+    "open": "4:00 PM",
+    "close": "12:00 AM"
+   },
+   "Saturday": {
+    "open": "12:00 PM",
+    "close": "12:00 AM"
+   },
+   "Sunday": {
+    "open": "12:00 PM",
+    "close": "9:00 PM"
+   }
+  },
+  "hoursSource": "official-site",
+  "hoursNote": "Closed Tuesdays. Mon/Wed 4–10pm · Thu 4–11pm · Fri 4pm–midnight · Sat noon–midnight · Sun noon–9pm (sacredvice.com / Untappd)",
+  "description": "From TikTok \"The Philly 30-ish Bar Guide\" (@jazzmmena): an artisan brewery that feels like an upscale neighborhood bar, with cocktails, right off the Berks stop. Cozy spot for a weekday chill or a weekend with friends, great staff; games, movies or TV projected on the wall; also a vinyl bar with an intimate feel and a great record variety; feels like a friend's place and a neighborhood staple.",
+  "source": "tiktok",
+  "tiktok": "https://www.tiktok.com/@jazzmmena/photo/7704716834494319903",
+  "verified": "2026-12-13",
+  "review": "pending",
+  "reviewId": "sacred-vice-brewing@39.9788,-75.1357"
  }
 ]

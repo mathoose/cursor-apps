@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v59 · Dec 13, 2026 -->
+<!-- build: coffee-drinks-map-v60 · Dec 13, 2026 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=43" />
+  <link rel="stylesheet" href="styles.css?v=44" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -492,6 +492,11 @@
         <button type="button" class="text-btn" id="detail-close" aria-label="Close expanded card">✕ Close</button>
       </div>
       <div class="tag-row" id="detail-kinds"></div>
+      <div class="review-actions detail-review" id="detail-review" hidden>
+        <button type="button" data-detail-decision="skip">Skip</button>
+        <button type="button" data-detail-decision="maybe">Maybe</button>
+        <button type="button" class="review-add" data-detail-decision="add">Add</button>
+      </div>
       <p class="detail-meta" id="detail-meta"></p>
       <div class="detail-near" id="detail-near" hidden></div>
       <div class="detail-comments" id="detail-comments"></div>
@@ -609,7 +614,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=49" defer></script>
+  <script src="app.js?v=50" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

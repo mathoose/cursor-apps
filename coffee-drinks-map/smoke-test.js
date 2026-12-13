@@ -13,7 +13,11 @@ if(fails){console.error(fails+" failed");process.exit(1)}console.log("All smoke 
 
 /* ---- v59 slider: happy-hour-now row, near-visited, expanded card ---- */
 const css=fs.readFileSync(path.join(dir,"styles.css"),"utf8");
-check("v59 build + cache busts",html.includes("coffee-drinks-map-v59")&&html.includes("app.js?v=49")&&html.includes("styles.css?v=43")&&app.includes("coffee-drinks-map v59"));
+check("v60 build + cache busts",html.includes("coffee-drinks-map-v60")&&html.includes("app.js?v=50")&&html.includes("styles.css?v=44")&&app.includes("coffee-drinks-map v60"));
+check("search includes unconfirmed pending, not skips",app.includes("function searchPlaces()")&&app.includes("search ? searchPlaces() : allPlaces")&&app.includes("if (!search && !hasCoords(p)) return false")&&app.includes("decision === 'skip'")&&app.includes("Not confirmed")&&html.includes('id="detail-review"')&&html.includes('data-detail-decision="add"'));
+const drinks=JSON.parse(fs.readFileSync(path.join(dir,"drinks.json"),"utf8"));
+const sacred=drinks.find(d=>d.id==="sacred-vice-brewing");
+check("Sacred Vice pending with TikTok source",!!sacred&&sacred.review==="pending"&&sacred.tiktok==="https://www.tiktok.com/@jazzmmena/photo/7704716834494319903"&&sacred.neighborhood==="Kensington"&&sacred.reviewId==="sacred-vice-brewing@39.9788,-75.1357");
 check("localStorage keys preserved",["coffee-drinks-review-v1","coffee-drinks-personal-v1","coffee-drinks-marks-v1","coffee-drinks-slider-v1"].every(k=>app.includes(k)));
 check("expanded sheet: near + comments + x close",html.includes('id="detail-near"')&&html.includes('id="detail-comments"')&&html.includes("✕ Close"));
 check("sheet Esc + backdrop close",app.includes("e.key !== 'Escape'")&&app.includes("e.target.id === 'detail-overlay') closeDetail()"));

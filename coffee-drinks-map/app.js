@@ -1,4 +1,4 @@
-/* coffee-drinks-map v59 · Dec 13, 2026 */
+/* coffee-drinks-map v60 · Dec 13, 2026 */
 (function () {
   'use strict';
 
@@ -713,6 +713,32 @@
     return p.review !== 'pending' || reviewDecision(p) === 'add';
   }
 
+  /* Pending until Add. Skip and permanently closed stay out of search too. */
+  function isUnconfirmedPlace(p) {
+    return !!(p && p.review === 'pending' && reviewDecision(p) !== 'add');
+  }
+
+  function searchPlaces() {
+    var decisions = loadReview();
+    var seen = {};
+    var pool = allPlaces.slice();
+    pool.forEach(function (p) { seen[reviewIdOf(p)] = true; });
+    catalogPlaces.forEach(function (p) {
+      var id = reviewIdOf(p);
+      if (seen[id] || p.closed === 'permanently' || p.review !== 'pending') return;
+      var row = decisions[id];
+      var decision = row && row.decision || '';
+      if (decision === 'skip' || decision === 'add') return;
+      seen[id] = true;
+      pool.push(p);
+    });
+    return pool;
+  }
+
+  function notConfirmedHtml() {
+    return '<span class="not-confirmed">Not confirmed</span>';
+  }
+
   function applyReviewFilter() {
     allPlaces = catalogPlaces.filter(isLivePlace);
     hhRestaurants = allPlaces.filter(hasSchedule);
@@ -1221,10 +1247,19 @@
     var name = place.name || 'Place';
     detailPlace = place;
     $('detail-name').textContent = name;
-    $('detail-kinds').innerHTML = kindTagsHtml(place) +
+    var unconfirmed = isUnconfirmedPlace(place);
+    $('detail-kinds').innerHTML = (unconfirmed ? notConfirmedHtml() : '') +
+      kindTagsHtml(place) +
       (cuisineLabel(place) ? '<span class="tag tag-plain">' + escapeHtml(cuisineLabel(place)) + '</span>' : '') +
       (place.loose ? '<span class="tag tag-plain">Not on the map</span>' : '') +
       (place.closed ? '<span class="tag tag-plain">' + (place.closed === 'permanently' ? 'Permanently closed' : 'Temporarily closed') + '</span>' : '');
+    var reviewRow = $('detail-review');
+    if (reviewRow) {
+      reviewRow.hidden = !unconfirmed;
+      reviewRow.querySelectorAll('[data-detail-decision]').forEach(function (btn) {
+        btn.classList.toggle('on', btn.getAttribute('data-detail-decision') === reviewDecision(place));
+      });
+    }
     var metaText = [canonicalNeighborhood(place.neighborhood), place.address, place.priceLevel].filter(Boolean).join(' · ');
     var addrUrl = appleMapsUrl(place, name);
     $('detail-meta').innerHTML = escapeHtml(metaText) + (addrUrl ? ' <a class="addr-pin" href="' + addrUrl + '" target="_blank" rel="noopener" title="Open in Apple Maps" aria-label="Open in Apple Maps">📍</a>' : '');
@@ -2318,14 +2353,14 @@
 
   function renderHomeList() {
     var search = (($('home-search') && $('home-search').value) || '').trim().toLowerCase();
-    var list = allPlaces.filter(function (p) {
-      if (!hasCoords(p)) return false;
+    var list = (search ? searchPlaces() : allPlaces).filter(function (p) {
+      if (!search && !hasCoords(p)) return false;
       if (search && !matchesPlaceSearch(p, search)) return false;
       if (homeFilter === 'coffee') return !!p.kinds.coffee;
       if (homeFilter === 'food') return !!p.kinds.food;
       if (homeFilter === 'drinks') return !!p.kinds.drinks;
       if (homeFilter === 'near') {
-        if (!homeFix) return false;
+        if (!homeFix || !hasCoords(p)) return false;
         return PhillyWalkMap.haversineMeters(homeFix.lat, homeFix.lng, p.lat, p.lng) <= 20 * PhillyWalkMap.WALK_M_PER_MIN;
       }
       if (homeFilter === 'been') return hasBeen(p);
@@ -2339,14 +2374,25 @@
       var tags = quickTags(p);
       return on.every(function (k) { return tags[k]; });
     });
-    if (homeFix) {
-      list.forEach(function (p) {
+    list.forEach(function (p) {
+      if (homeFix && hasCoords(p)) {
         p._walk = Math.max(1, Math.round(PhillyWalkMap.haversineMeters(homeFix.lat, homeFix.lng, p.lat, p.lng) / PhillyWalkMap.WALK_M_PER_MIN));
-      });
-      list.sort(function (a, b) { return a._walk - b._walk || a.name.localeCompare(b.name); });
-    } else {
-      list.sort(function (a, b) { return a.name.localeCompare(b.name); });
-    }
+      } else {
+        delete p._walk;
+      }
+    });
+    list.sort(function (a, b) {
+      if (search) {
+        var pendingRank = (isUnconfirmedPlace(a) ? 1 : 0) - (isUnconfirmedPlace(b) ? 1 : 0);
+        if (pendingRank) return pendingRank;
+      }
+      if (homeFix) {
+        var aw = a._walk == null ? 1e9 : a._walk;
+        var bw = b._walk == null ? 1e9 : b._walk;
+        return aw - bw || a.name.localeCompare(b.name);
+      }
+      return a.name.localeCompare(b.name);
+    });
     var labels = {
       open: 'Open now',
       hhnow: 'Happy hour now',
@@ -2392,7 +2438,9 @@
       var hood = canonicalNeighborhood(p.neighborhood);
       if (hood) meta.push(hood);
       var color = hhNow(p) ? COLOR_HH_NOW : pinColorByHours(p);
-      return '<button type="button" class="place-card home-row" data-home-idx="' + i + '">' +
+      var unconfirmed = isUnconfirmedPlace(p);
+      return '<button type="button" class="place-card home-row' + (unconfirmed ? ' is-unconfirmed' : '') + '" data-home-idx="' + i + '">' +
+        (unconfirmed ? notConfirmedHtml() : '') +
         '<span class="name"><span class="dot" style="background:' + color + '"></span>' +
         '<span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) +
         kindEmojiHtml(p) + '</span>' +
@@ -2471,6 +2519,7 @@
   }
   function sliderCardHtml(p) {
     var hood = canonicalNeighborhood(p.neighborhood);
+    var unconfirmed = isUnconfirmedPlace(p);
     var status = hhNow(p) ? '' : (hoursOpenStatus(p) === 'open' ? '🟢 Open' : (hoursOpenStatus(p) === 'closed' ? '🔴 Closed' : ''));
     var tags = quickTags(p);
     var tagHtml = [['savory', '🧂 Savory'], ['sweet', '🍰 Sweet'], ['sitdown', '🪑 Sit down'], ['takeout', '🥡 Take out']]
@@ -2480,6 +2529,7 @@
       '<div class="hood-photo">' + hoodTileStyle(p) + '<span class="hood-pin">📍</span>' +
       (hood ? '<span class="hood-badge">' + escapeHtml(hood) + '</span>' : '') +
       '<span class="hood-emoji">' + menuEmoji(p) + '</span></div>' +
+      (unconfirmed ? '<div class="not-confirmed-row">' + notConfirmedHtml() + '</div>' : '') +
       '<h2>' + escapeHtml(p.name) + '</h2>' +
       '<p class="review-meta">' + escapeHtml([status, cuisineLabel(p) ? menuEmoji(p) + ' ' + cuisineLabel(p) : '', hood, p.address].filter(Boolean).join(' · ')) + '</p>' +
       hhNowRowHtml(p) + nearRowHtml(p) +
@@ -4471,6 +4521,15 @@
       openSchedule(currentScreen === 'screen-eat' ? 'screen-eat' : 'screen-home');
     });
     $('detail-close').addEventListener('click', closeDetail);
+    var detailReview = $('detail-review');
+    if (detailReview) {
+      detailReview.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-detail-decision]');
+        if (!btn || !detailPlace) return;
+        setReviewDecision(detailPlace, btn.getAttribute('data-detail-decision'));
+        openDetail(detailPlace);
+      });
+    }
     $('detail-note').addEventListener('input', function (e) {
       if (!detailPlace) return;
       savePersonal(detailPlace, { note: e.target.value });
@@ -5090,7 +5149,7 @@
   function loadCatalog() {
     return Promise.all([
       fetch('coffee.json?v=10').then(function (r) { return r.ok ? r.json() : []; }),
-      fetch('drinks.json?v=19').then(function (r) { return r.ok ? r.json() : []; }),
+      fetch('drinks.json?v=20').then(function (r) { return r.ok ? r.json() : []; }),
       fetch('food.json?v=21').then(function (r) { return r.ok ? r.json() : []; })
     ]).then(function (triple) {
       /* Drinks first, then coffee, then food: when one place is in two files, the hand-placed pin wins. */
