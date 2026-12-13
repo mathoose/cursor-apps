@@ -10,6 +10,7 @@
     { id: "recommended", label: "Recommended" },
     { id: "saved", label: "Saved" },
     { id: "listening", label: "🎧 Listening" },
+    { id: "reading", label: "📖 Reading" },
   ];
   var OTHER = { graeber: true, gramsci: true, parenti: true };
   var OTHER_ORDER = ["graeber", "gramsci", "parenti"];
@@ -25,6 +26,7 @@
   var shelf = "all";
   var openId = "";
   var sheetId = "";
+  var shelfEdit = false;
 
   var main = document.getElementById("main");
   var chips = document.getElementById("chips");
@@ -74,6 +76,28 @@
     }
     var listenBtn = event.target.closest("[data-listening]");
     if (listenBtn) { toggleListening(listenBtn.getAttribute("data-listening")); return; }
+    var readBtn = event.target.closest("[data-reading]");
+    if (readBtn) { toggleReading(readBtn.getAttribute("data-reading")); return; }
+    var doneBtn = event.target.closest("[data-read]");
+    if (doneBtn) { toggleRead(doneBtn.getAttribute("data-read")); return; }
+    if (event.target.closest("[data-shelf-edit]")) { shelfEdit = !shelfEdit; render(); return; }
+    if (event.target.closest("[data-add-row]")) { addShelfRow(); return; }
+    var addDiv = event.target.closest("[data-add-divider]");
+    if (addDiv) { addShelfDivider(addDiv.getAttribute("data-add-divider")); return; }
+    var delRow = event.target.closest("[data-del-row]");
+    if (delRow) { deleteShelfRow(delRow.getAttribute("data-del-row")); return; }
+    var delSeg = event.target.closest("[data-del-seg]");
+    if (delSeg) { deleteShelfSegment(delSeg.getAttribute("data-del-seg")); return; }
+    var addCat = event.target.closest("[data-add-catalog]");
+    if (addCat) { addToShelf(addCat.getAttribute("data-add-catalog")); return; }
+    if (event.target.closest("[data-add-manual]")) { addManualBook(); return; }
+    var spine = event.target.closest("[data-spine]");
+    if (spine) {
+      spine.classList.add("is-pulled");
+      var sid = spine.getAttribute("data-spine");
+      setTimeout(function () { openSheet(sid); }, 260);
+      return;
+    }
     var sheetBtn = event.target.closest("[data-sheet]");
     if (sheetBtn) { openSheet(sheetBtn.getAttribute("data-sheet")); return; }
     var opener = event.target.closest("[data-save]") ? null : event.target.closest("[data-open]");
@@ -118,6 +142,17 @@
     if (event.target.closest(".sheet-backdrop") || event.target.closest("[data-close-sheet]")) { closeSheet(); return; }
     var listenBtn = event.target.closest("[data-listening]");
     if (listenBtn) { toggleListening(listenBtn.getAttribute("data-listening")); return; }
+    var readBtn = event.target.closest("[data-reading]");
+    if (readBtn) { toggleReading(readBtn.getAttribute("data-reading")); return; }
+    var doneBtn = event.target.closest("[data-read]");
+    if (doneBtn) { toggleRead(doneBtn.getAttribute("data-read")); return; }
+    var moveBtn = event.target.closest("[data-move-book]");
+    if (moveBtn) {
+      var sel = sheetRoot.querySelector("[data-move-target]");
+      if (sel && sel.value) moveBookToSegment(moveBtn.getAttribute("data-move-book"), sel.value);
+      return;
+    }
+    if (event.target.closest("[data-remove-shelf]")) { removeFromShelf(sheetId); return; }
     var save = event.target.closest("[data-save]");
     if (save) {
       var id = save.getAttribute("data-save");
@@ -136,6 +171,18 @@
     if (out) out.textContent = state.progress[id] + "%";
   });
   main.addEventListener("input", function (event) {
+    if (event.target.id === "shelf-search") {
+      var q2 = event.target.value.trim().toLowerCase();
+      var box = document.getElementById("shelf-results");
+      if (box) {
+        box.innerHTML = !q2 ? "" : catalog.books.filter(function (b) {
+          return (b.title + " " + b.author).toLowerCase().indexOf(q2) !== -1;
+        }).slice(0, 8).map(function (b) {
+          return '<button type="button" class="save shelf-result" data-add-catalog="' + esc(b.id) + '">+ ' + esc(b.title) + " · " + esc(shortAuthor(b.author)) + "</button>";
+        }).join("");
+      }
+      return;
+    }
     var slider = event.target.closest("[data-progress]");
     if (!slider) return;
     var id = slider.getAttribute("data-progress");
@@ -145,6 +192,28 @@
     var out = slider.parentNode && slider.parentNode.querySelector("[data-progress-out]");
     if (out) out.textContent = state.progress[id] + "%";
   });
+  main.addEventListener("change", function (event) {
+    var rowLabel = event.target.closest("[data-row-label]");
+    if (rowLabel) {
+      var row = findRow(rowLabel.getAttribute("data-row-label"));
+      if (row) { row.label = rowLabel.value.trim() || row.label; persist(); render(); }
+      return;
+    }
+    var segLabel = event.target.closest("[data-seg-label]");
+    if (segLabel) {
+      var seg = findSegment(segLabel.getAttribute("data-seg-label"));
+      if (seg) { seg.label = segLabel.value.trim() || seg.label; persist(); render(); }
+    }
+  });
+  function toggleReading(id) {
+    if (state.reading[id]) delete state.reading[id]; else state.reading[id] = true;
+    persist(); render(); if (sheetId) paintSheet();
+  }
+  function toggleRead(id) {
+    if (state.read[id]) { delete state.read[id]; removeFromShelf(id, true); }
+    else { state.read[id] = true; delete state.reading[id]; addToShelf(id, true); }
+    persist(); render(); if (sheetId) paintSheet();
+  }
   function toggleListening(id) {
     if (state.listening[id]) delete state.listening[id]; else state.listening[id] = true;
     persist(); render(); if (sheetId) paintSheet();
@@ -179,10 +248,14 @@
         listening: parsed.listening && typeof parsed.listening === "object" ? parsed.listening : {},
         progress: parsed.progress && typeof parsed.progress === "object" ? parsed.progress : {},
         collapsed: parsed.collapsed && typeof parsed.collapsed === "object" ? parsed.collapsed : {},
-        layout: ["list","grid","full"].indexOf(parsed.layout) !== -1 ? parsed.layout : (parsed.compact === false ? "full" : "list"),
+        reading: parsed.reading && typeof parsed.reading === "object" ? parsed.reading : {},
+        read: parsed.read && typeof parsed.read === "object" ? parsed.read : {},
+        manualBooks: parsed.manualBooks && typeof parsed.manualBooks === "object" ? parsed.manualBooks : {},
+        shelf: parsed.shelf && Array.isArray(parsed.shelf.rows) ? parsed.shelf : starterShelf(),
+        layout: ["list","grid","full","shelf"].indexOf(parsed.layout) !== -1 ? parsed.layout : (parsed.compact === false ? "full" : "list"),
       };
     } catch (e) {
-      return { version: 1, saved: {}, library: "", compact: true, layout: "list", listening: {}, progress: {}, collapsed: {} };
+      return { version: 1, saved: {}, library: "", compact: true, layout: "list", listening: {}, progress: {}, collapsed: {}, reading: {}, read: {}, manualBooks: {}, shelf: starterShelf() };
     }
   }
 
@@ -201,6 +274,10 @@
       listening: state.listening || {},
       progress: state.progress || {},
       collapsed: state.collapsed || {},
+      reading: state.reading || {},
+      read: state.read || {},
+      manualBooks: state.manualBooks || {},
+      shelf: state.shelf || starterShelf(),
     }));
   }
 
@@ -232,6 +309,7 @@
   function onThisShelf(book) {
     if (shelf === "saved") return !!state.saved[book.id];
     if (shelf === "listening") return !!state.listening[book.id];
+    if (shelf === "reading") return !!state.reading[book.id];
     if (shelf === "all") return true;
     if (shelf === "other") return book.shelves.some(function (id) { return OTHER[id]; });
     return book.shelves.indexOf(shelf) !== -1;
@@ -252,22 +330,27 @@
       ? savedCount + " saved · Libby & Hoopla"
       : "From the shows, onto your library card";
 
+    if (state.layout === "shelf" && !q) {
+      main.innerHTML = availBar() + shelfHtml();
+      return;
+    }
     var html = availBar();
     var intro = !q && state.layout === "full" && catalog.intros && catalog.intros[shelf];
     if (intro) html += '<p class="blurb">' + esc(intro) + "</p>";
     if (!books.length) {
-      html += '<p class="empty">' + (q ? "Nothing matches that search." : shelf === "listening" ? "Nothing marked listening yet — open a book and tap 🎧 Listening." : "Nothing on this shelf yet.") + "</p>";
+      html += '<p class="empty">' + (q ? "Nothing matches that search." : shelf === "listening" ? "Nothing marked listening yet — open a book and tap 🎧 Listening." : shelf === "reading" ? "Nothing marked reading yet — open a book and tap 📖 Reading." : "Nothing on this shelf yet.") + "</p>";
     } else if (q) {
       html += cards(books.slice().sort(byTitle));
     } else if (shelf === "all") {
       html += listeningSection();
+      html += readingSection();
       html += showSection("majority-report", "Majority Report");
       html += showSection("democracy-now", "Democracy Now");
       html += otherSection(true);
       html += recommendedSection(true);
     } else if (shelf === "other") {
       html += otherSection(false);
-    } else if (shelf === "listening") {
+    } else if (shelf === "listening" || shelf === "reading") {
       html += cards(books.slice().sort(byTitle));
     } else if (shelf === "recommended") {
       html += cards(books.slice().sort(byOrder));
@@ -306,6 +389,12 @@
     if (!list.length) return "";
     return '<section class="section listening-section">' + sectionHead("listening", "🎧 Currently listening", list.length) +
       (state.collapsed.listening ? "" : cards(list)) + "</section>";
+  }
+  function readingSection() {
+    var list = catalog.books.filter(function (b) { return state.reading[b.id]; }).sort(byTitle);
+    if (!list.length) return "";
+    return '<section class="section">' + sectionHead("reading", "📖 Currently reading", list.length) +
+      (state.collapsed.reading ? "" : cards(list)) + "</section>";
   }
   function showSection(id, title) {
     var list = booksOn(id).sort(function (a, b) {
@@ -358,6 +447,7 @@
       '<span class="grid-cover">' + coverHtml(book) +
       '<span class="grid-dot dot-' + st + '" data-avail-dot="' + esc(libby.audiobook || "") + '" aria-hidden="true"></span>' +
       (state.saved[book.id] ? '<span class="grid-star" aria-hidden="true">★</span>' : "") +
+      (state.reading[book.id] ? '<span class="grid-reading" aria-hidden="true">📖</span>' : "") +
       (state.listening[book.id] ? '<span class="grid-listening" aria-hidden="true">🎧' + (state.progress[book.id] ? " " + state.progress[book.id] + "%" : "") + "</span>" : "") + "</span>" +
       '<span class="grid-title">' + esc(book.title) + "</span>" +
       '<span class="grid-author">' + esc(shortAuthor(book.author)) + "</span></button>";
@@ -370,7 +460,7 @@
   function openSheet(id) { sheetId = id; paintSheet(); }
   function closeSheet() { sheetId = ""; sheetRoot.innerHTML = ""; }
   function paintSheet() {
-    var book = catalog && catalog.books.filter(function (b) { return b.id === sheetId; })[0];
+    var book = catalog && shelfBook(sheetId);
     if (!book) { closeSheet(); return; }
     sheetRoot.innerHTML = '<div class="sheet-backdrop"></div><section class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(book.title) + '" data-title="' + esc(book.title) + '">' +
       '<button type="button" class="sheet-x" data-close-sheet aria-label="Close">✕</button>' +
@@ -384,6 +474,137 @@
     });
   }
 
+  function starterShelf() {
+    return { rows: [
+      { id: "row-read", label: "Read", segments: [
+        { id: "seg-favorites", label: "Favorites", bookIds: [] },
+        { id: "seg-other", label: "Other", bookIds: [] },
+      ] },
+      { id: "row-next", label: "Next shelf", segments: [
+        { id: "seg-group", label: "Group", bookIds: [] },
+      ] },
+    ] };
+  }
+  function uid(prefix) { return prefix + "-" + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
+  function findRow(id) { return (state.shelf.rows || []).filter(function (r) { return r.id === id; })[0]; }
+  function findSegment(id) {
+    var found = null;
+    (state.shelf.rows || []).forEach(function (row) { row.segments.forEach(function (seg) { if (seg.id === id) found = seg; }); });
+    return found;
+  }
+  function onShelf(id) {
+    return (state.shelf.rows || []).some(function (row) {
+      return row.segments.some(function (seg) { return seg.bookIds.indexOf(id) !== -1; });
+    });
+  }
+  function shelfBook(id) {
+    var book = catalog && catalog.books.filter(function (b) { return b.id === id; })[0];
+    if (book) return book;
+    var manual = state.manualBooks[id];
+    return manual ? { id: id, title: manual.title, author: manual.author, about: "Added by you.", shelves: [], appearances: [] } : null;
+  }
+  function addToShelf(id, silent) {
+    if (!state.shelf.rows || !state.shelf.rows.length) state.shelf = starterShelf();
+    if (!onShelf(id)) state.shelf.rows[0].segments[0].bookIds.push(id);
+    state.read[id] = true;
+    persist();
+    if (!silent) render();
+  }
+  function removeFromShelf(id, silent) {
+    (state.shelf.rows || []).forEach(function (row) {
+      row.segments.forEach(function (seg) {
+        seg.bookIds = seg.bookIds.filter(function (x) { return x !== id; });
+      });
+    });
+    if (!silent) { persist(); render(); if (sheetId) paintSheet(); }
+  }
+  function moveBookToSegment(id, segId) {
+    removeFromShelf(id, true);
+    var seg = findSegment(segId);
+    if (seg) seg.bookIds.push(id);
+    state.read[id] = true;
+    persist(); render(); if (sheetId) paintSheet();
+  }
+  function addShelfRow() {
+    state.shelf.rows.push({ id: uid("row"), label: "New row", segments: [{ id: uid("seg"), label: "Group", bookIds: [] }] });
+    persist(); render();
+  }
+  function addShelfDivider(rowId) {
+    var row = findRow(rowId);
+    if (row) row.segments.push({ id: uid("seg"), label: "Subgroup", bookIds: [] });
+    persist(); render();
+  }
+  function deleteShelfRow(rowId) {
+    state.shelf.rows = state.shelf.rows.filter(function (r) { return r.id !== rowId; });
+    persist(); render();
+  }
+  function deleteShelfSegment(segId) {
+    (state.shelf.rows || []).forEach(function (row) {
+      row.segments = row.segments.filter(function (seg) { return seg.id !== segId; });
+      if (!row.segments.length) row.segments.push({ id: uid("seg"), label: "Group", bookIds: [] });
+    });
+    persist(); render();
+  }
+  function addManualBook() {
+    var titleEl = document.getElementById("manual-title");
+    var authorEl = document.getElementById("manual-author");
+    var title = String(titleEl && titleEl.value || "").trim();
+    if (!title) { if (titleEl) titleEl.focus(); return; }
+    var id = uid("manual");
+    state.manualBooks[id] = { title: title, author: String(authorEl && authorEl.value || "").trim() || "Unknown" };
+    addToShelf(id);
+  }
+  var SPINE_COLORS = ["#7f1d2d", "#14532d", "#1e3a5f", "#713f12", "#4a044e", "#7c2d12", "#164e63", "#3f3f46", "#831843", "#365314"];
+  function spineColor(id) {
+    var h = 0;
+    for (var i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) >>> 0;
+    return SPINE_COLORS[h % SPINE_COLORS.length];
+  }
+  function spineHtml(id) {
+    var book = shelfBook(id);
+    if (!book) return "";
+    return '<button type="button" class="spine" data-spine="' + esc(id) + '" style="background:' + spineColor(id) + '" aria-label="Pull out ' + esc(book.title) + " by " + esc(book.author) + '">' +
+      '<span class="spine-title">' + esc(book.title) + '</span><span class="spine-author">' + esc(shortAuthor(book.author)) + "</span></button>";
+  }
+  function shelfHtml() {
+    var readCount = Object.keys(state.read).filter(function (id) { return state.read[id]; }).length;
+    var html = '<div class="shelf-toolbar"><strong>📚 Bookshelf</strong><span>' + readCount + ' read</span>' +
+      '<button type="button" class="save" data-shelf-edit aria-pressed="' + shelfEdit + '">' + (shelfEdit ? "Done" : "✎ Edit shelf") + "</button></div>";
+    if (shelfEdit) {
+      html += '<div class="shelf-add"><input id="shelf-search" type="search" placeholder="Add read book from catalog…" aria-label="Search catalog to add" />' +
+        '<div id="shelf-results"></div>' +
+        '<div class="manual-row"><input id="manual-title" placeholder="Manual title" aria-label="Manual book title" />' +
+        '<input id="manual-author" placeholder="Author" aria-label="Manual book author" />' +
+        '<button type="button" class="save" data-add-manual>+ Add</button></div>' +
+        '<button type="button" class="save" data-add-row>+ Row</button></div>';
+    }
+    (state.shelf.rows || []).forEach(function (row) {
+      html += '<section class="shelf-row">';
+      if (shelfEdit) {
+        html += '<div class="shelf-row-head"><input value="' + esc(row.label) + '" data-row-label="' + esc(row.id) + '" aria-label="Row label" />' +
+          '<button type="button" class="save" data-add-divider="' + esc(row.id) + '">+ Divider</button>' +
+          '<button type="button" class="save" data-del-row="' + esc(row.id) + '" aria-label="Delete row">✕</button></div>';
+      } else {
+        html += '<h2 class="shelf-label">' + esc(row.label) + "</h2>";
+      }
+      html += '<div class="shelf-segments">';
+      row.segments.forEach(function (seg, idx) {
+        if (idx > 0) html += '<div class="shelf-divider" aria-hidden="true"></div>';
+        html += '<div class="shelf-segment">';
+        if (shelfEdit) {
+          html += '<div class="seg-head"><input value="' + esc(seg.label) + '" data-seg-label="' + esc(seg.id) + '" aria-label="Subgroup label" />' +
+            '<button type="button" class="save" data-del-seg="' + esc(seg.id) + '" aria-label="Delete divider segment">✕</button></div>';
+        } else if (row.segments.length > 1 || seg.label) {
+          html += '<div class="seg-label">' + esc(seg.label) + "</div>";
+        }
+        html += '<div class="spines">' + seg.bookIds.map(spineHtml).join("") +
+          (seg.bookIds.length ? "" : '<span class="shelf-empty">empty</span>') + "</div></div>";
+      });
+      html += '</div><div class="shelf-board" aria-hidden="true"></div></section>';
+    });
+    if (!readCount) html += '<p class="empty">No read books yet — mark one ✓ Read, or ✎ Edit shelf to add. Rename the starter rows/groups to yours.</p>';
+    return html;
+  }
   function coverHtml(book) {
     return book.cover
       ? '<img class="cover" alt="" src="' + esc(book.cover) + '" />'
@@ -398,7 +619,7 @@
           coverHtml(book) +
           '<span class="book-summary-text">' +
             '<span class="book-summary-title">' + esc(book.title) + "</span>" +
-            '<span class="book-summary-author">' + esc(book.author) + (state.listening[book.id] ? ' <span class="listening-badge">🎧' + (state.progress[book.id] ? " " + state.progress[book.id] + "%" : "") + "</span>" : "") + "</span>" +
+            '<span class="book-summary-author">' + esc(book.author) + (state.reading[book.id] ? ' <span class="listening-badge">📖</span>' : "") + (state.listening[book.id] ? ' <span class="listening-badge">🎧' + (state.progress[book.id] ? " " + state.progress[book.id] + "%" : "") + "</span>" : "") + "</span>" +
           "</span>" +
           '<span class="book-summary-end">' +
             '<span class="row-actions">' + actionLinks(book) + '<button type="button" class="fav" data-save="' + esc(book.id) + '" aria-pressed="' + !!state.saved[book.id] + '" aria-label="Favorite ' + esc(book.title) + '">' + (state.saved[book.id] ? "★" : "☆") + "</button></span>" +
@@ -418,9 +639,30 @@
       heardList(book) +
       (book.libbyNote ? '<p class="note">' + esc(book.libbyNote) + "</p>" : "") +
       (!hasLibby(book) ? '<p class="note">No audiobook in the Free Library Libby catalog yet. The Libby button still opens a search.</p>' : "") +
-      '<div class="actions">' + actionLinks(book) + saveButton(book) + listeningButton(book) + "</div>" +
+      '<div class="actions">' + actionLinks(book) + saveButton(book) + listeningButton(book) + readingButton(book) + readButton(book) + "</div>" +
+      shelfMoveHtml(book) +
       (state.listening[book.id] ? '<label class="progress-row">Progress <input type="range" min="0" max="100" step="1" value="' + (state.progress[book.id] || 0) + '" data-progress="' + esc(book.id) + '" aria-label="Listening progress percent" /> <span data-progress-out>' + (state.progress[book.id] || 0) + "%</span></label>" : "")
     );
+  }
+  function readingButton(book) {
+    var on = !!state.reading[book.id];
+    return '<button type="button" class="save listening-btn" data-reading="' + esc(book.id) + '" aria-pressed="' + on + '">' + (on ? "📖 Reading" : "📖 Mark reading") + "</button>";
+  }
+  function readButton(book) {
+    var on = !!state.read[book.id];
+    return '<button type="button" class="save listening-btn" data-read="' + esc(book.id) + '" aria-pressed="' + on + '">' + (on ? "✓ Read" : "✓ Mark read") + "</button>";
+  }
+  function shelfMoveHtml(book) {
+    if (!onShelf(book.id)) return "";
+    var opts = "";
+    (state.shelf.rows || []).forEach(function (row) {
+      row.segments.forEach(function (seg) {
+        opts += '<option value="' + esc(seg.id) + '">' + esc(row.label + " › " + seg.label) + "</option>";
+      });
+    });
+    return '<div class="move-row"><label>Move to <select data-move-target>' + opts + '</select></label>' +
+      '<button type="button" class="save" data-move-book="' + esc(book.id) + '">Move</button>' +
+      '<button type="button" class="save" data-remove-shelf>Remove from shelf</button></div>';
   }
   function listeningButton(book) {
     var on = !!state.listening[book.id];
@@ -458,7 +700,7 @@
           (book.libbyNote ? '<p class="note">' + esc(book.libbyNote) + "</p>" : "") +
           (!hasLibby(book) ? '<p class="note">No audiobook in the Free Library Libby catalog yet. The Libby button still opens a search.</p>' : "") +
         "</div>" +
-        '<div class="actions">' + actionLinks(book) + saveButton(book) + listeningButton(book) + "</div>" +
+        '<div class="actions">' + actionLinks(book) + saveButton(book) + listeningButton(book) + readingButton(book) + readButton(book) + "</div>" +
       "</article>"
     );
   }

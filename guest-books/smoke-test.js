@@ -3,7 +3,7 @@ const fs=require("fs"),path=require("path");const d=JSON.parse(fs.readFileSync(p
 const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");
 const css=fs.readFileSync(path.join(__dirname,"styles.css"),"utf8");
 const html=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");
-c("v7 build/cache tags",html.includes("guest-books-v9")&&html.includes("app.js?v=9")&&html.includes("styles.css?v=9"));
+c("v7 build/cache tags",html.includes("guest-books-v10")&&html.includes("app.js?v=10")&&html.includes("styles.css?v=10"));
 c("compact cover 30x45",css.includes(".book-collapsed .cover,.book-collapsed .cover-fallback{width:30px;height:45px}"));
 c("row chips square-ish, no round bubbles",css.includes(".row-actions a,.row-actions .fav")&&!/\.row-actions[^{]*\{[^}]*999px/.test(css));
 c("green/red/grey chip states",css.includes("avail-yes")&&css.includes("#137333")&&css.includes("avail-no")&&css.includes("#b3261e")&&css.includes("avail-unknown"));
@@ -45,3 +45,19 @@ c("listening badge list+grid",app.includes("listening-badge")&&app.includes("gri
 c("progress slider persisted",app.includes("data-progress")&&app.includes("progress: state.progress"));
 c("empty listening guidance",app.includes("Nothing marked listening yet"));
 if(f)process.exit(1);console.log("v9 checks passed");
+
+// v10 currently reading + bookshelf
+c("reading shelf + section",app.includes('id: "reading"')&&app.includes("📖 Currently reading"));
+c("reading/read toggles detail",app.includes("data-reading")&&app.includes("data-read")&&app.includes("✓ Mark read"));
+c("shelf view toggle",html.includes('data-view="shelf"')&&app.includes('state.layout === "shelf"'));
+c("wood shelf rows+board+spines",css.includes(".shelf-board{")&&css.includes(".spine{")&&app.includes("spineHtml"));
+c("spine vertical title author",css.includes("writing-mode:vertical-rl")&&app.includes("spine-author"));
+c("add row/divider",app.includes("data-add-row")&&app.includes("data-add-divider")&&app.includes("addShelfRow")&&app.includes("addShelfDivider"));
+c("group+subgroup labels rename",app.includes("data-row-label")&&app.includes("data-seg-label"));
+c("delete row/segment",app.includes("data-del-row")&&app.includes("data-del-seg"));
+c("move book between segments",app.includes("data-move-book")&&app.includes("moveBookToSegment"));
+c("add catalog + manual read books",app.includes("data-add-catalog")&&app.includes("data-add-manual")&&app.includes("manualBooks"));
+c("pull spine opens book",app.includes("data-spine")&&app.includes("is-pulled")&&css.includes(".spine.is-pulled"));
+c("starter shelf no fake books",app.includes("starterShelf")&&app.includes('label: "Favorites", bookIds: []'));
+c("shelf persisted",app.includes("shelf: state.shelf"));
+if(f)process.exit(1);console.log("v10 checks passed");

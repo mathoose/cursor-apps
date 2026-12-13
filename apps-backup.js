@@ -2455,16 +2455,20 @@
           var saved = cleanMap(p.saved);
           var listening = cleanMap(p.listening);
           var collapsed = cleanMap(p.collapsed);
+          var reading = cleanMap(p.reading);
+          var readBooks = cleanMap(p.read);
           var progress = {};
           if (p.progress && typeof p.progress === "object") Object.keys(p.progress).forEach(function (id) {
             var n = Number(p.progress[id]);
             if (n > 0) progress[id] = Math.min(100, n);
           });
-          if (!Object.keys(saved).length && !Object.keys(listening).length && !p.library) return null;
+          if (!Object.keys(saved).length && !Object.keys(listening).length && !Object.keys(readBooks).length && !p.library) return null;
           return {
-            version: 1, saved: saved, listening: listening, progress: progress, collapsed: collapsed,
+            version: 1, saved: saved, listening: listening, progress: progress, collapsed: collapsed, reading: reading, read: readBooks,
+            manualBooks: p.manualBooks && typeof p.manualBooks === "object" ? p.manualBooks : {},
+            shelf: p.shelf && Array.isArray(p.shelf.rows) ? p.shelf : null,
             library: typeof p.library === "string" ? p.library : "",
-            layout: ["list", "grid", "full"].indexOf(p.layout) !== -1 ? p.layout : "list",
+            layout: ["list", "grid", "full", "shelf"].indexOf(p.layout) !== -1 ? p.layout : "list",
             compact: p.compact !== false,
           };
         } catch (e) {
@@ -2489,8 +2493,12 @@
           listening: cleanMap(slice.listening),
           progress: progress,
           collapsed: cleanMap(slice.collapsed),
+          reading: cleanMap(slice.reading),
+          read: cleanMap(slice.read),
+          manualBooks: slice.manualBooks && typeof slice.manualBooks === "object" ? slice.manualBooks : {},
+          shelf: slice.shelf && Array.isArray(slice.shelf.rows) ? slice.shelf : null,
           library: typeof slice.library === "string" ? slice.library : "",
-          layout: ["list", "grid", "full"].indexOf(slice.layout) !== -1 ? slice.layout : "list",
+          layout: ["list", "grid", "full", "shelf"].indexOf(slice.layout) !== -1 ? slice.layout : "list",
           compact: slice.compact !== false,
         }));
       },
@@ -2520,6 +2528,10 @@
           listening: mergeMap(existing.listening, incoming.listening),
           progress: progress,
           collapsed: mergeMap(existing.collapsed, incoming.collapsed),
+          reading: mergeMap(existing.reading, incoming.reading),
+          read: mergeMap(existing.read, incoming.read),
+          manualBooks: Object.assign({}, incoming.manualBooks || {}, existing.manualBooks || {}),
+          shelf: existing.shelf || incoming.shelf || null,
           library: existing.library || incoming.library || "",
           layout: existing.layout || incoming.layout || "list",
           compact: existing.compact !== false,

@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "title": "Guest Books v10",
+      "project": "guest-books",
+      "tags": [
+        "app",
+        "guest-books"
+      ],
+      "status": "v10",
+      "summary": "Currently reading \ud83d\udcd6 + virtual bookshelf: wood rows, spines, dividers, group/subgroup labels, edit/add/move, pull-out opens book",
+      "link": "https://mathoose.github.io/cursor-apps/guest-books/",
+      "icon": "guest-books/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
       "title": "Guest Books v9",
       "project": "guest-books",
       "tags": [
