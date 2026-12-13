@@ -727,7 +727,7 @@
     var href = libby.audiobook ? libbyTitle(libby.audiobook) : libbySearch(book);
     return (
       '<a href="' + esc(href) + '" class="logo-chip avail-' + st + '" data-avail-id="' + esc(libby.audiobook || "") + '" aria-label="Listen to ' + esc(book.title) + ' audiobook in Libby' + availSuffix(st) + '">' + logoChip("libby") + "</a>" +
-      '<a href="' + esc(hooplaAppUrl(book)) + '" class="logo-chip hoopla avail-unknown" data-hoopla="' + esc(book.id) + '" title="Tap: copy title + open Hoopla app · Long-press: web search" aria-label="Open Hoopla app for ' + esc(book.title) + ' audiobook — copies the title to paste in Hoopla search; long-press for web search; Hoopla availability cannot be checked here">' + logoChip("hoopla") + "</a>"
+      hooplaLink(book)
     );
   }
 
@@ -846,87 +846,39 @@
     return book.title + " " + name;
   }
   function hooplaSearch(book) {
-    // Web fallback only (long-press). /search is NOT in hoopladigital.com's
-    // apple-app-site-association, so iOS opens it in the browser, not the app.
+    // /search is not in hoopladigital.com's apple-app-site-association, so iOS
+    // opens it in the browser. Used only when the book has no title id.
     return "https://www.hoopladigital.com/search?scope=everything&q=" + encodeURIComponent(hooplaQuery(book));
   }
   function hooplaTitleId(book) {
     var h = book.hoopla || {};
-    var raw = book.hooplaTitleId || h.titleId || h.id || h.url || book.hooplaUrl || "";
-    var m = String(raw).match(/\/title\/(\d+)/) || String(raw).match(/^(\d+)$/);
+    var raw = h.audiobook || h.ebook || "";
+    var m = String(raw).match(/^(\d+)$/);
     return m ? m[1] : "";
   }
-  function hooplaAppUrl(book) {
-    // /title/* and /browse/* ARE universal-link paths -> open the Hoopla app.
+  function hooplaHref(book) {
     var id = hooplaTitleId(book);
-    return id ? "https://www.hoopladigital.com/title/" + id
-              : "https://www.hoopladigital.com/browse/audiobooks";
+    // /title/* is a universal-link path, so a plain tap opens the Hoopla app.
+    return id ? "https://www.hoopladigital.com/title/" + encodeURIComponent(id) : hooplaSearch(book);
   }
-  var toastTimer = null;
-  function showToast(msg) {
-    var el = document.getElementById("gb-toast");
-    if (!el) {
-      el = document.createElement("div");
-      el.id = "gb-toast"; el.className = "gb-toast"; el.setAttribute("role", "status");
-      document.body.appendChild(el);
-    }
-    el.textContent = msg;
-    el.classList.add("show");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 3200);
+  function hooplaLink(book) {
+    var id = hooplaTitleId(book);
+    var href = hooplaHref(book);
+    var cls = "logo-chip hoopla avail-unknown" + (id ? "" : " is-search");
+    var aria = id
+      ? "Open " + book.title + " in the Hoopla app"
+      : "Search Hoopla for " + book.title + " — opens a web search, not the app";
+    var inner = id
+      ? logoChip("hoopla")
+      : '<span class="logo-word">hoopla</span><span class="search-mark">search</span>';
+    return '<a href="' + esc(href) + '" class="' + cls + '" target="_blank" rel="noopener" aria-label="' + esc(aria) + '">' + inner + "</a>";
   }
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text);
-    }
-    return new Promise(function (resolve, reject) {
-      var ta = document.createElement("textarea");
-      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
-      document.body.appendChild(ta); ta.select();
-      try { document.execCommand("copy") ? resolve() : reject(new Error("copy")); }
-      catch (e) { reject(e); }
-      ta.remove();
-    });
-  }
-  var hooplaLongPressAt = 0;
-  function openHoopla(book) {
-    var url = hooplaAppUrl(book);
-    var go = function () { window.location.href = url; };
-    if (hooplaTitleId(book)) { showToast("Opening in Hoopla…"); setTimeout(go, 350); return; }
-    copyText(hooplaQuery(book)).then(function () {
-      showToast("Copied — paste in Hoopla search");
-    }).catch(function () {
-      showToast("Opening Hoopla — search: " + hooplaQuery(book));
-    }).then(function () { setTimeout(go, 650); });
-  }
-  document.addEventListener("click", function (event) {
-    var a = event.target.closest && event.target.closest("a[data-hoopla]");
-    if (!a) return;
-    event.preventDefault();
-    if (Date.now() - hooplaLongPressAt < 800) return; // long-press already handled
-    var book = catalog && catalog.books.find(function (b) { return b.id === a.getAttribute("data-hoopla"); });
-    if (book) openHoopla(book); else window.location.href = a.href;
-  });
-  var hooplaPressTimer = null;
-  document.addEventListener("pointerdown", function (event) {
-    var a = event.target.closest && event.target.closest("a[data-hoopla]");
-    if (!a) return;
-    clearTimeout(hooplaPressTimer);
-    hooplaPressTimer = setTimeout(function () {
-      hooplaLongPressAt = Date.now();
-      var book = catalog && catalog.books.find(function (b) { return b.id === a.getAttribute("data-hoopla"); });
-      if (book) window.open(hooplaSearch(book), "_blank");
-    }, 550);
-  });
-  ["pointerup", "pointercancel", "pointermove"].forEach(function (t) {
-    document.addEventListener(t, function () { clearTimeout(hooplaPressTimer); });
-  });
   function libraryPanel() {
     var code = libraryCode();
     var named = code === catalog.libraryDefault ? catalog.libraryName : code;
     return (
       '<details class="library"><summary>Libby card: ' + esc(named) + "</summary>" +
-      "<p>Libby chip colors are live audiobook availability at your library (green = borrow now, red = waitlist or not in the catalog). Hoopla has no public availability check, so its chip stays grey — tap it to copy the title and open the Hoopla app (paste in its search; Hoopla's search link itself only opens the browser), long-press for web search. These Libby links open the Free Library of Philadelphia. If another card is the one with the book, paste that library’s short code. It is the last word of the Libby page, like freelibrary in libbyapp.com/library/freelibrary.</p>" +
+      "<p>Libby chip colors are live audiobook availability at your library (green = borrow now, red = waitlist or not in the catalog). Hoopla has no public availability check, so its chip stays grey. A plain Hoopla chip opens that book in the Hoopla app. A chip marked search has no title match yet, so it opens a Hoopla search in the browser. <a class=\"my-hoopla\" href=\"https://www.hoopladigital.com/my/hoopla\" target=\"_blank\" rel=\"noopener\">My Hoopla</a> opens your shelf in the app. These Libby links open the Free Library of Philadelphia. If another card is the one with the book, paste that library’s short code. It is the last word of the Libby page, like freelibrary in libbyapp.com/library/freelibrary.</p>" +
       '<div class="library-row"><input id="library-code" value="' + esc(code) + '" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Libby library code" />' +
       '<button type="button" id="apply-library">Use this card</button></div></details>'
     );

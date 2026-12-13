@@ -3,7 +3,7 @@ const fs=require("fs"),path=require("path");const d=JSON.parse(fs.readFileSync(p
 const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");
 const css=fs.readFileSync(path.join(__dirname,"styles.css"),"utf8");
 const html=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");
-c("v7 build/cache tags",html.includes("guest-books-v11")&&html.includes("app.js?v=11")&&html.includes("styles.css?v=11"));
+c("v12 build/cache tags",html.includes("guest-books-v12")&&html.includes("app.js?v=12")&&html.includes("styles.css?v=12"));
 c("compact cover 30x45",css.includes(".book-collapsed .cover,.book-collapsed .cover-fallback{width:30px;height:45px}"));
 c("row chips square-ish, no round bubbles",css.includes(".row-actions a,.row-actions .fav")&&!/\.row-actions[^{]*\{[^}]*999px/.test(css));
 c("green/red/grey chip states",css.includes("avail-yes")&&css.includes("#137333")&&css.includes("avail-no")&&css.includes("#b3261e")&&css.includes("avail-unknown"));
@@ -62,13 +62,17 @@ c("starter shelf no fake books",app.includes("starterShelf")&&app.includes('labe
 c("shelf persisted",app.includes("shelf: state.shelf"));
 if(f)process.exit(1);console.log("v10 checks passed");
 
-// v11 hoopla app universal link (AASA: /title/*,/browse/* yes; /search no)
-c("primary hoopla href is app url not search",app.includes("esc(hooplaAppUrl(book))")&&!app.includes("esc(hooplaSearch(book))"));
-c("browse/audiobooks universal link",app.includes("https://www.hoopladigital.com/browse/audiobooks"));
-c("title id direct universal link",app.includes("https://www.hoopladigital.com/title/")&&app.includes("hooplaTitleId"));
-c("copies Title Author + toast",app.includes("copyText(hooplaQuery(book))")&&app.includes("Copied — paste in Hoopla search"));
-c("clipboard failure still opens app",app.includes("Opening Hoopla — search: ")&&app.includes("setTimeout(go, 650)"));
-c("long-press web search fallback",app.includes("hooplaLongPressAt")&&app.includes("window.open(hooplaSearch(book)"));
-c("no hoopla scheme anywhere",!app.includes("hoopla://"));
-c("toast styled square-ish",css.includes(".gb-toast{")&&css.includes("border-radius:6px"));
-if(f)process.exit(1);console.log("v11 checks passed");
+// v12 hoopla title universal links (AASA includes /title/* and /my/hoopla, not /search)
+c("plain hoopla anchor",app.includes("function hooplaLink")&&app.includes('target="_blank"')&&app.includes('rel="noopener"')&&!app.includes("data-hoopla")&&!app.includes("window.open")&&!app.includes("window.location"));
+c("title id prefers audiobook",app.includes("h.audiobook || h.ebook")&&app.includes("https://www.hoopladigital.com/title/"));
+c("search fallback is marked",app.includes("is-search")&&app.includes("search-mark")&&app.includes("hoopladigital.com/search?scope=everything&q=")&&css.includes(".search-mark{"));
+c("my hoopla universal link",app.includes("https://www.hoopladigital.com/my/hoopla"));
+c("no hoopla scheme or browse fallback",!app.includes("hoopla://")&&!app.includes("/browse/audiobooks"));
+const withHoopla=d.books.filter(b=>b.hoopla&&(b.hoopla.audiobook||b.hoopla.ebook));
+c("hoopla title ids stored",withHoopla.length>=30);
+c("hoopla ids numeric",withHoopla.every(b=>["audiobook","ebook"].every(k=>!b.hoopla[k]||/^\d+$/.test(b.hoopla[k]))));
+c("bullshit jobs ebook", (d.books.find(b=>b.id==="bullshit-jobs").hoopla||{}).ebook==="12576715"&&!(d.books.find(b=>b.id==="bullshit-jobs").hoopla||{}).audiobook);
+c("debt updated audiobook", (d.books.find(b=>b.id==="debt").hoopla||{}).audiobook==="12161418");
+c("gramsci selections audiobook", (d.books.find(b=>b.id==="selections-prison").hoopla||{}).audiobook==="19669738");
+c("huna stays a search", !d.books.find(b=>b.id==="huna").hoopla);
+if(f)process.exit(1);console.log("v12 checks passed");
