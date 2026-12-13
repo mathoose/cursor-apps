@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mathoose Modeler</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Modeler"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b100e">
+<link rel="icon" href="app-icon.svg"><link rel="apple-touch-icon" href="app-icon.svg">
+<link rel="stylesheet" href="../apps-shell.css">
+<style>
+*{box-sizing:border-box}body{background:#0b100e;color:#e7f0ea;font-family:system-ui;margin:0;padding:6px 6px 72px}
+.top{display:flex;align-items:center;gap:7px}.top h1{font-size:1.05rem;margin:2px 0;letter-spacing:-.02em}
+.back{color:#fff;text-decoration:none;border:1px solid #2b3a32;border-radius:4px;padding:5px 9px;font-weight:800}
+.top img{width:28px;height:28px;border-radius:5px}
+#add{margin-left:auto;background:#6ee7b7;color:#0b100e;border:0;border-radius:4px;padding:6px 10px;font-weight:800;font-size:.8rem}
+.tabs{display:flex;gap:4px;margin:6px 0}
+.tabs button{flex:1;border:1px solid #2b3a32;background:#111a15;color:#c9d8cf;border-radius:4px;padding:6px 2px;font-size:.76rem;font-weight:700}
+.tabs button[aria-pressed="true"]{background:#6ee7b7;color:#0b100e}
+#q{width:100%;background:#111a15;border:1px solid #2b3a32;color:#e7f0ea;border-radius:4px;padding:7px 9px;font-size:.85rem;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+@media(max-width:340px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid #223129;background:#101713;border-radius:5px;padding:6px;text-align:left;color:inherit;width:100%;cursor:pointer}
+.card.wide{grid-column:1/-1}
+.card .ic{width:40px;height:40px;border:1px solid #2b3a32;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:22px;background:#16211b;float:left;margin-right:7px}
+.card .t{font-size:.84rem;font-weight:800;line-height:1.15}
+.card .m{font-size:.68rem;color:#9db3a6;line-height:1.25;margin-top:2px}
+.tag{display:inline-block;border:1px solid #065f46;color:#6ee7b7;border-radius:3px;padding:0 4px;font-size:.6rem;margin-right:3px}
+.st{color:#fbbf24;font-weight:700;font-size:.66rem}
+.fav{float:right;color:#fbbf24;font-size:.9rem}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;z-index:50}
+.sheet.open{display:block}
+.panel{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;overflow:auto;background:#101713;border-top:2px solid #065f46;border-radius:8px 8px 0 0;padding:10px}
+.panel h2{margin:0 32px 4px 0;font-size:1rem}
+.x{position:absolute;top:8px;right:8px;width:34px;height:34px;border:1px solid #2b3a32;background:#16211b;color:#fff;border-radius:4px;font-size:1rem}
+.panel label{display:block;font-size:.7rem;color:#9db3a6;margin:8px 0 3px}
+.panel input,.panel select,.panel textarea{width:100%;background:#0b100e;border:1px solid #2b3a32;color:#e7f0ea;border-radius:4px;padding:8px;font-size:.9rem}
+.panel .row{display:flex;gap:5px;margin-top:10px}
+.panel .row button,.panel .row a{flex:1;text-align:center;border-radius:4px;padding:9px;border:1px solid #2b3a32;background:#16211b;color:#e7f0ea;text-decoration:none;font-weight:700;font-size:.82rem}
+.panel .row .pri{background:#6ee7b7;color:#0b100e;border:0}
+.spec{font-size:.8rem;color:#c9d8cf;line-height:1.4}
+.empty{color:#9db3a6;font-size:.82rem;padding:14px 4px}
+</style></head><body>
+<header class="top"><a class="back" href="https://mathoose.github.io/cursor-apps/" aria-label="Back to apps home">‹</a><img src="app-icon.svg" alt=""><h1>Mathoose Modeler</h1><button id="add" type="button">+ Project</button></header>
+<nav class="tabs" role="tablist">
+<button data-tab="all" aria-pressed="true">All</button>
+<button data-tab="builder" aria-pressed="false">Builders</button>
+<button data-tab="test" aria-pressed="false">Test prints</button>
+<button data-tab="stl" aria-pressed="false">STL / Models</button>
+</nav>
+<input id="q" type="search" placeholder="Search projects…" aria-label="Search projects">
+<main class="grid" id="grid"><p class="empty">Loading…</p></main>
+<footer class="app-version-footer"><p class="app-version">v1 · Dec 13, 2026</p></footer>
+
+<div class="sheet" id="detail" role="dialog" aria-modal="true"><div class="panel" id="detailPanel"></div></div>
+<div class="sheet" id="addSheet" role="dialog" aria-modal="true"><div class="panel">
+<button class="x" data-close aria-label="Close">✕</button><h2>Add project</h2>
+<label>Name<input id="fName" autocomplete="off"></label>
+<label>Category<select id="fCat"><option value="builder">Builder</option><option value="test">Test print</option><option value="stl">STL / Model</option></select></label>
+<label>Status<input id="fStatus" placeholder="Ready / In progress / Test print waiting"></label>
+<label>Summary<input id="fSummary"></label>
+<label>Specs<input id="fSpecs" placeholder="Printer · plates · grams · size"></label>
+<label>Link (optional)<input id="fLink" inputmode="url" placeholder="https://…"></label>
+<div class="row"><button data-close type="button">Cancel</button><button class="pri" id="fSave" type="button">Add</button></div>
+</div></div>
+
+<script>
+var KEY='mathoose-modeler-v1',SEED=[],tab='all',q='';
+var CAT={builder:'Builder',test:'Test print',stl:'STL / Model'};
+function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'{}');return{favs:s.favs||[],notes:s.notes||{},added:s.added||[]}}catch(e){return{favs:[],notes:{},added:[]}}}
+var S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function all(){return SEED.concat(S.added)}
+function visible(){return all().filter(function(p){
+ if(tab!=='all'&&p.cat!==tab)return false;
+ if(q&&(p.name+' '+p.summary+' '+p.specs+' '+p.status).toLowerCase().indexOf(q)<0)return false;
+ return true}).sort(function(a,b){return (S.favs.indexOf(b.id)>=0)-(S.favs.indexOf(a.id)>=0)})}
+function render(){
+ var rows=visible(),g=document.getElementById('grid');
+ if(!rows.length){g.innerHTML='<p class="empty">Nothing here yet. Tap + Project to add one.</p>';return}
+ g.innerHTML=rows.map(function(p,i){
+  return '<button type="button" class="card'+(p.cat==='builder'?' wide':'')+'" data-id="'+esc(p.id)+'">'
+  +'<span class="fav">'+(S.favs.indexOf(p.id)>=0?'★':'')+'</span><span class="ic">'+esc(p.icon||'🧩')+'</span>'
+  +'<div class="t">'+esc(p.name)+'</div><div class="m"><span class="tag">'+CAT[p.cat]+'</span><span class="st">'+esc(p.status)+'</span><br>'+esc(p.summary)+(p.specs?'<br>'+esc(p.specs):'')+'</div></button>'}).join('');
+}
+function openDetail(id){
+ var p=all().filter(function(x){return x.id===id})[0];if(!p)return;
+ var fav=S.favs.indexOf(p.id)>=0;
+ document.getElementById('detailPanel').innerHTML=
+  '<button class="x" data-close aria-label="Close">✕</button>'
+  +'<h2>'+esc(p.icon||'🧩')+' '+esc(p.name)+'</h2>'
+  +'<div><span class="tag">'+CAT[p.cat]+'</span><span class="st">'+esc(p.status)+'</span></div>'
+  +'<p class="spec">'+esc(p.summary)+(p.specs?'<br>'+esc(p.specs):'')+'</p>'
+  +'<label>Notes<textarea id="dNotes" rows="3" placeholder="Test result, settings, next step…">'+esc(S.notes[p.id]||'')+'</textarea></label>'
+  +'<div class="row"><button id="dFav" type="button">'+(fav?'★ Favorited':'☆ Favorite')+'</button>'
+  +(p.link?'<a class="pri" href="'+esc(p.link)+'">'+esc(p.linkLabel||'Open ↗')+'</a>':'')
+  +'<button id="dSave" class="pri" type="button">Save notes</button></div>';
+ document.getElementById('detail').classList.add('open');
+ document.getElementById('dFav').onclick=function(){
+   var i=S.favs.indexOf(p.id);if(i>=0)S.favs.splice(i,1);else S.favs.push(p.id);save();render();openDetail(p.id)};
+ document.getElementById('dSave').onclick=function(){
+   S.notes[p.id]=document.getElementById('dNotes').value;save();closeSheets()};
+}
+function closeSheets(){document.querySelectorAll('.sheet').forEach(function(s){s.classList.remove('open')})}
+document.addEventListener('click',function(e){
+ var c=e.target.closest('[data-id]');if(c){openDetail(c.getAttribute('data-id'));return}
+ if(e.target.hasAttribute('data-close')||e.target.classList.contains('sheet'))closeSheets();
+ var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');
+  document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-pressed',b===t)});render()}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheets()});
+document.getElementById('q').addEventListener('input',function(e){q=e.target.value.toLowerCase();render()});
+document.getElementById('add').onclick=function(){document.getElementById('addSheet').classList.add('open')};
+document.getElementById('fSave').onclick=function(){
+ var name=document.getElementById('fName').value.trim();if(!name)return;
+ S.added.unshift({id:'u'+Date.now(),name:name,cat:document.getElementById('fCat').value,
+  icon:'🧩',status:document.getElementById('fStatus').value.trim()||'In progress',
+  summary:document.getElementById('fSummary').value.trim(),specs:document.getElementById('fSpecs').value.trim(),
+  link:document.getElementById('fLink').value.trim(),linkLabel:'Open ↗'});
+ save();closeSheets();render()};
+fetch('projects.json?v=1').then(function(r){return r.json()}).then(function(d){SEED=d.projects||[];render()})
+ .catch(function(){SEED=[];render()});
+</script>
+<script src="../apps-backup.js"></script>
+<script src="../apps-shell.js" defer></script>
+</body></html>

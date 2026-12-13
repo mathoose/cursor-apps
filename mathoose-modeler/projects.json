@@ -1,0 +1,159 @@
+{
+ "updated": "2026-12-13",
+ "projects": [
+  {
+   "id": "drawer-designer",
+   "name": "Gridfinity Drawer Designer",
+   "cat": "builder",
+   "icon": "\ud83e\uddf0",
+   "status": "Live",
+   "summary": "42mm bins, locked angled view, tap-to-place + arrows",
+   "specs": "Drawer 335\u00d7350\u00d780mm \u00b7 bins to 75mm \u00b7 L/W/H editable",
+   "link": "../printer-live/#drawer",
+   "linkLabel": "Open drawer builder"
+  },
+  {
+   "id": "gridshelf-builder",
+   "name": "GridShelf Designer",
+   "cat": "builder",
+   "icon": "\ud83d\uddc4\ufe0f",
+   "status": "In progress",
+   "summary": "Whole-cell shelf sizing on 20mm pitch",
+   "specs": "1\u00d71\u201312\u00d712 cells \u00b7 open grid \u00b7 flat top, pegs underneath",
+   "link": "",
+   "linkLabel": ""
+  },
+  {
+   "id": "printer-live",
+   "name": "Printer Live",
+   "cat": "builder",
+   "icon": "\ud83d\udda8\ufe0f",
+   "status": "Live v15",
+   "summary": "P1P + Snapmaker U1 queues, READY projects, drawer",
+   "specs": "LIVE / READY / DRAWER \u00b7 per-printer time + grams",
+   "link": "../printer-live/",
+   "linkLabel": "Open Printer Live"
+  },
+  {
+   "id": "ridge-test",
+   "name": "GridShelf Ridge Test",
+   "cat": "test",
+   "icon": "\ud83e\uddea",
+   "status": "Passed",
+   "summary": "Latest ridge test passed (from Jot board)",
+   "specs": "Specs not recorded \u2014 add notes in detail",
+   "link": "",
+   "linkLabel": ""
+  },
+  {
+   "id": "calibration",
+   "name": "Printer Calibration",
+   "cat": "test",
+   "icon": "\ud83c\udfaf",
+   "status": "In progress",
+   "summary": "Calibration prints, 3/4 open in review",
+   "specs": "P1P + Snapmaker U1",
+   "link": "../printer-live/#ready",
+   "linkLabel": "Printer Live READY"
+  },
+  {
+   "id": "spool-test",
+   "name": "Spool Core Fit Test",
+   "cat": "test",
+   "icon": "\ud83e\uddea",
+   "status": "In progress",
+   "summary": "Smooth top-screw plug + ridged joiner fit",
+   "specs": "Joiner ridges 0.60mm bite \u00b7 screw has no ridges",
+   "link": "",
+   "linkLabel": ""
+  },
+  {
+   "id": "clips-test",
+   "name": "Clips \u2014 Test Print",
+   "cat": "test",
+   "icon": "\ud83d\udcce",
+   "status": "Unknown",
+   "summary": "Clips project \u2014 details not recorded yet",
+   "specs": "Add specs via notes / add-project",
+   "link": "",
+   "linkLabel": ""
+  },
+  {
+   "id": "spool-core",
+   "name": "Spool Core",
+   "cat": "stl",
+   "icon": "\ud83e\uddf5",
+   "status": "In progress",
+   "summary": "Top screw, lid, double-ended joiner",
+   "specs": "Screw \u00d881.6 smooth plug \u00b7 joiner tips r41.60",
+   "link": "",
+   "linkLabel": ""
+  },
+  {
+   "id": "gridshelf-parts",
+   "name": "GridShelf Parts",
+   "cat": "stl",
+   "icon": "\ud83d\uddc4\ufe0f",
+   "status": "Test print waiting",
+   "summary": "200\u00d7200 open-grid plate, legs, peg joiners",
+   "specs": "20mm pitch \u00b7 13.94mm windows \u00b7 legs 108.3/114.3mm",
+   "link": "",
+   "linkLabel": ""
+  },
+  {
+   "id": "milwaukee",
+   "name": "Milwaukee Toilet Paper Holder",
+   "cat": "stl",
+   "icon": "\ud83e\uddfb",
+   "status": "Ready",
+   "summary": "2-color, Snapmaker U1",
+   "specs": "2 plates \u00b7 6h34m \u00b7 188.87g \u00b7 0.20mm PLA",
+   "link": "https://makerworld.com/en/models/3533829",
+   "linkLabel": "MakerWorld"
+  },
+  {
+   "id": "christmas-bulb",
+   "name": "Christmas Bulb",
+   "cat": "stl",
+   "icon": "\ud83c\udf84",
+   "status": "Ready",
+   "summary": "1/1 open in review",
+   "specs": "Specs not recorded",
+   "link": "../printer-live/#ready",
+   "linkLabel": "Printer Live READY"
+  },
+  {
+   "id": "closet-cubby",
+   "name": "Closet Cubby",
+   "cat": "stl",
+   "icon": "\ud83e\uddfa",
+   "status": "Ready",
+   "summary": "Print project ready",
+   "specs": "Specs not recorded",
+   "link": "../printer-live/#ready",
+   "linkLabel": "Printer Live READY"
+  },
+  {
+   "id": "clips",
+   "name": "Clips",
+   "cat": "stl",
+   "icon": "\ud83d\udcce",
+   "status": "Unknown",
+   "summary": "Clips model \u2014 details not recorded yet",
+   "specs": "",
+   "link": "",
+   "linkLabel": ""
+  },
+  {
+   "id": "gridfinity-bins",
+   "name": "Gridfinity Bins (Stackable)",
+   "cat": "stl",
+   "icon": "\ud83e\uddf0",
+   "status": "Printed set",
+   "summary": "Standard 42mm bins already printed",
+   "specs": "Heights 18\u201389mm \u00b7 drawer cap 75mm",
+   "link": "https://makerworld.com/en/models/1327297",
+   "linkLabel": "MakerWorld"
+  }
+ ]
+}

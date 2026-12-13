@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "title": "Mathoose Modeler v1",
+   "project": "mathoose-modeler",
+   "tags": [
+    "app",
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v1",
+   "summary": "Builders, test prints and STL/models in one bento app",
+   "link": "../mathoose-modeler/",
+   "icon": "../mathoose-modeler/app-icon.svg"
+  },
+  {
+   "date": "2026-12-13",
    "title": "Habit Journal v100",
    "project": "Habit Journal",
    "tags": [

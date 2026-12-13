@@ -1,462 +1,471 @@
 {
-  "title": "Mathoose's apps",
-  "launcherHidden": [
-    "restaurant-notes",
-    "stride-flow",
-    "world-cup-2026",
-    "things-book",
-    "draft-board",
-    "dynasty-board",
-    "philly-dates",
-    "coffee-map",
-    "aruba-packing",
-    "shopping-list",
-    "times-tables",
-    "done-today",
-    "trip-packing"
+ "title": "Mathoose's apps",
+ "launcherHidden": [
+  "restaurant-notes",
+  "stride-flow",
+  "world-cup-2026",
+  "things-book",
+  "draft-board",
+  "dynasty-board",
+  "philly-dates",
+  "coffee-map",
+  "aruba-packing",
+  "shopping-list",
+  "times-tables",
+  "done-today",
+  "trip-packing"
+ ],
+ "backup": {
+  "format": "cursor-apps-backup",
+  "version": 1,
+  "excluded": [
+   "philly-dates-menu-photos",
+   "aruba-packing-wardrobe-photos",
+   "meal-menu-photos-v1",
+   "adhd-tracker-photos-v1",
+   "dont-forget-photos-v1",
+   "things-book-photos-v1",
+   "photo-calendar-photos-v1"
   ],
-  "backup": {
-    "format": "cursor-apps-backup",
-    "version": 1,
-    "excluded": [
-      "philly-dates-menu-photos",
-      "aruba-packing-wardrobe-photos",
-      "meal-menu-photos-v1",
-      "adhd-tracker-photos-v1",
-      "dont-forget-photos-v1",
-      "things-book-photos-v1",
-      "photo-calendar-photos-v1"
-    ],
-    "apps": {
-      "habit-journal": {
-        "storageKey": "habit-journal-v2",
-        "legacyKeys": [
-          "habit-journal-v1"
-        ]
-      },
-      "habits-2": {
-        "storageKey": "habits-2-v1"
-      },
-      "step-target": {
-        "storageKey": "step-target-v1"
-      },
-      "adhd-task-tracker": {
-        "storageKey": "adhd-tracker-v1"
-      },
-      "jot": {
-        "storageKey": "jot-v1"
-      },
-      "aruba-packing": {
-        "storageKey": "aruba-pack-v1"
-      },
-      "philly-dates": {
-        "storageKey": "philly-dates-v2",
-        "legacyKeys": [
-          "philly-hh-app-v1"
-        ]
-      },
-      "restaurant-notes": {
-        "storageKey": "restaurant-notes-v1"
-      },
-      "world-cup-2026": {
-        "storageKey": "world-cup-2026-scores-v1"
-      },
-      "meal-menu": {
-        "storageKey": "meal-menu-v1"
-      },
-      "dont-forget": {
-        "storageKey": "dont-forget-v1"
-      },
-      "process-guide": {
-        "storageKey": "process-guide-v1"
-      },
-      "media-shelf": {
-        "storageKey": "media-shelf-v1"
-      },
-      "guest-books": {
-        "storageKey": "guest-books-v1"
-      },
-      "left-reckoning": {
-        "storageKey": "left-reckoning-v1"
-      },
-      "media-catch-up": {
-        "storageKey": "media-catch-up-v1"
-      },
-      "shopping-list": {
-        "storageKey": "shopping-list-v1"
-      },
-      "shared-lists": {
-        "storageKey": "shared-lists-v1"
-      },
-      "trip-packing": {
-        "storageKey": "trip-packing-v1"
-      },
-      "times-tables": {
-        "storageKey": "times-tables-v1"
-      },
-      "things-book": {
-        "storageKey": "things-book-v1"
-      },
-      "stride-flow": {
-        "storageKey": "stride-flow-v1"
-      },
-      "quick-reader": {
-        "storageKey": "quick-reader-v1"
-      },
-      "idea-notes": {
-        "storageKey": "idea-notes-v1"
-      },
-      "stitch-grid": {
-        "storageKey": "stitch-grid-v1"
-      },
-      "photo-calendar": {
-        "storageKey": "photo-calendar-v1"
-      },
-      "3d-print": {
-        "storageKey": "3d-print-v1"
-      },
-      "draft-board": {
-        "storageKey": "draft-board-v1"
-      },
-      "index-card-planner": {
-        "storageKey": "index-card-planner-v1"
-      },
-      "fantasy-hub": {
-        "storageKey": "fantasy-hub-v1"
-      },
-      "coffee-map": {
-        "storageKey": "coffee-map-v1"
-      },
-      "city-axes": {
-        "storageKey": "city-axes-v1"
-      },
-      "done-today": {
-        "storageKey": "done-today-v1"
-      },
-      "things-to-do": {
-        "storageKey": "things-to-do-v1"
-      },
-      "philly-buffets": {
-        "storageKey": "philly-buffets-v1"
-      },
-      "stock-purchases": {
-        "storageKey": "stock-purchases-v1"
-      },
-      "stamp-book": {
-        "storageKey": "stamp-book-v1"
-      },
-      "dice-square": {
-        "storageKey": "dice-square-v1"
-      },
-      "footy-fixtures": {
-        "storageKey": "footy-fixtures-v1"
-      },
-      "3d-printing-library": {
-        "storageKey": "3d-printing-library-v1"
-      },
-      "printer-live": {
-        "storageKey": "printer-live-drawers-v1"
-      },
-      "style-lab": {
-        "storageKey": "style-lab-v1"
-      },
-      "honeymoon-directory": {
-        "storageKey": "honeymoon-directory-v1"
-      },
-      "democracy-now": {
-        "storageKey": "democracy-now-v1"
-      }
-    }
+  "apps": {
+   "habit-journal": {
+    "storageKey": "habit-journal-v2",
+    "legacyKeys": [
+     "habit-journal-v1"
+    ]
+   },
+   "habits-2": {
+    "storageKey": "habits-2-v1"
+   },
+   "step-target": {
+    "storageKey": "step-target-v1"
+   },
+   "adhd-task-tracker": {
+    "storageKey": "adhd-tracker-v1"
+   },
+   "jot": {
+    "storageKey": "jot-v1"
+   },
+   "aruba-packing": {
+    "storageKey": "aruba-pack-v1"
+   },
+   "philly-dates": {
+    "storageKey": "philly-dates-v2",
+    "legacyKeys": [
+     "philly-hh-app-v1"
+    ]
+   },
+   "restaurant-notes": {
+    "storageKey": "restaurant-notes-v1"
+   },
+   "world-cup-2026": {
+    "storageKey": "world-cup-2026-scores-v1"
+   },
+   "meal-menu": {
+    "storageKey": "meal-menu-v1"
+   },
+   "dont-forget": {
+    "storageKey": "dont-forget-v1"
+   },
+   "process-guide": {
+    "storageKey": "process-guide-v1"
+   },
+   "media-shelf": {
+    "storageKey": "media-shelf-v1"
+   },
+   "guest-books": {
+    "storageKey": "guest-books-v1"
+   },
+   "left-reckoning": {
+    "storageKey": "left-reckoning-v1"
+   },
+   "media-catch-up": {
+    "storageKey": "media-catch-up-v1"
+   },
+   "shopping-list": {
+    "storageKey": "shopping-list-v1"
+   },
+   "shared-lists": {
+    "storageKey": "shared-lists-v1"
+   },
+   "trip-packing": {
+    "storageKey": "trip-packing-v1"
+   },
+   "times-tables": {
+    "storageKey": "times-tables-v1"
+   },
+   "things-book": {
+    "storageKey": "things-book-v1"
+   },
+   "stride-flow": {
+    "storageKey": "stride-flow-v1"
+   },
+   "quick-reader": {
+    "storageKey": "quick-reader-v1"
+   },
+   "idea-notes": {
+    "storageKey": "idea-notes-v1"
+   },
+   "stitch-grid": {
+    "storageKey": "stitch-grid-v1"
+   },
+   "photo-calendar": {
+    "storageKey": "photo-calendar-v1"
+   },
+   "3d-print": {
+    "storageKey": "3d-print-v1"
+   },
+   "draft-board": {
+    "storageKey": "draft-board-v1"
+   },
+   "index-card-planner": {
+    "storageKey": "index-card-planner-v1"
+   },
+   "fantasy-hub": {
+    "storageKey": "fantasy-hub-v1"
+   },
+   "coffee-map": {
+    "storageKey": "coffee-map-v1"
+   },
+   "city-axes": {
+    "storageKey": "city-axes-v1"
+   },
+   "done-today": {
+    "storageKey": "done-today-v1"
+   },
+   "things-to-do": {
+    "storageKey": "things-to-do-v1"
+   },
+   "philly-buffets": {
+    "storageKey": "philly-buffets-v1"
+   },
+   "stock-purchases": {
+    "storageKey": "stock-purchases-v1"
+   },
+   "stamp-book": {
+    "storageKey": "stamp-book-v1"
+   },
+   "dice-square": {
+    "storageKey": "dice-square-v1"
+   },
+   "footy-fixtures": {
+    "storageKey": "footy-fixtures-v1"
+   },
+   "3d-printing-library": {
+    "storageKey": "3d-printing-library-v1"
+   },
+   "printer-live": {
+    "storageKey": "printer-live-drawers-v1"
+   },
+   "style-lab": {
+    "storageKey": "style-lab-v1"
+   },
+   "honeymoon-directory": {
+    "storageKey": "honeymoon-directory-v1"
+   },
+   "democracy-now": {
+    "storageKey": "democracy-now-v1"
+   },
+   "mathoose-modeler": {
+    "storageKey": "mathoose-modeler-v1"
+   }
+  }
+ },
+ "apps": [
+  {
+   "id": "project-hub",
+   "name": "Project Hub",
+   "subtitle": "Commits & projects",
+   "storageKey": "project-hub-v1"
   },
-  "apps": [
-    {
-      "id": "project-hub",
-      "name": "Project Hub",
-      "subtitle": "Commits & projects",
-      "storageKey": "project-hub-v1"
-    },
-    {
-      "id": "habit-journal",
-      "name": "Habit Journal",
-      "subtitle": "Bullet-style dots",
-      "storageKey": "habit-journal-v2"
-    },
-    {
-      "id": "habits-2",
-      "name": "Habits 2.0",
-      "subtitle": "Bento, rows, and plots",
-      "storageKey": "habits-2-v1"
-    },
-    {
-      "id": "step-target",
-      "name": "Steps",
-      "subtitle": "Pace to a daily target",
-      "storageKey": "step-target-v1"
-    },
-    {
-      "id": "stamp-book",
-      "name": "Stamp Book",
-      "subtitle": "Year pages of stamps",
-      "storageKey": "stamp-book-v1"
-    },
-    {
-      "id": "photo-calendar",
-      "name": "Photo Calendar",
-      "subtitle": "Daily photos & memories",
-      "storageKey": "photo-calendar-v1"
-    },
-    {
-      "id": "aruba-packing",
-      "name": "Closet Picker",
-      "subtitle": "Outfits & wardrobe",
-      "storageKey": "aruba-pack-v1"
-    },
-    {
-      "id": "adhd-task-tracker",
-      "name": "Focus",
-      "subtitle": "Tasks & habits",
-      "storageKey": "adhd-tracker-v1"
-    },
-    {
-      "id": "jot",
-      "name": "Jot",
-      "subtitle": "Notes, lists & reminders",
-      "storageKey": "jot-v1"
-    },
-    {
-      "id": "philly-dates",
-      "name": "Philly Dates",
-      "subtitle": "Happy hours & menus",
-      "storageKey": "philly-dates-v2"
-    },
-    {
-      "id": "things-to-do",
-      "name": "Local Events",
-      "subtitle": "Pick & add to Calendar",
-      "storageKey": "things-to-do-v1"
-    },
-    {
-      "id": "coffee-map",
-      "name": "Coffee Map",
-      "subtitle": "Cafes to try & rate",
-      "storageKey": "coffee-map-v1"
-    },
-    {
-      "id": "coffee-drinks-map",
-      "name": "Coffee & Drinks",
-      "subtitle": "Philly cafes, food & bars"
-    },
-    {
-      "id": "city-axes",
-      "name": "City Axes",
-      "subtitle": "Broad & Market from City Hall",
-      "storageKey": "city-axes-v1"
-    },
-    {
-      "id": "world-cup-2026",
-      "name": "World Cup",
-      "subtitle": "Group stage tracker",
-      "storageKey": "world-cup-2026-scores-v1"
-    },
-    {
-      "id": "meal-menu",
-      "name": "Our Menu",
-      "subtitle": "What to eat tonight",
-      "storageKey": "meal-menu-v1"
-    },
-    {
-      "id": "dont-forget",
-      "name": "Don't Forget",
-      "subtitle": "Where did I leave it?",
-      "storageKey": "dont-forget-v1"
-    },
-    {
-      "id": "process-guide",
-      "name": "Process Guide",
-      "subtitle": "Step-by-step routines",
-      "storageKey": "process-guide-v1"
-    },
-    {
-      "id": "media-shelf",
-      "name": "Media Shelf",
-      "subtitle": "Reading & watching",
-      "storageKey": "media-shelf-v1"
-    },
-    {
-      "id": "guest-books",
-      "name": "Guest Books",
-      "subtitle": "Shows, Libby & Hoopla",
-      "storageKey": "guest-books-v1"
-    },
-    {
-      "id": "left-reckoning",
-      "name": "Left Reckoning",
-      "subtitle": "Shows in order",
-      "storageKey": "left-reckoning-v1"
-    },
-    {
-      "id": "media-catch-up",
-      "name": "Media Catch Up",
-      "subtitle": "Shows, manga & podcasts",
-      "storageKey": "media-catch-up-v1"
-    },
-    {
-      "id": "democracy-now",
-      "name": "Democracy Now",
-      "subtitle": "Weekday show tracker",
-      "storageKey": "democracy-now-v1"
-    },
-    {
-      "id": "shopping-list",
-      "name": "Our Groceries",
-      "subtitle": "Shared shopping list",
-      "storageKey": "shopping-list-v1"
-    },
-    {
-      "id": "shared-lists",
-      "name": "Joint list",
-      "subtitle": "One list on both phones",
-      "storageKey": "shared-lists-v1"
-    },
-    {
-      "id": "trip-packing",
-      "name": "Packing",
-      "subtitle": "Trips & past packed",
-      "storageKey": "trip-packing-v1"
-    },
-    {
-      "id": "times-tables",
-      "name": "Times Tables",
-      "subtitle": "Calculator drill",
-      "storageKey": "times-tables-v1"
-    },
-    {
-      "id": "quick-reader",
-      "name": "Quick Reader",
-      "subtitle": "Hold-to-read text",
-      "storageKey": "quick-reader-v1"
-    },
-    {
-      "id": "idea-notes",
-      "name": "Idea Notes",
-      "subtitle": "Notes & linked ideas",
-      "storageKey": "idea-notes-v1"
-    },
-    {
-      "id": "stitch-grid",
-      "name": "Stitch Grid",
-      "subtitle": "X-stitch STL maker",
-      "storageKey": "stitch-grid-v1"
-    },
-    {
-      "id": "3d-print",
-      "name": "3D Print",
-      "subtitle": "Queue, plates & printers",
-      "storageKey": "3d-print-v1"
-    },
-    {
-      "id": "3d-printing-library",
-      "name": "3d print hub",
-      "subtitle": "Live feed & test prints",
-      "storageKey": "3d-printing-library-v1"
-    },
-    {
-      "id": "printer-live",
-      "name": "Live Printers",
-      "subtitle": "P1P & U1, live",
-      "storageKey": "printer-live-drawers-v1"
-    },
-    {
-      "id": "draft-board",
-      "name": "Draft Board",
-      "subtitle": "ADP + draft settings",
-      "storageKey": "draft-board-v1"
-    },
-    {
-      "id": "fantasy-hub",
-      "name": "Fantasy Hub",
-      "subtitle": "Sleeper & ESPN scores",
-      "storageKey": "fantasy-hub-v1"
-    },
-    {
-      "id": "dynasty-board",
-      "name": "Dynasty Board",
-      "subtitle": "SF ranks \u00b7 5 sources"
-    },
-    {
-      "id": "mobile-viewer",
-      "name": "Tracker Viewer",
-      "subtitle": "Read-only tank exports"
-    },
-    {
-      "id": "stride-flow",
-      "name": "StrideFlow",
-      "subtitle": "Weekly plans & goals",
-      "storageKey": "stride-flow-v1"
-    },
-    {
-      "id": "things-book",
-      "name": "Things Book",
-      "subtitle": "Photo collections & tags",
-      "storageKey": "things-book-v1"
-    },
-    {
-      "id": "index-card-planner",
-      "name": "Card Box",
-      "subtitle": "Index card planner",
-      "storageKey": "index-card-planner-v1"
-    },
-    {
-      "id": "done-today",
-      "name": "Done Today",
-      "subtitle": "Journal & day timeline",
-      "storageKey": "done-today-v1"
-    },
-    {
-      "id": "stock-purchases",
-      "name": "Stock Purchases",
-      "subtitle": "Buys, value, and dividends",
-      "storageKey": "stock-purchases-v1"
-    },
-    {
-      "id": "dice-square",
-      "name": "Dice Square",
-      "subtitle": "Roll, block & fill the grid",
-      "storageKey": "dice-square-v1"
-    },
-    {
-      "id": "footy-fixtures",
-      "name": "Footy",
-      "subtitle": "PL & Champions League",
-      "storageKey": "footy-fixtures-v1"
-    },
-    {
-      "id": "quest-tracker",
-      "name": "Quest Prices",
-      "subtitle": "Amazon 12-packs vs $2/bar"
-    },
-    {
-      "id": "coffee-tracker",
-      "name": "Grocery Prices",
-      "subtitle": "Acme Snyder Ave \u00b7 cold brew & Chobani 20g cups"
-    },
-    {
-      "id": "philly-buffets",
-      "name": "Philly Buffets",
-      "subtitle": "Indian buffets & AYCE sushi",
-      "storageKey": "philly-buffets-v1"
-    },
-    {
-      "id": "style-lab",
-      "name": "Style Lab",
-      "subtitle": "Name your site style",
-      "storageKey": "style-lab-v1"
-    },
-    {
-      "id": "honeymoon-directory",
-      "name": "Honeymoon Directory",
-      "subtitle": "Lisbon & Sintra cards",
-      "storageKey": "honeymoon-directory-v1"
-    }
-  ]
+  {
+   "id": "mathoose-modeler",
+   "name": "Mathoose Modeler",
+   "subtitle": "Builders, test prints & STLs",
+   "storageKey": "mathoose-modeler-v1"
+  },
+  {
+   "id": "habit-journal",
+   "name": "Habit Journal",
+   "subtitle": "Bullet-style dots",
+   "storageKey": "habit-journal-v2"
+  },
+  {
+   "id": "habits-2",
+   "name": "Habits 2.0",
+   "subtitle": "Bento, rows, and plots",
+   "storageKey": "habits-2-v1"
+  },
+  {
+   "id": "step-target",
+   "name": "Steps",
+   "subtitle": "Pace to a daily target",
+   "storageKey": "step-target-v1"
+  },
+  {
+   "id": "stamp-book",
+   "name": "Stamp Book",
+   "subtitle": "Year pages of stamps",
+   "storageKey": "stamp-book-v1"
+  },
+  {
+   "id": "photo-calendar",
+   "name": "Photo Calendar",
+   "subtitle": "Daily photos & memories",
+   "storageKey": "photo-calendar-v1"
+  },
+  {
+   "id": "aruba-packing",
+   "name": "Closet Picker",
+   "subtitle": "Outfits & wardrobe",
+   "storageKey": "aruba-pack-v1"
+  },
+  {
+   "id": "adhd-task-tracker",
+   "name": "Focus",
+   "subtitle": "Tasks & habits",
+   "storageKey": "adhd-tracker-v1"
+  },
+  {
+   "id": "jot",
+   "name": "Jot",
+   "subtitle": "Notes, lists & reminders",
+   "storageKey": "jot-v1"
+  },
+  {
+   "id": "philly-dates",
+   "name": "Philly Dates",
+   "subtitle": "Happy hours & menus",
+   "storageKey": "philly-dates-v2"
+  },
+  {
+   "id": "things-to-do",
+   "name": "Local Events",
+   "subtitle": "Pick & add to Calendar",
+   "storageKey": "things-to-do-v1"
+  },
+  {
+   "id": "coffee-map",
+   "name": "Coffee Map",
+   "subtitle": "Cafes to try & rate",
+   "storageKey": "coffee-map-v1"
+  },
+  {
+   "id": "coffee-drinks-map",
+   "name": "Coffee & Drinks",
+   "subtitle": "Philly cafes, food & bars"
+  },
+  {
+   "id": "city-axes",
+   "name": "City Axes",
+   "subtitle": "Broad & Market from City Hall",
+   "storageKey": "city-axes-v1"
+  },
+  {
+   "id": "world-cup-2026",
+   "name": "World Cup",
+   "subtitle": "Group stage tracker",
+   "storageKey": "world-cup-2026-scores-v1"
+  },
+  {
+   "id": "meal-menu",
+   "name": "Our Menu",
+   "subtitle": "What to eat tonight",
+   "storageKey": "meal-menu-v1"
+  },
+  {
+   "id": "dont-forget",
+   "name": "Don't Forget",
+   "subtitle": "Where did I leave it?",
+   "storageKey": "dont-forget-v1"
+  },
+  {
+   "id": "process-guide",
+   "name": "Process Guide",
+   "subtitle": "Step-by-step routines",
+   "storageKey": "process-guide-v1"
+  },
+  {
+   "id": "media-shelf",
+   "name": "Media Shelf",
+   "subtitle": "Reading & watching",
+   "storageKey": "media-shelf-v1"
+  },
+  {
+   "id": "guest-books",
+   "name": "Guest Books",
+   "subtitle": "Shows, Libby & Hoopla",
+   "storageKey": "guest-books-v1"
+  },
+  {
+   "id": "left-reckoning",
+   "name": "Left Reckoning",
+   "subtitle": "Shows in order",
+   "storageKey": "left-reckoning-v1"
+  },
+  {
+   "id": "media-catch-up",
+   "name": "Media Catch Up",
+   "subtitle": "Shows, manga & podcasts",
+   "storageKey": "media-catch-up-v1"
+  },
+  {
+   "id": "democracy-now",
+   "name": "Democracy Now",
+   "subtitle": "Weekday show tracker",
+   "storageKey": "democracy-now-v1"
+  },
+  {
+   "id": "shopping-list",
+   "name": "Our Groceries",
+   "subtitle": "Shared shopping list",
+   "storageKey": "shopping-list-v1"
+  },
+  {
+   "id": "shared-lists",
+   "name": "Joint list",
+   "subtitle": "One list on both phones",
+   "storageKey": "shared-lists-v1"
+  },
+  {
+   "id": "trip-packing",
+   "name": "Packing",
+   "subtitle": "Trips & past packed",
+   "storageKey": "trip-packing-v1"
+  },
+  {
+   "id": "times-tables",
+   "name": "Times Tables",
+   "subtitle": "Calculator drill",
+   "storageKey": "times-tables-v1"
+  },
+  {
+   "id": "quick-reader",
+   "name": "Quick Reader",
+   "subtitle": "Hold-to-read text",
+   "storageKey": "quick-reader-v1"
+  },
+  {
+   "id": "idea-notes",
+   "name": "Idea Notes",
+   "subtitle": "Notes & linked ideas",
+   "storageKey": "idea-notes-v1"
+  },
+  {
+   "id": "stitch-grid",
+   "name": "Stitch Grid",
+   "subtitle": "X-stitch STL maker",
+   "storageKey": "stitch-grid-v1"
+  },
+  {
+   "id": "3d-print",
+   "name": "3D Print",
+   "subtitle": "Queue, plates & printers",
+   "storageKey": "3d-print-v1"
+  },
+  {
+   "id": "3d-printing-library",
+   "name": "3d print hub",
+   "subtitle": "Live feed & test prints",
+   "storageKey": "3d-printing-library-v1"
+  },
+  {
+   "id": "printer-live",
+   "name": "Live Printers",
+   "subtitle": "P1P & U1, live",
+   "storageKey": "printer-live-drawers-v1"
+  },
+  {
+   "id": "draft-board",
+   "name": "Draft Board",
+   "subtitle": "ADP + draft settings",
+   "storageKey": "draft-board-v1"
+  },
+  {
+   "id": "fantasy-hub",
+   "name": "Fantasy Hub",
+   "subtitle": "Sleeper & ESPN scores",
+   "storageKey": "fantasy-hub-v1"
+  },
+  {
+   "id": "dynasty-board",
+   "name": "Dynasty Board",
+   "subtitle": "SF ranks \u00b7 5 sources"
+  },
+  {
+   "id": "mobile-viewer",
+   "name": "Tracker Viewer",
+   "subtitle": "Read-only tank exports"
+  },
+  {
+   "id": "stride-flow",
+   "name": "StrideFlow",
+   "subtitle": "Weekly plans & goals",
+   "storageKey": "stride-flow-v1"
+  },
+  {
+   "id": "things-book",
+   "name": "Things Book",
+   "subtitle": "Photo collections & tags",
+   "storageKey": "things-book-v1"
+  },
+  {
+   "id": "index-card-planner",
+   "name": "Card Box",
+   "subtitle": "Index card planner",
+   "storageKey": "index-card-planner-v1"
+  },
+  {
+   "id": "done-today",
+   "name": "Done Today",
+   "subtitle": "Journal & day timeline",
+   "storageKey": "done-today-v1"
+  },
+  {
+   "id": "stock-purchases",
+   "name": "Stock Purchases",
+   "subtitle": "Buys, value, and dividends",
+   "storageKey": "stock-purchases-v1"
+  },
+  {
+   "id": "dice-square",
+   "name": "Dice Square",
+   "subtitle": "Roll, block & fill the grid",
+   "storageKey": "dice-square-v1"
+  },
+  {
+   "id": "footy-fixtures",
+   "name": "Footy",
+   "subtitle": "PL & Champions League",
+   "storageKey": "footy-fixtures-v1"
+  },
+  {
+   "id": "quest-tracker",
+   "name": "Quest Prices",
+   "subtitle": "Amazon 12-packs vs $2/bar"
+  },
+  {
+   "id": "coffee-tracker",
+   "name": "Grocery Prices",
+   "subtitle": "Acme Snyder Ave \u00b7 cold brew & Chobani 20g cups"
+  },
+  {
+   "id": "philly-buffets",
+   "name": "Philly Buffets",
+   "subtitle": "Indian buffets & AYCE sushi",
+   "storageKey": "philly-buffets-v1"
+  },
+  {
+   "id": "style-lab",
+   "name": "Style Lab",
+   "subtitle": "Name your site style",
+   "storageKey": "style-lab-v1"
+  },
+  {
+   "id": "honeymoon-directory",
+   "name": "Honeymoon Directory",
+   "subtitle": "Lisbon & Sintra cards",
+   "storageKey": "honeymoon-directory-v1"
+  }
+ ]
 }
