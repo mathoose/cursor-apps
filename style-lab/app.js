@@ -13,6 +13,10 @@
     chipShape: "square",
     chipSize: "s",
     starter: "habits2",
+    edgePad: 4,
+    rowGap: 3,
+    fontSize: 14,
+    headingScale: 100,
     colors: Object.assign({}, HABITS2_COLORS),
     type: "system",
     motion: "press",
@@ -24,6 +28,12 @@
     hallmark: ""
   };
 
+  // v20: these MUST be initialized before buildEdit/buildStarters run below.
+  // In v19 they were assigned at the bottom of the IIFE, so buildEdit threw
+  // on COLOR_FIELDS.forEach and Edit + the 12-starter grid never rendered.
+  var COLOR_FIELDS = [["paper","Paper"],["surface","Surface"],["ink","Ink"],["muted","Muted"],["accent","Accent"],["chart","Chart"]];
+  var STARTER_PAGE = 12;
+  var SLIDERS = [["edgePad",0,16,"px"],["rowGap",0,16,"px"],["fontSize",11,19,"px"],["headingScale",80,140,"%"]];
   var FONTS = {
     system: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     serif: '"Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif',
@@ -545,7 +555,7 @@
     }
   };
   var order = ["habit", "event", "pack"];
-  var KEYS = GROUPS.map(function (group) { return group.id; }).concat(["start", "idea", "hallmark", "cornerPx", "chipShape", "chipSize", "starter"]);
+  var KEYS = GROUPS.map(function (group) { return group.id; }).concat(["start", "idea", "hallmark", "cornerPx", "chipShape", "chipSize", "starter", "edgePad", "rowGap", "fontSize", "headingScale"]);
   var THEME_SEEDS = [
     { id: "theme-current", name: "Current", paper: "warm", accent: "terracotta", density: "cozy", picture: "icon", corners: "soft", type: "system", motion: "press", show: "status", spring: "still", lift: "soft", start: "phone", idea: "", hallmark: "" },
     { id: "theme-ink", name: "Ink", paper: "white", accent: "ink", density: "tight", picture: "none", corners: "sharp", type: "condensed", motion: "press", show: "lines", spring: "still", lift: "none", start: "phone", idea: "", hallmark: "" },
@@ -572,12 +582,13 @@
   var lookList = document.getElementById("lookList");
   var lookName = document.getElementById("lookName") || document.getElementById("themeName");
 
-  buildBubbles();
-  buildEdit();
-  buildStarters();
+  [buildStarters, buildEdit, buildSliders].forEach(function (build) {
+    try { build(); } catch (e) { /* one Changes section must not hide the rest */ }
+  });
   document.getElementById("starterPrev").addEventListener("click", function () { starterPage = (starterPage + starterPageCount() - 1) % starterPageCount(); buildStarters(); });
   document.getElementById("starterNext").addEventListener("click", function () { starterPage = (starterPage + 1) % starterPageCount(); buildStarters(); });
-  document.getElementById("sampleRange").addEventListener("input", function (event) {
+  var sampleRange = document.getElementById("sampleRange");
+  if (sampleRange) sampleRange.addEventListener("input", function (event) {
     document.getElementById("sliderValue").textContent = event.target.value;
   });
   document.getElementById("copyBtn").addEventListener("click", copyStyle);
@@ -626,7 +637,7 @@
       render();
     });
   }
-  if (window.StyleLayouts) {
+  if (window.StyleLayouts && document.getElementById("layoutStage")) {
     StyleLayouts.mount({
       skin: document.getElementById("layoutSkin"),
       stage: document.getElementById("layoutStage"),
@@ -673,6 +684,7 @@
 
   function buildBubbles() {
     var root = document.getElementById("bubbleRows");
+    if (!root) return;
     GROUPS.forEach(function (group) {
       if (["paper","accent","density","graph","corners","type"].indexOf(group.id) >= 0) return; // Edit section covers these
       var section = document.createElement("section");
@@ -976,7 +988,7 @@
     var link = document.getElementById("hallmarkFont");
     if (!theme || !useFace || !theme.fontHref) {
       if (link) link.parentNode.removeChild(link);
-      sample.style.fontFamily = "";
+      if (sample) sample.style.fontFamily = "";
       return;
     }
     if (!link) {
@@ -986,7 +998,7 @@
       document.head.appendChild(link);
     }
     if (link.getAttribute("href") !== theme.fontHref) link.setAttribute("href", theme.fontHref);
-    sample.style.fontFamily = theme.font;
+    if (sample) sample.style.fontFamily = theme.font;
   }
 
   function buildIdeas() {
@@ -1383,6 +1395,10 @@
       "chips " + current.chipShape + " " + current.chipSize + "\n" +
       "starter " + (current.starter || "custom") + "\n" +
       "density " + current.density + "\n" +
+      "edge-padding " + current.edgePad + "px\n" +
+      "row-gap " + current.rowGap + "px\n" +
+      "font-size " + current.fontSize + "px\n" +
+      "heading-scale " + current.headingScale + "%\n" +
       "graph " + current.graph + "\n" +
       "picture " + current.picture + "\n" +
       "type " + current.type + "\n" +
@@ -1462,53 +1478,45 @@
     var current = state.current;
     var paper = paperOf(current);
     var accent = accentOf(current);
-
-    sample.dataset.paper = current.paper;
-    sample.dataset.accent = current.accent;
-    sample.dataset.density = current.density;
-    sample.dataset.graph = current.graph;
-    sample.dataset.picture = current.picture;
-    sample.dataset.corners = current.corners;
-    sample.dataset.type = current.type;
-    sample.dataset.motion = current.motion;
-    sample.dataset.show = current.show;
-    sample.querySelector(".sample-btn").textContent = current.show === "names" ? "Details" : "Open";
-    sample.dataset.spring = current.spring;
-    sample.dataset.lift = current.lift;
-    sample.style.setProperty("--bg", paper.bg);
-    sample.style.setProperty("--surface", paper.surface);
-    sample.style.setProperty("--ink", paper.ink);
-    sample.style.setProperty("--muted", paper.muted);
-    sample.style.setProperty("--border", paper.border);
-    sample.style.setProperty("--accent", accent.hex);
-    sample.style.setProperty("--accent-soft", accent.soft);
-    sample.style.setProperty("--on-accent", accent.on);
-    sample.style.setProperty("--accent-text", accent.text);
-    sample.style.setProperty("--radius", radiusOf(current));
-    sample.style.setProperty("--chart", (current.colors && current.colors.chart) || accent.hex);
-    sample.style.setProperty("--chip-radius", current.chipShape === "soft" ? "8px" : "3px");
-    sample.style.setProperty("--chip-h", current.chipSize === "m" ? "34px" : "27px");
-    sample.style.setProperty("--card-shadow", shadowOf(current));
-    sample.dataset.scheme = luminance(paper.inkHex) > 0.62 ? "dark" : "light";
+    var apSkin = document.getElementById("appPreviewSkin");
+    var skin = apSkin || sample;
+    if (skin) {
+      ["paper","accent","density","graph","picture","corners","type","motion","show","spring","lift"].forEach(function (k) { skin.dataset[k] = current[k]; });
+      skin.dataset.scheme = luminance(paper.inkHex) > 0.62 ? "dark" : "light";
+      var vars = {
+        "--bg": paper.bg, "--surface": paper.surface, "--ink": paper.ink,
+        "--muted": paper.muted, "--border": paper.border, "--accent": accent.hex,
+        "--accent-soft": accent.soft, "--on-accent": accent.on, "--accent-text": accent.text,
+        "--radius": radiusOf(current),
+        "--chart": (current.colors && current.colors.chart) || accent.hex,
+        "--chip-radius": current.chipShape === "soft" ? "8px" : "3px",
+        "--chip-h": current.chipSize === "m" ? "34px" : "27px",
+        "--card-shadow": shadowOf(current),
+        "--edge-pad": current.edgePad + "px",
+        "--row-gap": current.rowGap + "px",
+        "--mock-font": current.fontSize + "px",
+        "--heading-scale": String(current.headingScale / 100)
+      };
+      Object.keys(vars).forEach(function (n) { skin.style.setProperty(n, vars[n]); });
+      if (sample && sample !== skin) {
+        Object.keys(vars).forEach(function (n) { sample.style.setProperty(n, vars[n]); });
+        ["paper","accent","density","graph","picture","corners","type","motion","show","spring","lift","scheme"].forEach(function (k) { sample.dataset[k] = skin.dataset[k]; });
+      }
+    }
     var theme0 = themeOf(current);
     syncThemeFont(theme0, !!(theme0 && current.type === theme0.look.type));
-    var apSkin = document.getElementById("appPreviewSkin");
-    if (apSkin) {
-      ["paper","accent","density","graph","picture","corners","type","motion","show","spring","lift","scheme"].forEach(function (k) { apSkin.dataset[k] = sample.dataset[k]; });
-      ["--bg","--surface","--ink","--muted","--border","--accent","--accent-soft","--on-accent","--accent-text","--radius","--card-shadow","--chart","--chip-radius","--chip-h"].forEach(function (n) { apSkin.style.setProperty(n, sample.style.getPropertyValue(n)); });
-      apSkin.style.fontFamily = sample.style.fontFamily || "";
-    }
-
+    if (apSkin && sample) apSkin.style.fontFamily = sample.style.fontFamily || "";
 
     renderChoices();
     renderStarters();
     renderEdit();
+    renderSliders();
 
     renderList();
     renderLooks();
     renderThemes();
     renderComments();
-    if (window.StyleLayouts) StyleLayouts.refresh();
+    if (window.StyleLayouts && document.getElementById("layoutStage")) StyleLayouts.refresh();
   }
 
   function applyLook(look) {
@@ -1593,6 +1601,7 @@
 
   function renderList() {
     var list = document.getElementById("sampleList");
+    if (!list) return;
     var dragOn = usesDrag(state.current.motion);
     list.textContent = "";
     order.forEach(function (id) {
@@ -1965,6 +1974,10 @@
     target.chipShape = src.chipShape === "soft" ? "soft" : "square";
     target.chipSize = src.chipSize === "m" ? "m" : "s";
     target.starter = typeof src.starter === "string" ? src.starter.slice(0, 60) : "custom";
+    SLIDERS.forEach(function (s) {
+      var v = Math.round(Number(src[s[0]]));
+      target[s[0]] = isFinite(v) ? Math.min(s[2], Math.max(s[1], v)) : BASE[s[0]];
+    });
     var c = src.colors, out = null;
     if (c && typeof c === "object") {
       out = {};
@@ -1981,7 +1994,6 @@
       accent: validHex(a.hexDisplay || a.hex) || "#c2410c",
       chart: (current.colors && validHex(current.colors.chart)) || validHex(a.hexDisplay || a.hex) || "#ff8a3d" };
   }
-  var COLOR_FIELDS = [["paper","Paper"],["surface","Surface"],["ink","Ink"],["muted","Muted"],["accent","Accent"],["chart","Chart"]];
   function buildEdit() {
     var rows = document.getElementById("colorRows"); if (!rows) return;
     COLOR_FIELDS.forEach(function (f) {
@@ -2001,7 +2013,7 @@
       hex.addEventListener("change", function () { setColor(hex.value.charAt(0) === "#" ? hex.value : "#" + hex.value); });
       row.appendChild(name); row.appendChild(picker); row.appendChild(hex); rows.appendChild(row);
     });
-    var ctl = document.getElementById("editControls"); if (!ctl) return;
+    var ctl = document.getElementById("editControls"); if (!ctl) { renderEdit(); return; }
     var groups = [
       ["Tightness", "density", [["max","Max-tight"],["tight","Tight"],["cozy","Cozy"]]],
       ["Corners", "cornerPx", [[0,"0"],[4,"4"],[8,"8"],[12,"12"]]],
@@ -2018,7 +2030,11 @@
         b.dataset.ctl = g[1]; b.dataset.value = String(opt[0]); b.textContent = opt[1];
         if (g[1] === "type") b.style.fontFamily = FONTS[opt[0]];
         b.addEventListener("click", function () {
-          state.current[g[1]] = g[1] === "cornerPx" ? opt[0] : opt[0];
+          state.current[g[1]] = opt[0];
+          if (g[1] === "density") {
+            var preset = { max: [4, 3], tight: [6, 5], cozy: [11, 9] }[opt[0]];
+            if (preset) { state.current.edgePad = preset[0]; state.current.rowGap = preset[1]; }
+          }
           if (g[1] === "cornerPx") state.current.corners = opt[0] === 0 ? "sharp" : opt[0] <= 8 ? "small" : "soft";
           state.updatedAt = new Date().toISOString(); persist(); render();
         });
@@ -2040,13 +2056,30 @@
       b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
+  function buildSliders() {
+    document.querySelectorAll("[data-slider]").forEach(function (input) {
+      input.addEventListener("input", function () {
+        var key = input.dataset.slider;
+        state.current[key] = Math.round(Number(input.value));
+        state.updatedAt = new Date().toISOString(); persist(); render();
+      });
+    });
+  }
+  function renderSliders() {
+    SLIDERS.forEach(function (s) {
+      var input = document.querySelector('[data-slider="' + s[0] + '"]');
+      var out = document.querySelector('[data-slider-out="' + s[0] + '"]');
+      if (input && document.activeElement !== input) input.value = state.current[s[0]];
+      if (out) out.textContent = state.current[s[0]] + s[3];
+    });
+  }
   function starterList() {
     var list = [{ id: "habits2", label: "Habits 2.0", font: FONTS.system, colors: HABITS2_COLORS,
       apply: function () { state.current = cloneBase(); } }];
     Object.keys(GUIDES).forEach(function (id) {
       var g = GUIDES[id];
       list.push({ id: "guide:" + id, label: g.label, font: FONTS[g.look.type],
-        colors: { paper: g.paper.bg, surface: g.paper.surface, ink: g.paper.ink, accent: g.accent.hex },
+        colors: { paper: g.paper.bg, surface: g.paper.surface, ink: g.paper.ink, muted: g.paper.muted, accent: g.accent.hex },
         apply: function () { applyGuide(id); } });
     });
     Object.keys(IDEAS).forEach(function (id) {
@@ -2060,14 +2093,13 @@
         genre.themes.forEach(function (slug) {
           var t = HALLMARK_CATALOG.themes[slug]; if (!t) return;
           list.push({ id: "hall:" + slug, label: t.label, font: t.font,
-            colors: { paper: t.paper.bgHex, surface: t.paper.surfaceHex, ink: t.paper.inkHex, accent: t.accent.hex },
+            colors: { paper: t.paper.bgHex, surface: t.paper.surfaceHex, ink: t.paper.inkHex, muted: t.paper.mutedHex, accent: t.accent.hex },
             apply: function () { applyHallmark(slug); } });
         });
       });
     }
     return list;
   }
-  var STARTER_PAGE = 12;
   function starterPageCount() { return Math.max(1, Math.ceil(starterList().length / STARTER_PAGE)); }
   function buildStarters() {
     var grid = document.getElementById("starterGrid"); if (!grid) return;
@@ -2079,11 +2111,24 @@
       tile.dataset.starter = s.id; tile.setAttribute("role", "radio"); tile.setAttribute("aria-label", s.label + " starter");
       tile.style.background = s.colors.paper; tile.style.color = s.colors.ink; tile.style.fontFamily = s.font;
       var name = document.createElement("strong"); name.textContent = s.label; tile.appendChild(name);
-      var bars = document.createElement("span"); bars.className = "starter-bars";
-      [s.colors.surface, s.colors.ink, s.colors.accent, s.colors.chart || s.colors.accent].forEach(function (c) {
-        var i = document.createElement("i"); i.style.background = c; bars.appendChild(i);
-      });
-      tile.appendChild(bars);
+      // mini example: a tiny card in this starter's colors/font, not just bars
+      var mini = document.createElement("span"); mini.className = "starter-mini";
+      mini.style.background = s.colors.surface || s.colors.paper;
+      var miniTitle = document.createElement("span"); miniTitle.className = "mini-title";
+      miniTitle.textContent = "Today"; miniTitle.style.color = s.colors.ink;
+      var miniNum = document.createElement("span"); miniNum.className = "mini-num";
+      miniNum.textContent = "37.7k"; miniNum.style.color = s.colors.ink;
+      var miniRow = document.createElement("span"); miniRow.className = "mini-row";
+      var miniDot = document.createElement("i"); miniDot.style.background = s.colors.accent;
+      var miniText = document.createElement("span"); miniText.textContent = "Push-ups · 20";
+      miniText.style.color = s.colors.muted || s.colors.ink;
+      miniRow.appendChild(miniDot); miniRow.appendChild(miniText);
+      var miniBtn = document.createElement("span"); miniBtn.className = "mini-btn";
+      miniBtn.textContent = "+5"; miniBtn.style.background = s.colors.accent;
+      miniBtn.style.color = luminance(s.colors.accent) > 0.35 ? "#1a120c" : "#ffffff";
+      mini.appendChild(miniTitle); mini.appendChild(miniNum);
+      mini.appendChild(miniRow); mini.appendChild(miniBtn);
+      tile.appendChild(mini);
       tile.addEventListener("click", function () {
         s.apply(); state.updatedAt = new Date().toISOString(); persist(); render();
       });

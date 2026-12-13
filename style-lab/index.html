@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v19 -->
+  <!-- build: style-lab-v20 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=19" />
+  <link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body>
   <header class="top">
@@ -22,8 +22,8 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
       <div class="titles">
-        <h1>Style Lab <span id="labVersion" class="lab-version">v19</span></h1>
-        <p class="sub">View first. Tap ☰ Changes to edit.</p><button type="button" id="sidebarToggle" class="sidebar-toggle">☰ Changes</button>
+        <h1>Style Lab <span id="labVersion" class="lab-version">v20</span></h1>
+        <button type="button" id="sidebarToggle" class="sidebar-toggle">☰ Changes</button>
       </div>
     </div>
   </header>
@@ -31,8 +31,6 @@
   <main>
 
     <section class="app-previews" aria-label="App design previews">
-      <div class="principles" aria-label="Locked principles"><b>🔒 Always</b><span>Minimal empty space</span><span>Tight rows</span><span>Max info in one place</span><span>No round bubbles</span><span>Top/bottom never cover content</span></div>
-      <div class="ap-head"><h2>Apps</h2><span>♥/💬 any part</span></div>
       <div class="ap-tabs" role="tablist" aria-label="Preview app">
         <button type="button" role="tab" data-ap-tab="habits" aria-selected="true">Habits</button>
         <button type="button" role="tab" data-ap-tab="dates" aria-selected="false">Dates</button>
@@ -44,8 +42,35 @@
       <div id="appPreviewSkin" class="app-skin">
         <div class="ap-panel" data-ap-panel="habits">
           <div class="ap-title"><strong>Today</strong><span>12/34 logged</span></div>
-          <div class="mock-sec" data-mock="habits:kpis" data-mock-label="KPI tiles"><div class="mock-sec-head"><span>KPI tiles</span></div><div class="ap-kpis"><div><span>Steps</span><b>37.7k</b></div><div><span>Sleep</span><b>6h21</b></div><div><span>Push-ups</span><b>20</b></div><div><span>Squats</span><b>5</b></div></div></div>
-          <div class="mock-sec" data-mock="habits:plot" data-mock-label="Habit plot · MA5/15/30"><div class="mock-sec-head"><span>Habit plot · MA5/15/30</span></div><svg class="ap-chart" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><g class="g-bars"><rect x="0" y="26" width="4" height="8"/><rect x="14" y="18" width="4" height="16"/><rect x="28" y="22" width="4" height="12"/><rect x="42" y="10" width="4" height="24"/><rect x="56" y="14" width="4" height="20"/><rect x="70" y="6" width="4" height="28"/><rect x="84" y="12" width="4" height="22"/><rect x="96" y="4" width="4" height="30"/></g><path class="g-area" d="M0,34 L2,26 L16,18 L30,22 L44,10 L58,14 L72,6 L86,12 L98,4 L100,34 Z"/><polyline class="g-line" points="2,26 16,18 30,22 44,10 58,14 72,6 86,12 98,4"/><g class="g-dots"><circle cx="2" cy="26" r="1.8"/><circle cx="16" cy="18" r="1.8"/><circle cx="30" cy="22" r="1.8"/><circle cx="44" cy="10" r="1.8"/><circle cx="58" cy="14" r="1.8"/><circle cx="72" cy="6" r="1.8"/><circle cx="86" cy="12" r="1.8"/><circle cx="98" cy="4" r="1.8"/></g></svg><div class="ap-legend"><b>— Daily</b><span>┄ MA5</span><span>┈ MA30</span><em>Raw ⇄ %</em></div></div>
+          <div class="mock-sec" data-mock="habits:plot" data-mock-label="Original plot · MA5/15/30"><div class="mock-sec-head"><span>Original plot · MA5/15/30</span></div>
+            <div class="ap-chips plot-ranges"><span>30D</span><b>90D</b><span>YTD</span><span>1Y</span><em>Raw ⇄ % of high</em></div>
+            <svg class="ap-plot" viewBox="0 0 320 118" preserveAspectRatio="none" role="img" aria-label="Habit plot with daily, MA5, MA15 and MA30 lines">
+              <g class="plot-grid"><line x1="28" y1="8" x2="316" y2="8"/><line x1="28" y1="38" x2="316" y2="38"/><line x1="28" y1="68" x2="316" y2="68"/><line x1="28" y1="98" x2="316" y2="98"/></g>
+              <g class="plot-axis"><text x="24" y="11" text-anchor="end">40</text><text x="24" y="41" text-anchor="end">30</text><text x="24" y="71" text-anchor="end">20</text><text x="24" y="101" text-anchor="end">10</text>
+              <text x="30" y="114">Sep</text><text x="120" y="114">Oct</text><text x="210" y="114">Nov</text><text x="292" y="114">Dec</text></g>
+              <g class="g-bars plot-bars"><rect x="34" y="78" width="7" height="20"/><rect x="70" y="62" width="7" height="36"/><rect x="106" y="70" width="7" height="28"/><rect x="142" y="48" width="7" height="50"/><rect x="178" y="56" width="7" height="42"/><rect x="214" y="36" width="7" height="62"/><rect x="250" y="44" width="7" height="54"/><rect x="286" y="24" width="7" height="74"/></g>
+              <path class="g-area plot-area" d="M32,98 L38,78 L74,62 L110,70 L146,48 L182,56 L218,36 L254,44 L290,24 L314,16 L314,98 Z"/>
+              <polyline class="plot-ma30" points="32,84 74,76 110,72 146,64 182,60 218,52 254,48 290,40 314,36"/>
+              <polyline class="plot-ma15" points="32,80 74,70 110,74 146,58 182,62 218,46 254,50 290,34 314,28"/>
+              <polyline class="plot-ma5" points="32,76 74,64 110,72 146,52 182,58 218,40 254,46 290,28 314,20"/>
+              <polyline class="g-line plot-daily" points="32,88 52,72 74,80 92,60 110,78 128,54 146,66 164,44 182,62 200,40 218,52 236,34 254,50 272,30 290,42 314,18"/>
+              <g class="g-dots plot-dots"><circle cx="74" cy="80" r="2.4"/><circle cx="146" cy="66" r="2.4"/><circle cx="218" cy="52" r="2.4"/><circle cx="314" cy="18" r="2.4"/></g>
+            </svg>
+            <div class="ap-legend plot-legend"><b>— Daily</b><span class="lg-ma5">┄ MA5</span><span class="lg-ma15">┄ MA15</span><span class="lg-ma30">┈ MA30</span><em>hold-drag scrub</em></div>
+          </div>
+          <div class="mock-sec" data-mock="habits:bento" data-mock-label="Bento · all graphs at once"><div class="mock-sec-head"><span>Bento · all graphs at once</span></div>
+            <div class="ap-bento">
+              <div class="bento-card"><span>Steps</span><b>37.7k</b><svg viewBox="0 0 60 18" preserveAspectRatio="none"><polyline points="1,14 12,10 23,12 34,6 45,8 59,2"/></svg></div>
+              <div class="bento-card"><span>Push-ups</span><b>20</b><svg viewBox="0 0 60 18" preserveAspectRatio="none"><g><rect x="2" y="10" width="7" height="8"/><rect x="14" y="7" width="7" height="11"/><rect x="26" y="9" width="7" height="9"/><rect x="38" y="4" width="7" height="14"/><rect x="50" y="2" width="7" height="16"/></g></svg></div>
+              <div class="bento-card"><span>Squats</span><b>5</b><svg viewBox="0 0 60 18" preserveAspectRatio="none"><g><rect x="2" y="12" width="7" height="6"/><rect x="14" y="10" width="7" height="8"/><rect x="26" y="13" width="7" height="5"/><rect x="38" y="8" width="7" height="10"/><rect x="50" y="6" width="7" height="12"/></g></svg></div>
+              <div class="bento-card"><span>Sleep</span><b>6h21</b><svg viewBox="0 0 60 18" preserveAspectRatio="none"><polyline points="1,6 12,9 23,5 34,11 45,8 59,7"/></svg></div>
+              <div class="bento-card"><span>Weight</span><b>182</b><svg viewBox="0 0 60 18" preserveAspectRatio="none"><polyline points="1,4 12,6 23,5 34,9 45,10 59,12"/></svg></div>
+              <div class="bento-card"><span>Coffee</span><b>1</b><svg viewBox="0 0 60 18" preserveAspectRatio="none"><g><rect x="2" y="8" width="7" height="10"/><rect x="14" y="8" width="7" height="10"/><rect x="26" y="4" width="7" height="14"/><rect x="38" y="8" width="7" height="10"/><rect x="50" y="8" width="7" height="10"/></g></svg></div>
+              <div class="bento-card"><span>Logged</span><b>90%</b><div class="bento-bar"><i style="width:90%"></i></div></div>
+              <div class="bento-card"><span>Streak</span><b>102d</b><div class="bento-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+              <div class="bento-card"><span>Week</span><b>5/7</b><div class="bento-dots"><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i></div></div>
+            </div>
+          </div>
           <div class="mock-sec" data-mock="habits:rows" data-mock-label="Daily rows"><div class="mock-sec-head"><span>Daily rows</span></div><div class="ap-row"><i></i><span>Push-ups<small>Fitness · daily</small></span><em>20</em><button type="button">+5</button></div><div class="ap-row"><i></i><span>Squats<small>Fitness · daily</small></span><em>5</em><button type="button">+5</button></div><div class="ap-row"><i></i><span>Sleep next to Emily<small>Daily · night</small></span><em>✓</em><button type="button">Tag</button></div></div>
         </div>
         <div class="ap-panel" data-ap-panel="dates" hidden>
@@ -97,12 +122,6 @@
       </form>
     </section>
 
-    <section class="edit" aria-labelledby="editTitle">
-      <h2 id="editTitle">Edit</h2>
-      <div id="colorRows" class="color-rows"></div>
-      <div id="editControls" class="edit-controls"></div>
-    </section>
-
     <section class="starters" aria-labelledby="starterTitle">
       <div class="start-head">
         <h2 id="starterTitle">Starters</h2>
@@ -116,59 +135,20 @@
       <div id="starterDots" class="starter-dots" aria-label="Starter pages"></div>
     </section>
 
-    <div class="studio">
-    <section class="stage" aria-label="Sample page">
-      <div id="sample" class="sample">
-        <div class="sample-top">
-          <span class="sample-kicker">Saturday</span>
-          <strong class="sample-title">Coffee on Snyder</strong>
-        </div>
-        <article class="sample-card">
-          <div class="sample-pic sample-pic-photo" aria-hidden="true"></div>
-          <div class="sample-pic sample-pic-icon" aria-hidden="true"><span></span></div>
-          <div class="sample-card-copy">
-            <h2>Want to try</h2>
-            <p>A short note under the name.</p>
-          </div>
-        </article>
-        <button type="button" class="sample-btn">Open</button>
-        <label class="sample-slider">
-          <span class="sample-slider-label">How full</span>
-          <strong class="sample-slider-value" id="sliderValue">60</strong>
-          <input id="sampleRange" type="range" min="0" max="100" value="60" aria-label="How full" />
-        </label>
-        <p class="sample-drag-hint">Hold a row and drag it.</p>
-        <div class="hour-head" aria-hidden="true"><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
-        <ul class="sample-list" id="sampleList"></ul>
-      </div>
+    <section class="edit" aria-labelledby="editTitle">
+      <h2 id="editTitle">Colors</h2>
+      <div id="colorRows" class="color-rows"></div>
     </section>
 
-    <section class="bubbles" aria-label="Style choices">
-      <div id="bubbleRows"></div>
-    </section>
-    </div>
-
-    <section class="layouts" aria-labelledby="layoutTitle">
-      <div class="layout-head">
-        <h2 id="layoutTitle">Layouts</h2>
-        <div class="data-toggle" role="group" aria-label="Sample data">
-          <button type="button" id="dataHabits" aria-pressed="true">Habits</button>
-          <button type="button" id="dataBench" aria-pressed="false">Bench</button>
-        </div>
-        <a class="my-page-link" href="page/">My page</a>
+    <section class="spacing" aria-labelledby="spacingTitle">
+      <h2 id="spacingTitle">Spacing &amp; type</h2>
+      <div id="sliderRows" class="slider-rows">
+        <label class="slider-row"><span>Edge padding</span><input type="range" min="0" max="16" step="1" value="4" data-slider="edgePad" aria-label="Edge padding in pixels" /><output data-slider-out="edgePad">4px</output></label>
+        <label class="slider-row"><span>Row gap</span><input type="range" min="0" max="16" step="1" value="3" data-slider="rowGap" aria-label="Row gap in pixels" /><output data-slider-out="rowGap">3px</output></label>
+        <label class="slider-row"><span>Font size</span><input type="range" min="11" max="19" step="1" value="14" data-slider="fontSize" aria-label="Font size in pixels" /><output data-slider-out="fontSize">14px</output></label>
+        <label class="slider-row"><span>Heading size</span><input type="range" min="80" max="140" step="5" value="100" data-slider="headingScale" aria-label="Heading size percent" /><output data-slider-out="headingScale">100%</output></label>
       </div>
-      <div id="layoutPicker" class="layout-picker" role="radiogroup" aria-label="Layout views"></div>
-      <div id="layoutSkin" class="layout-skin">
-        <div id="layoutStage" class="layout-stage" tabindex="0" aria-label="Layout preview"></div>
-        <div class="fav-panel">
-          <div class="fav-head">
-            <h3 id="favTitle">Favorites <span id="favCount"></span></h3>
-            <button type="button" class="copy-fav" id="copyFavs">Copy favorites</button>
-          </div>
-          <p id="favStatus" class="status" role="status"></p>
-          <div id="favTray" class="fav-tray"></div>
-        </div>
-      </div>
+      <div id="editControls" class="edit-controls"></div>
     </section>
 
     <section class="read" aria-live="polite">
@@ -182,9 +162,9 @@
       </aside>
   <script>
   (function(){var main=document.querySelector('main'),side=document.getElementById('sidebar');
-  var ap=document.querySelector('.app-previews'),lay=document.querySelector('.layouts'),stu=document.querySelector('.studio');
-  [ap,lay,stu].forEach(function(el){if(el)main.appendChild(el);});
-  ['.mystyles','.edit','.starters','.bubbles','.read'].forEach(function(s){document.querySelectorAll(s).forEach(function(el){side.appendChild(el);});});
+  var ap=document.querySelector('.app-previews');
+  if(ap)main.appendChild(ap);
+  ['.mystyles','.starters','.edit','.spacing','.read'].forEach(function(s){document.querySelectorAll(s).forEach(function(el){side.appendChild(el);});});
   var t=document.getElementById('sidebarToggle'),c=document.getElementById('sidebarClose');
   function setOpen(open){side.hidden=!open;document.body.classList.toggle('changes-open',open);t.setAttribute('aria-expanded',open?'true':'false');}
   t.onclick=function(){setOpen(side.hidden);};
@@ -194,10 +174,10 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="hallmark.js?v=19"></script>
-  <script src="layouts.js?v=19"></script>
-  <script src="habit-views.js?v=19"></script>
-  <script src="app.js?v=19"></script>
+  <script src="hallmark.js?v=20"></script>
+  <script src="layouts.js?v=20"></script>
+  <script src="habit-views.js?v=20"></script>
+  <script src="app.js?v=20"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

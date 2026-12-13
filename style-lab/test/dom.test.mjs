@@ -1,0 +1,172 @@
+// Runtime regression: execute app.js against a minimal DOM with Mattheus's
+// legacy saved state (Bumble bee current, Arcade-sage + Bumble bee saved).
+// v19 shipped with Edit + Starters empty because COLOR_FIELDS/STARTER_PAGE
+// were assigned after buildEdit()/buildStarters() ran. This catches that.
+import fs from 'node:fs'; import assert from 'node:assert'; import vm from 'node:vm';
+const appPath = process.env.APP_JS || new URL('../app.js', import.meta.url);
+const code = fs.readFileSync(appPath, 'utf8');
+
+class El {
+  constructor(tag) {
+    this.tagName = (tag || 'div').toUpperCase(); this.children = []; this.dataset = {};
+    this.style = { props: {}, setProperty(k, v) { this.props[k] = v; }, getPropertyValue(k) { return this.props[k] || ''; } };
+    this._cls = new Set(); this.attrs = {}; this.listeners = {}; this.value = ''; this._text = '';
+    const self = this;
+    this.classList = {
+      add: c => self._cls.add(c), remove: c => self._cls.delete(c),
+      contains: c => self._cls.has(c),
+      toggle: (c, on) => { if (on === undefined) on = !self._cls.has(c); on ? self._cls.add(c) : self._cls.delete(c); return on; }
+    };
+  }
+  set className(v) { this._cls = new Set(String(v).split(/\s+/).filter(Boolean)); }
+  get className() { return [...this._cls].join(' '); }
+  set textContent(v) { this._text = String(v); if (!v) this.children = []; }
+  get textContent() { return this._text; }
+  set innerHTML(v) { this._html = v; if (!v) this.children = []; }
+  get innerHTML() { return this._html || ''; }
+  appendChild(c) { c.parent = this; this.children.push(c); return c; }
+  remove() { if (this.parent) this.parent.children = this.parent.children.filter(x => x !== this); }
+  setAttribute(k, v) { this.attrs[k] = String(v); if (k === 'id') this.id = v; }
+  getAttribute(k) { return this.attrs[k]; }
+  addEventListener(t, fn) { (this.listeners[t] ||= []).push(fn); }
+  click() { (this.listeners.click || []).forEach(fn => fn({ target: this, preventDefault() {} })); }
+  querySelector(sel) { return queryAll(this, sel)[0] || null; }
+  querySelectorAll(sel) { return queryAll(this, sel); }
+}
+function matches(el, sel) {
+  sel = sel.trim();
+  const m = sel.match(/^(?:#([\w-]+))?(?:\.([\w-]+))?(?:\[([\w-]+)(?:="([^"]*)")?\])?$/);
+  if (!m) return false;
+  const [, id, cls, attr, val] = m;
+  if (id && el.id !== id) return false;
+  if (cls && !el._cls.has(cls)) return false;
+  if (attr) {
+    const key = attr.startsWith('data-') ? el.dataset[attr.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] : el.attrs[attr];
+    if (key === undefined) return false;
+    if (val !== undefined && String(key) !== val) return false;
+  }
+  return true;
+}
+function queryAll(root, sel) {
+  const parts = sel.split(/\s+/); let current = [root];
+  for (const part of parts) {
+    const next = [];
+    const walk = el => { for (const c of el.children) { if (matches(c, part)) next.push(c); walk(c); } };
+    current.forEach(walk); current = next;
+  }
+  return current;
+}
+
+const body = new El('body');
+const byId = {};
+function mk(tag, id, cls, parent) {
+  const el = new El(tag); if (id) { el.id = id; byId[id] = el; }
+  if (cls) el.className = cls; (parent || body).appendChild(el); return el;
+}
+// mirror index.html structure that app.js touches
+const skin = mk('div', 'appPreviewSkin', 'app-skin');
+for (const key of ['habits:plot', 'habits:bento', 'habits:rows', 'dates:map', 'jot:board']) {
+  const sec = mk('div', null, 'mock-sec', skin); sec.dataset.mock = key; sec.dataset.mockLabel = key;
+  mk('div', null, 'mock-sec-head', sec);
+}
+mk('div', 'commentList'); mk('div', 'themeRow');
+mk('input', 'themeName'); mk('form', 'themeForm'); mk('button', 'themeRename'); mk('button', 'themeDelete');
+mk('button', 'starterPrev'); mk('button', 'starterNext'); mk('span', 'starterCount');
+const grid = mk('div', 'starterGrid', 'starter-grid'); mk('div', 'starterDots');
+const colorRows = mk('div', 'colorRows', 'color-rows');
+mk('div', 'editControls');
+for (const [key, val] of [['edgePad', 4], ['rowGap', 3], ['fontSize', 14], ['headingScale', 100]]) {
+  const input = mk('input'); input.dataset.slider = key; input.value = val;
+  const out = mk('output'); out.dataset.sliderOut = key;
+}
+mk('button', 'copyBtn'); mk('p', 'copyStatus');
+// v19-era elements (removed in v20) so the same harness can run the old build
+mk('div', 'bubbleRows'); mk('ul', 'sampleList');
+const sampleEl = mk('div', 'sample'); mk('button', null, 'sample-btn', sampleEl);
+
+const documentShim = {
+  body, activeElement: null,
+  getElementById: id => byId[id] || null,
+  createElement: tag => new El(tag),
+  createTextNode: text => { const el = new El('#text'); el.textContent = text; return el; },
+  querySelector: sel => queryAll(body, sel)[0] || null,
+  querySelectorAll: sel => queryAll(body, sel),
+  addEventListener() {}
+};
+
+// legacy saved state shape: Bumble bee current (yellow), two saved styles, a comment
+const bumble = { paper: 'warm', accent: 'yellow', density: 'tight', graph: 'line', picture: 'icon', corners: 'soft', type: 'rounded', motion: 'drag', show: 'week', spring: 'still', lift: 'raised', start: 'phone', idea: '', hallmark: 'hum' };
+const legacy = {
+  version: 1, app: 'style-lab', themesSeeded: true,
+  current: { ...bumble },
+  looks: [
+    { id: 'a1', name: 'Arcade - sage', savedAt: '2026-12-11T00:00:00Z', ...bumble, accent: 'green', hallmark: 'arcade', type: 'condensed' },
+    { id: 'b1', name: 'Bumble bee', savedAt: '2026-12-11T01:00:00Z', ...bumble }
+  ],
+  comments: { 'habits:plot': { fav: true, text: 'keep MA lines', style: 'Bumble bee' } },
+  layoutFavs: [], layoutViewFavs: [], layoutView: 'scroll', layoutData: 'habits'
+};
+const store = { 'style-lab-v1': JSON.stringify(legacy) };
+const localStorageShim = { getItem: k => store[k] ?? null, setItem: (k, v) => { store[k] = v; } };
+
+// Hallmark catalog stub: 50 themes across genres, like the real file
+const themes = {}, genres = [];
+for (let g = 0; g < 5; g++) {
+  const slugs = [];
+  for (let i = 0; i < 10; i++) {
+    const slug = `t${g}-${i}`; slugs.push(slug);
+    themes[slug] = { label: 'Theme ' + slug, url: 'https://example.com/' + slug, face: 'System', radius: '8px', font: 'system-ui',
+      paper: { label: slug, phrase: slug + ' paper', bg: '#f4ebe3', bgHex: '#f4ebe3', surface: '#fffaf6', surfaceHex: '#fffaf6', ink: '#2c1c12', inkHex: '#2c1c12', muted: '#7a6456', mutedHex: '#7a6456', border: '#ead9cc', borderHex: '#ead9cc' },
+      accent: { hex: '#c2410c', value: '#c2410c', soft: '#ffedd5', on: '#ffffff', text: '#c2410c' },
+      look: { density: 'tight', corners: 'small', type: 'system', lift: 'soft', spring: 'still' } };
+  }
+  genres.push({ id: 'g' + g, label: 'Genre ' + g, themes: slugs });
+}
+themes.hum = { ...themes['t0-0'], label: 'Hum' };
+themes.arcade = { ...themes['t0-1'], label: 'Arcade' };
+
+const sandbox = {
+  document: documentShim, localStorage: localStorageShim, navigator: {},
+  console, setTimeout, clearTimeout, HALLMARK_CATALOG: { genres, themes }
+};
+sandbox.window = sandbox; sandbox.globalThis = sandbox;
+vm.createContext(sandbox);
+vm.runInContext(code, sandbox);
+
+// --- assertions: the v19 failure mode ---
+const tiles = grid.children;
+assert.equal(tiles.length, 12, 'starter grid shows exactly 12 tiles, got ' + tiles.length);
+assert.ok(byId.starterCount.textContent.includes('/'), 'starter page count: ' + byId.starterCount.textContent);
+for (const tile of tiles) {
+  const mini = tile.children.find(c => c._cls.has('starter-mini'));
+  assert.ok(mini, 'tile ' + tile.dataset.starter + ' has mini example preview');
+  assert.ok(mini.children.some(c => c._cls.has('mini-num')), 'mini has KPI number');
+  assert.ok(mini.children.some(c => c._cls.has('mini-btn')), 'mini has button');
+}
+const pickers = queryAll(body, '[data-color]');
+assert.equal(pickers.length, 6, '6 color pickers render, got ' + pickers.length);
+assert.equal(queryAll(body, '[data-hex]').length, 6, '6 hex fields render');
+for (const p of pickers) assert.match(p.value, /^#[0-9a-f]{6}$/i, 'picker ' + p.dataset.color + ' has hex value ' + p.value);
+// saved styles + comment survived
+const themeNames = byId.themeRow.children.map(c => c.textContent || c.children.map(x => x.textContent).join(''));
+assert.ok(JSON.stringify(themeNames).includes('Arcade - sage') && JSON.stringify(themeNames).includes('Bumble bee'), 'saved styles render: ' + themeNames);
+assert.ok(skin.style.props['--edge-pad'], 'edge-pad var applied: ' + skin.style.props['--edge-pad']);
+assert.ok(skin.style.props['--mock-font'], 'font var applied');
+// slider change updates var + persists
+const edge = queryAll(body, '[data-slider="edgePad"]')[0];
+edge.value = 11; (edge.listeners.input || []).forEach(fn => fn({ target: edge }));
+assert.equal(skin.style.props['--edge-pad'], '11px', 'slider drives --edge-pad');
+const saved = JSON.parse(store['style-lab-v1']);
+assert.equal(saved.current.edgePad, 11, 'edgePad persisted in current');
+assert.equal(saved.looks.length, 2, 'saved styles preserved in storage');
+assert.equal(saved.comments['habits:plot'].text, 'keep MA lines', 'comment preserved');
+// starter paging: next page still 12, different first tile
+const firstBefore = grid.children[0].dataset.starter;
+byId.starterNext.click();
+assert.equal(grid.children.length, 12, 'page 2 still 12 tiles');
+assert.notEqual(grid.children[0].dataset.starter, firstBefore, 'paging changes tiles');
+// color change applies live
+const accentPicker = pickers.find(p => p.dataset.color === 'accent');
+accentPicker.value = '#123456'; (accentPicker.listeners.input || []).forEach(fn => fn({ target: accentPicker }));
+assert.equal(skin.style.props['--accent'], '#123456', 'accent picker drives --accent');
+console.log('style-lab dom regression ok: 12 starters w/ mini previews, 6 colors, sliders, legacy state preserved');
