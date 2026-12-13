@@ -14,7 +14,12 @@
   var OTHER_ORDER = ["graeber", "gramsci", "parenti"];
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
+  var AVAIL_KEY = "guest-books-avail-v1";
+  var AVAIL_TTL = 6 * 60 * 60 * 1000;
   var catalog = null;
+  var avail = loadAvail();
+  var availChecking = false;
+  var availFailed = false;
   var state = loadState();
   var shelf = "all";
   var openId = "";
@@ -74,6 +79,7 @@
       render();
       return;
     }
+    if (event.target.closest("#refresh-avail")) { checkAvailability(true); return; }
     var apply = event.target.closest("#apply-library");
     if (apply) {
       var input = document.getElementById("library-code");
@@ -86,7 +92,10 @@
       input.setCustomValidity("");
       state.library = code === catalog.libraryDefault ? "" : code;
       persist();
+      avail = { library: "", checkedAt: 0, byId: {} };
+      availFailed = false;
       render();
+      checkAvailability(true);
     }
   });
 
@@ -98,6 +107,7 @@
     .then(function (data) {
       catalog = data;
       render();
+      checkAvailability(false);
     })
     .catch(function () {
       main.innerHTML = '<p class="empty">The shelf didn’t load. Pull to refresh, or hard-refresh Safari.</p>';
@@ -178,7 +188,7 @@
       ? savedCount + " saved · Libby & Hoopla"
       : "From the shows, onto your library card";
 
-    var html = "";
+    var html = availBar();
     var intro = !q && !state.compact && catalog.intros && catalog.intros[shelf];
     if (intro) html += '<p class="blurb">' + esc(intro) + "</p>";
     if (!books.length) {
@@ -292,7 +302,7 @@
       '<p class="about">' + esc(book.about) + "</p>" +
       heardList(book) +
       (book.libbyNote ? '<p class="note">' + esc(book.libbyNote) + "</p>" : "") +
-      (!hasLibby(book) ? '<p class="note">Not in the Free Library Libby catalog yet. The buttons still open a search.</p>' : "") +
+      (!hasLibby(book) ? '<p class="note">No audiobook in the Free Library Libby catalog yet. The Libby button still opens a search.</p>' : "") +
       '<div class="actions">' + actionLinks(book) + saveButton(book) + "</div>"
     );
   }
@@ -326,31 +336,130 @@
           '<p class="about">' + esc(book.about) + "</p>" +
           heardList(book) +
           (book.libbyNote ? '<p class="note">' + esc(book.libbyNote) + "</p>" : "") +
-          (!hasLibby(book) ? '<p class="note">Not in the Free Library Libby catalog yet. The buttons still open a search.</p>' : "") +
+          (!hasLibby(book) ? '<p class="note">No audiobook in the Free Library Libby catalog yet. The Libby button still opens a search.</p>' : "") +
         "</div>" +
         '<div class="actions">' + actionLinks(book) + saveButton(book) + "</div>" +
       "</article>"
     );
   }
 
-  function actionLinks(book) {
-    var libby = book.libby || {};
-    var parts = [];
-    if (libby.audiobook) {
-      parts.push(link(libbyTitle(libby.audiobook), "Libby listen", "Listen to " + book.title + " in Libby"));
-    }
-    if (libby.ebook) {
-      parts.push(link(libbyTitle(libby.ebook), "Libby read", "Read " + book.title + " in Libby"));
-    }
-    if (!libby.audiobook && !libby.ebook) {
-      parts.push(link(libbySearch(book), "Libby", "Search Libby for " + book.title));
-    }
-    parts.push('<a href="' + esc(hooplaSearch(book)) + '" data-hoopla="' + esc(hooplaQuery(book)) + '" class="hoopla" aria-label="Search Hoopla app for ' + esc(book.title) + '">Hoopla</a>');
-    return parts.join("");
+  function availState(mediaId) {
+    if (!mediaId) return libraryCode() === (catalog && catalog.libraryDefault) ? "no" : "unknown";
+    if (avail.library !== libraryCode()) return "unknown";
+    var rec = avail.byId[String(mediaId)];
+    if (!rec) return "unknown";
+    return rec.a ? "yes" : "no";
   }
 
-  function link(href, label, aria, extra) {
-    return '<a href="' + esc(href) + '" aria-label="' + esc(aria) + '"' + (extra ? ' class="' + extra + '"' : "") + ">" + esc(label) + "</a>";
+  function availSuffix(st) {
+    return st === "yes" ? " — available now" : st === "no" ? " — not available right now" : " — availability unknown";
+  }
+
+  function logoChip(brand) {
+    return '<span class="logo-word">' + brand + '</span><span class="phones" aria-hidden="true">🎧</span>';
+  }
+
+  function actionLinks(book) {
+    var libby = book.libby || {};
+    var st = availState(libby.audiobook || "");
+    var href = libby.audiobook ? libbyTitle(libby.audiobook) : libbySearch(book);
+    return (
+      '<a href="' + esc(href) + '" class="logo-chip avail-' + st + '" data-avail-id="' + esc(libby.audiobook || "") + '" aria-label="Listen to ' + esc(book.title) + ' audiobook in Libby' + availSuffix(st) + '">' + logoChip("libby") + "</a>" +
+      '<a href="' + esc(hooplaSearch(book)) + '" class="logo-chip hoopla avail-unknown" aria-label="Search Hoopla for ' + esc(book.title) + ' audiobook — Hoopla availability cannot be checked here">' + logoChip("hoopla") + "</a>"
+    );
+  }
+
+  function availBar() {
+    var when = avail.checkedAt && avail.library === libraryCode()
+      ? "checked " + new Date(avail.checkedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+      : availChecking ? "checking…" : availFailed ? "couldn't check from here" : "not checked yet";
+    return '<div class="avail-bar"><span class="dot dot-yes"></span>Libby now <span class="dot dot-no"></span>waitlist <span class="dot dot-unknown"></span>unknown · ' + esc(when) +
+      ' <button type="button" id="refresh-avail" aria-label="Refresh Libby availability">↻</button></div>';
+  }
+
+  function loadAvail() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(AVAIL_KEY) || "");
+      if (parsed && typeof parsed === "object" && parsed.byId) return parsed;
+    } catch (e) {}
+    return { library: "", checkedAt: 0, byId: {} };
+  }
+
+  function checkAvailability(force) {
+    if (!catalog || availChecking) return;
+    var code = libraryCode();
+    if (!force && avail.library === code && Date.now() - avail.checkedAt < AVAIL_TTL) return;
+    var savedIds = [], restIds = [];
+    catalog.books.forEach(function (book) {
+      var libby = book.libby || {};
+      [libby.audiobook].forEach(function (id) {
+        if (id) (state.saved[book.id] ? savedIds : restIds).push(String(id));
+      });
+    });
+    var ids = savedIds.concat(restIds);
+    if (!ids.length) return;
+    availChecking = true;
+    paintAvailBar();
+    var byId = {};
+    var batches = [];
+    for (var i = 0; i < ids.length; i += 25) batches.push(ids.slice(i, i + 25));
+    var chain = Promise.resolve();
+    batches.forEach(function (batch) {
+      chain = chain.then(function () {
+        return fetch("https://thunder.api.overdrive.com/v2/libraries/" + encodeURIComponent(code) + "/media/availability?x-client-id=dewey", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ids: batch }),
+        }).then(function (res) {
+          if (!res.ok) throw new Error("thunder " + res.status);
+          return res.json();
+        }).then(function (data) {
+          parseAvail(data, byId);
+        });
+      });
+    });
+    chain.then(function () {
+      avail = { library: code, checkedAt: Date.now(), byId: byId };
+      availFailed = false;
+      try { localStorage.setItem(AVAIL_KEY, JSON.stringify(avail)); } catch (e) {}
+    }).catch(function () {
+      availFailed = true;
+    }).then(function () {
+      availChecking = false;
+      paintAvail();
+    });
+  }
+
+  function parseAvail(data, byId) {
+    var items = Array.isArray(data) ? data : (data && (data.items || data.availability || data.results)) || [];
+    items.forEach(function (item) {
+      if (!item) return;
+      var id = item.id || item.mediaId || item.titleId;
+      if (!id) return;
+      var a = item.availability || item;
+      var copies = a.availableCopies != null ? a.availableCopies : a.copiesAvailable;
+      var yes = a.isAvailable === true || a.isAlwaysAvailable === true || (copies != null && copies > 0);
+      byId[String(id)] = { a: !!yes };
+    });
+  }
+
+  function paintAvail() {
+    Array.prototype.forEach.call(main.querySelectorAll("[data-avail-id]"), function (el) {
+      var st = availState(el.getAttribute("data-avail-id"));
+      el.classList.remove("avail-yes", "avail-no", "avail-unknown");
+      el.classList.add("avail-" + st);
+    });
+    paintAvailBar();
+  }
+
+  function paintAvailBar() {
+    var bar = main.querySelector(".avail-bar");
+    if (bar) bar.outerHTML = availBar();
+  }
+
+  function link(href, label, aria, extra, availId) {
+    return '<a href="' + esc(href) + '" aria-label="' + esc(aria) + '"' + (extra ? ' class="' + extra + '"' : "") +
+      (availId != null ? ' data-avail-id="' + esc(availId) + '"' : "") + ">" + esc(label) + "</a>";
   }
 
   function saveButton(book) {
@@ -371,26 +480,14 @@
     return book.title + " " + name;
   }
   function hooplaSearch(book) {
-    return "https://www.hoopladigital.com/search?q=" + encodeURIComponent(hooplaQuery(book));
+    return "https://www.hoopladigital.com/search?scope=everything&q=" + encodeURIComponent(hooplaQuery(book));
   }
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest("[data-hoopla]");
-    if (!a) return;
-    e.preventDefault();
-    var q = encodeURIComponent(a.getAttribute("data-hoopla"));
-    var web = a.href, t = Date.now();
-    window.location.href = "hoopla://search?q=" + q;
-    setTimeout(function () {
-      if (!document.hidden && Date.now() - t < 2500) window.location.href = web;
-    }, 1200);
-  });
-
   function libraryPanel() {
     var code = libraryCode();
     var named = code === catalog.libraryDefault ? catalog.libraryName : code;
     return (
       '<details class="library"><summary>Libby card: ' + esc(named) + "</summary>" +
-      "<p>These Libby links open the Free Library of Philadelphia. If another card is the one with the book, paste that library’s short code. It is the last word of the Libby page, like freelibrary in libbyapp.com/library/freelibrary.</p>" +
+      "<p>Libby chip colors are live audiobook availability at your library (green = borrow now, red = waitlist or not in the catalog). Hoopla has no public availability check, so its chip stays grey — tap it to search. These Libby links open the Free Library of Philadelphia. If another card is the one with the book, paste that library’s short code. It is the last word of the Libby page, like freelibrary in libbyapp.com/library/freelibrary.</p>" +
       '<div class="library-row"><input id="library-code" value="' + esc(code) + '" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Libby library code" />' +
       '<button type="button" id="apply-library">Use this card</button></div></details>'
     );
@@ -398,7 +495,7 @@
 
   function hasLibby(book) {
     var libby = book.libby || {};
-    return !!(libby.ebook || libby.audiobook);
+    return !!libby.audiobook;
   }
 
   function latestDate(book) {

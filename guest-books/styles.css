@@ -41,7 +41,7 @@ button, input, a { font: inherit; }
   position: sticky;
   top: 0;
   z-index: 5;
-  padding: calc(10px + env(safe-area-inset-top, 0px)) 16px 10px;
+  padding: calc(7px + env(safe-area-inset-top, 0px)) 12px 7px;
   background: var(--wine);
   color: #f8efe6;
 }
@@ -58,18 +58,18 @@ button, input, a { font: inherit; }
   display: flex;
   flex: 0 0 auto;
   border: 1px solid rgba(248, 239, 230, 0.4);
-  border-radius: 999px;
+  border-radius: 8px;
   overflow: hidden;
 }
 
 .view-toggle button {
-  min-height: 36px;
-  padding: 0 12px;
+  min-height: 30px;
+  padding: 0 10px;
   border: 0;
   background: transparent;
   color: #f8efe6;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
   touch-action: manipulation;
 }
@@ -81,7 +81,7 @@ button, input, a { font: inherit; }
 
 .titles h1 {
   margin: 0;
-  font-size: 1.35rem;
+  font-size: 1.18rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -96,14 +96,14 @@ button, input, a { font: inherit; }
 
 .search {
   display: block;
-  margin-top: 10px;
+  margin-top: 7px;
 }
 
 .search input {
   width: 100%;
-  min-height: var(--tap);
+  min-height: 38px;
   border: 0;
-  border-radius: 12px;
+  border-radius: 8px;
   padding: 0 14px;
   background: rgba(255, 250, 243, 0.95);
   color: var(--ink);
@@ -113,9 +113,9 @@ button, input, a { font: inherit; }
 
 .chips {
   display: flex;
-  gap: 8px;
-  margin: 10px -16px 0;
-  padding: 0 16px 2px;
+  gap: 6px;
+  margin: 7px -12px 0;
+  padding: 0 12px 1px;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -124,9 +124,9 @@ button, input, a { font: inherit; }
 
 .chip {
   flex: 0 0 auto;
-  min-height: 36px;
-  padding: 0 12px;
-  border-radius: 999px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
   border: 1px solid rgba(248, 239, 230, 0.35);
   background: transparent;
   color: #f8efe6;
@@ -143,7 +143,7 @@ button, input, a { font: inherit; }
 }
 
 main {
-  padding: 14px 16px 24px;
+  padding: 8px 10px 20px;
 }
 
 .loading, .empty {
@@ -160,7 +160,7 @@ main {
   color: var(--muted);
 }
 
-.section { margin: 0 0 22px; }
+.section { margin: 0 0 14px; }
 
 .section h2,
 .author-line {
@@ -168,12 +168,12 @@ main {
   font-size: 1.15rem;
 }
 
-.is-many .section { margin-bottom: 14px; }
+.is-many .section { margin-bottom: 9px; }
 
 .is-many .section h2,
 .is-many .author-line {
-  margin-bottom: 6px;
-  font-size: 1rem;
+  margin-bottom: 4px;
+  font-size: 0.95rem;
 }
 
 .author-card {
@@ -245,17 +245,18 @@ main {
 .book-collapsed {
   display: block;
   padding: 0;
-  margin: 0 0 6px;
+  margin: 0 0 4px;
+  border-radius: 10px;
 }
 
 .book-summary {
   display: grid;
-  grid-template-columns: 34px minmax(0, 1fr) auto;
-  gap: 10px;
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  gap: 8px;
   align-items: center;
   width: 100%;
-  min-height: 52px;
-  padding: 6px 10px;
+  min-height: 0;
+  padding: 4px 8px;
   border: 0;
   background: transparent;
   color: inherit;
@@ -266,8 +267,8 @@ main {
 
 .book-collapsed .cover,
 .book-collapsed .cover-fallback {
-  width: 34px;
-  height: 50px;
+  width: 28px;
+  height: 42px;
   box-shadow: none;
 }
 
@@ -287,15 +288,15 @@ main {
 }
 
 .book-summary-title {
-  font-size: 0.98rem;
+  font-size: 0.9rem;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .book-summary-author {
-  margin-top: 2px;
+  margin-top: 1px;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   color: var(--muted);
 }
 
@@ -313,8 +314,8 @@ main {
   text-transform: uppercase;
   color: var(--wine);
   background: var(--gold);
-  border-radius: 999px;
-  padding: 3px 6px;
+  border-radius: 6px;
+  padding: 2px 5px;
 }
 
 .chevron {
@@ -417,7 +418,7 @@ main {
   align-items: center;
   justify-content: center;
   padding: 0 12px;
-  border-radius: 12px;
+  border-radius: 8px;
   text-decoration: none;
   font-family: "Avenir Next", "Segoe UI", sans-serif;
   font-size: 0.92rem;
@@ -491,6 +492,19 @@ main {
 }
 
 .app-version { color: var(--muted); }
-.row-actions{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
-.row-actions a,.row-actions .fav{font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;border:1px solid #7f1d2d;color:#7f1d2d;background:#fff8ec;text-decoration:none}
-.row-actions .fav{font-size:.95rem;line-height:1;padding:2px 8px}
+.row-actions{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap;align-items:center}
+.row-actions a,.row-actions .fav{font-size:.68rem;font-weight:700;line-height:1.25;padding:2px 7px;border-radius:6px;border:1px solid #7f1d2d;color:#7f1d2d;background:#fff8ec;text-decoration:none;white-space:nowrap}
+.row-actions .fav{font-size:.9rem;line-height:1;padding:1px 7px}
+.row-actions a.avail-yes,.actions a.avail-yes{background:#137333;border-color:#137333;color:#fff}
+.row-actions a.avail-no,.actions a.avail-no{background:#b3261e;border-color:#b3261e;color:#fff}
+.row-actions a.avail-unknown,.actions a.avail-unknown{background:#e8e2d6;border-color:#9a8f80;color:#5e534c}
+.avail-bar{display:flex;align-items:center;gap:4px;margin:0 0 6px;font-family:"Avenir Next","Segoe UI",sans-serif;font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden}
+.avail-bar .dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto}
+.avail-bar .dot-yes{background:#137333}
+.avail-bar .dot-no{background:#b3261e}
+.avail-bar .dot-unknown{background:#9a8f80}
+#refresh-avail{margin-left:auto;min-width:30px;min-height:24px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--wine);font-weight:700;touch-action:manipulation}
+.logo-chip{position:relative;display:inline-flex;align-items:center;padding:3px 14px 3px 7px!important}
+.logo-word{font-family:"Avenir Next","Segoe UI",sans-serif;font-weight:800;letter-spacing:-.02em;text-transform:lowercase}
+.phones{position:absolute;top:-7px;right:-5px;font-size:.62rem;line-height:1;background:#fffaf3;border:1px solid var(--line);border-radius:4px;padding:1px 2px}
+.actions .logo-chip{flex:0 0 auto;min-height:34px;font-size:.85rem}
