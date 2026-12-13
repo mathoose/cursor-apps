@@ -1,36 +1,86 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Project Hub</title><link rel="icon" href="app-icon.svg"><link rel="apple-touch-icon" href="app-icon.svg"><link rel="stylesheet" href="../apps-shell.css">
 <style>
-body{background:#0b0d12;color:#e5e7eb;font-family:system-ui;margin:0;padding:6px}
+*{box-sizing:border-box}body{background:#0b0d12;color:#e5e7eb;font-family:system-ui;margin:0;padding:6px 6px 64px}
 .top{display:flex;align-items:center;gap:8px}.top h1{font-size:1.1rem;margin:2px 0}
 .back{color:#fff;text-decoration:none;border:1px solid #374151;border-radius:4px;padding:5px 9px;font-weight:800}
-.tabs{display:flex;gap:4px;margin:6px 0}.tabs button{border:1px solid #374151;background:#111827;color:#d1d5db;border-radius:4px;padding:4px 9px}
-.tabs button[aria-pressed="true"]{background:#8b7cf6;color:#111;font-weight:800}
+.tabs,.filters{display:flex;gap:4px;margin:6px 0;flex-wrap:wrap}
+.tabs button,.filters button{border:1px solid #374151;background:#111827;color:#d1d5db;border-radius:4px;padding:5px 10px;font-size:.8rem}
+.tabs button[aria-pressed="true"],.filters button[aria-pressed="true"]{background:#8b7cf6;color:#111;font-weight:800}
+.filters button{padding:3px 8px;font-size:.72rem}
 .row{display:flex;gap:7px;align-items:center;border:1px solid #232936;border-radius:5px;padding:4px 6px;margin:3px 0;background:#11151d}
 .row img{width:26px;height:26px;border-radius:5px;flex:none;background:#1f2937;object-fit:cover}
 .row .t{font-size:.82rem;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .m{font-size:.68rem;color:#9ca3af;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row a{color:#a78bfa;text-decoration:none;font-size:.68rem}
+.row .m{font-size:.68rem;color:#9ca3af;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row a{color:#a78bfa;text-decoration:none}
 .min{flex:1;min-width:0}
+.tag{display:inline-block;border:1px solid #374151;border-radius:3px;padding:0 4px;margin-right:3px;font-size:.62rem;color:#c4b5fd}
+.tag.print{color:#6ee7b7;border-color:#065f46}
+.st{color:#6ee7b7;font-weight:700}
 </style></head><body>
 <header class="top"><a class="back" href="https://mathoose.github.io/cursor-apps/" aria-label="Back to apps home">‹</a><img src="app-icon.svg" alt="" width="28" height="28" style="border-radius:6px"><h1>Project Hub</h1><span id="sync" style="margin-left:auto;font-size:.7rem;color:#9ca3af"></span></header>
-<nav class="tabs"><button aria-pressed="true">Feed</button><button aria-pressed="false" id="tabProjects">Projects</button></nav>
-<main id="list"><p>Loading…</p></main><footer class="app-version-footer"><p class="app-version">v2 · Dec 12, 2026</p></footer>
+<nav class="tabs" role="tablist">
+<button data-tab="feed" aria-pressed="true">Feed</button>
+<button data-tab="prints" aria-pressed="false">3D Prints</button>
+<button data-tab="projects" aria-pressed="false">Projects</button>
+</nav>
+<div class="filters" id="filters"></div>
+<main id="list"><p>Loading…</p></main>
+<footer class="app-version-footer"><p class="app-version">v3 · Dec 13, 2026</p></footer>
 <script>
-var APPS={};
-fetch('../apps.json').then(r=>r.json()).then(d=>{d.apps.forEach(a=>APPS[a.id]=a.name);load();}).catch(load);
-function appOf(msg){var m=msg.match(/Versions:\s*([a-z0-9-]+)/i);return m?m[1]:''}
-function load(){
- fetch('https://api.github.com/repos/mathoose/cursor-apps/commits?per_page=60').then(r=>r.json()).then(rows=>{
-  document.getElementById('sync').textContent='GitHub synced just now';
-  document.getElementById('list').innerHTML=rows.map(c=>{
-   var msg=c.commit.message.split('\n')[0], id=appOf(c.commit.message), name=APPS[id]||id||'cursor-apps';
-   var when=new Date(c.commit.author.date).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
-   return '<article class="row"><img src="../'+(id||'guest-books')+'/app-icon.png" alt="" onerror="this.style.visibility=\'hidden\'"><div class="min"><div class="t">'+msg.replace(/</g,'&lt;')+'</div><div class="m">'+name+' · '+when+' · <a href="'+c.html_url+'">Commit '+c.sha.slice(0,7)+' ↗</a>'+(id?' · <a href="../'+id+'/">Live app ↗</a>':'')+'</div></div></article>';
-  }).join('');
- }).catch(()=>{document.getElementById('list').innerHTML='<p>Could not load GitHub feed.</p>'});
+var ENTRIES=[],APPS={},tab='feed',filter='all',tagFilter='';
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function isPrint(e){return (e.tags||[]).indexOf('3d-print')>=0}
+function visible(){
+ var rows=ENTRIES.slice();
+ if(tab==='prints')rows=rows.filter(isPrint);
+ if(tab==='feed'&&filter==='apps')rows=rows.filter(function(e){return !isPrint(e)});
+ if(tab==='feed'&&filter==='prints')rows=rows.filter(isPrint);
+ if(tagFilter)rows=rows.filter(function(e){return (e.tags||[]).indexOf(tagFilter)>=0||e.project===tagFilter});
+ return rows;
 }
-document.getElementById('tabProjects').onclick=function(){
- document.getElementById('list').innerHTML=Object.keys(APPS).sort().map(id=>'<article class="row"><img src="../'+id+'/app-icon.png" alt="" onerror="this.style.visibility=\'hidden\'"><div class="min"><div class="t">'+APPS[id]+'</div><div class="m"><a href="../'+id+'/">Open ↗</a></div></div></article>').join('');
-};
+function rowHtml(e){
+ var tags=(e.tags||[]).map(function(t){return '<span class="tag'+(t==='3d-print'?' print':'')+'">'+esc(t)+'</span>'}).join('');
+ return '<article class="row"><img src="'+esc(e.icon||'app-icon.svg')+'" alt="" onerror="this.style.visibility=\'hidden\'"><div class="min">'
+ +'<div class="t">'+esc(e.title)+' <span class="st">'+esc(e.status)+'</span></div>'
+ +'<div class="m">'+esc(e.project)+' · '+esc(e.date)+' · '+esc(e.summary)+(e.link?' · <a href="'+esc(e.link)+'">Open ↗</a>':'')+'</div>'
+ +'<div>'+tags+'</div></div></article>';
+}
+function renderFilters(){
+ var f=document.getElementById('filters');
+ if(tab==='projects'){f.innerHTML='';return}
+ var projects=[];ENTRIES.forEach(function(e){if(projects.indexOf(e.project)<0)projects.push(e.project)});
+ var html='';
+ if(tab==='feed'){
+  html+=[['all','All'],['apps','Apps'],['prints','3D print']].map(function(x){
+   return '<button data-filter="'+x[0]+'" aria-pressed="'+(filter===x[0])+'">'+x[1]+'</button>'}).join('');
+ }
+ html+=projects.map(function(p){
+  return '<button data-tag="'+esc(p)+'" aria-pressed="'+(tagFilter===p)+'">'+esc(p)+'</button>'}).join('');
+ f.innerHTML=html;
+ f.querySelectorAll('[data-filter]').forEach(function(b){b.onclick=function(){filter=b.dataset.filter;render()}});
+ f.querySelectorAll('[data-tag]').forEach(function(b){b.onclick=function(){tagFilter=(tagFilter===b.dataset.tag?'':b.dataset.tag);render()}});
+}
+function render(){
+ document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tab===tab)});
+ renderFilters();
+ var list=document.getElementById('list');
+ if(tab==='projects'){
+  var prints=[];ENTRIES.filter(isPrint).forEach(function(e){if(prints.indexOf(e.project)<0)prints.push(e.project)});
+  list.innerHTML='<h2 style="font-size:.85rem;margin:6px 0 2px">3D print projects</h2>'
+   +prints.map(function(p){return '<article class="row"><img src="../printer-live/app-icon.png" alt="" onerror="this.style.visibility=\'hidden\'"><div class="min"><div class="t">'+esc(p)+'</div><div class="m"><span class="tag print">3d-print</span><a href="../printer-live/#ready">Printer Live ↗</a></div></div></article>'}).join('')
+   +'<h2 style="font-size:.85rem;margin:8px 0 2px">Apps</h2>'
+   +Object.keys(APPS).sort().map(function(id){return '<article class="row"><img src="../'+id+'/app-icon.png" alt="" onerror="this.style.visibility=\'hidden\'"><div class="min"><div class="t">'+esc(APPS[id])+'</div><div class="m"><span class="tag">app</span><a href="../'+id+'/">Open ↗</a></div></div></article>'}).join('');
+  return;
+ }
+ var rows=visible();
+ list.innerHTML=rows.length?rows.map(rowHtml).join(''):'<p>Nothing here yet.</p>';
+}
+document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){tab=b.dataset.tab;tagFilter='';render()}});
+fetch('feed.json').then(function(r){return r.json()}).then(function(d){
+ ENTRIES=(d.entries||[]).sort(function(a,b){return b.date.localeCompare(a.date)});
+ document.getElementById('sync').textContent='feed.json · '+(d.updated||'');
+ render();
+}).catch(function(){document.getElementById('list').innerHTML='<p>Could not load feed.json.</p>'});
+fetch('../apps.json').then(function(r){return r.json()}).then(function(d){d.apps.forEach(function(a){APPS[a.id]=a.name});if(tab==='projects')render()}).catch(function(){});
 </script><script src="../apps-shell.js" defer></script></body></html>
