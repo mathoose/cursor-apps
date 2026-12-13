@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "title": "Habit Journal v101",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "committed",
+   "summary": "Streak flames and ice capped at 3; days in red/orange (fire) or icy blue, sized so 999d fits the tile.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "habit-journal/app-icon.png"
+  },
+  {
+   "date": "2026-12-13",
    "title": "Mathoose Modeler v1",
    "project": "mathoose-modeler",
    "tags": [

@@ -5,16 +5,18 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v100"));
-assert.ok(html.includes('"v100 · Dec 13, 2026"'));
-assert.ok(html.includes("tile-ice-4"));
+assert.ok(html.includes("build: habit-journal-v101"));
+assert.ok(html.includes('"v101 · Dec 13, 2026"'));
+assert.ok(html.includes("tile-meta-days"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
 assert.ok(!html.includes("tile-daily"), "no reminder dot");
 assert.ok(!html.includes("🟡") && !html.includes("☀️") && !html.includes("🌙"), "no yellow/sun/moon markers");
 // v94: meta label unclipped inside tile
 assert.ok(html.includes(".tile-meta{bottom:3px;line-height:1.3"), "meta raised + line-height");
-assert.ok(html.includes(".tile-meta-many{font-size:.38rem"), "many-emoji shrunk");
+assert.ok(html.includes(".tile-meta{font-size:.5rem;letter-spacing:-1px}"), "meta sized for 999d");
+assert.ok(html.includes("linear-gradient(90deg,#ff3b1f,#ff8a00)"), "fire days red/orange");
+assert.ok(html.includes(".tile-meta-ice .tile-meta-days{font-weight:900;color:#7dd7ff}"), "ice days icy blue");
 // v94: dock clearance exceeds Mark/Eraser + tabbar height (~120px modern)
 assert.ok(html.includes("body.tab-today.has-mode-bar{padding-bottom:calc(132px"), "today dock clearance");
 assert.ok(html.includes("body.has-mode-bar{padding-bottom:calc(140px"), "dock clearance");
@@ -39,9 +41,10 @@ const { tileMetaForState, tileMeta } = new Function(
 const fires = (n) => (tileMetaForState(true, n, 0).text.match(/🔥/g) || []).length;
 assert.equal(tileMetaForState(true, 1, 0).text, "🔥 1d");
 assert.equal(fires(4), 1); assert.equal(fires(5), 2); assert.equal(fires(9), 2);
-assert.equal(fires(10), 3); assert.equal(fires(24), 3); assert.equal(fires(25), 4);
-assert.equal(fires(49), 4); assert.equal(fires(50), 5);
-assert.ok(tileMetaForState(true, 50, 0).text.endsWith(" 50d"));
+assert.equal(fires(10), 3); assert.equal(fires(24), 3); assert.equal(fires(25), 3);
+assert.equal(fires(49), 3); assert.equal(fires(50), 3); assert.equal(fires(999), 3);
+assert.equal(tileMetaForState(true, 999, 0).text, "🔥🔥🔥 999d");
+assert.equal(tileMetaForState(true, 999, 0).days, "999d");
 
 // Cold: 1d grace = dot only; ice tiers 2/4/7/10; never = max ice
 assert.equal(tileMetaForState(false, 0, 1).kind, "dot");
@@ -49,9 +52,10 @@ assert.equal(tileMetaForState(false, 0, 1).text, "");
 const ices = (n) => (tileMetaForState(false, 0, n).text.match(/🧊/g) || []).length;
 assert.equal(tileMetaForState(false, 0, 2).text, "🧊 2d");
 assert.equal(ices(3), 1); assert.equal(ices(4), 2); assert.equal(ices(6), 2);
-assert.equal(ices(7), 3); assert.equal(ices(9), 3); assert.equal(ices(10), 4);
-assert.equal(ices(30), 4);
-assert.equal(tileMetaForState(false, 0, null).text, "🧊🧊🧊🧊 —");
+assert.equal(ices(7), 3); assert.equal(ices(9), 3); assert.equal(ices(10), 3);
+assert.equal(ices(999), 3);
+assert.equal(tileMetaForState(false, 0, 999).text, "🧊🧊🧊 999d");
+assert.equal(tileMetaForState(false, 0, null).text, "🧊🧊🧊 —");
 
 // tileMeta as of viewed date (screenshot shape: viewed Sat Dec 12)
 const habit = { id: "push", type: "counter" };
@@ -64,8 +68,8 @@ assert.equal(tileMeta(habit, 2026, 11, 13).text, "🔥 4d");
 delete state.cells["push-2026-12-12"]; delete state.cells["push-2026-12-13"];
 assert.equal(tileMeta(habit, 2026, 11, 12).kind, "dot"); // last log yesterday
 assert.equal(tileMeta(habit, 2026, 11, 13).text, "🧊 2d");
-assert.equal(tileMeta(habit, 2026, 11, 21).text, "🧊🧊🧊🧊 10d");
-assert.equal(tileMeta({ id: "new", type: "counter" }, 2026, 11, 12).text, "🧊🧊🧊🧊 —");
+assert.equal(tileMeta(habit, 2026, 11, 21).text, "🧊🧊🧊 10d");
+assert.equal(tileMeta({ id: "new", type: "counter" }, 2026, 11, 12).text, "🧊🧊🧊 —");
 // yesno X (0) is not a log
 state.cells = { "smoke-2026-12-11": 0, "smoke-2026-12-08": 1 };
 assert.equal(tileMeta({ id: "smoke", type: "yesno" }, 2026, 11, 12).text, "🧊🧊 4d");
@@ -73,7 +77,7 @@ assert.equal(tileMeta({ id: "smoke", type: "yesno" }, 2026, 11, 12).text, "🧊�
 // Layout math: 6-across tile at 390/320, many-emoji meta shrunk to fit
 for (const w of [390, 320]) {
   const tile = (w - 24 - 5 * 3) / 6;
-  const metaW = 5 * 6.4 - 4 * 2.5 + 18; // 5 emoji at .4rem, -2.5px spacing + " 50d"
+  const metaW = 3 * 8 - 2 + 3 + 4 * 4.8; // 3 emoji at .5rem, -1px spacing + " 999d" bold
   assert.ok(metaW < tile, `meta fits tile at ${w}: ${metaW} < ${tile}`);
 }
 console.log("habit-journal v94 smoke ok");
@@ -82,7 +86,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 4, "4 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v100"));
+assert.ok(html.includes("build: habit-journal-v101"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -117,7 +121,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v100") && html.includes('"v100 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v101") && html.includes('"v101 · Dec 13, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 assert.ok(!html.includes('">Hide</button>'), "no Hide text button in month label");
 assert.ok(html.includes("👁️</button>"), "eye icon hide");
@@ -155,7 +159,7 @@ console.log("habit-journal v98 smoke ok");
 
 // v99: month labels flush/opaque/square, alternating category shades, no peek
 
-assert.ok(html.includes("build: habit-journal-v100") && html.includes('"v100 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v101") && html.includes('"v101 · Dec 13, 2026"'));
 assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
 assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
@@ -173,8 +177,8 @@ assert.notEqual(shade("#2dd4a8", false, true), shade("#ff8a3d", false, true), "s
 for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + w);
 console.log("habit-journal v99 smoke ok");
 
-// v100 GitHub-style grids
-assert.ok(html.includes("build: habit-journal-v100"));
+// v101 GitHub-style grids
+assert.ok(html.includes("build: habit-journal-v101"));
 assert.ok(!html.includes("#ff1a1a") && !html.includes("YEAR_HEAT_COLORS"), "no red heat scale");
 assert.ok(html.includes("grid-template-columns:26px repeat(31,minmax(0,1fr))"), "year 12x31 fits width");
 assert.ok(html.includes('"96px repeat(" + dim + ",minmax(0,1fr))"'), "month all days fit, no h-scroll");
@@ -191,4 +195,5 @@ for (const w of [390, 320]) {
   const yearCell = (w - 24 - 26 - 31) / 31;
   assert.ok(monthCell > 5 && yearCell > 7, `cells fit ${w}: month ${monthCell.toFixed(1)} year ${yearCell.toFixed(1)}`);
 }
-console.log("habit-journal v100 smoke ok");
+assert.ok(!html.includes("🔥🔥🔥🔥") && !html.includes("🧊🧊🧊🧊"), "no 4+ emoji anywhere");
+console.log("habit-journal v101 smoke ok");
