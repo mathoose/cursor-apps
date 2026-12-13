@@ -571,8 +571,12 @@
   var HALL_PAGE = 4;
   var hallUI = { genre: "editorial", page: 0 };
 
+  var REVISION_SEED = [{"id": "rev-2026-12-13-habits-rows", "section": "habits:rows", "label": "Daily rows", "date": "2026-12-13", "style": "Custom · Custom", "fav": false, "text": "", "commentUpdatedAt": "2026-12-13T04:59:24.825Z", "changed": false, "changes": ["No change — kept as-is"], "then": "Push-ups · 20 +5 / Squats · 5 +5", "now": "Same tight daily rows", "reviewed": false, "history": [], "updatedAt": "2026-12-13T04:59:24.825Z"}, {"id": "rev-2026-12-13-habits-bento", "section": "habits:bento", "label": "Bento · all graphs at once", "date": "2026-12-13", "style": "Hum", "fav": true, "text": "This is like ideal. So much information. Next level would be having a small graph builder so you can view the data any way you want and arrange thes grid.", "commentUpdatedAt": "2026-12-13T12:24:30.893Z", "changed": true, "changes": ["Habits 2.0 v10: + Graph builder on Bento", "⇅ Arrange: move ◀▶, half/full width, persisted"], "then": "Bento minis, no builder / arrange", "now": "+ Graph builder · ⇅ Arrange · bento minis", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:24:30.893Z"}, {"id": "rev-2026-12-13-dates-slider", "section": "dates:slider", "label": "Slider card", "date": "2026-12-13", "style": "Hum", "fav": true, "text": "Love this, there’s space to add a tight “happy hour now [time] [menu link]” in one row. If I press it should open to an expanded card with previous comments, the location on the map. If it’s close to a place we’ve been to before it can say “near xyz” on first open and second open on card view.", "commentUpdatedAt": "2026-12-13T12:29:15.422Z", "changed": true, "changes": ["Coffee v59: 🍻 Happy hour now row + menu link", "Press → expanded notes/map", "📍 Near visited place: 1st press banner, 2nd opens that card"], "then": "Slider card, no happy-hour row", "now": "🍻 Happy hour now 4–6 · menu ↗ · 📍 Near …", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:29:15.422Z"}, {"id": "rev-2026-12-13-dates-rows", "section": "dates:rows", "label": "Place rows", "date": "2026-12-13", "style": "Hum", "fav": true, "text": "", "commentUpdatedAt": "2026-12-13T12:24:50.630Z", "changed": false, "changes": ["No change — ♥ kept"], "then": "Place rows", "now": "Same place rows ♥", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:24:50.630Z"}, {"id": "rev-2026-12-13-grocery-favorites", "section": "grocery:favorites", "label": "Favorites rows", "date": "2026-12-13", "style": "Hum", "fav": true, "text": "Keep in mind there’s more space on the row for things like current price.", "commentUpdatedAt": "2026-12-13T12:30:02.275Z", "changed": true, "changes": ["Grocery v6: current price prominent right", "Reg price struck through on sale, ¢/oz + low beneath"], "then": "Favorite row, price buried in small text", "now": "Quest bars ★        $2.49  41¢/oz", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:30:02.275Z"}, {"id": "rev-2026-12-13-grocery-deals", "section": "grocery:deals", "label": "Deal cards", "date": "2026-12-13", "style": "Hum", "fav": false, "text": "I’d say the cards can be smaller and I can fit 2 rows of 6 items. Just the photo with a corner box of the current price color coordinated to the price green for low and red for high relative cost.", "commentUpdatedAt": "2026-12-13T12:31:04.884Z", "changed": true, "changes": ["Grocery v6: 6-across × 2-row photo grid", "Corner price green low → red high (¢/oz vs median)"], "then": "Big deal cards, 3 across", "now": "▦▦▦▦▦▦ photos · corner $ green/red", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:31:04.884Z"}, {"id": "rev-2026-12-13-grocery-chart", "section": "grocery:chart", "label": "¢/oz chart", "date": "2026-12-13", "style": "Hum", "fav": false, "text": "Plot is uglies than the habits 2.0. I’d take the habits 2.0 with the pop up bubble and highlighting feature of original habits app.", "commentUpdatedAt": "2026-12-13T12:31:42.870Z", "changed": true, "changes": ["Grocery v6: Habits-style scrub", "Popup bubble date/price + crosshair highlight"], "then": "Plain plot, no scrub bubble", "now": "Scrub → bubble $ · dashed crosshair ●", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:31:42.870Z"}, {"id": "rev-2026-12-13-steps-gauge", "section": "steps:gauge", "label": "Big number + gauge", "date": "2026-12-13", "style": "Hum", "fav": false, "text": "This can be much tighter. Steps repeated so redundant. Instead put trophy or sad face next to number.", "commentUpdatedAt": "2026-12-13T12:47:38.936Z", "changed": true, "changes": ["Steps v28: tighter gauge", "🏆/😢 next to number, redundant “steps” labels removed"], "then": "37,719 steps / steps repeated / gauge", "now": "🏆 37,719 · gauge · need/day", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:47:38.936Z"}, {"id": "rev-2026-12-13-printer-drawer", "section": "printer:drawer", "label": "Drawer designer", "date": "2026-12-13", "style": "Hum", "fav": false, "text": "I like the current view of the drawer designer best.", "commentUpdatedAt": "2026-12-13T12:48:08.180Z", "changed": false, "changes": ["No change — you liked current view"], "then": "Drawer designer", "now": "Same drawer designer", "reviewed": false, "history": [], "updatedAt": "2026-12-13T12:48:08.180Z"}, {"id": "rev-2026-12-13-jot-board", "section": "jot:board", "label": "Post-its · 3 across", "date": "2026-12-13", "style": "Hum", "fav": true, "text": "", "commentUpdatedAt": "2026-12-13T14:11:52.520Z", "changed": false, "changes": ["No change — ♥ kept"], "then": "Post-its 3 across", "now": "Same post-its ♥", "reviewed": false, "history": [], "updatedAt": "2026-12-13T14:11:52.520Z"}, {"id": "rev-2026-12-13-jot-categories", "section": "jot:categories", "label": "Categories", "date": "2026-12-13", "style": "Hum", "fav": true, "text": "Very nice, tight, collapsed and expanding. Love dragging the post it’s in.", "commentUpdatedAt": "2026-12-13T14:14:28.986Z", "changed": false, "changes": ["No change — ♥ kept, drag post-its in"], "then": "Categories ▾ collapsed", "now": "Same categories ♥ drag in", "reviewed": false, "history": [], "updatedAt": "2026-12-13T14:14:28.986Z"}, {"id": "rev-2026-12-13-habits-grid", "section": "habits:grid", "label": "Contribution grid", "date": "2026-12-13", "style": "Hum", "fav": false, "text": "This calendar sucks. No details give, no month labels or days.", "commentUpdatedAt": "2026-12-13T14:24:55.223Z", "changed": true, "changes": ["Style Lab v24: month + S–S day labels", "Tap cell date/value detail, Less→More legend"], "then": "Grid squares, no month/day labels", "now": "Oct Nov Dec · S M T W T F S · tap cell", "reviewed": false, "history": [], "updatedAt": "2026-12-13T14:24:55.223Z"}, {"id": "rev-2026-12-13-habits-plot", "section": "habits:plot", "label": "Habits 2.0 plot", "date": "2026-12-13", "style": "Hum", "fav": false, "text": "Y axis text isn’t great. I like the habit apps graphs better.", "commentUpdatedAt": "2026-12-13T14:25:48.923Z", "changed": true, "changes": ["Style Lab v24: clean Y ticks 0/10k/20k, 0–100%", "Tabular labels, gutter fits, toggles independent"], "then": "Y-axis text cramped / messy", "now": "0 · 10k · 20k · 30k clean axis", "reviewed": false, "history": [], "updatedAt": "2026-12-13T14:25:48.923Z"}];
   var state = load();
-  if (seededThemes || droppedSplit) persist();
+  var _revBefore = JSON.stringify(state.comments || {});
+  state.revisions = cleanRevisions(state.revisions);
+  migrateRevisionComments(state.comments, state.revisions);
+  if (seededThemes || droppedSplit || JSON.stringify(state.comments || {}) !== _revBefore) persist();
   var copyTimer = 0;
   var round = 0;
   var starterPage = 0;
@@ -988,6 +992,7 @@
     paintMockPlots();
   }
   if (typeof window !== "undefined") {
+    window.__styleRevisions = { seed: REVISION_SEED, clean: cleanRevisions, migrate: migrateRevisionComments, queue: revisionQueue, update: updateRevisionComment, state: state };
     window.__stylePlots = { plotHtml: mockPlotHtml, bentoHtml: mockBentoHtml, variantHtml: variantHtml,
       expandedHtml: mockExpandedHtml, state: mockPlot, habits: MOCK_HABITS, appState: state };
   }
@@ -1854,6 +1859,99 @@
       return "- " + k + (c.fav ? " ♥" : "") + (c.text ? ": " + c.text : "") + (c.style ? " [" + c.style + "]" : "");
     }).join("\n");
   }
+
+  /* v25: revision review — old comments move to history on changed sections */
+  var revIndex = 0, revShowReviewed = false;
+  function cleanRevisions(src) {
+    var byId = {};
+    (Array.isArray(src) ? src : []).forEach(function (r) {
+      if (!r || !r.id || !r.section) return;
+      byId[String(r.id).slice(0,80)] = {
+        id: String(r.id).slice(0,80), section: String(r.section).slice(0,80),
+        label: String(r.label || r.section).slice(0,100), date: String(r.date || "").slice(0,20),
+        style: String(r.style || "").slice(0,80), fav: r.fav === true,
+        text: String(r.text || "").slice(0,500), commentUpdatedAt: String(r.commentUpdatedAt || ""),
+        changed: r.changed === true,
+        changes: (Array.isArray(r.changes) ? r.changes : []).slice(0,8).map(function(x){return String(x).slice(0,160);}),
+        then: String(r.then || "").slice(0,200), now: String(r.now || "").slice(0,200),
+        reviewed: r.reviewed === true, reviewedAt: String(r.reviewedAt || ""),
+        history: (Array.isArray(r.history) ? r.history : []).slice(-20).map(function(h){return {text:String((h&&h.text)||"").slice(0,500),fav:!!(h&&h.fav),updatedAt:String((h&&h.updatedAt)||"")};}),
+        updatedAt: String(r.updatedAt || "")
+      };
+    });
+    REVISION_SEED.forEach(function (seed) { if (!byId[seed.id]) byId[seed.id] = JSON.parse(JSON.stringify(seed)); });
+    return REVISION_SEED.map(function(seed){return byId[seed.id];}).concat(Object.keys(byId).filter(function(id){return !REVISION_SEED.some(function(x){return x.id===id;});}).map(function(id){return byId[id];}));
+  }
+  function migrateRevisionComments(comments, revisions) {
+    revisions.forEach(function (r) {
+      if (!r.changed) return;
+      var c = comments[r.section]; if (!c) return;
+      var isSeed = (c.text || "") === r.text && !!c.fav === !!r.fav && String(c.updatedAt || "") <= String(r.commentUpdatedAt || "9999");
+      if (isSeed) delete comments[r.section];
+      else if (!c.revisionId) c.revisionId = r.id;
+    });
+    return comments;
+  }
+  function revisionQueue() { return (state.revisions || []).filter(function(r){return revShowReviewed || !r.reviewed;}); }
+  function updateRevisionComment(r, text) {
+    var now = new Date().toISOString();
+    r.history = r.history || [];
+    if (r.text || r.fav) r.history.push({ text: r.text || "", fav: !!r.fav, updatedAt: r.commentUpdatedAt || r.updatedAt || now });
+    r.text = String(text || "").trim().slice(0,500); r.commentUpdatedAt = now; r.updatedAt = now;
+    state.comments[r.section] = { fav: !!r.fav, text: r.text, style: styleLabel(), updatedAt: now, revisionId: r.id };
+    persist(); renderComments(); renderRevisions();
+  }
+  function renderRevisions() {
+    var host = document.getElementById("revisionSlider"); if (!host) return;
+    var queue = revisionQueue(), total = (state.revisions || []).length;
+    var done = (state.revisions || []).filter(function(r){return r.reviewed;}).length;
+    if (revIndex >= queue.length) revIndex = Math.max(0, queue.length - 1);
+    if (!queue.length) {
+      host.innerHTML = '<div class="rev-empty">✓ All ' + total + ' revisions reviewed</div>' +
+        '<div class="rev-bar"><button type="button" data-rev-act="show">Show reviewed</button><span>' + done + ' / ' + total + ' reviewed</span><button type="button" data-rev-act="reset">Reset</button></div>';
+      bindRevisionBar(host); return;
+    }
+    var r = queue[revIndex], esc = mockEsc;
+    host.innerHTML =
+      '<article class="rev-card" data-rev-id="' + esc(r.id) + '">' +
+      '<div class="rev-head"><b>' + esc(r.label) + '</b><span>' + esc(r.date) + (r.style ? ' · ' + esc(r.style) : '') + '</span>' +
+      '<em class="' + (r.changed ? 'rev-changed' : 'rev-kept') + '">' + (r.changed ? 'changed' : 'kept ♥') + '</em>' +
+      '<button type="button" class="rev-heart' + (r.fav ? ' is-on' : '') + '" data-rev-act="heart" aria-label="Heart ' + esc(r.label) + '">♥</button></div>' +
+      '<div class="rev-then-now"><div class="rev-pane rev-then"><span>THEN</span><p>' + esc(r.then) + '</p></div>' +
+      '<div class="rev-pane rev-now"><span>NOW</span><p>' + esc(r.now) + '</p></div></div>' +
+      '<div class="rev-comment"><span>Your comment' + (r.fav ? ' ♥' : '') + '</span><p>' + esc(r.text || '(heart only)') + '</p></div>' +
+      '<ul class="rev-changes">' + r.changes.map(function(c){return '<li>' + esc(c) + '</li>';}).join("") + '</ul>' +
+      (r.history && r.history.length ? '<details class="rev-history"><summary>History (' + r.history.length + ')</summary>' + r.history.map(function(h){return '<p>' + (h.fav ? '♥ ' : '') + esc(h.text || '(heart only)') + '</p>';}).join("") + '</details>' : '') +
+      '<label class="rev-update"><span>Update comment</span><textarea id="revText" rows="2" maxlength="500" placeholder="New comment on the current look…"></textarea></label>' +
+      '<div class="rev-actions"><button type="button" data-rev-act="save">Save update</button>' +
+      '<button type="button" data-rev-act="reviewed">' + (r.reviewed ? '↩ Unreview' : '✓ Reviewed') + '</button></div>' +
+      '</article>' +
+      '<div class="rev-bar"><button type="button" data-rev-act="prev">‹ Prev</button><span>' + (revIndex + 1) + ' / ' + queue.length + ' · ' + done + ' reviewed</span><button type="button" data-rev-act="next">Next ›</button></div>' +
+      '<div class="rev-subbar"><button type="button" data-rev-act="show">' + (revShowReviewed ? 'Hide reviewed' : 'Show reviewed') + '</button><button type="button" data-rev-act="reset">Reset reviewed</button></div>';
+    bindRevisionBar(host);
+    var card = host.querySelector(".rev-card"), x0 = null;
+    card.addEventListener("touchstart", function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+    card.addEventListener("touchend", function(e){
+      if (x0 == null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) < 45) return;
+      revIndex = Math.min(queue.length - 1, Math.max(0, revIndex + (dx < 0 ? 1 : -1))); renderRevisions();
+    }, {passive:true});
+  }
+  function bindRevisionBar(host) {
+    host.querySelectorAll("[data-rev-act]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var queue = revisionQueue(), r = queue[revIndex], act = btn.dataset.revAct, now = new Date().toISOString();
+        if (act === "prev") revIndex = Math.max(0, revIndex - 1);
+        else if (act === "next") revIndex = Math.min(queue.length - 1, revIndex + 1);
+        else if (act === "show") { revShowReviewed = !revShowReviewed; revIndex = 0; }
+        else if (act === "reset") { state.revisions.forEach(function(x){x.reviewed=false;x.reviewedAt="";}); revIndex = 0; persist(); }
+        else if (r && act === "heart") { r.fav = !r.fav; r.updatedAt = now; var c = state.comments[r.section] || {text:""}; c.fav = r.fav; c.style = styleLabel(); c.updatedAt = now; c.revisionId = r.id; state.comments[r.section] = c; persist(); renderComments(); }
+        else if (r && act === "save") { var ta = document.getElementById("revText"); if (ta && ta.value.trim()) { updateRevisionComment(r, ta.value); return; } }
+        else if (r && act === "reviewed") { r.reviewed = !r.reviewed; r.reviewedAt = r.reviewed ? now : ""; r.updatedAt = now; persist(); }
+        renderRevisions();
+      });
+    });
+  }
   function renderComments() {
     document.querySelectorAll("[data-mock]").forEach(function (sec) {
       var key = sec.dataset.mock, label = sec.dataset.mockLabel || key;
@@ -1864,7 +1962,7 @@
         heart = document.createElement("button"); heart.type = "button"; heart.className = "mock-heart"; heart.textContent = "♥";
         heart.setAttribute("aria-label", "Favorite " + label);
         heart.addEventListener("click", function () {
-          var cur = state.comments[key] || {}; cur.fav = !cur.fav; cur.style = styleLabel(); cur.updatedAt = new Date().toISOString();
+          var cur = state.comments[key] || {}; cur.fav = !cur.fav; cur.style = styleLabel(); cur.revisionId = (state.revisions.filter(function(r){return r.section===key;}).slice(-1)[0]||{}).id || cur.revisionId || ""; cur.updatedAt = new Date().toISOString();
           state.comments[key] = cur; persist(); renderComments();
         });
         bubble = document.createElement("button"); bubble.type = "button"; bubble.className = "mock-comment-btn"; bubble.textContent = "💬";
@@ -1899,7 +1997,7 @@
     var clear = document.createElement("button"); clear.type = "button"; clear.textContent = "Clear";
     var close = document.createElement("button"); close.type = "button"; close.textContent = "✕"; close.setAttribute("aria-label", "Close comment editor");
     save.addEventListener("click", function () {
-      var cur = state.comments[key] || {}; cur.text = ta.value.trim(); cur.style = styleLabel(); cur.updatedAt = new Date().toISOString();
+      var cur = state.comments[key] || {}; cur.text = ta.value.trim(); cur.style = styleLabel(); cur.revisionId = (state.revisions.filter(function(r){return r.section===key;}).slice(-1)[0]||{}).id || cur.revisionId || ""; cur.updatedAt = new Date().toISOString();
       state.comments[key] = cur; persist(); ed.remove(); renderComments();
     });
     clear.addEventListener("click", function () { ta.value = ""; save.click(); });
@@ -1954,6 +2052,7 @@
     renderLooks();
     renderThemes();
     renderComments();
+    renderRevisions();
     paintMockPlots();
     if (window.StyleLayouts && document.getElementById("layoutStage")) StyleLayouts.refresh();
   }
@@ -2254,6 +2353,7 @@
         question: state.question,
         looks: state.looks,
         comments: state.comments,
+        revisions: state.revisions,
         layoutFavs: state.layoutFavs,
         layoutViewFavs: state.layoutViewFavs,
         layoutView: state.layoutView,
@@ -2270,6 +2370,7 @@
       current: Object.assign({}, BASE),
       looks: [],
       comments: {},
+      revisions: [],
       layoutFavs: [],
       layoutViewFavs: [],
       layoutView: "scroll",
@@ -2377,10 +2478,11 @@
         var src = data.comments && typeof data.comments === "object" ? data.comments : {};
         Object.keys(src).slice(0, 200).forEach(function (k) {
           var c = src[k]; if (!c || typeof c !== "object") return;
-          out[String(k).slice(0, 80)] = { fav: c.fav === true, text: String(c.text || "").slice(0, 500), style: String(c.style || "").slice(0, 80), updatedAt: String(c.updatedAt || "") };
+          out[String(k).slice(0, 80)] = { fav: c.fav === true, text: String(c.text || "").slice(0, 500), style: String(c.style || "").slice(0, 80), updatedAt: String(c.updatedAt || ""), revisionId: String(c.revisionId || "").slice(0, 80) };
         });
         return out;
       })(),
+      revisions: cleanRevisions(data.revisions),
       themesSeeded: true,
       layoutData: data.layoutData === "bench" ? "bench" : "habits",
       layoutFavs: (function () {

@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v24 -->
+  <!-- build: style-lab-v25 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=24" />
+  <link rel="stylesheet" href="styles.css?v=25" />
 </head>
 <body>
   <header class="top">
@@ -22,7 +22,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
       <div class="titles">
-        <h1>Style Lab <span id="labVersion" class="lab-version">v24</span></h1>
+        <h1>Style Lab <span id="labVersion" class="lab-version">v25</span></h1>
         <button type="button" id="sidebarToggle" class="sidebar-toggle">☰ Changes</button>
       </div>
     </div>
@@ -38,6 +38,7 @@
         <button type="button" role="tab" data-ap-tab="steps" aria-selected="false">Steps</button>
         <button type="button" role="tab" data-ap-tab="printer" aria-selected="false">Printer</button>
         <button type="button" role="tab" data-ap-tab="jot" aria-selected="false">Jot</button>
+        <button type="button" role="tab" data-ap-tab="revisions" aria-selected="false">↻ Revisions</button>
       </div>
       <div id="appPreviewSkin" class="app-skin">
         <div class="ap-panel" data-ap-panel="habits">
@@ -75,6 +76,10 @@
           <div class="mock-sec" data-mock="jot:board" data-mock-label="Post-its · 3 across"><div class="mock-sec-head"><span>Post-its · 3 across</span></div><div class="ap-postits"><div class="p1">420 wide x 390 deep - craft</div><div class="p2">Latest ridge test passed</div><div class="p3">Print new grid shelf</div><div class="p4">Cold brew + Quest prices same app…</div><div class="p5">Hoopla opens webpage not app</div><div class="p6">Close-out note idea ✓</div></div></div>
           <div class="mock-sec" data-mock="jot:categories" data-mock-label="Categories · caption inline"><div class="mock-sec-head"><span>Categories · caption inline</span></div><div class="ap-cat"><b>▾ 📁 To do</b><span>Empty. Drag a sticky here.</span><em>0</em></div><div class="ap-cat"><b>▾ 📁 3d printing</b><span>Closed ▸ 1 · ✎ note</span><em>3</em></div><div class="ap-cat"><b>▾ 📁 Apps</b><span></span><em>2</em></div></div>
           <div class="mock-sec" data-mock="jot:todo" data-mock-label="To do rows"><div class="mock-sec-head"><span>To do rows</span></div><div class="ap-row"><i></i><span>Retry export<small>! priority</small></span><em>○</em><button type="button">✓</button></div><div class="ap-row"><i></i><span>Order PLA<small>!! priority</small></span><em>○</em><button type="button">✓</button></div></div>
+        </div>
+        <div class="ap-panel" data-ap-panel="revisions" hidden>
+          <div class="ap-title"><strong>Revisions</strong><span>then → now · update comment</span></div>
+          <div id="revisionSlider" class="revision-slider" aria-label="Revision review slider"></div>
         </div>
       </div>
       <div id="commentList" class="comment-list" aria-label="My comments"></div>
@@ -165,10 +170,10 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="hallmark.js?v=24"></script>
-  <script src="layouts.js?v=24"></script>
-  <script src="habit-views.js?v=24"></script>
-  <script src="app.js?v=24"></script>
+  <script src="hallmark.js?v=25"></script>
+  <script src="layouts.js?v=25"></script>
+  <script src="habit-views.js?v=25"></script>
+  <script src="app.js?v=25"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

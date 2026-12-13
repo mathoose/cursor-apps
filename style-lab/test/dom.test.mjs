@@ -242,4 +242,25 @@ const noAxis = P.plotHtml('pushups', false);
 assert.ok(yticks(noAxis).length === 0 && !noAxis.includes('plot-xtick') && noAxis.includes('plot-gridline'), 'axis off hides labels, keeps gridlines');
 P.appState.current.axisLabels = 'on';
 assert.ok(yticks(P.plotHtml('pushups', false)).length >= 4, 'axis back on restores labels');
-console.log('style-lab v24 dom ok: calendar grid + nice Y axis, toggles independent');
+console.log('style-lab v25 dom ok: calendar grid + nice Y axis, toggles independent');
+
+// v25 revisions: seed, stale migration, update history, reviewed queue
+const R = sandbox.__styleRevisions;
+assert.ok(R && R.seed.length === 13, '13 seeded revisions');
+assert.equal(R.seed.filter(r => r.changed).length, 8, '8 changed sections');
+const migComments = { 'habits:bento': { fav: true, text: R.seed[1].text, style: 'Hum', updatedAt: R.seed[1].commentUpdatedAt },
+  'jot:categories': { fav: true, text: R.seed[10].text, style: 'Hum', updatedAt: R.seed[10].commentUpdatedAt },
+  'grocery:deals': { fav: false, text: 'fresh new take', style: 'Hum', updatedAt: '2026-12-14T00:00:00Z' } };
+R.migrate(migComments, R.clean([]));
+assert.ok(!migComments['habits:bento'], 'stale changed comment cleared from live section');
+assert.ok(migComments['jot:categories'], 'unchanged liked comment kept');
+assert.equal(migComments['grocery:deals'].text, 'fresh new take', 'newer comment kept');
+assert.ok(migComments['grocery:deals'].revisionId, 'fresh comment records revision id');
+const rev = R.state.revisions.find(r => r.section === 'steps:gauge');
+R.update(rev, 'much tighter now');
+assert.equal(rev.text, 'much tighter now', 'update supersedes');
+assert.ok(rev.history.length >= 1 && rev.history[rev.history.length-1].text.includes('trophy'), 'old comment in history');
+assert.equal(R.state.comments['steps:gauge'].revisionId, rev.id, 'live comment revision id');
+rev.reviewed = true;
+assert.ok(!R.queue().some(r => r.id === rev.id), 'reviewed leaves slider');
+console.log('style-lab v25 revisions dom ok');

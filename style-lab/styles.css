@@ -2023,3 +2023,25 @@ button.bento-card{font:inherit;color:var(--ink);text-align:left;cursor:pointer;m
 .donut text{fill:var(--ink);font-size:15px;font-weight:700}
 .donut-legend{display:grid;gap:2px}
 .plots .slider-rows{display:grid;gap:2px}
+
+/* v25 revision slider */
+.revision-slider{padding:4px}
+.rev-card{border:1px solid var(--border,#ccc);background:var(--surface,#fff);color:var(--ink,#111);padding:8px}
+.rev-head{display:flex;gap:6px;align-items:center}.rev-head b{flex:1}.rev-head span{font-size:.72rem;color:var(--muted,#666)}
+.rev-head em{font-style:normal;font-size:.68rem;padding:2px 5px;border:1px solid var(--border,#ccc)}
+.rev-changed{background:#ffedd5}.rev-kept{background:#dcfce7}
+.rev-heart{border:1px solid var(--border,#ccc);background:transparent;font-size:1rem;padding:2px 7px}.rev-heart.is-on{color:#e11d48}
+.rev-then-now{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.rev-pane{border:1px solid var(--border,#ccc);padding:7px;min-height:64px}.rev-pane span{font-size:.65rem;font-weight:800;letter-spacing:.08em}
+.rev-then{opacity:.72;background:repeating-linear-gradient(45deg,transparent,transparent 8px,rgba(0,0,0,.04) 8px,rgba(0,0,0,.04) 16px)}
+.rev-now{outline:2px solid var(--accent,#c2410c);outline-offset:-2px}
+.rev-pane p,.rev-comment p{margin:4px 0 0;font-size:.82rem;line-height:1.35}
+.rev-comment{border-left:3px solid var(--accent,#c2410c);padding:4px 7px;background:var(--bg,#f4ebe3)}
+.rev-comment span,.rev-update span{font-size:.68rem;font-weight:800;text-transform:uppercase}
+.rev-changes{margin:7px 0;padding-left:17px;font-size:.8rem;line-height:1.4}
+.rev-history{font-size:.78rem}.rev-update{display:block}.rev-update textarea{width:100%;box-sizing:border-box;margin-top:3px}
+.rev-actions,.rev-bar,.rev-subbar{display:flex;gap:6px;align-items:center;margin-top:7px}
+.rev-actions button,.rev-bar button,.rev-subbar button{flex:1;padding:9px 6px;font-weight:700}
+.rev-bar{position:sticky;bottom:0;background:var(--surface,#fff);border:1px solid var(--border,#ccc);padding:5px;margin-top:6px}
+.rev-bar span{flex:1;text-align:center;font-size:.78rem}.rev-empty{padding:22px;text-align:center;font-weight:800}
+@media(max-width:360px){.rev-then-now{grid-template-columns:1fr 1fr}.rev-head{flex-wrap:wrap}}

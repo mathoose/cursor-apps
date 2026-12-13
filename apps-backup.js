@@ -2703,6 +2703,8 @@
         var notes = cm.filter(function (k) { return slice.comments[k].text; }).length;
         if (hearts) text += ", " + hearts + " ♥";
         if (notes) text += ", " + notes + " comment" + (notes === 1 ? "" : "s");
+        var revs = slice && Array.isArray(slice.revisions) ? slice.revisions.length : 0;
+        if (revs) text += ", " + revs + " revision" + (revs === 1 ? "" : "s");
         return text;
       },
       mergeSlice: function (existing, incoming) {
@@ -2734,6 +2736,12 @@
             if (!comments[k] || String(src[k].updatedAt || "") >= String(comments[k].updatedAt || "")) comments[k] = src[k];
           });
         });
+        var revById = {};
+        [mine.revisions, theirs.revisions].forEach(function (src) {
+          (src || []).forEach(function (r) {
+            if (!revById[r.id] || String(r.updatedAt || "") >= String(revById[r.id].updatedAt || "")) revById[r.id] = r;
+          });
+        });
         return {
           version: 1,
           app: "style-lab",
@@ -2742,6 +2750,7 @@
           current: current,
           looks: looks.slice(-24),
           comments: comments,
+          revisions: Object.keys(revById).map(function(k){return revById[k];}),
           themesSeeded: !!(mine.themesSeeded || theirs.themesSeeded),
           layoutData: cleanLayoutData(newer ? theirs.layoutData : mine.layoutData),
           layoutView: cleanLayoutView(newer ? theirs.layoutView : mine.layoutView),
@@ -2943,9 +2952,30 @@
         text: String(c.text || "").slice(0, 500),
         style: String(c.style || "").slice(0, 80),
         updatedAt: String(c.updatedAt || ""),
+        revisionId: String(c.revisionId || "").slice(0, 80),
       };
     });
     return out;
+  }
+
+  function cleanStyleRevisions(src) {
+    var byId = {};
+    (Array.isArray(src) ? src : []).slice(0, 200).forEach(function (r) {
+      if (!r || !r.id || !r.section) return;
+      byId[String(r.id).slice(0,80)] = {
+        id: String(r.id).slice(0,80), section: String(r.section).slice(0,80),
+        label: String(r.label || r.section).slice(0,100), date: String(r.date || "").slice(0,20),
+        style: String(r.style || "").slice(0,80), fav: r.fav === true,
+        text: String(r.text || "").slice(0,500), commentUpdatedAt: String(r.commentUpdatedAt || ""),
+        changed: r.changed === true,
+        changes: (Array.isArray(r.changes) ? r.changes : []).slice(0,8).map(function(x){return String(x).slice(0,160);}),
+        then: String(r.then || "").slice(0,200), now: String(r.now || "").slice(0,200),
+        reviewed: r.reviewed === true, reviewedAt: String(r.reviewedAt || ""),
+        history: (Array.isArray(r.history) ? r.history : []).slice(-20).map(function(h){return {text:String((h&&h.text)||"").slice(0,500),fav:!!(h&&h.fav),updatedAt:String((h&&h.updatedAt)||"")};}),
+        updatedAt: String(r.updatedAt || ""),
+      };
+    });
+    return Object.keys(byId).map(function(k){return byId[k];});
   }
   function cleanStyleLab(data) {
     if (!data || typeof data !== "object" || !data.current || typeof data.current !== "object") return null;
@@ -2981,6 +3011,7 @@
       current: current,
       looks: looks,
       comments: cleanStyleComments(data.comments),
+      revisions: cleanStyleRevisions(data.revisions),
       layoutView: cleanLayoutView(data.layoutView),
       layoutFavs: cleanLayoutFavs(data.layoutFavs),
       layoutViewFavs: cleanLayoutViewFavs(data.layoutViewFavs),
