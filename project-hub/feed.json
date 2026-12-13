@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "title": "Printer Live v16",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "3d-print",
+    "printer-live"
+   ],
+   "status": "v16",
+   "summary": "Photo-first printer queue: build-plate photo leads, tap to expand plate/finished photos, no slugs, small Export bubble",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/#ready",
+   "icon": "printer-live/app-icon.png"
+  },
+  {
+   "date": "2026-12-13",
    "title": "Habit Journal v101",
    "project": "habit-journal",
    "tags": [

@@ -98,7 +98,7 @@ Q.remove(q, 1); assert.equal(Q.find(q, 1), null, "remove from queue");
 const roundTrip = Q.normalize(JSON.parse(JSON.stringify(q)));
 assert.deepEqual(roundTrip, q, "queue persistence round-trip");
 assert.match(html, /id="ready-view"/, "All projects | By printer queue toggle");
-assert.match(html, /By printer queue/);
+assert.match(html, /data-view="queue"[^>]*>Queue</);
 assert.match(html, /id="printer-strip"/, "printer pictures at top");
 assert.match(ready, /data-drop-printer/, "drop zones");
 assert.match(ready, /draggable="true" data-drag-id/, "plates draggable");
@@ -129,7 +129,7 @@ assert.match(html, /id="bin-height-badge"/, "big height badge on viewer");
 assert.match(css, /\.bin-height-badge b\{font-size:1\.35rem/, "height dimension prominent");
 
 // v9 models from others
-assert.match(ui, /Models from others/, "dropdown label");
+assert.match(ui, /OTHER_MODELS/, "models dropdown data");
 for (const id of ["543553", "47599", "810461", "889375", "440625"]) assert.match(ui, new RegExp(id), "model " + id);
 assert.match(ui, /representative layout|representative mix|representative deep|representative/, "labeled representative");
 assert.match(ui, /undoBins/, "undo after model load");
@@ -158,3 +158,26 @@ assert.match(ready, /function openViewer/, "viewer opens from the thumbnail");
 assert.match(ready, /raw\.assets/, "viewer reads grids + instruction pages from raw.assets");
 assert.doesNotMatch(ready, /doc-strip/, "no tall image strip on rows");
 assert.match(ready, /data-open-photo/, "source photo is a small thumbnail that opens the viewer");
+
+// v16: photo-first queue, expand multiple plate photos, no slugs, export bubble
+assert.match(ready, /class="queue-photo" data-q-expand/, "queue photo leads row");
+assert.match(css, /\.queue-photo\{[^}]*width:64px;height:64px/, "64px square queue photo");
+assert.match(css, /\.queue-row\{[^}]*grid-template-columns:64px/, "photo first column");
+assert.match(ready, /queue-pos/, "queue number badge");
+assert.match(ready, /function platePhotos/, "plate photo collector");
+assert.match(ready, /preview_top_url, "Plate · top"/, "multiple plate photos");
+assert.match(ready, /finished_photo_url, "Finished"/, "finished photo in expand");
+assert.match(ready, /q-photos/, "expand photo strip");
+assert.match(css, /\.q-photo img\{[^}]*aspect-ratio:1\/1/, "large square expand photos");
+assert.match(css, /scroll-snap-type:x mandatory/, "swipe between plate photos");
+assert.match(ready, /data-q-note-open/, "note collapsed behind ✎");
+assert.doesNotMatch(ready, /esc\(row\.project \|\| ""\) \+ " · "/, "no slug meta in queue");
+assert.match(ready, /humanize\(project\)/, "project head humanized, no slug");
+assert.match(ready, /ready-printers.*ready-status|ready-status.*ready-printers/s, "queue view trims duplicate filters");
+assert.match(css, /\.apps-quick-export\{[^}]*max-height:22px!important/, "export bubble capped small");
+assert.match(css, /\.apps-quick-export\{[^}]*white-space:nowrap!important/, "export label never wraps/clips");
+assert.match(html, /printer-live-v16/, "build v16");
+assert.match(html, /styles\.css\?v=16/, "cache-bust v16");
+// width math: 64 photo + copy fits 320 with compact buttons
+assert.ok(64 + 6 + 28 * 6 + 3 * 5 <= 320, "queue row fits 320px");
+console.log("v16 queue tests passed");

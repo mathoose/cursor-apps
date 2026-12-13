@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Live Printers</title>
-  <!-- build: printer-live-v15 -->
+  <!-- build: printer-live-v16 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Printers" />
@@ -12,8 +12,8 @@
   <meta name="theme-color" content="#05070d" />
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
-  <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="../apps-shell.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <div class="bg" aria-hidden="true"></div>
@@ -72,7 +72,7 @@
         <div id="ready-summary" class="ready-summary" aria-live="polite"></div>
         <div class="filters" id="ready-view" role="group" aria-label="Ready view">
           <button type="button" data-view="all" aria-pressed="true">All projects</button>
-          <button type="button" data-view="queue" aria-pressed="false">By printer queue</button>
+          <button type="button" data-view="queue" aria-pressed="false">Queue</button>
         </div>
         <div id="printer-strip" class="printer-strip" aria-label="Printer queues — drop projects or plates here"></div>
         <div class="filters" id="ready-printers" role="group" aria-label="Filter by printer">
@@ -146,15 +146,15 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-  <script src="format.js?v=15"></script>
-  <script src="drawer-geometry.js?v=15"></script>
-  <script src="app.js?v=15"></script>
-  <script src="queue.js?v=15"></script>
-  <script src="ready.js?v=15"></script>
-  <script src="drawer-ui.js?v=15"></script>
-  <script src="tabs.js?v=15"></script>
+  <script src="format.js?v=16"></script>
+  <script src="drawer-geometry.js?v=16"></script>
+  <script src="app.js?v=16"></script>
+  <script src="queue.js?v=16"></script>
+  <script src="ready.js?v=16"></script>
+  <script src="drawer-ui.js?v=16"></script>
+  <script src="tabs.js?v=16"></script>
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="../apps-shell.js" defer></script>
+  <script src="../apps-shell.js?v=16" defer></script>
 </body>
 </html>
