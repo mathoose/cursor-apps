@@ -966,3 +966,10 @@ dialog.rviewer.zoomed .rv-body img{width:260%;max-width:none}
 .style-row{display:flex;gap:4px;align-items:center;margin:4px 0}
 .style-row button{border:1px solid #555;border-radius:4px;padding:5px 8px}
 .style-row button[aria-pressed="true"]{background:#22d3ee;color:#000;font-weight:800}
+
+/* v14: update rows name the file; the square opens that Ready item */
+.kind[data-kind="ready_printed"]{color:#d4ffe4;border-color:rgba(125,255,168,.45)}
+.kind[data-kind="ready_archived"]{color:#d5e6ee;border-color:rgba(147,174,188,.5)}
+.msg-link{width:100%;padding:0;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.thumb[data-open-ready]{cursor:pointer}
+#ready-list .ready-card.is-jump{outline:2px solid var(--cyan);outline-offset:1px;background:rgba(62,240,255,.1)}

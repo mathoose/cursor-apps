@@ -2,8 +2,8 @@
 (function (root) {
   "use strict";
 
-  var NAMES = { p1p: "Bambu P1P", u1: "Snapmaker U1", both: "Both printers" };
-  var SHORT = { p1p: "P1P", u1: "U1", both: "Both" };
+  var NAMES = { p1p: "Bambu P1P", u1: "Snapmaker U1", both: "Both printers", any: "Either printer" };
+  var SHORT = { p1p: "P1P", u1: "U1", both: "Both", any: "Any" };
   var KINDS = {
     status: "Status",
     adhesion_check: "Adhesion",
@@ -12,8 +12,11 @@
     failed: "Failed",
     started: "Started",
     note: "Note",
-    ready_added: "Added to ready list"
+    ready_added: "Added to ready list",
+    ready_printed: "Printed",
+    ready_archived: "Archived"
   };
+  var READY_WINDOW_MS = 15 * 60 * 1000;
 
   function printerName(id) {
     return NAMES[id] || String(id || "Printer");
@@ -131,8 +134,230 @@
     var list = sortUpdates(rows);
     if (!filter || filter === "all") return list;
     return list.filter(function (row) {
-      return row && (row.printer === filter || row.printer === "both");
+      return row && (row.printer === filter || row.printer === "both" || row.printer === "any");
     });
+  }
+
+  function https(url) {
+    var s = String(url || "").trim();
+    return /^https:\/\//i.test(s) ? s : "";
+  }
+
+  function normName(s) {
+    return String(s || "").toLowerCase()
+      .replace(/\.(gcode\.3mf|gcode|3mf|stl)$/g, "")
+      .replace(/[_\-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function readyAction(row) {
+    var kind = String(row && row.kind || "");
+    if (kind === "ready_printed") return "printed";
+    if (kind === "ready_archived") return "archived";
+    var msg = String(row && row.message || "");
+    if (/^printed\b/i.test(msg)) return "printed";
+    if (/^archived\b/i.test(msg)) return "archived";
+    if (kind === "ready_added") return "added";
+    return "";
+  }
+
+  function actionLabel(action, n) {
+    var word = action === "printed" ? "Printed" : action === "archived" ? "Archived" : "Added";
+    return n > 1 ? word + " ×" + n : word;
+  }
+
+  function isUnresolvedReady(row) {
+    if (!readyAction(row)) return false;
+    if (row.catalog_id != null && String(row.catalog_id) !== "") return false;
+    if (row.file || row.file_name || row.title) return false;
+    var msg = String(row.message || "").trim();
+    return msg === "Archived ready item" || msg === "Printed ✓ ready item" || msg === "Printed ready item" || msg === "ready item" || msg === "";
+  }
+
+  function matchCatalog(row, catalog) {
+    var list = catalog || [];
+    if (row && row.catalog_id != null && String(row.catalog_id) !== "") {
+      for (var i = 0; i < list.length; i++) {
+        if (String(list[i].id) === String(row.catalog_id)) return list[i];
+      }
+    }
+    var file = normName(row && (row.file || row.file_name));
+    var title = normName(row && row.title);
+    if (!file && !title) return null;
+    var loose = null;
+    for (var j = 0; j < list.length; j++) {
+      var item = list[j];
+      var f = normName(item.file_name);
+      var t = normName(item.title);
+      if (file && f && file === f) return item;
+      if (title && t && title === t) return item;
+      if (file && t && file === t) return item;
+      if (title && f && title === f) return item;
+      if (!loose && file && f && file.length >= 12 && f.length >= 12 && (f.indexOf(file) !== -1 || file.indexOf(f) !== -1)) loose = item;
+    }
+    return loose;
+  }
+
+  function catalogThumb(item) {
+    if (!item) return "";
+    var direct = https(item.preview_iso_url) || https(item.preview_top_url);
+    if (direct) return direct;
+    var raw = item.raw;
+    if (typeof raw === "string") {
+      try { raw = JSON.parse(raw); } catch (e) { raw = null; }
+    }
+    var assets = raw && raw.assets;
+    if (!assets || typeof assets !== "object") return "";
+    return https(assets.grid_a) || https(assets.thumb) || https(assets.page_1) || "";
+  }
+
+  function extraPreview(row) {
+    var urls = row && row.preview_urls;
+    if (!urls) return "";
+    if (typeof urls === "string") {
+      try { urls = JSON.parse(urls); } catch (e) { return ""; }
+    }
+    if (!urls || typeof urls !== "object") return "";
+    return https(urls.iso) || https(urls.top) || https(urls.grid_a) || "";
+  }
+
+  function statBits(mins, grams) {
+    var parts = [];
+    var m = Number(mins);
+    if (isFinite(m) && m > 0) parts.push(Math.round(m) + "m");
+    var g = Number(grams);
+    if (isFinite(g) && g > 0) {
+      var rounded = Math.round(g * 10) / 10;
+      parts.push((rounded % 1 === 0 ? String(Math.round(rounded)) : String(rounded)) + "g");
+    }
+    return parts.join(" · ");
+  }
+
+  function messageNamesFile(message, file, title) {
+    var msg = String(message || "");
+    if (file && msg.indexOf(file) !== -1) return true;
+    if (title && title.length > 3 && msg.indexOf(title) !== -1) return true;
+    return false;
+  }
+
+  function hidesFile(message) {
+    var msg = String(message || "").trim();
+    if (!msg) return true;
+    return /job ended with state/i.test(msg) || /^[a-z0-9 ]*snapshot$/i.test(msg);
+  }
+
+  function feedView(row, catalog) {
+    var item = matchCatalog(row, catalog);
+    var action = readyAction(row);
+    var isReady = !!action;
+    var title = (item && item.title) || (row && row.title) || "";
+    var file = (row && (row.file || row.file_name)) || (item && item.file_name) || "";
+    var named = title || file;
+    var grouped = Number(row && row.grouped) || 0;
+    var catalogId = null;
+    if (item && item.id != null) catalogId = item.id;
+    else if (row && row.catalog_id != null && String(row.catalog_id) !== "") catalogId = row.catalog_id;
+
+    var printer = (row && row.printer) || "";
+    if (item && item.printer && item.printer !== "any" && (!printer || printer === "both")) printer = item.printer;
+
+    var unresolved = isReady && !named;
+    var kindText;
+    var text;
+    if (unresolved) {
+      kindText = actionLabel(action, grouped);
+      text = grouped > 1 ? "File names weren't saved" : "File name wasn't saved";
+    } else if (isReady) {
+      kindText = actionLabel(action, grouped);
+      var readyStats = statBits(
+        row.est_minutes != null ? row.est_minutes : item && item.est_minutes,
+        row.filament_g != null ? row.filament_g : item && item.filament_g
+      );
+      text = named + (readyStats ? " · " + readyStats : "");
+      if (row.again === "yes") text += " · print again";
+    } else {
+      kindText = kindLabel(row && row.kind);
+      var msg = String(row && row.message || "").trim();
+      if (named && !messageNamesFile(msg, file, title)) {
+        if (hidesFile(msg)) {
+          text = named;
+          var jobStats = statBits(item && item.est_minutes, item && item.filament_g);
+          if (jobStats) text += " · " + jobStats;
+          else if (row.layer != null && row.layer !== "" && row.total_layers != null && row.total_layers !== "") {
+            text += " · " + row.layer + "/" + row.total_layers;
+          }
+        } else {
+          text = named + " — " + msg;
+        }
+      } else {
+        text = msg || named || kindText;
+      }
+    }
+
+    var cam = https(row && row.image_url);
+    var preview = https(row && row.preview_iso_url) || https(row && row.preview_top_url) || extraPreview(row) || catalogThumb(item);
+    var thumbMode = "none-cam";
+    var thumbUrl = "";
+    if (!isReady && cam) {
+      thumbMode = "camera";
+      thumbUrl = cam;
+    } else if (preview) {
+      thumbMode = catalogId != null ? "file" : "preview";
+      thumbUrl = preview;
+    } else if (isReady && catalogId != null) {
+      thumbMode = "file-empty";
+    } else if (isReady) {
+      thumbMode = "none-file";
+    }
+
+    var kind = (row && row.kind) || "";
+    if (action === "printed") kind = "ready_printed";
+    else if (action === "archived") kind = "ready_archived";
+
+    return {
+      printer: printer,
+      kind: kind,
+      kindText: kindText,
+      text: text,
+      created_at: (row && row.created_at) || "",
+      thumbUrl: thumbUrl,
+      thumbMode: thumbMode,
+      catalogId: catalogId,
+      unresolved: unresolved
+    };
+  }
+
+  function feedRows(rows, catalog) {
+    var sorted = sortUpdates(rows);
+    var out = [];
+    var i = 0;
+    while (i < sorted.length) {
+      var row = sorted[i];
+      if (isUnresolvedReady(row)) {
+        var action = readyAction(row);
+        var batch = [row];
+        var t0 = Date.parse(row.created_at);
+        var j = i + 1;
+        while (j < sorted.length && isUnresolvedReady(sorted[j]) && readyAction(sorted[j]) === action) {
+          var t1 = Date.parse(sorted[j].created_at);
+          if (!isFinite(t0) || !isFinite(t1) || Math.abs(t0 - t1) > READY_WINDOW_MS) break;
+          batch.push(sorted[j]);
+          j++;
+        }
+        if (batch.length > 1) {
+          var grouped = {};
+          for (var k in row) if (Object.prototype.hasOwnProperty.call(row, k)) grouped[k] = row[k];
+          grouped.grouped = batch.length;
+          out.push(feedView(grouped, catalog));
+          i = j;
+          continue;
+        }
+      }
+      out.push(feedView(row, catalog));
+      i++;
+    }
+    return out;
   }
 
   function alerts(latestRows) {
@@ -165,6 +390,8 @@
     relTime: relTime,
     sortUpdates: sortUpdates,
     filterUpdates: filterUpdates,
-    alerts: alerts
+    alerts: alerts,
+    feedRows: feedRows,
+    matchCatalog: matchCatalog
   };
 })(typeof window !== "undefined" ? window : globalThis);

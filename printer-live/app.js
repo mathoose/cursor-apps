@@ -106,6 +106,26 @@
     );
   }
 
+  function catalogRows() {
+    if (window.PrinterReady && window.PrinterReady.rows) return window.PrinterReady.rows();
+    return [];
+  }
+
+  function feedThumb(view) {
+    var label = view.text || "Update";
+    if (view.thumbMode === "camera" || view.thumbMode === "preview") return shotHtml(view.thumbUrl, label, false);
+    if (view.thumbMode === "file" || view.thumbMode === "file-empty") {
+      var idAttr = view.catalogId != null ? ' data-open-ready="' + esc(view.catalogId) + '"' : "";
+      var aria = ' aria-label="Open ' + esc(label) + '"';
+      if (view.thumbMode === "file-empty" || !view.thumbUrl) {
+        return '<button type="button" class="thumb thumb-empty"' + idAttr + aria + '><span>No pic</span></button>';
+      }
+      return '<button type="button" class="thumb"' + idAttr + aria + '><img src="' + esc(view.thumbUrl) + '" alt="" loading="lazy" decoding="async"></button>';
+    }
+    var word = view.thumbMode === "none-file" ? "No file" : "No cam";
+    return '<div class="thumb thumb-empty" aria-hidden="true"><span>' + word + "</span></div>";
+  }
+
   function shotHtml(url, label, large) {
     if (!url) {
       return '<div class="' + (large ? "shot shot-empty" : "thumb thumb-empty") + '" aria-hidden="true"><span>No cam</span></div>';
@@ -162,31 +182,35 @@
     }).join("");
   }
 
+  function localUpdates() {
+    try { return JSON.parse(localStorage.getItem("printer-local-updates") || "[]"); } catch (e) { return []; }
+  }
+
   function paintFeed() {
     var now = new Date();
-    var localUps = []; try { localUps = JSON.parse(localStorage.getItem("printer-local-updates") || "[]"); } catch(e) {}
-    var rows = F.filterUpdates(localUps.concat(state.updates), state.filter);
-    if (!rows.length) {
+    var views = F.feedRows(F.filterUpdates(localUpdates().concat(state.updates), state.filter), catalogRows());
+    if (!views.length) {
       var note = state.conn === "offline" && !state.updates.length
         ? "Can't reach the printers."
         : "No updates for this view.";
       timelineEl.innerHTML = '<p class="empty">' + esc(note) + "</p>";
       return;
     }
-    timelineEl.innerHTML = rows.map(function (row) {
-      var name = F.printerName(row.printer);
-      var image = safeUrl(row.image_url);
-      var message = row.message || F.kindLabel(row.kind);
+    timelineEl.innerHTML = views.map(function (view) {
+      var msg = view.catalogId != null
+        ? '<button type="button" class="msg msg-link" data-open-ready="' + esc(view.catalogId) + '">' + esc(view.text) + "</button>"
+        : '<p class="msg">' + esc(view.text) + "</p>";
       return (
-        '<article class="row" data-printer="' + esc(row.printer || "") + '" data-kind="' + esc(row.kind || "") + '">' +
-        shotHtml(image, name + " snapshot", false) +
-        "<div class=\"row-copy\">" +
-        '<div class="row-top"><span class="who">' + esc(F.printerShort(row.printer)) + "</span>" +
-        '<span class="kind" data-kind="' + esc(row.kind || "") + '">' + esc(F.kindLabel(row.kind)) + "</span></div>" +
-        '<p class="msg">' + esc(message) + "</p>" +
+        '<article class="row" data-printer="' + esc(view.printer || "") + '" data-kind="' + esc(view.kind || "") + '"' +
+        (view.catalogId != null ? ' data-catalog="' + esc(view.catalogId) + '"' : "") + ">" +
+        feedThumb(view) +
+        '<div class="row-copy">' +
+        '<div class="row-top"><span class="who">' + esc(F.printerShort(view.printer)) + "</span>" +
+        '<span class="kind" data-kind="' + esc(view.kind || "") + '">' + esc(view.kindText) + "</span></div>" +
+        msg +
         "</div>" +
-        '<time class="when" data-time="' + esc(row.created_at || "") + '" datetime="' + esc(row.created_at || "") + '">' +
-        esc(F.relTime(row.created_at, now)) + "</time>" +
+        '<time class="when" data-time="' + esc(view.created_at || "") + '" datetime="' + esc(view.created_at || "") + '">' +
+        esc(F.relTime(view.created_at, now)) + "</time>" +
         "</article>"
       );
     }).join("");
@@ -246,8 +270,14 @@
   }
 
   function feedSignature() {
-    return state.filter + "|" + state.updates.map(function (row) {
-      return [row.id, row.created_at, row.printer, row.kind, row.message, row.image_url].join(":");
+    var local = localUpdates().map(function (row) {
+      return [row.created_at, row.catalog_id, row.kind, row.message, row.file, row.title].join(":");
+    }).join("|");
+    var cat = catalogRows().map(function (row) {
+      return [row.id, row.title, row.file_name, row.preview_iso_url].join(":");
+    }).join("|");
+    return state.filter + "|L" + local + "|C" + cat + "|" + state.updates.map(function (row) {
+      return [row.id, row.created_at, row.printer, row.kind, row.message, row.image_url, row.file].join(":");
     }).join("|");
   }
 
@@ -367,9 +397,24 @@
   });
 
   document.getElementById("panel-live").addEventListener("click", function (e) {
+    var open = e.target.closest("[data-open-ready]");
+    if (open) {
+      var id = open.getAttribute("data-open-ready");
+      if (window.PrinterReady && window.PrinterReady.openItem) window.PrinterReady.openItem(id);
+      return;
+    }
     var btn = e.target.closest("[data-full]");
     if (!btn) return;
     openShot(btn.getAttribute("data-full"), btn.getAttribute("data-alt"));
+  });
+
+  window.addEventListener("printer-catalog", function () {
+    state.feedSig = "";
+    render();
+  });
+  window.addEventListener("printer-feed-dirty", function () {
+    state.feedSig = "";
+    render();
   });
 
   document.getElementById("lightbox-close").addEventListener("click", closeShot);
