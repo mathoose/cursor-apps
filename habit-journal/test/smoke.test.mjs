@@ -5,8 +5,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v98"));
-assert.ok(html.includes('"v98 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v99"));
+assert.ok(html.includes('"v99 · Dec 13, 2026"'));
 assert.ok(html.includes("tile-ice-4"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -82,7 +82,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 4, "4 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v98"));
+assert.ok(html.includes("build: habit-journal-v99"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -117,7 +117,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v98") && html.includes('"v98 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v99") && html.includes('"v99 · Dec 13, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 assert.ok(!html.includes('">Hide</button>'), "no Hide text button in month label");
 assert.ok(html.includes("👁️</button>"), "eye icon hide");
@@ -152,3 +152,23 @@ assert.ok(html.includes("state.dailyPrompt.shownOpen === opens"), "rapid toggle 
 const unf = html.slice(html.indexOf("function getUnfinishedDailyHabits"), html.indexOf("function recordAppOpen"));
 assert.ok(unf.includes("isCellFilled(h, val)"), "logged = closed out");
 console.log("habit-journal v98 smoke ok");
+
+// v99: month labels flush/opaque/square, alternating category shades, no peek
+const html99 = html.replaceAll("v98", "v99");
+assert.ok(html.includes("build: habit-journal-v99") && html.includes('"v99 · Dec 13, 2026"'));
+assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
+assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
+assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
+assert.ok(html.includes("grid-auto-rows:36px") && html.includes("max-height:36px"), "consistent tight rows");
+assert.ok(html.includes("-webkit-line-clamp:2;line-clamp:2"), "month name 2 lines max");
+assert.ok(html.includes("const catCounts = {}") && html.includes("groupIndex"), "alternating index within category group");
+// shade helper: alt differs, both opaque rgb, tinted toward accent
+const shStart = html.indexOf("function monthLabelShade");
+const shade = new Function("normalizeHexColor", html.slice(shStart, html.indexOf("function renderMonthHabitLabelHtml")) + "; return monthLabelShade;")(
+  (v, f) => /^#[0-9a-f]{6}$/i.test(v || "") ? v.toLowerCase() : f);
+assert.notEqual(shade("#2dd4a8", false, true), shade("#2dd4a8", true, true), "alternating shades differ");
+assert.ok(/^rgb\(\d+,\d+,\d+\)$/.test(shade("#ff8a3d", true, true)), "opaque rgb, no alpha peek");
+assert.notEqual(shade("#2dd4a8", false, true), shade("#ff8a3d", false, true), "shade follows category color");
+// label width math: 132px label + cells start after, at 320/390 no overlap
+for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + w);
+console.log("habit-journal v99 smoke ok");

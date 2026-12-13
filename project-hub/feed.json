@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "title": "Habit Journal v99",
+   "project": "Habit Journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v99",
+   "summary": "Month labels flush to wall, alternating category shades, no day-cell peek",
+   "link": "../habit-journal/",
+   "icon": "../habit-journal/app-icon.png"
+  },
+  {
+   "date": "2026-12-13",
    "title": "Grocery Prices v5",
    "project": "Grocery Prices",
    "tags": [

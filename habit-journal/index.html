@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v98 -->
+  <!-- build: habit-journal-v99 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3557,6 +3557,19 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
 /* v97 tile labels wrap 2 rows, ellipsis only after 2nd line */
 #panelToday .today-tile-label{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word;word-break:break-word;min-height:calc(2 * 1.1em);max-height:calc(2 * 1.1em)}
 #panelToday .today-tile-tag{font-size:.85em;font-weight:500;color:var(--muted);white-space:nowrap}
+
+/* v99 month labels flush to wall, alternating category shades, no cell peek */
+.card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important;overflow-x:auto;overflow-y:hidden}
+.month-grid{gap:2px;grid-auto-rows:36px}
+.month-grid .corner{position:sticky;left:0;z-index:5;border-radius:0!important;height:100%;background:#14161f!important}
+body:not(.layout-modern) .month-grid .corner{background:#f7f2ea!important}
+.month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%;min-height:36px;max-height:36px;width:calc(100% + 2px);margin-right:-2px;padding:2px 3px 2px 7px;box-shadow:inset 3px 0 0 var(--cat-accent,#94a3b8);overflow:hidden}
+body.layout-modern .month-grid .habit-label{background:var(--label-bg,#1a1d29)!important;background-color:var(--label-bg,#1a1d29)!important;color:#f4f5f8!important;border-right:1px solid rgba(255,255,255,.14);box-shadow:inset 3px 0 0 var(--cat-accent,#94a3b8)}
+body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-light,#fff)!important;color:var(--ink)!important;border-right:1px solid rgba(44,36,25,.14)}
+.month-grid .habit-label-row{height:100%;align-items:center}
+.month-grid .habit-label-edit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word;line-height:1.12;font-size:.68rem;padding:0!important}
+.month-grid .habit-label-streak{font-size:.56rem;white-space:nowrap}
+.month-grid .cell{height:100%;min-height:0}
 </style>
 </head>
 <body class="habit-journal">
@@ -3866,7 +3879,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v98 · Dec 13, 2026";
+  let habitJournalVersionText = "v99 · Dec 13, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -5373,60 +5386,43 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
     return html;
   }
 
-  function renderMonthHabitLabelHtml(habit, index, total) {
+  function monthLabelShade(accent, alt, modern) {
+    const hex = normalizeHexColor(accent, "#94a3b8");
+    const base = modern ? [26, 29, 41] : [255, 255, 255];
+    const amt = alt ? 0.30 : 0.16;
+    const rgb = [1, 3, 5].map(function (i) {
+      const c = parseInt(hex.slice(i, i + 2), 16);
+      const b = base[(i - 1) / 2];
+      return Math.round(b + (c - b) * amt);
+    });
+    return "rgb(" + rgb.join(",") + ")";
+  }
+
+  function renderMonthHabitLabelHtml(habit, index, total, groupIndex) {
     const streak = habitStreak(habit);
     const accent = habitAccentColor(habit);
+    const alt = (groupIndex || 0) % 2 === 1;
     const labelStyle =
-      layoutMode === "modern"
-        ? "background:#1a1d29;color:#f4f5f8;box-shadow:inset 3px 0 0 " +
-          accent +
-          ", 4px 0 12px rgba(0,0,0,0.4)"
-        : "box-shadow:inset 3px 0 0 " + accent;
+      "--cat-accent:" + accent +
+      ";--label-bg:" + monthLabelShade(accent, alt, true) +
+      ";--label-bg-light:" + monthLabelShade(accent, alt, false) +
+      ";background:" + monthLabelShade(accent, alt, layoutMode === "modern");
     let html =
-      '<div class="habit-label" data-habit-row="' +
+      '<div class="habit-label' + (alt ? " label-alt" : "") + '" data-habit-row="' +
       escapeHtml(habit.id) +
-      '" style="' +
-      labelStyle +
-      '">';
-    html += '<div class="habit-label-row">';
-    html += '<div class="habit-label-text">';
+      '" style="' + labelStyle + '">';
+    html += '<div class="habit-label-row"><div class="habit-label-text">';
     html += '<div class="habit-label-name-row">';
     html +=
       '<button type="button" class="habit-label-edit" data-habit-edit="' +
-      escapeHtml(habit.id) +
-      '" aria-label="Edit ' +
-      escapeHtml(habit.name) +
-      '">' +
+      escapeHtml(habit.id) + '" aria-label="Edit ' + escapeHtml(habit.name) + '">' +
       habitMonthLabelHtml(habit) +
+      (streak > 0 ? ' <span class="habit-label-streak">' + streak + " day" + (streak === 1 ? "" : "s") + "</span>" : "") +
       "</button>";
-    if (streak <= 0) {
-      html +=
-        '<button type="button" class="habit-label-hide-btn" data-hide="' +
-        escapeHtml(habit.id) +
-        '" aria-label="Hide ' +
-        escapeHtml(habit.name) +
-        '">👁️</button>';
-    }
-    html += "</div>";
-    if (streak > 0) {
-      html += '<div class="habit-label-meta">';
-      html +=
-        '<span class="habit-label-streak">' +
-        streak +
-        " day" +
-        (streak === 1 ? "" : "s") +
-        "</span>";
-      html +=
-        '<button type="button" class="habit-label-hide-btn" data-hide="' +
-        escapeHtml(habit.id) +
-        '" aria-label="Hide ' +
-        escapeHtml(habit.name) +
-        '">👁️</button>';
-      html += "</div>";
-    }
-    html += "</div>";
-    html += "</div>";
-    html += "</div>";
+    html +=
+      '<button type="button" class="habit-label-hide-btn" data-hide="' +
+      escapeHtml(habit.id) + '" aria-label="Hide ' + escapeHtml(habit.name) + '">👁️</button>';
+    html += "</div></div></div></div>";
     return html;
   }
 
@@ -8195,8 +8191,12 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
       html += '<div class="day-head' + todayCls + '"><span class="day-num">' + d + '</span><span class="day-dow">' + dow + "</span></div>";
     }
 
+    const catCounts = {};
     filtered.forEach(function (habit, index) {
-      html += renderMonthHabitLabelHtml(habit, index, filtered.length);
+      const cat = normalizeCategory(habit.category);
+      const groupIndex = catCounts[cat] || 0;
+      catCounts[cat] = groupIndex + 1;
+      html += renderMonthHabitLabelHtml(habit, index, filtered.length, groupIndex);
       for (let d = 1; d <= dim; d++) {
         html += renderCellButton(habit, state.year, state.month, d);
       }
