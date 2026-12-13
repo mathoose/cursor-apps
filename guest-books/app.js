@@ -4,6 +4,7 @@
   var KEY = "guest-books-v1";
   var SHELVES = [
     { id: "all", label: "All" },
+    { id: "mine", label: "My library" },
     { id: "majority-report", label: "Majority Report" },
     { id: "democracy-now", label: "Democracy Now" },
     { id: "other", label: "Other" },
@@ -19,6 +20,9 @@
   var AVAIL_KEY = "guest-books-avail-v1";
   var AVAIL_TTL = 6 * 60 * 60 * 1000;
   var catalog = null;
+  var mine = null;
+  var mineItems = [];
+  var mineByBook = {};
   var avail = loadAvail();
   var availChecking = false;
   var availFailed = false;
@@ -67,7 +71,7 @@
   });
 
   main.addEventListener("click", function (event) {
-    if (event.target.closest(".row-actions a")) return;
+    if (event.target.closest(".row-actions a, a.lib-badge")) return;
     var colBtn = event.target.closest("[data-collapse]");
     if (colBtn) {
       var cid = colBtn.getAttribute("data-collapse");
@@ -222,19 +226,23 @@
     if (event.key === "Escape" && sheetId) closeSheet();
   });
 
-  fetch("books.json")
-    .then(function (res) {
+  Promise.all([
+    fetch("books.json").then(function (res) {
       if (!res.ok) throw new Error("catalog");
       return res.json();
-    })
-    .then(function (data) {
-      catalog = data;
-      render();
-      checkAvailability(false);
-    })
-    .catch(function () {
-      main.innerHTML = '<p class="empty">The shelf didn’t load. Pull to refresh, or hard-refresh Safari.</p>';
-    });
+    }),
+    fetch("my-shelf.json").then(function (res) {
+      return res.ok ? res.json() : null;
+    }).catch(function () { return null; }),
+  ]).then(function (pair) {
+    catalog = pair[0];
+    mine = pair[1];
+    indexMine();
+    render();
+    checkAvailability(false);
+  }).catch(function () {
+    main.innerHTML = '<p class="empty">The shelf didn’t load. Pull to refresh, or hard-refresh Safari.</p>';
+  });
 
   function loadState() {
     try {
@@ -307,6 +315,7 @@
   }
 
   function onThisShelf(book) {
+    if (shelf === "mine") return !!mineByBook[book.id];
     if (shelf === "saved") return !!state.saved[book.id];
     if (shelf === "listening") return !!state.listening[book.id];
     if (shelf === "reading") return !!state.reading[book.id];
@@ -330,18 +339,22 @@
       ? savedCount + " saved · Libby & Hoopla"
       : "From the shows, onto your library card";
 
-    if (state.layout === "shelf" && !q) {
+    if (state.layout === "shelf" && !q && shelf !== "mine") {
       main.innerHTML = availBar() + shelfHtml();
       return;
     }
     var html = availBar();
     var intro = !q && state.layout === "full" && catalog.intros && catalog.intros[shelf];
     if (intro) html += '<p class="blurb">' + esc(intro) + "</p>";
-    if (!books.length) {
+    if (shelf === "mine" && !q) {
+      html += mineIntro();
+      html += mineItems.length ? mineCards() : '<p class="empty">Nothing on your Libby card in this check.</p>';
+    } else if (!books.length) {
       html += '<p class="empty">' + (q ? "Nothing matches that search." : shelf === "listening" ? "Nothing marked listening yet — open a book and tap 🎧 Listening." : shelf === "reading" ? "Nothing marked reading yet — open a book and tap 📖 Reading." : "Nothing on this shelf yet.") + "</p>";
     } else if (q) {
       html += cards(books.slice().sort(byTitle));
     } else if (shelf === "all") {
+      html += mineSection();
       html += listeningSection();
       html += readingSection();
       html += showSection("majority-report", "Majority Report");
@@ -450,7 +463,8 @@
       (state.reading[book.id] ? '<span class="grid-reading" aria-hidden="true">📖</span>' : "") +
       (state.listening[book.id] ? '<span class="grid-listening" aria-hidden="true">🎧' + (state.progress[book.id] ? " " + state.progress[book.id] + "%" : "") + "</span>" : "") + "</span>" +
       '<span class="grid-title">' + esc(book.title) + "</span>" +
-      '<span class="grid-author">' + esc(shortAuthor(book.author)) + "</span></button>";
+      '<span class="grid-author">' + esc(shortAuthor(book.author)) + "</span>" +
+      (mineItem(book) ? '<span class="grid-mine">' + esc(mineText(mineItem(book))) + "</span>" : "") + "</button>";
   }
   function shortAuthor(author) {
     var first = String(author || "").split(",")[0].replace(/\s+and\s+.*$/i, "").trim();
@@ -605,6 +619,122 @@
     if (!readCount) html += '<p class="empty">No read books yet — mark one ✓ Read, or ✎ Edit shelf to add. Rename the starter rows/groups to yours.</p>';
     return html;
   }
+  function indexMine() {
+    mineItems = [];
+    mineByBook = {};
+    if (!mine || !catalog) return;
+    var byLibby = {};
+    catalog.books.forEach(function (book) {
+      var id = book.libby && book.libby.audiobook;
+      if (id) byLibby[String(id)] = book;
+    });
+    var libby = mine.libby || {};
+    (libby.loans || []).forEach(function (entry) {
+      pushMine("loan", entry, byLibby);
+    });
+    (libby.holds || []).forEach(function (entry) {
+      pushMine("hold", entry, byLibby);
+    });
+  }
+
+  function pushMine(kind, entry, byLibby) {
+    var book = byLibby[String(entry.libbyId)] || null;
+    var item = { kind: kind, entry: entry, book: book };
+    mineItems.push(item);
+    if (book) mineByBook[book.id] = item;
+  }
+
+  function mineItem(book) {
+    return book && mineByBook[book.id];
+  }
+
+  function dueLabel(iso) {
+    var parts = String(iso || "").split("-");
+    if (parts.length < 3) return "";
+    var month = MONTHS[Number(parts[1]) - 1] || "";
+    return month + " " + Number(parts[2]);
+  }
+
+  function mineText(item) {
+    var entry = item.entry || {};
+    if (item.kind === "loan") return "On loan · due " + dueLabel(entry.due);
+    if (entry.status === "suspended") return "Hold paused · #" + entry.position;
+    var wait = entry.waitLabel || (entry.waitWeeks ? "~" + entry.waitWeeks + " wk" : "");
+    return "On hold · #" + entry.position + (wait ? " · " + wait : "");
+  }
+
+  function mineHref(item) {
+    if (item.kind === "loan") return libbyTitle(item.entry.libbyId);
+    return "https://libbyapp.com/shelf/holds";
+  }
+
+  function mineBadge(book) {
+    var item = mineItem(book);
+    if (!item) return "";
+    var text = mineText(item);
+    var cls = "lib-badge" + (item.kind === "loan" ? " is-loan" : item.entry.status === "suspended" ? " is-paused" : " is-hold");
+    var aria = item.kind === "loan"
+      ? "Open " + book.title + " in Libby, " + text
+      : "Open Libby holds, " + book.title + ", " + text;
+    return '<a class="' + cls + '" href="' + esc(mineHref(item)) + '" aria-label="' + esc(aria) + '">' + esc(text) + "</a>";
+  }
+
+  function formatChecked(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    try {
+      return new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      }).format(d);
+    } catch (e) {
+      return String(iso);
+    }
+  }
+
+  function hooplaStatusLine(h) {
+    if (!h) return "";
+    var borrowed = Number(h.borrowed) || 0;
+    var holds = Number(h.holds) || 0;
+    var favorites = Number(h.favorites) || 0;
+    var left = h.borrowsLeft;
+    if (!borrowed && !holds && !favorites) {
+      return "Hoopla: nothing borrowed" + (left != null ? " · " + left + " left this month" : "");
+    }
+    var bits = [borrowed + " borrowed"];
+    if (holds) bits.push(holds + " on hold");
+    if (left != null) bits.push(left + " left this month");
+    return "Hoopla: " + bits.join(" · ");
+  }
+
+  function mineIntro() {
+    if (!mine) return "";
+    var libby = mine.libby || {};
+    var when = formatChecked(mine.checked);
+    var card = libby.cardEnding ? " · ···" + libby.cardEnding : "";
+    var html = '<p class="mine-meta">Checked ' + esc(when) + esc(card) + "</p>";
+    var hoopla = hooplaStatusLine(mine.hoopla);
+    if (hoopla) html += '<p class="mine-meta">' + esc(hoopla) + "</p>";
+    return html;
+  }
+
+  function mineCards() {
+    return mineItems.map(function (item) {
+      if (item.book) return compactCard(item.book);
+      var entry = item.entry || {};
+      return '<article class="book book-collapsed" data-title="' + esc(entry.title) + '"><div class="book-summary"><div class="cover-fallback">' + esc(entry.title) + '</div><span class="book-summary-text"><span class="book-summary-title">' + esc(entry.title) + '</span><span class="book-summary-author">' + esc(entry.author || "") + '</span></span></div></article>';
+    }).join("");
+  }
+
+  function mineSection() {
+    if (!mineItems.length) return "";
+    return '<section class="section mine-section">' + sectionHead("mine", "My library", mineItems.length) +
+      (state.collapsed.mine ? "" : mineIntro() + mineCards()) + "</section>";
+  }
+
   function coverHtml(book) {
     return book.cover
       ? '<img class="cover" alt="" src="' + esc(book.cover) + '" />'
@@ -625,6 +755,7 @@
             '<span class="row-actions">' + actionLinks(book) + '<button type="button" class="fav" data-save="' + esc(book.id) + '" aria-pressed="' + !!state.saved[book.id] + '" aria-label="Favorite ' + esc(book.title) + '">' + (state.saved[book.id] ? "★" : "☆") + "</button></span>" +
             '<span class="chevron" aria-hidden="true"></span>' +
           "</span>" +
+          (mineItem(book) ? '<span class="mine-row">' + mineBadge(book) + "</span>" : "") +
         "</div>" +
         (open ? '<div class="book-detail">' + detailHtml(book) + "</div>" : "") +
       "</article>"
@@ -633,6 +764,7 @@
 
   function detailHtml(book) {
     return (
+      (mineItem(book) ? '<p class="mine-detail">' + mineBadge(book) + "</p>" : "") +
       (book.subtitle ? '<p class="sub">' + esc(book.subtitle) + "</p>" : "") +
       (book.because ? '<p class="because">' + esc(book.because) + "</p>" : "") +
       '<p class="about">' + esc(book.about) + "</p>" +
@@ -694,6 +826,7 @@
           "<h3>" + esc(book.title) + "</h3>" +
           (book.subtitle ? '<p class="sub">' + esc(book.subtitle) + "</p>" : "") +
           '<p class="byline">' + esc(book.author) + "</p>" +
+          (mineItem(book) ? '<p class="mine-detail">' + mineBadge(book) + "</p>" : "") +
           (book.because ? '<p class="because">' + esc(book.because) + "</p>" : "") +
           '<p class="about">' + esc(book.about) + "</p>" +
           heardList(book) +

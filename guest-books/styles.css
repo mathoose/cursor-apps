@@ -524,6 +524,13 @@ main {
 .search-mark{margin-left:3px;font-size:.58rem;font-weight:700;letter-spacing:0;text-transform:lowercase}
 .library a{color:var(--wine);font-weight:700}
 .library a.my-hoopla{display:inline-flex;align-items:center;min-height:32px}
+.mine-meta{margin:0 0 4px;font-family:"Avenir Next","Segoe UI",sans-serif;font-size:.7rem;color:var(--muted);line-height:1.3}
+.mine-row{grid-column:1 / -1}
+.mine-detail{margin:0 0 6px}
+a.lib-badge{display:inline-flex;align-items:center;min-height:22px;padding:1px 6px;border-radius:6px;border:1px solid #7f1d2d;background:#fff8ec;color:#7f1d2d;font-family:"Avenir Next","Segoe UI",sans-serif;font-size:.62rem;font-weight:700;line-height:1.25;text-decoration:none;white-space:nowrap}
+a.lib-badge.is-loan{border-color:#137333;color:#0d5c28;background:#e7f5ec}
+a.lib-badge.is-paused{border-color:#9a8f80;color:#5e534c;background:#e8e2d6}
+.grid-mine{display:block;margin-top:1px;font-family:"Avenir Next","Segoe UI",sans-serif;font-size:.5rem;font-weight:700;line-height:1.15;color:#7f1d2d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .view-toggle button{padding:0 8px}
 /* v8 grid: exactly 6 across, full width */
 .book-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px;margin:0 0 6px}
