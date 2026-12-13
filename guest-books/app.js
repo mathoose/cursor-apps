@@ -4,6 +4,7 @@
   var KEY = "guest-books-v1";
   var SHELVES = [
     { id: "all", label: "All" },
+    { id: "latest", label: "Latest" },
     { id: "mine", label: "My library" },
     { id: "majority-report", label: "Majority Report" },
     { id: "democracy-now", label: "Democracy Now" },
@@ -72,6 +73,10 @@
 
   main.addEventListener("click", function (event) {
     if (event.target.closest(".row-actions a, a.lib-badge, a.mine-track, a.mine-wait")) return;
+    if (event.target.closest("[data-latest-avail]")) {
+      state.latestAvail = !state.latestAvail;
+      persist(); render(); return;
+    }
     if (event.target.closest("[data-collapse-notavail]")) {
       state.collapsed["not-available"] = state.collapsed["not-available"] === false ? true : false;
       persist(); render(); return;
@@ -269,10 +274,11 @@
         read: parsed.read && typeof parsed.read === "object" ? parsed.read : {},
         manualBooks: parsed.manualBooks && typeof parsed.manualBooks === "object" ? parsed.manualBooks : {},
         shelf: parsed.shelf && Array.isArray(parsed.shelf.rows) ? parsed.shelf : starterShelf(),
+        latestAvail: parsed.latestAvail === true,
         layout: ["list","grid","full","shelf"].indexOf(parsed.layout) !== -1 ? parsed.layout : (parsed.compact === false ? "full" : "list"),
       };
     } catch (e) {
-      return { version: 1, saved: {}, library: "", compact: true, layout: "list", listening: {}, progress: {}, lastListened: {}, collapsed: {}, reading: {}, read: {}, manualBooks: {}, shelf: starterShelf() };
+      return { version: 1, saved: {}, library: "", compact: true, layout: "list", listening: {}, progress: {}, lastListened: {}, collapsed: {}, reading: {}, read: {}, manualBooks: {}, shelf: starterShelf(), latestAvail: false };
     }
   }
 
@@ -296,6 +302,7 @@
       read: state.read || {},
       manualBooks: state.manualBooks || {},
       shelf: state.shelf || starterShelf(),
+      latestAvail: state.latestAvail === true,
     }));
   }
 
@@ -330,6 +337,7 @@
     if (shelf === "listening") return !!state.listening[book.id];
     if (shelf === "reading") return !!state.reading[book.id];
     if (shelf === "all") return true;
+    if (shelf === "latest") return (book.appearances || []).length > 0;
     if (shelf === "other") return book.shelves.some(function (id) { return OTHER[id]; });
     return book.shelves.indexOf(shelf) !== -1;
   }
@@ -349,7 +357,7 @@
       ? savedCount + " saved · Libby, Hoopla & Spotify"
       : "From the shows, onto your library card";
 
-    if (state.layout === "shelf" && !q && shelf !== "mine") {
+    if (state.layout === "shelf" && !q && shelf !== "mine" && shelf !== "latest") {
       main.innerHTML = availBar() + shelfHtml();
       return;
     }
@@ -358,6 +366,8 @@
     if (intro) html += '<p class="blurb">' + esc(intro) + "</p>";
     if (shelf === "mine" && !q) {
       html += mineBoard();
+    } else if (shelf === "latest") {
+      html += latestBoard(books);
     } else if (!books.length) {
       html += '<p class="empty">' + (q ? "Nothing matches that search." : shelf === "listening" ? "Nothing marked listening yet — open a book and tap 🎧 Listening." : shelf === "reading" ? "Nothing marked reading yet — open a book and tap 📖 Reading." : "Nothing on this shelf yet.") + "</p>";
     } else if (q) {
@@ -413,6 +423,28 @@
     var sp = book.spotify || {};
     var url = typeof sp === "string" ? sp : sp.url || sp.audiobook || "";
     return /^https:\/\/open\.spotify\.com\/(album|show)\//.test(url) ? url : "";
+  }
+  // Latest: every guest book, newest air date first. Books with no verified
+  // audiobook stay in the list, tagged "Not available"; the "Available only"
+  // switch (saved in localStorage) hides them to find the newest listenable one.
+  function latestBoard(books) {
+    var all = books.slice().sort(function (a, b) {
+      return latestDate(b).localeCompare(latestDate(a)) || byTitle(a, b);
+    });
+    var gone = all.filter(function (b) { return !hasAudio(b); }).length;
+    var list = state.latestAvail ? all.filter(hasAudio) : all;
+    var html = '<div class="latest-bar"><button type="button" class="latest-toggle" data-latest-avail role="switch" aria-checked="' + !!state.latestAvail + '"><span class="latest-box" aria-hidden="true"></span>Available only</button>' +
+      '<span class="latest-count">' + list.length + (state.latestAvail ? " available" : " books") + " · newest aired first" + (state.latestAvail ? (gone ? " · " + gone + " hidden" : "") : (gone ? " · " + gone + " not available" : "")) + "</span></div>";
+    if (!list.length) return html + '<p class="empty">Nothing available matches yet.</p>';
+    return html + cards(list);
+  }
+  function latestMeta(book) {
+    var spot = null;
+    (book.appearances || []).forEach(function (a) { if (!spot || a.date > spot.date) spot = a; });
+    var show = spot && catalog.shows && catalog.shows[spot.show] ? catalog.shows[spot.show].name : "";
+    var ok = hasAudio(book);
+    return '<span class="latest-tag ' + (ok ? "yes" : "no") + '">' + (ok ? "Available" : "Not available") + "</span>" +
+      (spot ? " " + formatWhen(spot.date) + (show ? " · " + esc(show) : "") : "");
   }
   function notAvailableSection(pool) {
     var list = (pool || []).filter(function (b) { return !hasAudio(b); }).sort(byTitle);
@@ -493,6 +525,7 @@
       (state.listening[book.id] ? '<span class="grid-listening" aria-hidden="true">🎧' + (state.progress[book.id] ? " " + state.progress[book.id] + "%" : "") + "</span>" : "") + "</span>" +
       '<span class="grid-title">' + esc(book.title) + "</span>" +
       '<span class="grid-author">' + esc(shortAuthor(book.author)) + "</span>" +
+      (shelf === "latest" ? '<span class="grid-meta"><span class="latest-tag ' + (hasAudio(book) ? "yes" : "no") + '">' + (hasAudio(book) ? "Available" : "Not available") + "</span></span>" : "") +
 "</button>";
   }
   function shortAuthor(author) {
@@ -846,6 +879,7 @@
           '<span class="book-summary-text">' +
             '<span class="book-summary-title">' + esc(book.title) + "</span>" +
             '<span class="book-summary-author">' + esc(book.author) + (state.reading[book.id] ? ' <span class="listening-badge">📖</span>' : "") + (state.listening[book.id] ? ' <span class="listening-badge">🎧' + (state.progress[book.id] ? " " + state.progress[book.id] + "%" : "") + "</span>" : "") + "</span>" +
+            (shelf === "latest" ? '<span class="book-summary-meta">' + latestMeta(book) + "</span>" : "") +
           "</span>" +
           '<span class="book-summary-end">' +
             '<span class="row-actions">' + actionLinks(book) + '<button type="button" class="fav" data-save="' + esc(book.id) + '" aria-pressed="' + !!state.saved[book.id] + '" aria-label="Favorite ' + esc(book.title) + '">' + (state.saved[book.id] ? "★" : "☆") + "</button></span>" +
@@ -921,6 +955,7 @@
           "<h3>" + esc(book.title) + "</h3>" +
           (book.subtitle ? '<p class="sub">' + esc(book.subtitle) + "</p>" : "") +
           '<p class="byline">' + esc(book.author) + "</p>" +
+          (shelf === "latest" ? '<p class="latest-line">' + latestMeta(book) + "</p>" : "") +
           (mineItem(book) ? '<p class="mine-detail"><a class="save open-service" href="' + esc(mineHref(mineItem(book))) + '">Open in ' + esc(serviceName(mineItem(book))) + " · " + esc(mineText(mineItem(book))) + "</a></p>" : "") +
           (book.because ? '<p class="because">' + esc(book.because) + "</p>" : "") +
           '<p class="about">' + esc(book.about) + "</p>" +

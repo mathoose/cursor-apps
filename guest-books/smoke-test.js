@@ -3,7 +3,7 @@ const fs=require("fs"),path=require("path");const d=JSON.parse(fs.readFileSync(p
 const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");
 const css=fs.readFileSync(path.join(__dirname,"styles.css"),"utf8");
 const html=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");
-c("v16 build/cache tags",html.includes("guest-books-v16")&&html.includes("app.js?v=16")&&html.includes("styles.css?v=16"));
+c("v17 build/cache tags",html.includes("guest-books-v17")&&html.includes("app.js?v=17")&&html.includes("styles.css?v=17"));
 c("compact cover 30x45",css.includes(".book-collapsed .cover,.book-collapsed .cover-fallback{width:30px;height:45px}"));
 c("row chips square-ish, no round bubbles",css.includes(".row-actions a,.row-actions .fav")&&!/\.row-actions[^{]*\{[^}]*999px/.test(css));
 c("green/red/grey chip states",css.includes("avail-yes")&&css.includes("#137333")&&css.includes("avail-no")&&css.includes("#b3261e")&&css.includes("avail-unknown"));
@@ -104,8 +104,8 @@ if(f)process.exit(1);console.log("v14 checks passed");
 
 // v15 verified bubbles + Spotify + Audiobook not available + My library redesign
 const hasAudio=b=>!!((b.libby&&b.libby.audiobook)||(b.hoopla&&b.hoopla.audiobook)||(b.spotify&&b.spotify.url));
-c("counts libby47 hoopla36 spotify21",d.books.filter(b=>b.libby&&b.libby.audiobook).length===47&&d.books.filter(b=>b.hoopla&&b.hoopla.audiobook).length===36&&d.books.filter(b=>b.spotify&&b.spotify.url).length===21);
-c("main 54 not-available 24",d.books.filter(hasAudio).length===54&&d.books.filter(b=>!hasAudio(b)).length===24);
+c("counts libby49 hoopla38 spotify21 (v17 refresh +3 books)",d.books.filter(b=>b.libby&&b.libby.audiobook).length===49&&d.books.filter(b=>b.hoopla&&b.hoopla.audiobook).length===38&&d.books.filter(b=>b.spotify&&b.spotify.url).length===21);
+c("main 57 not-available 24",d.books.filter(hasAudio).length===57&&d.books.filter(b=>!hasAudio(b)).length===24);
 c("spotify urls verified shape",d.books.filter(b=>b.spotify).every(b=>/^https:\/\/open\.spotify\.com\/(album|show)\//.test(b.spotify.url)));
 c("after nations hoopla rescued",d.books.find(b=>b.id==="after-nations").hoopla.audiobook==="19055054");
 c("bubbles only verified",app.includes("if (libby.audiobook)")&&app.includes("function spotifyLink")&&app.includes('if (!id) return "";'));
@@ -130,3 +130,18 @@ c("ebook-only never counts: cold war/veiled/democracy project no audio",["Cold W
 c("no audiobook id equals ebook id same service",d.books.every(b=>(!b.libby||b.libby.audiobook!==b.libby.ebook||!b.libby.audiobook)&&(!b.hoopla||b.hoopla.audiobook!==b.hoopla.ebook||!b.hoopla.audiobook)));
 c("daily format check explicit",daily.includes("type.id")&&daily.includes("kind is")&&daily.includes("Audiobook not available")&&daily.includes("13334477"));
 if(f)process.exit(1);console.log("v16 checks passed");
+
+// v17 Latest view + weekly refresh
+const scr=fs.readFileSync(path.join(__dirname,"scripts","refresh_guests.py"),"utf8");
+c("Latest chip after All",app.includes('{ id: "latest", label: "Latest" }')&&app.indexOf('id: "latest"')>app.indexOf('id: "all"')&&app.indexOf('id: "latest"')<app.indexOf('id: "mine"'));
+c("Latest lists every guest book incl. not available, newest first",app.includes("function latestBoard")&&app.includes("latestDate(b).localeCompare(latestDate(a))")&&app.includes("var list = state.latestAvail ? all.filter(hasAudio) : all;"));
+c("Available only switch persisted",app.includes("data-latest-avail")&&app.includes('role="switch"')&&app.includes("latestAvail: state.latestAvail === true")&&app.includes('parsed.latestAvail === true'));
+c("rows tagged Available / Not available",app.includes('"Not available"')&&app.includes('"Available"')&&css.includes(".latest-tag.no")&&css.includes(".latest-tag.yes"));
+c("switch squareish, no round bubbles",css.includes(".latest-toggle{")&&!/\.latest-[a-z-]*\{[^}]*999px/.test(css)&&!/\.latest-[a-z-]*\{[^}]*border-radius:50%/.test(css));
+c("Latest leaves bookshelf layout alone",app.includes('shelf !== "latest"'));
+const ids=d.books.map(b=>b.id);
+c("unique book ids",new Set(ids).size===ids.length);
+c("appearances well formed",d.books.every(b=>(b.appearances||[]).every(a=>a.show&&/^\d{4}-\d{2}(-\d{2})?$/.test(a.date)&&/^https:\/\//.test(a.url))));
+c("v17 refresh books present",["the-socialist-manifesto","the-squad","lawless"].every(id=>d.books.some(b=>b.id===id)));
+c("refresh script documented + no dupes guard",scr.includes("USAGE")&&scr.includes("--apply")&&scr.includes("existing_match")&&scr.includes("thunder.api.overdrive.com")&&scr.includes("patron-api-gateway.hoopladigital.com"));
+if(f)process.exit(1);console.log("v17 checks passed");
