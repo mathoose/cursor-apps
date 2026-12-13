@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "title": "Guest Books v11",
+      "project": "guest-books",
+      "tags": [
+        "app",
+        "guest-books"
+      ],
+      "status": "v11",
+      "summary": "Hoopla chip opens the app: copies Title Author, universal-link /browse/audiobooks (or /title/<id>), toast paste in search; long-press web search fallback",
+      "link": "https://mathoose.github.io/cursor-apps/guest-books/",
+      "icon": "guest-books/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
       "title": "Guest Books v10",
       "project": "guest-books",
       "tags": [
@@ -10,7 +23,7 @@
         "guest-books"
       ],
       "status": "v10",
-      "summary": "Currently reading \ud83d\udcd6 + virtual bookshelf: wood rows, spines, dividers, group/subgroup labels, edit/add/move, pull-out opens book",
+      "summary": "Currently reading 📖 + virtual bookshelf: wood rows, spines, dividers, group/subgroup labels, edit/add/move, pull-out opens book",
       "link": "https://mathoose.github.io/cursor-apps/guest-books/",
       "icon": "guest-books/app-icon.png"
     },
@@ -23,7 +36,7 @@
         "guest-books"
       ],
       "status": "v9",
-      "summary": "Author bubble under grid covers; category headers collapse/expand with counts (persisted); Currently listening shelf + \ud83c\udfa7 toggle, badge and progress %",
+      "summary": "Author bubble under grid covers; category headers collapse/expand with counts (persisted); Currently listening shelf + 🎧 toggle, badge and progress %",
       "link": "https://mathoose.github.io/cursor-apps/guest-books/",
       "icon": "guest-books/app-icon.png"
     },
@@ -36,7 +49,7 @@
         "habits-2"
       ],
       "status": "v10",
-      "summary": "Style Lab comment: + Graph builder bar atop Bento; Arrange mode moves/resizes every Bento card (tap \u25c0\u25b6, half/full), persisted",
+      "summary": "Style Lab comment: + Graph builder bar atop Bento; Arrange mode moves/resizes every Bento card (tap ◀▶, half/full), persisted",
       "link": "https://mathoose.github.io/cursor-apps/habits-2/",
       "icon": "habits-2/app-icon.png"
     },

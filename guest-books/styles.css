@@ -582,3 +582,6 @@ main {
 .shelf-empty{color:#e8cf9f;font-size:.68rem;font-style:italic;padding-bottom:8px}
 .shelf-board{height:14px;background:linear-gradient(#8a5a2e,#5a371b);border-radius:0 0 4px 4px;box-shadow:0 5px 8px rgba(0,0,0,.3)}
 .view-toggle button{padding:0 7px}
+
+.gb-toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:calc(76px + env(safe-area-inset-bottom));z-index:90;max-width:88vw;padding:8px 12px;border-radius:6px;background:#1c1917;color:#fff;font-size:13px;font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
+.gb-toast.show{opacity:1;transform:translate(-50%,0)}

@@ -3,7 +3,7 @@ const fs=require("fs"),path=require("path");const d=JSON.parse(fs.readFileSync(p
 const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");
 const css=fs.readFileSync(path.join(__dirname,"styles.css"),"utf8");
 const html=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");
-c("v7 build/cache tags",html.includes("guest-books-v10")&&html.includes("app.js?v=10")&&html.includes("styles.css?v=10"));
+c("v7 build/cache tags",html.includes("guest-books-v11")&&html.includes("app.js?v=11")&&html.includes("styles.css?v=11"));
 c("compact cover 30x45",css.includes(".book-collapsed .cover,.book-collapsed .cover-fallback{width:30px;height:45px}"));
 c("row chips square-ish, no round bubbles",css.includes(".row-actions a,.row-actions .fav")&&!/\.row-actions[^{]*\{[^}]*999px/.test(css));
 c("green/red/grey chip states",css.includes("avail-yes")&&css.includes("#137333")&&css.includes("avail-no")&&css.includes("#b3261e")&&css.includes("avail-unknown"));
@@ -17,7 +17,7 @@ if(f)process.exit(1);console.log("v7 checks passed");
 // v7 audio-only + logo chips
 c("no Libby read/ebook button",!app.includes("Libby read")&&!app.includes("libby.ebook"));
 c("no hoopla:// invalid scheme",!app.includes("hoopla://"));
-c("hoopla https search scope",app.includes("hoopladigital.com/search?scope=everything&q="));
+c("hoopla web search kept as fallback only",app.includes("hoopladigital.com/search?scope=everything&q="));
 c("logo chips with headphones",app.includes("logoChip(\"libby\")")&&app.includes("logoChip(\"hoopla\")")&&app.includes("🎧"));
 if(f)process.exit(1);console.log("audio/logo checks passed");
 
@@ -61,3 +61,14 @@ c("pull spine opens book",app.includes("data-spine")&&app.includes("is-pulled")&
 c("starter shelf no fake books",app.includes("starterShelf")&&app.includes('label: "Favorites", bookIds: []'));
 c("shelf persisted",app.includes("shelf: state.shelf"));
 if(f)process.exit(1);console.log("v10 checks passed");
+
+// v11 hoopla app universal link (AASA: /title/*,/browse/* yes; /search no)
+c("primary hoopla href is app url not search",app.includes("esc(hooplaAppUrl(book))")&&!app.includes("esc(hooplaSearch(book))"));
+c("browse/audiobooks universal link",app.includes("https://www.hoopladigital.com/browse/audiobooks"));
+c("title id direct universal link",app.includes("https://www.hoopladigital.com/title/")&&app.includes("hooplaTitleId"));
+c("copies Title Author + toast",app.includes("copyText(hooplaQuery(book))")&&app.includes("Copied — paste in Hoopla search"));
+c("clipboard failure still opens app",app.includes("Opening Hoopla — search: ")&&app.includes("setTimeout(go, 650)"));
+c("long-press web search fallback",app.includes("hooplaLongPressAt")&&app.includes("window.open(hooplaSearch(book)"));
+c("no hoopla scheme anywhere",!app.includes("hoopla://"));
+c("toast styled square-ish",css.includes(".gb-toast{")&&css.includes("border-radius:6px"));
+if(f)process.exit(1);console.log("v11 checks passed");
