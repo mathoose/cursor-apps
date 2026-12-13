@@ -3,7 +3,7 @@ const fs=require("fs"),path=require("path");const d=JSON.parse(fs.readFileSync(p
 const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");
 const css=fs.readFileSync(path.join(__dirname,"styles.css"),"utf8");
 const html=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");
-c("v7 build/cache tags",html.includes("guest-books-v8")&&html.includes("app.js?v=8")&&html.includes("styles.css?v=8"));
+c("v7 build/cache tags",html.includes("guest-books-v9")&&html.includes("app.js?v=9")&&html.includes("styles.css?v=9"));
 c("compact cover 30x45",css.includes(".book-collapsed .cover,.book-collapsed .cover-fallback{width:30px;height:45px}"));
 c("row chips square-ish, no round bubbles",css.includes(".row-actions a,.row-actions .fav")&&!/\.row-actions[^{]*\{[^}]*999px/.test(css));
 c("green/red/grey chip states",css.includes("avail-yes")&&css.includes("#137333")&&css.includes("avail-no")&&css.includes("#b3261e")&&css.includes("avail-unknown"));
@@ -31,3 +31,17 @@ c("tap cover opens sheet, traps close",app.includes("data-sheet")&&app.includes(
 c("sheet has chips+star via detailHtml",app.includes("detailHtml(book)")&&app.includes('class="sheet"'));
 c("filters/search use cards() both layouts",app.includes("cards(books.slice().sort(byTitle))")&&app.includes("cards(list)"));
 if(f)process.exit(1);console.log("v8 checks passed");
+
+// v9 author bubble + collapse + currently listening
+c("grid author bubble surname",app.includes("grid-author")&&app.includes("shortAuthor(book.author)")&&css.includes(".grid-author{"));
+c("author bubble square-ish truncate",css.includes("border-radius:4px")&&css.includes("text-overflow:ellipsis"));
+c("category collapse heads count caret",app.includes("data-collapse")&&app.includes("section-count")&&app.includes("▸")&&app.includes("▾"));
+c("collapsed persisted",app.includes("collapsed: state.collapsed")&&app.includes("state.collapsed[id]"));
+c("list+grid sections collapse (shared sectionHead)",app.includes('sectionHead("majority-report"')||app.includes("sectionHead(id, title, list.length)"));
+c("listening shelf chip",app.includes('id: "listening"')&&app.includes("🎧 Listening"));
+c("currently listening pinned section",app.includes("listeningSection()")&&app.includes("🎧 Currently listening"));
+c("listening toggle detail+sheet",app.includes("data-listening")&&app.includes("listeningButton(book)"));
+c("listening badge list+grid",app.includes("listening-badge")&&app.includes("grid-listening"));
+c("progress slider persisted",app.includes("data-progress")&&app.includes("progress: state.progress"));
+c("empty listening guidance",app.includes("Nothing marked listening yet"));
+if(f)process.exit(1);console.log("v9 checks passed");

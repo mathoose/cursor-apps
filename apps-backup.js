@@ -2447,27 +2447,51 @@
         try {
           var p = JSON.parse(raw);
           if (!p || typeof p !== "object") return null;
-          var saved = p.saved && typeof p.saved === "object" ? p.saved : {};
-          var ids = Object.keys(saved).filter(function (id) { return saved[id]; });
-          if (!ids.length && !p.library) return null;
-          var clean = {};
-          ids.forEach(function (id) { clean[id] = true; });
-          return { version: 1, saved: clean, library: typeof p.library === "string" ? p.library : "" };
+          function cleanMap(obj) {
+            var out = {};
+            if (obj && typeof obj === "object") Object.keys(obj).forEach(function (id) { if (obj[id]) out[id] = true; });
+            return out;
+          }
+          var saved = cleanMap(p.saved);
+          var listening = cleanMap(p.listening);
+          var collapsed = cleanMap(p.collapsed);
+          var progress = {};
+          if (p.progress && typeof p.progress === "object") Object.keys(p.progress).forEach(function (id) {
+            var n = Number(p.progress[id]);
+            if (n > 0) progress[id] = Math.min(100, n);
+          });
+          if (!Object.keys(saved).length && !Object.keys(listening).length && !p.library) return null;
+          return {
+            version: 1, saved: saved, listening: listening, progress: progress, collapsed: collapsed,
+            library: typeof p.library === "string" ? p.library : "",
+            layout: ["list", "grid", "full"].indexOf(p.layout) !== -1 ? p.layout : "list",
+            compact: p.compact !== false,
+          };
         } catch (e) {
           return null;
         }
       },
       writeSlice: function (slice) {
         if (!slice || typeof slice !== "object") return false;
-        var saved = slice.saved && typeof slice.saved === "object" ? slice.saved : {};
-        var clean = {};
-        Object.keys(saved).forEach(function (id) {
-          if (saved[id]) clean[id] = true;
+        function cleanMap(obj) {
+          var out = {};
+          if (obj && typeof obj === "object") Object.keys(obj).forEach(function (id) { if (obj[id]) out[id] = true; });
+          return out;
+        }
+        var progress = {};
+        if (slice.progress && typeof slice.progress === "object") Object.keys(slice.progress).forEach(function (id) {
+          var n = Number(slice.progress[id]);
+          if (n > 0) progress[id] = Math.min(100, n);
         });
         return writeKey("guest-books-v1", JSON.stringify({
           version: 1,
-          saved: clean,
+          saved: cleanMap(slice.saved),
+          listening: cleanMap(slice.listening),
+          progress: progress,
+          collapsed: cleanMap(slice.collapsed),
           library: typeof slice.library === "string" ? slice.library : "",
+          layout: ["list", "grid", "full"].indexOf(slice.layout) !== -1 ? slice.layout : "list",
+          compact: slice.compact !== false,
         }));
       },
       isLegacy: function (obj) {
@@ -2475,19 +2499,30 @@
       },
       summarize: function (slice) {
         var n = slice && slice.saved ? Object.keys(slice.saved).length : 0;
-        return n + " saved book" + (n === 1 ? "" : "s");
+        var l = slice && slice.listening ? Object.keys(slice.listening).length : 0;
+        return n + " saved book" + (n === 1 ? "" : "s") + (l ? ", " + l + " listening" : "");
       },
       mergeSlice: function (existing, incoming) {
         if (!incoming) return existing;
         if (!existing) return incoming;
-        var saved = Object.assign({}, existing.saved || {});
-        Object.keys(incoming.saved || {}).forEach(function (id) {
-          if (incoming.saved[id]) saved[id] = true;
+        function mergeMap(a, b) {
+          var out = Object.assign({}, a || {});
+          Object.keys(b || {}).forEach(function (id) { if (b[id]) out[id] = true; });
+          return out;
+        }
+        var progress = Object.assign({}, incoming.progress || {});
+        Object.keys(existing.progress || {}).forEach(function (id) {
+          progress[id] = Math.max(progress[id] || 0, existing.progress[id] || 0);
         });
         return {
           version: 1,
-          saved: saved,
+          saved: mergeMap(existing.saved, incoming.saved),
+          listening: mergeMap(existing.listening, incoming.listening),
+          progress: progress,
+          collapsed: mergeMap(existing.collapsed, incoming.collapsed),
           library: existing.library || incoming.library || "",
+          layout: existing.layout || incoming.layout || "list",
+          compact: existing.compact !== false,
         };
       },
     },

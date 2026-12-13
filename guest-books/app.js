@@ -9,6 +9,7 @@
     { id: "other", label: "Other" },
     { id: "recommended", label: "Recommended" },
     { id: "saved", label: "Saved" },
+    { id: "listening", label: "🎧 Listening" },
   ];
   var OTHER = { graeber: true, gramsci: true, parenti: true };
   var OTHER_ORDER = ["graeber", "gramsci", "parenti"];
@@ -65,6 +66,14 @@
 
   main.addEventListener("click", function (event) {
     if (event.target.closest(".row-actions a")) return;
+    var colBtn = event.target.closest("[data-collapse]");
+    if (colBtn) {
+      var cid = colBtn.getAttribute("data-collapse");
+      if (state.collapsed[cid]) delete state.collapsed[cid]; else state.collapsed[cid] = true;
+      persist(); render(); return;
+    }
+    var listenBtn = event.target.closest("[data-listening]");
+    if (listenBtn) { toggleListening(listenBtn.getAttribute("data-listening")); return; }
     var sheetBtn = event.target.closest("[data-sheet]");
     if (sheetBtn) { openSheet(sheetBtn.getAttribute("data-sheet")); return; }
     var opener = event.target.closest("[data-save]") ? null : event.target.closest("[data-open]");
@@ -107,6 +116,8 @@
 
   sheetRoot.addEventListener("click", function (event) {
     if (event.target.closest(".sheet-backdrop") || event.target.closest("[data-close-sheet]")) { closeSheet(); return; }
+    var listenBtn = event.target.closest("[data-listening]");
+    if (listenBtn) { toggleListening(listenBtn.getAttribute("data-listening")); return; }
     var save = event.target.closest("[data-save]");
     if (save) {
       var id = save.getAttribute("data-save");
@@ -114,6 +125,30 @@
       persist(); render(); paintSheet();
     }
   });
+  sheetRoot.addEventListener("input", function (event) {
+    var slider = event.target.closest("[data-progress]");
+    if (!slider) return;
+    var id = slider.getAttribute("data-progress");
+    state.progress[id] = Math.max(0, Math.min(100, Number(slider.value) || 0));
+    if (!state.listening[id]) state.listening[id] = true;
+    persist();
+    var out = sheetRoot.querySelector("[data-progress-out]");
+    if (out) out.textContent = state.progress[id] + "%";
+  });
+  main.addEventListener("input", function (event) {
+    var slider = event.target.closest("[data-progress]");
+    if (!slider) return;
+    var id = slider.getAttribute("data-progress");
+    state.progress[id] = Math.max(0, Math.min(100, Number(slider.value) || 0));
+    if (!state.listening[id]) state.listening[id] = true;
+    persist();
+    var out = slider.parentNode && slider.parentNode.querySelector("[data-progress-out]");
+    if (out) out.textContent = state.progress[id] + "%";
+  });
+  function toggleListening(id) {
+    if (state.listening[id]) delete state.listening[id]; else state.listening[id] = true;
+    persist(); render(); if (sheetId) paintSheet();
+  }
   document.addEventListener("keydown", function (event) {
     if (event.key === "Escape" && sheetId) closeSheet();
   });
@@ -141,10 +176,13 @@
         saved: parsed.saved && typeof parsed.saved === "object" ? parsed.saved : {},
         library: typeof parsed.library === "string" ? parsed.library : "",
         compact: parsed.compact !== false,
+        listening: parsed.listening && typeof parsed.listening === "object" ? parsed.listening : {},
+        progress: parsed.progress && typeof parsed.progress === "object" ? parsed.progress : {},
+        collapsed: parsed.collapsed && typeof parsed.collapsed === "object" ? parsed.collapsed : {},
         layout: ["list","grid","full"].indexOf(parsed.layout) !== -1 ? parsed.layout : (parsed.compact === false ? "full" : "list"),
       };
     } catch (e) {
-      return { version: 1, saved: {}, library: "", compact: true, layout: "list" };
+      return { version: 1, saved: {}, library: "", compact: true, layout: "list", listening: {}, progress: {}, collapsed: {} };
     }
   }
 
@@ -160,6 +198,9 @@
       library: state.library || "",
       compact: state.compact !== false,
       layout: state.layout || "list",
+      listening: state.listening || {},
+      progress: state.progress || {},
+      collapsed: state.collapsed || {},
     }));
   }
 
@@ -190,6 +231,7 @@
 
   function onThisShelf(book) {
     if (shelf === "saved") return !!state.saved[book.id];
+    if (shelf === "listening") return !!state.listening[book.id];
     if (shelf === "all") return true;
     if (shelf === "other") return book.shelves.some(function (id) { return OTHER[id]; });
     return book.shelves.indexOf(shelf) !== -1;
@@ -214,16 +256,19 @@
     var intro = !q && state.layout === "full" && catalog.intros && catalog.intros[shelf];
     if (intro) html += '<p class="blurb">' + esc(intro) + "</p>";
     if (!books.length) {
-      html += '<p class="empty">' + (q ? "Nothing matches that search." : "Nothing on this shelf yet.") + "</p>";
+      html += '<p class="empty">' + (q ? "Nothing matches that search." : shelf === "listening" ? "Nothing marked listening yet — open a book and tap 🎧 Listening." : "Nothing on this shelf yet.") + "</p>";
     } else if (q) {
       html += cards(books.slice().sort(byTitle));
     } else if (shelf === "all") {
+      html += listeningSection();
       html += showSection("majority-report", "Majority Report");
       html += showSection("democracy-now", "Democracy Now");
       html += otherSection(true);
       html += recommendedSection(true);
     } else if (shelf === "other") {
       html += otherSection(false);
+    } else if (shelf === "listening") {
+      html += cards(books.slice().sort(byTitle));
     } else if (shelf === "recommended") {
       html += cards(books.slice().sort(byOrder));
     } else if (shelf === "majority-report" || shelf === "democracy-now") {
@@ -252,21 +297,33 @@
     });
   }
 
+  function sectionHead(id, title, count, cls) {
+    var closed = !!state.collapsed[id];
+    return '<button type="button" class="section-head' + (cls ? " " + cls : "") + '" data-collapse="' + esc(id) + '" aria-expanded="' + !closed + '"><h2>' + esc(title) + '</h2><span class="section-count">' + count + '</span><span class="section-caret" aria-hidden="true">' + (closed ? "▸" : "▾") + "</span></button>";
+  }
+  function listeningSection() {
+    var list = catalog.books.filter(function (b) { return state.listening[b.id]; }).sort(byTitle);
+    if (!list.length) return "";
+    return '<section class="section listening-section">' + sectionHead("listening", "🎧 Currently listening", list.length) +
+      (state.collapsed.listening ? "" : cards(list)) + "</section>";
+  }
   function showSection(id, title) {
     var list = booksOn(id).sort(function (a, b) {
       return dateOn(b, id).localeCompare(dateOn(a, id));
     });
     if (!list.length) return "";
-    return '<section class="section"><h2>' + esc(title) + "</h2>" + cards(list) + "</section>";
+    return '<section class="section">' + sectionHead(id, title, list.length) + (state.collapsed[id] ? "" : cards(list)) + "</section>";
   }
 
   function otherSection(heading) {
+    var total = OTHER_ORDER.reduce(function (n, id) { return n + booksOn(id).length; }, 0);
     var html = '<section class="section">';
-    if (heading) html += "<h2>Other</h2>";
+    if (heading) html += sectionHead("other", "Other", total);
+    if (heading && state.collapsed.other) return html + "</section>";
     OTHER_ORDER.forEach(function (id) {
       var list = booksOn(id).sort(byOrder);
       if (!list.length) return;
-      html += authorBlock(id) + cards(list);
+      html += authorBlock(id, list.length) + (state.collapsed["other:" + id] ? "" : cards(list));
     });
     html += "</section>";
     return html;
@@ -275,14 +332,15 @@
   function recommendedSection(heading) {
     var list = booksOn("recommended").sort(byOrder);
     if (!list.length) return "";
-    return '<section class="section">' + (heading ? "<h2>Recommended</h2>" : "") + cards(list) + "</section>";
+    return '<section class="section">' + (heading ? sectionHead("recommended", "Recommended", list.length) : "") + (heading && state.collapsed.recommended ? "" : cards(list)) + "</section>";
   }
 
-  function authorBlock(id) {
+  function authorBlock(id, count) {
     var person = catalog.authors[id];
     if (!person) return "";
-    if (state.layout !== "full") return '<h2 class="author-line">' + esc(person.name) + "</h2>";
-    return '<div class="author-card"><h2>' + esc(person.name) + '</h2><p class="years">' + esc(person.years) + '</p><p>' + esc(person.about) + "</p></div>";
+    if (state.layout !== "full") return sectionHead("other:" + id, person.name, count || 0, "author-head");
+    return sectionHead("other:" + id, person.name, count || 0, "author-head") +
+      (state.collapsed["other:" + id] ? "" : '<div class="author-card"><p class="years">' + esc(person.years) + '</p><p>' + esc(person.about) + "</p></div>");
   }
 
   function cards(list) {
@@ -299,8 +357,15 @@
     return '<button type="button" class="grid-book" data-sheet="' + esc(book.id) + '" data-title="' + esc(book.title) + '" aria-label="Open ' + esc(book.title) + " by " + esc(book.author) + '">' +
       '<span class="grid-cover">' + coverHtml(book) +
       '<span class="grid-dot dot-' + st + '" data-avail-dot="' + esc(libby.audiobook || "") + '" aria-hidden="true"></span>' +
-      (state.saved[book.id] ? '<span class="grid-star" aria-hidden="true">★</span>' : "") + "</span>" +
-      '<span class="grid-title">' + esc(book.title) + "</span></button>";
+      (state.saved[book.id] ? '<span class="grid-star" aria-hidden="true">★</span>' : "") +
+      (state.listening[book.id] ? '<span class="grid-listening" aria-hidden="true">🎧' + (state.progress[book.id] ? " " + state.progress[book.id] + "%" : "") + "</span>" : "") + "</span>" +
+      '<span class="grid-title">' + esc(book.title) + "</span>" +
+      '<span class="grid-author">' + esc(shortAuthor(book.author)) + "</span></button>";
+  }
+  function shortAuthor(author) {
+    var first = String(author || "").split(",")[0].replace(/\s+and\s+.*$/i, "").trim();
+    var parts = first.split(/\s+/);
+    return parts.length > 1 ? parts[parts.length - 1] : first;
   }
   function openSheet(id) { sheetId = id; paintSheet(); }
   function closeSheet() { sheetId = ""; sheetRoot.innerHTML = ""; }
@@ -333,7 +398,7 @@
           coverHtml(book) +
           '<span class="book-summary-text">' +
             '<span class="book-summary-title">' + esc(book.title) + "</span>" +
-            '<span class="book-summary-author">' + esc(book.author) + "</span>" +
+            '<span class="book-summary-author">' + esc(book.author) + (state.listening[book.id] ? ' <span class="listening-badge">🎧' + (state.progress[book.id] ? " " + state.progress[book.id] + "%" : "") + "</span>" : "") + "</span>" +
           "</span>" +
           '<span class="book-summary-end">' +
             '<span class="row-actions">' + actionLinks(book) + '<button type="button" class="fav" data-save="' + esc(book.id) + '" aria-pressed="' + !!state.saved[book.id] + '" aria-label="Favorite ' + esc(book.title) + '">' + (state.saved[book.id] ? "★" : "☆") + "</button></span>" +
@@ -353,8 +418,13 @@
       heardList(book) +
       (book.libbyNote ? '<p class="note">' + esc(book.libbyNote) + "</p>" : "") +
       (!hasLibby(book) ? '<p class="note">No audiobook in the Free Library Libby catalog yet. The Libby button still opens a search.</p>' : "") +
-      '<div class="actions">' + actionLinks(book) + saveButton(book) + "</div>"
+      '<div class="actions">' + actionLinks(book) + saveButton(book) + listeningButton(book) + "</div>" +
+      (state.listening[book.id] ? '<label class="progress-row">Progress <input type="range" min="0" max="100" step="1" value="' + (state.progress[book.id] || 0) + '" data-progress="' + esc(book.id) + '" aria-label="Listening progress percent" /> <span data-progress-out>' + (state.progress[book.id] || 0) + "%</span></label>" : "")
     );
+  }
+  function listeningButton(book) {
+    var on = !!state.listening[book.id];
+    return '<button type="button" class="save listening-btn" data-listening="' + esc(book.id) + '" aria-pressed="' + on + '">' + (on ? "🎧 Listening" : "🎧 Mark listening") + "</button>";
   }
 
   function heardList(book) {
@@ -388,7 +458,7 @@
           (book.libbyNote ? '<p class="note">' + esc(book.libbyNote) + "</p>" : "") +
           (!hasLibby(book) ? '<p class="note">No audiobook in the Free Library Libby catalog yet. The Libby button still opens a search.</p>' : "") +
         "</div>" +
-        '<div class="actions">' + actionLinks(book) + saveButton(book) + "</div>" +
+        '<div class="actions">' + actionLinks(book) + saveButton(book) + listeningButton(book) + "</div>" +
       "</article>"
     );
   }
