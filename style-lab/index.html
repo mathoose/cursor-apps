@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v22 -->
+  <!-- build: style-lab-v23 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
 </head>
 <body>
   <header class="top">
@@ -22,7 +22,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
       <div class="titles">
-        <h1>Style Lab <span id="labVersion" class="lab-version">v22</span></h1>
+        <h1>Style Lab <span id="labVersion" class="lab-version">v23</span></h1>
         <button type="button" id="sidebarToggle" class="sidebar-toggle">☰ Changes</button>
       </div>
     </div>
@@ -44,7 +44,7 @@
           <div class="ap-title"><strong>Today</strong><span>12/34 logged</span></div>
           <div class="mock-sec" data-mock="habits:plot" data-mock-label="Habits 2.0 plot · MA5/15/30"><div class="mock-sec-head"><span>Habits 2.0 plot · MA5/15/30</span></div><div id="mockPlot"></div></div>
           <div class="mock-sec" data-mock="habits:bento" data-mock-label="Bento · all graphs at once"><div class="mock-sec-head"><span>Bento · all graphs at once</span></div><div id="mockBento" class="ap-bento"></div></div>
-          <div class="mock-sec" data-mock="habits:rows" data-mock-label="Daily rows"><div class="mock-sec-head"><span>Daily rows</span></div><div class="ap-row"><i></i><span>Push-ups<small>Fitness · daily</small></span><em>20</em><button type="button">+5</button></div><div class="ap-row"><i></i><span>Squats<small>Fitness · daily</small></span><em>5</em><button type="button">+5</button></div><div class="ap-row"><i></i><span>Sleep next to Emily<small>Daily · night</small></span><em>✓</em><button type="button">Tag</button></div></div>
+          <div class="mock-sec" data-mock="habits:stacked" data-mock-label="Stacked % · Squats + Push-ups"><div class="mock-sec-head"><span>Stacked % · Squats + Push-ups</span></div><div id="mockStacked"></div></div><div class="mock-sec" data-mock="habits:grid" data-mock-label="Contribution grid · category shade"><div class="mock-sec-head"><span>Contribution grid</span></div><div id="mockGrid"></div></div><div class="mock-sec" data-mock="habits:donut" data-mock-label="Donut · logged share"><div class="mock-sec-head"><span>Donut · logged share</span></div><div id="mockDonut"></div></div><div class="mock-sec" data-mock="habits:rows" data-mock-label="Daily rows"><div class="mock-sec-head"><span>Daily rows</span></div><div class="ap-row"><i></i><span>Push-ups<small>Fitness · daily</small></span><em>20</em><button type="button">+5</button></div><div class="ap-row"><i></i><span>Squats<small>Fitness · daily</small></span><em>5</em><button type="button">+5</button></div><div class="ap-row"><i></i><span>Sleep next to Emily<small>Daily · night</small></span><em>✓</em><button type="button">Tag</button></div></div>
         </div>
         <div class="ap-panel" data-ap-panel="dates" hidden>
           <div class="ap-title"><strong>Coffee &amp; Drinks</strong><span>Open now · 542</span></div>
@@ -55,13 +55,13 @@
         <div class="ap-panel" data-ap-panel="grocery" hidden>
           <div class="ap-title"><strong>Grocery Prices</strong><span>14 on sale</span></div>
           <div class="mock-sec" data-mock="grocery:deals" data-mock-label="Deal cards"><div class="mock-sec-head"><span>Deal cards</span></div><div class="ap-kpis ap-kpis-2"><div><span>Cheapest</span><b>8.9¢/oz</b></div><div><span>Favorites ↓</span><b>3</b></div></div><div class="ap-deals"><div class="ap-deal"><div class="ap-photo"></div><span>Chicken breast<small>Acme · thru Tue</small></span><b>$2.49/lb</b></div><div class="ap-deal"><div class="ap-photo alt"></div><span>Greek yogurt<small>Giant · 32 oz</small></span><b>$3.99</b></div><div class="ap-deal"><div class="ap-photo"></div><span>Coffee beans<small>ShopRite · 12 oz</small></span><b>$6.49</b></div></div></div>
-          <div class="mock-sec" data-mock="grocery:chart" data-mock-label="¢/oz chart · today vs low"><div class="mock-sec-head"><span>¢/oz chart · today vs low</span></div><svg class="ap-chart" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><g class="g-bars"><rect x="0" y="10" width="4" height="24"/><rect x="14" y="16" width="4" height="18"/><rect x="28" y="12" width="4" height="22"/><rect x="42" y="20" width="4" height="14"/><rect x="56" y="15" width="4" height="19"/><rect x="70" y="24" width="4" height="10"/><rect x="84" y="19" width="4" height="15"/><rect x="96" y="27" width="4" height="7"/></g><path class="g-area" d="M0,34 L2,10 L16,16 L30,12 L44,20 L58,15 L72,24 L86,19 L98,27 L100,34 Z"/><polyline class="g-line" points="2,10 16,16 30,12 44,20 58,15 72,24 86,19 98,27"/><g class="g-dots"><circle cx="2" cy="10" r="1.8"/><circle cx="16" cy="16" r="1.8"/><circle cx="30" cy="12" r="1.8"/><circle cx="44" cy="20" r="1.8"/><circle cx="58" cy="15" r="1.8"/><circle cx="72" cy="24" r="1.8"/><circle cx="86" cy="19" r="1.8"/><circle cx="98" cy="27" r="1.8"/></g></svg><div class="ap-legend"><b>— Today ¢/oz</b><span>┄ Low 7d</span><span>┈ Low 14d</span></div></div>
+          <div class="mock-sec" data-mock="grocery:chart" data-mock-label="¢/oz chart · today vs low"><div class="mock-sec-head"><span>¢/oz chart · today vs low</span></div><div id="mockGroceryChart"></div></div>
           <div class="mock-sec" data-mock="grocery:favorites" data-mock-label="Favorites rows"><div class="mock-sec-head"><span>Favorites rows</span></div><div class="ap-row"><i></i><span>Quest bars<small>★ favorite · 41¢/oz</small></span><em>↓6%</em><button type="button">Buy</button></div><div class="ap-row"><i></i><span>Cold brew<small>★ favorite · 18¢/oz</small></span><em>—</em><button type="button">Buy</button></div></div>
         </div>
         <div class="ap-panel" data-ap-panel="steps" hidden>
           <div class="ap-title"><strong>Fri · Dec 11</strong><span>🏆 6-day streak</span></div>
           <div class="mock-sec" data-mock="steps:gauge" data-mock-label="Big number + gauge"><div class="mock-sec-head"><span>Big number + gauge</span></div><div class="ap-big">37,719</div><div class="ap-gauge"><i style="width:100%"></i></div><div class="ap-chips"><b>🏆 37,561</b><span>100%</span><span>✓ beat goal +158</span></div></div>
-          <div class="mock-sec" data-mock="steps:chart" data-mock-label="Run-rate chart"><div class="mock-sec-head"><span>Run-rate chart</span></div><svg class="ap-chart" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><g class="g-bars"><rect x="0" y="28" width="4" height="6"/><rect x="14" y="24" width="4" height="10"/><rect x="28" y="25" width="4" height="9"/><rect x="42" y="18" width="4" height="16"/><rect x="56" y="16" width="4" height="18"/><rect x="70" y="10" width="4" height="24"/><rect x="84" y="7" width="4" height="27"/><rect x="96" y="3" width="4" height="31"/></g><path class="g-area" d="M0,34 L2,28 L16,24 L30,25 L44,18 L58,16 L72,10 L86,7 L98,3 L100,34 Z"/><polyline class="g-line" points="2,28 16,24 30,25 44,18 58,16 72,10 86,7 98,3"/><g class="g-dots"><circle cx="2" cy="28" r="1.8"/><circle cx="16" cy="24" r="1.8"/><circle cx="30" cy="25" r="1.8"/><circle cx="44" cy="18" r="1.8"/><circle cx="58" cy="16" r="1.8"/><circle cx="72" cy="10" r="1.8"/><circle cx="86" cy="7" r="1.8"/><circle cx="98" cy="3" r="1.8"/></g></svg><div class="ap-legend"><b>— Daily goal</b><span>Need 37,553/day · Dec 12–31</span></div></div>
+          <div class="mock-sec" data-mock="steps:chart" data-mock-label="Run-rate chart"><div class="mock-sec-head"><span>Run-rate chart</span></div><div id="mockStepsChart"></div></div>
           <div class="mock-sec" data-mock="steps:rows" data-mock-label="Day rows"><div class="mock-sec-head"><span>Day rows</span></div><div class="ap-row"><i></i><span>Thu · Dec 10<small>36,980 · 99%</small></span><em>🏆</em><button type="button">›</button></div><div class="ap-row"><i></i><span>Wed · Dec 9<small>38,410 · 102%</small></span><em>🏆</em><button type="button">›</button></div></div>
         </div>
         <div class="ap-panel" data-ap-panel="printer" hidden>
@@ -125,6 +125,19 @@
       <div id="editControls" class="edit-controls"></div>
     </section>
 
+    <section class="plots" aria-labelledby="plotsTitle">
+      <h2 id="plotsTitle">Plots</h2>
+      <div id="chartSliderRows" class="slider-rows">
+        <label class="slider-row"><span>Chart height</span><input type="range" min="60" max="170" step="5" value="100" data-slider="chartHeight" aria-label="Chart height percent" /><output data-slider-out="chartHeight">100%</output></label>
+        <label class="slider-row"><span>Line thickness</span><input type="range" min="1" max="5" step="1" value="2" data-slider="lineWidth" aria-label="Line thickness" /><output data-slider-out="lineWidth">2</output></label>
+        <label class="slider-row"><span>Dot size</span><input type="range" min="0" max="5" step="1" value="2" data-slider="dotSize" aria-label="Dot size" /><output data-slider-out="dotSize">2</output></label>
+        <label class="slider-row"><span>Bar gap</span><input type="range" min="0" max="80" step="5" value="30" data-slider="barGap" aria-label="Bar gap percent" /><output data-slider-out="barGap">30%</output></label>
+        <label class="slider-row"><span>Smoothing</span><input type="range" min="0" max="100" step="10" value="0" data-slider="smoothing" aria-label="Smoothing percent" /><output data-slider-out="smoothing">0%</output></label>
+        <label class="slider-row"><span>Plot corners</span><input type="range" min="0" max="16" step="2" value="8" data-slider="plotRadius" aria-label="Plot corner radius" /><output data-slider-out="plotRadius">8px</output></label>
+      </div>
+      <div id="chartControls" class="edit-controls"></div>
+    </section>
+
     <section class="read" aria-live="polite">
       <button type="button" class="copy" id="copyBtn">Copy style spec</button>
       <p id="copyStatus" class="status" role="status"></p>
@@ -138,7 +151,7 @@
   (function(){var main=document.querySelector('main'),side=document.getElementById('sidebar');
   var ap=document.querySelector('.app-previews');
   if(ap)main.appendChild(ap);
-  ['.mystyles','.starters','.edit','.spacing','.read'].forEach(function(s){document.querySelectorAll(s).forEach(function(el){side.appendChild(el);});});
+  ['.mystyles','.starters','.edit','.spacing','.plots','.read'].forEach(function(s){document.querySelectorAll(s).forEach(function(el){side.appendChild(el);});});
   var t=document.getElementById('sidebarToggle'),c=document.getElementById('sidebarClose');
   var splitMode='side';try{splitMode=localStorage.getItem('style-lab-split')==='horizontal'?'horizontal':'side';}catch(e){}
   function applySplit(){document.body.classList.toggle('split-horizontal',splitMode==='horizontal');document.querySelectorAll('[data-split]').forEach(function(b){var on=b.dataset.split===splitMode;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});}
@@ -152,10 +165,10 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="hallmark.js?v=22"></script>
-  <script src="layouts.js?v=22"></script>
-  <script src="habit-views.js?v=22"></script>
-  <script src="app.js?v=22"></script>
+  <script src="hallmark.js?v=23"></script>
+  <script src="layouts.js?v=23"></script>
+  <script src="habit-views.js?v=23"></script>
+  <script src="app.js?v=23"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

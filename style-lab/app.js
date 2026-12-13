@@ -18,6 +18,8 @@
     fontSize: 14,
     headingScale: 100,
     numberScale: 100,
+    chartHeight: 100, lineWidth: 2, dotSize: 2, barGap: 30, smoothing: 0, plotRadius: 8,
+    gridlines: "on", axisLabels: "on", legendPos: "bottom",
     colors: Object.assign({}, HABITS2_COLORS),
     type: "system",
     motion: "press",
@@ -34,7 +36,7 @@
   // on COLOR_FIELDS.forEach and Edit + the 12-starter grid never rendered.
   var COLOR_FIELDS = [["paper","Paper"],["surface","Surface"],["ink","Ink"],["muted","Muted"],["accent","Accent"],["chart","Chart"]];
   var STARTER_PAGE = 12;
-  var SLIDERS = [["edgePad",0,16,"px"],["rowGap",0,16,"px"],["fontSize",11,19,"px"],["headingScale",80,140,"%"],["numberScale",70,150,"%"]];
+  var SLIDERS = [["edgePad",0,16,"px"],["rowGap",0,16,"px"],["fontSize",11,19,"px"],["headingScale",80,140,"%"],["numberScale",70,150,"%"],["chartHeight",60,170,"%"],["lineWidth",1,5,""],["dotSize",0,5,""],["barGap",0,80,"%"],["smoothing",0,100,"%"],["plotRadius",0,16,"px"]];
   var FONTS = {
     system: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     serif: '"Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif',
@@ -556,7 +558,7 @@
     }
   };
   var order = ["habit", "event", "pack"];
-  var KEYS = GROUPS.map(function (group) { return group.id; }).concat(["start", "idea", "hallmark", "cornerPx", "chipShape", "chipSize", "starter", "edgePad", "rowGap", "fontSize", "headingScale", "numberScale"]);
+  var KEYS = GROUPS.map(function (group) { return group.id; }).concat(["start", "idea", "hallmark", "cornerPx", "chipShape", "chipSize", "starter", "edgePad", "rowGap", "fontSize", "headingScale", "numberScale", "chartHeight", "lineWidth", "dotSize", "barGap", "smoothing", "plotRadius", "gridlines", "axisLabels", "legendPos"]);
   var THEME_SEEDS = [
     { id: "theme-current", name: "Current", paper: "warm", accent: "terracotta", density: "cozy", picture: "icon", corners: "soft", type: "system", motion: "press", show: "status", spring: "still", lift: "soft", start: "phone", idea: "", hallmark: "" },
     { id: "theme-ink", name: "Ink", paper: "white", accent: "ink", density: "tight", picture: "none", corners: "sharp", type: "condensed", motion: "press", show: "lines", spring: "still", lift: "none", start: "phone", idea: "", hallmark: "" },
@@ -589,12 +591,12 @@
      Expanded view has NO ⛶ (already expanded): ✕ / backdrop / Esc only.
      Styled purely by the skin vars, so every style control restyles it. */
   var MOCK_HABITS = [
-    { id: "steps", name: "Steps", base: 26000, trend: 32, amp: 5200, seed: 3, bars: false, fmt: function (v) { return (v / 1000).toFixed(1) + "k"; } },
-    { id: "pushups", name: "Push-ups", base: 12, trend: 0.035, amp: 6, seed: 7, bars: true, fmt: function (v) { return String(Math.round(v)); } },
-    { id: "squats", name: "Squats", base: 6, trend: 0.02, amp: 4, seed: 11, bars: true, fmt: function (v) { return String(Math.round(v)); } },
-    { id: "sleep", name: "Sleep", base: 6.4, trend: 0.001, amp: 0.7, seed: 5, bars: false, fmt: function (v) { var h = Math.floor(v); return h + "h" + String(Math.round((v - h) * 60)).padStart(2, "0"); } },
-    { id: "weight", name: "Weight", base: 188, trend: -0.018, amp: 1.6, seed: 13, bars: false, fmt: function (v) { return String(Math.round(v)); } },
-    { id: "coffee", name: "Coffee", base: 1.4, trend: 0.001, amp: 0.9, seed: 17, bars: true, fmt: function (v) { return String(Math.max(0, Math.round(v))); } }
+    { id: "steps", name: "Steps", base: 26000, trend: 32, amp: 5200, seed: 23, bars: false, fmt: function (v) { return (v / 1000).toFixed(1) + "k"; } },
+    { id: "pushups", name: "Push-ups", base: 12, trend: 0.035, amp: 6, seed: 29, bars: true, fmt: function (v) { return String(Math.round(v)); } },
+    { id: "squats", name: "Squats", base: 6, trend: 0.02, amp: 4, seed: 31, bars: true, fmt: function (v) { return String(Math.round(v)); } },
+    { id: "sleep", name: "Sleep", base: 6.4, trend: 0.001, amp: 0.7, seed: 37, bars: false, fmt: function (v) { var h = Math.floor(v); return h + "h" + String(Math.round((v - h) * 60)).padStart(2, "0"); } },
+    { id: "weight", name: "Weight", base: 188, trend: -0.018, amp: 1.6, seed: 41, bars: false, fmt: function (v) { return String(Math.round(v)); } },
+    { id: "coffee", name: "Coffee", base: 1.4, trend: 0.001, amp: 0.9, seed: 43, bars: true, fmt: function (v) { return String(Math.max(0, Math.round(v))); } }
   ];
   var MOCK_RANGES = [["7", "1W"], ["30", "30D"], ["90", "90D"], ["ytd", "YTD"], ["365", "1Y"]];
   var mockPlot = { habit: "pushups", range: "90", ma5: true, ma15: true, ma30: true,
@@ -645,8 +647,8 @@
     var h = mockHabit(habitId), b = mockBuckets(h, mockPlot.range);
     var vals = b.vals, high = Math.max.apply(null, vals) || 1;
     var scale = mockPlot.pct ? function (v) { return v / high * 100; } : function (v) { return v; };
-    var shown = vals.map(scale), top = mockPlot.pct ? 100 : high * 1.08;
-    var W = 320, H = expanded ? 170 : 118, padL = 30, padR = 6, padT = 8, padB = 16;
+    var tw = (typeof state !== "undefined" && state.current) || {}, W = 320, H = Math.round((expanded ? 170 : 118) * (tw.chartHeight || 100) / 100), padL = tw.axisLabels === "off" ? 6 : 30, padR = 6, padT = 8, padB = tw.axisLabels === "off" ? 6 : 16;
+    var shown = vals.map(scale); if (tw.smoothing) { var sm = mockMA(shown, 5), k = tw.smoothing / 100; shown = shown.map(function (v, i) { return v * (1 - k) + sm[i] * k; }); } var top = mockPlot.pct ? 100 : high * 1.08;
     var pw = W - padL - padR, ph = H - padT - padB, n = shown.length;
     function X(i) { return padL + (n <= 1 ? pw / 2 : i / (n - 1) * pw); }
     function Y(v) { return padT + (1 - v / top) * ph; }
@@ -659,19 +661,19 @@
     ];
     var vis = lines.filter(function (l) { return l.on && (!mockPlot.isolate || mockPlot.isolate === l.key); });
     var grid = "", ticks = [0, 0.33, 0.66, 1];
-    ticks.forEach(function (f) {
+    (tw.gridlines === "off" ? [] : ticks).forEach(function (f) {
       var v = top * f, y = Y(v);
       grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '"/>' +
         '<text x="' + (padL - 3) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' +
         (mockPlot.pct ? Math.round(v) + "%" : h.fmt(v)) + "</text>";
     });
     var months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    var xlab = [0, 0.33, 0.66, 1].map(function (f) {
+    var xlab = (tw.axisLabels === "off" ? [] : [0, 0.33, 0.66, 1]).map(function (f) {
       var i = Math.round(f * (n - 1)), d = b.dates[i];
       return '<text x="' + X(i).toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle">' +
         months[d.getMonth()] + " " + d.getDate() + "</text>";
     }).join("");
-    var bw = Math.max(2, pw / n * 0.7);
+    var bw = Math.max(1, pw / n * (1 - (tw.barGap || 0) / 100));
     var bars = '<g class="g-bars plot-bars">' + shown.map(function (v, i) {
       return '<rect x="' + (X(i) - bw / 2).toFixed(1) + '" y="' + Y(v).toFixed(1) + '" width="' + bw.toFixed(1) +
         '" height="' + Math.max(0, Y(0) - Y(v)).toFixed(1) + '"/>';
@@ -680,12 +682,12 @@
       shown.map(function (v, i) { return "L" + X(i).toFixed(1) + "," + Y(v).toFixed(1); }).join(" ") +
       " L" + X(n - 1).toFixed(1) + "," + Y(0).toFixed(1) + ' Z"/>';
     var dots = '<g class="g-dots plot-dots">' + shown.map(function (v, i) {
-      return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="2.2"/>';
+      return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(v).toFixed(1) + '" r="' + (tw.dotSize || 0) + '"/>';
     }).join("") + "</g>";
     var svg = '<svg class="ap-plot" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img" aria-label="' +
       mockEsc(h.name) + ' plot"><g class="plot-grid">' + grid + '</g><g class="plot-axis">' + xlab + "</g>" +
       (mockPlot.daily && (!mockPlot.isolate || mockPlot.isolate === "daily") ? bars + area + dots : "") +
-      vis.map(function (l) { return '<polyline class="' + l.cls + '" points="' + pts(l.vals) + '"/>'; }).join("") + "</svg>";
+      vis.map(function (l) { return '<polyline class="' + l.cls + '" stroke-width="' + (tw.lineWidth || 2) + '" points="' + pts(l.vals) + '"/>'; }).join("") + "</svg>";
     function chip(act, val, label, on) {
       return '<button type="button" class="plot-chip' + (on ? " is-on" : "") + '" data-plot-act="' + act +
         '" data-plot-val="' + val + '" aria-pressed="' + !!on + '">' + label + "</button>";
@@ -708,9 +710,10 @@
     var scrub = JSON.stringify({ labels: b.dates.map(function (d) { return months[d.getMonth()] + " " + d.getDate(); }),
       vals: vals.map(function (v) { return Math.round(v * 10) / 10; }),
       ma5: mockMA(vals, 5).map(function (v) { return Math.round(v * 10) / 10; }) }).replace(/"/g, "&quot;");
-    return rangeRow + tools +
+    var legendHtml = tw.legendPos === "off" ? "" : legend;
+    return rangeRow + tools + (tw.legendPos === "top" ? legendHtml : "") +
       '<div class="plot-wrap" data-scrub="' + scrub + '" data-fmt="' + h.id + '">' + svg +
-      '<div class="plot-cross" hidden></div><div class="plot-read" hidden></div></div>' + legend;
+      '<div class="plot-cross" hidden></div><div class="plot-read" hidden></div></div>' + (tw.legendPos === "top" ? "" : legendHtml);
   }
   function mockBentoHtml() {
     var cards = MOCK_HABITS.map(function (h) {
@@ -739,7 +742,75 @@
       '<div class="bento-card"><span>Week</span><b>5/7</b><div class="bento-dots"><i></i><i></i><i class="off"></i><i></i><i></i><i class="off"></i><i></i></div><small class="bento-foot">days logged</small></div>';
     return cards;
   }
+
+  function variantHtml(kind, expanded) {
+    var tw = (typeof state !== "undefined" && state.current) || {}, W = 320, H = Math.round((expanded ? 190 : 120) * (tw.chartHeight || 100) / 100);
+    var expandBtn = expanded ? "" : '<button type="button" class="plot-chip" data-plot-act="expand" data-plot-val="var:' + kind + '" aria-label="Expand ' + kind + ' plot">⛶</button>';
+    if (kind === "stacked") {
+      var a = mockSeries(mockHabit("squats")).slice(-14), b = mockSeries(mockHabit("pushups")).slice(-14);
+      var ha = Math.max.apply(null, a), hb = Math.max.apply(null, b), bw = (W - 36) / 14 * (1 - (tw.barGap || 0) / 100);
+      var bars = a.map(function (v, i) {
+        var x = 30 + i * (W - 36) / 14, h1 = v / ha * 50, h2 = b[i] / hb * 50, base = H - 18;
+        return '<rect class="stack-a" x="' + x.toFixed(1) + '" y="' + (base - h1).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h1.toFixed(1) + '"/>' +
+          '<rect class="stack-b" x="' + x.toFixed(1) + '" y="' + (base - h1 - h2).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h2.toFixed(1) + '"/>';
+      }).join("");
+      var grid = tw.gridlines === "off" ? "" : [0, 50, 100, 150, 200].map(function (v) {
+        var y = H - 18 - v / 200 * 100 * (H - 30) / 102;
+        return '<line x1="30" y1="' + y.toFixed(1) + '" x2="' + (W - 6) + '" y2="' + y.toFixed(1) + '"/>' +
+          (tw.axisLabels === "off" ? "" : '<text x="27" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + v + '%</text>');
+      }).join("");
+      return '<div class="plot-tools"><span class="plot-hint">% of own high · axis 200%</span>' + expandBtn + '</div>' +
+        '<svg class="ap-plot" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><g class="plot-grid">' + grid + '</g>' + bars + '</svg>' +
+        (tw.legendPos === "off" ? "" : '<div class="ap-legend"><b>■ Squats</b><span>■ Push-ups</span></div>');
+    }
+    if (kind === "grid") {
+      var vals = mockSeries(mockHabit("pushups")).slice(-84), hi = Math.max.apply(null, vals) || 1;
+      var cells = vals.map(function (v, i) {
+        return '<i style="opacity:' + (0.12 + 0.88 * v / hi).toFixed(2) + '" title="' + Math.round(v) + '"></i>';
+      }).join("");
+      return '<div class="plot-tools"><span class="plot-hint">12 weeks · darker = more</span>' + expandBtn + '</div>' +
+        '<div class="contrib-grid" style="--plot-radius:' + (tw.plotRadius || 0) + 'px">' + cells + '</div>' +
+        (tw.legendPos === "off" ? "" : '<div class="ap-legend"><span>Less</span><b>More</b></div>');
+    }
+    if (kind === "donut") {
+      var parts = [["Fitness", 34], ["Health", 28], ["Food", 18], ["Daily", 20]], off = 25, circ = 2 * Math.PI * 42;
+      var segs = parts.map(function (p, i) {
+        var len = p[1] / 100 * circ, s = '<circle class="donut-seg d' + i + '" cx="60" cy="60" r="42" stroke-dasharray="' + len.toFixed(1) + ' ' + (circ - len).toFixed(1) + '" stroke-dashoffset="' + (off / 100 * circ).toFixed(1) + '"/>';
+        off -= p[1]; return s;
+      }).join("");
+      return '<div class="plot-tools"><span class="plot-hint">share of logged</span>' + expandBtn + '</div>' +
+        '<div class="donut-wrap"><svg class="donut" viewBox="0 0 120 120">' + segs + '<text x="60" y="64" text-anchor="middle">90%</text></svg>' +
+        (tw.legendPos === "off" ? "" : '<div class="ap-legend donut-legend">' + parts.map(function (p) { return '<span>' + p[0] + ' ' + p[1] + '%</span>'; }).join("") + '</div>') + '</div>';
+    }
+    // grocery / steps regenerated line+bars
+    var series = kind === "grocery" ? [22.4, 19.8, 21.1, 16.2, 17.5, 14.6, 15.9, 13.8, 14.9, 12.7]
+      : [29.1, 31.4, 30.2, 34.8, 36.9, 35.6, 37.7, 36.4, 38.2, 37.9];
+    var top2 = Math.max.apply(null, series) * 1.1, padL = tw.axisLabels === "off" ? 6 : 30;
+    function X2(i) { return padL + i / (series.length - 1) * (W - padL - 6); }
+    function Y2(v) { return 8 + (1 - v / top2) * (H - 26); }
+    var bw2 = Math.max(2, (W - padL) / series.length * (1 - (tw.barGap || 0) / 100));
+    var grid2 = tw.gridlines === "off" ? "" : [0, 0.5, 1].map(function (f) {
+      var y = Y2(top2 * f);
+      return '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - 6) + '" y2="' + y.toFixed(1) + '"/>' +
+        (tw.axisLabels === "off" ? "" : '<text x="' + (padL - 3) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end">' + (kind === "grocery" ? (top2 * f).toFixed(0) + '¢' : (top2 * f).toFixed(0) + 'k') + '</text>');
+    }).join("");
+    return '<svg class="ap-plot" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><g class="plot-grid">' + grid2 + '</g>' +
+      '<g class="g-bars plot-bars">' + series.map(function (v, i) {
+        return '<rect x="' + (X2(i) - bw2 / 2).toFixed(1) + '" y="' + Y2(v).toFixed(1) + '" width="' + bw2.toFixed(1) + '" height="' + (Y2(0) - Y2(v)).toFixed(1) + '"/>';
+      }).join("") + '</g><path class="g-area plot-area" d="M' + X2(0).toFixed(1) + ',' + Y2(0).toFixed(1) + ' ' +
+      series.map(function (v, i) { return 'L' + X2(i).toFixed(1) + ',' + Y2(v).toFixed(1); }).join(' ') + ' L' + X2(series.length - 1).toFixed(1) + ',' + Y2(0).toFixed(1) + ' Z"/>' +
+      '<polyline class="g-line" stroke-width="' + (tw.lineWidth || 2) + '" points="' + series.map(function (v, i) { return X2(i).toFixed(1) + ',' + Y2(v).toFixed(1); }).join(' ') + '"/>' +
+      '<g class="g-dots plot-dots">' + series.map(function (v, i) { return '<circle cx="' + X2(i).toFixed(1) + '" cy="' + Y2(v).toFixed(1) + '" r="' + (tw.dotSize || 0) + '"/>'; }).join("") + '</g></svg>' +
+      (tw.legendPos === "off" ? "" : '<div class="ap-legend"><b>' + (kind === "grocery" ? '— Today ¢/oz · low 12.7¢' : '— Daily goal · need 37,553/day') + '</b></div>');
+  }
   function mockExpandedHtml(habitId) {
+    if (String(habitId).indexOf("var:") === 0) {
+      var kind = habitId.slice(4);
+      return '<div class="mock-expand-panel" role="dialog" aria-modal="true" aria-label="' + kind + ' plot">' +
+        '<div class="mock-expand-head"><strong>' + kind + '</strong>' +
+        '<button type="button" class="plot-chip mock-expand-close" data-plot-act="close" aria-label="Close">✕</button></div>' +
+        variantHtml(kind, true) + "</div>";
+    }
     var h = mockHabit(habitId);
     return '<div class="mock-expand-panel" role="dialog" aria-modal="true" aria-label="' + mockEsc(h.name) + ' plot">' +
       '<div class="mock-expand-head"><strong>' + mockEsc(h.name) + "</strong>" +
@@ -749,6 +820,9 @@
   function paintMockPlots() {
     var plotEl = document.getElementById("mockPlot");
     if (plotEl) plotEl.innerHTML = mockPlotHtml(mockPlot.habit, false);
+    [["mockStacked","stacked"],["mockGrid","grid"],["mockDonut","donut"],["mockGroceryChart","grocery"],["mockStepsChart","steps"]].forEach(function (pair) {
+      var el = document.getElementById(pair[0]); if (el) el.innerHTML = variantHtml(pair[1], false);
+    });
     var bentoEl = document.getElementById("mockBento");
     if (bentoEl) bentoEl.innerHTML = mockBentoHtml();
     var host = document.getElementById("mockExpand");
@@ -829,11 +903,30 @@
     paintMockPlots();
   }
   if (typeof window !== "undefined") {
-    window.__stylePlots = { plotHtml: mockPlotHtml, bentoHtml: mockBentoHtml,
+    window.__stylePlots = { plotHtml: mockPlotHtml, bentoHtml: mockBentoHtml, variantHtml: variantHtml,
       expandedHtml: mockExpandedHtml, state: mockPlot, habits: MOCK_HABITS };
   }
 
-  [buildStarters, buildEdit, buildSliders, initMockPlots].forEach(function (build) {
+  function buildChartControls() {
+    var host = document.getElementById("chartControls"); if (!host || host.dataset.built) return;
+    host.dataset.built = "1";
+    [["gridlines","Gridlines",[["on","On"],["off","Off"]]],
+     ["axisLabels","Axis labels",[["on","On"],["off","Off"]]],
+     ["legendPos","Legend",[["top","Top"],["bottom","Bottom"],["off","Off"]]]].forEach(function (row) {
+      var wrap = document.createElement("div"); wrap.className = "ctl-row";
+      var lab = document.createElement("span"); lab.textContent = row[1]; wrap.appendChild(lab);
+      row[2].forEach(function (opt) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "ctl-chip";
+        b.dataset.ctl = row[0]; b.dataset.value = opt[0]; b.textContent = opt[1];
+        b.addEventListener("click", function () {
+          state.current[row[0]] = opt[0]; state.updatedAt = new Date().toISOString(); persist(); render();
+        });
+        wrap.appendChild(b);
+      });
+      host.appendChild(wrap);
+    });
+  }
+  [buildStarters, buildEdit, buildSliders, buildChartControls, initMockPlots].forEach(function (build) {
     try { build(); } catch (e) { /* one Changes section must not hide the rest */ }
   });
   document.getElementById("starterPrev").addEventListener("click", function () { starterPage = (starterPage + starterPageCount() - 1) % starterPageCount(); buildStarters(); });
@@ -1652,6 +1745,10 @@
       "heading-scale " + current.headingScale + "%\n" +
       "number-scale " + current.numberScale + "%\n" +
       "graph " + current.graph + "\n" +
+      "chart-height " + current.chartHeight + "% · line " + current.lineWidth + " · dots " + current.dotSize + " · bar-gap " + current.barGap + "% · smoothing " + current.smoothing + "% · plot-corners " + current.plotRadius + "px\n" +
+      "gridlines " + current.gridlines + " · axis " + current.axisLabels + " · legend " + current.legendPos + "\n" +
+      ((state.layoutFavs && state.layoutFavs.length) ? "layout-favorites " + state.layoutFavs.join(", ") + "\n" : "") +
+      ((state.layoutViewFavs && state.layoutViewFavs.length) ? "liked-layouts " + state.layoutViewFavs.join(", ") + "\n" : "") +
       "picture " + current.picture + "\n" +
       "type " + current.type + "\n" +
       (theme && current.type === theme.look.type ? "face " + theme.face + "\n" : "") +
@@ -1748,7 +1845,10 @@
         "--row-gap": current.rowGap + "px",
         "--mock-font": current.fontSize + "px",
         "--heading-scale": String(current.headingScale / 100),
-        "--number-scale": String((current.numberScale || 100) / 100)
+        "--number-scale": String((current.numberScale || 100) / 100),
+        "--chart-height": String((current.chartHeight || 100) / 100),
+        "--line-width": String(current.lineWidth || 2),
+        "--plot-radius": (current.plotRadius != null ? current.plotRadius : 8) + "px"
       };
       Object.keys(vars).forEach(function (n) { skin.style.setProperty(n, vars[n]); });
       if (sample && sample !== skin) {
@@ -1769,6 +1869,7 @@
     renderLooks();
     renderThemes();
     renderComments();
+    paintMockPlots();
     if (window.StyleLayouts && document.getElementById("layoutStage")) StyleLayouts.refresh();
   }
 
@@ -2238,6 +2339,9 @@
       if (!out.paper || !out.accent) out = null;
       else { out.surface = out.surface || out.paper; out.ink = out.ink || "#111111"; out.muted = out.muted || out.ink; out.chart = out.chart || out.accent; }
     }
+    target.gridlines = src.gridlines === "off" ? "off" : "on";
+    target.axisLabels = src.axisLabels === "off" ? "off" : "on";
+    target.legendPos = ["top","bottom","off"].indexOf(src.legendPos) >= 0 ? src.legendPos : "bottom";
     target.colors = out;
   }
   function resolvedColors(current) {

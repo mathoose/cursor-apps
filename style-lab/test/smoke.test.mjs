@@ -4,7 +4,7 @@ const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const html=read('style-lab/index.html'),css=read('style-lab/styles.css'),app=read('style-lab/app.js');
 const versions=JSON.parse(read('versions.json'));
 const ver=versions.apps['style-lab'].split(' ')[0];
-assert.equal(ver,'22');
+assert.equal(ver,'23');
 assert.ok(html.includes('style-lab-v'+ver),'build comment matches versions.json');
 for(const m of html.matchAll(/\?v=(\d+)/g)) assert.equal(m[1],ver,'asset cache-bust matches version');
 assert.ok(html.includes('id="labVersion"')&&html.includes("versions.json"),'header version fetched from versions.json');
@@ -41,7 +41,7 @@ for(const r of ['Minimal empty space','Tight rows','Max info in one place','No r
 const mocks=[...html.matchAll(/data-mock="([a-z]+:[a-z]+)"/g)].map(m=>m[1]);
 assert.ok(mocks.length>=17,'mock sections '+mocks.length);
 for(const k of ['habits:plot','dates:map','dates:slider','grocery:chart','steps:gauge','steps:chart','printer:queue','jot:board']) assert.ok(mocks.includes(k),'mock '+k);
-assert.ok((html.match(/ap-chart/g)||[]).length>=2&&html.includes('id="mockPlot"'),'charts in mocks');
+assert.ok(html.includes('id="mockPlot"')&&html.includes('mockGroceryChart')&&html.includes('mockStepsChart'),'charts in mocks (JS-regenerated v23)');
 for(const r of ['mock-heart','mock-comment-btn','toggleCommentEditor','commentsText','state.comments','My comments']) assert.ok(app.includes(r),'comment '+r);
 assert.ok(app.includes('data.themes')&&app.includes('data.savedLooks')&&app.includes('byName'),'migration merge+dedupe');
 assert.ok(app.includes('Arcade')===false,'no hardcoded seed names needed');
@@ -54,7 +54,7 @@ console.log('style-lab smoke ok',tabs.join(','),mocks.length+' mock sections');
 assert.ok(app.includes('HABITS2_COLORS')&&app.includes('#f4ebe3')&&app.includes('#c2410c')&&app.includes('#ff8a3d'),'habits2 palette');
 assert.ok(app.includes('starter: "habits2"')&&app.includes('cloneBase')&&html.includes('Habits 2.0')===false||app.includes('Habits 2.0'),'habits2 starter/reset');
 assert.ok(!html.includes('class="layouts"')&&!html.includes('my-page-link')&&!html.includes('favTitle'),'layouts/favorites clutter removed');
-assert.ok(html.includes("['.mystyles','.starters','.edit','.spacing','.read']"),'changes order v20');
+assert.ok(html.includes("['.mystyles','.starters','.edit','.spacing','.plots','.read']"),'changes order v23');
 assert.ok(!html.includes('Show 4 more')&&!html.includes('From Design Threads')&&!html.includes('Start from a style guide')&&!html.includes('id="hallGrid"'),'starter sections unified');
 assert.ok(html.includes('id="starterGrid"')&&html.includes('id="starterNext"')&&html.includes('id="starterPrev"')&&html.includes('id="starterDots"'),'starter pager');
 assert.ok(app.includes('STARTER_PAGE = 12')&&app.includes('starterPageCount')&&app.includes('starter-mini'),'12-grid paging + mini previews');
@@ -70,7 +70,7 @@ console.log('style-lab v19 smoke ok');
 // v20: root-cause fix, no banner/clutter, original plot + bento, sliders
 assert.ok(app.indexOf('var COLOR_FIELDS')<app.indexOf('buildStarters, buildEdit'),'COLOR_FIELDS initialized before builds run');
 assert.ok(app.indexOf('var STARTER_PAGE')<app.indexOf('buildStarters, buildEdit'),'STARTER_PAGE initialized before builds run');
-assert.ok(app.includes('[buildStarters, buildEdit, buildSliders, initMockPlots].forEach'),'changes sections build independently');
+assert.ok(app.includes('[buildStarters, buildEdit, buildSliders, buildChartControls, initMockPlots].forEach'),'changes sections build independently');
 assert.ok(!html.includes('principles')&&!html.includes('ap-head')&&!html.includes('>Apps<'),'Always banner + APPS heading removed');
 assert.ok(!html.includes('bubbleRows')&&!html.includes('class="studio"'),'huge bubble sections + sample studio removed');
 for(const r of ['habits:plot','habits:bento','Bento · all graphs at once','id="mockPlot"','id="mockBento"']) assert.ok(html.includes(r),'habits mock '+r);
@@ -83,7 +83,7 @@ assert.ok(html.indexOf('class="starters"')<html.indexOf('class="edit"')&&html.in
 for(const w of [320,390]){const panel=w*.58;const tile=(panel-12-6)/3;assert.ok(tile>=52,`starter tile ${tile}px at ${w}`);const bento=(w-12-14-6)/3;assert.ok(bento>=90,`bento card ${bento}px at ${w}`);const slider=panel-82-40-10;assert.ok(slider>=50,`slider track ${slider}px at ${w}`);}
 console.log('style-lab v20 smoke ok');
 // v21: split toggle, heading vs number, inline row tags, truncation fixes
-assert.equal(ver,'22');
+assert.equal(ver,'23');
 assert.ok(html.includes('data-split="side"')&&html.includes('data-split="horizontal"'),'split toggle buttons');
 assert.ok(html.includes("localStorage.setItem('style-lab-split'")&&html.includes("localStorage.getItem('style-lab-split')"),'split mode persisted');
 assert.ok(html.includes('split-horizontal')&&css.includes('body.changes-open.split-horizontal{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,45dvh) minmax(0,1fr)}'),'horizontal split preview top/Changes bottom');
@@ -109,7 +109,7 @@ for(const w of [320,390]){
 console.log('style-lab v21 smoke ok');
 
 // v22: Habits 2.0-type plots + no expand btn in expanded view
-assert.equal(ver,'22');
+assert.equal(ver,'23');
 for(const r of ['mockPlotHtml','mockBentoHtml','mockExpandedHtml','initMockPlots','data-plot-act','data-scrub','plot-cross','plot-read','legend-btn','hold + drag']) assert.ok(app.includes(r),'v22 plot '+r);
 for(const r of ['"1W"','"30D"','"90D"','"YTD"','"1Y"','"MA5"','"MA15"','"MA30"','"Daily"','% high','Raw']) assert.ok(app.includes(r),'v22 control '+r);
 assert.ok(app.includes('expanded ? "" :')&&app.includes('aria-label="Expand '),'expand btn only when not expanded');
@@ -118,3 +118,44 @@ assert.ok(css.includes('.mock-expand{position:fixed')&&css.includes('.mock-expan
 assert.ok(css.includes('.plot-chip.is-on{background:var(--accent)'),'plot chips styled by vars');
 assert.ok(app.includes('avg ')&&app.includes('· 30d'),'bento avg/latest footer');
 console.log('style-lab v22 smoke ok');
+
+// v23: export favorites/comments + regenerated plots + chart tweaks
+const backup=read('apps-backup.js');
+for(const r of ['cleanStyleComments','comments: cleanStyleComments(data.comments)','comments: comments','cleanStyleExtras','♥','comment']) assert.ok(backup.includes(r),'backup '+r);
+for(const k of ['habits:stacked','habits:grid','habits:donut','mockGroceryChart','mockStepsChart']) assert.ok(html.includes(k),'regen '+k);
+for(const r of ['variantHtml','stack-a','contrib-grid','donut-seg','var:']) assert.ok((app+css).includes(r),'variant '+r);
+for(const s of ['chartHeight','lineWidth','dotSize','barGap','smoothing','plotRadius']) assert.ok(html.includes('data-slider="'+s+'"')&&app.includes(s),'tweak slider '+s);
+for(const r of ['gridlines','axisLabels','legendPos','buildChartControls','chart-height ','layout-favorites ']) assert.ok(app.includes(r),'tweak '+r);
+// round-trip fixture: export -> wipe -> import restores hearts/comments/favs/styles
+{
+  const store=new Map();
+  globalThis.localStorage={getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k),key:i=>[...store.keys()][i]||null,get length(){return store.size}};
+  eval(backup);
+  const fixture={version:1,app:'style-lab',updatedAt:'2026-12-13T14:00:00.000Z',question:'paper',
+    current:{paper:'warm',accent:'terracotta',density:'max',graph:'bars',picture:'icon',corners:'small',type:'system',motion:'press',show:'status',spring:'still',lift:'soft',start:'phone',idea:'',hallmark:'',
+      cornerPx:8,chipShape:'square',chipSize:'s',starter:'habits2',edgePad:4,rowGap:3,fontSize:14,headingScale:100,numberScale:110,
+      chartHeight:130,lineWidth:4,dotSize:3,barGap:10,smoothing:50,plotRadius:4,gridlines:'off',axisLabels:'on',legendPos:'top',
+      colors:{paper:'#f4ebe3',surface:'#fffaf6',ink:'#2c1c12',muted:'#7a6456',accent:'#c2410c',chart:'#ff8a3d'}},
+    looks:[{id:'look1',name:'My style',savedAt:'2026-12-13T13:00:00.000Z',paper:'warm',accent:'terracotta',density:'max',graph:'area',chartHeight:80,colors:{paper:'#f4ebe3',accent:'#c2410c',chart:'#ff8a3d'}}],
+    comments:{'habits:plot':{fav:true,text:'love the MA lines',style:'Habits 2.0',updatedAt:'2026-12-13T13:30:00.000Z'},
+              'habits:grid':{fav:false,text:'grid too faint',style:'',updatedAt:'2026-12-13T13:31:00.000Z'}},
+    layoutFavs:['bento:heat','tabs:list'],layoutViewFavs:['bento','stack'],layoutView:'bento',layoutData:'habits',themesSeeded:true};
+  store.set('style-lab-v1',JSON.stringify(fixture));
+  const bundle=globalThis.AppsBackup.exportAll();
+  const slice=bundle.apps['style-lab'];
+  assert.equal(slice.comments['habits:plot'].text,'love the MA lines','export comment text');
+  assert.equal(slice.comments['habits:plot'].fav,true,'export heart');
+  assert.deepEqual(slice.layoutFavs,['bento:heat','tabs:list'],'export layout favs');
+  assert.equal(slice.current.chartHeight,130,'export chart tweak');
+  assert.equal(slice.current.colors.chart,'#ff8a3d','export colors');
+  assert.equal(slice.looks[0].graph,'area','export My styles graph');
+  store.clear();
+  const res=globalThis.AppsBackup.importAll(bundle,{mode:'merge'});
+  assert.ok(res.imported.includes('style-lab'),'import style-lab');
+  const back=JSON.parse(store.get('style-lab-v1'));
+  assert.equal(back.comments['habits:grid'].text,'grid too faint','import restores comments');
+  assert.equal(back.comments['habits:plot'].fav,true,'import restores hearts');
+  assert.deepEqual(back.layoutViewFavs,['bento','stack'],'import restores liked layouts');
+  assert.ok(globalThis.AppsBackup.summarizeBundle(bundle).includes('♥'),'summary counts hearts');
+}
+console.log('style-lab v23 smoke ok');

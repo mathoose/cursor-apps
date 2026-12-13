@@ -2651,6 +2651,11 @@
         var text = n + " saved look" + (n === 1 ? "" : "s");
         if (f) text += ", " + f + " layout favorite" + (f === 1 ? "" : "s");
         if (v) text += ", " + v + " liked layout" + (v === 1 ? "" : "s");
+        var cm = slice && slice.comments ? Object.keys(slice.comments).filter(function (k) { var c = slice.comments[k]; return c && (c.fav || c.text); }) : [];
+        var hearts = cm.filter(function (k) { return slice.comments[k].fav; }).length;
+        var notes = cm.filter(function (k) { return slice.comments[k].text; }).length;
+        if (hearts) text += ", " + hearts + " ♥";
+        if (notes) text += ", " + notes + " comment" + (notes === 1 ? "" : "s");
         return text;
       },
       mergeSlice: function (existing, incoming) {
@@ -2676,6 +2681,12 @@
           question = theirs.question || question;
         }
         var newer = String(theirs.updatedAt || "") > String(mine.updatedAt || "");
+        var comments = {};
+        [mine.comments, theirs.comments].forEach(function (src) {
+          Object.keys(src || {}).forEach(function (k) {
+            if (!comments[k] || String(src[k].updatedAt || "") >= String(comments[k].updatedAt || "")) comments[k] = src[k];
+          });
+        });
         return {
           version: 1,
           app: "style-lab",
@@ -2683,6 +2694,7 @@
           question: question,
           current: current,
           looks: looks.slice(-24),
+          comments: comments,
           themesSeeded: !!(mine.themesSeeded || theirs.themesSeeded),
           layoutData: cleanLayoutData(newer ? theirs.layoutData : mine.layoutData),
           layoutView: cleanLayoutView(newer ? theirs.layoutView : mine.layoutView),
@@ -2790,6 +2802,7 @@
     paper: "warm",
     accent: "terracotta",
     density: "cozy",
+    graph: "line",
     picture: "icon",
     corners: "soft",
     type: "system",
@@ -2804,7 +2817,8 @@
   var STYLE_LAB_CHOICES = {
     paper: { guide: 1, theme: 1, warm: 1, cool: 1, dotted: 1, white: 1, sage: 1 },
     accent: { guide: 1, theme: 1, terracotta: 1, violet: 1, green: 1, blue: 1, ink: 1, orange: 1 },
-    density: { cozy: 1, tight: 1 },
+    density: { cozy: 1, tight: 1, max: 1 },
+    graph: { line: 1, bars: 1, dots: 1, area: 1 },
     picture: { photo: 1, icon: 1, none: 1 },
     corners: { soft: 1, small: 1, round: 1, sharp: 1 },
     type: { system: 1, serif: 1, rounded: 1, mono: 1, condensed: 1 },
@@ -2844,6 +2858,48 @@
     return look;
   }
 
+
+  var STYLE_LAB_SLIDERS = [["edgePad",0,16],["rowGap",0,16],["fontSize",11,19],["headingScale",80,140],["numberScale",70,150],["chartHeight",60,170],["lineWidth",1,5],["dotSize",0,5],["barGap",0,80],["smoothing",0,100],["plotRadius",0,16]];
+  function cleanStyleExtras(target, src) {
+    src = src || {};
+    target.cornerPx = [0,4,8,12].indexOf(src.cornerPx) >= 0 ? src.cornerPx : 8;
+    target.chipShape = src.chipShape === "soft" ? "soft" : "square";
+    target.chipSize = src.chipSize === "m" ? "m" : "s";
+    target.starter = typeof src.starter === "string" ? src.starter.slice(0, 60) : "custom";
+    STYLE_LAB_SLIDERS.forEach(function (sl) {
+      var v = Math.round(Number(src[sl[0]]));
+      target[sl[0]] = isFinite(v) ? Math.min(sl[2], Math.max(sl[1], v)) : null;
+    });
+    target.gridlines = src.gridlines === "off" ? "off" : "on";
+    target.axisLabels = src.axisLabels === "off" ? "off" : "on";
+    target.legendPos = ["top","bottom","off"].indexOf(src.legendPos) >= 0 ? src.legendPos : "bottom";
+    var c = src.colors, out = null;
+    if (c && typeof c === "object") {
+      out = {};
+      ["paper","surface","ink","muted","accent","chart"].forEach(function (k) {
+        out[k] = typeof c[k] === "string" && /^#[0-9a-fA-F]{6}$/.test(c[k]) ? c[k].toLowerCase() : null;
+      });
+      if (!out.paper || !out.accent) out = null;
+      else { out.surface = out.surface || out.paper; out.ink = out.ink || "#111111"; out.muted = out.muted || out.ink; out.chart = out.chart || out.accent; }
+    }
+    target.colors = out;
+    return target;
+  }
+  function cleanStyleComments(src) {
+    var out = {};
+    if (!src || typeof src !== "object") return out;
+    Object.keys(src).slice(0, 200).forEach(function (k) {
+      var c = src[k];
+      if (!c || typeof c !== "object") return;
+      out[String(k).slice(0, 80)] = {
+        fav: c.fav === true,
+        text: String(c.text || "").slice(0, 500),
+        style: String(c.style || "").slice(0, 80),
+        updatedAt: String(c.updatedAt || ""),
+      };
+    });
+    return out;
+  }
   function cleanStyleLab(data) {
     if (!data || typeof data !== "object" || !data.current || typeof data.current !== "object") return null;
     var current = {};
@@ -2852,6 +2908,7 @@
       current[key] = STYLE_LAB_CHOICES[key][value] ? value : STYLE_LAB_BASE[key];
     });
     settleStyleLabStart(current);
+    cleanStyleExtras(current, data.current);
     var looks = (Array.isArray(data.looks) ? data.looks : []).map(function (look) {
       if (!look || typeof look.name !== "string" || !String(look.name).trim() || look.id == null) return null;
       var clean = {
@@ -2864,6 +2921,7 @@
         clean[key] = STYLE_LAB_CHOICES[key][value] ? value : STYLE_LAB_BASE[key];
       });
       settleStyleLabStart(clean);
+      cleanStyleExtras(clean, look);
       return clean.name ? clean : null;
     }).filter(Boolean).slice(-24);
     var question = "paper";
@@ -2875,6 +2933,7 @@
       question: question,
       current: current,
       looks: looks,
+      comments: cleanStyleComments(data.comments),
       layoutView: cleanLayoutView(data.layoutView),
       layoutFavs: cleanLayoutFavs(data.layoutFavs),
       layoutViewFavs: cleanLayoutViewFavs(data.layoutViewFavs),

@@ -1996,3 +1996,19 @@ button.bento-card{font:inherit;color:var(--ink);text-align:left;cursor:pointer;m
 .mock-expand-head strong{flex:1;font-size:calc(var(--mock-font)*1.1*var(--heading-scale));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mock-expand .ap-plot{aspect-ratio:320/170}
 .mock-expand-close{flex:none}
+/* v23 regenerated plots + chart tweaks */
+.ap-plot{border-radius:var(--plot-radius,var(--radius));height:calc(118px*var(--chart-height,1))}
+.mock-expand .ap-plot{height:auto}
+.ap-chart{height:calc(52px*var(--chart-height,1));border-radius:var(--plot-radius,var(--radius))}
+.stack-a{fill:var(--chart,var(--accent));opacity:.55}
+.stack-b{fill:var(--accent)}
+.contrib-grid{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:var(--plot-radius,8px);padding:6px}
+.contrib-grid i{display:block;aspect-ratio:1;background:var(--chart,var(--accent));border-radius:2px}
+.donut-wrap{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:var(--plot-radius,8px);padding:6px}
+.donut{width:calc(84px*var(--chart-height,1));height:calc(84px*var(--chart-height,1));flex:none}
+.donut-seg{fill:none;stroke-width:14}
+.donut-seg.d0{stroke:var(--chart,var(--accent))}.donut-seg.d1{stroke:var(--accent);opacity:.65}
+.donut-seg.d2{stroke:var(--muted);opacity:.7}.donut-seg.d3{stroke:var(--border)}
+.donut text{fill:var(--ink);font-size:15px;font-weight:700}
+.donut-legend{display:grid;gap:2px}
+.plots .slider-rows{display:grid;gap:2px}

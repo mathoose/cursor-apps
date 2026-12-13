@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "title": "Style Lab v23",
+   "project": "style-lab",
+   "tags": [
+    "app",
+    "style-lab"
+   ],
+   "status": "v23",
+   "summary": "Export now includes hearts, comments, layout favorites and My styles; regenerated plots (stacked %, contribution grid, donut, grocery/steps) with chart tweak controls",
+   "link": "https://mathoose.github.io/cursor-apps/style-lab/",
+   "icon": "style-lab/app-icon.png"
+  },
+  {
+   "date": "2026-12-13",
    "title": "Printer Live v16",
    "project": "printer-live",
    "tags": [
