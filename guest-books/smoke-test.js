@@ -3,7 +3,7 @@ const fs=require("fs"),path=require("path");const d=JSON.parse(fs.readFileSync(p
 const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");
 const css=fs.readFileSync(path.join(__dirname,"styles.css"),"utf8");
 const html=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");
-c("v13 build/cache tags",html.includes("guest-books-v13")&&html.includes("app.js?v=13")&&html.includes("styles.css?v=13"));
+c("v14 build/cache tags",html.includes("guest-books-v14")&&html.includes("app.js?v=14")&&html.includes("styles.css?v=14"));
 c("compact cover 30x45",css.includes(".book-collapsed .cover,.book-collapsed .cover-fallback{width:30px;height:45px}"));
 c("row chips square-ish, no round bubbles",css.includes(".row-actions a,.row-actions .fav")&&!/\.row-actions[^{]*\{[^}]*999px/.test(css));
 c("green/red/grey chip states",css.includes("avail-yes")&&css.includes("#137333")&&css.includes("avail-no")&&css.includes("#b3261e")&&css.includes("avail-unknown"));
@@ -77,23 +77,27 @@ c("gramsci selections audiobook", (d.books.find(b=>b.id==="selections-prison").h
 c("huna stays a search", !d.books.find(b=>b.id==="huna").hoopla);
 if(f)process.exit(1);console.log("v12 checks passed");
 
-// v13 owner's Libby shelf
+// v13 owner's Libby shelf, v14 Ongoing / Waitlist groups
 const shelf=JSON.parse(fs.readFileSync(path.join(__dirname,"my-shelf.json"),"utf8"));
 const shelfIds=["6787035","265912","5284337","12845016"];
+const loan=shelf.entries.find(e=>e.status==="loan");
+const holds=shelf.entries.filter(e=>e.status!=="loan");
 c("shelf checked Dec 13 9:42 ET",shelf.checked==="2026-12-13T09:42:00-05:00");
-c("shelf card 7246",shelf.libby.cardEnding==="7246"&&shelf.libby.library==="freelibrary");
-c("one loan and three holds",shelf.libby.loans.length===1&&shelf.libby.holds.length===3);
-c("loan due and percent",shelf.libby.loans[0].libbyId==="6787035"&&shelf.libby.loans[0].due==="2026-12-27"&&shelf.libby.loans[0].percent===2);
-c("paused hold is first",shelf.libby.holds[0].status==="suspended"&&shelf.libby.holds[0].position===1&&shelf.libby.holds[0].libbyId==="265912");
-c("jakarta and gouged waits",shelf.libby.holds[1].position===22&&shelf.libby.holds[1].waitLabel==="~6 wk"&&shelf.libby.holds[2].position===33&&shelf.libby.holds[2].waitLabel==="~14 wk");
-c("hoopla borrows left",shelf.hoopla.borrowed===0&&shelf.hoopla.borrowsLeft===10&&shelf.hoopla.holds===0);
+c("accounts carry source",shelf.accounts.some(a=>a.source==="libby"&&a.account==="freelibrary"&&a.cardEnding==="7246")&&shelf.accounts.some(a=>a.source==="hoopla"&&a.account==="sparta"&&a.borrowsLeft===10));
+c("entries carry source and account",shelf.entries.every(e=>e.source==="libby"&&e.account==="freelibrary"));
+c("one loan and three holds",loan&&holds.length===3);
+c("loan due and percent",loan.libbyId==="6787035"&&loan.due==="2026-12-27"&&loan.percent===2);
+c("paused hold is first",holds[0].status==="suspended"&&holds[0].position===1&&holds[0].libbyId==="265912");
+c("jakarta and gouged waits",holds[1].position===22&&holds[1].waitLabel==="~6 wk"&&holds[2].position===33&&holds[2].waitLabel==="~14 wk");
 c("shelf ids match catalog audiobooks",shelfIds.every(id=>d.books.some(b=>b.libby&&b.libby.audiobook===id)));
 c("loads my-shelf.json",app.includes('fetch("my-shelf.json")'));
 c("my library filter and section",app.includes('id: "mine", label: "My library"')&&app.includes("function mineSection"));
+c("ongoing and waitlist groups",app.includes('mineGroup("Ongoing"')&&app.includes('mineGroup("Waitlist"')&&app.includes("mine-bar")&&app.includes("mine-pos"));
 c("loan and hold badge copy",app.includes("On loan · due ")&&app.includes("Hold paused · #")&&app.includes("On hold · #"));
-c("loan badge uses libby title helper",app.includes("return libbyTitle(item.entry.libbyId)"));
+c("loan badge uses libby title helper",app.includes("return libbyTitle(entry.libbyId)"));
 c("hold badge opens holds shelf",app.includes("https://libbyapp.com/shelf/holds"));
 c("badge tap does not toggle the row",app.includes("a.lib-badge"));
 c("hoopla empty line",app.includes("Hoopla: nothing borrowed"));
 c("badge not a round bubble",css.includes("a.lib-badge{")&&!/a\.lib-badge\{[^}]*999px/.test(css));
-if(f)process.exit(1);console.log("v13 checks passed");
+c("thin progress bar",css.includes(".mine-bar{")&&css.includes("height:4px")&&!/\.mine-bar\{[^}]*999px/.test(css));
+if(f)process.exit(1);console.log("v14 checks passed");
