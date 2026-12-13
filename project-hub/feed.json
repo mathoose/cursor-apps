@@ -16,6 +16,19 @@
     },
     {
       "date": "2026-12-13",
+      "title": "Coffee & Drinks v60: unconfirmed places in search",
+      "project": "coffee-drinks-map",
+      "tags": [
+        "app",
+        "coffee-drinks-map"
+      ],
+      "status": "v60",
+      "summary": "Show unconfirmed places when searching Coffee & Drinks (PR #464).",
+      "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+      "icon": "coffee-drinks-map/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
       "title": "Habits 2.0 v11: MA lines on stacked bars + ⚙️ plot style cog",
       "project": "habits-2",
       "tags": [
