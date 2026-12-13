@@ -5,8 +5,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v99"));
-assert.ok(html.includes('"v99 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v100"));
+assert.ok(html.includes('"v100 · Dec 13, 2026"'));
 assert.ok(html.includes("tile-ice-4"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -82,7 +82,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 4, "4 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v99"));
+assert.ok(html.includes("build: habit-journal-v100"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -117,7 +117,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v99") && html.includes('"v99 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v100") && html.includes('"v100 · Dec 13, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 assert.ok(!html.includes('">Hide</button>'), "no Hide text button in month label");
 assert.ok(html.includes("👁️</button>"), "eye icon hide");
@@ -154,8 +154,8 @@ assert.ok(unf.includes("isCellFilled(h, val)"), "logged = closed out");
 console.log("habit-journal v98 smoke ok");
 
 // v99: month labels flush/opaque/square, alternating category shades, no peek
-const html99 = html.replaceAll("v98", "v99");
-assert.ok(html.includes("build: habit-journal-v99") && html.includes('"v99 · Dec 13, 2026"'));
+
+assert.ok(html.includes("build: habit-journal-v100") && html.includes('"v100 · Dec 13, 2026"'));
 assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
 assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
@@ -172,3 +172,23 @@ assert.notEqual(shade("#2dd4a8", false, true), shade("#ff8a3d", false, true), "s
 // label width math: 132px label + cells start after, at 320/390 no overlap
 for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + w);
 console.log("habit-journal v99 smoke ok");
+
+// v100 GitHub-style grids
+assert.ok(html.includes("build: habit-journal-v100"));
+assert.ok(!html.includes("#ff1a1a") && !html.includes("YEAR_HEAT_COLORS"), "no red heat scale");
+assert.ok(html.includes("grid-template-columns:26px repeat(31,minmax(0,1fr))"), "year 12x31 fits width");
+assert.ok(html.includes('"96px repeat(" + dim + ",minmax(0,1fr))"'), "month all days fit, no h-scroll");
+assert.ok(html.includes(".card.month-scroll{overflow:hidden!important}"), "month no horizontal scroll");
+assert.ok(html.includes("aspect-ratio:1") && html.includes("border-radius:2px!important"), "small square cells not dots");
+assert.ok(html.includes("shadeToward(habitAccentColor(habit), YEAR_HEAT_AMTS[idx]"), "category-color shading by value");
+assert.ok(html.includes("data-month-expand") && html.includes('openYearFullscreen(btn.getAttribute("data-month-expand"), "month")'), "month expand");
+assert.ok(html.includes("buildGhDayRowsHtml") && html.includes("gh-day-row") && html.includes("Edit habit"), "vertical detail days/values/edit");
+assert.ok(html.includes("#panelMonth,#panelGraphs{padding-bottom:calc(150px"), "dock clearance Month/Stats");
+assert.ok(html.includes("label-alt") && html.includes("monthLabelShade"), "v99 flush/alternating labels kept");
+// width math: month cells at 320/390, year cells
+for (const w of [390, 320]) {
+  const monthCell = (w - 12 - 96 - 31) / 31;
+  const yearCell = (w - 24 - 26 - 31) / 31;
+  assert.ok(monthCell > 5 && yearCell > 7, `cells fit ${w}: month ${monthCell.toFixed(1)} year ${yearCell.toFixed(1)}`);
+}
+console.log("habit-journal v100 smoke ok");

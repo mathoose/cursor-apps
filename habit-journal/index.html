@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v99 -->
+  <!-- build: habit-journal-v100 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3570,6 +3570,31 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
 .month-grid .habit-label-edit{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word;line-height:1.12;font-size:.68rem;padding:0!important}
 .month-grid .habit-label-streak{font-size:.56rem;white-space:nowrap}
 .month-grid .cell{height:100%;min-height:0}
+
+/* v100 GitHub-style contribution grids: square, category shade, fit width */
+#panelMonth,#panelGraphs{padding-bottom:calc(150px + var(--safe-bottom))}
+.card.month-scroll{overflow:hidden!important}
+.month-grid{width:100%;min-width:0;gap:1px;grid-auto-rows:34px}
+.month-grid .corner,.month-grid .habit-label{width:auto;min-width:0;max-width:none}
+.month-grid .habit-label{min-height:34px;max-height:34px;padding-left:6px}
+.month-grid .day-head{min-width:0;padding:1px 0}
+.month-grid .day-head .day-num{font-size:.42rem}
+.month-grid .day-head .day-dow{display:none}
+.month-grid .cell.gh-cell,.gh-cell{aspect-ratio:1;width:100%;height:auto;min-width:0;min-height:0;align-self:center;border-radius:2px!important;border:0!important;padding:0!important;font-size:0!important;line-height:0}
+.gh-grid{display:grid;grid-template-columns:26px repeat(31,minmax(0,1fr));gap:1px;width:100%;max-width:100%;overflow:hidden}
+.gh-month{font-size:.55rem;align-self:center;opacity:.75;white-space:nowrap}
+.gh-cell{display:block}
+.year-habit-heatmap-hit{overflow:hidden;max-width:100%}
+.year-fs-body{overflow-y:auto}
+.gh-detail-head{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0}
+.gh-detail-head .btn{min-height:32px}
+.gh-day-list{display:flex;flex-direction:column;gap:1px;margin-top:6px}
+.gh-day-row{display:flex;align-items:center;gap:8px;width:100%;min-height:34px;padding:3px 6px!important;text-align:left;background:rgba(127,127,127,.08);border:0;border-radius:4px!important;color:inherit;font:inherit}
+.gh-day-row .gh-swatch{width:14px;height:14px;flex:0 0 14px;border-radius:2px}
+.gh-day-row .gh-date{flex:1;font-size:.8rem}
+.gh-day-row .gh-val{font-weight:800;font-size:.85rem}
+.gh-month-head{font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin:10px 0 3px;opacity:.8}
+.month-expand-btn{background:transparent!important;border:0!important;padding:0 1px!important;font-size:.72rem;cursor:pointer;color:inherit}
 </style>
 </head>
 <body class="habit-journal">
@@ -3879,7 +3904,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v99 · Dec 13, 2026";
+  let habitJournalVersionText = "v100 · Dec 13, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -5420,6 +5445,9 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       (streak > 0 ? ' <span class="habit-label-streak">' + streak + " day" + (streak === 1 ? "" : "s") + "</span>" : "") +
       "</button>";
     html +=
+      '<button type="button" class="month-expand-btn" data-month-expand="' +
+      escapeHtml(habit.id) + '" aria-label="Expand ' + escapeHtml(habit.name) + '">⛶</button>';
+    html +=
       '<button type="button" class="habit-label-hide-btn" data-hide="' +
       escapeHtml(habit.id) + '" aria-label="Hide ' + escapeHtml(habit.name) + '">👁️</button>';
     html += "</div></div></div></div>";
@@ -5494,6 +5522,9 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   }
 
   function bindMonthHabitEdit(root) {
+    root.querySelectorAll("[data-month-expand]").forEach(function (btn) {
+      btn.onclick = function (e) { e.stopPropagation(); openYearFullscreen(btn.getAttribute("data-month-expand"), "month"); };
+    });
     root.querySelectorAll("[data-habit-edit]").forEach(function (btn) {
       btn.onclick = function (e) {
         e.stopPropagation();
@@ -6985,6 +7016,13 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       );
       return;
     }
+    if (btn.classList.contains("gh-cell") || btn.classList.contains("gh-day-row")) {
+      const gv = isDayExcluded(habit, y, mo, d) ? null : getCellValue(cellKey(habit.id, y, mo, d));
+      if (btn.classList.contains("gh-cell")) btn.style.background = yearHeatColor(habit, gv);
+      else { const sw = btn.querySelector(".gh-swatch"); if (sw) sw.style.background = yearHeatColor(habit, gv);
+        const vv = btn.querySelector(".gh-val"); if (vv) vv.textContent = gv != null ? cellValueLabel(habit, gv) : "—"; }
+      return;
+    }
     const yearShade = btn.classList.contains("cell-year-shade") ? " cell-year-shade" : "";
     if (isDayExcluded(habit, y, mo, d)) {
       btn.className = ("cell cell-blocked" + yearShade + todayCls).trim();
@@ -7082,7 +7120,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     return html;
   }
 
-  const YEAR_HEAT_COLORS = ["#141414", "#5c1c18", "#a32e24", "#e23b2c", "#ff1a1a"];
+  const YEAR_HEAT_AMTS = [0, 0.28, 0.48, 0.72, 1];
   const YEAR_HEAT_LABELS = ["0%", "25%", "50%", "75%", "100%"];
 
   function yearHeatHigh(habit) {
@@ -7112,36 +7150,45 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   }
 
   function yearHeatColor(habit, value) {
-    return YEAR_HEAT_COLORS[yearHeatIndex(habit, value)];
+    const idx = yearHeatIndex(habit, value);
+    if (idx === 0) return layoutMode === "modern" ? "#1c1f2b" : "#e9e4da";
+    return shadeToward(habitAccentColor(habit), YEAR_HEAT_AMTS[idx], layoutMode === "modern");
+  }
+  function shadeToward(accent, amt, modern) {
+    const hex = normalizeHexColor(accent, "#94a3b8");
+    const base = modern ? [28, 31, 43] : [233, 228, 218];
+    const rgb = [1, 3, 5].map(function (i) {
+      const c = parseInt(hex.slice(i, i + 2), 16);
+      const b = base[(i - 1) / 2];
+      return Math.round(b + (c - b) * amt);
+    });
+    return "rgb(" + rgb.join(",") + ")";
   }
 
-  function renderYearHeatLegendHtml() {
-    let html = '<div class="year-cal-legend" aria-label="Heatmap scale, black is 0 percent and red is 100 percent">';
-    YEAR_HEAT_COLORS.forEach(function (color, i) {
-      html +=
-        '<span class="year-cal-legend-item"><span class="year-cal-legend-swatch" style="background:' +
-        color +
-        '"></span>' +
-        YEAR_HEAT_LABELS[i] +
-        "</span>";
+  function renderYearHeatLegendHtml(habit) {
+    let html = '<div class="year-cal-legend" aria-label="Contribution scale, faint is empty and full category color is the high">';
+    html += '<span class="year-cal-legend-item">Less</span>';
+    [0, 1, 2, 3, 4].forEach(function (i) {
+      const color = habit ? shadeToward(habitAccentColor(habit), YEAR_HEAT_AMTS[i], layoutMode === "modern") : shadeToward("#94a3b8", YEAR_HEAT_AMTS[i], layoutMode === "modern");
+      html += '<span class="year-cal-legend-item"><span class="year-cal-legend-swatch" style="background:' + color + '"></span></span>';
     });
-    html += "</div>";
+    html += '<span class="year-cal-legend-item">More</span></div>';
     return html;
   }
 
   function buildYearCalendarHtml(habit, interactive) {
     const year = state.year;
-    let html = '<div class="year-long-grid" role="img" aria-label="' + escapeHtml(habit.name) + " " + year + ' grid" style="display:grid;grid-template-columns:22px repeat(31,1fr);gap:1px;width:100%">';
+    let html = '<div class="gh-grid" role="img" aria-label="' + escapeHtml(habit.name) + " " + year + ' contribution grid">';
     for (let m = 0; m < 12; m++) {
-      html += '<span style="font-size:.55rem;align-self:center;opacity:.7">' + MONTHS_FULL[m].slice(0,3) + "</span>";
+      html += '<span class="gh-month">' + MONTHS_FULL[m].slice(0, 3) + "</span>";
       const dim = daysInMonth(year, m);
       for (let d = 1; d <= 31; d++) {
-        if (d > dim) { html += '<span></span>'; continue; }
+        if (d > dim) { html += '<span class="gh-cell" aria-hidden="true"></span>'; continue; }
         const excluded = isDayExcluded(habit, year, m, d);
         const value = excluded ? null : getCellValue(cellKey(habit.id, year, m, d));
         const today = isTodayColumn(year, m, d);
         const bg = excluded ? "transparent" : yearHeatColor(habit, value);
-        html += '<span title="' + MONTHS_FULL[m] + " " + d + '" style="aspect-ratio:1;border-radius:2px;background:' + bg + (today ? ";outline:2px solid #f59e0b" : "") + '"></span>';
+        html += '<span class="gh-cell" title="' + MONTHS_FULL[m] + " " + d + (value != null ? ": " + escapeHtml(cellValueLabel(habit, value)) : "") + '" style="background:' + bg + (today ? ";outline:2px solid #f59e0b;outline-offset:-2px" : "") + '"></span>';
       }
     }
     return html + "</div>";
@@ -7227,43 +7274,60 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     return html;
   }
 
-  function buildYearDetailHtml(habit) {
-    let html = '<div class="year-fs-layout is-calendars">';
-    html += renderYearHeatLegendHtml();
-    html += '<div class="year-fs-chart">';
-    html += buildYearCalendarHtml(habit, true);
-    html += "</div>";
-    html +=
-      '<div class="year-fs-mode-bar" role="toolbar" aria-label="Mark or erase">' +
-      '<button type="button" class="mode-btn' +
-      (eraserMode ? "" : " on") +
-      '" data-mode-action="mark" aria-pressed="' +
-      !eraserMode +
-      '">Mark</button>' +
-      '<button type="button" class="mode-btn' +
-      (eraserMode ? " on" : "") +
-      '" data-mode-action="eraser" aria-pressed="' +
-      eraserMode +
-      '">Eraser</button></div>';
-    html += "</div>";
-    return html;
+  function buildGhDayRowsHtml(habit, months) {
+    let html = '<div class="gh-day-list">';
+    months.forEach(function (m) {
+      html += '<div class="gh-month-head">' + MONTHS_FULL[m] + " " + state.year + "</div>";
+      const dim = daysInMonth(state.year, m);
+      for (let d = 1; d <= dim; d++) {
+        const excluded = isDayExcluded(habit, state.year, m, d);
+        const value = excluded ? null : getCellValue(cellKey(habit.id, state.year, m, d));
+        const dataKey = habit.id + "|" + state.year + "|" + m + "|" + d;
+        html += '<button type="button" class="cell gh-day-row" data-key="' + dataKey + '"' +
+          (usesTapStep(habit) ? ' data-counter="1"' : "") + (habit.type === "time" ? ' data-time="1"' : "") +
+          (excluded ? " disabled" : "") + ' aria-label="' + escapeHtml(habit.name) + " " + MONTHS_FULL[m] + " " + d + '">';
+        html += '<span class="gh-swatch" style="background:' + (excluded ? "transparent" : yearHeatColor(habit, value)) + '"></span>';
+        html += '<span class="gh-date">' + MONTHS[m] + " " + d + (isTodayColumn(state.year, m, d) ? " · today" : "") + "</span>";
+        html += '<span class="gh-val">' + (excluded ? "skip" : value != null ? escapeHtml(cellValueLabel(habit, value)) : "—") + "</span></button>";
+      }
+    });
+    return html + "</div>";
   }
 
-  function openYearFullscreen(habitId) {
+  function buildYearDetailHtml(habit, scope) {
+    const months = scope === "month" ? [state.month] : [0,1,2,3,4,5,6,7,8,9,10,11];
+    let html = '<div class="gh-detail">';
+    html += '<div class="gh-detail-head"><span>🔥 ' + habitStreak(habit) + " day streak</span><span>" +
+      habitFilledDayCount(habit, state.year) + " days in " + state.year + '</span>' +
+      '<button type="button" class="btn" data-habit-edit="' + escapeHtml(habit.id) + '">Edit habit</button></div>';
+    html += renderYearHeatLegendHtml(habit);
+    html += buildYearCalendarHtml(habit, true);
+    html += buildGhDayRowsHtml(habit, months);
+    html += '<div class="year-fs-mode-bar" role="toolbar" aria-label="Mark or erase">' +
+      '<button type="button" class="mode-btn' + (eraserMode ? "" : " on") + '" data-mode-action="mark" aria-pressed="' + !eraserMode + '">Mark</button>' +
+      '<button type="button" class="mode-btn' + (eraserMode ? " on" : "") + '" data-mode-action="eraser" aria-pressed="' + eraserMode + '">Eraser</button></div>';
+    return html + "</div>";
+  }
+
+  function openYearFullscreen(habitId, scope) {
     const habit = state.habits.find(function (h) { return h.id === habitId; });
     if (!habit) return;
     yearFullscreenHabitId = habitId;
     document.getElementById("yearFsTitle").textContent = yearHabitFullscreenTitle(habit);
-    document.getElementById("yearFsYear").textContent = String(state.year);
+    document.getElementById("yearFsYear").textContent = scope === "month" ? MONTHS_FULL[state.month] + " " + state.year : String(state.year);
     const body = document.getElementById("yearFsBody");
-    body.innerHTML = buildYearDetailHtml(habit);
-    body.querySelectorAll(".year-fs-cells .cell[data-key]").forEach(function (cell) {
-      cell.style.pointerEvents = "auto";
-      cell.style.cursor = "pointer";
-    });
+    body.innerHTML = buildYearDetailHtml(habit, scope);
     document.getElementById("yearFullscreen").hidden = false;
     document.body.classList.add("year-fs-open");
     bindCells(body);
+    bindMonthHabitEdit(body);
+    body.querySelectorAll("[data-mode-action]").forEach(function (btn) {
+      btn.onclick = function () {
+        eraserMode = btn.getAttribute("data-mode-action") === "eraser";
+        updateModeBar();
+        openYearFullscreen(habitId, scope);
+      };
+    });
   }
 
   function closeYearFullscreen() {
@@ -7863,6 +7927,13 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       );
     }
     const value = getCellValue(key);
+    if (extraClass && extraClass.indexOf("gh-cell") >= 0) {
+      return '<button type="button" class="cell gh-cell' + todayCls + '" data-key="' + dataKey + '"' +
+        (usesTapStep(habit) ? ' data-counter="1"' : "") + (habit.type === "time" ? ' data-time="1"' : "") +
+        ' style="background:' + yearHeatColor(habit, value) + '" title="' + MONTHS[m] + " " + d +
+        (value != null ? ": " + escapeHtml(cellValueLabel(habit, value)) : "") + '" aria-label="' +
+        escapeHtml(habit.name) + " " + MONTHS[m] + " " + d + " " + (value != null ? escapeHtml(cellValueLabel(habit, value)) : "empty") + '"></button>';
+    }
     const disp = cellDisplay(habit, value);
     const cls = "cell " + disp.cls + todayCls + (extraClass || "");
     const counterAttr = usesTapStep(habit) ? ' data-counter="1"' : "";
@@ -8154,7 +8225,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     const root = document.getElementById("panelMonth");
     if (!root) return;
     const prevScroller = root.querySelector(".scroll-x");
-    if (prevScroller) monthGridScrollLeft = prevScroller.scrollLeft;
+    monthGridScrollLeft = 0;
 
     const dim = daysInMonth(state.year, state.month);
     const eraserNote = eraserMode ? " Eraser on — tap a cell to subtract." : "";
@@ -8181,8 +8252,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       bindMonthHabitHide(root);
       return;
     }
-    let cols = "132px";
-    for (let d = 1; d <= dim; d++) cols += " 28px";
+    let cols = "96px repeat(" + dim + ",minmax(0,1fr))";
     html += '<div class="card scroll-x month-scroll"><div class="month-drop-indicator"></div><div class="month-grid" style="grid-template-columns:' + cols + '">';
     html += '<div class="corner"></div>';
     for (let d = 1; d <= dim; d++) {
@@ -8198,7 +8268,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       catCounts[cat] = groupIndex + 1;
       html += renderMonthHabitLabelHtml(habit, index, filtered.length, groupIndex);
       for (let d = 1; d <= dim; d++) {
-        html += renderCellButton(habit, state.year, state.month, d);
+        html += renderCellButton(habit, state.year, state.month, d, " gh-cell");
       }
     });
 
@@ -8221,7 +8291,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
           monthGridScrolledToToday = true;
           const grid = scroller.querySelector(".month-grid");
           const offset = todayHead.offsetLeft - (scroller.clientWidth - todayHead.offsetWidth) / 2;
-          scroller.scrollLeft = Math.max(0, offset - 132);
+          scroller.scrollLeft = 0;
         }
       }
     }
@@ -8876,7 +8946,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     let html = renderCategoryFiltersHtml(true);
     html += renderYearHeatLegendHtml();
     html +=
-      '<p class="hint">Each month is a calendar · black is 0% · red is the high for the year · tap a habit to edit' +
+      '<p class="hint">Each month is a calendar · faint is empty · full category color is the high · tap a habit to edit' +
       eraserNote +
       "</p>";
     html += renderYearGridHtml(filtered);
