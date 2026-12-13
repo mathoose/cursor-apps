@@ -4,7 +4,7 @@ const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const html=read('style-lab/index.html'),css=read('style-lab/styles.css'),app=read('style-lab/app.js');
 const versions=JSON.parse(read('versions.json'));
 const ver=versions.apps['style-lab'].split(' ')[0];
-assert.equal(ver,'20');
+assert.equal(ver,'21');
 assert.ok(html.includes('style-lab-v'+ver),'build comment matches versions.json');
 for(const m of html.matchAll(/\?v=(\d+)/g)) assert.equal(m[1],ver,'asset cache-bust matches version');
 assert.ok(html.includes('id="labVersion"')&&html.includes("versions.json"),'header version fetched from versions.json');
@@ -81,3 +81,29 @@ assert.ok(app.includes('mini-num')&&app.includes('mini-btn')&&css.includes('.sta
 assert.ok(html.indexOf('class="starters"')<html.indexOf('class="edit"')&&html.indexOf('class="edit"')<html.indexOf('class="spacing"'),'changes DOM order starters>colors>spacing');
 for(const w of [320,390]){const panel=w*.58;const tile=(panel-12-6)/3;assert.ok(tile>=52,`starter tile ${tile}px at ${w}`);const bento=(w-12-14-6)/3;assert.ok(bento>=90,`bento card ${bento}px at ${w}`);const slider=panel-82-40-10;assert.ok(slider>=50,`slider track ${slider}px at ${w}`);}
 console.log('style-lab v20 smoke ok');
+// v21: split toggle, heading vs number, inline row tags, truncation fixes
+assert.equal(ver,'21');
+assert.ok(html.includes('data-split="side"')&&html.includes('data-split="horizontal"'),'split toggle buttons');
+assert.ok(html.includes("localStorage.setItem('style-lab-split'")&&html.includes("localStorage.getItem('style-lab-split')"),'split mode persisted');
+assert.ok(html.includes('split-horizontal')&&css.includes('body.changes-open.split-horizontal{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,45dvh) minmax(0,1fr)}'),'horizontal split preview top/Changes bottom');
+assert.ok(css.includes('body.changes-open{display:grid;grid-template-columns:42% 58%'),'side-by-side split kept');
+assert.ok(html.includes('data-slider="numberScale"')&&html.includes('Number size'),'number size slider');
+assert.ok(app.includes('numberScale: 100')&&app.includes('"--number-scale"')&&app.includes('number-scale '),'numberScale state/var/spec');
+assert.ok(css.includes('.bento-card>b{font-size:calc(var(--mock-font)*1.05*var(--number-scale))}'),'grid numbers use number-scale');
+assert.ok(!css.split('/* v21')[1].includes('.bento-card>b{font-size:calc(var(--mock-font)*1.05*var(--heading-scale))}'),'grid numbers decoupled from heading-scale');
+assert.ok(css.includes('.ap-title strong{font-size:calc(var(--mock-font)*1.15*var(--heading-scale))}'),'headings use heading-scale');
+assert.ok(css.includes('.ap-row small{display:inline')&&css.includes('.ap-row small::before{content:" · "}'),'row tag inline same row');
+assert.ok(html.includes('Push-ups<small>Fitness · daily</small>'),'daily row name+tag one line');
+assert.ok(css.includes('.color-row>span{width:auto;min-width:38px')&&css.includes('.color-row input[type="text"]{min-width:52px'),'color label/hex fit');
+assert.ok(css.includes('.ctl-name{width:auto;min-width:62px'),'TIGHTNESS/CORNERS label fit');
+assert.ok(css.includes('body.changes-open:not(.split-horizontal) .color-rows{grid-template-columns:minmax(0,1fr)}'),'colors 1-col in side pane');
+for(const w of [320,390]){
+  const side=w*.58; // side-by-side Changes pane
+  const colorCol=side-10-12; // 1-column colors in side pane
+  assert.ok(colorCol>=38+3+26+3+52,`color row fits side pane ${colorCol}px at ${w}`);
+  const horiz=w; const hCol=(horiz-10-6-3)/2;
+  assert.ok(hCol>=122,`color row fits horizontal pane ${hCol}px at ${w}`);
+  const slider=side-76-38-10; assert.ok(slider>=50,`slider track side ${slider}px at ${w}`);
+  assert.ok(62+3+70<side,`ctl label+chips fit side pane at ${w}`);
+}
+console.log('style-lab v21 smoke ok');

@@ -17,6 +17,7 @@
     rowGap: 3,
     fontSize: 14,
     headingScale: 100,
+    numberScale: 100,
     colors: Object.assign({}, HABITS2_COLORS),
     type: "system",
     motion: "press",
@@ -33,7 +34,7 @@
   // on COLOR_FIELDS.forEach and Edit + the 12-starter grid never rendered.
   var COLOR_FIELDS = [["paper","Paper"],["surface","Surface"],["ink","Ink"],["muted","Muted"],["accent","Accent"],["chart","Chart"]];
   var STARTER_PAGE = 12;
-  var SLIDERS = [["edgePad",0,16,"px"],["rowGap",0,16,"px"],["fontSize",11,19,"px"],["headingScale",80,140,"%"]];
+  var SLIDERS = [["edgePad",0,16,"px"],["rowGap",0,16,"px"],["fontSize",11,19,"px"],["headingScale",80,140,"%"],["numberScale",70,150,"%"]];
   var FONTS = {
     system: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     serif: '"Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif',
@@ -555,7 +556,7 @@
     }
   };
   var order = ["habit", "event", "pack"];
-  var KEYS = GROUPS.map(function (group) { return group.id; }).concat(["start", "idea", "hallmark", "cornerPx", "chipShape", "chipSize", "starter", "edgePad", "rowGap", "fontSize", "headingScale"]);
+  var KEYS = GROUPS.map(function (group) { return group.id; }).concat(["start", "idea", "hallmark", "cornerPx", "chipShape", "chipSize", "starter", "edgePad", "rowGap", "fontSize", "headingScale", "numberScale"]);
   var THEME_SEEDS = [
     { id: "theme-current", name: "Current", paper: "warm", accent: "terracotta", density: "cozy", picture: "icon", corners: "soft", type: "system", motion: "press", show: "status", spring: "still", lift: "soft", start: "phone", idea: "", hallmark: "" },
     { id: "theme-ink", name: "Ink", paper: "white", accent: "ink", density: "tight", picture: "none", corners: "sharp", type: "condensed", motion: "press", show: "lines", spring: "still", lift: "none", start: "phone", idea: "", hallmark: "" },
@@ -1399,6 +1400,7 @@
       "row-gap " + current.rowGap + "px\n" +
       "font-size " + current.fontSize + "px\n" +
       "heading-scale " + current.headingScale + "%\n" +
+      "number-scale " + current.numberScale + "%\n" +
       "graph " + current.graph + "\n" +
       "picture " + current.picture + "\n" +
       "type " + current.type + "\n" +
@@ -1495,7 +1497,8 @@
         "--edge-pad": current.edgePad + "px",
         "--row-gap": current.rowGap + "px",
         "--mock-font": current.fontSize + "px",
-        "--heading-scale": String(current.headingScale / 100)
+        "--heading-scale": String(current.headingScale / 100),
+        "--number-scale": String((current.numberScale || 100) / 100)
       };
       Object.keys(vars).forEach(function (n) { skin.style.setProperty(n, vars[n]); });
       if (sample && sample !== skin) {

@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v20 -->
+  <!-- build: style-lab-v21 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=20" />
+  <link rel="stylesheet" href="styles.css?v=21" />
 </head>
 <body>
   <header class="top">
@@ -22,7 +22,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
       <div class="titles">
-        <h1>Style Lab <span id="labVersion" class="lab-version">v20</span></h1>
+        <h1>Style Lab <span id="labVersion" class="lab-version">v21</span></h1>
         <button type="button" id="sidebarToggle" class="sidebar-toggle">☰ Changes</button>
       </div>
     </div>
@@ -147,6 +147,7 @@
         <label class="slider-row"><span>Row gap</span><input type="range" min="0" max="16" step="1" value="3" data-slider="rowGap" aria-label="Row gap in pixels" /><output data-slider-out="rowGap">3px</output></label>
         <label class="slider-row"><span>Font size</span><input type="range" min="11" max="19" step="1" value="14" data-slider="fontSize" aria-label="Font size in pixels" /><output data-slider-out="fontSize">14px</output></label>
         <label class="slider-row"><span>Heading size</span><input type="range" min="80" max="140" step="5" value="100" data-slider="headingScale" aria-label="Heading size percent" /><output data-slider-out="headingScale">100%</output></label>
+        <label class="slider-row"><span>Number size</span><input type="range" min="70" max="150" step="5" value="100" data-slider="numberScale" aria-label="Number size percent" /><output data-slider-out="numberScale">100%</output></label>
       </div>
       <div id="editControls" class="edit-controls"></div>
     </section>
@@ -158,7 +159,7 @@
 
     </main>
   <aside id="sidebar" class="sidebar" hidden aria-label="Style changes">
-    <div class="sidebar-head"><strong>Changes</strong><button type="button" id="sidebarClose">Hide ✕</button></div>
+    <div class="sidebar-head"><strong>Changes</strong><span class="split-toggle" role="group" aria-label="Split view"><button type="button" data-split="side" aria-pressed="true">⬌ Side</button><button type="button" data-split="horizontal" aria-pressed="false">⬍ Top</button></span><button type="button" id="sidebarClose">Hide ✕</button></div>
       </aside>
   <script>
   (function(){var main=document.querySelector('main'),side=document.getElementById('sidebar');
@@ -166,6 +167,10 @@
   if(ap)main.appendChild(ap);
   ['.mystyles','.starters','.edit','.spacing','.read'].forEach(function(s){document.querySelectorAll(s).forEach(function(el){side.appendChild(el);});});
   var t=document.getElementById('sidebarToggle'),c=document.getElementById('sidebarClose');
+  var splitMode='side';try{splitMode=localStorage.getItem('style-lab-split')==='horizontal'?'horizontal':'side';}catch(e){}
+  function applySplit(){document.body.classList.toggle('split-horizontal',splitMode==='horizontal');document.querySelectorAll('[data-split]').forEach(function(b){var on=b.dataset.split===splitMode;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});}
+  document.querySelectorAll('[data-split]').forEach(function(b){b.onclick=function(){splitMode=b.dataset.split;try{localStorage.setItem('style-lab-split',splitMode);}catch(e){}applySplit();};});
+  applySplit();
   function setOpen(open){side.hidden=!open;document.body.classList.toggle('changes-open',open);t.setAttribute('aria-expanded',open?'true':'false');}
   t.onclick=function(){setOpen(side.hidden);};
   c.onclick=function(){setOpen(false);};document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});document.querySelectorAll('[data-ap-tab]').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('[data-ap-tab]').forEach(function(x){x.setAttribute('aria-selected',x===btn?'true':'false');x.classList.toggle('is-on',x===btn);});document.querySelectorAll('[data-ap-panel]').forEach(function(p){p.hidden=p.dataset.apPanel!==btn.dataset.apTab;});try{localStorage.setItem('style-lab-preview-app',btn.dataset.apTab);}catch(e){}};});try{var savedAp=localStorage.getItem('style-lab-preview-app');var savedBtn=savedAp&&document.querySelector('[data-ap-tab="'+savedAp+'"]');if(savedBtn)savedBtn.click();}catch(e){}fetch('../versions.json?'+Date.now()).then(function(r){return r.json();}).then(function(v){var t=v&&v.apps&&v.apps['style-lab'];if(t)document.getElementById('labVersion').textContent='v'+t;}).catch(function(){});
@@ -174,10 +179,10 @@
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="hallmark.js?v=20"></script>
-  <script src="layouts.js?v=20"></script>
-  <script src="habit-views.js?v=20"></script>
-  <script src="app.js?v=20"></script>
+  <script src="hallmark.js?v=21"></script>
+  <script src="layouts.js?v=21"></script>
+  <script src="habit-views.js?v=21"></script>
+  <script src="app.js?v=21"></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

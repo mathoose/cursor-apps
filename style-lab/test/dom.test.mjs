@@ -75,7 +75,7 @@ mk('button', 'starterPrev'); mk('button', 'starterNext'); mk('span', 'starterCou
 const grid = mk('div', 'starterGrid', 'starter-grid'); mk('div', 'starterDots');
 const colorRows = mk('div', 'colorRows', 'color-rows');
 mk('div', 'editControls');
-for (const [key, val] of [['edgePad', 4], ['rowGap', 3], ['fontSize', 14], ['headingScale', 100]]) {
+for (const [key, val] of [['edgePad', 4], ['rowGap', 3], ['fontSize', 14], ['headingScale', 100], ['numberScale', 100]]) {
   const input = mk('input'); input.dataset.slider = key; input.value = val;
   const out = mk('output'); out.dataset.sliderOut = key;
 }
@@ -170,3 +170,15 @@ const accentPicker = pickers.find(p => p.dataset.color === 'accent');
 accentPicker.value = '#123456'; (accentPicker.listeners.input || []).forEach(fn => fn({ target: accentPicker }));
 assert.equal(skin.style.props['--accent'], '#123456', 'accent picker drives --accent');
 console.log('style-lab dom regression ok: 12 starters w/ mini previews, 6 colors, sliders, legacy state preserved');
+
+// v21: number slider drives --number-scale only; heading drives --heading-scale only
+const num = queryAll(body, '[data-slider="numberScale"]')[0];
+assert.ok(num, 'numberScale slider present');
+num.value = 130; (num.listeners.input || []).forEach(fn => fn({ target: num }));
+assert.equal(skin.style.props['--number-scale'], '1.3', 'number slider drives --number-scale');
+assert.equal(JSON.parse(store['style-lab-v1']).current.numberScale, 130, 'numberScale persisted');
+const head = queryAll(body, '[data-slider="headingScale"]')[0];
+head.value = 140; (head.listeners.input || []).forEach(fn => fn({ target: head }));
+assert.equal(skin.style.props['--heading-scale'], '1.4', 'heading slider drives --heading-scale');
+assert.equal(skin.style.props['--number-scale'], '1.3', 'heading slider leaves number-scale alone');
+console.log('style-lab v21 dom ok: heading/number decoupled');

@@ -1918,3 +1918,56 @@ body.changes-open .sidebar{grid-column:2;grid-row:1/span 2;position:static;width
 .mini-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mini-btn{align-self:flex-start;font-size:.64rem;font-weight:800;border-radius:3px;padding:2px 7px;line-height:1.3}
 @media (max-width:340px){.ap-bento{grid-template-columns:repeat(3,minmax(0,1fr))}.slider-row{grid-template-columns:74px minmax(0,1fr) 38px}}
+
+/* v21: split toggle (side-by-side | horizontal), heading vs number size,
+   one-line rows with inline tag, Changes pane truncation fixes */
+/* numbers use --number-scale only; headings use --heading-scale only */
+.app-skin{--number-scale:1}
+.bento-card>b{font-size:calc(var(--mock-font)*1.05*var(--number-scale))}
+.ap-kpis b{font-size:calc(var(--mock-font)*1.05*var(--number-scale))}
+.ap-big{font-size:calc(var(--mock-font)*2.6*var(--number-scale))}
+.ap-deal b{font-size:calc(var(--mock-font)*1.0*var(--number-scale))}
+.ap-row em{font-size:calc(var(--mock-font)*.94*var(--number-scale))}
+/* one-line rows: tag/description inline in the empty space beside the name */
+.ap-row{line-height:1.15;min-height:0}
+.ap-row>span{display:block}
+.ap-row small{display:inline;font-size:calc(var(--mock-font)*.78);color:var(--muted);font-weight:500}
+.ap-row small::before{content:" · "}
+.ap-row button{min-height:24px}
+.ap-deal>span small{display:inline}
+.ap-deal>span small::before{content:" · "}
+.ap-slider-copy{display:block}
+.ap-slider-copy small{display:inline}
+.ap-slider-copy small::before{content:" · "}
+.ap-slider-copy>span{display:block}
+.ap-queue b{display:inline}
+.ap-queue span::before{content:" · "}
+/* split toggle in Changes head */
+.sidebar-head{display:flex;align-items:center;gap:5px;min-width:0}
+.sidebar-head strong{flex:none}
+.split-toggle{display:inline-flex;gap:2px;margin-left:auto}
+.split-toggle button{min-height:26px;padding:2px 6px;border:1.5px solid var(--lab-line);border-radius:3px;background:#fff;font-size:.72rem;font-weight:800;white-space:nowrap}
+.split-toggle button.is-on{background:var(--lab-ink);color:#fff;border-color:var(--lab-ink)}
+/* horizontal split: preview top ~45%, Changes bottom scroll */
+body.changes-open.split-horizontal{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,45dvh) minmax(0,1fr)}
+body.changes-open.split-horizontal .top{grid-column:1;grid-row:1;zoom:.62}
+body.changes-open.split-horizontal main{grid-column:1;grid-row:2;zoom:.62;overflow-y:auto;min-height:0}
+body.changes-open.split-horizontal .sidebar{grid-column:1;grid-row:3;height:auto;min-height:0;border-left:0;border-top:1px solid var(--lab-line);box-shadow:0 -4px 14px rgba(0,0,0,.18)}
+/* Changes truncation: labels + hex fit in the 58% pane and full-width pane */
+.color-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
+.color-row{gap:3px}
+.color-row>span{width:auto;min-width:38px;flex:0 1 auto;overflow:visible;text-overflow:clip}
+.color-row input[type="color"]{width:26px}
+.color-row input[type="text"]{min-width:52px;flex:1 1 52px;padding:0 3px}
+.ctl-name{width:auto;min-width:62px;flex:none;overflow:visible;white-space:nowrap}
+.slider-row{grid-template-columns:76px minmax(0,1fr) 38px}
+.slider-row>span{white-space:normal;line-height:1.1}
+.sidebar section,.sidebar .spacing,.sidebar .edit,.sidebar .starters{min-width:0;overflow-x:clip}
+@media (max-width:340px){
+  body.changes-open.split-horizontal main{zoom:.55}
+  .color-rows{grid-template-columns:minmax(0,1fr)}
+  .slider-row{grid-template-columns:70px minmax(0,1fr) 36px}
+}
+/* color rows: 1 column in narrow side pane, 2 when horizontal/full width */
+body.changes-open:not(.split-horizontal) .color-rows{grid-template-columns:minmax(0,1fr)}
+body.changes-open.split-horizontal .color-rows{grid-template-columns:repeat(2,minmax(0,1fr))}
