@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v96 -->
+  <!-- build: habit-journal-v97 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3554,6 +3554,9 @@ body.has-mode-bar{padding-bottom:calc(140px + var(--safe-bottom))}
 body.tab-today.has-mode-bar{padding-bottom:calc(132px + var(--safe-bottom))}
 body:not(.has-mode-bar){padding-bottom:calc(84px + var(--safe-bottom))}
 main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
+/* v97 tile labels wrap 2 rows, ellipsis only after 2nd line */
+#panelToday .today-tile-label{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word;word-break:break-word;min-height:calc(2 * 1.1em);max-height:calc(2 * 1.1em)}
+#panelToday .today-tile-tag{font-size:.85em;font-weight:500;color:var(--muted);white-space:nowrap}
 </style>
 </head>
 <body class="habit-journal">
@@ -3863,7 +3866,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v96 · Dec 13, 2026";
+  let habitJournalVersionText = "v97 · Dec 13, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -6785,13 +6788,10 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
   function todayTileLabelHtml(habit) {
     const unit = todayHabitUnitParen(habit);
     const daily = dailyWhenLabel(habit.dailyWhen);
-    let html = '<span class="today-tile-label">' + (habit.pinned ? "★ " : "") + escapeHtml(habit.name) + "</span>";
-    if (habit.unit) html += '<span class="today-tile-unit">' + escapeHtml(habit.unit) + "</span>";
-
-    if (daily) {
-      html += '<span class="today-tile-unit">· ' + escapeHtml(daily) + "</span>";
-    }
-    return html;
+    let html = '<span class="today-tile-label">' + (habit.pinned ? "★ " : "") + escapeHtml(habit.name);
+    if (habit.unit) html += ' <span class="today-tile-tag">' + escapeHtml(habit.unit) + "</span>";
+    if (daily) html += ' <span class="today-tile-tag">· ' + escapeHtml(daily) + "</span>";
+    return html + "</span>";
   }
 
   function habitMonthLabelHtml(habit) {

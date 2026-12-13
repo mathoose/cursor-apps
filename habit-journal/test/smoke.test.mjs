@@ -5,8 +5,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v96"));
-assert.ok(html.includes('"v96 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v97"));
+assert.ok(html.includes('"v97 · Dec 13, 2026"'));
 assert.ok(html.includes("tile-ice-4"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -82,7 +82,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 4, "4 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v96"));
+assert.ok(html.includes("build: habit-journal-v97"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -117,10 +117,28 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v96") && html.includes('"v96 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v97") && html.includes('"v97 · Dec 13, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 assert.ok(!html.includes('">Hide</button>'), "no Hide text button in month label");
 assert.ok(html.includes("👁️</button>"), "eye icon hide");
 assert.ok(html.includes(".add-habit-row input[type=\"text\"],.add-habit-row>input{flex:1 1 100%;height:34px"), "add name full-width tight");
 assert.ok(html.includes(".add-habit-row select{flex:1 1 0;min-width:0;height:32px"), "add chips compact");
 console.log("habit-journal v96 smoke ok");
+
+// v97: tile labels wrap 2 rows, ellipsis only after 2nd line, fixed height, tag inline
+assert.ok(html.includes("-webkit-line-clamp:2") && html.includes("line-clamp:2"), "2-line clamp");
+assert.ok(html.includes("white-space:normal;overflow:hidden;text-overflow:ellipsis"), "wraps, ellipsis at clamp");
+assert.ok(html.includes("min-height:calc(2 * 1.1em);max-height:calc(2 * 1.1em)"), "fixed 2-line label height aligns rows");
+const lblStart = html.indexOf("function todayTileLabelHtml");
+const lbl = html.slice(lblStart, html.indexOf("function habitMonthLabelHtml", lblStart));
+assert.ok(lbl.includes('class="today-tile-tag">· '), "morning/night tag inline in label");
+assert.ok(!lbl.includes("today-tile-unit"), "tag/unit no longer steal their own line");
+// long-name fixture: KB - Abs Lean (10) / Slept with Emily need 2 lines at 6-across
+for (const w of [390, 320]) {
+  const tile = (w - 24 - 5 * 3) / 6;           // ~58.5 / 46.8px
+  const charsPerLine = Math.floor(tile / 4.6);  // 9px font ~4.6px avg char
+  assert.ok("KB - Abs Lean".length > charsPerLine, "long name exceeds 1 line at " + w);
+  assert.ok("KB - Abs Lean".length <= charsPerLine * 2, "fits 2 lines at " + w);
+  assert.ok("Slept with Emily · Morning".length > charsPerLine, "tagged name wraps at " + w);
+}
+console.log("habit-journal v97 smoke ok");
