@@ -619,3 +619,17 @@ a.lib-badge.is-paused{border-color:#9a8f80;color:#5e534c;background:#e8e2d6}
 .mine-meta-right{flex:0 0 auto;font-weight:700;font-size:.78rem}
 .mine-last{display:flex;gap:4px;align-items:center;font-size:.7rem;color:var(--muted)}
 .mine-last input{font-size:.7rem;max-width:150px}
+
+/* v17 Latest view: all guest books, newest aired first, Available-only switch */
+.latest-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px;font-family:"Avenir Next","Segoe UI",sans-serif}
+.latest-toggle{display:inline-flex;align-items:center;gap:7px;min-height:32px;padding:0 10px 0 8px;border:1px solid rgba(92,24,36,.35);border-radius:6px;background:transparent;color:var(--wine,#5c1824);font:inherit;font-size:.78rem;font-weight:700;touch-action:manipulation}
+.latest-box{width:14px;height:14px;border:2px solid currentColor;border-radius:3px;box-sizing:border-box;position:relative}
+.latest-toggle[aria-checked="true"]{background:#137333;border-color:#137333;color:#fff}
+.latest-toggle[aria-checked="true"] .latest-box{background:#fff;border-color:#fff}
+.latest-toggle[aria-checked="true"] .latest-box::after{content:"";position:absolute;left:3px;top:0;width:4px;height:8px;border:solid #137333;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.latest-count{font-size:.68rem;color:var(--muted);text-align:right;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.book-summary-meta,.latest-line,.grid-meta{display:block;margin-top:1px;font-family:"Avenir Next","Segoe UI",sans-serif;font-size:.66rem;line-height:1.2;color:var(--muted);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.grid-meta{text-align:center}
+.latest-tag{display:inline-block;padding:0 4px;border-radius:3px;font-size:.6rem;font-weight:700;line-height:1.35;vertical-align:baseline}
+.latest-tag.yes{background:#e3f1e6;color:#137333}
+.latest-tag.no{background:#f3e0de;color:#b3261e}

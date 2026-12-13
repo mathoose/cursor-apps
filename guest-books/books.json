@@ -41,6 +41,94 @@
   },
   "books": [
     {
+      "id": "the-socialist-manifesto",
+      "title": "The Socialist Manifesto",
+      "subtitle": "The Case for Radical Politics in an Era of Extreme Inequality",
+      "author": "Bhaskar Sunkara",
+      "year": 2019,
+      "about": "Bhaskar Sunkara is the author. On Democracy Now, 2026-12-09, in the segment “Alexandria Ocasio-Cortez Runs for Senate: How She Has Already Changed the Democratic Party”.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2026-12-09",
+          "guest": "Bhaskar Sunkara",
+          "url": "https://www.democracynow.org/2026/12/9/aoc_senate_run"
+        }
+      ],
+      "libby": {},
+      "hoopla": {
+        "audiobook": "15134218"
+      },
+      "cover": "",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "the-squad",
+      "title": "The Squad",
+      "subtitle": "AOC and the Hope of a Political Revolution",
+      "author": "Ryan Grim",
+      "year": 2023,
+      "about": "The world as it was when that campaign began is almost unrecognizable today, and the Squad has both shaped and been shaped by the seismic social, cultural, and political changes underway.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-12-11",
+          "guest": "Ryan Grim",
+          "url": "https://majorityreportradio.com/2026/12/11/12-11-jd-vances-dismal-polling-aocs-big-decision-jeffriess-iran-war-tapdance-w-ryan-grim/"
+        }
+      ],
+      "libby": {
+        "audiobook": "9790878"
+      },
+      "hoopla": {
+        "audiobook": "15913609",
+        "ebook": "15974689"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/%7BC6BCD9E2-3846-499F-B75B-5DDA63117D88%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "Guest is the author; the episode page does not name this book.",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "lawless",
+      "title": "Lawless",
+      "subtitle": "How the Supreme Court Runs on Conservative Grievance, Fringe Theories, and Bad Vibes",
+      "author": "Leah Litman",
+      "year": 2025,
+      "about": "Leah Litman has the answer, and it is one that people should know. Crooked Media podcast host Leah Litman shines a light on the unabashed lawlessness embraced by conservative Supreme Court justices and shows us how to fight back. Something is deeply rotten at the Supreme Court.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-12-07",
+          "guest": "Leah Litman",
+          "url": "https://majorityreportradio.com/2026/12/07/supreme-court-needs-reform-schumer-starts-his-fadeaway-w-leah-litman/"
+        }
+      ],
+      "libby": {
+        "audiobook": "11289444",
+        "ebook": "11216913"
+      },
+      "hoopla": {},
+      "cover": "https://img3.od-cdn.com/ImageType-400/5054-1/%7B77DDDB46-EDF1-4034-92B0-D9649CBA3E45%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "Guest is the author; the episode page does not name this book.",
+      "startHere": false,
+      "order": 0
+    },
+    {
       "id": "how-to-blow-up-a-pipeline",
       "title": "How to Blow Up a Pipeline",
       "subtitle": "Learning to Fight in a World on Fire",

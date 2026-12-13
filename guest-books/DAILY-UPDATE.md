@@ -52,3 +52,19 @@ Daily loan/hold updates keep the existing shape: `checked`, `accounts[]`
 (source + account), `entries[]` (source, account, status loan/waiting/
 suspended, format, title, author, libbyId/hooplaId, due/percent or
 position/waitLabel). Match entries to catalog books by audiobook id.
+
+## Weekly guest refresh (script)
+
+Every week, from the repo root:
+
+    python3 guest-books/scripts/refresh_guests.py --days 10 --include-author-matches          # dry run
+    python3 guest-books/scripts/refresh_guests.py --days 10 --include-author-matches --apply  # write books.json
+
+It reads the Democracy Now RSS and the Majority Report feed + episode pages,
+finds guests with books, verifies the audiobook on Libby (FLP, owned) and Hoopla
+(kind AUDIOBOOK) per the rules above, and adds only new books (existing ids,
+titles and Libby/Hoopla ids are never duplicated). Books with no verified
+audiobook are still added; they show in the Latest view tagged "Not available".
+Majority Report guests whose book is not named on the episode page are added
+only with --include-author-matches and carry a libbyNote saying so. Then open
+a PR (books.json "updated", versions.json bump, smoke-test.js counts).
