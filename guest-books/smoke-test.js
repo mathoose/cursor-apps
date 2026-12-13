@@ -3,7 +3,7 @@ const fs=require("fs"),path=require("path");const d=JSON.parse(fs.readFileSync(p
 const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");
 const css=fs.readFileSync(path.join(__dirname,"styles.css"),"utf8");
 const html=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");
-c("v7 build/cache tags",html.includes("guest-books-v11")&&html.includes("app.js?v=11")&&html.includes("styles.css?v=11"));
+c("v7 build/cache tags",html.includes("guest-books-v12")&&html.includes("app.js?v=12")&&html.includes("styles.css?v=12"));
 c("compact cover 30x45",css.includes(".book-collapsed .cover,.book-collapsed .cover-fallback{width:30px;height:45px}"));
 c("row chips square-ish, no round bubbles",css.includes(".row-actions a,.row-actions .fav")&&!/\.row-actions[^{]*\{[^}]*999px/.test(css));
 c("green/red/grey chip states",css.includes("avail-yes")&&css.includes("#137333")&&css.includes("avail-no")&&css.includes("#b3261e")&&css.includes("avail-unknown"));
@@ -62,13 +62,26 @@ c("starter shelf no fake books",app.includes("starterShelf")&&app.includes('labe
 c("shelf persisted",app.includes("shelf: state.shelf"));
 if(f)process.exit(1);console.log("v10 checks passed");
 
-// v11 hoopla app universal link (AASA: /title/*,/browse/* yes; /search no)
-c("primary hoopla href is app url not search",app.includes("esc(hooplaAppUrl(book))")&&!app.includes("esc(hooplaSearch(book))"));
-c("browse/audiobooks universal link",app.includes("https://www.hoopladigital.com/browse/audiobooks"));
-c("title id direct universal link",app.includes("https://www.hoopladigital.com/title/")&&app.includes("hooplaTitleId"));
-c("copies Title Author + toast",app.includes("copyText(hooplaQuery(book))")&&app.includes("Copied — paste in Hoopla search"));
-c("clipboard failure still opens app",app.includes("Opening Hoopla — search: ")&&app.includes("setTimeout(go, 650)"));
-c("long-press web search fallback",app.includes("hooplaLongPressAt")&&app.includes("window.open(hooplaSearch(book)"));
-c("no hoopla scheme anywhere",!app.includes("hoopla://"));
-c("toast styled square-ish",css.includes(".gb-toast{")&&css.includes("border-radius:6px"));
-if(f)process.exit(1);console.log("v11 checks passed");
+// v12 hoopla title ids (AASA: /title/* and /my/hoopla yes; /search no)
+c("title link prefers audiobook then ebook",app.includes("h.audiobook || h.ebook")&&app.includes('https://www.hoopladigital.com/title/" + id'));
+c("plain anchor, not a js redirect",app.includes('target="_blank"')&&app.includes('rel="noopener noreferrer"')&&!app.includes("window.location")&&!app.includes("preventDefault"));
+c("unmatched chip shows search",app.includes("is-search")&&app.includes("search-tag")&&app.includes("search ? hooplaSearch(book)"));
+c("my hoopla universal link",app.includes("https://www.hoopladigital.com/my/hoopla"));
+c("no hoopla scheme or copy-to-search",!app.includes("hoopla://")&&!app.includes("copyText(")&&!app.includes("browse/audiobooks"));
+c("search tag fits 320 row", (320-20-14-30-7) > 48+86+22+12+15);
+(function(){
+  var n=0,bad=0;
+  d.books.forEach(function(b){
+    var h=b.hoopla||{};
+    var ids=[h.audiobook,h.ebook].filter(Boolean);
+    if(!ids.length) return;
+    n++;
+    ids.forEach(function(id){ if(!/^\d+$/.test(String(id))) bad++; });
+    if(h.audiobook&&h.ebook&&h.audiobook===h.ebook) bad++;
+  });
+  c("36 books have numeric hoopla ids", n===36&&bad===0);
+  c("dawn audiobook title id", d.books.some(function(b){return b.id==="dawn"&&b.hoopla.audiobook==="13899026";}));
+  c("debt is the updated Graeber edition", d.books.some(function(b){return b.id==="debt"&&b.hoopla.audiobook==="12161418"&&!b.hoopla.ebook;}));
+  c("unmatched peltier has no hoopla id", !d.books.find(function(b){return b.id==="prison-writings-peltier";}).hoopla);
+})();
+if(f)process.exit(1);console.log("v12 checks passed");

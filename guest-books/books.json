@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "libraryDefault": "freelibrary",
  "libraryName": "Free Library of Philadelphia",
  "shows": {
@@ -23,7 +23,7 @@
   "gramsci": {
    "name": "Antonio Gramsci",
    "years": "1891\u20131937",
-   "about": "Antonio Gramsci was an Italian Marxist. He led the Communist Party, Mussolini\u2019s government imprisoned him, and he wrote the Prison Notebooks in jail. He is who to read when you want a language for how power works when it is not only the police. A class rules, he argued, when its way of seeing the world becomes common sense: what feels obvious in school, church, the paper, and the family. He called that hegemony. Changing it is slow work inside those institutions, a \u201cwar of position,\u201d carried by organizers, teachers, and journalists, not only by professors. The Free Library\u2019s Libby catalog does not have these editions right now. The Hoopla button still opens a search, and you can ask the library to buy the Libby copy. Start with Selections from the Prison Notebooks, or the shorter Reader. Letters from Prison is the one where you hear his voice."
+   "about": "Antonio Gramsci was an Italian Marxist. He led the Communist Party, Mussolini\u2019s government imprisoned him, and he wrote the Prison Notebooks in jail. He is who to read when you want a language for how power works when it is not only the police. A class rules, he argued, when its way of seeing the world becomes common sense: what feels obvious in school, church, the paper, and the family. He called that hegemony. Changing it is slow work inside those institutions, a \u201cwar of position,\u201d carried by organizers, teachers, and journalists, not only by professors. The Free Library\u2019s Libby catalog does not have these editions right now. Hoopla opens Selections from the Prison Notebooks when that recording is matched, and a search for the other editions. You can ask the library to buy the Libby copy. Start with Selections from the Prison Notebooks, or the shorter Reader. Letters from Prison is the one where you hear his voice."
   },
   "parenti": {
    "name": "Michael Parenti",
@@ -32,7 +32,7 @@
   }
  },
  "intros": {
-  "all": "Majority Report and Democracy Now are books a guest came on to talk about, from late 2025 through late November 2026. Other is David Graeber, Antonio Gramsci, and Michael Parenti. Recommended is twenty more the Free Library already has on Libby, picked because they sit next to this shelf. Hoopla opens a search.",
+  "all": "Majority Report and Democracy Now are books a guest came on to talk about, from late 2025 through late November 2026. Other is David Graeber, Antonio Gramsci, and Michael Parenti. Recommended is twenty more the Free Library already has on Libby, picked because they sit next to this shelf. A Hoopla chip marked search opens a search. The others open that title in the Hoopla app.",
   "majority-report": "Books a guest came on The Majority Report with Sam Seder to talk about.",
   "democracy-now": "Books a guest came on Democracy Now to talk about.",
   "other": "David Graeber, Antonio Gramsci, and Michael Parenti. They are here because you asked what they were about, not because they were the guest that week.",
@@ -59,6 +59,9 @@
     }
    ],
    "libby": {},
+   "hoopla": {
+    "audiobook": "17561960"
+   },
    "cover": "",
    "searchAuthor": "",
    "libbyNote": "",
@@ -84,6 +87,10 @@
     }
    ],
    "libby": {},
+   "hoopla": {
+    "audiobook": "13341178",
+    "ebook": "18799908"
+   },
    "cover": "",
    "searchAuthor": "",
    "libbyNote": "",
@@ -420,6 +427,10 @@
    "libby": {
     "audiobook": "11859299"
    },
+   "hoopla": {
+    "audiobook": "18173143",
+    "ebook": "18161813"
+   },
    "cover": "https://img1.od-cdn.com/ImageType-400/0293-1/%7BEC4BB0BB-855D-4784-8279-4FFC79987AD5%7DIMG400.JPG",
    "searchAuthor": "",
    "libbyNote": "",
@@ -445,6 +456,9 @@
     }
    ],
    "libby": {},
+   "hoopla": {
+    "ebook": "18980544"
+   },
    "cover": "https://covers.openlibrary.org/b/id/15094140-L.jpg",
    "searchAuthor": "",
    "libbyNote": "",
@@ -660,6 +674,9 @@
     }
    ],
    "libby": {},
+   "hoopla": {
+    "audiobook": "19913250"
+   },
    "cover": "https://covers.openlibrary.org/b/id/15212960-L.jpg",
    "libbyNote": "",
    "startHere": false,
@@ -766,6 +783,9 @@
    "libby": {
     "ebook": "12148624"
    },
+   "hoopla": {
+    "ebook": "19876360"
+   },
    "cover": "https://img3.od-cdn.com/ImageType-400/6852-1/%7BEADD1898-9C44-4E7C-9170-1585CED58746%7DIMG400.JPG",
    "searchAuthor": "",
    "libbyNote": "",
@@ -869,6 +889,9 @@
     "ebook": "3717566",
     "audiobook": "3656598"
    },
+   "hoopla": {
+    "ebook": "12576715"
+   },
    "cover": "https://img3.od-cdn.com/ImageType-400/0439-1/%7BBBDE6316-9EF2-4A8D-87AA-E7722916ED01%7DIMG400.JPG",
    "searchAuthor": "",
    "libbyNote": "",
@@ -891,6 +914,9 @@
     "ebook": "2047254",
     "audiobook": "2398627"
    },
+   "hoopla": {
+    "audiobook": "12161418"
+   },
    "cover": "https://img1.od-cdn.com/ImageType-400/0111-1/D10/2DD/69/%7BD102DD69-D0B9-4461-A9EC-F2DD110F7583%7DImg400.jpg",
    "searchAuthor": "",
    "appearances": []
@@ -912,6 +938,9 @@
     "ebook": "5982188",
     "audiobook": "6011293"
    },
+   "hoopla": {
+    "audiobook": "13899026"
+   },
    "cover": "https://img2.od-cdn.com/ImageType-400/2390-1/%7BF545BC95-B250-4524-9670-D713A0540266%7DIMG400.JPG",
    "libbyNote": "",
    "appearances": []
@@ -929,6 +958,9 @@
    ],
    "libby": {
     "audiobook": "4347002"
+   },
+   "hoopla": {
+    "audiobook": "12238968"
    },
    "cover": "https://img3.od-cdn.com/ImageType-400/1219-1/D81/AC7/B8/%7BD81AC7B8-1AC2-47FB-A70A-C8D1636A5263%7DImg400.jpg",
    "searchAuthor": "",
@@ -969,6 +1001,9 @@
    "libby": {
     "audiobook": "8958978"
    },
+   "hoopla": {
+    "audiobook": "15023432"
+   },
    "cover": "https://img2.od-cdn.com/ImageType-400/1493-1/%7B6A0C8BEA-C2B4-4805-8621-D08111DFFC66%7DIMG400.JPG",
    "subtitle": "",
    "searchAuthor": "",
@@ -989,6 +1024,9 @@
    ],
    "libby": {
     "audiobook": "10478054"
+   },
+   "hoopla": {
+    "audiobook": "16618474"
    },
    "cover": "https://img1.od-cdn.com/ImageType-400/1493-1/%7B2469D3AA-9C1A-4D2F-A009-E46E369624FF%7DIMG400.JPG",
    "searchAuthor": "",
@@ -1027,6 +1065,9 @@
     "gramsci"
    ],
    "libby": {},
+   "hoopla": {
+    "audiobook": "19669738"
+   },
    "cover": "https://covers.openlibrary.org/b/id/6290217-L.jpg",
    "subtitle": "",
    "libbyNote": "",
@@ -1208,6 +1249,9 @@
     "ebook": "11424037",
     "audiobook": "11462916"
    },
+   "hoopla": {
+    "audiobook": "17639773"
+   },
    "cover": "https://img1.od-cdn.com/ImageType-400/2390-1/%7B468D773B-CA1D-4F6B-8E3F-BC06948BE3B9%7DIMG400.JPG",
    "searchAuthor": "",
    "libbyNote": "",
@@ -1234,6 +1278,9 @@
    ],
    "libby": {
     "ebook": "11666946"
+   },
+   "hoopla": {
+    "audiobook": "18561852"
    },
    "cover": "https://img2.od-cdn.com/ImageType-400/0044-1/%7BEF640EED-F6BD-4139-B721-7B4FEAC93CE0%7DIMG400.JPG",
    "searchAuthor": "",
@@ -1310,6 +1357,10 @@
     }
    ],
    "libby": {},
+   "hoopla": {
+    "audiobook": "19789907",
+    "ebook": "18491430"
+   },
    "cover": "",
    "searchAuthor": "",
    "libbyNote": "",
@@ -1331,6 +1382,10 @@
     "ebook": "5758418",
     "audiobook": "7017864"
    },
+   "hoopla": {
+    "audiobook": "14596504",
+    "ebook": "13616710"
+   },
    "cover": "https://img2.od-cdn.com/ImageType-400/6852-1/A8D/1E7/BA/%7BA8D1E7BA-8792-463D-83AF-888A3F67A4FC%7DImg400.jpg",
    "searchAuthor": "",
    "libbyNote": "",
@@ -1350,6 +1405,10 @@
    "appearances": [],
    "libby": {
     "audiobook": "12563808"
+   },
+   "hoopla": {
+    "audiobook": "19070346",
+    "ebook": "14370060"
    },
    "cover": "https://img3.od-cdn.com/ImageType-400/2343-1/%7B446058A0-C33D-4192-9ADA-AA85EEAD1D90%7DIMG400.JPG",
    "searchAuthor": "",
@@ -1389,6 +1448,10 @@
    "libby": {
     "audiobook": "6787035"
    },
+   "hoopla": {
+    "audiobook": "14585737",
+    "ebook": "12447478"
+   },
    "cover": "https://img2.od-cdn.com/ImageType-400/1219-1/959/995/0F/%7B9599950F-FA99-4708-A8FF-2E030899139E%7DImg400.jpg",
    "searchAuthor": "",
    "libbyNote": "",
@@ -1408,6 +1471,9 @@
    "appearances": [],
    "libby": {
     "audiobook": "10295387"
+   },
+   "hoopla": {
+    "audiobook": "16412361"
    },
    "cover": "https://img2.od-cdn.com/ImageType-400/1219-1/%7B25BE0E80-295D-41B8-9B0B-37ECCA2F014B%7DIMG400.JPG",
    "searchAuthor": "",
@@ -1449,6 +1515,10 @@
     "ebook": "4941282",
     "audiobook": "5284337"
    },
+   "hoopla": {
+    "audiobook": "19971839",
+    "ebook": "13770318"
+   },
    "cover": "https://img1.od-cdn.com/ImageType-400/0017-1/%7B86087E45-533F-4236-AAE5-6616F95DDCF9%7DIMG400.JPG",
    "searchAuthor": "",
    "libbyNote": "",
@@ -1470,6 +1540,9 @@
    "libby": {
     "ebook": "4322352",
     "audiobook": "4300877"
+   },
+   "hoopla": {
+    "audiobook": "13284659"
    },
    "cover": "https://img3.od-cdn.com/ImageType-400/2390-1/%7B144FC8EC-F289-4965-ADB9-3802D6D34D1A%7DIMG400.JPG",
    "searchAuthor": "",
@@ -1515,6 +1588,9 @@
     "ebook": "515043",
     "audiobook": "893713"
    },
+   "hoopla": {
+    "audiobook": "11822987"
+   },
    "cover": "https://img1.od-cdn.com/ImageType-400/2390-1/%7B64264BEE-694C-4C84-9B50-01308C85A9DB%7DIMG400.JPG",
    "searchAuthor": "",
    "libbyNote": "",
@@ -1558,6 +1634,10 @@
    "libby": {
     "ebook": "4258144"
    },
+   "hoopla": {
+    "audiobook": "12332548",
+    "ebook": "17418857"
+   },
    "cover": "https://img1.od-cdn.com/ImageType-400/0111-1/%7B4F964B3D-8259-4DF9-A8F9-148539B3DD5F%7DIMG400.JPG",
    "searchAuthor": "",
    "libbyNote": "",
@@ -1580,6 +1660,10 @@
     "ebook": "2565077",
     "audiobook": "2740027"
    },
+   "hoopla": {
+    "audiobook": "11650882",
+    "ebook": "13055108"
+   },
    "cover": "https://img2.od-cdn.com/ImageType-400/2363-1/%7B6F4EB541-BA4E-45CB-B443-3B56DE6E160E%7DIMG400.JPG",
    "searchAuthor": "",
    "libbyNote": "",
@@ -1601,6 +1685,9 @@
    "libby": {
     "ebook": "3924201",
     "audiobook": "4377135"
+   },
+   "hoopla": {
+    "audiobook": "12244070"
    },
    "cover": "https://img3.od-cdn.com/ImageType-400/0111-1/CC1/6A7/DA/%7BCC16A7DA-2DA2-4CCF-B7BE-481FEFB6C960%7DImg400.jpg",
    "searchAuthor": "",
@@ -1645,6 +1732,10 @@
     "ebook": "1274866",
     "audiobook": "11151840"
    },
+   "hoopla": {
+    "audiobook": "17314613",
+    "ebook": "11840106"
+   },
    "cover": "https://img2.od-cdn.com/ImageType-400/6852-1/%7B7B33DC1A-634D-4B4B-96B0-A2D6AD192221%7DIMG400.JPG",
    "searchAuthor": "",
    "libbyNote": "",
@@ -1666,6 +1757,10 @@
    "libby": {
     "ebook": "2286226",
     "audiobook": "2945819"
+   },
+   "hoopla": {
+    "audiobook": "11712614",
+    "ebook": "13054984"
    },
    "cover": "https://img2.od-cdn.com/ImageType-400/2363-1/%7B601B2B6C-74DD-4C1C-883C-D437578BB757%7DIMG400.JPG",
    "searchAuthor": "Angela Y. Davis",
@@ -1709,6 +1804,9 @@
    "libby": {
     "audiobook": "3293663"
    },
+   "hoopla": {
+    "audiobook": "11895312"
+   },
    "cover": "https://img3.od-cdn.com/ImageType-400/1219-1/9CE/124/1B/%7B9CE1241B-5A7A-46D3-AE90-77DE66408771%7DImg400.jpg",
    "searchAuthor": "",
    "libbyNote": "",
@@ -1730,6 +1828,9 @@
    "libby": {
     "ebook": "3602391",
     "audiobook": "3946590"
+   },
+   "hoopla": {
+    "audiobook": "12369172"
    },
    "cover": "https://img3.od-cdn.com/ImageType-400/2390-1/5B3/A22/91/%7B5B3A2291-12AA-43D2-B4A0-E224AC755C52%7DImg400.jpg",
    "searchAuthor": "",
@@ -1753,6 +1854,10 @@
     "ebook": "2405061",
     "audiobook": "265912"
    },
+   "hoopla": {
+    "audiobook": "11586893",
+    "ebook": "12276760"
+   },
    "cover": "https://img1.od-cdn.com/ImageType-400/0293-1/%7BC4F2F223-9B52-4793-BC7A-885A19CE530A%7DIMG400.JPG",
    "searchAuthor": "Howard Zinn",
    "libbyNote": "",
@@ -1774,6 +1879,9 @@
    "libby": {
     "ebook": "592470",
     "audiobook": "3238841"
+   },
+   "hoopla": {
+    "audiobook": "11872743"
    },
    "cover": "https://img3.od-cdn.com/ImageType-400/0111-1/DA4/A9D/FF/%7BDA4A9DFF-48CC-4368-A778-D19C9994E76E%7DImg400.jpg",
    "searchAuthor": "Noam Chomsky",
@@ -1797,6 +1905,10 @@
     "ebook": "8035124",
     "audiobook": "9157503"
    },
+   "hoopla": {
+    "audiobook": "15496298",
+    "ebook": "14987264"
+   },
    "cover": "https://img2.od-cdn.com/ImageType-400/6852-1/%7B23CF4DCE-017A-4483-84B7-1E66A04950E7%7DIMG400.JPG",
    "searchAuthor": "Olufemi Taiwo",
    "libbyNote": "",
@@ -1819,6 +1931,10 @@
     "ebook": "3051044",
     "audiobook": "3063955"
    },
+   "hoopla": {
+    "audiobook": "19971822",
+    "ebook": "12526885"
+   },
    "cover": "https://img1.od-cdn.com/ImageType-400/0017-1/101/A53/04/%7B101A5304-CA07-4629-84B6-EE6F0A2B0EDC%7DImg400.jpg",
    "searchAuthor": "",
    "libbyNote": "",
@@ -1839,6 +1955,10 @@
    "appearances": [],
    "libby": {
     "audiobook": "6197927"
+   },
+   "hoopla": {
+    "audiobook": "14108765",
+    "ebook": "18799981"
    },
    "cover": "https://img3.od-cdn.com/ImageType-400/1219-1/25B/2B7/17/%7B25B2B717-6721-4BAC-AEEA-E7CCE1F86418%7DImg400.jpg",
    "searchAuthor": "",
@@ -1861,6 +1981,10 @@
    "libby": {
     "ebook": "11382257",
     "audiobook": "11689074"
+   },
+   "hoopla": {
+    "audiobook": "17967799",
+    "ebook": "17630444"
    },
    "cover": "https://img3.od-cdn.com/ImageType-400/6852-1/%7BD7BC7134-27D9-4537-93AD-DE922CB6EDB4%7DIMG400.JPG",
    "searchAuthor": "",
