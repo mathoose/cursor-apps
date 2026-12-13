@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v86 -->
+  <!-- build: habit-journal-v93 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3529,6 +3529,14 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
 #panelToday .today-tile .cell .tile-initial{display:none}
 #panelToday .today-tile .cell .tile-step{position:absolute;top:1px;right:3px;z-index:2;font-size:.55rem;font-weight:700;opacity:.45;pointer-events:none;line-height:1}
 #panelToday .today-tile .cell .tile-daily{top:auto;bottom:2px}
+/* v93 fire/ice tile meta */
+#panelToday .today-tile .cell .tile-meta-fire{color:#ffb03a;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#panelToday .today-tile .cell .tile-meta-ice{color:#bfe9ff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+#panelToday .today-tile .cell .tile-meta-many{font-size:.4rem;letter-spacing:-2.5px}
+#panelToday .today-tile .cell .tile-cold-dot{position:absolute;left:3px;bottom:3px;z-index:2;width:7px;height:7px;border-radius:50%;background:#ffd34d;box-shadow:0 0 0 1px rgba(0,0,0,.45);pointer-events:none}
+#panelToday .today-tile .cell:has(.tile-ice-2){box-shadow:inset 0 0 0 1px rgba(147,216,255,.35)}
+#panelToday .today-tile .cell:has(.tile-ice-3){box-shadow:inset 0 0 0 1px rgba(147,216,255,.5),inset 0 0 10px rgba(147,216,255,.25)}
+#panelToday .today-tile .cell:has(.tile-ice-4){box-shadow:inset 0 0 0 2px rgba(147,216,255,.65),inset 0 0 16px rgba(147,216,255,.4)}
 </style>
 </head>
 <body class="habit-journal">
@@ -3834,7 +3842,7 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v86 · Dec 12, 2026";
+  let habitJournalVersionText = "v93 · Dec 13, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -8010,25 +8018,56 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
   }
 
 
-  function tileMetaLabel(habit, y, m, d) {
-    const streak = habitStreak(habit);
-    if (streak >= 2) return "🔥" + streak;
-    const cursor = new Date(y, m, d);
-    for (let i = 1; i <= 60; i++) {
-      cursor.setDate(cursor.getDate() - 1);
-      const v = getCellValue(cellKey(habit.id, cursor.getFullYear(), cursor.getMonth(), cursor.getDate()));
-      if (isCellFilled(habit, v)) return i === 1 ? "yday" : i + "d ago";
+  function fireTier(n) { return n >= 50 ? 5 : n >= 25 ? 4 : n >= 10 ? 3 : n >= 5 ? 2 : 1; }
+  function iceTier(n) { return n >= 10 ? 4 : n >= 7 ? 3 : n >= 4 ? 2 : 1; }
+  // Pure label decision: filled+streak, or days since last log (null = never).
+  function tileMetaForState(filled, streak, daysSince) {
+    if (filled) {
+      const tier = fireTier(streak);
+      return { kind: "fire", tier: tier, text: "🔥".repeat(tier) + " " + streak + "d" };
     }
-    return "";
+    if (daysSince === 1) return { kind: "dot", tier: 0, text: "" };
+    if (daysSince == null) return { kind: "ice", tier: 4, text: "🧊🧊🧊🧊 —" };
+    const tier = iceTier(daysSince);
+    return { kind: "ice", tier: tier, text: "🧊".repeat(tier) + " " + daysSince + "d" };
+  }
+  function tileMeta(habit, y, m, d) {
+    const viewed = new Date(y, m, d);
+    const filled = isCellFilled(habit, getCellValue(cellKey(habit.id, y, m, d)));
+    if (filled) {
+      let streak = 0;
+      const cursor = new Date(viewed);
+      for (let guard = 0; guard < 4000; guard++) {
+        const cy = cursor.getFullYear(), cm = cursor.getMonth(), cd = cursor.getDate();
+        if (!isDayExcluded(habit, cy, cm, cd)) {
+          if (!isCellFilled(habit, getCellValue(cellKey(habit.id, cy, cm, cd)))) break;
+          streak++;
+        }
+        cursor.setDate(cursor.getDate() - 1);
+      }
+      return tileMetaForState(true, Math.max(streak, 1), 0);
+    }
+    let last = null;
+    const prefix = habit.id + "-";
+    Object.keys(state.cells || {}).forEach(function (k) {
+      if (k.indexOf(prefix) !== 0) return;
+      const dt = new Date(k.slice(prefix.length) + "T00:00:00");
+      if (isNaN(dt) || dt >= viewed) return;
+      if (!isCellFilled(habit, state.cells[k])) return;
+      if (!last || dt > last) last = dt;
+    });
+    const daysSince = last ? Math.round((viewed - last) / 864e5) : null;
+    return tileMetaForState(false, 0, daysSince);
   }
   function todayTileInnerHtml(habit, disp, y, m, d) {
-    const meta = tileMetaLabel(habit, y, m, d);
+    const meta = tileMeta(habit, y, m, d);
     const step = todayHabitUnitParen(habit);
     let html = step ? '<span class="tile-step" aria-hidden="true">' + escapeHtml(step) + "</span>" : "";
     if (habit.pinned) html += '<span class="tile-star" aria-hidden="true">★</span>';
     if (normalizeDailyWhen(habit.dailyWhen)) html += '<span class="tile-daily" aria-hidden="true"></span>';
     html += '<span class="tile-count">' + escapeHtml(disp.text) + "</span>";
-    if (meta) html += '<span class="tile-meta">' + escapeHtml(meta) + "</span>";
+    if (meta.kind === "dot") html += '<span class="tile-cold-dot" aria-hidden="true"></span>';
+    else if (meta.text) html += '<span class="tile-meta tile-meta-' + meta.kind + (meta.kind === "ice" ? " tile-ice-" + meta.tier : "") + (meta.tier >= 3 ? " tile-meta-many" : "") + '">' + escapeHtml(meta.text) + "</span>";
     return html;
   }
   function renderHabitEditSpark(habit) {
@@ -11872,9 +11911,11 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
    if(!collapsed[cat.id]) s.habits.filter(function(x){return x.category===cat.id}).forEach(function(habit){
     var row=document.createElement("div"); row.draggable=true; row.dataset.habit=habit.id;
     row.style.cssText="display:flex;align-items:center;gap:6px;padding:3px 5px;border:1px solid #232936;border-radius:4px;margin:2px 0;"+(habit.hidden?"opacity:.45":"");
-    var last=null;Object.keys(s.cells||{}).forEach(function(k){if(k.indexOf(habit.id+"-")===0){var dt=k.slice(habit.id.length+1);if(!last||dt>last)last=dt;}});
+    var filledV=function(v){return habit.type==="yesno"?v>=1:habit.type==="number"?(typeof v==="number"&&v>=0):v>0;};
+    var last=null;Object.keys(s.cells||{}).forEach(function(k){if(k.indexOf(habit.id+"-")===0&&filledV(s.cells[k])){var dt=k.slice(habit.id.length+1);if(!last||dt>last)last=dt;}});
     var dsl=last?Math.round((new Date().setHours(0,0,0,0)-new Date(last+"T00:00:00"))/864e5):null;
-    var dslTxt=dsl==null?"never":dsl===0?"today":dsl+"d ago";
+    var streak=0;if(dsl===0){var cur=new Date();cur.setHours(0,0,0,0);for(var g=0;g<4000;g++){var iso=cur.getFullYear()+"-"+String(cur.getMonth()+1).padStart(2,"0")+"-"+String(cur.getDate()).padStart(2,"0");if(!filledV((s.cells||{})[habit.id+"-"+iso]))break;streak++;cur.setDate(cur.getDate()-1);}}
+    var dslTxt=dsl==null?"🧊🧊🧊🧊 —":dsl===0?"🔥".repeat(streak>=50?5:streak>=25?4:streak>=10?3:streak>=5?2:1)+" "+streak+"d":dsl===1?"🟡":"🧊".repeat(dsl>=10?4:dsl>=7?3:dsl>=4?2:1)+" "+dsl+"d";
     row.innerHTML='<span title="Drag to category" style="cursor:grab">≡</span><span style="flex:1;font-size:.85rem">'+esc(habit.name)+' <small style="opacity:.65">'+dslTxt+'</small></span><label style="font-size:.65rem">step <input type="number" min="1" value="'+(habit.step||1)+'" style="width:44px"></label><button aria-label="Hide or unhide" style="font-size:1rem;background:none;border:0">'+(habit.hidden?"🙈":"👁️")+'</button>';
     row.querySelector("input").onchange=function(e){var st=load(),t=st.habits.find(function(x){return x.id===habit.id});t.step=Math.max(1,parseInt(e.target.value)||1);save(st);};
     row.querySelector("button").onclick=function(){var st=load(),t=st.habits.find(function(x){return x.id===habit.id});t.hidden=!t.hidden;save(st);location.reload();};
