@@ -1,0 +1,1213 @@
+{
+  "id": "one-piece",
+  "title": "One Piece",
+  "kind": "manga",
+  "about": "Manga chapters after 1144, the last one read. Dates are the Sunday the English chapter goes live (midnight Monday in Japan). Break rows are weeks with no chapter.",
+  "position": {
+    "unit": "chapter",
+    "label": "Ch",
+    "caughtUp": 1144,
+    "latest": 1201,
+    "latestTitle": "Shuri",
+    "latestDate": "2026-12-06"
+  },
+  "panels": [
+    {
+      "id": "anime",
+      "title": "Anime",
+      "text": "Latest episode is 1180, Elbaph in Despair (Diabolical Covenant, Domi Reversi), aired Sunday, Sep 27, 2026. The Elbaf arc started at episode 1156, The Long-sought Elbaph, on Sunday, Apr 5, 2026. The show airs Sunday mornings in Japan, which is Saturday evening ET, in batches of about 26 episodes a year. The 2026 batch (1156–1180) is finished. Episode 1181 returns in 2027; no date yet."
+    },
+    {
+      "id": "schedule",
+      "title": "Schedule",
+      "text": "Weekly in Weekly Shonen Jump. The English chapter goes up Sunday at 10:00 AM EST or 11:00 AM EDT (midnight Monday in Japan) on Manga Plus and VIZ. This week is a break: no chapter on Sunday, Dec 13. Chapter 1202 is scheduled for Sunday, Dec 20, 2026, at 10:00 AM ET (WSJ 2027 issues 3–4, on sale Monday, Dec 21). The week of Monday, Dec 28 is the New Year gap after that combined issue."
+    }
+  ],
+  "sources": {
+    "chapters": "One Piece of Data Elbaph chapter list (Japan Mondays), cross-checked with VIZ’s US dates through chapter 1201 (Dec 6, 2026) and the break note on chapter 1201.",
+    "reactions": "Jay D. Legend playlist One Piece Manga Reactions (PLweD_JYqWRBguSBdkXNOOccu98-iNPJbj), matched with yt-dlp. In-between talks from the channel streams list.",
+    "anime": "Toei’s Elbaph announcement (episode 1156, Apr 5, 2026) and the Sep 27, 2026 broadcast of episode 1180, with the return set for 2027."
+  },
+  "rows": [
+    {
+      "id": "op-ch-1145",
+      "type": "chapter",
+      "number": 1145,
+      "title": "Wildfire in Forest Sector 2, Branch Route 8",
+      "date": "2025-04-06",
+      "dateJp": "2025-04-07",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=wxRXw2drdTo",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2025-04-14",
+      "type": "break",
+      "title": "Break week",
+      "date": "2025-04-13",
+      "dateJp": "2025-04-14",
+      "links": []
+    },
+    {
+      "id": "op-ch-1146",
+      "type": "chapter",
+      "number": 1146,
+      "title": "Motion in Stillness",
+      "date": "2025-04-20",
+      "dateJp": "2025-04-21",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=cCrN3Wii7VA",
+          "label": "Ch 1146–1151",
+          "range": [
+            1146,
+            1151
+          ]
+        }
+      ],
+      "rangeLabel": "1146–1151"
+    },
+    {
+      "id": "op-ch-1147",
+      "type": "chapter",
+      "number": 1147,
+      "title": "What We're Afraid Of",
+      "date": "2025-04-27",
+      "dateJp": "2025-04-28",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=cCrN3Wii7VA",
+          "label": "Ch 1146–1151",
+          "range": [
+            1146,
+            1151
+          ]
+        }
+      ],
+      "rangeLabel": "1146–1151"
+    },
+    {
+      "id": "op-break-2025-05-05",
+      "type": "break",
+      "title": "Golden Week",
+      "date": "2025-05-04",
+      "dateJp": "2025-05-05",
+      "links": []
+    },
+    {
+      "id": "op-ch-1148",
+      "type": "chapter",
+      "number": 1148,
+      "title": "Ronja",
+      "date": "2025-05-11",
+      "dateJp": "2025-05-12",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=cCrN3Wii7VA",
+          "label": "Ch 1146–1151",
+          "range": [
+            1146,
+            1151
+          ]
+        }
+      ],
+      "rangeLabel": "1146–1151"
+    },
+    {
+      "id": "op-break-2025-05-19",
+      "type": "break",
+      "title": "Break week",
+      "date": "2025-05-18",
+      "dateJp": "2025-05-19",
+      "links": []
+    },
+    {
+      "id": "op-ch-1149",
+      "type": "chapter",
+      "number": 1149,
+      "title": "One Second",
+      "date": "2025-05-25",
+      "dateJp": "2025-05-26",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=cCrN3Wii7VA",
+          "label": "Ch 1146–1151",
+          "range": [
+            1146,
+            1151
+          ]
+        }
+      ],
+      "rangeLabel": "1146–1151"
+    },
+    {
+      "id": "op-ch-1150",
+      "type": "chapter",
+      "number": 1150,
+      "title": "Domi Reversi",
+      "date": "2025-06-01",
+      "dateJp": "2025-06-02",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=cCrN3Wii7VA",
+          "label": "Ch 1146–1151",
+          "range": [
+            1146,
+            1151
+          ]
+        }
+      ],
+      "rangeLabel": "1146–1151"
+    },
+    {
+      "id": "op-ch-1151",
+      "type": "chapter",
+      "number": 1151,
+      "title": "I Get the Idea!!!",
+      "date": "2025-06-08",
+      "dateJp": "2025-06-09",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=cCrN3Wii7VA",
+          "label": "Ch 1146–1151",
+          "range": [
+            1146,
+            1151
+          ]
+        }
+      ],
+      "rangeLabel": "1146–1151"
+    },
+    {
+      "id": "op-break-2025-06-16",
+      "type": "break",
+      "title": "Break week",
+      "date": "2025-06-15",
+      "dateJp": "2025-06-16",
+      "links": []
+    },
+    {
+      "id": "op-ch-1152",
+      "type": "chapter",
+      "number": 1152,
+      "title": "A Horrible Day",
+      "date": "2025-06-22",
+      "dateJp": "2025-06-23",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=EYezw8MdgJQ",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1153",
+      "type": "chapter",
+      "number": 1153,
+      "title": "The Birth of Loki",
+      "date": "2025-06-29",
+      "dateJp": "2025-06-30",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=hkgvNQ6Tp7M",
+          "label": "Ch 1153–1154",
+          "range": [
+            1153,
+            1154
+          ]
+        }
+      ],
+      "rangeLabel": "1153–1154"
+    },
+    {
+      "id": "op-break-2025-07-07",
+      "type": "break",
+      "title": "Break week",
+      "date": "2025-07-06",
+      "dateJp": "2025-07-07",
+      "links": []
+    },
+    {
+      "id": "op-ch-1154",
+      "type": "chapter",
+      "number": 1154,
+      "title": "Can't Even Die",
+      "date": "2025-07-13",
+      "dateJp": "2025-07-14",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=hkgvNQ6Tp7M",
+          "label": "Ch 1153–1154",
+          "range": [
+            1153,
+            1154
+          ]
+        }
+      ],
+      "rangeLabel": "1153–1154"
+    },
+    {
+      "id": "op-ch-1155",
+      "type": "chapter",
+      "number": 1155,
+      "title": "The Rocks Pirates",
+      "date": "2025-07-20",
+      "dateJp": "2025-07-21",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=QZuKBXPX-VI",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2025-07-28",
+      "type": "break",
+      "title": "Break week",
+      "date": "2025-07-27",
+      "dateJp": "2025-07-28",
+      "links": []
+    },
+    {
+      "id": "op-ch-1156",
+      "type": "chapter",
+      "number": 1156,
+      "title": "Idols",
+      "date": "2025-08-03",
+      "dateJp": "2025-08-04",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=oa2oSbam3kE",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2025-08-11",
+      "type": "break",
+      "title": "Break week",
+      "date": "2025-08-10",
+      "dateJp": "2025-08-11",
+      "links": []
+    },
+    {
+      "id": "op-ch-1157",
+      "type": "chapter",
+      "number": 1157,
+      "title": "Legendary Bar",
+      "date": "2025-08-17",
+      "dateJp": "2025-08-18",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=ljxGoWorC0w",
+          "label": "Ch 1157–1158",
+          "range": [
+            1157,
+            1158
+          ]
+        }
+      ],
+      "rangeLabel": "1157–1158"
+    },
+    {
+      "id": "op-break-2025-08-25",
+      "type": "break",
+      "title": "Break week",
+      "date": "2025-08-24",
+      "dateJp": "2025-08-25",
+      "links": []
+    },
+    {
+      "id": "op-ch-1158",
+      "type": "chapter",
+      "number": 1158,
+      "title": "Rocks vs. Harald",
+      "date": "2025-08-31",
+      "dateJp": "2025-09-01",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=ljxGoWorC0w",
+          "label": "Ch 1157–1158",
+          "range": [
+            1157,
+            1158
+          ]
+        }
+      ],
+      "rangeLabel": "1157–1158"
+    },
+    {
+      "id": "op-ch-1159",
+      "type": "chapter",
+      "number": 1159,
+      "title": "The Island of Fate",
+      "date": "2025-09-07",
+      "dateJp": "2025-09-08",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=eK1yVYXHqi8",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1160",
+      "type": "chapter",
+      "number": 1160,
+      "title": "The God Valley Incident",
+      "date": "2025-09-14",
+      "dateJp": "2025-09-15",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=_woajZVgDJM",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2025-09-22",
+      "type": "break",
+      "title": "Break week",
+      "date": "2025-09-21",
+      "dateJp": "2025-09-22",
+      "links": []
+    },
+    {
+      "id": "op-ch-1161",
+      "type": "chapter",
+      "number": 1161,
+      "title": "A Song of Love Bound Under a Hail of Arrows",
+      "date": "2025-09-28",
+      "dateJp": "2025-09-29",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=mKFfMc2LOcA",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2025-10-06",
+      "type": "break",
+      "title": "Break week",
+      "date": "2025-10-05",
+      "dateJp": "2025-10-06",
+      "links": []
+    },
+    {
+      "id": "op-ch-1162",
+      "type": "chapter",
+      "number": 1162,
+      "title": "God Valley Battle Royale",
+      "date": "2025-10-12",
+      "dateJp": "2025-10-13",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=rzC00MgyOh0",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2025-10-20",
+      "type": "break",
+      "title": "Break week",
+      "date": "2025-10-19",
+      "dateJp": "2025-10-20",
+      "links": []
+    },
+    {
+      "id": "op-ch-1163",
+      "type": "chapter",
+      "number": 1163,
+      "title": "Promise",
+      "date": "2025-10-26",
+      "dateJp": "2025-10-27",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=FLGWq7sU2NI",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1164",
+      "type": "chapter",
+      "number": 1164,
+      "title": "Davy Blood",
+      "date": "2025-11-02",
+      "dateJp": "2025-11-03",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=RcXGRi5-TTA",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1165",
+      "type": "chapter",
+      "number": 1165,
+      "title": "Reverberations",
+      "date": "2025-11-09",
+      "dateJp": "2025-11-10",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=zDCsQOPtzkk",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2025-11-17",
+      "type": "break",
+      "title": "Break week",
+      "date": "2025-11-16",
+      "dateJp": "2025-11-17",
+      "links": []
+    },
+    {
+      "id": "op-ch-1166",
+      "type": "chapter",
+      "number": 1166,
+      "title": "New Stories",
+      "date": "2025-11-23",
+      "dateJp": "2025-11-24",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=vnXbgd6CAR0",
+          "label": "Ch 1166–1167",
+          "range": [
+            1166,
+            1167
+          ]
+        }
+      ],
+      "rangeLabel": "1166–1167"
+    },
+    {
+      "id": "op-ch-1167",
+      "type": "chapter",
+      "number": 1167,
+      "title": "Ida's Sons",
+      "date": "2025-11-30",
+      "dateJp": "2025-12-01",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=vnXbgd6CAR0",
+          "label": "Ch 1166–1167",
+          "range": [
+            1166,
+            1167
+          ]
+        }
+      ],
+      "rangeLabel": "1166–1167"
+    },
+    {
+      "id": "op-ch-1168",
+      "type": "chapter",
+      "number": 1168,
+      "title": "The Snows of Elbaph",
+      "date": "2025-12-07",
+      "dateJp": "2025-12-08",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=VSKcnlVlHho",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2025-12-15",
+      "type": "break",
+      "title": "Break week",
+      "date": "2025-12-14",
+      "dateJp": "2025-12-15",
+      "links": []
+    },
+    {
+      "id": "op-ch-1169",
+      "type": "chapter",
+      "number": 1169,
+      "title": "My Death Cannot Come Soon Enough",
+      "date": "2025-12-21",
+      "dateJp": "2025-12-22",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=7Sz1Tar0_2c",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2025-12-29",
+      "type": "break",
+      "title": "New Year",
+      "date": "2025-12-28",
+      "dateJp": "2025-12-29",
+      "links": []
+    },
+    {
+      "id": "op-ch-1170",
+      "type": "chapter",
+      "number": 1170,
+      "title": "Contrary",
+      "date": "2026-01-04",
+      "dateJp": "2026-01-05",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=DIdbdZI5lAo",
+          "label": "Ch 1170–1171",
+          "range": [
+            1170,
+            1171
+          ]
+        }
+      ],
+      "rangeLabel": "1170–1171"
+    },
+    {
+      "id": "op-break-2026-01-12",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-01-11",
+      "dateJp": "2026-01-12",
+      "links": []
+    },
+    {
+      "id": "op-ch-1171",
+      "type": "chapter",
+      "number": 1171,
+      "title": "Ragnir",
+      "date": "2026-01-18",
+      "dateJp": "2026-01-19",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=DIdbdZI5lAo",
+          "label": "Ch 1170–1171",
+          "range": [
+            1170,
+            1171
+          ]
+        }
+      ],
+      "rangeLabel": "1170–1171"
+    },
+    {
+      "id": "op-break-2026-01-26",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-01-25",
+      "dateJp": "2026-01-26",
+      "links": []
+    },
+    {
+      "id": "op-ch-1172",
+      "type": "chapter",
+      "number": 1172,
+      "title": "The Elbaph I Dreamed Of",
+      "date": "2026-02-01",
+      "dateJp": "2026-02-02",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=PeRII5Dc1Hs",
+          "label": "Ch 1172–1173",
+          "range": [
+            1172,
+            1173
+          ]
+        }
+      ],
+      "rangeLabel": "1172–1173"
+    },
+    {
+      "id": "op-ch-1173",
+      "type": "chapter",
+      "number": 1173,
+      "title": "Warrior Generation",
+      "date": "2026-02-08",
+      "dateJp": "2026-02-09",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=PeRII5Dc1Hs",
+          "label": "Ch 1172–1173",
+          "range": [
+            1172,
+            1173
+          ]
+        }
+      ],
+      "rangeLabel": "1172–1173"
+    },
+    {
+      "id": "op-ch-1174",
+      "type": "chapter",
+      "number": 1174,
+      "title": "The Strongest Thing in the World",
+      "date": "2026-02-15",
+      "dateJp": "2026-02-16",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=Z6BTVPikVFo",
+          "label": "Part 1"
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=RmJSbjZ1pC4",
+          "label": "Part 2"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-02-23",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-02-22",
+      "dateJp": "2026-02-23",
+      "links": []
+    },
+    {
+      "id": "op-ch-1175",
+      "type": "chapter",
+      "number": 1175,
+      "title": "Nidhöggr",
+      "date": "2026-03-01",
+      "dateJp": "2026-03-02",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=1gNjFGHfre0",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1176",
+      "type": "chapter",
+      "number": 1176,
+      "title": "With Pride",
+      "date": "2026-03-08",
+      "dateJp": "2026-03-09",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=sdLdBuoENHk",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-03-16",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-03-15",
+      "dateJp": "2026-03-16",
+      "links": []
+    },
+    {
+      "id": "op-ch-1177",
+      "type": "chapter",
+      "number": 1177,
+      "title": "Furious",
+      "date": "2026-03-22",
+      "dateJp": "2026-03-23",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=BWOyB02dsbk",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1178",
+      "type": "chapter",
+      "number": 1178,
+      "title": "Waking From a Nightmare",
+      "date": "2026-03-29",
+      "dateJp": "2026-03-30",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=7jAQoS9Kw7Q",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1179",
+      "type": "chapter",
+      "number": 1179,
+      "title": "Nerona Imu Descends",
+      "date": "2026-04-05",
+      "dateJp": "2026-04-06",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=7DICjOScbWM",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-04-13",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-04-12",
+      "dateJp": "2026-04-13",
+      "links": []
+    },
+    {
+      "id": "op-ch-1180",
+      "type": "chapter",
+      "number": 1180,
+      "title": "Omen",
+      "date": "2026-04-19",
+      "dateJp": "2026-04-20",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=dOAItIS-Fig",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1181",
+      "type": "chapter",
+      "number": 1181,
+      "title": "God and Devil",
+      "date": "2026-04-26",
+      "dateJp": "2026-04-27",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=T5gp1Eh5ytc",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-05-04",
+      "type": "break",
+      "title": "Golden Week",
+      "date": "2026-05-03",
+      "dateJp": "2026-05-04",
+      "links": []
+    },
+    {
+      "id": "op-ch-1182",
+      "type": "chapter",
+      "number": 1182,
+      "title": "Zaza",
+      "date": "2026-05-10",
+      "dateJp": "2026-05-11",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=eoEagyiMgCQ",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-05-18",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-05-17",
+      "dateJp": "2026-05-18",
+      "links": []
+    },
+    {
+      "id": "op-ch-1183",
+      "type": "chapter",
+      "number": 1183,
+      "title": "Good Morningyo",
+      "date": "2026-05-24",
+      "dateJp": "2026-05-25",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=PqcKDTeXQmk",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1184",
+      "type": "chapter",
+      "number": 1184,
+      "title": "We're All Bones When We Die",
+      "date": "2026-05-31",
+      "dateJp": "2026-06-01",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=MmhqHxPu-kA",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-06-08",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-06-07",
+      "dateJp": "2026-06-08",
+      "links": []
+    },
+    {
+      "id": "op-ch-1185",
+      "type": "chapter",
+      "number": 1185,
+      "title": "Mindja Own Beeswax",
+      "date": "2026-06-14",
+      "dateJp": "2026-06-15",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=Ve-l-PGnqmE",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-06-22",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-06-21",
+      "dateJp": "2026-06-22",
+      "links": []
+    },
+    {
+      "id": "op-ch-1186",
+      "type": "chapter",
+      "number": 1186,
+      "title": "One More Time",
+      "date": "2026-06-28",
+      "dateJp": "2026-06-29",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=rk0rQ8drNBU",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1187",
+      "type": "chapter",
+      "number": 1187,
+      "title": "The Root of the Problem",
+      "date": "2026-07-05",
+      "dateJp": "2026-07-06",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=T8W3q74atcE",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1188",
+      "type": "chapter",
+      "number": 1188,
+      "title": "Bohu",
+      "date": "2026-07-12",
+      "dateJp": "2026-07-13",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=ZeJ78zx-iUQ",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-07-20",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-07-19",
+      "dateJp": "2026-07-20",
+      "links": []
+    },
+    {
+      "id": "op-ch-1189",
+      "type": "chapter",
+      "number": 1189,
+      "title": "King of the World",
+      "date": "2026-07-26",
+      "dateJp": "2026-07-27",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=ES5HqbAxDGc",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-08-03",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-08-02",
+      "dateJp": "2026-08-03",
+      "links": []
+    },
+    {
+      "id": "op-ch-1190",
+      "type": "chapter",
+      "number": 1190,
+      "title": "Those Whose Death Brings Celebration",
+      "date": "2026-08-09",
+      "dateJp": "2026-08-10",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=aqfvM7kRGZI",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-08-17",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-08-16",
+      "dateJp": "2026-08-17",
+      "links": []
+    },
+    {
+      "id": "op-ch-1191",
+      "type": "chapter",
+      "number": 1191,
+      "title": "There's Still Loki",
+      "date": "2026-08-23",
+      "dateJp": "2026-08-24",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=Mjlg2sWShng",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-08-31",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-08-30",
+      "dateJp": "2026-08-31",
+      "links": []
+    },
+    {
+      "id": "op-ch-1192",
+      "type": "chapter",
+      "number": 1192,
+      "title": "We Won't Stand For It!!!",
+      "date": "2026-09-06",
+      "dateJp": "2026-09-07",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=1gie10XTY_U",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1193",
+      "type": "chapter",
+      "number": 1193,
+      "title": "Still Practicing",
+      "date": "2026-09-13",
+      "dateJp": "2026-09-14",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=XrAkDxBsH9c",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-09-21",
+      "type": "break",
+      "title": "Oda break",
+      "date": "2026-09-20",
+      "dateJp": "2026-09-21",
+      "links": []
+    },
+    {
+      "id": "op-ch-1194",
+      "type": "chapter",
+      "number": 1194,
+      "title": "All Things Are In Flux",
+      "date": "2026-09-27",
+      "dateJp": "2026-09-28",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=gzUZUKXsRMI",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-10-05",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-10-04",
+      "dateJp": "2026-10-05",
+      "links": []
+    },
+    {
+      "id": "op-ch-1195",
+      "type": "chapter",
+      "number": 1195,
+      "title": "Weakness",
+      "date": "2026-10-11",
+      "dateJp": "2026-10-12",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=ItqkIfG2T64",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1196",
+      "type": "chapter",
+      "number": 1196,
+      "title": "The Love of the Suicidal is Worthless",
+      "date": "2026-10-18",
+      "dateJp": "2026-10-19",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=G8uAmTFO_vM",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-10-26",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-10-25",
+      "dateJp": "2026-10-26",
+      "links": []
+    },
+    {
+      "id": "op-ch-1197",
+      "type": "chapter",
+      "number": 1197,
+      "title": "Love is Defense",
+      "date": "2026-11-01",
+      "dateJp": "2026-11-02",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=52fdKzyBxOw",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1198",
+      "type": "chapter",
+      "number": 1198,
+      "title": "Island of Monsters",
+      "date": "2026-11-08",
+      "dateJp": "2026-11-09",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=MQVgsY6Os0Q",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-11-16",
+      "type": "break",
+      "title": "Break week",
+      "date": "2026-11-15",
+      "dateJp": "2026-11-16",
+      "links": []
+    },
+    {
+      "id": "op-yt-BuSHLqQVQkM",
+      "type": "extra",
+      "title": "How do we really feel about Elbaf",
+      "part": 1,
+      "date": "2026-11-15",
+      "dateJp": "2026-11-16",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=BuSHLqQVQkM",
+          "label": "Part 1"
+        }
+      ]
+    },
+    {
+      "id": "op-yt-Qb1WKOP6qZY",
+      "type": "extra",
+      "title": "How do we really feel about Elbaf",
+      "part": 2,
+      "date": "2026-11-15",
+      "dateJp": "2026-11-16",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=Qb1WKOP6qZY",
+          "label": "Part 2"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1199",
+      "type": "chapter",
+      "number": 1199,
+      "title": "What the People Have Passed Down Through the Ages",
+      "date": "2026-11-22",
+      "dateJp": "2026-11-23",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=ziSLxt5Sh80",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1200",
+      "type": "chapter",
+      "number": 1200,
+      "title": "Lili's Letter",
+      "date": "2026-11-29",
+      "dateJp": "2026-11-30",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=0SXa6jK25Uo",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-yt-w1y8KUvBadE",
+      "type": "extra",
+      "title": "OP 1200 talk",
+      "date": "2026-11-29",
+      "dateJp": "2026-11-30",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=w1y8KUvBadE",
+          "label": "Talk"
+        }
+      ]
+    },
+    {
+      "id": "op-ch-1201",
+      "type": "chapter",
+      "number": 1201,
+      "title": "Shuri",
+      "date": "2026-12-06",
+      "dateJp": "2026-12-07",
+      "links": [
+        {
+          "url": "https://www.youtube.com/watch?v=8p8pk-ICTX0",
+          "label": "Watch"
+        }
+      ]
+    },
+    {
+      "id": "op-break-2026-12-14",
+      "type": "break",
+      "title": "Break week",
+      "detail": "Announced on chapter 1201. Chapter 1202 is Sunday, Dec 20.",
+      "date": "2026-12-13",
+      "dateJp": "2026-12-14",
+      "links": []
+    }
+  ]
+}

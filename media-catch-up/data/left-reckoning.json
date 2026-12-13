@@ -1,0 +1,24 @@
+{
+  "id": "left-reckoning",
+  "title": "Left Reckoning",
+  "kind": "podcast",
+  "placeholder": true,
+  "scheduleNote": "Main show with postgames indented under that episode, plus Sunday shows, bonuses, and readings. The list (about 190 items from episode 212) drops into rows in this file.",
+  "filterTypes": [
+    { "id": "postgame", "label": "Postgames" },
+    { "id": "sunday", "label": "Sunday" },
+    { "id": "bonus", "label": "Bonuses" },
+    { "id": "reading", "label": "Readings" }
+  ],
+  "rowShape": {
+    "id": "lr-212",
+    "type": "main | sunday | postgame | bonus | reading",
+    "number": 212,
+    "title": "Episode title",
+    "date": "YYYY-MM-DD",
+    "youtube": "https://www.youtube.com/watch?v=VIDEO_ID",
+    "patreon": "https://www.patreon.com/...",
+    "parentId": "lr-212 when this row is a postgame under that episode"
+  },
+  "rows": []
+}

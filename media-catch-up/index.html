@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Media Catch Up</title>
+  <!-- build: media-catch-up-v1 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Media Catch Up" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#24180f" />
+  <link rel="icon" href="app-icon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="app-icon.png" />
+  <link rel="stylesheet" href="../apps-shell.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-row">
+      <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </a>
+      <div class="titles">
+        <h1><span id="title-text">Media Catch Up</span> <span class="caption" id="caption">Shows, manga, podcasts</span></h1>
+      </div>
+      <button type="button" class="text-btn" id="all-series" hidden>All</button>
+    </div>
+    <div class="stats" id="stats" hidden></div>
+    <div class="next-row" id="next-row" hidden>
+      <button type="button" class="next" id="next-up">Next up</button>
+      <button type="button" class="text-btn" id="show-archived" aria-pressed="false">Archived</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <p class="loading" id="loading">Loading…</p>
+  </main>
+
+  <dialog id="note-dialog" aria-labelledby="note-heading">
+    <form method="dialog">
+      <h2 id="note-heading">Note</h2>
+      <textarea id="note-text" maxlength="4000" placeholder="Thoughts on this one"></textarea>
+      <div class="dialog-acts">
+        <button type="submit" class="primary" value="save">Save</button>
+        <button type="submit" value="cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
+  <p id="toast" role="status" aria-live="polite"></p>
+  <input type="file" id="import-file" accept="application/json,.json" hidden />
+
+  <script src="../apps-backup.js"></script>
+  <script src="../apps-photo-picker.js"></script>
+  <script src="logic.js?v=1"></script>
+  <script src="app.js?v=3" defer></script>
+  <script src="../apps-shell.js" defer></script>
+</body>
+</html>

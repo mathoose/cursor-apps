@@ -51,6 +51,7 @@
     "style-lab": "Style Lab",
     "honeymoon-directory": "Honeymoon Directory",
     "democracy-now": "Democracy Now",
+    "media-catch-up": "Media Catch Up",
     "printer-live": "Live Printers",
   };
 
@@ -430,6 +431,76 @@
           ? (existing.startDate < incoming.startDate ? existing.startDate : incoming.startDate)
           : (existing.startDate || incoming.startDate || "2022-02-24");
         return { version: 1, startDate: start, watched: watched, noShow: noShow };
+      },
+    },
+    "media-catch-up": {
+      storageKey: "media-catch-up-v1",
+      legacyKeys: [],
+      readSlice: function () {
+        var raw = readKey("media-catch-up-v1");
+        if (!raw) return null;
+        try {
+          var p = JSON.parse(raw);
+          if (!p || typeof p !== "object") return null;
+          var rows = p.rows && typeof p.rows === "object" ? p.rows : {};
+          var series = p.series && typeof p.series === "object" ? p.series : {};
+          if (!Object.keys(rows).length && !Object.keys(series).length) return null;
+          return {
+            version: 1,
+            showArchived: !!p.showArchived,
+            filters: p.filters && typeof p.filters === "object" ? p.filters : {},
+            rows: rows,
+            series: series,
+          };
+        } catch (e) {
+          return null;
+        }
+      },
+      writeSlice: function (slice) {
+        if (!slice || typeof slice !== "object" || !slice.rows) return false;
+        return writeKey("media-catch-up-v1", JSON.stringify({
+          version: 1,
+          app: "media-catch-up",
+          showArchived: !!slice.showArchived,
+          filters: slice.filters && typeof slice.filters === "object" ? slice.filters : {},
+          rows: slice.rows,
+          series: slice.series && typeof slice.series === "object" ? slice.series : {},
+        }));
+      },
+      isLegacy: function (obj) {
+        return !!(obj && obj.app === "media-catch-up" && obj.rows && typeof obj.rows === "object" && obj.format !== FORMAT);
+      },
+      summarize: function (slice) {
+        var n = slice && slice.rows ? Object.keys(slice.rows).length : 0;
+        return n + " marked";
+      },
+      mergeSlice: function (existing, incoming) {
+        if (!incoming) return existing;
+        if (!existing) return incoming;
+        function timeOf(entry) { return Date.parse(entry && entry.at) || 0; }
+        function pick(current, next) {
+          if (!current) return next;
+          if (!next) return current;
+          var left = timeOf(current);
+          var right = timeOf(next);
+          if (!left && !right) return next;
+          return right >= left ? next : current;
+        }
+        var rows = Object.assign({}, existing.rows || {});
+        Object.keys(incoming.rows || {}).forEach(function (id) {
+          rows[id] = pick(existing.rows && existing.rows[id], incoming.rows[id]);
+        });
+        var series = Object.assign({}, existing.series || {});
+        Object.keys(incoming.series || {}).forEach(function (id) {
+          series[id] = pick(existing.series && existing.series[id], incoming.series[id]);
+        });
+        return {
+          version: 1,
+          showArchived: !!incoming.showArchived,
+          filters: incoming.filters || existing.filters || {},
+          rows: rows,
+          series: series,
+        };
       },
     },
     "habit-journal": {
