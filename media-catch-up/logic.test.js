@@ -99,14 +99,32 @@ var podcast = L.prepareSeries({
 });
 assert.strictEqual(podcast.rows[0].links[0].url, "https://www.youtube.com/watch?v=CwMbQlNX7Mw");
 assert.strictEqual(podcast.rows[2].links[0].label, "Patreon");
+assert.strictEqual(podcast.rows[2].links[0].marksWatching, false);
+assert.strictEqual(podcast.rows[0].links[0].marksWatching, true);
 assert.strictEqual(podcast.rows[1].parentId, "lr-212");
 var filtered = L.toggleType(L.emptyState(), "left-reckoning", "postgame");
 var visible = L.visibleRows(podcast, filtered).map(function (row) { return row.id; });
 assert.deepStrictEqual(visible, ["lr-212", "lr-sun"]);
 assert.strictEqual(L.nextUp(podcast, L.emptyState()).id, "lr-212");
-assert.strictEqual(left.placeholder, true);
-assert.strictEqual(left.rows.length, 0);
-assert.ok(left.panels.some(function (panel) { return /postgames/i.test(panel.text); }));
+assert.strictEqual(left.placeholder, false);
+assert.strictEqual(left.rows.length, 190);
+assert.strictEqual(left.rows.filter(function (row) { return row.links.some(function (link) { return link.marksWatching; }); }).length, 158);
+assert.ok(left.rows.every(function (row) {
+  return row.links.filter(function (link) { return link.label === "Patreon"; }).every(function (link) { return link.marksWatching === false; });
+}));
+var underParent = left.rows.find(function (row) { return row.id === "125183742"; });
+assert.strictEqual(underParent.type, "postgame");
+assert.strictEqual(underParent.parentId, "125183543");
+assert.strictEqual(left.rows[0].id, "124679324");
+assert.strictEqual(left.rows[0].parentId, "");
+assert.strictEqual(left.keepUp.length, 4);
+assert.strictEqual(left.keepUp[0].role, "Latest main");
+assert.ok(/Tuesday/i.test(left.panels.map(function (panel) { return panel.text; }).join(" ")));
+assert.strictEqual(left.readingGroups.groups.length, 3);
+assert.strictEqual(L.stats(left, L.emptyState()).behind, 190);
+assert.strictEqual(L.nextUp(left, L.emptyState()).id, "124679324");
+var hideSunday = L.toggleType(L.emptyState(), "left-reckoning", "sunday");
+assert.ok(!L.visibleRows(left, hideSunday).some(function (row) { return row.type === "sunday"; }));
 
 var noLink = L.prepareSeries({
   id: "demo",

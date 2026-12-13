@@ -200,6 +200,41 @@ main { padding: 0 0 8px; }
 
 .panel b { font-weight: 750; }
 
+.keep-line {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 26px;
+  margin: 2px 0 0;
+}
+
+.keep-line .name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.keep-line.is-child { padding-left: 10px; }
+
+.group-name {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.group-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.watch.secondary {
+  background: transparent;
+  font-weight: 650;
+}
+
 .list { margin-top: 4px; }
 
 .row, .break {

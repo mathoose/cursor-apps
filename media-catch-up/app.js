@@ -67,12 +67,13 @@
   function rowLabel(row) {
     if (row.type === "chapter" && row.number) return String(row.number);
     if (row.type === "extra") return row.part ? "Part " + row.part : "Talk";
-    if (row.number) return String(row.number);
     if (row.type === "postgame") return "Post";
     if (row.type === "sunday") return "Sun";
     if (row.type === "bonus") return "Bonus";
     if (row.type === "reading") return "Read";
+    if (row.type === "main" && row.number) return String(row.number);
     if (row.type === "main") return "Ep";
+    if (row.number) return String(row.number);
     return "";
   }
 
@@ -100,9 +101,9 @@
     nextRow.hidden = false;
     nextBtn.hidden = false;
     nextBtn.disabled = !next;
-    nextBtn.textContent = next
-      ? "Next up · " + (rowLabel(next) ? rowLabel(next) + " " : "") + (next.title || "Open")
-      : "Caught up";
+    var nextName = next ? (next.title || rowLabel(next) || "Open") : "";
+    if (next && next.type === "chapter" && rowLabel(next)) nextName = rowLabel(next) + " " + (next.title || "");
+    nextBtn.textContent = next ? "Next up · " + nextName : "Caught up";
     nextBtn.setAttribute("data-target", next ? next.id : "");
   }
 
@@ -142,13 +143,47 @@
   }
 
   function linkHtml(row) {
-    if (!row.links.length) {
+    if (!row.links || !row.links.length) {
       if (row.type === "break") return "";
-      return '<span class="missing">No reaction</span>';
+      var missing = row.type === "chapter" || row.type === "extra" ? "No reaction" : "No link";
+      return '<span class="missing">' + missing + "</span>";
     }
     return row.links.map(function (link) {
-      return '<a class="watch" href="' + esc(link.url) + '" data-act="watch" data-id="' + esc(row.id) + '">' + esc(link.label) + "</a>";
+      var marks = link.marksWatching !== false;
+      var act = marks ? ' data-act="watch" data-id="' + esc(row.id) + '"' : "";
+      return '<a class="watch' + (marks ? "" : " secondary") + '" href="' + esc(link.url) + '"' + act + ">" + esc(link.label) + "</a>";
     }).join("");
+  }
+
+  function keepUpHtml(series) {
+    if (!series.keepUp || !series.keepUp.length) return "";
+    var html = '<section class="panel"><p><b>Keep up.</b> Latest of each. These are the same rows as the list.</p>';
+    series.keepUp.forEach(function (item) {
+      html += '<div class="keep-line"><span class="num">' + esc(item.role) + "</span>" +
+        '<span class="when">' + esc(L.shortDate(item.date)) + "</span>" +
+        '<span class="name">' + esc(item.title) + "</span>" +
+        linkHtml(item) + "</div>";
+    });
+    html += "</section>";
+    return html;
+  }
+
+  function readingsHtml(series) {
+    var block = series.readingGroups;
+    if (!block || !block.groups || !block.groups.length) return "";
+    var html = '<section class="panel"><p><b>Readings.</b> ' + esc(block.rule) + "</p>";
+    block.groups.forEach(function (group) {
+      html += '<p class="group-name">' + esc(group.name) + "</p>";
+      if (group.note) html += '<p class="group-note">' + esc(group.note) + "</p>";
+      (group.parts || []).forEach(function (part) {
+        html += '<div class="keep-line is-child"><span class="num">' + esc(part.part) + "</span>" +
+          '<span class="when">' + esc(L.shortDate(part.date)) + "</span>" +
+          '<span class="name">' + esc(part.title) + "</span>" +
+          linkHtml(part) + "</div>";
+      });
+    });
+    html += "</section>";
+    return html;
   }
 
   function rowHtml(row, nextId) {
@@ -174,7 +209,11 @@
     if (next) bits.push('<span class="next-tag">Next</span>');
     var marker = rowLabel(row);
     if (marker) bits.push('<span class="num">' + esc(marker) + "</span>");
-    if (row.date) bits.push('<span class="when">' + esc(L.shortDate(row.date)) + "</span>");
+    if (row.date) {
+      var when = L.shortDate(row.date);
+      if (row.durationMinutes) when += " · " + row.durationMinutes + "m";
+      bits.push('<span class="when">' + esc(when) + "</span>");
+    }
     bits.push('<span class="name">' + esc(row.title || "Untitled") + "</span>");
     if (item.note) bits.push('<span class="note-dot">Note</span>');
     var doneLabel = "Mark done " + (row.title || row.id);
@@ -215,7 +254,7 @@
     var next = L.nextUp(series, state);
     var nextId = next ? next.id : "";
     var rows = L.visibleRows(series, state);
-    var html = toolsHtml(series) + chipsHtml(series) + panelsHtml(series);
+    var html = toolsHtml(series) + chipsHtml(series) + panelsHtml(series) + keepUpHtml(series) + readingsHtml(series);
     if (series.placeholder && !series.rows.length) {
       html += '<p class="empty">No episodes in this list yet.</p>';
     }
