@@ -199,11 +199,29 @@
     return { version: j.version || 2, habits: habits, cells: cells, cellNotes: notes, categories: categories };
   }
 
+  function cleanPlotStyle(raw) {
+    var out = { colors: {}, maColor: "", lineWidth: 2.2, barOpacity: 1 };
+    if (!raw || typeof raw !== "object") return out;
+    function hex(v) { v = String(v || "").trim(); return /^#[0-9a-fA-F]{6}$/.test(v) ? v.toLowerCase() : ""; }
+    if (raw.colors && typeof raw.colors === "object") {
+      Object.keys(raw.colors).slice(0, 40).forEach(function (id) {
+        var c = hex(raw.colors[id]);
+        if (c) out.colors[String(id).slice(0, 80)] = c;
+      });
+    }
+    out.maColor = hex(raw.maColor);
+    var lw = parseFloat(raw.lineWidth);
+    if (isFinite(lw)) out.lineWidth = Math.min(5, Math.max(1, Math.round(lw * 10) / 10));
+    var bo = parseFloat(raw.barOpacity);
+    if (isFinite(bo)) out.barOpacity = Math.min(1, Math.max(0.2, Math.round(bo * 100) / 100));
+    return out;
+  }
+
   function cleanHabits2Plot(p) {
     if (!p || typeof p !== "object") return null;
     var id = String(p.id || "").slice(0, 40);
     if (!id) return null;
-    var charts = { line: 1, bar: 1, area: 1, scatter: 1, heatmap: 1, dow: 1, cumulative: 1, rolling: 1 };
+    var charts = { line: 1, bar: 1, area: 1, scatter: 1, heatmap: 1, dow: 1, cumulative: 1, rolling: 1, "stacked-bar": 1, "grouped-bar": 1 };
     var ids = [];
     (Array.isArray(p.habitIds) ? p.habitIds : []).forEach(function (hid) {
       hid = String(hid || "").slice(0, 80);
@@ -216,16 +234,21 @@
       habitIds: ids,
       categoryId: String(p.categoryId || "").slice(0, 40),
       chart: charts[p.chart] ? p.chart : "line",
-      range: { "7": 1, "30": 1, "90": 1, "365": 1, all: 1, custom: 1 }[p.range] ? p.range : "30",
+      range: { "7": 1, "30": 1, "90": 1, "365": 1, ytd: 1, all: 1, custom: 1, global: 1 }[p.range] ? p.range : "30",
+      rangeOwn: !!p.rangeOwn,
       from: String(p.from || "").slice(0, 10),
       to: String(p.to || "").slice(0, 10),
       bucket: p.bucket === "week" || p.bucket === "month" ? p.bucket : "day",
       agg: p.agg === "sum" || p.agg === "pct" ? p.agg : "avg",
       smooth: !!p.smooth,
+      ma5: !!p.ma5, ma15: !!p.ma15, ma30: !!p.ma30,
+      hideDaily: !!p.hideDaily,
+      scale: p.scale === "pct" || p.scale === "raw" ? p.scale : "auto",
       goal: isFinite(goal) ? goal : null,
       compare: !!p.compare,
       stacked: !!p.stacked,
       pinned: !!p.pinned,
+      style: cleanPlotStyle(p.style),
     };
   }
 
@@ -273,6 +296,13 @@
         view: settings.view === "rows" || settings.view === "plots" ? settings.view : "bento",
       },
       plots: plots,
+      plotStyles: (function () {
+        var out = {};
+        if (slice.plotStyles && typeof slice.plotStyles === "object") {
+          Object.keys(slice.plotStyles).slice(0, 80).forEach(function (k) { out[String(k).slice(0, 80)] = cleanPlotStyle(slice.plotStyles[k]); });
+        }
+        return out;
+      })(),
       openGroups: openGroups,
       expanded: expanded,
       journal: cleanHabits2Journal(slice.journal),

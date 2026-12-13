@@ -622,3 +622,13 @@ body.no-data main {
 .arrange-acts button:last-child{flex:1}
 .arrange-acts button:disabled{opacity:.35}
 @media (max-width:380px){.builder-btn{padding:0 7px;font-size:12px}.arrange-btn{padding:0 5px;font-size:11px}.builder-cap{font-size:10px}}
+
+/* v11: plot style cog */
+.plot-style{display:grid;gap:3px;margin:3px 0;padding:5px;border:1px solid var(--border);border-radius:3px;background:var(--bg)}
+.ps-row{display:grid;grid-template-columns:minmax(0,1fr) 34px 74px;align-items:center;gap:5px;font-size:11px;font-weight:650;color:var(--muted)}
+.ps-row input[type=color]{width:34px;height:26px;padding:0;border:1px solid var(--border);border-radius:3px;background:none}
+.ps-row input[type=text]{width:74px;min-height:26px;padding:2px 4px;font-size:11px;font-family:ui-monospace,Menlo,monospace}
+.ps-row input[type=range]{grid-column:2/3;width:100%}
+.ps-row b{font-size:11px;color:var(--ink);text-align:right}
+.ps-acts{display:flex;gap:4px}
+.ps-acts button{min-height:26px;padding:0 8px;border:1px solid var(--border);border-radius:3px;background:var(--surface);font-size:11px;font-weight:700}

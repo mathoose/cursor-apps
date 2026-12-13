@@ -114,6 +114,7 @@
     promptWhen: "",
     justPinned: "",
     arranging: false,
+    styleOpenKey: "",
     bentoIds: []
   };
   var indexToken = 1;
@@ -188,6 +189,7 @@
       openGroups: {},
       expanded: [],
       plotRanges: {},
+      plotStyles: {},
       habitConfig: {},
       bentoLayout: { order: [], width: {} },
       dailyPrompt: { date: "", opens: 0, lastOpenMs: 0 },
@@ -204,6 +206,7 @@
       empty.openGroups = p.openGroups && typeof p.openGroups === "object" ? p.openGroups : {};
       empty.expanded = Array.isArray(p.expanded) ? p.expanded : [];
       empty.plotRanges = p.plotRanges && typeof p.plotRanges === "object" ? p.plotRanges : {};
+      empty.plotStyles = p.plotStyles && typeof p.plotStyles === "object" ? p.plotStyles : {};
       empty.habitConfig = p.habitConfig && typeof p.habitConfig === "object" ? p.habitConfig : {};
       empty.bentoLayout = sanitizeBentoLayout(p.bentoLayout);
       if (p.dailyPrompt && typeof p.dailyPrompt === "object") empty.dailyPrompt = { date: String(p.dailyPrompt.date || ""), opens: Math.max(0, parseInt(p.dailyPrompt.opens, 10) || 0), lastOpenMs: parseInt(p.dailyPrompt.lastOpenMs, 10) || 0 };
@@ -222,6 +225,7 @@
       openGroups: store.openGroups,
       expanded: store.expanded,
       plotRanges: store.plotRanges,
+      plotStyles: store.plotStyles || {},
       habitConfig: store.habitConfig,
       bentoLayout: sanitizeBentoLayout(store.bentoLayout),
       dailyPrompt: store.dailyPrompt,
@@ -502,6 +506,33 @@
   function habitColor(h) {
     if (h && h.color) return h.color;
     return CAT_COLOR[(h && h.category) || "general"] || "#c2410c";
+  }
+  function cleanHex(v) {
+    v = String(v || "").trim();
+    if (/^#[0-9a-fA-F]{6}$/.test(v)) return v.toLowerCase();
+    if (/^#[0-9a-fA-F]{3}$/.test(v)) return ("#" + v[1] + v[1] + v[2] + v[2] + v[3] + v[3]).toLowerCase();
+    return "";
+  }
+  function sanitizePlotStyle(raw) {
+    var out = { colors: {}, maColor: "", lineWidth: 2.2, barOpacity: 1 };
+    if (!raw || typeof raw !== "object") return out;
+    if (raw.colors && typeof raw.colors === "object") {
+      Object.keys(raw.colors).slice(0, 40).forEach(function (id) {
+        var c = cleanHex(raw.colors[id]);
+        if (c) out.colors[String(id).slice(0, 80)] = c;
+      });
+    }
+    out.maColor = cleanHex(raw.maColor);
+    var lw = parseFloat(raw.lineWidth);
+    if (isFinite(lw)) out.lineWidth = Math.min(5, Math.max(1, Math.round(lw * 10) / 10));
+    var bo = parseFloat(raw.barOpacity);
+    if (isFinite(bo)) out.barOpacity = Math.min(1, Math.max(0.2, Math.round(bo * 100) / 100));
+    return out;
+  }
+  function plotStyleOf(plot) { return sanitizePlotStyle(plot && plot.style); }
+  function seriesColor(plot, h) {
+    var st = plotStyleOf(plot);
+    return st.colors[h.id] || habitColor(h);
   }
 
   function globalRange() {
@@ -1166,7 +1197,9 @@
     if (!isFinite(v) || v <= 0) return 1;
     var pow = Math.pow(10, Math.floor(Math.log10(v)));
     var n = v / pow;
-    var nice = n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10;
+    var steps = [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10];
+    var nice = 10;
+    for (var si = 0; si < steps.length; si++) { if (n <= steps[si]) { nice = steps[si]; break; } }
     return nice * pow;
   }
   function chartHtml(plot, mini, expanded) {
@@ -1190,7 +1223,7 @@
     var series = use.map(function (h) {
       var vals = seriesFor(h, buckets, agg, chart, bucket);
       if (plot.smooth && draw !== "bar") vals = moving(vals, 3);
-      return { habit: h, vals: vals, rawVals: vals.slice(), color: habitColor(h) };
+      return { habit: h, vals: vals, rawVals: vals.slice(), color: seriesColor(plot, h) };
     });
     var prev = null;
     if (plot.compare && chart !== "scatter") {
@@ -1224,7 +1257,7 @@
       prev = null;
     }
     var maWins = [];
-    if (!mini && draw !== "bar") {
+    {
       if (st.ma5) maWins.push(5);
       if (st.ma15) maWins.push(15);
       if (st.ma30) maWins.push(30);
@@ -1235,7 +1268,7 @@
     var shown = st.isolate ? series.filter(function (sr) { return sr.habit.id === st.isolate; }) : series;
     if (!shown.length) shown = series;
     var goal = scalePct ? null : (isFinite(parseFloat(plot.goal)) ? parseFloat(plot.goal) : null);
-    var opts = { state: st, key: plotKey(plot), scalePct: scalePct, agg: agg, hideDaily: !!st.hideDaily && maWins.length > 0 && draw !== "bar" };
+    var opts = { state: st, key: plotKey(plot), scalePct: scalePct, agg: agg, style: plotStyleOf(plot), hideDaily: !!st.hideDaily && maWins.length > 0 && draw !== "bar" };
     var body = lineBarArea(shown, buckets, draw, stacked, prev, goal, scalePct ? "pct" : agg, !!mini, opts);
     if (mini) return body + legendHtml(use, plot, habits.length > 8);
     return chartToolbar(plot, st, scalePct, expanded) + body + legendHtml(use, plot, habits.length > 8, st);
@@ -1248,15 +1281,39 @@
       chip("ma5", "MA5", st.ma5) + chip("ma15", "MA15", st.ma15) + chip("ma30", "MA30", st.ma30) +
       chip("hideDaily", "Daily", !st.hideDaily) +
       chip("scale", scalePct ? "% high" : "Raw", scalePct) +
+      '<button type="button" class="chart-chip" data-act="chart-style" data-key="' + esc(plotKey(plot)) + '" aria-label="Plot style settings" aria-expanded="' + (ui.styleOpenKey === plotKey(plot)) + '">⚙️</button>' +
       (expanded ? "" : '<button type="button" class="chart-chip" data-act="chart-expand" data-key="' + esc(plotKey(plot)) + '" aria-label="Expand chart">⛶</button>') +
-      '<span class="chart-hint">hold + drag</span></div>';
+      '<span class="chart-hint">hold + drag</span></div>' +
+      (ui.styleOpenKey === plotKey(plot) ? plotStyleHtml(plot) : "");
+  }
+  function plotStyleHtml(plot) {
+    var sty = plotStyleOf(plot);
+    var key = esc(plotKey(plot));
+    var habits = resolvePlotHabits(plot).slice(0, 8);
+    var html = '<div class="plot-style" data-style-panel="' + key + '">';
+    habits.forEach(function (h) {
+      var c = cleanHex(sty.colors[h.id] || habitColor(h)) || "#c2410c";
+      html += '<label class="ps-row"><span>' + esc(h.name) + '</span>' +
+        '<input type="color" value="' + c + '" data-style-color="' + esc(h.id) + '" data-key="' + key + '" aria-label="' + esc(h.name) + ' color">' +
+        '<input type="text" value="' + c + '" data-style-hex="' + esc(h.id) + '" data-key="' + key + '" maxlength="7" spellcheck="false" aria-label="' + esc(h.name) + ' hex"></label>';
+    });
+    var maC = sty.maColor || "#111111";
+    html += '<label class="ps-row"><span>MA line</span>' +
+      '<input type="color" value="' + maC + '" data-style-ma="1" data-key="' + key + '" aria-label="Moving average color">' +
+      '<input type="text" value="' + (sty.maColor || "") + '" placeholder="series" data-style-mahex="1" data-key="' + key + '" maxlength="7" spellcheck="false" aria-label="Moving average hex"></label>';
+    html += '<label class="ps-row"><span>Line thickness</span><input type="range" min="1" max="5" step="0.2" value="' + sty.lineWidth + '" data-style-lw="1" data-key="' + key + '"><b>' + sty.lineWidth.toFixed(1) + '</b></label>';
+    html += '<label class="ps-row"><span>Bar opacity</span><input type="range" min="20" max="100" step="5" value="' + Math.round(sty.barOpacity * 100) + '" data-style-bo="1" data-key="' + key + '"><b>' + Math.round(sty.barOpacity * 100) + '%</b></label>';
+    html += '<div class="ps-acts"><button type="button" data-act="chart-style-reset" data-key="' + key + '">Reset defaults</button>' +
+      '<button type="button" data-act="chart-style" data-key="' + key + '">Done</button></div></div>';
+    return html;
   }
   function legendHtml(habits, plot, trimmed, st) {
     var bits = habits.map(function (h) {
       var dim = st && st.isolate && st.isolate !== h.id;
-      if (!st) return '<span><i style="background:' + esc(habitColor(h)) + '"></i>' + esc(h.name) + "</span>";
-      return '<button type="button" class="legend-btn' + (dim ? " is-dim" : "") + '" data-act="chart-isolate" data-key="' + esc(plotKey(plot)) + '" data-id="' + esc(h.id) + '" title="Tap to isolate"><i style="background:' + esc(habitColor(h)) + '"></i>' + esc(h.name) + "</button>";
+      if (!st) return '<span><i style="background:' + esc(seriesColor(plot, h)) + '"></i>' + esc(h.name) + "</span>";
+      return '<button type="button" class="legend-btn' + (dim ? " is-dim" : "") + '" data-act="chart-isolate" data-key="' + esc(plotKey(plot)) + '" data-id="' + esc(h.id) + '" title="Tap to isolate"><i style="background:' + esc(seriesColor(plot, h)) + '"></i>' + esc(h.name) + "</button>";
     }).join("");
+    if (plot.ma5 || plot.ma15 || plot.ma30) bits += "<span>┄ MA in series color</span>";
     if (plot.compare) bits += "<span>Dashed: previous</span>";
     if (trimmed) bits += "<span>First 8 habits</span>";
     return '<div class="chart-legend">' + bits + "</div>";
@@ -1330,10 +1387,10 @@
             var y1 = yPos(v);
             var y0 = yPos(base[i]);
             var x = padL + i * bw + 1;
-            svg += '<rect x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + Math.max(0.5, bw - 2).toFixed(1) + '" height="' + Math.max(0, y0 - y1).toFixed(1) + '" fill="' + esc(s.color) + '"/>';
+            svg += '<rect x="' + x.toFixed(1) + '" y="' + y1.toFixed(1) + '" width="' + Math.max(0.5, bw - 2).toFixed(1) + '" height="' + Math.max(0, y0 - y1).toFixed(1) + '" fill="' + esc(s.color) + '" opacity="' + ((opts.style && opts.style.barOpacity) || 1) + '"/>';
           });
         } else {
-          svg += '<path d="' + bandPath(base, top, xPt, yPos) + '" fill="' + esc(s.color) + '" opacity="0.85"/>';
+          svg += '<path d="' + bandPath(base, top, xPt, yPos) + '" fill="' + esc(s.color) + '" opacity="' + (0.85 * ((opts.style && opts.style.barOpacity) || 1)) + '"/>';
         }
         base = top;
       });
@@ -1345,7 +1402,7 @@
           var y = yPos(v || 0);
           var h = yPos(0) - y;
           var x = padL + i * group + si * bw2;
-          svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0.4, bw2 - 1).toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '" fill="' + esc(s.color) + '"/>';
+          svg += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0.4, bw2 - 1).toFixed(1) + '" height="' + Math.max(0, h).toFixed(1) + '" fill="' + esc(s.color) + '" opacity="' + ((opts.style && opts.style.barOpacity) || 1) + '"/>';
         });
       });
     } else {
@@ -1355,20 +1412,38 @@
             var zeros = s.vals.map(function () { return 0; });
             svg += '<path d="' + bandPath(zeros, s.vals, xPt, yPos) + '" fill="' + esc(s.color) + '" opacity="0.22"/>';
           }
-          svg += '<path d="' + linePath(s.vals, xPt, yPos) + '" fill="none" stroke="' + esc(s.color) + '" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/>';
+          svg += '<path d="' + linePath(s.vals, xPt, yPos) + '" fill="none" stroke="' + esc(s.color) + '" stroke-width="' + Math.max(1, ((opts.style && opts.style.lineWidth) || 2.2) - 0.5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
           if (!mini && buckets.length <= 62) {
             s.vals.forEach(function (v, i) {
               if (v == null || !isFinite(v)) return;
-              svg += '<circle cx="' + xPt(i).toFixed(1) + '" cy="' + yPos(v).toFixed(1) + '" r="2" fill="' + esc(s.color) + '"/>';
+              svg += '<circle cx="' + xPt(i).toFixed(1) + '" cy="' + yPos(v).toFixed(1) + '" r="2" fill="' + esc(s.color) + '" opacity="' + ((opts.style && opts.style.barOpacity) || 1) + '"/>';
             });
           }
         }
-        (s.ma || []).forEach(function (m) {
-          var dash = m.win === 5 ? "0.1 4" : (m.win === 15 ? "5 3" : "10 4");
-          svg += '<path d="' + linePath(m.vals, xPt, yPos) + '" fill="none" stroke="' + esc(s.color) + '" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="' + dash + '" opacity="0.95"/>';
-        });
       });
     }
+    // MA overlay on every chart type: stacked = cumulative MA height per series.
+    (function () {
+      var lw = (opts.style && opts.style.lineWidth) || 2.2;
+      var maOverride = opts.style && opts.style.maColor;
+      var wins = [];
+      series.forEach(function (s) { (s.ma || []).forEach(function (m) { if (wins.indexOf(m.win) < 0) wins.push(m.win); }); });
+      wins.forEach(function (win) {
+        var cum = buckets.map(function () { return 0; });
+        series.forEach(function (s) {
+          var m = (s.ma || []).filter(function (x) { return x.win === win; })[0];
+          if (!m) return;
+          var vals = m.vals.map(function (v, i) {
+            if (stacked) { cum[i] += (v || 0); return v == null ? null : cum[i]; }
+            return v;
+          });
+          var dash = win === 5 ? "0.1 4" : (win === 15 ? "5 3" : "10 4");
+          var col = maOverride || s.color;
+          svg += '<path class="ma-halo" d="' + linePath(vals, xPt, yPos) + '" fill="none" stroke="#ffffff" stroke-width="' + (lw + 2) + '" stroke-linecap="round" stroke-dasharray="' + dash + '" opacity="0.55"/>';
+          svg += '<path class="ma-line" data-win="' + win + '" d="' + linePath(vals, xPt, yPos) + '" fill="none" stroke="' + esc(col) + '" stroke-width="' + lw + '" stroke-linecap="round" stroke-dasharray="' + dash + '" opacity="0.98"/>';
+        });
+      });
+    })();
     if (prev) {
       prev.forEach(function (vals, si) {
         var color = series[si] ? series[si].color : "var(--muted)";
@@ -1545,7 +1620,8 @@
       ma5: true, ma15: false, ma30: false, hideDaily: false, scale: "auto",
       goal: "",
       compare: false,
-      stacked: false
+      stacked: false,
+      style: sanitizePlotStyle(null)
     };
   }
   function sanitizePlot(draft) {
@@ -1575,7 +1651,8 @@
       goal: isFinite(goal) ? goal : null,
       compare: !!draft.compare,
       stacked: !!draft.stacked || chart === "stacked-bar",
-      pinned: !!draft.pinned
+      pinned: !!draft.pinned,
+      style: sanitizePlotStyle(draft.style)
     };
   }
 
@@ -2107,7 +2184,8 @@
       goal: form.goal.value,
       compare: form.compare.checked,
       stacked: form.stacked.checked || form.chart.value === "stacked-bar",
-      pinned: ui.draft ? !!ui.draft.pinned : false
+      pinned: ui.draft ? !!ui.draft.pinned : false,
+      style: sanitizePlotStyle(ui.draft && ui.draft.style)
     };
     ui.draft = data;
     var st = chartState(data);
@@ -2380,7 +2458,8 @@
         chart: habit.type === "yesno" ? "bar" : "line",
         range: "global", rangeOwn: false, bucket: "day",
         agg: habit.type === "yesno" ? "pct" : "avg",
-        ma5: true, ma15: false, ma30: false, scale: "raw"
+        ma5: true, ma15: false, ma30: false, scale: "raw",
+        style: (store.plotStyles || {})[key]
       });
     }
     return findPlot(key) || sanitizePlot(ui.draft || blankDraft());
@@ -2413,10 +2492,38 @@
     if (key === "draft" || (ui.draft && ui.draft.id === key)) { paintPreview(); return; }
     renderMain({ keepScroll: true });
   }
+  function applyPlotStyle(key, mutate) {
+    var saved = findPlot(key);
+    if (saved) {
+      saved.style = sanitizePlotStyle(saved.style);
+      mutate(saved.style);
+      saved.style = sanitizePlotStyle(saved.style);
+      if (ui.draft && ui.editingId === key) ui.draft.style = saved.style;
+      persist();
+      return;
+    }
+    if (key === "draft" || (ui.draft && ui.draft.id === key)) {
+      ui.draft = ui.draft || blankDraft();
+      ui.draft.style = sanitizePlotStyle(ui.draft.style);
+      mutate(ui.draft.style);
+      ui.draft.style = sanitizePlotStyle(ui.draft.style);
+      return;
+    }
+    store.plotStyles = store.plotStyles || {};
+    store.plotStyles[key] = sanitizePlotStyle(store.plotStyles[key]);
+    mutate(store.plotStyles[key]);
+    store.plotStyles[key] = sanitizePlotStyle(store.plotStyles[key]);
+    persist();
+  }
   function handleChartAct(act, t) {
     var key = t.getAttribute("data-key") || "draft";
     if (act === "chart-close") { closeExpand(); return; }
     if (act === "chart-expand") { openExpand(key); return; }
+    if (act === "chart-style") { ui.styleOpenKey = ui.styleOpenKey === key ? "" : key; repaintChart(key); return; }
+    if (act === "chart-style-reset") {
+      applyPlotStyle(key, function (sty) { sty.colors = {}; sty.maColor = ""; sty.lineWidth = 2.2; sty.barOpacity = 1; });
+      repaintChart(key); return;
+    }
     var plot = plotForKey(key);
     var st = chartState(plot);
     if (act === "chart-isolate") {
@@ -2669,7 +2776,7 @@
       renderMain();
       return;
     }
-    if (act === "chart-toggle" || act === "chart-isolate" || act === "chart-expand" || act === "chart-close") {
+    if (act === "chart-toggle" || act === "chart-isolate" || act === "chart-expand" || act === "chart-close" || act === "chart-style" || act === "chart-style-reset") {
       handleChartAct(act, t);
       return;
     }
@@ -2825,6 +2932,20 @@
   });
   document.addEventListener("input", function (e) {
     var t = e.target;
+    if (t && t.hasAttribute && (t.hasAttribute("data-style-color") || t.hasAttribute("data-style-hex") || t.hasAttribute("data-style-ma") || t.hasAttribute("data-style-mahex") || t.hasAttribute("data-style-lw") || t.hasAttribute("data-style-bo"))) {
+      var key = t.getAttribute("data-key") || "draft";
+      var isHexText = t.hasAttribute("data-style-hex") || t.hasAttribute("data-style-mahex");
+      if (isHexText && t.value && !cleanHex(t.value)) return;
+      applyPlotStyle(key, function (sty) {
+        if (t.hasAttribute("data-style-color")) sty.colors[t.getAttribute("data-style-color")] = t.value;
+        else if (t.hasAttribute("data-style-hex")) sty.colors[t.getAttribute("data-style-hex")] = t.value;
+        else if (t.hasAttribute("data-style-ma") || t.hasAttribute("data-style-mahex")) sty.maColor = t.value;
+        else if (t.hasAttribute("data-style-lw")) sty.lineWidth = parseFloat(t.value);
+        else if (t.hasAttribute("data-style-bo")) sty.barOpacity = parseFloat(t.value) / 100;
+      });
+      repaintChart(key);
+      return;
+    }
     if (!t || !t.closest || !t.closest("#plotForm")) return;
     if (t.name === "goal" || t.name === "from" || t.name === "to" || t.name === "name") paintPreview();
   });
@@ -2895,6 +3016,9 @@
     trailingMoving: trailingMoving,
     chartHtml: chartHtml,
     sanitizePlot: sanitizePlot,
+    sanitizePlotStyle: sanitizePlotStyle,
+    applyPlotStyle: applyPlotStyle,
+    niceMax: niceMax,
     bentoHtml: bentoHtml,
     bentoOrderedIds: bentoOrderedIds,
     bentoWidth: bentoWidth,
