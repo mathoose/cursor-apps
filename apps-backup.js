@@ -305,13 +305,29 @@
       })(),
       openGroups: openGroups,
       expanded: expanded,
+      quickAdds: (function () {
+        var out = [];
+        (Array.isArray(slice.quickAdds) ? slice.quickAdds : []).forEach(function (q) {
+          if (!q || typeof q !== "object" || out.length >= 12) return;
+          var ids = (Array.isArray(q.habitIds) ? q.habitIds : []).map(function (x) { return String(x || "").slice(0, 80); }).filter(Boolean).slice(0, 2);
+          if (ids.length) out.push({ id: String(q.id || "").slice(0, 40), habitIds: ids });
+        });
+        return out;
+      })(),
       bentoLayout: (function () {
-        var out = { order: [], width: {}, height: {} };
+        var out = { order: [], width: {}, height: {}, hidden: ["tile:habits", "tile:today", "tile:streak", "tile:logged", "tile:dow", "tile:recent"] };
         var raw = slice.bentoLayout && typeof slice.bentoLayout === "object" ? slice.bentoLayout : {};
         (Array.isArray(raw.order) ? raw.order : []).forEach(function (id) {
           id = String(id || "").slice(0, 80);
           if (id && out.order.indexOf(id) < 0 && out.order.length < 120) out.order.push(id);
         });
+        if (Array.isArray(raw.hidden)) {
+          out.hidden = [];
+          raw.hidden.forEach(function (id) {
+            id = String(id || "").slice(0, 80);
+            if (id && out.hidden.indexOf(id) < 0 && out.hidden.length < 120) out.hidden.push(id);
+          });
+        }
         ["width", "height"].forEach(function (k) {
           if (raw[k] && typeof raw[k] === "object") Object.keys(raw[k]).slice(0, 120).forEach(function (id) {
             var v = parseInt(raw[k][id], 10);
