@@ -339,6 +339,7 @@
     if (!found) state.rows.push(row);
     state.rows.sort(function (a, b) { return Number(a.id) - Number(b.id); });
     paint();
+    try { window.dispatchEvent(new Event("printer-catalog")); } catch (e) {}
   }
   function load() {
     if (!sb) {
@@ -351,6 +352,7 @@
       state.rows = res.data || [];
       if (!state.live) setConn("polling");
       paint();
+      try { window.dispatchEvent(new Event("printer-catalog")); } catch (e) {}
     }).catch(function () {
       setConn("offline");
       paint();
@@ -441,9 +443,45 @@
     });
     paint();
   });
-  document.addEventListener("click", function(e){ var b=e.target.closest("[data-ready-act]"); if(!b) return;
-   if(b.getAttribute("data-ready-act")==="archived" && !b.dataset.again){ b.outerHTML='<span class="qbtns"><button type="button" class="copy-btn" data-ready-act="archived" data-again="yes" data-ready-id="'+b.getAttribute("data-ready-id")+'">↻ Print again</button><button type="button" class="copy-btn" data-ready-act="archived" data-again="no" data-ready-id="'+b.getAttribute("data-ready-id")+'">✕ No</button></span>'; return; }
-   localStatus[b.getAttribute("data-ready-id")]=b.getAttribute("data-ready-act")+(b.dataset.again?":"+b.dataset.again:""); localStorage.setItem("ready-local-status",JSON.stringify(localStatus)); var ups=[]; try{ups=JSON.parse(localStorage.getItem("printer-local-updates")||"[]");}catch(x){} ups.unshift({printer:"both",kind:"ready_added",message:(b.getAttribute("data-ready-act")==="printed"?"Printed ✓ ":"Archived ")+"ready item",created_at:new Date().toISOString()}); localStorage.setItem("printer-local-updates",JSON.stringify(ups.slice(0,50))); paint(); });
+  function logReadyUpdate(id, act, again) {
+    var row = rowById(id) || {};
+    var title = row.title || "";
+    var file = row.file_name || "";
+    var name = title || file;
+    var verb = act === "printed" ? "Printed" : "Archived";
+    var ups = [];
+    try { ups = JSON.parse(localStorage.getItem("printer-local-updates") || "[]"); } catch (x) {}
+    ups.unshift({
+      printer: row.printer || "both",
+      kind: act === "printed" ? "ready_printed" : "ready_archived",
+      catalog_id: id,
+      title: title,
+      file: file,
+      est_minutes: row.est_minutes,
+      filament_g: row.filament_g,
+      preview_iso_url: row.preview_iso_url || "",
+      preview_top_url: row.preview_top_url || "",
+      again: again || "",
+      message: name ? (verb + " · " + name) : (verb + " — file name wasn't saved"),
+      created_at: new Date().toISOString()
+    });
+    try { localStorage.setItem("printer-local-updates", JSON.stringify(ups.slice(0, 50))); } catch (x2) {}
+    try { window.dispatchEvent(new Event("printer-feed-dirty")); } catch (e) {}
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-ready-act]");
+    if (!b) return;
+    if (b.getAttribute("data-ready-act") === "archived" && !b.dataset.again) {
+      b.outerHTML = '<span class="qbtns"><button type="button" class="copy-btn" data-ready-act="archived" data-again="yes" data-ready-id="' + b.getAttribute("data-ready-id") + '">↻ Print again</button><button type="button" class="copy-btn" data-ready-act="archived" data-again="no" data-ready-id="' + b.getAttribute("data-ready-id") + '">✕ No</button></span>';
+      return;
+    }
+    var id = b.getAttribute("data-ready-id");
+    var act = b.getAttribute("data-ready-act");
+    localStatus[id] = act + (b.dataset.again ? ":" + b.dataset.again : "");
+    localStorage.setItem("ready-local-status", JSON.stringify(localStatus));
+    logReadyUpdate(id, act, b.dataset.again || "");
+    paint();
+  });
   document.getElementById("ready-status").addEventListener("click", function (e) {
     var done = e.target.closest("#ready-done");
     if (done) {
@@ -570,11 +608,57 @@
     dragPayload = null;
   });
 
+  function openItem(id) {
+    var row = rowById(id);
+    if (!row) {
+      toast("That file isn't in the ready list");
+      return false;
+    }
+    var hidden = row.status === "done" || row.status === "archived" || !!localStatus[row.id];
+    if (hidden) {
+      state.showDone = true;
+      var doneBtn = document.getElementById("ready-done");
+      if (doneBtn) {
+        doneBtn.setAttribute("aria-pressed", "true");
+        doneBtn.textContent = "Hide done";
+      }
+    }
+    state.view = "all";
+    state.printer = "all";
+    state.status = "all";
+    state.open[row.project || "Ungrouped"] = true;
+    document.querySelectorAll("#ready-view button").forEach(function (el) {
+      el.setAttribute("aria-pressed", el.getAttribute("data-view") === "all" ? "true" : "false");
+    });
+    document.querySelectorAll("#ready-printers button").forEach(function (el) {
+      el.setAttribute("aria-pressed", el.getAttribute("data-printer") === "all" ? "true" : "false");
+    });
+    document.querySelectorAll("#ready-status [data-status]").forEach(function (el) {
+      el.setAttribute("aria-pressed", el.getAttribute("data-status") === "all" ? "true" : "false");
+    });
+    if (window.PrinterTabs) window.PrinterTabs.show("ready");
+    else paint();
+    var sets = viewerSets(row);
+    var title = row.title || row.file_name || "Print";
+    var safeId = String(id).replace(/"/g, "");
+    requestAnimationFrame(function () {
+      var card = document.querySelector('#ready-list .ready-card[data-id="' + safeId + '"]');
+      document.querySelectorAll(".ready-card.is-jump").forEach(function (el) { el.classList.remove("is-jump"); });
+      if (card) {
+        card.classList.add("is-jump");
+        card.scrollIntoView({ block: "center" });
+      }
+      if (sets.length) openViewer(title, sets);
+    });
+    return true;
+  }
+
   window.PrinterReady = {
     show: function () { paint(); },
     rows: function () { return state.rows.slice(); },
     matchDrawer: matchDrawer,
     reload: load,
+    openItem: openItem,
     queue: function () { return state.queue; }
   };
   setConn("polling");
