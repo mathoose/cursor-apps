@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Guest Books</title>
-  <!-- build: guest-books-v7 -->
+  <!-- build: guest-books-v8 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Guest Books" />
@@ -13,7 +13,7 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
   <header class="top">
@@ -25,9 +25,10 @@
         <h1>Guest Books</h1>
         <p id="tagline">From the shows, onto your library card</p>
       </div>
-      <div class="view-toggle" id="view-toggle" role="group" aria-label="How many books to show">
+      <div class="view-toggle" id="view-toggle" role="group" aria-label="Book layout">
+        <button type="button" data-view="list" aria-pressed="true">List</button>
+        <button type="button" data-view="grid" aria-pressed="false">Grid</button>
         <button type="button" data-view="full" aria-pressed="false">Full</button>
-        <button type="button" data-view="many" aria-pressed="true">Many</button>
       </div>
     </div>
     <label class="search">
@@ -37,13 +38,14 @@
     <div class="chips" id="chips" role="tablist" aria-label="Shelves"></div>
   </header>
 
+  <div id="sheet-root"></div>
   <main id="main">
     <p class="loading" id="loading">Loading the shelf…</p>
   </main>
 
   <script src="../apps-backup.js"></script>
   <script src="../apps-photo-picker.js"></script>
-  <script src="app.js?v=7" defer></script>
+  <script src="app.js?v=8" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

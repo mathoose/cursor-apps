@@ -508,3 +508,34 @@ main {
 .logo-word{font-family:"Avenir Next","Segoe UI",sans-serif;font-weight:800;letter-spacing:-.02em;text-transform:lowercase}
 .phones{position:absolute;top:-7px;right:-5px;font-size:.62rem;line-height:1;background:#fffaf3;border:1px solid var(--line);border-radius:4px;padding:1px 2px}
 .actions .logo-chip{flex:0 0 auto;min-height:34px;font-size:.85rem}
+
+/* v8: chips in the blank right side, ~54px rows */
+.book-summary{grid-template-columns:30px minmax(0,1fr) auto;gap:7px;padding:4px 6px 4px 8px}
+.book-collapsed{margin-bottom:3px;border-radius:8px}
+.book-collapsed .cover,.book-collapsed .cover-fallback{width:30px;height:45px}
+.book-summary-title{font-size:.88rem}
+.book-summary-author{font-size:.7rem}
+.book-summary-end{gap:5px}
+.row-actions{margin-top:0;flex-wrap:nowrap}
+.row-actions a,.row-actions .fav{font-size:.64rem;padding:3px 6px}
+.row-actions .fav{font-size:.85rem;padding:2px 6px}
+.logo-chip{padding:3px 12px 3px 6px!important}
+.view-toggle button{padding:0 8px}
+/* v8 grid: exactly 6 across, full width */
+.book-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 6px;margin:0 0 6px}
+.grid-book{border:0;background:transparent;padding:0;text-align:left;color:inherit;touch-action:manipulation;min-width:0}
+.grid-cover{position:relative;display:block}
+.grid-book .cover,.grid-book .cover-fallback{width:100%;height:auto;aspect-ratio:2/3;box-shadow:none;border-radius:4px}
+.grid-book .cover-fallback{padding:4px;font-size:.5rem}
+.grid-dot{position:absolute;left:3px;bottom:3px;width:9px;height:9px;border-radius:50%;border:1.5px solid #fffaf3}
+.grid-dot.dot-yes{background:#137333}.grid-dot.dot-no{background:#b3261e}.grid-dot.dot-unknown{background:#9a8f80}
+.grid-star{position:absolute;top:1px;right:2px;color:var(--gold);font-size:.8rem;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.grid-title{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-family:"Avenir Next","Segoe UI",sans-serif;font-size:.56rem;font-weight:600;line-height:1.15}
+/* v8 detail sheet */
+.sheet-backdrop{position:fixed;inset:0;background:rgba(20,10,8,.55);z-index:20}
+.sheet{position:fixed;left:8px;right:8px;bottom:8px;z-index:21;max-height:86dvh;overflow-y:auto;background:var(--card);border-radius:12px;padding:12px;box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.sheet-x{position:sticky;top:0;float:right;width:34px;height:34px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:700;z-index:1}
+.sheet-head{display:flex;gap:12px;align-items:flex-start}
+.sheet .cover,.sheet .cover-fallback{width:76px;height:114px;flex:0 0 auto}
+.sheet-titles{min-width:0;padding-top:2px}
+.sheet .actions{margin-top:10px}

@@ -23,12 +23,14 @@
   var state = loadState();
   var shelf = "all";
   var openId = "";
+  var sheetId = "";
 
   var main = document.getElementById("main");
   var chips = document.getElementById("chips");
   var search = document.getElementById("q");
   var tagline = document.getElementById("tagline");
   var viewToggle = document.getElementById("view-toggle");
+  var sheetRoot = document.getElementById("sheet-root");
 
   chips.innerHTML = SHELVES.map(function (item) {
     var on = item.id === shelf;
@@ -52,7 +54,8 @@
   viewToggle.addEventListener("click", function (event) {
     var btn = event.target.closest("[data-view]");
     if (!btn) return;
-    state.compact = btn.getAttribute("data-view") === "many";
+    state.layout = btn.getAttribute("data-view");
+    state.compact = state.layout !== "full";
     openId = "";
     persist();
     syncViewToggle();
@@ -62,6 +65,8 @@
 
   main.addEventListener("click", function (event) {
     if (event.target.closest(".row-actions a")) return;
+    var sheetBtn = event.target.closest("[data-sheet]");
+    if (sheetBtn) { openSheet(sheetBtn.getAttribute("data-sheet")); return; }
     var opener = event.target.closest("[data-save]") ? null : event.target.closest("[data-open]");
     if (opener) {
       var id = opener.getAttribute("data-open");
@@ -77,6 +82,7 @@
       else state.saved[id] = true;
       persist();
       render();
+      if (sheetId) paintSheet();
       return;
     }
     if (event.target.closest("#refresh-avail")) { checkAvailability(true); return; }
@@ -97,6 +103,19 @@
       render();
       checkAvailability(true);
     }
+  });
+
+  sheetRoot.addEventListener("click", function (event) {
+    if (event.target.closest(".sheet-backdrop") || event.target.closest("[data-close-sheet]")) { closeSheet(); return; }
+    var save = event.target.closest("[data-save]");
+    if (save) {
+      var id = save.getAttribute("data-save");
+      if (state.saved[id]) delete state.saved[id]; else state.saved[id] = true;
+      persist(); render(); paintSheet();
+    }
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && sheetId) closeSheet();
   });
 
   fetch("books.json")
@@ -122,9 +141,10 @@
         saved: parsed.saved && typeof parsed.saved === "object" ? parsed.saved : {},
         library: typeof parsed.library === "string" ? parsed.library : "",
         compact: parsed.compact !== false,
+        layout: ["list","grid","full"].indexOf(parsed.layout) !== -1 ? parsed.layout : (parsed.compact === false ? "full" : "list"),
       };
     } catch (e) {
-      return { version: 1, saved: {}, library: "", compact: true };
+      return { version: 1, saved: {}, library: "", compact: true, layout: "list" };
     }
   }
 
@@ -139,13 +159,15 @@
       saved: saved,
       library: state.library || "",
       compact: state.compact !== false,
+      layout: state.layout || "list",
     }));
   }
 
   function syncViewToggle() {
-    document.body.classList.toggle("is-many", state.compact !== false);
+    document.body.classList.toggle("is-many", state.layout !== "full");
+    document.body.classList.toggle("is-grid", state.layout === "grid");
     Array.prototype.forEach.call(viewToggle.querySelectorAll("button"), function (btn) {
-      var on = (btn.getAttribute("data-view") === "many") === (state.compact !== false);
+      var on = btn.getAttribute("data-view") === (state.layout || "list");
       btn.setAttribute("aria-pressed", on ? "true" : "false");
     });
   }
@@ -189,12 +211,12 @@
       : "From the shows, onto your library card";
 
     var html = availBar();
-    var intro = !q && !state.compact && catalog.intros && catalog.intros[shelf];
+    var intro = !q && state.layout === "full" && catalog.intros && catalog.intros[shelf];
     if (intro) html += '<p class="blurb">' + esc(intro) + "</p>";
     if (!books.length) {
       html += '<p class="empty">' + (q ? "Nothing matches that search." : "Nothing on this shelf yet.") + "</p>";
     } else if (q) {
-      html += books.slice().sort(byTitle).map(card).join("");
+      html += cards(books.slice().sort(byTitle));
     } else if (shelf === "all") {
       html += showSection("majority-report", "Majority Report");
       html += showSection("democracy-now", "Democracy Now");
@@ -203,22 +225,22 @@
     } else if (shelf === "other") {
       html += otherSection(false);
     } else if (shelf === "recommended") {
-      html += books.slice().sort(byOrder).map(card).join("");
+      html += cards(books.slice().sort(byOrder));
     } else if (shelf === "majority-report" || shelf === "democracy-now") {
-      html += books.slice().sort(byShelfDate).map(card).join("");
+      html += cards(books.slice().sort(byShelfDate));
     } else {
-      html += books.slice().sort(byTitle).map(card).join("");
+      html += cards(books.slice().sort(byTitle));
     }
 
     html += libraryPanel();
     main.innerHTML = html;
     Array.prototype.forEach.call(main.querySelectorAll("img.cover"), function (img) {
       img.addEventListener("error", function () {
-        var bookEl = img.closest(".book");
-        var title = bookEl.querySelector("h3");
+        var bookEl = img.closest(".book, .grid-book, .sheet") || img.parentNode;
+        var title = bookEl.querySelector ? bookEl.querySelector("h3") : null;
         var fallback = document.createElement("div");
         fallback.className = "cover-fallback";
-        fallback.textContent = title ? title.textContent : (bookEl.getAttribute("data-title") || "Book");
+        fallback.textContent = title ? title.textContent : ((bookEl.getAttribute && bookEl.getAttribute("data-title")) || "Book");
         img.replaceWith(fallback);
       });
     });
@@ -235,7 +257,7 @@
       return dateOn(b, id).localeCompare(dateOn(a, id));
     });
     if (!list.length) return "";
-    return '<section class="section"><h2>' + esc(title) + "</h2>" + list.map(card).join("") + "</section>";
+    return '<section class="section"><h2>' + esc(title) + "</h2>" + cards(list) + "</section>";
   }
 
   function otherSection(heading) {
@@ -244,7 +266,7 @@
     OTHER_ORDER.forEach(function (id) {
       var list = booksOn(id).sort(byOrder);
       if (!list.length) return;
-      html += authorBlock(id) + list.map(card).join("");
+      html += authorBlock(id) + cards(list);
     });
     html += "</section>";
     return html;
@@ -253,19 +275,48 @@
   function recommendedSection(heading) {
     var list = booksOn("recommended").sort(byOrder);
     if (!list.length) return "";
-    return '<section class="section">' + (heading ? "<h2>Recommended</h2>" : "") + list.map(card).join("") + "</section>";
+    return '<section class="section">' + (heading ? "<h2>Recommended</h2>" : "") + cards(list) + "</section>";
   }
 
   function authorBlock(id) {
     var person = catalog.authors[id];
     if (!person) return "";
-    if (state.compact) return '<h2 class="author-line">' + esc(person.name) + "</h2>";
+    if (state.layout !== "full") return '<h2 class="author-line">' + esc(person.name) + "</h2>";
     return '<div class="author-card"><h2>' + esc(person.name) + '</h2><p class="years">' + esc(person.years) + '</p><p>' + esc(person.about) + "</p></div>";
   }
 
+  function cards(list) {
+    if (state.layout === "grid") return '<div class="book-grid">' + list.map(gridCard).join("") + "</div>";
+    return list.map(card).join("");
+  }
   function card(book) {
-    if (state.compact) return compactCard(book);
-    return fullCard(book);
+    if (state.layout === "full") return fullCard(book);
+    return compactCard(book);
+  }
+  function gridCard(book) {
+    var libby = book.libby || {};
+    var st = availState(libby.audiobook || "");
+    return '<button type="button" class="grid-book" data-sheet="' + esc(book.id) + '" data-title="' + esc(book.title) + '" aria-label="Open ' + esc(book.title) + " by " + esc(book.author) + '">' +
+      '<span class="grid-cover">' + coverHtml(book) +
+      '<span class="grid-dot dot-' + st + '" data-avail-dot="' + esc(libby.audiobook || "") + '" aria-hidden="true"></span>' +
+      (state.saved[book.id] ? '<span class="grid-star" aria-hidden="true">★</span>' : "") + "</span>" +
+      '<span class="grid-title">' + esc(book.title) + "</span></button>";
+  }
+  function openSheet(id) { sheetId = id; paintSheet(); }
+  function closeSheet() { sheetId = ""; sheetRoot.innerHTML = ""; }
+  function paintSheet() {
+    var book = catalog && catalog.books.filter(function (b) { return b.id === sheetId; })[0];
+    if (!book) { closeSheet(); return; }
+    sheetRoot.innerHTML = '<div class="sheet-backdrop"></div><section class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(book.title) + '" data-title="' + esc(book.title) + '">' +
+      '<button type="button" class="sheet-x" data-close-sheet aria-label="Close">✕</button>' +
+      '<div class="sheet-head">' + coverHtml(book) + '<div class="sheet-titles"><h3>' + esc(book.title) + "</h3>" +
+      '<p class="byline">' + esc(book.author) + (book.year ? " · " + esc(book.year) : "") + "</p></div></div>" +
+      detailHtml(book) + "</section>";
+    Array.prototype.forEach.call(sheetRoot.querySelectorAll("img.cover"), function (img) {
+      img.addEventListener("error", function () {
+        var f = document.createElement("div"); f.className = "cover-fallback"; f.textContent = book.title; img.replaceWith(f);
+      });
+    });
   }
 
   function coverHtml(book) {
@@ -283,10 +334,9 @@
           '<span class="book-summary-text">' +
             '<span class="book-summary-title">' + esc(book.title) + "</span>" +
             '<span class="book-summary-author">' + esc(book.author) + "</span>" +
-            '<span class="row-actions">' + actionLinks(book) + '<button type="button" class="fav" data-save="' + esc(book.id) + '" aria-pressed="' + !!state.saved[book.id] + '" aria-label="Favorite ' + esc(book.title) + '">' + (state.saved[book.id] ? "★" : "☆") + "</button></span>" +
           "</span>" +
           '<span class="book-summary-end">' +
-            (state.saved[book.id] ? '<span class="saved-mark">Saved</span>' : "") +
+            '<span class="row-actions">' + actionLinks(book) + '<button type="button" class="fav" data-save="' + esc(book.id) + '" aria-pressed="' + !!state.saved[book.id] + '" aria-label="Favorite ' + esc(book.title) + '">' + (state.saved[book.id] ? "★" : "☆") + "</button></span>" +
             '<span class="chevron" aria-hidden="true"></span>' +
           "</span>" +
         "</div>" +
@@ -444,7 +494,11 @@
   }
 
   function paintAvail() {
-    Array.prototype.forEach.call(main.querySelectorAll("[data-avail-id]"), function (el) {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-avail-dot]"), function (el) {
+      var st = availState(el.getAttribute("data-avail-dot"));
+      el.className = "grid-dot dot-" + st;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-avail-id]"), function (el) {
       var st = availState(el.getAttribute("data-avail-id"));
       el.classList.remove("avail-yes", "avail-no", "avail-unknown");
       el.classList.add("avail-" + st);

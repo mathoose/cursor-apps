@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-13",
+   "title": "Guest Books v8",
+   "project": "guest-books",
+   "tags": [
+    "app",
+    "guest-books"
+   ],
+   "status": "v8",
+   "summary": "Rows shrunk with Libby/Hoopla/star chips in the blank right side; new 6-across cover Grid view with Libby status dots, tap cover for detail sheet",
+   "link": "https://mathoose.github.io/cursor-apps/guest-books/",
+   "icon": "guest-books/app-icon.png"
+  },
+  {
+   "date": "2026-12-13",
    "title": "Style Lab v23",
    "project": "style-lab",
    "tags": [
