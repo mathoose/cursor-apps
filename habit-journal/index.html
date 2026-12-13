@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v94 -->
+  <!-- build: habit-journal-v95 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3562,7 +3562,6 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
     <section class="panel" id="panelMonth" aria-label="Monthly view"></section>
     <section class="panel" id="panelGraphs" aria-label="Stats view"></section>
     <section class="panel" id="panelLog" aria-label="Activity log"></section>
-    <section class="panel" id="panelHabits" aria-label="Habits"></section>
   </main>
 
   <div class="year-fullscreen" id="yearFullscreen" hidden role="dialog" aria-modal="true" aria-labelledby="yearFsTitle">
@@ -3665,6 +3664,13 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
         <ul class="habit-recent-log" id="habitEditRecentLog" hidden></ul>
         <p class="hint exclude-days-hint" id="habitEditRecentEmpty">No activity in the last 48 hours.</p>
       </div>
+      <div class="habit-edit-field">
+        <span>Order in category</span>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="habit-hide-btn" id="habitEditMoveUp" style="flex:1">↑ Move up</button>
+          <button type="button" class="habit-hide-btn" id="habitEditMoveDown" style="flex:1">↓ Move down</button>
+        </div>
+      </div>
       <div class="habit-edit-actions">
         <button type="button" class="btn btn-primary" id="habitEditSave">Save</button>
       </div>
@@ -3691,10 +3697,6 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
       </button>
       <button type="button" class="tab" data-tab="log">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-        Habits
-      </button>
-      <button type="button" class="tab" data-tab="habits">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         Habits
       </button>
     </nav>
@@ -3750,6 +3752,8 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
         <button type="button" class="btn btn-secondary btn-block" id="plotDefaultFromCurrent">Use what’s on the plot now</button>
         <button type="button" class="btn btn-primary btn-block" id="plotDefaultSave">Save plot default</button>
       </div>
+      <h2 style="margin:14px 0 6px">Manage habits</h2>
+      <div id="panelHabits" aria-label="Manage habits"></div>
     </div>
   </div>
 
@@ -3847,7 +3851,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v94 · Dec 13, 2026";
+  let habitJournalVersionText = "v95 · Dec 13, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4209,6 +4213,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
 
   function openPlotSettings() {
     fillPlotDefaultForm(readStoredPlotDefault() || factoryPlotDefault());
+    renderHabits();
     const sheet = document.getElementById("plotSettingsSheet");
     if (sheet) sheet.hidden = false;
     document.body.classList.add("habit-edit-open");
@@ -4546,10 +4551,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
         const on = habit.excludeDays.indexOf(day) >= 0;
         btn.classList.toggle("on", on);
         btn.setAttribute("aria-pressed", String(on));
-        if (activeTab === "habits") {
-          if (document.getElementById("habitsFilteredList")) refreshHabitsFilteredList();
-          else renderHabits();
-        } else render();
+        render();
       };
     });
   }
@@ -5755,8 +5757,11 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
     logHabitChange(habit.id, "edit", { summary: "Settings updated" });
     if (!save()) return;
     const savedName = habit.name;
+    const returnScroll = habitEditReturnScroll;
+    habitEditReturnScroll = null;
     closeHabitEdit();
     render();
+    restoreHabitsScroll(returnScroll);
     toast("Updated " + savedName);
   }
 
@@ -7838,7 +7843,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
       }
       return;
     }
-    if (activeTab === "habits" || activeTab === "log") {
+    if (activeTab === "log") {
       const modernOn = layoutMode === "modern";
       nav.innerHTML =
         '<span class="nav-label">' +
@@ -10832,10 +10837,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
 
   function refreshHabitsFilteredList() {
     const mount = document.getElementById("habitsFilteredList");
-    if (!mount) {
-      if (activeTab === "habits") renderHabits();
-      return;
-    }
+    if (!mount) return;
     mount.innerHTML = buildHabitsFilteredListHtml();
     bindHabitsCompactRowInteractions(mount);
   }
@@ -11605,7 +11607,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
     reader.readAsText(file);
   });
 
-  const panelIds = { today: "panelToday", month: "panelMonth", stats: "panelGraphs", habits: "panelHabits", log: "panelLog" };
+  const panelIds = { today: "panelToday", month: "panelMonth", stats: "panelGraphs", log: "panelLog" };
 
   document.addEventListener("click", function (e) {
     const btn = e.target.closest("[data-mode-action]");
@@ -11629,6 +11631,12 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
   document.getElementById("habitEditClose").addEventListener("click", closeHabitEdit);
   document.getElementById("habitEditBackdrop").addEventListener("click", closeHabitEdit);
   document.getElementById("habitEditSave").addEventListener("click", saveHabitEdit);
+  document.getElementById("habitEditMoveUp").addEventListener("click", function () {
+    if (habitEditId && moveHabitInCategory(habitEditId, -1)) toast("Moved up");
+  });
+  document.getElementById("habitEditMoveDown").addEventListener("click", function () {
+    if (habitEditId && moveHabitInCategory(habitEditId, 1)) toast("Moved down");
+  });
   document.getElementById("habitEditFav").addEventListener("click", function () {
     const on = this.getAttribute("aria-pressed") !== "true";
     this.setAttribute("aria-pressed", String(on));
@@ -11792,13 +11800,52 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
           openYearFullscreen(yearFullscreenHabitId);
         }
       }
-      else if (activeTab === "habits") renderHabits();
       else if (activeTab === "log") renderLog();
+      const settingsSheet = document.getElementById("plotSettingsSheet");
+      if (settingsSheet && !settingsSheet.hidden) renderHabits();
     } catch (err) {
       console.error("Habit Journal render error:", err);
-      showFatalError("Could not display habits. Open the Habits tab, tap Reset, then reload. If it persists, clear Safari website data for mathoose.github.io.");
+      showFatalError("Could not display habits. Open Settings (gear), tap Reset, then reload. If it persists, clear Safari website data for mathoose.github.io.");
     }
   }
+
+  let habitEditReturnScroll = null;
+  function restoreHabitsScroll(y) {
+    if (y == null) return;
+    setTimeout(function () { window.scrollTo(0, y); }, 80);
+  }
+  function moveHabitInCategory(habitId, dir) {
+    const idx = state.habits.findIndex(function (h) { return h.id === habitId; });
+    if (idx < 0) return false;
+    const cat = state.habits[idx].category;
+    let j = idx + dir;
+    while (j >= 0 && j < state.habits.length && state.habits[j].category !== cat) j += dir;
+    if (j < 0 || j >= state.habits.length) return false;
+    const tmp = state.habits[idx]; state.habits[idx] = state.habits[j]; state.habits[j] = tmp;
+    return save();
+  }
+  document.addEventListener("hj-open-habit", function (e) {
+    habitEditReturnScroll = window.scrollY;
+    openHabitEdit(e.detail && e.detail.id);
+  });
+  document.addEventListener("hj-toggle-hidden", function (e) {
+    const y = window.scrollY;
+    const habit = state.habits.find(function (h) { return h.id === (e.detail && e.detail.id); });
+    if (!habit) return;
+    setHabitHidden(habit.id, !habit.hidden);
+    restoreHabitsScroll(y);
+  });
+  document.addEventListener("hj-reorder", function (e) {
+    const y = window.scrollY;
+    if (moveHabitInCategory(e.detail && e.detail.id, (e.detail && e.detail.dir) || 1)) render();
+    restoreHabitsScroll(y);
+  });
+  document.addEventListener("hj-set-step", function (e) {
+    const habit = state.habits.find(function (h) { return h.id === (e.detail && e.detail.id); });
+    if (!habit) return;
+    habit.step = Math.max(1, parseInt(e.detail.step, 10) || 1);
+    save();
+  });
 
   function bindPlotSettings() {
     const openBtn = document.getElementById("appSettingsBtn");
@@ -11874,14 +11921,14 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
         if ((!lastExport || Date.now() - lastExport > 14 * 86400000) && (!lastTip || Date.now() - lastTip > 7 * 86400000)) {
           localStorage.setItem("habit-journal-export-tip", String(Date.now()));
           setTimeout(function () {
-            toast("Tip: Data tab → Export backup for an extra copy");
+            toast("Tip: Settings (gear) → Export backup for an extra copy");
           }, 1200);
         }
       } catch (e) { /* ok */ }
     }
   } catch (err) {
     console.error("Habit Journal startup error:", err);
-    showFatalError("Could not start Habit Journal. Open the Data tab, tap Reset, then reload the page.");
+    showFatalError("Could not start Habit Journal. Open Settings (gear), tap Reset, then reload the page.");
   }
 })();
   </script>
@@ -11912,21 +11959,21 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
    head.onclick=function(){collapsed[cat.id]=!collapsed[cat.id];localStorage.setItem("habit-collapsed-cats",JSON.stringify(collapsed));renderBase(panel)};
    sec.appendChild(head);
    if(!collapsed[cat.id]) s.habits.filter(function(x){return x.category===cat.id}).forEach(function(habit){
-    var row=document.createElement("div"); row.draggable=true; row.dataset.habit=habit.id;
+    var row=document.createElement("div"); row.dataset.habit=habit.id;
     row.style.cssText="display:flex;align-items:center;gap:6px;padding:3px 5px;border:1px solid #232936;border-radius:4px;margin:2px 0;"+(habit.hidden?"opacity:.45":"");
     var filledV=function(v){return habit.type==="yesno"?v>=1:habit.type==="number"?(typeof v==="number"&&v>=0):v>0;};
     var last=null;Object.keys(s.cells||{}).forEach(function(k){if(k.indexOf(habit.id+"-")===0&&filledV(s.cells[k])){var dt=k.slice(habit.id.length+1);if(!last||dt>last)last=dt;}});
     var dsl=last?Math.round((new Date().setHours(0,0,0,0)-new Date(last+"T00:00:00"))/864e5):null;
     var streak=0;if(dsl===0){var cur=new Date();cur.setHours(0,0,0,0);for(var g=0;g<4000;g++){var iso=cur.getFullYear()+"-"+String(cur.getMonth()+1).padStart(2,"0")+"-"+String(cur.getDate()).padStart(2,"0");if(!filledV((s.cells||{})[habit.id+"-"+iso]))break;streak++;cur.setDate(cur.getDate()-1);}}
     var dslTxt=dsl==null?"🧊🧊🧊🧊 —":dsl===0?"🔥".repeat(streak>=50?5:streak>=25?4:streak>=10?3:streak>=5?2:1)+" "+streak+"d":dsl===1?"":"🧊".repeat(dsl>=10?4:dsl>=7?3:dsl>=4?2:1)+" "+dsl+"d";
-    row.innerHTML='<span title="Drag to category" style="cursor:grab">≡</span><span style="flex:1;font-size:.85rem">'+esc(habit.name)+' <small style="opacity:.65">'+dslTxt+'</small></span><label style="font-size:.65rem">step <input type="number" min="1" value="'+(habit.step||1)+'" style="width:44px"></label><button aria-label="Hide or unhide" style="font-size:1rem;background:none;border:0">'+(habit.hidden?"🙈":"👁️")+'</button>';
-    row.querySelector("input").onchange=function(e){var st=load(),t=st.habits.find(function(x){return x.id===habit.id});t.step=Math.max(1,parseInt(e.target.value)||1);save(st);};
-    row.querySelector("button").onclick=function(){var st=load(),t=st.habits.find(function(x){return x.id===habit.id});t.hidden=!t.hidden;save(st);location.reload();};
-    row.ondragstart=function(e){e.dataTransfer.setData("text/plain",habit.id)};
+    row.innerHTML='<button data-open style="flex:1;text-align:left;font-size:.85rem;background:none;border:0;color:inherit;padding:2px 0;cursor:pointer">'+esc(habit.name)+' <small style="opacity:.65">'+dslTxt+'</small></button><button data-up aria-label="Move up" style="background:none;border:0;color:inherit">↑</button><button data-down aria-label="Move down" style="background:none;border:0;color:inherit">↓</button><label style="font-size:.65rem">step <input type="number" min="1" value="'+(habit.step||1)+'" style="width:44px"></label><button data-eye aria-label="Hide or unhide" style="font-size:1rem;background:none;border:0">'+(habit.hidden?"🙈":"👁️")+'</button>';
+    row.querySelector("[data-open]").onclick=function(){document.dispatchEvent(new CustomEvent("hj-open-habit",{detail:{id:habit.id}}));};
+    row.querySelector("[data-eye]").onclick=function(){document.dispatchEvent(new CustomEvent("hj-toggle-hidden",{detail:{id:habit.id}}));};
+    row.querySelector("[data-up]").onclick=function(){document.dispatchEvent(new CustomEvent("hj-reorder",{detail:{id:habit.id,dir:-1}}));};
+    row.querySelector("[data-down]").onclick=function(){document.dispatchEvent(new CustomEvent("hj-reorder",{detail:{id:habit.id,dir:1}}));};
+    row.querySelector("input").onchange=function(e){document.dispatchEvent(new CustomEvent("hj-set-step",{detail:{id:habit.id,step:e.target.value}}));};
     sec.appendChild(row);
    });
-   sec.ondragover=function(e){e.preventDefault()};
-   sec.ondrop=function(e){e.preventDefault();var id=e.dataTransfer.getData("text/plain"),st=load(),t=st.habits.find(function(x){return x.id===id});if(t){t.category=cat.id;save(st);location.reload();}};
    list.appendChild(sec);
   });
  }

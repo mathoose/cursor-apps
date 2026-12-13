@@ -5,8 +5,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v94"));
-assert.ok(html.includes('"v94 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v95"));
+assert.ok(html.includes('"v95 · Dec 13, 2026"'));
 assert.ok(html.includes("tile-ice-4"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -77,3 +77,41 @@ for (const w of [390, 320]) {
   assert.ok(metaW < tile, `meta fits tile at ${w}: ${metaW} < ${tile}`);
 }
 console.log("habit-journal v94 smoke ok");
+
+// v95: merged tabs — 4 tabs, no old Habits tab, manage lives in gear settings
+assert.equal((html.match(/data-tab=/g) || []).length, 4, "4 tabs");
+assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
+for (const t of ["today", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
+assert.ok(html.includes("build: habit-journal-v95") && html.includes('"v95 · Dec 13, 2026"'));
+const settingsAt = html.indexOf('id="plotSettingsSheet"');
+const manageAt = html.indexOf('id="panelHabits"');
+assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
+assert.ok(html.includes("Manage habits"));
+// unique old-tab functions still present in renderHabits
+for (const s of ["Export backup", "Import backup", "Color schemes", "Danger zone", "newHabitName", "newHabitDailyWhen", "habitsCatToggle", "renderLayoutToggleHtml"])
+  assert.ok(html.includes(s), "kept: " + s);
+// eye/monkey in place: no reload anywhere, bridge events, scroll restore
+assert.ok(!html.includes("location.reload"), "no reload jumps");
+assert.ok(html.includes("hj-toggle-hidden") && html.includes("restoreHabitsScroll"));
+assert.ok(!html.includes("draggable=true") && !html.includes("ondragstart"), "drag removed");
+// tap row opens detail; detail has category/daily/favorite/step/goal/unit/skip/hide/spark + reorder
+assert.ok(html.includes("hj-open-habit") && html.includes("data-open"));
+for (const s of ["habitEditCategory", "habitEditNewCategory", "habitEditDailyWhen", "habitEditFav",
+  "habitEditStep", "habitEditGoal", "habitEditUnit", "habitEditExcludeDays", "habitEditHide",
+  "habitEditSpark", "habitEditRecentLog", "habitEditMoveUp", "habitEditMoveDown", "hj-reorder"])
+  assert.ok(html.includes(s), "detail: " + s);
+// moveHabitInCategory logic: swaps within category only
+const mStart = html.indexOf("function moveHabitInCategory");
+const mEnd = html.indexOf("document.addEventListener(\"hj-open-habit\"");
+const mState = { habits: [
+  { id: "a", category: "fitness" }, { id: "x", category: "health" },
+  { id: "b", category: "fitness" }, { id: "c", category: "fitness" },
+]};
+const move = new Function("state", "save", html.slice(mStart, mEnd) + "; return moveHabitInCategory;")(mState, () => true);
+assert.equal(move("b", -1), true);
+assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "a", "c"]);
+assert.equal(move("b", -1), false, "top of category stays");
+assert.equal(move("c", 1), false, "bottom stays");
+assert.equal(move("a", 1), true);
+assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
+console.log("habit-journal v95 smoke ok");
