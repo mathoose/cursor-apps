@@ -43,7 +43,7 @@ assert(handlers.keydown,'esc handler');
 // navigation traps: expand close fixed + backdrop + esc in source/css
 assert(src.includes('data-act="chart-close"')&&src.includes('closeExpand'),'close expand');
 assert(css.includes('.chart-close{position:sticky'),'fixed close');
-assert(html.includes('habits-2-v6')&&html.includes('?v=6'),'version bump'); assert(html.includes('data-view="daily"'),'daily tab');
+assert(html.includes('habits-2-v7')&&html.includes('?v=7'),'version bump'); assert(html.includes('data-view="daily"'),'daily tab');
 console.log('smoke ok: points',pts.length,'span',Math.min(...pts),'-',Math.max(...pts),'ylabels',ylabels.join(','));
 
 // v3: stacked % bars (each series % of own high, then stacked -> axis >100, scrub % + raw)
@@ -163,3 +163,17 @@ assert(css.includes('.nm-edit'),'nm-edit css');
 H.updateHabitConfig('pu',{pinned:false});
 assert(st.journal.habits.find(h=>h.id==='pu').pinned===false,'unfavorite');
 console.log('v6 ok: daily tap-name settings, favorite overlay + stars');
+
+// v7 custom plot pinning: preset instant-pin dedupe + Bento card; pin bar visible in builder
+const plotsBefore=st.plots.length;
+const p1=H.pinPreset('Steps + Push-ups %',['steps','pu']);
+assert(p1.pinned===true&&st.plots.length===plotsBefore+1,'preset pins new');
+const p2=H.pinPreset('Steps + Push-ups %',['steps','pu']);
+assert(p2.id===p1.id&&st.plots.length===plotsBefore+1,'preset dedupe');
+const bento2=H.bentoHtml();
+assert(bento2.includes('id="pinned-'+p1.id+'"')&&bento2.includes('Steps + Push-ups %'),'pinned card in Bento');
+assert(bento2.includes('📌')&&bento2.includes('tap = pin to Bento'),'pin affordance');
+assert(src.includes('📌 Save &amp; pin to Bento')&&src.includes('data-act="save-plot"'),'prominent pin bar');
+assert(src.includes('goBentoPinned')&&src.includes('Pin to Bento'),'pin navigates/labels');
+assert(css.includes('.pin-bar')&&css.includes('.just-pinned'),'pin css');
+console.log('v7 ok: preset instant pin, dedupe, Bento card');

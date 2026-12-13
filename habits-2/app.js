@@ -111,7 +111,8 @@
     editHabitId: "",
     editCell: null,
     pad: null,
-    promptWhen: ""
+    promptWhen: "",
+    justPinned: ""
   };
   var indexToken = 1;
   var indexSeen = 0;
@@ -1612,9 +1613,10 @@
     html += designTileHtml();
     var pinnedPlots = store.plots.filter(function (p) { return p.pinned; });
     pinnedPlots.forEach(function (p, pi) {
-      html += '<article class="tile mini-tile" data-act="chart-expand" data-key="' + esc(p.id) + '" role="button" tabindex="0" aria-label="Expand ' + esc(p.name) + '">' +
+      html += '<article class="tile mini-tile' + (ui.justPinned === p.id ? " just-pinned" : "") + '" id="pinned-' + esc(p.id) + '" data-act="chart-expand" data-key="' + esc(p.id) + '" role="button" tabindex="0" aria-label="Expand ' + esc(p.name) + '">' +
         '<div class="tile-head"><h3>' + esc(p.name) + '</h3><span class="s">' + esc(CHART_LABEL[p.chart] || p.chart) + (p.scale === "pct" ? " · %" : "") + '</span><span class="expand-ic">⛶</span></div>' +
         chartHtml(p, true) +
+        '<div class="meta"><b>📌</b><span>' + esc(resolvePlotHabits(p).map(function (h) { return h.name; }).join(" + ") || "Custom") + '</span><span>' + esc(rangeLabel(effectiveRange(p))) + '</span></div>' +
         '<div class="card-acts mini-acts">' +
         '<button type="button" data-act="edit" data-id="' + esc(p.id) + '">Edit</button>' +
         '<button type="button" data-act="move-pinned" data-id="' + esc(p.id) + '" data-dir="-1"' + (pi === 0 ? " disabled" : "") + '>↑</button>' +
@@ -1653,10 +1655,10 @@
     var squats = findHabitByName(["squats", "squat"]);
     var push = findHabitByName(["push-ups", "push ups", "pushups", "push-up"]);
     var steps = findHabitByName(["steps", "step"]);
-    var html = '<article class="tile w2 design-tile"><div class="tile-head"><h3>Design a mini plot</h3><span class="s">pin it here</span></div>' +
+    var html = '<article class="tile w2 design-tile"><div class="tile-head"><h3>Design a mini plot</h3><span class="s">tap = pin to Bento</span></div>' +
       '<div class="card-acts">';
-    if (squats && push) html += '<button type="button" data-act="preset-plot" data-a="' + esc(squats.id) + '" data-b="' + esc(push.id) + '" data-name="Squats + Push-ups %">Squats + Push-ups · stacked %</button>';
-    if (steps && push) html += '<button type="button" data-act="preset-plot" data-a="' + esc(steps.id) + '" data-b="' + esc(push.id) + '" data-name="Steps + Push-ups %">Steps + Push-ups · stacked %</button>';
+    if (squats && push) html += '<button type="button" data-act="preset-plot" data-a="' + esc(squats.id) + '" data-b="' + esc(push.id) + '" data-name="Squats + Push-ups %">📌 Squats + Push-ups · stacked %</button>';
+    if (steps && push) html += '<button type="button" data-act="preset-plot" data-a="' + esc(steps.id) + '" data-b="' + esc(push.id) + '" data-name="Steps + Push-ups %">📌 Steps + Push-ups · stacked %</button>';
     html += '<button type="button" data-act="design-plot">+ Any habits / bars / %</button></div></article>';
     return html;
   }
@@ -1969,7 +1971,7 @@
     html += '<label><input type="checkbox" name="compare"' + (draft.compare ? " checked" : "") + "> Compare previous</label>";
     html += '<label><input type="checkbox" name="stacked"' + (draft.stacked ? " checked" : "") + "> Stacked</label>";
     html += '<label>Goal <input name="goal" type="number" inputmode="decimal" step="any" value="' + esc(draft.goal === 0 || draft.goal ? draft.goal : "") + '"></label></div>';
-    html += '<div class="form-actions"><button type="submit" class="solid-btn">' + (ui.editingId ? "Update plot" : "Save plot") + '</button><button type="button" class="text-btn" data-act="save-pin">Save + pin mini</button><button type="button" class="text-btn" data-act="new-plot">New</button></div>';
+    html += '<div class="form-actions pin-actions"><button type="button" class="solid-btn pin-btn" data-act="save-pin">📌 Save &amp; pin to Bento</button><button type="submit" class="text-btn">' + (ui.editingId ? "Update only" : "Save only") + '</button><button type="button" class="text-btn" data-act="new-plot">New</button></div>';
     html += '</form><div class="plot-stage tile" id="plotPreview"></div></div>';
     return html;
   }
@@ -2009,7 +2011,9 @@
     if (!host) return;
     var draft = readDraftFromForm();
     var plot = sanitizePlot(draft);
-    host.innerHTML = "<h3>Preview</h3>" + chartHtml(plot, false);
+    host.innerHTML = "<h3>Preview</h3>" + chartHtml(plot, false) +
+      '<div class="pin-bar"><button type="button" class="solid-btn pin-btn" data-act="save-pin">📌 Save &amp; pin to Bento</button>' +
+      '<button type="button" class="text-btn" data-act="save-plot">Save only</button></div>';
   }
   function mineHtml() {
     if (!store.plots.length) return '<p class="hint">No saved plots yet. Build one and it stays on this phone.</p>';
@@ -2020,7 +2024,7 @@
         chartHtml(p, true) +
         '<div class="card-acts">' +
         '<button type="button" data-act="chart-expand" data-key="' + esc(p.id) + '">Expand</button>' +
-        '<button type="button" data-act="pin" data-id="' + esc(p.id) + '"' + (p.pinned ? ' class="is-on"' : "") + ">" + (p.pinned ? "Pinned" : "Pin") + "</button>" +
+        '<button type="button" data-act="pin" data-id="' + esc(p.id) + '"' + (p.pinned ? ' class="is-on"' : "") + ">" + (p.pinned ? "📌 Pinned · Unpin" : "📌 Pin to Bento") + "</button>" +
         '<button type="button" data-act="edit" data-id="' + esc(p.id) + '">Edit</button>' +
         '<button type="button" data-act="dup" data-id="' + esc(p.id) + '">Duplicate</button>' +
         '<button type="button" data-act="move" data-id="' + esc(p.id) + '" data-dir="-1"' + (i === 0 ? " disabled" : "") + ">Up</button>" +
@@ -2207,13 +2211,20 @@
     a.remove();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
+  function goBentoPinned(plot) {
+    ui.justPinned = plot.id;
+    ui.view = "bento"; store.settings.view = "bento"; persist(); render();
+    var card = document.getElementById("pinned-" + plot.id);
+    if (card && card.scrollIntoView) card.scrollIntoView({ block: "center" });
+    toast("📌 Pinned \u201c" + plot.name + "\u201d to Bento");
+  }
   function savePlotFromForm(pinIt) {
     var draft = readDraftFromForm();
-    if (!String(draft.name || "").trim()) { toast("Name the plot"); return; }
+    if (!String(draft.name || "").trim()) { toast("Name the plot"); return null; }
     var plot = sanitizePlot(draft);
     var habits = resolvePlotHabits(plot);
-    if (plot.chart === "scatter" && habits.length < 2) { toast("Scatter needs two habits"); return; }
-    if (!habits.length) { toast("Pick a habit or a category"); return; }
+    if (plot.chart === "scatter" && habits.length < 2) { toast("Scatter needs two habits"); return null; }
+    if (!habits.length) { toast("Pick a habit or a category"); return null; }
     if (ui.editingId) {
       var at = -1;
       store.plots.forEach(function (p, i) { if (p.id === ui.editingId) at = i; });
@@ -2231,9 +2242,20 @@
     }
     if (store.plots.length > 40) store.plots = store.plots.slice(store.plots.length - 40);
     persist();
-    toast(pinIt ? "Pinned to Bento" : "Saved");
+    if (pinIt) { goBentoPinned(plot); return plot; }
+    toast("Saved \u2014 find it in My plots");
     var btn = document.querySelector("#plotForm button[type=submit]");
-    if (btn) btn.textContent = "Update plot";
+    if (btn) btn.textContent = "Update only";
+    return plot;
+  }
+  function pinPreset(name, habitIds) {
+    var existing = null;
+    store.plots.forEach(function (p) {
+      if (p.name === name && p.chart === "stacked-bar" && (p.habitIds || []).join(",") === habitIds.join(",")) existing = p;
+    });
+    if (existing) { existing.pinned = true; persist(); goBentoPinned(existing); return existing; }
+    var plot = sanitizePlot({ name: name, habitIds: habitIds, chart: "stacked-bar", stacked: true, scale: "pct", agg: "avg", range: "global", pinned: true });
+    store.plots.push(plot); persist(); goBentoPinned(plot); return plot;
   }
   function plotForKey(key) {
     if (key === "draft") return sanitizePlot(ui.draft || blankDraft());
@@ -2546,15 +2568,11 @@
       return;
     }
     if (act === "preset-plot") {
-      ui.editingId = null;
-      ui.draft = Object.assign(blankDraft(), {
-        name: t.getAttribute("data-name") || "Mini plot",
-        habitIds: [t.getAttribute("data-a"), t.getAttribute("data-b")].filter(Boolean),
-        chart: "stacked-bar", stacked: true, scale: "pct", agg: "avg", ma5: false
-      });
-      ui.view = "plots"; ui.plotPane = "build"; store.settings.view = "plots"; persist(); render();
+      pinPreset(t.getAttribute("data-name") || "Mini plot",
+        [t.getAttribute("data-a"), t.getAttribute("data-b")].filter(Boolean));
       return;
     }
+    if (act === "save-plot") { savePlotFromForm(false); return; }
     if (act === "save-pin") { savePlotFromForm(true); return; }
     if (act === "move-pinned") {
       var mpId = t.getAttribute("data-id");
@@ -2575,7 +2593,10 @@
       if (!plot) return;
       plot.pinned = !plot.pinned;
       persist();
+      if (plot.pinned && ui.view !== "bento") { goBentoPinned(plot); return; }
+      ui.justPinned = plot.pinned ? plot.id : "";
       renderMain({ keepScroll: true });
+      toast(plot.pinned ? "📌 Pinned to Bento" : "Unpinned");
       return;
     }
     if (act === "edit") {
@@ -2753,6 +2774,9 @@
     chartHtml: chartHtml,
     sanitizePlot: sanitizePlot,
     bentoHtml: bentoHtml,
+    pinPreset: pinPreset,
+    builderHtml: builderHtml,
+    mineHtml: mineHtml,
     dailyHtml: dailyHtml,
     rowsHtml: rowsHtml,
     boundsFor: boundsFor,

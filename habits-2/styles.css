@@ -604,3 +604,8 @@ body.no-data main {
 /* v6 tap-name settings */
 .drow .nm-edit{background:none;border:0;padding:2px 0;font:inherit;color:inherit;text-align:left;cursor:pointer;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .drow .nm-edit:active{text-decoration:underline}
+.pin-bar{display:flex;gap:6px;margin-top:6px;position:sticky;bottom:6px;z-index:3}
+.pin-bar .pin-btn{flex:1;min-height:44px;font-size:15px}
+.pin-bar .text-btn{min-height:44px}
+.pin-actions .pin-btn{flex:1;min-height:44px}
+.mini-tile.just-pinned{outline:3px solid var(--accent);outline-offset:-3px}
