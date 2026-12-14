@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-13T09:42:00-05:00",
+  "checked": "2026-12-14T07:08:33-05:00",
   "accounts": [
     {
       "source": "libby",
@@ -28,7 +28,7 @@
       "author": "Michael Parenti",
       "libbyId": "6787035",
       "due": "2026-12-27",
-      "percent": 2
+      "percent": 7
     },
     {
       "source": "libby",
@@ -49,7 +49,7 @@
       "title": "The Jakarta Method",
       "author": "Vincent Bevins",
       "libbyId": "5284337",
-      "position": 22,
+      "position": 20,
       "waitWeeks": 6,
       "waitLabel": "~6 wk",
       "placed": "2026-12-04"
@@ -66,6 +66,19 @@
       "waitWeeks": 14,
       "waitLabel": "~14 wk",
       "placed": "2026-12-03"
+    },
+    {
+      "source": "libby",
+      "account": "freelibrary",
+      "status": "waiting",
+      "format": "audiobook",
+      "title": "End Times Fascism",
+      "author": "Naomi Klein",
+      "libbyId": "12771010",
+      "position": 133,
+      "waitWeeks": 18,
+      "waitLabel": "~18 wk",
+      "placed": "2026-12-13"
     }
   ]
 }
