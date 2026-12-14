@@ -24,5 +24,5 @@ assert(/\.bento \.tile\{padding:2px\}/.test(css),"card padding 2px");
 assert(css.includes("grid-auto-rows:96px"),"arrange unit rows intact");
 assert(app.includes("arrangeActsHtml"),"arrange controls intact");
 // version alignment
-assert(idx.includes("habits-2-v15")&&idx.includes("styles.css?v=15")&&idx.includes("app.js?v=15"),"v15 aligned");
+assert(idx.includes("habits-2-v16")&&idx.includes("styles.css?v=16")&&idx.includes("app.js?v=16"),"v16 aligned");
 console.log("bento-tight ok");

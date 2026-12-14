@@ -1093,7 +1093,9 @@
       poly.push(pt);
     });
     poly.push(w + "," + h);
-    return '<svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polygon points="' + poly.join(" ") + '" fill="' + esc(color) + '" opacity="0.2"/><polyline points="' + line.join(" ") + '" fill="none" stroke="' + esc(color) + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>';
+    var realMax = Math.max.apply(null, vals.concat([0]));
+    return '<span class="spark-wrap"><svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polygon points="' + poly.join(" ") + '" fill="' + esc(color) + '" opacity="0.2"/><polyline points="' + line.join(" ") + '" fill="none" stroke="' + esc(color) + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>' +
+      '<span class="y-lab y-max">' + esc(formatNum(realMax)) + '</span><span class="y-lab y-mid">' + esc(formatNum(realMax / 2)) + "</span></span>";
   }
 
   function fmtShort(d) { return MON[d.getMonth()] + " " + d.getDate(); }
@@ -1464,7 +1466,12 @@
       });
     }
     svg += "</svg>";
-    if (mini) return svg;
+    if (mini) {
+      var yUnit = agg === "pct" ? "%" : "";
+      return '<div class="mini-chart-wrap">' + svg +
+        '<span class="y-lab y-max">' + esc(formatNum(yMax) + yUnit) + '</span>' +
+        '<span class="y-lab y-mid">' + esc(formatNum(yMax / 2) + yUnit) + "</span></div>";
+    }
     var scrub = {
       labels: buckets.map(function (b) { return b.label; }),
       padL: padL, plotW: plotW, W: W, bar: draw === "bar", pct: agg === "pct",
@@ -1927,13 +1934,15 @@
     if (!ui.ynExpanded && open.length) {
       var iso = isoOf(TODAY);
       var html = '<article class="tile yesno-tile yn-open" data-card="tile:yesno-open">' +
-        '<div class="tile-head"><h3>Open daily</h3><span class="s">' + open.length + ' still open · tap box · hold = N/A</span>' +
-        '<button type="button" class="yn-expand-btn" data-act="yn-expand" aria-expanded="false">7 days ▸</button></div><div class="yn-rows">';
+        '<div class="yn-strip-head"><h3>Open daily</h3><span class="s">' + open.length + ' open · tap · hold = N/A</span>' +
+        '<button type="button" class="yn-expand-btn" data-act="yn-expand" aria-expanded="false">7 days \u25b8</button></div><div class="yn-strip" role="list" aria-label="Open daily habits">';
       open.forEach(function (h) {
-        html += '<div class="yn-open-row"><button type="button" class="yn-name" data-act="chart-expand" data-key="habit:' + esc(h.id) + '">' +
+        html += '<div class="yn-strip-tile" role="listitem" style="--yn:' + esc(habitColor(h)) + '">' +
+          '<button type="button" class="yn-strip-name" data-act="chart-expand" data-key="habit:' + esc(h.id) + '" aria-label="Expand ' + esc(h.name) + '">' +
           '<i class="dot" style="background:' + esc(habitColor(h)) + '"></i><span>' + esc(h.name) + "</span></button>" +
-          flameLabel(currentStreak(h)) +
-          '<button type="button" class="yn-box is-none is-today yn-today-box" data-act="yn-toggle" data-id="' + esc(h.id) + '" data-iso="' + iso + '" aria-label="' + esc(h.name + " today: unlogged, hold for N/A") + '"></button></div>';
+          '<div class="yn-strip-foot">' + flameLabel(currentStreak(h)) +
+          '<button type="button" class="yn-box is-none is-today yn-strip-box" data-act="yn-toggle" data-id="' + esc(h.id) + '" data-iso="' + iso + '"' +
+          (ui.arranging ? " disabled" : "") + ' aria-label="' + esc(h.name + " today: unlogged, hold for N/A") + '"></button></div></div>';
       });
       return html + "</div></article>";
     }

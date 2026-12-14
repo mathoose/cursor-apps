@@ -1,6 +1,19 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "entries": [
+    {
+      "date": "2026-12-14",
+      "title": "Habits 2.0 v16: Open daily strip, square corners, mini y labels",
+      "project": "habits-2",
+      "tags": [
+        "app",
+        "habits-2"
+      ],
+      "status": "v16",
+      "summary": "Open daily is now one square-tall side-scroll strip (68px tiles, tap cycle, hold=N/A, resolved leave, all-cleared thin green bar, 7-days expand) instead of a 13-row list; Bento plot cards back to square-ish 7px corners; mini plots show tiny max + mid y-axis labels (max%/mid% on pinned %) with no width loss.",
+      "link": "https://mathoose.github.io/cursor-apps/habits-2/",
+      "icon": "habits-2/app-icon.png"
+    },
     {
       "date": "2026-12-13",
       "title": "Habit Journal v102: Daily side-scroll strip",

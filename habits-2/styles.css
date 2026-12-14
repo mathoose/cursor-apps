@@ -706,3 +706,26 @@ main{padding:2px}
 .mini-tile svg.chart{width:100%}
 .mini-tile .chart-legend{gap:1px 6px;margin-top:0;font-size:9px;line-height:1.15}
 .plot-desc{margin:0 0 2px;color:var(--muted);font-size:11px;font-weight:650}
+
+/* v16: open-daily side-scroll strip, square-ish bento corners, mini y labels */
+.bento .tile{border-radius:7px}
+.yn-open{padding:2px}
+.yn-strip-head{display:flex;align-items:center;gap:5px;min-height:18px;padding:0 2px}
+.yn-strip-head h3{margin:0;font-size:12px}
+.yn-strip-head .s{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.yn-strip{display:flex;gap:3px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px}
+.yn-strip::-webkit-scrollbar{display:none}
+.yn-strip-tile{flex:0 0 68px;width:68px;height:68px;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:space-between;padding:3px;border:1px solid var(--border);border-top:3px solid var(--yn,var(--accent));border-radius:7px;background:var(--surface)}
+.yn-strip-name{display:flex;align-items:flex-start;gap:3px;min-width:0;background:none;border:0;padding:0;font:inherit;text-align:left;cursor:pointer;color:inherit}
+.yn-strip-name .dot{width:7px;height:7px;margin-top:2px}
+.yn-strip-name span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10px;font-weight:700;line-height:1.12}
+.yn-strip-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:2px}
+.yn-strip-foot .yn-streak{font-size:9px;text-align:left}
+.yn-strip-box{flex:none;width:28px;height:28px}
+.spark-wrap{position:relative;display:block}
+.mini-chart-wrap{position:relative;flex:1 1 auto;display:flex;min-height:0;width:100%}
+.mini-chart-wrap svg.chart{flex:1 1 auto}
+.y-lab{position:absolute;left:2px;z-index:2;font-size:8px;font-weight:750;line-height:1;color:var(--muted);pointer-events:none;text-shadow:0 0 3px var(--surface),0 0 3px var(--surface),0 0 3px var(--surface)}
+.y-max{top:1px}
+.y-mid{top:51%;transform:translateY(-100%)}
+.spark-wrap .y-mid{top:50%}
