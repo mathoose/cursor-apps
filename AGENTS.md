@@ -4,6 +4,35 @@
 
 Top and bottom bars must never cover app content/context. Every app: back-to-main-page control, Export, and visible version always accessible and never overlapping content, sheets, or each other; content gets safe padding/clearance for fixed bars, and tests assert no covered buttons at phone widths (320/390px) in every state (sheet open/closed, popups). Minimal empty space: captions beside titles, grids fill full width, squeeze rows/bars/cards by default, never overlap/clip, no round bubbles.
 
+## White-page prevention (Printer Live v17, 2026-12-13) — read before shipping any app
+
+Printer Live opened to a white page on Mattheus's phone while every asset
+returned 200 and logic tests passed: ten parser-blocking scripts (a CDN
+script plus a 154KB shared backup script) sat before first paint, there was
+no static fallback, and several `localStorage` reads trusted parsed JSON to
+be the right shape (`localUpdates().map` threw on a non-array). A throw or a
+slow script therefore blanked the whole app with no error and no escape.
+
+Rules for every app update:
+
+- **First paint never waits on JS.** Inline critical CSS (background, ink)
+  and a visible boot fallback with a Reload button in the static HTML;
+  hide it only when the app actually boots. Defer every `src` script
+  (CDN included) so a slow/failed script cannot white-screen the page.
+- **Capture boot errors** (`window` error listener + timeout) and surface
+  them in the fallback instead of failing silently.
+- **Never trust stored shape.** `JSON.parse` success is not a type check:
+  guard arrays/objects/entries from `localStorage` before `.map`/`.filter`.
+- **Isolate sections.** One view's paint throw must not blank siblings;
+  wrap render/paint entry points and leave a visible message in that section.
+- **Boot smoke with a real DOM host** before shipping: load the page's
+  scripts in order against the real HTML (jsdom or browser), with empty
+  storage, corrupt/legacy storage shapes, and offline data; assert the
+  header/first card actually rendered and no script threw. String-matching
+  smoke tests alone missed this class twice (Style Lab v19/v25, Printer v17).
+- **Align version signals** (build comment, cache-bust `?v=`, registry)
+  and fetch every asset URL the new index references, asserting 200.
+
 ## Merge your own pull request
 
 After you open or update a cursor-apps pull request, squash-merge it yourself. Do not ask Mattheus to merge.

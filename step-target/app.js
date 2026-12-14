@@ -2,6 +2,13 @@
   "use strict";
 
   var C = window.StepTargetCalc;
+  if (!C) {
+    var bootMsg = document.getElementById("boot-msg");
+    if (bootMsg) bootMsg.textContent = "Steps could not load its calculator. Reload to try again.";
+    var bootReload = document.getElementById("boot-reload");
+    if (bootReload) bootReload.hidden = false;
+    return;
+  }
   var STORAGE_KEY = "step-target-v1";
   var APP_ID = "step-target";
   var EXPORT_FORMAT = "step-target";
@@ -34,11 +41,11 @@
 
   function sanitize(raw) {
     var fallback = defaultState();
-    if (!raw || typeof raw !== "object") return fallback;
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return fallback;
     var period = raw.period === "week" || raw.period === "month" || raw.period === "year" ? raw.period : fallback.period;
     var asOf = C.isRealISO(raw.asOf) ? raw.asOf : fallback.asOf;
-    var hasBaselines = !!(raw.baselines && typeof raw.baselines === "object");
-    var hasTargets = !!(raw.targets && typeof raw.targets === "object");
+    var hasBaselines = !!(raw.baselines && typeof raw.baselines === "object" && !Array.isArray(raw.baselines));
+    var hasTargets = !!(raw.targets && typeof raw.targets === "object" && !Array.isArray(raw.targets));
     var baselines = {
       week: hasBaselines ? C.cleanSteps(raw.baselines.week) : fallback.baselines.week,
       month: hasBaselines ? C.cleanSteps(raw.baselines.month) : fallback.baselines.month,
@@ -50,7 +57,7 @@
       year: hasTargets ? C.cleanSteps(raw.targets.year) : fallback.targets.year,
     };
     var days = {};
-    if (raw.days && typeof raw.days === "object") {
+    if (raw.days && typeof raw.days === "object" && !Array.isArray(raw.days)) {
       Object.keys(raw.days).forEach(function (key) {
         if (!C.isRealISO(key)) return;
         var steps = C.cleanSteps(raw.days[key]);
@@ -1129,13 +1136,11 @@
 
   function render() {
     var result = C.compute(activeInput());
-    renderPeriods();
-    renderToday(result);
-    renderHero(result);
-    renderStats(result);
-    renderExplain();
-    renderCalendar(result);
-    if (els.dayDialog.open && editingISO) renderStory();
+    [function () { renderPeriods(); }, function () { renderToday(result); },
+     function () { renderHero(result); }, function () { renderStats(result); },
+     function () { renderExplain(); }, function () { renderCalendar(result); },
+     function () { if (els.dayDialog.open && editingISO) renderStory(); }
+    ].forEach(function (section) { try { section(); } catch (e) { /* one section must not blank the app */ } });
   }
 
   function setError(node, message) {
@@ -1443,7 +1448,13 @@
     });
     if (storageBlocked) toast("Saved steps could not be read, so they were left untouched");
     render();
+    var fb = document.getElementById("boot-fallback"); if (fb) fb.hidden = true;
   }
 
-  init();
+  try { init(); } catch (e) {
+    var bootMsg2 = document.getElementById("boot-msg");
+    if (bootMsg2) bootMsg2.textContent = "Steps hit an error loading: " + (e && e.message ? e.message : e);
+    var bootReload2 = document.getElementById("boot-reload");
+    if (bootReload2) bootReload2.hidden = false;
+  }
 })();

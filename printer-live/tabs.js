@@ -27,4 +27,5 @@
   var hash = (location.hash || "").replace("#", "");
   if (hash === "ready" || hash === "drawer" || hash === "live") show(hash);
   window.PrinterTabs = { show: show };
+  if (window.__printerBooted) window.__printerBooted();
 })();

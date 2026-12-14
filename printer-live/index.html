@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Live Printers</title>
-  <!-- build: printer-live-v16 -->
+  <!-- build: printer-live-v17 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Printers" />
@@ -12,10 +12,34 @@
   <meta name="theme-color" content="#05070d" />
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
-  <link rel="stylesheet" href="../apps-shell.css?v=16" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <style>
+    html,body{margin:0;background:#05070d;color:#e8f7fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    #boot-fallback{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#05070d;text-align:center;padding:24px}
+    #boot-fallback[hidden]{display:none}
+    #boot-fallback h1{margin:0;font-size:1.3rem;letter-spacing:.08em}
+    #boot-fallback p{margin:0;color:#93aebc;font-size:.85rem;max-width:320px}
+    #boot-fallback button{min-height:40px;padding:8px 18px;border-radius:4px;border:1px solid #3ef0ff;background:transparent;color:#3ef0ff;font-weight:700}
+  </style>
+  <script>
+    // Boot guard (v17): a slow/failed script must never leave a white page.
+    window.__printerBootErrors=[];
+    window.addEventListener('error',function(e){window.__printerBootErrors.push(String(e.message||e.type||'error'));},true);
+    window.__printerBooted=function(){var b=document.getElementById('boot-fallback');if(b)b.hidden=true;};
+    setTimeout(function(){
+      var b=document.getElementById('boot-fallback');
+      if(!b||b.hidden)return;
+      var m=document.getElementById('boot-msg');
+      if(m)m.textContent='Still loading — a script or connection is slow.'+(window.__printerBootErrors.length?' Error: '+window.__printerBootErrors[0]:'');
+      var r=document.getElementById('boot-reload');if(r)r.hidden=false;
+    },8000);
+  </script>
+  <link rel="preload" as="style" href="../apps-shell.css?v=17" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="../apps-shell.css?v=17" /></noscript>
+  <link rel="preload" as="style" href="styles.css?v=17" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="styles.css?v=17" /></noscript>
 </head>
 <body>
+  <div id="boot-fallback" role="status"><h1>Printers</h1><p id="boot-msg">Loading live printers…</p><button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button></div>
   <div class="bg" aria-hidden="true"></div>
   <main id="app">
     <div class="stage">
@@ -145,16 +169,16 @@
     <img id="lightbox-img" alt="" />
   </dialog>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-  <script src="format.js?v=16"></script>
-  <script src="drawer-geometry.js?v=16"></script>
-  <script src="app.js?v=16"></script>
-  <script src="queue.js?v=16"></script>
-  <script src="ready.js?v=16"></script>
-  <script src="drawer-ui.js?v=16"></script>
-  <script src="tabs.js?v=16"></script>
-  <script src="../apps-backup.js"></script>
-  <script src="../apps-photo-picker.js"></script>
-  <script src="../apps-shell.js?v=16" defer></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
+  <script defer src="format.js?v=17"></script>
+  <script defer src="drawer-geometry.js?v=17"></script>
+  <script defer src="app.js?v=17"></script>
+  <script defer src="queue.js?v=17"></script>
+  <script defer src="ready.js?v=17"></script>
+  <script defer src="drawer-ui.js?v=17"></script>
+  <script defer src="tabs.js?v=17"></script>
+  <script defer src="../apps-backup.js"></script>
+  <script defer src="../apps-photo-picker.js"></script>
+  <script defer src="../apps-shell.js?v=17"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@
   var Q = window.PrinterQueue;
   var QUEUE_KEY = "printer-live-queue-v1";
   function loadQueue() { try { return Q.normalize(JSON.parse(localStorage.getItem(QUEUE_KEY) || "null")); } catch (e) { return Q.empty(); } }
-  var localStatus = {}; try { localStatus = JSON.parse(localStorage.getItem("ready-local-status") || "{}"); } catch(e) {}
+  var localStatus = {}; try { var _ls = JSON.parse(localStorage.getItem("ready-local-status") || "{}"); if (_ls && typeof _ls === "object" && !Array.isArray(_ls)) localStatus = _ls; } catch(e) {}
   var state = { rows: [], printer: "all", status: "all", showDone: false, started: false, live: false, open: {}, qOpen: {}, view: "all", queue: loadQueue() };
   function saveQueue() { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(state.queue)); } catch (e) {} }
   var PRINTER_META = {
@@ -323,6 +323,14 @@
     return "Print " + (row.title || "part") + " (" + (row.file_name || "file") + ") on the " + printerWord(row.printer);
   }
   function paint() {
+    try { paintInner(); } catch (e) {
+      if (window.__printerBootErrors) window.__printerBootErrors.push(String(e && e.message || e));
+      var list = document.getElementById("ready-list");
+      if (list && !list.innerHTML) list.innerHTML = '<p class="empty">Ready list failed to draw — tap Reload.</p>';
+    }
+    if (window.__printerBooted) window.__printerBooted();
+  }
+  function paintInner() {
     var summary = document.getElementById("ready-summary");
     var list = document.getElementById("ready-list");
     if (!summary || !list) return;

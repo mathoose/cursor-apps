@@ -23,7 +23,8 @@
       if (parsed && Array.isArray(parsed.drawers) && parsed.drawers.length) {
         if (!Array.isArray(parsed.library)) parsed.library = [];
         parsed.drawers.forEach(function (drawer) {
-          (drawer.bins || []).forEach(function (bin) { if (bin.z == null) bin.z = 0; });
+          drawer.bins = (Array.isArray(drawer.bins) ? drawer.bins : []).filter(function (bin) { return bin && typeof bin === "object"; });
+          drawer.bins.forEach(function (bin) { if (bin.z == null) bin.z = 0; });
         });
         return parsed;
       }

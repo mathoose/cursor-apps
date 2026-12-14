@@ -185,7 +185,10 @@
   }
 
   function localUpdates() {
-    try { return JSON.parse(localStorage.getItem("printer-local-updates") || "[]"); } catch (e) { return []; }
+    try {
+      var parsed = JSON.parse(localStorage.getItem("printer-local-updates") || "[]");
+      return Array.isArray(parsed) ? parsed.filter(function (r) { return r && typeof r === "object"; }) : [];
+    } catch (e) { return []; }
   }
 
   function paintFeed() {
@@ -297,6 +300,13 @@
   }
 
   function render() {
+    try { renderInner(); } catch (e) {
+      if (window.__printerBootErrors) window.__printerBootErrors.push(String(e && e.message || e));
+      if (timelineEl && !timelineEl.innerHTML) timelineEl.innerHTML = '<p class="empty">Updates failed to draw — tap Reload.</p>';
+    }
+    if (window.__printerBooted) window.__printerBooted();
+  }
+  function renderInner() {
     var cardsSig = cardsSignature();
     var feedSig = feedSignature();
     paintAlert();

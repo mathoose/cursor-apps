@@ -9,7 +9,7 @@
   function normalize(q) {
     var out = empty(), seen = {};
     PRINTERS.forEach(function (p) {
-      ((q && q[p]) || []).forEach(function (item) {
+      (Array.isArray(q && q[p]) ? q[p] : []).forEach(function (item) {
         if (!item || item.id == null || seen[String(item.id)]) return;
         seen[String(item.id)] = 1;
         out[p].push({ id: item.id, note: String(item.note || "") });
