@@ -23,6 +23,50 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        id: "under-cabinet-hook",
+        title: "Longer under-cabinet hook (v2)",
+        blurb: "Our under-cabinet bottle brush hook, made longer: the drop is 25% deeper, the hook reaches 25% further, and the wedge is now a full-height triangle from the cabinet down to the bottom of the hook. Sticks on with an adhesive strip. Sliced for the Bambu Lab P1P in white PLA, on its side with no supports. Original design: bottle brush hook v2 (Dec 11).",
+        added: "2026-12-14T15:10:00-05:00",
+        updated: "2026-12-14T15:10:00-05:00",
+        thumb: "clip",
+        image: "prints/under-cabinet-hook/thumb.jpg",
+        links: {},
+        files: [
+          { label: "Hook v2 STL", kind: "stl", href: "https://drive.google.com/file/d/1AaiAVpltRfeLpCgaGUs4qsdtBo23P5tQ/view?usp=drivesdk" }
+        ],
+        gallery: [
+          {
+            src: "prints/under-cabinet-hook/exterior.jpg",
+            alt: "Exterior previews of the longer under-cabinet hook on the P1P plate: whole plate, close-ups, layer cuts",
+            caption: "Exterior previews and layer cuts",
+            w: 1600,
+            h: 1827
+          },
+          {
+            src: "prints/under-cabinet-hook/section.jpg",
+            alt: "Feature-colored cross-sections of the hook: walls, infill, top and bottom surfaces",
+            caption: "Cross-sections: walls, infill, surfaces",
+            w: 1600,
+            h: 1450
+          }
+        ],
+        print: {
+          printer: "Bambu Lab P1P",
+          profile: "0.20 mm Standard",
+          material: "PLA (white)",
+          walls: "4 walls",
+          infill: "30% gyroid",
+          supports: "None",
+          plates: [
+            { name: "Plate 1", parts: "Hook, on its side", time: "32m 39s", total: "12.63 g", filaments: [ { name: "White", grams: "12.63 g" } ] }
+          ],
+          colors: [ { name: "White", grams: "12.63 g" } ],
+          totalTime: "32m 39s",
+          totalWeight: "12.63 g",
+          note: "Original hook: drop 25 mm, reach 19.5 mm, 10 mm tall wedge. v2: drop 31.25 mm, reach 24.4 mm, wedge 39.25 mm tall and running out to the plate's left edge. Plate 54.6 x 25.85 x 4 mm, stem and hook unchanged. Printed on its side so the layers run along the stem and hook."
+        }
+      },
+      {
         "id": "desk-drawer-organizer",
         "title": "Desk drawer organizer (Gridfinity)",
         "blurb": "Gridfinity baseplates and bins for the gray 6-front rolling drawer cabinet under the P1P. Each drawer is 600 x 425 mm, so a 14 x 10 grid (588 x 420 mm) is split into 6 thin plates, 3 unique STLs, two of each per drawer. 15 bin sizes go on top. Plates are on the printer hub's Ready tab (project drawer).",
