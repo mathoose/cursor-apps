@@ -26,7 +26,8 @@
   "sources": {
     "chapters": "One Piece of Data Elbaph chapter list (Japan Mondays), cross-checked with VIZ’s US dates through chapter 1201 (Dec 6, 2026) and the break note on chapter 1201.",
     "reactions": "Jay D. Legend playlist One Piece Manga Reactions (PLweD_JYqWRBguSBdkXNOOccu98-iNPJbj), matched with yt-dlp. In-between talks from the channel streams list.",
-    "anime": "Toei’s Elbaph announcement (episode 1156, Apr 5, 2026) and the Sep 27, 2026 broadcast of episode 1180, with the return set for 2027."
+    "anime": "Toei’s Elbaph announcement (episode 1156, Apr 5, 2026) and the Sep 27, 2026 broadcast of episode 1180, with the return set for 2027.",
+    "mangaPlus": "Chapter viewer IDs are the MANGA Plus links posted on each Sunday release day, checked against title_detailV4 for chapters 1198-1201 and manga_viewer_v3 for 1199, 1200, and 1201."
   },
   "rows": [
     {
@@ -37,6 +38,10 @@
       "date": "2025-04-06",
       "dateJp": "2025-04-07",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1024169",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=wxRXw2drdTo",
           "label": "Watch"
@@ -60,6 +65,10 @@
       "dateJp": "2025-04-21",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1024170",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=cCrN3Wii7VA",
           "label": "Ch 1146–1151",
           "range": [
@@ -78,6 +87,10 @@
       "date": "2025-04-27",
       "dateJp": "2025-04-28",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1024171",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=cCrN3Wii7VA",
           "label": "Ch 1146–1151",
@@ -106,6 +119,10 @@
       "dateJp": "2025-05-12",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1024495",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=cCrN3Wii7VA",
           "label": "Ch 1146–1151",
           "range": [
@@ -133,6 +150,10 @@
       "dateJp": "2025-05-26",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1024496",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=cCrN3Wii7VA",
           "label": "Ch 1146–1151",
           "range": [
@@ -152,6 +173,10 @@
       "dateJp": "2025-06-02",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1024497",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=cCrN3Wii7VA",
           "label": "Ch 1146–1151",
           "range": [
@@ -170,6 +195,10 @@
       "date": "2025-06-08",
       "dateJp": "2025-06-09",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1024498",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=cCrN3Wii7VA",
           "label": "Ch 1146–1151",
@@ -198,6 +227,10 @@
       "dateJp": "2025-06-23",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1024499",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=EYezw8MdgJQ",
           "label": "Watch"
         }
@@ -211,6 +244,10 @@
       "date": "2025-06-29",
       "dateJp": "2025-06-30",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1024500",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=hkgvNQ6Tp7M",
           "label": "Ch 1153–1154",
@@ -239,6 +276,10 @@
       "dateJp": "2025-07-14",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1025822",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=hkgvNQ6Tp7M",
           "label": "Ch 1153–1154",
           "range": [
@@ -257,6 +298,10 @@
       "date": "2025-07-20",
       "dateJp": "2025-07-21",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1025823",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=QZuKBXPX-VI",
           "label": "Watch"
@@ -280,6 +325,10 @@
       "dateJp": "2025-08-04",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1026098",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=oa2oSbam3kE",
           "label": "Watch"
         }
@@ -301,6 +350,10 @@
       "date": "2025-08-17",
       "dateJp": "2025-08-18",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1026099",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=ljxGoWorC0w",
           "label": "Ch 1157–1158",
@@ -329,6 +382,10 @@
       "dateJp": "2025-09-01",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1026334",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=ljxGoWorC0w",
           "label": "Ch 1157–1158",
           "range": [
@@ -348,6 +405,10 @@
       "dateJp": "2025-09-08",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1026335",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=eK1yVYXHqi8",
           "label": "Watch"
         }
@@ -361,6 +422,10 @@
       "date": "2025-09-14",
       "dateJp": "2025-09-15",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1026336",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=_woajZVgDJM",
           "label": "Watch"
@@ -384,6 +449,10 @@
       "dateJp": "2025-09-29",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1026337",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=mKFfMc2LOcA",
           "label": "Watch"
         }
@@ -405,6 +474,10 @@
       "date": "2025-10-12",
       "dateJp": "2025-10-13",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1026664",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=rzC00MgyOh0",
           "label": "Watch"
@@ -428,6 +501,10 @@
       "dateJp": "2025-10-27",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1026665",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=FLGWq7sU2NI",
           "label": "Watch"
         }
@@ -442,6 +519,10 @@
       "dateJp": "2025-11-03",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1026666",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=RcXGRi5-TTA",
           "label": "Watch"
         }
@@ -455,6 +536,10 @@
       "date": "2025-11-09",
       "dateJp": "2025-11-10",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1026667",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=zDCsQOPtzkk",
           "label": "Watch"
@@ -478,6 +563,10 @@
       "dateJp": "2025-11-24",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1026668",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=vnXbgd6CAR0",
           "label": "Ch 1166–1167",
           "range": [
@@ -497,6 +586,10 @@
       "dateJp": "2025-12-01",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1026669",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=vnXbgd6CAR0",
           "label": "Ch 1166–1167",
           "range": [
@@ -515,6 +608,10 @@
       "date": "2025-12-07",
       "dateJp": "2025-12-08",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1027199",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=VSKcnlVlHho",
           "label": "Watch"
@@ -538,6 +635,10 @@
       "dateJp": "2025-12-22",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1027200",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=7Sz1Tar0_2c",
           "label": "Watch"
         }
@@ -559,6 +660,10 @@
       "date": "2026-01-04",
       "dateJp": "2026-01-05",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1027633",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=DIdbdZI5lAo",
           "label": "Ch 1170–1171",
@@ -587,6 +692,10 @@
       "dateJp": "2026-01-19",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1027634",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=DIdbdZI5lAo",
           "label": "Ch 1170–1171",
           "range": [
@@ -614,6 +723,10 @@
       "dateJp": "2026-02-02",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1027635",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=PeRII5Dc1Hs",
           "label": "Ch 1172–1173",
           "range": [
@@ -633,6 +746,10 @@
       "dateJp": "2026-02-09",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1028019",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=PeRII5Dc1Hs",
           "label": "Ch 1172–1173",
           "range": [
@@ -651,6 +768,10 @@
       "date": "2026-02-15",
       "dateJp": "2026-02-16",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1028020",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=Z6BTVPikVFo",
           "label": "Part 1"
@@ -678,6 +799,10 @@
       "dateJp": "2026-03-02",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1028361",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=1gNjFGHfre0",
           "label": "Watch"
         }
@@ -691,6 +816,10 @@
       "date": "2026-03-08",
       "dateJp": "2026-03-09",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1028362",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=sdLdBuoENHk",
           "label": "Watch"
@@ -714,6 +843,10 @@
       "dateJp": "2026-03-23",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1028363",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=BWOyB02dsbk",
           "label": "Watch"
         }
@@ -728,6 +861,10 @@
       "dateJp": "2026-03-30",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1028364",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=7jAQoS9Kw7Q",
           "label": "Watch"
         }
@@ -741,6 +878,10 @@
       "date": "2026-04-05",
       "dateJp": "2026-04-06",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1028757",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=7DICjOScbWM",
           "label": "Watch"
@@ -764,6 +905,10 @@
       "dateJp": "2026-04-20",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1028758",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=dOAItIS-Fig",
           "label": "Watch"
         }
@@ -777,6 +922,10 @@
       "date": "2026-04-26",
       "dateJp": "2026-04-27",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1028759",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=T5gp1Eh5ytc",
           "label": "Watch"
@@ -800,6 +949,10 @@
       "dateJp": "2026-05-11",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1029044",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=eoEagyiMgCQ",
           "label": "Watch"
         }
@@ -822,6 +975,10 @@
       "dateJp": "2026-05-25",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1029045",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=PqcKDTeXQmk",
           "label": "Watch"
         }
@@ -835,6 +992,10 @@
       "date": "2026-05-31",
       "dateJp": "2026-06-01",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1029046",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=MmhqHxPu-kA",
           "label": "Watch"
@@ -858,6 +1019,10 @@
       "dateJp": "2026-06-15",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1029340",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=Ve-l-PGnqmE",
           "label": "Watch"
         }
@@ -880,6 +1045,10 @@
       "dateJp": "2026-06-29",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1029341",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=rk0rQ8drNBU",
           "label": "Watch"
         }
@@ -894,6 +1063,10 @@
       "dateJp": "2026-07-06",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1029342",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=T8W3q74atcE",
           "label": "Watch"
         }
@@ -907,6 +1080,10 @@
       "date": "2026-07-12",
       "dateJp": "2026-07-13",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1029609",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=ZeJ78zx-iUQ",
           "label": "Watch"
@@ -930,6 +1107,10 @@
       "dateJp": "2026-07-27",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1029610",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=ES5HqbAxDGc",
           "label": "Watch"
         }
@@ -951,6 +1132,10 @@
       "date": "2026-08-09",
       "dateJp": "2026-08-10",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1029611",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=aqfvM7kRGZI",
           "label": "Watch"
@@ -974,6 +1159,10 @@
       "dateJp": "2026-08-24",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1029978",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=Mjlg2sWShng",
           "label": "Watch"
         }
@@ -996,6 +1185,10 @@
       "dateJp": "2026-09-07",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1030379",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=1gie10XTY_U",
           "label": "Watch"
         }
@@ -1009,6 +1202,10 @@
       "date": "2026-09-13",
       "dateJp": "2026-09-14",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1030380",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=XrAkDxBsH9c",
           "label": "Watch"
@@ -1032,6 +1229,10 @@
       "dateJp": "2026-09-28",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1030381",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=gzUZUKXsRMI",
           "label": "Watch"
         }
@@ -1054,6 +1255,10 @@
       "dateJp": "2026-10-12",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1030615",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=ItqkIfG2T64",
           "label": "Watch"
         }
@@ -1067,6 +1272,10 @@
       "date": "2026-10-18",
       "dateJp": "2026-10-19",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1030616",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=G8uAmTFO_vM",
           "label": "Watch"
@@ -1090,6 +1299,10 @@
       "dateJp": "2026-11-02",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1030905",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=52fdKzyBxOw",
           "label": "Watch"
         }
@@ -1103,6 +1316,10 @@
       "date": "2026-11-08",
       "dateJp": "2026-11-09",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1030906",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=MQVgsY6Os0Q",
           "label": "Watch"
@@ -1154,6 +1371,10 @@
       "dateJp": "2026-11-23",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1030907",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=ziSLxt5Sh80",
           "label": "Watch"
         }
@@ -1167,6 +1388,10 @@
       "date": "2026-11-29",
       "dateJp": "2026-11-30",
       "links": [
+        {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1030908",
+          "label": "Read"
+        },
         {
           "url": "https://www.youtube.com/watch?v=0SXa6jK25Uo",
           "label": "Watch"
@@ -1195,6 +1420,10 @@
       "dateJp": "2026-12-07",
       "links": [
         {
+          "url": "https://mangaplus.shueisha.co.jp/viewer/1031265",
+          "label": "Read"
+        },
+        {
           "url": "https://www.youtube.com/watch?v=8p8pk-ICTX0",
           "label": "Watch"
         }
@@ -1209,5 +1438,9 @@
       "dateJp": "2026-12-14",
       "links": []
     }
-  ]
+  ],
+  "headerLink": {
+    "label": "MANGA Plus",
+    "url": "https://mangaplus.shueisha.co.jp/titles/100020"
+  }
 }

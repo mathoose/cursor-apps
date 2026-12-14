@@ -181,6 +181,10 @@
       filterTypes: filterTypes,
       keepUp: keepUpFrom(raw),
       readingGroups: readingGroupsFrom(raw),
+      headerLink: raw.headerLink && raw.headerLink.url ? {
+        label: raw.headerLink.label || "Open",
+        url: String(raw.headerLink.url),
+      } : null,
       rows: rows,
     };
   }

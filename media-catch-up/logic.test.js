@@ -16,8 +16,9 @@ var nums = chapters().map(function (row) { return row.number; });
 assert.deepStrictEqual(nums, Array.from({ length: 57 }, function (_, i) { return 1145 + i; }));
 
 chapters().forEach(function (row) {
-  assert.ok(row.links.length, "chapter " + row.number + " needs a reaction link");
-  row.links.forEach(function (link) {
+  var youtube = row.links.filter(function (link) { return /youtube\.com\/watch\?v=/.test(link.url); });
+  assert.ok(youtube.length, "chapter " + row.number + " needs a reaction link");
+  youtube.forEach(function (link) {
     assert.ok(/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(link.url), link.url);
   });
   assert.strictEqual(new Date(row.date + "T12:00:00Z").getUTCDay(), 0, row.date);
@@ -27,12 +28,22 @@ chapters().forEach(function (row) {
 var byNum = {};
 chapters().forEach(function (row) { byNum[row.number] = row; });
 for (var n = 1146; n <= 1151; n++) {
-  assert.strictEqual(byNum[n].links[0].url, "https://www.youtube.com/watch?v=cCrN3Wii7VA");
+  assert.ok(byNum[n].links.some(function (link) { return link.url === "https://www.youtube.com/watch?v=cCrN3Wii7VA"; }));
   assert.strictEqual(byNum[n].rangeLabel, "1146–1151");
 }
-assert.strictEqual(byNum[1174].links.length, 2);
+assert.strictEqual(byNum[1174].links.filter(function (link) { return /youtube/.test(link.url); }).length, 2);
 assert.strictEqual(byNum[1201].title, "Shuri");
 assert.strictEqual(byNum[1201].date, "2026-12-06");
+assert.strictEqual(byNum[1201].links[0].url, "https://mangaplus.shueisha.co.jp/viewer/1031265");
+assert.strictEqual(byNum[1201].links[0].label, "Read");
+assert.strictEqual(byNum[1145].links[0].url, "https://mangaplus.shueisha.co.jp/viewer/1024169");
+assert.ok(byNum[1201].links.some(function (link) { return link.url.indexOf("youtube.com/watch?v=") !== -1; }));
+chapters().forEach(function (row) {
+  assert.ok(row.links.some(function (link) {
+    return link.label === "Read" && /^https:\/\/mangaplus\.shueisha\.co\.jp\/viewer\/\d+$/.test(link.url);
+  }), "chapter " + row.number + " needs a MANGA Plus chapter link");
+});
+assert.strictEqual(onePiece.headerLink.url, "https://mangaplus.shueisha.co.jp/titles/100020");
 
 var breakDates = onePiece.rows.filter(function (row) { return row.type === "break"; }).map(function (row) { return row.dateJp; });
 assert.ok(breakDates.indexOf("2025-04-14") !== -1);
