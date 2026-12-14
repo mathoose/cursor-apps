@@ -389,8 +389,9 @@
     var files = project.files || [];
     var shown = limit ? files.slice(0, limit) : files;
     return shown.map(function (f) {
-      var name = f.kind === "stl" ? "STL" : f.kind === "3mf" ? "3MF" : "ZIP";
-      return '<a class="chip" href="' + esc(f.href) + '" download>' + esc(f.label) + " · " + name + "</a>";
+      var name = f.kind === "stl" ? "STL" : f.kind === "3mf" ? "3MF" : f.kind === "pdf" ? "PDF" : f.kind === "folder" ? "Drive" : "ZIP";
+      var attrs = f.kind === "pdf" || f.kind === "folder" ? ' target="_blank" rel="noopener"' : " download";
+      return '<a class="chip" href="' + esc(f.href) + '"' + attrs + ">" + esc(f.label) + " · " + name + "</a>";
     }).join("");
   }
 

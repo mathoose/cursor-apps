@@ -1,5 +1,7 @@
 # 3d print hub
 
+**Adding or updating a project (any bot): read [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md).** It covers this hub and the printer hub's Ready tab.
+
 Phone home screen for designers and downloads. The home tab is a live feed (newest first). Reminders are test prints that were asked for and never marked printed, skipped, or snoozed.
 
 Marks stay on the phone in `localStorage` under `3d-printing-library-v1`. That key is in the unified backup (`apps.json` and `apps-backup.js`).
@@ -46,7 +48,7 @@ Add one object to the `projects` array in `catalog.js`.
 }
 ```
 
-`kind` is `stl`, `3mf`, or `zip`. The feed uses the first STL or 3MF as the quick download.
+`kind` is `stl`, `3mf`, `pdf`, `folder` (a Drive folder), or `zip`. The feed uses the first STL or 3MF as the quick download.
 
 `gallery` is the set of pictures shown when the row is open and on the project page. Tapping one opens it larger. `print` is the slice line under the blurb: printer, toolheads, one row per plate, and the total.
 

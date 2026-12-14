@@ -33,6 +33,10 @@ Rules for every app update:
 - **Align version signals** (build comment, cache-bust `?v=`, registry)
   and fetch every asset URL the new index references, asserting 200.
 
+## 3D printing hubs: update them on every change (Mattheus, 2026-12-14)
+
+Any bot that designs, slices, prints, or changes files for a 3D printing project updates the 3d print hub (`3d-printing-library/`) and, for print-ready plates, the printer hub's Ready tab in the same run, without being asked. Exact steps: [3d-printing-library/HOW-TO-UPDATE.md](3d-printing-library/HOW-TO-UPDATE.md). Work in your own clone, not the shared box checkout.
+
 ## Merge your own pull request
 
 After you open or update a cursor-apps pull request, squash-merge it yourself. Do not ask Mattheus to merge.
