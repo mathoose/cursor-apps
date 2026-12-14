@@ -388,7 +388,7 @@
         title: "Milwaukee Toilet Paper Holder",
         blurb: "Mechanical style toilet paper (roll paper) holder by CHEMARK (MakerWorld 3533829), sliced for the Snapmaker U1 in PLA. The model files stay on MakerWorld. Listed on MakerWorld as \"Mechanical Style Paper Towel Holder\".",
         added: "2026-12-12T00:41:00Z",
-        updated: "2026-12-12T18:50:00-05:00",
+        updated: "2026-12-14T18:10:00-05:00",
         thumb: "box",
         image: "prints/milwaukee-toilet-paper-holder/summary.png",
         imageFit: "contain",
@@ -431,6 +431,20 @@
             caption: "Plate 2 cross-section — walls, infill, and supports",
             w: 2000,
             h: 1489
+          },
+          {
+            src: "prints/milwaukee-toilet-paper-holder/bolts-x5-exterior.jpg",
+            alt: "Preview of five white Milwaukee lightning bolts on the Snapmaker U1 plate, 3 minutes 36 seconds, 0.72 grams",
+            caption: "Lightning bolts x5 exterior — white, toolhead T0",
+            w: 1600,
+            h: 1827
+          },
+          {
+            src: "prints/milwaukee-toilet-paper-holder/bolts-x5-section.jpg",
+            alt: "Feature-colored cross-sections of the lightning bolts: walls and top and bottom surfaces",
+            caption: "Lightning bolts x5 cross-section — walls and solid layers",
+            w: 1600,
+            h: 1246
           }
         ],
         print: {
@@ -464,6 +478,15 @@
               total: "71.68 g",
               filaments: [
                 { name: "Black", grams: "71.68 g" }
+              ]
+            },
+            {
+              name: "Lightning bolts x5 (extra)",
+              parts: "5 white Milwaukee logo bolts, 0.45 mm tall, no brim, no supports",
+              time: "3m 36s",
+              total: "0.72 g",
+              filaments: [
+                { name: "White (T0)", grams: "0.72 g" }
               ]
             }
           ],
