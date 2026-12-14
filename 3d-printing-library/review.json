@@ -72,6 +72,20 @@
         "url": "https://drive.google.com/drive/folders/1wtGiYhsev4cRN98yS71sJNA3kyXKm42N"
       },
       "adjusters": []
+    },
+    {
+      "name": "Top Layer (U1)",
+      "image": "review-images/bolt-test-v2.jpg",
+      "order": [
+        "bolt-test-v2",
+        "top-layer-retest",
+        "top-layer-test"
+      ],
+      "projectFolder": {
+        "label": "Top Layer Tests",
+        "url": "https://drive.google.com/drive/folders/1ufhcN-McagctBZdmbXkj4oIFS1iEtjj7"
+      },
+      "adjusters": []
     }
   ],
   "entries": [
@@ -360,6 +374,136 @@
         }
       ],
       "notes": "Rebuilt from the v3.9 settings with a new v4.0 generator. All four pieces (lid, top screw, bottom, connector) plus a full plate, each with STL, P1P .gcode.3mf and U1 .gcode. Screw: 4.0 mm pitch, 30\u00b0 flanks, 4.0 mm neck = one pitch = one turn (v3.8 was 12 mm, 3 turns). Checked on the real geometry in 15\u00b0 steps: no overlap over the full 360\u00b0, and the threads let go 335\u00b0 off the stop ring (0.93 turn), so it closes in under one turn. Clearance back to 0.10 mm per face on both lid and top (v3.9 used 0.15); the one-turn neck needed no extra slack. Ridge bite 0.60 mm on every plug (bottom and connector were 0.50), tip \u00d8 83.20 in the 82 mm core; connector ridge roots now bury 0.54 mm into the stop ring. Bottom label BASE 82 caps raised from 4.0 to 5.2 mm so the thinnest stroke is 0.96 mm (was about 0.74); lid label LID is 0.96 mm. Top screw and connector have open bores and no bed label, as in v3.8/v3.9. Sizes (mm): lid 88.7 \u00d7 88.7 \u00d7 7.2, top 88.4 \u00d7 88.4 \u00d7 18.0, bottom 89.0 \u00d7 89.0 \u00d7 14.4, connector 88.4 \u00d7 88.4 \u00d7 26.0, plate 185.7 \u00d7 185.9. Steepest downward face: lid 60\u00b0, top 70\u00b0, bottom 55\u00b0, connector 70\u00b0. No face over 75\u00b0, no islands, zero support in P1P and U1 slices; the only bridge-flagged layers are the 55\u00b0 sloped letter roofs in the label pockets. Files are in Drive folder Spool Core v4.0 (https://drive.google.com/drive/folders/1pbUXAQldb5ZxwPHQt_Un6xkuIOsa5Z6l), inside Spool Core Container; images are in its Previews subfolder. Latest designer replaced in Print Hub root. Overhang map: https://drive.google.com/file/d/10DvKvyJWmyn4H1pvXqSDEBnYb8IwmawM/view?usp=drive_link&filename=spoolcore_v4.0_overhang_map.png . He slices these himself.",
+      "referenceStandard": false
+    },
+    {
+      "id": "top-layer-test",
+      "title": "Top-layer test: 20 patches, 2 colors",
+      "project": "Top Layer (U1)",
+      "kind": "test",
+      "fromBot": "Grok Bot",
+      "requestedAt": "2026-12-14T07:07:00-05:00",
+      "latestRequest": "Printed and reviewed: pale thin lines at A3, C1, D3 and D4, right after the red swap and after ironing moves.",
+      "status": "needs changes",
+      "image": "review-images/top-layer-test.jpg",
+      "exportUrl": "https://drive.google.com/file/d/1bkFNUUkDr59Of78xUsT_EOuOx-Qkewyn/view?usp=drive_link&filename=TopLayerTest_2colour_U1_PLA_0.2mm_T0white_T2red_project.3mf",
+      "instructionsUrl": "https://drive.google.com/file/d/1F8f1WJjGkix_yFNLAEJN3dVC4QJiJBj1/view",
+      "projectFolder": {
+        "label": "Top Layer Tests",
+        "url": "https://drive.google.com/drive/folders/1ufhcN-McagctBZdmbXkj4oIFS1iEtjj7"
+      },
+      "adjusters": [],
+      "files": [
+        {
+          "label": "Project 3MF, U1 white T0 red T2",
+          "url": "https://drive.google.com/file/d/1bkFNUUkDr59Of78xUsT_EOuOx-Qkewyn/view"
+        },
+        {
+          "label": "Gcode, U1",
+          "url": "https://drive.google.com/file/d/1IKKUaS-Md-oHo6RVjD_XAX9a3PlI_x3Q/view",
+          "u1gcode": true
+        },
+        {
+          "label": "Preview render",
+          "url": "https://drive.google.com/file/d/1C-qvrJP4gBBrL9DvUX_cxALqnrOs1J_U/view"
+        },
+        {
+          "label": "Instructions PDF",
+          "url": "https://drive.google.com/file/d/1F8f1WJjGkix_yFNLAEJN3dVC4QJiJBj1/view"
+        },
+        {
+          "label": "Elegoo PLA variant, pressure advance on, 3MF",
+          "url": "https://drive.google.com/file/d/1MRunpETfSad-YZf-ovfadcSLFgc8Rfv-/view"
+        },
+        {
+          "label": "Elegoo PLA variant, gcode",
+          "url": "https://drive.google.com/file/d/1RJo-Pzll4rCU7e_UlrcHlN2DR217JbRA/view",
+          "u1gcode": true
+        }
+      ],
+      "notes": "Dec 14 2026, Snapmaker U1, 0.20 mm Generic PLA, T0 white base (layers 1-8) + T2 red single top layer, 49 min, 21.2 g. 20 patches (22x22 mm, label debossed on the bed face), one setting changed per patch. Row A top pattern: A1 monotonicline (Milwaukee), A2 monotonic, A3 rectilinear, A4 concentric. Row B top flow: 0.95, 1.00, 1.05, 1.10. Row C top speed: 200 (Milwaukee), 120, 80, 50 mm/s. Row D red circle inlays 4, 6, 9, 14 mm in a white slab. Row E: E1 two top walls, E2 ironing 10% flow, E3 ironing 15% flow 0.10 spacing, E4 infill overlap 35%. How to read: white showing through the red = under-extrusion; a patch is good if the red is closed with no white. Result: monotonic at 1.00 flow, about 120 mm/s and two top walls looked best; 1.10 flow over-extruded. Thin pale lines at A3 (top right), C1 (bottom right corner, first patch printed after the T2 swap) and at D3 and D4 (lower part of each circle, printed right after ironing patches E3 and E2). Findings: under-extrusion right after the color swap and after low-flow ironing moves; pressure advance is off in the Generic PLA profile. Source of the Milwaukee settings: MakerWorld 3533829 plate 1 gcode.",
+      "referenceStandard": false
+    },
+    {
+      "id": "top-layer-retest",
+      "title": "Top-layer retest: purge slab, front-left",
+      "project": "Top Layer (U1)",
+      "kind": "test",
+      "fromBot": "Grok Bot",
+      "requestedAt": "2026-12-14T09:28:00-05:00",
+      "latestRequest": "Printed and reviewed: purge slab and tiles clean, but the small red circles D3 and D4 are still scratchy at the front-left corner.",
+      "status": "needs changes",
+      "image": "review-images/top-layer-retest.jpg",
+      "exportUrl": "https://drive.google.com/file/d/1mBXrgBvdyvTFHdGqYt4NMnkKNVl9anUa/view?usp=drive_link&filename=TopLayerRetest_flush_U1_PLA_0.2mm_T0white_T2red_project.3mf",
+      "instructionsUrl": "https://drive.google.com/file/d/1VHieAm5-_qubrKg3PBxm58oKx_rtBro7/view",
+      "projectFolder": {
+        "label": "Top Layer Tests",
+        "url": "https://drive.google.com/drive/folders/1ufhcN-McagctBZdmbXkj4oIFS1iEtjj7"
+      },
+      "adjusters": [],
+      "files": [
+        {
+          "label": "Project 3MF, U1 white T0 red T2",
+          "url": "https://drive.google.com/file/d/1mBXrgBvdyvTFHdGqYt4NMnkKNVl9anUa/view"
+        },
+        {
+          "label": "Gcode, U1",
+          "url": "https://drive.google.com/file/d/1OuWPpDSBmKKIGlE1DskO6rFfbORyrVtm/view",
+          "u1gcode": true
+        },
+        {
+          "label": "Preview render",
+          "url": "https://drive.google.com/file/d/1dWf0Jh0x5zyRTmld1ZryNWj5xizLOAjH/view"
+        },
+        {
+          "label": "Guide PDF",
+          "url": "https://drive.google.com/file/d/1VHieAm5-_qubrKg3PBxm58oKx_rtBro7/view"
+        }
+      ],
+      "notes": "Dec 14 2026, U1, 0.20 mm Generic PLA, 21 min, 8.11 g (T0 7.36 g, T2 0.75 g). Seven objects moved to the far left/front (X 15-64, Y 29-142; the first plate was X 83-187, Y 70-200) to rule out bed leveling: A3, C1, D3, D4, E2, E3 with their original settings, plus purge slab P (28x28 mm red layer, prints first after the swap). Positions (X,Y): P 40,128; C1 53,94; A3 53,67; E3 53,40; D3 26,40; E2 26,67; D4 26,94. Print order after the swap: P, C1, A3, E3, D3, E2, D4 (each circle right after an ironing patch, as before). Orca's flush into objects/infill has no effect on the U1 (no prime tower; gcode identical with it on or off), so the flush is the physical purge slab. Pressure advance stays off. How to read: white showing through red = under-extrusion. Result: purge slab and the other tiles clean; D3 and D4 (small red circles) still scratchy at the new location, so bed leveling is not the cause.",
+      "referenceStandard": false
+    },
+    {
+      "id": "bolt-test-v2",
+      "title": "Milwaukee bolt test v2: 8 variants",
+      "project": "Top Layer (U1)",
+      "kind": "test",
+      "fromBot": "Grok Bot",
+      "requestedAt": "2026-12-14T12:58:00-05:00",
+      "latestRequest": "Printing on the U1, started 2:29 PM ET Dec 14: eight bolt coins A to H, one per setting. Result pending.",
+      "status": "in progress",
+      "image": "review-images/bolt-test-v2.jpg",
+      "exportUrl": "https://drive.google.com/file/d/1fWmiAnqd3DEbac7BRjYpGQQiz0X3VZy3/view?usp=drive_link&filename=MilwaukeeBoltTest_v2_U1_PLA_0.2mm_T2red_T0white_project.3mf",
+      "instructionsUrl": "https://drive.google.com/file/d/1Z8TqiGlhksu5Lt2C2CeXCsP2KNYH26AO/view",
+      "projectFolder": {
+        "label": "Top Layer Tests",
+        "url": "https://drive.google.com/drive/folders/1ufhcN-McagctBZdmbXkj4oIFS1iEtjj7"
+      },
+      "adjusters": [],
+      "files": [
+        {
+          "label": "Project 3MF, U1 red T2 white T0",
+          "url": "https://drive.google.com/file/d/1fWmiAnqd3DEbac7BRjYpGQQiz0X3VZy3/view"
+        },
+        {
+          "label": "Gcode, U1",
+          "url": "https://drive.google.com/file/d/1JSF8L8D6JZqCjyNfPAOHYftfQ3A80HDR/view",
+          "u1gcode": true
+        },
+        {
+          "label": "Position map",
+          "url": "https://drive.google.com/file/d/1hmdxgD62zV799g2PyTpNxi8SJJiZlteA/view"
+        },
+        {
+          "label": "Preview render",
+          "url": "https://drive.google.com/file/d/1cEJMP0pWWuFKEGfrKsuqdKACS3MlOlxp/view"
+        },
+        {
+          "label": "Guide PDF",
+          "url": "https://drive.google.com/file/d/1Z8TqiGlhksu5Lt2C2CeXCsP2KNYH26AO/view"
+        }
+      ],
+      "notes": "Dec 14 2026. Uses the original Milwaukee small coin with lightning (MakerWorld 3533829, source https://makerworld.com/en/models/3533829; model files stay on Drive, not in this repo): 24.7 mm red disc on T2 (DE1619), 0.4 mm white bolt on T0 (FFFFFF), U1, 0.20 mm Generic PLA, about 22 min, 9.47 g (red 9.10 g, white 0.37 g). Eight coins, one per variant, all in the central zone, labels debossed on the bed face; purge slab P (white top) prints first after the red-to-white swap; full 11x11 bed mesh runs at print start. Variants (per-object): A original Milwaukee (monotonicline, top 200 mm/s, one top wall); B monotonic, top 120 mm/s, two top walls; C = B plus solid infill 120, inner wall 120, outer wall 100 mm/s, accelerations 2000 (top 1000); D = B plus Arachne walls; E = B plus top flow 1.04; F = B plus top line width 0.50; G = B plus top speed 50 mm/s; H = B plus concentric top pattern. Positions (X,Y mm): back row y=170: H 67.5, B 112.5, F 157.5, D 202.5; front row y=100: A 67.5, E 112.5, C 157.5, G 202.5; P 135,60. Pressure advance, temperature, flow and ironing are unchanged for all coins. How to read: good = solid white strokes with sharp edges; bad = thin stringy see-through lines with red in the gaps. A vs B: speed, pattern and top walls; B vs C: motion and acceleration; B vs D: thin-stroke walls; E, F, G, H each change one thing from B. If all eight are bad, the cause is plate-wide (pressure advance off, flow): re-slice with the Elegoo PLA profile. Status: printing, started 2:29 PM ET Dec 14 2026, result pending. Previous bolt plate (4 variants x 2) was replaced by this one before printing.",
       "referenceStandard": false
     }
   ]
