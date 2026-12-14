@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "title": "Habits 2.0 v15: full-width pinned plots, gaps -80%",
+      "project": "habits-2",
+      "tags": [
+        "app",
+        "habits-2"
+      ],
+      "status": "v15",
+      "summary": "Pinned plot pin icon much smaller; Stacked bars · % · range description removed from mini card (expanded view only); pinned/custom plot stretches full card width like auto plots (no axis gutter, tight legend, title untruncated); Bento grid gap cut 80% (4px to 0.8px) with tighter card padding.",
+      "link": "https://mathoose.github.io/cursor-apps/habits-2/",
+      "icon": "habits-2/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
       "title": "Steps v30: visible speedometer target + fire streak",
       "project": "step-target",
       "tags": [

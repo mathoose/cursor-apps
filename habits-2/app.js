@@ -1332,8 +1332,8 @@
     opts = opts || {};
     var W = 360;
     var H = mini ? 104 : 190;
-    var padL = mini ? 26 : 34;
-    var padR = 6;
+    var padL = mini ? 2 : 34;
+    var padR = mini ? 2 : 6;
     var padT = 8;
     var padB = mini ? 6 : 18;
     var plotW = W - padL - padR;
@@ -1368,12 +1368,12 @@
       return padL + (i / (n - 1)) * plotW;
     }
     var xPt = draw === "bar" ? xCenter : xLine;
-    var svg = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="xMidYMid meet" role="img">';
+    var svg = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="' + (mini ? "none" : "xMidYMid meet") + '" role="img">';
     var ticks = mini ? [0, 0.5, 1] : [0, 0.25, 0.5, 0.75, 1];
     ticks.forEach(function (f) {
       var v = yMax * f, y = yPos(v);
       svg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="var(--border)"' + (f ? ' stroke-dasharray="2 3" opacity="0.7"' : "") + "/>";
-      svg += '<text x="' + (padL - 3) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" fill="var(--muted)" font-size="9">' + esc(formatNum(v) + (agg === "pct" ? "%" : "")) + "</text>";
+      if (!mini) svg += '<text x="' + (padL - 3) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" fill="var(--muted)" font-size="9">' + esc(formatNum(v) + (agg === "pct" ? "%" : "")) + "</text>";
     });
     if (!mini && buckets.length) {
       var nx = Math.min(5, buckets.length);
@@ -1853,7 +1853,7 @@
       addCard("plot:" + p.id, 1, function (meta) {
         return openTile(" mini-tile" + (ui.justPinned === p.id ? " just-pinned" : ""), "chart-expand", p.id,
             "Expand " + p.name, meta, ' id="pinned-' + esc(p.id) + '"') +
-          '<div class="tile-head"><h3>📌 ' + esc(p.name) + '</h3><span class="s">' + esc(CHART_LABEL[p.chart] || p.chart) + (p.scale === "pct" ? " · %" : "") + " · " + esc(rangeLabel(effectiveRange(p))) + '</span><span class="expand-ic">⛶</span></div>' +
+          '<div class="tile-head"><span class="pin-ic" aria-hidden="true">📌</span><h3>' + esc(p.name) + '</h3><span class="expand-ic">⛶</span></div>' +
           chartHtml(p, true) +
           acts(meta) + "</article>";
       });
@@ -2717,6 +2717,9 @@
     host.hidden = false;
     paintExpand();
   }
+  function plotDesc(plot) {
+    return (CHART_LABEL[plot.chart] || plot.chart) + (plot.scale === "pct" ? " · %" : "") + " · " + rangeLabel(effectiveRange(plot));
+  }
   function paintExpand() {
     var host = document.getElementById("chartExpand");
     if (!host || !ui.expandKey) return;
@@ -2731,6 +2734,7 @@
       '<div class="chart-expand-head"><h2>' + esc(isTile ? tile.title : (plot.name || "Plot")) + '</h2>' +
       (isTile ? "" : rangeChipsHtml(ui.expandKey, effectiveRange(plot), "plot-range")) +
       '<button type="button" class="chart-close" data-act="chart-close" aria-label="Close">✕</button></div>' +
+      (isTile ? "" : '<p class="plot-desc">' + esc(plotDesc(plot)) + "</p>") +
       plotActs +
       (isTile ? tile.body : chartHtml(plot, false, true)) + "</div>";
   }

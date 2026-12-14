@@ -695,3 +695,14 @@ body.no-data main {
 .qa-edit{display:flex;gap:3px;margin-top:4px}
 .qa-edit select{min-width:0;flex:1 1 0;font:inherit;font-size:11px}
 .qa-edit button{font:inherit;font-size:11px;font-weight:700}
+
+/* v15: tiny pin, no mini description, full-width pinned plot, gaps -80% (4px -> .8px) */
+.bento{gap:.8px}
+.bento .tile{padding:2px}
+main{padding:2px}
+.pin-ic{flex:none;font-size:9px;line-height:1}
+.mini-tile .tile-head{gap:2px}
+.mini-tile .tile-head h3{flex:1 1 auto}
+.mini-tile svg.chart{width:100%}
+.mini-tile .chart-legend{gap:1px 6px;margin-top:0;font-size:9px;line-height:1.15}
+.plot-desc{margin:0 0 2px;color:var(--muted);font-size:11px;font-weight:650}
