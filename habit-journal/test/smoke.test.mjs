@@ -5,8 +5,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v101"));
-assert.ok(html.includes('"v101 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v102"));
+assert.ok(html.includes('"v102 · Dec 13, 2026"'));
 assert.ok(html.includes("tile-meta-days"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -86,7 +86,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 4, "4 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v101"));
+assert.ok(html.includes("build: habit-journal-v102"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -121,7 +121,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v101") && html.includes('"v101 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v102") && html.includes('"v102 · Dec 13, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 assert.ok(!html.includes('">Hide</button>'), "no Hide text button in month label");
 assert.ok(html.includes("👁️</button>"), "eye icon hide");
@@ -159,7 +159,7 @@ console.log("habit-journal v98 smoke ok");
 
 // v99: month labels flush/opaque/square, alternating category shades, no peek
 
-assert.ok(html.includes("build: habit-journal-v101") && html.includes('"v101 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v102") && html.includes('"v102 · Dec 13, 2026"'));
 assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
 assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
@@ -178,7 +178,7 @@ for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + 
 console.log("habit-journal v99 smoke ok");
 
 // v101 GitHub-style grids
-assert.ok(html.includes("build: habit-journal-v101"));
+assert.ok(html.includes("build: habit-journal-v102"));
 assert.ok(!html.includes("#ff1a1a") && !html.includes("YEAR_HEAT_COLORS"), "no red heat scale");
 assert.ok(html.includes("grid-template-columns:26px repeat(31,minmax(0,1fr))"), "year 12x31 fits width");
 assert.ok(html.includes('"96px repeat(" + dim + ",minmax(0,1fr))"'), "month all days fit, no h-scroll");
@@ -197,3 +197,43 @@ for (const w of [390, 320]) {
 }
 assert.ok(!html.includes("🔥🔥🔥🔥") && !html.includes("🧊🧊🧊🧊"), "no 4+ emoji anywhere");
 console.log("habit-journal v101 smoke ok");
+
+// v102 daily strip: order, hide/unhide, no duplicates, empty
+assert.ok(html.includes("daily-strip-scroll") && html.includes("scroll-snap-type:x proximity"), "side-scroll snap");
+assert.ok(html.includes("flex:0 0 calc((100% - 15px)/6)"), "one square tall, 6-across tile width");
+assert.ok(html.includes("touch-action:pan-x pan-y"), "vertical scroll not trapped");
+assert.ok(html.includes("data-daily-strip-hidden") && html.includes("daily-strip-hidden-tray"), "hidden chip + tray");
+assert.ok(html.includes("data-today-show=") && html.includes("Unhide "), "unhide restore");
+const dStart=html.indexOf("function isDailyTaggedHabit");
+const dEnd=html.indexOf("function reorderHabitToIndex");
+const dState={categories:[{id:"fitness"},{id:"health"},{id:"media"}],habits:[
+ {id:"night1",category:"health",dailyWhen:"night"},
+ {id:"push",category:"fitness"},
+ {id:"sleep",category:"health",dailyWhen:"morning"},
+ {id:"tape",category:"health",dailyWhen:"night"},
+ {id:"score",category:"health",dailyWhen:"morning"},
+ {id:"hasanabi",category:"media",dailyWhen:"night"},
+ {id:"gone",category:"fitness",dailyWhen:"morning",hidden:true},
+ {id:"skip",category:"fitness",dailyWhen:"morning"},
+]};
+let dismissed=new Set(["tape"]);
+const D=new Function("state","normalizeDailyWhen","getTodayDateParts","isViewingActualToday","isTodayDismissed","isDayExcluded",
+ html.slice(dStart,dEnd)+";return{getDailyStripHabits,getDailyStripHiddenHabits,getTodayHabitsForCategory};")(
+ dState,w=>w==="morning"||w==="night"?w:"",()=>({y:2026,m:11,d:13}),()=>true,id=>dismissed.has(id),h=>h.id==="skip");
+// morning first (category order within), then night; hidden/dismissed/excluded out
+assert.deepEqual(D.getDailyStripHabits().map(h=>h.id),["sleep","score","night1","hasanabi"]);
+assert.deepEqual(D.getDailyStripHiddenHabits().map(h=>h.id),["tape"]);
+dismissed.clear();
+assert.ok(D.getDailyStripHabits().some(h=>h.id==="tape"),"unhide returns to strip");
+assert.equal(D.getDailyStripHiddenHabits().length,0);
+// no duplicates: daily out of categories, non-daily stays, all-daily category empty
+assert.deepEqual(D.getTodayHabitsForCategory("health").map(h=>h.id),[]);
+assert.deepEqual(D.getTodayHabitsForCategory("fitness").map(h=>h.id),["push"]);
+assert.deepEqual(D.getTodayHabitsForCategory("media").map(h=>h.id),[]);
+const stripIds=new Set(D.getDailyStripHabits().map(h=>h.id));
+for(const c of ["fitness","health","media"]) for(const h of D.getTodayHabitsForCategory(c)) assert.ok(!stripIds.has(h.id),"no dup "+h.id);
+// empty: no daily habits -> strip renderer returns ""
+assert.ok(html.includes('if (!habits.length && !hiddenDaily.length) return "";'),"empty strip omitted");
+assert.ok(html.includes("renderDailyStripHtml(parts, viewingToday)"),"strip rendered at top");
+assert.ok(html.indexOf("const stripHtml") < html.indexOf("html += gridHtml"),"strip before categories");
+console.log("habit-journal v102 smoke ok");

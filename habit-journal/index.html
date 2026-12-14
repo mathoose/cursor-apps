@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v101 -->
+  <!-- build: habit-journal-v102 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3558,6 +3558,18 @@ body:not(.has-mode-bar){padding-bottom:calc(84px + var(--safe-bottom))}
 main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
 /* v97 tile labels wrap 2 rows, ellipsis only after 2nd line */
 #panelToday .today-tile-label{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word;word-break:break-word;min-height:calc(2 * 1.1em);max-height:calc(2 * 1.1em)}
+/* v102 daily strip: one square tall side-scroll at top */
+#panelToday .daily-strip{border:1px solid rgba(255,211,77,.45);border-left:4px solid #ffd34d;border-radius:6px;padding:3px 3px 4px;margin-top:4px;background:rgba(255,211,77,.06)}
+#panelToday .daily-strip-head{display:flex;align-items:center;gap:5px;padding:1px 1px 3px}
+#panelToday .daily-strip-chip{font-size:.5625rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#111827;background:#ffd34d;padding:2px 6px;border-radius:3px;line-height:1.2}
+#panelToday .daily-strip-count{font-size:.5625rem;font-weight:700;color:var(--muted);white-space:nowrap}
+#panelToday .daily-strip-hidden-chip{margin-left:auto;font-size:.5625rem;font-weight:750;padding:2px 6px!important;border-radius:3px!important;white-space:nowrap}
+#panelToday .daily-strip-scroll{display:flex;gap:3px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:3px;padding:5px 5px 2px 1px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none}
+#panelToday .daily-strip-scroll::-webkit-scrollbar{display:none}
+#panelToday .daily-strip-tile{flex:0 0 calc((100% - 15px)/6);scroll-snap-align:start}
+#panelToday .daily-strip-tile .today-cell-wrap{box-shadow:inset 3px 0 0 var(--strip-accent,#ffd34d)}
+#panelToday .daily-strip-hidden-tray{display:flex;flex-wrap:wrap;gap:3px;padding:2px 1px 4px}
+#panelToday .daily-strip-hidden-tray button{font-size:.625rem;padding:3px 7px!important}
 #panelToday .today-tile-tag{font-size:.85em;font-weight:500;color:var(--muted);white-space:nowrap}
 
 /* v99 month labels flush to wall, alternating category shades, no cell peek */
@@ -3906,7 +3918,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v101 · Dec 13, 2026";
+  let habitJournalVersionText = "v102 · Dec 13, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4354,6 +4366,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   let todayViewOffset = 0;
   let categoryFiltersScrollLeft = 0;
   let todayHiddenSectionOpen = false;
+  let dailyStripHiddenOpen = false;
   let yearFullscreenHabitId = null;
   let habitEditId = null;
   let habitsCatPanelOpen = false;
@@ -5168,10 +5181,49 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     openDailyPrompt(when, items);
   }
 
+  function isDailyTaggedHabit(habit) {
+    return !!normalizeDailyWhen(habit && habit.dailyWhen);
+  }
+
+  function getDailyStripHabits() {
+    const parts = getTodayDateParts();
+    const catOrder = {};
+    (state.categories || []).forEach(function (cat, i) { catOrder[cat.id] = i; });
+    return state.habits
+      .map(function (h, i) { return { h: h, i: i }; })
+      .filter(function (x) {
+        const h = x.h;
+        if (h.hidden || !isDailyTaggedHabit(h)) return false;
+        if (isViewingActualToday() && isTodayDismissed(h.id)) return false;
+        if (isDayExcluded(h, parts.y, parts.m, parts.d)) return false;
+        return true;
+      })
+      .sort(function (a, b) {
+        const wa = normalizeDailyWhen(a.h.dailyWhen) === "morning" ? 0 : 1;
+        const wb = normalizeDailyWhen(b.h.dailyWhen) === "morning" ? 0 : 1;
+        if (wa !== wb) return wa - wb;
+        const ca = catOrder[a.h.category] != null ? catOrder[a.h.category] : 999;
+        const cb = catOrder[b.h.category] != null ? catOrder[b.h.category] : 999;
+        if (ca !== cb) return ca - cb;
+        return a.i - b.i;
+      })
+      .map(function (x) { return x.h; });
+  }
+
+  function getDailyStripHiddenHabits() {
+    if (!isViewingActualToday()) return [];
+    const parts = getTodayDateParts();
+    return state.habits.filter(function (h) {
+      return !h.hidden && isDailyTaggedHabit(h) && isTodayDismissed(h.id) &&
+        !isDayExcluded(h, parts.y, parts.m, parts.d);
+    });
+  }
+
   function getTodayHabitsForCategory(catId) {
     const parts = getTodayDateParts();
     return state.habits.filter(function (h) {
       if (h.hidden) return false;
+      if (isDailyTaggedHabit(h)) return false; // daily items live in the top strip only
       if (isViewingActualToday() && isTodayDismissed(h.id)) return false;
       if (h.category !== catId) return false;
       if (isDayExcluded(h, parts.y, parts.m, parts.d)) return false;
@@ -8098,6 +8150,12 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
         todayHiddenSectionOpen = hiddenSection.open;
       });
     }
+    root.querySelectorAll("[data-daily-strip-hidden]").forEach(function (btn) {
+      btn.onclick = function () {
+        dailyStripHiddenOpen = !dailyStripHiddenOpen;
+        renderToday();
+      };
+    });
     root.querySelectorAll(".today-hide-btn").forEach(function (btn) {
       btn.onclick = function (e) {
         e.stopPropagation();
@@ -8165,6 +8223,61 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     });
   }
 
+  function renderTodayTileHtml(habit, parts, viewingToday, extraCls, accent) {
+    let html = '<div class="today-tile' + (extraCls || "") + '" data-habit-card="' + escapeHtml(habit.id) + '"' +
+      (accent ? ' style="--strip-accent:' + accent + '"' : "") + ">";
+    html += '<div class="today-cell-wrap">';
+    html += renderTodayCellButton(habit, parts.y, parts.m, parts.d, true);
+    if (viewingToday && canHideFromToday(habit)) {
+      html +=
+        '<button type="button" class="today-hide-btn" data-today-hide="' +
+        escapeHtml(habit.id) +
+        '" aria-label="Hide ' +
+        escapeHtml(habit.name) +
+        ' for today">×</button>';
+    }
+    html += "</div>";
+    html +=
+      '<button type="button" class="today-tile-name" data-habit-name-edit="' + escapeHtml(habit.id) +
+      '" aria-label="Edit ' + escapeHtml(habit.name) + ' settings">' + todayTileLabelHtml(habit) + "</button>";
+    html += "</div>";
+    return html;
+  }
+
+  function renderDailyStripHtml(parts, viewingToday) {
+    const habits = getDailyStripHabits();
+    const hiddenDaily = getDailyStripHiddenHabits();
+    if (!habits.length && !hiddenDaily.length) return "";
+    const logged = habits.filter(function (h) {
+      return isCellFilled(h, getCellValue(cellKey(h.id, parts.y, parts.m, parts.d)));
+    }).length;
+    let html = '<section class="daily-strip" aria-label="Daily items">';
+    html += '<div class="daily-strip-head"><span class="daily-strip-chip">Daily</span>' +
+      '<span class="daily-strip-count">' + logged + "/" + habits.length + " logged</span>";
+    if (hiddenDaily.length) {
+      html += '<button type="button" class="daily-strip-hidden-chip" data-daily-strip-hidden="1" aria-expanded="' +
+        (dailyStripHiddenOpen ? "true" : "false") + '">Hidden ' + hiddenDaily.length + (dailyStripHiddenOpen ? " ▴" : " ▾") + "</button>";
+    }
+    html += "</div>";
+    if (dailyStripHiddenOpen && hiddenDaily.length) {
+      html += '<div class="daily-strip-hidden-tray">';
+      hiddenDaily.forEach(function (habit) {
+        html += '<button type="button" data-today-show="' + escapeHtml(habit.id) +
+          '" aria-label="Unhide ' + escapeHtml(habit.name) + '">+ ' + escapeHtml(habit.name) + "</button>";
+      });
+      html += "</div>";
+    }
+    if (habits.length) {
+      html += '<div class="daily-strip-scroll">';
+      habits.forEach(function (habit) {
+        html += renderTodayTileHtml(habit, parts, viewingToday, " daily-strip-tile", categoryAccentColor(habit.category));
+      });
+      html += "</div>";
+    }
+    html += "</section>";
+    return html;
+  }
+
   function renderToday() {
     pruneTodayDismissed();
     const root = document.getElementById("panelToday");
@@ -8190,31 +8303,18 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
         escapeHtml(cat.label) + '</span><span class="today-cat-count">' + logged + "/" + habits.length + " logged</span></div>";
       gridHtml += '<div class="today-cat-grid">';
       habits.forEach(function (habit) {
-        gridHtml += '<div class="today-tile" data-habit-card="' + escapeHtml(habit.id) + '">';
-        gridHtml += '<div class="today-cell-wrap">';
-        gridHtml += renderTodayCellButton(habit, parts.y, parts.m, parts.d, true);
-        if (viewingToday && canHideFromToday(habit)) {
-          gridHtml +=
-            '<button type="button" class="today-hide-btn" data-today-hide="' +
-            escapeHtml(habit.id) +
-            '" aria-label="Hide ' +
-            escapeHtml(habit.name) +
-            '">×</button>';
-        }
-        gridHtml += "</div>";
-        gridHtml +=
-          '<button type="button" class="today-tile-name" data-habit-name-edit="' + escapeHtml(habit.id) +
-          '" aria-label="Edit ' + escapeHtml(habit.name) + ' settings">' + todayTileLabelHtml(habit) + "</button>";
-        gridHtml += "</div>";
+        gridHtml += renderTodayTileHtml(habit, parts, viewingToday, "", "");
       });
       gridHtml += "</div></section>";
     });
     gridHtml += "</div>";
+    const stripHtml = renderDailyStripHtml(parts, viewingToday);
+    if (stripHtml) html += stripHtml;
     if (any) {
       html += gridHtml;
-    } else if (viewingToday && !getTodayDismissedHabits().length) {
+    } else if (!stripHtml && viewingToday && !getTodayDismissedHabits().length) {
       html += '<p class="hint">No habits for today — add habits on the Habits tab or show hidden ones.</p>';
-    } else if (!any) {
+    } else if (!any && !stripHtml) {
       html += '<p class="hint">No habits for this day — add habits on the Habits tab.</p>';
     }
     if (viewingToday) html += renderTodayHiddenSectionHtml();

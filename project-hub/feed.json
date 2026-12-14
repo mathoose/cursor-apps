@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "title": "Habit Journal v102: Daily side-scroll strip",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v102",
+      "summary": "All daily-tagged (morning/night) habits collect into one square-tall side-scroll Daily strip at the top of Today with corner × hide-for-today and a Hidden chip to unhide; daily items removed from category tables below (no duplicates), category counts reflect shown habits.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-13",
       "title": "Habits 2.0 v15: full-width pinned plots, gaps -80%",
       "project": "habits-2",
       "tags": [
