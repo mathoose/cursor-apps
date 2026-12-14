@@ -23,6 +23,237 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        "id": "desk-drawer-organizer",
+        "title": "Desk drawer organizer (Gridfinity)",
+        "blurb": "Gridfinity baseplates and bins for the gray 6-front rolling drawer cabinet under the P1P. Each drawer is 600 x 425 mm, so a 14 x 10 grid (588 x 420 mm) is split into 6 thin plates, 3 unique STLs, two of each per drawer. 15 bin sizes go on top. Plates are on the printer hub's Ready tab (project drawer).",
+        "added": "2026-12-14T11:25:00-05:00",
+        "updated": "2026-12-14T14:50:00-05:00",
+        "thumb": "bin",
+        "image": "prints/desk-drawer-organizer/thumb.jpg",
+        "links": {},
+        "files": [
+          {
+            "label": "Plate A (corner)",
+            "kind": "stl",
+            "href": "https://drive.google.com/file/d/1fUE-xNequACjxL7eM8LujUYQ7Qh9wv4w/view"
+          },
+          {
+            "label": "Plate B (corner)",
+            "kind": "stl",
+            "href": "https://drive.google.com/file/d/11gpJUV6XsXquqJ_YS4Z4a87GpGSm1ZW2/view"
+          },
+          {
+            "label": "Plate C (edge)",
+            "kind": "stl",
+            "href": "https://drive.google.com/file/d/1Njv31g5elhOm6yyxXAqomKvq1XZIwle7/view"
+          },
+          {
+            "label": "Plan",
+            "kind": "pdf",
+            "href": "https://drive.google.com/file/d/1x1DekhOHzPZMGWWuWiFsQTkBJMcldXYZ/view"
+          },
+          {
+            "label": "All bins and plates",
+            "kind": "folder",
+            "href": "https://drive.google.com/drive/folders/1svda7Z-JJeQe8tJ5x14W5apvd1305DZ4"
+          }
+        ],
+        "gallery": [
+          {
+            "src": "prints/desk-drawer-organizer/small-drawer-3d.jpg",
+            "alt": "3D view of a small drawer with baseplates and the starter bin layout in 6u bins",
+            "caption": "Small drawer: baseplates and starter bins",
+            "w": 1600,
+            "h": 1067
+          },
+          {
+            "src": "prints/desk-drawer-organizer/deep-drawer-3d.jpg",
+            "alt": "3D view of the deep drawer with tall 12u bins in the back row",
+            "caption": "Deep drawer: tall bins at the back",
+            "w": 1600,
+            "h": 1067
+          },
+          {
+            "src": "prints/desk-drawer-organizer/plate-split.jpg",
+            "alt": "Diagram of the 3 by 2 baseplate split: plates A, B and C, with the rotated copies",
+            "caption": "Baseplate split: 6 plates per drawer",
+            "w": 1600,
+            "h": 764
+          },
+          {
+            "src": "prints/desk-drawer-organizer/plateA-preview-grid.jpg",
+            "alt": "Twelve numbered preview panels of plate A: whole plate, close-ups, layer cuts, straight down, cross-section",
+            "caption": "Plate A: 12-panel preview",
+            "w": 2000,
+            "h": 1983
+          },
+          {
+            "src": "prints/desk-drawer-organizer/plateA-cross-sections.jpg",
+            "alt": "Nine cross-section panels of plate A colored by line type with a legend",
+            "caption": "Plate A: cross-sections by line type",
+            "w": 2000,
+            "h": 1489
+          }
+        ],
+        "print": {
+          "printer": "Bambu Lab P1P",
+          "profile": "0.20 mm Standard",
+          "material": "PLA",
+          "walls": "thin style, no magnets",
+          "infill": "15% grid",
+          "supports": "None",
+          "plates": [
+            {
+              "name": "Plate A",
+              "parts": "5x5 corner, edge pad front-left (2 per drawer)",
+              "time": "1h 12m 59s",
+              "total": "38.6 g",
+              "filaments": [
+                {
+                  "name": "PLA",
+                  "grams": "38.6 g"
+                }
+              ]
+            },
+            {
+              "name": "Plate B",
+              "parts": "5x5 corner, edge pad back-left (2 per drawer)",
+              "time": "1h 12m 55s",
+              "total": "38.5 g",
+              "filaments": [
+                {
+                  "name": "PLA",
+                  "grams": "38.5 g"
+                }
+              ]
+            },
+            {
+              "name": "Plate C",
+              "parts": "4x5 edge, edge pad front (2 per drawer)",
+              "time": "55m 10s",
+              "total": "28.5 g",
+              "filaments": [
+                {
+                  "name": "PLA",
+                  "grams": "28.5 g"
+                }
+              ]
+            }
+          ],
+          "colors": [
+            {
+              "name": "PLA",
+              "grams": "211 g per drawer"
+            }
+          ],
+          "totalTime": "6h 38m per drawer",
+          "totalWeight": "211 g per drawer",
+          "note": "5 drawers = 30 plate prints, about 33 h 10 min and 1.06 kg. Starter bins are 6u (45.6 mm); the deep drawer's tall bins are 12u and assume about 125 mm inside height, still to be measured."
+        }
+      },
+      {
+        "id": "pliers-bins",
+        "title": "Pliers bins (Gridfinity)",
+        "blurb": "Two stackable 6 x 3 Gridfinity bins shaped to the WORKPRO 5-piece locking pliers, with finger scoops. Plier outlines are estimates, so print the five thin fit-test rings first (about 1 g each). Part of the desk drawer organizer.",
+        "added": "2026-12-14T12:40:00-05:00",
+        "updated": "2026-12-14T14:50:00-05:00",
+        "thumb": "bin",
+        "image": "prints/pliers-bins/thumb.jpg",
+        "links": {},
+        "files": [
+          {
+            "label": "Bin A (10 in + 6.5 in)",
+            "kind": "stl",
+            "href": "https://drive.google.com/file/d/1gn-0_3-5SSxbVwYH45nw3UBq4aIRWGiJ/view"
+          },
+          {
+            "label": "Bin B (9, 7, 5 in)",
+            "kind": "stl",
+            "href": "https://drive.google.com/file/d/11ZYJG2zX2QpbyJIdqOGgbdx2VcP00wXs/view"
+          },
+          {
+            "label": "Plan",
+            "kind": "pdf",
+            "href": "https://drive.google.com/file/d/1deC4F6Qw5dqHqXnNC_5O_viH9LW2sPWH/view"
+          },
+          {
+            "label": "Fit-test rings",
+            "kind": "folder",
+            "href": "https://drive.google.com/drive/folders/16g5rHwxLvm4-Cd3JbzMeoDA127s76XfH"
+          }
+        ],
+        "gallery": [
+          {
+            "src": "prints/pliers-bins/stacked.jpg",
+            "alt": "Bin B stacked on bin A, 66.6 mm total",
+            "caption": "Stacked: B on A",
+            "w": 1600,
+            "h": 889
+          },
+          {
+            "src": "prints/pliers-bins/bin-a.jpg",
+            "alt": "Bin A with the 10 inch curved jaw and 6.5 inch long nose pockets",
+            "caption": "Bin A (5u)",
+            "w": 1600,
+            "h": 889
+          },
+          {
+            "src": "prints/pliers-bins/bin-b.jpg",
+            "alt": "Bin B with the 9, 7 and 5 inch plier pockets",
+            "caption": "Bin B (4u)",
+            "w": 1600,
+            "h": 889
+          },
+          {
+            "src": "prints/pliers-bins/layout.jpg",
+            "alt": "Top-down layout of the plier pockets and finger scoops",
+            "caption": "Pocket layout",
+            "w": 1400,
+            "h": 1238
+          }
+        ],
+        "print": {
+          "printer": "Bambu Lab P1P",
+          "profile": "0.20 mm Standard",
+          "material": "PLA",
+          "plates": [
+            {
+              "name": "Bin A",
+              "parts": "10 in curved + 6.5 in long nose, 5u",
+              "time": "4h 43m",
+              "total": "239.9 g",
+              "filaments": [
+                {
+                  "name": "PLA",
+                  "grams": "239.9 g"
+                }
+              ]
+            },
+            {
+              "name": "Bin B",
+              "parts": "9 in nose + 7 in + 5 in, 4u",
+              "time": "4h 15m",
+              "total": "206.5 g",
+              "filaments": [
+                {
+                  "name": "PLA",
+                  "grams": "206.5 g"
+                }
+              ]
+            }
+          ],
+          "colors": [
+            {
+              "name": "PLA",
+              "grams": "446.4 g"
+            }
+          ],
+          "totalTime": "8h 58m",
+          "totalWeight": "446.4 g",
+          "note": "Slicer estimates at the default infill. An 8% gyroid variant is lighter: A 197 g / 4h58, B 177 g / 4h27. Not on the printer hub's Ready tab yet: no sliced file exists."
+        }
+      },
+      {
         id: "milwaukee-toilet-paper-holder",
         title: "Milwaukee Toilet Paper Holder",
         blurb: "Mechanical style toilet paper (roll paper) holder by CHEMARK (MakerWorld 3533829), sliced for the Snapmaker U1 in PLA. The model files stay on MakerWorld. Listed on MakerWorld as \"Mechanical Style Paper Towel Holder\".",
