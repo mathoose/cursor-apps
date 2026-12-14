@@ -5,10 +5,10 @@ const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const logic = readFileSync(new URL('../logic.js', import.meta.url), 'utf8');
 // version + cache bust
-assert(html.includes('jot-v12') && html.includes('styles.css?v=12') && html.includes('app.js?v=12') && html.includes('logic.js?v=12'));
+assert(html.includes('jot-v13') && html.includes('styles.css?v=13') && html.includes('app.js?v=13') && html.includes('logic.js?v=13'));
 // navigation traps: every sheet has backdrop + always-visible ✕, Esc wired, Done footers sticky
-assert.equal((html.match(/sheet-backdrop/g) || []).length, 4);
-assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 4);
+assert.equal((html.match(/sheet-backdrop/g) || []).length, 5);
+assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 5);
 assert(app.includes('"Escape"') && app.includes('data-close-sheet'));
 assert(css.includes('.sheet-foot {') && css.includes('position: sticky'));
 assert(css.includes('.sheet-close {') && css.includes('position: absolute'));
@@ -115,3 +115,22 @@ assert(app.includes('Earlier') && app.includes('nudgeNote'), 'expanded sheet arr
 assert(app.includes('HOLD_MS') && app.includes('HOLD_SLOP'), 'hold to lift, swipe still scrolls');
 assert(logic.includes('sortOrder') && logic.includes('reorderNote'), 'persisted sortOrder');
 console.log('jot v12 smoke ok');
+
+// v13 select mode floating bar above tabs
+assert(html.includes('id="selectBar"') && html.includes('id="selectSheet"'), 'select bar + sheet exist');
+assert(app.includes('renderSelectBar') && app.includes('selectAllVisible') && app.includes('visibleOpenIds'), 'select/select-all wired');
+assert(app.includes('"☑ Select"') && app.includes('"Select all"'), 'initial bar Select + Select all');
+assert(app.includes('selectedIds') && app.includes('toggleSelected') && app.includes('exitSelect'), 'toggle + exit');
+assert(app.includes('if (ui.selectMode) return; // tap toggles'), 'no drag in select mode');
+assert(app.includes('closeNotes') && app.includes('takeNotes') && app.includes('moveNotes'), 'bulk close/delete/move');
+assert(app.includes('reopenNotes') && app.includes('restoreNotes') && app.includes('restoreNotePositions'), 'undo for all three');
+assert(app.includes('bulkNewFolder') && app.includes('Board (loose)'), 'move picker loose/todo/folders/new');
+assert(css.includes('.select-bar {') && css.includes('bottom: calc(62px'), 'bar floats above 57px tab bar');
+assert(css.includes('body.select-bar-on main { padding-bottom: calc(118px'), 'content clears bar+tabs');
+assert(css.includes('.sticky.selected') && css.includes('.select-badge') && css.includes('.todo-row.selected'), 'outline+check badge board and todo');
+for (const w of [320, 390]) {
+  const bar = Math.min(640, w - 16);
+  const btn = (bar - 8 - 62 - 4 * 5) / 5; // padding, count, gaps; All/Close/Delete/Move/Cancel
+  assert(btn > 38, `select bar buttons fit at ${w}: ${btn}`);
+}
+console.log('jot v13 smoke ok');

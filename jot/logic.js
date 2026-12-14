@@ -827,6 +827,80 @@
     else if (text) history = [{ note: text, closedAt: isoOrNull(note.closedAt) || toIso(now) }];
     return updateNote(state, id, { closeNote: text, closeHistory: history }, now);
   }
+  // ---- v13 bulk select ----
+  function openNoteIds(state, ids) {
+    var seen = {}, out = [];
+    (ids || []).forEach(function (id) {
+      var n = findNote(state, id);
+      if (n && !n.closedAt && !seen[id]) { seen[id] = true; out.push(id); }
+    });
+    return out;
+  }
+  function closeNotes(state, ids, now, noteText) {
+    var next = state;
+    openNoteIds(state, ids).forEach(function (id) { next = closeNote(next, id, now, noteText); });
+    return next;
+  }
+  function reopenNotes(state, ids, now) {
+    var next = state;
+    (ids || []).forEach(function (id) { next = reopenNote(next, id, now); });
+    return next;
+  }
+  function takeNotes(state, ids) {
+    var want = {};
+    openNoteIds(state, ids).forEach(function (id) { want[id] = true; });
+    var removed = [];
+    state.notes.forEach(function (n, i) { if (want[n.id]) removed.push({ note: n, index: i }); });
+    if (!removed.length) return { state: state, removed: [] };
+    return { state: assign({}, state, { notes: state.notes.filter(function (n) { return !want[n.id]; }) }), removed: removed };
+  }
+  function restoreNotes(state, removed) {
+    var next = state;
+    (removed || []).slice().sort(function (a, b) { return a.index - b.index; }).forEach(function (r) {
+      next = restoreNote(next, r);
+    });
+    return next;
+  }
+  /** Move many open stickies to a folder (null = loose board), appended in the given order. */
+  function moveNotes(state, ids, folderId) {
+    var moving = openNoteIds(state, ids);
+    if (!moving.length) return state;
+    var target = validFolderId(state, folderId);
+    var movingSet = {};
+    moving.forEach(function (id) { movingSet[id] = true; });
+    // Stickies already in the target keep their spots; newcomers append in order.
+    var group = sortedNotes(state.notes.filter(function (n) {
+      return !n.closedAt && (n.folderId || null) === target;
+    })).concat(moving.filter(function (id) {
+      return (findNote(state, id).folderId || null) !== target;
+    }).map(function (id) { return findNote(state, id); }));
+    var order = {};
+    group.forEach(function (n, i) { order[n.id] = (i + 1) * 1000; });
+    var changed = false;
+    var notes = state.notes.map(function (n) {
+      if (!(n.id in order)) return n;
+      var folder = movingSet[n.id] ? target : n.folderId;
+      if (n.sortOrder === order[n.id] && (n.folderId || null) === folder) return n;
+      changed = true;
+      return assign({}, n, { folderId: folder, sortOrder: order[n.id] });
+    });
+    return changed ? assign({}, state, { notes: notes }) : state;
+  }
+  /** Undo a bulk move: put each sticky back in its folder at its old sortOrder. */
+  function restoreNotePositions(state, positions) {
+    var byId = {};
+    (positions || []).forEach(function (p) { if (p && p.id) byId[p.id] = p; });
+    var changed = false;
+    var notes = state.notes.map(function (n) {
+      var p = byId[n.id];
+      if (!p) return n;
+      var folder = validFolderId(state, p.folderId);
+      if ((n.folderId || null) === folder && n.sortOrder === p.sortOrder) return n;
+      changed = true;
+      return assign({}, n, { folderId: folder, sortOrder: p.sortOrder });
+    });
+    return changed ? assign({}, state, { notes: notes }) : state;
+  }
   function reopenNote(state, id, now) {
     var note = findNote(state, id);
     if (!note || !note.closedAt) return state;
@@ -1341,6 +1415,12 @@
     closeNote: closeNote,
     setCloseNote: setCloseNote,
     reopenNote: reopenNote,
+    closeNotes: closeNotes,
+    reopenNotes: reopenNotes,
+    takeNotes: takeNotes,
+    restoreNotes: restoreNotes,
+    moveNotes: moveNotes,
+    restoreNotePositions: restoreNotePositions,
     setNotePriority: setNotePriority,
     todoNotes: todoNotes,
     addFolder: addFolder,

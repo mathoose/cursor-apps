@@ -668,3 +668,37 @@ var roundOrder = J.normalizeState(JSON.parse(JSON.stringify(movedBefore)));
 assert.deepStrictEqual(J.todoNotes(roundOrder).map(function (n) { return n.id; }), ["b", "a", "c"], "sortOrder round-trips export/import");
 assert.deepStrictEqual(J.matrixEntries(movedBefore, "folder:todo")[0].map(function (e) { return e.id; }), ["b", "a", "c"], "matrix stable in board order");
 console.log("jot v12 logic ok");
+
+// v13 bulk select: close/delete/move many, undo each, order preserved on append
+var bulk = J.normalizeState({ notes: [
+  { id: "a", text: "A", folderId: "todo" }, { id: "b", text: "B", folderId: "todo" },
+  { id: "c", text: "C" }, { id: "d", text: "D", folderId: "f1" }, { id: "e", text: "E", folderId: "f1" },
+], folders: [{ id: "f1", name: "Apps" }] });
+// move appends in given order after existing target group, dedupes + skips unknown/closed
+var bulkMoved = J.moveNotes(bulk, ["c", "a", "c", "nope"], "f1");
+assert.deepStrictEqual(J.notesIn(bulkMoved, "f1", false).map(function (n) { return n.id; }), ["d", "e", "c", "a"], "bulk move appends preserving order");
+assert.deepStrictEqual(J.todoNotes(bulkMoved).map(function (n) { return n.id; }), ["b"], "source group kept");
+var positions = ["c", "a"].map(function (id) { var n = J.findNote(bulk, id); return { id: id, folderId: n.folderId, sortOrder: n.sortOrder }; });
+var bulkUndone = J.restoreNotePositions(bulkMoved, positions);
+assert.deepStrictEqual(J.todoNotes(bulkUndone).map(function (n) { return n.id; }), ["a", "b"], "move undo restores todo order");
+assert.deepStrictEqual(J.notesIn(bulkUndone, null, false).map(function (n) { return n.id; }), ["c"], "move undo restores loose");
+// move to loose / todo
+assert.deepStrictEqual(J.notesIn(J.moveNotes(bulk, ["d"], null), null, false).map(function (n) { return n.id; }), ["c", "d"], "bulk move to loose board");
+assert.deepStrictEqual(J.todoNotes(J.moveNotes(bulk, ["c"], "todo")).map(function (n) { return n.id; }), ["a", "b", "c"], "bulk move to To do");
+// close all with shared note, undo reopens all
+var bulkClosed = J.closeNotes(bulk, ["a", "c"], now, "done together");
+assert.strictEqual(J.findNote(bulkClosed, "a").closeNote, "done together");
+assert.strictEqual(J.findNote(bulkClosed, "c").closeNote, "done together");
+assert.ok(J.findNote(bulkClosed, "a").closedAt && J.findNote(bulkClosed, "c").closedAt, "both closed");
+assert.strictEqual(J.closeNotes(bulkClosed, ["a"], now, "again"), bulkClosed, "already-closed skipped");
+var bulkReopened = J.reopenNotes(bulkClosed, ["a", "c"], now);
+assert.ok(!J.findNote(bulkReopened, "a").closedAt && !J.findNote(bulkReopened, "c").closedAt, "close undo reopens all");
+// delete all + undo restores at original indexes
+var takenBulk = J.takeNotes(bulk, ["b", "d"]);
+assert.deepStrictEqual(takenBulk.removed.map(function (r) { return r.note.id; }), ["b", "d"]);
+assert.strictEqual(takenBulk.state.notes.length, 3);
+var restoredBulk = J.restoreNotes(takenBulk.state, takenBulk.removed);
+assert.deepStrictEqual(restoredBulk.notes.map(function (n) { return n.id; }), bulk.notes.map(function (n) { return n.id; }), "delete undo restores order");
+assert.strictEqual(J.takeNotes(bulk, []).state, bulk, "empty bulk delete no-op");
+assert.strictEqual(J.moveNotes(bulk, [], "f1"), bulk, "empty bulk move no-op");
+console.log("jot v13 logic ok");

@@ -42,6 +42,8 @@
     prevOpen: {},
     pendingNoteId: null,
     alertKey: "",
+    selectMode: false,
+    selected: {},
   };
   var drag = { active: false, pending: null, quietUntil: 0 };
   var toastTimer = null;
@@ -621,15 +623,19 @@
   function stickyFitClass() { return ""; }
 
   function stickyCard(note) {
+    var selected = ui.selectMode && !!ui.selected[note.id];
     return h("div", {
-      class: "sticky sticky-" + note.color + (ui.fresh[note.id] ? " fresh" : ""),
+      class: "sticky sticky-" + note.color + (ui.fresh[note.id] ? " fresh" : "") + (selected ? " selected" : ""),
       "data-note": note.id,
       "data-drag": "note",
     }, [
-      h("button", { type: "button", class: "sticky-main", "data-act": "open-note", "data-note": note.id, "aria-label": "Open sticky" }, [
+      h("button", { type: "button", class: "sticky-main", "data-act": "open-note", "data-note": note.id,
+        "aria-label": ui.selectMode ? (selected ? "Deselect sticky" : "Select sticky") : "Open sticky",
+        "aria-pressed": ui.selectMode ? String(selected) : null }, [
         h("span", { class: "sticky-text " + stickyFitClass(note.text), text: note.text }),
         note.priority ? h("span", { class: "sticky-pri", text: "!".repeat(note.priority) }) : null,
       ]),
+      selected ? h("span", { class: "select-badge", "aria-hidden": "true", text: "✓" }) : null,
     ]);
   }
 
@@ -752,7 +758,7 @@
     $("newFolderInput").placeholder = ui.pendingNoteId ? "Name its new category…" : "Name a new category…";
     $("boardHint").textContent = !loose.length && !looseClosed.length
       ? (state.notes.length ? "Board clear · new land here" : "No stickies yet")
-      : "Hold + drag · tap to open";
+      : ui.selectMode ? "Tap stickies to select" : "Hold + drag · tap to open";
     var list = $("folderList");
     clear(list);
     list.appendChild(categorySection(L.TODO_FOLDER_ID, "To do", ui.todoCollapsed, true));
@@ -769,8 +775,9 @@
       box.appendChild(h("div", { class: "empty" }, [h("strong", { text: "To do clear" }), h("span", { text: "Drag one in on Board, or add above." })]));
     }
     notes.forEach(function (note) {
-      box.appendChild(h("div", { class: "todo-row" }, [
-        h("button", { type: "button", class: "todo-check", "data-act": "close-note", "data-note": note.id, "aria-label": "Close out", text: "✓" }),
+      var selected = ui.selectMode && !!ui.selected[note.id];
+      box.appendChild(h("div", { class: "todo-row" + (selected ? " selected" : "") }, [
+        h("button", { type: "button", class: "todo-check" + (selected ? " select-badge-inline" : ""), "data-act": "close-note", "data-note": note.id, "aria-label": ui.selectMode ? (selected ? "Deselect" : "Select") : "Close out", "aria-pressed": ui.selectMode ? String(selected) : null, text: ui.selectMode ? (selected ? "✓" : "○") : "✓" }),
         h("button", { type: "button", class: "todo-text", "data-act": "open-note", "data-note": note.id }, [
           h("span", { class: "todo-dot sticky-" + note.color }),
           h("span", { text: note.text }),
@@ -832,6 +839,7 @@
     else if (ui.view === "matrix") renderMatrix();
     else if (ui.view === "lists") renderListCards();
     else renderListDetail();
+    renderSelectBar();
     ui.fresh = {};
     ui.alertKey = alertKey(new Date());
   }
@@ -842,8 +850,183 @@
     ui.listId = view === "list" ? listId : null;
     ui.newFolder = false;
     ui.pendingNoteId = null;
+    ui.selectMode = false;
+    ui.selected = {};
     render();
     window.scrollTo(0, 0);
+  }
+
+
+  // ---- v13 select mode: floating bar above the tabs ----
+  function visibleOpenIds() {
+    var ids = [];
+    if (ui.view === "todo") {
+      L.todoNotes(state).forEach(function (n) { ids.push(n.id); });
+    } else if (ui.view === "notes") {
+      L.notesIn(state, null, false).forEach(function (n) { ids.push(n.id); });
+      if (!ui.todoCollapsed) L.todoNotes(state).forEach(function (n) { ids.push(n.id); });
+      state.folders.forEach(function (f) {
+        if (!f.collapsed) L.notesIn(state, f.id, false).forEach(function (n) { ids.push(n.id); });
+      });
+    }
+    return ids;
+  }
+  function selectedIds() {
+    var order = visibleOpenIds(), seen = {}, out = [];
+    order.forEach(function (id) { if (ui.selected[id]) { out.push(id); seen[id] = true; } });
+    // Selected stickies in a since-collapsed category still count, after the visible ones.
+    [null, L.TODO_FOLDER_ID].concat(state.folders.map(function (f) { return f.id; })).forEach(function (fid) {
+      L.notesIn(state, fid, false).forEach(function (n) {
+        if (ui.selected[n.id] && !seen[n.id]) { out.push(n.id); seen[n.id] = true; }
+      });
+    });
+    return out;
+  }
+  function toggleSelected(id) {
+    if (ui.selected[id]) delete ui.selected[id]; else ui.selected[id] = true;
+    render();
+  }
+  function exitSelect() {
+    ui.selectMode = false;
+    ui.selected = {};
+    render();
+  }
+  function selectAllVisible() {
+    ui.selectMode = true;
+    visibleOpenIds().forEach(function (id) { ui.selected[id] = true; });
+    render();
+  }
+  function renderSelectBar() {
+    var bar = $("selectBar");
+    if (!bar) return;
+    var show = ui.view === "notes" || ui.view === "todo";
+    bar.hidden = !show;
+    document.body.classList.toggle("select-bar-on", show);
+    clear(bar);
+    if (!show) return;
+    function btn(act, label, opts) {
+      opts = opts || {};
+      return h("button", { type: "button", class: "select-btn" + (opts.cls ? " " + opts.cls : ""),
+        "data-select-act": act, "aria-label": opts.aria || label, disabled: opts.disabled || null, text: label });
+    }
+    if (!ui.selectMode) {
+      bar.appendChild(btn("enter", "☑ Select"));
+      bar.appendChild(btn("all", "Select all"));
+      return;
+    }
+    var n = selectedIds().length;
+    bar.appendChild(h("span", { class: "select-count", text: n + " selected", "aria-live": "polite" }));
+    bar.appendChild(btn("all", "All", { aria: "Select all visible" }));
+    bar.appendChild(btn("close", "Close", { disabled: !n }));
+    bar.appendChild(btn("delete", "Delete", { disabled: !n, cls: "danger" }));
+    bar.appendChild(btn("move", "Move", { disabled: !n }));
+    bar.appendChild(btn("cancel", "Cancel"));
+  }
+  function onSelectBarClick(e) {
+    var el = e.target.closest("[data-select-act]");
+    if (!el || el.disabled) return;
+    switch (el.getAttribute("data-select-act")) {
+      case "enter": ui.selectMode = true; render(); break;
+      case "all": selectAllVisible(); break;
+      case "cancel": exitSelect(); break;
+      case "close": openBulkSheet("close"); break;
+      case "delete": openBulkSheet("delete"); break;
+      case "move": openBulkSheet("move"); break;
+    }
+  }
+  function openBulkSheet(kind) {
+    var ids = selectedIds();
+    if (!ids.length) return;
+    var body = $("selectSheetBody");
+    clear(body);
+    body.appendChild(h("div", { class: "sheet-handle" }));
+    var noun = plural(ids.length, "sticky");
+    if (kind === "close") {
+      body.appendChild(h("p", { class: "close-prompt-title", text: "Close " + noun }));
+      body.appendChild(h("label", { class: "sheet-label first", for: "bulkCloseNote", text: "Leave a note on all (optional)" }));
+      body.appendChild(h("textarea", { id: "bulkCloseNote", rows: "3", maxlength: "4000", placeholder: "Leave a note (optional)…", "aria-label": "Leave a note on all (optional)" }));
+      body.appendChild(h("button", { type: "button", class: "btn btn-primary", "data-bulk": "close-with", text: "✓ Close " + ids.length }));
+      body.appendChild(h("div", { class: "row-btns" }, [
+        h("button", { type: "button", class: "btn btn-secondary", "data-bulk": "close-without", text: "Close without note" }),
+        h("button", { type: "button", class: "btn btn-quiet", "data-bulk": "cancel", text: "Cancel" }),
+      ]));
+    } else if (kind === "delete") {
+      body.appendChild(h("p", { class: "close-prompt-title", text: "Delete " + noun + "?" }));
+      body.appendChild(h("p", { class: "fine", text: "They leave the board for good. Undo is offered right after." }));
+      body.appendChild(h("div", { class: "row-btns" }, [
+        h("button", { type: "button", class: "btn btn-secondary danger-text", "data-bulk": "delete", text: "Delete " + ids.length }),
+        h("button", { type: "button", class: "btn btn-quiet", "data-bulk": "cancel", text: "Cancel" }),
+      ]));
+    } else {
+      body.appendChild(h("p", { class: "close-prompt-title", text: "Move " + noun + " to…" }));
+      var dests = [{ id: "", name: "Board (loose)" }, { id: L.TODO_FOLDER_ID, name: "✓ To do" }]
+        .concat(state.folders.map(function (f) { return { id: f.id, name: f.name }; }));
+      dests.forEach(function (d) {
+        body.appendChild(h("button", { type: "button", class: "bulk-dest", "data-bulk": "move", "data-dest": d.id, text: d.name }));
+      });
+      body.appendChild(h("label", { class: "sheet-label", for: "bulkNewFolder", text: "Or a new category" }));
+      body.appendChild(h("div", { class: "bulk-new-row" }, [
+        h("input", { type: "text", id: "bulkNewFolder", maxlength: "80", placeholder: "New category…", enterkeyhint: "done", autocapitalize: "sentences" }),
+        h("button", { type: "button", class: "btn btn-secondary", "data-bulk": "move-new", text: "Move" }),
+      ]));
+      body.appendChild(h("button", { type: "button", class: "btn btn-quiet", "data-bulk": "cancel", text: "Cancel" }));
+    }
+    showSheet("selectSheet");
+  }
+  function bulkMove(ids, destId, destName) {
+    var positions = ids.map(function (id) {
+      var n = L.findNote(state, id);
+      return { id: id, folderId: n ? n.folderId : null, sortOrder: n ? n.sortOrder : null };
+    });
+    var next = L.moveNotes(state, ids, destId || null);
+    exitSelectQuiet();
+    commit(next);
+    toast("Moved " + plural(ids.length, "sticky") + " to " + destName, {
+      action: "Undo",
+      onAction: function () { commit(L.restoreNotePositions(state, positions)); },
+    });
+  }
+  function exitSelectQuiet() { ui.selectMode = false; ui.selected = {}; }
+  function onSelectSheetClick(e) {
+    var el = e.target.closest("[data-bulk]");
+    if (!el) return;
+    var mode = el.getAttribute("data-bulk");
+    var ids = selectedIds();
+    if (mode === "cancel" || !ids.length) { closeSheets(); return; }
+    if (mode === "close-with" || mode === "close-without") {
+      var field = $("bulkCloseNote");
+      var text = mode === "close-with" && field ? field.value : "";
+      closeSheets(); exitSelectQuiet();
+      commit(L.closeNotes(state, ids, new Date(), text));
+      toast("Closed " + plural(ids.length, "sticky") + (text ? " · note saved" : ""), {
+        action: "Undo",
+        onAction: function () { commit(L.reopenNotes(state, ids, new Date())); },
+      });
+    } else if (mode === "delete") {
+      var taken = L.takeNotes(state, ids);
+      closeSheets(); exitSelectQuiet();
+      commit(taken.state);
+      toast("Deleted " + plural(ids.length, "sticky"), {
+        action: "Undo",
+        onAction: function () { commit(L.restoreNotes(state, taken.removed)); },
+      });
+    } else if (mode === "move") {
+      var dest = el.getAttribute("data-dest") || null;
+      var name = dest === L.TODO_FOLDER_ID ? "To do" : dest ? (L.findFolder(state, dest) || {}).name : "the board";
+      closeSheets();
+      bulkMove(ids, dest, name || "the board");
+    } else if (mode === "move-new") {
+      var input = $("bulkNewFolder");
+      var value = input ? input.value.trim() : "";
+      if (!value) { if (input) input.focus(); return; }
+      closeSheets();
+      if (L.isTodoName(value)) { bulkMove(ids, L.TODO_FOLDER_ID, "To do"); return; }
+      var fid = L.uid("f");
+      var withFolder = L.addFolder(state, { id: fid, name: value, now: new Date() });
+      if (withFolder === state) return;
+      state = withFolder; save();
+      bulkMove(ids, fid, value);
+    }
   }
 
   // ---- capture box ----
@@ -988,6 +1171,10 @@
     if (Date.now() < drag.quietUntil) return;
     var actEl = e.target.closest("[data-act]");
     if (!actEl) return;
+    if (ui.selectMode && ["open-note", "close-note", "todo-priority"].indexOf(actEl.getAttribute("data-act")) >= 0) {
+      var selNote = L.findNote(state, actEl.getAttribute("data-note"));
+      if (selNote && !selNote.closedAt) { toggleSelected(selNote.id); return; }
+    }
     var row = actEl.closest("[data-id]");
     var id = row ? row.getAttribute("data-id") : null;
     var scope = actEl.closest("[data-scope]");
@@ -1121,6 +1308,7 @@
     $("noteSheet").hidden = true;
     $("settingsSheet").hidden = true;
     $("closeSheet").hidden = true;
+    $("selectSheet").hidden = true;
     ui.closePromptId = null;
     document.body.classList.remove("sheet-open");
     ui.sheetItemId = null;
@@ -1637,6 +1825,7 @@
   }
 
   function onDragDown(e) {
+    if (ui.selectMode) return; // tap toggles selection, never lifts
     if (drag.active || drag.pending) return;
     if (e.pointerType === "mouse" && e.button !== 0) return;
     if (e.target.closest(".closed-btn,.todo-check,.todo-pri")) return;
@@ -2098,6 +2287,8 @@
       e.preventDefault();
       createFolder();
     });
+    $("selectBar").addEventListener("click", onSelectBarClick);
+    $("selectSheetBody").addEventListener("click", onSelectSheetClick);
     $("noteSheetBody").addEventListener("click", onNoteSheetClick);
     $("closeSheetBody").addEventListener("click", onClosePromptClick);
     $("noteSheetBody").addEventListener("keydown", function (e) {
@@ -2123,7 +2314,9 @@
       btn.addEventListener("click", closeSheets);
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && document.body.classList.contains("sheet-open")) closeSheets();
+      if (e.key !== "Escape") return;
+      if (document.body.classList.contains("sheet-open")) closeSheets();
+      else if (ui.selectMode) exitSelect();
     });
     // A toast can sit over the last button on a short page, so a tap on it clears it.
     $("toast").addEventListener("click", function (e) {

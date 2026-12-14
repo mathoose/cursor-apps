@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-14",
+      "title": "Jot v13: select mode bulk close/delete/move",
+      "project": "jot",
+      "tags": [
+        "app",
+        "jot"
+      ],
+      "status": "v13",
+      "summary": "Floating Select / Select all bar above the tabs on Board and To do: tap stickies to select (outline + ✓), then Close with optional shared note, Delete with confirm, or Move to Board/To do/category/new category — all with Undo.",
+      "link": "https://mathoose.github.io/cursor-apps/jot/",
+      "icon": "jot/app-icon.png"
+    },
+    {
+      "date": "2026-12-14",
       "title": "Habit Journal v103: bento category blocks on Today",
       "project": "habit-journal",
       "tags": [
