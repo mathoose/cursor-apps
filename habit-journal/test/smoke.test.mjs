@@ -5,8 +5,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v102"));
-assert.ok(html.includes('"v102 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v103"));
+assert.ok(html.includes('"v103 · Dec 14, 2026"'));
 assert.ok(html.includes("tile-meta-days"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -86,7 +86,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 4, "4 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v102"));
+assert.ok(html.includes("build: habit-journal-v103"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -121,7 +121,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v102") && html.includes('"v102 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v103") && html.includes('"v103 · Dec 14, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 assert.ok(!html.includes('">Hide</button>'), "no Hide text button in month label");
 assert.ok(html.includes("👁️</button>"), "eye icon hide");
@@ -159,7 +159,7 @@ console.log("habit-journal v98 smoke ok");
 
 // v99: month labels flush/opaque/square, alternating category shades, no peek
 
-assert.ok(html.includes("build: habit-journal-v102") && html.includes('"v102 · Dec 13, 2026"'));
+assert.ok(html.includes("build: habit-journal-v103") && html.includes('"v103 · Dec 14, 2026"'));
 assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
 assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
@@ -178,7 +178,7 @@ for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + 
 console.log("habit-journal v99 smoke ok");
 
 // v101 GitHub-style grids
-assert.ok(html.includes("build: habit-journal-v102"));
+assert.ok(html.includes("build: habit-journal-v103"));
 assert.ok(!html.includes("#ff1a1a") && !html.includes("YEAR_HEAT_COLORS"), "no red heat scale");
 assert.ok(html.includes("grid-template-columns:26px repeat(31,minmax(0,1fr))"), "year 12x31 fits width");
 assert.ok(html.includes('"96px repeat(" + dim + ",minmax(0,1fr))"'), "month all days fit, no h-scroll");
@@ -237,3 +237,65 @@ assert.ok(html.includes('if (!habits.length && !hiddenDaily.length) return "";')
 assert.ok(html.includes("renderDailyStripHtml(parts, viewingToday)"),"strip rendered at top");
 assert.ok(html.indexOf("const stripHtml") < html.indexOf("html += gridHtml"),"strip before categories");
 console.log("habit-journal v102 smoke ok");
+
+// v103 bento category blocks
+assert.ok(html.includes("#panelToday .today-grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense"), "2-col dense bento");
+assert.ok(html.includes(".today-cat-section.cat-half{grid-column:span 1}"), "half block");
+assert.ok(html.includes(".today-cat-section.cat-full{grid-column:span 2}"), "full block");
+assert.ok(html.includes(".cat-half .today-cat-grid{grid-template-columns:repeat(3"), "half = 3-across (6 -> 3x2)");
+assert.ok(html.includes(".cat-full .today-cat-grid{grid-template-columns:repeat(6"), "full = 6-across");
+assert.ok(html.includes("data-today-arrange") && html.includes("data-cat-move") && html.includes("data-cat-width") && html.includes("data-today-arrange-reset"), "arrange controls");
+assert.ok(html.includes("data-today-cat-toggle"), "collapse toggle");
+const layStart = html.indexOf("function sanitizeTodayLayout");
+const layEnd = html.indexOf("function renderDailyStripHtml");
+const laySrc = html.slice(layStart, layEnd);
+const mkState = () => ({ todayLayout: { order: [], widths: {}, collapsed: {} } });
+let st = mkState();
+const lay = new Function("state", laySrc + "; return { sanitizeTodayLayout, todayCatWidth, orderedTodayCategories, todayLayout };");
+let api = lay(st);
+assert.equal(api.todayCatWidth("a", 1), "half", "1-item never full row");
+assert.equal(api.todayCatWidth("a", 3), "half");
+assert.equal(api.todayCatWidth("a", 6), "half", "6 -> half 3x2");
+assert.equal(api.todayCatWidth("a", 7), "full", ">6 full");
+st.todayLayout.widths = { a: "full", b: "half" };
+assert.equal(api.todayCatWidth("a", 1), "full", "override wins");
+assert.equal(api.todayCatWidth("b", 9), "half", "override wins big");
+assert.deepEqual(api.sanitizeTodayLayout(null), { order: [], widths: {}, collapsed: {} });
+assert.deepEqual(api.sanitizeTodayLayout({ order: ["B", "b", 3], widths: { A: "half", c: "wide" }, collapsed: { D: 1, e: 0 } }),
+  { order: ["b", "3"], widths: { a: "half" }, collapsed: { d: true } }, "sanitize corrupt layout");
+st.todayLayout.order = ["c", "a"];
+assert.deepEqual(api.orderedTodayCategories([{id:"a"},{id:"b"},{id:"c"}]).map(c=>c.id), ["c","a","b"], "order + unknown last");
+// geometry 320/390: half block tile >=44px, no overlap (3 tiles + gaps fit half)
+for (const W of [320, 390]) {
+  const half = (W - 12 - 4) / 2; // main padding + grid gap approx
+  const tile = (half - 8 - 6) / 3; // section padding/border + 2 gaps
+  assert.ok(tile >= 44, `half tile ${tile} @${W}`);
+  const fullTile = (W - 12 - 8 - 15) / 6;
+  assert.ok(Math.abs(tile - fullTile) < 6, "half/full tile sizes match");
+}
+console.log("habit-journal smoke ok");
+// v103 export round-trip: todayLayout survives apps-backup whitelist
+{
+  const backupSrc = fs.readFileSync(new URL("../../apps-backup.js", import.meta.url), "utf8");
+  const store = {};
+  const localStorage = {
+    getItem: (k) => (k in store ? store[k] : null),
+    setItem: (k, v) => { store[k] = String(v); },
+    removeItem: (k) => { delete store[k]; },
+    key: (i) => Object.keys(store)[i] ?? null,
+    get length() { return Object.keys(store).length; },
+  };
+  const layout = { order: ["media", "fitness"], widths: { fitness: "full", media: "half" }, collapsed: { media: true } };
+  store["habit-journal-v2"] = JSON.stringify({ version: 2, habits: [{ id: "h1", name: "Steps" }], cells: {}, todayLayout: layout });
+  const g = { localStorage };
+  new Function("window", "global", "localStorage", backupSrc)(g, g, localStorage);
+  const reg = g.AppsBackup.APP_REGISTRY["habit-journal"];
+  const slice = reg.readSlice();
+  assert.deepEqual(slice.todayLayout, layout, "export keeps todayLayout");
+  delete store["habit-journal-v2"];
+  assert.ok(reg.writeSlice(slice), "import writes");
+  assert.deepEqual(JSON.parse(store["habit-journal-v2"]).todayLayout, layout, "import restores todayLayout");
+  const merged = reg.mergeSlice({ habits: [], cells: {}, todayLayout: { order: ["x"] } }, slice);
+  assert.deepEqual(merged.todayLayout, layout, "merge keeps incoming layout");
+  console.log("todayLayout export round-trip ok");
+}

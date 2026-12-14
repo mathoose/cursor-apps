@@ -3,6 +3,32 @@
   "entries": [
     {
       "date": "2026-12-14",
+      "title": "Habit Journal v103: bento category blocks on Today",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v103",
+      "summary": "Today categories below the Daily strip are bento blocks: small categories half-width (3-across tiles, 6 = 3x2), big ones full; ⇅ Arrange moves blocks ◀▶ and toggles ↔ half/full, thin inline headers collapse, layout persists and exports.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Habits 2.0 v17: bigger Daily strip tiles",
+      "project": "habits-2",
+      "tags": [
+        "app",
+        "habits-2"
+      ],
+      "status": "v17",
+      "summary": "Bento Daily strip restyled like Habit Journal: 84px square tiles, 36px tap box, readable 2-line names, minimal one-line Daily header with 7d expand inline right; side-scroll, hold=N/A, cleared bar unchanged.",
+      "link": "https://mathoose.github.io/cursor-apps/habits-2/",
+      "icon": "habits-2/app-icon.png"
+    },
+    {
+      "date": "2026-12-14",
       "title": "Steps v31: thinner speedometer target line",
       "project": "step-target",
       "tags": [

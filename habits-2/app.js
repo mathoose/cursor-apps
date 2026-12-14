@@ -1934,8 +1934,8 @@
     if (!ui.ynExpanded && open.length) {
       var iso = isoOf(TODAY);
       var html = '<article class="tile yesno-tile yn-open" data-card="tile:yesno-open">' +
-        '<div class="yn-strip-head"><h3>Open daily</h3><span class="s">' + open.length + ' open · tap · hold = N/A</span>' +
-        '<button type="button" class="yn-expand-btn" data-act="yn-expand" aria-expanded="false">7 days \u25b8</button></div><div class="yn-strip" role="list" aria-label="Open daily habits">';
+        '<div class="yn-strip-head"><span class="yn-strip-chip">Daily</span><span class="s">' + open.length + ' open</span>' +
+        '<button type="button" class="yn-expand-btn" data-act="yn-expand" aria-expanded="false">7d \u25b8</button></div><div class="yn-strip" role="list" aria-label="Open daily habits">';
       open.forEach(function (h) {
         html += '<div class="yn-strip-tile" role="listitem" style="--yn:' + esc(habitColor(h)) + '">' +
           '<button type="button" class="yn-strip-name" data-act="chart-expand" data-key="habit:' + esc(h.id) + '" aria-label="Expand ' + esc(h.name) + '">' +

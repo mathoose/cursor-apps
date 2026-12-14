@@ -22,8 +22,9 @@ const yesNoTopHtml=eval(extract("yesNoTopHtml")+";yesNoTopHtml");
 let html=yesNoTopHtml(habits);
 assert.equal((html.match(/yn-strip-tile/g)||[]).length,13,"13 strip tiles");
 assert(!html.includes("yn-open-row"),"no vertical list rows");
-assert(html.includes("Open daily")&&html.includes("13 open"),"thin header count inline");
-assert(html.includes("7 days"),"7 days expand inline");
+assert(html.includes("yn-strip-chip")&&html.includes(">Daily<")&&html.includes("13 open"),"minimal Daily header inline");
+assert(!html.includes("<h3>Open daily</h3>"),"no big header block");
+assert(html.includes("7d"),"7d expand inline right");
 assert.equal((html.match(/data-act="yn-toggle"/g)||[]).length,13,"tap box per tile");
 assert(html.includes("hold for N/A"),"hold hint");
 assert(html.includes("🔥🔥 7d"),"streak fire small");
@@ -48,9 +49,10 @@ assert(app.includes("'[data-act=\"yn-toggle\"],[data-act=\"log-toggle\"]'"),"hol
 assert(app.includes("cur === NA_VALUE ? null : NA_VALUE"),"hold sets N/A");
 // --- strip geometry: one square-tall row ---
 assert(/\.yn-strip\{[^}]*display:flex[^}]*overflow-x:auto[^}]*overflow-y:hidden[^}]*scroll-snap-type:x/.test(css),"side-scroll snap row");
-assert(/\.yn-strip-tile\{[^}]*flex:0 0 68px[^}]*width:68px[^}]*height:68px/.test(css),"68px square tiles");
-assert(/\.yn-strip-name span\{[^}]*-webkit-line-clamp:2[^}]*font-size:10px/.test(css),"name 2-line small");
-assert(/\.yn-strip-head\{[^}]*min-height:18px/.test(css),"thin header");
+assert(/\.yn-strip-tile\{[^}]*flex:0 0 84px[^}]*width:84px[^}]*height:84px/.test(css),"84px square tiles");
+assert(/\.yn-strip-name span\{font-size:11px/.test(css),"name 2-line readable");
+assert(/\.yn-strip-box\{width:36px;height:36px/.test(css),"36px tap box");
+assert(/\.yn-strip-head\{min-height:16px/.test(css),"minimal header");
 // --- square-ish bento corners ---
 assert(/\.bento \.tile\{border-radius:7px\}/.test(css),"bento cards 7px corners");
 // --- mini y labels: spark max/mid ---
@@ -65,5 +67,5 @@ assert(app.includes('formatNum(yMax) + yUnit')&&app.includes('formatNum(yMax / 2
 assert(app.includes('agg === "pct" ? "%" : ""'),"pct unit on labels");
 assert(app.includes("var padL = mini ? 2 : 34;"),"no width loss gutter");
 assert(/\.y-lab\{[^}]*position:absolute[^}]*font-size:8px[^}]*pointer-events:none/.test(css),"tiny overlay labels");
-assert(idx.includes("habits-2-v16")&&idx.includes("styles.css?v=16")&&idx.includes("app.js?v=16"),"v16 aligned");
+assert(idx.includes("habits-2-v17")&&idx.includes("styles.css?v=17")&&idx.includes("app.js?v=17"),"v17 aligned");
 console.log("open-daily-strip ok");

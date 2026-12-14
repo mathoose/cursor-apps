@@ -729,3 +729,15 @@ main{padding:2px}
 .y-max{top:1px}
 .y-mid{top:51%;transform:translateY(-100%)}
 .spark-wrap .y-mid{top:50%}
+
+/* v17: daily strip matches Habit Journal strip — bigger square tiles, minimal header */
+.yn-open{padding:3px 3px 4px;border:1px solid rgba(255,211,77,.55);border-left:4px solid #ffd34d;border-radius:6px;background:rgba(255,211,77,.07)}
+.yn-strip-head{min-height:16px;padding:0 1px 2px;gap:5px}
+.yn-strip-chip{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#111827;background:#ffd34d;padding:2px 6px;border-radius:3px;line-height:1.2}
+.yn-strip-head .s{font-size:9px;font-weight:700;color:var(--muted)}
+.yn-strip-head .yn-expand-btn{margin-left:auto;font-size:10px;padding:1px 2px}
+.yn-strip{gap:4px;padding:2px 1px 1px;scroll-padding-left:1px}
+.yn-strip-tile{flex:0 0 84px;width:84px;height:84px;padding:4px;border-left:3px solid var(--yn,var(--accent));border-top:1px solid var(--border);border-radius:6px}
+.yn-strip-name span{font-size:11px;line-height:1.15}
+.yn-strip-foot .yn-streak{font-size:10px}
+.yn-strip-box{width:36px;height:36px;border-radius:5px}

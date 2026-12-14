@@ -582,6 +582,7 @@
             cellNotes: p.cellNotes || {},
             categories: Array.isArray(p.categories) ? p.categories : undefined,
             categoryFilter: typeof p.categoryFilter === "string" ? p.categoryFilter : undefined,
+            todayLayout: p.todayLayout && typeof p.todayLayout === "object" && !Array.isArray(p.todayLayout) ? p.todayLayout : undefined,
           };
         } catch (e) {
           return null;
@@ -602,6 +603,9 @@
         }
         if (typeof slice.categoryFilter === "string") {
           out.categoryFilter = slice.categoryFilter;
+        }
+        if (slice.todayLayout && typeof slice.todayLayout === "object" && !Array.isArray(slice.todayLayout)) {
+          out.todayLayout = slice.todayLayout;
         }
         return writeKey("habit-journal-v2", JSON.stringify(out));
       },
@@ -624,6 +628,7 @@
           cellNotes: Object.assign({}, existing.cellNotes || {}),
           categories: (existing.categories || []).slice(),
           categoryFilter: existing.categoryFilter || "all",
+          todayLayout: incoming.todayLayout && typeof incoming.todayLayout === "object" ? incoming.todayLayout : existing.todayLayout,
         };
         var habitIds = {};
         out.habits.forEach(function (h) { habitIds[h.id] = true; });
