@@ -83,4 +83,4 @@ node things-to-do/build-ics.js
 
 ## Last refresh
 
-Dec 10, 2026, covering Dec 10 through Dec 24. The Grand Court Wanamaker show stays paused through 2027. While We Wait, the free projection at the Independence Visitor Center, runs Dec 10–23. RiverRink holiday-week hours start Dec 19; Christmas Eve hours are shorter. Deck the Alley was Dec 5 only.
+Dec 14, 2026, covering Dec 14 through Dec 28. The Grand Court Wanamaker show stays paused through 2027. While We Wait runs through Dec 23. Christmas Village is closed Christmas Day and ends Dec 27. Comcast Holiday Spectacular and Shrek’s Festive Flight run daily.

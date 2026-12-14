@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:comcast-spectacular-20261216@mathoose-local-events
+DTSTAMP:20261216T120000Z
+DTSTART;TZID=America/New_York:20261216T100000
+DTEND;TZID=America/New_York:20261216T200000
+SUMMARY:Comcast Holiday Spectacular
+LOCATION:Comcast Center lobby\, 1701 John F. Kennedy Boulevard\, Philadelph
+ ia\, PA 19103
+DESCRIPTION:A free 15-minute holiday film on the lobby video wall\, with si
+ ng-alongs\, Philadelphia Ballet\, and a sleigh ride around the world.\nPri
+ ce: Free\nComcast Center Campus lists this free 15-minute lobby show daily
+  from Nov 26 through Jan 1\, 10:00 AM–8:00 PM\, with a show at the top o
+ f every hour. Sensory-friendly shows are daily at 2:30 PM. Audio descripti
+ on is in the Listen EVERYWHERE app. The page does not list a separate Chri
+ stmas Eve or Christmas Day time for this show.\nTickets: Walk in\nWebsite:
+  https://comcastcentercampus.com/holidays/\nSource: https://comcastcenterc
+ ampus.com/holidays/
+URL:https://comcastcentercampus.com/holidays/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

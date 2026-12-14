@@ -20,6 +20,44 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:comcast-spectacular-20261215@mathoose-local-events
+DTSTAMP:20261215T120000Z
+DTSTART;TZID=America/New_York:20261215T100000
+DTEND;TZID=America/New_York:20261215T200000
+SUMMARY:Comcast Holiday Spectacular
+LOCATION:Comcast Center lobby\, 1701 John F. Kennedy Boulevard\, Philadelph
+ ia\, PA 19103
+DESCRIPTION:A free 15-minute holiday film on the lobby video wall\, with si
+ ng-alongs\, Philadelphia Ballet\, and a sleigh ride around the world.\nPri
+ ce: Free\nComcast Center Campus lists this free 15-minute lobby show daily
+  from Nov 26 through Jan 1\, 10:00 AM–8:00 PM\, with a show at the top o
+ f every hour. Sensory-friendly shows are daily at 2:30 PM. Audio descripti
+ on is in the Listen EVERYWHERE app. The page does not list a separate Chri
+ stmas Eve or Christmas Day time for this show.\nTickets: Walk in\nWebsite:
+  https://comcastcentercampus.com/holidays/\nSource: https://comcastcenterc
+ ampus.com/holidays/
+URL:https://comcastcentercampus.com/holidays/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:shrek-flight-20261215@mathoose-local-events
+DTSTAMP:20261215T120000Z
+DTSTART;TZID=America/New_York:20261215T100000
+DTEND;TZID=America/New_York:20261215T200000
+SUMMARY:Shrek’s Festive Flight
+LOCATION:Universal Sphere\, Comcast Technology Center\, 1800 Arch Street\, 
+ Philadelphia\, PA 19103
+DESCRIPTION:A free Shrek film at the Universal Sphere\, with a digital stop
+  to decorate gingerbread at the North Pole Bakery.\nPrice: Free\nComcast C
+ enter Campus lists this as a complimentary cinematic show at the Universal
+  Sphere. Daily hours are 10:00 AM–8:00 PM. Sensory-friendly shows are of
+ fered multiple times a day. Reserve a complimentary ticket.\nTickets: http
+ s://www.theuniversalsphere.com/home\nWebsite: https://comcastcentercampus.
+ com/holidays/\nSource: https://comcastcentercampus.com/holidays/
+URL:https://comcastcentercampus.com/holidays/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:christmas-village-20261215@mathoose-local-events
 DTSTAMP:20261215T120000Z
 DTSTART;TZID=America/New_York:20261215T120000
@@ -111,11 +149,11 @@ DESCRIPTION:The boathouses on the Schuylkill change holiday colors each nig
  ht\, from sunset to sunrise.\nPrice: Free\nFairmount Park Conservancy\, wi
  th Philadelphia Parks and Recreation\, says every lighting runs from sunse
  t to sunrise\, beginning around 4:45 PM and ending around 7:20 AM. Those a
- re the clock times used here. Dec 12 through Dec 17 the row returns to Win
- ter Sparkle\, a traveling blue and white sequence. No admission is listed.
- \nTickets: Walk by\nWebsite: https://myphillypark.org/boathouse-row-lights
- -celebrate-the-winter-holidays/\nSource: https://myphillypark.org/boathous
- e-row-lights-celebrate-the-winter-holidays/
+ re the clock times used here. Dec 12 through Dec 17 the row shows Winter S
+ parkle\, a traveling blue and white sequence. No admission is listed.\nTic
+ kets: Walk by\nWebsite: https://myphillypark.org/boathouse-row-lights-cele
+ brate-the-winter-holidays/\nSource: https://myphillypark.org/boathouse-row
+ -lights-celebrate-the-winter-holidays/
 URL:https://myphillypark.org/boathouse-row-lights-celebrate-the-winter-holi
  days/
 STATUS:CONFIRMED
