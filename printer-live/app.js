@@ -75,18 +75,36 @@
     return null;
   }
 
-  function latestImage(id, row) {
+  // The card photo belongs to the job on the printer now. If the latest row has none, only fall back to
+  // an earlier update of the SAME file; never to a previous project's picture (v18).
+  function latestImageInfo(id, row) {
     var direct = safeUrl(row && row.image_url);
-    if (direct) return direct;
+    if (direct) return { url: direct, at: (row && row.image_at) || "" };
+    var file = row && row.file ? String(row.file) : "";
     var list = F.sortUpdates(state.updates);
     for (var i = 0; i < list.length; i++) {
       var item = list[i];
       if (!item) continue;
       if (item.printer !== id && item.printer !== "both") continue;
+      if (file && String(item.file || "") !== file) continue;
       var url = safeUrl(item.image_url);
-      if (url) return url;
+      if (url) return { url: url, at: item.created_at || "" };
     }
-    return "";
+    return { url: "", at: "" };
+  }
+
+  function latestImage(id, row) {
+    return latestImageInfo(id, row).url;
+  }
+
+  // Small "photo from 8:46 PM ET" tag, only while a print is running and the picture is over 20 minutes old.
+  function photoAgeHtml(info, row, now) {
+    if (!info.url || !info.at) return "";
+    var st = String(row && row.state || "").toLowerCase();
+    if (st !== "printing" && st !== "running" && st !== "paused" && st !== "pause") return "";
+    var t = Date.parse(info.at);
+    if (!isFinite(t) || now.getTime() - t < 20 * 60000) return "";
+    return '<span class="shot-age" title="Camera picture is older than the print status">📷 ' + esc(F.finishClock(new Date(t))) + "</span>";
   }
 
   function ringHtml(percent) {
@@ -160,7 +178,8 @@
       var row = latestRow(id) || {};
       var name = F.printerName(id);
       var file = row.file || "🖨️ Idle";
-      var image = latestImage(id, row);
+      var imageInfo = latestImageInfo(id, row);
+      var image = imageInfo.url;
       var when = row.updated_at || "";
       var plan = F.eta(row.remaining_min, when, now);
       var alertClass = F.isAlertKind(row.kind) ? " is-alert" : "";
@@ -178,7 +197,7 @@
         '<p><span class="k">Done</span> <b class="done" data-finish="' + esc(finishAttr) + '">' + esc(plan.done) + "</b></p>" +
         '<p class="ago" data-time="' + esc(when) + '">' + esc(F.relTime(when, now) || "—") + "</p>" +
         "</div></div></div>" +
-        '<div class="card-side">' + shotHtml(image, name + " snapshot", true) + sliceHtml(row) + "</div>" +
+        '<div class="card-side">' + shotHtml(image, name + " snapshot", true) + photoAgeHtml(imageInfo, row, now) + sliceHtml(row) + "</div>" +
         "</article>"
       );
     }).join("");
@@ -283,7 +302,7 @@
       return latestImage(id, latestRow(id));
     }).join("|");
     return images + "|" + JSON.stringify(state.latest.map(function (row) {
-      return [row.printer, row.update_id, row.updated_at, row.kind, row.state, row.file, row.percent, row.layer, row.total_layers, row.remaining_min, row.message, row.image_url, row.preview_iso_url, row.preview_top_url, previewHidden(row)];
+      return [row.printer, row.update_id, row.updated_at, row.kind, row.state, row.file, row.percent, row.layer, row.total_layers, row.remaining_min, row.message, row.image_url, row.image_at, row.preview_iso_url, row.preview_top_url, previewHidden(row)];
     }));
   }
 

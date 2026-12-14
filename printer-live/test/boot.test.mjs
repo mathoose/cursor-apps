@@ -22,4 +22,7 @@ assert.match(read("drawer-ui.js"), /Array\.isArray\(drawer\.bins\)/, "drawer bin
 // Section isolation: one paint throw cannot blank the app.
 assert.match(read("app.js"), /function render\(\) \{\s*try \{ renderInner\(\)/, "live render isolated");
 assert.match(read("ready.js"), /function paint\(\) \{\s*try \{ paintInner\(\)/, "ready paint isolated");
+// v18: a card never shows a previous project's camera picture.
+assert.match(read("app.js"), /String\(item\.file \|\| ""\) !== file/, "photo fallback limited to the same file");
+assert.match(read("app.js"), /photoAgeHtml/, "old camera pictures carry a capture-time tag");
 console.log("boot ok");
