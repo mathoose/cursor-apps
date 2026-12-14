@@ -77,6 +77,7 @@
       "name": "Top Layer (U1)",
       "image": "review-images/bolt-test-v2.jpg",
       "order": [
+        "bolt-a-x5",
         "bolt-test-v2",
         "top-layer-retest",
         "top-layer-test"
@@ -504,6 +505,45 @@
         }
       ],
       "notes": "RESULT (Dec 14 2026, 4:26 PM ET, Mattheus): Winner: A. The bottom-left bolt, item A (front row, X 67.5 Y 100), the control with the original settings (monotonicline top pattern, top speed 200, 1 top wall), was perfect. B-H all under-extruded at the bolt's top and bottom corners. B-H were all built on B (monotonic, 120 mm/s, 2 top walls), so those top-surface changes did not help; the likely culprit for B-H is the 2 top walls and monotonic at 120. RECOMMENDATION: keep the original top settings. Because Mattheus's original coins under-extruded with A's settings, the likely real fix is the plate setup used here: a sacrificial purge slab printing first after the color swap, a full 11x11 bed mesh at the start, and central placement on the bed. A small confirmation plate (2-3 A coins in different positions) is optional and was not requested. Dec 14 2026. Uses the original Milwaukee small coin with lightning (MakerWorld 3533829, source https://makerworld.com/en/models/3533829; model files stay on Drive, not in this repo): 24.7 mm red disc on T2 (DE1619), 0.4 mm white bolt on T0 (FFFFFF), U1, 0.20 mm Generic PLA, about 22 min, 9.47 g (red 9.10 g, white 0.37 g). Eight coins, one per variant, all in the central zone, labels debossed on the bed face; purge slab P (white top) prints first after the red-to-white swap; full 11x11 bed mesh runs at print start. Variants (per-object): A original Milwaukee (monotonicline, top 200 mm/s, one top wall); B monotonic, top 120 mm/s, two top walls; C = B plus solid infill 120, inner wall 120, outer wall 100 mm/s, accelerations 2000 (top 1000); D = B plus Arachne walls; E = B plus top flow 1.04; F = B plus top line width 0.50; G = B plus top speed 50 mm/s; H = B plus concentric top pattern. Positions (X,Y mm): back row y=170: H 67.5, B 112.5, F 157.5, D 202.5; front row y=100: A 67.5, E 112.5, C 157.5, G 202.5; P 135,60. Pressure advance, temperature, flow and ironing are unchanged for all coins. How to read: good = solid white strokes with sharp edges; bad = thin stringy see-through lines with red in the gaps. A vs B: speed, pattern and top walls; B vs C: motion and acceleration; B vs D: thin-stroke walls; E, F, G, H each change one thing from B. If all eight are bad, the cause is plate-wide (pressure advance off, flow): re-slice with the Elegoo PLA profile. Status: printing, started 2:29 PM ET Dec 14 2026, result pending. Previous bolt plate (4 variants x 2) was replaced by this one before printing.",
+      "referenceStandard": false
+    },
+    {
+      "id": "bolt-a-x5",
+      "title": "Milwaukee bolt coin: 5 more of variant A",
+      "project": "Top Layer (U1)",
+      "kind": "test",
+      "fromBot": "Grok Bot",
+      "requestedAt": "2026-12-14T16:26:00-05:00",
+      "latestRequest": "Five copies of the winning variant A coin (original top settings), same plate setup as bolt v2. Ready to print on the U1; not started yet.",
+      "status": "ready to test",
+      "image": "review-images/bolt-a-x5.jpg",
+      "exportUrl": "https://drive.google.com/file/d/1jx7LANR34eCeFNwS8KYw6zFpE7lA6wwl/view?usp=drivesdk",
+      "instructionsUrl": "https://drive.google.com/file/d/1-LJVl_8pG3V3ftgHIjsxFtGWl-8EQVXU/view?usp=drivesdk",
+      "projectFolder": {
+        "label": "Top Layer Tests",
+        "url": "https://drive.google.com/drive/folders/1ufhcN-McagctBZdmbXkj4oIFS1iEtjj7"
+      },
+      "adjusters": [],
+      "files": [
+        {
+          "label": "Project 3MF, U1 red T2 white T0",
+          "url": "https://drive.google.com/file/d/1jx7LANR34eCeFNwS8KYw6zFpE7lA6wwl/view?usp=drivesdk"
+        },
+        {
+          "label": "Gcode, U1",
+          "url": "https://drive.google.com/file/d/1ocVqeAJTWKWrBsTiE3x9Ijx6BJ3H8zbq/view?usp=drivesdk",
+          "u1gcode": true
+        },
+        {
+          "label": "Preview render",
+          "url": "https://drive.google.com/file/d/1BfbWJA2Y3Idj8Z2DZRtBLRfPzdEMfI5b/view?usp=drivesdk"
+        },
+        {
+          "label": "Position map",
+          "url": "https://drive.google.com/file/d/1-LJVl_8pG3V3ftgHIjsxFtGWl-8EQVXU/view?usp=drivesdk"
+        }
+      ],
+      "notes": "Dec 14 2026. Mattheus: bolt v2 variant A (original settings: monotonicline top, top speed 200, 1 top wall) was perfect and B-H under-extruded at the top and bottom corners, then asked for 5 more A bolts. Plate: 5 coins A1-A5 (24.7 mm red disc on T2 DE1619, 0.4 mm white bolt on T0 FFFFFF) in the central bed area (3 back at Y 165, 2 front at Y 105) plus the 20 x 20 mm purge slab P at (100, 70), which prints first after the color swap. Settings: exactly variant A (no per-object overrides), Snapmaker Orca 2.4.1, U1 0.4 mm, Generic PLA, 0.20 mm. G-code does G28 Z then BED_MESH_CALIBRATE PROBE_COUNT=11,11 before the first extrusion and uses only T0 and T2 (T1 and T3 unused). About 14 min 23 s, 6.29 g (red 5.99 g, white 0.30 g). Check the loaded colors before sending: T0 white, T2 red. Model: MakerWorld 3533829 (source https://makerworld.com/en/models/3533829; model files stay on Drive, not in this repo).",
       "referenceStandard": false
     }
   ]
