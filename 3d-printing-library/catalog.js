@@ -23,6 +23,25 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        id: "democracy-now-earrings",
+        title: "Democracy Now! earrings (v2, in design)",
+        blurb: "In design, not print-ready yet. Multi-color earrings from the Democracy Now! logo: a red Statue of Liberty holding a mic as the torch, with DEMOCRACY NOW! in white. Variant B swaps red and white. The black backing follows the artwork with a 1.2 mm border, stays solid behind the letters and has a half-circle loop on top. Layers: black 0 to 1.0 mm, red to 1.8 mm, white to 2.4 mm. Flat stacked layers, no overhangs. About 31.5 x 37.7 mm. v2 smooths the statue outline and the black border.",
+        added: "2026-12-14T16:45:00-05:00",
+        updated: "2026-12-14T16:45:00-05:00",
+        thumb: "ornament",
+        image: "prints/democracy-now-earrings/thumb.jpg",
+        preview: true,
+        links: {},
+        files: [],
+        gallery: [
+          { src: "prints/democracy-now-earrings/a-vs-b.jpg", alt: "Variant A (red statue, white text) and variant B (white statue, red text), 3/4 and top views", caption: "A vs B", w: 1600, h: 689 },
+          { src: "prints/democracy-now-earrings/variant-a.jpg", alt: "Variant A: 3/4 view, top view with 31.5 by 37.7 mm callouts, and a cross-section with the 1.0, 1.8 and 2.4 mm heights", caption: "Variant A: views and layer heights", w: 1600, h: 1132 },
+          { src: "prints/democracy-now-earrings/variant-b.jpg", alt: "Variant B: 3/4 view, top view and cross-section with layer heights", caption: "Variant B: views and layer heights", w: 1600, h: 1132 },
+          { src: "prints/democracy-now-earrings/build-plate.jpg", alt: "Both earrings on the 270 by 270 mm Snapmaker U1 plate, black face down, with a zoomed inset", caption: "Build plate (Snapmaker U1)", w: 1600, h: 862 },
+          { src: "prints/democracy-now-earrings/smoothing-v1-v2.jpg", alt: "Statue outline and black border before (v1) and after (v2) smoothing, full view and zooms of the crown and the torch arm", caption: "v1 vs v2: smoother statue and border", w: 1600, h: 1097 }
+        ]
+      },
+      {
         id: "under-cabinet-hook",
         title: "Longer under-cabinet hook (v2)",
         blurb: "Our under-cabinet bottle brush hook, made longer: the drop is 25% deeper, the hook reaches 25% further, and the wedge is now a full-height triangle from the cabinet down to the bottom of the hook. Sticks on with an adhesive strip. Sliced for the Bambu Lab P1P in white PLA, on its side with no supports. Original design: bottle brush hook v2 (Dec 11).",
