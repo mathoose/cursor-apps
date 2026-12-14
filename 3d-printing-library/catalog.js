@@ -23,6 +23,50 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        id: "led-bulb-toppers",
+        title: "LED bulb toppers and clips (8 mm, 140%)",
+        blurb: "Bigger Christmas light toppers for the 8 mm LED strings: the teardrop is 140% of the original (about 68.6 mm tall, 28 mm wide) on the original snap-on neck, plus the retaining clips that hold each one on. Sliced as a half plate for the Bambu Lab P1P: 8 toppers and 8 clips, standing upright, no supports, 2 walls, 4 mm brim. Personal use only: this is a modified copy of FrankDesigns' Cosy Glow Christmas LED Toppers, so only previews, stats and the source link are shared here.",
+        added: "2026-12-14T16:55:00-05:00",
+        updated: "2026-12-14T16:55:00-05:00",
+        thumb: "ornament",
+        image: "prints/led-bulb-toppers/thumb.jpg",
+        links: {
+          makerworld: "https://makerworld.com/models/798413"
+        },
+        files: [],
+        gallery: [
+          {
+            src: "prints/led-bulb-toppers/exterior.jpg",
+            alt: "Exterior previews of the 8 LED toppers and 8 clips on the P1P plate: whole plate, close-ups, layer cuts",
+            caption: "Exterior previews and layer cuts",
+            w: 1600,
+            h: 1826
+          },
+          {
+            src: "prints/led-bulb-toppers/section.jpg",
+            alt: "Feature-colored cut views of the toppers and clips: walls and layer cuts",
+            caption: "Cut views: walls, neck, widest bulb",
+            w: 1600,
+            h: 1282
+          }
+        ],
+        print: {
+          printer: "Bambu Lab P1P",
+          profile: "0.20 mm Standard",
+          material: "PLA (white or translucent diffuses the light best)",
+          walls: "2 walls",
+          infill: "None (thin hollow shell)",
+          supports: "None",
+          plates: [
+            { name: "Plate 1", parts: "8 toppers + 8 retaining clips", time: "1h 4m", total: "15.13 g", filaments: [ { name: "PLA", grams: "15.13 g" } ] }
+          ],
+          colors: [ { name: "PLA", grams: "15.13 g" } ],
+          totalTime: "1h 4m",
+          totalWeight: "15.13 g",
+          note: "Half of the earlier 16-bulb plate (342 layers, 0.20 mm, Textured PEI, nozzle 220 C, bed 65 C). Toppers stand on the flange, clips lie flat. Original snap-on lip. Personal use only; do not share or sell."
+        }
+      },
+      {
         id: "democracy-now-earrings",
         title: "Democracy Now! earrings (v2, in design)",
         blurb: "In design, not print-ready yet. Multi-color earrings from the Democracy Now! logo: a red Statue of Liberty holding a mic as the torch, with DEMOCRACY NOW! in white. Variant B swaps red and white. The black backing follows the artwork with a 1.2 mm border, stays solid behind the letters and has a half-circle loop on top. Layers: black 0 to 1.0 mm, red to 1.8 mm, white to 2.4 mm. Flat stacked layers, no overhangs. About 31.5 x 37.7 mm. v2 smooths the statue outline and the black border.",
