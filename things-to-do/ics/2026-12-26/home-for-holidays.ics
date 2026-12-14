@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:home-for-holidays-20261226@mathoose-local-events
+DTSTAMP:20261226T120000Z
+DTSTART;TZID=America/New_York:20261226T170000
+DTEND;TZID=America/New_York:20261226T190000
+SUMMARY:Home for the Holidays at Christmas Village
+LOCATION:Christmas Village at LOVE Park\, 1500 Arch Street\, Philadelphia\,
+  PA 19102
+DESCRIPTION:Hometown trivia\, then throwback karaoke\, on the village stage
+  the day after Christmas.\nPrice: Free\nChristmas Village lists hometown t
+ rivia from 5:00–6:00 PM and throwback karaoke from 6:00–7:00 PM on the
+  stage by the Alm. A college hoodie or jersey gets a free hot chocolate at
+  the Information Booth from 5:00–7:00 PM. The market itself is open noon
+ –9:00 PM.\nTickets: Walk in\nWebsite: https://www.philachristmas.com/pre
+ ss/press-releases.html\nSource: https://www.philachristmas.com/press/press
+ -releases.html
+URL:https://www.philachristmas.com/press/press-releases.html
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

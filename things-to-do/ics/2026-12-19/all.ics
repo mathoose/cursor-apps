@@ -20,6 +20,62 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:shrek-flight-20261219@mathoose-local-events
+DTSTAMP:20261219T120000Z
+DTSTART;TZID=America/New_York:20261219T090000
+DTEND;TZID=America/New_York:20261219T200000
+SUMMARY:Shrek’s Festive Flight
+LOCATION:Universal Sphere\, Comcast Technology Center\, 1800 Arch Street\, 
+ Philadelphia\, PA 19103
+DESCRIPTION:A free Shrek film at the Universal Sphere\, with a digital stop
+  to decorate gingerbread at the North Pole Bakery.\nPrice: Free\nComcast C
+ enter Campus lists this as a complimentary cinematic show at the Universal
+  Sphere. Saturday hours are 9:00 AM–8:00 PM. The last show is 15 minutes
+  before closing. Sensory-friendly shows are offered multiple times a day. 
+ Reserve a complimentary ticket.\nTickets: https://www.theuniversalsphere.c
+ om/home\nWebsite: https://comcastcentercampus.com/holidays/\nSource: https
+ ://comcastcentercampus.com/holidays/
+URL:https://comcastcentercampus.com/holidays/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:comcast-spectacular-20261219@mathoose-local-events
+DTSTAMP:20261219T120000Z
+DTSTART;TZID=America/New_York:20261219T100000
+DTEND;TZID=America/New_York:20261219T200000
+SUMMARY:Comcast Holiday Spectacular
+LOCATION:Comcast Center lobby\, 1701 John F. Kennedy Boulevard\, Philadelph
+ ia\, PA 19103
+DESCRIPTION:A free 15-minute holiday film on the lobby video wall\, with si
+ ng-alongs\, Philadelphia Ballet\, and a sleigh ride around the world.\nPri
+ ce: Free\nComcast Center Campus lists this free 15-minute lobby show daily
+  from Nov 26 through Jan 1\, 10:00 AM–8:00 PM\, with a show at the top o
+ f every hour. Sensory-friendly shows are daily at 2:30 PM. Audio descripti
+ on is in the Listen EVERYWHERE app. On this Saturday\, local choirs perfor
+ m before the 1:00 PM and 2:00 PM shows. The page does not list a separate 
+ Christmas Eve or Christmas Day time for this show.\nTickets: Walk in\nWebs
+ ite: https://comcastcentercampus.com/holidays/\nSource: https://comcastcen
+ tercampus.com/holidays/
+URL:https://comcastcentercampus.com/holidays/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:santa-comcast-20261219@mathoose-local-events
+DTSTAMP:20261219T120000Z
+DTSTART;TZID=America/New_York:20261219T110000
+DTEND;TZID=America/New_York:20261219T140000
+SUMMARY:Photos with Santa at Comcast Center
+LOCATION:Comcast Center Concourse\, 1701 John F. Kennedy Boulevard\, Philad
+ elphia\, PA 19103
+DESCRIPTION:Complimentary photos with Santa in the Comcast Center Concourse
+ .\nPrice: Free\nComcast Center Campus lists complimentary photos with Sant
+ a in the Concourse on Dec 18 and Dec 19\, 11:00 AM–2:00 PM.\nTickets: Wa
+ lk in\nWebsite: https://comcastcentercampus.com/holidays/\nSource: https:/
+ /comcastcentercampus.com/holidays/
+URL:https://comcastcentercampus.com/holidays/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:riverrink-20261219@mathoose-local-events
 DTSTAMP:20261219T120000Z
 DTSTART;TZID=America/New_York:20261219T110000
