@@ -592,9 +592,9 @@
       targetOuter = markOut;
       // Bold target tick: white halo + black core so it reads against the
       // white arc on both the green (met) and red (short) dialog.
-      parts.push('<line data-target-tick="halo" x1="' + markOut[0].toFixed(2) + '" y1="' + markOut[1].toFixed(2) + '" x2="' + markIn[0].toFixed(2) + '" y2="' + markIn[1].toFixed(2) + '" stroke="#fff" stroke-width="14" stroke-linecap="round"/>');
-      parts.push('<line data-target-tick="core" x1="' + markOut[0].toFixed(2) + '" y1="' + markOut[1].toFixed(2) + '" x2="' + markIn[0].toFixed(2) + '" y2="' + markIn[1].toFixed(2) + '" stroke="#111" stroke-width="7" stroke-linecap="round"/>');
-      parts.push('<circle data-target-dot="1" cx="' + markOut[0].toFixed(2) + '" cy="' + markOut[1].toFixed(2) + '" r="7" fill="#111" stroke="#fff" stroke-width="3"/>');
+      parts.push('<line data-target-tick="halo" x1="' + markOut[0].toFixed(2) + '" y1="' + markOut[1].toFixed(2) + '" x2="' + markIn[0].toFixed(2) + '" y2="' + markIn[1].toFixed(2) + '" stroke="#fff" stroke-width="7" stroke-linecap="round"/>');
+      parts.push('<line data-target-tick="core" x1="' + markOut[0].toFixed(2) + '" y1="' + markOut[1].toFixed(2) + '" x2="' + markIn[0].toFixed(2) + '" y2="' + markIn[1].toFixed(2) + '" stroke="#111" stroke-width="3.5" stroke-linecap="round"/>');
+      parts.push('<circle data-target-dot="1" cx="' + markOut[0].toFixed(2) + '" cy="' + markOut[1].toFixed(2) + '" r="5" fill="#111" stroke="#fff" stroke-width="1.5"/>');
     }
     function beside(t) {
       var at = Math.max(0, Math.min(1, t));
@@ -679,7 +679,7 @@
       var tTop = tcy - tBoxH / 2;
       if (tTop < minY) minY = tTop;
       if (tTop + tBoxH > maxY) maxY = tTop + tBoxH;
-      parts.push('<line data-target-connector="1" x1="' + targetOuter[0].toFixed(2) + '" y1="' + targetOuter[1].toFixed(2) + '" x2="' + tcx.toFixed(2) + '" y2="' + tcy.toFixed(2) + '" stroke="#111" stroke-width="3" stroke-linecap="round"/>');
+      parts.push('<line data-target-connector="1" x1="' + targetOuter[0].toFixed(2) + '" y1="' + targetOuter[1].toFixed(2) + '" x2="' + tcx.toFixed(2) + '" y2="' + tcy.toFixed(2) + '" stroke="#111" stroke-width="1.5" stroke-linecap="round"/>');
       parts.push('<rect data-target-label="1" x="' + (tcx - tBoxW / 2).toFixed(1) + '" y="' + tTop.toFixed(1) + '" width="' + tBoxW.toFixed(1) + '" height="' + tBoxH + '" rx="6" fill="#fff" stroke="#111" stroke-width="2.5"/>');
       parts.push('<text x="' + tcx.toFixed(1) + '" y="' + (tcy + 6).toFixed(1) + '" text-anchor="middle" fill="#111" font-size="' + tFont + '" font-weight="800">' + tText + "</text>");
     }

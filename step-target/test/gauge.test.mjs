@@ -29,9 +29,10 @@ const cases = [
 for (const [steps, goal, pct] of cases) {
   renderGauge(steps, goal);
   const html = els.gauge.innerHTML;
-  assert.match(html, /data-target-tick="core"[^>]*stroke="#111" stroke-width="7"/, "bold target tick " + pct);
-  assert.match(html, /data-target-tick="halo"[^>]*stroke-width="14"/, "target halo " + pct);
-  assert.match(html, /data-target-connector="1"/, "label connector " + pct);
+  assert.match(html, /data-target-tick="core"[^>]*stroke="#111" stroke-width="3.5"/, "thin target tick " + pct);
+  assert.match(html, /data-target-tick="halo"[^>]*stroke-width="7"/, "thin target halo " + pct);
+  assert.match(html, /data-target-connector="1"[^>]*stroke-width="1.5"/, "thin label connector " + pct);
+  assert.match(html, /data-target-dot="1"[^>]*r="5"[^>]*stroke-width="1.5"/, "target dot " + pct);
   assert.ok(html.includes("🎯 37,553"), "attached target label " + pct);
   assert.ok(html.includes(">" + pct + "<") || html.includes(pct), "percent chip " + pct);
   const rs = rects(html);

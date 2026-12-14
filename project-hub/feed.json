@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-14",
+      "title": "Steps v31: thinner speedometer target line",
+      "project": "step-target",
+      "tags": [
+        "app",
+        "step-target"
+      ],
+      "status": "committed",
+      "summary": "Black target tick and connector halved in width with proportionally thinner white halo/dot border; target pill unchanged.",
+      "link": "https://mathoose.github.io/cursor-apps/step-target/",
+      "icon": "👣"
+    },
+    {
+      "date": "2026-12-14",
       "title": "Habits 2.0 v16: Open daily strip, square corners, mini y labels",
       "project": "habits-2",
       "tags": [
