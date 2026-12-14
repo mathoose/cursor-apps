@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-13",
+      "title": "Steps v30: visible speedometer target + fire streak",
+      "project": "step-target",
+      "tags": [
+        "app",
+        "step-target"
+      ],
+      "status": "committed",
+      "summary": "Day speedometer target is now a bold haloed tick with a white 🎯 label attached at the tick (clamped, no clip at phone widths, beat or short); streak line gets 🔥 tiers (cap 3), 🧊 when short. v29 boot fallback preserved.",
+      "link": "https://mathoose.github.io/cursor-apps/step-target/",
+      "icon": "👣"
+    },
+    {
+      "date": "2026-12-13",
       "title": "Steps v29: white-page boot guard",
       "project": "step-target",
       "tags": [

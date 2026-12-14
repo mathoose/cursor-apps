@@ -585,10 +585,16 @@
       var inner = gaugePoint(cx, cy, radius - 28, tick / 8);
       parts.push('<line x1="' + outer[0].toFixed(2) + '" y1="' + outer[1].toFixed(2) + '" x2="' + inner[0].toFixed(2) + '" y2="' + inner[1].toFixed(2) + '" stroke="rgba(255,255,255,0.9)" stroke-width="' + (tick % 2 ? 2 : 3) + '" stroke-linecap="round"/>');
     }
-    if (scale.goalT != null && scale.goalT < 0.98) {
-      var markOut = gaugePoint(cx, cy, radius + 8, scale.goalT);
-      var markIn = gaugePoint(cx, cy, radius - 18, scale.goalT);
-      parts.push('<line x1="' + markOut[0].toFixed(2) + '" y1="' + markOut[1].toFixed(2) + '" x2="' + markIn[0].toFixed(2) + '" y2="' + markIn[1].toFixed(2) + '" stroke="rgba(0,0,0,0.55)" stroke-width="6" stroke-linecap="round"/>');
+    var targetOuter = null;
+    if (scale.goalT != null) {
+      var markOut = gaugePoint(cx, cy, radius + 17, scale.goalT);
+      var markIn = gaugePoint(cx, cy, radius - 30, scale.goalT);
+      targetOuter = markOut;
+      // Bold target tick: white halo + black core so it reads against the
+      // white arc on both the green (met) and red (short) dialog.
+      parts.push('<line data-target-tick="halo" x1="' + markOut[0].toFixed(2) + '" y1="' + markOut[1].toFixed(2) + '" x2="' + markIn[0].toFixed(2) + '" y2="' + markIn[1].toFixed(2) + '" stroke="#fff" stroke-width="14" stroke-linecap="round"/>');
+      parts.push('<line data-target-tick="core" x1="' + markOut[0].toFixed(2) + '" y1="' + markOut[1].toFixed(2) + '" x2="' + markIn[0].toFixed(2) + '" y2="' + markIn[1].toFixed(2) + '" stroke="#111" stroke-width="7" stroke-linecap="round"/>');
+      parts.push('<circle data-target-dot="1" cx="' + markOut[0].toFixed(2) + '" cy="' + markOut[1].toFixed(2) + '" r="7" fill="#111" stroke="#fff" stroke-width="3"/>');
     }
     function beside(t) {
       var at = Math.max(0, Math.min(1, t));
@@ -605,7 +611,8 @@
       var i;
       for (i = 0; i < text.length; i += 1) {
         var c = text.charAt(i);
-        if (c === " ") w += font * 0.34;
+        if (c.charCodeAt(0) > 0x2000) w += font * 0.55;
+        else if (c === " ") w += font * 0.34;
         else if (c === "," || c === "." || c === "%") w += font * 0.42;
         else if (c >= "0" && c <= "9") w += font * 0.62;
         else w += font * 0.58;
@@ -650,28 +657,39 @@
       parts.push('<rect x="' + (x - 1.6) + '" y="' + (top + 13.2) + '" width="3.2" height="3.2" fill="#f6c445"/>');
       parts.push('<rect x="' + (x - 6) + '" y="' + (top + 16.2) + '" width="12" height="2.6" rx="0.6" fill="#f6c445"/>');
     }
-    var goalWhere = scale.goalT == null ? null : (scale.goalT > 0.98 ? 1 : scale.goalT);
-    var goalSide = goalWhere == null ? null : beside(goalWhere);
     var stepSide = steps != null && scale.percent != null ? beside(tNeedle) : null;
-    if (goalSide && stepSide && goalSide.anchor === stepSide.anchor && Math.abs(goalSide.y - stepSide.y) < 44) {
-      var mid = (goalSide.y + stepSide.y) / 2;
-      if (stepSide.y >= goalSide.y) {
-        goalSide.y = mid - 24;
-        stepSide.y = mid + 24;
-      } else {
-        stepSide.y = mid - 24;
-        goalSide.y = mid + 24;
+    if (goal > 0 && scale.goalT != null && targetOuter) {
+      // Label sits on the tick, not floating: center just outside the arc,
+      // lifted above the ends, clamped inside the 460-wide viewBox so it
+      // never clips at 320/390px, with a connector back to the tick dot.
+      var tFont = 17;
+      var tText = "\uD83C\uDFAF " + formatSteps(goal);
+      var tBoxW = measure(tText, tFont) + 34;
+      var tBoxH = 30;
+      var spot = gaugePoint(cx, cy, radius + 46, scale.goalT);
+      var tcx = spot[0];
+      var tcy = spot[1];
+      if (scale.goalT > 0.9) { tcx += 14; tcy -= 36; }
+      if (scale.goalT < 0.1) { tcx -= 14; tcy -= 36; }
+      tcx = Math.max(tBoxW / 2 + 2, Math.min(width - tBoxW / 2 - 2, tcx));
+      if (stepSide && Math.abs(stepSide.x - tcx) < tBoxW / 2 + 34 && Math.abs((stepSide.y - 4) - tcy) < 42) {
+        tcy -= 44;
+        tcx = Math.max(tBoxW / 2 + 2, Math.min(width - tBoxW / 2 - 2, tcx));
       }
-    }
-    if (goal > 0 && goalSide) {
-      callout(goalSide.x, goalSide.y, goalSide.anchor, [formatSteps(goal)], 16, false);
+      var tTop = tcy - tBoxH / 2;
+      if (tTop < minY) minY = tTop;
+      if (tTop + tBoxH > maxY) maxY = tTop + tBoxH;
+      parts.push('<line data-target-connector="1" x1="' + targetOuter[0].toFixed(2) + '" y1="' + targetOuter[1].toFixed(2) + '" x2="' + tcx.toFixed(2) + '" y2="' + tcy.toFixed(2) + '" stroke="#111" stroke-width="3" stroke-linecap="round"/>');
+      parts.push('<rect data-target-label="1" x="' + (tcx - tBoxW / 2).toFixed(1) + '" y="' + tTop.toFixed(1) + '" width="' + tBoxW.toFixed(1) + '" height="' + tBoxH + '" rx="6" fill="#fff" stroke="#111" stroke-width="2.5"/>');
+      parts.push('<text x="' + tcx.toFixed(1) + '" y="' + (tcy + 6).toFixed(1) + '" text-anchor="middle" fill="#111" font-size="' + tFont + '" font-weight="800">' + tText + "</text>");
     }
     if (stepSide) {
       callout(stepSide.x, stepSide.y - 4, stepSide.anchor, [formatPercent(scale.percent)], 17, false);
     }
     var tip = gaugePoint(cx, cy, radius - 40, tNeedle);
+    parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + tip[0].toFixed(2) + '" y2="' + tip[1].toFixed(2) + '" stroke="rgba(0,0,0,0.45)" stroke-width="10" stroke-linecap="round"/>');
     parts.push('<line x1="' + cx + '" y1="' + cy + '" x2="' + tip[0].toFixed(2) + '" y2="' + tip[1].toFixed(2) + '" stroke="#fff" stroke-width="6" stroke-linecap="round"/>');
-    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="9" fill="#fff"/>');
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="10" fill="#fff" stroke="rgba(0,0,0,0.45)" stroke-width="2.5"/>');
     var viewTop = Math.floor(minY - 6);
     var viewHeight = Math.ceil(maxY + 10 - viewTop);
     parts[0] = '<svg viewBox="0 ' + viewTop + " " + width + " " + viewHeight + '" role="img" aria-label="' + label + '">';
@@ -694,7 +712,10 @@
       count++;
       iso = C.formatISO(C.addDays(C.parseISO(iso), -1));
     }
-    return count + "d " + (met ? "green" : "short") + " streak";
+    var tiers = count >= 10 ? 3 : count >= 5 ? 2 : 1;
+    var icon = "";
+    for (var i = 0; i < tiers; i += 1) icon += met ? "\uD83D\uDD25" : "\uD83E\uDDCA";
+    return icon + " " + count + "d " + (met ? "green" : "short") + " streak";
   }
 
   function renderStory() {
