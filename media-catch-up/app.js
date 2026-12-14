@@ -10,6 +10,7 @@
   var titleText = document.getElementById("title-text");
   var caption = document.getElementById("caption");
   var allSeries = document.getElementById("all-series");
+  var headerLink = document.getElementById("header-link");
   var statsEl = document.getElementById("stats");
   var nextRow = document.getElementById("next-row");
   var nextBtn = document.getElementById("next-up");
@@ -82,6 +83,14 @@
     titleText.textContent = home ? "Media Catch Up" : series.title;
     caption.textContent = home ? "Shows, manga, podcasts" : kindLabel(series.kind);
     allSeries.hidden = home;
+    if (!home && series.headerLink && series.headerLink.url) {
+      headerLink.hidden = false;
+      headerLink.href = series.headerLink.url;
+      headerLink.textContent = series.headerLink.label || "Open";
+    } else {
+      headerLink.hidden = true;
+      headerLink.removeAttribute("href");
+    }
     archivedBtn.setAttribute("aria-pressed", state.showArchived ? "true" : "false");
     archivedBtn.textContent = state.showArchived ? "Archived on" : "Archived";
     if (!series) {

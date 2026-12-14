@@ -90,7 +90,7 @@ h1 span:first-child,
   color: rgba(255, 250, 246, 0.72);
 }
 
-.text-btn, .mast button {
+.text-btn, .mast button, .mast a.text-btn {
   flex: none;
   min-height: 28px;
   padding: 0 6px;
@@ -99,6 +99,9 @@ h1 span:first-child,
   color: var(--mast-text);
   font-size: 12px;
   font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
 }
 
 .stats {
