@@ -25,13 +25,13 @@
       {
         id: "wisp-ghost-switch",
         title: "Wisp the Switch Ghost (light switch cover)",
-        blurb: "Original purple ghost that slips over a standard US single toggle plate: dome head, wavy hem, stubby arms, big eyes and an open toothy grin. The pink tongue is a fork cap that pushes onto the toggle through the mouth, so flicking the tongue up or down flips the light. No screws and no pin: crush ribs in the back pocket grip the existing plate, and removable adhesive strips are optional. Body prints face down on the Snapmaker U1 in 4 colours with no supports; the tongue and a 5-step fork fit ladder print in pink on either printer. Print the fit ladder first.",
-        added: "2026-12-14T23:44:00-05:00",
-        updated: "2026-12-14T23:44:00-05:00",
+        blurb: "Original pale lilac ghost that slips over a standard US single toggle plate: dome head with a little curl on top, wavy hem, stubby arms, big eyes and an open toothy grin. The pink tongue is a fork cap that pushes onto the toggle through the mouth, so flicking the tongue up or down flips the light. No screws and no pin: crush ribs in the back pocket grip the existing plate, and removable adhesive strips are optional. Body prints face down on the Snapmaker U1 in 4 colours with no supports; the tongue and a 5-step fork fit ladder print in pink on either printer. Print the fit ladder first.",
+        added: "2026-12-14T23:55:00-05:00",
+        updated: "2026-12-14T23:55:00-05:00",
         thumb: "box",
         image: "prints/wisp-ghost-switch/thumb.jpg",
         links: {},
-        testPrint: { requested: "2026-12-14T23:44:00-05:00", by: "agent" },
+        testPrint: { requested: "2026-12-14T23:55:00-05:00", by: "agent" },
         files: [
           { label: "Body, U1 4-colour 3MF", kind: "3mf", href: "https://drive.google.com/file/d/13qcpaCJWVvCnMUZx4apTcItvs-ZkmUNY/view" },
           { label: "Tongue (fit 3, default)", kind: "stl", href: "https://drive.google.com/file/d/1dPcbpbUO54nBPhcMRs4zNh_5qwBDvWQS/view" },
@@ -40,10 +40,10 @@
           { label: "All files (tongue fits 1 to 5)", kind: "folder", href: "https://drive.google.com/drive/folders/1kh1uQVHTiTqmR_B5STws7exhoDrh1RqW" }
         ],
         gallery: [
-          { src: "prints/wisp-ghost-switch/hero.jpg", alt: "Wisp the purple ghost switch cover from the front and at an angle on a wall", caption: "Wisp on the wall", w: 1600, h: 1067 },
+          { src: "prints/wisp-ghost-switch/hero.jpg", alt: "Wisp the lilac ghost switch cover from the front and at an angle on a wall", caption: "Wisp on the wall", w: 1600, h: 1067 },
           { src: "prints/wisp-ghost-switch/exploded.jpg", alt: "Exploded view: wall plate and toggle, the ghost body, then the pink tongue", caption: "Exploded: plate, body, tongue", w: 1200, h: 1590 },
           { src: "prints/wisp-ghost-switch/side-section.jpg", alt: "Side section of the tongue fork on the toggle in the centre and both switch positions", caption: "Tongue fork on the toggle, both positions", w: 1600, h: 1090 },
-          { src: "prints/wisp-ghost-switch/color-map.jpg", alt: "Front colour map with toolhead assignments: purple, white, black, pink", caption: "Colour map, T1 to T4", w: 1171, h: 1639 },
+          { src: "prints/wisp-ghost-switch/color-map.jpg", alt: "Front colour map with toolhead assignments: lilac, white, black, pink", caption: "Colour map, T1 to T4", w: 1171, h: 1639 },
           { src: "prints/wisp-ghost-switch/overhang-map.jpg", alt: "Overhang map of the body face down and the tongue on its side, with underside views", caption: "Overhang map: no supports", w: 1580, h: 1860 },
           { src: "prints/wisp-ghost-switch/wall-sections.jpg", alt: "Zoomed wall cross-sections: colour inlay, face chamfer, plate pocket and crush rib", caption: "Wall cross-sections", w: 1600, h: 857 },
           { src: "prints/wisp-ghost-switch/body-preview-grid.jpg", alt: "Twelve numbered preview panels of the sliced body on the U1", caption: "Body: 12-panel preview", w: 2000, h: 1982 },
@@ -54,18 +54,18 @@
         print: {
           printer: "Snapmaker U1 (body), any printer (tongue)",
           profile: "0.20 mm",
-          material: "PLA: purple, white, black, pink",
+          material: "PLA: lilac, white, black, pink",
           walls: "3 walls",
           infill: "10% gyroid (body), 20% (tongue)",
           supports: "None",
           plates: [
-            { name: "Body", parts: "Ghost body, face down, 4 colours", time: "3h 24m", total: "103.3 g", filaments: [ { name: "T1 purple", grams: "100.5 g" }, { name: "T2 white", grams: "0.84 g" }, { name: "T3 black", grams: "1.29 g" }, { name: "T4 pink", grams: "0.69 g" } ] },
+            { name: "Body", parts: "Ghost body, face down, 4 colours", time: "3h 32m", total: "106.0 g", filaments: [ { name: "T1 lilac", grams: "103.2 g" }, { name: "T2 white", grams: "0.84 g" }, { name: "T3 black", grams: "1.29 g" }, { name: "T4 pink", grams: "0.69 g" } ] },
             { name: "Pink plate", parts: "Tongue (fit 3) + fork fit ladder", time: "41m", total: "16.2 g", filaments: [ { name: "Pink PLA", grams: "16.2 g" } ] }
           ],
-          colors: [ { name: "Purple", grams: "100.5 g" }, { name: "White", grams: "0.84 g" }, { name: "Black", grams: "1.29 g" }, { name: "Pink", grams: "16.9 g" } ],
-          totalTime: "4h 6m",
-          totalWeight: "119.6 g",
-          note: "Body: 136 x 155 mm, 28 mm deep. All colour is in the first 0.6 mm, so only 10 tool changes. Map the 4 colours to the loaded toolheads in Snapmaker Orca. Fits a standard 2.75 x 4.5 in plate up to 7 mm deep and a toggle sticking out 14.5 to 17.5 mm."
+          colors: [ { name: "Lilac", grams: "103.2 g" }, { name: "White", grams: "0.84 g" }, { name: "Black", grams: "1.29 g" }, { name: "Pink", grams: "16.9 g" } ],
+          totalTime: "4h 13m",
+          totalWeight: "122.3 g",
+          note: "Body: 136 x 170 mm, 28 mm deep. All colour is in the first 0.6 mm, so only 10 tool changes. Map the 4 colours to the loaded toolheads in Snapmaker Orca. Fits a standard 2.75 x 4.5 in plate up to 7 mm deep and a toggle sticking out 14.5 to 17.5 mm."
         }
       },
       {
