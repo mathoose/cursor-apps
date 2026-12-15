@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v113 -->
+  <!-- build: habit-journal-v114 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3899,6 +3899,16 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 .settings-month-width input[type=range]{flex:1 1 auto;min-width:0;accent-color:#7c6af5}
 .settings-month-width button{width:26px;height:26px;min-height:26px!important;padding:0!important;font-weight:800}
 .settings-sec-h{margin:10px 0 4px;font-size:.95rem}.settings-sec-h:first-child{margin-top:0}.plot-defaults-details{margin:10px 0}.plot-defaults-details>summary{cursor:pointer;font-weight:700;padding:8px 2px;list-style:none}.plot-defaults-details>summary::-webkit-details-marker{display:none}
+
+/* v114: ONE global tile unit everywhere; tiny x only on yes/no tiles */
+#panelToday,#panelBento{container-type:inline-size;--tile-gap:3px;--tile-unit:calc((100cqw - 15px)/6)}
+#panelToday .today-grid{grid-template-columns:repeat(6,var(--tile-unit));gap:var(--tile-gap);justify-content:start}
+#panelToday .today-cat-grid{grid-template-columns:repeat(6,var(--tile-unit));column-gap:var(--tile-gap);row-gap:var(--tile-gap);justify-content:start}
+#panelToday .today-tile,#panelBento .today-tile{width:var(--tile-unit);flex:none}
+#panelToday .today-cell-wrap,#panelBento .today-cell-wrap{width:var(--tile-unit);height:var(--tile-unit);aspect-ratio:auto;flex:none}
+#panelToday .daily-strip-scroll,#panelBento .daily-strip-scroll{gap:var(--tile-gap);padding:5px 4px 2px 0}
+#panelToday .daily-strip-tile,#panelBento .daily-strip-tile{flex:0 0 var(--tile-unit);width:var(--tile-unit)}
+#panelToday .today-hide-btn.today-hide-yesno,#panelBento .today-hide-btn.today-hide-yesno{display:flex!important;position:absolute;top:-4px;right:-4px;z-index:3;width:16px;height:16px;border:1px solid #d1d5db;border-radius:3px;background:#fff;color:#374151;font-size:11px;font-weight:800;line-height:1;padding:0;cursor:pointer;align-items:center;justify-content:center}
 </style>
 </head>
 <body class="habit-journal">
@@ -4217,7 +4227,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v113 · Dec 15, 2026";
+  let habitJournalVersionText = "v114 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -8544,6 +8554,14 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         renderTodayLike();
       };
     });
+    root.querySelectorAll("[data-today-hide]").forEach(function (btn) {
+      btn.onclick = function (e) {
+        e.stopPropagation();
+        setTodayDismissed(btn.getAttribute("data-today-hide"), true);
+        renderTodayLike();
+        toast("Hidden for today");
+      };
+    });
     root.querySelectorAll("[data-today-show]").forEach(function (btn) {
       btn.onclick = function () {
         const habitId = btn.getAttribute("data-today-show");
@@ -8594,7 +8612,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       (accent ? ' style="--strip-accent:' + accent + '"' : "") + ">";
     html += '<div class="today-cell-wrap">';
     html += renderTodayCellButton(habit, parts.y, parts.m, parts.d, true);
-    // v112: no corner hide button on tiles; hide via popup/detail, unhide via Hidden tray
+    // v114: tiny white x hide-for-today ONLY on single-entry yes/no tiles; counters/number/time never
+    if (habit.type === "yesno") {
+      html += '<button type="button" class="today-hide-btn today-hide-yesno" data-today-hide="' + escapeHtml(habit.id) +
+        '" aria-label="Hide ' + escapeHtml(habit.name) + ' for today">×</button>';
+    }
     html += "</div>";
     html +=
       '<button type="button" class="today-tile-name" data-habit-name-edit="' + escapeHtml(habit.id) +
@@ -8723,7 +8745,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       }
       gridHtml += "</div>";
       if (!collapsed) {
-        gridHtml += '<div class="today-cat-grid" style="grid-template-columns:repeat(' + cols + ',minmax(0,1fr))">';
+        gridHtml += '<div class="today-cat-grid" style="grid-template-columns:repeat(' + cols + ',var(--tile-unit))">';
         habits.forEach(function (habit) {
           gridHtml += renderTodayTileHtml(habit, parts, viewingToday, "", "");
         });

@@ -5,8 +5,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v113"));
-assert.ok(html.includes('"v113 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v114"));
+assert.ok(html.includes('"v114 · Dec 15, 2026"'));
 assert.ok(html.includes("tile-meta-days"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -87,7 +87,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 5, "5 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "bento", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v113"));
+assert.ok(html.includes("build: habit-journal-v114"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -122,7 +122,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v113") && html.includes('"v113 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v114") && html.includes('"v114 · Dec 15, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 { const ml = html.slice(html.indexOf("function renderMonthHabitLabelHtml"), html.indexOf("function renderMonthHiddenRowHtml"));
   assert.ok(!ml.includes('">Hide</button>'), "no Hide text button in month label"); }
@@ -161,7 +161,7 @@ console.log("habit-journal v98 smoke ok");
 
 // v99: month labels flush/opaque/square, alternating category shades, no peek
 
-assert.ok(html.includes("build: habit-journal-v113") && html.includes('"v113 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v114") && html.includes('"v114 · Dec 15, 2026"'));
 assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
 assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
@@ -180,7 +180,7 @@ for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + 
 console.log("habit-journal v99 smoke ok");
 
 // v101 GitHub-style grids
-assert.ok(html.includes("build: habit-journal-v113"));
+assert.ok(html.includes("build: habit-journal-v114"));
 assert.ok(!html.includes("#ff1a1a") && !html.includes("YEAR_HEAT_COLORS"), "no red heat scale");
 assert.ok(html.includes("grid-template-columns:26px repeat(31,minmax(0,1fr))"), "year 12x31 fits width");
 assert.ok(html.includes('labelW + "px repeat(" + dim + ",34px)"'), "v110 month label width + 34px day columns");
@@ -303,13 +303,13 @@ console.log("habit-journal smoke ok");
 }
 
 // v104 Month fix + press-hold N/A
-assert.ok(html.includes("build: habit-journal-v113") && html.includes('"v113 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v114") && html.includes('"v114 · Dec 15, 2026"'));
 assert.ok(!html.includes("renderMonthAddBarHtml") && !html.includes("monthNewHabitName"), "no add form on Month");
 assert.ok(!html.includes("Hold ≡ to drag habits"), "no long help paragraph on Month");
-assert.ok(!html.includes("month-hint-row\"><p"), "v113 hint row out of Month");
+assert.ok(!html.includes("month-hint-row\"><p"), "v114 hint row out of Month");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:5"), "v107 sticky label over scroller");
 assert.ok(html.includes("#panelMonth .category-filters .chip{min-height:26px"), "thin category filter row");
-assert.ok(html.includes("grid-template-rows:30px;grid-auto-rows:36px"), "v113 weekday header + 36px rows");
+assert.ok(html.includes("grid-template-rows:30px;grid-auto-rows:36px"), "v114 weekday header + 36px rows");
 assert.ok(html.includes("🔥") && html.includes("streak + \"d</span>\""), "compact streak in label");
 // geometry: main pad 10, card margin -6 => grid W-8; label 96 + 31 cells + 32x1px gaps
 for (const W of [390, 320]) {
@@ -424,7 +424,7 @@ assert.ok(html.includes("#panelToday .today-grid{display:grid;grid-template-colu
 assert.ok(html.includes(".cat-cols-1 .today-cat-count{display:none}"), "1-col header truncates count");
 assert.ok(html.includes(".cat-arrange-acts{flex-wrap:wrap;max-width:100%}"), "1-col arrange controls wrap, no overlap");
 assert.ok(html.includes("'\" data-cols=\"' + cols + '\" style=\"grid-column:span ' + cols"), "block spans tile-columns");
-assert.ok(html.includes("grid-template-columns:repeat(' + cols + ',minmax(0,1fr))"), "inner tiles same size");
+assert.ok(html.includes("grid-template-columns:repeat(' + cols + ',var(--tile-unit))"), "inner tiles same size v114 unit");
 assert.ok(html.includes('data-cat-cols="') && html.includes('data-dir="-1"') && html.includes('data-dir="1"') && html.includes("cat-cols-n"), "arrange -/+ columns");
 assert.ok(html.indexOf('data-tab="today"') < html.indexOf('data-tab="bento"') && html.indexOf('data-tab="bento"') < html.indexOf('data-tab="month"'), "tab order Today|Bento|Month");
 assert.ok(html.includes('id="panelBento"') && html.includes('bento: "panelBento"'), "bento panel + panelIds");
@@ -619,7 +619,7 @@ assert.ok(html.includes("overwrite(s)") && html.includes("STEPS_IMPORT_UNDO_KEY"
 console.log("habit-journal v107 smoke ok");
 
 // v108 expanded full sheet, bright chips/meta, cog defaults, stats + yearly grid
-assert.ok(html.includes("build: habit-journal-v113") && html.includes('"v113 · Dec 15, 2026"'), "v110 signals");
+assert.ok(html.includes("build: habit-journal-v114") && html.includes('"v114 · Dec 15, 2026"'), "v110 signals");
 assert.ok(html.includes("body.layout-modern .bento-chip{color:#f4f5f8;background:#2a2f3f"), "dark chip text bright");
 assert.ok(html.includes(".bento-chip.is-on{background:#ffd34d;color:#111827"), "on chip dark on yellow");
 assert.ok(html.includes("body.layout-modern .bento-meta{color:#d6dbe8}"), "avg meta bright");
@@ -736,17 +736,14 @@ console.log("habit-journal v110 smoke ok");
   assert.ok(html.includes("monthCellTextColor(habit, value, y, m, d)"), "contrast color by heat luminance");
   const labelFn = html.slice(html.indexOf("function renderMonthHabitLabelHtml"), html.indexOf("function renderMonthHiddenRowHtml"));
   assert.ok(!labelFn.includes("👁️") && !labelFn.includes("⛶") && !labelFn.includes("data-hide"), "v110 eye/box gone in live label code");
-  assert.ok(html.includes("habit-journal-v113") && html.includes('"v113 · Dec 15, 2026"'), "version signals v112");
+  assert.ok(html.includes("habit-journal-v114") && html.includes('"v114 · Dec 15, 2026"'), "version signals v112");
 }
 console.log("habit-journal v111 smoke ok");
 
 // v112 no corner hide buttons, no category carets, HEALTH full in 1 col
 {
   const tileFn = html.slice(html.indexOf("function renderTodayTileHtml"), html.indexOf("let todayArrangeMode"));
-  assert.ok(!tileFn.includes("today-hide-btn") && !tileFn.includes("data-today-hide"), "no corner x on Daily/category/Bento tiles");
-  assert.ok(!html.includes('querySelectorAll(".today-hide-btn")'), "dead hide bind removed");
-  assert.ok(html.includes("#panelToday .today-hide-btn,#panelBento .today-hide-btn{display:none!important}"), "hide btn CSS belt");
-  assert.ok(html.includes("hide via popup/detail, unhide via Hidden tray"), "hide path documented");
+  assert.ok(tileFn.includes('habit.type === "yesno"') && tileFn.includes("today-hide-yesno"), "v114 x only yes/no (supersedes v112)");
   assert.ok(html.includes('data-daily-hide="') && html.includes("data-today-show"), "popup hide + Hidden tray unhide kept");
   const hi = html.indexOf('class="today-cat-head"'); const head = html.slice(hi, html.indexOf("cat-arrange-acts", hi));
   assert.ok(!head.includes("today-cat-caret") && !head.includes("▾") && !head.includes("▸"), "no caret in category header");
@@ -761,7 +758,7 @@ console.log("habit-journal v111 smoke ok");
 }
 console.log("habit-journal v112 smoke ok");
 
-// v113 injected carets removed, HEALTH shrink-fit, Month width in Settings, weekday header
+// v114 injected carets removed, HEALTH shrink-fit, Month width in Settings, weekday header
 {
   assert.ok(!html.includes("function carets()"), "injected caret script removed");
   assert.ok(!html.includes('c.className="cat-caret"'), "no cat-caret element created");
@@ -785,4 +782,27 @@ console.log("habit-journal v112 smoke ok");
   assert.ok(monthFn.includes("WEEKDAY_ABBR[new Date(state.year, state.month, d).getDay()]"), "header uses abbrev");
   assert.ok(html.includes(".month-grid .day-head.is-today .day-dow"), "today pill includes weekday");
 }
-console.log("habit-journal v113 smoke ok");
+console.log("habit-journal v114 smoke ok");
+
+// v114 one global tile unit + yes/no-only x
+{
+  assert.ok(html.includes("--tile-unit:calc((100cqw - 15px)/6)"), "global unit 6 across");
+  assert.ok(html.includes("#panelToday .today-grid{grid-template-columns:repeat(6,var(--tile-unit))"), "outer grid unit");
+  assert.ok(html.includes("grid-template-columns:repeat(' + cols + ',var(--tile-unit))"), "inner grid unit any span");
+  assert.ok(html.includes("flex:0 0 var(--tile-unit);width:var(--tile-unit)"), "daily/bento strip unit");
+  assert.ok(html.includes("width:var(--tile-unit);height:var(--tile-unit)"), "cell square unit");
+  for (const W of [320,390]) {
+    const panel=W-12, unit=(panel-15)/6;
+    assert.ok(Math.abs(6*unit+5*3-panel)<1e-9, "6 fit "+W);
+    for (const cols of [1,2,3,4,5,6]) {
+      const block=cols*unit+(cols-1)*3, tile=(block-(cols-1)*3)/cols;
+      assert.ok(Math.abs(tile-unit)<1e-9, `span ${cols} tile=unit at ${W}`);
+    }
+  }
+  const tileFn2 = html.slice(html.indexOf("function renderTodayTileHtml"), html.indexOf("let todayArrangeMode"));
+  assert.ok(tileFn2.includes('if (habit.type === "yesno")'), "x gated yesno");
+  assert.ok(!tileFn2.includes('"counter"') && !tileFn2.includes('"number"') && !tileFn2.includes('"time"'), "no x counters");
+  assert.ok(html.includes(".today-hide-yesno{display:flex!important"), "white x visible");
+  assert.ok(html.includes('querySelectorAll("[data-today-hide]")') && html.includes("setTodayDismissed(btn.getAttribute(\"data-today-hide\"), true)"), "x hides for today");
+}
+console.log("habit-journal v114 smoke ok");

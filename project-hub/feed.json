@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-15",
+      "title": "Habit Journal v114",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v114",
+      "summary": "One global tile unit (6 across, 3px gaps) for Daily/category/Bento tiles at any block span; tiny white × hide-for-today back only on yes/no tiles, never counters.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-15",
       "title": "Stock Purchases v7",
       "project": "stock-purchases",
       "tags": [
