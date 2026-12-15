@@ -701,6 +701,7 @@ dialog.lightbox img {
 .sample { color: #ffd089; border-color: rgba(255, 176, 32, 0.55); }
 .badge[data-status="ready"] { color: #d4ffe4; border-color: rgba(125, 255, 168, 0.5); }
 .badge[data-status="printing"] { color: #041014; background: var(--cyan); border-color: transparent; }
+.badge[data-status="queued"] { color: #1a1200; background: #ffc857; border-color: transparent; }
 .badge[data-status="done"], .badge[data-status="archived"] { color: #9aa; }
 .row-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 .row-actions button, .field button, .primary, .ghost {

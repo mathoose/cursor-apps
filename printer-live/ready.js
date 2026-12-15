@@ -155,6 +155,11 @@
   function isSample(row) {
     return String(row && row.notes || "").indexOf("TEST DATA") >= 0;
   }
+  /* backlog (pq.py backlog) mirrors its order into notes: "Up next #N on <printer>[ · staged ...]" */
+  function statusWord(row) {
+    var m = row.status === "queued" && /^Up next #(\d+) on (?:Bambu |Snapmaker )?(\w+)( · staged)?/.exec(String(row.notes || ""));
+    return m ? "up next #" + m[1] + " · " + m[2] + (m[3] ? " · staged" : "") : row.status;
+  }
   function setConn(mode) {
     var el = document.getElementById("ready-conn");
     var label = document.getElementById("ready-conn-label");
@@ -391,7 +396,7 @@
           thumbHtml(row) +
           '<div class="ready-copy"><h3 data-open="' + esc(row.id) + '">' + esc(row.title || row.file_name || "Untitled") + "</h3>" +
           '<p class="meta line-b">' + sample +
-          (row.status && row.status !== "ready" ? '<span class="badge" data-status="' + esc(row.status) + '">' + esc(row.status) + "</span>" : "") +
+          (row.status && row.status !== "ready" ? '<span class="badge" data-status="' + esc(row.status) + '">' + esc(statusWord(row)) + "</span>" : "") +
           '<span class="badge">' + esc(printerWord(row.printer)) + "</span>" + colorBadge(row) +
           (queued ? '<span class="badge queued">→ ' + esc(PRINTER_META[queued.printer].name.replace("Snapmaker ", "")) + "</span>" : "") +
           '<span class="stats">' + esc(mins.replace(" min", "m")) + esc(grams.replace(" g", "g")) + "</span>" +
