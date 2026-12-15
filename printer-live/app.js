@@ -15,6 +15,8 @@
     filter: "all",
     conn: "polling",
     channelLive: false,
+    adh: [],
+    adhOpen: "",
     cardsSig: "",
     feedSig: ""
   };
@@ -35,6 +37,9 @@
   var timelineEl = document.getElementById("timeline");
   var lightbox = document.getElementById("lightbox");
   var lightboxImg = document.getElementById("lightbox-img");
+  var adhesionEl = document.getElementById("adhesion");
+  var adhesionBody = document.getElementById("adhesion-body");
+  var adhesionTitle = document.getElementById("adhesion-title");
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -172,6 +177,67 @@
     }).join("");
   }
 
+  // v20: adhesion photos (layer 2 / layer 10). Rows come from the normal feed plus a small dedicated query,
+  // so busy status rows can't push them out of the 100-row window.
+  function adhesionRows() {
+    return state.updates.concat(state.adh);
+  }
+
+  function adhesionBtnHtml(id) {
+    var info = F.adhesionPhotos(adhesionRows(), id, latestRow(id));
+    var has = !!(info.layers[2] && info.layers[2].url) || !!(info.layers[10] && info.layers[10].url) || !!(info.early && info.early.url);
+    return '<button type="button" class="adh-btn' + (has ? " has-photos" : "") + '" data-adhesion="' + esc(id) + '" aria-label="' + esc(F.printerName(id)) + ' adhesion photos (layer 2 and layer 10)">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>' +
+      '<i class="adh-dot" aria-hidden="true"></i></button>';
+  }
+
+  function adhesionCell(label, item, active) {
+    var body;
+    var when = "";
+    if (item && item.url) {
+      body = '<button type="button" class="adh-img" data-adh-full="' + esc(item.url) + '" data-alt="' + esc(label) + '" aria-label="Enlarge ' + esc(label) + '"><img src="' + esc(item.url) + '" alt="' + esc(label) + '" decoding="async"></button>';
+      when = F.stampET(item.at);
+    } else if (item && item.missing) {
+      body = '<div class="adh-none"><b>No photo</b><span>the camera had no fresh frame</span></div>';
+      when = F.stampET(item.at);
+    } else {
+      body = '<div class="adh-none"><b>Not yet</b>' + (active ? "" : "<span>no photo saved</span>") + "</div>";
+    }
+    return '<figure class="adh-cell"><figcaption>' + esc(label) + "</figcaption>" + body + '<p class="adh-when">' + (when ? esc(when) : "&nbsp;") + "</p></figure>";
+  }
+
+  function paintAdhesion() {
+    if (!adhesionEl || !state.adhOpen) return;
+    var id = state.adhOpen;
+    var info = F.adhesionPhotos(adhesionRows(), id, latestRow(id));
+    var l2 = info.layers[2], l10 = info.layers[10];
+    var anyLayer = !!((l2 && (l2.url || l2.missing)) || (l10 && (l10.url || l10.missing)));
+    var earlyOnly = !anyLayer && !info.active && !!(info.early && info.early.url);
+    adhesionTitle.textContent = F.printerName(id) + " · adhesion photos";
+    var cells = "";
+    if (!earlyOnly) cells += adhesionCell("Layer 2", l2, info.active) + adhesionCell("Layer 10", l10, info.active);
+    if (info.early && !anyLayer) cells += adhesionCell("Early photo", info.early, info.active);
+    var head = info.file
+      ? '<p class="adh-file" title="' + esc(info.file) + '">' + esc(info.file) + "</p>" + (info.startedAt ? '<p class="adh-sub">' + (info.active ? "Printing since " : "Started ") + esc(F.stampET(info.startedAt)) + "</p>" : "")
+      : '<p class="adh-file">No print yet</p>';
+    adhesionBody.innerHTML = head + '<div class="adh-grid' + (earlyOnly ? " single" : "") + '">' + cells + "</div>";
+  }
+
+  function openAdhesion(id) {
+    if (!adhesionEl) return;
+    state.adhOpen = id;
+    paintAdhesion();
+    if (typeof adhesionEl.showModal === "function" && !adhesionEl.open) adhesionEl.showModal();
+    else adhesionEl.setAttribute("open", "");
+  }
+
+  function closeAdhesion() {
+    state.adhOpen = "";
+    if (!adhesionEl) return;
+    if (typeof adhesionEl.close === "function" && adhesionEl.open) adhesionEl.close();
+    else adhesionEl.removeAttribute("open");
+  }
+
   function paintCards() {
     var now = new Date();
     cardsEl.innerHTML = PRINTERS.map(function (id) {
@@ -187,7 +253,7 @@
       return (
         '<article class="card' + alertClass + '" data-printer="' + esc(id) + '" data-state="' + esc(row.state || "") + '" data-file="' + esc(row.file || "") + '" data-percent="' + esc(row.percent == null ? "" : row.percent) + '">' +
         '<div class="card-copy">' +
-        '<div class="card-top"><h2>' + esc(name) + '</h2><span class="state" data-state="' + esc(row.state || "") + '">' + esc(F.stateText(row.state)) + "</span></div>" +
+        '<div class="card-top"><h2>' + esc(name) + '</h2><span class="card-badges"><span class="state" data-state="' + esc(row.state || "") + '">' + esc(F.stateText(row.state)) + "</span>" + adhesionBtnHtml(id) + "</span></div>" +
         '<p class="file" title="' + esc(file) + '">' + esc(file) + "</p>" +
         '<div class="metrics">' +
         ringHtml(row.percent) +
@@ -301,7 +367,11 @@
     var images = PRINTERS.map(function (id) {
       return latestImage(id, latestRow(id));
     }).join("|");
-    return images + "|" + JSON.stringify(state.latest.map(function (row) {
+    var adhSig = PRINTERS.map(function (id) {
+      var i = F.adhesionPhotos(adhesionRows(), id, latestRow(id));
+      return [id, i.file, i.startedAt, i.active, i.layers[2] && i.layers[2].url, i.layers[10] && i.layers[10].url, i.early && i.early.url].join("~");
+    }).join("|");
+    return images + "|" + adhSig + "|" + JSON.stringify(state.latest.map(function (row) {
       return [row.printer, row.update_id, row.updated_at, row.kind, row.state, row.file, row.percent, row.layer, row.total_layers, row.remaining_min, row.message, row.image_url, row.image_at, row.preview_iso_url, row.preview_top_url, previewHidden(row)];
     }));
   }
@@ -337,6 +407,7 @@
       state.feedSig = feedSig;
       paintFeed();
     }
+    paintAdhesion();
     paintTimes();
   }
 
@@ -371,13 +442,16 @@
     }
     return Promise.all([
       sb.from("printer_latest").select("*"),
-      sb.from("printer_updates").select("*").order("created_at", { ascending: false }).limit(100)
+      sb.from("printer_updates").select("*").order("created_at", { ascending: false }).limit(100),
+      sb.from("printer_updates").select("*").in("kind", ["adhesion_check", "started"]).order("created_at", { ascending: false }).limit(60)
+        .then(function (res) { return res; }, function () { return { data: [] }; })
     ]).then(function (results) {
       var latestRes = results[0];
       var updatesRes = results[1];
       if (latestRes.error || updatesRes.error) throw latestRes.error || updatesRes.error;
       state.latest = latestRes.data || [];
       state.updates = updatesRes.data || [];
+      state.adh = (results[2] && !results[2].error && results[2].data) || state.adh;
       noteFetch(true);
       render();
     }).catch(function (err) {
@@ -441,6 +515,11 @@
   });
 
   document.getElementById("panel-live").addEventListener("click", function (e) {
+    var adh = e.target.closest("[data-adhesion]");
+    if (adh) {
+      openAdhesion(adh.getAttribute("data-adhesion"));
+      return;
+    }
     var open = e.target.closest("[data-open-ready]");
     if (open) {
       var id = open.getAttribute("data-open-ready");
@@ -465,6 +544,16 @@
     state.feedSig = "";
     render();
   });
+
+  if (adhesionEl) {
+    document.getElementById("adhesion-close").addEventListener("click", closeAdhesion);
+    adhesionEl.addEventListener("click", function (e) {
+      if (e.target === adhesionEl) { closeAdhesion(); return; }
+      var big = e.target.closest("[data-adh-full]");
+      if (big) openShot(big.getAttribute("data-adh-full"), big.getAttribute("data-alt"));
+    });
+    adhesionEl.addEventListener("close", function () { state.adhOpen = ""; });
+  }
 
   document.getElementById("lightbox-close").addEventListener("click", closeShot);
   lightboxImg.addEventListener("click", closeShot);

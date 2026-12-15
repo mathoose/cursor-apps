@@ -447,6 +447,85 @@
     return out;
   }
 
+
+  // ---- v20: adhesion photos (layer 2 / layer 10) for the current or most recent print ----
+  function normFile(name) {
+    return String(name || "").trim().toLowerCase().replace(/\.gcode\.3mf$/, "").replace(/\.(gcode|3mf)$/, "");
+  }
+
+  function rawObject(row) {
+    var raw = row && row.raw;
+    if (typeof raw === "string") { try { raw = JSON.parse(raw); } catch (e) { raw = null; } }
+    return raw && typeof raw === "object" ? raw : {};
+  }
+
+  // 2 or 10 for the layer photos; "early" for the old "check first-layer adhesion" row; null otherwise.
+  // hub_job v5 sends raw.adhesion_layer; older/other rows are read from the message text ("layer 2 done ...").
+  function adhesionKind(row) {
+    if (!row || row.kind !== "adhesion_check") return null;
+    var n = Number(rawObject(row).adhesion_layer);
+    if (!isFinite(n) || n <= 0) {
+      var m = /layer\s+(\d+)\s+done/i.exec(String(row.message || ""));
+      n = m ? Number(m[1]) : NaN;
+    }
+    if (n === 2 || n === 10) return n;
+    if (isFinite(n) && n > 0) return null;
+    return "early";
+  }
+
+  function stampET(iso) {
+    var t = Date.parse(iso);
+    if (!isFinite(t)) return "";
+    return new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
+    }).format(new Date(t)) + " ET";
+  }
+
+  function httpsUrl(u) {
+    var s = String(u || "").trim();
+    return /^https:\/\//i.test(s) ? s : "";
+  }
+
+  // Match photos to the print: same printer + file name, newer than the latest "started" row for that file.
+  // rows: printer_updates rows (any order, duplicates allowed). latest: the printer_latest row.
+  function adhesionPhotos(rows, printer, latest) {
+    var seen = {};
+    var list = [];
+    (rows || []).forEach(function (r) {
+      if (!r || r.printer !== printer) return;
+      if (r.id != null) { if (seen[r.id]) return; seen[r.id] = 1; }
+      if (r.kind !== "started" && r.kind !== "adhesion_check") return;
+      list.push(r);
+    });
+    list = sortUpdates(list);
+    var file = latest && latest.file ? String(latest.file) : "";
+    if (!file && list.length) file = String(list[0].file || "");
+    var key = normFile(file);
+    var st = String(latest && latest.state || "").toLowerCase();
+    var out = { file: file, startedAt: "", active: st === "printing" || st === "running" || st === "paused" || st === "pause", layers: { 2: null, 10: null }, early: null };
+    if (!key) return out;
+    var startMs = null;
+    list.forEach(function (r) {
+      if (r.kind !== "started" || normFile(r.file) !== key) return;
+      var t = Date.parse(r.created_at);
+      if (isFinite(t) && (startMs == null || t > startMs)) { startMs = t; out.startedAt = r.created_at; }
+    });
+    var cutoff = startMs == null ? -Infinity : startMs - 10 * 60000;
+    list.forEach(function (r) { // newest first, so the first hit per slot wins; a row with a picture beats one without
+      if (r.kind !== "adhesion_check" || normFile(r.file) !== key) return;
+      var t = Date.parse(r.created_at);
+      if (isFinite(t) && t < cutoff) return;
+      var kind = adhesionKind(r);
+      if (kind == null) return;
+      var url = httpsUrl(r.image_url);
+      var item = { url: url, at: r.created_at || "", missing: !url, message: r.message || "" };
+      var cur = kind === "early" ? out.early : out.layers[kind];
+      if (cur && (cur.url || !item.missing)) return;
+      if (kind === "early") out.early = item; else out.layers[kind] = item;
+    });
+    return out;
+  }
+
   root.PrinterFormat = {
     printerName: printerName,
     printerShort: printerShort,
@@ -465,6 +544,10 @@
     alerts: alerts,
     feedRows: feedRows,
     iconFor: iconFor,
-    matchCatalog: matchCatalog
+    matchCatalog: matchCatalog,
+    normFile: normFile,
+    adhesionKind: adhesionKind,
+    adhesionPhotos: adhesionPhotos,
+    stampET: stampET
   };
 })(typeof window !== "undefined" ? window : globalThis);
