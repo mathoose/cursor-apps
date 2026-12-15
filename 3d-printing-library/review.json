@@ -75,6 +75,7 @@
       "name": "Printer Calibration",
       "image": "review-images/dovetail-test.jpg",
       "order": [
+        "u1-calibration-plan",
         "dovetail-test",
         "dovetail-top-matched-test",
         "overhang-test",
@@ -577,6 +578,153 @@
         }
       ],
       "notes": "Dec 14 2026. Mattheus: bolt v2 variant A (original settings: monotonicline top, top speed 200, 1 top wall) was perfect and B-H under-extruded at the top and bottom corners, then asked for 5 more A bolts. Plate: 5 coins A1-A5 (24.7 mm red disc on T2 DE1619, 0.4 mm white bolt on T0 FFFFFF) in the central bed area (3 back at Y 165, 2 front at Y 105) plus the 20 x 20 mm purge slab P at (100, 70), which prints first after the color swap. Settings: exactly variant A (no per-object overrides), Snapmaker Orca 2.4.1, U1 0.4 mm, Generic PLA, 0.20 mm. G-code does G28 Z then BED_MESH_CALIBRATE PROBE_COUNT=11,11 before the first extrusion and uses only T0 and T2 (T1 and T3 unused). About 14 min 23 s, 6.29 g (red 5.99 g, white 0.30 g). Check the loaded colors before sending: T0 white, T2 red. Model: MakerWorld 3533829 (source https://makerworld.com/en/models/3533829; model files stay on Drive, not in this repo).",
+      "referenceStandard": false
+    },
+    {
+      "id": "u1-calibration-plan",
+      "title": "U1 calibration plan: tune every toolhead step by step",
+      "project": "Printer Calibration",
+      "kind": "test",
+      "fromBot": "Grok Bot",
+      "requestedAt": "2026-12-15T17:00:00-05:00",
+      "latestRequest": "Step-by-step plan from bed and toolhead offsets down to per-filament temp, flow, PA, retraction, swap/purge and tolerance, with ready-to-print first-layer, alignment, temperature and flow test files.",
+      "status": "ready to test",
+      "image": "review-images/u1-calibration-plan.jpg",
+      "exportUrl": "https://drive.google.com/drive/folders/1zqYxhYAdmNPRBAP4_7qkB88j_Gn_XL2f",
+      "instructionsUrl": "https://drive.google.com/file/d/1gXCg_Qs-yA98t9s-gR_AJNu83Rx_vYVB/view?usp=drivesdk",
+      "projectFolder": {
+        "label": "U1 Calibration Plan",
+        "url": "https://drive.google.com/drive/folders/1zqYxhYAdmNPRBAP4_7qkB88j_Gn_XL2f"
+      },
+      "adjusters": [],
+      "files": [
+        {
+          "label": "Plan PDF (step-by-step, settings sheet, reply lines)",
+          "url": "https://drive.google.com/file/d/1gXCg_Qs-yA98t9s-gR_AJNu83Rx_vYVB/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive folder: U1 Calibration Plan",
+          "url": "https://drive.google.com/drive/folders/1zqYxhYAdmNPRBAP4_7qkB88j_Gn_XL2f"
+        },
+        {
+          "label": "S5 Toolhead alignment, project 3MF",
+          "url": "https://drive.google.com/file/d/1ACfBqNC62jlH88xCtC-n2Onw-Lx7D-OG/view?usp=drivesdk"
+        },
+        {
+          "label": "S5 Toolhead alignment, G-code (U1)",
+          "url": "https://drive.google.com/file/d/148Hc773oJq06nlCGqgh6wdbLR63jCTzj/view?usp=drivesdk",
+          "u1gcode": true
+        },
+        {
+          "label": "S2 First-layer patches T0 white, project 3MF",
+          "url": "https://drive.google.com/file/d/1_c19E0aFeKeSGUetEWOodbgz9Hb1vCOA/view?usp=drivesdk"
+        },
+        {
+          "label": "S2 First-layer patches T0 white, G-code (U1)",
+          "url": "https://drive.google.com/file/d/1uYrNpLe4DgqVRnoep5TUfXLq1-4wpS4R/view?usp=drivesdk",
+          "u1gcode": true
+        },
+        {
+          "label": "S6 Temp tower T0 white, project 3MF",
+          "url": "https://drive.google.com/file/d/13vGhSs6WMDJXsJ8JWX3WylSrdnZtk1pH/view?usp=drivesdk"
+        },
+        {
+          "label": "S6 Temp tower T0 white, G-code (U1)",
+          "url": "https://drive.google.com/file/d/1H5RolQmFvKlraNsJFBeFuxgE0-UIgGJI/view?usp=drivesdk",
+          "u1gcode": true
+        },
+        {
+          "label": "S9 Flow patches T0 white, project 3MF",
+          "url": "https://drive.google.com/file/d/1rsVta0DGtGeIFoIRm__N3OUltcbfhzvT/view?usp=drivesdk"
+        },
+        {
+          "label": "S9 Flow patches T0 white, G-code (U1)",
+          "url": "https://drive.google.com/file/d/1YlKO6xY2tK05fpyLyRtnP5ezqlL_G9-R/view?usp=drivesdk",
+          "u1gcode": true
+        },
+        {
+          "label": "S2 First-layer patches T1 black, project 3MF",
+          "url": "https://drive.google.com/file/d/1-bfJAqUl8MDKt9E7LWntHgOtmvlYGS6U/view?usp=drivesdk"
+        },
+        {
+          "label": "S2 First-layer patches T1 black, G-code (U1)",
+          "url": "https://drive.google.com/file/d/15CpoiInIYnQwP0DyEmAf0ky2R6Jvnj-P/view?usp=drivesdk",
+          "u1gcode": true
+        },
+        {
+          "label": "S6 Temp tower T1 black, project 3MF",
+          "url": "https://drive.google.com/file/d/1SEu6aMgc-JASn_a2V0QRiBep4gyyNeo_/view?usp=drivesdk"
+        },
+        {
+          "label": "S6 Temp tower T1 black, G-code (U1)",
+          "url": "https://drive.google.com/file/d/1Ei-wbh9guDLMqArv_mbaI_oUVn-pUHf_/view?usp=drivesdk",
+          "u1gcode": true
+        },
+        {
+          "label": "S9 Flow patches T1 black, project 3MF",
+          "url": "https://drive.google.com/file/d/1Xyq3XOSKT6XT72SEFyu0_keA71iugTd2/view?usp=drivesdk"
+        },
+        {
+          "label": "S9 Flow patches T1 black, G-code (U1)",
+          "url": "https://drive.google.com/file/d/1kbO2ck-x6BOljlDDEuST4hbXIFuzx9MW/view?usp=drivesdk",
+          "u1gcode": true
+        },
+        {
+          "label": "S2 First-layer patches T2 red, project 3MF",
+          "url": "https://drive.google.com/file/d/1wHfZG1q4Pji9I7QBTCDtekjQnZLHk9BE/view?usp=drivesdk"
+        },
+        {
+          "label": "S2 First-layer patches T2 red, G-code (U1)",
+          "url": "https://drive.google.com/file/d/1tDz9_oohc5f2AU8U3HVjQG6eaOShx8NL/view?usp=drivesdk",
+          "u1gcode": true
+        },
+        {
+          "label": "S6 Temp tower T2 red, project 3MF",
+          "url": "https://drive.google.com/file/d/1HPHP3ogUg5B2bbphAUB77qUzMt2-h79t/view?usp=drivesdk"
+        },
+        {
+          "label": "S6 Temp tower T2 red, G-code (U1)",
+          "url": "https://drive.google.com/file/d/1XSfyF6cEYotDkOU3hUw9rG3z-IcFJMdS/view?usp=drivesdk",
+          "u1gcode": true
+        },
+        {
+          "label": "S9 Flow patches T2 red, project 3MF",
+          "url": "https://drive.google.com/file/d/1dpVObRCKR9xQltfOhA71l7T2NfDDlbSg/view?usp=drivesdk"
+        },
+        {
+          "label": "S9 Flow patches T2 red, G-code (U1)",
+          "url": "https://drive.google.com/file/d/12Gq4S9qsnk89eYvwWETqhmfvf3JDvIlv/view?usp=drivesdk",
+          "u1gcode": true
+        },
+        {
+          "label": "S2 First-layer patches T3 yellow, project 3MF",
+          "url": "https://drive.google.com/file/d/1VoMq_rUWAo0HDS82emyWZiL-Mr25U6SZ/view?usp=drivesdk"
+        },
+        {
+          "label": "S2 First-layer patches T3 yellow, G-code (U1)",
+          "url": "https://drive.google.com/file/d/126XFLFg5GbfMQNECYENhzKwaIkfJ8Zb1/view?usp=drivesdk",
+          "u1gcode": true
+        },
+        {
+          "label": "S6 Temp tower T3 yellow, project 3MF",
+          "url": "https://drive.google.com/file/d/1ZUEhmfedvlltIk2uLTow_N1hd0VyxTBA/view?usp=drivesdk"
+        },
+        {
+          "label": "S6 Temp tower T3 yellow, G-code (U1)",
+          "url": "https://drive.google.com/file/d/1gGFmW_cwvPPNjh9-PrbRi7aum5nIe64y/view?usp=drivesdk",
+          "u1gcode": true
+        },
+        {
+          "label": "S9 Flow patches T3 yellow, project 3MF",
+          "url": "https://drive.google.com/file/d/15TnBY90gQmpOrrV3W7Cvu4_01HmgQbm4/view?usp=drivesdk"
+        },
+        {
+          "label": "S9 Flow patches T3 yellow, G-code (U1)",
+          "url": "https://drive.google.com/file/d/14NpJlJJbkOVQjIVy7FIvmkUl8XCVDVl-/view?usp=drivesdk",
+          "u1gcode": true
+        }
+      ],
+      "notes": "Dec 15 2026. Mattheus asked for the best calibration tools and a step-by-step plan for his Snapmaker U1 where he can state the exact setting he wants (reply lines like \"Step 6 Temp: T0 215\"). 14 steps in 3 parts: A printer (prep, bed leveling + first-layer patches, multi-toolhead offsets, vibration compensation, vernier alignment print), B per filament and per toolhead (temperature tower, max volumetric speed, pressure advance, flow ratio, retraction, optional VFA), C two-color swap/purge, tolerance, save. Ready to print at 0.20 mm (Orca estimates, add about 5 min start routine): S2 first-layer patches L1-L9 (7 min 55 s, one file per head), S5 alignment verniers T0 vs T1-T3 with purge slab (20 min 15 s), S6 temperature tower 230 to 190 C (31 min 32 s per head), S9 flow patches F01-F11 around 0.98 (20 min 11 s per head). Each variant has its ID debossed on the bottom face; the PDF maps ID to value. Steps 7, 8, 10, 11, 13 use Orca's built-in generators (exact menu steps in the PDF). Findings: the U1 start G-code runs SM_PRINT_FLOW_CALIBRATE for all four heads, and Orca PA on emits SET_PRESSURE_ADVANCE after it (Step 8 two-way test). The purge slab only prints first after a swap when it sits near a bed edge. Nothing was sent to the printer.",
       "referenceStandard": false
     }
   ]
