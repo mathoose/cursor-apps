@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v106 -->
+  <!-- build: habit-journal-v107 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3796,6 +3796,24 @@ body.layout-modern .bento-read{background:#222636;color:#f4f5f8}
 .bento-expand[hidden]{display:none!important}
 .bento-expand-panel{width:100%;max-width:520px;max-height:100%;overflow-y:auto;border:1px solid var(--border);border-radius:7px;padding:6px;background:#fff;color:var(--ink)}
 body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
+
+/* v107 Month: near-row-height squares, one synchronized side scroller, today column */
+.card.month-scroll{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
+.month-grid{width:max-content;min-width:100%;gap:2px;grid-template-rows:20px;grid-auto-rows:36px}
+.month-grid .corner{position:sticky;left:0;z-index:6}
+.month-grid .habit-label{position:sticky;left:0;z-index:5;box-shadow:inset 3px 0 0 var(--cat-accent,#94a3b8),2px 0 0 rgba(0,0,0,.35)}
+.month-grid .day-head{height:20px;width:34px;justify-content:center}
+.month-grid .day-head .day-num{font-size:.64rem;line-height:1.25;padding:0 5px;border-radius:4px}
+.month-grid .day-head.is-today{background:rgba(124,106,245,.22);border-radius:4px 4px 0 0}
+.month-grid .day-head.is-today .day-num{background:#7c6af5;color:#fff;font-weight:900}
+.month-grid .cell.gh-cell{width:32px;height:32px;aspect-ratio:auto;justify-self:center;align-self:center;border-radius:4px!important}
+.month-grid .cell.col-today{box-shadow:inset 0 0 0 2px #7c6af5,0 0 0 1px rgba(124,106,245,.55)}
+
+.steps-import{border:1px solid var(--border);border-radius:6px;padding:6px;margin:6px 0}
+.steps-import h3{font-size:.82rem;margin:0 0 3px}
+.steps-import textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.78rem;padding:6px;border:1px solid var(--border);border-radius:4px;background:transparent;color:inherit}
+.steps-import-acts{display:flex;gap:4px;margin-top:4px}.steps-import-acts button{flex:1;min-height:32px}
+.steps-import-preview{font-size:.72rem;margin-top:4px;line-height:1.35;white-space:pre-wrap;word-break:break-word}
 </style>
 </head>
 <body class="habit-journal">
@@ -4113,7 +4131,7 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v106 · Dec 15, 2026";
+  let habitJournalVersionText = "v107 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4559,6 +4577,7 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
 
   let monthGridScrollLeft = 0;
   let monthGridScrolledToToday = false;
+  let monthGridKey = "";
   let todayViewOffset = 0;
   let categoryFiltersScrollLeft = 0;
   let todayHiddenSectionOpen = false;
@@ -9260,11 +9279,20 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
     if (e.key === "Escape" && bentoExpandKey) closeBentoExpand();
   });
 
+  function monthTodayScrollLeft(todayOffsetLeft, cellWidth, clientWidth, labelWidth) {
+    const visible = Math.max(0, clientWidth - labelWidth);
+    return Math.max(0, Math.round(todayOffsetLeft - labelWidth - (visible - cellWidth) / 2));
+  }
+
   function renderMonth() {
     const root = document.getElementById("panelMonth");
     if (!root) return;
     const prevScroller = root.querySelector(".scroll-x");
-    monthGridScrollLeft = 0;
+    const gridKey = state.year + "-" + state.month;
+    const sameMonth = monthGridKey === gridKey;
+    if (sameMonth && prevScroller) monthGridScrollLeft = prevScroller.scrollLeft;
+    else if (!sameMonth) { monthGridScrollLeft = 0; monthGridScrolledToToday = false; }
+    monthGridKey = gridKey;
 
     const dim = daysInMonth(state.year, state.month);
     const eraserNote = eraserMode ? " Eraser on — tap a cell to subtract." : "";
@@ -9288,7 +9316,7 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
       bindMonthHabitHide(root);
       return;
     }
-    let cols = "96px repeat(" + dim + ",minmax(0,1fr))";
+    let cols = "96px repeat(" + dim + ",34px)";
     html += '<div class="card scroll-x month-scroll"><div class="month-drop-indicator"></div><div class="month-grid" style="grid-template-columns:' + cols + '">';
     html += '<div class="corner"></div>';
     for (let d = 1; d <= dim; d++) {
@@ -9319,16 +9347,16 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
 
     const scroller = root.querySelector(".scroll-x");
     if (scroller) {
-      scroller.scrollLeft = monthGridScrollLeft;
-      if (!monthGridScrolledToToday) {
+      const now = new Date();
+      const isCurrentMonth = state.year === now.getFullYear() && state.month === now.getMonth();
+      if (!monthGridScrolledToToday && isCurrentMonth) {
         const todayHead = scroller.querySelector(".day-head.is-today");
         if (todayHead) {
           monthGridScrolledToToday = true;
-          const grid = scroller.querySelector(".month-grid");
-          const offset = todayHead.offsetLeft - (scroller.clientWidth - todayHead.offsetWidth) / 2;
-          scroller.scrollLeft = 0;
+          monthGridScrollLeft = monthTodayScrollLeft(todayHead.offsetLeft, todayHead.offsetWidth, scroller.clientWidth, 96);
         }
       }
+      scroller.scrollLeft = monthGridScrollLeft;
     }
   }
 
@@ -11828,6 +11856,118 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
     bindHabitsCompactRowInteractions(mount);
   }
 
+
+  let stepsImportText = "";
+  const STEPS_IMPORT_UNDO_KEY = "habit-journal-steps-import-undo";
+  function parseStepsImport(text, currentYear) {
+    const entries = {}, errors = [];
+    let dupes = 0;
+    const months = {jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,oct:9,nov:10,dec:11};
+    function add(y, m, d, rawVal, where) {
+      const v = typeof rawVal === "number" ? rawVal : parseFloat(String(rawVal).replace(/,/g, "").replace(/k$/i, "e3"));
+      const dt = new Date(y, m, d);
+      if (!isFinite(v) || v < 0 || dt.getFullYear() !== y || dt.getMonth() !== m || dt.getDate() !== d) { errors.push(where + ": bad date/value"); return; }
+      const key = y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+      if (key in entries) dupes++;
+      entries[key] = Math.round(v);
+    }
+    function addDateStr(ds, val, where) {
+      let m = String(ds).trim().match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (m) return add(+m[1], +m[2] - 1, +m[3], val, where);
+      m = String(ds).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+      if (m) return add(+m[3] < 100 ? 2000 + +m[3] : +m[3], +m[1] - 1, +m[2], val, where);
+      m = String(ds).trim().match(/^([A-Za-z]{3,9})\.?\s+(\d{1,2})(?:,?\s+(\d{4}))?/);
+      if (m && months[m[1].slice(0, 3).toLowerCase()] != null) return add(m[3] ? +m[3] : currentYear, months[m[1].slice(0, 3).toLowerCase()], +m[2], val, where);
+      errors.push(where + ": unrecognized date " + ds);
+    }
+    const trimmed = String(text || "").trim();
+    if (!trimmed) return { entries: entries, errors: errors, dupes: dupes };
+    if (trimmed[0] === "{" || trimmed[0] === "[") {
+      try {
+        const data = JSON.parse(trimmed);
+        if (Array.isArray(data)) data.forEach(function (row, i) {
+          if (row && typeof row === "object") addDateStr(row.date || row.day || "", row.steps != null ? row.steps : row.value, "item " + (i + 1));
+          else errors.push("item " + (i + 1) + ": not an object");
+        });
+        else Object.keys(data).forEach(function (k) { addDateStr(k, data[k], k); });
+        return { entries: entries, errors: errors, dupes: dupes };
+      } catch (e) { errors.push("JSON parse failed — trying line format"); }
+    }
+    trimmed.split(/\r?\n/).forEach(function (line, i) {
+      const t = line.trim();
+      if (!t || /^date\b/i.test(t)) return;
+      let m = t.match(/^(\d{4}-\d{1,2}-\d{1,2})[\s,;:=\t]+([\d,]+(?:\.\d+)?k?)$/i) ||
+              t.match(/^(\d{1,2}\/\d{1,2}\/\d{2,4})[\s,;:=\t]+([\d,]+(?:\.\d+)?k?)$/i) ||
+              t.match(/^([A-Za-z]{3,9}\.?\s+\d{1,2}(?:,?\s+\d{4})?)[\s,;:=\t]+([\d,]+(?:\.\d+)?k?)$/i);
+      if (m) addDateStr(m[1], m[2], "line " + (i + 1));
+      else errors.push("line " + (i + 1) + ": " + t.slice(0, 60));
+    });
+    return { entries: entries, errors: errors, dupes: dupes };
+  }
+  function stepsHabit() {
+    return state.habits.find(function (h) { return isStepsHabitName(h.name); }) || null;
+  }
+  function stepsImportPreviewHtml(parsed) {
+    const dates = Object.keys(parsed.entries).sort();
+    if (!dates.length && !parsed.errors.length) return "";
+    const habit = stepsHabit();
+    let conflicts = 0, same = 0;
+    if (habit) dates.forEach(function (ds) {
+      const parts = ds.split("-").map(Number);
+      const old = getCellValue(cellKey(habit.id, parts[0], parts[1] - 1, parts[2]));
+      if (old != null && old !== parsed.entries[ds]) conflicts++;
+      else if (old === parsed.entries[ds]) same++;
+    });
+    let out = dates.length + " day(s)" + (dates.length ? " · " + dates[0] + " → " + dates[dates.length - 1] : "") +
+      " · " + conflicts + " overwrite(s) · " + same + " unchanged" + (parsed.dupes ? " · " + parsed.dupes + " duplicate(s), last wins" : "");
+    if (!habit) out += "\nNo habit named Steps found.";
+    if (parsed.errors.length) out += "\nErrors:\n" + parsed.errors.slice(0, 12).join("\n") + (parsed.errors.length > 12 ? "\n…and " + (parsed.errors.length - 12) + " more" : "");
+    return escapeHtml(out);
+  }
+  function bindStepsImport(root) {
+    const ta = root.querySelector("#stepsImportText");
+    if (!ta) return;
+    const prev = root.querySelector("#stepsImportPreview");
+    const applyBtn = root.querySelector("#stepsImportApply");
+    const undoBtn = root.querySelector("#stepsImportUndo");
+    function refresh() {
+      stepsImportText = ta.value;
+      const parsed = parseStepsImport(ta.value, new Date().getFullYear());
+      if (prev) prev.innerHTML = stepsImportPreviewHtml(parsed);
+      if (applyBtn) applyBtn.disabled = !Object.keys(parsed.entries).length || !stepsHabit();
+      return parsed;
+    }
+    ta.oninput = refresh;
+    refresh();
+    if (undoBtn) {
+      let hasUndo = false;
+      try { hasUndo = !!localStorage.getItem(STEPS_IMPORT_UNDO_KEY); } catch (e) {}
+      undoBtn.disabled = !hasUndo;
+      undoBtn.onclick = function () {
+        let snap = null;
+        try { snap = JSON.parse(localStorage.getItem(STEPS_IMPORT_UNDO_KEY) || "null"); } catch (e) {}
+        if (!snap) return;
+        Object.keys(snap).forEach(function (k) { if (snap[k] == null) delete state.cells[k]; else state.cells[k] = snap[k]; });
+        try { localStorage.removeItem(STEPS_IMPORT_UNDO_KEY); } catch (e) {}
+        save(); toast("Steps import undone"); render();
+      };
+    }
+    if (applyBtn) applyBtn.onclick = function () {
+      const parsed = refresh(), habit = stepsHabit();
+      const dates = Object.keys(parsed.entries);
+      if (!habit || !dates.length) return;
+      const snap = {};
+      dates.forEach(function (ds) {
+        const parts = ds.split("-").map(Number);
+        const k = cellKey(habit.id, parts[0], parts[1] - 1, parts[2]);
+        snap[k] = getCellValue(k);
+        state.cells[k] = parsed.entries[ds];
+      });
+      try { localStorage.setItem(STEPS_IMPORT_UNDO_KEY, JSON.stringify(snap)); } catch (e) {}
+      save(); toast("Imported " + dates.length + " Steps day(s)"); render();
+    };
+  }
+
   function renderHabits() {
     const root = document.getElementById("panelHabits");
     const meta = readMeta() || {};
@@ -11839,6 +11979,13 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
     html +=
       '<button type="button" class="btn btn-secondary" id="btnImport">Import backup</button>';
     html += "</div>";
+
+    html += '<div class="steps-import"><h3>Mass import Steps</h3>' +
+      '<p class="hint" style="margin:0 0 4px">Paste one day per line: 2026-12-14 38123 · Dec 14: 38,123 · CSV · JSON {"2026-12-14":38123}. Apply overwrites only listed days.</p>' +
+      '<textarea id="stepsImportText" rows="5" placeholder="2026-12-14 38123" aria-label="Paste Steps by date">' + escapeHtml(stepsImportText) + '</textarea>' +
+      '<div class="steps-import-preview" id="stepsImportPreview"></div>' +
+      '<div class="steps-import-acts"><button type="button" class="btn btn-primary" id="stepsImportApply">Apply to Steps</button>' +
+      '<button type="button" class="btn btn-secondary" id="stepsImportUndo">Undo import</button></div></div>';
     html +=
       '<p class="habits-data-meta">' +
       state.habits.length +
@@ -11998,6 +12145,7 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
     root.innerHTML = html;
 
     bindDataActions(root);
+    bindStepsImport(root);
     const habitsListMount = document.getElementById("habitsFilteredList");
     if (habitsListMount) bindHabitsCompactRowInteractions(habitsListMount);
 

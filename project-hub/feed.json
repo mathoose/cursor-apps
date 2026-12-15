@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-15",
+      "title": "Habit Journal v107: Month big squares side-scroll + Steps mass import",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v107",
+      "summary": "Month cells are 32px squares in 36px rows (34px day columns) in one synchronized horizontal scroller for date header and all rows, sticky opaque habit labels, today header pill + column outline, and today auto-scrolls into view only in the current month; scroll preserved on re-render, tap/hold N/A and grey/red-grey/hatched states unchanged. Settings \u2192 Manage habits gains Mass import Steps: paste lines/CSV/JSON (2026-12-14 38123, Dec 14: 38,123), preview count/range/overwrites/errors, Apply overwrites only listed days with Undo snapshot.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-15",
       "title": "Habit Journal v106: equal tiles, readable 1-col headers, no iOS selection on hold + popup Hide fix",
       "project": "habit-journal",
       "tags": [
@@ -10,7 +23,7 @@
         "habit-journal"
       ],
       "status": "v106",
-      "summary": "Today category blocks have zero padding/border overhead (inset ring/accent shadows, inner gap = outer gap) so every tile is exactly one 6-col grid unit at 1/3/4/6 columns; fixed 22px headers + fixed 2-line labels and stretch rows make Health and Media blocks equal height; 1-column header shows full name at 9px wrapped (no count/caret, tap collapses), arrange controls overlay instead of shrinking tiles. Press-hold N/A no longer triggers iOS text selection: user-select/touch-callout off on tiles/strip/Month cells/buttons (inputs exempt), contextmenu/selectstart prevented, selection cleared on hold. Daily popup: per-item Hide removes only that item and popup stays with the rest (click-through logging refreshes it); bottom split Hide all | Not now — Hide all hides all remaining today, Not now dismisses this open only.",
+      "summary": "Today category blocks have zero padding/border overhead (inset ring/accent shadows, inner gap = outer gap) so every tile is exactly one 6-col grid unit at 1/3/4/6 columns; fixed 22px headers + fixed 2-line labels and stretch rows make Health and Media blocks equal height; 1-column header shows full name at 9px wrapped (no count/caret, tap collapses), arrange controls overlay instead of shrinking tiles. Press-hold N/A no longer triggers iOS text selection: user-select/touch-callout off on tiles/strip/Month cells/buttons (inputs exempt), contextmenu/selectstart prevented, selection cleared on hold. Daily popup: per-item Hide removes only that item and popup stays with the rest (click-through logging refreshes it); bottom split Hide all | Not now \u2014 Hide all hides all remaining today, Not now dismisses this open only.",
       "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
       "icon": "habit-journal/app-icon.png"
     },
@@ -36,7 +49,7 @@
         "habit-journal"
       ],
       "status": "v105",
-      "summary": "Today categories pack tight on a 6-column unit grid: width 1-6 tile-columns (Health 1 = 1 box, six 1-box categories share a row, 5 can be 3 wide, 8 can be 4x2), Arrange ◀▶ and −/+ columns, Reset, half/full migrated. New Bento tab (Today|Bento|Month|Stats|Habits) on Journal data with identical Daily strip, mini plots, expand MA/scrub/range, graph builder (stacked/grouped, %/raw, pin, arrange units), group colors, y-axis gutter labels, Habits 2.0 plots/layout copied non-destructively on first use. Bento + group colors export in backup.",
+      "summary": "Today categories pack tight on a 6-column unit grid: width 1-6 tile-columns (Health 1 = 1 box, six 1-box categories share a row, 5 can be 3 wide, 8 can be 4x2), Arrange \u25c0\u25b6 and \u2212/+ columns, Reset, half/full migrated. New Bento tab (Today|Bento|Month|Stats|Habits) on Journal data with identical Daily strip, mini plots, expand MA/scrub/range, graph builder (stacked/grouped, %/raw, pin, arrange units), group colors, y-axis gutter labels, Habits 2.0 plots/layout copied non-destructively on first use. Bento + group colors export in backup.",
       "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
       "icon": "habit-journal/app-icon.png"
     },
@@ -49,7 +62,7 @@
         "habits-2"
       ],
       "status": "v18",
-      "summary": "Graph builder group/category colors editable per category (picker + hex, series default everywhere, persists and exports). Y-axis labels moved into a dedicated gutter on mini/expanded/scatter/spark charts so they never overlap points. Top Daily strip tiles now identical to Habit Journal: square cell count/✓/✗ with streak inside, category color, name below, hold = N/A, corner × hide with Hidden tray; all daily items incl. counters.",
+      "summary": "Graph builder group/category colors editable per category (picker + hex, series default everywhere, persists and exports). Y-axis labels moved into a dedicated gutter on mini/expanded/scatter/spark charts so they never overlap points. Top Daily strip tiles now identical to Habit Journal: square cell count/\u2713/\u2717 with streak inside, category color, name below, hold = N/A, corner \u00d7 hide with Hidden tray; all daily items incl. counters.",
       "link": "https://mathoose.github.io/cursor-apps/habits-2/",
       "icon": "habits-2/app-icon.png"
     },
@@ -64,7 +77,7 @@
       "status": "v104",
       "summary": "Month labels fit their 96px column (fixed 36px rows, 2-line clamp, no overlap), help paragraph and add form removed from Month, thin category filters. Past empty cells grey, explicit no red-grey, skip/N/A grey hatched, future outline only in Month and Year grids. Press-hold N/A (stored -1) on Today/strip/Month cells, tap clears, streak and % skip it, popup does not nag, counter hold still subtracts with N/A in detail sheet.",
       "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
-      "icon": "📓"
+      "icon": "\ud83d\udcd3"
     },
     {
       "date": "2026-12-14",
@@ -75,7 +88,7 @@
         "jot"
       ],
       "status": "v13",
-      "summary": "Floating Select / Select all bar above the tabs on Board and To do: tap stickies to select (outline + ✓), then Close with optional shared note, Delete with confirm, or Move to Board/To do/category/new category — all with Undo.",
+      "summary": "Floating Select / Select all bar above the tabs on Board and To do: tap stickies to select (outline + \u2713), then Close with optional shared note, Delete with confirm, or Move to Board/To do/category/new category \u2014 all with Undo.",
       "link": "https://mathoose.github.io/cursor-apps/jot/",
       "icon": "jot/app-icon.png"
     },
@@ -88,7 +101,7 @@
         "habit-journal"
       ],
       "status": "v103",
-      "summary": "Today categories below the Daily strip are bento blocks: small categories half-width (3-across tiles, 6 = 3x2), big ones full; ⇅ Arrange moves blocks ◀▶ and toggles ↔ half/full, thin inline headers collapse, layout persists and exports.",
+      "summary": "Today categories below the Daily strip are bento blocks: small categories half-width (3-across tiles, 6 = 3x2), big ones full; \u21c5 Arrange moves blocks \u25c0\u25b6 and toggles \u2194 half/full, thin inline headers collapse, layout persists and exports.",
       "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
       "icon": "habit-journal/app-icon.png"
     },
@@ -116,7 +129,7 @@
       "status": "committed",
       "summary": "Black target tick and connector halved in width with proportionally thinner white halo/dot border; target pill unchanged.",
       "link": "https://mathoose.github.io/cursor-apps/step-target/",
-      "icon": "👣"
+      "icon": "\ud83d\udc63"
     },
     {
       "date": "2026-12-14",
@@ -140,7 +153,7 @@
         "habit-journal"
       ],
       "status": "v102",
-      "summary": "All daily-tagged (morning/night) habits collect into one square-tall side-scroll Daily strip at the top of Today with corner × hide-for-today and a Hidden chip to unhide; daily items removed from category tables below (no duplicates), category counts reflect shown habits.",
+      "summary": "All daily-tagged (morning/night) habits collect into one square-tall side-scroll Daily strip at the top of Today with corner \u00d7 hide-for-today and a Hidden chip to unhide; daily items removed from category tables below (no duplicates), category counts reflect shown habits.",
       "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
       "icon": "habit-journal/app-icon.png"
     },
@@ -153,7 +166,7 @@
         "habits-2"
       ],
       "status": "v15",
-      "summary": "Pinned plot pin icon much smaller; Stacked bars · % · range description removed from mini card (expanded view only); pinned/custom plot stretches full card width like auto plots (no axis gutter, tight legend, title untruncated); Bento grid gap cut 80% (4px to 0.8px) with tighter card padding.",
+      "summary": "Pinned plot pin icon much smaller; Stacked bars \u00b7 % \u00b7 range description removed from mini card (expanded view only); pinned/custom plot stretches full card width like auto plots (no axis gutter, tight legend, title untruncated); Bento grid gap cut 80% (4px to 0.8px) with tighter card padding.",
       "link": "https://mathoose.github.io/cursor-apps/habits-2/",
       "icon": "habits-2/app-icon.png"
     },
@@ -166,9 +179,9 @@
         "step-target"
       ],
       "status": "committed",
-      "summary": "Day speedometer target is now a bold haloed tick with a white 🎯 label attached at the tick (clamped, no clip at phone widths, beat or short); streak line gets 🔥 tiers (cap 3), 🧊 when short. v29 boot fallback preserved.",
+      "summary": "Day speedometer target is now a bold haloed tick with a white \ud83c\udfaf label attached at the tick (clamped, no clip at phone widths, beat or short); streak line gets \ud83d\udd25 tiers (cap 3), \ud83e\uddca when short. v29 boot fallback preserved.",
       "link": "https://mathoose.github.io/cursor-apps/step-target/",
-      "icon": "👣"
+      "icon": "\ud83d\udc63"
     },
     {
       "date": "2026-12-13",
@@ -181,7 +194,7 @@
       "status": "committed",
       "summary": "Boot fallback with Reload, deferred scripts, async CSS, storage-shape guards and isolated section render so a slow script or bad stored shape cannot white-screen Steps. Same shared cause as Printer Live v17.",
       "link": "https://mathoose.github.io/cursor-apps/step-target/",
-      "icon": "👣"
+      "icon": "\ud83d\udc63"
     },
     {
       "date": "2026-12-13",
@@ -195,7 +208,7 @@
       "status": "shipped",
       "summary": "Defensive boot: inline dark fallback + reload, deferred scripts so first paint never blocks on CDN, storage-shape guards, isolated Live/Ready paint. Prevention note in AGENTS.md.",
       "link": "https://mathoose.github.io/cursor-apps/printer-live/",
-      "icon": "🖨️"
+      "icon": "\ud83d\udda8\ufe0f"
     },
     {
       "date": "2026-12-13",
@@ -206,7 +219,7 @@
         "honeymoon-directory"
       ],
       "status": "v8",
-      "summary": "48-hour sync: Instagram collection 119 reels (O Palmeiral and CO-OP Layday removed, cards dropped); 122 cards (99 places + 23 stays, 116 reels). Dec 13 Expedia/Airbnb prices; Studio with River View Airbnb Apr 20–23 now unavailable (last $275.10); Villas de Cintra still unavailable. Nothing booked.",
+      "summary": "48-hour sync: Instagram collection 119 reels (O Palmeiral and CO-OP Layday removed, cards dropped); 122 cards (99 places + 23 stays, 116 reels). Dec 13 Expedia/Airbnb prices; Studio with River View Airbnb Apr 20\u201323 now unavailable (last $275.10); Villas de Cintra still unavailable. Nothing booked.",
       "link": "https://mathoose.github.io/cursor-apps/honeymoon-directory/",
       "icon": "honeymoon-directory/app-icon.svg"
     },
@@ -277,14 +290,14 @@
     },
     {
       "date": "2026-12-13",
-      "title": "Habits 2.0 v11: MA lines on stacked bars + ⚙️ plot style cog",
+      "title": "Habits 2.0 v11: MA lines on stacked bars + \u2699\ufe0f plot style cog",
       "project": "habits-2",
       "tags": [
         "app",
         "habits-2"
       ],
       "status": "v11",
-      "summary": "MA5/15/30 now render on stacked/grouped bars (cumulative MA height per series, series color, white halo), bento minis, preview and expanded; axis fits data (240% max -> 250% top, not 500%). ⚙️ cog in expanded/preview: per-series color picker+hex, MA color, line thickness, bar opacity, reset defaults; overrides persist per saved plot and in all-apps export (backup also stopped dropping stacked-bar type/MA/scale).",
+      "summary": "MA5/15/30 now render on stacked/grouped bars (cumulative MA height per series, series color, white halo), bento minis, preview and expanded; axis fits data (240% max -> 250% top, not 500%). \u2699\ufe0f cog in expanded/preview: per-series color picker+hex, MA color, line thickness, bar opacity, reset defaults; overrides persist per saved plot and in all-apps export (backup also stopped dropping stacked-bar type/MA/scale).",
       "link": "https://mathoose.github.io/cursor-apps/habits-2/",
       "icon": "habits-2/app-icon.png"
     },
@@ -323,7 +336,7 @@
         "guest-books"
       ],
       "status": "v15",
-      "summary": "Main list only verified audiobooks (Libby 46, Hoopla 36, Spotify 20; 54 main, 24 Not available), Hoopla /title app links, no search bubbles, grokbot daily logic in DAILY-UPDATE.md, Ongoing/Waitlist covers with %·due / expectation top-right and last-listened.",
+      "summary": "Main list only verified audiobooks (Libby 46, Hoopla 36, Spotify 20; 54 main, 24 Not available), Hoopla /title app links, no search bubbles, grokbot daily logic in DAILY-UPDATE.md, Ongoing/Waitlist covers with %\u00b7due / expectation top-right and last-listened.",
       "link": "https://mathoose.github.io/cursor-apps/guest-books/",
       "icon": "guest-books/app-icon.png"
     },
@@ -336,7 +349,7 @@
         "style-lab"
       ],
       "status": "v25",
-      "summary": "Revisions slider: then→now cards from Dec 13 comments, changes made, update comment with history, reviewed leaves slider; stale comments cleared on changed sections",
+      "summary": "Revisions slider: then\u2192now cards from Dec 13 comments, changes made, update comment with history, reviewed leaves slider; stale comments cleared on changed sections",
       "link": "https://mathoose.github.io/cursor-apps/style-lab/",
       "icon": "style-lab/app-icon.png"
     },
@@ -362,7 +375,7 @@
         "guest-books"
       ],
       "status": "v10",
-      "summary": "Currently reading 📖 + virtual bookshelf: wood rows, spines, dividers, group/subgroup labels, edit/add/move, pull-out opens book",
+      "summary": "Currently reading \ud83d\udcd6 + virtual bookshelf: wood rows, spines, dividers, group/subgroup labels, edit/add/move, pull-out opens book",
       "link": "https://mathoose.github.io/cursor-apps/guest-books/",
       "icon": "guest-books/app-icon.png"
     },
@@ -375,7 +388,7 @@
         "guest-books"
       ],
       "status": "v9",
-      "summary": "Author bubble under grid covers; category headers collapse/expand with counts (persisted); Currently listening shelf + 🎧 toggle, badge and progress %",
+      "summary": "Author bubble under grid covers; category headers collapse/expand with counts (persisted); Currently listening shelf + \ud83c\udfa7 toggle, badge and progress %",
       "link": "https://mathoose.github.io/cursor-apps/guest-books/",
       "icon": "guest-books/app-icon.png"
     },
@@ -388,7 +401,7 @@
         "habits-2"
       ],
       "status": "v10",
-      "summary": "Style Lab comment: + Graph builder bar atop Bento; Arrange mode moves/resizes every Bento card (tap ◀▶, half/full), persisted",
+      "summary": "Style Lab comment: + Graph builder bar atop Bento; Arrange mode moves/resizes every Bento card (tap \u25c0\u25b6, half/full), persisted",
       "link": "https://mathoose.github.io/cursor-apps/habits-2/",
       "icon": "habits-2/app-icon.png"
     },
