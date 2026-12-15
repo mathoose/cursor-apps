@@ -6,10 +6,12 @@
   var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
   var POLL_MS = 60000;
   var Q = window.PrinterQueue;
+  var P = window.PrinterPlates;
+  var PLATE_FN = URL + "/functions/v1/plate-status";
   var QUEUE_KEY = "printer-live-queue-v1";
   function loadQueue() { try { return Q.normalize(JSON.parse(localStorage.getItem(QUEUE_KEY) || "null")); } catch (e) { return Q.empty(); } }
   var localStatus = {}; try { var _ls = JSON.parse(localStorage.getItem("ready-local-status") || "{}"); if (_ls && typeof _ls === "object" && !Array.isArray(_ls)) localStatus = _ls; } catch(e) {}
-  var state = { rows: [], printer: "all", status: "all", showDone: false, started: false, live: false, open: {}, qOpen: {}, view: "all", queue: loadQueue() };
+  var state = { rows: [], printer: "all", status: "all", showDone: false, started: false, live: false, open: {}, qOpen: {}, view: "all", queue: loadQueue(), plates: [], jobs: [] };
   function saveQueue() { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(state.queue)); } catch (e) {} }
   var PRINTER_META = {
     p1p: { name: "P1P", sub: "Bambu Lab", hue: "#3ef0ff" },
@@ -356,10 +358,6 @@
     if (queueView) { list.innerHTML = queueHtml(); return; }
     paintStrip();
     var rows = visible();
-    if (!rows.length) {
-      list.innerHTML = '<p class="empty">Nothing in this view.</p>';
-      return;
-    }
     var groups = {};
     var order = [];
     rows.forEach(function (row) {
@@ -370,6 +368,17 @@
       }
       groups[key].push(row);
     });
+    /* projects that have a plate tracker but nothing sliced yet still get a block */
+    var platesBy = P ? P.byProject(state.plates) : {};
+    if (state.printer === "all" && state.status === "all") {
+      Object.keys(platesBy).forEach(function (key) {
+        if (!groups[key]) { groups[key] = []; order.push(key); }
+      });
+    }
+    if (!order.length) {
+      list.innerHTML = '<p class="empty">Nothing in this view.</p>';
+      return;
+    }
     order.sort();
     list.innerHTML = order.map(function (project) {
       var cards = groups[project].map(function (row) {
@@ -394,15 +403,69 @@
 
         );
       }).join("");
-      var open = !!state.open[project];
+      var open = isOpen(project);
       var readyN = groups[project].filter(function (r) { return r.status === "ready"; }).length;
+      var plist = platesBy[project] || [];
+      var pprog = plist.length ? P.progress(P.decorate(plist, state.jobs)) : null;
+      var plateHtml = plist.length ? P.panelHtml(project, plist, { rows: state.rows.filter(function (r) { return r.project === project; }), live: state.jobs, printerName: printerWord }) : "";
       return '<section class="project-block' + (open ? " open" : "") + '">' +
         '<div class="project-headwrap" draggable="true" data-drag-project="' + esc(project) + '"><button type="button" class="project-head" data-project="' + esc(project) + '" aria-expanded="' + open + '">' +
         '<span class="project-name">' + esc(humanize(project)) + '</span>' +
-        '<span class="project-meta">' + groups[project].length + " parts" + (readyN ? " · " + readyN + " ready" : "") + '</span>' +
+        '<span class="project-meta">' + (pprog ? '<span class="plates-chip' + (pprog.done === pprog.total ? " all" : "") + '">' + esc(pprog.done + "/" + pprog.total) + "</span> · " : "") + groups[project].length + " parts" + (readyN ? " · " + readyN + " ready" : "") + '</span>' +
         '<span class="project-chev" aria-hidden="true">' + (open ? "▾" : "▸") + '</span></button><span class="queue-assign project-queue">' + Q.PRINTERS.map(function (pr) { return '<button type="button" class="copy-btn" data-q-project="' + esc(project) + '" data-q-assign="' + pr + '" aria-label="Queue whole project on ' + esc(PRINTER_META[pr].name) + '">→' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") + "</span></div>" +
-        (open ? '<div class="project-body">' + sourceHero(project, groups[project]) + cards + "</div>" : "") + "</section>";
+        (open ? '<div class="project-body">' + plateHtml + sourceHero(project, groups[project]) + cards + "</div>" : "") + "</section>";
     }).join("");
+  }
+  /* Projects with unfinished plates start open so the plate list is the first thing you see; tapping the header still toggles. */
+  function isOpen(project) {
+    if (state.open[project] !== undefined) return !!state.open[project];
+    var pl = P ? P.byProject(state.plates)[project] : null;
+    return !!(pl && pl.length && P.progress(P.decorate(pl, state.jobs)).done < pl.length);
+  }
+  function plateById(id) { return state.plates.filter(function (p) { return String(p.id) === String(id); })[0]; }
+  function loadPlates() {
+    if (!sb || !P) return Promise.resolve();
+    return Promise.all([
+      sb.from("project_plates").select("*").order("project").order("position").order("id"),
+      sb.from("printer_latest").select("printer,file,state")
+    ]).then(function (res) {
+      if (!res[0].error) state.plates = res[0].data || [];
+      if (res[1] && !res[1].error) state.jobs = res[1].data || [];
+      paint();
+    }).catch(function () { /* tracker is optional: keep the catalog usable */ });
+  }
+  var platesTimer = null;
+  function loadPlatesSoon() { clearTimeout(platesTimer); platesTimer = setTimeout(loadPlates, 350); }
+  /* Optimistic toggle; the page may only flip printed <-> remaining (the Edge Function enforces it). */
+  function togglePlate(id, next) {
+    var plate = plateById(id);
+    if (!plate || (next !== "printed" && next !== "remaining")) return;
+    var before = { status: plate.status, printed_at: plate.printed_at };
+    plate.status = next; plate.printed_at = next === "printed" ? new Date().toISOString() : null;
+    paint();
+    fetch(PLATE_FN, { method: "POST", headers: { "Content-Type": "application/json", apikey: ANON_KEY, Authorization: "Bearer " + ANON_KEY },
+      body: JSON.stringify({ toggle: { id: Number(id), status: next } }) })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) {
+        (j.plates || []).forEach(function (u) { state.plates = state.plates.map(function (p) { return String(p.id) === String(u.id) ? u : p; }); });
+        var pl = P.byProject(state.plates)[plate.project] || [];
+        toast(next === "printed" ? "Printed · " + P.progress(P.decorate(pl, state.jobs)).text : "Back to remaining");
+        paint();
+      })
+      .catch(function () {
+        plate.status = before.status; plate.printed_at = before.printed_at; paint();
+        toast("Could not save. Check connection.");
+      });
+  }
+  function openPlate(id) {
+    var plate = plateById(id);
+    if (!plate) return;
+    var row = P.linkedRow(plate, state.rows);
+    var sets = [];
+    if (safeUrl(plate.thumb_url)) sets.push({ id: "pl", label: "Where it goes", urls: [safeUrl(plate.thumb_url)] });
+    if (row) viewerSets(row).forEach(function (st) { sets.push(st); });
+    if (!sets.length) { toast("No images for this plate yet"); return; }
+    openViewer(plate.label, sets);
   }
   function upsert(row) {
     if (!row || row.id == null) return;
@@ -431,6 +494,7 @@
       var firstLoad = !state.rows.length;
       state.rows = res.data || [];
       checkAddedProjects(firstLoad && !localStorage.getItem(SEEN_KEY));
+      loadPlates();
       if (!state.live) setConn("polling");
       paint();
       try { window.dispatchEvent(new Event("printer-catalog")); } catch (e) {}
@@ -453,6 +517,8 @@
         }
         upsert(payload.new);
       })
+      .on("postgres_changes", { event: "*", schema: "public", table: "project_plates" }, loadPlatesSoon)
+      .on("postgres_changes", { event: "*", schema: "public", table: "printer_latest" }, loadPlatesSoon)
       .subscribe(function (status) {
         if (status === "SUBSCRIBED") {
           state.live = true;
@@ -658,10 +724,14 @@
     var head = e.target.closest("[data-project]");
     if (head) {
       var key = head.getAttribute("data-project");
-      state.open[key] = !state.open[key];
+      state.open[key] = !isOpen(key);
       paint();
       return;
     }
+    var pt = e.target.closest("[data-plate-toggle]");
+    if (pt) { togglePlate(pt.getAttribute("data-plate-toggle"), pt.getAttribute("data-plate-next")); return; }
+    var po = e.target.closest("[data-plate-open]");
+    if (po) { openPlate(po.getAttribute("data-plate-open")); return; }
     var copy = e.target.closest("[data-copy]");
     if (copy) {
       copyText(copy.getAttribute("data-copy"));
@@ -847,6 +917,8 @@
     reload: load,
     openItem: openItem,
     openProject: openProject,
+    plates: function () { return state.plates.slice(); },
+    togglePlate: togglePlate,
     queue: function () { return state.queue; }
   };
   setConn("polling");

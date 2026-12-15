@@ -176,8 +176,8 @@ assert.match(ready, /humanize\(project\)/, "project head humanized, no slug");
 assert.match(ready, /ready-printers.*ready-status|ready-status.*ready-printers/s, "queue view trims duplicate filters");
 assert.match(css, /\.apps-quick-export\{[^}]*max-height:22px!important/, "export bubble capped small");
 assert.match(css, /\.apps-quick-export\{[^}]*white-space:nowrap!important/, "export label never wraps/clips");
-assert.match(html, /printer-live-v18/, "build v18");
-assert.match(html, /styles\.css\?v=18/, "cache-bust v18");
+assert.match(html, /printer-live-v19/, "build v19");
+assert.match(html, /styles\.css\?v=19/, "cache-bust v19");
 // width math: 64 photo + copy fits 320 with compact buttons
 assert.ok(64 + 6 + 28 * 6 + 3 * 5 <= 320, "queue row fits 320px");
 console.log("v16 queue tests passed");

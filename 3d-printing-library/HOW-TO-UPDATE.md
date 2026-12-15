@@ -50,9 +50,35 @@ One command renders the 12-panel numbered preview grid, the 9-panel cross-sectio
 
 Ready rows need both grids. Colors: outer wall orange, inner wall blue, internal solid infill purple, top surface green, bottom surface dark green, gap infill white. Layout is tight thin rows: one square image on the left, details on the right, tap opens a viewer. No tall strips.
 
+## 2b. Plate tracker (per-project plates, Printer hub > Ready tab)
+
+Any project that prints as several plates (drawer base plates, multi-plate sets) gets a plate list on the Ready tab: one thin row per plate with a square image on the left, status (remaining, printing, printed) and a "Mark printed" toggle on the right, plus "1 of 6 printed" and a progress bar. Mattheus taps the toggle himself. Bots set up the plates and keep them in sync. Data: Supabase table `project_plates` (public read). Writes only through the Edge Function `plate-status`: the web page may only flip printed or remaining; everything else needs the ingest token, which `publish.py` already uses (same `.env`).
+
+Set up a project (do this when you design or slice a multi-plate project; use the same `--project` as the catalog rows):
+
+    cd /workspace/printer-hub-feed
+    python3 publish.py plates --project my-project --upsert 1 --label "Plate 1 · back-left" --detail "est 1h 08m · 35 g" --position 1 --printer any --thumb square.png
+    python3 publish.py plates --seed plates.json       # many at once: [{project, plate_key, label, detail, position, printer, file_name, thumb_path}]
+
+- `plate_key` is stable per project ("1", "2", "5a"). Re-running with the same key updates only the fields you pass.
+- Unsliced plates are fine: leave `--file-name` out and the row shows "not sliced". After you slice and publish the catalog row, link it with `--upsert KEY --project P --file-name "<catalog file_name>"` (same name as the catalog row; the row then shows "sliced", time and grams, and opens the grids in the viewer).
+- `--thumb` is a square PNG/JPEG (a plate-position map works well: the drawer plates use a drawer outline with the plate highlighted).
+- If a file is printed twice ("2 per drawer"), create one plate row per copy with the same `--file-name`.
+
+Keep status in sync:
+
+    python3 publish.py plates --project my-project --set 3 printed        # or remaining | printing
+    python3 publish.py plates --list [--project my-project]                # "N of M printed"
+    python3 publish.py plates --project my-project --delete 3 | --delete   # one plate | whole project
+
+Automatic: `publish.py catalog --status "<file>" printing|done|ready --printer p1p` (the existing start / finish / fail calls) also moves the first matching plate (remaining to printing, printing to printed, printing back to remaining on ready). The page also shows a plate as "printing · live" while a running job's file matches the plate's `--file-name`. Files match by name without folder or extension, case and punctuation ignored.
+
+When a plate is printed outside these calls (Mattheus says "plate 2 is done"), run `--set KEY printed`. Plate-only projects (nothing sliced yet) still get a block on the Ready tab; it opens by default while plates remain.
+
 ## 3. Checklist
 
 - [ ] Project is in `catalog.js` (and `review.json` if there is a test to print)
 - [ ] Ready plates are in `print_catalog` with both grids
+- [ ] Multi-plate project: plates are in the plate tracker (section 2b) and their status is current
 - [ ] PR merged, live page checked on a phone-size screen
 - [ ] No gcode on Drive, no token in the repo
