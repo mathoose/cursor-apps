@@ -207,9 +207,9 @@
       {
         "id": "desk-drawer-organizer",
         "title": "Desk drawer organizer (Gridfinity)",
-        "blurb": "Gridfinity baseplates for two drawers, using the interlocking ATS plates (MakerWorld 2243371, personal use, files stay private). Thin tool drawer (600 x 420 mm): 6 plates, plates 1 and 2 printed Dec 15. They didn't lock together because the model leaves only 0.15 mm between its small dovetail tabs and notches, too tight for FDM. Plates 3 to 6 are now v2 with 0.3 mm seam clearance, and plates press together straight down (the middle column is staggered 3 squares). Plate 4 is queued on the P1P and plate 5 (both middle strips) on the U1, waiting for Mattheus's OK. Left for this drawer: 4h 07m, about 124 g. Large TV stand drawer (571 x 336 mm): 6 v2 pieces, none printed, 5h 48m, about 198 g. Track plates on the printer hub Ready tab (project drawer).",
+        "blurb": "Gridfinity baseplates for two drawers, using the interlocking ATS plates (MakerWorld 2243371, personal use, files stay private). Thin tool drawer (600 x 425 mm inside): plates 1, 2, 4 and 5 printed; plates 3 and 6 printing Dec 15 (ETA about 3:20 PM). Seams are v2 with 0.3 mm clearance (the original 0.15 mm was too tight), and plates press together straight down. The 420 mm set left a 5 mm gap at the front, so three 4.25 mm front shim strips (P1P, 20 min, 9.4 g) are queued; future sets (v3) have a 4.25 mm front pad on plates 4, 5b and 6 for 0.75 mm clearance. Large TV stand drawer (571 x 336 mm): 6 v2 pieces, already 0.55 mm deep clearance, none printed, 5h 48m, about 198 g. Track plates on the printer hub Ready tab (project drawer).",
         "added": "2026-12-14T11:25:00-05:00",
-        "updated": "2026-12-15T12:00:00-05:00",
+        "updated": "2026-12-15T14:40:00-05:00",
         "thumb": "bin",
         "image": "prints/desk-drawer-organizer/thumb.jpg",
         "links": {},
@@ -244,7 +244,7 @@
           {
             "src": "prints/desk-drawer-organizer/thin-drawer-map.jpg",
             "alt": "Top-down map of the thin tool drawer: plates 1 and 2 printed, 4 and 5 queued, 3 and 6 to print, with seams, times and grams",
-            "caption": "Thin tool drawer map: printed / queued / left",
+            "caption": "Thin tool drawer map: printed / printing / left",
             "w": 1600,
             "h": 1251
           },
@@ -254,6 +254,27 @@
             "caption": "Large TV stand drawer map",
             "w": 1600,
             "h": 1251
+          },
+          {
+            "src": "prints/desk-drawer-organizer/ats-plate3-v2-p1p-grid.jpg",
+            "alt": "Twelve numbered preview panels of plate 3 v2 sliced for the P1P",
+            "caption": "Plate 3 v2 (P1P): 57m, 28.43 g",
+            "w": 1600,
+            "h": 1586
+          },
+          {
+            "src": "prints/desk-drawer-organizer/ats-plate6-v2-u1-grid.jpg",
+            "alt": "Twelve numbered preview panels of plate 6 v2 sliced for the U1",
+            "caption": "Plate 6 v2 (U1 white): 57m, 29.45 g",
+            "w": 1600,
+            "h": 1586
+          },
+          {
+            "src": "prints/desk-drawer-organizer/front-shims-p1p-grid.jpg",
+            "alt": "Twelve numbered preview panels of the three front shim strips sliced for the P1P",
+            "caption": "Front shims, 3 strips 4.25 mm (P1P): 20m, 9.39 g",
+            "w": 1600,
+            "h": 1586
           },
           {
             "src": "prints/desk-drawer-organizer/ats-plate4-v2-p1p-grid.jpg",
@@ -366,7 +387,7 @@
               ]
             },
             {
-              "name": "Plate 4 front-left 5x5 v2 (queued)",
+              "name": "Plate 4 front-left 5x5 v2 (printed)",
               "parts": "P1P",
               "time": "1h 8m",
               "total": "34.55 g",
@@ -378,7 +399,7 @@
               ]
             },
             {
-              "name": "Plate 5 middle strips 5x3 + 5x2 v2 (queued)",
+              "name": "Plate 5 middle strips v2 (printed)",
               "parts": "U1 T0 white",
               "time": "1h 4m",
               "total": "32.31 g",
@@ -390,21 +411,9 @@
               ]
             },
             {
-              "name": "Plate 3 back-right 4x5 v2",
-              "parts": "either printer (estimate)",
+              "name": "Plate 3 back-right 4x5 v2 (printing)",
+              "parts": "P1P",
               "time": "57m",
-              "total": "28.46 g",
-              "filaments": [
-                {
-                  "name": "PLA",
-                  "grams": "28.46 g"
-                }
-              ]
-            },
-            {
-              "name": "Plate 6 front-right 4x5 v2",
-              "parts": "either printer (estimate)",
-              "time": "58m",
               "total": "28.43 g",
               "filaments": [
                 {
@@ -412,17 +421,41 @@
                   "grams": "28.43 g"
                 }
               ]
+            },
+            {
+              "name": "Plate 6 front-right 4x5 v2 (printing)",
+              "parts": "U1 T0 white",
+              "time": "57m",
+              "total": "29.45 g",
+              "filaments": [
+                {
+                  "name": "PLA",
+                  "grams": "29.45 g"
+                }
+              ]
+            },
+            {
+              "name": "Front shims, 3 strips 4.25 mm (queued)",
+              "parts": "P1P",
+              "time": "20m",
+              "total": "9.39 g",
+              "filaments": [
+                {
+                  "name": "PLA",
+                  "grams": "9.39 g"
+                }
+              ]
             }
           ],
           "colors": [
             {
               "name": "PLA",
-              "grams": "189.6 g thin drawer"
+              "grams": "199.7 g thin drawer incl. shims"
             }
           ],
-          "totalTime": "6h 21m thin drawer (4h 07m left)",
-          "totalWeight": "189.6 g thin drawer (123.8 g left)",
-          "note": "One set per drawer for now. Large TV stand drawer: 6 v2 pieces, 5h 48m and about 198 g, none printed yet."
+          "totalTime": "6h 40m thin drawer incl. shims",
+          "totalWeight": "199.7 g thin drawer incl. shims",
+          "note": "One set per drawer for now. Drawer inside depth 425 mm vs 420 mm grid: shims now, built-in 4.25 mm front pad in v3 files. Large TV stand drawer: 6 v2 pieces, 5h 48m, about 198 g, none printed."
         }
       },
       {
