@@ -207,9 +207,9 @@
       {
         "id": "desk-drawer-organizer",
         "title": "Desk drawer organizer (Gridfinity)",
-        "blurb": "Gridfinity baseplates and bins for the gray 6-front rolling drawer cabinet under the P1P. Each drawer is 600 x 425 mm, so a 14 x 10 grid (588 x 420 mm) is split into 6 thin plates, 3 unique STLs, two of each per drawer. 15 bin sizes go on top. Plates are on the printer hub's Ready tab (project drawer).",
+        "blurb": "Gridfinity baseplates and bins for the gray 6-front rolling drawer cabinet under the P1P. Each drawer is 600 x 425 mm, so a 14 x 10 grid (588 x 420 mm) is split into 6 thin plates, 3 unique STLs, two of each per drawer. 15 bin sizes go on top. Plates are on the printer hub's Ready tab (project drawer). Update Dec 15: the plates being printed now are the 6 interlocking ATS Gridfinity plates (MakerWorld 2243371, personal use, files stay private). Plate 1 (back-left 5x5) is sliced and uploaded to the P1P, plate 2 (center 5x5) to the U1, both waiting for Mattheus's OK. Track which plates are done on the printer hub Ready tab.",
         "added": "2026-12-14T11:25:00-05:00",
-        "updated": "2026-12-14T14:50:00-05:00",
+        "updated": "2026-12-15T09:15:00-05:00",
         "thumb": "bin",
         "image": "prints/desk-drawer-organizer/thumb.jpg",
         "links": {},
@@ -275,6 +275,20 @@
             "caption": "Plate A: cross-sections by line type",
             "w": 2000,
             "h": 1489
+          },
+          {
+            "src": "prints/desk-drawer-organizer/ats-plate1-p1p-grid.jpg",
+            "alt": "Twelve numbered preview panels of ATS plate 1 (back-left 5x5) sliced for the P1P",
+            "caption": "ATS plate 1 (P1P): 12-panel preview, 1h 8m, 34.65 g",
+            "w": 1600,
+            "h": 1586
+          },
+          {
+            "src": "prints/desk-drawer-organizer/ats-plate2-u1-grid.jpg",
+            "alt": "Twelve numbered preview panels of ATS plate 2 (center 5x5) sliced for the U1",
+            "caption": "ATS plate 2 (U1): 12-panel preview, 1h 6m, 30.87 g",
+            "w": 1600,
+            "h": 1586
           }
         ],
         "print": {
