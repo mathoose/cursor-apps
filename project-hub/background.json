@@ -1,12 +1,12 @@
 {
-  "checked": "2026-12-13T21:20:00-05:00",
+  "checked": "2026-12-14T21:15:00-05:00",
   "weeklyLimit": {
-    "usedPct": 12.9,
+    "usedPct": 26.9,
     "resetsAt": "2026-12-18T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 7–Dec 14)",
-  "routineSharePct": 5,
-  "chatSharePct": 95,
+  "period": "last 7 days (Dec 8–Dec 15)",
+  "routineSharePct": 4,
+  "chatSharePct": 96,
   "routines": [
     {
       "name": "Daily Acme grocery price snapshot",
@@ -95,7 +95,7 @@
       "runsPerWeek": 7,
       "status": "active",
       "sharePct": null,
-      "shareLabel": "new",
+      "shareLabel": "<1%",
       "what": "Refreshes Libby/Hoopla ongoing books and waitlist numbers in Guest Books"
     },
     {
@@ -104,34 +104,38 @@
       "runsPerWeek": 1,
       "status": "active",
       "sharePct": null,
-      "shareLabel": "new",
+      "shareLabel": "<1%",
       "what": "Adds the latest Democracy Now and Majority Report guests' books to Guest Books every Monday"
     }
   ],
   "chatByBot": [
     {
-      "bot": "3d Modeler",
-      "shareLabel": "30%"
+      "bot": "Chief of Staff",
+      "shareLabel": "21%"
     },
     {
-      "bot": "Chief of Staff",
-      "shareLabel": "22%"
+      "bot": "3d Modeler",
+      "shareLabel": "20%"
     },
     {
       "bot": "Printer Control",
-      "shareLabel": "14%"
+      "shareLabel": "18%"
     },
     {
-      "bot": "Printer Files",
+      "bot": "3d researcher",
+      "shareLabel": "11%"
+    },
+    {
+      "bot": "Print Idea Bot",
       "shareLabel": "9%"
     },
     {
-      "bot": "Deal Finder",
-      "shareLabel": "6%"
+      "bot": "Printer Files",
+      "shareLabel": "7%"
     },
     {
       "bot": "Recap Bot - Daily",
-      "shareLabel": "5%"
+      "shareLabel": "4%"
     },
     {
       "bot": "Library",
@@ -139,10 +143,6 @@
     },
     {
       "bot": "Apps Agent",
-      "shareLabel": "3%"
-    },
-    {
-      "bot": "3d researcher",
       "shareLabel": "2%"
     },
     {
