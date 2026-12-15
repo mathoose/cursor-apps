@@ -207,9 +207,9 @@
       {
         "id": "desk-drawer-organizer",
         "title": "Desk drawer organizer (Gridfinity)",
-        "blurb": "Gridfinity baseplates and bins for the gray 6-front rolling drawer cabinet under the P1P. Each drawer is 600 x 425 mm, so a 14 x 10 grid (588 x 420 mm) is split into 6 thin plates, 3 unique STLs, two of each per drawer. 15 bin sizes go on top. Plates are on the printer hub's Ready tab (project drawer). Update Dec 15: the plates being printed now are the 6 interlocking ATS Gridfinity plates (MakerWorld 2243371, personal use, files stay private). Plate 1 (back-left 5x5) is sliced and uploaded to the P1P, plate 2 (center 5x5) to the U1, both waiting for Mattheus's OK. Track which plates are done on the printer hub Ready tab.",
+        "blurb": "Gridfinity baseplates for two drawers, using the interlocking ATS plates (MakerWorld 2243371, personal use, files stay private). Thin tool drawer (600 x 420 mm): 6 plates, plates 1 and 2 printed Dec 15. They didn't lock together because the model leaves only 0.15 mm between its small dovetail tabs and notches, too tight for FDM. Plates 3 to 6 are now v2 with 0.3 mm seam clearance, and plates press together straight down (the middle column is staggered 3 squares). Plate 4 is queued on the P1P and plate 5 (both middle strips) on the U1, waiting for Mattheus's OK. Left for this drawer: 4h 07m, about 124 g. Large TV stand drawer (571 x 336 mm): 6 v2 pieces, none printed, 5h 48m, about 198 g. Track plates on the printer hub Ready tab (project drawer).",
         "added": "2026-12-14T11:25:00-05:00",
-        "updated": "2026-12-15T09:15:00-05:00",
+        "updated": "2026-12-15T12:00:00-05:00",
         "thumb": "bin",
         "image": "prints/desk-drawer-organizer/thumb.jpg",
         "links": {},
@@ -241,6 +241,48 @@
           }
         ],
         "gallery": [
+          {
+            "src": "prints/desk-drawer-organizer/thin-drawer-map.jpg",
+            "alt": "Top-down map of the thin tool drawer: plates 1 and 2 printed, 4 and 5 queued, 3 and 6 to print, with seams, times and grams",
+            "caption": "Thin tool drawer map: printed / queued / left",
+            "w": 1600,
+            "h": 1251
+          },
+          {
+            "src": "prints/desk-drawer-organizer/tv-stand-drawer-map.jpg",
+            "alt": "Top-down map of the large TV stand drawer with 6 pieces, none printed yet",
+            "caption": "Large TV stand drawer map",
+            "w": 1600,
+            "h": 1251
+          },
+          {
+            "src": "prints/desk-drawer-organizer/ats-plate4-v2-p1p-grid.jpg",
+            "alt": "Twelve numbered preview panels of ATS plate 4 v2 (front-left 5x5) sliced for the P1P",
+            "caption": "Plate 4 v2 (P1P): 12-panel preview, 1h 8m, 34.55 g",
+            "w": 1600,
+            "h": 1586
+          },
+          {
+            "src": "prints/desk-drawer-organizer/ats-plate4-v2-p1p-sections.jpg",
+            "alt": "Nine cross-section panels of plate 4 v2 colored by line type",
+            "caption": "Plate 4 v2: cross-sections by line type",
+            "w": 1600,
+            "h": 1191
+          },
+          {
+            "src": "prints/desk-drawer-organizer/ats-plate5-v2-u1-grid.jpg",
+            "alt": "Twelve numbered preview panels of ATS plate 5 v2 (middle strips) sliced for the U1",
+            "caption": "Plate 5 v2 (U1 white): 12-panel preview, 1h 4m, 32.31 g",
+            "w": 1600,
+            "h": 1586
+          },
+          {
+            "src": "prints/desk-drawer-organizer/ats-plate5-v2-u1-sections.jpg",
+            "alt": "Nine cross-section panels of plate 5 v2 colored by line type",
+            "caption": "Plate 5 v2: cross-sections by line type",
+            "w": 1600,
+            "h": 1191
+          },
           {
             "src": "prints/desk-drawer-organizer/small-drawer-3d.jpg",
             "alt": "3D view of a small drawer with baseplates and the starter bin layout in 6u bins",
@@ -292,46 +334,82 @@
           }
         ],
         "print": {
-          "printer": "Bambu Lab P1P",
+          "printer": "Bambu Lab P1P + Snapmaker U1",
           "profile": "0.20 mm Standard",
           "material": "PLA",
-          "walls": "thin style, no magnets",
-          "infill": "15% grid",
+          "walls": "2",
+          "infill": "15%",
           "supports": "None",
           "plates": [
             {
-              "name": "Plate A",
-              "parts": "5x5 corner, edge pad front-left (2 per drawer)",
-              "time": "1h 12m 59s",
-              "total": "38.6 g",
+              "name": "Plate 1 back-left 5x5 (printed)",
+              "parts": "P1P",
+              "time": "1h 8m",
+              "total": "34.65 g",
               "filaments": [
                 {
                   "name": "PLA",
-                  "grams": "38.6 g"
+                  "grams": "34.65 g"
                 }
               ]
             },
             {
-              "name": "Plate B",
-              "parts": "5x5 corner, edge pad back-left (2 per drawer)",
-              "time": "1h 12m 55s",
-              "total": "38.5 g",
+              "name": "Plate 2 center 5x5 (printed)",
+              "parts": "U1 T0 white",
+              "time": "1h 6m",
+              "total": "30.87 g",
               "filaments": [
                 {
                   "name": "PLA",
-                  "grams": "38.5 g"
+                  "grams": "30.87 g"
                 }
               ]
             },
             {
-              "name": "Plate C",
-              "parts": "4x5 edge, edge pad front (2 per drawer)",
-              "time": "55m 10s",
-              "total": "28.5 g",
+              "name": "Plate 4 front-left 5x5 v2 (queued)",
+              "parts": "P1P",
+              "time": "1h 8m",
+              "total": "34.55 g",
               "filaments": [
                 {
                   "name": "PLA",
-                  "grams": "28.5 g"
+                  "grams": "34.55 g"
+                }
+              ]
+            },
+            {
+              "name": "Plate 5 middle strips 5x3 + 5x2 v2 (queued)",
+              "parts": "U1 T0 white",
+              "time": "1h 4m",
+              "total": "32.31 g",
+              "filaments": [
+                {
+                  "name": "PLA",
+                  "grams": "32.31 g"
+                }
+              ]
+            },
+            {
+              "name": "Plate 3 back-right 4x5 v2",
+              "parts": "either printer (estimate)",
+              "time": "57m",
+              "total": "28.46 g",
+              "filaments": [
+                {
+                  "name": "PLA",
+                  "grams": "28.46 g"
+                }
+              ]
+            },
+            {
+              "name": "Plate 6 front-right 4x5 v2",
+              "parts": "either printer (estimate)",
+              "time": "58m",
+              "total": "28.43 g",
+              "filaments": [
+                {
+                  "name": "PLA",
+                  "grams": "28.43 g"
                 }
               ]
             }
@@ -339,12 +417,12 @@
           "colors": [
             {
               "name": "PLA",
-              "grams": "211 g per drawer"
+              "grams": "189.6 g thin drawer"
             }
           ],
-          "totalTime": "6h 38m per drawer",
-          "totalWeight": "211 g per drawer",
-          "note": "5 drawers = 30 plate prints, about 33 h 10 min and 1.06 kg. Starter bins are 6u (45.6 mm); the deep drawer's tall bins are 12u and assume about 125 mm inside height, still to be measured."
+          "totalTime": "6h 21m thin drawer (4h 07m left)",
+          "totalWeight": "189.6 g thin drawer (123.8 g left)",
+          "note": "One set per drawer for now. Large TV stand drawer: 6 v2 pieces, 5h 48m and about 198 g, none printed yet."
         }
       },
       {
