@@ -284,9 +284,9 @@
       {
         "id": "pliers-bins",
         "title": "Pliers bins (Gridfinity)",
-        "blurb": "Two stackable 6 x 3 Gridfinity bins shaped to the WORKPRO 5-piece locking pliers, with a finger hole beside every plier end and a press-to-lift dip under each jaw tip (press the tip and the handle end rises about 6 mm). Plier outlines are estimates, so the five thin fit-test rings are worth printing first (about 1 g each). Sliced for the Bambu Lab P1P: one plate per bin, 0.20 mm PLA, 15% grid, no brim, no supports. Both plates are on the printer hub Ready tab. Part of the desk drawer organizer.",
+        "blurb": "Two stackable 6 x 3 Gridfinity bins shaped to the WORKPRO 5-piece locking pliers, with a finger hole beside every plier end and a press-to-lift dip under each jaw tip (press the tip and the handle end rises about 6 mm). Plier outlines are estimates, so the five thin fit-test rings are worth printing first (about 1 g each). Sliced for the Bambu Lab P1P: one plate per bin, 0.20 mm PLA, lightning infill at 5%, no brim, no supports. Both plates are on the printer hub Ready tab. Part of the desk drawer organizer.",
         "added": "2026-12-14T12:40:00-05:00",
-        "updated": "2026-12-14T19:30:00-05:00",
+        "updated": "2026-12-14T20:10:00-05:00",
         "thumb": "bin",
         "image": "prints/pliers-bins/thumb.jpg",
         "links": {},
@@ -385,24 +385,24 @@
             {
               "name": "Bin A",
               "parts": "10 in curved + 6.5 in long nose, 5u",
-              "time": "4h 43m",
-              "total": "239.9 g",
+              "time": "3h 15m",
+              "total": "145.4 g",
               "filaments": [
                 {
                   "name": "PLA",
-                  "grams": "239.9 g"
+                  "grams": "145.4 g"
                 }
               ]
             },
             {
               "name": "Bin B",
               "parts": "9 in nose + 7 in + 5 in, 4u",
-              "time": "4h 19m",
-              "total": "204.7 g",
+              "time": "3h 10m",
+              "total": "136.0 g",
               "filaments": [
                 {
                   "name": "PLA",
-                  "grams": "204.7 g"
+                  "grams": "136.0 g"
                 }
               ]
             }
@@ -410,12 +410,12 @@
           "colors": [
             {
               "name": "PLA",
-              "grams": "444.6 g"
+              "grams": "281.3 g"
             }
           ],
-          "totalTime": "9h 2m",
-          "totalWeight": "444.6 g",
-          "note": "Sliced with OrcaSlicer for the P1P, 15% grid, no brim, no supports, textured PEI: A 4h 43m / 239.9 g (193 layers), B 4h 19m / 204.7 g (158 layers). Each bin is its own plate (251.5 x 125.5 mm; two do not fit on one 256 mm bed). An 8% gyroid variant would be lighter but is not sliced. Both plates are on the printer hub Ready tab."
+          "totalTime": "6h 24m",
+          "totalWeight": "281.3 g",
+          "note": "Sliced with OrcaSlicer for the P1P, lightning infill 5%, no brim, no supports, textured PEI: A 3h 15m / 145.4 g (193 layers), B 3h 10m / 136.0 g (158 layers). Each bin is its own plate (251.5 x 125.5 mm; two do not fit on one 256 mm bed). Both plates are on the printer hub Ready tab."
         }
       },
       {
