@@ -23,6 +23,113 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        "id": "pliers-trays-v2",
+        "title": "Pliers trays v2: upright and lay-flat (DRAFT)",
+        "blurb": "Second try at the WORKPRO locking pliers trays, after the traced-pocket bins did not fit (their outlines and sizes were estimates and the 1.2 mm clearance was too tight). Two choices, both standard Gridfinity. UPRIGHT: one 6 x 4 bin (252 x 168 mm, 31.6 mm tall) where all five stand on edge, jaws left, in straight slots 20.5 / 20.5 / 23.5 / 24.5 / 28.5 mm wide, with a grab notch and a spare slot. LAY-FLAT: two bins with plain rounded pockets (plier + 3 mm each side) and a finger scoop per plier: A 6 x 5 (252 x 210 mm, 38.6 mm tall) for #2, #4, #5 and B 6 x 3 (252 x 126 mm, 31.6 mm tall) for #3, #1. #4 is measured at 25 mm thick; the other thicknesses and all lengths are estimates from the mat photos. DRAFT: waiting on the drawer's inside height. Standing up, #4 reaches about 68 mm, against an assumed 70 mm clearance. Nothing is on Drive yet.",
+        "added": "2026-12-15T17:55:00-05:00",
+        "updated": "2026-12-15T17:55:00-05:00",
+        "thumb": "bin",
+        "image": "prints/pliers-trays-v2/thumb.jpg",
+        "links": {},
+        "files": [],
+        "gallery": [
+          {
+            "src": "prints/pliers-trays-v2/upright-overhang-map.jpg",
+            "alt": "Upright tray overhang map, top and underside",
+            "caption": "Upright: overhang map",
+            "w": 1540,
+            "h": 825
+          },
+          {
+            "src": "prints/pliers-trays-v2/upright-plan-slots.jpg",
+            "alt": "Upright tray plan with slots labeled by plier number",
+            "caption": "Upright: slots by plier",
+            "w": 1430,
+            "h": 880
+          },
+          {
+            "src": "prints/pliers-trays-v2/upright-section-height.jpg",
+            "alt": "Upright cross-section and side view of each plier height against the 55 and 70 mm lines",
+            "caption": "Upright: height check",
+            "w": 1600,
+            "h": 693
+          },
+          {
+            "src": "prints/pliers-trays-v2/flatA-overhang-map.jpg",
+            "alt": "Lay-flat tray A overhang map",
+            "caption": "Lay-flat A: overhang map",
+            "w": 1540,
+            "h": 825
+          },
+          {
+            "src": "prints/pliers-trays-v2/flatA-plan.jpg",
+            "alt": "Lay-flat tray A plan: pockets for #5, #4, #2 with finger scoops",
+            "caption": "Lay-flat A: pockets",
+            "w": 1430,
+            "h": 1045
+          },
+          {
+            "src": "prints/pliers-trays-v2/flatA-section.jpg",
+            "alt": "Lay-flat tray A cross-section",
+            "caption": "Lay-flat A: section",
+            "w": 1100,
+            "h": 550
+          },
+          {
+            "src": "prints/pliers-trays-v2/flatB-overhang-map.jpg",
+            "alt": "Lay-flat tray B overhang map",
+            "caption": "Lay-flat B: overhang map",
+            "w": 1540,
+            "h": 825
+          },
+          {
+            "src": "prints/pliers-trays-v2/flatB-plan.jpg",
+            "alt": "Lay-flat tray B plan: pockets for #3 and #1",
+            "caption": "Lay-flat B: pockets",
+            "w": 1430,
+            "h": 759
+          },
+          {
+            "src": "prints/pliers-trays-v2/flatB-section.jpg",
+            "alt": "Lay-flat tray B cross-section",
+            "caption": "Lay-flat B: section",
+            "w": 1100,
+            "h": 550
+          }
+        ],
+        "print": {
+          "printer": "Bambu Lab P1P (either printer works)",
+          "profile": "0.20 mm",
+          "material": "PLA",
+          "walls": "2 walls",
+          "infill": "5% lightning",
+          "supports": "None",
+          "plates": [
+            {
+              "name": "Upright 6x4",
+              "parts": "All 5 pliers on edge",
+              "time": "3h 44m",
+              "total": "177 g"
+            },
+            {
+              "name": "Lay-flat A 6x5",
+              "parts": "#2, #4, #5",
+              "time": "4h 24m",
+              "total": "209 g"
+            },
+            {
+              "name": "Lay-flat B 6x3",
+              "parts": "#3, #1",
+              "time": "2h 38m",
+              "total": "120 g"
+            }
+          ],
+          "totalTime": "Upright 3h 44m · Lay-flat 7h 02m",
+          "totalWeight": "Upright 177 g · Lay-flat 329 g",
+          "note": "Check slices only (estimates). Pick one version. Not queued and not on Drive."
+        }
+      },
+      {
         id: "wisp-ghost-switch",
         title: "Wisp the Switch Ghost (light switch cover)",
         blurb: "Original pale lilac ghost that slips over a standard US single toggle plate: dome head with a little curl on top, wavy hem, stubby arms, big eyes and an open toothy grin. The pink tongue is a fork cap that pushes onto the toggle through the mouth, so flicking the tongue up or down flips the light. No screws and no pin: crush ribs in the back pocket grip the existing plate, and removable adhesive strips are optional. Body prints face down on the Snapmaker U1 in 4 colours with no supports; the tongue and a 5-step fork fit ladder print in pink on either printer. Print the fit ladder first.",
@@ -503,9 +610,9 @@
       {
         "id": "pliers-bins",
         "title": "Pliers bins (Gridfinity)",
-        "blurb": "Two stackable 6 x 3 Gridfinity bins shaped to the WORKPRO 5-piece locking pliers, with a finger hole beside every plier end and a press-to-lift dip under each jaw tip (press the tip and the handle end rises about 6 mm). Plier outlines are estimates, so the five thin fit-test rings are worth printing first (about 1 g each). Sliced for the Bambu Lab P1P: one plate per bin, 0.20 mm PLA, lightning infill at 5%, no brim, no supports. Both plates are on the printer hub Ready tab. Part of the desk drawer organizer.",
+        "blurb": "Did not fit (Dec 15): replaced by Pliers trays v2. Two stackable 6 x 3 Gridfinity bins shaped to the WORKPRO 5-piece locking pliers, with a finger hole beside every plier end and a press-to-lift dip under each jaw tip (press the tip and the handle end rises about 6 mm). Plier outlines are estimates, so the five thin fit-test rings are worth printing first (about 1 g each). Sliced for the Bambu Lab P1P: one plate per bin, 0.20 mm PLA, lightning infill at 5%, no brim, no supports. Both plates are on the printer hub Ready tab. Part of the desk drawer organizer.",
         "added": "2026-12-14T12:40:00-05:00",
-        "updated": "2026-12-14T20:10:00-05:00",
+        "updated": "2026-12-15T17:55:00-05:00",
         "thumb": "bin",
         "image": "prints/pliers-bins/thumb.jpg",
         "links": {},
