@@ -68,44 +68,50 @@
       },
       {
         id: "democracy-now-earrings",
-        title: "Democracy Now! earrings (v3, x8 plate)",
-        blurb: "Multi-color earrings from the Democracy Now! logo, ready to print on the Snapmaker U1. One plate of 8: a pair each of the outline style A (red statue, white text) and B (swapped), plus a pair each of the new rounded-square style A and B with a full black square behind the art. Black backing 0 to 1.0 mm, red to 1.8 mm, white to 2.4 mm, half-circle loop on top, flat layers with no supports. Sliced for T0 white, T1 black, T2 red, the filament loaded on the U1. The file is on the U1, not started.",
+        title: "Democracy Now! earrings (v4, x8 plate + thin-line test)",
+        blurb: "Smaller multi-color earrings from the Democracy Now! logo for the Snapmaker U1. The outline style is now about 22 mm tall, and the rounded-square style is scaled to match. Red is now the tallest layer: black 1.0 mm, white 1.8 mm, red 2.4 mm. The small letters were reworked so every letter fills, with open counters. White prints with its own thin-line settings, and red keeps its speeds. There is a separate 4-variant thin-line test for the white toolhead. The v4 plate is on the U1 but not started.",
         added: "2026-12-14T16:45:00-05:00",
-        updated: "2026-12-14T17:20:00-05:00",
+        updated: "2026-12-14T22:55:00-05:00",
         thumb: "ornament",
         image: "prints/democracy-now-earrings/thumb.jpg",
         links: {},
         files: [
-          { label: "Sliced U1 project (.gcode.3mf)", kind: "3mf", href: "https://drive.google.com/file/d/1TlvM3wCUv-ECyHySTFH-mKupvvUowoEI/view" },
-          { label: "Plate project 3MF (black/white/red parts)", kind: "3mf", href: "https://drive.google.com/file/d/1Rw3xNW9qv_WynzqORDijp8VvG5LdcspF/view" },
+          { label: "U1 gcode, 8 earrings (v4)", kind: "zip", href: "https://drive.google.com/file/d/1K7_LzKGQ6PqinhX4s-H9jfcFyOAXNgPn/view" },
+          { label: "Sliced U1 project v4 (.gcode.3mf)", kind: "3mf", href: "https://drive.google.com/file/d/1yegLmcHMRMsmtXIXtkU4XthtoCtJ2Cf3/view" },
+          { label: "Plate project 3MF v4 (black/white/red parts)", kind: "3mf", href: "https://drive.google.com/file/d/1h8aIgH-45MoJl9JSbUVMbg_WS401S_M2/view" },
+          { label: "Thin-line test gcode (U1, not uploaded)", kind: "zip", href: "https://drive.google.com/file/d/1JC2lZsLH3JU52EqWGDFOKXtKiuZPrUEN/view" },
+          { label: "Thin-line test project 3MF", kind: "3mf", href: "https://drive.google.com/file/d/18gb-rVtOjNjLYPdhvu1aEAEw4-pZ6T59/view" },
           { label: "Drive folder", kind: "folder", href: "https://drive.google.com/drive/folders/1_iH7fIZSMLNUx4XRGE42LSsJxQyDfcol" }
         ],
         gallery: [
-          { src: "prints/democracy-now-earrings/plate-x8.jpg", alt: "Build plate: 8 earrings on the 270 by 270 mm U1 bed, outline pairs on top, rounded-square pairs below", caption: "Build plate: 4 pairs", w: 1600, h: 862 },
-          { src: "prints/democracy-now-earrings/grid-a.jpg", alt: "GRID_A: 12 preview panels of the sliced plate with print time and grams per toolhead", caption: "GRID_A: sliced previews, time and grams", w: 1600, h: 1586 },
-          { src: "prints/democracy-now-earrings/grid-b.jpg", alt: "GRID_B: cross-sections colored by line type", caption: "GRID_B: cross-sections by feature", w: 1600, h: 1191 },
-          { src: "prints/democracy-now-earrings/grid-c.jpg", alt: "GRID_C: overhang map with supports hidden, verdict Supports NO", caption: "GRID_C: overhangs, Supports NO", w: 1600, h: 2635 },
-          { src: "prints/democracy-now-earrings/square-a-vs-b.jpg", alt: "Rounded-square style, variant A and B, 3/4 and top views", caption: "New rounded-square style A and B", w: 1600, h: 763 },
-          { src: "prints/democracy-now-earrings/four-styles.jpg", alt: "All four earrings: outline A, outline B, square A, square B", caption: "All four styles", w: 1600, h: 566 },
-          { src: "prints/democracy-now-earrings/a-vs-b.jpg", alt: "Outline style variant A and B, 3/4 and top views", caption: "Outline style A vs B (v2)", w: 1600, h: 689 },
-          { src: "prints/democracy-now-earrings/variant-a.jpg", alt: "Variant A: views and a cross-section with the 1.0, 1.8 and 2.4 mm heights", caption: "Layer heights (outline A)", w: 1600, h: 1132 },
-          { src: "prints/democracy-now-earrings/smoothing-v1-v2.jpg", alt: "Statue outline before and after smoothing", caption: "v1 vs v2: smoother statue and border", w: 1600, h: 1097 }
+          {src: "prints/democracy-now-earrings/plate-x8-v4.jpg", alt: "Build plate: 8 smaller v4 earrings on the U1 bed, outline pairs on top, rounded-square pairs below", caption: "Build plate: 4 pairs (v4)", w: 1600, h: 862},
+          {src: "prints/democracy-now-earrings/grid-a-v4.jpg", alt: "GRID_A: 12 preview panels of the sliced v4 plate with print time and grams per toolhead", caption: "GRID_A: sliced previews, time and grams", w: 1600, h: 1586},
+          {src: "prints/democracy-now-earrings/grid-b-v4.jpg", alt: "GRID_B: cross-sections colored by line type", caption: "GRID_B: cross-sections by feature", w: 1600, h: 1191},
+          {src: "prints/democracy-now-earrings/grid-c-v4.jpg", alt: "GRID_C: overhang map with supports hidden, verdict Supports NO", caption: "GRID_C: overhangs, Supports NO", w: 1600, h: 2635},
+          {src: "prints/democracy-now-earrings/letter-fill-v4.jpg", alt: "Before and after: white toolpath on the letters, unfilled areas in pink. Before, M, A, N and the ! dot had gaps; after, all letters fill", caption: "Letter fill: before vs v4", w: 1066, h: 1508},
+          {src: "prints/democracy-now-earrings/thin-line-test.jpg", alt: "Thin-line test tile: raised lines and grooves 0.3 to 1.2 mm, real DEMOCRACY sample, sharp corners, labels on the bed face, variants A to D", caption: "Thin-line test: design and variants", w: 1600, h: 1867},
+          {src: "prints/democracy-now-earrings/four-styles-v4.jpg", alt: "All four v4 earrings: outline A, outline B, square A, square B", caption: "All four styles (v4)", w: 1600, h: 566},
+          {src: "prints/democracy-now-earrings/square-a-vs-b-v4.jpg", alt: "Rounded-square style A and B, 3/4 and top views, red tallest", caption: "Rounded-square A and B (v4)", w: 1600, h: 763},
+          {src: "prints/democracy-now-earrings/thin-test-grid-a.jpg", alt: "Thin-line test GRID_A: sliced previews with time and grams per toolhead", caption: "Thin-line test GRID_A", w: 1600, h: 1586},
+          {src: "prints/democracy-now-earrings/smoothing-v1-v2.jpg", alt: "Statue outline before and after smoothing", caption: "v1 vs v2: smoother statue and border", w: 1600, h: 1097}
         ],
         print: {
           printer: "Snapmaker U1",
-          profile: "0.20 mm Standard, 0.20 mm first layer",
+          profile: "0.20 mm Standard, Arachne walls tuned for thin strokes; white walls 60/90 mm/s, accel capped",
           material: "PLA: T0 white, T1 black, T2 red",
-          walls: "2 walls",
+          walls: "2 walls (Arachne)",
           infill: "15% grid",
           supports: "None",
           plates: [
-            { name: "Plate 1", parts: "8 earrings: 2x outline A, 2x outline B, 2x square A, 2x square B", time: "46m 23s", total: "15.72 g",
-              filaments: [ { name: "T0 white", grams: "3.14 g" }, { name: "T1 black", grams: "10.70 g" }, { name: "T2 red", grams: "1.88 g" } ] }
+            { name: "Earrings v4", parts: "8 earrings: 2x outline A, 2x outline B, 2x square A, 2x square B", time: "23m 59s", total: "5.15 g",
+              filaments: [ { name: "T0 white", grams: "0.59 g" }, { name: "T1 black", grams: "3.54 g" }, { name: "T2 red", grams: "1.01 g" } ] },
+            { name: "Thin-line test", parts: "4 tiles A-D (40 x 31 mm), white on black", time: "24m 50s", total: "7.09 g",
+              filaments: [ { name: "T0 white", grams: "1.16 g" }, { name: "T1 black", grams: "5.93 g" } ] }
           ],
-          colors: [ { name: "White", grams: "3.14 g" }, { name: "Black", grams: "10.70 g" }, { name: "Red", grams: "1.88 g" } ],
-          totalTime: "46m 23s",
-          totalWeight: "15.72 g",
-          note: "Outline earring 31.5 x 37.7 mm, rounded-square earring 37.9 x 41.7 mm, both 2.4 mm thick. 12 layers at 0.2 mm, so the 1.0 / 1.8 / 2.4 mm heights land on layer lines."
+          colors: [ { name: "White", grams: "0.59 g" }, { name: "Black", grams: "3.54 g" }, { name: "Red", grams: "1.01 g" } ],
+          totalTime: "23m 59s",
+          totalWeight: "5.15 g",
+          note: "Outline earring 17.9 x 22.0 mm and rounded-square earring 21.0 x 24.2 mm, both including the loop (1.6 mm hole, 1.25 mm ring wall). Black is 1.0 mm, white 1.8 mm and red 2.4 mm. Slowing white's acceleration adds a little time beyond the slicer estimate."
         }
       },
       {
