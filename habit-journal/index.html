@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v108 -->
+  <!-- build: habit-journal-v109 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3850,6 +3850,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 .steps-import textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.78rem;padding:6px;border:1px solid var(--border);border-radius:4px;background:transparent;color:inherit}
 .steps-import-acts{display:flex;gap:4px;margin-top:4px}.steps-import-acts button{flex:1;min-height:32px}
 .steps-import-preview{font-size:.72rem;margin-top:4px;line-height:1.35;white-space:pre-wrap;word-break:break-word}
+.settings-sec-h{margin:10px 0 4px;font-size:.95rem}.settings-sec-h:first-child{margin-top:0}.plot-defaults-details{margin:10px 0}.plot-defaults-details>summary{cursor:pointer;font-weight:700;padding:8px 2px;list-style:none}.plot-defaults-details>summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body class="habit-journal">
@@ -4039,6 +4040,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         <h2 id="plotSettingsTitle">Settings</h2>
         <button type="button" class="habit-edit-close" id="plotSettingsClose" aria-label="Close">×</button>
       </div>
+      <div id="panelHabits" aria-label="Manage habits"></div>
+      <details class="plot-defaults-details" id="plotDefaultsDetails"><summary>▶ Plot defaults</summary>
       <p class="hint">Plot default is what Stats → Plot opens to each time you launch the app.</p>
       <label class="habit-edit-field">
         <span>Plot default · category</span>
@@ -4067,8 +4070,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         <button type="button" class="btn btn-secondary btn-block" id="plotDefaultFromCurrent">Use what’s on the plot now</button>
         <button type="button" class="btn btn-primary btn-block" id="plotDefaultSave">Save plot default</button>
       </div>
-      <h2 style="margin:14px 0 6px">Manage habits</h2>
-      <div id="panelHabits" aria-label="Manage habits"></div>
+      </details>
     </div>
   </div>
 
@@ -4167,7 +4169,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v108 · Dec 15, 2026";
+  let habitJournalVersionText = "v109 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -12253,7 +12255,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const root = document.getElementById("panelHabits");
     const meta = readMeta() || {};
     const marks = Object.keys(state.cells).length;
-    let html = renderLayoutToggleHtml();
+    let html = '';
+    const layoutHtml = renderLayoutToggleHtml();
+    html += '<h3 class="settings-sec-h">Import / Export</h3>';
     html += '<div class="habits-backup-row">';
     html +=
       '<button type="button" class="btn btn-primary" id="btnExport">Export backup</button>';
@@ -12275,35 +12279,66 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       " marked days · last saved " +
       escapeHtml(formatSavedWhen(meta.lastSavedAt)) +
       "</p>";
-    html +=
-      '<div class="habits-color-bar' +
-      (habitsColorPanelOpen ? " is-open" : "") +
-      '"><button type="button" class="habits-color-toggle" id="habitsColorToggle" aria-expanded="' +
-      habitsColorPanelOpen +
-      '"><span class="habits-caret" aria-hidden="true">▶</span>Color schemes</button></div>';
-    html += '<div class="habits-color-panel" id="habitsColorPanel">';
-    html +=
-      '<p class="hint">Category colors tint Month cells and filters. Plot lines use unique colors unless you set a habit’s plot color below.</p>';
+    html += '<h3 class="settings-sec-h">Add habit</h3>';
+    html += '<div class="add-habit-row add-habit-row-top" style="flex-wrap:wrap">';
+    html += '<input type="text" id="newHabitName" placeholder="New habit name" maxlength="40" />';
+    html += '<select id="newHabitCategory" aria-label="Category">';
     state.categories.forEach(function (cat) {
-      const accent = categoryAccentColor(cat.id);
+      const selected =
+        state.categoryFilter !== "all"
+          ? state.categoryFilter === cat.id
+          : cat.id === "general";
       html +=
-        '<div class="color-scheme-row" data-color-cat="' +
-        escapeHtml(cat.id) +
-        '">' +
-        "<label>" +
+        '<option value="' +
+        cat.id +
+        '"' +
+        (selected ? " selected" : "") +
+        ">" +
         escapeHtml(cat.label) +
-        '</label><input type="color" value="' +
-        accent +
-        '" data-cat-color="' +
-        escapeHtml(cat.id) +
-        '" aria-label="' +
-        escapeHtml(cat.label) +
-        ' color" />' +
-        '<button type="button" class="btn btn-secondary" data-cat-color-reset="' +
-        escapeHtml(cat.id) +
-        '">Reset</button></div>';
+        "</option>";
     });
-    html += "</div>";
+    html += "</select>";
+    html += renderHabitTypeSelectHtml("newHabitType", "counter");
+    html += renderDailyWhenSelectHtml("newHabitDailyWhen", "");
+    html +=
+      '<span class="add-habit-step-fields" id="habitsCounterStepWrap">' +
+      '<input type="number" id="newHabitStep" min="1" max="' +
+      MAX_STEP +
+      '" value="1" aria-label="+ per tap" title="+ per tap" /></span>';
+    html +=
+      '<span class="add-habit-step-fields" id="habitsTimeStepWrap" hidden>' +
+      renderTimeStepFieldsHtml("newHabitStepMin", "newHabitStepSec", DEFAULT_TIME_STEP_SEC) +
+      "</span>";
+    html +=
+      '<button type="button" class="btn btn-primary add-habit-plus-btn" id="addHabit" aria-label="Add habit">+</button></div>';
+
+    html += '<div class="habits-list-filter">';
+    html +=
+      '<input type="search" id="habitsListSearch" placeholder="Search habits" value="' +
+      escapeHtml(habitsListQuery) +
+      '" autocomplete="off" aria-label="Search habits" />';
+    html += '<select id="habitsListCategory" aria-label="Filter habits by category">';
+    html +=
+      '<option value="all"' +
+      (habitsListCategory === "all" ? " selected" : "") +
+      ">All categories</option>";
+    state.categories.forEach(function (cat) {
+      html +=
+        '<option value="' +
+        escapeHtml(cat.id) +
+        '"' +
+        (habitsListCategory === cat.id ? " selected" : "") +
+        ">" +
+        escapeHtml(cat.label) +
+        "</option>";
+    });
+    html += "</select></div>";
+
+    html += '<div id="habitsFilteredList">' + buildHabitsFilteredListHtml() + "</div>";
+
+    html +=
+      '<p class="hint">Use ‹ › on a Month or Stats category chip to reorder filters. Tap a habit name to edit, move category, or reorder. Hide habits you don’t track daily.</p>';
+
     html +=
       '<div class="habits-cat-bar' +
       (habitsCatPanelOpen ? " is-open" : "") +
@@ -12352,64 +12387,36 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '<div class="add-cat-row"><input type="text" id="newCategoryName" placeholder="New category" maxlength="32" />' +
       '<button type="button" class="btn btn-primary" id="addCategory">Add</button></div></div>';
     html +=
-      '<p class="hint">Use ‹ › on a Month or Stats category chip to reorder filters. Tap a habit name to edit, move category, or reorder. Hide habits you don’t track daily.</p>';
-
-    html += '<div class="habits-list-filter">';
+      '<div class="habits-color-bar' +
+      (habitsColorPanelOpen ? " is-open" : "") +
+      '"><button type="button" class="habits-color-toggle" id="habitsColorToggle" aria-expanded="' +
+      habitsColorPanelOpen +
+      '"><span class="habits-caret" aria-hidden="true">▶</span>Color schemes</button></div>';
+    html += '<div class="habits-color-panel" id="habitsColorPanel">';
     html +=
-      '<input type="search" id="habitsListSearch" placeholder="Search habits" value="' +
-      escapeHtml(habitsListQuery) +
-      '" autocomplete="off" aria-label="Search habits" />';
-    html += '<select id="habitsListCategory" aria-label="Filter habits by category">';
-    html +=
-      '<option value="all"' +
-      (habitsListCategory === "all" ? " selected" : "") +
-      ">All categories</option>";
+      '<p class="hint">Category colors tint Month cells and filters. Plot lines use unique colors unless you set a habit’s plot color below.</p>';
     state.categories.forEach(function (cat) {
+      const accent = categoryAccentColor(cat.id);
       html +=
-        '<option value="' +
+        '<div class="color-scheme-row" data-color-cat="' +
         escapeHtml(cat.id) +
-        '"' +
-        (habitsListCategory === cat.id ? " selected" : "") +
-        ">" +
+        '">' +
+        "<label>" +
         escapeHtml(cat.label) +
-        "</option>";
-    });
-    html += "</select></div>";
-
-    html += '<div class="add-habit-row add-habit-row-top" style="flex-wrap:wrap">';
-    html += '<input type="text" id="newHabitName" placeholder="New habit name" maxlength="40" />';
-    html += '<select id="newHabitCategory" aria-label="Category">';
-    state.categories.forEach(function (cat) {
-      const selected =
-        state.categoryFilter !== "all"
-          ? state.categoryFilter === cat.id
-          : cat.id === "general";
-      html +=
-        '<option value="' +
-        cat.id +
-        '"' +
-        (selected ? " selected" : "") +
-        ">" +
+        '</label><input type="color" value="' +
+        accent +
+        '" data-cat-color="' +
+        escapeHtml(cat.id) +
+        '" aria-label="' +
         escapeHtml(cat.label) +
-        "</option>";
+        ' color" />' +
+        '<button type="button" class="btn btn-secondary" data-cat-color-reset="' +
+        escapeHtml(cat.id) +
+        '">Reset</button></div>';
     });
-    html += "</select>";
-    html += renderHabitTypeSelectHtml("newHabitType", "counter");
-    html += renderDailyWhenSelectHtml("newHabitDailyWhen", "");
-    html +=
-      '<span class="add-habit-step-fields" id="habitsCounterStepWrap">' +
-      '<input type="number" id="newHabitStep" min="1" max="' +
-      MAX_STEP +
-      '" value="1" aria-label="+ per tap" title="+ per tap" /></span>';
-    html +=
-      '<span class="add-habit-step-fields" id="habitsTimeStepWrap" hidden>' +
-      renderTimeStepFieldsHtml("newHabitStepMin", "newHabitStepSec", DEFAULT_TIME_STEP_SEC) +
-      "</span>";
-    html +=
-      '<button type="button" class="btn btn-primary add-habit-plus-btn" id="addHabit" aria-label="Add habit">+</button></div>';
-
-    html += '<div id="habitsFilteredList">' + buildHabitsFilteredListHtml() + "</div>";
-
+    html += "</div>";
+    html += layoutHtml;
+    html += '<div id="plotDefaultsMount"></div>';
     html += '<div class="habits-danger-bar">';
     html +=
       '<button type="button" class="habits-danger-toggle" id="habitsDangerToggle" aria-expanded="' +
@@ -12424,6 +12431,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 
     html += renderVersionFooterHtml();
     root.innerHTML = html;
+    const pdMount=document.getElementById("plotDefaultsMount"), pdDetails=document.getElementById("plotDefaultsDetails");
+    if(pdMount&&pdDetails) pdMount.appendChild(pdDetails);
 
     bindDataActions(root);
     bindStepsImport(root);

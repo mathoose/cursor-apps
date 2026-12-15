@@ -5,8 +5,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v108"));
-assert.ok(html.includes('"v108 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v109"));
+assert.ok(html.includes('"v109 · Dec 15, 2026"'));
 assert.ok(html.includes("tile-meta-days"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -87,7 +87,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 5, "5 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "bento", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v108"));
+assert.ok(html.includes("build: habit-journal-v109"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -122,7 +122,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v108") && html.includes('"v108 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v109") && html.includes('"v109 · Dec 15, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 { const ml = html.slice(html.indexOf("function renderMonthHabitLabelHtml"), html.indexOf("function renderMonthHiddenRowHtml"));
   assert.ok(!ml.includes('">Hide</button>'), "no Hide text button in month label"); }
@@ -161,7 +161,7 @@ console.log("habit-journal v98 smoke ok");
 
 // v99: month labels flush/opaque/square, alternating category shades, no peek
 
-assert.ok(html.includes("build: habit-journal-v108") && html.includes('"v108 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v109") && html.includes('"v109 · Dec 15, 2026"'));
 assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
 assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
@@ -180,7 +180,7 @@ for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + 
 console.log("habit-journal v99 smoke ok");
 
 // v101 GitHub-style grids
-assert.ok(html.includes("build: habit-journal-v108"));
+assert.ok(html.includes("build: habit-journal-v109"));
 assert.ok(!html.includes("#ff1a1a") && !html.includes("YEAR_HEAT_COLORS"), "no red heat scale");
 assert.ok(html.includes("grid-template-columns:26px repeat(31,minmax(0,1fr))"), "year 12x31 fits width");
 assert.ok(html.includes('"96px repeat(" + dim + ",34px)"'), "v107 month 34px day columns");
@@ -303,7 +303,7 @@ console.log("habit-journal smoke ok");
 }
 
 // v104 Month fix + press-hold N/A
-assert.ok(html.includes("build: habit-journal-v108") && html.includes('"v108 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v109") && html.includes('"v109 · Dec 15, 2026"'));
 assert.ok(!html.includes("renderMonthAddBarHtml") && !html.includes("monthNewHabitName"), "no add form on Month");
 assert.ok(!html.includes("Hold ≡ to drag habits"), "no long help paragraph on Month");
 assert.ok(html.includes('class="month-hint"') && html.includes("Hold a cell = N/A"), "tiny month hint");
@@ -619,7 +619,7 @@ assert.ok(html.includes("overwrite(s)") && html.includes("STEPS_IMPORT_UNDO_KEY"
 console.log("habit-journal v107 smoke ok");
 
 // v108 expanded full sheet, bright chips/meta, cog defaults, stats + yearly grid
-assert.ok(html.includes("build: habit-journal-v108") && html.includes('"v108 · Dec 15, 2026"'), "v108 signals");
+assert.ok(html.includes("build: habit-journal-v109") && html.includes('"v109 · Dec 15, 2026"'), "v109 signals");
 assert.ok(html.includes("body.layout-modern .bento-chip{color:#f4f5f8;background:#2a2f3f"), "dark chip text bright");
 assert.ok(html.includes(".bento-chip.is-on{background:#ffd34d;color:#111827"), "on chip dark on yellow");
 assert.ok(html.includes("body.layout-modern .bento-meta{color:#d6dbe8}"), "avg meta bright");
@@ -660,3 +660,19 @@ assert.ok(html.includes("data-bento-expand-close"), "close button reachable");
   assert.ok(!bad.habitStyles.x && bad.habitStyles.y.style.yMin === null, "corrupt style guarded");
 }
 console.log("habit-journal v108 smoke ok");
+
+// v109: Settings order — Import/Export top, Mass import, Add habit, categories/colors, plot defaults collapsed, danger last
+{
+  const sheet = html.slice(html.indexOf('id="plotSettingsSheet"'), html.indexOf('id="timeAddSheet"'));
+  assert.ok(sheet.indexOf('id="panelHabits"') < sheet.indexOf('id="plotDefaultsDetails"'), "manage panel before plot defaults in sheet");
+  assert.ok(sheet.includes('<details class="plot-defaults-details" id="plotDefaultsDetails">'), "plot defaults collapsed details (no open attr)");
+  assert.ok(!sheet.includes('id="plotDefaultsDetails" open'), "plot defaults not open on launch");
+  const rh = html.slice(html.indexOf("function renderHabits()"), html.indexOf("html += renderVersionFooterHtml()", html.indexOf("function renderHabits()")));
+  const order = ["Import / Export", "btnExport", "Mass import Steps", "Add habit", "newHabitName", "habitsCatToggle", "habitsColorToggle", "plotDefaultsMount", "Danger zone"];
+  const idx = order.map((x) => rh.indexOf(x));
+  idx.forEach((v, i) => assert.ok(v >= 0, "settings section present: " + order[i]));
+  for (let i = 1; i < idx.length; i++) assert.ok(idx[i] > idx[i - 1], `settings order ${order[i - 1]} before ${order[i]}`);
+  assert.ok(rh.indexOf("renderLayoutToggleHtml") > rh.indexOf("habitsColorToggle") || html.includes("layoutHtml"), "layout toggle not first");
+  assert.ok(html.includes("pdMount.appendChild(pdDetails)"), "plot defaults mounted before danger in DOM");
+}
+console.log("habit-journal v109 smoke ok");

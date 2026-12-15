@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-15",
+      "title": "Habit Journal v109: Settings Import/Export first, plot defaults collapsed",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v109",
+      "summary": "Settings opens to Import / Export (backup export/import) then Mass import Steps, Add habit, habit list, Categories/Color schemes, layout; Plot defaults is a collapsed section below, Danger zone last.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-15",
       "title": "Habit Journal v108: expanded plot full sheet, cog style defaults, stats + yearly grid",
       "project": "habit-journal",
       "tags": [
