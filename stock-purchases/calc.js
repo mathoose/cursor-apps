@@ -293,7 +293,7 @@
       orderedLots(info.trades).forEach(function (lot) {
         var adj = Math.abs(signedShares(lot, splits));
         if (txSide(lot) === "buy") {
-          var row = { id: lot.id, adjusted: adj, remaining: adj, cost: cashAmount(lot), dividends: 0 };
+          var row = { id: lot.id, adjusted: adj, remaining: adj, cost: cashAmount(lot), dividends: 0, proceeds: 0, soldShares: 0 };
           open.push(row);
           byId[lot.id] = row;
           return;
@@ -303,6 +303,8 @@
           if (open[i].remaining <= 1e-8) continue;
           var take = Math.min(open[i].remaining, left);
           open[i].remaining -= take;
+          open[i].soldShares += take;
+          if (adj > 0) open[i].proceeds += cashAmount(lot) * (take / adj);
           left -= take;
         }
       });
@@ -519,11 +521,90 @@
   function purchaseReturn(info, includeDividends) {
     if (!info || !(info.adjusted > 0)) return null;
     var remaining = Math.max(0, Number(info.remaining) || 0);
-    var costBasis = (Number(info.cost) || 0) * (remaining / info.adjusted);
-    if (remaining <= 1e-6) return { soldOut: true, costBasis: 0, value: 0, gain: null, pct: null };
-    if (info.value == null || !isFinite(info.value)) return { soldOut: false, costBasis: costBasis, value: null, gain: null, pct: null };
-    var gain = info.value - costBasis + (includeDividends ? (Number(info.dividends) || 0) : 0);
-    return { soldOut: false, costBasis: costBasis, value: info.value, gain: gain, pct: costBasis > 0 ? gain / costBasis : null };
+    var cost = Number(info.cost) || 0;
+    var proceeds = Number(info.proceeds) || 0;
+    var divs = includeDividends ? (Number(info.dividends) || 0) : 0;
+    var soldOut = remaining <= 1e-6;
+    if (!soldOut && (info.value == null || !isFinite(info.value))) {
+      return { soldOut: false, costBasis: cost * (remaining / info.adjusted), cost: cost, proceeds: proceeds, value: null, gain: null, pct: null };
+    }
+    var value = soldOut ? 0 : info.value;
+    var gain = value + proceeds + divs - cost;
+    return { soldOut: soldOut, costBasis: cost, cost: cost, proceeds: proceeds, value: value, gain: gain, pct: cost > 0 ? gain / cost : null };
+  }
+
+  // Story per buy: position snapshot immediately BEFORE the next buy
+  // (sells/dividends in between included), priced at last close before
+  // that next buy; next buy's own price is the labeled proxy if no bar.
+  function buyTimeline(lots, quote, asOf, includeDividends) {
+    var splits = splitsFor(lots, quote);
+    var attributed = attributeLots(lots, quote, asOf);
+    var held = 0, basis = 0, bought = 0, sold = 0, divCash = 0;
+    var rows = [], pending = null;
+    function snapshot(nextLot) {
+      var price = null, source = null, priceDate = null;
+      if (nextLot) {
+        var bar = quote ? lastBarOn(quote.bars, addDays(nextLot.date, -1)) : null;
+        if (bar) { price = bar.close; priceDate = bar.date; source = "close"; }
+        else if (Number(nextLot.price) > 0) {
+          price = Number(nextLot.price) / splitFactor(splits, nextLot.date);
+          priceDate = nextLot.date; source = "next-buy-price";
+        }
+      } else if (quote) {
+        var live = asNumber(quote.regularMarketPrice);
+        if (live != null && asOf >= (quote.liveDate || "9999-99-99")) { price = live; priceDate = asOf; source = "live"; }
+        if (price == null) { var b2 = lastBarOn(quote.bars, asOf); if (b2) { price = b2.close; priceDate = b2.date; source = "close"; } }
+      }
+      var value = held === 0 ? 0 : (price == null ? null : held * price);
+      var divs = 0;
+      if (includeDividends) {
+        divs = divCash;
+        if (!hasImportedDividends(lots) && quote) {
+          divs = 0;
+          var upto = nextLot ? addDays(nextLot.date, -1) : asOf;
+          (quote.dividends || []).forEach(function (div) {
+            if (!div || div.date > upto || !isFinite(Number(div.amount))) return;
+            divs += sharesHeld(lots, splits, div.date, true) * Number(div.amount);
+          });
+        }
+      }
+      var gain = value == null ? null : value + sold + divs - bought;
+      return {
+        date: nextLot ? nextLot.date : asOf, shares: held, basis: basis,
+        avgCost: held > 1e-8 ? basis / held : null, bought: bought, sold: sold,
+        dividends: divs, price: price, priceDate: priceDate, priceSource: source,
+        value: value, gain: gain, pct: gain != null && bought > 0 ? gain / bought : null,
+      };
+    }
+    orderedLots(lots).forEach(function (lot) {
+      if (!lot || lot.date > asOf) return;
+      var side = txSide(lot);
+      if (side === "split") return;
+      if (side === "buy" && pending) { pending.beforeNext = snapshot(lot); pending.nextDate = lot.date; pending = null; }
+      var adj = Math.abs(signedShares(lot, splits));
+      var cash = cashAmount(lot);
+      if (side === "dividend") { divCash += cash; return; }
+      if (side === "sell") {
+        sold += cash;
+        if (held > 1e-8) basis -= basis * Math.min(1, adj / held);
+        held -= adj;
+        if (held < 1e-6) { held = 0; basis = 0; }
+        return;
+      }
+      bought += cash; held += adj; basis += cash;
+      var info = attributed[lot.id] || null;
+      var row = {
+        id: lot.id, symbol: lot.symbol, date: lot.date, shares: Number(lot.shares) || 0,
+        adjustedShares: adj, price: Number(lot.price) || 0, cost: cash,
+        positionAfter: { shares: held, basis: basis, avgCost: held > 1e-8 ? basis / held : null, bought: bought },
+        beforeNext: null, nextDate: null,
+        outcome: info ? purchaseReturn(info, includeDividends) : null,
+        remaining: info ? info.remaining : adj,
+      };
+      rows.push(row); pending = row;
+    });
+    if (pending) pending.beforeNext = snapshot(null);
+    return rows;
   }
 
   // Paired bars, two toggles: buy height = $ spent or shares;
@@ -575,6 +656,7 @@
 
   return {
     purchaseReturn: purchaseReturn,
+    buyTimeline: buyTimeline,
     pairBarFractions: pairBarFractions,
     pairPlotScales: pairPlotScales,
     todayKey: todayKey,

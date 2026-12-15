@@ -195,8 +195,9 @@ approx(nov30.pct, 0.1591, 0.001);
 var loser = calc.purchaseReturn({ adjusted: 10, remaining: 10, cost: 1000, value: 800, dividends: 0 }, true);
 approx(loser.gain, -200); approx(loser.pct, -0.2);
 var partial = calc.purchaseReturn({ adjusted: 10, remaining: 6, cost: 100, value: 120, dividends: 16 }, true);
-approx(partial.costBasis, 60); approx(partial.gain, 76);
-assert.strictEqual(calc.purchaseReturn({ adjusted: 10, remaining: 0, cost: 100, value: 0 }, true).gain, null);
+approx(partial.costBasis, 100); approx(partial.gain, 36); // value+div-full cost
+var soldLot = calc.purchaseReturn({ adjusted: 10, remaining: 0, cost: 100, value: 0, proceeds: 130, dividends: 5 }, true);
+approx(soldLot.gain, 35); approx(soldLot.pct, 0.35); assert.strictEqual(soldLot.soldOut, true);
 var pairItems = [
   { cost: 786.62, shares: 18.0046, gain: 125.13, pct: 0.1591, costBasis: 786.62 },
   { cost: 1000, shares: 21.4395, gain: -200, pct: -0.2, costBasis: 1000 },
@@ -223,6 +224,27 @@ assert.strictEqual(calc.pairPlotScales(pairItems, "dollars", "dollars").shared, 
 // pct derived from gain/costBasis when pct missing; sold-out gain null -> 0
 approx(calc.pairBarFractions([{ cost: 500, shares: 5, gain: 50, costBasis: 500 }], "dollars", "percent")[0].gain, 1);
 approx(calc.pairBarFractions([{ cost: 500, shares: 5, gain: null }], "dollars", "percent")[0].gain, 0);
+
+// v7 timeline: first buy -> before 2nd buy; sold lot realized
+var tlLots = [
+  { id: "f1", symbol: "SQQQ", date: "2025-03-03", side: "buy", shares: 27, price: 100, amount: 2700, seq: 1 },
+  { id: "f2", symbol: "SQQQ", date: "2025-03-20", side: "buy", shares: 10, price: 80, amount: 800, seq: 1 },
+  { id: "fs", symbol: "SQQQ", date: "2025-04-01", side: "sell", shares: 37, price: 90, amount: 3330, seq: 1 },
+];
+var tlQuote = { bars: [{ date: "2025-03-19", close: 90 }], splits: [], dividends: [], regularMarketPrice: 90, liveDate: "2025-04-02", currency: "USD" };
+var tl = calc.buyTimeline(tlLots, tlQuote, "2025-04-02", true);
+assert.strictEqual(tl.length, 2);
+approx(tl[0].cost, 2700); approx(tl[0].beforeNext.shares, 27);
+approx(tl[0].beforeNext.basis, 2700); approx(tl[0].beforeNext.avgCost, 100);
+approx(tl[0].beforeNext.value, 2430); approx(tl[0].beforeNext.gain, -270); approx(tl[0].beforeNext.pct, -0.1);
+assert.strictEqual(tl[0].beforeNext.priceSource, "close");
+approx(tl[0].outcome.proceeds, 2430); approx(tl[0].outcome.gain, -270);
+approx(tl[1].outcome.proceeds, 900); approx(tl[1].outcome.gain, 100);
+assert.strictEqual(tl[0].outcome.soldOut, true);
+// proxy when no bar before next buy
+var tlProxy = calc.buyTimeline(tlLots.slice(0, 2), { bars: [], splits: [], dividends: [] }, "2025-03-20", true);
+assert.strictEqual(tlProxy[0].beforeNext.priceSource, "next-buy-price");
+approx(tlProxy[0].beforeNext.value, 27 * 80);
 
 live().then(function () {
   console.log("calc.test.js ok");

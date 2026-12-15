@@ -12,10 +12,10 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
-  <!-- build: stock-purchases-v6 -->
+  <!-- build: stock-purchases-v7 -->
   <header class="app-header">
     <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -36,6 +36,7 @@
     <p class="status" id="status" aria-live="polite">Add a buy or sell to load prices.</p>
 
     <section class="summary" id="summary" aria-label="Portfolio summary"></section>
+    <section class="card first-buy" id="firstBuy" aria-label="First purchase analysis"></section>
 
     <label class="check-row">
       <input type="checkbox" id="hideDividends" />
@@ -54,7 +55,7 @@
 
     <section class="card">
       <div class="card-head">
-        <h2>Purchases &amp; return</h2>
+        <h2>Each buy, step by step</h2>
       </div>
       <div class="toggle-row">
         <span class="toggle-label">Buy</span>
@@ -70,10 +71,7 @@
       </div>
       <div class="pair-legend" id="pairLegend"></div>
       <p class="card-note" id="pairNote">Left bar = $ spent · right bar = return %. Tap a pair.</p>
-      <div class="pair-wrap">
-        <div class="pair-axis" id="pairAxis" aria-hidden="true"></div>
-        <div class="pair-scroll" id="pairChart" aria-label="Paired purchase and return bars"></div>
-      </div>
+<div id="pairChart" aria-label="Per purchase timeline bars"></div>
       <div class="pair-detail" id="pairDetail" hidden></div>
     </section>
 
@@ -168,7 +166,7 @@
   <script src="../apps-backup.js" defer></script>
   <script src="../apps-photo-picker.js" defer></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="calc.js?v=6" defer></script>
-  <script src="app.js?v=6" defer></script>
+  <script src="calc.js?v=7" defer></script>
+  <script src="app.js?v=7" defer></script>
 </body>
 </html>
