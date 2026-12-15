@@ -1,6 +1,32 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "entries": [
+    {
+      "date": "2026-12-15",
+      "title": "Habit Journal v106: equal tiles, readable 1-col headers, no iOS selection on hold + popup Hide fix",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v106",
+      "summary": "Today category blocks have zero padding/border overhead (inset ring/accent shadows, inner gap = outer gap) so every tile is exactly one 6-col grid unit at 1/3/4/6 columns; fixed 22px headers + fixed 2-line labels and stretch rows make Health and Media blocks equal height; 1-column header shows full name at 9px wrapped (no count/caret, tap collapses), arrange controls overlay instead of shrinking tiles. Press-hold N/A no longer triggers iOS text selection: user-select/touch-callout off on tiles/strip/Month cells/buttons (inputs exempt), contextmenu/selectstart prevented, selection cleared on hold. Daily popup: per-item Hide removes only that item and popup stays with the rest (click-through logging refreshes it); bottom split Hide all | Not now — Hide all hides all remaining today, Not now dismisses this open only.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-15",
+      "title": "Habits 2.0 v19: press-hold N/A without iOS text selection + popup Hide fix",
+      "project": "habits-2",
+      "tags": [
+        "app",
+        "habits-2"
+      ],
+      "status": "v19",
+      "summary": "Hold targets (yes/no tiles, Daily strip, buttons) get user-select/-webkit-touch-callout none with inputs exempt; contextmenu/selectstart prevented and any selection cleared on hold start and fire, so press-hold N/A no longer highlights text with blue handles. Daily popup same fix: per-item Hide stays open with remaining items, bottom Hide all | Not now split.",
+      "link": "https://mathoose.github.io/cursor-apps/habits-2/",
+      "icon": "habits-2/app-icon.png"
+    },
     {
       "date": "2026-12-14",
       "title": "Habit Journal v105: tight irregular Today blocks + Bento tab",

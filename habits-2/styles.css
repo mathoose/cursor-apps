@@ -586,7 +586,7 @@ body.no-data main {
 .prompt-check{grid-column:auto;min-width:76px}
 .prompt-val{min-width:64px}
 .prompt-hide{min-height:28px;padding:0 8px}
-.prompt-later{width:100%;margin-top:4px;min-height:36px}
+.prompt-actions{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}.prompt-later,.prompt-hide-all{width:100%;min-height:36px}
 .pad-display{font-size:2rem;font-weight:850;text-align:right;font-variant-numeric:tabular-nums;padding:2px 6px;border:1px solid var(--border);border-radius:4px;background:var(--bg);margin:0 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pad-time-fields{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:0 0 4px}
 .pad-field{display:flex;align-items:baseline;justify-content:center;gap:3px;min-height:52px;border:1px solid var(--border);border-radius:4px;background:var(--bg)}
@@ -766,3 +766,7 @@ main{padding:2px}
 .yn-hidden-btn{margin-left:auto;font-size:10px;padding:1px 5px}
 .yn-hidden-tray{display:flex;flex-wrap:wrap;gap:3px;padding:2px 1px 4px}
 .yn-hidden-tray button{font-size:10px;padding:3px 7px}
+
+/* v19 press-hold must not trigger iOS text selection */
+button,.yn-tile,.yn-tile-cell,.daily-strip,.check-btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}

@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v105 -->
+  <!-- build: habit-journal-v106 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3661,6 +3661,23 @@ body:not(.layout-modern) .cell-na{background:repeating-linear-gradient(45deg,#cf
 #panelToday .cat-cols-1 .cat-arrange-acts button{min-width:20px;padding:1px 2px!important}
 #panelToday .cat-cols-n{font-size:.6875rem;font-weight:850;min-width:12px;text-align:center;align-self:center}
 
+/* v106 equal tile geometry: one global unit, no per-block overhead */
+#panelToday .today-grid{align-items:stretch;gap:4px}
+#panelToday .today-cat-section{position:relative;border:0!important;padding:0;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px var(--cat-ring,rgba(127,127,127,.35)),inset 3px 0 0 var(--cat-accent,#888)}
+#panelToday .today-cat-head{height:22px;min-height:22px;max-height:22px;padding:2px 3px 2px 6px;box-sizing:border-box;flex:none}
+#panelToday .today-cat-chip{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word;line-height:1.05;max-height:calc(2 * 1.05em)}
+#panelToday .today-cat-grid{flex:1 1 auto;align-content:start;column-gap:4px;row-gap:4px;padding:0}
+#panelToday .today-tile-label{height:calc(2 * 1.1em)}
+#panelToday .cat-cols-1 .today-cat-chip{font-size:9px;letter-spacing:0;padding:1px 2px;text-align:center;width:100%}
+#panelToday .cat-cols-1 .today-cat-count,#panelToday .cat-cols-1 .today-cat-caret{display:none}
+#panelToday .today-grid.arranging .cat-arrange-acts{position:absolute;top:22px;right:2px;z-index:5;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 4px);background:var(--card,#1a1d29);border:1px solid var(--border);border-radius:4px;padding:2px}
+#panelToday .daily-strip{border:0;padding:0;box-shadow:inset 0 0 0 1px rgba(255,211,77,.45),inset 3px 0 0 #ffd34d}
+#panelToday .daily-strip-head{height:22px;min-height:22px;max-height:22px;padding:2px 3px 2px 6px;box-sizing:border-box}
+#panelToday .daily-strip-scroll{gap:4px;padding:0}
+#panelToday .daily-strip-tile{flex:0 0 calc((100% - 20px)/6)}
+#panelToday .today-tile,#panelToday .daily-strip,#panelBento .daily-strip,.month-grid .cell,.month-grid .habit-label,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
 /* v105 Bento tab + Journal-identical daily strip tiles in Bento */
 body.tab-bento main{padding:6px 6px 4px}
 body.tab-bento .topbar{padding:calc(4px + var(--safe-top)) 8px 4px}
@@ -3709,6 +3726,10 @@ body.layout-modern #panelBento .today-hide-btn{background:var(--card-2)}
 #panelBento .daily-strip-tile .today-cell-wrap{box-shadow:inset 3px 0 0 var(--strip-accent,#ffd34d)}
 #panelBento .daily-strip-hidden-tray{display:flex;flex-wrap:wrap;gap:3px;padding:2px 1px 4px}
 #panelBento .daily-strip-hidden-tray button{font-size:.625rem;padding:3px 7px!important}
+#panelBento .daily-strip{border:0;padding:0;box-shadow:inset 0 0 0 1px rgba(255,211,77,.45),inset 3px 0 0 #ffd34d}
+#panelBento .daily-strip-head{height:22px;min-height:22px;max-height:22px;padding:2px 3px 2px 6px;box-sizing:border-box}
+#panelBento .daily-strip-scroll{gap:4px;padding:0}
+#panelBento .daily-strip-tile{flex:0 0 calc((100% - 20px)/6)}
 .bento-bar{display:flex;flex-wrap:wrap;gap:3px;align-items:center;padding:4px 0 3px}
 .bento-chip{font-size:.625rem;font-weight:750;padding:3px 7px!important;min-height:22px;border:1px solid var(--border);border-radius:4px;background:rgba(255,255,255,.75);color:inherit;cursor:pointer}
 body.layout-modern .bento-chip{background:var(--card-2)}
@@ -4069,6 +4090,7 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
       <p class="time-add-sub" id="dailyPromptSub">Unfinished for today</p>
       <div class="daily-prompt-list" id="dailyPromptList"></div>
       <div class="time-add-actions">
+        <button type="button" class="btn btn-secondary" id="dailyPromptHideAll">Hide all</button>
         <button type="button" class="btn btn-secondary" id="dailyPromptLater">Not now</button>
       </div>
     </div>
@@ -4091,7 +4113,7 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v105 · Dec 14, 2026";
+  let habitJournalVersionText = "v106 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4775,10 +4797,12 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
   function attachCellHold(btn, action) {
     let timer = null, sx = 0, sy = 0;
     function clear() { if (timer) { clearTimeout(timer); timer = null; } }
+    function clearSel() { const sel = window.getSelection ? window.getSelection() : null; if (sel && sel.removeAllRanges) sel.removeAllRanges(); }
     btn.addEventListener("pointerdown", function (e) {
       if (e.button != null && e.button !== 0) return;
+      clearSel();
       btn._held = false; sx = e.clientX; sy = e.clientY; clear();
-      timer = setTimeout(function () { timer = null; btn._held = true; action(); }, 450);
+      timer = setTimeout(function () { timer = null; btn._held = true; clearSel(); action(); }, 450);
     });
     btn.addEventListener("pointermove", function (e) {
       if (timer && (Math.abs(e.clientX - sx) > 12 || Math.abs(e.clientY - sy) > 12)) clear();
@@ -4786,7 +4810,9 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
     ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
       btn.addEventListener(ev, clear);
     });
-    btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    ["contextmenu", "selectstart"].forEach(function (ev) {
+      btn.addEventListener(ev, function (e) { e.preventDefault(); });
+    });
   }
 
   function parseCellKeyDate(key) {
@@ -5192,14 +5218,14 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
   function isTodayDismissed(habitId) {
     pruneTodayDismissed();
     const list = state.todayDismissed[todayDateKey()] || [];
-    return list.indexOf(habitId) >= 0;
+    return list.some(function (id) { return String(id) === String(habitId); });
   }
 
   function setTodayDismissed(habitId, dismissed) {
     pruneTodayDismissed();
     const key = todayDateKey();
     let list = (state.todayDismissed[key] || []).slice();
-    const idx = list.indexOf(habitId);
+    const idx = list.findIndex(function (id) { return String(id) === String(habitId); });
     if (dismissed) {
       if (idx < 0) list.push(habitId);
     } else if (idx >= 0) {
@@ -5305,13 +5331,23 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
     document.body.classList.remove("daily-prompt-open");
   }
 
+  function hideAllDailyPrompt() {
+    const sheet = document.getElementById("dailyPromptSheet");
+    const when = (sheet && sheet.getAttribute("data-when")) || currentDailyPromptWhen();
+    const items = getUnfinishedDailyHabits(when);
+    items.forEach(function (h) { setTodayDismissed(h.id, true); });
+    if (activeTab === "today") renderToday();
+    closeDailyPrompt();
+    toast(items.length ? "Hidden all for today" : "Nothing to hide");
+  }
+
   function bindDailyPromptList(list) {
     if (!list) return;
     list.querySelectorAll("[data-daily-hide]").forEach(function (btn) {
       btn.onclick = function () {
         setTodayDismissed(btn.getAttribute("data-daily-hide"), true);
         if (activeTab === "today") renderToday();
-        refreshDailyPrompt();
+        refreshDailyPrompt(); // per-item Hide: popup stays with remaining items
         toast("Hidden for today");
       };
     });
@@ -5364,7 +5400,7 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
       html +=
         '<button type="button" class="daily-prompt-hide" data-daily-hide="' +
         escapeHtml(habit.id) +
-        '">👁️</button>';
+        '">Hide</button>';
       html += "</div>";
     });
     list.innerHTML = html;
@@ -7291,6 +7327,7 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
   function afterCellChange(habitId, y, m, d) {
     save();
     refreshCellsForKey(habitId, y, m, d);
+    refreshDailyPrompt(); // logged item leaves popup; rest stay clickable
     if (activeTab === "month") return;
     if (activeTab === "stats" && graphsMode === "grid" && yearFullscreenHabitId) return;
     if (activeTab === "today") {
@@ -8533,7 +8570,7 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
       const collapsed = !!todayLayout().collapsed[String(cat.id).toLowerCase()];
       gridHtml +=
         '<section class="today-cat-section cat-cols-' + cols + (collapsed ? " cat-collapsed" : "") + '" data-cat-section="' + escapeHtml(cat.id) +
-        '" data-cols="' + cols + '" style="grid-column:span ' + cols + ';background:' + accent + '14;border-color:' + accent + '59;border-left-color:' + accent + '">';
+        '" data-cols="' + cols + '" style="grid-column:span ' + cols + ';background:' + accent + '14;--cat-accent:' + accent + ';--cat-ring:' + accent + '59">';
       gridHtml +=
         '<div class="today-cat-head"><button type="button" class="today-cat-toggle" data-today-cat-toggle="' + escapeHtml(cat.id) +
         '" aria-expanded="' + (collapsed ? "false" : "true") + '"><span class="today-cat-chip" style="background:' + accent + '">' +
@@ -12579,7 +12616,9 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
   (function bindDailyPromptSheet() {
     const later = document.getElementById("dailyPromptLater");
     const backdrop = document.getElementById("dailyPromptBackdrop");
-    if (later) later.onclick = closeDailyPrompt;
+    if (later) later.onclick = closeDailyPrompt; // Not now: dismiss this open only
+    const hideAll = document.getElementById("dailyPromptHideAll");
+    if (hideAll) hideAll.onclick = hideAllDailyPrompt;
     if (backdrop) backdrop.onclick = closeDailyPrompt;
   })();
 

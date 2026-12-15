@@ -753,7 +753,8 @@
       '<button type="button" class="chart-close" data-act="prompt-close" aria-label="Close">✕</button></div>' +
       '<p class="hint">' + (night ? "End of day — every open until closed out" : "After 4 AM — every open until closed out") + " · tap to log, Hide when done</p>" +
       '<div class="prompt-list">' + items.map(promptRowHtml).join("") + "</div>" +
-      '<button type="button" class="ghost-btn prompt-later" data-act="prompt-close">Not now</button></div>';
+      '<div class="prompt-actions"><button type="button" class="ghost-btn prompt-hide-all" data-act="prompt-hide-all">Hide all</button>' +
+      '<button type="button" class="ghost-btn prompt-later" data-act="prompt-close">Not now</button></div></div>';
   }
   function openPrompt(when) {
     var host = document.getElementById("dailyPrompt");
@@ -2908,7 +2909,8 @@
     }
     if (act === "log-edit") { openPad(t.getAttribute("data-id"), ui.dailyIso || isoOf(TODAY), false); return; }
     if (act === "prompt-close") { closePrompt(); return; }
-    if (act === "prompt-hide") { setHiddenToday(t.getAttribute("data-id"), true); toast("Hidden for today"); refreshAfterLog(); return; }
+    if (act === "prompt-hide") { setHiddenToday(t.getAttribute("data-id"), true); toast("Hidden for today"); refreshAfterLog(); return; } // per-item: popup stays with rest
+    if (act === "prompt-hide-all") { promptItems(ui.promptWhen).forEach(function (h) { setHiddenToday(h.id, true); }); closePrompt(); renderMain({ keepScroll: true }); toast("Hidden all for today"); return; }
     if (act === "unhide-today") { setHiddenToday(t.getAttribute("data-id"), false); renderMain({ keepScroll: true }); return; }
     if (act === "prompt-toggle") { logDelta(t.getAttribute("data-id"), isoOf(TODAY), 1); refreshAfterLog(); return; }
     if (act === "prompt-delta") { logDelta(t.getAttribute("data-id"), isoOf(TODAY), 1); refreshAfterLog(); return; }
@@ -3290,9 +3292,11 @@
     var iso = t.getAttribute("data-iso") || ui.dailyIso || isoOf(TODAY);
     if (!parseIso(iso) || iso > isoOf(TODAY) || isExcluded(h, parseIso(iso))) return;
     cancelHold();
+    if (window.getSelection) { var sel0 = window.getSelection(); if (sel0 && sel0.removeAllRanges) sel0.removeAllRanges(); }
     t.classList.add("is-holding");
     holdTimer = setTimeout(function () {
       holdTimer = null; holdFiredAt = Date.now();
+      if (window.getSelection) { var sel1 = window.getSelection(); if (sel1 && sel1.removeAllRanges) sel1.removeAllRanges(); }
       var cur = lookup(h.id, iso);
       setCellValue(h.id, iso, cur === NA_VALUE ? null : NA_VALUE);
       if (navigator.vibrate) try { navigator.vibrate(15); } catch (err) {}
@@ -3301,8 +3305,10 @@
     }, 450);
   });
   ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { document.addEventListener(ev, cancelHold); });
-  document.addEventListener("contextmenu", function (e) {
-    if (e.target.closest && e.target.closest('[data-act="yn-toggle"],[data-act="log-toggle"],.yn-tile-cell')) e.preventDefault();
+  ["contextmenu", "selectstart"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      if (e.target.closest && e.target.closest('[data-act="yn-toggle"],[data-act="log-toggle"],.yn-tile-cell,button')) e.preventDefault();
+    });
   });
   var scrubbing = null;
   document.addEventListener("pointerdown", function (e) {
