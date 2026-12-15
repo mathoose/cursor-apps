@@ -200,7 +200,7 @@
   }
 
   function cleanPlotStyle(raw) {
-    var out = { colors: {}, maColor: "", lineWidth: 2.2, barOpacity: 1 };
+    var out = { colors: {}, maColor: "", lineWidth: 2.2, barOpacity: 1, dotSize: 2, areaOpacity: 0.2, gridlines: true, axes: true, legend: true, yMin: null, yMax: null };
     if (!raw || typeof raw !== "object") return out;
     function hex(v) { v = String(v || "").trim(); return /^#[0-9a-fA-F]{6}$/.test(v) ? v.toLowerCase() : ""; }
     if (raw.colors && typeof raw.colors === "object") {
@@ -214,6 +214,15 @@
     if (isFinite(lw)) out.lineWidth = Math.min(5, Math.max(1, Math.round(lw * 10) / 10));
     var bo = parseFloat(raw.barOpacity);
     if (isFinite(bo)) out.barOpacity = Math.min(1, Math.max(0.2, Math.round(bo * 100) / 100));
+    var ds = parseFloat(raw.dotSize);
+    if (isFinite(ds)) out.dotSize = Math.min(6, Math.max(0, ds));
+    var ao = parseFloat(raw.areaOpacity);
+    if (isFinite(ao)) out.areaOpacity = Math.min(1, Math.max(0, ao));
+    out.gridlines = raw.gridlines !== false;
+    out.axes = raw.axes !== false;
+    out.legend = raw.legend !== false;
+    var ymin = parseFloat(raw.yMin); out.yMin = isFinite(ymin) ? ymin : null;
+    var ymax = parseFloat(raw.yMax); out.yMax = isFinite(ymax) ? ymax : null;
     return out;
   }
 
@@ -309,10 +318,24 @@
       if (clean && plots.length < 40) plots.push(clean);
     });
     var ranges = { "7": 1, "30": 1, "90": 1, "365": 1, ytd: 1 };
+    var habitStyles = {};
+    if (raw.habitStyles && typeof raw.habitStyles === "object") {
+      Object.keys(raw.habitStyles).slice(0, 120).forEach(function (hid) {
+        var rawStyle = raw.habitStyles[hid];
+        if (!rawStyle || typeof rawStyle !== "object") return;
+        var clean = cleanHabits2Plot(Object.assign({}, rawStyle, { id: "habit:" + hid, habitIds: [hid] }));
+        if (clean) habitStyles[String(hid).slice(0, 80)] = {
+          chart: clean.chart, range: clean.range, agg: clean.agg, scale: clean.scale,
+          stacked: clean.stacked, ma5: clean.ma5, ma15: clean.ma15, ma30: clean.ma30,
+          hideDaily: clean.hideDaily, style: clean.style,
+        };
+      });
+    }
     return {
       plots: plots,
       range: ranges[raw.range] ? raw.range : "30",
       layout: cleanBentoLayout(raw.layout, []),
+      habitStyles: habitStyles,
     };
   }
 

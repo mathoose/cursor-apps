@@ -25,5 +25,11 @@ assert(/\.bento \.tile\{padding:2px\}/.test(css),"card padding 2px");
 assert(css.includes("grid-auto-rows:96px"),"arrange unit rows intact");
 assert(app.includes("arrangeActsHtml"),"arrange controls intact");
 // version alignment
-assert(idx.includes("habits-2-v19")&&idx.includes("styles.css?v=19")&&idx.includes("app.js?v=19"),"v19 aligned");
+assert(idx.includes("habits-2-v20")&&idx.includes("styles.css?v=20")&&idx.includes("app.js?v=20"),"v20 aligned");
 console.log("bento-tight ok");
+// v20 expanded full sheet + bright chips/meta
+import fs2 from "node:fs";
+const css2 = fs2.readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+assert.ok(css2.includes(".chart-expand-panel{width:100%;max-width:none;height:100dvh"), "full-height sheet");
+assert.ok(css2.includes(".chart-chip{color:var(--ink)}"), "bright chip text");
+console.log("habits-2 v20 sheet ok");

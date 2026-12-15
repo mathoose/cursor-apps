@@ -770,3 +770,9 @@ main{padding:2px}
 /* v19 press-hold must not trigger iOS text selection */
 button,.yn-tile,.yn-tile-cell,.daily-strip,.check-btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+
+/* v20 expanded full sheet + bright chips/meta */
+.chart-expand{padding:0}
+.chart-expand-panel{width:100%;max-width:none;height:100dvh;max-height:100dvh;border:0;border-radius:0;padding:calc(8px + env(safe-area-inset-top,0px)) 8px calc(20px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+.chart-chip{color:var(--ink)}
+.meta,.gmeta,.hmeta{color:var(--ink);opacity:.82;font-weight:650}

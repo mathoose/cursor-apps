@@ -5,8 +5,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v107"));
-assert.ok(html.includes('"v107 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v108"));
+assert.ok(html.includes('"v108 · Dec 15, 2026"'));
 assert.ok(html.includes("tile-meta-days"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -87,7 +87,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 5, "5 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "bento", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v107"));
+assert.ok(html.includes("build: habit-journal-v108"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -122,7 +122,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v107") && html.includes('"v107 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v108") && html.includes('"v108 · Dec 15, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 { const ml = html.slice(html.indexOf("function renderMonthHabitLabelHtml"), html.indexOf("function renderMonthHiddenRowHtml"));
   assert.ok(!ml.includes('">Hide</button>'), "no Hide text button in month label"); }
@@ -161,7 +161,7 @@ console.log("habit-journal v98 smoke ok");
 
 // v99: month labels flush/opaque/square, alternating category shades, no peek
 
-assert.ok(html.includes("build: habit-journal-v107") && html.includes('"v107 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v108") && html.includes('"v108 · Dec 15, 2026"'));
 assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
 assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
@@ -180,7 +180,7 @@ for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + 
 console.log("habit-journal v99 smoke ok");
 
 // v101 GitHub-style grids
-assert.ok(html.includes("build: habit-journal-v107"));
+assert.ok(html.includes("build: habit-journal-v108"));
 assert.ok(!html.includes("#ff1a1a") && !html.includes("YEAR_HEAT_COLORS"), "no red heat scale");
 assert.ok(html.includes("grid-template-columns:26px repeat(31,minmax(0,1fr))"), "year 12x31 fits width");
 assert.ok(html.includes('"96px repeat(" + dim + ",34px)"'), "v107 month 34px day columns");
@@ -303,7 +303,7 @@ console.log("habit-journal smoke ok");
 }
 
 // v104 Month fix + press-hold N/A
-assert.ok(html.includes("build: habit-journal-v107") && html.includes('"v107 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v108") && html.includes('"v108 · Dec 15, 2026"'));
 assert.ok(!html.includes("renderMonthAddBarHtml") && !html.includes("monthNewHabitName"), "no add form on Month");
 assert.ok(!html.includes("Hold ≡ to drag habits"), "no long help paragraph on Month");
 assert.ok(html.includes('class="month-hint"') && html.includes("Hold a cell = N/A"), "tiny month hint");
@@ -474,7 +474,7 @@ assert.ok(html.includes('id="bootFallback"') && html.includes("bootFb.hidden = t
     seg + "; return { sanitizeBento, sanitizeBentoPlot, migrateBentoFromHabits2 };")(
     (v) => /^#[0-9a-f]{6}$/i.test(v || "") ? v.toLowerCase() : null,
     { getItem: (k) => store[k] ?? null });
-  assert.deepEqual(B.sanitizeBento(null), { plots: [], range: "30", layout: { order: [], width: {}, height: {}, hidden: [] } }, "corrupt bento -> empty");
+  assert.deepEqual(B.sanitizeBento(null), { plots: [], range: "30", layout: { order: [], width: {}, height: {}, hidden: [] }, habitStyles: {} }, "corrupt bento -> empty");
   assert.deepEqual(B.sanitizeBento("junk").plots, []);
   const s = { categoryColors: { health: "#123456" }, bento: null };
   B.migrateBentoFromHabits2(s);
@@ -617,3 +617,46 @@ assert.ok(html.includes("sameMonth && prevScroller"), "scroll preserved on re-re
 assert.ok(html.includes('id="stepsImportText"') && html.includes('id="stepsImportApply"') && html.includes('id="stepsImportUndo"'), "mass import UI");
 assert.ok(html.includes("overwrite(s)") && html.includes("STEPS_IMPORT_UNDO_KEY"), "preview conflicts + undo snapshot");
 console.log("habit-journal v107 smoke ok");
+
+// v108 expanded full sheet, bright chips/meta, cog defaults, stats + yearly grid
+assert.ok(html.includes("build: habit-journal-v108") && html.includes('"v108 · Dec 15, 2026"'), "v108 signals");
+assert.ok(html.includes("body.layout-modern .bento-chip{color:#f4f5f8;background:#2a2f3f"), "dark chip text bright");
+assert.ok(html.includes(".bento-chip.is-on{background:#ffd34d;color:#111827"), "on chip dark on yellow");
+assert.ok(html.includes("body.layout-modern .bento-meta{color:#d6dbe8}"), "avg meta bright");
+assert.ok(html.includes(".bento-expand-panel{width:100%;max-width:none;height:100dvh;max-height:100dvh;border:0;border-radius:0"), "full-height opaque sheet, no plots below");
+assert.ok(html.includes('data-bento-cog-toggle="1"') && html.includes("function bentoCogHtml"), "cog in expanded");
+for (const f of ["chart","range","scale","agg"]) assert.ok(html.includes('data-bento-cog="' + f + '"'), "cog " + f);
+for (const f of ["ma5","ma15","ma30","daily","gridlines","axes","legend"]) assert.ok(html.includes('["' + f + '"'), "cog check " + f);
+for (const f of ["lineWidth","dotSize","areaOpacity","barOpacity"]) assert.ok(html.includes('data-bento-cog-num="' + f + '"'), "cog num " + f);
+assert.ok(html.includes('data-bento-cog-y="yMin"') && html.includes('data-bento-cog-y="yMax"'), "cog y auto min/max");
+assert.ok(html.includes("data-bento-cog-color") && html.includes("data-bento-cog-macolor"), "cog series+MA colors");
+assert.ok(html.includes("data-bento-cog-reset") && html.includes("habitStyles"), "cog reset + per-habit persist");
+assert.ok(html.includes("bentoPersistPlot(bentoExpandKey"), "chip toggles persist as on-open defaults");
+assert.ok(html.includes("function bentoExpandExtrasHtml") && html.includes("bento-year-row") && html.includes("data-bento-year-cell"), "yearly grid in expanded");
+assert.ok(html.includes("cellHeatStyle(h, raw, year, m, d)") && html.includes("is-today"), "year shade kinds + today outline");
+assert.ok(html.includes('"streak · best "') && html.includes('"best day"') && html.includes('"logged"'), "stats row");
+assert.ok(html.includes('if (e.key === "Escape" && bentoExpandKey) closeBentoExpand()'), "Esc closes sheet");
+assert.ok(html.includes("e.target === host) closeBentoExpand()"), "backdrop closes sheet");
+assert.ok(html.includes("data-bento-expand-close"), "close button reachable");
+{
+  // cog persistence round-trip through sanitizers (reopen uses saved)
+  const a = html.indexOf("function normalizeHexColor");
+  const b = html.indexOf("function ensureCategoryColors");
+  const c = html.indexOf("function sanitizeBentoPlot");
+  const d = html.indexOf("function migrateBentoFromHabits2");
+  const fns = new Function(html.slice(a, b) + html.slice(c, d) + "; return { sanitizeBentoPlot, sanitizeBento };")();
+  const saved = fns.sanitizeBento({ plots: [], range: "30", layout: {}, habitStyles: {
+    office: { chart: "area", range: "90", scale: "pct", ma5: false, ma15: true, ma30: false, hideDaily: true,
+      style: { colors: { office: "#12AB34" }, maColor: "#FF0000", lineWidth: 3.5, dotSize: 0,
+        areaOpacity: 0.5, barOpacity: 0.6, gridlines: false, axes: false, legend: false, yMin: -1, yMax: 2 } } } });
+  const hs = saved.habitStyles.office;
+  assert.equal(hs.chart, "area"); assert.equal(hs.range, "90"); assert.equal(hs.ma5, false);
+  assert.equal(hs.hideDaily, true); assert.equal(hs.style.colors.office, "#12ab34");
+  assert.equal(hs.style.maColor, "#ff0000"); assert.equal(hs.style.dotSize, 0);
+  assert.equal(hs.style.gridlines, false); assert.equal(hs.style.yMin, -1); assert.equal(hs.style.yMax, 2);
+  const again = fns.sanitizeBento(JSON.parse(JSON.stringify(saved)));
+  assert.deepEqual(again.habitStyles.office, hs, "reopen sanitize stable");
+  const bad = fns.sanitizeBento({ habitStyles: { x: "junk", y: { style: { yMin: "abc" } } } });
+  assert.ok(!bad.habitStyles.x && bad.habitStyles.y.style.yMin === null, "corrupt style guarded");
+}
+console.log("habit-journal v108 smoke ok");
