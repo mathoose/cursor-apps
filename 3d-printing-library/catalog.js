@@ -284,9 +284,9 @@
       {
         "id": "pliers-bins",
         "title": "Pliers bins (Gridfinity)",
-        "blurb": "Two stackable 6 x 3 Gridfinity bins shaped to the WORKPRO 5-piece locking pliers, with finger scoops. Plier outlines are estimates, so print the five thin fit-test rings first (about 1 g each). Part of the desk drawer organizer.",
+        "blurb": "Two stackable 6 x 3 Gridfinity bins shaped to the WORKPRO 5-piece locking pliers, with a finger hole beside every plier end and a press-to-lift dip under each jaw tip (press the tip and the handle end rises about 6 mm). Plier outlines are estimates, so the five thin fit-test rings are worth printing first (about 1 g each). Sliced for the Bambu Lab P1P: one plate per bin, 0.20 mm PLA, 15% grid, no brim, no supports. Both plates are on the printer hub Ready tab. Part of the desk drawer organizer.",
         "added": "2026-12-14T12:40:00-05:00",
-        "updated": "2026-12-14T14:50:00-05:00",
+        "updated": "2026-12-14T19:30:00-05:00",
         "thumb": "bin",
         "image": "prints/pliers-bins/thumb.jpg",
         "links": {},
@@ -294,17 +294,17 @@
           {
             "label": "Bin A (10 in + 6.5 in)",
             "kind": "stl",
-            "href": "https://drive.google.com/file/d/1gn-0_3-5SSxbVwYH45nw3UBq4aIRWGiJ/view"
+            "href": "https://drive.google.com/file/d/1VxeQYO_5W9UBcVO82qtIPU7gfabAaj9t/view"
           },
           {
             "label": "Bin B (9, 7, 5 in)",
             "kind": "stl",
-            "href": "https://drive.google.com/file/d/11ZYJG2zX2QpbyJIdqOGgbdx2VcP00wXs/view"
+            "href": "https://drive.google.com/file/d/11AtEEFQGQIOVNRCXLOr-aeMHHOqkk0Sq/view"
           },
           {
             "label": "Plan",
             "kind": "pdf",
-            "href": "https://drive.google.com/file/d/1deC4F6Qw5dqHqXnNC_5O_viH9LW2sPWH/view"
+            "href": "https://drive.google.com/file/d/1Zv-H2S-8aXQ68iEIR4FSbryomtPxMtMJ/view"
           },
           {
             "label": "Fit-test rings",
@@ -336,10 +336,45 @@
           },
           {
             "src": "prints/pliers-bins/layout.jpg",
-            "alt": "Top-down layout of the plier pockets and finger scoops",
+            "alt": "Top-down layout of the plier pockets with the green finger holes at the plier ends",
             "caption": "Pocket layout",
             "w": 1400,
             "h": 1238
+          },
+          {
+            "src": "prints/pliers-bins/pocket-section.jpg",
+            "alt": "Cross-section of the 10 inch pocket at rest and with the jaw tip pressed down, handle end up 6 mm",
+            "caption": "Press-to-lift: tip down, handle up 6 mm",
+            "w": 1600,
+            "h": 789
+          },
+          {
+            "src": "prints/pliers-bins/plateA-exterior.jpg",
+            "alt": "Bin A on the P1P plate: whole plate, close-ups, layer cuts, straight down, cross-section",
+            "caption": "Bin A plate: exterior previews and layer cuts",
+            "w": 1600,
+            "h": 1827
+          },
+          {
+            "src": "prints/pliers-bins/plateA-section.jpg",
+            "alt": "Bin A feature-colored cut views: walls, infill and top surfaces",
+            "caption": "Bin A plate: cut views by line type",
+            "w": 1600,
+            "h": 1246
+          },
+          {
+            "src": "prints/pliers-bins/plateB-exterior.jpg",
+            "alt": "Bin B on the P1P plate: whole plate, close-ups, layer cuts, straight down, cross-section",
+            "caption": "Bin B plate: exterior previews and layer cuts",
+            "w": 1600,
+            "h": 1827
+          },
+          {
+            "src": "prints/pliers-bins/plateB-section.jpg",
+            "alt": "Bin B feature-colored cut views: walls, infill and top surfaces",
+            "caption": "Bin B plate: cut views by line type",
+            "w": 1600,
+            "h": 1246
           }
         ],
         "print": {
@@ -362,12 +397,12 @@
             {
               "name": "Bin B",
               "parts": "9 in nose + 7 in + 5 in, 4u",
-              "time": "4h 15m",
-              "total": "206.5 g",
+              "time": "4h 19m",
+              "total": "204.7 g",
               "filaments": [
                 {
                   "name": "PLA",
-                  "grams": "206.5 g"
+                  "grams": "204.7 g"
                 }
               ]
             }
@@ -375,12 +410,12 @@
           "colors": [
             {
               "name": "PLA",
-              "grams": "446.4 g"
+              "grams": "444.6 g"
             }
           ],
-          "totalTime": "8h 58m",
-          "totalWeight": "446.4 g",
-          "note": "Slicer estimates at the default infill. An 8% gyroid variant is lighter: A 197 g / 4h58, B 177 g / 4h27. Not on the printer hub's Ready tab yet: no sliced file exists."
+          "totalTime": "9h 2m",
+          "totalWeight": "444.6 g",
+          "note": "Sliced with OrcaSlicer for the P1P, 15% grid, no brim, no supports, textured PEI: A 4h 43m / 239.9 g (193 layers), B 4h 19m / 204.7 g (158 layers). Each bin is its own plate (251.5 x 125.5 mm; two do not fit on one 256 mm bed). An 8% gyroid variant would be lighter but is not sliced. Both plates are on the printer hub Ready tab."
         }
       },
       {
