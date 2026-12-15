@@ -262,6 +262,12 @@
   }
 
 
+  function cleanMonthLabelWidth(raw) {
+    var n = typeof raw === "number" ? raw : parseFloat(raw);
+    if (!isFinite(n)) return 96;
+    return Math.max(64, Math.min(160, Math.round(n)));
+  }
+
   function cleanColorMap(raw) {
     var out = {};
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
@@ -672,6 +678,7 @@
             categories: Array.isArray(p.categories) ? p.categories : undefined,
             categoryFilter: typeof p.categoryFilter === "string" ? p.categoryFilter : undefined,
             todayLayout: p.todayLayout && typeof p.todayLayout === "object" && !Array.isArray(p.todayLayout) ? p.todayLayout : undefined,
+            monthLabelWidth: cleanMonthLabelWidth(p.monthLabelWidth),
             categoryColors: cleanColorMap(p.categoryColors),
             bento: cleanJournalBento(p.bento),
           };
@@ -698,6 +705,7 @@
         if (slice.todayLayout && typeof slice.todayLayout === "object" && !Array.isArray(slice.todayLayout)) {
           out.todayLayout = slice.todayLayout;
         }
+        out.monthLabelWidth = cleanMonthLabelWidth(slice.monthLabelWidth);
         out.categoryColors = cleanColorMap(slice.categoryColors);
         var cleanBento = cleanJournalBento(slice.bento);
         if (cleanBento) out.bento = cleanBento;
@@ -723,6 +731,7 @@
           categories: (existing.categories || []).slice(),
           categoryFilter: existing.categoryFilter || "all",
           todayLayout: incoming.todayLayout && typeof incoming.todayLayout === "object" ? incoming.todayLayout : existing.todayLayout,
+          monthLabelWidth: typeof incoming.monthLabelWidth === "number" ? cleanMonthLabelWidth(incoming.monthLabelWidth) : cleanMonthLabelWidth(existing.monthLabelWidth),
           categoryColors: Object.assign({}, cleanColorMap(existing.categoryColors), cleanColorMap(incoming.categoryColors)),
           bento: cleanJournalBento(incoming.bento) || cleanJournalBento(existing.bento),
         };

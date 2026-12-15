@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-15",
+      "title": "Habit Journal v110: Month labels clean, adjustable name column",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v110",
+      "summary": "Month habit labels drop the eye hide and fullscreen square (tap label still edits; hide stays in Habits list and hidden Show chips), star/name vertically centered in uniform rows, and the first name column resizes 64-160px via slider, -/+ and drag edge, persisted and exported.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-15",
       "title": "Habit Journal v109: Settings Import/Export first, plot defaults collapsed",
       "project": "habit-journal",
       "tags": [

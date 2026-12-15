@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v109 -->
+  <!-- build: habit-journal-v110 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3850,6 +3850,24 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 .steps-import textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.78rem;padding:6px;border:1px solid var(--border);border-radius:4px;background:transparent;color:inherit}
 .steps-import-acts{display:flex;gap:4px;margin-top:4px}.steps-import-acts button{flex:1;min-height:32px}
 .steps-import-preview{font-size:.72rem;margin-top:4px;line-height:1.35;white-space:pre-wrap;word-break:break-word}
+
+/* v110 Month: no eye/fullscreen in labels, star/name centered, adjustable label column */
+#panelMonth .month-hint-row{display:flex;align-items:center;gap:6px;margin:0 0 3px}
+#panelMonth .month-hint-row .month-hint{flex:1 1 auto;min-width:0;margin:0}
+.month-label-w-ctl{display:flex;align-items:center;gap:2px;flex:none}
+.month-label-w-ctl button{width:22px;height:22px;min-height:22px!important;padding:0!important;font-size:.8rem;font-weight:800;line-height:1;border:1px solid var(--border);border-radius:4px;background:transparent;color:inherit;cursor:pointer}
+.month-label-w-ctl input[type=range]{width:64px;height:22px;margin:0;accent-color:#7c6af5}
+.month-label-w-val{font-size:.6rem;font-weight:750;color:var(--muted);min-width:30px;text-align:right;font-variant-numeric:tabular-nums}
+.month-grid .corner{position:sticky;left:0;z-index:6}
+.month-label-drag{position:absolute;top:0;right:0;width:14px;height:100%;cursor:ew-resize;touch-action:none;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.62rem;letter-spacing:-2px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.month-label-drag:active{color:#7c6af5}
+.month-grid .habit-label{padding:0 4px 0 7px}
+.month-grid .habit-label-row,.month-grid .habit-label-text,.month-grid .habit-label-name-row{height:100%;display:flex;align-items:center;min-width:0;width:100%}
+.month-grid .habit-label-edit{flex:1 1 auto;min-width:0;height:100%;display:flex;align-items:center;gap:3px;text-align:left;background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0!important}
+.month-grid .habit-label-star{flex:none;color:#ffd34d;font-size:.66rem;line-height:1;align-self:center}
+.month-grid .habit-label-name{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word;line-height:1.12;font-size:.68rem;font-weight:650;align-self:center}
+.month-grid .habit-label-step{font-size:.85em;opacity:.65;white-space:nowrap}
+.month-grid .habit-label-streak{flex:none;align-self:center}
 .settings-sec-h{margin:10px 0 4px;font-size:.95rem}.settings-sec-h:first-child{margin-top:0}.plot-defaults-details{margin:10px 0}.plot-defaults-details>summary{cursor:pointer;font-weight:700;padding:8px 2px;list-style:none}.plot-defaults-details>summary::-webkit-details-marker{display:none}
 </style>
 </head>
@@ -4169,7 +4187,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v109 · Dec 15, 2026";
+  let habitJournalVersionText = "v110 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4664,6 +4682,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   ];
   const PLOT_LINE_COLORS = GRAPH_COLORS.slice();
 
+  function sanitizeMonthLabelWidth(v) {
+    const n = typeof v === "number" ? v : parseFloat(v);
+    if (!isFinite(n)) return 96;
+    return Math.max(64, Math.min(160, Math.round(n)));
+  }
+
   function defaultState() {
     return {
       version: 2,
@@ -4672,6 +4696,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       categoryFilter: "all",
       categoryColors: {},
       todayLayout: { order: [], widths: {}, collapsed: {} },
+      monthLabelWidth: 96,
       bento: null,
       categories: DEFAULT_CATEGORIES.map(function (c) {
         return { id: c.id, label: c.label };
@@ -5786,12 +5811,6 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       habitMonthLabelHtml(habit) +
       (streak > 0 ? ' <span class="habit-label-streak">🔥' + streak + "d</span>" : "") +
       "</button>";
-    html +=
-      '<button type="button" class="month-expand-btn" data-month-expand="' +
-      escapeHtml(habit.id) + '" aria-label="Expand ' + escapeHtml(habit.name) + '">⛶</button>';
-    html +=
-      '<button type="button" class="habit-label-hide-btn" data-hide="' +
-      escapeHtml(habit.id) + '" aria-label="Hide ' + escapeHtml(habit.name) + '">👁️</button>';
     html += "</div></div></div></div>";
     return html;
   }
@@ -5823,9 +5842,6 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   }
 
   function bindMonthHabitEdit(root) {
-    root.querySelectorAll("[data-month-expand]").forEach(function (btn) {
-      btn.onclick = function (e) { e.stopPropagation(); openYearFullscreen(btn.getAttribute("data-month-expand"), "month"); };
-    });
     root.querySelectorAll("[data-habit-edit]").forEach(function (btn) {
       btn.onclick = function (e) {
         e.stopPropagation();
@@ -6487,6 +6503,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         });
       }
       s.todayLayout = sanitizeTodayLayout(p.todayLayout);
+      s.monthLabelWidth = sanitizeMonthLabelWidth(p.monthLabelWidth);
       s.bento = p.bento && typeof p.bento === "object" ? sanitizeBento(p.bento) : null;
       s.migratedStepsDefault = !!p.migratedStepsDefault;
       if (p.dailyPrompt && typeof p.dailyPrompt === "object") {
@@ -6541,6 +6558,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
               categoryFilter: s.categoryFilter,
               categoryColors: s.categoryColors,
               todayLayout: s.todayLayout,
+              monthLabelWidth: s.monthLabelWidth,
               bento: s.bento,
               migratedStepsDefault: s.migratedStepsDefault,
             })
@@ -7127,11 +7145,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   }
 
   function habitMonthLabelHtml(habit) {
-    let html = (habit.pinned ? "★ " : "") + escapeHtml(habit.name);
+    let html = habit.pinned ? '<span class="habit-label-star" aria-hidden="true">★</span>' : "";
+    html += '<span class="habit-label-name">' + escapeHtml(habit.name);
     if (habit.type === "counter") {
-      html += '<span class="habit-label-step">(' + escapeHtml(formatStepBracket(habit.step)) + ")</span>";
+      html += ' <span class="habit-label-step">(' + escapeHtml(formatStepBracket(habit.step)) + ")</span>";
     }
-    return html;
+    return html + "</span>";
   }
 
   function migrateLegacyFactoryHabits() {
@@ -9567,6 +9586,53 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return Math.max(0, Math.round(todayOffsetLeft - labelWidth - (visible - cellWidth) / 2));
   }
 
+  function applyMonthLabelWidth(root, w, persist) {
+    const width = sanitizeMonthLabelWidth(w);
+    state.monthLabelWidth = width;
+    const grid = root ? root.querySelector(".month-grid") : null;
+    if (grid) {
+      const dim = parseInt(grid.getAttribute("data-days"), 10) || 31;
+      grid.style.gridTemplateColumns = width + "px repeat(" + dim + ",34px)";
+    }
+    const range = root ? root.querySelector("#monthLabelWidthRange") : null;
+    if (range) range.value = width;
+    const val = root ? root.querySelector("#monthLabelWidthVal") : null;
+    if (val) val.textContent = width + "px";
+    if (persist) save();
+    return width;
+  }
+
+  function bindMonthLabelWidth(root) {
+    const range = root.querySelector("#monthLabelWidthRange");
+    if (range) {
+      range.oninput = function () { applyMonthLabelWidth(root, range.value, false); };
+      range.onchange = function () { applyMonthLabelWidth(root, range.value, true); };
+    }
+    const dec = root.querySelector("[data-month-label-dec]");
+    if (dec) dec.onclick = function () { applyMonthLabelWidth(root, sanitizeMonthLabelWidth(state.monthLabelWidth) - 8, true); };
+    const inc = root.querySelector("[data-month-label-inc]");
+    if (inc) inc.onclick = function () { applyMonthLabelWidth(root, sanitizeMonthLabelWidth(state.monthLabelWidth) + 8, true); };
+    const handle = root.querySelector("[data-month-label-drag]");
+    if (handle) {
+      handle.onpointerdown = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        const startX = e.clientX;
+        const startW = sanitizeMonthLabelWidth(state.monthLabelWidth);
+        try { handle.setPointerCapture(e.pointerId); } catch (err) { /* ok */ }
+        const move = function (ev) { applyMonthLabelWidth(root, startW + (ev.clientX - startX), false); };
+        const up = function () {
+          handle.removeEventListener("pointermove", move);
+          handle.removeEventListener("pointerup", up);
+          handle.removeEventListener("pointercancel", up);
+          applyMonthLabelWidth(root, state.monthLabelWidth, true);
+        };
+        handle.addEventListener("pointermove", move);
+        handle.addEventListener("pointerup", up);
+        handle.addEventListener("pointercancel", up);
+      };
+    }
+  }
+
   function renderMonth() {
     const root = document.getElementById("panelMonth");
     if (!root) return;
@@ -9581,10 +9647,15 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const eraserNote = eraserMode ? " Eraser on — tap a cell to subtract." : "";
     const filtered = getFilteredHabits(true);
     const hiddenHabits = getHiddenHabitsFiltered();
+    const labelW = sanitizeMonthLabelWidth(state.monthLabelWidth);
     let html = renderCategoryFiltersHtml(true);
     html +=
-      '<p class="month-hint">Hold a cell = N/A (grey hatched, streak skips) · tap N/A clears · grey = empty, red-grey = no.' +
-      eraserNote + "</p>";
+      '<div class="month-hint-row"><p class="month-hint">Hold a cell = N/A · tap label = edit · drag ⋮ edge or slider = name width.' +
+      eraserNote + '</p><div class="month-label-w-ctl" aria-label="Name column width">' +
+      '<button type="button" data-month-label-dec aria-label="Narrower name column">−</button>' +
+      '<input type="range" id="monthLabelWidthRange" min="64" max="160" step="2" value="' + labelW + '" aria-label="Name column width in pixels" />' +
+      '<button type="button" data-month-label-inc aria-label="Wider name column">+</button>' +
+      '<span class="month-label-w-val" id="monthLabelWidthVal">' + labelW + 'px</span></div></div>';
     if (!filtered.length) {
       html +=
         '<p class="month-empty">No habits in this view. Add one in ⚙️ Manage habits.' +
@@ -9597,11 +9668,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       root.innerHTML = html;
       bindCategoryFilters(root);
       bindMonthHabitHide(root);
+      bindMonthLabelWidth(root);
       return;
     }
-    let cols = "96px repeat(" + dim + ",34px)";
-    html += '<div class="card scroll-x month-scroll"><div class="month-drop-indicator"></div><div class="month-grid" style="grid-template-columns:' + cols + '">';
-    html += '<div class="corner"></div>';
+    let cols = labelW + "px repeat(" + dim + ",34px)";
+    html += '<div class="card scroll-x month-scroll"><div class="month-drop-indicator"></div><div class="month-grid" data-days="' + dim + '" style="grid-template-columns:' + cols + '">';
+    html += '<div class="corner"><span class="month-label-drag" data-month-label-drag role="separator" aria-orientation="vertical" aria-label="Drag to resize name column" title="Drag to resize name column">⋮⋮</span></div>';
     for (let d = 1; d <= dim; d++) {
       const dow = WEEKDAY_LETTERS[new Date(state.year, state.month, d).getDay()];
       const todayCls = isTodayColumn(state.year, state.month, d) ? " is-today" : "";
@@ -9627,6 +9699,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     bindCells(root);
     bindMonthHabitEdit(root);
     bindMonthHabitHide(root);
+    bindMonthLabelWidth(root);
 
     const scroller = root.querySelector(".scroll-x");
     if (scroller) {
@@ -9636,7 +9709,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         const todayHead = scroller.querySelector(".day-head.is-today");
         if (todayHead) {
           monthGridScrolledToToday = true;
-          monthGridScrollLeft = monthTodayScrollLeft(todayHead.offsetLeft, todayHead.offsetWidth, scroller.clientWidth, 96);
+          monthGridScrollLeft = monthTodayScrollLeft(todayHead.offsetLeft, todayHead.offsetWidth, scroller.clientWidth, labelW);
         }
       }
       scroller.scrollLeft = monthGridScrollLeft;
@@ -12937,6 +13010,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         categoryFilter: typeof p.categoryFilter === "string" ? p.categoryFilter : "all",
         categoryColors: p.categoryColors && typeof p.categoryColors === "object" ? p.categoryColors : {},
         todayLayout: p.todayLayout && typeof p.todayLayout === "object" ? p.todayLayout : { order: [], widths: {}, collapsed: {} },
+        monthLabelWidth: sanitizeMonthLabelWidth(p.monthLabelWidth),
         bento: p.bento && typeof p.bento === "object" ? p.bento : null,
         migratedStepsDefault: !!p.migratedStepsDefault,
       };
@@ -12957,6 +13031,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         categoryFilter: state.categoryFilter,
         categoryColors: Object.assign({}, state.categoryColors || {}, p.categoryColors || {}),
         todayLayout: p.todayLayout && typeof p.todayLayout === "object" ? p.todayLayout : state.todayLayout,
+        monthLabelWidth: typeof p.monthLabelWidth === "number" ? sanitizeMonthLabelWidth(p.monthLabelWidth) : sanitizeMonthLabelWidth(state.monthLabelWidth),
         bento: p.bento && typeof p.bento === "object" ? p.bento : state.bento,
         migratedStepsDefault: state.migratedStepsDefault,
       };
