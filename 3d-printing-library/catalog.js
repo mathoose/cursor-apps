@@ -25,14 +25,21 @@
       {
         "id": "pliers-trays-v2",
         "title": "Pliers trays v2: upright and lay-flat (DRAFT)",
-        "blurb": "Second try at the WORKPRO locking pliers trays, after the traced-pocket bins did not fit (their outlines and sizes were estimates and the 1.2 mm clearance was too tight). Two choices, both standard Gridfinity. UPRIGHT: one 6 x 4 bin (252 x 168 mm, 31.6 mm tall) where all five stand on edge, jaws left, in straight slots 20.5 / 20.5 / 23.5 / 24.5 / 28.5 mm wide, with a grab notch and a spare slot. LAY-FLAT: two bins with plain rounded pockets (plier + 3 mm each side) and a finger scoop per plier: A 6 x 5 (252 x 210 mm, 38.6 mm tall) for #2, #4, #5 and B 6 x 3 (252 x 126 mm, 31.6 mm tall) for #3, #1. #4 is measured at 25 mm thick; the other thicknesses and all lengths are estimates from the mat photos. DRAFT: waiting on the drawer's inside height. Standing up, #4 reaches about 68 mm, against an assumed 70 mm clearance. Nothing is on Drive yet.",
+        "blurb": "Second try at the WORKPRO locking pliers trays, after the traced-pocket bins did not fit (their outlines and sizes were estimates and the 1.2 mm clearance was too tight). Two choices, both standard Gridfinity. UPRIGHT: one 6 x 4 bin (252 x 168 mm, 31.6 mm tall) where all five stand on edge, jaws left, in straight slots 20.5 / 20.5 / 23.5 / 24.5 / 28.5 mm wide, with a grab notch and a spare slot. LAY-FLAT: two bins with plain rounded pockets (plier + 3 mm each side) and a finger scoop per plier: A 6 x 5 (252 x 210 mm, 38.6 mm tall) for #2, #4, #5 and B 6 x 3 (252 x 126 mm, 31.6 mm tall) for #3, #1. #4 is measured at 25 mm thick; the other thicknesses and all lengths are estimates from the mat photos. DRAFT: waiting on the drawer's inside height. Standing up, #4 reaches about 68 mm, against an assumed 70 mm clearance. Renders with stand-in pliers and a numbered dimension sheet per plier are in the gallery (pliers_review.pdf on the box) so he can confirm sizes. Nothing is on Drive yet.",
         "added": "2026-12-15T17:55:00-05:00",
-        "updated": "2026-12-15T17:55:00-05:00",
+        "updated": "2026-12-15T18:25:00-05:00",
         "thumb": "bin",
         "image": "prints/pliers-trays-v2/thumb.jpg",
         "links": {},
         "files": [],
         "gallery": [
+        {"src": "prints/pliers-trays-v2/render-upright-with-pliers.jpg", "alt": "Upright tray with all five pliers standing in their slots", "caption": "Upright: with pliers", "w": 1600, "h": 1050},
+        {"src": "prints/pliers-trays-v2/render-upright-top.jpg", "alt": "Top view of the upright tray with pliers, showing 1.75 mm per side in each slot", "caption": "Upright: top view", "w": 1600, "h": 1050},
+        {"src": "prints/pliers-trays-v2/render-flatA-with-pliers.jpg", "alt": "Lay-flat tray A with pliers 2, 4 and 5 in their pockets", "caption": "Lay-flat A: with pliers", "w": 1600, "h": 1050},
+        {"src": "prints/pliers-trays-v2/render-flatA-top.jpg", "alt": "Top view of lay-flat tray A with pliers", "caption": "Lay-flat A: top view", "w": 1600, "h": 1050},
+        {"src": "prints/pliers-trays-v2/render-flatB-with-pliers.jpg", "alt": "Lay-flat tray B with pliers 3 and 1 in their pockets", "caption": "Lay-flat B: with pliers", "w": 1600, "h": 1050},
+        {"src": "prints/pliers-trays-v2/render-flatB-top.jpg", "alt": "Top view of lay-flat tray B with pliers", "caption": "Lay-flat B: top view", "w": 1600, "h": 1050},
+        {"src": "prints/pliers-trays-v2/dims-plier-4.jpg", "alt": "Dimension sheet for plier 4 with numbered measurements 4-A to 4-J", "caption": "Plier #4 dimensions to confirm", "w": 1430, "h": 1105},
           {
             "src": "prints/pliers-trays-v2/upright-overhang-map.jpg",
             "alt": "Upright tray overhang map, top and underside",
