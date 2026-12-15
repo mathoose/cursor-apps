@@ -12,10 +12,10 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
-  <!-- build: stock-purchases-v5 -->
+  <!-- build: stock-purchases-v6 -->
   <header class="app-header">
     <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -55,13 +55,25 @@
     <section class="card">
       <div class="card-head">
         <h2>Purchases &amp; return</h2>
-        <div class="mode-toggle" id="barMode" role="tablist" aria-label="Purchase bar size">
-          <button type="button" role="tab" data-mode="dollars" aria-selected="true">$</button>
+      </div>
+      <div class="toggle-row">
+        <span class="toggle-label">Buy</span>
+        <div class="mode-toggle" id="buyMode" role="tablist" aria-label="Buy bar: dollars spent or shares">
+          <button type="button" role="tab" data-mode="dollars" aria-selected="true">$ spent</button>
           <button type="button" role="tab" data-mode="shares" aria-selected="false">Shares</button>
         </div>
+        <span class="toggle-label">Return</span>
+        <div class="mode-toggle" id="returnMode" role="tablist" aria-label="Return bar: percent or dollars">
+          <button type="button" role="tab" data-mode="percent" aria-selected="true">%</button>
+          <button type="button" role="tab" data-mode="dollars" aria-selected="false">$</button>
+        </div>
       </div>
-      <p class="card-note" id="pairNote">Tall bar = purchase size · next bar = return now (green up, red down). Tap a pair.</p>
-      <div class="pair-scroll" id="pairChart" aria-label="Paired purchase and return bars"></div>
+      <div class="pair-legend" id="pairLegend"></div>
+      <p class="card-note" id="pairNote">Left bar = $ spent · right bar = return %. Tap a pair.</p>
+      <div class="pair-wrap">
+        <div class="pair-axis" id="pairAxis" aria-hidden="true"></div>
+        <div class="pair-scroll" id="pairChart" aria-label="Paired purchase and return bars"></div>
+      </div>
       <div class="pair-detail" id="pairDetail" hidden></div>
     </section>
 
@@ -156,7 +168,7 @@
   <script src="../apps-backup.js" defer></script>
   <script src="../apps-photo-picker.js" defer></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="calc.js?v=5" defer></script>
-  <script src="app.js?v=5" defer></script>
+  <script src="calc.js?v=6" defer></script>
+  <script src="app.js?v=6" defer></script>
 </body>
 </html>

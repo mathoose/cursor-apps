@@ -526,22 +526,49 @@
     return { soldOut: false, costBasis: costBasis, value: info.value, gain: gain, pct: costBasis > 0 ? gain / costBasis : null };
   }
 
-  // Paired-bar fractions. Purchase height = cost ($) or shares by mode.
-  // Return bar shares the dollar scale in $ mode (directly comparable);
-  // in shares mode it scales to the largest |return| (different unit).
-  function pairBarFractions(items, mode) {
-    var maxPurchase = 0, maxGain = 0;
+  // Paired bars, two toggles: buy height = $ spent or shares;
+  // return height = % return or raw $ gain, green up / red down.
+  function returnValue(it, returnMode) {
+    if (!it || it.gain == null || !isFinite(it.gain)) return null;
+    if (returnMode === "percent") {
+      if (it.pct != null && isFinite(it.pct)) return Number(it.pct) * 100; // pct stored as fraction
+      return it.costBasis ? (it.gain / it.costBasis) * 100 : null;
+    }
+    return Number(it.gain);
+  }
+
+  function pairPlotScales(items, buyMode, returnMode) {
+    var buyMax = 0, returnMax = 0, returnMin = 0;
     (items || []).forEach(function (it) {
-      var size = mode === "shares" ? Number(it.shares) : Number(it.cost);
-      if (isFinite(size) && size > maxPurchase) maxPurchase = size;
-      if (it.gain != null && isFinite(it.gain) && Math.abs(it.gain) > maxGain) maxGain = Math.abs(it.gain);
+      var size = buyMode === "shares" ? Number(it.shares) : Number(it.cost);
+      if (isFinite(size) && size > buyMax) buyMax = size;
+      var rv = returnValue(it, returnMode);
+      if (rv != null) {
+        if (rv > returnMax) returnMax = rv;
+        if (rv < returnMin) returnMin = rv;
+      }
     });
-    var gainScale = mode === "shares" ? maxGain : Math.max(maxPurchase, maxGain);
+    var maxAbsReturn = Math.max(returnMax, -returnMin);
+    // $ spent vs $ return share one scale so heights compare directly;
+    // shares or % each get their own scale (axis labels say which).
+    var shared = buyMode !== "shares" && returnMode !== "percent";
+    var sharedScale = Math.max(buyMax, maxAbsReturn);
+    return {
+      buyMax: buyMax, returnMax: returnMax, returnMin: returnMin,
+      buyScale: shared ? sharedScale : buyMax,
+      returnScale: shared ? sharedScale : maxAbsReturn,
+      shared: shared,
+    };
+  }
+
+  function pairBarFractions(items, buyMode, returnMode) {
+    var scales = pairPlotScales(items, buyMode, returnMode);
     return (items || []).map(function (it) {
-      var size = mode === "shares" ? Number(it.shares) : Number(it.cost);
+      var size = buyMode === "shares" ? Number(it.shares) : Number(it.cost);
+      var rv = returnValue(it, returnMode);
       return {
-        purchase: maxPurchase > 0 && isFinite(size) ? size / maxPurchase : 0,
-        gain: it.gain == null || !isFinite(it.gain) || !gainScale ? 0 : it.gain / gainScale,
+        purchase: scales.buyScale > 0 && isFinite(size) ? size / scales.buyScale : 0,
+        gain: rv == null || !scales.returnScale ? 0 : rv / scales.returnScale,
       };
     });
   }
@@ -549,6 +576,7 @@
   return {
     purchaseReturn: purchaseReturn,
     pairBarFractions: pairBarFractions,
+    pairPlotScales: pairPlotScales,
     todayKey: todayKey,
     addDays: addDays,
     shiftYears: shiftYears,

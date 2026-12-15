@@ -198,15 +198,31 @@ var partial = calc.purchaseReturn({ adjusted: 10, remaining: 6, cost: 100, value
 approx(partial.costBasis, 60); approx(partial.gain, 76);
 assert.strictEqual(calc.purchaseReturn({ adjusted: 10, remaining: 0, cost: 100, value: 0 }, true).gain, null);
 var pairItems = [
-  { cost: 786.62, shares: 18.0046, gain: 125.13 },
-  { cost: 1000, shares: 21.4395, gain: -200 },
+  { cost: 786.62, shares: 18.0046, gain: 125.13, pct: 0.1591, costBasis: 786.62 },
+  { cost: 1000, shares: 21.4395, gain: -200, pct: -0.2, costBasis: 1000 },
 ];
-var dollarBars = calc.pairBarFractions(pairItems, "dollars");
+// Buy $ + Return $: one shared dollar scale
+var dollarBars = calc.pairBarFractions(pairItems, "dollars", "dollars");
 approx(dollarBars[1].purchase, 1); approx(dollarBars[0].purchase, 0.78662, 1e-4);
-approx(dollarBars[0].gain, 0.12513, 1e-4); assert.ok(dollarBars[1].gain < 0);
-var shareBars = calc.pairBarFractions(pairItems, "shares");
-approx(shareBars[1].purchase, 1); approx(shareBars[0].purchase, 18.0046 / 21.4395, 1e-6);
-approx(shareBars[1].gain, -1); // shares mode: return scaled to max |return|
+approx(dollarBars[0].gain, 0.12513, 1e-4); approx(dollarBars[1].gain, -0.2, 1e-9);
+// Buy $ + Return %: return scaled by % (max |%| = 20)
+var pctBars = calc.pairBarFractions(pairItems, "dollars", "percent");
+approx(pctBars[0].purchase, 0.78662, 1e-4);
+approx(pctBars[0].gain, 15.91 / 20, 1e-4); approx(pctBars[1].gain, -1);
+// Buy Shares + Return % and $: buy by shares, return own scale
+var sharePct = calc.pairBarFractions(pairItems, "shares", "percent");
+approx(sharePct[1].purchase, 1); approx(sharePct[0].purchase, 18.0046 / 21.4395, 1e-6);
+approx(sharePct[0].gain, 15.91 / 20, 1e-4); approx(sharePct[1].gain, -1);
+var shareDollar = calc.pairBarFractions(pairItems, "shares", "dollars");
+approx(shareDollar[1].gain, -1); approx(shareDollar[0].gain, 125.13 / 200, 1e-6);
+// Scales for axis labels
+var sc = calc.pairPlotScales(pairItems, "dollars", "percent");
+approx(sc.buyScale, 1000); approx(sc.returnScale, 20); approx(sc.returnMax, 15.91, 1e-6); approx(sc.returnMin, -20);
+assert.strictEqual(sc.shared, false);
+assert.strictEqual(calc.pairPlotScales(pairItems, "dollars", "dollars").shared, true);
+// pct derived from gain/costBasis when pct missing; sold-out gain null -> 0
+approx(calc.pairBarFractions([{ cost: 500, shares: 5, gain: 50, costBasis: 500 }], "dollars", "percent")[0].gain, 1);
+approx(calc.pairBarFractions([{ cost: 500, shares: 5, gain: null }], "dollars", "percent")[0].gain, 0);
 
 live().then(function () {
   console.log("calc.test.js ok");

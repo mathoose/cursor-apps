@@ -3,6 +3,16 @@
   "entries": [
     {
       "date": "2026-12-15",
+      "title": "Stock Purchases v6",
+      "project": "stock-purchases",
+      "tags": ["app", "stock-purchases"],
+      "status": "v6",
+      "summary": "Plot clarity: two toggles Buy ($ spent|Shares) and Return (%|$ raw), axis/gridline labels in current units, per-pair value labels, plain Bought/Return legend, toggles persist.",
+      "link": "https://mathoose.github.io/cursor-apps/stock-purchases/",
+      "icon": "stock-purchases/app-icon.png"
+    },
+    {
+      "date": "2026-12-15",
       "title": "Stock Purchases v5",
       "project": "stock-purchases",
       "tags": ["app", "stock-purchases"],

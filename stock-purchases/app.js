@@ -3,6 +3,7 @@
 
   var STORAGE_KEY = "stock-purchases-v1";
   var QUOTE_KEY = "stock-purchases-quotes-v1";
+  var UI_KEY = "stock-purchases-ui-v1";
   var APP_ID = "stock-purchases";
   var EXPORT_FORMAT = "stock-purchases";
   var CACHE_MS = 6 * 60 * 60 * 1000;
@@ -17,7 +18,7 @@
   var data = { version: 1, hideDividends: false, purchases: [] };
   var quotes = {};
   var quoteErrors = {};
-  var ui = { loading: false, windowId: "all", hiddenSymbols: {}, editingId: null, formSide: "buy", barMode: "dollars", selectedLotId: null };
+  var ui = { loading: false, windowId: "all", hiddenSymbols: {}, editingId: null, formSide: "buy", buyMode: "dollars", returnMode: "percent", selectedLotId: null };
   var pendingName = "";
   var pickedSymbol = "";
   var deleteArmed = false;
@@ -165,6 +166,20 @@
     }
   }
 
+  function loadUiPrefs() {
+    try {
+      var parsed = JSON.parse(localStorage.getItem(UI_KEY) || "null");
+      if (parsed && typeof parsed === "object") {
+        if (parsed.buyMode === "shares" || parsed.buyMode === "dollars") ui.buyMode = parsed.buyMode;
+        if (parsed.returnMode === "percent" || parsed.returnMode === "dollars") ui.returnMode = parsed.returnMode;
+      }
+    } catch (e) { /* defaults stand */ }
+  }
+
+  function saveUiPrefs() {
+    try { localStorage.setItem(UI_KEY, JSON.stringify({ buyMode: ui.buyMode, returnMode: ui.returnMode })); } catch (e) {}
+  }
+
   function formatDate(key) {
     var ms = StockCalc.dateToUtcMs(key);
     if (!isFinite(ms)) return "";
@@ -221,6 +236,31 @@
 
   function formatShares(n) {
     return Number(n).toLocaleString("en-US", { maximumFractionDigits: 6 });
+  }
+
+  function compactMoney(n) {
+    if (!isNum(n)) return "—";
+    var a = Math.abs(n), sign = n < 0 ? "−" : "";
+    if (a >= 10000) return sign + "$" + (a / 1000).toFixed(a >= 100000 ? 0 : 1).replace(/\.0$/, "") + "k";
+    if (a >= 1000) return sign + "$" + (a / 1000).toFixed(2).replace(/0$/, "") + "k";
+    return sign + "$" + Math.round(a);
+  }
+
+  function signedCompactMoney(n) {
+    if (!isNum(n)) return "—";
+    return (n > 0 ? "+" : "") + compactMoney(n);
+  }
+
+  function buyLabel(it) {
+    return ui.buyMode === "shares"
+      ? formatShares(Math.round(it.shares * 100) / 100) + " sh"
+      : compactMoney(it.cost);
+  }
+
+  function returnLabel(it) {
+    if (it.gain == null) return it.ret && it.ret.soldOut ? "sold" : "";
+    if (ui.returnMode === "percent") return it.pct == null ? "" : (it.pct > 0 ? "+" : "") + (it.pct * 100).toFixed(1) + "%";
+    return signedCompactMoney(it.gain);
   }
 
   function symbolColor(symbol) {
@@ -505,6 +545,8 @@
           cost: StockCalc.cashAmount(lot),
           shares: info ? info.adjusted : Number(lot.shares) || 0,
           gain: ret ? ret.gain : null,
+          pct: ret ? ret.pct : null,
+          costBasis: ret ? ret.costBasis : null,
           currency: quoteCurrency(symbol),
         });
       });
@@ -516,65 +558,103 @@
     return items;
   }
 
+  function axisBuyText(v) {
+    return ui.buyMode === "shares" ? formatShares(Math.round(v * 10) / 10) + " sh" : compactMoney(v);
+  }
+
+  function axisReturnText(v) {
+    if (ui.returnMode === "percent") return (v > 0 ? "+" : "") + Math.round(v) + "%";
+    return signedCompactMoney(v);
+  }
+
   function renderPairChart() {
+    [["buyMode", ui.buyMode], ["returnMode", ui.returnMode]].forEach(function (pair) {
+      var btns = els[pair[0]].querySelectorAll("[data-mode]");
+      for (var i = 0; i < btns.length; i++) {
+        btns[i].setAttribute("aria-selected", btns[i].getAttribute("data-mode") === pair[1] ? "true" : "false");
+      }
+    });
     var items = purchaseItems();
-    var toggle = els.barMode.querySelectorAll("[data-mode]");
-    for (var i = 0; i < toggle.length; i++) {
-      toggle[i].setAttribute("aria-selected", toggle[i].getAttribute("data-mode") === ui.barMode ? "true" : "false");
-    }
     if (!items.length) {
       els.pairChart.innerHTML = '<p class="card-note">No purchases in this window.</p>';
+      els.pairAxis.innerHTML = "";
+      els.pairLegend.innerHTML = "";
       els.pairDetail.hidden = true;
       return;
     }
     if (!items.some(function (it) { return it.lot.id === ui.selectedLotId; })) {
       ui.selectedLotId = items[items.length - 1].lot.id;
     }
-    var fracs = StockCalc.pairBarFractions(items, ui.barMode);
-    var UP = 132;
+    var fracs = StockCalc.pairBarFractions(items, ui.buyMode, ui.returnMode);
+    var scales = StockCalc.pairPlotScales(items, ui.buyMode, ui.returnMode);
+    var UP = 124;
     var downFrac = 0;
     fracs.forEach(function (f) { if (-f.gain > downFrac) downFrac = -f.gain; });
     var DOWN = Math.max(14, Math.ceil(downFrac * UP));
-    var html = '<div class="pair-plot" style="height:' + (UP + DOWN + 30) + 'px">';
-    html += '<div class="pair-zero" style="top:' + UP + 'px"></div>';
+    var plotH = UP + DOWN;
+    // Gridlines: buy scale top + half, zero baseline, return floor.
+    var grid = '<div class="pair-grid" style="top:0"></div>' +
+      '<div class="pair-grid" style="top:' + Math.round(UP / 2) + 'px"></div>' +
+      '<div class="pair-zero" style="top:' + UP + 'px"></div>';
+    if (DOWN > 20) grid += '<div class="pair-grid" style="top:' + plotH + 'px"></div>';
+    var html = '<div class="pair-plot" style="height:' + (plotH + 42) + 'px">' + grid;
     items.forEach(function (it, idx) {
       var f = fracs[idx];
       var pH = Math.max(2, Math.round(f.purchase * UP));
       var gH = Math.round(Math.abs(f.gain) * UP);
       var gainClass = it.gain > 0 ? "up" : it.gain < 0 ? "down" : "flat";
-      var pct = it.ret && it.ret.pct != null ? formatPct(it.ret.gain, it.ret.costBasis) : (it.ret && it.ret.soldOut ? "sold" : "");
       html += '<button type="button" class="pair' + (it.lot.id === ui.selectedLotId ? " sel" : "") + '" data-lot="' + escapeHtml(it.lot.id) + '" aria-label="' +
-        escapeHtml(it.lot.symbol + " " + formatDate(it.lot.date)) + '">';
-      html += '<span class="pair-bars" style="height:' + (UP + DOWN) + 'px">';
+        escapeHtml(it.lot.symbol + " " + formatDate(it.lot.date) + ", bought " + buyLabel(it) + ", return " + returnLabel(it)) + '">';
+      html += '<span class="pair-bars" style="height:' + plotH + 'px">';
       html += '<i class="bar-buy" style="height:' + pH + 'px;bottom:' + DOWN + 'px;background:' + symbolColor(it.lot.symbol) + '"></i>';
       if (it.gain != null && gH > 0) {
         html += '<i class="bar-ret ' + gainClass + '" style="height:' + gH + 'px;' +
           (it.gain >= 0 ? "bottom:" + DOWN + "px" : "top:" + UP + "px") + '"></i>';
       }
       html += "</span>";
-      html += '<span class="pair-pct ' + gainClass + '">' + escapeHtml(pct) + "</span>";
+      html += '<span class="pair-buy-val">' + escapeHtml(buyLabel(it)) + "</span>";
+      html += '<span class="pair-pct ' + gainClass + '">' + escapeHtml(returnLabel(it)) + "</span>";
       html += '<span class="pair-date">' + escapeHtml(formatAxisDate(it.lot.date, items[0].lot.date, items[items.length - 1].lot.date)) + "</span>";
       html += "</button>";
     });
     html += "</div>";
     els.pairChart.innerHTML = html;
+    // Fixed axis gutter: buy units (top/half), return units (max/0/min).
+    var axis = '<div class="pair-axis-inner" style="height:' + plotH + 'px">';
+    axis += '<span class="ax buy" style="top:0">' + escapeHtml(axisBuyText(scales.buyScale)) + "</span>";
+    axis += '<span class="ax buy" style="top:' + Math.round(UP / 2) + 'px">' + escapeHtml(axisBuyText(scales.buyScale / 2)) + "</span>";
+    if (!scales.shared && scales.returnMax > 0) {
+      var retTop = UP - Math.round((scales.returnMax / scales.returnScale) * UP);
+      axis += '<span class="ax up" style="top:' + retTop + 'px">' + escapeHtml(axisReturnText(scales.returnMax)) + "</span>";
+    }
+    axis += '<span class="ax" style="top:' + UP + 'px">0</span>';
+    if (scales.returnMin < 0 && DOWN > 20) {
+      axis += '<span class="ax down" style="top:' + plotH + 'px">' + escapeHtml(axisReturnText(scales.returnMin)) + "</span>";
+    }
+    axis += "</div>";
+    els.pairAxis.innerHTML = axis;
     var sel = items.filter(function (it) { return it.lot.id === ui.selectedLotId; })[0];
     if (sel) {
       var lot = sel.lot, ret = sel.ret;
       var nowText = !ret ? "—" : ret.soldOut ? "sold" : ret.value == null ? "waiting for price" : money(ret.value, sel.currency);
       var retText = ret && ret.gain != null
         ? signedMoney(ret.gain, sel.currency) + " (" + formatPct(ret.gain, ret.costBasis) + ")" : "—";
+      var gainCls = ret && ret.gain > 0 ? "up" : ret && ret.gain < 0 ? "down" : "";
+      els.pairLegend.innerHTML =
+        '<span><i style="background:' + symbolColor(lot.symbol) + '"></i>Bought ' + escapeHtml(ui.buyMode === "shares" ? formatShares(lot.shares) + " shares" : money(sel.cost, sel.currency)) + "</span>" +
+        '<span class="' + gainCls + '"><i class="ret-swatch ' + gainCls + '"></i>Return ' + escapeHtml(returnLabel(sel) || "—") + "</span>";
       els.pairDetail.hidden = false;
       els.pairDetail.innerHTML =
         "<strong>" + escapeHtml(lot.symbol + " · " + formatDate(lot.date)) + "</strong>" +
-        "<span>" + escapeHtml(formatShares(lot.shares) + " @ " + money(lot.price, sel.currency)) + "</span>" +
-        "<span>bought " + escapeHtml(money(sel.cost, sel.currency)) + "</span>" +
-        "<span>now " + escapeHtml(nowText) + '</span>' +
-        '<span class="' + (ret && ret.gain > 0 ? "up" : ret && ret.gain < 0 ? "down" : "") + '">' + escapeHtml(retText) + "</span>";
-    } else els.pairDetail.hidden = true;
-    els.pairNote.textContent = ui.barMode === "dollars"
-      ? "Tall bar = $ bought · next bar = return now, same $ scale. Tap a pair."
-      : "Tall bar = shares bought · next bar = $ return now (own scale). Tap a pair.";
+        "<span>spent " + escapeHtml(money(sel.cost, sel.currency)) + "</span>" +
+        "<span>" + escapeHtml(formatShares(lot.shares) + " shares @ " + money(lot.price, sel.currency)) + "</span>" +
+        "<span>now " + escapeHtml(nowText) + "</span>" +
+        '<span class="' + gainCls + '">return ' + escapeHtml(retText) + "</span>";
+    } else { els.pairDetail.hidden = true; els.pairLegend.innerHTML = ""; }
+    els.pairNote.textContent =
+      "Left bar = " + (ui.buyMode === "shares" ? "shares bought" : "$ spent") +
+      " · right bar = return " + (ui.returnMode === "percent" ? "%" : "$") +
+      (scales.shared ? " (same $ scale)" : "") + ". Tap a pair.";
   }
 
   function renderLots() {
@@ -1391,11 +1471,14 @@
       else ui.hiddenSymbols[symbol] = true;
       render();
     });
-    els.barMode.addEventListener("click", function (event) {
-      var button = event.target.closest("[data-mode]");
-      if (!button) return;
-      ui.barMode = button.getAttribute("data-mode");
-      renderPairChart();
+    [["buyMode", "buyMode"], ["returnMode", "returnMode"]].forEach(function (pair) {
+      els[pair[0]].addEventListener("click", function (event) {
+        var button = event.target.closest("[data-mode]");
+        if (!button) return;
+        ui[pair[1]] = button.getAttribute("data-mode");
+        saveUiPrefs();
+        renderPairChart();
+      });
     });
     els.pairChart.addEventListener("click", function (event) {
       var button = event.target.closest("[data-lot]");
@@ -1446,7 +1529,7 @@
     [
       "status", "summary", "hideDividends", "windows", "symbolChips", "valueHint", "valueLegend",
       "valuePlot", "graphCanvas", "graphChartTouch", "graphChartOverlay", "graphChartTooltip",
-      "barMode", "pairChart", "pairDetail", "pairNote", "lotList", "emptyState", "addBtn", "emptyAddBtn",
+      "buyMode", "returnMode", "pairChart", "pairAxis", "pairLegend", "pairDetail", "pairNote", "lotList", "emptyState", "addBtn", "emptyAddBtn",
       "refreshBtn", "settingsBtn", "formOverlay", "formTitle", "symbolInput", "symbolName",
       "suggestions", "purchaseDate", "sharesInput", "priceInput", "noteInput", "priceHint",
       "saveBtn", "cancelBtn", "deleteBtn", "settingsOverlay", "exportJsonBtn", "importJsonFile",
@@ -1459,6 +1542,7 @@
     cacheEls();
     loadData();
     loadQuotes();
+    loadUiPrefs();
     bind();
     render();
     refreshQuotes(false);

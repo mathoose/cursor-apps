@@ -410,3 +410,25 @@ main { padding: 4px 8px 16px; }
 .other-activity { margin-top: 6px; }
 .other-activity summary { color: var(--dim); font-size: .8rem; cursor: pointer; min-height: 28px; }
 .btn, .icon-btn { border-radius: 6px; }
+
+/* v6 dual toggles + axis */
+.toggle-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.toggle-label { font-size: .78rem; color: var(--dim); font-weight: 650; }
+.mode-toggle button { padding: 0 10px; }
+.pair-legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 6px; font-size: .82rem; font-variant-numeric: tabular-nums; }
+.pair-legend i { display: inline-block; width: 10px; height: 10px; margin-right: 5px; }
+.pair-legend .ret-swatch.up { background: var(--up); }
+.pair-legend .ret-swatch.down { background: var(--down); }
+.pair-wrap { display: flex; align-items: flex-start; }
+.pair-axis { flex: 0 0 48px; position: relative; margin-top: 4px; }
+.pair-axis-inner { position: relative; }
+.pair-axis .ax { position: absolute; right: 5px; transform: translateY(-50%); font-size: .62rem; color: var(--dim); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pair-axis .ax.buy { color: var(--muted); }
+.pair-wrap .pair-scroll { flex: 1 1 auto; min-width: 0; }
+.pair-grid { position: absolute; left: 0; right: 0; border-top: 1px dashed rgba(167,243,208,.14); }
+.pair { width: 42px; }
+.pair-bars { width: 28px; }
+.bar-buy, .bar-ret { width: 12px; }
+.bar-ret { left: 15px; }
+.pair-buy-val { font-size: .62rem; line-height: 1.25; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pair-pct { font-size: .66rem; font-weight: 650; }
