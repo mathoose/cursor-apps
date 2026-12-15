@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-14",
+      "title": "Habit Journal v104: Month fix + press-hold N/A",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v104",
+      "summary": "Month labels fit their 96px column (fixed 36px rows, 2-line clamp, no overlap), help paragraph and add form removed from Month, thin category filters. Past empty cells grey, explicit no red-grey, skip/N/A grey hatched, future outline only in Month and Year grids. Press-hold N/A (stored -1) on Today/strip/Month cells, tap clears, streak and % skip it, popup does not nag, counter hold still subtracts with N/A in detail sheet.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "📓"
+    },
+    {
+      "date": "2026-12-14",
       "title": "Jot v13: select mode bulk close/delete/move",
       "project": "jot",
       "tags": [

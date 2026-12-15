@@ -5,8 +5,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v103"));
-assert.ok(html.includes('"v103 · Dec 14, 2026"'));
+assert.ok(html.includes("build: habit-journal-v104"));
+assert.ok(html.includes('"v104 · Dec 14, 2026"'));
 assert.ok(html.includes("tile-meta-days"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -32,10 +32,11 @@ const cellKey = (id, y, m, d) =>
 const getCellValue = (k) => (typeof state.cells[k] === "number" ? state.cells[k] : null);
 const isCellFilled = (h, v) => (h.type === "yesno" ? v >= 1 : v > 0);
 const isDayExcluded = () => false;
+const isNaDay = (h, y, m, d) => getCellValue(cellKey(h.id, y, m, d)) === -1;
 const { tileMetaForState, tileMeta } = new Function(
-  "state", "cellKey", "getCellValue", "isCellFilled", "isDayExcluded",
+  "state", "cellKey", "getCellValue", "isCellFilled", "isDayExcluded", "isNaDay",
   src + "; return { tileMetaForState, tileMeta };"
-)(state, cellKey, getCellValue, isCellFilled, isDayExcluded);
+)(state, cellKey, getCellValue, isCellFilled, isDayExcluded, isNaDay);
 
 // Fire tiers at boundaries 4/5/10/25/50
 const fires = (n) => (tileMetaForState(true, n, 0).text.match(/🔥/g) || []).length;
@@ -86,7 +87,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 4, "4 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v103"));
+assert.ok(html.includes("build: habit-journal-v104"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -121,7 +122,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v103") && html.includes('"v103 · Dec 14, 2026"'));
+assert.ok(html.includes("build: habit-journal-v104") && html.includes('"v104 · Dec 14, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 assert.ok(!html.includes('">Hide</button>'), "no Hide text button in month label");
 assert.ok(html.includes("👁️</button>"), "eye icon hide");
@@ -159,7 +160,7 @@ console.log("habit-journal v98 smoke ok");
 
 // v99: month labels flush/opaque/square, alternating category shades, no peek
 
-assert.ok(html.includes("build: habit-journal-v103") && html.includes('"v103 · Dec 14, 2026"'));
+assert.ok(html.includes("build: habit-journal-v104") && html.includes('"v104 · Dec 14, 2026"'));
 assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
 assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
@@ -178,7 +179,7 @@ for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + 
 console.log("habit-journal v99 smoke ok");
 
 // v101 GitHub-style grids
-assert.ok(html.includes("build: habit-journal-v103"));
+assert.ok(html.includes("build: habit-journal-v104"));
 assert.ok(!html.includes("#ff1a1a") && !html.includes("YEAR_HEAT_COLORS"), "no red heat scale");
 assert.ok(html.includes("grid-template-columns:26px repeat(31,minmax(0,1fr))"), "year 12x31 fits width");
 assert.ok(html.includes('"96px repeat(" + dim + ",minmax(0,1fr))"'), "month all days fit, no h-scroll");
@@ -299,3 +300,119 @@ console.log("habit-journal smoke ok");
   assert.deepEqual(merged.todayLayout, layout, "merge keeps incoming layout");
   console.log("todayLayout export round-trip ok");
 }
+
+// v104 Month fix + press-hold N/A
+assert.ok(html.includes("build: habit-journal-v104") && html.includes('"v104 · Dec 14, 2026"'));
+assert.ok(!html.includes("renderMonthAddBarHtml") && !html.includes("monthNewHabitName"), "no add form on Month");
+assert.ok(!html.includes("Hold ≡ to drag habits"), "no long help paragraph on Month");
+assert.ok(html.includes('class="month-hint"') && html.includes("Hold a cell = N/A"), "tiny month hint");
+assert.ok(html.includes(".month-grid .habit-label{position:relative;left:auto;z-index:2;width:auto;min-width:0;max-width:none;height:36px"), "label fits 96px column, fixed 36px row");
+assert.ok(html.includes("#panelMonth .category-filters .chip{min-height:26px"), "thin category filter row");
+assert.ok(html.includes("grid-template-rows:16px;grid-auto-rows:36px"), "thin day header + fixed rows");
+assert.ok(html.includes("🔥") && html.includes("streak + \"d</span>\""), "compact streak in label");
+// geometry: main pad 10, card margin -6 => grid W-8; label 96 + 31 cells + 32x1px gaps
+for (const W of [390, 320]) {
+  const cell = (W - 8 - 96 - 32) / 31;
+  assert.ok(cell > 5.5, `month square cell fits ${W}: ${cell.toFixed(2)}`);
+  const nameW = 96 - 6 - 2 - 15 - 15 - 2; // padding + expand + eye + gaps
+  assert.equal(nameW, 56);
+  assert.ok("Vitamins".length * 5.3 < nameW, "Vitamins fits one line @" + W);
+  const perLine = Math.floor(nameW / 5.3);
+  assert.ok("Remember wedding".length <= perLine * 2, "long name fits 2-line clamp @" + W);
+  assert.ok("Push-ups(5)".length <= perLine * 2, "counter label fits clamp @" + W);
+}
+// cell states: empty grey, no red-grey, na/skip hatched, future outline, logged shade
+{
+  const seg = html.slice(html.indexOf("function isNaValue"), html.indexOf("function toggleNaCell"));
+  const cells = {};
+  const api = new Function("NA_VALUE", "YESNO_PROGRESS", "layoutMode", "isDayExcluded", "getCellValue", "cellKey", "isCellFilled", "yearHeatColor",
+    seg + "; return { isNaValue, isNaDay, cellStateKind, cellHeatStyle };")(
+    -1, 2, "modern", (h) => !!h.skip, (k) => (typeof cells[k] === "number" ? cells[k] : null),
+    (id, y, m, d) => id + "-" + y + "-" + (m + 1) + "-" + d,
+    (h, v) => v != null && v !== -1 && (h.type === "yesno" ? v >= 1 : v > 0),
+    () => "rgb(1,2,3)");
+  const yn = { id: "a", type: "yesno" };
+  assert.equal(api.cellStateKind(yn, null, 2020, 0, 1), "empty");
+  assert.equal(api.cellStateKind(yn, 0, 2020, 0, 1), "no");
+  assert.equal(api.cellStateKind(yn, -1, 2020, 0, 1), "na");
+  assert.equal(api.cellStateKind({ id: "a", type: "yesno", skip: true }, 1, 2020, 0, 1), "skip");
+  assert.equal(api.cellStateKind(yn, 1, 2020, 0, 1), "logged");
+  assert.equal(api.cellStateKind(yn, 2, 2020, 0, 1), "progress");
+  const fut = new Date(Date.now() + 864e5 * 30);
+  assert.equal(api.cellStateKind(yn, null, fut.getFullYear(), fut.getMonth(), fut.getDate()), "future");
+  assert.ok(api.cellHeatStyle(yn, null, 2020, 0, 1).includes("#3a3f4d"), "past empty grey");
+  assert.ok(api.cellHeatStyle(yn, 0, 2020, 0, 1).includes("#5b3a42"), "explicit no red-grey distinct");
+  assert.ok(api.cellHeatStyle(yn, -1, 2020, 0, 1).includes("repeating-linear-gradient"), "N/A hatched");
+  assert.ok(api.cellHeatStyle({ id: "a", type: "yesno", skip: true }, null, 2020, 0, 1).includes("repeating-linear-gradient"), "skip same hatch");
+  assert.ok(api.cellHeatStyle(yn, null, fut.getFullYear(), fut.getMonth(), fut.getDate()).includes("transparent"), "future outline only");
+  assert.notEqual(api.cellHeatStyle(yn, null, 2020, 0, 1), api.cellHeatStyle(yn, 0, 2020, 0, 1), "empty != no");
+}
+// streak skips N/A (incl. N/A today), popup no nag, % excludes N/A
+{
+  const key = (id, dt) => id + "-" + dt.getFullYear() + "-" + String(dt.getMonth() + 1).padStart(2, "0") + "-" + String(dt.getDate()).padStart(2, "0");
+  const day = (n) => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - n); return d; };
+  const st = { habits: [{ id: "a", type: "yesno", dailyWhen: "morning" }, { id: "b", type: "counter", dailyWhen: "morning" }, { id: "c", type: "yesno", dailyWhen: "morning" }], cells: {} };
+  st.cells[key("a", day(0))] = 1; st.cells[key("a", day(1))] = -1; st.cells[key("a", day(2))] = 1; st.cells[key("a", day(3))] = 0;
+  const getCellValue = (k) => (typeof st.cells[k] === "number" ? st.cells[k] : null);
+  const cellKey = (id, y, m, d) => id + "-" + y + "-" + String(m + 1).padStart(2, "0") + "-" + String(d).padStart(2, "0");
+  const isNaDay = (h, y, m, d) => getCellValue(cellKey(h.id, y, m, d)) === -1;
+  const isCellFilled = (h, v) => v != null && v !== -1 && (h.type === "yesno" ? v >= 1 : v > 0);
+  const streakSrc = html.slice(html.indexOf("function habitStreak"), html.indexOf("function habitFilledDayCount"));
+  const habitStreak = new Function("isDayExcluded", "isNaDay", "getCellValue", "cellKey", "isCellFilled",
+    streakSrc + "; return habitStreak;")(() => false, isNaDay, getCellValue, cellKey, isCellFilled);
+  assert.equal(habitStreak(st.habits[0]), 2, "streak skips N/A gap");
+  st.cells[key("a", day(0))] = -1; st.cells[key("a", day(1))] = 1;
+  assert.equal(habitStreak(st.habits[0]), 2, "N/A today does not zero streak");
+  // popup: N/A yes/no + counter do not nag, open does
+  st.cells[key("b", day(0))] = -1;
+  const unfSrc = html.slice(html.indexOf("function getUnfinishedDailyHabits"), html.indexOf("function recordAppOpen"));
+  const now = new Date();
+  const unf = new Function("state", "normalizeDailyWhen", "getActualTodayParts", "isDayExcluded", "isNaDay", "isDailyHabitHiddenToday", "getCellValue", "cellKey", "isCellFilled",
+    unfSrc + "; return getUnfinishedDailyHabits;")(st, (w) => w, () => ({ y: now.getFullYear(), m: now.getMonth(), d: now.getDate() }),
+    () => false, isNaDay, () => false, getCellValue, cellKey, isCellFilled);
+  assert.deepEqual(unf("morning").map((h) => h.id), ["c"], "popup only open habit, N/A no nag");
+  // % excludes N/A: 4-day range, 2 done, 1 N/A, 1 empty => 2/3 = 67%
+  const pctCells = {};
+  const pkey = (n) => key("a", day(n));
+  pctCells[pkey(0)] = 1; pctCells[pkey(1)] = 1; pctCells[pkey(2)] = -1;
+  const pctGet = (k) => (typeof pctCells[k] === "number" ? pctCells[k] : null);
+  const pctNa = (h, y, m, d) => pctGet(cellKey(h.id, y, m, d)) === -1;
+  const statsSrc = html.slice(html.indexOf("function enumerateEligibleDays"), html.indexOf("function getStatsWindowEndDay"));
+  const stats = new Function("isDayExcluded", "isNaDay", "getCellValue", "cellKey", "getHabitStatsRangeStart", "getYearStatsRangeEnd", "WEEKDAY_SHORT", "YESNO_PROGRESS",
+    statsSrc + "; return buildYesNoHabitStats;")(() => false, pctNa, pctGet, cellKey,
+    () => day(3), () => day(0), ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"], 2);
+  const r = stats({ id: "a", type: "yesno", excludeDays: [] });
+  assert.equal(r.total, 3, "N/A out of denominator");
+  assert.equal(r.pct, 67, "% excludes N/A");
+}
+// hold wiring + tap clears + edit-sheet N/A
+assert.ok(html.includes("function attachCellHold") && html.includes("}, 450)"), "450ms hold");
+assert.ok(html.includes("if (inGrid || !btn.dataset.counter) toggleNaCell"), "Month/detail hold = N/A any type");
+assert.ok(html.includes("// counter hold = subtract; yes/no, number, time hold = N/A"), "today counter conflict resolved");
+assert.ok(html.includes("tap clears N/A, any type"), "tap clears N/A");
+assert.ok(html.includes('id="habitEditNa"') && html.includes("N/A today (streak skips)"), "detail sheet N/A button");
+assert.ok(html.includes("hold = N/A"), "tiny strip hint");
+// export/import carries -1 cells
+{
+  const backupSrc = fs.readFileSync(new URL("../../apps-backup.js", import.meta.url), "utf8");
+  const store = {};
+  const localStorage = {
+    getItem: (k) => (k in store ? store[k] : null),
+    setItem: (k, v) => { store[k] = String(v); },
+    removeItem: (k) => { delete store[k]; },
+    key: (i) => Object.keys(store)[i] ?? null,
+    get length() { return Object.keys(store).length; },
+  };
+  store["habit-journal-v2"] = JSON.stringify({ version: 2, habits: [{ id: "h1", name: "Vitamins", type: "yesno" }], cells: { "h1-2026-12-13": -1, "h1-2026-12-12": 1 } });
+  const g = { localStorage };
+  new Function("window", "global", "localStorage", backupSrc)(g, g, localStorage);
+  const reg = g.AppsBackup.APP_REGISTRY["habit-journal"];
+  const slice = reg.readSlice();
+  assert.equal(slice.cells["h1-2026-12-13"], -1, "export keeps N/A");
+  delete store["habit-journal-v2"];
+  assert.ok(reg.writeSlice(slice), "import writes");
+  assert.equal(JSON.parse(store["habit-journal-v2"]).cells["h1-2026-12-13"], -1, "import restores N/A");
+  const merged = reg.mergeSlice({ habits: [{ id: "h1" }], cells: {} }, slice);
+  assert.equal(merged.cells["h1-2026-12-13"], -1, "merge keeps N/A");
+}
+console.log("habit-journal v104 smoke ok");

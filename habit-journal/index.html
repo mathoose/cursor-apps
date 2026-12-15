@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v103 -->
+  <!-- build: habit-journal-v104 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3627,6 +3627,27 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
 .gh-day-row .gh-val{font-weight:800;font-size:.85rem}
 .gh-month-head{font-weight:800;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;margin:10px 0 3px;opacity:.8}
 .month-expand-btn{background:transparent!important;border:0!important;padding:0 1px!important;font-size:.72rem;cursor:pointer;color:inherit}
+
+/* v104 Month fix: label fits its 96px column, no overlap; N/A + grey states */
+#panelMonth .category-filters{gap:3px;padding:2px 0 4px}
+#panelMonth .category-filters .chip{min-height:26px!important;padding:2px 8px!important;font-size:.72rem}
+#panelMonth .category-filters .chip-pack{padding:0 1px}
+#panelMonth .category-filters .cat-nudge{min-width:14px;min-height:24px!important;padding:0!important;font-size:.8rem}
+#panelMonth .month-hint{font-size:.6rem;color:var(--muted);margin:0 0 3px;line-height:1.25}
+.month-grid{grid-template-rows:16px;grid-auto-rows:36px;gap:1px}
+.month-grid .corner{width:auto;min-width:0;max-width:none;position:relative;left:auto}
+.month-grid .habit-label{position:relative;left:auto;z-index:2;width:auto;min-width:0;max-width:none;height:36px;min-height:36px;max-height:36px;margin-right:0;padding:2px 2px 2px 6px;overflow:hidden}
+.month-grid .habit-label-row,.month-grid .habit-label-text,.month-grid .habit-label-name-row{height:100%;min-width:0;width:100%}
+.month-grid .habit-label-name-row{gap:1px}
+.month-grid .habit-label-edit{flex:1 1 auto;min-width:0;font-size:.66rem;line-height:1.12;max-height:calc(2 * 1.12em);overflow-wrap:break-word;word-break:normal}
+.month-grid .habit-label-streak{font-size:.54rem;white-space:nowrap;color:#ff8a3d}
+.month-grid .month-expand-btn,.month-grid .habit-label-hide-btn{flex:0 0 auto;min-width:15px;min-height:18px!important;height:18px;padding:0!important;font-size:.58rem;line-height:1;background:transparent!important;border:0!important}
+.month-grid .day-head{height:16px;min-width:0;justify-content:flex-end;padding:0}
+.cell-na{background:repeating-linear-gradient(45deg,#3a3f4d 0 4px,#262a36 4px 8px)!important;color:#c7ccd8!important;border:1px dashed rgba(255,255,255,.35)!important}
+body:not(.layout-modern) .cell-na{background:repeating-linear-gradient(45deg,#cfc9bd 0 4px,#b8b1a2 4px 8px)!important;color:#4a4438!important;border-color:rgba(44,36,25,.35)!important}
+.gh-cell.cell-na,.gh-cell.cell-skip{border:0!important}
+#panelToday .daily-strip-hint{font-size:.5625rem;color:var(--muted);white-space:nowrap}
+.habit-edit-na{margin-top:4px}
 </style>
 </head>
 <body class="habit-journal">
@@ -3699,6 +3720,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       <label class="habit-edit-field" id="habitEditTodayWrap">
         <span id="habitEditTodayLabel">Today</span>
         <input type="number" id="habitEditToday" step="any" inputmode="decimal" placeholder="empty = clear" />
+        <button type="button" class="habit-hide-btn habit-edit-na" id="habitEditNa" aria-pressed="false">– N/A today (streak skips)</button>
       </label>
       <div class="habit-edit-field" id="habitEditSparkWrap">
         <span>Last 14 days</span>
@@ -3936,7 +3958,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v103 · Dec 14, 2026";
+  let habitJournalVersionText = "v104 · Dec 14, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -3944,6 +3966,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   const WEEKDAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
   const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const YESNO_PROGRESS = 2;
+  const NA_VALUE = -1; // press-hold N/A: streak/% skip, popup no nag
   const DEFAULT_CATEGORIES = [
     { id: "general", label: "General" },
     { id: "health", label: "Health" },
@@ -4568,6 +4591,70 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     return days.indexOf(weekdayIndex(y, m, d)) >= 0;
   }
 
+  function isNaValue(value) { return value === NA_VALUE; }
+  function isNaDay(habit, y, m, d) {
+    return !!habit && isNaValue(getCellValue(cellKey(habit.id, y, m, d)));
+  }
+  // One state decision for Month + Year grids.
+  function cellStateKind(habit, value, y, m, d) {
+    if (isDayExcluded(habit, y, m, d)) return "skip";
+    if (isNaValue(value)) return "na";
+    const day = new Date(y, m, d); day.setHours(0, 0, 0, 0);
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    if (day > today) return "future";
+    if (habit.type === "yesno" && value === 0) return "no";
+    if (habit.type === "yesno" && value === YESNO_PROGRESS) return "progress";
+    if (isCellFilled(habit, value)) return "logged";
+    return "empty"; // past unlogged: grey, not a blank "no"
+  }
+  function cellHeatStyle(habit, value, y, m, d) {
+    const kind = cellStateKind(habit, value, y, m, d);
+    const modern = layoutMode === "modern";
+    if (kind === "skip" || kind === "na")
+      return modern
+        ? "background:repeating-linear-gradient(45deg,#3a3f4d 0 4px,#262a36 4px 8px)"
+        : "background:repeating-linear-gradient(45deg,#cfc9bd 0 4px,#b8b1a2 4px 8px)";
+    if (kind === "future")
+      return "background:transparent;box-shadow:inset 0 0 0 1px " + (modern ? "rgba(255,255,255,.14)" : "rgba(44,36,25,.18)");
+    if (kind === "no") return "background:" + (modern ? "#5b3a42" : "#c9a7a7");
+    if (kind === "empty") return "background:" + (modern ? "#3a3f4d" : "#cfc9bd");
+    if (kind === "progress") return "background:" + (modern ? "#c9a227" : "#f5d76e");
+    return "background:" + yearHeatColor(habit, value);
+  }
+  function toggleNaCell(habitId, y, m, d) {
+    const habit = state.habits.find(function (h) { return h.id === habitId; });
+    if (!habit || isDayExcluded(habit, y, m, d)) return;
+    const key = cellKey(habitId, y, m, d);
+    const oldValue = getCellValue(key);
+    if (isNaValue(oldValue)) delete state.cells[key];
+    else state.cells[key] = NA_VALUE;
+    logHabitChange(habitId, "cell", {
+      date: key.slice(habitId.length + 1),
+      oldValue: oldValue,
+      newValue: getCellValue(key),
+    });
+    afterCellChange(habitId, y, m, d);
+    toast(isNaValue(oldValue) ? "N/A cleared" : "N/A — streak skips this day");
+    if (navigator.vibrate) navigator.vibrate(10);
+  }
+  // Press-hold ~450ms; movement cancels (side-scroll strip), click suppressed.
+  function attachCellHold(btn, action) {
+    let timer = null, sx = 0, sy = 0;
+    function clear() { if (timer) { clearTimeout(timer); timer = null; } }
+    btn.addEventListener("pointerdown", function (e) {
+      if (e.button != null && e.button !== 0) return;
+      btn._held = false; sx = e.clientX; sy = e.clientY; clear();
+      timer = setTimeout(function () { timer = null; btn._held = true; action(); }, 450);
+    });
+    btn.addEventListener("pointermove", function (e) {
+      if (timer && (Math.abs(e.clientX - sx) > 12 || Math.abs(e.clientY - sy) > 12)) clear();
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+      btn.addEventListener(ev, clear);
+    });
+    btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+  }
+
   function parseCellKeyDate(key) {
     const parts = String(key || "").split("-");
     if (parts.length < 4) return null;
@@ -5043,6 +5130,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       if (h.hidden) return false;
       if (normalizeDailyWhen(h.dailyWhen) !== want) return false;
       if (isDayExcluded(h, parts.y, parts.m, parts.d)) return false;
+      if (isNaDay(h, parts.y, parts.m, parts.d)) return false;
       if (isDailyHabitHiddenToday(h)) return false;
       const val = getCellValue(cellKey(h.id, parts.y, parts.m, parts.d));
       if (h.type === "yesno") return val === null || val === undefined;
@@ -5094,29 +5182,19 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       };
     });
     list.querySelectorAll(".cell[data-key]").forEach(function (btn) {
-      let holdTimer = null;
-      let held = false;
       btn.onclick = function () {
-        if (held) { held = false; return; }
+        if (btn._held) { btn._held = false; return; }
         if (btn.disabled || btn.classList.contains("cell-blocked")) return;
         const p = btn.dataset.key.split("|");
         tapCellToday(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
       };
-      if (btn.dataset.counter) {
-        btn.addEventListener(
-          "touchstart",
-          function () {
-            held = false;
-            holdTimer = setTimeout(function () {
-              held = true;
-              const p = btn.dataset.key.split("|");
-              decrementCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
-            }, 450);
-          },
-          { passive: true }
-        );
-        btn.addEventListener("touchend", function () { clearTimeout(holdTimer); });
-        btn.addEventListener("touchcancel", function () { clearTimeout(holdTimer); });
+      if (!btn.disabled) {
+        attachCellHold(btn, function () {
+          const p = btn.dataset.key.split("|");
+          if (btn.dataset.counter) decrementCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
+          else toggleNaCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
+          refreshDailyPrompt();
+        });
       }
     });
   }
@@ -5448,42 +5526,6 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     return clampTimeStepSeconds(total || DEFAULT_TIME_STEP_SEC);
   }
 
-  function renderMonthAddBarHtml() {
-    let html = '<div class="month-add-bar add-habit-row add-habit-row-top" style="flex-wrap:wrap">';
-    html += '<input type="text" id="monthNewHabitName" placeholder="New habit name" maxlength="40" />';
-    html += '<select id="monthNewHabitCategory" aria-label="Category">';
-    state.categories.forEach(function (cat) {
-      const selected =
-        state.categoryFilter !== "all"
-          ? state.categoryFilter === cat.id
-          : cat.id === "general";
-      html +=
-        '<option value="' +
-        cat.id +
-        '"' +
-        (selected ? " selected" : "") +
-        ">" +
-        escapeHtml(cat.label) +
-        "</option>";
-    });
-    html += "</select>";
-    html += renderHabitTypeSelectHtml("monthNewHabitType", "counter");
-    html += renderDailyWhenSelectHtml("monthNewHabitDailyWhen", "");
-    html +=
-      '<span class="add-habit-step-fields" id="monthCounterStepWrap">' +
-      '<input type="number" id="monthNewHabitStep" min="1" max="' +
-      MAX_STEP +
-      '" value="1" aria-label="+ per tap" title="+ per tap" /></span>';
-    html +=
-      '<span class="add-habit-step-fields" id="monthTimeStepWrap" hidden>' +
-      renderTimeStepFieldsHtml("monthNewHabitStepMin", "monthNewHabitStepSec", DEFAULT_TIME_STEP_SEC) +
-      "</span>";
-    html +=
-      '<button type="button" class="btn btn-primary month-add-plus-btn" id="monthAddHabit" aria-label="Add habit">+</button>';
-    html += "</div>";
-    return html;
-  }
-
   function monthLabelShade(accent, alt, modern) {
     const hex = normalizeHexColor(accent, "#94a3b8");
     const base = modern ? [26, 29, 41] : [255, 255, 255];
@@ -5515,7 +5557,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       '<button type="button" class="habit-label-edit" data-habit-edit="' +
       escapeHtml(habit.id) + '" aria-label="Edit ' + escapeHtml(habit.name) + '">' +
       habitMonthLabelHtml(habit) +
-      (streak > 0 ? ' <span class="habit-label-streak">' + streak + " day" + (streak === 1 ? "" : "s") + "</span>" : "") +
+      (streak > 0 ? ' <span class="habit-label-streak">🔥' + streak + "d</span>" : "") +
       "</button>";
     html +=
       '<button type="button" class="month-expand-btn" data-month-expand="' +
@@ -5551,47 +5593,6 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     });
     html += "</div></div>";
     return html;
-  }
-
-  function bindMonthAddHabit(root) {
-    const btn = root.querySelector("#monthAddHabit");
-    if (!btn) return;
-    const inp = root.querySelector("#monthNewHabitName");
-    const catEl = root.querySelector("#monthNewHabitCategory");
-    const typeEl = root.querySelector("#monthNewHabitType");
-    const stepEl = root.querySelector("#monthNewHabitStep");
-    const stepMinEl = root.querySelector("#monthNewHabitStepMin");
-    const stepSecEl = root.querySelector("#monthNewHabitStepSec");
-    bindHabitTypeStepFields(
-      typeEl,
-      root.querySelector("#monthCounterStepWrap"),
-      root.querySelector("#monthTimeStepWrap")
-    );
-    function addMonthHabit() {
-      const cat = catEl ? normalizeCategory(catEl.value) : "general";
-      const name = (inp && inp.value.trim()) || "New " + categoryLabel(cat) + " habit";
-      const type = typeEl ? typeEl.value : "counter";
-      let step = 1;
-      if (type === "counter") step = stepEl ? stepEl.value : 1;
-      const dailyEl = root.querySelector("#monthNewHabitDailyWhen");
-      if (!addHabitToState(name, cat, step, type, dailyEl ? dailyEl.value : "")) return;
-      if (inp) inp.value = "";
-      if (stepEl) stepEl.value = "1";
-      if (stepMinEl) stepMinEl.value = "1";
-      if (stepSecEl) stepSecEl.value = "0";
-      if (dailyEl) dailyEl.value = "";
-      toast("Added " + name);
-      render();
-    }
-    btn.onclick = addMonthHabit;
-    if (inp) {
-      inp.onkeydown = function (e) {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          addMonthHabit();
-        }
-      };
-    }
   }
 
   function bindMonthHabitEdit(root) {
@@ -5674,7 +5675,14 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     const todayVal = getCellValue(cellKey(habit.id, todayParts.y, todayParts.m, todayParts.d));
     if (todayInp) todayInp.value = todayVal == null ? "" : todayVal;
     const todayLab = document.getElementById("habitEditTodayLabel");
-    if (todayLab) todayLab.textContent = habit.type === "time" ? "Today (seconds)" : habit.type === "yesno" ? "Today (1=yes, 0=no, empty=clear)" : "Today";
+    if (todayLab) todayLab.textContent = habit.type === "time" ? "Today (seconds)" : habit.type === "yesno" ? "Today (1=yes, 0=no, −1=N/A, empty=clear)" : "Today (−1 = N/A)";
+    const naBtn = document.getElementById("habitEditNa");
+    if (naBtn) {
+      const isNa = isNaValue(todayVal);
+      naBtn.classList.toggle("on", isNa);
+      naBtn.setAttribute("aria-pressed", String(isNa));
+      naBtn.textContent = isNa ? "– N/A today ✓ (tap to clear)" : "– N/A today (streak skips)";
+    }
     renderHabitEditSpark(habit);
     renderHabitEditChangeLog(habitId);
     document.getElementById("habitEditSheet").hidden = false;
@@ -6031,9 +6039,11 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     const timeAttr = habit.type === "time" ? ' data-time="1"' : "";
     let text = disp.text;
     if (!text) text = "+";
-    const style = filled
-      ? "background:" + accent + ";border-color:transparent;color:#fff"
-      : "";
+    const style = isNaValue(value)
+      ? cellHeatStyle(habit, value, y, m, d) + ";color:#c7ccd8"
+      : filled
+        ? "background:" + accent + ";border-color:transparent;color:#fff"
+        : "";
     return (
       '<button type="button" class="year-habit-today-btn' +
       (filled ? " is-filled" : "") +
@@ -6126,45 +6136,19 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       };
     });
     root.querySelectorAll("[data-year-today]").forEach(function (btn) {
-      let holdTimer = null;
-      let held = false;
       btn.onclick = function (e) {
         e.stopPropagation();
-        if (held) {
-          held = false;
-          return;
-        }
+        if (btn._held) { btn._held = false; return; }
         if (btn.disabled) return;
         const p = btn.dataset.key.split("|");
         if (eraserMode) eraseCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
         else tapCellToday(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
       };
-      if (btn.dataset.counter && !eraserMode) {
-        btn.addEventListener(
-          "touchstart",
-          function (e) {
-            e.stopPropagation();
-            held = false;
-            holdTimer = setTimeout(function () {
-              held = true;
-              const p = btn.dataset.key.split("|");
-              decrementCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
-            }, 450);
-          },
-          { passive: true }
-        );
-        btn.addEventListener("touchend", function () {
-          clearTimeout(holdTimer);
-        });
-        btn.addEventListener("touchcancel", function () {
-          clearTimeout(holdTimer);
-        });
-        btn.addEventListener("contextmenu", function (e) {
-          e.preventDefault();
-          e.stopPropagation();
-          held = true;
+      if (!eraserMode && !btn.disabled) {
+        attachCellHold(btn, function () {
           const p = btn.dataset.key.split("|");
-          decrementCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
+          if (btn.dataset.counter) decrementCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
+          else toggleNaCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
         });
       }
     });
@@ -6443,7 +6427,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   }
 
   function yesnoChangeScore(value) {
-    if (value === null || value === undefined) return 0;
+    if (value === null || value === undefined || isNaValue(value)) return 0;
     if (value === 0) return 1;
     if (value === YESNO_PROGRESS) return 2;
     return 3;
@@ -6503,6 +6487,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
 
   function cellValueLabel(habit, value) {
     if (value === null || value === undefined) return "empty";
+    if (isNaValue(value)) return "N/A";
     if (habit.type === "yesno") {
       if (value === YESNO_PROGRESS) return "In progress";
       if (value >= 1) return "Yes";
@@ -6726,7 +6711,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   }
 
   function isCellFilled(habit, value) {
-    if (value === null || value === undefined) return false;
+    if (value === null || value === undefined || isNaValue(value)) return false;
     if (habit.type === "yesno") return value >= 1;
     if (habit.type === "number") return typeof value === "number" && value >= 0;
     return value > 0;
@@ -6740,7 +6725,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       const y = cursor.getFullYear();
       const m = cursor.getMonth();
       const d = cursor.getDate();
-      if (isDayExcluded(habit, y, m, d)) {
+      if (isDayExcluded(habit, y, m, d) || isNaDay(habit, y, m, d)) {
         cursor.setDate(cursor.getDate() - 1);
         continue;
       }
@@ -6796,7 +6781,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   }
 
   function valueToBucket(habit, value, high) {
-    if (value === null || value === undefined) return 0;
+    if (value === null || value === undefined || isNaValue(value)) return 0;
     if (habit.type === "yesno") {
       if (value === YESNO_PROGRESS) return 3;
       if (value >= 1) return 5;
@@ -6824,10 +6809,10 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   function cellStyle(habit, value, y, m, d) {
     const modern = layoutMode === "modern";
     const accent = habitAccentColor(habit);
-    if (habit.type === "yesno" && y != null && isDayExcluded(habit, y, m, d)) {
+    if ((habit.type === "yesno" && y != null && isDayExcluded(habit, y, m, d)) || isNaValue(value)) {
       return modern
-        ? "background:#2a2f3d;border-color:#3a4154;color:#6b7285"
-        : "background:#d8d4cc;border-color:#c8c4bc;color:#a89e94";
+        ? "background:repeating-linear-gradient(45deg,#3a3f4d 0 4px,#262a36 4px 8px);border-color:rgba(255,255,255,.35);color:#c7ccd8"
+        : "background:repeating-linear-gradient(45deg,#cfc9bd 0 4px,#b8b1a2 4px 8px);border-color:rgba(44,36,25,.35);color:#4a4438";
     }
     if (habit.type === "yesno") {
       if (value === YESNO_PROGRESS) {
@@ -6966,6 +6951,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
 
   function cellDisplay(habit, value) {
     if (value === null || value === undefined) return { text: "", cls: "" };
+    if (isNaValue(value)) return { text: "–", cls: "cell-na" };
     if (habit.type === "yesno") {
       if (value === YESNO_PROGRESS) return { text: "◐", cls: "cell-progress" };
       if (value >= 1) return { text: "✓", cls: "cell-yes" };
@@ -7082,7 +7068,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
         (excluded ? " is-skip" : "") +
         (isTodayColumn(y, mo, d) ? " is-today" : "");
       btn.disabled = excluded;
-      btn.style.background = excluded ? "" : yearHeatColor(habit, value);
+      btn.style.cssText = cellHeatStyle(habit, value, y, mo, d);
       btn.textContent = "";
       btn.setAttribute(
         "aria-label",
@@ -7091,10 +7077,13 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       return;
     }
     if (btn.classList.contains("gh-cell") || btn.classList.contains("gh-day-row")) {
-      const gv = isDayExcluded(habit, y, mo, d) ? null : getCellValue(cellKey(habit.id, y, mo, d));
-      if (btn.classList.contains("gh-cell")) btn.style.background = yearHeatColor(habit, gv);
-      else { const sw = btn.querySelector(".gh-swatch"); if (sw) sw.style.background = yearHeatColor(habit, gv);
-        const vv = btn.querySelector(".gh-val"); if (vv) vv.textContent = gv != null ? cellValueLabel(habit, gv) : "—"; }
+      const gv = getCellValue(cellKey(habit.id, y, mo, d));
+      const heat = cellHeatStyle(habit, gv, y, mo, d);
+      if (btn.classList.contains("gh-cell")) { btn.style.cssText = heat;
+        ["cell-skip","cell-na","cell-future","cell-no","cell-progress","cell-logged","cell-empty"].forEach(function (c) { btn.classList.remove(c); });
+        btn.classList.add("cell-" + cellStateKind(habit, gv, y, mo, d)); }
+      else { const sw = btn.querySelector(".gh-swatch"); if (sw) sw.style.cssText = heat;
+        const vv = btn.querySelector(".gh-val"); if (vv) vv.textContent = isDayExcluded(habit, y, mo, d) ? "skip" : gv != null ? cellValueLabel(habit, gv) : "—"; }
       return;
     }
     const yearShade = btn.classList.contains("cell-year-shade") ? " cell-year-shade" : "";
@@ -7246,7 +7235,10 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       const color = habit ? shadeToward(habitAccentColor(habit), YEAR_HEAT_AMTS[i], layoutMode === "modern") : shadeToward("#94a3b8", YEAR_HEAT_AMTS[i], layoutMode === "modern");
       html += '<span class="year-cal-legend-item"><span class="year-cal-legend-swatch" style="background:' + color + '"></span></span>';
     });
-    html += '<span class="year-cal-legend-item">More</span></div>';
+    html += '<span class="year-cal-legend-item">More</span>';
+    html += '<span class="year-cal-legend-item"><span class="year-cal-legend-swatch" style="' + cellHeatStyle({ type: "yesno" }, null, 2000, 0, 1) + '"></span>empty</span>';
+    html += '<span class="year-cal-legend-item"><span class="year-cal-legend-swatch" style="' + cellHeatStyle({ type: "yesno" }, 0, 2000, 0, 1) + '"></span>no</span>';
+    html += '<span class="year-cal-legend-item"><span class="year-cal-legend-swatch" style="' + cellHeatStyle({ type: "yesno" }, NA_VALUE, 2000, 0, 1) + '"></span>N/A·skip</span></div>';
     return html;
   }
 
@@ -7259,10 +7251,10 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       for (let d = 1; d <= 31; d++) {
         if (d > dim) { html += '<span class="gh-cell" aria-hidden="true"></span>'; continue; }
         const excluded = isDayExcluded(habit, year, m, d);
-        const value = excluded ? null : getCellValue(cellKey(habit.id, year, m, d));
+        const value = getCellValue(cellKey(habit.id, year, m, d));
         const today = isTodayColumn(year, m, d);
-        const bg = excluded ? "transparent" : yearHeatColor(habit, value);
-        html += '<span class="gh-cell" title="' + MONTHS_FULL[m] + " " + d + (value != null ? ": " + escapeHtml(cellValueLabel(habit, value)) : "") + '" style="background:' + bg + (today ? ";outline:2px solid #f59e0b;outline-offset:-2px" : "") + '"></span>';
+        const kind = cellStateKind(habit, value, year, m, d);
+        html += '<span class="gh-cell cell-' + kind + '" title="' + MONTHS_FULL[m] + " " + d + (excluded ? ": skip" : value != null ? ": " + escapeHtml(cellValueLabel(habit, value)) : "") + '" style="' + cellHeatStyle(habit, value, year, m, d) + (today ? ";outline:2px solid #f59e0b;outline-offset:-2px" : "") + '"></span>';
       }
     }
     return html + "</div>";
@@ -7340,7 +7332,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
           '<span class="year-week-cell' +
           todayCls +
           '" style="' +
-          cellStyle(habit, value, y, m, d) +
+          cellHeatStyle(habit, value, y, m, d) +
           '"></span>';
       }
     });
@@ -7355,12 +7347,12 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       const dim = daysInMonth(state.year, m);
       for (let d = 1; d <= dim; d++) {
         const excluded = isDayExcluded(habit, state.year, m, d);
-        const value = excluded ? null : getCellValue(cellKey(habit.id, state.year, m, d));
+        const value = getCellValue(cellKey(habit.id, state.year, m, d));
         const dataKey = habit.id + "|" + state.year + "|" + m + "|" + d;
         html += '<button type="button" class="cell gh-day-row" data-key="' + dataKey + '"' +
           (usesTapStep(habit) ? ' data-counter="1"' : "") + (habit.type === "time" ? ' data-time="1"' : "") +
           (excluded ? " disabled" : "") + ' aria-label="' + escapeHtml(habit.name) + " " + MONTHS_FULL[m] + " " + d + '">';
-        html += '<span class="gh-swatch" style="background:' + (excluded ? "transparent" : yearHeatColor(habit, value)) + '"></span>';
+        html += '<span class="gh-swatch" style="' + cellHeatStyle(habit, value, state.year, m, d) + '"></span>';
         html += '<span class="gh-date">' + MONTHS[m] + " " + d + (isTodayColumn(state.year, m, d) ? " · today" : "") + "</span>";
         html += '<span class="gh-val">' + (excluded ? "skip" : value != null ? escapeHtml(cellValueLabel(habit, value)) : "—") + "</span></button>";
       }
@@ -7723,6 +7715,15 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     const habit = state.habits.find(function (h) { return h.id === habitId; });
     if (!habit) return;
     if (isDayExcluded(habit, y, m, d)) return;
+    const key = cellKey(habitId, y, m, d);
+    const oldValue = getCellValue(key);
+    if (isNaValue(oldValue)) { // tap clears N/A, any type
+      delete state.cells[key];
+      logHabitChange(habitId, "cell", { date: key.slice(habitId.length + 1), oldValue: oldValue, newValue: null });
+      afterCellChange(habitId, y, m, d);
+      toast("N/A cleared");
+      return;
+    }
     if (habit.type === "time") {
       openTimeAddSheet(habitId, y, m, d);
       return;
@@ -7731,8 +7732,6 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       openNumberPad(habitId, y, m, d);
       return;
     }
-    const key = cellKey(habitId, y, m, d);
-    const oldValue = getCellValue(key);
     if (habit.type === "yesno") {
       if (oldValue === null) state.cells[key] = YESNO_PROGRESS;
       else if (oldValue === YESNO_PROGRESS) state.cells[key] = 1;
@@ -7756,7 +7755,8 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     const habit = state.habits.find(function (h) { return h.id === habitId; });
     if (!habit) return;
     if (isDayExcluded(habit, y, m, d)) return;
-    if (habit.type === "yesno" || habit.type === "time" || habit.type === "number") {
+    if (habit.type === "yesno" || habit.type === "time" || habit.type === "number" ||
+        isNaDay(habit, y, m, d)) {
       tapCell(habitId, y, m, d);
       return;
     }
@@ -7803,6 +7803,8 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   }
 
   function decrementCell(habitId, y, m, d) {
+    const habit = state.habits.find(function (h) { return h.id === habitId; });
+    if (habit && isNaDay(habit, y, m, d)) return; // counter hold on N/A: no-op, tap clears
     eraseCell(habitId, y, m, d);
   }
 
@@ -7988,7 +7990,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     const todayCls = isTodayColumn(y, m, d) ? " col-today" : "";
     if (isDayExcluded(habit, y, m, d)) {
       return (
-        '<button type="button" class="cell cell-blocked' +
+        '<button type="button" class="cell cell-blocked cell-skip' +
         todayCls +
         (extraClass ? " " + extraClass : "") +
         '" data-key="' +
@@ -8002,9 +8004,9 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     }
     const value = getCellValue(key);
     if (extraClass && extraClass.indexOf("gh-cell") >= 0) {
-      return '<button type="button" class="cell gh-cell' + todayCls + '" data-key="' + dataKey + '"' +
+      return '<button type="button" class="cell gh-cell cell-' + cellStateKind(habit, value, y, m, d) + todayCls + '" data-key="' + dataKey + '"' +
         (usesTapStep(habit) ? ' data-counter="1"' : "") + (habit.type === "time" ? ' data-time="1"' : "") +
-        ' style="background:' + yearHeatColor(habit, value) + '" title="' + MONTHS[m] + " " + d +
+        ' style="' + cellHeatStyle(habit, value, y, m, d) + '" title="' + MONTHS[m] + " " + d +
         (value != null ? ": " + escapeHtml(cellValueLabel(habit, value)) : "") + '" aria-label="' +
         escapeHtml(habit.name) + " " + MONTHS[m] + " " + d + " " + (value != null ? escapeHtml(cellValueLabel(habit, value)) : "empty") + '"></button>';
     }
@@ -8020,36 +8022,22 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
 
   function bindCells(root) {
     root.querySelectorAll(".cell[data-key]").forEach(function (btn) {
-      let holdTimer = null;
-      let held = false;
       btn.onclick = function () {
-        if (held) { held = false; return; }
+        if (btn._held) { btn._held = false; return; }
         if (btn.disabled || btn.classList.contains("cell-blocked")) return;
         const p = btn.dataset.key.split("|");
         if (eraserMode) eraseCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
         else tapCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
       };
-      if (btn.dataset.counter && !eraserMode) {
-        btn.addEventListener("touchstart", function () {
-          held = false;
-          holdTimer = setTimeout(function () {
-            held = true;
-            const p = btn.dataset.key.split("|");
-            decrementCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
-          }, 450);
-        }, { passive: true });
-        btn.addEventListener("touchend", function () { clearTimeout(holdTimer); });
-        btn.addEventListener("touchcancel", function () { clearTimeout(holdTimer); });
-        btn.addEventListener("contextmenu", function (e) {
-          e.preventDefault();
-          held = true;
-          const p = btn.dataset.key.split("|");
-          decrementCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
-        });
-      }
+      if (eraserMode || btn.disabled) return;
+      const inGrid = btn.classList.contains("gh-cell") || btn.classList.contains("gh-day-row");
+      attachCellHold(btn, function () {
+        const p = btn.dataset.key.split("|");
+        if (inGrid || !btn.dataset.counter) toggleNaCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
+        else decrementCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
+      });
     });
   }
-
 
   function fireTier(n) { return n >= 10 ? 3 : n >= 5 ? 2 : 1; }
   function iceTier(n) { return n >= 7 ? 3 : n >= 4 ? 2 : 1; }
@@ -8065,6 +8053,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     return { kind: "ice", tier: tier, icons: "🧊".repeat(tier), days: daysSince + "d", text: "🧊".repeat(tier) + " " + daysSince + "d" };
   }
   function tileMeta(habit, y, m, d) {
+    if (isNaDay(habit, y, m, d)) return { kind: "na", tier: 0, icons: "–", days: "N/A", text: "– N/A" };
     const viewed = new Date(y, m, d);
     const filled = isCellFilled(habit, getCellValue(cellKey(habit.id, y, m, d)));
     if (filled) {
@@ -8072,7 +8061,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       const cursor = new Date(viewed);
       for (let guard = 0; guard < 4000; guard++) {
         const cy = cursor.getFullYear(), cm = cursor.getMonth(), cd = cursor.getDate();
-        if (!isDayExcluded(habit, cy, cm, cd)) {
+        if (!isDayExcluded(habit, cy, cm, cd) && !isNaDay(habit, cy, cm, cd)) {
           if (!isCellFilled(habit, getCellValue(cellKey(habit.id, cy, cm, cd)))) break;
           streak++;
         }
@@ -8241,10 +8230,8 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       };
     });
     root.querySelectorAll(".cell[data-today]").forEach(function (btn) {
-      let holdTimer = null;
-      let held = false;
       btn.onclick = function () {
-        if (held) { held = false; return; }
+        if (btn._held) { btn._held = false; return; }
         if (btn.disabled || btn.classList.contains("cell-blocked")) return;
         const p = btn.dataset.key.split("|");
         if (eraserMode) {
@@ -8257,24 +8244,12 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
           tapCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
         }
       };
-      if (btn.dataset.counter && !eraserMode) {
-        btn.addEventListener(
-          "touchstart",
-          function () {
-            held = false;
-            holdTimer = setTimeout(function () {
-              held = true;
-              const p = btn.dataset.key.split("|");
-              decrementCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
-            }, 450);
-          },
-          { passive: true }
-        );
-        btn.addEventListener("touchend", function () {
-          clearTimeout(holdTimer);
-        });
-        btn.addEventListener("touchcancel", function () {
-          clearTimeout(holdTimer);
+      if (!eraserMode && !btn.disabled) {
+        attachCellHold(btn, function () {
+          const p = btn.dataset.key.split("|");
+          // counter hold = subtract; yes/no, number, time hold = N/A
+          if (btn.dataset.counter) decrementCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
+          else toggleNaCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
         });
       }
     });
@@ -8345,9 +8320,10 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     const logged = habits.filter(function (h) {
       return isCellFilled(h, getCellValue(cellKey(h.id, parts.y, parts.m, parts.d)));
     }).length;
+    const stripTotal = habits.filter(function (h) { return !isNaDay(h, parts.y, parts.m, parts.d); }).length;
     let html = '<section class="daily-strip" aria-label="Daily items">';
     html += '<div class="daily-strip-head"><span class="daily-strip-chip">Daily</span>' +
-      '<span class="daily-strip-count">' + logged + "/" + habits.length + " logged</span>";
+      '<span class="daily-strip-count">' + logged + "/" + stripTotal + " logged</span><span class=\"daily-strip-hint\">hold = N/A</span>";
     if (hiddenDaily.length) {
       html += '<button type="button" class="daily-strip-hidden-chip" data-daily-strip-hidden="1" aria-expanded="' +
         (dailyStripHiddenOpen ? "true" : "false") + '">Hidden ' + hiddenDaily.length + (dailyStripHiddenOpen ? " ▴" : " ▾") + "</button>";
@@ -8395,6 +8371,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       const logged = habits.filter(function (h) {
         return isCellFilled(h, getCellValue(cellKey(h.id, parts.y, parts.m, parts.d)));
       }).length;
+      const catTotal = habits.filter(function (h) { return !isNaDay(h, parts.y, parts.m, parts.d); }).length;
       const width = todayCatWidth(cat.id, habits.length);
       const collapsed = !!todayLayout().collapsed[String(cat.id).toLowerCase()];
       gridHtml +=
@@ -8403,7 +8380,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       gridHtml +=
         '<div class="today-cat-head"><button type="button" class="today-cat-toggle" data-today-cat-toggle="' + escapeHtml(cat.id) +
         '" aria-expanded="' + (collapsed ? "false" : "true") + '"><span class="today-cat-chip" style="background:' + accent + '">' +
-        escapeHtml(cat.label) + '</span><span class="today-cat-count">' + logged + "/" + habits.length + '</span>' +
+        escapeHtml(cat.label) + '</span><span class="today-cat-count">' + logged + "/" + catTotal + '</span>' +
         '<span class="today-cat-caret">' + (collapsed ? "▸" : "▾") + "</span></button>";
       if (todayArrangeMode) {
         gridHtml += '<span class="cat-arrange-acts">' +
@@ -8449,13 +8426,11 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     const hiddenHabits = getHiddenHabitsFiltered();
     let html = renderCategoryFiltersHtml(true);
     html +=
-      '<p class="hint">Tap a name to edit · 👁️ hides a row · hidden habits below.' +
-      eraserNote +
-      " Hold a counter cell to subtract. Tap Number or Time cells to type that day’s value. Hold ≡ to drag habits. Use ‹ › on a category chip to reorder filters.</p>";
-    html += renderMonthAddBarHtml();
+      '<p class="month-hint">Hold a cell = N/A (grey hatched, streak skips) · tap N/A clears · grey = empty, red-grey = no.' +
+      eraserNote + "</p>";
     if (!filtered.length) {
       html +=
-        '<p class="month-empty">No habits in this view. Add one above.' +
+        '<p class="month-empty">No habits in this view. Add one in ⚙️ Manage habits.' +
         (hiddenHabits.length
           ? " Tap Show below to bring hidden habits back."
           : "") +
@@ -8464,7 +8439,6 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       html += renderVersionFooterHtml();
       root.innerHTML = html;
       bindCategoryFilters(root);
-      bindMonthAddHabit(root);
       bindMonthHabitHide(root);
       return;
     }
@@ -8494,7 +8468,6 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     root.innerHTML = html;
     bindCategoryFilters(root);
     bindCells(root);
-    bindMonthAddHabit(root);
     bindMonthHabitEdit(root);
     bindMonthHabitHide(root);
 
@@ -8608,7 +8581,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       const y = cur.getFullYear();
       const m = cur.getMonth();
       const d = cur.getDate();
-      if (habit.type === "yesno" && isDayExcluded(habit, y, m, d)) {
+      if ((habit.type === "yesno" && isDayExcluded(habit, y, m, d)) || isNaDay(habit, y, m, d)) {
         cur.setDate(cur.getDate() + 1);
         continue;
       }
@@ -8711,7 +8684,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
       });
       if (min == null) return null;
       return {
-        average: Math.round((done / calendarSpan) * 100),
+        average: Math.round((done / Math.max(bounds.days.length, 1)) * 100),
         min: min,
         max: max,
       };
@@ -8735,7 +8708,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     });
     if (min == null) return null;
     return {
-      average: sum / calendarSpan,
+      average: sum / Math.max(bounds.days.length, 1),
       min: min,
       max: max,
     };
@@ -9162,7 +9135,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
     let html = renderCategoryFiltersHtml(true);
     html += renderYearHeatLegendHtml();
     html +=
-      '<p class="hint">Each month is a calendar · faint is empty · full category color is the high · tap a habit to edit' +
+      '<p class="hint">Each month is a calendar · grey is empty · hatched is N/A/skip · full category color is the high · tap a habit to edit' +
       eraserNote +
       "</p>";
     html += renderYearGridHtml(filtered);
@@ -9174,7 +9147,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   }
 
   function graphRawValue(habit, cellValue) {
-    if (cellValue === null || cellValue === undefined) return null;
+    if (cellValue === null || cellValue === undefined || isNaValue(cellValue)) return null;
     if (habit.type === "yesno") {
       if (cellValue === YESNO_PROGRESS) return 0.5;
       if (cellValue >= 1) return 1;
@@ -11438,7 +11411,7 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   }
 
   function logGraphNumericValue(habit, cellValue) {
-    if (cellValue === null || cellValue === undefined) return 0;
+    if (cellValue === null || cellValue === undefined || isNaValue(cellValue)) return 0;
     if (habit.type === "yesno") {
       if (cellValue === YESNO_PROGRESS) return 0.5;
       if (cellValue >= 1) return 1;
@@ -11798,6 +11771,14 @@ body:not(.layout-modern) .month-grid .habit-label{background:var(--label-bg-ligh
   document.getElementById("habitEditClose").addEventListener("click", closeHabitEdit);
   document.getElementById("habitEditBackdrop").addEventListener("click", closeHabitEdit);
   document.getElementById("habitEditSave").addEventListener("click", saveHabitEdit);
+  document.getElementById("habitEditNa").addEventListener("click", function () {
+    const inp = document.getElementById("habitEditToday");
+    const on = this.getAttribute("aria-pressed") === "true";
+    if (inp) inp.value = on ? "" : "-1";
+    this.classList.toggle("on", !on);
+    this.setAttribute("aria-pressed", String(!on));
+    this.textContent = !on ? "– N/A today ✓ (tap to clear)" : "– N/A today (streak skips)";
+  });
   document.getElementById("habitEditMoveUp").addEventListener("click", function () {
     if (habitEditId && moveHabitInCategory(habitEditId, -1)) toast("Moved up");
   });
