@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v112 -->
+  <!-- build: habit-journal-v113 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3835,7 +3835,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 
 /* v107 Month: near-row-height squares, one synchronized side scroller, today column */
 .card.month-scroll{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
-.month-grid{width:max-content;min-width:100%;gap:2px;grid-template-rows:20px;grid-auto-rows:36px}
+.month-grid{width:max-content;min-width:100%;gap:2px;grid-template-rows:30px;grid-auto-rows:36px}
 .month-grid .corner{position:sticky;left:0;z-index:6}
 .month-grid .habit-label{position:sticky;left:0;z-index:5;box-shadow:inset 3px 0 0 var(--cat-accent,#94a3b8),2px 0 0 rgba(0,0,0,.35)}
 .month-grid .day-head{height:20px;width:34px;justify-content:center}
@@ -3880,6 +3880,24 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .cat-cols-1 .today-cat-head{padding:2px 2px}
 #panelToday .cat-cols-1 .today-cat-toggle{gap:0}
 #panelToday .cat-cols-1 .today-cat-chip{font-size:8.5px;letter-spacing:-.02em;padding:1px 2px;white-space:nowrap;overflow:visible;text-overflow:clip;display:block;line-height:1.15;flex:1 1 auto;min-width:0;text-align:center}
+/* v113: injected carets gone, shrink-before-ellipsis labels, weekday header, Month width in Settings */
+#panelToday .cat-caret,#panelToday .today-cat-caret{display:none!important}
+#panelToday .today-cat-chip{max-width:100%}
+#panelToday .today-cat-chip.fit-shrink-1{font-size:8px;letter-spacing:0}
+#panelToday .today-cat-chip.fit-shrink-2{font-size:7px;letter-spacing:-.02em}
+#panelToday .today-cat-chip.fit-shrink-3{font-size:6px;letter-spacing:-.03em}
+#panelToday .cat-cols-1 .today-cat-chip{overflow:hidden}
+.month-grid .habit-label-name.fit-shrink-1{font-size:.60rem}
+.month-grid .habit-label-name.fit-shrink-2{font-size:.54rem}
+.month-grid .habit-label-name.fit-shrink-3{font-size:.48rem;line-height:1.05}
+.month-grid .day-head{height:30px;width:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:1px 0;box-sizing:border-box}
+.month-grid .day-head .day-dow{display:block;font-size:.52rem;font-weight:750;line-height:1.1;color:var(--muted);text-transform:uppercase;letter-spacing:.02em}
+.month-grid .day-head .day-num{font-size:.66rem;line-height:1.15;padding:0 4px}
+.month-grid .day-head.is-today{background:#7c6af5;border-radius:5px;color:#fff}
+.month-grid .day-head.is-today .day-dow,.month-grid .day-head.is-today .day-num{background:transparent;color:#fff;font-weight:900}
+.settings-month-width{display:flex;align-items:center;gap:8px;margin:2px 0 6px}
+.settings-month-width input[type=range]{flex:1 1 auto;min-width:0;accent-color:#7c6af5}
+.settings-month-width button{width:26px;height:26px;min-height:26px!important;padding:0!important;font-weight:800}
 .settings-sec-h{margin:10px 0 4px;font-size:.95rem}.settings-sec-h:first-child{margin-top:0}.plot-defaults-details{margin:10px 0}.plot-defaults-details>summary{cursor:pointer;font-weight:700;padding:8px 2px;list-style:none}.plot-defaults-details>summary::-webkit-details-marker{display:none}
 </style>
 </head>
@@ -4199,12 +4217,22 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v112 · Dec 15, 2026";
+  let habitJournalVersionText = "v113 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
   const MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const WEEKDAY_LETTERS = ["S", "M", "T", "W", "T", "F", "S"];
+  const WEEKDAY_ABBR = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  // Shrink label text in steps before any ellipsis kicks in.
+  function fitLabelClass(text, charsPerLine, lines) {
+    const len = String(text || "").length;
+    const cap = Math.max(4, charsPerLine) * (lines || 1);
+    if (len <= cap) return "";
+    if (len <= cap * 1.25) return " fit-shrink-1";
+    if (len <= cap * 1.55) return " fit-shrink-2";
+    return " fit-shrink-3";
+  }
   const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const YESNO_PROGRESS = 2;
   const NA_VALUE = -1; // press-hold N/A: streak/% skip, popup no nag
@@ -7158,7 +7186,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 
   function habitMonthLabelHtml(habit) {
     let html = habit.pinned ? '<span class="habit-label-star" aria-hidden="true">★</span>' : "";
-    html += '<span class="habit-label-name">' + escapeHtml(habit.name);
+    const charsPerLine = Math.max(6, (sanitizeMonthLabelWidth(state.monthLabelWidth) - 34) / 6.2);
+    html += '<span class="habit-label-name' + fitLabelClass(habit.name, charsPerLine, 2) + '">' + escapeHtml(habit.name);
     if (habit.type === "counter") {
       html += ' <span class="habit-label-step">(' + escapeHtml(formatStepBracket(habit.step)) + ")</span>";
     }
@@ -8682,7 +8711,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         '" data-cols="' + cols + '" style="grid-column:span ' + cols + ';background:' + accent + '14;--cat-accent:' + accent + ';--cat-ring:' + accent + '59">';
       gridHtml +=
         '<div class="today-cat-head"><button type="button" class="today-cat-toggle" data-today-cat-toggle="' + escapeHtml(cat.id) +
-        '" aria-expanded="' + (collapsed ? "false" : "true") + '"><span class="today-cat-chip" style="background:' + accent + '">' +
+        '" aria-expanded="' + (collapsed ? "false" : "true") + '"><span class="today-cat-chip' + fitLabelClass(cat.label, cols * 7, 1) + '" style="background:' + accent + '">' +
         escapeHtml(cat.label) + '</span><span class="today-cat-count">' + logged + "/" + catTotal + "</span></button>";
       if (todayArrangeMode) {
         gridHtml += '<span class="cat-arrange-acts">' +
@@ -9621,14 +9650,14 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   function applyMonthLabelWidth(root, w, persist) {
     const width = sanitizeMonthLabelWidth(w);
     state.monthLabelWidth = width;
-    const grid = root ? root.querySelector(".month-grid") : null;
+    const grid = (root && root.querySelector(".month-grid")) || document.querySelector("#panelMonth .month-grid");
     if (grid) {
       const dim = parseInt(grid.getAttribute("data-days"), 10) || 31;
       grid.style.gridTemplateColumns = width + "px repeat(" + dim + ",34px)";
     }
-    const range = root ? root.querySelector("#monthLabelWidthRange") : null;
+    const range = (root && root.querySelector("#monthLabelWidthRange")) || document.querySelector("#monthLabelWidthRange");
     if (range) range.value = width;
-    const val = root ? root.querySelector("#monthLabelWidthVal") : null;
+    const val = (root && root.querySelector("#monthLabelWidthVal")) || document.querySelector("#monthLabelWidthVal");
     if (val) val.textContent = width + "px";
     if (persist) save();
     return width;
@@ -9681,13 +9710,6 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const hiddenHabits = getHiddenHabitsFiltered();
     const labelW = sanitizeMonthLabelWidth(state.monthLabelWidth);
     let html = renderCategoryFiltersHtml(true);
-    html +=
-      '<div class="month-hint-row"><p class="month-hint">Hold a cell = N/A · tap label = edit · drag ⋮ edge or slider = name width.' +
-      eraserNote + '</p><div class="month-label-w-ctl" aria-label="Name column width">' +
-      '<button type="button" data-month-label-dec aria-label="Narrower name column">−</button>' +
-      '<input type="range" id="monthLabelWidthRange" min="64" max="160" step="2" value="' + labelW + '" aria-label="Name column width in pixels" />' +
-      '<button type="button" data-month-label-inc aria-label="Wider name column">+</button>' +
-      '<span class="month-label-w-val" id="monthLabelWidthVal">' + labelW + 'px</span></div></div>';
     if (!filtered.length) {
       html +=
         '<p class="month-empty">No habits in this view. Add one in ⚙️ Manage habits.' +
@@ -9707,9 +9729,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     html += '<div class="card scroll-x month-scroll"><div class="month-drop-indicator"></div><div class="month-grid" data-days="' + dim + '" style="grid-template-columns:' + cols + '">';
     html += '<div class="corner"><span class="month-label-drag" data-month-label-drag role="separator" aria-orientation="vertical" aria-label="Drag to resize name column" title="Drag to resize name column">⋮⋮</span></div>';
     for (let d = 1; d <= dim; d++) {
-      const dow = WEEKDAY_LETTERS[new Date(state.year, state.month, d).getDay()];
+      const dow = WEEKDAY_ABBR[new Date(state.year, state.month, d).getDay()];
       const todayCls = isTodayColumn(state.year, state.month, d) ? " is-today" : "";
-      html += '<div class="day-head' + todayCls + '"><span class="day-num">' + d + '</span><span class="day-dow">' + dow + "</span></div>";
+      html += '<div class="day-head' + todayCls + '" aria-label="' + dow + " " + d + '"><span class="day-dow">' + dow + '</span><span class="day-num">' + d + "</span></div>";
     }
 
     const catCounts = {};
@@ -12376,6 +12398,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '<div class="steps-import-preview" id="stepsImportPreview"></div>' +
       '<div class="steps-import-acts"><button type="button" class="btn btn-primary" id="stepsImportApply">Apply to Steps</button>' +
       '<button type="button" class="btn btn-secondary" id="stepsImportUndo">Undo import</button></div></div>';
+    html += '<h3 class="settings-sec-h">Month view</h3>' +
+      '<p class="hint" style="margin:0 0 2px">Name column width (or drag the ⋮⋮ edge in Month).</p>' +
+      '<div class="settings-month-width"><button type="button" data-month-label-dec aria-label="Narrower name column">−</button>' +
+      '<input type="range" id="monthLabelWidthRange" min="64" max="160" step="2" value="' + sanitizeMonthLabelWidth(state.monthLabelWidth) + '" aria-label="Month name column width in pixels" />' +
+      '<button type="button" data-month-label-inc aria-label="Wider name column">+</button>' +
+      '<span class="month-label-w-val" id="monthLabelWidthVal">' + sanitizeMonthLabelWidth(state.monthLabelWidth) + 'px</span></div>';
     html +=
       '<p class="habits-data-meta">' +
       state.habits.length +
@@ -12541,6 +12569,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 
     bindDataActions(root);
     bindStepsImport(root);
+    bindMonthLabelWidth(root);
     const habitsListMount = document.getElementById("habitsFilteredList");
     if (habitsListMount) bindHabitsCompactRowInteractions(habitsListMount);
 
@@ -13513,7 +13542,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
    var sec=document.createElement("section"); sec.dataset.cat=cat.id;
    var ACC={general:"#94a3b8",health:"#2dd4a8",fitness:"#ff8a3d",mind:"#a78bfa",work:"#60a5fa",home:"#fbbf24",media:"#f472b6",food:"#fb923c",daily:"#a78bfa"};
    var accent=(s.categoryColors&&s.categoryColors[cat.id])||ACC[cat.id]||"#38bdf8";
-   var head=document.createElement("button"); head.textContent=(collapsed[cat.id]?"▸ ":"▾ ")+cat.label.toUpperCase(); head.style.cssText="width:100%;text-align:left;padding:5px 7px;margin:5px 0 2px;border-radius:4px;background:"+accent+"22;color:"+accent+";border:1px solid "+accent+"66;border-left:4px solid "+accent+";font-weight:800;letter-spacing:.04em";
+   var head=document.createElement("button"); head.textContent=cat.label.toUpperCase(); head.style.cssText="width:100%;text-align:left;padding:5px 7px;margin:5px 0 2px;border-radius:4px;background:"+accent+"22;color:"+accent+";border:1px solid "+accent+"66;border-left:4px solid "+accent+";font-weight:800;letter-spacing:.04em";
    head.onclick=function(){collapsed[cat.id]=!collapsed[cat.id];localStorage.setItem("habit-collapsed-cats",JSON.stringify(collapsed));renderBase(panel)};
    sec.appendChild(head);
    if(!collapsed[cat.id]) s.habits.filter(function(x){return x.category===cat.id}).forEach(function(habit){
@@ -13541,30 +13570,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
  }
  var panel=document.getElementById("panelLog");
  if(panel){new MutationObserver(function(m){if(!panel.querySelector("#habitsBase"))apply(panel)}).observe(panel,{childList:true});apply(panel);}
- document.addEventListener("click",function(e){
-  var head=e.target.closest(".today-cat-head"); if(!head)return;
-  var grid=head.nextElementSibling; if(grid){grid.style.display=grid.style.display==="none"?"":"none";head.style.opacity=grid.style.display==="none"?.55:1;}
- });
 })();
 </script>
 
-<script>
-(function(){
- function carets(){
-  document.querySelectorAll(".today-cat-head:not([data-caret])").forEach(function(head){
-   head.dataset.caret="1"; head.style.cursor="pointer";
-   var c=document.createElement("span"); c.className="cat-caret"; c.textContent="▾";
-   c.style.cssText="margin-left:auto;padding:0 4px;font-size:1rem;opacity:.85";
-   head.appendChild(c);
-  });
- }
- new MutationObserver(carets).observe(document.body,{childList:true,subtree:true}); carets();
- document.addEventListener("click",function(e){
-  var head=e.target.closest(".today-cat-head"); if(!head)return;
-  var grid=head.nextElementSibling, c=head.querySelector(".cat-caret");
-  if(grid&&c) c.textContent=grid.style.display==="none"?"▸":"▾";
- },true);
-})();
-</script>
+
 </body>
 </html>

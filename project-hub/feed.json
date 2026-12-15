@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-15",
+      "title": "Habit Journal v113: carets really gone, weekday Month header",
+      "project": "habit-journal",
+      "tags": [
+            "app",
+            "habit-journal"
+      ],
+      "status": "v113",
+      "summary": "Removed trailing script injecting category carets (root cause HEALTH cut); labels shrink before ellipsis; Month name-width slider moved to Settings (drag edge kept); Month date header shows weekday abbrev, today pill includes it.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "habit-journal/app-icon.png"
+},
+    {
+      "date": "2026-12-15",
       "title": "Habit Journal v112: no tile hide buttons or category carets",
       "project": "habit-journal",
       "tags": [
