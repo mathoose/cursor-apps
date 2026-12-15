@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v111 -->
+  <!-- build: habit-journal-v112 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3874,6 +3874,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 .month-grid .habit-label-name{flex:1 1 auto;min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;white-space:normal;overflow:hidden;text-overflow:ellipsis;overflow-wrap:break-word;line-height:1.12;font-size:.68rem;font-weight:650;align-self:center}
 .month-grid .habit-label-step{font-size:.85em;opacity:.65;white-space:nowrap}
 .month-grid .habit-label-streak{flex:none;align-self:center}
+/* v112 Today: no corner hide, no category carets, 1-col name never cut */
+#panelToday .today-hide-btn,#panelBento .today-hide-btn{display:none!important}
+#panelToday .today-cat-caret{display:none!important}
+#panelToday .cat-cols-1 .today-cat-head{padding:2px 2px}
+#panelToday .cat-cols-1 .today-cat-toggle{gap:0}
+#panelToday .cat-cols-1 .today-cat-chip{font-size:8.5px;letter-spacing:-.02em;padding:1px 2px;white-space:nowrap;overflow:visible;text-overflow:clip;display:block;line-height:1.15;flex:1 1 auto;min-width:0;text-align:center}
 .settings-sec-h{margin:10px 0 4px;font-size:.95rem}.settings-sec-h:first-child{margin-top:0}.plot-defaults-details{margin:10px 0}.plot-defaults-details>summary{cursor:pointer;font-weight:700;padding:8px 2px;list-style:none}.plot-defaults-details>summary::-webkit-details-marker{display:none}
 </style>
 </head>
@@ -4193,7 +4199,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v111 · Dec 15, 2026";
+  let habitJournalVersionText = "v112 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -8509,14 +8515,6 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         renderTodayLike();
       };
     });
-    root.querySelectorAll(".today-hide-btn").forEach(function (btn) {
-      btn.onclick = function (e) {
-        e.stopPropagation();
-        setTodayDismissed(btn.getAttribute("data-today-hide"), true);
-        renderTodayLike();
-        toast("Hidden for today");
-      };
-    });
     root.querySelectorAll("[data-today-show]").forEach(function (btn) {
       btn.onclick = function () {
         const habitId = btn.getAttribute("data-today-show");
@@ -8567,14 +8565,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       (accent ? ' style="--strip-accent:' + accent + '"' : "") + ">";
     html += '<div class="today-cell-wrap">';
     html += renderTodayCellButton(habit, parts.y, parts.m, parts.d, true);
-    if (viewingToday && canHideFromToday(habit)) {
-      html +=
-        '<button type="button" class="today-hide-btn" data-today-hide="' +
-        escapeHtml(habit.id) +
-        '" aria-label="Hide ' +
-        escapeHtml(habit.name) +
-        ' for today">×</button>';
-    }
+    // v112: no corner hide button on tiles; hide via popup/detail, unhide via Hidden tray
     html += "</div>";
     html +=
       '<button type="button" class="today-tile-name" data-habit-name-edit="' + escapeHtml(habit.id) +
@@ -8692,8 +8683,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       gridHtml +=
         '<div class="today-cat-head"><button type="button" class="today-cat-toggle" data-today-cat-toggle="' + escapeHtml(cat.id) +
         '" aria-expanded="' + (collapsed ? "false" : "true") + '"><span class="today-cat-chip" style="background:' + accent + '">' +
-        escapeHtml(cat.label) + '</span><span class="today-cat-count">' + logged + "/" + catTotal + '</span>' +
-        '<span class="today-cat-caret">' + (collapsed ? "▸" : "▾") + "</span></button>";
+        escapeHtml(cat.label) + '</span><span class="today-cat-count">' + logged + "/" + catTotal + "</span></button>";
       if (todayArrangeMode) {
         gridHtml += '<span class="cat-arrange-acts">' +
           '<button type="button" data-cat-move="' + escapeHtml(cat.id) + '" data-dir="-1"' + (catIdx === 0 ? " disabled" : "") + ' aria-label="Move ' + escapeHtml(cat.label) + ' earlier">◀</button>' +

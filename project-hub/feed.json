@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-15",
+      "title": "Habit Journal v112: no tile hide buttons or category carets",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v112",
+      "summary": "Corner x hide buttons removed from Daily strip, category tiles and Bento strip (hide stays in popup/detail, unhide in Hidden tray); category header carets removed, tap header still collapses; 1-column HEALTH header full name, never cut for a caret.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-15",
       "title": "Habit Journal v111: Month cells show counter numbers",
       "project": "habit-journal",
       "tags": [
