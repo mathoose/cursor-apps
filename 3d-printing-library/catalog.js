@@ -207,9 +207,9 @@
       {
         "id": "desk-drawer-organizer",
         "title": "Desk drawer organizer (Gridfinity)",
-        "blurb": "Gridfinity baseplates for two drawers, using the interlocking ATS plates (MakerWorld 2243371, personal use, files stay private). Thin tool drawer (600 x 425 mm inside): plates 1, 2, 4 and 5 printed; plates 3 and 6 printing Dec 15 (ETA about 3:20 PM). Seams are v2 with 0.3 mm clearance (the original 0.15 mm was too tight), and plates press together straight down. The 420 mm set left a 5 mm gap at the front, so three 4.25 mm front shim strips (P1P, 20 min, 9.4 g) are queued; future sets (v3) have a 4.25 mm front pad on plates 4, 5b and 6 for 0.75 mm clearance. Large TV stand drawer (571 x 336 mm): 6 v2 pieces, already 0.55 mm deep clearance, none printed, 5h 48m, about 198 g. Track plates on the printer hub Ready tab (project drawer).",
+        "blurb": "Gridfinity baseplates for two drawers, using the interlocking ATS plates (MakerWorld 2243371, personal use, files stay private). Thin tool drawer (600 x 425 mm inside): plates 1, 2, 4 and 5 printed; plates 3 and 6 printing Dec 15 (ETA about 3:20 PM). Seams are v2 with 0.3 mm clearance (the original 0.15 mm was too tight), and plates press together straight down. The 420 mm set left a 5 mm gap at the front, so three 4.25 mm front shim strips (P1P, 20 min, 9.4 g) are queued; future sets (v3) have a 4.25 mm front pad on plates 4, 5b and 6 for 0.75 mm clearance. Large TV stand drawer (571.5 x 336.55 mm inside, 22.5 in wide): 6 v2 plates, 0.3 mm seams, edge pads built in, 0.50 mm clearance across and 0.55 mm front to back, so no spacers. All 6 are sliced (P1P plates 1, 4, 5; U1 white plates 2, 3, 6): 5h 48m and 200.9 g total, not queued yet. Track plates on the printer hub Ready tab (project drawer).",
         "added": "2026-12-14T11:25:00-05:00",
-        "updated": "2026-12-15T14:40:00-05:00",
+        "updated": "2026-12-15T14:50:00-05:00",
         "thumb": "bin",
         "image": "prints/desk-drawer-organizer/thumb.jpg",
         "links": {},
@@ -251,9 +251,51 @@
           {
             "src": "prints/desk-drawer-organizer/tv-stand-drawer-map.jpg",
             "alt": "Top-down map of the large TV stand drawer with 6 pieces, none printed yet",
-            "caption": "Large TV stand drawer map",
+            "caption": "Large TV stand drawer map: 6 plates, P1P / U1 split, 5h 48m, 200.9 g",
             "w": 1600,
             "h": 1251
+          },
+          {
+            "src": "prints/desk-drawer-organizer/tv-plate1-grid.jpg",
+            "alt": "Twelve numbered preview panels of TV stand drawer plate 1",
+            "caption": "TV drawer plate 1 front-left 4x4 (P1P, 1h 2m, 35.8 g)",
+            "w": 1600,
+            "h": 1586
+          },
+          {
+            "src": "prints/desk-drawer-organizer/tv-plate2-grid.jpg",
+            "alt": "Twelve numbered preview panels of TV stand drawer plate 2",
+            "caption": "TV drawer plate 2 front-middle 5x3 (U1 white, 55m, 31.55 g)",
+            "w": 1600,
+            "h": 1586
+          },
+          {
+            "src": "prints/desk-drawer-organizer/tv-plate3-grid.jpg",
+            "alt": "Twelve numbered preview panels of TV stand drawer plate 3",
+            "caption": "TV drawer plate 3 front-right 4x4 (U1 white, 1h 3m, 37.04 g)",
+            "w": 1600,
+            "h": 1586
+          },
+          {
+            "src": "prints/desk-drawer-organizer/tv-plate4-grid.jpg",
+            "alt": "Twelve numbered preview panels of TV stand drawer plate 4",
+            "caption": "TV drawer plate 4 back-left 4x3 (P1P, 51m, 29.55 g)",
+            "w": 1600,
+            "h": 1586
+          },
+          {
+            "src": "prints/desk-drawer-organizer/tv-plate5-grid.jpg",
+            "alt": "Twelve numbered preview panels of TV stand drawer plate 5",
+            "caption": "TV drawer plate 5 back-middle 5x4 (P1P, 1h 5m, 36.4 g)",
+            "w": 1600,
+            "h": 1586
+          },
+          {
+            "src": "prints/desk-drawer-organizer/tv-plate6-grid.jpg",
+            "alt": "Twelve numbered preview panels of TV stand drawer plate 6",
+            "caption": "TV drawer plate 6 back-right 4x3 (U1 white, 51m, 30.51 g)",
+            "w": 1600,
+            "h": 1586
           },
           {
             "src": "prints/desk-drawer-organizer/ats-plate3-v2-p1p-grid.jpg",
@@ -455,7 +497,7 @@
           ],
           "totalTime": "6h 40m thin drawer incl. shims",
           "totalWeight": "199.7 g thin drawer incl. shims",
-          "note": "One set per drawer for now. Drawer inside depth 425 mm vs 420 mm grid: shims now, built-in 4.25 mm front pad in v3 files. Large TV stand drawer: 6 v2 pieces, 5h 48m, about 198 g, none printed."
+          "note": "One set per drawer for now. Drawer inside depth 425 mm vs 420 mm grid: shims now, built-in 4.25 mm front pad in v3 files. Large TV stand drawer: 6 v2 plates sliced (P1P 1, 4, 5; U1 white 2, 3, 6), 5h 48m, 200.9 g, none printed."
         }
       },
       {
