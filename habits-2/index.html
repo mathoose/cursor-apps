@@ -9,11 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="Habits 2.0" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: habits-2-v17 · 2026-12-14 -->
+  <!-- build: habits-2-v18 · 2026-12-14 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=17" />
+  <link rel="stylesheet" href="styles.css?v=18" />
 </head>
 <body>
   <header class="top">
@@ -36,15 +36,15 @@
       <button type="button" data-act="view" data-view="plots" role="tab">Plots</button>
     </div>
   </header>
-  <main id="main"></main>
+  <main id="main"><div id="bootFallback" style="border:1px solid #ddd;border-radius:6px;padding:10px;margin:4px">Loading Habits 2.0… <a href="">Reload</a></div></main>
   <div id="settings" class="sheet" hidden>
     <div class="sheet-panel" role="dialog" aria-labelledby="settingsTitle"></div>
   </div>
   <div id="toast" class="toast" role="status"></div>
-  <script src="../style-lab/hallmark.js"></script>
-  <script src="../apps-backup.js"></script>
-  <script src="../apps-photo-picker.js"></script>
-  <script src="app.js?v=17"></script>
+  <script src="../style-lab/hallmark.js" defer></script>
+  <script src="../apps-backup.js" defer></script>
+  <script src="../apps-photo-picker.js" defer></script>
+  <script src="app.js?v=18" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

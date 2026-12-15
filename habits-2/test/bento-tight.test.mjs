@@ -12,10 +12,11 @@ assert(/\.pin-ic\{[^}]*font-size:9px/.test(css),"pin much smaller (9px)");
 assert(app.includes("function plotDesc(plot)"),"plotDesc helper");
 assert(app.includes('class="plot-desc"'),"expanded description");
 assert(/Stacked bars|CHART_LABEL\[plot\.chart\]/.test(app),"desc uses chart label");
-// full width mini plot
-assert(app.includes("var padL = mini ? 2 : 34;"),"no axis gutter mini");
+// mini plot y labels in dedicated gutter (v18), never over points
+assert(app.includes("var padL = mini ? 30 : 38;"),"y gutter mini/expanded");
 assert(app.includes('mini ? "none" : "xMidYMid meet"'),"mini svg stretches full width");
-assert(app.includes("if (!mini) svg += '<text"),"no y labels mini");
+assert(app.includes("if (!mini || f > 0)"),"mini max/mid gutter labels");
+assert(!app.includes('class="y-lab'),"no overlay y labels");
 assert(/\.mini-tile svg\.chart\{width:100%\}/.test(css),"mini chart 100%");
 assert(/\.mini-tile \.chart-legend\{[^}]*font-size:9px/.test(css),"tight legend");
 // gaps -80%: 4px -> 0.8px, tighter padding, arrange units intact
@@ -24,5 +25,5 @@ assert(/\.bento \.tile\{padding:2px\}/.test(css),"card padding 2px");
 assert(css.includes("grid-auto-rows:96px"),"arrange unit rows intact");
 assert(app.includes("arrangeActsHtml"),"arrange controls intact");
 // version alignment
-assert(idx.includes("habits-2-v17")&&idx.includes("styles.css?v=17")&&idx.includes("app.js?v=17"),"v17 aligned");
+assert(idx.includes("habits-2-v18")&&idx.includes("styles.css?v=18")&&idx.includes("app.js?v=18"),"v18 aligned");
 console.log("bento-tight ok");

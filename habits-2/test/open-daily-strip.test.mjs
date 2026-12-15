@@ -8,64 +8,82 @@ function extract(name){
   for(let k=j;k<app.length;k++){ if(app[k]==="{")d++; if(app[k]==="}"&&--d===0) return app.slice(i,k+1); }
   throw new Error(name);
 }
-// --- strip render with 13 open (screenshot fixture) ---
-const habits=Array.from({length:13},(_,i)=>({id:"h"+i,name:"Daily habit number "+i}));
-let openList=habits;
-const ui={ynExpanded:false,arranging:false};
+// --- v18 strip: Journal-identical square tiles, all daily incl logged/counters ---
+const habits=Array.from({length:13},(_,i)=>({id:"h"+i,name:"Daily habit number "+i,type:i===12?"counter":"yesno",category:"fitness",reminder:i<2?"morning":"night"}));
+const ui={ynExpanded:false,arranging:false,stripHiddenOpen:false};
 const TODAY=new Date(2026,11,14);
 const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
 const isoOf=()=>"2026-12-14", habitColor=()=>"#0aa", currentStreak=()=>7;
 const flameLabel=s=>'<span class="yn-streak">🔥🔥 '+s+'d</span>';
-const openYesNo=()=>openList;
 const yesNoTileHtml=()=>'<article class="tile yesno-tile">FULL7</article>';
+const orderedCategories=()=>[{id:"fitness"}];
+let hiddenIds=new Set(), values={};
+const isHiddenToday=id=>hiddenIds.has(id), isExcluded=()=>false;
+const lookup=id=>values[id] ?? null;
+const isNA=(h,v)=>v===-1, isHit=(h,v)=>h.type==="yesno"?v>=1:v>0;
+const formatValue=(h,v)=>String(v);
 const yesNoTopHtml=eval(extract("yesNoTopHtml")+";yesNoTopHtml");
+values={h0:1,h1:0,h2:-1,h12:25};
 let html=yesNoTopHtml(habits);
-assert.equal((html.match(/yn-strip-tile/g)||[]).length,13,"13 strip tiles");
-assert(!html.includes("yn-open-row"),"no vertical list rows");
-assert(html.includes("yn-strip-chip")&&html.includes(">Daily<")&&html.includes("13 open"),"minimal Daily header inline");
+assert.equal((html.match(/yn-strip-tile/g)||[]).length,13,"13 strip tiles incl logged + counter");
+assert(!html.includes("yn-open-row")&&!html.includes("yn-strip-box"),"no list rows / no small box-in-tile");
+assert(html.includes("yn-strip-chip")&&html.includes(">Daily<")&&html.includes("logged · hold = N/A"),"Daily header logged + hold hint");
 assert(!html.includes("<h3>Open daily</h3>"),"no big header block");
 assert(html.includes("7d"),"7d expand inline right");
-assert.equal((html.match(/data-act="yn-toggle"/g)||[]).length,13,"tap box per tile");
-assert(html.includes("hold for N/A"),"hold hint");
-assert(html.includes("🔥🔥 7d"),"streak fire small");
-assert(!html.includes("disabled"),"boxes enabled normally");
-// arrange mode must not inflate / log
+assert.equal((html.match(/data-act="yn-toggle"/g)||[]).length,12,"yes/no tap cells");
+assert.equal((html.match(/data-act="qa-add"/g)||[]).length,1,"counter tap adds step");
+assert.equal((html.match(/data-act="strip-hide"/g)||[]).length,13,"corner x hide per tile");
+assert(html.includes("yn-tile-cell is-hit")&&html.includes("background:#0aa"),"hit tile category-color fill");
+assert(html.includes("yn-tile-cell is-no")&&html.includes("✗"),"explicit no tile");
+assert(html.includes("yn-tile-cell is-na")&&html.includes("–"),"N/A tile");
+assert(html.includes(">25<"),"counter count in square");
+assert(html.includes("🔥🔥 7d"),"streak inside tile");
+assert(html.includes('class="yn-strip-name"'),"name below tile");
+assert(!html.includes("disabled"),"cells enabled normally");
+// hidden tray
+hiddenIds=new Set(["h3","h4"]); html=yesNoTopHtml(habits);
+assert.equal((html.match(/yn-strip-tile/g)||[]).length,11,"hidden leave strip");
+assert(html.includes("Hidden 2"),"hidden chip");
+ui.stripHiddenOpen=true; html=yesNoTopHtml(habits);
+assert.equal((html.match(/data-act="strip-show"/g)||[]).length,2,"hidden tray restore chips");
+ui.stripHiddenOpen=false; hiddenIds=new Set();
+// arrange disables cells
 ui.arranging=true; html=yesNoTopHtml(habits);
-assert.equal((html.match(/disabled/g)||[]).length,13,"arrange disables boxes, no extra controls");
+assert.equal((html.match(/disabled/g)||[]).length,13,"arrange disables cells");
 ui.arranging=false;
-// resolved leave strip: fewer open -> fewer tiles; all cleared -> thin green bar
-openList=habits.slice(0,2); html=yesNoTopHtml(habits);
-assert.equal((html.match(/yn-strip-tile/g)||[]).length,2,"resolved leave strip");
-openList=[]; html=yesNoTopHtml(habits);
-assert(html.includes("yn-cleared")&&html.includes("All daily cleared"),"cleared thin bar");
-assert(!html.includes("yn-strip"),"no strip when cleared");
-// 7-days expand full card
+// 7-days expand full card (yes/no subset)
 ui.ynExpanded=true; html=yesNoTopHtml(habits);
 assert(html.includes("FULL7")&&html.includes("collapse"),"expanded full 7-day card");
 ui.ynExpanded=false;
-// tap cycle + hold=N/A wiring preserved
+// hold=N/A wiring preserved for strip cells
 assert(app.includes('act === "yn-toggle"'),"tap handler");
-assert(app.includes("'[data-act=\"yn-toggle\"],[data-act=\"log-toggle\"]'"),"hold handler selector");
+assert(app.includes('.yn-tile-cell')&&app.includes('[data-act="yn-toggle"],[data-act="log-toggle"],.yn-tile-cell'),"hold selector includes strip cell");
 assert(app.includes("cur === NA_VALUE ? null : NA_VALUE"),"hold sets N/A");
-// --- strip geometry: one square-tall row ---
+assert(app.includes('act === "strip-hide"')&&app.includes('act === "strip-show"'),"hide/show handlers");
+// --- strip geometry: 1/6 width square cell, name below ---
 assert(/\.yn-strip\{[^}]*display:flex[^}]*overflow-x:auto[^}]*overflow-y:hidden[^}]*scroll-snap-type:x/.test(css),"side-scroll snap row");
-assert(/\.yn-strip-tile\{[^}]*flex:0 0 84px[^}]*width:84px[^}]*height:84px/.test(css),"84px square tiles");
-assert(/\.yn-strip-name span\{font-size:11px/.test(css),"name 2-line readable");
-assert(/\.yn-strip-box\{width:36px;height:36px/.test(css),"36px tap box");
-assert(/\.yn-strip-head\{min-height:16px/.test(css),"minimal header");
-// --- square-ish bento corners ---
+assert(css.includes(".yn-strip-tile{flex:0 0 calc((100% - 15px)/6)"),"tile 1/6 width like Journal");
+assert(/\.yn-tile-cell\{[^}]*aspect-ratio:1/.test(css),"square cell");
+assert(/\.yn-strip-name span\{[^}]*font-size:9px/.test(css),"name 2-line below");
+assert(/\.yn-tile-hide\{[^}]*position:absolute;top:-4px;right:-4px/.test(css),"corner hide");
 assert(/\.bento \.tile\{border-radius:7px\}/.test(css),"bento cards 7px corners");
-// --- mini y labels: spark max/mid ---
+// --- y gutter: spark max/mid in gutter, points offset ---
 const formatNum=n=>String(Math.round(n*10)/10);
 const sparkSvg=eval(extract("sparkSvg")+";sparkSvg");
 let spark=sparkSvg([0,10,20,5],"#f00");
-assert(spark.includes('y-lab y-max">20<'),"spark max label");
-assert(spark.includes('y-lab y-mid">10<'),"spark mid label");
-// pinned/custom mini: max%/mid% overlay, no gutter width loss
-assert(app.includes('class="mini-chart-wrap"'),"mini chart wrap");
-assert(app.includes('formatNum(yMax) + yUnit')&&app.includes('formatNum(yMax / 2) + yUnit'),"mini max/mid labels");
-assert(app.includes('agg === "pct" ? "%" : ""'),"pct unit on labels");
-assert(app.includes("var padL = mini ? 2 : 34;"),"no width loss gutter");
-assert(/\.y-lab\{[^}]*position:absolute[^}]*font-size:8px[^}]*pointer-events:none/.test(css),"tiny overlay labels");
-assert(idx.includes("habits-2-v17")&&idx.includes("styles.css?v=17")&&idx.includes("app.js?v=17"),"v17 aligned");
-console.log("open-daily-strip ok");
+assert(spark.includes('viewBox="0 0 130 28"'),"spark widened for gutter");
+assert(spark.includes('class="y-gut" x="27"')&&spark.includes(">20<"),"spark max label in gutter");
+assert(spark.includes(">10<"),"spark mid label in gutter");
+assert(!spark.includes("y-lab"),"no overlay y labels on spark");
+assert(app.includes("var padL = mini ? 30 : 38;"),"mini/expanded y gutter padL");
+assert(app.includes("var padL = mini ? 30 : 34;"),"scatter y gutter padL");
+assert(app.includes('class="y-gut" x="\' + (padL - 3)'),"tick labels left of plot");
+assert(!app.includes('class="y-lab'),"no overlay y labels anywhere");
+assert(app.includes("Group colors")&&app.includes("data-group-color")&&app.includes("data-group-hex"),"builder group color pickers");
+assert(app.includes("function sanitizeGroupColors")&&app.includes("groupColors: sanitizeGroupColors(store.groupColors)"),"group colors persist");
+assert(app.includes("sanitizeGroupColors(store.groupColors)[h.category]"),"group color is series default");
+assert(idx.includes("habits-2-v18")&&idx.includes("styles.css?v=18")&&idx.includes("app.js?v=18"),"v18 aligned");
+console.log("open-daily-strip v18 ok");
+
+assert(idx.includes('id="bootFallback"')&&idx.includes('app.js?v=18" defer'),"boot fallback + deferred app");
+assert(app.includes("tap clears N/A, any type"),"counter tap clears N/A");

@@ -3,6 +3,32 @@
   "entries": [
     {
       "date": "2026-12-14",
+      "title": "Habit Journal v105: tight irregular Today blocks + Bento tab",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v105",
+      "summary": "Today categories pack tight on a 6-column unit grid: width 1-6 tile-columns (Health 1 = 1 box, six 1-box categories share a row, 5 can be 3 wide, 8 can be 4x2), Arrange ◀▶ and −/+ columns, Reset, half/full migrated. New Bento tab (Today|Bento|Month|Stats|Habits) on Journal data with identical Daily strip, mini plots, expand MA/scrub/range, graph builder (stacked/grouped, %/raw, pin, arrange units), group colors, y-axis gutter labels, Habits 2.0 plots/layout copied non-destructively on first use. Bento + group colors export in backup.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-14",
+      "title": "Habits 2.0 v18: group colors, y gutter, Journal Daily tiles",
+      "project": "habits-2",
+      "tags": [
+        "app",
+        "habits-2"
+      ],
+      "status": "v18",
+      "summary": "Graph builder group/category colors editable per category (picker + hex, series default everywhere, persists and exports). Y-axis labels moved into a dedicated gutter on mini/expanded/scatter/spark charts so they never overlap points. Top Daily strip tiles now identical to Habit Journal: square cell count/✓/✗ with streak inside, category color, name below, hold = N/A, corner × hide with Hidden tray; all daily items incl. counters.",
+      "link": "https://mathoose.github.io/cursor-apps/habits-2/",
+      "icon": "habits-2/app-icon.png"
+    },
+    {
+      "date": "2026-12-14",
       "title": "Habit Journal v104: Month fix + press-hold N/A",
       "project": "habit-journal",
       "tags": [

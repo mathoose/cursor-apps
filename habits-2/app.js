@@ -198,6 +198,7 @@
       quickAdds: [],
       dailyPrompt: { date: "", opens: 0, lastOpenMs: 0 },
       hiddenToday: {},
+      groupColors: {},
       journal: null
     };
     try {
@@ -216,6 +217,7 @@
       empty.quickAdds = sanitizeQuickAdds(p.quickAdds);
       if (p.dailyPrompt && typeof p.dailyPrompt === "object") empty.dailyPrompt = { date: String(p.dailyPrompt.date || ""), opens: Math.max(0, parseInt(p.dailyPrompt.opens, 10) || 0), lastOpenMs: parseInt(p.dailyPrompt.lastOpenMs, 10) || 0 };
       empty.hiddenToday = p.hiddenToday && typeof p.hiddenToday === "object" ? p.hiddenToday : {};
+      empty.groupColors = sanitizeGroupColors(p.groupColors);
       empty.journal = p.journal && Array.isArray(p.journal.habits) ? p.journal : null;
     } catch (e) { /* keep empty */ }
     return empty;
@@ -236,6 +238,7 @@
       quickAdds: sanitizeQuickAdds(store.quickAdds),
       dailyPrompt: store.dailyPrompt,
       hiddenToday: store.hiddenToday,
+      groupColors: sanitizeGroupColors(store.groupColors),
       journal: store.journal
     };
   }
@@ -509,7 +512,22 @@
     });
     return list;
   }
+  function sanitizeGroupColors(raw) {
+    var out = {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+    Object.keys(raw).slice(0, 40).forEach(function (id) {
+      var c = cleanHex(raw[id]);
+      if (c) out[String(id).slice(0, 40)] = c;
+    });
+    return out;
+  }
+  function groupColor(catId) {
+    var g = sanitizeGroupColors(store.groupColors)[catId];
+    return g || CAT_COLOR[catId || "general"] || "#c2410c";
+  }
   function habitColor(h) {
+    var g = h && sanitizeGroupColors(store.groupColors)[h.category];
+    if (g) return g;
     if (h && h.color) return h.color;
     return CAT_COLOR[(h && h.category) || "general"] || "#c2410c";
   }
@@ -607,7 +625,8 @@
     var h = findHabit(id);
     if (!h) return null;
     var cur = lookup(id, iso);
-    if (h.type === "yesno") return setCellValue(id, iso, cur === NA_VALUE ? null : cur >= 1 ? 0 : 1);
+    if (cur === NA_VALUE) return setCellValue(id, iso, null); // tap clears N/A, any type
+    if (h.type === "yesno") return setCellValue(id, iso, cur >= 1 ? 0 : 1);
     var step = isFinite(+h.step) && +h.step !== 0 ? Math.abs(+h.step) : 1;
     var next = (cur == null ? 0 : cur) + dir * step;
     if (next < 0) next = 0;
@@ -618,7 +637,7 @@
     return habit.excludeDays.indexOf(date.getDay()) >= 0;
   }
   var NA_VALUE = -1;
-  function isNA(habit, value) { return !!habit && habit.type === "yesno" && value === NA_VALUE; }
+  function isNA(habit, value) { return !!habit && value === NA_VALUE; }
   function isHit(habit, value) {
     if (value == null) return false;
     if (habit.type === "yesno") return value >= 1;
@@ -1083,19 +1102,22 @@
     var max = Math.max.apply(null, vals.concat([0.001]));
     var w = 100;
     var h = 28;
+    var gut = 30; // dedicated y-label gutter: labels never sit on points
     var line = [];
-    var poly = ["0," + h];
+    var poly = [gut + "," + h];
     vals.forEach(function (v, i) {
-      var x = vals.length === 1 ? w / 2 : (i / (vals.length - 1)) * w;
+      var x = gut + (vals.length === 1 ? w / 2 : (i / (vals.length - 1)) * w);
       var y = h - 2 - (v / max) * (h - 4);
       var pt = x.toFixed(2) + "," + y.toFixed(2);
       line.push(pt);
       poly.push(pt);
     });
-    poly.push(w + "," + h);
+    poly.push((gut + w) + "," + h);
     var realMax = Math.max.apply(null, vals.concat([0]));
-    return '<span class="spark-wrap"><svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><polygon points="' + poly.join(" ") + '" fill="' + esc(color) + '" opacity="0.2"/><polyline points="' + line.join(" ") + '" fill="none" stroke="' + esc(color) + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>' +
-      '<span class="y-lab y-max">' + esc(formatNum(realMax)) + '</span><span class="y-lab y-mid">' + esc(formatNum(realMax / 2)) + "</span></span>";
+    return '<span class="spark-wrap"><svg class="spark" viewBox="0 0 130 28" preserveAspectRatio="none" aria-hidden="true">' +
+      '<text class="y-gut" x="27" y="7" text-anchor="end" fill="var(--muted)" font-size="7">' + esc(formatNum(realMax)) + '</text>' +
+      '<text class="y-gut" x="27" y="17" text-anchor="end" fill="var(--muted)" font-size="7">' + esc(formatNum(realMax / 2)) + '</text>' +
+      '<polygon points="' + poly.join(" ") + '" fill="' + esc(color) + '" opacity="0.2"/><polyline points="' + line.join(" ") + '" fill="none" stroke="' + esc(color) + '" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg></span>';
   }
 
   function fmtShort(d) { return MON[d.getMonth()] + " " + d.getDate(); }
@@ -1334,7 +1356,7 @@
     opts = opts || {};
     var W = 360;
     var H = mini ? 104 : 190;
-    var padL = mini ? 2 : 34;
+    var padL = mini ? 30 : 38; // y labels live in gutter, never over points
     var padR = mini ? 2 : 6;
     var padT = 8;
     var padB = mini ? 6 : 18;
@@ -1375,7 +1397,7 @@
     ticks.forEach(function (f) {
       var v = yMax * f, y = yPos(v);
       svg += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="var(--border)"' + (f ? ' stroke-dasharray="2 3" opacity="0.7"' : "") + "/>";
-      if (!mini) svg += '<text x="' + (padL - 3) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" fill="var(--muted)" font-size="9">' + esc(formatNum(v) + (agg === "pct" ? "%" : "")) + "</text>";
+      if (!mini || f > 0) svg += '<text class="y-gut" x="' + (padL - 3) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" fill="var(--muted)" font-size="' + (mini ? 8 : 9) + '">' + esc(formatNum(v) + (agg === "pct" ? "%" : "")) + "</text>";
     });
     if (!mini && buckets.length) {
       var nx = Math.min(5, buckets.length);
@@ -1466,12 +1488,7 @@
       });
     }
     svg += "</svg>";
-    if (mini) {
-      var yUnit = agg === "pct" ? "%" : "";
-      return '<div class="mini-chart-wrap">' + svg +
-        '<span class="y-lab y-max">' + esc(formatNum(yMax) + yUnit) + '</span>' +
-        '<span class="y-lab y-mid">' + esc(formatNum(yMax / 2) + yUnit) + "</span></div>";
-    }
+    if (mini) return '<div class="mini-chart-wrap">' + svg + "</div>";
     var scrub = {
       labels: buckets.map(function (b) { return b.label; }),
       padL: padL, plotW: plotW, W: W, bar: draw === "bar", pct: agg === "pct",
@@ -1532,7 +1549,7 @@
     ymax = niceMax(ymax);
     var W = 360;
     var H = mini ? 92 : 168;
-    var padL = mini ? 8 : 28;
+    var padL = mini ? 30 : 34;
     var padB = mini ? 8 : 18;
     var padT = 8;
     var padR = 8;
@@ -1541,6 +1558,8 @@
     var svg = '<svg class="chart" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="none" role="img">';
     svg += '<line x1="' + padL + '" y1="' + (H - padB) + '" x2="' + (W - padR) + '" y2="' + (H - padB) + '" stroke="var(--border)"/>';
     svg += '<line x1="' + padL + '" y1="' + padT + '" x2="' + padL + '" y2="' + (H - padB) + '" stroke="var(--border)"/>';
+    svg += '<text class="y-gut" x="' + (padL - 3) + '" y="' + (padT + 3) + '" text-anchor="end" fill="var(--muted)" font-size="8">' + esc(formatNum(ymax)) + '</text>';
+    svg += '<text class="y-gut" x="' + (padL - 3) + '" y="' + ((padT + H - padB) / 2 + 3) + '" text-anchor="end" fill="var(--muted)" font-size="8">' + esc(formatNum(ymax / 2)) + "</text>";
     pts.forEach(function (p) {
       svg += '<circle cx="' + xp(p.x).toFixed(1) + '" cy="' + yp(p.y).toFixed(1) + '" r="2.2" fill="' + esc(habitColor(b)) + '" opacity="0.85"/>';
     });
@@ -1851,7 +1870,7 @@
     addCard("tile:dow", 1, function (meta) { return expandTile("Day of week", "", "tile:dow", dowTile(habits, bounds), meta, openTile, acts); }, 2);
     addCard("tile:recent", 2, function (meta) { return expandTile("Recent", "Last 7 vs prior 7", "tile:recent", trendHtml(habits), meta, openTile, acts); }, 2);
     addCard("tile:design", 2, function (meta) { return designTileHtml(meta, wcls(meta), acts); });
-    var yesNo = habits.filter(function (h) { return h.type === "yesno" && h.daily !== false; });
+    var yesNo = habits.filter(function (h) { return (h.type === "yesno" && h.daily !== false) || !!h.reminder; });
     store.quickAdds = sanitizeQuickAdds(store.quickAdds);
     store.quickAdds.forEach(function (q) {
       addCard("qa:" + q.id, 1, function (meta) { return quickAddTileHtml(q, habits, meta, wcls(meta), acts); });
@@ -1926,28 +1945,55 @@
     return list.filter(function (h) { return !isExcluded(h, TODAY) && lookup(h.id, iso) == null; });
   }
   function yesNoTopHtml(list) {
+    // Identical tiles to Habit Journal's Daily strip: square cell (count/✓/✗,
+    // streak inside, category color, corner × hide), name below, hold = N/A.
     if (!list.length) return "";
-    var open = openYesNo(list);
-    if (!open.length && !ui.ynExpanded) {
-      return '<button type="button" class="yn-cleared" data-act="yn-expand" aria-expanded="false">✓ All daily cleared <span>tap for last 7 days</span></button>';
+    var iso = isoOf(TODAY);
+    var catOrder = {};
+    orderedCategories().forEach(function (c, i) { catOrder[c.id] = i; });
+    var sorted = list.slice().sort(function (a, b) {
+      var wa = a.reminder === "morning" ? 0 : a.reminder === "night" ? 1 : 2;
+      var wb = b.reminder === "morning" ? 0 : b.reminder === "night" ? 1 : 2;
+      if (wa !== wb) return wa - wb;
+      return (catOrder[a.category] == null ? 99 : catOrder[a.category]) - (catOrder[b.category] == null ? 99 : catOrder[b.category]);
+    });
+    var hidden = sorted.filter(function (h) { return isHiddenToday(h.id); });
+    var shown = sorted.filter(function (h) { return !isHiddenToday(h.id) && !isExcluded(h, TODAY); });
+    if (ui.ynExpanded) {
+      var ynOnly = sorted.filter(function (h) { return h.type === "yesno"; });
+      return '<div class="yn-full-wrap">' + yesNoTileHtml(ynOnly, { id: "tile:yesno", defW: 2, defH: 2 }, " w2 h2", null) +
+        '<button type="button" class="yn-collapse-btn" data-act="yn-expand" aria-expanded="true">\u25b4 collapse</button></div>';
     }
-    if (!ui.ynExpanded && open.length) {
-      var iso = isoOf(TODAY);
-      var html = '<article class="tile yesno-tile yn-open" data-card="tile:yesno-open">' +
-        '<div class="yn-strip-head"><span class="yn-strip-chip">Daily</span><span class="s">' + open.length + ' open</span>' +
-        '<button type="button" class="yn-expand-btn" data-act="yn-expand" aria-expanded="false">7d \u25b8</button></div><div class="yn-strip" role="list" aria-label="Open daily habits">';
-      open.forEach(function (h) {
-        html += '<div class="yn-strip-tile" role="listitem" style="--yn:' + esc(habitColor(h)) + '">' +
-          '<button type="button" class="yn-strip-name" data-act="chart-expand" data-key="habit:' + esc(h.id) + '" aria-label="Expand ' + esc(h.name) + '">' +
-          '<i class="dot" style="background:' + esc(habitColor(h)) + '"></i><span>' + esc(h.name) + "</span></button>" +
-          '<div class="yn-strip-foot">' + flameLabel(currentStreak(h)) +
-          '<button type="button" class="yn-box is-none is-today yn-strip-box" data-act="yn-toggle" data-id="' + esc(h.id) + '" data-iso="' + iso + '"' +
-          (ui.arranging ? " disabled" : "") + ' aria-label="' + esc(h.name + " today: unlogged, hold for N/A") + '"></button></div></div>';
-      });
-      return html + "</div></article>";
+    var logged = shown.filter(function (h) { return isHit(h, lookup(h.id, iso)); }).length;
+    var total = shown.filter(function (h) { return !isNA(h, lookup(h.id, iso)); }).length;
+    var html = '<article class="tile yesno-tile yn-open" data-card="tile:yesno-open">' +
+      '<div class="yn-strip-head"><span class="yn-strip-chip">Daily</span><span class="s">' + logged + "/" + total + ' logged \u00b7 hold = N/A</span>' +
+      (hidden.length ? '<button type="button" class="yn-hidden-btn" data-act="strip-hidden-toggle" aria-expanded="' + !!ui.stripHiddenOpen + '">Hidden ' + hidden.length + (ui.stripHiddenOpen ? " \u25b4" : " \u25be") + "</button>" : "") +
+      '<button type="button" class="yn-expand-btn" data-act="yn-expand" aria-expanded="false">7d \u25b8</button></div>';
+    if (ui.stripHiddenOpen && hidden.length) {
+      html += '<div class="yn-hidden-tray">' + hidden.map(function (h) {
+        return '<button type="button" data-act="strip-show" data-id="' + esc(h.id) + '">+ ' + esc(h.name) + "</button>";
+      }).join("") + "</div>";
     }
-    return '<div class="yn-full-wrap">' + yesNoTileHtml(list, { id: "tile:yesno", defW: 2, defH: 2 }, " w2 h2", null) +
-      '<button type="button" class="yn-collapse-btn" data-act="yn-expand" aria-expanded="true">▴ collapse</button></div>';
+    html += '<div class="yn-strip" role="list" aria-label="Daily habits">';
+    shown.forEach(function (h) {
+      var v = lookup(h.id, iso);
+      var na = isNA(h, v);
+      var hit = isHit(h, v);
+      var text = na ? "\u2013" : v == null ? "" : h.type === "yesno" ? (v === 2 ? "\u25d0" : v >= 1 ? "\u2713" : "\u2717") : (v > 0 ? formatValue(h, v) : "");
+      var state = na ? "na" : hit ? "hit" : (h.type === "yesno" && v === 0) ? "no" : "none";
+      var act = h.type === "yesno" ? "yn-toggle" : "qa-add";
+      html += '<div class="yn-strip-tile" role="listitem" style="--yn:' + esc(habitColor(h)) + '">' +
+        '<div class="yn-tile-wrap">' +
+        '<button type="button" class="yn-tile-cell is-' + state + '" data-act="' + act + '" data-id="' + esc(h.id) + '" data-iso="' + iso + '"' +
+        (ui.arranging ? " disabled" : "") + (hit ? ' style="background:' + esc(habitColor(h)) + '"' : "") +
+        ' aria-label="' + esc(h.name + " today" + (na ? ": N/A, tap clears" : ", hold for N/A")) + '">' +
+        '<span class="yn-tile-count">' + esc(text) + '</span>' +
+        '<span class="yn-tile-meta">' + flameLabel(currentStreak(h)) + "</span></button>" +
+        '<button type="button" class="yn-tile-hide" data-act="strip-hide" data-id="' + esc(h.id) + '" aria-label="Hide ' + esc(h.name) + ' for today">\u00d7</button></div>' +
+        '<button type="button" class="yn-strip-name" data-act="chart-expand" data-key="habit:' + esc(h.id) + '" aria-label="Expand ' + esc(h.name) + '"><span>' + esc(h.name) + "</span></button></div>";
+    });
+    return html + "</div></article>";
   }
   function quickAddTileHtml(q, habits, meta, widthCls, acts) {
     var iso = isoOf(TODAY);
@@ -2305,6 +2351,12 @@
     html += '<label class="field"><span>Whole category</span><select name="categoryId">' + opt("", "Pick habits below", draft.categoryId);
     cats.forEach(function (c) { html += opt(c.id, c.label, draft.categoryId); });
     html += "</select></label>";
+    html += '<div class="group-colors"><span class="gc-head">Group colors</span>' + cats.map(function (c) {
+      var col = cleanHex(groupColor(c.id)) || "#c2410c";
+      return '<label class="gc-row"><i class="dot" style="background:' + esc(col) + '"></i><span>' + esc(c.label) + '</span>' +
+        '<input type="color" value="' + col + '" data-group-color="' + esc(c.id) + '" aria-label="' + esc(c.label) + ' group color">' +
+        '<input type="text" value="' + col + '" data-group-hex="' + esc(c.id) + '" maxlength="7" spellcheck="false" aria-label="' + esc(c.label) + ' group hex"></label>';
+    }).join("") + "</div>";
     html += '<div class="checks">';
     habits.forEach(function (h) {
       var on = draft.categoryId ? h.category === draft.categoryId : (draft.habitIds || []).indexOf(h.id) >= 0;
@@ -2999,6 +3051,9 @@
       return;
     }
     if (act === "yn-expand") { ui.ynExpanded = !ui.ynExpanded; renderMain({ keepScroll: true }); return; }
+    if (act === "strip-hide") { setHiddenToday(t.getAttribute("data-id"), true); renderMain({ keepScroll: true }); return; }
+    if (act === "strip-show") { setHiddenToday(t.getAttribute("data-id"), false); renderMain({ keepScroll: true }); return; }
+    if (act === "strip-hidden-toggle") { ui.stripHiddenOpen = !ui.stripHiddenOpen; renderMain({ keepScroll: true }); return; }
     if (act === "bento-hide") { hideBentoCard(t.getAttribute("data-id")); renderMain({ keepScroll: true }); return; }
     if (act === "bento-show") { showBentoCard(t.getAttribute("data-id")); renderMain({ keepScroll: true }); return; }
     if (act === "quick-add-new") {
@@ -3171,6 +3226,19 @@
       repaintChart(key);
       return;
     }
+    if (t && t.hasAttribute && (t.hasAttribute("data-group-color") || t.hasAttribute("data-group-hex"))) {
+      var gid = t.getAttribute("data-group-color") || t.getAttribute("data-group-hex");
+      var ghex = cleanHex(t.value);
+      if (!ghex) return;
+      store.groupColors = sanitizeGroupColors(store.groupColors);
+      store.groupColors[gid] = ghex;
+      persist();
+      var row = t.closest(".gc-row");
+      if (row) { var dot = row.querySelector(".dot"); if (dot) dot.style.background = ghex;
+        row.querySelectorAll("input").forEach(function (inp) { if (inp !== t) inp.value = ghex; }); }
+      paintPreview();
+      return;
+    }
     if (!t || !t.closest || !t.closest("#plotForm")) return;
     if (t.name === "goal" || t.name === "from" || t.name === "to" || t.name === "name") paintPreview();
   });
@@ -3215,10 +3283,10 @@
   var holdTimer = null, holdFiredAt = 0;
   function cancelHold() { if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; } document.querySelectorAll(".is-holding").forEach(function (el) { el.classList.remove("is-holding"); }); }
   document.addEventListener("pointerdown", function (e) {
-    var t = e.target.closest ? e.target.closest('[data-act="yn-toggle"],[data-act="log-toggle"]') : null;
+    var t = e.target.closest ? e.target.closest('[data-act="yn-toggle"],[data-act="log-toggle"],.yn-tile-cell') : null;
     if (!t || t.disabled) return;
     var h = findHabit(t.getAttribute("data-id"));
-    if (!h || h.type !== "yesno") return;
+    if (!h) return;
     var iso = t.getAttribute("data-iso") || ui.dailyIso || isoOf(TODAY);
     if (!parseIso(iso) || iso > isoOf(TODAY) || isExcluded(h, parseIso(iso))) return;
     cancelHold();
@@ -3234,7 +3302,7 @@
   });
   ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { document.addEventListener(ev, cancelHold); });
   document.addEventListener("contextmenu", function (e) {
-    if (e.target.closest && e.target.closest('[data-act="yn-toggle"],[data-act="log-toggle"]')) e.preventDefault();
+    if (e.target.closest && e.target.closest('[data-act="yn-toggle"],[data-act="log-toggle"],.yn-tile-cell')) e.preventDefault();
   });
   var scrubbing = null;
   document.addEventListener("pointerdown", function (e) {

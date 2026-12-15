@@ -5,8 +5,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
 assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v104"));
-assert.ok(html.includes('"v104 · Dec 14, 2026"'));
+assert.ok(html.includes("build: habit-journal-v105"));
+assert.ok(html.includes('"v105 · Dec 14, 2026"'));
 assert.ok(html.includes("tile-meta-days"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -83,11 +83,11 @@ for (const w of [390, 320]) {
 }
 console.log("habit-journal v94 smoke ok");
 
-// v95: merged tabs — 4 tabs, no old Habits tab, manage lives in gear settings
-assert.equal((html.match(/data-tab=/g) || []).length, 4, "4 tabs");
+// v95/v105: merged tabs — 5 tabs incl Bento, no old Habits tab, manage lives in gear settings
+assert.equal((html.match(/data-tab=/g) || []).length, 5, "5 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
-for (const t of ["today", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v104"));
+for (const t of ["today", "bento", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
+assert.ok(html.includes("build: habit-journal-v105"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -122,9 +122,10 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v104") && html.includes('"v104 · Dec 14, 2026"'));
+assert.ok(html.includes("build: habit-journal-v105") && html.includes('"v105 · Dec 14, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
-assert.ok(!html.includes('">Hide</button>'), "no Hide text button in month label");
+{ const ml = html.slice(html.indexOf("function renderMonthHabitLabelHtml"), html.indexOf("function renderMonthHiddenRowHtml"));
+  assert.ok(!ml.includes('">Hide</button>'), "no Hide text button in month label"); }
 assert.ok(html.includes("👁️</button>"), "eye icon hide");
 assert.ok(html.includes(".add-habit-row input[type=\"text\"],.add-habit-row>input{flex:1 1 100%;height:34px"), "add name full-width tight");
 assert.ok(html.includes(".add-habit-row select{flex:1 1 0;min-width:0;height:32px"), "add chips compact");
@@ -160,7 +161,7 @@ console.log("habit-journal v98 smoke ok");
 
 // v99: month labels flush/opaque/square, alternating category shades, no peek
 
-assert.ok(html.includes("build: habit-journal-v104") && html.includes('"v104 · Dec 14, 2026"'));
+assert.ok(html.includes("build: habit-journal-v105") && html.includes('"v105 · Dec 14, 2026"'));
 assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
 assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
@@ -179,7 +180,7 @@ for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + 
 console.log("habit-journal v99 smoke ok");
 
 // v101 GitHub-style grids
-assert.ok(html.includes("build: habit-journal-v104"));
+assert.ok(html.includes("build: habit-journal-v105"));
 assert.ok(!html.includes("#ff1a1a") && !html.includes("YEAR_HEAT_COLORS"), "no red heat scale");
 assert.ok(html.includes("grid-template-columns:26px repeat(31,minmax(0,1fr))"), "year 12x31 fits width");
 assert.ok(html.includes('"96px repeat(" + dim + ",minmax(0,1fr))"'), "month all days fit, no h-scroll");
@@ -245,7 +246,7 @@ assert.ok(html.includes(".today-cat-section.cat-half{grid-column:span 1}"), "hal
 assert.ok(html.includes(".today-cat-section.cat-full{grid-column:span 2}"), "full block");
 assert.ok(html.includes(".cat-half .today-cat-grid{grid-template-columns:repeat(3"), "half = 3-across (6 -> 3x2)");
 assert.ok(html.includes(".cat-full .today-cat-grid{grid-template-columns:repeat(6"), "full = 6-across");
-assert.ok(html.includes("data-today-arrange") && html.includes("data-cat-move") && html.includes("data-cat-width") && html.includes("data-today-arrange-reset"), "arrange controls");
+assert.ok(html.includes("data-today-arrange") && html.includes("data-cat-move") && html.includes("data-cat-cols") && html.includes("data-today-arrange-reset"), "arrange controls");
 assert.ok(html.includes("data-today-cat-toggle"), "collapse toggle");
 const layStart = html.indexOf("function sanitizeTodayLayout");
 const layEnd = html.indexOf("function renderDailyStripHtml");
@@ -254,16 +255,16 @@ const mkState = () => ({ todayLayout: { order: [], widths: {}, collapsed: {} } }
 let st = mkState();
 const lay = new Function("state", laySrc + "; return { sanitizeTodayLayout, todayCatWidth, orderedTodayCategories, todayLayout };");
 let api = lay(st);
-assert.equal(api.todayCatWidth("a", 1), "half", "1-item never full row");
-assert.equal(api.todayCatWidth("a", 3), "half");
-assert.equal(api.todayCatWidth("a", 6), "half", "6 -> half 3x2");
-assert.equal(api.todayCatWidth("a", 7), "full", ">6 full");
-st.todayLayout.widths = { a: "full", b: "half" };
-assert.equal(api.todayCatWidth("a", 1), "full", "override wins");
-assert.equal(api.todayCatWidth("b", 9), "half", "override wins big");
+assert.equal(api.todayCatWidth("a", 1), 1, "v105: 1 item = 1 col");
+assert.equal(api.todayCatWidth("a", 3), 3);
+assert.equal(api.todayCatWidth("a", 5), 5);
+assert.equal(api.todayCatWidth("a", 8), 6, "8 defaults 6+2");
+st.todayLayout.widths = api.sanitizeTodayLayout({ widths: { a: "full", b: "half" } }).widths;
+assert.equal(api.todayCatWidth("a", 1), 6, "migrated full override wins");
+assert.equal(api.todayCatWidth("b", 9), 3, "migrated half override wins");
 assert.deepEqual(api.sanitizeTodayLayout(null), { order: [], widths: {}, collapsed: {} });
 assert.deepEqual(api.sanitizeTodayLayout({ order: ["B", "b", 3], widths: { A: "half", c: "wide" }, collapsed: { D: 1, e: 0 } }),
-  { order: ["b", "3"], widths: { a: "half" }, collapsed: { d: true } }, "sanitize corrupt layout");
+  { order: ["b", "3"], widths: { a: 3 }, collapsed: { d: true } }, "sanitize corrupt layout");
 st.todayLayout.order = ["c", "a"];
 assert.deepEqual(api.orderedTodayCategories([{id:"a"},{id:"b"},{id:"c"}]).map(c=>c.id), ["c","a","b"], "order + unknown last");
 // geometry 320/390: half block tile >=44px, no overlap (3 tiles + gaps fit half)
@@ -302,7 +303,7 @@ console.log("habit-journal smoke ok");
 }
 
 // v104 Month fix + press-hold N/A
-assert.ok(html.includes("build: habit-journal-v104") && html.includes('"v104 · Dec 14, 2026"'));
+assert.ok(html.includes("build: habit-journal-v105") && html.includes('"v105 · Dec 14, 2026"'));
 assert.ok(!html.includes("renderMonthAddBarHtml") && !html.includes("monthNewHabitName"), "no add form on Month");
 assert.ok(!html.includes("Hold ≡ to drag habits"), "no long help paragraph on Month");
 assert.ok(html.includes('class="month-hint"') && html.includes("Hold a cell = N/A"), "tiny month hint");
@@ -416,3 +417,124 @@ assert.ok(html.includes("hold = N/A"), "tiny strip hint");
   assert.equal(merged.cells["h1-2026-12-13"], -1, "merge keeps N/A");
 }
 console.log("habit-journal v104 smoke ok");
+
+
+// v105 tight irregular packing + Bento tab
+assert.ok(html.includes("#panelToday .today-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense"), "6-col dense unit grid");
+assert.ok(html.includes(".cat-cols-1 .today-cat-count{display:none}"), "1-col header truncates count");
+assert.ok(html.includes(".cat-arrange-acts{flex-wrap:wrap;max-width:100%}"), "1-col arrange controls wrap, no overlap");
+assert.ok(html.includes("'\" data-cols=\"' + cols + '\" style=\"grid-column:span ' + cols"), "block spans tile-columns");
+assert.ok(html.includes("grid-template-columns:repeat(' + cols + ',minmax(0,1fr))"), "inner tiles same size");
+assert.ok(html.includes('data-cat-cols="') && html.includes('data-dir="-1"') && html.includes('data-dir="1"') && html.includes("cat-cols-n"), "arrange -/+ columns");
+assert.ok(html.indexOf('data-tab="today"') < html.indexOf('data-tab="bento"') && html.indexOf('data-tab="bento"') < html.indexOf('data-tab="month"'), "tab order Today|Bento|Month");
+assert.ok(html.includes('id="panelBento"') && html.includes('bento: "panelBento"'), "bento panel + panelIds");
+assert.ok(html.includes('else if (activeTab === "bento")'), "bento render dispatch");
+assert.ok(html.includes("renderDailyStripHtml(parts, isViewingActualToday())"), "bento daily strip identical source");
+assert.ok(html.includes("#panelBento .daily-strip-tile{flex:0 0 calc((100% - 15px)/6)"), "bento strip tile 1/6");
+assert.ok(html.includes("data-bento-group-color") && html.includes("Group colors") && html.includes("setCategoryAccentColor(id, hex)"), "builder group colors");
+assert.ok(html.includes("const W = 360, H = mini ? 104 : 190, padL = 38"), "bento y gutter padL");
+assert.ok(html.includes("const gut = 30") && html.includes('class="y-gut"'), "spark y gutter labels");
+assert.ok(html.includes("data-bento-expand") && html.includes("data-bento-save-pin") && html.includes("data-scrub") && html.includes("data-bento-move") && html.includes("data-bento-width") && html.includes("data-bento-height"), "bento expand/pin/scrub/arrange");
+assert.ok(html.includes('localStorage.getItem("habits-2-v1")') && html.includes("migrateBentoFromHabits2"), "habits-2 migration copy");
+assert.ok(html.includes('id="bootFallback"') && html.includes("bootFb.hidden = true"), "boot fallback hidden after render");
+{
+  // packing math: defaults, arranged irregular, six 1-box row
+  st.todayLayout = { order: [], widths: {}, collapsed: {} };
+  assert.equal(api.todayCatWidth("health", 1), 1, "Health 1 = 1 box");
+  assert.equal(api.todayCatWidth("media", 3), 3);
+  assert.equal(api.todayCatWidth("five", 5), 5);
+  assert.equal(api.todayCatWidth("fitness", 8), 6, "Fitness 8 = 6+2 default");
+  st.todayLayout.widths = { five: 3, fitness: 4 };
+  assert.equal(api.todayCatWidth("five", 5), 3, "5 arranged 3 wide");
+  assert.equal(Math.ceil(5 / 3), 2, "5 in 3 cols = 2 rows 3+2");
+  assert.equal(api.todayCatWidth("fitness", 8), 4, "8 arranged 4 wide");
+  assert.equal(Math.ceil(8 / 4), 2, "8 in 4 cols = 4x2");
+  st.todayLayout.widths = {};
+  const six = ["a","b","c","d","e","f"].map((id) => api.todayCatWidth(id, 1));
+  assert.equal(six.reduce((x, y) => x + y, 0), 6, "six 1-box categories share one row");
+  assert.deepEqual(api.sanitizeTodayLayout({ widths: { a: "half", b: "full", c: 5, d: 9, e: "wide" } }).widths,
+    { a: 3, b: 6, c: 5 }, "half/full migrate, corrupt dropped");
+  for (const W of [320, 390]) {
+    const tile = (W - 12 - 5 * 4) / 6; // main pad + 5 grid gaps, section padding inside span
+    assert.ok(tile > 44, `unit tile fits ${W}: ${tile.toFixed(1)}`);
+  }
+}
+{
+  // sanitizeBento + migration from Habits 2.0, non-destructive
+  const seg = html.slice(html.indexOf("function sanitizeBentoPlot"), html.indexOf("function bento() {"));
+  const store = { "habits-2-v1": JSON.stringify({
+    plots: [{ id: "p1", name: "Stack", habitIds: ["h1"], chart: "stacked-bar", range: "global", scale: "pct", stacked: true, ma5: true, pinned: true, style: { colors: { h1: "#FF0000" } } },
+            { id: "", name: "bad" }, "junk"],
+    bentoLayout: { order: ["plot:p1"], width: { "plot:p1": 2 }, height: { "plot:p1": 9 }, hidden: ["habit:x"] },
+    groupColors: { fitness: "#00FF00", health: "#0000FF" },
+    settings: { defaultRange: "90" },
+  }) };
+  const before = store["habits-2-v1"];
+  const B = new Function("normalizeHexColor", "localStorage",
+    seg + "; return { sanitizeBento, sanitizeBentoPlot, migrateBentoFromHabits2 };")(
+    (v) => /^#[0-9a-f]{6}$/i.test(v || "") ? v.toLowerCase() : null,
+    { getItem: (k) => store[k] ?? null });
+  assert.deepEqual(B.sanitizeBento(null), { plots: [], range: "30", layout: { order: [], width: {}, height: {}, hidden: [] } }, "corrupt bento -> empty");
+  assert.deepEqual(B.sanitizeBento("junk").plots, []);
+  const s = { categoryColors: { health: "#123456" }, bento: null };
+  B.migrateBentoFromHabits2(s);
+  assert.equal(s.bento.plots.length, 1, "migrated pinned plot, bad dropped");
+  assert.equal(s.bento.plots[0].chart, "stacked-bar");
+  assert.equal(s.bento.plots[0].style.colors.h1, "#ff0000");
+  assert.equal(s.bento.range, "90");
+  assert.equal(s.bento.layout.width["plot:p1"], 2);
+  assert.equal(s.bento.layout.height["plot:p1"], undefined, "corrupt height dropped");
+  assert.equal(s.categoryColors.fitness, "#00ff00", "group color copied");
+  assert.equal(s.categoryColors.health, "#123456", "existing journal color not clobbered");
+  assert.equal(store["habits-2-v1"], before, "migration non-destructive");
+}
+{
+  // backup round-trip: journal bento+categoryColors, habits-2 groupColors+hiddenToday
+  const backupSrc = fs.readFileSync(new URL("../../apps-backup.js", import.meta.url), "utf8");
+  const store = {};
+  const localStorage = {
+    getItem: (k) => (k in store ? store[k] : null),
+    setItem: (k, v) => { store[k] = String(v); },
+    removeItem: (k) => { delete store[k]; },
+    key: (i) => Object.keys(store)[i] ?? null,
+    get length() { return Object.keys(store).length; },
+  };
+  const g = { localStorage };
+  new Function("window", "global", "localStorage", backupSrc)(g, g, localStorage);
+  const bento = { plots: [{ id: "p1", name: "Stack", habitIds: ["h1"], chart: "stacked-bar", range: "global", scale: "pct", stacked: true, pinned: true }],
+    range: "90", layout: { order: ["plot:p1"], width: { "plot:p1": 2 }, height: {}, hidden: [] } };
+  store["habit-journal-v2"] = JSON.stringify({ version: 2, habits: [{ id: "h1", name: "Steps" }], cells: {},
+    categoryColors: { fitness: "#00FF00", bad: "nope" }, bento });
+  const reg = g.AppsBackup.APP_REGISTRY["habit-journal"];
+  const slice = reg.readSlice();
+  assert.equal(slice.categoryColors.fitness, "#00ff00", "export group colors");
+  assert.equal(slice.categoryColors.bad, undefined);
+  assert.equal(slice.bento.plots[0].id, "p1", "export bento plot");
+  assert.equal(slice.bento.layout.width["plot:p1"], 2, "export bento layout");
+  delete store["habit-journal-v2"];
+  assert.ok(reg.writeSlice(slice), "journal import writes");
+  const restored = JSON.parse(store["habit-journal-v2"]);
+  assert.equal(restored.bento.plots[0].pinned, true, "import restores bento");
+  assert.equal(restored.categoryColors.fitness, "#00ff00", "import restores group colors");
+  const merged = reg.mergeSlice({ habits: [], cells: {}, categoryColors: { health: "#111111" } }, slice);
+  assert.equal(merged.bento.plots[0].id, "p1", "merge keeps bento");
+  assert.equal(merged.categoryColors.health, "#111111", "merge keeps existing color");
+  assert.equal(merged.categoryColors.fitness, "#00ff00", "merge adds incoming color");
+
+  store["habits-2-v1"] = JSON.stringify({ app: "habits-2", settings: {}, plots: [],
+    groupColors: { fitness: "#FF0000", bad: "x" },
+    hiddenToday: { "2026-12-14": ["h1"], "not-a-date": ["x"] },
+    journal: { habits: [{ id: "h1", name: "Steps", type: "number" }], cells: {} } });
+  const reg2 = g.AppsBackup.APP_REGISTRY["habits-2"];
+  const slice2 = reg2.readSlice();
+  assert.deepEqual(slice2.groupColors, { fitness: "#ff0000" }, "habits-2 export group colors");
+  assert.deepEqual(slice2.hiddenToday, { "2026-12-14": ["h1"] }, "habits-2 export hiddenToday");
+  delete store["habits-2-v1"];
+  assert.ok(reg2.writeSlice(slice2), "habits-2 import writes");
+  assert.deepEqual(JSON.parse(store["habits-2-v1"]).groupColors, { fitness: "#ff0000" }, "habits-2 import group colors");
+  const merged2 = reg2.mergeSlice({ app: "habits-2", groupColors: { health: "#00ff00" }, journal: { habits: [{ id: "h1" }], cells: {} } }, slice2);
+  assert.equal(merged2.groupColors.fitness, "#ff0000", "habits-2 merge group colors");
+  assert.equal(merged2.groupColors.health, "#00ff00", "habits-2 merge keeps existing group color");
+  assert.deepEqual(merged2.hiddenToday, { "2026-12-14": ["h1"] }, "habits-2 merge hiddenToday");
+}
+console.log("habit-journal v105 smoke ok");

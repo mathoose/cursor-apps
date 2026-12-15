@@ -741,3 +741,28 @@ main{padding:2px}
 .yn-strip-name span{font-size:11px;line-height:1.15}
 .yn-strip-foot .yn-streak{font-size:10px}
 .yn-strip-box{width:36px;height:36px;border-radius:5px}
+
+/* v18: group colors, y gutter, Journal-identical daily strip tiles */
+.group-colors{display:flex;flex-direction:column;gap:2px;margin:4px 0}
+.gc-head{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.gc-row{display:flex;align-items:center;gap:6px;font-size:13px}
+.gc-row span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gc-row input[type=color]{width:34px;height:24px;padding:0;border:1px solid var(--border);border-radius:4px;background:none}
+.gc-row input[type=text]{width:74px;font:inherit;font-size:12px;padding:3px 5px;border:1px solid var(--border);border-radius:4px;background:var(--surface);color:inherit}
+.y-gut{font-weight:700}
+.yn-strip{gap:3px;padding:5px 5px 2px 1px;scroll-snap-type:x proximity;scroll-padding-left:3px}
+.yn-strip-tile{flex:0 0 calc((100% - 15px)/6);width:auto;height:auto;padding:0;border:0;background:none;display:block;scroll-snap-align:start}
+.yn-tile-wrap{position:relative;box-shadow:inset 3px 0 0 var(--yn,var(--accent));border-radius:6px}
+.yn-tile-cell{position:relative;width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:inherit;font:inherit;cursor:pointer;padding:0;overflow:hidden}
+.yn-tile-cell.is-hit{color:#fff}
+.yn-tile-cell.is-no{background:rgba(190,40,40,.28)}
+.yn-tile-cell.is-na{background:repeating-linear-gradient(45deg,#3a3f4d 0 4px,#262a36 4px 8px);color:#c7ccd8;border-style:dashed}
+.yn-tile-count{font-size:17px;font-weight:850;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.yn-tile-meta{position:absolute;left:0;right:0;bottom:2px;text-align:center;line-height:1}
+.yn-tile-meta .yn-streak{font-size:8px;font-weight:800}
+.yn-tile-hide{position:absolute;top:-4px;right:-4px;width:16px;height:16px;padding:0;border:1px solid var(--border);border-radius:3px;background:var(--surface);color:var(--muted);font-size:11px;line-height:1;cursor:pointer;z-index:2}
+.yn-strip-name{display:block;width:100%;padding:1px 0 0;text-align:center}
+.yn-strip-name span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:9px;font-weight:650;line-height:1.1;min-height:calc(2*1.1em)}
+.yn-hidden-btn{margin-left:auto;font-size:10px;padding:1px 5px}
+.yn-hidden-tray{display:flex;flex-wrap:wrap;gap:3px;padding:2px 1px 4px}
+.yn-hidden-tray button{font-size:10px;padding:3px 7px}

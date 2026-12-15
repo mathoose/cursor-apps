@@ -252,6 +252,70 @@
     };
   }
 
+
+  function cleanColorMap(raw) {
+    var out = {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+    Object.keys(raw).slice(0, 40).forEach(function (id) {
+      var v = String(raw[id] || "").trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(v)) out[String(id).slice(0, 40)] = v.toLowerCase();
+    });
+    return out;
+  }
+
+  function cleanHiddenToday(raw) {
+    var out = {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+    Object.keys(raw).slice(0, 31).forEach(function (day) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Array.isArray(raw[day])) return;
+      var ids = [];
+      raw[day].forEach(function (id) {
+        id = String(id || "").slice(0, 80);
+        if (id && ids.indexOf(id) < 0 && ids.length < 80) ids.push(id);
+      });
+      if (ids.length) out[day] = ids;
+    });
+    return out;
+  }
+
+  function cleanBentoLayout(raw, defaultHidden) {
+    var out = { order: [], width: {}, height: {}, hidden: (defaultHidden || []).slice() };
+    raw = raw && typeof raw === "object" ? raw : {};
+    (Array.isArray(raw.order) ? raw.order : []).forEach(function (id) {
+      id = String(id || "").slice(0, 80);
+      if (id && out.order.indexOf(id) < 0 && out.order.length < 120) out.order.push(id);
+    });
+    if (Array.isArray(raw.hidden)) {
+      out.hidden = [];
+      raw.hidden.forEach(function (id) {
+        id = String(id || "").slice(0, 80);
+        if (id && out.hidden.indexOf(id) < 0 && out.hidden.length < 120) out.hidden.push(id);
+      });
+    }
+    ["width", "height"].forEach(function (k) {
+      if (raw[k] && typeof raw[k] === "object") Object.keys(raw[k]).slice(0, 120).forEach(function (id) {
+        var v = parseInt(raw[k][id], 10);
+        if (k === "width" ? (v === 1 || v === 2) : (v >= 1 && v <= 3)) out[k][String(id).slice(0, 80)] = v;
+      });
+    });
+    return out;
+  }
+
+  function cleanJournalBento(raw) {
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return undefined;
+    var plots = [];
+    (Array.isArray(raw.plots) ? raw.plots : []).forEach(function (p) {
+      var clean = cleanHabits2Plot(p);
+      if (clean && plots.length < 40) plots.push(clean);
+    });
+    var ranges = { "7": 1, "30": 1, "90": 1, "365": 1, ytd: 1 };
+    return {
+      plots: plots,
+      range: ranges[raw.range] ? raw.range : "30",
+      layout: cleanBentoLayout(raw.layout, []),
+    };
+  }
+
   function cleanHabits2(slice) {
     if (!slice || typeof slice !== "object") return null;
     if (slice.app !== "habits-2" && !slice.settings && !slice.journal && !slice.plots) return null;
@@ -336,6 +400,8 @@
         });
         return out;
       })(),
+      groupColors: cleanColorMap(slice.groupColors),
+      hiddenToday: cleanHiddenToday(slice.hiddenToday),
       journal: cleanHabits2Journal(slice.journal),
     };
   }
@@ -583,6 +649,8 @@
             categories: Array.isArray(p.categories) ? p.categories : undefined,
             categoryFilter: typeof p.categoryFilter === "string" ? p.categoryFilter : undefined,
             todayLayout: p.todayLayout && typeof p.todayLayout === "object" && !Array.isArray(p.todayLayout) ? p.todayLayout : undefined,
+            categoryColors: cleanColorMap(p.categoryColors),
+            bento: cleanJournalBento(p.bento),
           };
         } catch (e) {
           return null;
@@ -607,6 +675,9 @@
         if (slice.todayLayout && typeof slice.todayLayout === "object" && !Array.isArray(slice.todayLayout)) {
           out.todayLayout = slice.todayLayout;
         }
+        out.categoryColors = cleanColorMap(slice.categoryColors);
+        var cleanBento = cleanJournalBento(slice.bento);
+        if (cleanBento) out.bento = cleanBento;
         return writeKey("habit-journal-v2", JSON.stringify(out));
       },
       isLegacy: function (obj) {
@@ -629,6 +700,8 @@
           categories: (existing.categories || []).slice(),
           categoryFilter: existing.categoryFilter || "all",
           todayLayout: incoming.todayLayout && typeof incoming.todayLayout === "object" ? incoming.todayLayout : existing.todayLayout,
+          categoryColors: Object.assign({}, cleanColorMap(existing.categoryColors), cleanColorMap(incoming.categoryColors)),
+          bento: cleanJournalBento(incoming.bento) || cleanJournalBento(existing.bento),
         };
         var habitIds = {};
         out.habits.forEach(function (h) { habitIds[h.id] = true; });
@@ -2872,6 +2945,11 @@
           updatedAt: newer ? theirs.updatedAt : mine.updatedAt,
           settings: newer ? theirs.settings : mine.settings,
           plots: plots.slice(0, 40),
+          plotStyles: newer ? theirs.plotStyles : mine.plotStyles,
+          quickAdds: newer ? theirs.quickAdds : mine.quickAdds,
+          bentoLayout: newer ? theirs.bentoLayout : mine.bentoLayout,
+          groupColors: Object.assign({}, mine.groupColors, theirs.groupColors),
+          hiddenToday: newer ? theirs.hiddenToday : mine.hiddenToday,
           openGroups: newer ? theirs.openGroups : mine.openGroups,
           expanded: newer ? theirs.expanded : mine.expanded,
           journal: journal,
