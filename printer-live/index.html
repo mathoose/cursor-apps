@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Live Printers</title>
-  <!-- build: printer-live-v19 -->
+  <!-- build: printer-live-v20 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Printers" />
@@ -33,10 +33,10 @@
       var r=document.getElementById('boot-reload');if(r)r.hidden=false;
     },8000);
   </script>
-  <link rel="preload" as="style" href="../apps-shell.css?v=19" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="../apps-shell.css?v=19" /></noscript>
-  <link rel="preload" as="style" href="styles.css?v=19" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="styles.css?v=19" /></noscript>
+  <link rel="preload" as="style" href="../apps-shell.css?v=20" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="../apps-shell.css?v=20" /></noscript>
+  <link rel="preload" as="style" href="styles.css?v=20" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="styles.css?v=20" /></noscript>
 </head>
 <body>
   <div id="boot-fallback" role="status"><h1>Printers</h1><p id="boot-msg">Loading live printers…</p><button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button></div>
@@ -164,22 +164,30 @@
     <button type="button" data-tab="drawer" aria-pressed="false">Drawer</button>
   </nav>
 
+  <dialog id="adhesion" class="adhesion" aria-labelledby="adhesion-title">
+    <header class="adh-head">
+      <h2 id="adhesion-title">Adhesion photos</h2>
+      <button type="button" class="adh-close" id="adhesion-close">Close</button>
+    </header>
+    <div id="adhesion-body" class="adh-body"></div>
+  </dialog>
+
   <dialog id="lightbox" class="lightbox" aria-label="Printer snapshot">
     <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
     <img id="lightbox-img" alt="" />
   </dialog>
 
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-  <script defer src="format.js?v=19"></script>
-  <script defer src="drawer-geometry.js?v=19"></script>
-  <script defer src="app.js?v=19"></script>
-  <script defer src="queue.js?v=19"></script>
-  <script defer src="plates.js?v=19"></script>
-  <script defer src="ready.js?v=19"></script>
-  <script defer src="drawer-ui.js?v=19"></script>
-  <script defer src="tabs.js?v=19"></script>
+  <script defer src="format.js?v=20"></script>
+  <script defer src="drawer-geometry.js?v=20"></script>
+  <script defer src="app.js?v=20"></script>
+  <script defer src="queue.js?v=20"></script>
+  <script defer src="plates.js?v=20"></script>
+  <script defer src="ready.js?v=20"></script>
+  <script defer src="drawer-ui.js?v=20"></script>
+  <script defer src="tabs.js?v=20"></script>
   <script defer src="../apps-backup.js"></script>
   <script defer src="../apps-photo-picker.js"></script>
-  <script defer src="../apps-shell.js?v=19"></script>
+  <script defer src="../apps-shell.js?v=20"></script>
 </body>
 </html>

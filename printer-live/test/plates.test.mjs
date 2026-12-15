@@ -54,7 +54,7 @@ assert.match(html, /not sliced|sliced/);
 
 // wiring
 const ready = read("ready.js"), index = read("index.html"), css = read("styles.css");
-assert.match(index, /plates\.js\?v=19/, "plates.js loaded");
+assert.match(index, /plates\.js\?v=20/, "plates.js loaded");
 assert.ok(index.indexOf("plates.js") < index.indexOf("ready.js"), "plates.js before ready.js");
 assert.match(ready, /functions\/v1\/plate-status/, "writes go through the Edge Function");
 assert.doesNotMatch(ready, /from\("project_plates"\)\.(insert|update|upsert|delete)/, "browser never writes the table directly");
