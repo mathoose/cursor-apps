@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v110 -->
+  <!-- build: habit-journal-v111 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3844,6 +3844,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 .month-grid .day-head.is-today .day-num{background:#7c6af5;color:#fff;font-weight:900}
 .month-grid .cell.gh-cell{width:32px;height:32px;aspect-ratio:auto;justify-self:center;align-self:center;border-radius:4px!important}
 .month-grid .cell.col-today{box-shadow:inset 0 0 0 2px #7c6af5,0 0 0 1px rgba(124,106,245,.55)}
+/* v111 Month counter numbers inside 32px cells */
+.month-grid .cell.gh-cell{display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;font-weight:800;line-height:1;letter-spacing:-.02em;text-align:center}
+.month-grid .cell.gh-cell.mc-len1,.month-grid .cell.gh-cell.mc-len2{font-size:13px!important}
+.month-grid .cell.gh-cell.mc-len3{font-size:11px!important}
+.month-grid .cell.gh-cell.mc-len4{font-size:10px!important}
+.month-grid .cell.gh-cell.mc-len5{font-size:9px!important}
 
 .steps-import{border:1px solid var(--border);border-radius:6px;padding:6px;margin:6px 0}
 .steps-import h3{font-size:.82rem;margin:0 0 3px}
@@ -4187,7 +4193,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v110 · Dec 15, 2026";
+  let habitJournalVersionText = "v111 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -7201,6 +7207,40 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     }
   }
 
+  function formatMonthCellText(habit, value) {
+    if (value === null || value === undefined) return "";
+    if (isNaValue(value)) return "–";
+    if (habit.type === "yesno") {
+      if (value === YESNO_PROGRESS) return "◐";
+      if (value >= 1) return "✓";
+      if (value === 0) return "✗";
+      return "";
+    }
+    const n = Number(value);
+    if (!isFinite(n) || n === 0) return "";
+    if (habit.type === "time") {
+      const mins = Math.round(Math.abs(n) / 60);
+      return Math.floor(mins / 60) + ":" + String(mins % 60).padStart(2, "0");
+    }
+    const a = Math.abs(n), sign = n < 0 ? "-" : "";
+    if (a >= 1000) {
+      const k = a >= 10000 ? (a / 1000).toFixed(1).replace(/\.0$/, "") : String(Math.round(a / 100) / 10).replace(/\.0$/, "");
+      return sign + k + "k";
+    }
+    if (a >= 100) return sign + String(Math.round(a));
+    const r = Math.round(a * 10) / 10;
+    return sign + String(r).replace(/\.0$/, "");
+  }
+  function monthCellTextClass(text) { return " mc-len" + Math.min(5, Math.max(1, String(text || "").length)); }
+  function monthCellTextColor(habit, value, y, m, d) {
+    const bg = cellHeatStyle(habit, value, y, m, d);
+    const hex = bg.match(/#([0-9a-f]{6})/i), rgb = bg.match(/rgb\((\d+),(\d+),(\d+)\)/);
+    let r, g, b;
+    if (hex) { r = parseInt(hex[1].slice(0,2),16); g = parseInt(hex[1].slice(2,4),16); b = parseInt(hex[1].slice(4,6),16); }
+    else if (rgb) { r = +rgb[1]; g = +rgb[2]; b = +rgb[3]; }
+    else return layoutMode === "modern" ? "#e8eaf2" : "#2c2419";
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#17130e" : "#ffffff";
+  }
   function cellDisplay(habit, value) {
     if (value === null || value === undefined) return { text: "", cls: "" };
     if (isNaValue(value)) return { text: "–", cls: "cell-na" };
@@ -7331,9 +7371,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     if (btn.classList.contains("gh-cell") || btn.classList.contains("gh-day-row")) {
       const gv = getCellValue(cellKey(habit.id, y, mo, d));
       const heat = cellHeatStyle(habit, gv, y, mo, d);
-      if (btn.classList.contains("gh-cell")) { btn.style.cssText = heat;
-        ["cell-skip","cell-na","cell-future","cell-no","cell-progress","cell-logged","cell-empty"].forEach(function (c) { btn.classList.remove(c); });
-        btn.classList.add("cell-" + cellStateKind(habit, gv, y, mo, d)); }
+      if (btn.classList.contains("gh-cell")) { const mText = formatMonthCellText(habit, gv);
+        btn.style.cssText = heat + ";color:" + monthCellTextColor(habit, gv, y, mo, d); btn.textContent = mText;
+        ["cell-skip","cell-na","cell-future","cell-no","cell-progress","cell-logged","cell-empty","mc-len1","mc-len2","mc-len3","mc-len4","mc-len5"].forEach(function (c) { btn.classList.remove(c); });
+        btn.classList.add("cell-" + cellStateKind(habit, gv, y, mo, d)); btn.classList.add(monthCellTextClass(mText).trim()); }
       else { const sw = btn.querySelector(".gh-swatch"); if (sw) sw.style.cssText = heat;
         const vv = btn.querySelector(".gh-val"); if (vv) vv.textContent = isDayExcluded(habit, y, mo, d) ? "skip" : gv != null ? cellValueLabel(habit, gv) : "—"; }
       return;
@@ -8265,11 +8306,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     }
     const value = getCellValue(key);
     if (extraClass && extraClass.indexOf("gh-cell") >= 0) {
-      return '<button type="button" class="cell gh-cell cell-' + cellStateKind(habit, value, y, m, d) + todayCls + '" data-key="' + dataKey + '"' +
+      const mText = formatMonthCellText(habit, value);
+      return '<button type="button" class="cell gh-cell cell-' + cellStateKind(habit, value, y, m, d) + monthCellTextClass(mText) + todayCls + '" data-key="' + dataKey + '"' +
         (usesTapStep(habit) ? ' data-counter="1"' : "") + (habit.type === "time" ? ' data-time="1"' : "") +
-        ' style="' + cellHeatStyle(habit, value, y, m, d) + '" title="' + MONTHS[m] + " " + d +
+        ' style="' + cellHeatStyle(habit, value, y, m, d) + ";color:" + monthCellTextColor(habit, value, y, m, d) + '" title="' + MONTHS[m] + " " + d +
         (value != null ? ": " + escapeHtml(cellValueLabel(habit, value)) : "") + '" aria-label="' +
-        escapeHtml(habit.name) + " " + MONTHS[m] + " " + d + " " + (value != null ? escapeHtml(cellValueLabel(habit, value)) : "empty") + '"></button>';
+        escapeHtml(habit.name) + " " + MONTHS[m] + " " + d + " " + (value != null ? escapeHtml(cellValueLabel(habit, value)) : "empty") + '">' + escapeHtml(mText) + "</button>";
     }
     const disp = cellDisplay(habit, value);
     const cls = "cell " + disp.cls + todayCls + (extraClass || "");
