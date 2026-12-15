@@ -188,6 +188,26 @@ approx(tradeSum.cashBasis, 92);
 approx(tradeSum.value, 220);
 approx(tradeSum.dividends, 21);
 
+// v5 paired bars: Nov 30 SQQQ buy $786.62 -> $911.75 = +$125.13 (+15.9%)
+var nov30 = calc.purchaseReturn({ adjusted: 18.0046, remaining: 18.0046, cost: 786.62, value: 911.75, dividends: 0 }, true);
+approx(nov30.gain, 125.13, 0.01);
+approx(nov30.pct, 0.1591, 0.001);
+var loser = calc.purchaseReturn({ adjusted: 10, remaining: 10, cost: 1000, value: 800, dividends: 0 }, true);
+approx(loser.gain, -200); approx(loser.pct, -0.2);
+var partial = calc.purchaseReturn({ adjusted: 10, remaining: 6, cost: 100, value: 120, dividends: 16 }, true);
+approx(partial.costBasis, 60); approx(partial.gain, 76);
+assert.strictEqual(calc.purchaseReturn({ adjusted: 10, remaining: 0, cost: 100, value: 0 }, true).gain, null);
+var pairItems = [
+  { cost: 786.62, shares: 18.0046, gain: 125.13 },
+  { cost: 1000, shares: 21.4395, gain: -200 },
+];
+var dollarBars = calc.pairBarFractions(pairItems, "dollars");
+approx(dollarBars[1].purchase, 1); approx(dollarBars[0].purchase, 0.78662, 1e-4);
+approx(dollarBars[0].gain, 0.12513, 1e-4); assert.ok(dollarBars[1].gain < 0);
+var shareBars = calc.pairBarFractions(pairItems, "shares");
+approx(shareBars[1].purchase, 1); approx(shareBars[0].purchase, 18.0046 / 21.4395, 1e-6);
+approx(shareBars[1].gain, -1); // shares mode: return scaled to max |return|
+
 live().then(function () {
   console.log("calc.test.js ok");
 }).catch(function (err) {

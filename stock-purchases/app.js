@@ -17,7 +17,7 @@
   var data = { version: 1, hideDividends: false, purchases: [] };
   var quotes = {};
   var quoteErrors = {};
-  var ui = { loading: false, windowId: "all", hiddenSymbols: {}, editingId: null, formSide: "buy" };
+  var ui = { loading: false, windowId: "all", hiddenSymbols: {}, editingId: null, formSide: "buy", barMode: "dollars", selectedLotId: null };
   var pendingName = "";
   var pickedSymbol = "";
   var deleteArmed = false;
@@ -432,32 +432,28 @@
     var lots = selectedLots();
     if (!lots.length) {
       els.summary.innerHTML = data.purchases.length
-        ? '<p class="summary-note">Choose a stock to see its totals.</p>'
-        : "";
+        ? '<p class="summary-note">Choose a stock to see its totals.</p>' : "";
       return;
     }
     var sum = StockCalc.summarize(lots, quotes, StockCalc.todayKey());
     if (sum.mixed) {
-      els.summary.innerHTML = '<p class="summary-note">These stocks use different currencies, so they are not added together. Tap one symbol.</p>';
+      els.summary.innerHTML = '<p class="summary-note">Different currencies — tap one symbol.</p>';
       return;
     }
     var currency = sum.currency || "USD";
     var cashBasis = sum.bought - sum.sold;
     var gain = null;
     if (sum.value != null) {
-      gain = sum.value - cashBasis;
-      if (!data.hideDividends) gain += sum.dividends;
+      gain = sum.value - cashBasis + (data.hideDividends ? 0 : sum.dividends);
     }
     var gainClass = gain > 0 ? "up" : gain < 0 ? "down" : "";
-    var html = "";
-    html += stat("Bought", money(sum.bought, currency), "");
-    if (sum.sold > 0) {
-      html += stat("Sold", money(sum.sold, currency), "Cash received");
-      html += stat("Basis", money(cashBasis, currency), "Buys minus sells");
-    }
-    html += stat("Value", sum.value == null ? "—" : money(sum.value, currency), sum.value == null ? "Partial" : "");
-    html += stat(data.hideDividends ? "Gain" : "Gain + dividends", signedMoney(gain, currency), cashBasis > 0 ? formatPct(gain, cashBasis) : "", gainClass);
-    if (!data.hideDividends) html += stat("Dividends", money(sum.dividends, currency), "Cash received");
+    var html = stat("Bought", money(sum.bought, currency), "");
+    html += stat("Now", sum.value == null ? "—" : money(sum.value, currency), sum.value == null ? "waiting" : "");
+    html += stat("Return", signedMoney(gain, currency), cashBasis > 0 ? formatPct(gain, cashBasis) : "", gainClass);
+    var sub = [];
+    if (sum.sold > 0) sub.push("sold " + money(sum.sold, currency));
+    if (!data.hideDividends && sum.dividends) sub.push("dividends " + money(sum.dividends, currency));
+    if (sub.length) html += '<p class="summary-sub">' + escapeHtml(sub.join(" · ")) + "</p>";
     els.summary.innerHTML = html;
   }
 
@@ -489,6 +485,98 @@
     els.symbolChips.innerHTML = html;
   }
 
+  function purchaseItems() {
+    var bounds = activeBounds();
+    var bySymbol = {};
+    selectedLots().forEach(function (lot) {
+      if (!bySymbol[lot.symbol]) bySymbol[lot.symbol] = [];
+      bySymbol[lot.symbol].push(lot);
+    });
+    var items = [];
+    Object.keys(bySymbol).forEach(function (symbol) {
+      var attributed = StockCalc.attributeLots(bySymbol[symbol], quotes[symbol], StockCalc.todayKey());
+      bySymbol[symbol].forEach(function (lot) {
+        if (StockCalc.txSide(lot) !== "buy") return;
+        if (lot.date < bounds.start || lot.date > bounds.end) return;
+        var info = attributed[lot.id] || null;
+        var ret = info ? StockCalc.purchaseReturn(info, !data.hideDividends) : null;
+        items.push({
+          lot: lot, info: info, ret: ret,
+          cost: StockCalc.cashAmount(lot),
+          shares: info ? info.adjusted : Number(lot.shares) || 0,
+          gain: ret ? ret.gain : null,
+          currency: quoteCurrency(symbol),
+        });
+      });
+    });
+    items.sort(function (a, b) {
+      if (a.lot.date !== b.lot.date) return a.lot.date < b.lot.date ? -1 : 1;
+      return (Number(a.lot.seq) || 0) - (Number(b.lot.seq) || 0);
+    });
+    return items;
+  }
+
+  function renderPairChart() {
+    var items = purchaseItems();
+    var toggle = els.barMode.querySelectorAll("[data-mode]");
+    for (var i = 0; i < toggle.length; i++) {
+      toggle[i].setAttribute("aria-selected", toggle[i].getAttribute("data-mode") === ui.barMode ? "true" : "false");
+    }
+    if (!items.length) {
+      els.pairChart.innerHTML = '<p class="card-note">No purchases in this window.</p>';
+      els.pairDetail.hidden = true;
+      return;
+    }
+    if (!items.some(function (it) { return it.lot.id === ui.selectedLotId; })) {
+      ui.selectedLotId = items[items.length - 1].lot.id;
+    }
+    var fracs = StockCalc.pairBarFractions(items, ui.barMode);
+    var UP = 132;
+    var downFrac = 0;
+    fracs.forEach(function (f) { if (-f.gain > downFrac) downFrac = -f.gain; });
+    var DOWN = Math.max(14, Math.ceil(downFrac * UP));
+    var html = '<div class="pair-plot" style="height:' + (UP + DOWN + 30) + 'px">';
+    html += '<div class="pair-zero" style="top:' + UP + 'px"></div>';
+    items.forEach(function (it, idx) {
+      var f = fracs[idx];
+      var pH = Math.max(2, Math.round(f.purchase * UP));
+      var gH = Math.round(Math.abs(f.gain) * UP);
+      var gainClass = it.gain > 0 ? "up" : it.gain < 0 ? "down" : "flat";
+      var pct = it.ret && it.ret.pct != null ? formatPct(it.ret.gain, it.ret.costBasis) : (it.ret && it.ret.soldOut ? "sold" : "");
+      html += '<button type="button" class="pair' + (it.lot.id === ui.selectedLotId ? " sel" : "") + '" data-lot="' + escapeHtml(it.lot.id) + '" aria-label="' +
+        escapeHtml(it.lot.symbol + " " + formatDate(it.lot.date)) + '">';
+      html += '<span class="pair-bars" style="height:' + (UP + DOWN) + 'px">';
+      html += '<i class="bar-buy" style="height:' + pH + 'px;bottom:' + DOWN + 'px;background:' + symbolColor(it.lot.symbol) + '"></i>';
+      if (it.gain != null && gH > 0) {
+        html += '<i class="bar-ret ' + gainClass + '" style="height:' + gH + 'px;' +
+          (it.gain >= 0 ? "bottom:" + DOWN + "px" : "top:" + UP + "px") + '"></i>';
+      }
+      html += "</span>";
+      html += '<span class="pair-pct ' + gainClass + '">' + escapeHtml(pct) + "</span>";
+      html += '<span class="pair-date">' + escapeHtml(formatAxisDate(it.lot.date, items[0].lot.date, items[items.length - 1].lot.date)) + "</span>";
+      html += "</button>";
+    });
+    html += "</div>";
+    els.pairChart.innerHTML = html;
+    var sel = items.filter(function (it) { return it.lot.id === ui.selectedLotId; })[0];
+    if (sel) {
+      var lot = sel.lot, ret = sel.ret;
+      var nowText = !ret ? "—" : ret.soldOut ? "sold" : ret.value == null ? "waiting for price" : money(ret.value, sel.currency);
+      var retText = ret && ret.gain != null
+        ? signedMoney(ret.gain, sel.currency) + " (" + formatPct(ret.gain, ret.costBasis) + ")" : "—";
+      els.pairDetail.hidden = false;
+      els.pairDetail.innerHTML =
+        "<strong>" + escapeHtml(lot.symbol + " · " + formatDate(lot.date)) + "</strong>" +
+        "<span>" + escapeHtml(formatShares(lot.shares) + " @ " + money(lot.price, sel.currency)) + "</span>" +
+        "<span>bought " + escapeHtml(money(sel.cost, sel.currency)) + "</span>" +
+        "<span>now " + escapeHtml(nowText) + '</span>' +
+        '<span class="' + (ret && ret.gain > 0 ? "up" : ret && ret.gain < 0 ? "down" : "") + '">' + escapeHtml(retText) + "</span>";
+    } else els.pairDetail.hidden = true;
+    els.pairNote.textContent = ui.barMode === "dollars"
+      ? "Tall bar = $ bought · next bar = return now, same $ scale. Tap a pair."
+      : "Tall bar = shares bought · next bar = $ return now (own scale). Tap a pair.";
+  }
+
   function renderLots() {
     var symbols = symbolsInUse();
     els.emptyState.hidden = symbols.length > 0;
@@ -511,52 +599,40 @@
       var quote = quotes[symbol];
       var currency = quoteCurrency(symbol);
       var name = "";
-      lots.forEach(function (lot) { if (!name && lot.name) name = lot.name; });
-      if (!name && quote && quote.shortName) name = quote.shortName;
-      var move = dayMove(quote);
-      var bars = (quote && quote.bars) || [];
-      var price = quote && isNum(quote.regularMarketPrice) ? quote.regularMarketPrice : (bars.length ? bars[bars.length - 1].close : null);
-      var pos = StockCalc.positionAt(lots, quote, asOf);
-      var attributed = StockCalc.attributeLots(lots, quote, asOf);
-      html += '<section class="group">';
-      html += '<div class="group-head"><h3>' + escapeHtml(symbol) + (name ? "<small>" + escapeHtml(name) + "</small>" : "") + "</h3>";
-      html += '<div class="group-price">';
-      if (price == null) html += "<strong>—</strong>";
-      else {
-        html += "<strong>" + escapeHtml(money(price, currency)) + "</strong>";
-        if (move) {
-          var klass = move.pct > 0 ? "up" : move.pct < 0 ? "down" : "";
-          html += '<span class="' + klass + '">' + escapeHtml(formatPct(move.pct, 1)) + "</span>";
-        }
-      }
-      html += "</div></div>";
-      html += '<p class="group-hold">' + escapeHtml(formatShares(pos.shares) + " shares held" +
-        (pos.value != null && pos.shares > 0 ? " · " + money(pos.value, currency) : "")) + "</p>";
-      if (quoteErrors[symbol]) html += '<p class="group-error">' + escapeHtml(quoteErrors[symbol]) + "</p>";
-      lots.forEach(function (lot) {
+      var buys = lots.filter(function (lot) { return StockCalc.txSide(lot) === "buy"; });
+      var other = lots.filter(function (lot) {
         var side = StockCalc.txSide(lot);
-        if (data.hideDividends && side === "dividend") return;
-        var cash = StockCalc.cashAmount(lot);
-        var signed = side === "buy" ? -cash : cash;
-        var cashClass = side === "sell" || side === "dividend" ? "up" : side === "buy" ? "down" : "";
-        var cashText = side === "split" ? (lot.numerator || 1) + ":" + (lot.denominator || 1) : signedMoney(signed, currency);
-        html += '<button type="button" class="lot' + (ui.hiddenSymbols[symbol] ? " dim" : "") + '" data-id="' + escapeHtml(lot.id) + '">';
-        html += '<div class="lot-top"><span>' + escapeHtml(formatDate(lot.date)) + "</span><span class=\"" + cashClass + "\">" +
-          escapeHtml(cashText) + "</span></div>";
-        html += '<div class="lot-line"><span>' + escapeHtml(activityTitle(lot)) + "</span><span>" +
-          escapeHtml(activityDetail(lot, currency)) + "</span></div>";
-        if (side === "buy" && attributed[lot.id]) {
-          var info = attributed[lot.id];
-          if (!data.hideDividends) {
-            html += '<div class="lot-line"><span>Dividends from this buy</span><span>' + escapeHtml(money(info.dividends, currency)) + "</span></div>";
-          }
-          var nowLabel = info.remaining <= 1e-6 ? "Sold" : formatShares(info.remaining) + (Math.abs(info.remaining - 1) < 1e-6 ? " share now" : " shares now");
-          var nowValue = info.value == null ? "Waiting for price" : money(info.value, currency);
-          html += '<div class="lot-line"><span>' + escapeHtml(nowLabel) + "</span><span>" + escapeHtml(nowValue) + "</span></div>";
-        }
-        if (lot.note) html += '<p class="lot-note">' + escapeHtml(lot.note) + "</p>";
+        return side !== "buy" && !(data.hideDividends && side === "dividend");
+      });
+      buys.forEach(function (lot) {
+        var info = attributed[lot.id];
+        var ret = info ? StockCalc.purchaseReturn(info, !data.hideDividends) : null;
+        var cost = StockCalc.cashAmount(lot);
+        var nowText = !ret ? "—" : ret.soldOut ? "sold" : ret.value == null ? "…" : money(ret.value, currency);
+        var retClass = ret && ret.gain > 0 ? "up" : ret && ret.gain < 0 ? "down" : "";
+        var retText = ret && ret.gain != null
+          ? signedMoney(ret.gain, currency) + " " + formatPct(ret.gain, ret.costBasis) : "";
+        html += '<button type="button" class="lot tight' + (ui.hiddenSymbols[symbol] ? " dim" : "") + '" data-id="' + escapeHtml(lot.id) + '">';
+        html += '<span class="lot-main"><b>' + escapeHtml(formatDate(lot.date)) + "</b> " +
+          escapeHtml(formatShares(lot.shares) + " @ " + money(lot.price, currency)) + "</span>";
+        html += '<span class="lot-nums">' + escapeHtml(money(cost, currency) + " → " + nowText) +
+          (retText ? ' <b class="' + retClass + '">' + escapeHtml(retText) + "</b>" : "") + "</span>";
+        if (lot.note) html += '<span class="lot-note">' + escapeHtml(lot.note) + "</span>";
         html += "</button>";
       });
+      if (other.length) {
+        html += '<details class="other-activity"><summary>Sells / dividends (' + other.length + ")</summary>";
+        other.forEach(function (lot) {
+          var side = StockCalc.txSide(lot);
+          var cash = StockCalc.cashAmount(lot);
+          var cashText = side === "split" ? (lot.numerator || 1) + ":" + (lot.denominator || 1) : signedMoney(cash, currency);
+          html += '<button type="button" class="lot tight" data-id="' + escapeHtml(lot.id) + '">';
+          html += '<span class="lot-main"><b>' + escapeHtml(formatDate(lot.date)) + "</b> " +
+            escapeHtml(activityTitle(lot) + " · " + activityDetail(lot, currency)) + "</span>";
+          html += '<span class="lot-nums up">' + escapeHtml(cashText) + "</span></button>";
+        });
+        html += "</details>";
+      }
       html += "</section>";
     });
     els.lotList.innerHTML = html;
@@ -600,7 +676,6 @@
 
   function drawCharts() {
     drawValueChart();
-    drawStemChart();
   }
 
   function chartModel() {
@@ -817,84 +892,6 @@
     ctx.restore();
   }
 
-  function drawStemChart() {
-    var canvas = els.stemCanvas;
-    var sized = sizeCanvas(canvas, STEM_H);
-    var ctx = sized.ctx;
-    ctx.clearRect(0, 0, sized.w, sized.h);
-    var lots = selectedLots();
-    var bounds = activeBounds();
-    var buys = lots.filter(function (lot) {
-      var side = StockCalc.txSide(lot);
-      return (side === "buy" || side === "sell") && lot.date >= bounds.start && lot.date <= bounds.end;
-    }).sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
-    els.stemCount.textContent = buys.length ? String(buys.length) : "";
-    els.stemEmpty.hidden = buys.length > 0 || !data.purchases.length;
-    if (!buys.length) {
-      canvas.setAttribute("aria-label", "No buys or sells in this window");
-      return;
-    }
-    var pad = { l: 54, r: 12, t: 22, b: 28 };
-    var meta = {
-      pad: pad,
-      plotW: Math.max(0, sized.w - pad.l - pad.r),
-      plotH: Math.max(0, sized.h - pad.t - pad.b),
-      start: bounds.start,
-      end: bounds.end,
-    };
-    var maxCost = 0;
-    buys.forEach(function (lot) {
-      var cost = StockCalc.cashAmount(lot);
-      if (cost > maxCost) maxCost = cost;
-    });
-    if (!maxCost) maxCost = 1;
-    var domain = { min: 0, max: maxCost * 1.12 };
-    drawGrid(ctx, meta, domain, "USD");
-    var groups = {};
-    buys.forEach(function (lot) {
-      if (!groups[lot.date]) groups[lot.date] = [];
-      groups[lot.date].push(lot);
-    });
-    var baseline = yFor(0, domain, meta);
-    ctx.save();
-    ctx.font = "10px -apple-system, BlinkMacSystemFont, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "bottom";
-    Object.keys(groups).forEach(function (date) {
-      var group = groups[date];
-      group.forEach(function (lot, index) {
-        var cost = StockCalc.cashAmount(lot);
-        var x = xForDate(date, meta) + (index - (group.length - 1) / 2) * 12;
-        var y = yFor(cost, domain, meta);
-        var color = StockCalc.txSide(lot) === "sell" ? "#fb7185" : "#34d399";
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.moveTo(x, baseline);
-        ctx.lineTo(x, y);
-        ctx.stroke();
-        ctx.fillStyle = color;
-        ctx.beginPath();
-        ctx.arc(x, y, 4, 0, Math.PI * 2);
-        ctx.fill();
-        if (buys.length <= 8) {
-          ctx.fillStyle = color;
-          ctx.textAlign = "left";
-          ctx.textBaseline = "middle";
-          ctx.fillText(StockCalc.txSide(lot) === "sell" ? "Sell" : "Buy", x + 8, y);
-        }
-      });
-    });
-    ctx.restore();
-    var buyCount = 0;
-    var sellCount = 0;
-    buys.forEach(function (lot) {
-      if (StockCalc.txSide(lot) === "sell") sellCount += 1;
-      else buyCount += 1;
-    });
-    canvas.setAttribute("aria-label", buyCount + " buys and " + sellCount + " sells in this window");
-  }
-
   function render() {
     els.hideDividends.checked = !!data.hideDividends;
     els.refreshBtn.disabled = !!ui.loading;
@@ -902,6 +899,7 @@
     renderSummary();
     renderWindows();
     renderChips();
+    renderPairChart();
     renderLots();
     drawCharts();
     if (!els.formOverlay.hidden) updateHint();
@@ -1393,6 +1391,18 @@
       else ui.hiddenSymbols[symbol] = true;
       render();
     });
+    els.barMode.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-mode]");
+      if (!button) return;
+      ui.barMode = button.getAttribute("data-mode");
+      renderPairChart();
+    });
+    els.pairChart.addEventListener("click", function (event) {
+      var button = event.target.closest("[data-lot]");
+      if (!button) return;
+      ui.selectedLotId = button.getAttribute("data-lot");
+      renderPairChart();
+    });
     els.lotList.addEventListener("click", function (event) {
       var button = event.target.closest("[data-id]");
       if (!button) return;
@@ -1436,7 +1446,7 @@
     [
       "status", "summary", "hideDividends", "windows", "symbolChips", "valueHint", "valueLegend",
       "valuePlot", "graphCanvas", "graphChartTouch", "graphChartOverlay", "graphChartTooltip",
-      "stemCanvas", "stemCount", "stemEmpty", "lotList", "emptyState", "addBtn", "emptyAddBtn",
+      "barMode", "pairChart", "pairDetail", "pairNote", "lotList", "emptyState", "addBtn", "emptyAddBtn",
       "refreshBtn", "settingsBtn", "formOverlay", "formTitle", "symbolInput", "symbolName",
       "suggestions", "purchaseDate", "sharesInput", "priceInput", "noteInput", "priceHint",
       "saveBtn", "cancelBtn", "deleteBtn", "settingsOverlay", "exportJsonBtn", "importJsonFile",

@@ -513,7 +513,42 @@
     };
   }
 
+  // Return on one buy lot from attributeLots info. Cost basis is only the
+  // portion still held (FIFO sells shrink it); a fully sold lot has no
+  // unrealized return to show (proceeds are not attributed per lot).
+  function purchaseReturn(info, includeDividends) {
+    if (!info || !(info.adjusted > 0)) return null;
+    var remaining = Math.max(0, Number(info.remaining) || 0);
+    var costBasis = (Number(info.cost) || 0) * (remaining / info.adjusted);
+    if (remaining <= 1e-6) return { soldOut: true, costBasis: 0, value: 0, gain: null, pct: null };
+    if (info.value == null || !isFinite(info.value)) return { soldOut: false, costBasis: costBasis, value: null, gain: null, pct: null };
+    var gain = info.value - costBasis + (includeDividends ? (Number(info.dividends) || 0) : 0);
+    return { soldOut: false, costBasis: costBasis, value: info.value, gain: gain, pct: costBasis > 0 ? gain / costBasis : null };
+  }
+
+  // Paired-bar fractions. Purchase height = cost ($) or shares by mode.
+  // Return bar shares the dollar scale in $ mode (directly comparable);
+  // in shares mode it scales to the largest |return| (different unit).
+  function pairBarFractions(items, mode) {
+    var maxPurchase = 0, maxGain = 0;
+    (items || []).forEach(function (it) {
+      var size = mode === "shares" ? Number(it.shares) : Number(it.cost);
+      if (isFinite(size) && size > maxPurchase) maxPurchase = size;
+      if (it.gain != null && isFinite(it.gain) && Math.abs(it.gain) > maxGain) maxGain = Math.abs(it.gain);
+    });
+    var gainScale = mode === "shares" ? maxGain : Math.max(maxPurchase, maxGain);
+    return (items || []).map(function (it) {
+      var size = mode === "shares" ? Number(it.shares) : Number(it.cost);
+      return {
+        purchase: maxPurchase > 0 && isFinite(size) ? size / maxPurchase : 0,
+        gain: it.gain == null || !isFinite(it.gain) || !gainScale ? 0 : it.gain / gainScale,
+      };
+    });
+  }
+
   return {
+    purchaseReturn: purchaseReturn,
+    pairBarFractions: pairBarFractions,
     todayKey: todayKey,
     addDays: addDays,
     shiftYears: shiftYears,

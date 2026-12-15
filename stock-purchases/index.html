@@ -12,17 +12,17 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
-  <!-- build: stock-purchases-v4 -->
+  <!-- build: stock-purchases-v5 -->
   <header class="app-header">
     <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
     </a>
     <div class="header-titles">
       <h1>Stock Purchases</h1>
-      <p>Buys, sells, and dividends</p>
+      <p>What you bought · what it returned</p>
     </div>
     <button type="button" class="icon-btn" id="refreshBtn" aria-label="Refresh prices">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.2L4 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L20 8"/><path d="M21 4v4h-4"/><path d="M3 20v-4h4"/></svg>
@@ -41,7 +41,6 @@
       <input type="checkbox" id="hideDividends" />
       <span>Hide dividends</span>
     </label>
-    <p class="fine-print">Dividends are cash received, not extra shares. Hiding them takes that cash out of the totals, the chart, and the activity list.</p>
 
     <div class="windows" id="windows" role="tablist" aria-label="Time window">
       <button type="button" role="tab" data-window="1M">1M</button>
@@ -55,7 +54,19 @@
 
     <section class="card">
       <div class="card-head">
-        <h2>Value over time</h2>
+        <h2>Purchases &amp; return</h2>
+        <div class="mode-toggle" id="barMode" role="tablist" aria-label="Purchase bar size">
+          <button type="button" role="tab" data-mode="dollars" aria-selected="true">$</button>
+          <button type="button" role="tab" data-mode="shares" aria-selected="false">Shares</button>
+        </div>
+      </div>
+      <p class="card-note" id="pairNote">Tall bar = purchase size · next bar = return now (green up, red down). Tap a pair.</p>
+      <div class="pair-scroll" id="pairChart" aria-label="Paired purchase and return bars"></div>
+      <div class="pair-detail" id="pairDetail" hidden></div>
+    </section>
+
+    <details class="card value-card">
+      <summary>Value over time</summary>
       </div>
       <p class="card-note" id="valueHint">Market value of shares still held. A sale that closes the position brings the line to zero.</p>
       <div class="graph-canvas-wrap" id="valuePlot">
@@ -65,19 +76,8 @@
         <div class="graph-chart-tooltip" id="graphChartTooltip" hidden></div>
       </div>
       <div class="legend" id="valueLegend"></div>
-    </section>
+    </details>
 
-    <section class="card">
-      <div class="card-head">
-        <h2>Buys and sells</h2>
-        <span class="card-count" id="stemCount"></span>
-      </div>
-      <p class="card-note">Green stems are buys and red stems are sells. Taller means more cash.</p>
-      <div class="graph-canvas-wrap stem-wrap">
-        <canvas id="stemCanvas" width="320" height="200" draggable="false" aria-label="Dates purchases were made"></canvas>
-      </div>
-      <p class="card-note" id="stemEmpty" hidden>No buys or sells in this window.</p>
-    </section>
 
     <section class="card lots-card">
       <div class="card-head">
@@ -153,10 +153,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="../apps-backup.js"></script>
-  <script src="../apps-photo-picker.js"></script>
+  <script src="../apps-backup.js" defer></script>
+  <script src="../apps-photo-picker.js" defer></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="calc.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="calc.js?v=5" defer></script>
+  <script src="app.js?v=5" defer></script>
 </body>
 </html>
