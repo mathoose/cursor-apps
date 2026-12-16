@@ -21,7 +21,8 @@ assert.match(read("ready.js"), /!Array\.isArray\(_ls\)/, "localStatus object gua
 assert.match(read("drawer-ui.js"), /Array\.isArray\(drawer\.bins\)/, "drawer bins guard");
 // Section isolation: one paint throw cannot blank the app.
 assert.match(read("app.js"), /function render\(\) \{\s*try \{ renderInner\(\)/, "live render isolated");
-assert.match(read("ready.js"), /function paint\(\) \{\s*try \{ paintInner\(\)/, "ready paint isolated");
+assert.match(read("ready.js"), /function paint\(\) \{\s*try \{ paintLiveQueue\(\)/, "ready paint isolated");
+assert.match(read("ready.js"), /try \{ paintInner\(\)/, "ready list isolated");
 // v18: a card never shows a previous project's camera picture.
 assert.match(read("app.js"), /String\(item\.file \|\| ""\) !== file/, "photo fallback limited to the same file");
 assert.match(read("app.js"), /photoAgeHtml/, "old camera pictures carry a capture-time tag");

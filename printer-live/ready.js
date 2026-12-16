@@ -467,6 +467,10 @@
       if (list && !list.innerHTML) list.innerHTML = '<p class="empty">Ready list failed to draw — tap Reload.</p>';
     }
     if (window.__printerBooted) window.__printerBooted();
+    var queuePanel = document.getElementById("panel-queue");
+    if (queuePanel && !queuePanel.hidden && window.PrinterQueueTab) {
+      try { window.PrinterQueueTab.paint(); } catch (e2) { /* queue section stays on its own message */ }
+    }
   }
   function paintInner() {
     var summary = document.getElementById("ready-summary");
@@ -1067,7 +1071,9 @@
     openProject: openProject,
     plates: function () { return state.plates.slice(); },
     togglePlate: togglePlate,
-    queue: function () { return state.queue; }
+    queue: function () { return state.queue; },
+    onlineJobs: function () { return state.onlineJobs.slice(); },
+    latest: function () { return state.jobs.slice(); }
   };
   setConn("polling");
   subscribe();

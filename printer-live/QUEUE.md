@@ -40,6 +40,11 @@ Headers: `apikey: <anon key>` and `Authorization: Bearer <anon key>`
 6. If a print is abandoned before starting, finish it as `failed` (or
    `queue_cancel` while still `queued`) so the part is not stuck claimed.
 
+P1P loaded color (Queue tab): run `printer-live/supabase-loaded-color.sql` once.
+The page calls `loaded_colors_list` and `loaded_color_set` with the same anon key.
+U1 colors are read from `printer_latest` (tool names such as `T0white` in the file
+or status the Mac hub already reports, or a `loaded_colors` array). Do not set U1 here.
+
 Other RPCs: `queue_add {"p_jobs":[...],"p_target":"any"}` (already-active
 parts are skipped), `queue_cancel {"p_id":...}` (queued only),
 `queue_move {"p_id":...,"p_dir":-1}` (reorder within a target).

@@ -158,7 +158,7 @@
   }
 
   var binStyle = localStorage.getItem("printer-bin-style") || "two";
-  var STYLE_META = { two:{label:"Two-tone",factor:1,url:"https://makerworld.com/models/2205498"}, one:{label:"One-tone",factor:0.97,url:"https://makerworld.com/models/2205498"}, saver:{label:"Material saver",factor:0.62,url:"https://makerworld.com/models/3358369"} };
+  var STYLE_META = { two:{label:"Two-tone",factor:1,url:"https://makerworld.com/models/2205498"}, one:{label:"One-tone",factor:0.97,url:"https://makerworld.com/en/models/32315-gridfinity-2-6mm-wall-divider-bins-20-sizes"}, saver:{label:"Material saver",factor:0.62,url:"https://makerworld.com/models/3358369"} };
   function estGrams(w,h){ return Math.round((8 + w*h*9) * STYLE_META[binStyle].factor); }
   function estMins(w,h){ return Math.round(estGrams(w,h)*2.2); }
   var CATALOGUE = [

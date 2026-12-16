@@ -5,9 +5,10 @@ const html = read("index.html"), ready = read("ready.js"), tabs = read("tabs.js"
 const modeler = readFileSync(new URL("../../mathoose-modeler/index.html", import.meta.url), "utf8");
 const drawer = readFileSync(new URL("../../mathoose-modeler/drawer.html", import.meta.url), "utf8");
 const projects = JSON.parse(readFileSync(new URL("../../mathoose-modeler/projects.json", import.meta.url), "utf8"));
-// Two tabs only, plain labels, no drawer in Printer
-assert.equal((html.match(/data-tab=/g) || []).length, 2, "exactly two tabs");
+// Now, Files, and Queue. Drawer stays in the modeler.
+assert.equal((html.match(/data-tab=/g) || []).length, 3, "exactly three tabs");
 assert.match(html, /Now \+ Queue/); assert.match(html, /Files to print/);
+assert.match(html, /data-tab="queue"/); assert.match(html, /id="panel-queue"/);
 assert.doesNotMatch(html, /panel-drawer|data-tab="drawer"|drawer-ui\.js/, "no drawer tab/panel/script in Printer");
 assert.match(tabs, /mathoose-modeler\/drawer\.html/, "#drawer redirects to Modeler builder");
 // Queue lives on Live first screen
