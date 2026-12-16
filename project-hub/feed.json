@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "title": "Habit Journal v126: category bubbles below, drag never recategorizes",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v126",
+   "summary": "Bottom category blocks get the Daily side-scroll highlighted bubble (tinted space between same-category boxes, translucent ring, solid chip). Dragging a tile never changes its category — reorder within category or move the whole category; category changes only in habit settings (Weight stays Health). One-time complementary repack so Health 1 + Fitness 5 fit a 2x3.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "svg:habit-journal"
+  },
+  {
+   "date": "2026-12-16",
    "title": "Modeler v7: drawer is a space map, queue bins to printer",
    "project": "mathoose-modeler",
    "tags": [
