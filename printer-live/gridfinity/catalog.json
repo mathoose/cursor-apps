@@ -12768,6 +12768,1680 @@
    },
    "preview_file": "previews/th-879555.jpg",
    "checked_at": "2026-12-15T19:31-05:00"
+  },
+  {
+   "id": "mw-1546130",
+   "site": "makerworld",
+   "title": "Ultimate Modular Spanner Wrench Organizer V3!!!",
+   "author": "ARDesigns",
+   "author_handle": "ARDesigns",
+   "url": "https://makerworld.com/en/models/1546130-ultimate-modular-spanner-wrench-organizer-v3",
+   "stats": {
+    "downloads": 8988,
+    "likes": 3057,
+    "prints": 5415,
+    "collections": 11954
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "wrenches",
+   "summary": "***NEW LARGER IMPERIAL VERSIONS*** The new and improved Modular Wrench / Spanner Holder you've been waiting for! After some time perfecting the new models, we are welcoming 2 new versions. Addition of magnets to the OG Small Spanner Stands ",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US3796467d901e51/design/b1d5b63890f19b49.jpg",
+   "published": "2025-06-24T07:08:33Z",
+   "files_count": 2,
+   "variants": [
+    {
+     "id": 2843453,
+     "name": "Large Spanner Wrench Modular Organizer V3!!",
+     "downloads": 3628,
+     "prints": 1862
+    },
+    {
+     "id": 2843454,
+     "name": "Small Spanner Wrench Modular Organizer V2",
+     "downloads": 4313,
+     "prints": 2434
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "Small Spanner Wrench Modular Organizer V2",
+   "default_variant_id": 2843454,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-1546130.jpg"
+  },
+  {
+   "id": "mw-857720",
+   "site": "makerworld",
+   "title": "Gridfinity Dremel Bit Holder / Tray / Organizer",
+   "author": "mildw4ve",
+   "author_handle": "mildw4ve",
+   "url": "https://makerworld.com/en/models/857720-gridfinity-dremel-bit-holder-tray-organizer",
+   "stats": {
+    "downloads": 4629,
+    "likes": 1696,
+    "prints": 3059,
+    "collections": 6831
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "Dremel bits",
+   "summary": "4x1 Grdifinity Dremel 3mm Bit Holder.",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US9eca8fe2476295/design/2024-12-07_91b29fb2c5bf1.jpg",
+   "published": "2024-12-07T17:00:25Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 807319,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 5433,
+     "prints": 3059
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 15% infill",
+   "default_variant_id": 807319,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-857720.jpg"
+  },
+  {
+   "id": "mw-650571",
+   "site": "makerworld",
+   "title": "Gridfinity 1x1 Hex Bit Holder (Holds 20)",
+   "author": "TooManyThings",
+   "author_handle": "TooManyThings",
+   "url": "https://makerworld.com/en/models/650571-gridfinity-1x1-hex-bit-holder-holds-20",
+   "stats": {
+    "downloads": 7847,
+    "likes": 1496,
+    "prints": 5507,
+    "collections": 6959
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": "1x1",
+   "category": "tool-holders",
+   "tool": "hex bits",
+   "summary": "This for standard 1/4\" / 6.25mm hex bits. For small 4mm bits, see this model . This packs 20 short bits into a single 1x1 bin size. I left off the lip to improve bit access. The hex holes are sized and chamfered to improve ease of insertion",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US1b2e7def160c61/design/2024-10-06_f51e38c43d1d2.jpg",
+   "published": "2024-09-19T00:57:51Z",
+   "files_count": 4,
+   "variants": [
+    {
+     "id": 577160,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 7360,
+     "prints": 5286
+    },
+    {
+     "id": 1331771,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 765,
+     "prints": 419
+    },
+    {
+     "id": 3467215,
+     "name": "+20mm & Magnet Holes",
+     "downloads": 98,
+     "prints": 46
+    },
+    {
+     "id": 4408760,
+     "name": "TPU gasket for thigh fit",
+     "downloads": 0,
+     "prints": 0
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 15% infill",
+   "default_variant_id": 577160,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-650571.jpg"
+  },
+  {
+   "id": "mw-718122",
+   "site": "makerworld",
+   "title": "3x5 Gridfinity Drill storage box Metric 1-10mm",
+   "author": "Hunter Rodrigez",
+   "author_handle": "Hunter_Rodrigez",
+   "url": "https://makerworld.com/en/models/718122-3x5-gridfinity-drill-storage-box-metric-1-10mm",
+   "stats": {
+    "downloads": 3889,
+    "likes": 1460,
+    "prints": 2110,
+    "collections": 5970
+   },
+   "license": {
+    "name": "BY-NC-SA",
+    "code": "BY-NC-SA",
+    "label": "CC BY-NC-SA",
+    "redistribution": "conditional",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Non-commercial: personal use is fine; do not sell prints or redistribute files. Credit the author."
+   },
+   "grid_size": "3x5",
+   "category": "tool-holders",
+   "tool": "drill bits",
+   "summary": "Summary Drill bit Organizer for metric drill bits. It's an original design by me, but it was inspired by @Matt_56729's Gridfinity Bulk Drill Bit Organiser over on printables. One version with Magnet holes, one without. A .step is also provi",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/USfc9600265bf5ce/design/b7a10bf3b7548134.jpg",
+   "published": "2024-10-20T19:01:42Z",
+   "files_count": 2,
+   "variants": [
+    {
+     "id": 775856,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 3524,
+     "prints": 1918
+    },
+    {
+     "id": 2699977,
+     "name": "A1Mini, 0.2mm layer, 2 walls, 15% infill, 2 Parts",
+     "downloads": 205,
+     "prints": 80
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 15% infill",
+   "default_variant_id": 775856,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-718122.jpg"
+  },
+  {
+   "id": "mw-614663",
+   "site": "makerworld",
+   "title": "Gridfinity Screwdriver Organization Tray",
+   "author": "shizeon",
+   "author_handle": "shizeon",
+   "url": "https://makerworld.com/en/models/614663-gridfinity-screwdriver-organization-tray",
+   "stats": {
+    "downloads": 5359,
+    "likes": 1301,
+    "prints": 3094,
+    "collections": 5960
+   },
+   "license": {
+    "name": "BY-NC",
+    "code": "BY-NC",
+    "label": "CC BY-NC",
+    "redistribution": "conditional",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Non-commercial: personal use is fine; do not sell prints or redistribute files. Credit the author."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "screwdrivers",
+   "summary": "A 5x5 and 6x5 Gridfinity screwdriver organization tray designed to handle different size screwdrivers and make efficient use of drawer space. This pattern is repeated across both trays and can be cut along the horizontal Gridfinity squares ",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/USd7156c51917602/design/2025-03-15_99f972a5bdb78.jpg",
+   "published": "2024-08-30T22:26:51Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 538018,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 5292,
+     "prints": 3042
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 15% infill",
+   "default_variant_id": 538018,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-614663.jpg"
+  },
+  {
+   "id": "mw-475390",
+   "site": "makerworld",
+   "title": "Gridfinity Universal Wera Screwdriver Inserts",
+   "author": "Scubafan",
+   "author_handle": "Scubafan",
+   "url": "https://makerworld.com/en/models/475390-gridfinity-universal-wera-screwdriver-inserts",
+   "stats": {
+    "downloads": 3172,
+    "likes": 1145,
+    "prints": 1966,
+    "collections": 4452
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "screwdrivers",
+   "summary": "Great Add-Ons and Remixes: Gridfinity Universal Wera Stubb Screwdriver Insert by ajquick Insert for the Stubby screwdriver Gridfinity Wera Screwdriver ID Tags Insert & Other by FatCat Tags for the insers Gridfinity Wera Screwdriver Extra In",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/USfc6abd220b286a/design/2024-06-05_899d9bfbb91098.jpeg",
+   "published": "2024-05-26T10:13:35Z",
+   "files_count": 9,
+   "variants": [
+    {
+     "id": 393766,
+     "name": "105mm handle 0.2mm layer, 2 walls, 10% infill",
+     "downloads": 1911,
+     "prints": 896
+    },
+    {
+     "id": 393764,
+     "name": "98mm handle 0.2mm layer, 2 walls, 10% infill",
+     "downloads": 321,
+     "prints": 333
+    },
+    {
+     "id": 393763,
+     "name": "81mm handle 0.2mm layer, 2 walls, 10% infill",
+     "downloads": 190,
+     "prints": 193
+    },
+    {
+     "id": 393773,
+     "name": "End Piece 0.2mm layer, 2 walls, 10% infill",
+     "downloads": 56,
+     "prints": 43
+    },
+    {
+     "id": 393768,
+     "name": "112mm handle 0.2mm layer, 2 walls, 10% infill",
+     "downloads": 101,
+     "prints": 122
+    },
+    {
+     "id": 393772,
+     "name": "Spacer 0.2mm layer, 2 walls, 10% infill",
+     "downloads": 16,
+     "prints": 23
+    },
+    {
+     "id": 393771,
+     "name": "105mm 10mm hex 0.2mm layer, 2 walls, 10% infill",
+     "downloads": 57,
+     "prints": 48
+    },
+    {
+     "id": 393761,
+     "name": "70mm handle 0.2mm layer, 2 walls, 10% infill",
+     "downloads": 35,
+     "prints": 45
+    },
+    {
+     "id": 1011223,
+     "name": "VDE Set 6 Pcs",
+     "downloads": 242,
+     "prints": 58
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "105mm handle 0.2mm layer, 2 walls, 10% infill",
+   "default_variant_id": 393766,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-475390.jpg"
+  },
+  {
+   "id": "mw-1432827",
+   "site": "makerworld",
+   "title": "Gridfinity Pliers Holder",
+   "author": "Ryan Meredith",
+   "author_handle": "RyanMeredith",
+   "url": "https://makerworld.com/en/models/1432827-gridfinity-pliers-holder",
+   "stats": {
+    "downloads": 3516,
+    "likes": 1303,
+    "prints": 2222,
+    "collections": 4402
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "pliers",
+   "summary": "Hold 7 different pliers in this gridfinity rack.",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US699f6e895e28e2/design/2025-05-19_b66c67efba63d.jpg",
+   "published": "2025-05-19T13:11:32Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 1490224,
+     "name": "0.16mm layer, 2 walls, 15% infill",
+     "downloads": 3477,
+     "prints": 2222
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.16mm layer, 2 walls, 15% infill",
+   "default_variant_id": 1490224,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-1432827.jpg"
+  },
+  {
+   "id": "mw-624327",
+   "site": "makerworld",
+   "title": "Gridfinity Universal Screwdriver Trays",
+   "author": "snjames316",
+   "author_handle": "snjames316",
+   "url": "https://makerworld.com/en/models/624327-gridfinity-universal-screwdriver-trays",
+   "stats": {
+    "downloads": 2878,
+    "likes": 786,
+    "prints": 1675,
+    "collections": 3826
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "screwdrivers",
+   "summary": "This Model This model is for all screwdrivers (also see the Gridfinity universal Extensions set if you want a more straight forward layout as they work with any tool with two ends). Let me know if you have any issues with a screwdriver not ",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US119ec7066bc8a2/design/2024-11-26_d0cc9e953b61e.png",
+   "published": "2024-09-05T12:47:33Z",
+   "files_count": 3,
+   "variants": [
+    {
+     "id": 548655,
+     "name": "0.28mm, 2 walls, 10% infill",
+     "downloads": 3027,
+     "prints": 1486
+    },
+    {
+     "id": 548658,
+     "name": "3-walls, Slow outer wall - 15% Gyroid",
+     "downloads": 301,
+     "prints": 156
+    },
+    {
+     "id": 2577223,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 46,
+     "prints": 3
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.28mm, 2 walls, 10% infill",
+   "default_variant_id": 548655,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-624327.jpg"
+  },
+  {
+   "id": "mw-496112",
+   "site": "makerworld",
+   "title": "Gridfinity Side cutters",
+   "author": "Annuit20",
+   "author_handle": "Annuit20",
+   "url": "https://makerworld.com/en/models/496112-gridfinity-side-cutters",
+   "stats": {
+    "downloads": 5360,
+    "likes": 1054,
+    "prints": 3473,
+    "collections": 4222
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "side cutters",
+   "summary": "I was dissatisfied with the available holders for my side cutters and decided to create my own compact and functional design . This model is optimized for the smaller, standard \"China side cutters\" that are often included as accessories wit",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US6fb9dcbbade579/design/2025-10-09_e4007880e9f8a8.png",
+   "published": "2024-06-15T01:09:12Z",
+   "files_count": 3,
+   "variants": [
+    {
+     "id": 410387,
+     "name": "0.2mm layer, 2 walls, 7% infill",
+     "downloads": 4642,
+     "prints": 3187
+    },
+    {
+     "id": 909691,
+     "name": "Separate cap storage  0.2mm layer, 2 walls, 7% infill",
+     "downloads": 400,
+     "prints": 211
+    },
+    {
+     "id": 1917976,
+     "name": "24.5mm Tall Husky52\" Top Drawer",
+     "downloads": 144,
+     "prints": 85
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 7% infill",
+   "default_variant_id": 410387,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-496112.jpg"
+  },
+  {
+   "id": "mw-936041",
+   "site": "makerworld",
+   "title": "Gridfinity Generic Caliper + Battery Holder 6x2x4U",
+   "author": "Maxim Srour",
+   "author_handle": "msrour",
+   "url": "https://makerworld.com/en/models/936041-gridfinity-generic-caliper-battery-holder-6x2x4u",
+   "stats": {
+    "downloads": 7047,
+    "likes": 1092,
+    "prints": 4671,
+    "collections": 5352
+   },
+   "license": {
+    "name": "BY-NC-SA",
+    "code": "BY-NC-SA",
+    "label": "CC BY-NC-SA",
+    "redistribution": "conditional",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Non-commercial: personal use is fine; do not sell prints or redistribute files. Credit the author."
+   },
+   "grid_size": "6x2x4",
+   "category": "tool-holders",
+   "tool": "calipers",
+   "summary": "This is a minor variation on the caliper storage produced by @Craigin3D in order to make it a bit shorter and quicker to print. I found that there was far too much wasted space in the base, so I removed a lot of the excess. This is a Gridfi",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/USa3206ee093ca11/design/2025-03-11_8e5c87309a99.jpg",
+   "published": "2025-01-01T09:59:03Z",
+   "files_count": 3,
+   "variants": [
+    {
+     "id": 900918,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 7020,
+     "prints": 4408
+    },
+    {
+     "id": 2836101,
+     "name": "0.16mm layer, 2 walls, 8% infill",
+     "downloads": 333,
+     "prints": 137
+    },
+    {
+     "id": 4208824,
+     "name": "P2S - bin + white contrast floor inserts (2 plates)",
+     "downloads": 20,
+     "prints": 8
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 15% infill",
+   "default_variant_id": 900918,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-936041.jpg"
+  },
+  {
+   "id": "mw-553076",
+   "site": "makerworld",
+   "title": "Gridfinity Universal Wrench Tray with label system",
+   "author": "snjames316",
+   "author_handle": "snjames316",
+   "url": "https://makerworld.com/en/models/553076-gridfinity-universal-wrench-tray-with-label-system",
+   "stats": {
+    "downloads": 3920,
+    "likes": 906,
+    "prints": 1899,
+    "collections": 3606
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "wrenches",
+   "summary": "This Model This model is for all wrenches! send me a message if your wrench doesn't fit with any of the sizes and we will get details to try and resolve the sizing to keep this set truly universal. you can still use regular GF trays along s",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/USb3df5bc9dcfebf/design/2024-11-08_8b44168d00cbd.png",
+   "published": "2024-07-23T04:31:59Z",
+   "files_count": 2,
+   "variants": [
+    {
+     "id": 471659,
+     "name": "2 walls - 10% gyroid",
+     "downloads": 3841,
+     "prints": 1623
+    },
+    {
+     "id": 471660,
+     "name": "Slow outer wall - 3 walls - 20% gyroid",
+     "downloads": 480,
+     "prints": 246
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "2 walls - 10% gyroid",
+   "default_variant_id": 471659,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-553076.jpg"
+  },
+  {
+   "id": "mw-1050389",
+   "site": "makerworld",
+   "title": "TS100 / TS101 Gridfinity Soldering Station",
+   "author": "Taylor Hay",
+   "author_handle": "taylorhayis",
+   "url": "https://makerworld.com/en/models/1050389-ts100-ts101-gridfinity-soldering-station",
+   "stats": {
+    "downloads": 438,
+    "likes": 905,
+    "prints": 54,
+    "collections": 2348
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "soldering iron",
+   "summary": "I made this 95mm tall Gridfinity TS101 soldering station to fit inside my “go boxes” (Ozito / Einhell CNCT-S cases) (TS101 soldering irons are my personal favourite! Dont even bother printing this, just go buy one of these soldering irons a",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/USfa17a7af51fde2/design/2025-01-29_522fa9f621c56.jpeg",
+   "published": "2025-01-29T02:38:21Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 1037010,
+     "name": "0.25mm layer, 2 walls, 10% infill",
+     "downloads": 502,
+     "prints": 54
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.25mm layer, 2 walls, 10% infill",
+   "default_variant_id": 1037010,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-1050389.jpg"
+  },
+  {
+   "id": "mw-831154",
+   "site": "makerworld",
+   "title": "Hex Bit Holder for 126x bits   Gridfinity 2x4x3u",
+   "author": "Ravnoposeven",
+   "author_handle": "Ravnoposeven",
+   "url": "https://makerworld.com/en/models/831154-hex-bit-holder-for-126x-bits-gridfinity-2x4x3u",
+   "stats": {
+    "downloads": 3353,
+    "likes": 649,
+    "prints": 2445,
+    "collections": 2772
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": "2x4x3",
+   "category": "tool-holders",
+   "tool": "hex bits",
+   "summary": "Gridfinity 2x2x3u Hex Bit Holder for 126 bits - This model has been redesigned to allow for two-color printing without requiring an AMS unit. - It's stackable when empty. The colored lip is printed face down for the nice textured plate fini",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/USe1e4210ad2aa73/design/2024-11-28_a0c8f1df6eb77.jpg",
+   "published": "2024-11-28T18:07:44Z",
+   "files_count": 3,
+   "variants": [
+    {
+     "id": 775636,
+     "name": "Box only, 0.2mm layer, 2 walls, 15% infill",
+     "downloads": 1987,
+     "prints": 1437
+    },
+    {
+     "id": 775580,
+     "name": "PLA, 0.2mm layer, 2 walls, 15% infill",
+     "downloads": 1383,
+     "prints": 883
+    },
+    {
+     "id": 775632,
+     "name": "Color lip only, PLA, 0.1mm layer, 2 walls, 15% infill",
+     "downloads": 98,
+     "prints": 125
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "PLA, 0.2mm layer, 2 walls, 15% infill",
+   "default_variant_id": 775580,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-831154.jpg"
+  },
+  {
+   "id": "mw-23777",
+   "site": "makerworld",
+   "title": "Scotch Scissor Holder for Gridfinity",
+   "author": "realdawnerd",
+   "author_handle": "realdawnerd",
+   "url": "https://makerworld.com/en/models/23777-scotch-scissor-holder-for-gridfinity",
+   "stats": {
+    "downloads": 3267,
+    "likes": 745,
+    "prints": 2057,
+    "collections": 3585
+   },
+   "license": {
+    "name": "BY-NC-SA",
+    "code": "BY-NC-SA",
+    "label": "CC BY-NC-SA",
+    "redistribution": "conditional",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Non-commercial: personal use is fine; do not sell prints or redistribute files. Credit the author."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "scissors",
+   "summary": "Needs to be printed diagonally on most printers. You can just barely squeeze it in on a Bambu without rotation, can print 4 at a time if you really wanted to. Designed to match the height of an ikea alex top drawer with the basic gridfinity",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US2ff04c2d015a6a/design/2023-09-27_ucbkiykri5y3.jpeg",
+   "published": "2023-09-26T21:02:08Z",
+   "files_count": 4,
+   "variants": [
+    {
+     "id": 21177,
+     "name": "0.2mm layer, 2 walls, 6% infill",
+     "downloads": 2176,
+     "prints": 1318
+    },
+    {
+     "id": 129965,
+     "name": "Angled, 0.2mm layer, 2 walls, 7% infill",
+     "downloads": 428,
+     "prints": 337
+    },
+    {
+     "id": 1560919,
+     "name": "Dual Scissor Holder",
+     "downloads": 295,
+     "prints": 166
+    },
+    {
+     "id": 499920,
+     "name": "A1 Mini Compatible - Scotch Scissor Holder Gridfinity",
+     "downloads": 355,
+     "prints": 196
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 6% infill",
+   "default_variant_id": 21177,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-23777.jpg"
+  },
+  {
+   "id": "mw-400963",
+   "site": "makerworld",
+   "title": "Calipers Gridfinity Holder",
+   "author": "chef",
+   "author_handle": "chef_designs",
+   "url": "https://makerworld.com/en/models/400963-calipers-gridfinity-holder",
+   "stats": {
+    "downloads": 2745,
+    "likes": 726,
+    "prints": 1388,
+    "collections": 3031
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "calipers",
+   "summary": "2x6 Gridfinity Calipers Module Features storage for pens/markers Peg/dowel design to fit on an Ender 3 build surface (220x220)",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/USec0b229e0be4f5/design/2024-03-28_1262c6f8c7a7f.jpg",
+   "published": "2024-03-29T01:28:21Z",
+   "files_count": 4,
+   "variants": [
+    {
+     "id": 859950,
+     "name": "0.2mm layer, 2 walls, 10% infill",
+     "downloads": 1677,
+     "prints": 851
+    },
+    {
+     "id": 904616,
+     "name": "0.2mm layer, 2 walls, 10% Adaptive Cubic. 2-color Hex accent",
+     "downloads": 433,
+     "prints": 244
+    },
+    {
+     "id": 738110,
+     "name": "0.16mm layer, 2 walls, 15% infill",
+     "downloads": 220,
+     "prints": 103
+    },
+    {
+     "id": 1293667,
+     "name": "0.2mm layer, 2 walls, 10% infill Fits A1 Mini",
+     "downloads": 95,
+     "prints": 42
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 10% infill",
+   "default_variant_id": 859950,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-400963.jpg"
+  },
+  {
+   "id": "mw-1919309",
+   "site": "makerworld",
+   "title": "Gridfinity Angled Pen & Pencil Tray Organizer",
+   "author": "CustomCNC",
+   "author_handle": "CustomCNC",
+   "url": "https://makerworld.com/en/models/1919309-gridfinity-angled-pen-pencil-tray-organizer",
+   "stats": {
+    "downloads": 4163,
+    "likes": 708,
+    "prints": 3232,
+    "collections": 4288
+   },
+   "license": {
+    "name": "MakerWorld Exclusive License",
+    "code": "MakerWorld Exclusive License",
+    "label": "MakerWorld Exclusive License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "MakerWorld-exclusive: files may not be redistributed."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "pens & pencils",
+   "summary": "A simple Gridfinity tray for storing pens, pencils, and other small tools. It has an angled surface for easy access. 4x1 Tile Tray – ideal for shorter pens and markers 5x1 Tile Tray – ideal for pencils and longer pens Check out my parametri",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US93d05cdcd05434/design/2025-10-24_52d963b56ab.jpg",
+   "published": "2025-10-24T10:36:20Z",
+   "files_count": 2,
+   "variants": [
+    {
+     "id": 2059306,
+     "name": "0.16mm layer, 2 walls, 10% Gyroid infill",
+     "downloads": 4311,
+     "prints": 2939
+    },
+    {
+     "id": 3715831,
+     "name": "10-20% less filament - Lightning Fill ",
+     "downloads": 462,
+     "prints": 332
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.16mm layer, 2 walls, 10% Gyroid infill",
+   "default_variant_id": 2059306,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-1919309.jpg"
+  },
+  {
+   "id": "mw-1019358",
+   "site": "makerworld",
+   "title": "Gridfinity Scissors Holder - Wide Slots",
+   "author": "OldManMike",
+   "author_handle": "OldManMike",
+   "url": "https://makerworld.com/en/models/1019358-gridfinity-scissors-holder-wide-slots",
+   "stats": {
+    "downloads": 4201,
+    "likes": 694,
+    "prints": 3116,
+    "collections": 3997
+   },
+   "license": {
+    "name": "BY-NC-SA",
+    "code": "BY-NC-SA",
+    "label": "CC BY-NC-SA",
+    "redistribution": "conditional",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Non-commercial: personal use is fine; do not sell prints or redistribute files. Credit the author."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "scissors",
+   "summary": "Remix of Gridfinity 1x6 Dual Scissors holder by zekesnacks This version has wider slots and will hold large fat scissors like mine. Scissor Slot dimensions: 16.6mm Wide x 240mm long.",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US5904fa38b32cd9/design/2025-01-20_c5c7ac6f73d4c.jpg",
+   "published": "2025-01-20T22:47:46Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 1000338,
+     "name": "0.2mm layer, 2 walls, 10% infill",
+     "downloads": 4383,
+     "prints": 3116
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 10% infill",
+   "default_variant_id": 1000338,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-1019358.jpg"
+  },
+  {
+   "id": "mw-241823",
+   "site": "makerworld",
+   "title": "Wera Hex Wrench Set Metric Gridfinity",
+   "author": "JT_311",
+   "author_handle": "JT_311",
+   "url": "https://makerworld.com/en/models/241823-wera-hex-wrench-set-metric-gridfinity",
+   "stats": {
+    "downloads": 1644,
+    "likes": 549,
+    "prints": 743,
+    "collections": 2384
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "hex keys",
+   "summary": "Wera Metric Hex Wrench Set Organizer based on the Gridfinity System. Wera makes great tools and these hex wrench sets are no exception. The only drawback is the wrench holder they come with. This model keeps the wrenches easily accessible a",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/USb469f2cabcc38e/design/2024-03-09_b5c7edc9b0d05.jpg",
+   "published": "2024-03-09T23:46:35Z",
+   "files_count": 2,
+   "variants": [
+    {
+     "id": 257794,
+     "name": "0.16mm layer, 3 walls, 25% infill",
+     "downloads": 1477,
+     "prints": 709
+    },
+    {
+     "id": 1700049,
+     "name": "Modifiziert für A1 mini",
+     "downloads": 83,
+     "prints": 36
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.16mm layer, 3 walls, 25% infill",
+   "default_variant_id": 257794,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-241823.jpg"
+  },
+  {
+   "id": "mw-892480",
+   "site": "makerworld",
+   "title": "Gridfinity Tweezers Bin",
+   "author": "brad2235",
+   "author_handle": "brad2235",
+   "url": "https://makerworld.com/en/models/892480-gridfinity-tweezers-bin",
+   "stats": {
+    "downloads": 1621,
+    "likes": 495,
+    "prints": 1090,
+    "collections": 2085
+   },
+   "license": {
+    "name": "BY-NC-SA",
+    "code": "BY-NC-SA",
+    "label": "CC BY-NC-SA",
+    "redistribution": "conditional",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Non-commercial: personal use is fine; do not sell prints or redistribute files. Credit the author."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "tweezers",
+   "summary": "This 2x1x8u gridfinity bin is designed to hold 10 tweezers. Pockets are all 50mm deep. First row of pockets are 12x12mm. Second row is 15x12mm to help accommodate angled tips. 2025-02-11: Added raw STL",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US4983825dde657a/design/2024-12-18_dd623ae1711c7.jpg",
+   "published": "2024-12-18T20:19:45Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 849285,
+     "name": "0.2mm layer, 2 walls, 7% infill",
+     "downloads": 1551,
+     "prints": 1064
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 7% infill",
+   "default_variant_id": 849285,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-892480.jpg"
+  },
+  {
+   "id": "mw-994382",
+   "site": "makerworld",
+   "title": "Gridfinity Milwaukee Long Nose Pliers",
+   "author": "schuylab",
+   "author_handle": "schuylab",
+   "url": "https://makerworld.com/en/models/994382-gridfinity-milwaukee-long-nose-pliers",
+   "stats": {
+    "downloads": 990,
+    "likes": 483,
+    "prints": 313,
+    "collections": 1950
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "pliers",
+   "summary": "This is a gridfinity bin for milwaukee long nose pliers model number 48-22-6101. Gridfinity is an organization system created by Zack Freedman. Push down on the tip of the pliers to lift the handle out of the bin. Heads up! This bin is usin",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US5f32a15dcb549a/design/2025-01-14_4218b4a5e4f68.jpeg",
+   "published": "2025-01-14T23:55:02Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 970403,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 1128,
+     "prints": 313
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 15% infill",
+   "default_variant_id": 970403,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-994382.jpg"
+  },
+  {
+   "id": "mw-1034320",
+   "site": "makerworld",
+   "title": "Gridfinity - Angled Plier/Tool Bin",
+   "author": "VanZile",
+   "author_handle": "VanZile",
+   "url": "https://makerworld.com/en/models/1034320-gridfinity-angled-plier-tool-bin",
+   "stats": {
+    "downloads": 1665,
+    "likes": 479,
+    "prints": 867,
+    "collections": 2448
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "pliers",
+   "summary": "My drawer was too shallow to store my pliers edge-on, and they would take up too much space laid flat so I came up with this angled bin to hold my pliers at 45 degrees. This gives a good compromise between density, accessibility, visibility",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US21a6f8dfbc7a0e/design/2025-01-24_76d22b4bb647a.jpg",
+   "published": "2025-01-24T22:49:50Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 1017784,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 1953,
+     "prints": 867
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 15% infill",
+   "default_variant_id": 1017784,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-1034320.jpg"
+  },
+  {
+   "id": "mw-2754018",
+   "site": "makerworld",
+   "title": "Gridfinity Multimeter Holder Klein Tools MM420 4x3",
+   "author": "SirEgole",
+   "author_handle": "siregole",
+   "url": "https://makerworld.com/en/models/2754018-gridfinity-multimeter-holder-klein-tools-mm420-4x3",
+   "stats": {
+    "downloads": 689,
+    "likes": 470,
+    "prints": 385,
+    "collections": 2044
+   },
+   "license": {
+    "name": "MakerWorld Exclusive License",
+    "code": "MakerWorld Exclusive License",
+    "label": "MakerWorld Exclusive License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "MakerWorld-exclusive: files may not be redistributed."
+   },
+   "grid_size": "4x3",
+   "category": "tool-holders",
+   "tool": "multimeter",
+   "summary": "A 3x4 7u tall Gridfinity Klein Multimeter holder. It fits the Klein Multimeter MM420 but other similar models will most likely fit as well. Contains finger grips to remove the meter and a side area for cables. I'm able to fit the temperatur",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/USe0f280f3e7b59e/design/bc311ca641841b03.jpg",
+   "published": "2026-05-03T23:57:20Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 3056096,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 1005,
+     "prints": 385
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 15% infill",
+   "default_variant_id": 3056096,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-2754018.jpg"
+  },
+  {
+   "id": "mw-191495",
+   "site": "makerworld",
+   "title": "Gridfinity Tape Holder - Universal Spool System",
+   "author": "Dingwerk",
+   "author_handle": "Dingwerk",
+   "url": "https://makerworld.com/en/models/191495-gridfinity-tape-holder-universal-spool-system",
+   "stats": {
+    "downloads": 776,
+    "likes": 382,
+    "prints": 525,
+    "collections": 1215
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "tape rolls",
+   "summary": "This is a universal tape holder. It can hold any tape roll using the included roll springs. The spool springs allow you to fit tape rolls with inner diameters ranging from 22mm to 77mm and outer diameters up to 115mm. Say goodbye to loose d",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US4a542a74bcdb1b/design/2024-02-18_5e7c66f08d828.jpg",
+   "published": "2024-02-18T13:16:55Z",
+   "files_count": 6,
+   "variants": [
+    {
+     "id": 211652,
+     "name": "Large Spring 42 - 77 mm",
+     "downloads": 176,
+     "prints": 69
+    },
+    {
+     "id": 211636,
+     "name": "Base medium",
+     "downloads": 141,
+     "prints": 168
+    },
+    {
+     "id": 211616,
+     "name": "Base Large",
+     "downloads": 164,
+     "prints": 144
+    },
+    {
+     "id": 211609,
+     "name": "Base Small",
+     "downloads": 226,
+     "prints": 112
+    },
+    {
+     "id": 211619,
+     "name": "Small Spring 22 - 32 mm",
+     "downloads": 7,
+     "prints": 21
+    },
+    {
+     "id": 211753,
+     "name": "Middle Spring 32 - 42 mm",
+     "downloads": 8,
+     "prints": 11
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "Base Small",
+   "default_variant_id": 211609,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-191495.jpg"
+  },
+  {
+   "id": "mw-435670",
+   "site": "makerworld",
+   "title": "Gridfinity - Utility Knife Tray",
+   "author": "Josh-3D",
+   "author_handle": "Josheh_3D",
+   "url": "https://makerworld.com/en/models/435670-gridfinity-utility-knife-tray",
+   "stats": {
+    "downloads": 896,
+    "likes": 337,
+    "prints": 550,
+    "collections": 1437
+   },
+   "license": {
+    "name": "BY-NC-SA",
+    "code": "BY-NC-SA",
+    "label": "CC BY-NC-SA",
+    "redistribution": "conditional",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Non-commercial: personal use is fine; do not sell prints or redistribute files. Credit the author."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "utility knives",
+   "summary": "A holder for two utility/hobby knives and their blades! Meant to be used together and stacked, with the extra blades on the bottom. Grid size is 1x4. These are setup to work with the AMS for a two tone look, for a little extra. Featured her",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/USdd3b1429cc3040/design/2024-04-19_eb8de531152ac.jpg",
+   "published": "2024-04-20T01:17:04Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 340741,
+     "name": "0.2mm layer, 3 walls, 10% infill",
+     "downloads": 815,
+     "prints": 550
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 3 walls, 10% infill",
+   "default_variant_id": 340741,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-435670.jpg"
+  },
+  {
+   "id": "mw-778213",
+   "site": "makerworld",
+   "title": "2x3x3 Gridfinity Box Allen Key 1,5-8mm",
+   "author": "PrintMeister",
+   "author_handle": "PrintMeister",
+   "url": "https://makerworld.com/en/models/778213-2x3x3-gridfinity-box-allen-key-1-5-8mm",
+   "stats": {
+    "downloads": 936,
+    "likes": 215,
+    "prints": 515,
+    "collections": 909
+   },
+   "license": {
+    "name": "BY-NC-SA",
+    "code": "BY-NC-SA",
+    "label": "CC BY-NC-SA",
+    "redistribution": "conditional",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Non-commercial: personal use is fine; do not sell prints or redistribute files. Credit the author."
+   },
+   "grid_size": "2x3x3",
+   "category": "tool-holders",
+   "tool": "hex keys",
+   "summary": "Gridfinity Box 2x3x3 - Insert for Small Hex Key Set (1,5mm - 8mm) Discover the perfect solution for storing and organizing your hex keys (1,5mm - 8mm) with a Gridfinity Box 2x3x3. This specially designed box is ideal for small hex key sets ",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/DSM00000000778213/design/2024-11-11_aa8522dfe7fde.jpg",
+   "published": "2024-11-11T15:28:50Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 715165,
+     "name": "BambuLab A1, 0.2mm layer, 2 walls, 5% infill",
+     "downloads": 880,
+     "prints": 515
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "BambuLab A1, 0.2mm layer, 2 walls, 5% infill",
+   "default_variant_id": 715165,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-778213.jpg"
+  },
+  {
+   "id": "mw-478120",
+   "site": "makerworld",
+   "title": "Gridfinity Glue Stick Holder",
+   "author": "Diogo Resende",
+   "author_handle": "dresende",
+   "url": "https://makerworld.com/en/models/478120-gridfinity-glue-stick-holder",
+   "stats": {
+    "downloads": 1171,
+    "likes": 203,
+    "prints": 843,
+    "collections": 990
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "glue sticks",
+   "summary": "This is a gridfinity 21mm height to hold the glue stick from Bambu Lab that has 10cm in length (check it before printing).",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US9d62a118730eb8/design/2024-05-28_c756fe73b423b.jpg",
+   "published": "2024-05-28T21:22:52Z",
+   "files_count": 4,
+   "variants": [
+    {
+     "id": 389216,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 1032,
+     "prints": 766
+    },
+    {
+     "id": 833124,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 34,
+     "prints": 13
+    },
+    {
+     "id": 2024008,
+     "name": "Smoother layers",
+     "downloads": 53,
+     "prints": 21
+    },
+    {
+     "id": 931048,
+     "name": "0.2mm layer, 2 walls, 15% infill, with magnet holes",
+     "downloads": 22,
+     "prints": 13
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 15% infill",
+   "default_variant_id": 389216,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-478120.jpg"
+  },
+  {
+   "id": "mw-577103",
+   "site": "makerworld",
+   "title": "glue stick, Gridfinity",
+   "author": "JimmiboY - Youtube",
+   "author_handle": "JimmiboY",
+   "url": "https://makerworld.com/en/models/577103-glue-stick-gridfinity",
+   "stats": {
+    "downloads": 671,
+    "likes": 155,
+    "prints": 427,
+    "collections": 640
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "glue sticks",
+   "summary": "I designed this holder for glustick, for the Gridfinity system. if you like it dont forget to link, follow and Boost! Thank you!!! Boost Me",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US5ea059030509e8/design/2024-08-07_b8e80a510bf39.jpg",
+   "published": "2024-08-07T16:39:28Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 497726,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 615,
+     "prints": 414
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 15% infill",
+   "default_variant_id": 497726,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-577103.jpg"
+  },
+  {
+   "id": "mw-152684",
+   "site": "makerworld",
+   "title": "Gridfinity Cloth Tape Measure Holder 1x1",
+   "author": "MakerofWorlds",
+   "author_handle": "makerofworlds",
+   "url": "https://makerworld.com/en/models/152684-gridfinity-cloth-tape-measure-holder-1x1",
+   "stats": {
+    "downloads": 621,
+    "likes": 117,
+    "prints": 417,
+    "collections": 605
+   },
+   "license": {
+    "name": "BY",
+    "code": "BY",
+    "label": "CC BY",
+    "redistribution": "allowed",
+    "files_in_public_repo": false,
+    "commercial_use_ok": true,
+    "note": "Credit the author."
+   },
+   "grid_size": "1x1",
+   "category": "tool-holders",
+   "tool": "tape measure",
+   "summary": "This is a Gridfinity compatible cloth tape measure holder. It measures 1x1and is stackable.",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US98121546d04b9b/design/2024-01-22_c66a05096599e.jpg",
+   "published": "2024-01-22T21:04:17Z",
+   "files_count": 2,
+   "variants": [
+    {
+     "id": 166721,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 506,
+     "prints": 385
+    },
+    {
+     "id": 356331,
+     "name": "0.6mm nozzle, 0.3mm layer, 2 walls, 15% infill",
+     "downloads": 20,
+     "prints": 15
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 15% infill",
+   "default_variant_id": 166721,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-152684.jpg"
+  },
+  {
+   "id": "mw-698840",
+   "site": "makerworld",
+   "title": "Gridfinity Stanley Tape Measure",
+   "author": "Sekkem",
+   "author_handle": "Sekkem",
+   "url": "https://makerworld.com/en/models/698840-gridfinity-stanley-tape-measure",
+   "stats": {
+    "downloads": 520,
+    "likes": 79,
+    "prints": 359,
+    "collections": 425
+   },
+   "license": {
+    "name": "BY",
+    "code": "BY",
+    "label": "CC BY",
+    "redistribution": "allowed",
+    "files_in_public_repo": false,
+    "commercial_use_ok": true,
+    "note": "Credit the author."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "tape measure",
+   "summary": "Gridfinity box for Stanley tape measure",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US1cdbb45fe1c94b/design/2024-10-13_4a359f0107734.jpg",
+   "published": "2024-10-12T19:20:45Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 628067,
+     "name": "0.2mm layer, 2 walls, 15% infill",
+     "downloads": 475,
+     "prints": 359
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 15% infill",
+   "default_variant_id": 628067,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-698840.jpg"
+  },
+  {
+   "id": "mw-915972",
+   "site": "makerworld",
+   "title": "Gridfinity - Tape Measure Holder Bin",
+   "author": "Nathan D",
+   "author_handle": "nddarnell90",
+   "url": "https://makerworld.com/en/models/915972-gridfinity-tape-measure-holder-bin",
+   "stats": {
+    "downloads": 253,
+    "likes": 75,
+    "prints": 169,
+    "collections": 307
+   },
+   "license": {
+    "name": "Standard Digital File License",
+    "code": "Standard Digital File License",
+    "label": "MakerWorld Standard Digital File License",
+    "redistribution": "forbidden",
+    "files_in_public_repo": false,
+    "commercial_use_ok": false,
+    "note": "Personal use only. No redistribution or commercial use of the files."
+   },
+   "grid_size": null,
+   "category": "tool-holders",
+   "tool": "tape measure",
+   "summary": "A gridfinity bin to allow a standard tape measure to lay down, as my drawer is not deep enough for it to stand up straight. I also left a larger opening for the clip to allow for other random tape measure sizes.",
+   "preview_url": "https://makerworld.bblmw.com/makerworld/model/US9d2514ab2d34ed/design/2024-12-26_9d39b9c6883ea.jpg",
+   "published": "2024-12-26T20:06:15Z",
+   "files_count": 1,
+   "variants": [
+    {
+     "id": 877416,
+     "name": "0.2mm layer, 2 walls, 8% infill",
+     "downloads": 252,
+     "prints": 163
+    }
+   ],
+   "variants_truncated": false,
+   "default_variant": "0.2mm layer, 2 walls, 8% infill",
+   "default_variant_id": 877416,
+   "download": {
+    "method": "browser-fetch",
+    "status": "works",
+    "note": "MakerWorld instance 3MF through the signed-in shared box browser (mattdesouza1996)"
+   },
+   "checked_at": "2026-12-15T21:14-05:00",
+   "preview_file": "previews/mw-915972.jpg"
   }
  ]
 }
