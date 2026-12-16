@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v134 -->
+  <!-- build: habit-journal-v135 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4501,7 +4501,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v134 · Dec 16, 2026";
+  let habitJournalVersionText = "v135 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4659,6 +4659,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   function categoryAccentColor(categoryId) {
     ensureCategoryColors();
     const id = normalizeCategory(categoryId);
+    // v135: ONE source — style-editor color wins everywhere (full tile fill
+    // Today/Daily via cellStyle, Habits headers, Month, Bento, filters)
+    const styled = normalizeHexColor(categoryStyle(id).color);
+    if (styled) return styled;
     const custom = normalizeHexColor(state.categoryColors[id]);
     if (custom) return custom;
     if (CATEGORY_ACCENTS[id]) return CATEGORY_ACCENTS[id];
@@ -4729,6 +4733,15 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       delete state.categoryColors[id];
     } else {
       state.categoryColors[id] = next;
+    }
+    // v135: keep style store in sync so no picker is overridden by a stale style
+    if (!state.categoryStyles || typeof state.categoryStyles !== "object") state.categoryStyles = {};
+    const key = String(id).toLowerCase();
+    if (next && !(CATEGORY_ACCENTS[id] && CATEGORY_ACCENTS[id].toLowerCase() === next)) {
+      state.categoryStyles[key] = Object.assign({}, state.categoryStyles[key] || {}, { color: next });
+    } else if (state.categoryStyles[key]) {
+      delete state.categoryStyles[key].color;
+      if (!Object.keys(state.categoryStyles[key]).length) delete state.categoryStyles[key];
     }
     return save();
   }
@@ -9531,6 +9544,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       const key=String(cat.id).toLowerCase();
       state.categoryStyles[key]=Object.assign({},state.categoryStyles[key]||{},patch);
       state.categoryStyles=sanitizeCategoryStyles(state.categoryStyles);
+      if(patch.color){ensureCategoryColors();state.categoryColors[key]=patch.color;}
       save();renderTodayLike();
       const fresh=document.getElementById("catStyleSheet");
       if(!fresh){openCategoryStyleEditor(cat.id);}
@@ -9545,6 +9559,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       if(bg){apply({bg:bg.getAttribute("data-cat-style-bg")});return;}
       if(e.target.closest("[data-cat-style-reset]")){
         if(state.categoryStyles)delete state.categoryStyles[String(cat.id).toLowerCase()];
+        ensureCategoryColors();delete state.categoryColors[normalizeCategory(cat.id)];
         save();closeCategoryStyleEditor();renderTodayLike();openCategoryStyleEditor(cat.id);
       }
     });
@@ -14923,7 +14938,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   (s.categories||[]).forEach(function(cat){
    var sec=document.createElement("section"); sec.dataset.cat=cat.id;
    var ACC={general:"#94a3b8",health:"#2dd4a8",fitness:"#ff8a3d",mind:"#a78bfa",work:"#60a5fa",home:"#fbbf24",media:"#f472b6",food:"#fb923c",daily:"#a78bfa"};
-   var accent=(s.categoryColors&&s.categoryColors[cat.id])||ACC[cat.id]||"#38bdf8";
+   var accent=(s.categoryStyles&&s.categoryStyles[String(cat.id).toLowerCase()]&&s.categoryStyles[String(cat.id).toLowerCase()].color)||(s.categoryColors&&s.categoryColors[cat.id])||ACC[cat.id]||"#38bdf8";
    var head=document.createElement("button"); head.textContent=cat.label.toUpperCase(); head.style.cssText="width:100%;text-align:left;padding:5px 7px;margin:5px 0 2px;border-radius:4px;background:"+accent+"22;color:"+accent+";border:1px solid "+accent+"66;border-left:4px solid "+accent+";font-weight:800;letter-spacing:.04em";
    head.onclick=function(){collapsed[cat.id]=!collapsed[cat.id];localStorage.setItem("habit-collapsed-cats",JSON.stringify(collapsed));renderBase(panel)};
    sec.appendChild(head);

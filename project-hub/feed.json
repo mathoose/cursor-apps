@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-16",
+      "title": "Habit Journal v135: category color updates everywhere",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v135",
+      "summary": "Category style color is now the single source: full tile fill in Today and Daily, Habits table headers, Month labels/cells, Bento dots/donut and filters all follow the color picked in the category style editor (Food blue no longer leaves orange boxes).",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "svg:habit-journal"
+    },
+    {
+      "date": "2026-12-16",
       "title": "Habit Journal v134: category headers no longer break row alignment",
       "project": "habit-journal",
       "tags": [
