@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-16",
+      "title": "Habit Journal v134: category headers no longer break row alignment",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v134",
+      "summary": "Header band reserved inside every row pitch: tile tops align on the same row lines across categories regardless of which row a category starts on (Fitness row 1 now lines up with Media row 2). Chip tap/press-hold style editor and count kept in the band, clear of tile x/star.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "svg:habit-journal"
+    },
+    {
+      "date": "2026-12-16",
       "title": "Habit Journal v133: drag category width 1–5 columns",
       "project": "habit-journal",
       "tags": [

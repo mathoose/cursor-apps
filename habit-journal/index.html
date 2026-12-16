@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v133 -->
+  <!-- build: habit-journal-v134 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4140,7 +4140,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .today-grid.bubbles.arranging{background-image:linear-gradient(90deg,rgba(127,127,127,.28) 1px,transparent 1px);background-size:var(--pitch-x) 100%}
 #panelToday .grid-cat-bubble{position:absolute;box-sizing:border-box;padding:0;background:none!important;border:0!important;box-shadow:none!important}
 #panelToday .cat-cell-bg{position:absolute;box-sizing:border-box;z-index:0}
-#panelToday .grid-cat-bubble .daily-cat-head{position:absolute;left:3px;right:3px;top:1px;height:16px;z-index:3;display:flex;align-items:center}
+#panelToday .grid-cat-bubble .daily-cat-head{position:absolute;left:3px;right:3px;top:0;height:15px;z-index:3;display:flex;align-items:center}
 #panelToday .grid-cat-bubble .daily-strip-tile{position:absolute;z-index:2}
 #panelToday .bubble-ghost{position:absolute;z-index:6;pointer-events:none;border:3px solid #22c55e;background:rgba(34,197,94,.25);box-sizing:border-box}
 #panelToday .bubble-ghost.bad{border-color:#ef4444;background:rgba(239,68,68,.28)}
@@ -4176,7 +4176,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 @media(min-width:900px){.habit-edit-panel{max-width:640px}}
 
 /* v133: ONE global column pitch everywhere; width edge-drag snap 1-5 */
-#panelToday,#panelBento{--pitch-x:calc(var(--tile-unit) + 6px);--pitch-y:calc(var(--tile-unit) + 22px)}
+/* v134: header band reserved in EVERY row pitch (15px head + tile + label),
+   so a category starting on row N aligns tile-for-tile with row N of a
+   category that started earlier; chip/count live in the band, never
+   pushing tiles down or overlapping tile x/star. */
+#panelToday,#panelBento{--pitch-x:calc(var(--tile-unit) + 6px);--pitch-y:calc(var(--tile-unit) + 37px);--head-band:15px}
 #panelToday .daily-cat-bubble,#panelBento .daily-cat-bubble{padding:3px}
 #panelToday .daily-cat-tiles,#panelBento .daily-cat-tiles{gap:6px}
 #panelToday .daily-strip-scroll,#panelBento .daily-strip-scroll{gap:0;padding:0}
@@ -4497,7 +4501,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v133 · Dec 16, 2026";
+  let habitJournalVersionText = "v134 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9430,14 +9434,15 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   function alphaHex(op){const v=Math.round(Math.min(0.85,Math.max(0.03,isFinite(op)?op:0.12))*255);
     return v.toString(16).padStart(2,"0");}
   // v131 polyomino packing: occupied cells only (3 in 2x2 = L, no shaded empty
-  // cell); other categories pack into the notch. x = column line, y in pitch-y
-  // units (head strip = 0.3). Greedy in category order, cols searched.
-  const BUBBLE_HEAD=0.3;
+  // cell); other categories pack into the notch. v134: x AND y are integer
+  // grid lines; the header band is inside every row's pitch-y, so tile tops
+  // align across categories no matter which row a category starts on.
+  const HEAD_BAND_PX=15;
   function bubbleCells(count,cols){const c=[];for(let i=0;i<count;i++)c.push({x:i%cols,y:Math.floor(i/cols)});return c;}
   function bubbleRects(count,cols,x,y){
-    const rows=Math.ceil(count/cols),rects=[{x:x,y:y,w:Math.min(cols,count),h:BUBBLE_HEAD}];
-    bubbleCells(count,cols).forEach(function(c){rects.push({x:x+c.x,y:y+BUBBLE_HEAD+c.y,w:1,h:1});});
-    return {rects:rects,rows:rows,bottom:y+BUBBLE_HEAD+rows};
+    const rows=Math.ceil(count/cols),rects=[];
+    bubbleCells(count,cols).forEach(function(c){rects.push({x:x+c.x,y:y+c.y,w:1,h:1});});
+    return {rects:rects,rows:rows,bottom:y+rows};
   }
   function rectsOverlap(a,b){return a.some(function(r){return b.some(function(q){
     return r.x<q.x+q.w-0.001&&q.x<r.x+r.w-0.001&&r.y<q.y+q.h-0.001&&q.y<r.y+r.h-0.001;});});}
@@ -9446,7 +9451,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     counts.forEach(function(count,i){
       let best=null;
       for(let cols=1;cols<=Math.min(5,n,count);cols++){ if(prefs&&prefs[i]&&cols!==Math.min(n,prefs[i]))continue;
-        const ys=[0];placed.forEach(function(p){ys.push(p.bottom);ys.push(p.y+BUBBLE_HEAD);});
+        const ys=[0];placed.forEach(function(p){for(let yy=p.y+1;yy<=p.bottom;yy++)ys.push(yy);});
         for(let x=0;x+cols<=n;x++)for(const y of ys){
           const cand=bubbleRects(count,cols,x,y);
           if(rectsOverlap(cand.rects,placed.reduce(function(a,p){return a.concat(p.rects);},[])))continue;
@@ -9473,12 +9478,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '" data-cat-accent="'+cst.accent+'" data-bubble-cols="'+place.cols+'" data-bubble-x="'+place.x+
       '" data-bubble-y="'+place.y+'" data-cat-border="'+(cst.border||"solid")+'" data-cat-bg="'+(cst.bg||"solid")+
       '" style="left:calc('+place.x+'*var(--pitch-x));top:calc('+place.y+'*var(--pitch-y));'+
-      'width:calc('+place.cols+'*var(--pitch-x));height:calc('+(BUBBLE_HEAD+place.rows)+'*var(--pitch-y))">';
+      'width:calc('+place.cols+'*var(--pitch-x));height:calc('+place.rows+'*var(--pitch-y))">';
     cells.forEach(function(c){
       const top=c.y===0;
       html+='<div class="cat-cell-bg" data-cell="'+c.x+','+c.y+'" style="left:calc('+c.x+'*var(--pitch-x));'+
-        'top:calc('+(top?0:BUBBLE_HEAD+c.y)+'*var(--pitch-y));width:var(--pitch-x);'+
-        'height:calc('+(top?BUBBLE_HEAD+1:1)+'*var(--pitch-y));background-color:'+cst.accent+alphaHex(cst.opacity)+';'+
+        'top:calc('+c.y+'*var(--pitch-y));width:var(--pitch-x);'+
+        'height:var(--pitch-y);background-color:'+cst.accent+alphaHex(cst.opacity)+';'+
         (cst.bg==="stripes"?'background-image:repeating-linear-gradient(45deg,'+cst.accent+'33 0 6px,transparent 6px 12px);':'')+
         'border-top:'+(top||!occ[c.x+","+(c.y-1)]?bw+"px "+bs+" "+bc:"0")+';'+
         'border-bottom:'+(!occ[c.x+","+(c.y+1)]?bw+"px "+bs+" "+bc:"0")+';'+
@@ -9493,7 +9498,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '<span class="daily-cat-count">'+logged+"/"+total+"</span></div>";
     habits.forEach(function(habit,i){
       const c=cells[i];
-      html+='<div class="grid-tile-pos" style="position:absolute;left:calc('+c.x+'*var(--pitch-x) + 3px);top:calc('+(BUBBLE_HEAD+c.y)+'*var(--pitch-y) + 3px)">'+
+      html+='<div class="grid-tile-pos" style="position:absolute;left:calc('+c.x+'*var(--pitch-x) + 3px);top:calc('+c.y+'*var(--pitch-y) + '+(HEAD_BAND_PX+3)+'px)">'+
         renderTodayTileHtml(habit,parts,viewingToday," daily-strip-tile",cst.accent)+"</div>";
     });
     html+='<div class="cat-width-handle" data-cat-width-handle="'+escapeHtml(cat.id)+'" data-cat-count="'+habits.length+'" role="slider" aria-label="Drag to set '+escapeHtml(cat.label)+' width 1 to 5 columns" aria-valuemin="1" aria-valuemax="5" aria-valuenow="'+place.cols+'"></div>';
