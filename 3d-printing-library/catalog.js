@@ -27,12 +27,18 @@
         "title": "Pliers trays v2: upright and lay-flat (DRAFT)",
         "blurb": "Second try at the WORKPRO locking pliers trays, after the traced-pocket bins did not fit (their outlines and sizes were estimates and the 1.2 mm clearance was too tight). Two choices, both standard Gridfinity. UPRIGHT: one 6 x 4 bin (252 x 168 mm, 31.6 mm tall) where all five stand on edge, jaws left, in straight slots 20.5 / 20.5 / 23.5 / 24.5 / 28.5 mm wide, with a grab notch and a spare slot. LAY-FLAT: two bins with plain rounded pockets (plier + 3 mm each side) and a finger scoop per plier: A 6 x 5 (252 x 210 mm, 38.6 mm tall) for #2, #4, #5 and B 6 x 3 (252 x 126 mm, 31.6 mm tall) for #3, #1. #4 is measured: 25 mm thick, with a handle spread of 40 mm at 62% and 60 mm at 92% of its length. It fits both versions unchanged; the other thicknesses and all lengths are estimates from the mat photos. DRAFT: waiting on the drawer's inside height. Standing up, #4 reaches about 68 mm, against an assumed 70 mm clearance. Renders with stand-in pliers and a numbered dimension sheet per plier are in the gallery (pliers_review.pdf on the box) so he can confirm sizes. Nothing is on Drive yet.",
         "added": "2026-12-15T17:55:00-05:00",
-        "updated": "2026-12-15T18:35:00-05:00",
+        "updated": "2026-12-15T19:20:00-05:00",
         "thumb": "bin",
         "image": "prints/pliers-trays-v2/thumb.jpg",
         "links": {},
         "files": [],
         "gallery": [
+        {"src": "prints/pliers-trays-v2/slice-flatA-toolpaths.jpg", "alt": "Lay-flat tray A sliced toolpaths, lightning 8%", "caption": "Lay-flat A sliced (#2, #4, #5)", "w": 1600, "h": 992},
+        {"src": "prints/pliers-trays-v2/slice-flatA-12panel.jpg", "alt": "Twelve numbered preview panels of sliced lay-flat tray A", "caption": "Lay-flat A: 12-panel preview", "w": 1800, "h": 1784},
+        {"src": "prints/pliers-trays-v2/slice-flatA-9panel-sections.jpg", "alt": "Nine cross-section panels of lay-flat tray A colored by line type with legend", "caption": "Lay-flat A: cross-sections by line type", "w": 1800, "h": 1340},
+        {"src": "prints/pliers-trays-v2/slice-flatB-toolpaths.jpg", "alt": "Lay-flat tray B sliced toolpaths, lightning 8%", "caption": "Lay-flat B sliced (#3, #1)", "w": 1600, "h": 992},
+        {"src": "prints/pliers-trays-v2/slice-flatB-12panel.jpg", "alt": "Twelve numbered preview panels of sliced lay-flat tray B", "caption": "Lay-flat B: 12-panel preview", "w": 1800, "h": 1784},
+        {"src": "prints/pliers-trays-v2/slice-flatB-9panel-sections.jpg", "alt": "Nine cross-section panels of lay-flat tray B colored by line type with legend", "caption": "Lay-flat B: cross-sections by line type", "w": 1800, "h": 1340},
         {"src": "prints/pliers-trays-v2/render-upright-with-pliers.jpg", "alt": "Upright tray with all five pliers standing in their slots", "caption": "Upright: with pliers", "w": 1600, "h": 1050},
         {"src": "prints/pliers-trays-v2/render-upright-top.jpg", "alt": "Top view of the upright tray with pliers, showing 1.75 mm per side in each slot", "caption": "Upright: top view", "w": 1600, "h": 1050},
         {"src": "prints/pliers-trays-v2/render-flatA-with-pliers.jpg", "alt": "Lay-flat tray A with pliers 2, 4 and 5 in their pockets", "caption": "Lay-flat A: with pliers", "w": 1600, "h": 1050},
@@ -109,7 +115,7 @@
           "profile": "0.20 mm",
           "material": "PLA",
           "walls": "2 walls",
-          "infill": "5% lightning",
+          "infill": "8% lightning (lay-flat); upright check slice was 5%",
           "supports": "None",
           "plates": [
             {
@@ -120,20 +126,20 @@
             },
             {
               "name": "Lay-flat A 6x5",
-              "parts": "#2, #4, #5",
-              "time": "4h 24m",
-              "total": "209 g"
+              "parts": "#2, #4, #5, lightning 8%",
+              "time": "4h 54m",
+              "total": "223.1 g"
             },
             {
               "name": "Lay-flat B 6x3",
-              "parts": "#3, #1",
-              "time": "2h 38m",
-              "total": "120 g"
+              "parts": "#3, #1, lightning 8%",
+              "time": "2h 56m",
+              "total": "128.0 g"
             }
           ],
-          "totalTime": "Upright 3h 44m · Lay-flat 7h 02m",
-          "totalWeight": "Upright 177 g · Lay-flat 329 g",
-          "note": "Check slices only (estimates). Pick one version. Not queued and not on Drive."
+          "totalTime": "Upright 3h 44m · Lay-flat 7h 50m",
+          "totalWeight": "Upright 177 g · Lay-flat 351 g",
+          "note": "Lay-flat trays re-sliced at 8% lightning (new bin default), P1P profile: A 4h 54m / 223 g (was 4h 24m / 209 g at 5%), B 2h 56m / 128 g (was 2h 38m / 120 g). Upright figures are the earlier 5% check slice. Pick one version. Not queued and not on Drive."
         }
       },
       {
