@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v120 -->
+  <!-- build: habit-journal-v121 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3996,6 +3996,37 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .poly-drag-src{opacity:.35}
 #panelToday .today-grid.poly.arranging .poly-tile{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
 #panelToday .cat-collapsed-row{display:flex;align-items:center;gap:6px;padding:3px 5px!important;margin-top:4px}
+
+/* v121 distinct category bubbles + fullscreen yearly grid/months */
+#panelToday .cat-cell[data-cat-variant="1"]{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px)}
+#panelToday .cat-cell[data-cat-variant="2"]{background-image:repeating-linear-gradient(-45deg,rgba(0,0,0,.16) 0 6px,transparent 6px 12px)}
+#panelToday .poly-cat-head[data-cat-variant="1"]{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+#panelToday .poly-cat-head[data-cat-variant="2"]{box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.8)}
+#panelToday .poly-cat-head[data-cat-variant="1"] .today-cat-chip{box-shadow:inset 0 0 0 1.5px #fff}
+#panelToday .poly-cat-head[data-cat-variant="2"] .today-cat-chip{box-shadow:inset 0 0 0 1.5px #111}
+.gh-detail{display:flex;flex-direction:column;min-height:100%}
+.yg-bar{display:flex;gap:4px;align-items:center;margin:4px 0}
+.yg-bar .mode-btn{flex:1;min-height:34px;font-weight:800}
+.yg-bar .mode-btn.on{background:var(--accent,#7c6cff);color:#fff}
+.yg-grid{display:grid;grid-template-columns:20px repeat(12,minmax(0,1fr));grid-template-rows:18px repeat(31,minmax(17px,1fr));gap:2px;width:100%;flex:1;min-height:calc(100dvh - 255px)}
+.yg-mhead,.yg-dhead{font-size:.62rem;font-weight:800;text-align:center;align-self:center;opacity:.8;min-width:0;overflow:hidden}
+.yg-cell{border:0!important;border-radius:3px!important;padding:0!important;min-width:0;min-height:17px;font-size:.5rem!important;font-weight:800;line-height:1;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.yg-cell.is-today{outline:2.5px solid #f59e0b;outline-offset:-2.5px}
+.yg-invalid{background:transparent!important;box-shadow:none!important;pointer-events:none}
+.yg-months{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%}
+.yg-month-card{border:1px solid var(--border);border-radius:6px;padding:4px;min-width:0}
+.yg-month-head{width:100%;min-height:30px;font-weight:850;font-size:.8rem;background:rgba(127,127,127,.14);border:0;border-radius:4px;color:inherit;cursor:pointer}
+.yg-mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;margin-top:3px}
+.yg-dow{font-size:.52rem;text-align:center;opacity:.65;font-weight:700}
+.yg-mini-cell{aspect-ratio:1;border:0!important;border-radius:3px!important;padding:0!important;min-width:0;font-size:.5rem!important;font-weight:700;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.yg-mini-cell.is-today,.yg-day.is-today{outline:2.5px solid #f59e0b;outline-offset:-2.5px}
+.yg-blank{background:transparent!important;box-shadow:none!important;pointer-events:none}
+.yg-big{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;width:100%}
+.yg-big .yg-dow{font-size:.68rem;padding:2px 0}
+.yg-day{aspect-ratio:.82;border:0!important;border-radius:5px!important;padding:3px!important;min-width:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.yg-day .yg-num{font-size:.78rem;font-weight:850;line-height:1}
+.yg-day .yg-val{font-size:.62rem;font-weight:800;line-height:1;align-self:center;max-width:100%;overflow:hidden;white-space:nowrap}
+.gh-detail .year-fs-mode-bar{position:sticky;bottom:0;margin-top:6px;padding:4px 0 calc(4px + var(--safe-bottom,0px));background:var(--card,#171a26);z-index:3}
 </style>
 </head>
 <body class="habit-journal">
@@ -4314,7 +4345,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v120 · Dec 15, 2026";
+  let habitJournalVersionText = "v121 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4476,6 +4507,36 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     if (custom) return custom;
     if (CATEGORY_ACCENTS[id]) return CATEGORY_ACCENTS[id];
     return CUSTOM_CATEGORY_ACCENTS[hashCategoryId(id) % CUSTOM_CATEGORY_ACCENTS.length];
+  }
+
+
+  // v121: categories whose colors collide (Food/Fitness oranges) get a
+  // visibly distinct bubble: hue-shifted accent + border style + pattern.
+  function hexRgb(hex){const h=normalizeHexColor(hex)||"#94a3b8";return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+  function colorDist(a,b){const x=hexRgb(a),y=hexRgb(b);return Math.sqrt((x[0]-y[0])**2+(x[1]-y[1])**2+(x[2]-y[2])**2);}
+  function shiftHue(hex,deg,light){
+    const[r,g,b]=hexRgb(hex).map(v=>v/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;
+    let h=0;if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360;}
+    const l0=(mx+mn)/2,sat=d?d/(1-Math.abs(2*l0-1)):0;
+    h=(h+deg+360)%360;const l=Math.max(.18,Math.min(.78,l0+(light||0)));
+    const c=(1-Math.abs(2*l-1))*sat,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2;
+    let rgb=[0,0,0];if(h<60)rgb=[c,x,0];else if(h<120)rgb=[x,c,0];else if(h<180)rgb=[0,c,x];
+    else if(h<240)rgb=[0,x,c];else if(h<300)rgb=[x,0,c];else rgb=[c,0,x];
+    return "#"+rgb.map(v=>Math.round((v+m)*255).toString(16).padStart(2,"0")).join("");
+  }
+  function distinctCategoryStyles(cats){
+    const used=[],out={},shifts=[0,-26,34,-52,58,-80,95,130],borders=["solid","dashed","double","dotted"];
+    (cats||[]).forEach(function(cat){
+      const base=categoryAccentColor(cat.id);let variant=0,accent=base;
+      while(variant<shifts.length-1&&used.some(u=>colorDist(u,accent)<85)){
+        variant++;accent=shiftHue(base,shifts[variant],variant%2?-0.07:0.06);
+      }
+      used.push(accent);
+      out[String(cat.id).toLowerCase()]={accent:accent,base:base,variant:variant,
+        border:borders[variant%borders.length],width:variant?3:2,
+        bgAlpha:variant===1?"26":variant>=2?"1f":"14",headAlpha:variant?"45":"2e"};
+    });
+    return out;
   }
 
   function setCategoryAccentColor(categoryId, hex) {
@@ -4776,6 +4837,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   let todayHiddenSectionOpen = false;
   let dailyStripHiddenOpen = false;
   let yearFullscreenHabitId = null;
+  let yearFsView = "grid"; let yearFsMonth = null; let yearFsScope = "year";
   let habitEditId = null;
   let habitsCatPanelOpen = false;
   let pendingImport = null;
@@ -7534,6 +7596,18 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       );
       return;
     }
+    if (btn.classList.contains("yg-cell") || btn.classList.contains("yg-mini-cell") || btn.classList.contains("yg-day")) {
+      const gv2 = getCellValue(cellKey(habit.id, y, mo, d));
+      btn.style.cssText = cellHeatStyle(habit, gv2, y, mo, d);
+      ["cell-skip","cell-na","cell-future","cell-no","cell-progress","cell-logged","cell-empty"].forEach(function (c) { btn.classList.remove(c); });
+      btn.classList.add("cell-" + cellStateKind(habit, gv2, y, mo, d));
+      btn.classList.toggle("is-today", isTodayColumn(y, mo, d));
+      if (btn.classList.contains("yg-cell")) btn.textContent = habit.type !== "yesno" && gv2 != null ? formatMonthCellText(habit, gv2) : "";
+      const valEl = btn.querySelector(".yg-val"); if (valEl) valEl.textContent = gv2 != null ? cellValueLabel(habit, gv2) : "";
+      const streakEl = document.getElementById("ygStreak");
+      if (streakEl && yearFullscreenHabitId === habit.id) streakEl.textContent = "🔥 " + habitStreak(habit) + " day streak";
+      return;
+    }
     if (btn.classList.contains("gh-cell") || btn.classList.contains("gh-day-row")) {
       const gv = getCellValue(cellKey(habit.id, y, mo, d));
       const heat = cellHeatStyle(habit, gv, y, mo, d);
@@ -7804,35 +7878,71 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return html;
   }
 
-  function buildGhDayRowsHtml(habit, months) {
-    let html = '<div class="gh-day-list">';
-    months.forEach(function (m) {
-      html += '<div class="gh-month-head">' + MONTHS_FULL[m] + " " + state.year + "</div>";
-      const dim = daysInMonth(state.year, m);
-      for (let d = 1; d <= dim; d++) {
-        const excluded = isDayExcluded(habit, state.year, m, d);
-        const value = getCellValue(cellKey(habit.id, state.year, m, d));
-        const dataKey = habit.id + "|" + state.year + "|" + m + "|" + d;
-        html += '<button type="button" class="cell gh-day-row" data-key="' + dataKey + '"' +
-          (usesTapStep(habit) ? ' data-counter="1"' : "") + (habit.type === "time" ? ' data-time="1"' : "") +
-          (excluded ? " disabled" : "") + ' aria-label="' + escapeHtml(habit.name) + " " + MONTHS_FULL[m] + " " + d + '">';
-        html += '<span class="gh-swatch" style="' + cellHeatStyle(habit, value, state.year, m, d) + '"></span>';
-        html += '<span class="gh-date">' + MONTHS[m] + " " + d + (isTodayColumn(state.year, m, d) ? " · today" : "") + "</span>";
-        html += '<span class="gh-val">' + (excluded ? "skip" : value != null ? escapeHtml(cellValueLabel(habit, value)) : "—") + "</span></button>";
-      }
-    });
-    return html + "</div>";
+  function ygCellHtml(habit,m,d,cls,inner){
+    const year=state.year,dim=daysInMonth(year,m);
+    if(d>dim)return '<span class="'+cls+' yg-invalid" aria-hidden="true"></span>';
+    const excluded=isDayExcluded(habit,year,m,d);
+    const value=getCellValue(cellKey(habit.id,year,m,d));
+    const kind=cellStateKind(habit,value,year,m,d);
+    return '<button type="button" class="cell '+cls+' cell-'+kind+(isTodayColumn(year,m,d)?" is-today":"")+
+      '" data-key="'+habit.id+"|"+year+"|"+m+"|"+d+'"'+(usesTapStep(habit)?' data-counter="1"':"")+
+      (habit.type==="time"?' data-time="1"':"")+(excluded?" disabled":"")+
+      ' style="'+cellHeatStyle(habit,value,year,m,d)+'" aria-label="'+escapeHtml(habit.name)+" "+MONTHS_FULL[m]+" "+d+
+      (excluded?": skip":value!=null?": "+escapeHtml(cellValueLabel(habit,value)):"")+'">'+(inner||"")+"</button>";
   }
-
+  function buildYearGridHtml(habit){
+    let html='<div class="yg-grid" role="grid" aria-label="'+escapeHtml(habit.name)+' '+state.year+' yearly grid">';
+    html+='<span class="yg-dhead"></span>';
+    for(let m=0;m<12;m++)html+='<span class="yg-mhead" title="'+MONTHS_FULL[m]+'">'+MONTHS_FULL[m][0]+"</span>";
+    for(let d=1;d<=31;d++){
+      html+='<span class="yg-dhead">'+d+"</span>";
+      for(let m=0;m<12;m++){
+        const v=d<=daysInMonth(state.year,m)?getCellValue(cellKey(habit.id,state.year,m,d)):null;
+        html+=ygCellHtml(habit,m,d,"yg-cell",habit.type!=="yesno"&&v!=null?escapeHtml(formatMonthCellText(habit,v)):"");
+      }
+    }
+    return html+"</div>";
+  }
+  function buildYearMonthsHtml(habit){
+    let html='<div class="yg-months">';
+    for(let m=0;m<12;m++){
+      html+='<div class="yg-month-card" data-yg-card="'+m+'"><button type="button" class="yg-month-head" data-yg-month="'+m+'" aria-label="Zoom into '+MONTHS_FULL[m]+'">'+MONTHS_FULL[m]+' ⛶</button><div class="yg-mini">';
+      ["S","M","T","W","T","F","S"].forEach(function(w){html+='<span class="yg-dow">'+w+"</span>";});
+      const off=weekdayIndex(state.year,m,1);
+      for(let i=0;i<off;i++)html+='<span class="yg-mini-cell yg-blank" aria-hidden="true"></span>';
+      const dim=daysInMonth(state.year,m);
+      for(let d=1;d<=dim;d++)html+=ygCellHtml(habit,m,d,"yg-mini-cell",String(d));
+      html+="</div></div>";
+    }
+    return html+"</div>";
+  }
+  function buildYearMonthZoomHtml(habit,m){
+    let html='<div class="yg-bar"><button type="button" class="mode-btn" data-yg-back="1">‹ Months</button>'+
+      '<span style="font-weight:850">'+MONTHS_FULL[m]+" "+state.year+"</span></div>";
+    html+='<div class="yg-big">';
+    ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(function(w){html+='<span class="yg-dow">'+w+"</span>";});
+    const off=weekdayIndex(state.year,m,1);
+    for(let i=0;i<off;i++)html+='<span class="yg-day yg-blank" aria-hidden="true"></span>';
+    const dim=daysInMonth(state.year,m);
+    for(let d=1;d<=dim;d++){
+      const v=getCellValue(cellKey(habit.id,state.year,m,d));
+      html+=ygCellHtml(habit,m,d,"yg-day",'<span class="yg-num">'+d+'</span><span class="yg-val">'+
+        (v!=null?escapeHtml(cellValueLabel(habit,v)):"")+"</span>");
+    }
+    return html+"</div>";
+  }
   function buildYearDetailHtml(habit, scope) {
-    const months = scope === "month" ? [state.month] : [0,1,2,3,4,5,6,7,8,9,10,11];
     let html = '<div class="gh-detail">';
-    html += '<div class="gh-detail-head"><span>🔥 ' + habitStreak(habit) + " day streak</span><span>" +
+    html += '<div class="gh-detail-head"><span id="ygStreak">🔥 ' + habitStreak(habit) + " day streak</span><span>" +
       habitFilledDayCount(habit, state.year) + " days in " + state.year + '</span>' +
       '<button type="button" class="btn" data-habit-edit="' + escapeHtml(habit.id) + '">Edit habit</button></div>';
+    html += '<div class="yg-bar" role="tablist" aria-label="Year view">' +
+      '<button type="button" class="mode-btn' + (yearFsView === "grid" ? " on" : "") + '" data-yg-view="grid" aria-pressed="' + (yearFsView === "grid") + '">▦ Grid</button>' +
+      '<button type="button" class="mode-btn' + (yearFsView !== "grid" ? " on" : "") + '" data-yg-view="months" aria-pressed="' + (yearFsView !== "grid") + '">▤ Months</button></div>';
     html += renderYearHeatLegendHtml(habit);
-    html += buildYearCalendarHtml(habit, true);
-    html += buildGhDayRowsHtml(habit, months);
+    if (yearFsView === "months") html += buildYearMonthsHtml(habit);
+    else if (yearFsView === "month" && yearFsMonth != null) html += buildYearMonthZoomHtml(habit, yearFsMonth);
+    else html += buildYearGridHtml(habit);
     html += '<div class="year-fs-mode-bar" role="toolbar" aria-label="Mark or erase">' +
       '<button type="button" class="mode-btn' + (eraserMode ? "" : " on") + '" data-mode-action="mark" aria-pressed="' + !eraserMode + '">Mark</button>' +
       '<button type="button" class="mode-btn' + (eraserMode ? " on" : "") + '" data-mode-action="eraser" aria-pressed="' + eraserMode + '">Eraser</button></div>';
@@ -7842,11 +7952,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   function openYearFullscreen(habitId, scope) {
     const habit = state.habits.find(function (h) { return h.id === habitId; });
     if (!habit) return;
+    if (scope) { yearFsScope = scope; yearFsView = scope === "month" ? "month" : "grid"; yearFsMonth = scope === "month" ? state.month : null; }
     yearFullscreenHabitId = habitId;
     document.getElementById("yearFsTitle").textContent = yearHabitFullscreenTitle(habit);
-    document.getElementById("yearFsYear").textContent = scope === "month" ? MONTHS_FULL[state.month] + " " + state.year : String(state.year);
+    document.getElementById("yearFsYear").textContent = yearFsView === "month" && yearFsMonth != null ? MONTHS_FULL[yearFsMonth] + " " + state.year : String(state.year);
     const body = document.getElementById("yearFsBody");
-    body.innerHTML = buildYearDetailHtml(habit, scope);
+    body.innerHTML = buildYearDetailHtml(habit, yearFsScope);
     document.getElementById("yearFullscreen").hidden = false;
     document.body.classList.add("year-fs-open");
     bindCells(body);
@@ -7855,8 +7966,17 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       btn.onclick = function () {
         eraserMode = btn.getAttribute("data-mode-action") === "eraser";
         updateModeBar();
-        openYearFullscreen(habitId, scope);
+        openYearFullscreen(habitId);
       };
+    });
+    body.querySelectorAll("[data-yg-view]").forEach(function (btn) {
+      btn.onclick = function () { yearFsView = btn.getAttribute("data-yg-view"); if (yearFsView === "grid") yearFsMonth = null; openYearFullscreen(habitId); };
+    });
+    body.querySelectorAll("[data-yg-month]").forEach(function (btn) {
+      btn.onclick = function () { yearFsMonth = parseInt(btn.getAttribute("data-yg-month"), 10); yearFsView = "month"; openYearFullscreen(habitId); };
+    });
+    body.querySelectorAll("[data-yg-back]").forEach(function (btn) {
+      btn.onclick = function () { yearFsView = "months"; yearFsMonth = null; openYearFullscreen(habitId); };
     });
   }
 
@@ -8499,7 +8619,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         else tapCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
       };
       if (eraserMode || btn.disabled) return;
-      const inGrid = btn.classList.contains("gh-cell") || btn.classList.contains("gh-day-row");
+      const inGrid = btn.classList.contains("gh-cell") || btn.classList.contains("gh-day-row") || btn.classList.contains("yg-cell") || btn.classList.contains("yg-mini-cell") || btn.classList.contains("yg-day");
       attachCellHold(btn, function () {
         const p = btn.dataset.key.split("|");
         if (inGrid || !btn.dataset.counter) toggleNaCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
@@ -9053,6 +9173,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       if(todayLayout().collapsed[String(cat.id).toLowerCase()])collapsedCats.push(entry);else openCats.push(entry);
     });
     const n=squaresAcross();
+    const catStyles=distinctCategoryStyles(visibleCats);
     const items=ensurePolyCoords(openCats);
     const rows=items.length?Math.max.apply(null,items.map(function(i){return i.y;}))+1:0;
     const byId={}; items.forEach(function(i){byId[i.id]=i;});
@@ -9062,13 +9183,14 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         return {id:i.id,cat:i.cat,x:i.x,y:i.y};})))+'\' style="aspect-ratio:'+n+'/'+Math.max(1,rows)+
       ';background-size:calc(100%/'+n+') calc(100%/'+Math.max(1,rows)+')">';
     openCats.forEach(function(cat){
-      const accent=categoryAccentColor(cat.id), catKey=String(cat.id).toLowerCase();
+      const cst=catStyles[String(cat.id).toLowerCase()]||{accent:categoryAccentColor(cat.id),variant:0,border:"solid",width:2,bgAlpha:"14",headAlpha:"2e"};
+      const accent=cst.accent, catKey=String(cat.id).toLowerCase();
       const cells=cat.habits.map(function(h){return byId[h.id];}).filter(Boolean);
       cells.forEach(function(c){
-        const b=function(dx,dy){return occCat[polyKey(c.x+dx,c.y+dy)]===catKey?"0":"2px solid "+accent;};
-        gridHtml+='<div class="cat-cell" data-cat-cell="'+escapeHtml(cat.id)+'" style="left:'+(c.x*100/n)+
+        const b=function(dx,dy){return occCat[polyKey(c.x+dx,c.y+dy)]===catKey?"0":cst.width+"px "+cst.border+" "+accent;};
+        gridHtml+='<div class="cat-cell" data-cat-cell="'+escapeHtml(cat.id)+'" data-cat-variant="'+cst.variant+'" data-cat-accent="'+accent+'" style="left:'+(c.x*100/n)+
           '%;top:'+(c.y*100/Math.max(1,rows))+'%;width:'+(100/n)+'%;height:'+(100/Math.max(1,rows))+
-          '%;background:'+accent+'14;border-top:'+b(0,-1)+';border-bottom:'+b(0,1)+
+          '%;background-color:'+accent+cst.bgAlpha+';border-top:'+b(0,-1)+';border-bottom:'+b(0,1)+
           ';border-left:'+b(-1,0)+';border-right:'+b(1,0)+'"></div>';
       });
       const logged=cat.habits.filter(function(h){
@@ -9080,13 +9202,13 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       let run=0; if(first)while(occCat[polyKey(first.x+run,first.y)]===catKey)run++;
       const headCells={}; for(let ri=0;ri<run;ri++)headCells[polyKey(first.x+ri,first.y)]=1;
       if(first)gridHtml+='<div class="poly-cat-head" data-cat-drag="'+escapeHtml(cat.id)+
-        '" data-cat-section="'+escapeHtml(cat.id)+'" data-head-run="'+run+'" style="left:calc('+(first.x*100/n)+'% + 3px);top:calc('+
-        (first.y*100/Math.max(1,rows))+'% + 3px);width:calc('+(run*100/n)+'% - 6px);background:'+accent+'2e"><button type="button" class="today-cat-toggle" data-today-cat-toggle="'+
+        '" data-cat-section="'+escapeHtml(cat.id)+'" data-cat-variant="'+cst.variant+'" data-head-run="'+run+'" style="left:calc('+(first.x*100/n)+'% + 3px);top:calc('+
+        (first.y*100/Math.max(1,rows))+'% + 3px);width:calc('+(run*100/n)+'% - 6px);background:'+accent+cst.headAlpha+'"><button type="button" class="today-cat-toggle" data-today-cat-toggle="'+
         escapeHtml(cat.id)+'" aria-expanded="true"><span class="today-cat-chip'+fitLabelClass(cat.label,run>1?14:7,1)+'" style="background:'+accent+'">'+
         escapeHtml(cat.label)+'</span></button><span class="poly-cat-count">'+logged+"/"+catTotal+"</span></div>";
       cat.habits.forEach(function(habit){
         const c=byId[habit.id]; if(!c)return;
-        let tile=renderTodayTileHtml(habit,parts,viewingToday," poly-tile"+(headCells[polyKey(c.x,c.y)]?" poly-headrow":""),"");
+        let tile=renderTodayTileHtml(habit,parts,viewingToday," poly-tile"+(headCells[polyKey(c.x,c.y)]?" poly-headrow":""),accent);
         tile=tile.replace('data-habit-card="'+escapeHtml(habit.id)+'"',
           'data-habit-card="'+escapeHtml(habit.id)+'" data-poly-x="'+c.x+'" data-poly-y="'+c.y+
           '" style="left:'+(c.x*100/n)+'%;top:'+(c.y*100/Math.max(1,rows))+'%;width:'+(100/n)+
@@ -9096,7 +9218,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
     gridHtml += "</div>";
     collapsedCats.forEach(function(cat){
-      const accent=categoryAccentColor(cat.id);
+      const accent=(catStyles[String(cat.id).toLowerCase()]||{}).accent||categoryAccentColor(cat.id);
       gridHtml+='<section class="today-cat-section cat-collapsed cat-collapsed-row" data-cat-section="'+
         escapeHtml(cat.id)+'"><button type="button" class="today-cat-toggle" data-today-cat-toggle="'+
         escapeHtml(cat.id)+'" aria-expanded="false"><span class="today-cat-chip" style="background:'+accent+'">'+
