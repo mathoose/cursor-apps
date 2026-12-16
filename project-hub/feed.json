@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-15",
+      "title": "Honeymoon Directory v9",
+      "project": "honeymoon-directory",
+      "tags": [
+        "app",
+        "honeymoon-directory"
+      ],
+      "status": "v9",
+      "summary": "Dec 15 sync: Instagram collection unchanged (119 reels); 122 cards (99 places + 23 stays, 116 reels) with Dec 15 Expedia/Airbnb prices. Graça View Airbnb Apr 20-23 dropped to $386.00.",
+      "link": "https://mathoose.github.io/cursor-apps/honeymoon-directory/",
+      "icon": "honeymoon-directory/app-icon.svg"
+    },
+    {
+      "date": "2026-12-15",
       "title": "Habit Journal v115",
       "project": "habit-journal",
       "tags": [
