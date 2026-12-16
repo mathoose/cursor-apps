@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { buildPlateMesh, buildBinMesh, meshToStl, meshReport, build3mf } from "../drawer-mesh.mjs";
+import { buildPlateMesh, buildBinMesh, buildBinParts, meshToStl, meshReport, build3mf, buildProject3mf } from "../drawer-mesh.mjs";
 
 const require = createRequire(import.meta.url);
 const G = require("../drawer-geometry.js");
@@ -100,6 +100,30 @@ assert.equal(String.fromCharCode(bytes[0], bytes[1]), "PK");
 const text = new TextDecoder().decode(bytes);
 assert.ok(text.includes("3dmodel.model") || text.includes("vertex"));
 binSolid.delete();
+
+const parts = await buildBinParts({ w: 2, h: 1, u: 6, hmm: 42, divX: 1, divY: 0, divHeightPct: 50, label: false, scoop: false });
+const bodyReport = meshReport(meshToStl(parts.body.getMesh()));
+assert.equal(bodyReport.nonManifold, 0, "two-tone body non-manifold");
+assert.ok(parts.accent, "lip and divider solid");
+const accentReport = meshReport(meshToStl(parts.accent.getMesh()));
+assert.equal(accentReport.nonManifold, 0, "two-tone accent non-manifold");
+assert.ok(bodyReport.volume > accentReport.volume, "body is the larger piece");
+assert.ok(parts.body.boundingBox().max[2] < 38.2, "body stops at the lip");
+assert.ok(parts.accent.boundingBox().max[2] > 41, "accent reaches the lip");
+assert.equal(parts.brim, "no_brim");
+const toneFile = buildProject3mf([
+  { name: "body", mesh: parts.body.getMesh(), x: 10, y: 12, z: 0, extruder: 1 },
+  { name: "lip", mesh: parts.accent.getMesh(), x: 10, y: 12, z: 0, extruder: 2 }
+], { title: "Gridfinity bins U1", twoTone: true });
+const toneText = new TextDecoder().decode(new Uint8Array(toneFile));
+assert.match(toneText, /"brim_type":"no_brim"/);
+assert.match(toneText, /"brim_width":"0"/);
+assert.match(toneText, /extruder" value="1"/);
+assert.match(toneText, /extruder" value="2"/);
+assert.match(toneText, /offset="0 0 0"/);
+assert.doesNotMatch(toneText, /brim_type":"(?!no_brim)/);
+parts.body.delete();
+parts.accent.delete();
 
 console.log(JSON.stringify({
   pieces: plan.pieces.map(function (p) { return { id: p.id, w: p.w, d: p.d }; }),

@@ -1,12 +1,18 @@
-import { createRequire } from "node:module";
+let G = globalThis.DrawerGeometry || null;
 
-const G = globalThis.DrawerGeometry || createRequire(import.meta.url)("./drawer-geometry.js");
+async function ensureGeometry() {
+  if (G) return G;
+  const { createRequire } = await import("node:module");
+  G = createRequire(import.meta.url)("./drawer-geometry.js");
+  return G;
+}
 
 let wasmPromise = null;
 
 export function loadManifold() {
   if (!wasmPromise) {
     wasmPromise = (async function () {
+      await ensureGeometry();
       const url = globalThis.window
         ? "https://cdn.jsdelivr.net/npm/manifold-3d@4.0.0/+esm"
         : (globalThis.process && process.env && process.env.MANIFOLD_PATH) || "manifold-3d";
@@ -271,7 +277,47 @@ function binBodySize(bin) {
   return { w: bin.w * G.PITCH - 0.5, d: bin.h * G.PITCH - 0.5, height: G.heightMm ? G.heightMm(bin) : bin.u * G.UNIT };
 }
 
-export async function buildBinMesh(bin) {
+/* Standing rule: every Gridfinity bin is sliced with no brim. */
+var GRIDFINITY_BRIM = "no_brim";
+
+function dividerRise(bin, floorZ, lip0) {
+  var full = Math.max(0.4, lip0 - floorZ);
+  if (bin.divHeightPct == null || bin.divHeightPct === "") return full;
+  var pct = Number(bin.divHeightPct);
+  if (!isFinite(pct)) return full;
+  pct = Math.max(5, Math.min(100, pct));
+  return Math.max(0.4, full * (pct / 100));
+}
+
+function makeDividers(wasm, bin, ctx, z0) {
+  var divs = [];
+  var top = ctx.floorZ + ctx.divH;
+  var countX = bin.divX || 0;
+  var countY = bin.divY || 0;
+  for (var dx = 1; dx <= countX; dx++) {
+    var x = ctx.ox + (ctx.innerW * dx) / (countX + 1) - 0.6;
+    var cs = wasm.CrossSection.square([1.2, ctx.innerD], false).translate([x, ctx.oy]);
+    divs.push(extrudeBetween(cs, z0, top));
+    drop(cs);
+  }
+  for (var dy = 1; dy <= countY; dy++) {
+    var y = ctx.oy + (ctx.innerD * dy) / (countY + 1) - 0.6;
+    var csy = wasm.CrossSection.square([ctx.innerW, 1.2], false).translate([ctx.ox, y]);
+    divs.push(extrudeBetween(csy, z0, top));
+    drop(csy);
+  }
+  return divs;
+}
+
+function zSlab(wasm, z0, z1) {
+  var h = Math.max(0.02, z1 - z0);
+  var cube = wasm.Manifold.cube([420, 420, h], false);
+  var moved = cube.translate([-20, -20, z0]);
+  drop(cube);
+  return moved;
+}
+
+async function prepareHollow(bin) {
   var wasm = await loadManifold();
   var body = binBodySize(bin);
   var feet = [];
@@ -317,48 +363,73 @@ export async function buildBinMesh(bin) {
   var cavity = new wasm.Manifold(meshFromLoft(wasm.Mesh, cavityRings, cavityZs));
   var hollow = solid.subtract(cavity);
   drop(solid, cavity);
-  solid = hollow;
-  var divs = [];
-  var innerW = outerW;
-  var innerD = outerD;
-  var divH = Math.max(0.4, lip0 - floorZ);
-  for (var dx = 1; dx <= (bin.divX || 0); dx++) {
-    var x = ox + (innerW * dx) / ((bin.divX || 0) + 1) - 0.6;
-    var cs = wasm.CrossSection.square([1.2, innerD], false).translate([x, oy]);
-    divs.push(extrudeBetween(cs, floorZ, floorZ + divH));
-    drop(cs);
-  }
-  for (var dy = 1; dy <= (bin.divY || 0); dy++) {
-    var y = oy + (innerD * dy) / ((bin.divY || 0) + 1) - 0.6;
-    var csy = wasm.CrossSection.square([innerW, 1.2], false).translate([ox, y]);
-    divs.push(extrudeBetween(csy, floorZ, floorZ + divH));
-    drop(csy);
-  }
-  var divUnion = unionAll(wasm, divs);
+  return {
+    wasm: wasm,
+    hollow: hollow,
+    body: body,
+    floorZ: floorZ,
+    lip0: lip0,
+    divH: dividerRise(bin, floorZ, lip0),
+    ox: ox,
+    oy: oy,
+    innerW: outerW,
+    innerD: outerD
+  };
+}
+
+export async function buildBinMesh(bin) {
+  var ctx = await prepareHollow(bin);
+  var wasm = ctx.wasm;
+  var solid = ctx.hollow;
+  var divUnion = unionAll(wasm, makeDividers(wasm, bin, ctx, ctx.floorZ));
   if (divUnion) {
     var withDiv = solid.add(divUnion);
     drop(solid, divUnion);
     solid = withDiv;
   }
   if (bin.label) {
-    var tab = wasm.CrossSection.square([18, 1.8], false).translate([0.25 + body.w / 2 - 9, 0.25 - 1.8]);
-    var tabSolid = extrudeBetween(tab, body.height - 12, body.height - 1.2);
+    var tab = wasm.CrossSection.square([18, 1.8], false).translate([0.25 + ctx.body.w / 2 - 9, 0.25 - 1.8]);
+    var tabSolid = extrudeBetween(tab, ctx.body.height - 12, ctx.body.height - 1.2);
     var labeled = solid.add(tabSolid);
     drop(solid, tab, tabSolid);
     solid = labeled;
   }
   if (bin.scoop) {
-    var scoopW = Math.max(4, innerW - 2);
+    var scoopW = Math.max(4, ctx.innerW - 2);
     var tri = new wasm.CrossSection([[[0, 0], [8, 0], [0, 8]]]);
     var wedge = tri.extrude(scoopW, 0, 0, [1, 1], false).rotate(-90, 0, 0);
     drop(tri);
-    var moved = wedge.translate([ox + (innerW - scoopW) / 2, oy + 8, floorZ]);
+    var moved = wedge.translate([ctx.ox + (ctx.innerW - scoopW) / 2, ctx.oy + 8, ctx.floorZ]);
     drop(wedge);
     var cut = solid.subtract(moved);
     drop(solid, moved);
     solid = cut;
   }
   return solid;
+}
+
+/* Body (feet, floor, walls) and accent (stacking lip plus dividers) as
+   separate manifolds, for a two-tone U1 plate. */
+export async function buildBinParts(bin) {
+  var ctx = await prepareHollow(bin);
+  var wasm = ctx.wasm;
+  var below = zSlab(wasm, -1, ctx.lip0);
+  var above = zSlab(wasm, ctx.lip0, ctx.body.height + 2);
+  var body = ctx.hollow.intersect(below);
+  var lip = ctx.hollow.intersect(above);
+  drop(ctx.hollow, below, above);
+  var divUnion = unionAll(wasm, makeDividers(wasm, bin, ctx, ctx.floorZ - 0.2));
+  var accent = lip;
+  if (divUnion) {
+    var joined = lip.add(divUnion);
+    drop(lip, divUnion);
+    accent = joined;
+  }
+  if (!accent || accent.volume() < 0.5) {
+    drop(accent);
+    accent = null;
+  }
+  return { body: body, accent: accent, brim: GRIDFINITY_BRIM };
 }
 
 export function meshToStl(mesh) {
@@ -522,6 +593,26 @@ function xmlEscape(s) {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 
+function meshXml(mesh, ox, oy, oz) {
+  var stride = mesh.numProp || 3;
+  var vp = mesh.vertProperties;
+  var tv = mesh.triVerts;
+  var verts = [];
+  var vcount = vp.length / stride;
+  for (var i = 0; i < vcount; i++) {
+    verts.push('<vertex x="' + num3(vp[i * stride] + ox) + '" y="' + num3(vp[i * stride + 1] + oy) + '" z="' + num3(vp[i * stride + 2] + oz) + '"/>');
+  }
+  var tris = [];
+  for (var t = 0; t < tv.length; t += 3) {
+    tris.push('<triangle v1="' + tv[t] + '" v2="' + tv[t + 1] + '" v3="' + tv[t + 2] + '"/>');
+  }
+  return { verts: verts.join(""), tris: tris.join(""), faces: tv.length / 3 };
+}
+
+function num3(n) {
+  return String(Math.round(Number(n) * 1000) / 1000);
+}
+
 export function build3mf(objects) {
   var resources = [];
   var build = [];
@@ -555,6 +646,100 @@ export function build3mf(objects) {
     { name: "[Content_Types].xml", data: encoder.encode('<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>') },
     { name: "_rels/.rels", data: encoder.encode('<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>') },
     { name: "3D/3dmodel.model", data: encoder.encode(model) }
+  ]);
+}
+
+/* Orca / Snapmaker Orca project 3MF. Positions are baked into the vertices
+   and the assemble offset stays at zero so a loader cannot apply them twice.
+   Extruder 1 is the body. Extruder 2 is the lip and dividers.
+   brim_type is always no_brim: Gridfinity bins never get a brim.
+   This is not sliced gcode and does not embed a full printer preset. */
+export function buildProject3mf(objects, meta) {
+  meta = meta || {};
+  var resources = [];
+  var build = [];
+  var settings = [];
+  var assemble = [];
+  var instances = [];
+  objects.forEach(function (obj, index) {
+    var id = index + 1;
+    var piece = meshXml(obj.mesh, obj.x || 0, obj.y || 0, obj.z || 0);
+    var extruder = obj.extruder === 2 ? 2 : 1;
+    resources.push('<object id="' + id + '" type="model" name="' + xmlEscape(obj.name || ("part-" + id)) + '"><mesh><vertices>' + piece.verts + "</vertices><triangles>" + piece.tris + "</triangles></mesh></object>");
+    build.push('<item objectid="' + id + '" transform="1 0 0 0 1 0 0 0 1 0 0 0"/>');
+    settings.push(
+      '<object id="' + id + '">' +
+      '<metadata key="name" value="' + xmlEscape(obj.name || ("part-" + id)) + '"/>' +
+      '<metadata key="extruder" value="' + extruder + '"/>' +
+      '<part id="' + id + '" subtype="normal_part">' +
+      '<metadata key="name" value="' + xmlEscape(obj.name || ("part-" + id)) + '"/>' +
+      '<metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/>' +
+      '<mesh_stat edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" backwards_edges="0"/>' +
+      "</part></object>"
+    );
+    instances.push(
+      "<model_instance>" +
+      '<metadata key="object_id" value="' + id + '"/>' +
+      '<metadata key="instance_id" value="0"/>' +
+      '<metadata key="identify_id" value="' + (400 + id) + '"/>' +
+      "</model_instance>"
+    );
+    assemble.push('<assemble_item object_id="' + id + '" instance_id="0" offset="0 0 0" rotation="0 0 0" scale="1 1 1"/>');
+  });
+  var twoTone = !!meta.twoTone;
+  var colours = twoTone ? ["#2A62B0", "#F4E7C5", "#B0B0B0", "#B0B0B0"] : ["#2A62B0", "#B0B0B0", "#B0B0B0", "#B0B0B0"];
+  var types = ["PLA", "PLA", "PLA", "PLA"];
+  var project = {
+    brim_type: GRIDFINITY_BRIM,
+    brim_width: "0",
+    brim_object_gap: "0.1",
+    filament_colour: colours,
+    filament_type: types
+  };
+  var note = "Gridfinity bins. No brim. " +
+    (twoTone
+      ? "Two tones: extruder 1 is the body (T0), extruder 2 is the lip and dividers (T1). "
+      : "One colour, extruder 1. ") +
+    "Not sliced gcode. Open in Snapmaker Orca on the U1, or Bambu Studio on the P1P, and keep the printer you already use. This file does not include a full printer preset.";
+  var model = '<?xml version="1.0" encoding="UTF-8"?>' +
+    '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">' +
+    '<metadata name="Application">OrcaSlicer</metadata>' +
+    '<metadata name="Title">' + xmlEscape(meta.title || "Gridfinity bins") + "</metadata>" +
+    '<metadata name="Description">' + xmlEscape(note) + "</metadata>" +
+    "<resources>" + resources.join("") + "</resources><build>" + build.join("") + "</build></model>";
+  var modelSettings = '<?xml version="1.0" encoding="UTF-8"?>' +
+    "<config>" + settings.join("") +
+    "<plate>" +
+    '<metadata key="plater_id" value="1"/>' +
+    '<metadata key="plater_name" value=""/>' +
+    '<metadata key="locked" value="false"/>' +
+    instances.join("") +
+    "</plate><assemble>" + assemble.join("") + "</assemble></config>";
+  var encoder = new TextEncoder();
+  var typesXml = '<?xml version="1.0" encoding="UTF-8"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>' +
+    '<Default Extension="config" ContentType="text/xml"/>' +
+    '<Override PartName="/Metadata/model_settings.config" ContentType="text/xml"/>' +
+    '<Override PartName="/Metadata/project_settings.config" ContentType="text/xml"/>' +
+    "</Types>";
+  var rels = '<?xml version="1.0" encoding="UTF-8"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/>' +
+    "</Relationships>";
+  var modelRels = '<?xml version="1.0" encoding="UTF-8"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Target="/Metadata/model_settings.config" Id="rel-1" Type="http://schemas.bambulab.com/package/2021/settings"/>' +
+    '<Relationship Target="/Metadata/project_settings.config" Id="rel-2" Type="http://schemas.bambulab.com/package/2021/settings"/>' +
+    "</Relationships>";
+  return zipStore([
+    { name: "[Content_Types].xml", data: encoder.encode(typesXml) },
+    { name: "_rels/.rels", data: encoder.encode(rels) },
+    { name: "3D/3dmodel.model", data: encoder.encode(model) },
+    { name: "3D/_rels/3dmodel.model.rels", data: encoder.encode(modelRels) },
+    { name: "Metadata/model_settings.config", data: encoder.encode(modelSettings) },
+    { name: "Metadata/project_settings.config", data: encoder.encode(JSON.stringify(project)) }
   ]);
 }
 

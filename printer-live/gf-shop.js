@@ -38,6 +38,10 @@
   var matMag = null;
   var view = { yaw: 0.82, pitch: 0.55 };
   var builtShell = false;
+  var plateBins = [];
+  var plateAdd = { grid_x: 2, grid_y: 2 };
+  var platePointer = null;
+  var editId = null;
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -265,6 +269,15 @@
       return '<button type="button" data-act="hchip" data-mm="' + L.inToMm(inches) + '">' + inches + " in</button>";
     }).join("");
     document.getElementById("gf-build").innerHTML =
+      '<section class="gf-block" id="gf-plate-block">' +
+      '<div class="gf-block-head"><h2>Build plate</h2><button type="button" data-act="plate-3mf">3MF</button></div>' +
+      '<p class="gf-sub" id="gf-plate-hint"></p>' +
+      '<div class="gf-plate-wrap"><svg id="gf-plate" role="img" aria-label="Printer build plate"></svg></div>' +
+      '<div class="gf-pair"><div class="gf-step"><span>Length</span><button type="button" data-act="plate-grid" data-axis="x" data-dir="-1" aria-label="Shorter bin">−</button><b id="gf-plate-l">2</b><button type="button" data-act="plate-grid" data-axis="x" data-dir="1" aria-label="Longer bin">+</button></div>' +
+      '<div class="gf-step"><span>Width</span><button type="button" data-act="plate-grid" data-axis="y" data-dir="-1" aria-label="Narrower bin">−</button><b id="gf-plate-w">2</b><button type="button" data-act="plate-grid" data-axis="y" data-dir="1" aria-label="Wider bin">+</button></div></div>' +
+      '<button type="button" class="gf-add gf-plate-add" data-act="plate-add">Add L×W bin</button>' +
+      '<p class="gf-sub">Drag a bin to move it. Press and hold to edit that piece. Bins stay on the plate and do not overlap. No brim.</p>' +
+      '<p class="gf-sub" id="gf-plate-note"></p></section>' +
       '<div id="gf-preview"><p id="gf-readout" class="gf-readout"></p><p id="gf-readout2" class="gf-sub"></p>' +
       '<div class="gf-stage3d"><canvas id="gf-canvas" aria-label="Bin preview, drag to turn"></canvas>' +
       '<button type="button" class="gf-reset" data-act="reset-view">Reset view</button>' +
@@ -376,6 +389,8 @@
     paintPresets();
     paintBatch();
     updatePreview();
+    syncPlateAdd();
+    paintPlate();
   }
 
   function paintPositions(axis) {
@@ -712,8 +727,17 @@
     settings.printer = printer;
     saveSettings();
     clampGrids();
+    var cleaned = L.sanitizePlate(plateBins, printer);
+    plateBins = cleaned.bins;
+    if (plateAdd.grid_x > L.gridMax(printer)) plateAdd.grid_x = L.gridMax(printer);
+    if (plateAdd.grid_y > L.gridMax(printer)) plateAdd.grid_y = L.gridMax(printer);
+    savePlate();
+    if (cleaned.strippedTone) flash("Two tones is only on the Snapmaker U1. Turned off.");
+    else if (cleaned.dropped) flash("A bin that no longer fits this plate was removed.");
     syncBar();
     if (currentStep === "build") syncControls();
+    if (editId && !plateBins.some(function (b) { return b.id === editId; })) closeDialog();
+    else if (editId) syncEditor();
   }
 
   function itemFromRequest(r) {
@@ -782,6 +806,268 @@
     for (var i = 1; i <= n; i++) row.positions.push({ pos: Math.round((i / (n + 1)) * 1000) / 1000, height_pct: row.height_pct });
   }
 
+  function savePlate() {
+    saveJson("gfshop.plate", plateBins);
+  }
+  function syncPlateAdd() {
+    var max = L.gridMax(settings.printer);
+    if (plateAdd.grid_x > max) plateAdd.grid_x = max;
+    if (plateAdd.grid_y > max) plateAdd.grid_y = max;
+    setText("gf-plate-l", plateAdd.grid_x);
+    setText("gf-plate-w", plateAdd.grid_y);
+    var hint = (settings.printer === "U1" ? "Snapmaker U1" : "Bambu P1P") + " · " + L.bedMm(settings.printer) + " mm · " + plateBins.length + (plateBins.length === 1 ? " bin" : " bins");
+    setText("gf-plate-hint", hint);
+    var note = settings.printer === "U1"
+      ? "Two tones is on the U1. Press and hold a bin, then turn it on. The 3MF puts the body on T0 and the lip and dividers on T1."
+      : "Two tones is only on the Snapmaker U1.";
+    setText("gf-plate-note", note);
+  }
+  function plateParams(bin) {
+    var dividers = [];
+    if (bin.divX) dividers.push({ axis: "x", count: bin.divX, height_pct: bin.divHeightPct });
+    if (bin.divY) dividers.push({ axis: "y", count: bin.divY, height_pct: bin.divHeightPct });
+    return {
+      grid_x: bin.grid_x, grid_y: bin.grid_y, height_mm: bin.height_mm,
+      wall_mm: 1.2, divider_mm: 1.2, stacking_lip: true, magnets: false,
+      dividers: dividers
+    };
+  }
+  function paintPlate() {
+    var svg = document.getElementById("gf-plate");
+    if (!svg) return;
+    var bed = L.bedMm(settings.printer);
+    var pad = 8;
+    svg.setAttribute("viewBox", (-pad) + " " + (-pad) + " " + (bed + pad * 2) + " " + (bed + pad * 2));
+    var parts = [];
+    parts.push('<rect class="gf-bed" x="0" y="0" width="' + bed + '" height="' + bed + '" fill="#1a242c" stroke="#3ef0ff" stroke-width="1.2"/>');
+    for (var g = 42; g < bed; g += 42) {
+      parts.push('<line x1="' + g + '" y1="0" x2="' + g + '" y2="' + bed + '" stroke="rgba(62,240,255,.18)" stroke-width="0.4"/>');
+      parts.push('<line x1="0" y1="' + g + '" x2="' + bed + '" y2="' + g + '" stroke="rgba(62,240,255,.18)" stroke-width="0.4"/>');
+    }
+    parts.push('<text x="4" y="' + (bed - 4) + '" fill="#9ab" font-size="8" font-family="ui-monospace,monospace">' + (settings.printer === "U1" ? "U1" : "P1P") + " " + bed + " mm</text>");
+    if (!plateBins.length) {
+      parts.push('<text x="' + (bed / 2) + '" y="' + (bed / 2) + '" text-anchor="middle" fill="#c5d7e0" font-size="11" font-family="ui-sans-serif,system-ui">Add an L × W bin</text>');
+    }
+    plateBins.forEach(function (bin) {
+      var size = L.plateBinSize(bin);
+      var x = bin.x;
+      var y = bed - bin.y - size.d;
+      var tone = settings.printer === "U1" && bin.twoTone;
+      var ring = tone ? "#f4e7c5" : "#2a62b0";
+      var body = "#2a62b0";
+      var hot = bin.id === editId;
+      var inset = tone ? 5 : 2.4;
+      var params = plateParams(bin);
+      parts.push('<g data-plate-bin="' + esc(bin.id) + '">');
+      parts.push('<rect x="' + x + '" y="' + y + '" width="' + size.w + '" height="' + size.d + '" rx="1.5" fill="' + ring + '" stroke="' + (hot ? "#ffb020" : "#041014") + '" stroke-width="' + (hot ? 1.4 : 0.6) + '"/>');
+      parts.push('<rect x="' + (x + inset) + '" y="' + (y + inset) + '" width="' + Math.max(0, size.w - inset * 2) + '" height="' + Math.max(0, size.d - inset * 2) + '" fill="' + body + '"/>');
+      var wall = 1.2;
+      parts.push('<rect x="' + (x + wall) + '" y="' + (y + wall) + '" width="' + Math.max(0, size.w - 2 * wall) + '" height="' + Math.max(0, size.d - 2 * wall) + '" fill="#d5e4f5"/>');
+      L.expandedDividers(params).forEach(function (div) {
+        var partial = div.height_pct < 99.5;
+        var fill = partial ? "#8fb4e4" : "#1e4e96";
+        var t = 1.2;
+        if (div.axis === "x") {
+          var lx = x + div.pos * size.w;
+          parts.push('<rect x="' + (lx - t / 2) + '" y="' + (y + wall) + '" width="' + t + '" height="' + Math.max(0, size.d - 2 * wall) + '" fill="' + fill + '"/>');
+        } else {
+          var ly = y + (1 - div.pos) * size.d;
+          parts.push('<rect x="' + (x + wall) + '" y="' + (ly - t / 2) + '" width="' + Math.max(0, size.w - 2 * wall) + '" height="' + t + '" fill="' + fill + '"/>');
+        }
+      });
+      if (size.w >= 36 && size.d >= 28) {
+        var label = bin.grid_x + "×" + bin.grid_y + (tone ? " · 2T" : "");
+        parts.push('<text x="' + (x + size.w / 2) + '" y="' + (y + size.d / 2) + '" text-anchor="middle" dominant-baseline="middle" fill="#102033" font-size="8" font-family="ui-monospace,monospace" pointer-events="none">' + label + "</text>");
+      }
+      parts.push("<title>" + bin.grid_x + " by " + bin.grid_y + ", " + bin.height_mm + " mm" + (tone ? ", two tones" : "") + "</title>");
+      parts.push("</g>");
+    });
+    svg.innerHTML = parts.join("");
+    syncPlateAdd();
+  }
+  function bumpPlateAdd(axis, dir) {
+    var key = axis === "y" ? "grid_y" : "grid_x";
+    var max = L.gridMax(settings.printer);
+    var next = plateAdd[key] + dir;
+    if (next < 1 || next > max) {
+      flash((settings.printer === "U1" ? "U1" : "P1P") + " bins are 1 to " + max + " cells.");
+      return;
+    }
+    plateAdd[key] = next;
+    syncPlateAdd();
+  }
+  function addToPlate() {
+    var added = L.addPlateBin(plateBins, {
+      grid_x: plateAdd.grid_x,
+      grid_y: plateAdd.grid_y,
+      height_mm: 42,
+      divX: 0,
+      divY: 0,
+      twoTone: false
+    }, settings.printer);
+    if (!added.ok) { flash(added.error); return; }
+    plateBins = added.bins;
+    savePlate();
+    paintPlate();
+  }
+  function editBin() {
+    for (var i = 0; i < plateBins.length; i++) if (plateBins[i].id === editId) return plateBins[i];
+    return null;
+  }
+  function applyEdit(patch) {
+    var bin = editBin();
+    if (!bin) return;
+    var updated = L.tryUpdatePlateBin(plateBins, bin.id, patch, settings.printer);
+    var err = document.getElementById("gf-edit-error");
+    if (!updated.ok) {
+      if (err) { err.hidden = false; err.textContent = updated.error; }
+      return;
+    }
+    plateBins = updated.bins;
+    savePlate();
+    paintPlate();
+    syncEditor();
+  }
+  function syncEditor() {
+    var bin = editBin();
+    if (!bin) return;
+    setText("gf-edit-title", bin.grid_x + "×" + bin.grid_y + " bin");
+    setText("gf-edit-l", bin.grid_x);
+    setText("gf-edit-w", bin.grid_y);
+    setText("gf-edit-mm", L.outerMm(bin.grid_x) + " × " + L.outerMm(bin.grid_y) + " mm");
+    var h = document.getElementById("gf-edit-h");
+    if (h && document.activeElement !== h) h.value = bin.height_mm;
+    setText("gf-edit-dx", bin.divX);
+    setText("gf-edit-dy", bin.divY);
+    var range = document.getElementById("gf-edit-dpct");
+    if (range && document.activeElement !== range) range.value = bin.divHeightPct;
+    var params = plateParams(bin);
+    var tops = L.expandedDividers(params).map(function (d) { return L.dividerTopMm(params, d.height_pct); });
+    setText("gf-edit-divmm", tops.length ? ("Divider top " + tops[0] + " mm") : "No dividers");
+    document.querySelectorAll("#gf-edit-hchips button").forEach(function (b) {
+      b.setAttribute("aria-pressed", Math.abs(Number(b.getAttribute("data-mm")) - bin.height_mm) < 0.06 ? "true" : "false");
+    });
+    var tone = document.getElementById("gf-edit-tone");
+    if (tone) tone.setAttribute("aria-pressed", bin.twoTone ? "true" : "false");
+    var err = document.getElementById("gf-edit-error");
+    if (err) { err.hidden = true; err.textContent = ""; }
+  }
+  function openPlateEditor(id) {
+    editId = id;
+    var bin = editBin();
+    if (!bin) return;
+    var dlg = document.getElementById("gf-picker");
+    if (!dlg) return;
+    var chips = [21, 42, 63, 84].map(function (mm) {
+      return '<button type="button" data-act="edit-hchip" data-mm="' + mm + '">' + mm + "</button>";
+    }).join("");
+    var tone = settings.printer === "U1"
+      ? '<button type="button" id="gf-edit-tone" data-act="edit-tone" aria-pressed="false">Two tones</button><p class="gf-sub">U1 only. Body on T0, lip and dividers on T1. The 3MF is an Orca project with those two extruders and no brim. It is not sliced gcode.</p>'
+      : '<p class="gf-sub">Two tones is only on the Snapmaker U1.</p>';
+    dlg.innerHTML = '<div class="gf-pick-head"><b id="gf-edit-title">Bin</b><button type="button" data-act="close-dialog">Done</button></div>' +
+      '<div class="gf-pick-body">' +
+      '<div class="gf-pair"><div class="gf-step"><span>Length</span><button type="button" data-act="edit-grid" data-axis="x" data-dir="-1" aria-label="Length minus one">−</button><b id="gf-edit-l">1</b><button type="button" data-act="edit-grid" data-axis="x" data-dir="1" aria-label="Length plus one">+</button></div>' +
+      '<div class="gf-step"><span>Width</span><button type="button" data-act="edit-grid" data-axis="y" data-dir="-1" aria-label="Width minus one">−</button><b id="gf-edit-w">1</b><button type="button" data-act="edit-grid" data-axis="y" data-dir="1" aria-label="Width plus one">+</button></div></div>' +
+      '<p class="gf-sub" id="gf-edit-mm"></p>' +
+      '<div class="gf-height"><span>Height</span><button type="button" data-act="edit-h" data-dir="-1" aria-label="Shorter">−</button>' +
+      '<input id="gf-edit-h" type="number" inputmode="decimal" min="12" max="240" step="0.1" aria-label="Height mm">' +
+      '<button type="button" data-act="edit-h" data-dir="1" aria-label="Taller">+</button><span>mm</span></div>' +
+      '<div class="gf-chips" id="gf-edit-hchips">' + chips + "</div>" +
+      '<div class="gf-div"><div class="gf-div-head"><b>Dividers across</b></div><div class="gf-step"><button type="button" data-act="edit-div" data-axis="x" data-dir="-1" aria-label="Fewer dividers across">−</button><b id="gf-edit-dx">0</b><button type="button" data-act="edit-div" data-axis="x" data-dir="1" aria-label="More dividers across">+</button></div>' +
+      '<div class="gf-div-head"><b>Dividers along</b></div><div class="gf-step"><button type="button" data-act="edit-div" data-axis="y" data-dir="-1" aria-label="Fewer dividers along">−</button><b id="gf-edit-dy">0</b><button type="button" data-act="edit-div" data-axis="y" data-dir="1" aria-label="More dividers along">+</button></div>' +
+      '<label class="gf-slider">Divider height %<input id="gf-edit-dpct" type="range" min="5" max="100" step="1" value="100" aria-label="Divider height percent"></label>' +
+      '<p class="gf-sub" id="gf-edit-divmm"></p></div>' +
+      tone +
+      '<p class="gf-sub">Standard Gridfinity cells, 42 mm. No brim.</p>' +
+      '<p id="gf-edit-error" class="gf-error" hidden></p>' +
+      '<button type="button" data-act="edit-delete">Remove this bin</button></div>';
+    if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
+    syncEditor();
+    paintPlate();
+  }
+  function captureMesh(solid) {
+    var mesh = solid.getMesh();
+    return {
+      numProp: mesh.numProp || 3,
+      vertProperties: Array.prototype.slice.call(mesh.vertProperties),
+      triVerts: Array.prototype.slice.call(mesh.triVerts)
+    };
+  }
+  function downloadBytes(name, data, type) {
+    var blob = new Blob([data], { type: type || "application/octet-stream" });
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(function () { URL.revokeObjectURL(link.href); }, 1500);
+  }
+  function downloadPlate() {
+    if (!plateBins.length) { flash("Add a bin to the plate first."); return; }
+    if (busy) return;
+    busy = true;
+    flash("Building the 3MF…");
+    import("./drawer-mesh.mjs?v=4").then(function (mesh) {
+      var solids = [];
+      var objects = [];
+      var chain = Promise.resolve();
+      plateBins.forEach(function (bin) {
+        chain = chain.then(function () {
+          var spec = {
+            w: bin.grid_x, h: bin.grid_y, hmm: bin.height_mm,
+            u: Math.max(2, Math.ceil(bin.height_mm / 7)),
+            divX: bin.divX || 0, divY: bin.divY || 0,
+            divHeightPct: bin.divHeightPct == null ? 100 : bin.divHeightPct,
+            label: false, scoop: false
+          };
+          var label = bin.grid_x + "x" + bin.grid_y + " " + bin.height_mm + "mm";
+          if (settings.printer === "U1" && bin.twoTone) {
+            return mesh.buildBinParts(spec).then(function (parts) {
+              solids.push(parts.body);
+              var objects = [{ name: label + " body", mesh: captureMesh(parts.body), x: bin.x, y: bin.y, z: 0, extruder: 1 }];
+              if (parts.accent) {
+                solids.push(parts.accent);
+                objects.push({ name: label + " lip", mesh: captureMesh(parts.accent), x: bin.x, y: bin.y, z: 0, extruder: 2 });
+              }
+              return objects;
+            });
+          }
+          return mesh.buildBinMesh(spec).then(function (solid) {
+            solids.push(solid);
+            return [{ name: label, mesh: captureMesh(solid), x: bin.x, y: bin.y, z: 0, extruder: 1 }];
+          });
+        }).then(function (made) {
+          made.forEach(function (obj) { objects.push(obj); });
+        });
+      });
+      return chain.then(function () {
+        var twoTone = settings.printer === "U1" && plateBins.some(function (b) { return b.twoTone; });
+        var buf = mesh.buildProject3mf(objects, {
+          title: "Gridfinity bins " + settings.printer,
+          twoTone: twoTone
+        });
+        downloadBytes("Gridfinity_bins_" + settings.printer + ".3mf", buf, "model/3mf");
+        flash(twoTone
+          ? "3MF ready. Body on T0, lip and dividers on T1, no brim. Not sliced gcode."
+          : "3MF ready. One colour, no brim. Not sliced gcode.");
+      }).then(function () {
+        solids.forEach(function (solid) { try { solid.delete(); } catch (e) { /* gone */ } });
+      }, function (err) {
+        solids.forEach(function (solid) { try { solid.delete(); } catch (e) { /* gone */ } });
+        throw err;
+      });
+    }).catch(function (err) {
+      flash(err && err.message ? err.message : "Could not build the 3MF.");
+    }).then(function () { busy = false; });
+  }
+  function onEditInput(e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.id === "gf-edit-h") applyEdit({ height_mm: t.value });
+    else if (t.id === "gf-edit-dpct") applyEdit({ divHeightPct: t.value });
+  }
+
   function onClick(e) {
     var t = e.target.closest("[data-act]");
     if (!t) {
@@ -799,6 +1085,9 @@
     else if (act === "cat") { settings.category = t.getAttribute("data-cat"); if (settings.category === "tool-holders") settings.sort = "downloads"; saveSettings(); syncShopChips(); paintList(); }
     else if (act === "sort") { settings.sort = t.getAttribute("data-sort") === "likes" ? "likes" : "downloads"; saveSettings(); syncShopChips(); paintList(); }
     else if (act === "printer") setPrinter(t.getAttribute("data-printer"));
+    else if (act === "plate-grid") bumpPlateAdd(t.getAttribute("data-axis"), Number(t.getAttribute("data-dir")));
+    else if (act === "plate-add") addToPlate();
+    else if (act === "plate-3mf") downloadPlate();
     else if (act === "infill-toggle") { var box = document.getElementById("gf-infill"); if (box) box.hidden = !box.hidden; }
     else if (act === "add-shop") sendItems(selectedItems());
     else if (act === "add-build") { var built = buildItems(); if (built.error) flash(built.error); else sendItems(built.items); }
@@ -979,7 +1268,51 @@
   function onPickerClick(e) {
     var t = e.target.closest("[data-act]");
     if (!t) return;
-    if (t.getAttribute("data-act") === "close-dialog") { closeDialog(); return; }
+    var act = t.getAttribute("data-act");
+    if (act === "close-dialog") { editId = null; closeDialog(); paintPlate(); return; }
+    if (act === "edit-grid") {
+      var bin = editBin();
+      if (!bin) return;
+      var key = t.getAttribute("data-axis") === "y" ? "grid_y" : "grid_x";
+      var patch = {};
+      patch[key] = bin[key] + Number(t.getAttribute("data-dir"));
+      if (patch[key] < 1) return;
+      applyEdit(patch);
+      return;
+    }
+    if (act === "edit-h") {
+      var current = editBin();
+      if (!current) return;
+      applyEdit({ height_mm: Math.round((Number(current.height_mm) + 7 * Number(t.getAttribute("data-dir"))) * 10) / 10 });
+      return;
+    }
+    if (act === "edit-hchip") { applyEdit({ height_mm: Number(t.getAttribute("data-mm")) }); return; }
+    if (act === "edit-div") {
+      var piece = editBin();
+      if (!piece) return;
+      var which = t.getAttribute("data-axis") === "y" ? "divY" : "divX";
+      var count = piece[which] + Number(t.getAttribute("data-dir"));
+      if (count < 0) return;
+      var next = {};
+      next[which] = count;
+      applyEdit(next);
+      return;
+    }
+    if (act === "edit-tone") {
+      var row = editBin();
+      if (!row || settings.printer !== "U1") return;
+      applyEdit({ twoTone: !row.twoTone });
+      return;
+    }
+    if (act === "edit-delete") {
+      var gone = editId;
+      plateBins = plateBins.filter(function (b) { return b.id !== gone; });
+      editId = null;
+      savePlate();
+      closeDialog();
+      paintPlate();
+      return;
+    }
     if (t.getAttribute("data-act") === "choose-variant") {
       var entry = byId[t.getAttribute("data-id")];
       var variant = entry && entry.variants && entry.variants[Number(t.getAttribute("data-i"))];
@@ -1006,6 +1339,32 @@
     };
   }
   function onPointerDown(e) {
+    var binEl = e.target.closest && e.target.closest("[data-plate-bin]");
+    if (binEl && e.button !== 2) {
+      var svg = document.getElementById("gf-plate");
+      var p = svgPoint(svg, e);
+      var id = binEl.getAttribute("data-plate-bin");
+      var bin = null;
+      plateBins.forEach(function (row) { if (row.id === id) bin = row; });
+      if (!svg || !p || !bin) return;
+      e.preventDefault();
+      platePointer = {
+        id: id,
+        px: e.clientX,
+        py: e.clientY,
+        p0: p,
+        bin0: { x: bin.x, y: bin.y },
+        dragged: false,
+        held: false,
+        timer: setTimeout(function () {
+          if (!platePointer || platePointer.dragged) return;
+          platePointer.held = true;
+          openPlateEditor(id);
+        }, 480)
+      };
+      try { svg.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
+      return;
+    }
     var h = e.target.closest && e.target.closest(".gf-handle");
     if (!h) {
       if (e.target.id === "gf-canvas") orbit = { x: e.clientX, y: e.clientY, yaw: view.yaw, pitch: view.pitch };
@@ -1015,6 +1374,26 @@
     drag = { axis: h.getAttribute("data-axis"), i: Number(h.getAttribute("data-i")) };
   }
   function onPointerMove(e) {
+    if (platePointer && !platePointer.held) {
+      var dist = Math.hypot(e.clientX - platePointer.px, e.clientY - platePointer.py);
+      if (dist > 10) {
+        platePointer.dragged = true;
+        clearTimeout(platePointer.timer);
+      }
+      if (platePointer.dragged) {
+        var svg = document.getElementById("gf-plate");
+        var p = svgPoint(svg, e);
+        if (!p) return;
+        var nx = platePointer.bin0.x + (p.x - platePointer.p0.x);
+        var ny = platePointer.bin0.y - (p.y - platePointer.p0.y);
+        var moved = L.tryMovePlateBin(plateBins, platePointer.id, nx, ny, settings.printer);
+        if (moved.ok) {
+          plateBins = moved.bins;
+          paintPlate();
+        }
+      }
+      return;
+    }
     if (orbit && e.target && (e.target.id === "gf-canvas" || orbit)) {
       if (orbit && !drag) {
         view.yaw = orbit.yaw - (e.clientX - orbit.x) * 0.012;
@@ -1039,7 +1418,15 @@
     if (input && document.activeElement !== input) input.value = pos.toFixed(2);
     updatePreview();
   }
-  function onPointerUp() { drag = null; orbit = null; }
+  function onPointerUp() {
+    if (platePointer) {
+      clearTimeout(platePointer.timer);
+      if (platePointer.dragged) savePlate();
+      platePointer = null;
+    }
+    drag = null;
+    orbit = null;
+  }
 
   function loadThree() {
     if (!threePromise) threePromise = import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
@@ -1282,6 +1669,10 @@
   function init() {
     if (!document.getElementById("gf-root") || !L) return;
     loadSettings();
+    var storedPlate = readJson("gfshop.plate", []);
+    var cleanedPlate = L.sanitizePlate(storedPlate, settings.printer);
+    plateBins = cleanedPlate.bins;
+    if (cleanedPlate.dropped || cleanedPlate.strippedTone) savePlate();
     var ids = readJson("gfshop.requests", []);
     myIds = Array.isArray(ids) ? ids.filter(function (x) { return typeof x === "string"; }).slice(-200) : [];
     var stored = readJson("gfshop.presets", []);
@@ -1294,13 +1685,20 @@
     root.addEventListener("input", onInput);
     root.addEventListener("change", onInput);
     root.addEventListener("pointerdown", onPointerDown);
+    root.addEventListener("contextmenu", function (e) {
+      if (e.target.closest && e.target.closest("#gf-plate")) e.preventDefault();
+    });
     window.addEventListener("pointermove", onPointerMove);
     window.addEventListener("pointerup", onPointerUp);
     window.addEventListener("pointercancel", onPointerUp);
     var dlg = document.getElementById("gf-picker");
     if (dlg) {
       dlg.addEventListener("click", onPickerClick);
-      dlg.addEventListener("input", function (e) { if (e.target.id === "gf-var-search") filterVariantList(); });
+      dlg.addEventListener("input", function (e) {
+        if (e.target.id === "gf-var-search") filterVariantList();
+        else onEditInput(e);
+      });
+      dlg.addEventListener("close", function () { editId = null; paintPlate(); });
     }
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) { clearTimeout(pollTimer); return; }
