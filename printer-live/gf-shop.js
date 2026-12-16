@@ -1,0 +1,1307 @@
+/* Gridfinity stop & shop, custom bin builder, and the bin-queue panel.
+   Talks to the live bin-queue function. Does not slice or host model files. */
+(function () {
+  "use strict";
+
+  var L = window.GridfinityLogic;
+  var BQ = "https://ezdurvqypjrnwvnrcjor.supabase.co/functions/v1/bin-queue";
+  var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
+  var SITE = { printables: "Printables", makerworld: "MakerWorld", thangs: "Thangs" };
+  var CATS = [["all", "All"], ["bin", "Bin"], ["scoop", "Scoop"], ["tool-holder", "Tool holder"], ["label", "Label"], ["lid", "Lid"]];
+  var INFILL_LABEL = { lightning: "Lightning", grid: "Grid", gyroid: "Gyroid", cubic: "Cubic", triangles: "Triangles", honeycomb: "Honeycomb", rectilinear: "Rectilinear", crosshatch: "Crosshatch", adaptivecubic: "Adaptive cubic" };
+
+  var form = L.defaultForm();
+  var settings = { printer: "P1P", pattern: "lightning", pct: 8, sort: "downloads", site: "all", category: "all", queueFilter: "all" };
+  var entries = [];
+  var byId = {};
+  var catalogNote = "";
+  var choices = {};
+  var presets = [];
+  var myIds = [];
+  var requests = [];
+  var queueError = "";
+  var batch = [];
+  var buildQty = 1;
+  var currentStep = "";
+  var busy = false;
+  var drag = null;
+  var orbit = null;
+  var pollTimer = null;
+  var searchTimer = null;
+  var threePromise = null;
+  var renderer = null;
+  var scene = null;
+  var camera = null;
+  var binGroup = null;
+  var matMain = null;
+  var matPart = null;
+  var matMag = null;
+  var view = { yaw: 0.82, pitch: 0.55 };
+  var builtShell = false;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function decodeText(s) {
+    return String(s || "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&amp;/gi, "&")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&#39;|&apos;/gi, "'")
+      .replace(/&quot;/gi, '"')
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+  function readJson(key, fallback) {
+    try {
+      var v = JSON.parse(localStorage.getItem(key) || "");
+      return v == null ? fallback : v;
+    } catch (e) { return fallback; }
+  }
+  function saveJson(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) { /* quota */ }
+  }
+  function setText(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+  function infill() { return { pattern: settings.pattern, pct: settings.pct }; }
+  function infillText() { return (INFILL_LABEL[settings.pattern] || "Lightning") + " " + settings.pct + "%"; }
+  function siteName(site) { return SITE[site] || site || "Source"; }
+
+  function bq(body) {
+    return fetch(BQ, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON },
+      body: JSON.stringify(body)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw new Error((j && j.error) || ("Request failed (" + r.status + ")"));
+        return j || {};
+      });
+    });
+  }
+
+  function flash(text) {
+    var el = document.getElementById("gf-flash");
+    if (!el) return;
+    el.textContent = text || "";
+    el.hidden = !text;
+    clearTimeout(flash.t);
+    if (text) flash.t = setTimeout(function () { el.hidden = true; }, 6500);
+  }
+
+  function loadSettings() {
+    var raw = readJson("gfshop.settings", {});
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) raw = {};
+    settings.printer = raw.printer === "U1" ? "U1" : "P1P";
+    settings.pattern = L.INFILL.indexOf(raw.pattern) >= 0 ? raw.pattern : "lightning";
+    var pct = Math.round(Number(raw.pct));
+    settings.pct = pct >= 0 && pct <= 100 ? pct : 8;
+    settings.sort = raw.sort === "likes" ? "likes" : "downloads";
+    settings.site = raw.site || "all";
+    settings.category = raw.category || "all";
+    settings.queueFilter = raw.queueFilter === "my" ? "my" : "all";
+    form.unit = raw.unit === "in" ? "in" : "mm";
+  }
+  function saveSettings() {
+    saveJson("gfshop.settings", {
+      printer: settings.printer, pattern: settings.pattern, pct: settings.pct,
+      sort: settings.sort, site: settings.site, category: settings.category,
+      queueFilter: settings.queueFilter, unit: form.unit
+    });
+  }
+
+  function previewSrc(entry) {
+    var file = entry.preview_file || ("previews/" + entry.id + ".jpg");
+    return "gridfinity/" + String(file).replace(/^\//, "");
+  }
+
+  function statsLine(entry) {
+    var stats = entry.stats || {};
+    var order = ["downloads", "likes", "makes", "prints", "collections"];
+    return order.filter(function (k) { return stats[k] != null; }).map(function (k) {
+      return L.fmtStat(stats[k]) + " " + k;
+    }).join(" · ");
+  }
+
+  function filteredEntries() {
+    var q = "";
+    var input = document.getElementById("gf-search");
+    if (input) q = input.value.trim().toLowerCase();
+    var list = entries.filter(function (e) {
+      if (settings.site !== "all" && e.site !== settings.site) return false;
+      if (settings.category !== "all" && e.category !== settings.category) return false;
+      if (!q) return true;
+      var hay = (e.title + " " + (e.author || "") + " " + (e.summary || "") + " " + e.id + " " + (e.category || "")).toLowerCase();
+      return hay.indexOf(q) >= 0;
+    });
+    var key = settings.sort === "likes" ? "likes" : "downloads";
+    list.sort(function (a, b) {
+      var d = (Number(b.stats && b.stats[key]) || 0) - (Number(a.stats && a.stats[key]) || 0);
+      if (d) return d;
+      return String(a.title).localeCompare(String(b.title));
+    });
+    return list;
+  }
+
+  function choice(entry) {
+    if (!choices[entry.id]) choices[entry.id] = L.defaultChoice(entry);
+    return choices[entry.id];
+  }
+
+  function chipRow(id, buttons) {
+    return '<div class="gf-chips" id="' + id + '">' + buttons + "</div>";
+  }
+
+  function renderShopShell() {
+    var sites = '<button type="button" data-act="site" data-site="all">All sites</button>' +
+      ["printables", "makerworld", "thangs"].map(function (s) {
+        return '<button type="button" data-act="site" data-site="' + s + '">' + SITE[s] + "</button>";
+      }).join("");
+    var cats = CATS.map(function (c) {
+      return '<button type="button" data-act="cat" data-cat="' + c[0] + '">' + c[1] + "</button>";
+    }).join("");
+    document.getElementById("gf-shop").innerHTML =
+      '<div class="gf-tools">' +
+      chipRow("gf-sites", sites) +
+      chipRow("gf-cats", cats) +
+      chipRow("gf-sorts", '<button type="button" data-act="sort" data-sort="downloads">Popular</button><button type="button" data-act="sort" data-sort="likes">Liked</button>') +
+      '<input id="gf-search" type="search" enterkeyhint="search" placeholder="Search title or author" aria-label="Search bins">' +
+      '<p class="gf-sub" id="gf-shop-count"></p></div>' +
+      '<div id="gf-list"></div>' +
+      '<p class="gf-foot"><button type="button" id="gf-shop-q" data-act="goto" data-step="queue">Queue</button> <span id="gf-shop-asof"></span></p>';
+    syncShopChips();
+  }
+
+  function syncShopChips() {
+    document.querySelectorAll("#gf-sites button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-site") === settings.site ? "true" : "false");
+    });
+    document.querySelectorAll("#gf-cats button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-cat") === settings.category ? "true" : "false");
+    });
+    document.querySelectorAll("#gf-sorts button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-sort") === settings.sort ? "true" : "false");
+    });
+  }
+
+  function paintList() {
+    var list = document.getElementById("gf-list");
+    if (!list) return;
+    try {
+      var rows = filteredEntries();
+      setText("gf-shop-count", rows.length + (rows.length === 1 ? " bin" : " bins"));
+      var asof = document.getElementById("gf-shop-asof");
+      if (asof) asof.textContent = catalogNote ? "Stats " + String(catalogNote).slice(0, 10) + ". Preview and link only." : "";
+      if (!entries.length) {
+        list.innerHTML = '<p class="gf-empty">Loading the shop…</p>';
+        return;
+      }
+      if (!rows.length) {
+        list.innerHTML = '<p class="gf-empty">No bins match.</p>';
+        return;
+      }
+      list.innerHTML = rows.map(cardHtml).join("");
+      paintStatus();
+    } catch (err) {
+      list.innerHTML = '<p class="gf-error">' + esc(err.message || "Could not draw the shop") + "</p>";
+    }
+  }
+
+  function cardHtml(entry) {
+    var c = choice(entry);
+    var queueable = L.canQueue(entry);
+    var lic = entry.license || {};
+    var personal = lic.commercial_use_ok === false;
+    var variants = Array.isArray(entry.variants) ? entry.variants : [];
+    var variantBtn = "";
+    if (variants.length > 1) {
+      variantBtn = '<button type="button" class="gf-var" data-act="open-variant" data-id="' + esc(entry.id) + '">' + esc(c.label || "Choose a file") + "</button>";
+    } else if (c.label) {
+      variantBtn = '<p class="gf-sub">File: ' + esc(c.label) + "</p>";
+    }
+    var summary = decodeText(entry.summary || "");
+    var pick = queueable
+      ? '<div class="gf-rowacts"><button type="button" class="gf-pick" data-act="pick" data-id="' + esc(entry.id) + '" aria-pressed="' + (c.on ? "true" : "false") + '">' + (c.on ? "Selected" : "Select") + '</button>' +
+        '<span class="gf-qty"' + (c.on ? "" : " hidden") + '><button type="button" data-act="qty" data-dir="-1" data-id="' + esc(entry.id) + '" aria-label="Fewer">−</button><b>' + c.qty + '</b><button type="button" data-act="qty" data-dir="1" data-id="' + esc(entry.id) + '" aria-label="More">+</button></span>' +
+        '<a class="gf-link" href="' + esc(entry.url) + '" target="_blank" rel="noopener noreferrer">' + esc(siteName(entry.site)) + "</a></div>"
+      : '<div class="gf-rowacts"><a class="gf-open" href="' + esc(entry.url) + '" target="_blank" rel="noopener noreferrer">Open on ' + esc(siteName(entry.site)) + "</a></div>" +
+        '<p class="gf-sub">Link only. The box cannot download this.</p>';
+    return '<article class="gf-card' + (c.on ? " is-on" : "") + (queueable ? "" : " is-link") + '" data-id="' + esc(entry.id) + '">' +
+      '<button type="button" class="gf-thumb" data-act="open-photo" data-src="' + esc(previewSrc(entry)) + '" data-alt="' + esc(entry.title) + '"><img alt="" src="' + esc(previewSrc(entry)) + '" loading="lazy"></button>' +
+      '<div class="gf-copy"><h3>' + esc(entry.title) + "</h3>" +
+      '<p class="gf-meta">' + esc(entry.author || "Unknown") + " · " + esc(siteName(entry.site)) + (entry.grid_size ? " · " + esc(entry.grid_size) : "") + "</p>" +
+      '<p class="gf-meta">' + esc(statsLine(entry)) + "</p>" +
+      '<p class="gf-meta"><button type="button" class="gf-badge" data-act="open-license" data-id="' + esc(entry.id) + '">' + esc(lic.label || "License") + "</button>" +
+      (personal ? '<span class="gf-badge gf-personal">Personal use only</span>' : "") + "</p>" +
+      variantBtn +
+      (summary ? '<p class="gf-summary">' + esc(summary) + "</p>" : "") +
+      pick + "</div></article>";
+  }
+
+  function selectedItems() {
+    var items = [];
+    entries.forEach(function (e) {
+      var c = choices[e.id];
+      if (!c || !c.on || !L.canQueue(e)) return;
+      items.push(L.buildCatalogItem(e, c, settings.printer, infill()));
+    });
+    return items;
+  }
+
+  function renderBuild() {
+    var chips = L.MM_CHIPS.map(function (mm) {
+      return '<button type="button" data-act="hchip" data-mm="' + mm + '">' + mm + "</button>";
+    }).join("") + L.IN_CHIPS.map(function (inches) {
+      return '<button type="button" data-act="hchip" data-mm="' + L.inToMm(inches) + '">' + inches + " in</button>";
+    }).join("");
+    document.getElementById("gf-build").innerHTML =
+      '<div id="gf-preview"><p id="gf-readout" class="gf-readout"></p><p id="gf-readout2" class="gf-sub"></p>' +
+      '<div class="gf-stage3d"><canvas id="gf-canvas" aria-label="Bin preview, drag to turn"></canvas>' +
+      '<button type="button" class="gf-reset" data-act="reset-view">Reset view</button>' +
+      '<p id="gf-3d-note" class="gf-sub" hidden></p></div>' +
+      '<div id="gf-svgs" class="gf-views"></div></div>' +
+      '<div class="gf-pair"><div class="gf-step"><span>Width</span><button type="button" data-act="grid" data-axis="x" data-dir="-1" aria-label="Narrower">−</button><b id="gf-gx">3</b><button type="button" id="gf-gx-plus" data-act="grid" data-axis="x" data-dir="1" aria-label="Wider">+</button></div>' +
+      '<div class="gf-step"><span>Depth</span><button type="button" data-act="grid" data-axis="y" data-dir="-1" aria-label="Shallower">−</button><b id="gf-gy">3</b><button type="button" id="gf-gy-plus" data-act="grid" data-axis="y" data-dir="1" aria-label="Deeper">+</button></div></div>' +
+      '<p class="gf-sub" id="gf-grid-hint"></p>' +
+      '<div class="gf-height"><span>Height</span><button type="button" data-act="hstep" data-dir="-1" aria-label="Shorter">−</button>' +
+      '<input id="gf-height" inputmode="decimal" type="number" step="0.1" aria-label="Height">' +
+      '<button type="button" data-act="hstep" data-dir="1" aria-label="Taller">+</button>' +
+      '<button type="button" id="gf-unit" data-act="unit">mm</button></div>' +
+      '<p class="gf-sub" id="gf-height-eq"></p>' +
+      '<p class="gf-k">7 mm units and inch heights</p>' +
+      '<div class="gf-chips" id="gf-hchips">' + chips + "</div>" +
+      '<section class="gf-block"><div class="gf-block-head"><h2>Dividers</h2><button type="button" class="gf-example" data-act="example">Crossed at 50%</button></div>' +
+      '<p class="gf-sub">One tap sets 3×3, 3 in, one divider each way at half height, 5 mm curve.</p>' +
+      dividerBlock("x", "Across (vertical)") + dividerBlock("y", "Along (horizontal)") +
+      '<label class="gf-slider">Curve where dividers meet floor<input id="gf-fillet" type="range" min="0" max="15" step="0.5" value="5" aria-label="Divider curve millimetres"><b id="gf-fillet-mm">5 mm</b></label>' +
+      "</section>" +
+      '<details class="gf-advanced" id="gf-advanced"><summary id="gf-adv-sum">Advanced</summary>' +
+      '<label class="gf-slider">Wall thickness mm<input id="gf-wall" type="number" min="0.8" max="3" step="0.1" inputmode="decimal" value="1.2"></label>' +
+      '<label class="gf-slider">Divider thickness mm<input id="gf-divt" type="number" min="0.8" max="3" step="0.1" inputmode="decimal" value="1.2"></label>' +
+      '<label class="gf-slider">Wall-to-floor curve<input id="gf-ff" type="range" min="0" max="6" step="0.5" value="2"><b id="gf-ff-mm">2 mm</b></label>' +
+      '<div class="gf-rowacts"><button type="button" data-act="toggle" data-key="stacking_lip">Stacking lip</button><button type="button" data-act="toggle" data-key="magnets">Magnets</button></div>' +
+      "</details>" +
+      '<div class="gf-presets"><input id="gf-preset-name" maxlength="60" placeholder="Preset name" aria-label="Preset name"><button type="button" data-act="preset-save">Save as preset</button><div id="gf-preset-list"></div></div>' +
+      '<p id="gf-form-error" class="gf-error" hidden></p>' +
+      '<div id="gf-batch"></div>' +
+      '<section class="gf-block"><div class="gf-block-head"><h2>Queue</h2><button type="button" data-act="goto" data-step="queue">Open queue</button></div><div id="gf-build-queue"></div>' +
+      '<p class="gf-footnote">A queued request waits in the box backlog. It is staged when the printer finishes. Say clear in chat to start it.</p></section>';
+    builtShell = true;
+    if (renderer) { renderer.dispose(); renderer = null; scene = null; camera = null; }
+  }
+
+  function dividerBlock(axis, label) {
+    return '<div class="gf-div"><div class="gf-div-head"><b>' + label + '</b><span class="gf-sub" id="gf-' + axis + '-hmm"></span></div>' +
+      '<div id="gf-' + axis + '-even" class="gf-step"><button type="button" data-act="count" data-axis="' + axis + '" data-dir="-1" aria-label="Fewer ' + label + ' dividers">−</button><b id="gf-' + axis + '-count">0</b><button type="button" data-act="count" data-axis="' + axis + '" data-dir="1" aria-label="More ' + label + ' dividers">+</button>' +
+      '<button type="button" data-act="mode" data-axis="' + axis + '" data-mode="pos">Custom positions</button></div>' +
+      '<label class="gf-slider">Height %<input id="gf-' + axis + '-h" type="range" min="5" max="100" step="1" value="100" aria-label="' + label + ' height percent"></label>' +
+      '<div id="gf-' + axis + '-custom" hidden><div id="gf-' + axis + '-pos"></div>' +
+      '<div class="gf-rowacts"><button type="button" data-act="pos-add" data-axis="' + axis + '">Add position</button><button type="button" data-act="mode" data-axis="' + axis + '" data-mode="count">Even spacing</button></div></div></div>';
+  }
+
+  function currentParams() {
+    return L.formToParams(form);
+  }
+
+  function showFormError(text) {
+    var el = document.getElementById("gf-form-error");
+    if (!el) return;
+    el.hidden = !text;
+    el.textContent = text || "";
+  }
+
+  function heightDisplay() {
+    if (form.unit === "in") return L.mmToIn(form.height_mm).toFixed(2);
+    var n = L.round1(form.height_mm);
+    return String(n);
+  }
+
+  function syncControls() {
+    setText("gf-gx", form.grid_x);
+    setText("gf-gy", form.grid_y);
+    var h = document.getElementById("gf-height");
+    if (h && document.activeElement !== h) {
+      h.step = form.unit === "in" ? "0.01" : "0.1";
+      h.value = heightDisplay();
+    }
+    setText("gf-unit", form.unit);
+    setText("gf-height-eq", L.round1(form.height_mm) + " mm = " + L.mmToIn(form.height_mm).toFixed(2) + " in");
+    setText("gf-grid-hint", (settings.printer === "U1" ? "U1" : "P1P") + " fits 1–" + L.gridMax(settings.printer) + " cells. Outer size is 42×n − 0.5 mm.");
+    ["x", "y"].forEach(function (axis) {
+      setText("gf-" + axis + "-count", form[axis].count);
+      var range = document.getElementById("gf-" + axis + "-h");
+      if (range && document.activeElement !== range) range.value = form[axis].height_pct;
+      setText("gf-" + axis + "-hmm", L.dividerTopMm({ height_mm: form.height_mm, stacking_lip: form.stacking_lip }, form[axis].height_pct) + " mm");
+      var even = document.getElementById("gf-" + axis + "-even");
+      var custom = document.getElementById("gf-" + axis + "-custom");
+      if (even) even.hidden = form[axis].mode === "pos";
+      if (custom) custom.hidden = form[axis].mode !== "pos";
+      paintPositions(axis);
+    });
+    var fillet = document.getElementById("gf-fillet");
+    if (fillet && document.activeElement !== fillet) fillet.value = form.fillet_mm;
+    setText("gf-fillet-mm", L.round1(form.fillet_mm) + " mm");
+    var wall = document.getElementById("gf-wall");
+    if (wall && document.activeElement !== wall) wall.value = form.wall_mm;
+    var divt = document.getElementById("gf-divt");
+    if (divt && document.activeElement !== divt) divt.value = form.divider_mm;
+    var ff = document.getElementById("gf-ff");
+    if (ff && document.activeElement !== ff) ff.value = form.floor_fillet_mm;
+    setText("gf-ff-mm", L.round1(form.floor_fillet_mm) + " mm");
+    document.querySelectorAll("#gf-build [data-key]").forEach(function (b) {
+      var key = b.getAttribute("data-key");
+      b.setAttribute("aria-pressed", form[key] ? "true" : "false");
+    });
+    document.querySelectorAll("#gf-hchips button").forEach(function (b) {
+      b.setAttribute("aria-pressed", Math.abs(Number(b.getAttribute("data-mm")) - form.height_mm) < 0.06 ? "true" : "false");
+    });
+    var plusX = document.getElementById("gf-gx-plus");
+    var plusY = document.getElementById("gf-gy-plus");
+    var max = L.gridMax(settings.printer);
+    if (plusX) plusX.disabled = form.grid_x >= max;
+    if (plusY) plusY.disabled = form.grid_y >= max;
+    setText("gf-adv-sum", "Advanced · lip " + (form.stacking_lip ? "on" : "off") + " · magnets " + (form.magnets ? "on" : "off") + " · wall " + L.round1(form.wall_mm));
+    var checked = L.validateParams(currentParams(), settings.printer);
+    showFormError(checked.ok ? "" : checked.error);
+    paintPresets();
+    paintBatch();
+    updatePreview();
+  }
+
+  function paintPositions(axis) {
+    var host = document.getElementById("gf-" + axis + "-pos");
+    if (!host) return;
+    var row = form[axis];
+    host.innerHTML = (row.positions || []).map(function (p, i) {
+      return '<div class="gf-pos"><label>Pos <input data-pos="1" data-axis="' + axis + '" data-i="' + i + '" type="number" min="0.05" max="0.95" step="0.01" inputmode="decimal" value="' + Number(p.pos).toFixed(2) + '" aria-label="Position ' + (i + 1) + '"></label>' +
+        '<label>% <input data-posh="1" data-axis="' + axis + '" data-i="' + i + '" type="number" min="5" max="100" step="1" inputmode="numeric" value="' + Math.round(p.height_pct) + '" aria-label="Height percent ' + (i + 1) + '"></label>' +
+        '<button type="button" data-act="pos-del" data-axis="' + axis + '" data-i="' + i + '">Remove</button></div>';
+    }).join("");
+  }
+
+  function updatePreview() {
+    var host = document.getElementById("gf-svgs");
+    if (!host) return;
+    try {
+      var params = currentParams();
+      var lines = L.readout(params);
+      setText("gf-readout", lines[0] || "");
+      setText("gf-readout2", lines[1] || "");
+      var handles = { x: form.x.mode === "pos", y: form.y.mode === "pos" };
+      host.innerHTML = '<figure><figcaption>Top</figcaption>' + L.topViewSvg(params, { handles: handles }) + "</figure>" +
+        '<figure><figcaption>Side cut</figcaption>' + L.sideViewSvg(params) + "</figure>";
+      schedule3d();
+    } catch (err) {
+      host.innerHTML = '<p class="gf-error">' + esc(err.message || "Preview failed") + "</p>";
+    }
+  }
+
+  function paintPresets() {
+    var host = document.getElementById("gf-preset-list");
+    if (!host) return;
+    host.innerHTML = presets.map(function (p, i) {
+      return '<div class="gf-batch"><button type="button" data-act="preset-load" data-i="' + i + '">' + esc(p.name || "Preset") + '</button><button type="button" data-act="preset-del" data-i="' + i + '" aria-label="Delete preset">✕</button></div>';
+    }).join("");
+  }
+
+  function paintBatch() {
+    var host = document.getElementById("gf-batch");
+    if (!host) return;
+    if (!batch.length) { host.innerHTML = ""; return; }
+    host.innerHTML = '<p class="gf-sub">Kept for the next add</p>' + batch.map(function (b, i) {
+      return '<div class="gf-batch"><span>' + esc(b.title) + " × " + b.qty + '</span><button type="button" data-act="batch-del" data-i="' + i + '">Remove</button></div>';
+    }).join("");
+  }
+
+  function renderBar() {
+    var bar = document.getElementById("gf-bar");
+    if (!bar) return;
+    if (currentStep === "queue" || !currentStep) { bar.hidden = true; return; }
+    bar.hidden = false;
+    var opts = L.INFILL.map(function (p) {
+      return '<option value="' + p + '"' + (p === settings.pattern ? " selected" : "") + ">" + esc(INFILL_LABEL[p] || p) + "</option>";
+    }).join("");
+    var qty = currentStep === "build"
+      ? '<div class="gf-qty"><button type="button" data-act="bqty" data-dir="-1" aria-label="Fewer copies">−</button><b id="gf-bqty">' + buildQty + '</b><button type="button" data-act="bqty" data-dir="1" aria-label="More copies">+</button></div>'
+      : "";
+    var main = currentStep === "build"
+      ? '<button type="button" class="gf-add" id="gf-add" data-act="add-build">Add to queue</button><button type="button" data-act="keep-copy">Keep & copy</button>'
+      : '<button type="button" class="gf-add" id="gf-add" data-act="add-shop">Add to queue</button>';
+    bar.innerHTML =
+      '<div class="gf-printers"><button type="button" data-act="printer" data-printer="P1P">P1P<small>Bambu</small></button><button type="button" data-act="printer" data-printer="U1">U1<small>Snapmaker</small></button></div>' +
+      '<div class="gf-bar-row"><button type="button" class="gf-chip" id="gf-infill-chip" data-act="infill-toggle">' + esc(infillText()) + "</button>" + qty + "</div>" +
+      '<div id="gf-infill" hidden><label>Pattern <select id="gf-pattern" aria-label="Infill pattern">' + opts + '</select></label><label>Percent <input id="gf-pct" type="number" min="0" max="100" step="1" inputmode="numeric" value="' + settings.pct + '" aria-label="Infill percent"></label></div>' +
+      main + '<p class="gf-sub">U1 is Snapmaker, white on T0. P1P is Bambu, one color.</p>';
+    syncBar();
+  }
+
+  function syncBar() {
+    document.querySelectorAll("#gf-bar [data-printer]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-printer") === settings.printer ? "true" : "false");
+    });
+    var chip = document.getElementById("gf-infill-chip");
+    if (chip) chip.textContent = infillText();
+    var add = document.getElementById("gf-add");
+    if (!add) return;
+    if (currentStep === "shop") {
+      var n = selectedItems().length;
+      add.disabled = busy || !n;
+      add.textContent = n ? "Add " + n + " to queue" : "Add to queue";
+    } else {
+      add.disabled = busy;
+      var total = batch.length + 1;
+      add.textContent = total > 1 ? "Add " + total + " to queue" : "Add to queue";
+      setText("gf-bqty", buildQty);
+    }
+  }
+
+  function renderQueueShell() {
+    document.getElementById("gf-queue").innerHTML =
+      '<div class="gf-chips" id="gf-qfilter"><button type="button" data-act="qfilter" data-q="all">All recent</button><button type="button" data-act="qfilter" data-q="my">My requests</button></div>' +
+      '<p id="gf-queue-err" class="gf-error" hidden></p><div id="gf-queue-list"></div>' +
+      '<p class="gf-footnote">A queued request waits in the box backlog. It is staged when the printer finishes. Say clear in chat to start it.</p>';
+  }
+
+  function visibleRequests() {
+    if (settings.queueFilter !== "my") return requests.slice();
+    var set = {};
+    myIds.forEach(function (id) { set[id] = 1; });
+    return requests.filter(function (r) { return r && set[r.id]; });
+  }
+
+  function paintQueue() {
+    try {
+      var rows = visibleRequests();
+      var html = rows.map(rowHtml).join("") || '<p class="gf-empty">' + (settings.queueFilter === "my" ? "No requests from this phone yet." : "No requests yet.") + "</p>";
+      var q = document.getElementById("gf-queue-list");
+      if (q) q.innerHTML = html;
+      var b = document.getElementById("gf-build-queue");
+      if (b) {
+        var short = rows.slice(0, 8);
+        b.innerHTML = short.map(rowHtml).join("") || '<p class="gf-empty">Nothing in the queue yet.</p>';
+      }
+      var err = document.getElementById("gf-queue-err");
+      if (err) { err.hidden = !queueError; err.textContent = queueError; }
+      document.querySelectorAll("#gf-qfilter button").forEach(function (btn) {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-q") === settings.queueFilter ? "true" : "false");
+      });
+      paintStatus();
+    } catch (err) {
+      queueError = err.message || "Could not draw the queue";
+    }
+  }
+
+  function queueSummary() {
+    var hot = { new: 0, processing: 0, queued: 0, failed: 0 };
+    requests.forEach(function (r) { if (hot[r.status] != null) hot[r.status]++; });
+    var bits = [];
+    if (hot.new) bits.push(hot.new + " waiting");
+    if (hot.processing) bits.push(hot.processing + " slicing");
+    if (hot.queued) bits.push(hot.queued + " in backlog");
+    if (hot.failed) bits.push(hot.failed + " failed");
+    return bits.length ? bits.join(" · ") : "Queue is clear";
+  }
+  function paintStatus() {
+    var btn = document.getElementById("gf-shop-q");
+    if (btn) btn.textContent = queueSummary();
+  }
+
+  function rowHtml(r) {
+    var title = r.kind === "custom" && r.params && r.params.grid_x ? L.describeCustom(r.params) : (r.title || "Request");
+    var pattern = INFILL_LABEL[r.infill_pattern] || r.infill_pattern || "Lightning";
+    var pct = r.infill_pct == null ? 8 : r.infill_pct;
+    var status = statusHtml(r);
+    var actions = "";
+    if (r.status === "new") actions = '<button type="button" data-act="cancel" data-id="' + esc(r.id) + '">Cancel</button>';
+    if (r.status === "failed") actions = '<button type="button" data-act="retry" data-id="' + esc(r.id) + '">Try again</button>';
+    return '<article class="gf-qrow' + (r.status === "canceled" ? " is-canceled" : "") + '" data-status="' + esc(r.status || "") + '">' +
+      '<div class="gf-qthumb">' + thumbFor(r) + "</div><div class=\"gf-qcopy\"><h3>" + esc(title) + "</h3>" +
+      '<p class="gf-meta">' + esc(r.printer || "") + " · qty " + esc(r.qty || 1) + " · " + esc(pattern) + " " + esc(pct) + "%</p>" +
+      status + (actions ? '<div class="gf-rowacts">' + actions + "</div>" : "") + "</div></article>";
+  }
+
+  function statusHtml(r) {
+    if (r.status === "new") return '<p class="gf-st gf-st-new">Waiting</p>';
+    if (r.status === "processing") return '<p class="gf-st gf-st-proc">Slicing…</p>';
+    if (r.status === "queued") {
+      var extra = [];
+      if (r.est_min != null) extra.push("about " + L.fmtMinutes(r.est_min));
+      if (r.grams != null && r.grams !== "") extra.push(L.fmtGrams(r.grams) + " g");
+      return '<p class="gf-st gf-st-ok">In ' + esc(r.printer || "") + " backlog</p>" +
+        (extra.length ? '<p class="gf-meta">' + esc(extra.join(", ")) + "</p>" : "");
+    }
+    if (r.status === "failed") return '<p class="gf-st gf-st-bad">Failed</p><p class="gf-reason">' + esc(r.fail_reason || "") + "</p>";
+    if (r.status === "canceled") return '<p class="gf-st gf-st-off">Canceled</p>';
+    return '<p class="gf-st">' + esc(r.status || "") + "</p>";
+  }
+
+  function thumbFor(r) {
+    if (r.kind === "custom" && r.params && r.params.grid_x) {
+      try { return L.topViewSvg(r.params, { mini: true }); } catch (e) { /* image fallback */ }
+    }
+    var entry = r.catalog_id ? byId[r.catalog_id] : null;
+    if (entry) return photoBtn(previewSrc(entry), entry.title);
+    if (r.preview_url && /^https:\/\//.test(String(r.preview_url))) return photoBtn(r.preview_url, r.title || "Preview");
+    return '<span class="gf-thumb gf-thumb-empty">Bin</span>';
+  }
+  function photoBtn(src, alt) {
+    return '<button type="button" class="gf-thumb" data-act="open-photo" data-src="' + esc(src) + '" data-alt="' + esc(alt || "") + '"><img alt="" src="' + esc(src) + '" loading="lazy"></button>';
+  }
+
+  function openPhoto(src, alt) {
+    var box = document.getElementById("lightbox");
+    var img = document.getElementById("lightbox-img");
+    if (!box || !img || !src) return;
+    img.src = src;
+    img.alt = alt || "Preview";
+    if (typeof box.showModal === "function" && !box.open) box.showModal();
+    else box.setAttribute("open", "");
+  }
+
+  function openLicense(id) {
+    var entry = byId[id];
+    if (!entry) return;
+    var lic = entry.license || {};
+    var dlg = document.getElementById("gf-picker");
+    var extra = lic.commercial_use_ok === false ? "<p><b>Personal use only.</b> Do not sell prints of this.</p>" : "";
+    if (lic.redistribution === "forbidden") extra += "<p>The file is not stored in this app. Preview, stats and the source link only.</p>";
+    dlg.innerHTML = '<div class="gf-pick-head"><b>' + esc(lic.label || "License") + '</b><button type="button" data-act="close-dialog">Close</button></div>' +
+      '<div class="gf-pick-body"><p>' + esc(lic.name || "") + "</p><p>" + esc(lic.note || "") + "</p>" + extra + "</div>";
+    if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
+  }
+
+  function openVariant(id) {
+    var entry = byId[id];
+    if (!entry) return;
+    var list = Array.isArray(entry.variants) ? entry.variants : [];
+    var note = entry.files_count > list.length ? '<p class="gf-sub">Showing ' + list.length + " of " + entry.files_count + " files.</p>" : "";
+    var buttons = list.map(function (v, i) {
+      var label = v.name || ("File " + (i + 1));
+      var meta = v.downloads != null ? " · " + L.fmtStat(v.downloads) + " downloads" : "";
+      return '<button type="button" data-act="choose-variant" data-id="' + esc(entry.id) + '" data-i="' + i + '">' + esc(label) + esc(meta) + "</button>";
+    }).join("");
+    var dlg = document.getElementById("gf-picker");
+    dlg.innerHTML = '<div class="gf-pick-head"><b>Choose a file</b><button type="button" data-act="close-dialog">Close</button></div>' +
+      '<div class="gf-pick-body">' + note + '<input id="gf-var-search" type="search" placeholder="Search files" aria-label="Search files">' +
+      '<div id="gf-var-list">' + buttons + "</div></div>";
+    if (typeof dlg.showModal === "function" && !dlg.open) dlg.showModal();
+    var s = document.getElementById("gf-var-search");
+    if (s) s.focus();
+  }
+
+  function filterVariantList() {
+    var q = (document.getElementById("gf-var-search").value || "").trim().toLowerCase();
+    document.querySelectorAll("#gf-var-list button").forEach(function (b) {
+      b.hidden = q && b.textContent.toLowerCase().indexOf(q) < 0;
+    });
+  }
+
+  function refreshQueue() {
+    return bq({ action: "list", limit: 50 }).then(function (j) {
+      requests = j && Array.isArray(j.requests) ? j.requests : [];
+      queueError = "";
+      paintQueue();
+    }).catch(function (err) {
+      queueError = err.message || "Could not load the queue";
+      paintQueue();
+    });
+  }
+
+  function hasHot() {
+    return requests.some(function (r) { return r && (r.status === "new" || r.status === "processing"); });
+  }
+  function schedulePoll() {
+    clearTimeout(pollTimer);
+    if (document.hidden) return;
+    pollTimer = setTimeout(function () {
+      refreshQueue().then(schedulePoll, schedulePoll);
+    }, hasHot() ? 15000 : 30000);
+  }
+
+  function sendItems(items) {
+    if (busy) return;
+    if (!items.length) { flash("Nothing to add."); return; }
+    if (items.length > 25) { flash("Up to 25 at a time."); return; }
+    for (var i = 0; i < items.length; i++) {
+      var err = L.validateJob(items[i]);
+      if (err) { flash((items.length > 1 ? "items[" + i + "]: " : "") + err); return; }
+    }
+    busy = true;
+    syncBar();
+    bq({ action: "add", items: items }).then(function (j) {
+      var reqs = j && Array.isArray(j.requests) ? j.requests : [];
+      reqs.forEach(function (r) { if (r && typeof r.id === "string") myIds.push(r.id); });
+      myIds = myIds.slice(-200);
+      saveJson("gfshop.requests", myIds);
+      clearPicks();
+      batch = [];
+      paintBatch();
+      flash("Added. The box will slice it shortly.");
+      return refreshQueue();
+    }).catch(function (err) {
+      flash(err && err.message ? err.message : "Could not add");
+    }).then(function () {
+      busy = false;
+      syncBar();
+    });
+  }
+
+  function clearPicks() {
+    Object.keys(choices).forEach(function (id) {
+      if (choices[id]) { choices[id].on = false; choices[id].qty = 1; }
+    });
+    document.querySelectorAll(".gf-card.is-on").forEach(function (card) {
+      card.classList.remove("is-on");
+      var b = card.querySelector("[data-act=pick]");
+      if (b) { b.setAttribute("aria-pressed", "false"); b.textContent = "Select"; }
+      var q = card.querySelector(".gf-qty");
+      if (q) q.hidden = true;
+      var n = q && q.querySelector("b");
+      if (n) n.textContent = "1";
+    });
+    syncBar();
+  }
+
+  function togglePick(id) {
+    var entry = byId[id];
+    if (!entry || !L.canQueue(entry)) return;
+    var c = choice(entry);
+    c.on = !c.on;
+    var card = null;
+    document.querySelectorAll(".gf-card").forEach(function (el) { if (el.getAttribute("data-id") === id) card = el; });
+    if (card) {
+      card.classList.toggle("is-on", c.on);
+      var b = card.querySelector("[data-act=pick]");
+      if (b) { b.setAttribute("aria-pressed", c.on ? "true" : "false"); b.textContent = c.on ? "Selected" : "Select"; }
+      var q = card.querySelector(".gf-qty");
+      if (q) q.hidden = !c.on;
+    }
+    syncBar();
+  }
+
+  function bumpQty(id, dir) {
+    var entry = byId[id];
+    if (!entry) return;
+    var c = choice(entry);
+    c.qty = Math.max(1, Math.min(10, (c.qty || 1) + dir));
+    document.querySelectorAll(".gf-card").forEach(function (el) {
+      if (el.getAttribute("data-id") !== id) return;
+      var n = el.querySelector(".gf-qty b");
+      if (n) n.textContent = String(c.qty);
+    });
+  }
+
+  function clampGrids() {
+    var max = L.gridMax(settings.printer);
+    if (form.grid_x > max) { form.grid_x = max; flash(settings.printer + " fits up to " + max + " cells. Width set to " + max + "."); }
+    if (form.grid_y > max) { form.grid_y = max; flash(settings.printer + " fits up to " + max + " cells. Depth set to " + max + "."); }
+  }
+
+  function setPrinter(printer) {
+    if (printer !== "P1P" && printer !== "U1") return;
+    settings.printer = printer;
+    saveSettings();
+    clampGrids();
+    syncBar();
+    if (currentStep === "build") syncControls();
+  }
+
+  function itemFromRequest(r) {
+    var item = {
+      kind: r.kind === "custom" ? "custom" : "catalog",
+      printer: r.printer,
+      qty: r.qty || 1,
+      infill_pattern: r.infill_pattern || "lightning",
+      infill_pct: r.infill_pct == null ? 8 : r.infill_pct
+    };
+    if (r.title) item.title = r.title;
+    if (item.kind === "custom") {
+      item.params = cleanParams(r.params);
+    } else {
+      item.catalog_id = r.catalog_id;
+      item.source_url = r.source_url;
+      if (r.variant) item.variant = r.variant;
+    }
+    return item;
+  }
+  function cleanParams(p) {
+    if (!p || typeof p !== "object") return null;
+    return {
+      grid_x: p.grid_x, grid_y: p.grid_y, height_mm: p.height_mm,
+      wall_mm: p.wall_mm, divider_mm: p.divider_mm,
+      stacking_lip: p.stacking_lip, magnets: p.magnets,
+      fillet_mm: p.fillet_mm, floor_fillet_mm: p.floor_fillet_mm,
+      dividers: Array.isArray(p.dividers) ? p.dividers.map(function (d) {
+        var row = { axis: d.axis, height_pct: d.height_pct == null ? 100 : d.height_pct };
+        if (d.pos != null) row.pos = d.pos;
+        else row.count = d.count;
+        return row;
+      }) : []
+    };
+  }
+
+  function buildItems() {
+    var checked = L.validateParams(currentParams(), settings.printer);
+    if (!checked.ok) return { error: checked.error, items: [] };
+    var items = batch.map(function (b) {
+      return L.buildCustomItem(b.params, settings.printer, b.qty, infill());
+    });
+    items.push(L.buildCustomItem(checked.params, settings.printer, buildQty, infill()));
+    return { error: "", items: items };
+  }
+
+  function onHeightInput() {
+    var h = document.getElementById("gf-height");
+    if (!h) return;
+    var n = Number(h.value);
+    if (!isFinite(n)) return;
+    form.height_mm = form.unit === "in" ? L.inToMm(n) : L.round1(n);
+    setText("gf-height-eq", L.round1(form.height_mm) + " mm = " + L.mmToIn(form.height_mm).toFixed(2) + " in");
+    ["x", "y"].forEach(function (axis) {
+      setText("gf-" + axis + "-hmm", L.dividerTopMm({ height_mm: form.height_mm, stacking_lip: form.stacking_lip }, form[axis].height_pct) + " mm");
+    });
+    var checked = L.validateParams(currentParams(), settings.printer);
+    showFormError(checked.ok ? "" : checked.error);
+    updatePreview();
+  }
+
+  function seedPositions(axis) {
+    var row = form[axis];
+    var n = Math.max(1, row.count || 1);
+    row.positions = [];
+    for (var i = 1; i <= n; i++) row.positions.push({ pos: Math.round((i / (n + 1)) * 1000) / 1000, height_pct: row.height_pct });
+  }
+
+  function onClick(e) {
+    var t = e.target.closest("[data-act]");
+    if (!t) {
+      var card = e.target.closest(".gf-card");
+      if (card && !card.classList.contains("is-link") && !e.target.closest("a, button, input, select")) togglePick(card.getAttribute("data-id"));
+      return;
+    }
+    var act = t.getAttribute("data-act");
+    if (act === "pick") togglePick(t.getAttribute("data-id"));
+    else if (act === "qty") bumpQty(t.getAttribute("data-id"), Number(t.getAttribute("data-dir")));
+    else if (act === "open-photo") openPhoto(t.getAttribute("data-src"), t.getAttribute("data-alt"));
+    else if (act === "open-license") openLicense(t.getAttribute("data-id"));
+    else if (act === "open-variant") openVariant(t.getAttribute("data-id"));
+    else if (act === "site") { settings.site = t.getAttribute("data-site"); saveSettings(); syncShopChips(); paintList(); }
+    else if (act === "cat") { settings.category = t.getAttribute("data-cat"); saveSettings(); syncShopChips(); paintList(); }
+    else if (act === "sort") { settings.sort = t.getAttribute("data-sort") === "likes" ? "likes" : "downloads"; saveSettings(); syncShopChips(); paintList(); }
+    else if (act === "printer") setPrinter(t.getAttribute("data-printer"));
+    else if (act === "infill-toggle") { var box = document.getElementById("gf-infill"); if (box) box.hidden = !box.hidden; }
+    else if (act === "add-shop") sendItems(selectedItems());
+    else if (act === "add-build") { var built = buildItems(); if (built.error) flash(built.error); else sendItems(built.items); }
+    else if (act === "keep-copy") keepCopy();
+    else if (act === "bqty") { buildQty = Math.max(1, Math.min(10, buildQty + Number(t.getAttribute("data-dir")))); syncBar(); }
+    else if (act === "goto") goto(t.getAttribute("data-step"));
+    else if (act === "qfilter") { settings.queueFilter = t.getAttribute("data-q") === "my" ? "my" : "all"; saveSettings(); paintQueue(); }
+    else if (act === "cancel") cancelRequest(t.getAttribute("data-id"));
+    else if (act === "retry") retryRequest(t.getAttribute("data-id"));
+    else if (act === "reload-catalog") loadCatalog();
+    else if (act === "grid") bumpGrid(t.getAttribute("data-axis"), Number(t.getAttribute("data-dir")));
+    else if (act === "hstep") bumpHeight(Number(t.getAttribute("data-dir")));
+    else if (act === "hchip") { form.height_mm = L.round1(t.getAttribute("data-mm")); syncControls(); }
+    else if (act === "unit") { form.unit = form.unit === "in" ? "mm" : "in"; saveSettings(); syncControls(); }
+    else if (act === "count") setCount(t.getAttribute("data-axis"), form[t.getAttribute("data-axis")].count + Number(t.getAttribute("data-dir")));
+    else if (act === "mode") setMode(t.getAttribute("data-axis"), t.getAttribute("data-mode"));
+    else if (act === "pos-add") addPosition(t.getAttribute("data-axis"));
+    else if (act === "pos-del") removePosition(t.getAttribute("data-axis"), Number(t.getAttribute("data-i")));
+    else if (act === "toggle") toggleKey(t.getAttribute("data-key"));
+    else if (act === "example") { var unit = form.unit; form = L.paramsToForm(L.exampleParams(), unit); syncControls(); }
+    else if (act === "preset-save") savePreset();
+    else if (act === "preset-load") loadPreset(Number(t.getAttribute("data-i")));
+    else if (act === "preset-del") { presets.splice(Number(t.getAttribute("data-i")), 1); saveJson("gfshop.presets", presets); paintPresets(); }
+    else if (act === "batch-del") { batch.splice(Number(t.getAttribute("data-i")), 1); paintBatch(); syncBar(); }
+    else if (act === "reset-view") { view.yaw = 0.82; view.pitch = 0.55; sizeAndRender(); }
+    else if (act === "close-dialog") closeDialog();
+  }
+
+  function onInput(e) {
+    var t = e.target;
+    if (t.id === "gf-search") { clearTimeout(searchTimer); searchTimer = setTimeout(paintList, 80); return; }
+    if (t.id === "gf-height") { onHeightInput(); return; }
+    if (t.id === "gf-pattern") { if (L.INFILL.indexOf(t.value) >= 0) { settings.pattern = t.value; saveSettings(); syncBar(); } return; }
+    if (t.id === "gf-pct") {
+      var n = Math.round(Number(t.value));
+      if (n >= 0 && n <= 100) { settings.pct = n; saveSettings(); var chip = document.getElementById("gf-infill-chip"); if (chip) chip.textContent = infillText(); }
+      return;
+    }
+    if (t.id === "gf-fillet") { form.fillet_mm = L.round1(t.value); setText("gf-fillet-mm", form.fillet_mm + " mm"); updatePreview(); return; }
+    if (t.id === "gf-ff") { form.floor_fillet_mm = L.round1(t.value); setText("gf-ff-mm", form.floor_fillet_mm + " mm"); updatePreview(); return; }
+    if (t.id === "gf-wall") { var w = L.round1(t.value); if (w >= 0.8 && w <= 3) { form.wall_mm = w; setText("gf-adv-sum", "Advanced · lip " + (form.stacking_lip ? "on" : "off") + " · magnets " + (form.magnets ? "on" : "off") + " · wall " + w); updatePreview(); } return; }
+    if (t.id === "gf-divt") { var d = L.round1(t.value); if (d >= 0.8 && d <= 3) { form.divider_mm = d; updatePreview(); } return; }
+    if (t.id === "gf-x-h" || t.id === "gf-y-h") {
+      var axis = t.id === "gf-x-h" ? "x" : "y";
+      var pct = Math.max(5, Math.min(100, Math.round(Number(t.value))));
+      form[axis].height_pct = pct;
+      (form[axis].positions || []).forEach(function (p) { p.height_pct = pct; });
+      setText("gf-" + axis + "-hmm", L.dividerTopMm({ height_mm: form.height_mm, stacking_lip: form.stacking_lip }, pct) + " mm");
+      if (form[axis].mode === "pos") paintPositions(axis);
+      updatePreview();
+      return;
+    }
+    if (t.getAttribute("data-pos")) {
+      var row = form[t.getAttribute("data-axis")];
+      var i = Number(t.getAttribute("data-i"));
+      var pos = Number(t.value);
+      if (row && row.positions[i] && pos >= 0.05 && pos <= 0.95) { row.positions[i].pos = Math.round(pos * 1000) / 1000; updatePreview(); }
+      return;
+    }
+    if (t.getAttribute("data-posh")) {
+      var row2 = form[t.getAttribute("data-axis")];
+      var j = Number(t.getAttribute("data-i"));
+      var hp = Math.round(Number(t.value));
+      if (row2 && row2.positions[j] && hp >= 5 && hp <= 100) { row2.positions[j].height_pct = hp; updatePreview(); }
+    }
+  }
+
+  function bumpGrid(axis, dir) {
+    var key = axis === "y" ? "grid_y" : "grid_x";
+    var max = L.gridMax(settings.printer);
+    var next = form[key] + dir;
+    if (next > max) { flash(settings.printer + " fits up to " + max + " cells."); return; }
+    if (next < 1) return;
+    form[key] = next;
+    syncControls();
+  }
+  function bumpHeight(dir) {
+    if (form.unit === "in") {
+      var inches = Math.round((L.mmToIn(form.height_mm) + dir * 0.1) * 100) / 100;
+      form.height_mm = L.inToMm(inches);
+    } else form.height_mm = L.round1(form.height_mm + dir);
+    syncControls();
+  }
+  function setCount(axis, n) {
+    form[axis].mode = "count";
+    form[axis].count = Math.max(0, Math.min(9, n));
+    seedPositions(axis);
+    if (form[axis].count === 0) form[axis].positions = [];
+    syncControls();
+  }
+  function setMode(axis, mode) {
+    if (mode === "pos") {
+      if (!form[axis].positions || !form[axis].positions.length) seedPositions(axis);
+      form[axis].mode = "pos";
+    } else {
+      form[axis].mode = "count";
+      form[axis].count = Math.max(0, Math.min(9, (form[axis].positions || []).length || form[axis].count));
+    }
+    syncControls();
+  }
+  function dividerCount() {
+    var n = 0;
+    ["x", "y"].forEach(function (axis) {
+      n += form[axis].mode === "pos" ? (form[axis].positions || []).length : (form[axis].count > 0 ? 1 : 0);
+    });
+    return n;
+  }
+  function addPosition(axis) {
+    if ((form[axis].positions || []).length >= 9) { flash("Up to 9 positions on one axis."); return; }
+    if (dividerCount() >= 16) { flash("params.dividers: up to 16"); return; }
+    form[axis].mode = "pos";
+    form[axis].positions = form[axis].positions || [];
+    form[axis].positions.push({ pos: 0.5, height_pct: form[axis].height_pct });
+    syncControls();
+  }
+  function removePosition(axis, i) {
+    form[axis].positions.splice(i, 1);
+    if (!form[axis].positions.length) { form[axis].mode = "count"; form[axis].count = 0; }
+    syncControls();
+  }
+  function toggleKey(key) {
+    if (key !== "stacking_lip" && key !== "magnets") return;
+    form[key] = !form[key];
+    syncControls();
+  }
+  function keepCopy() {
+    var checked = L.validateParams(currentParams(), settings.printer);
+    if (!checked.ok) { flash(checked.error); return; }
+    if (batch.length >= 24) { flash("Up to 25 at a time."); return; }
+    batch.push({ params: checked.params, qty: buildQty, title: L.describeCustom(checked.params) });
+    paintBatch();
+    syncBar();
+    flash("Kept. Tweak this copy, then add them together.");
+  }
+  function savePreset() {
+    var checked = L.validateParams(currentParams(), settings.printer);
+    if (!checked.ok) { flash(checked.error); return; }
+    var nameInput = document.getElementById("gf-preset-name");
+    var name = (nameInput && nameInput.value.trim()) || L.describeCustom(checked.params);
+    presets.unshift({ id: String(Date.now()), name: name.slice(0, 60), params: checked.params });
+    presets = presets.slice(0, 30);
+    saveJson("gfshop.presets", presets);
+    if (nameInput) nameInput.value = "";
+    paintPresets();
+    flash("Preset saved on this phone.");
+  }
+  function loadPreset(i) {
+    var p = presets[i];
+    if (!p || !p.params) return;
+    form = L.paramsToForm(p.params, form.unit);
+    clampGrids();
+    syncControls();
+    flash("Loaded " + (p.name || "preset") + ".");
+  }
+  function goto(step) {
+    var btn = document.querySelector('#drawer-steps [data-step="' + step + '"]');
+    if (btn) btn.click();
+  }
+  function cancelRequest(id) {
+    bq({ action: "cancel", id: id }).then(function () {
+      flash("Canceled.");
+      return refreshQueue();
+    }).catch(function (err) { flash(err.message); });
+  }
+  function retryRequest(id) {
+    var r = null;
+    requests.forEach(function (row) { if (row.id === id) r = row; });
+    if (!r) return;
+    var item = itemFromRequest(r);
+    var err = L.validateJob(item);
+    if (err) { flash(err); return; }
+    sendItems([item]);
+  }
+  function closeDialog() {
+    var dlg = document.getElementById("gf-picker");
+    if (dlg && typeof dlg.close === "function" && dlg.open) dlg.close();
+  }
+  function onPickerClick(e) {
+    var t = e.target.closest("[data-act]");
+    if (!t) return;
+    if (t.getAttribute("data-act") === "close-dialog") { closeDialog(); return; }
+    if (t.getAttribute("data-act") === "choose-variant") {
+      var entry = byId[t.getAttribute("data-id")];
+      var variant = entry && entry.variants && entry.variants[Number(t.getAttribute("data-i"))];
+      if (!entry || !variant) return;
+      var c = choice(entry);
+      c.variant = L.variantValue(entry, variant);
+      c.label = L.variantLabel(entry, variant);
+      document.querySelectorAll(".gf-card").forEach(function (card) {
+        if (card.getAttribute("data-id") !== entry.id) return;
+        var btn = card.querySelector("[data-act=open-variant]");
+        if (btn) btn.textContent = c.label;
+      });
+      closeDialog();
+    }
+  }
+
+  function svgPoint(svg, ev) {
+    var rect = svg.getBoundingClientRect();
+    var vb = svg.viewBox && svg.viewBox.baseVal;
+    if (!rect.width || !vb) return null;
+    return {
+      x: ((ev.clientX - rect.left) / rect.width) * vb.width,
+      y: ((ev.clientY - rect.top) / rect.height) * vb.height
+    };
+  }
+  function onPointerDown(e) {
+    var h = e.target.closest && e.target.closest(".gf-handle");
+    if (!h) {
+      if (e.target.id === "gf-canvas") orbit = { x: e.clientX, y: e.clientY, yaw: view.yaw, pitch: view.pitch };
+      return;
+    }
+    e.preventDefault();
+    drag = { axis: h.getAttribute("data-axis"), i: Number(h.getAttribute("data-i")) };
+  }
+  function onPointerMove(e) {
+    if (orbit && e.target && (e.target.id === "gf-canvas" || orbit)) {
+      if (orbit && !drag) {
+        view.yaw = orbit.yaw - (e.clientX - orbit.x) * 0.012;
+        view.pitch = Math.max(0.35, Math.min(1.45, orbit.pitch + (e.clientY - orbit.y) * 0.008));
+        sizeAndRender();
+        return;
+      }
+    }
+    if (!drag) return;
+    var svg = document.getElementById("gf-top-svg");
+    if (!svg) return;
+    var p = svgPoint(svg, e);
+    if (!p) return;
+    var params = currentParams();
+    var row = form[drag.axis];
+    if (!row || !row.positions[drag.i]) return;
+    var span = drag.axis === "x" ? L.outerMm(params.grid_x) : L.outerMm(params.grid_y);
+    var pos = drag.axis === "x" ? p.x / span : 1 - p.y / span;
+    pos = Math.max(0.05, Math.min(0.95, Math.round(pos * 100) / 100));
+    row.positions[drag.i].pos = pos;
+    var input = document.querySelector('[data-pos="1"][data-axis="' + drag.axis + '"][data-i="' + drag.i + '"]');
+    if (input && document.activeElement !== input) input.value = pos.toFixed(2);
+    updatePreview();
+  }
+  function onPointerUp() { drag = null; orbit = null; }
+
+  function loadThree() {
+    if (!threePromise) threePromise = import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
+    return threePromise;
+  }
+  function schedule3d() {
+    if (currentStep !== "build") return;
+    cancelAnimationFrame(schedule3d.frame);
+    schedule3d.frame = requestAnimationFrame(function () { ensure3d(); });
+  }
+  function ensure3d() {
+    var canvas = document.getElementById("gf-canvas");
+    if (!canvas) return;
+    loadThree().then(function (THREE) {
+      if (!renderer || renderer.domElement !== canvas) {
+        renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setClearColor(0xd5dee6, 1);
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(35, 1, 0.1, 2000);
+        scene.add(new THREE.HemisphereLight(0xf7fbff, 0x9eb0c4, 1.15));
+        var key = new THREE.DirectionalLight(0xffffff, 1.35);
+        key.position.set(60, 120, 40);
+        scene.add(key);
+        var fill = new THREE.DirectionalLight(0xd5e6ff, 0.45);
+        fill.position.set(-50, 30, -30);
+        scene.add(fill);
+        matMain = new THREE.MeshStandardMaterial({ color: 0x2f6fbe, roughness: 0.45, metalness: 0.05 });
+        matPart = new THREE.MeshStandardMaterial({ color: 0x8eb6e6, roughness: 0.5, metalness: 0.04 });
+        matMag = new THREE.MeshStandardMaterial({ color: 0x142033, roughness: 0.55, metalness: 0.25 });
+        binGroup = new THREE.Group();
+        scene.add(binGroup);
+      }
+      var note = document.getElementById("gf-3d-note");
+      try {
+        rebuildBin(THREE);
+        if (note) note.hidden = true;
+        sizeAndRender();
+      } catch (err) {
+        if (note) { note.hidden = false; note.textContent = "3D view did not load. Top and side views are below."; }
+      }
+    }).catch(function () {
+      var note = document.getElementById("gf-3d-note");
+      if (note) { note.hidden = false; note.textContent = "3D view did not load. Top and side views are below."; }
+    });
+  }
+  function clearGroup(group) {
+    for (var i = group.children.length - 1; i >= 0; i--) {
+      var child = group.children[i];
+      group.remove(child);
+      if (child.geometry) child.geometry.dispose();
+    }
+  }
+  function addBox(THREE, w, h, d, x, y, z, material) {
+    if (w <= 0.05 || h <= 0.05 || d <= 0.05) return;
+    var mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material || matMain);
+    mesh.position.set(x, y, z);
+    binGroup.add(mesh);
+  }
+  function filletGeo(THREE, r, length) {
+    var shape = new THREE.Shape();
+    shape.moveTo(r, 0);
+    shape.absarc(0, 0, r, 0, Math.PI / 2, false);
+    shape.lineTo(0, 0);
+    shape.closePath();
+    var geo = new THREE.ExtrudeGeometry(shape, { depth: length, bevelEnabled: false, curveSegments: 8 });
+    geo.translate(0, 0, -length / 2);
+    return geo;
+  }
+  function addFillet(THREE, r, length, x, y, z, rotY) {
+    if (r < 0.2 || length < 0.5) return;
+    var mesh = new THREE.Mesh(filletGeo(THREE, r, length), matMain);
+    mesh.position.set(x, y, z);
+    mesh.rotation.y = rotY || 0;
+    binGroup.add(mesh);
+  }
+  function rebuildBin(THREE) {
+    if (!binGroup) return;
+    clearGroup(binGroup);
+    var params = currentParams();
+    var W = L.outerMm(params.grid_x);
+    var D = L.outerMm(params.grid_y);
+    var H = Number(params.height_mm);
+    var wall = Number(params.wall_mm);
+    var divT = Number(params.divider_mm);
+    var c = 3.75;
+    var spanX = Math.max(0.2, W - 2 * c);
+    var spanZ = Math.max(0.2, D - 2 * c);
+    addBox(THREE, W, L.FLOOR, D, 0, L.FLOOR / 2, 0);
+    addBox(THREE, wall, H, spanZ, -W / 2 + wall / 2, H / 2, 0);
+    addBox(THREE, wall, H, spanZ, W / 2 - wall / 2, H / 2, 0);
+    addBox(THREE, spanX, H, wall, 0, H / 2, -D / 2 + wall / 2);
+    addBox(THREE, spanX, H, wall, 0, H / 2, D / 2 - wall / 2);
+    [[-1, -1, Math.PI], [1, -1, Math.PI / 2], [1, 1, 0], [-1, 1, -Math.PI / 2]].forEach(function (corner) {
+      var geo = new THREE.CylinderGeometry(c, c, H, 8, 1, false, 0, Math.PI / 2);
+      var mesh = new THREE.Mesh(geo, matMain);
+      mesh.rotation.y = corner[2];
+      mesh.position.set(corner[0] * (W / 2 - c), H / 2, corner[1] * (D / 2 - c));
+      binGroup.add(mesh);
+    });
+    if (params.stacking_lip) {
+      var lipT = 2.2;
+      var y = H - L.LIP / 2;
+      addBox(THREE, lipT, L.LIP, D - 2 * wall, -W / 2 + wall + lipT / 2, y, 0);
+      addBox(THREE, lipT, L.LIP, D - 2 * wall, W / 2 - wall - lipT / 2, y, 0);
+      addBox(THREE, W - 2 * wall - 2 * lipT, L.LIP, lipT, 0, y, -D / 2 + wall + lipT / 2);
+      addBox(THREE, W - 2 * wall - 2 * lipT, L.LIP, lipT, 0, y, D / 2 - wall - lipT / 2);
+    }
+    var fillet = Number(params.fillet_mm) || 0;
+    var floorR = Math.min(Number(params.floor_fillet_mm) || 0, 6);
+    if (floorR >= 0.2) {
+      var innerW = W - 2 * wall;
+      var innerD = D - 2 * wall;
+      addFillet(THREE, floorR, innerD, -W / 2 + wall, L.FLOOR, 0, 0);
+      addFillet(THREE, floorR, innerD, W / 2 - wall, L.FLOOR, 0, Math.PI);
+      addFillet(THREE, floorR, innerW, 0, L.FLOOR, -D / 2 + wall, -Math.PI / 2);
+      addFillet(THREE, floorR, innerW, 0, L.FLOOR, D / 2 - wall, Math.PI / 2);
+    }
+    L.expandedDividers(params).forEach(function (div) {
+      var top = L.dividerTopMm(params, div.height_pct);
+      var h = top - L.FLOOR;
+      if (h < 0.3) return;
+      var partial = div.height_pct < 99.5;
+      var material = partial ? matPart : matMain;
+      if (div.axis === "x") {
+        var x = -W / 2 + div.pos * W;
+        addBox(THREE, divT, h, Math.max(0.2, D - 2 * wall), x, L.FLOOR + h / 2, 0, material);
+        var r = Math.min(fillet, h, 15);
+        var len = Math.max(0.2, D - 2 * wall - 0.4);
+        addFillet(THREE, r, len, x - divT / 2, L.FLOOR, 0, Math.PI);
+        addFillet(THREE, r, len, x + divT / 2, L.FLOOR, 0, 0);
+      } else {
+        var z = -D / 2 + div.pos * D;
+        addBox(THREE, Math.max(0.2, W - 2 * wall), h, divT, 0, L.FLOOR + h / 2, z, material);
+        var r2 = Math.min(fillet, h, 15);
+        var len2 = Math.max(0.2, W - 2 * wall - 0.4);
+        addFillet(THREE, r2, len2, 0, L.FLOOR, z - divT / 2, Math.PI / 2);
+        addFillet(THREE, r2, len2, 0, L.FLOOR, z + divT / 2, -Math.PI / 2);
+      }
+    });
+    if (params.magnets) {
+      var pitch = 42;
+      for (var ix = 0; ix < params.grid_x; ix++) {
+        for (var iy = 0; iy < params.grid_y; iy++) {
+          [8, pitch - 8].forEach(function (dx) {
+            [8, pitch - 8].forEach(function (dy) {
+              var x = -W / 2 + 0.25 + ix * pitch + dx;
+              var z = -D / 2 + 0.25 + iy * pitch + dy;
+              var mesh = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, 0.6, 8), matMag);
+              mesh.position.set(x, L.FLOOR + 0.35, z);
+              binGroup.add(mesh);
+            });
+          });
+        }
+      }
+    }
+  }
+  function sizeAndRender() {
+    if (!renderer || !camera || !scene) return;
+    var canvas = renderer.domElement;
+    var stage = canvas.parentElement;
+    var w = (stage && stage.clientWidth) || canvas.clientWidth || 300;
+    var h = (stage && stage.clientHeight) || canvas.clientHeight || 180;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / Math.max(1, h);
+    camera.updateProjectionMatrix();
+    var params = currentParams();
+    var span = Math.max(L.outerMm(params.grid_x), L.outerMm(params.grid_y), Number(params.height_mm));
+    var radius = span * 1.9;
+    var H = Number(params.height_mm);
+    camera.position.set(
+      radius * Math.sin(view.pitch) * Math.sin(view.yaw),
+      radius * Math.cos(view.pitch) + H * 0.05,
+      radius * Math.sin(view.pitch) * Math.cos(view.yaw)
+    );
+    camera.lookAt(0, H * 0.34, 0);
+    renderer.render(scene, camera);
+  }
+
+  function loadCatalog() {
+    var ver = "";
+    var script = document.querySelector('script[src*="gf-shop.js"]');
+    if (script) {
+      var m = script.src.match(/[?&]v=(\d+)/);
+      if (m) ver = m[1];
+    }
+    var list = document.getElementById("gf-list");
+    if (list && !entries.length) list.innerHTML = '<p class="gf-empty">Loading the shop…</p>';
+    return fetch("gridfinity/catalog.json" + (ver ? "?v=" + ver : "")).then(function (r) {
+      if (!r.ok) throw new Error("Shop list did not load (" + r.status + ")");
+      return r.json();
+    }).then(function (data) {
+      if (!data || !Array.isArray(data.entries)) throw new Error("Shop list was not a catalog");
+      entries = data.entries.filter(function (e) { return e && e.id && e.title; });
+      byId = {};
+      entries.forEach(function (e) { byId[e.id] = e; });
+      catalogNote = data.generated_at || "";
+      paintList();
+      paintQueue();
+    }).catch(function (err) {
+      var host = document.getElementById("gf-list");
+      if (host) host.innerHTML = '<p class="gf-error">' + esc(err.message || "Shop list did not load") + '</p><button type="button" data-act="reload-catalog">Try again</button>';
+    });
+  }
+
+  function show(step) {
+    try {
+      currentStep = step;
+      var shop = document.getElementById("gf-shop");
+      var build = document.getElementById("gf-build");
+      var queue = document.getElementById("gf-queue");
+      if (shop) shop.hidden = step !== "shop";
+      if (build) build.hidden = step !== "build";
+      if (queue) queue.hidden = step !== "queue";
+      var fb = document.getElementById("gf-fallback");
+      if (fb) fb.hidden = true;
+      if (!builtShell) renderBuild();
+      if (step === "shop") paintList();
+      if (step === "build") {
+        syncControls();
+        requestAnimationFrame(function () { ensure3d(); sizeAndRender(); });
+      }
+      if (step === "queue" || step === "build") paintQueue();
+      renderBar();
+    } catch (err) {
+      var fb2 = document.getElementById("gf-fallback");
+      if (fb2) { fb2.hidden = false; fb2.textContent = err.message || "This section hit an error. Reload to try again."; }
+    }
+  }
+
+  function init() {
+    if (!document.getElementById("gf-root") || !L) return;
+    loadSettings();
+    var ids = readJson("gfshop.requests", []);
+    myIds = Array.isArray(ids) ? ids.filter(function (x) { return typeof x === "string"; }).slice(-200) : [];
+    var stored = readJson("gfshop.presets", []);
+    presets = Array.isArray(stored) ? stored.filter(function (p) { return p && typeof p === "object" && p.params && p.params.grid_x; }).slice(0, 30) : [];
+    renderShopShell();
+    renderBuild();
+    renderQueueShell();
+    var root = document.getElementById("gf-root");
+    root.addEventListener("click", onClick);
+    root.addEventListener("input", onInput);
+    root.addEventListener("change", onInput);
+    root.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+    var dlg = document.getElementById("gf-picker");
+    if (dlg) {
+      dlg.addEventListener("click", onPickerClick);
+      dlg.addEventListener("input", function (e) { if (e.target.id === "gf-var-search") filterVariantList(); });
+    }
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) { clearTimeout(pollTimer); return; }
+      refreshQueue().then(schedulePoll, schedulePoll);
+    });
+    window.addEventListener("resize", function () { if (currentStep === "build") sizeAndRender(); });
+    loadCatalog();
+    refreshQueue().then(schedulePoll, schedulePoll);
+  }
+
+  try { init(); }
+  catch (err) {
+    var fb = document.getElementById("gf-fallback");
+    if (fb) { fb.hidden = false; fb.textContent = err.message || "Shop could not start. Reload to try again."; }
+  }
+
+  window.GridfinityShop = { show: show };
+})();

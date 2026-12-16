@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Live Printers</title>
-  <!-- build: printer-live-v21 -->
+  <!-- build: printer-live-v22 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Printers" />
@@ -33,10 +33,10 @@
       var r=document.getElementById('boot-reload');if(r)r.hidden=false;
     },8000);
   </script>
-  <link rel="preload" as="style" href="../apps-shell.css?v=20" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="../apps-shell.css?v=20" /></noscript>
-  <link rel="preload" as="style" href="styles.css?v=21" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="styles.css?v=21" /></noscript>
+  <link rel="preload" as="style" href="../apps-shell.css?v=22" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="../apps-shell.css?v=22" /></noscript>
+  <link rel="preload" as="style" href="styles.css?v=22" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="styles.css?v=22" /></noscript>
 </head>
 <body>
   <div id="boot-fallback" role="status"><h1>Printers</h1><p id="boot-msg">Loading live printers…</p><button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button></div>
@@ -131,6 +131,9 @@
             <button type="button" data-step="measure" aria-pressed="false">Size</button>
             <button type="button" data-step="files" aria-pressed="false">Files</button>
             <button type="button" data-step="list" aria-pressed="false">Print</button>
+            <button type="button" data-step="shop" aria-pressed="false">Shop</button>
+            <button type="button" data-step="build" aria-pressed="false">Build</button>
+            <button type="button" data-step="queue" aria-pressed="false">Queue</button>
           </div>
         </header>
         <div id="drawer-lwh" class="drawer-lwh" aria-label="Drawer size in millimetres">
@@ -153,6 +156,14 @@
         </div>
         <div id="bin-bar" class="bin-bar" hidden></div>
         <div id="bin-catalogue" class="bin-catalogue" aria-label="Bin catalogue"></div>
+        <div id="gf-root" class="gf-root" hidden>
+          <p id="gf-fallback" class="gf-error" hidden>Shop script did not load. Reload to try again.</p>
+          <p id="gf-flash" class="gf-flash" hidden role="status"></p>
+          <div id="gf-shop" class="gf-scroll" hidden></div>
+          <div id="gf-build" class="gf-scroll" hidden></div>
+          <div id="gf-queue" class="gf-scroll" hidden></div>
+          <div id="gf-bar" class="gf-bar" hidden></div>
+        </div>
         <div id="drawer-body" class="panel-scroll" hidden></div>
       </section>
     </div>
@@ -172,22 +183,26 @@
     <div id="adhesion-body" class="adh-body"></div>
   </dialog>
 
+  <dialog id="gf-picker" class="gf-picker" aria-label="Shop details"></dialog>
+
   <dialog id="lightbox" class="lightbox" aria-label="Printer snapshot">
     <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
     <img id="lightbox-img" alt="" />
   </dialog>
 
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-  <script defer src="format.js?v=20"></script>
-  <script defer src="drawer-geometry.js?v=20"></script>
-  <script defer src="app.js?v=20"></script>
-  <script defer src="queue.js?v=20"></script>
-  <script defer src="plates.js?v=20"></script>
-  <script defer src="ready.js?v=21"></script>
-  <script defer src="drawer-ui.js?v=20"></script>
-  <script defer src="tabs.js?v=20"></script>
+  <script defer src="format.js?v=22"></script>
+  <script defer src="drawer-geometry.js?v=22"></script>
+  <script defer src="app.js?v=22"></script>
+  <script defer src="queue.js?v=22"></script>
+  <script defer src="plates.js?v=22"></script>
+  <script defer src="ready.js?v=22"></script>
+  <script defer src="gf-logic.js?v=22"></script>
+  <script defer src="gf-shop.js?v=22"></script>
+  <script defer src="drawer-ui.js?v=22"></script>
+  <script defer src="tabs.js?v=22"></script>
   <script defer src="../apps-backup.js"></script>
   <script defer src="../apps-photo-picker.js"></script>
-  <script defer src="../apps-shell.js?v=20"></script>
+  <script defer src="../apps-shell.js?v=22"></script>
 </body>
 </html>

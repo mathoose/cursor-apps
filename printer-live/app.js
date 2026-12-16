@@ -507,9 +507,8 @@
     var btn = e.target.closest("button[data-filter]");
     if (!btn) return;
     state.filter = btn.getAttribute("data-filter") || "all";
-    document.querySelectorAll(".filters button").forEach(function (el) {
-      var on = el === btn;
-      el.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.parentElement.querySelectorAll("button").forEach(function (el) {
+      el.setAttribute("aria-pressed", el === btn ? "true" : "false");
     });
     render();
   });
