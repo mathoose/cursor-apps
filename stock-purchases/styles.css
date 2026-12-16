@@ -449,3 +449,22 @@ main { padding: 4px 8px 16px; }
 .pair-legend .sw{display:inline-block;width:10px;height:10px;margin-right:4px}
 .sw.buy{background:#2dd4bf}.sw.before{background:#fbbf24}.sw.up{background:var(--up)}.sw.down{background:var(--down)}
 @media(max-width:390px){.story-bar{grid-template-columns:78px 1fr 58px}}
+
+/* v8 one card, one bar per buy */
+.buy-card{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--border);padding:7px 2px;color:inherit;cursor:pointer;font-variant-numeric:tabular-nums}
+.buy-card.sel{background:rgba(255,255,255,.05)}
+.buy-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.86rem}
+.buy-ret{font-size:1.05rem;font-weight:750;white-space:nowrap}
+.buy-ret small{font-size:.78rem;font-weight:650;opacity:.85}
+.buy-ret.up{color:var(--up)}.buy-ret.down{color:var(--down)}
+.buy-nums{display:flex;justify-content:space-between;gap:8px;margin-top:2px;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.buy-nums b{color:var(--text)}
+.buy-nums em{font-style:normal;color:var(--dim)}
+.buy-bar{display:flex;height:14px;margin-top:5px;background:rgba(255,255,255,.05)}
+.buy-bar i{display:block;height:100%}
+.buy-bar .seg-grey{background:#94a3b8}
+.buy-bar .seg.up{background:var(--up)}
+.buy-bar .seg.down{background:var(--down)}
+.sw.grey{background:#94a3b8}
+.scale-note{color:var(--dim)}
+@media(max-width:390px){.buy-nums{font-size:.74rem}.buy-ret{font-size:.98rem}}

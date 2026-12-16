@@ -654,7 +654,62 @@
     });
   }
 
+
+  // v8 simple list: purchases since May 2026 by default, one bar per buy.
+  var SINCE_MAY = "2026-05-01";
+  function filterBuys(rows, rangeMode) {
+    return (rows || []).filter(function (r) {
+      return rangeMode === "all" || (r && r.date >= SINCE_MAY);
+    });
+  }
+  // What this buy is worth now (or got, if sold): cost + gain.
+  function outcomeNow(row) {
+    if (!row || !row.outcome || row.outcome.gain == null || !isFinite(row.outcome.gain)) return null;
+    return (Number(row.cost) || 0) + Number(row.outcome.gain);
+  }
+  // One $ scale across shown buys: full width = biggest of bought/now.
+  function buyBarScale(rows) {
+    var max = 0;
+    (rows || []).forEach(function (r) {
+      var cost = Number(r && r.cost) || 0;
+      var now = outcomeNow(r);
+      if (cost > max) max = cost;
+      if (now != null && now > max) max = now;
+    });
+    return max;
+  }
+  // Grey = money in. Green tail extends past it to now; red tail is the
+  // lost part of the grey. Bar end always reads as now (or cost if down).
+  function buyBarSegments(cost, now, scale) {
+    cost = Number(cost) || 0;
+    if (!(scale > 0)) return { grey: 0, seg: 0, cls: "flat" };
+    if (now == null || !isFinite(now)) return { grey: cost / scale, seg: 0, cls: "flat" };
+    return {
+      grey: Math.min(cost, Math.max(0, now)) / scale,
+      seg: Math.abs(now - cost) / scale,
+      cls: now > cost ? "up" : now < cost ? "down" : "flat",
+    };
+  }
+  function summarizeBuys(rows) {
+    var bought = 0, now = 0, gain = 0, missing = 0;
+    (rows || []).forEach(function (r) {
+      bought += Number(r && r.cost) || 0;
+      var n = outcomeNow(r);
+      if (n == null) { missing++; return; }
+      now += n;
+      gain += Number(r.outcome.gain) || 0;
+    });
+    return { count: (rows || []).length, bought: bought, now: missing ? null : now,
+      gain: missing ? null : gain, pct: !missing && bought > 0 ? gain / bought : null, missing: missing };
+  }
+
   return {
+    SINCE_MAY: SINCE_MAY,
+    filterBuys: filterBuys,
+    outcomeNow: outcomeNow,
+    buyBarScale: buyBarScale,
+    buyBarSegments: buyBarSegments,
+    summarizeBuys: summarizeBuys,
     purchaseReturn: purchaseReturn,
     buyTimeline: buyTimeline,
     pairBarFractions: pairBarFractions,

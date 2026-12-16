@@ -18,7 +18,7 @@
   var data = { version: 1, hideDividends: false, purchases: [] };
   var quotes = {};
   var quoteErrors = {};
-  var ui = { loading: false, windowId: "all", hiddenSymbols: {}, editingId: null, formSide: "buy", buyMode: "dollars", returnMode: "percent", selectedLotId: null };
+  var ui = { loading: false, windowId: "all", hiddenSymbols: {}, editingId: null, formSide: "buy", buyMode: "dollars", returnMode: "percent", rangeMode: "since-may", selectedLotId: null };
   var pendingName = "";
   var pickedSymbol = "";
   var deleteArmed = false;
@@ -172,12 +172,13 @@
       if (parsed && typeof parsed === "object") {
         if (parsed.buyMode === "shares" || parsed.buyMode === "dollars") ui.buyMode = parsed.buyMode;
         if (parsed.returnMode === "percent" || parsed.returnMode === "dollars") ui.returnMode = parsed.returnMode;
+        if (parsed.rangeMode === "all" || parsed.rangeMode === "since-may") ui.rangeMode = parsed.rangeMode;
       }
     } catch (e) { /* defaults stand */ }
   }
 
   function saveUiPrefs() {
-    try { localStorage.setItem(UI_KEY, JSON.stringify({ buyMode: ui.buyMode, returnMode: ui.returnMode })); } catch (e) {}
+    try { localStorage.setItem(UI_KEY, JSON.stringify({ buyMode: ui.buyMode, returnMode: ui.returnMode, rangeMode: ui.rangeMode })); } catch (e) {}
   }
 
   function formatDate(key) {
@@ -468,6 +469,10 @@
     els.status.textContent = "Prices as of " + when + " · Yahoo Finance, only for stocks you added";
   }
 
+  function shownRows() {
+    return StockCalc.filterBuys(timelineRows(selectedLots()), ui.rangeMode);
+  }
+
   function renderSummary() {
     var lots = selectedLots();
     if (!lots.length) {
@@ -476,28 +481,33 @@
       els.firstBuy.innerHTML = "";
       return;
     }
-    var sum = StockCalc.summarize(lots, quotes, StockCalc.todayKey());
-    if (sum.mixed) {
+    var rows = shownRows();
+    var currencies = {};
+    rows.forEach(function (r) { currencies[r.currency || "USD"] = true; });
+    if (Object.keys(currencies).length > 1) {
       els.summary.innerHTML = '<p class="summary-note">Different currencies — tap one symbol.</p>';
       els.firstBuy.innerHTML = "";
       return;
     }
-    var currency = sum.currency || "USD";
-    var heldGain = sum.value == null ? null : sum.value - sum.cost;
-    var heldClass = heldGain > 0 ? "up" : heldGain < 0 ? "down" : "";
-    var allGain = sum.value == null ? null
-      : sum.value + sum.sold + (data.hideDividends ? 0 : sum.dividends) - sum.bought;
-    var allClass = allGain > 0 ? "up" : allGain < 0 ? "down" : "";
-    var html = '<p class="summary-head">Still held</p>';
-    html += stat("Cost", money(sum.cost, currency), formatShares(Math.round(sum.shares * 10000) / 10000) + " sh");
-    html += stat("Now", sum.value == null ? "—" : money(sum.value, currency), sum.value == null ? "waiting" : "");
-    html += stat("Return", signedMoney(heldGain, currency), sum.cost > 0 ? formatPct(heldGain, sum.cost) : "", heldClass);
-    html += '<p class="summary-head">All time</p>';
+    var currency = rows.length ? (rows[0].currency || "USD") : "USD";
+    var sum = StockCalc.summarizeBuys(rows);
+    var head = ui.rangeMode === "all" ? "All purchases" : "Since May 2026";
+    var html = '<p class="summary-head">' + head + " · " + sum.count + (sum.count === 1 ? " buy" : " buys") + "</p>";
+    if (!rows.length) {
+      html += '<p class="summary-note">No purchases since May 2026 — tap All below.</p>';
+      els.summary.innerHTML = html;
+      els.firstBuy.innerHTML = "";
+      return;
+    }
+    var cls = sum.gain > 0 ? "up" : sum.gain < 0 ? "down" : "";
     html += stat("Bought", money(sum.bought, currency), "");
-    html += stat("Sold", money(sum.sold, currency), !data.hideDividends && sum.dividends ? "div " + money(sum.dividends, currency) : "");
-    html += stat("Net", signedMoney(allGain, currency), sum.bought > 0 ? formatPct(allGain, sum.bought) : "", allClass);
+    html += stat("Now", sum.now == null ? "—" : money(sum.now, currency), sum.now == null ? "waiting" : "");
+    html += stat("Return", signedMoney(sum.gain, currency),
+      sum.pct == null ? "" : pctText(sum.gain, sum.bought), cls);
     els.summary.innerHTML = html;
-    renderFirstBuy(lots, currency);
+    // First-buy analysis only in All view; Since May stays simple.
+    if (ui.rangeMode === "all") renderFirstBuy(lots, currency);
+    else els.firstBuy.innerHTML = "";
   }
 
   function timelineRows(lots) {
@@ -573,65 +583,61 @@
   }
 
   function renderPairChart() {
-    [["buyMode", ui.buyMode], ["returnMode", ui.returnMode]].forEach(function (pair) {
+    [["buyMode", ui.buyMode], ["returnMode", ui.returnMode], ["rangeMode", ui.rangeMode]].forEach(function (pair) {
       var btns = els[pair[0]].querySelectorAll("[data-mode]");
       for (var i = 0; i < btns.length; i++) {
         btns[i].setAttribute("aria-selected", btns[i].getAttribute("data-mode") === pair[1] ? "true" : "false");
       }
     });
-    var bounds = activeBounds();
-    var rows = timelineRows(selectedLots()).filter(function (r) {
-      return r.date >= bounds.start && r.date <= bounds.end;
-    });
+    var rows = shownRows();
     if (!rows.length) {
-      els.pairChart.innerHTML = '<p class="card-note">No purchases in this window.</p>';
+      els.pairChart.innerHTML = '<p class="card-note">' +
+        (ui.rangeMode === "all" ? "No purchases yet." : "No purchases since May 2026 — tap All.") + "</p>";
       els.pairLegend.innerHTML = "";
+      els.pairNote.textContent = "";
       els.pairDetail.hidden = true;
       return;
     }
     if (!rows.some(function (r) { return r.id === ui.selectedLotId; })) {
       ui.selectedLotId = rows[rows.length - 1].id;
     }
-    // One scale per bar type, labeled in words — no axis to misread.
-    var buyMax = 0, valMax = 0, retMax = 0;
-    rows.forEach(function (r) {
-      var b = ui.buyMode === "shares" ? r.shares : r.cost;
-      if (b > buyMax) buyMax = b;
-      if (r.beforeNext && r.beforeNext.value > valMax) valMax = r.beforeNext.value;
-      var rv = r.outcome && r.outcome.gain != null
-        ? (ui.returnMode === "percent" ? Math.abs((r.outcome.pct || 0) * 100) : Math.abs(r.outcome.gain)) : 0;
-      if (rv > retMax) retMax = rv;
-    });
-    function w(v, max) { return max > 0 && v > 0 ? Math.max(2, Math.round((v / max) * 100)) : 0; }
+    var scale = StockCalc.buyBarScale(rows);
+    function pct(frac) { return Math.round(frac * 1000) / 10; }
     var html = "";
     rows.forEach(function (r) {
-      var bn = r.beforeNext, out = r.outcome, cur = r.currency;
-      var buyVal = ui.buyMode === "shares" ? r.shares : r.cost;
-      var buyText = ui.buyMode === "shares" ? formatShares(Math.round(r.shares * 100) / 100) + " sh" : compactMoney(r.cost);
-      var bnLabel = r.nextDate ? "Before next buy" : "Now";
-      var bnText = bn && bn.value != null ? compactMoney(bn.value) : "—";
+      var out = r.outcome, cur = r.currency;
+      var now = StockCalc.outcomeNow(r);
       var gain = out ? out.gain : null;
       var gainCls = gain > 0 ? "up" : gain < 0 ? "down" : "flat";
-      var retVal = gain == null ? 0 : (ui.returnMode === "percent" ? Math.abs((out.pct || 0) * 100) : Math.abs(gain));
-      var retText = gain == null ? "—"
-        : ui.returnMode === "percent" ? pctText(gain, r.cost) : signedCompactMoney(gain);
-      var outcomeText = !out ? "" : out.soldOut
-        ? "sold · got " + compactMoney(out.proceeds)
-        : "now " + (out.value == null ? "—" : compactMoney(out.value));
-      html += '<button type="button" class="story' + (r.id === ui.selectedLotId ? " sel" : "") + '" data-lot="' + escapeHtml(r.id) + '">';
-      html += '<span class="story-head"><b>' + escapeHtml(formatAxisDate(r.date, rows[0].date, rows[rows.length - 1].date) + " " + r.symbol) + "</b>" +
-        '<span class="story-out ' + gainCls + '">' + escapeHtml(outcomeText + " · " + retText) + "</span></span>";
-      html += '<span class="story-bar"><em>Bought</em><span class="track"><i class="fill buy" style="width:' + w(buyVal, buyMax) + '%"></i></span><b>' + escapeHtml(buyText) + "</b></span>";
-      html += '<span class="story-bar"><em>' + bnLabel + '</em><span class="track"><i class="fill before" style="width:' + w(bn ? bn.value : 0, valMax) + '%"></i></span><b>' + escapeHtml(bnText) + "</b></span>";
-      html += '<span class="story-bar ret"><em>Return</em><span class="track"><i class="fill ' + gainCls + '" style="width:' + Math.max(gain ? 3 : 0, w(retVal, retMax)) + '%"></i></span><b class="' + gainCls + '">' + escapeHtml(retText) + "</b></span>";
-      html += "</button>";
+      var seg = StockCalc.buyBarSegments(r.cost, now, scale);
+      var boughtMain = ui.buyMode === "shares"
+        ? formatShares(Math.round(r.shares * 100) / 100) + " sh" : money(r.cost, cur);
+      var boughtSub = ui.buyMode === "shares"
+        ? "@ " + money(r.price, cur) + " · " + money(r.cost, cur)
+        : formatShares(Math.round(r.shares * 100) / 100) + " sh @ " + money(r.price, cur);
+      var nowLabel = out && out.soldOut ? "Got" : "Now";
+      var retBig = gain == null ? "—"
+        : ui.returnMode === "percent" ? pctText(gain, r.cost) : signedMoney(gain, cur);
+      var retSmall = gain == null ? ""
+        : ui.returnMode === "percent" ? signedMoney(gain, cur) : pctText(gain, r.cost);
+      html += '<button type="button" class="buy-card' + (r.id === ui.selectedLotId ? " sel" : "") + '" data-lot="' + escapeHtml(r.id) + '">';
+      html += '<span class="buy-top"><b>' + escapeHtml(formatDate(r.date) + " · " + r.symbol) + "</b>" +
+        '<span class="buy-ret ' + gainCls + '">' + escapeHtml(retBig) +
+        (retSmall ? ' <small>' + escapeHtml(retSmall) + "</small>" : "") + "</span></span>";
+      html += '<span class="buy-nums"><span>Bought <b>' + escapeHtml(boughtMain) + "</b> <em>" +
+        escapeHtml(boughtSub) + "</em></span><span>" + nowLabel + " <b>" +
+        escapeHtml(now == null ? "—" : money(now, cur)) + "</b></span></span>";
+      html += '<span class="buy-bar"><i class="seg-grey" style="width:' + pct(seg.grey) + '%"></i>' +
+        (seg.seg > 0 ? '<i class="seg ' + seg.cls + '" style="width:' + Math.max(1.5, pct(seg.seg)) + '%"></i>' : "") +
+        "</span></button>";
     });
     els.pairChart.innerHTML = html;
     els.pairLegend.innerHTML =
-      '<span><i class="sw buy"></i>Bought ' + (ui.buyMode === "shares" ? "shares" : "$") + "</span>" +
-      '<span><i class="sw before"></i>Value before next buy</span>' +
-      '<span><i class="sw up"></i><i class="sw down"></i>Return ' + (ui.returnMode === "percent" ? "%" : "$") + "</span>";
-    els.pairNote.textContent = "Each buy: what you spent, what the position was worth before the next buy, and its return now (sold lots show realized). Tap a buy.";
+      '<span><i class="sw grey"></i>Bought</span>' +
+      '<span><i class="sw up"></i>Gain</span><span><i class="sw down"></i>Loss</span>' +
+      '<span class="scale-note">full width = ' + escapeHtml(compactMoney(scale)) + "</span>";
+    els.pairNote.textContent = (ui.rangeMode === "all" ? "All purchases. " : "Purchases since May 1, 2026. ") +
+      "Bar end = now. Tap a buy for detail.";
     var sel = rows.filter(function (r) { return r.id === ui.selectedLotId; })[0];
     if (sel) {
       var bn2 = sel.beforeNext, out2 = sel.outcome, cur2 = sel.currency;
@@ -640,14 +646,15 @@
       els.pairDetail.innerHTML =
         "<strong>" + escapeHtml(sel.symbol + " · " + formatDate(sel.date)) + "</strong>" +
         "<span>bought " + escapeHtml(money(sel.cost, cur2) + " · " + formatShares(sel.shares) + " sh @ " + money(sel.price, cur2)) + "</span>" +
-        (bn2 ? "<span>before " + escapeHtml(sel.nextDate ? formatDate(sel.nextDate) : "now") + ": " +
+        '<span class="' + cls + '">' + escapeHtml(!out2 ? "" : out2.soldOut
+          ? "sold for " + money(out2.proceeds, cur2) + " · return " + signedMoney(out2.gain, cur2) + " " + pctText(out2.gain, sel.cost)
+          : "now " + (StockCalc.outcomeNow(sel) == null ? "—" : money(StockCalc.outcomeNow(sel), cur2)) +
+            " · return " + signedMoney(out2.gain, cur2) + " " + pctText(out2.gain, sel.cost)) + "</span>" +
+        (bn2 ? "<span>Whole position " + escapeHtml(sel.nextDate ? "before next buy (" + formatDate(sel.nextDate) + ")" : "now") + ": " +
           escapeHtml(formatShares(Math.round(bn2.shares * 10000) / 10000) + " sh · cost " + money(bn2.basis, cur2) +
             (bn2.avgCost != null ? " · avg " + money(bn2.avgCost, cur2) : "") +
             " · value " + (bn2.value == null ? "—" : money(bn2.value, cur2)) +
-            (bn2.priceSource === "next-buy-price" ? " (next-buy price proxy)" : "")) + "</span>" : "") +
-        '<span class="' + cls + '">' + escapeHtml(!out2 ? "" : out2.soldOut
-          ? "sold for " + money(out2.proceeds, cur2) + " · return " + signedMoney(out2.gain, cur2) + " " + pctText(out2.gain, sel.cost)
-          : "now " + (out2.value == null ? "—" : money(out2.value, cur2)) + " · return " + signedMoney(out2.gain, cur2) + " " + pctText(out2.gain, sel.cost)) + "</span>";
+            (bn2.priceSource === "next-buy-price" ? " (next-buy price proxy)" : "")) + "</span>" : "");
     } else els.pairDetail.hidden = true;
   }
 
@@ -672,7 +679,8 @@
         });
       var quote = quotes[symbol];
       var currency = quoteCurrency(symbol);
-      var name = "";
+      var attributed = StockCalc.attributeLots(lots, quote, asOf);
+      html += '<section class="group"><h3 class="group-hold">' + escapeHtml(symbol) + "</h3>";
       var buys = lots.filter(function (lot) { return StockCalc.txSide(lot) === "buy"; });
       var other = lots.filter(function (lot) {
         var side = StockCalc.txSide(lot);
@@ -1465,12 +1473,13 @@
       else ui.hiddenSymbols[symbol] = true;
       render();
     });
-    [["buyMode", "buyMode"], ["returnMode", "returnMode"]].forEach(function (pair) {
+    [["buyMode", "buyMode"], ["returnMode", "returnMode"], ["rangeMode", "rangeMode"]].forEach(function (pair) {
       els[pair[0]].addEventListener("click", function (event) {
         var button = event.target.closest("[data-mode]");
         if (!button) return;
         ui[pair[1]] = button.getAttribute("data-mode");
         saveUiPrefs();
+        if (pair[1] === "rangeMode") renderSummary();
         renderPairChart();
       });
     });
@@ -1523,7 +1532,7 @@
     [
       "status", "summary", "hideDividends", "windows", "symbolChips", "valueHint", "valueLegend",
       "valuePlot", "graphCanvas", "graphChartTouch", "graphChartOverlay", "graphChartTooltip",
-      "buyMode", "returnMode", "pairChart", "firstBuy", "pairLegend", "pairDetail", "pairNote", "lotList", "emptyState", "addBtn", "emptyAddBtn",
+      "buyMode", "returnMode", "rangeMode", "pairChart", "firstBuy", "pairLegend", "pairDetail", "pairNote", "lotList", "emptyState", "addBtn", "emptyAddBtn",
       "refreshBtn", "settingsBtn", "formOverlay", "formTitle", "symbolInput", "symbolName",
       "suggestions", "purchaseDate", "sharesInput", "priceInput", "noteInput", "priceHint",
       "saveBtn", "cancelBtn", "deleteBtn", "settingsOverlay", "exportJsonBtn", "importJsonFile",
