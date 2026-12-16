@@ -1647,3 +1647,22 @@ console.log("habit-journal v130 smoke ok");
   } else console.log("habit-journal v130 DOM skipped (no jsdom)");
 }
 console.log("habit-journal v130 smoke ok");
+
+// Export bubble: Export · Nd, red after 3 days deepening (shared apps-shell)
+{
+  const shell = fs.readFileSync(new URL("../../apps-shell.js", import.meta.url), "utf8");
+  const a = shell.indexOf("function exportDaysLabel"), b = shell.indexOf("function currentExportDays");
+  const { exportDaysLabel, exportDaysStyle } = new Function(shell.slice(a, b) + "; return {exportDaysLabel,exportDaysStyle};")();
+  assert.equal(exportDaysLabel(0), "Export · 0d");
+  assert.equal(exportDaysLabel(2), "Export · 2d");
+  assert.equal(exportDaysLabel(3), "Export · 3d");
+  assert.equal(exportDaysLabel(null), "Export · never");
+  const light = d => parseFloat(/(\d+(?:\.\d+)?)%\)/.exec(exportDaysStyle(d).background)[1]);
+  assert.ok(!exportDaysStyle(0).background.startsWith("hsl(0"), "0d not red");
+  assert.ok(!exportDaysStyle(3).background.startsWith("hsl(0"), "3d not red yet");
+  assert.ok(exportDaysStyle(4).background.startsWith("hsl(0"), "4d red");
+  assert.ok(light(4) > light(7) && light(7) > light(14), "red deepens daily");
+  assert.equal(light(null), light(14), "never = deepest");
+  assert.ok(shell.includes("decorateExportButtons") && html.includes('data-export-days="1"'), "shell decorates app Export buttons");
+  console.log("export-days shell ok");
+}

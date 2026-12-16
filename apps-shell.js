@@ -74,14 +74,38 @@
     return true;
   }
 
-  function exportLineLabel() {
-    if (!window.AppsBackup || !AppsBackup.getDaysSinceLastExport) return "Export";
-    var days = AppsBackup.getDaysSinceLastExport();
-    if (days == null) return "Export · never exported";
-    if (days === 0) return "Export · 0 days since last export";
-    if (days === 1) return "Export · 1 day since last export";
-    return "Export · " + days + " days since last export";
+  // Export bubble rule (2026-12-16): label "Export · Nd"; neutral through
+  // 3 days, turns red after 3 days and deepens daily; never = deepest red.
+  function exportDaysLabel(days) {
+    if (days == null) return "Export · never";
+    return "Export · " + days + "d";
   }
+  function exportDaysStyle(days) {
+    if (days != null && days <= 3) return { background: "hsl(150 45% 88%)", color: "#14532d" };
+    var over = days == null ? 11 : Math.min(11, days - 3);
+    var light = Math.max(42, 86 - over * 4);
+    return { background: "hsl(0 85% " + light + "%)", color: light < 62 ? "#fff" : "#7f1d1d" };
+  }
+  function currentExportDays() {
+    return (window.AppsBackup && AppsBackup.getDaysSinceLastExport)
+      ? AppsBackup.getDaysSinceLastExport() : null;
+  }
+  function exportLineLabel() {
+    var days = currentExportDays();
+    if (days == null) return "Export · never exported";
+    return "Export · " + days + (days === 1 ? " day" : " days") + " since last export";
+  }
+  function decorateExportButtons() {
+    var days = currentExportDays(), sty = exportDaysStyle(days);
+    document.querySelectorAll("[data-export-days]").forEach(function (btn) {
+      var lbl = exportDaysLabel(days);
+      if (btn.textContent !== lbl) btn.textContent = lbl;
+      btn.style.background = sty.background;
+      btn.style.color = sty.color;
+      btn.setAttribute("data-export-days-value", days == null ? "never" : String(days));
+    });
+  }
+  window.AppsShellExport = { label: exportDaysLabel, style: exportDaysStyle, decorate: decorateExportButtons };
 
   function chromeHosts() {
     var docks = document.querySelectorAll(".bottom-dock, .bottom-nav");
@@ -105,6 +129,11 @@
   }
 
   function mountQuickExport() {
+    decorateExportButtons();
+    if (window.MutationObserver && !mountQuickExport._obs) {
+      mountQuickExport._obs = new MutationObserver(function () { decorateExportButtons(); });
+      mountQuickExport._obs.observe(document.body, { childList: true, subtree: true });
+    }
     if (!window.AppsBackup || !AppsBackup.exportAll || !AppsBackup.downloadBundle) return;
     if (document.querySelector(".apps-quick-export-bar")) return;
 
@@ -128,13 +157,13 @@
     footer.appendChild(bar);
 
     function refresh() {
-      var label = exportLineLabel();
-      btn.textContent = "↓ " + label.replace(" since last export","");
-      var days=(window.AppsBackup&&AppsBackup.getDaysSinceLastExport)?AppsBackup.getDaysSinceLastExport():null;
-      var d=days==null?14:Math.min(14,Math.max(0,days));
-      btn.style.background="hsl(0 85% "+(92-d*3.2)+"%)";
-      btn.style.color=d>7?"#fff":"#7f1d1d";
-      btn.setAttribute("aria-label", label + ". Downloads a backup of all apps.");
+      var days = currentExportDays(), sty = exportDaysStyle(days);
+      btn.textContent = "↓ " + exportDaysLabel(days);
+      btn.style.background = sty.background;
+      btn.style.color = sty.color;
+      btn.setAttribute("data-export-days-value", days == null ? "never" : String(days));
+      btn.setAttribute("aria-label", exportLineLabel() + ". Downloads a backup of all apps.");
+      decorateExportButtons();
     }
 
     function padTargets() {

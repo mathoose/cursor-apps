@@ -12,7 +12,7 @@
   <!-- build: habit-journal-v130 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
-  <link rel="stylesheet" href="../apps-shell.css" />
+  <link rel="stylesheet" href="../apps-shell.css?v=65" />
   <title>Habit Journal</title>
   <style>
     :root {
@@ -7632,7 +7632,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const text = getAppVersionDisplayText();
     if (!text) return "";
     return '<div class="panel-version-row"><p class="panel-version" aria-label="App version">' + escapeHtml(text) +
-      '</p><button type="button" class="panel-version-export" data-hj-export="1" aria-label="Export Habit Journal backup">Export</button></div>';
+      '</p><button type="button" class="panel-version-export" data-hj-export="1" data-export-days="1" aria-label="Export Habit Journal backup">Export</button></div>';
   }
 
   function loadHabitJournalVersion() {}
@@ -14627,7 +14627,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 })();
   </script>
   <script src="../apps-backup.js" defer></script>
-  <script src="../apps-shell.js?v=64" defer></script>
+  <script src="../apps-shell.js?v=65" defer></script>
 
 <script>
 (function(){

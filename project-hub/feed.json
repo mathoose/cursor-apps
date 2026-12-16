@@ -10,7 +10,7 @@
     "habit-journal"
    ],
    "status": "v130",
-   "summary": "Non-Daily categories below use the exact same bubble component as the Daily side-scroll (one translucent rounded bubble per category, chip+count inside, same tiles/labels/x, same square size), arranged in a complementary wrapping grid. Arrange has an explicit Within category (drag tiles inside own bubble only, never recategorizes) | Categories (drag whole bubbles to reorder/repack) toggle; both orders persist.",
+   "summary": "Non-Daily categories below use the exact same bubble component as the Daily side-scroll (one translucent rounded bubble per category, chip+count inside, same tiles/labels/x, same square size), arranged in a complementary wrapping grid. Arrange has an explicit Within category (drag tiles inside own bubble only, never recategorizes) | Categories (drag whole bubbles to reorder/repack) toggle; both orders persist. Export bubble now shows Export \u00b7 Nd, red after 3 days deepening (shared apps-shell, all apps inherit).",
    "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
    "icon": "svg:habit-journal"
   },
