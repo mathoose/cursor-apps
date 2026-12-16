@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "title": "Habit Journal v123: Daily category bubbles, Fitness stays orange, no packing holes",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v123",
+   "summary": "Daily strip habits grouped into contiguous category-colored bubbles with header/count and tinted shade inside the bubble around the squares. Fitness stays orange (distinct from Food via darker-orange shade, dashed border and pattern, no red hue shift); category blocks get the same stronger tinted background. One-time compact repack removes interior packing holes, top rows fill first.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "\u2705"
+  },
+  {
+   "date": "2026-12-16",
    "title": "Printer Live v27: Copy queue for grokbot",
    "project": "printer-live",
    "tags": [
