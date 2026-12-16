@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v136 -->
+  <!-- build: habit-journal-v137 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4198,6 +4198,22 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .daily-cat-bubble .daily-cat-head,#panelBento .daily-cat-bubble .daily-cat-head{position:relative;z-index:3}
 #panelToday .daily-cat-bubble .daily-cat-tiles,#panelBento .daily-cat-bubble .daily-cat-tiles{position:relative;z-index:2}
 #panelToday .grid-cat-bubble .daily-cat-head{position:absolute;z-index:3}
+/* v137: the bubble box is only a coordinate frame. Empty cells of an L are
+   not a rectangle — they must not catch taps or paint over a neighbor. */
+#panelToday .grid-cat-bubble{pointer-events:none;overflow:visible}
+#panelToday .grid-cat-bubble .daily-strip-tile,
+#panelToday .grid-cat-bubble .daily-cat-head,
+#panelToday .grid-cat-bubble .cat-width-handle{pointer-events:auto}
+#panelToday .today-grid.bubbles.arranging[data-arrange-scope="categories"] .grid-cat-bubble,
+#panelToday .today-grid.bubbles.arranging[data-arrange-scope="categories"] .daily-strip-tile{touch-action:none}
+#panelToday .grid-cat-bubble.piece-moving{z-index:7}
+#panelToday .grid-cat-bubble.piece-bad{outline:2px solid #ef4444;outline-offset:-2px}
+/* v137: v136 set every .daily-cat-bubble to position:relative (Daily strip).
+   Grid bubbles share that class, so the later rule put them back in normal
+   flow and an L's notch landed rows below the piece. Absolute wins here. */
+#panelToday .today-grid.bubbles>.grid-cat-bubble.daily-cat-bubble{position:absolute;padding:0;flex:none;max-width:none}
+#panelToday .today-arrange-bar{flex-wrap:wrap;row-gap:3px}
+#panelToday .today-arrange-bar .arrange-hint{flex:1 1 100%;margin-right:0;white-space:normal;line-height:1.25}
 </style>
 </head>
 <body class="habit-journal">
@@ -4510,7 +4526,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v136 · Dec 16, 2026";
+  let habitJournalVersionText = "v137 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9128,9 +9144,103 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     }
     items.forEach(function(it){lay.tiles[it.id]={x:it.x,y:it.y};});
     if(items.length){lay.packV123=true;lay.packV126=true;lay.packSig=sig;}
+    items.changed = !!(bad.length || forcePack);
     return items;
   }
   function snapCatCols(px,pitch,count,n){return Math.max(1,Math.min(5,n||5,count||5,Math.round(px/pitch)));}
+  function gridPitches(grid){
+    const n = squaresAcross();
+    const gr = grid.getBoundingClientRect();
+    const unit = grid.querySelector(".today-cell-wrap");
+    const tile = unit ? unit.getBoundingClientRect().width : gr.width / n;
+    return { gr: gr, n: n, pitchX: tile + 6, pitchY: tile + 37 };
+  }
+  function readGridItems(grid){
+    const items = [];
+    grid.querySelectorAll(".grid-cat-bubble").forEach(function(bubble){
+      const cat = String(bubble.getAttribute("data-grid-cat") || "").toLowerCase();
+      bubble.querySelectorAll(".daily-strip-tile").forEach(function(tile){
+        const x = parseInt(tile.getAttribute("data-gx"), 10);
+        const y = parseInt(tile.getAttribute("data-gy"), 10);
+        if (!isFinite(x) || !isFinite(y)) return;
+        items.push({ id: tile.getAttribute("data-habit-card"), cat: cat, x: x, y: y });
+      });
+    });
+    return items;
+  }
+  function seedBubbleTiles(openCats){
+    const n = squaresAcross();
+    const lay = todayLayout();
+    if (!lay.tiles) lay.tiles = {};
+    const prefs = openCats.map(function(c){
+      const w = lay.widths[String(c.id).toLowerCase()];
+      return typeof w === "number" ? w : 0;
+    });
+    const placements = packBubbles(openCats.map(function(c){ return c.habits.length; }), n, prefs);
+    openCats.forEach(function(cat, i){
+      const place = placements[i];
+      const local = bubbleCells(cat.habits.length, place.cols);
+      orderedCatHabits(cat).forEach(function(h, j){
+        const c = local[j];
+        if (!c) return;
+        lay.tiles[h.id] = { x: place.x + c.x, y: place.y + c.y };
+      });
+    });
+    const ids = [];
+    openCats.forEach(function(c){ c.habits.forEach(function(h){ ids.push(h.id); }); });
+    lay.packV123 = true;
+    lay.packV126 = true;
+    lay.packSig = ids.slice().sort().join(",");
+  }
+  function reshapeCatWidth(catId, cols){
+    const key = String(catId).toLowerCase();
+    const lay = todayLayout();
+    if (!lay.widths) lay.widths = {};
+    if (!lay.tiles) lay.tiles = {};
+    const n = squaresAcross();
+    const habits = getTodayHabitsForCategory(catId);
+    const count = habits.length || 1;
+    cols = Math.max(1, Math.min(5, n, count, cols));
+    lay.widths[key] = cols;
+    const cells = bubbleCells(Math.max(habits.length, 1), cols);
+    const mine = habits.map(function(h){ return lay.tiles[h.id]; }).filter(Boolean);
+    const bb = mine.length ? polyBBox(mine) : { x0: 0, y0: 0 };
+    const mineIds = {};
+    habits.forEach(function(h){ mineIds[h.id] = 1; });
+    const others = {};
+    Object.keys(lay.tiles).forEach(function(id){
+      if (mineIds[id]) return;
+      const t = lay.tiles[id];
+      if (t) others[polyKey(t.x, t.y)] = 1;
+    });
+    const span = cells.reduce(function(m, c){ return Math.max(m, c.x); }, 0) + 1;
+    function fits(ox, oy){
+      const seen = {};
+      for (let i = 0; i < cells.length; i++) {
+        const x = ox + cells[i].x, y = oy + cells[i].y, k = polyKey(x, y);
+        if (x < 0 || x >= n || y < 0 || others[k] || seen[k]) return false;
+        seen[k] = 1;
+      }
+      return true;
+    }
+    let spot = fits(bb.x0, bb.y0) ? { x: bb.x0, y: bb.y0 } : null;
+    for (let y = 0; y < 60 && !spot; y++)
+      for (let x = 0; x + span <= n && !spot; x++)
+        if (fits(x, y)) spot = { x: x, y: y };
+    if (!spot) { toast("No open squares for that width"); renderTodayLike(); return; }
+    const ordered = habits.slice().sort(function(a, b){
+      const ta = lay.tiles[a.id] || { x: 99, y: 99 }, tb = lay.tiles[b.id] || { x: 99, y: 99 };
+      return ta.y - tb.y || ta.x - tb.x;
+    });
+    ordered.forEach(function(h, j){
+      lay.tiles[h.id] = { x: spot.x + cells[j].x, y: spot.y + cells[j].y };
+    });
+    if (!lay.habitOrder) lay.habitOrder = {};
+    lay.habitOrder[key] = ordered.map(function(h){ return h.id; });
+    save();
+    renderTodayLike();
+    toast(cols + " column" + (cols > 1 ? "s" : ""));
+  }
   function bindArrangeDrag(root) {
     if (!todayArrangeMode) return;
     const grid = root.querySelector(".today-grid.bubbles.arranging");
@@ -9152,83 +9262,90 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           bubble.setAttribute("data-width-preview",cols);handle.setAttribute("aria-valuenow",cols);}
         function wUp(ev){document.removeEventListener("pointermove",wMove);document.removeEventListener("pointerup",wUp);
           document.removeEventListener("pointercancel",wUp);badge.remove();
-          const lay=todayLayout();if(!lay.widths)lay.widths={};
-          lay.widths[String(bubble.getAttribute("data-grid-cat")).toLowerCase()]=cols;
-          save();renderTodayLike();toast(cols+" column"+(cols>1?"s":""));}
+          reshapeCatWidth(bubble.getAttribute("data-grid-cat"), cols);}
         document.addEventListener("pointermove",wMove,{passive:false});
         document.addEventListener("pointerup",wUp);document.addEventListener("pointercancel",wUp);
         wMove(e);return;
       }
       const tile = scope === "within" ? e.target.closest(".daily-strip-tile") : null;
-      const head = scope === "categories" ? e.target.closest(".daily-cat-head") : null;
       if (scope === "within" && !tile) return;
-      if (scope === "categories" && !head) return;
+      if (scope === "within" && tile.closest(".grid-cat-bubble") !== bubble) return;
       e.preventDefault(); e.stopPropagation();
-      const src = tile || bubble;
-      src.classList.add("bubble-drag-src");
+      const pitches = gridPitches(grid);
+      const items = readGridItems(grid);
+      const cat = String(bubble.getAttribute("data-grid-cat") || "").toLowerCase();
+      const startX = e.clientX, startY = e.clientY;
+      let dx = 0, dy = 0, valid = true, gx = 0, gy = 0, mode = "stay";
       const ghost = document.createElement("div");
       ghost.className = "bubble-ghost"; ghost.setAttribute("data-bubble-ghost", "1");
-      grid.appendChild(ghost);
-      const startX = e.clientX, startY = e.clientY;
-      let target = null, valid = false;
-      function at(ev, sel) {
-        let hit = null;
-        grid.querySelectorAll(sel).forEach(function (el) {
-          const r = el.getBoundingClientRect();
-          if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) hit = el;
-        });
-        return hit;
+      if (scope === "within") grid.appendChild(ghost);
+      else bubble.classList.add("piece-moving");
+      function cellOf(ev) {
+        return {
+          x: Math.floor((ev.clientX - pitches.gr.left) / pitches.pitchX),
+          y: Math.floor((ev.clientY - pitches.gr.top) / pitches.pitchY)
+        };
       }
+      const origin = cellOf(e);
       function onMove(ev) {
         ev.preventDefault();
-        grid.querySelectorAll(".bubble-drop-target,.bubble-drop-bad").forEach(function (el) {
-          el.classList.remove("bubble-drop-target", "bubble-drop-bad"); });
-        target = scope === "within" ? at(ev, ".daily-strip-tile") : at(ev, ".grid-cat-bubble");
-        valid = !!target && target !== src &&
-          (scope === "categories" || target.closest(".grid-cat-bubble") === bubble);
-        if (target && target !== src) {
-          target.classList.add(valid ? "bubble-drop-target" : "bubble-drop-bad");
-          target.setAttribute("data-drop-valid", valid ? "1" : "0");
+        const now = cellOf(ev);
+        if (scope === "categories") {
+          dx = now.x - origin.x; dy = now.y - origin.y;
+          valid = !dx && !dy ? true : polyCatMoveValid(items, cat, dx, dy, pitches.n);
+          bubble.style.transform = "translate(" + (dx * pitches.pitchX) + "px," + (dy * pitches.pitchY) + "px)";
+          bubble.classList.toggle("piece-bad", !valid);
+        } else {
+          gx = Math.max(0, Math.min(pitches.n - 1, now.x));
+          gy = Math.max(0, now.y);
+          const me = items.filter(function(i){ return i.id === tile.getAttribute("data-habit-card"); })[0];
+          const occ = items.filter(function(i){ return i.x === gx && i.y === gy && i.id !== (me && me.id); })[0];
+          if (!me || (me.x === gx && me.y === gy)) { mode = "stay"; valid = true; }
+          else if (occ && occ.cat === me.cat) { mode = "swap"; valid = true; }
+          else if (occ) { mode = "move"; valid = false; }
+          else { mode = "move"; valid = polyMoveValid(items, me.id, gx, gy, me.cat, pitches.n); }
+          ghost.style.left = (gx * pitches.pitchX) + "px";
+          ghost.style.top = (gy * pitches.pitchY) + "px";
+          ghost.style.width = pitches.pitchX + "px";
+          ghost.style.height = pitches.pitchY + "px";
+          ghost.classList.toggle("bad", !valid);
         }
-        grid.setAttribute("data-drop-valid", valid ? "1" : "0");
-        const gr = grid.getBoundingClientRect(), n = squaresAcross();
-        const pitchX = gr.width / n;
-        const pitchY = pitchX * 1.18;
-        const gx = Math.max(0, Math.min(n - 1, Math.floor((ev.clientX - gr.left) / pitchX)));
-        const gy = Math.max(0, Math.floor((ev.clientY - gr.top) / pitchY));
-        ghost.style.left = (gx * pitchX) + "px"; ghost.style.top = (gy * pitchY) + "px";
-        ghost.style.width = pitchX + "px"; ghost.style.height = pitchY + "px";
-        ghost.setAttribute("data-ghost-cell", gx + "," + gy);
-        ghost.classList.toggle("bad", !valid);
       }
       function onUp(ev) {
         document.removeEventListener("pointermove", onMove);
         document.removeEventListener("pointerup", onUp);
         document.removeEventListener("pointercancel", onUp);
-        src.classList.remove("bubble-drag-src");
-        ghost.remove();
-        if (Math.abs(ev.clientX - startX) < 4 && Math.abs(ev.clientY - startY) < 4) { renderTodayLike(); return; }
-        if (!valid || !target) {
-          if (scope === "within") toast("Drag stays in its category — change category in habit settings");
-          renderTodayLike(); return;
-        }
+        if (ghost.parentNode) ghost.remove();
+        bubble.classList.remove("piece-moving", "piece-bad");
+        bubble.style.transform = "";
+        if (Math.abs(ev.clientX - startX) < 4 && Math.abs(ev.clientY - startY) < 4) return;
         const lay = todayLayout();
-        if (scope === "within") {
-          const key = String(bubble.getAttribute("data-grid-cat")).toLowerCase();
-          const ids = Array.prototype.map.call(bubble.querySelectorAll(".daily-strip-tile"),
-            function (t) { return t.getAttribute("data-habit-card"); });
-          const from = ids.indexOf(tile.getAttribute("data-habit-card"));
-          const to = ids.indexOf(target.getAttribute("data-habit-card"));
-          ids.splice(from, 1); ids.splice(to, 0, tile.getAttribute("data-habit-card"));
-          if (!lay.habitOrder) lay.habitOrder = {};
-          lay.habitOrder[key] = ids; // category unchanged (settings only)
+        if (!lay.tiles) lay.tiles = {};
+        if (scope === "categories") {
+          if (!dx && !dy) return;
+          if (!valid) { toast("That spot is taken — the category stays one piece"); return; }
+          items.forEach(function(it){
+            if (it.cat !== cat) return;
+            lay.tiles[it.id] = { x: it.x + dx, y: it.y + dy };
+          });
         } else {
-          const ids = Array.prototype.map.call(grid.querySelectorAll(".grid-cat-bubble"),
-            function (b) { return String(b.getAttribute("data-grid-cat")).toLowerCase(); });
-          const from = ids.indexOf(String(bubble.getAttribute("data-grid-cat")).toLowerCase());
-          const to = ids.indexOf(String(target.getAttribute("data-grid-cat")).toLowerCase());
-          ids.splice(from, 1); ids.splice(to, 0, String(bubble.getAttribute("data-grid-cat")).toLowerCase());
-          lay.order = ids.concat((lay.order || []).filter(function (x) { return ids.indexOf(x) < 0; }));
+          const id = tile.getAttribute("data-habit-card");
+          const me = items.filter(function(i){ return i.id === id; })[0];
+          if (!me || mode === "stay") return;
+          if (!valid) { toast("Drop it on an empty square that still touches this category"); return; }
+          if (mode === "swap") {
+            const occ = items.filter(function(i){ return i.x === gx && i.y === gy && i.id !== id; })[0];
+            lay.tiles[id] = { x: occ.x, y: occ.y };
+            lay.tiles[occ.id] = { x: me.x, y: me.y };
+          } else {
+            lay.tiles[id] = { x: gx, y: gy };
+          }
+          const ids = items.filter(function(i){ return i.cat === me.cat; }).map(function(i){
+            return i.id === id ? { id: id, x: lay.tiles[id].x, y: lay.tiles[id].y }
+              : { id: i.id, x: (lay.tiles[i.id] || i).x, y: (lay.tiles[i.id] || i).y };
+          }).sort(function(a, b){ return a.y - b.y || a.x - b.x; }).map(function(i){ return i.id; });
+          if (!lay.habitOrder) lay.habitOrder = {};
+          lay.habitOrder[me.cat] = ids;
         }
         save(); renderTodayLike();
       }
@@ -9334,8 +9451,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
   }
 
-  function renderTodayTileHtml(habit, parts, viewingToday, extraCls, accent) {
+  function renderTodayTileHtml(habit, parts, viewingToday, extraCls, accent, extraAttr) {
     let html = '<div class="today-tile' + (extraCls || "") + '" data-habit-card="' + escapeHtml(habit.id) + '"' +
+      (extraAttr || "") +
       (accent ? ' style="--strip-accent:' + accent + '"' : "") + ">";
     html += '<div class="today-cell-wrap">';
     html += renderTodayCellButton(habit, parts.y, parts.m, parts.d, true);
@@ -9580,29 +9698,31 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     out.totalBottom=placed.reduce(function(m,p){return Math.max(m,p.bottom);},0);
     return out;
   }
-  function catGridBubbleHtml(cat,habits,parts,viewingToday,cst,place){
+  function catGridBubbleHtml(cat,parts,viewingToday,cst,shape){
+    const habits=shape.cells.map(function(c){return c.habit;});
     const logged=habits.filter(function(h){return isCellFilled(h,getCellValue(cellKey(h.id,parts.y,parts.m,parts.d)));}).length;
     const total=habits.filter(function(h){return !isNaDay(h,parts.y,parts.m,parts.d);}).length;
-    const cells=bubbleCells(habits.length,place.cols);
+    const cells=shape.cells.map(function(c){return {x:c.x,y:c.y};});
+    const head=shape.cells.filter(function(c){return c.y===0;}).sort(function(a,b){return a.x-b.x;})[0]||shape.cells[0];
     let html='<div class="daily-cat-bubble grid-cat-bubble" data-grid-cat="'+escapeHtml(cat.id)+
       '" data-cat-section="'+escapeHtml(cat.id)+'" data-cat-bubble="1" data-cat-variant="'+cst.variant+
-      '" data-cat-accent="'+cst.accent+'" data-bubble-cols="'+place.cols+'" data-bubble-x="'+place.x+
-      '" data-bubble-y="'+place.y+'" data-cat-border="'+(cst.border||"solid")+'" data-cat-bg="'+(cst.bg||"solid")+
-      '" style="left:calc('+place.x+'*var(--pitch-x));top:calc('+place.y+'*var(--pitch-y));'+
-      'width:calc('+place.cols+'*var(--pitch-x));height:calc('+place.rows+'*var(--pitch-y))">';
-    html+=catOutlineSvg(cells,place.cols,place.rows,cst,"g-"+cat.id);
-    html+='<div class="daily-cat-head" data-cat-drag="'+escapeHtml(cat.id)+'">'+
+      '" data-cat-accent="'+cst.accent+'" data-bubble-cols="'+shape.cols+'" data-bubble-x="'+shape.x+
+      '" data-bubble-y="'+shape.y+'" data-cat-border="'+(cst.border||"solid")+'" data-cat-bg="'+(cst.bg||"solid")+
+      '" style="left:calc('+shape.x+'*var(--pitch-x));top:calc('+shape.y+'*var(--pitch-y));'+
+      'width:calc('+shape.cols+'*var(--pitch-x));height:calc('+shape.rows+'*var(--pitch-y))">';
+    html+=catOutlineSvg(cells,shape.cols,shape.rows,cst,"g-"+cat.id);
+    html+='<div class="daily-cat-head" data-cat-drag="'+escapeHtml(cat.id)+'" style="left:calc('+head.x+'*var(--pitch-x) + 3px);right:auto;width:max-content">'+
       '<button type="button" class="today-cat-toggle" data-today-cat-toggle="'+escapeHtml(cat.id)+
       '" aria-expanded="true" aria-label="Collapse '+escapeHtml(cat.label)+'">'+
       '<span class="today-cat-chip" data-cat-chip="'+escapeHtml(cat.id)+
       '" title="Tap or press and hold to edit category style" style="background:'+cst.accent+'">'+escapeHtml(cat.label)+'</span></button>'+
       '<span class="daily-cat-count">'+logged+"/"+total+"</span></div>";
-    habits.forEach(function(habit,i){
-      const c=cells[i];
+    shape.cells.forEach(function(c){
       html+='<div class="grid-tile-pos" style="position:absolute;left:calc('+c.x+'*var(--pitch-x) + 3px);top:calc('+c.y+'*var(--pitch-y) + '+(HEAD_BAND_PX+3)+'px)">'+
-        renderTodayTileHtml(habit,parts,viewingToday," daily-strip-tile",cst.accent)+"</div>";
+        renderTodayTileHtml(c.habit,parts,viewingToday," daily-strip-tile",cst.accent,
+          ' data-gx="'+c.gx+'" data-gy="'+c.gy+'"')+"</div>";
     });
-    html+='<div class="cat-width-handle" data-cat-width-handle="'+escapeHtml(cat.id)+'" data-cat-count="'+habits.length+'" role="slider" aria-label="Drag to set '+escapeHtml(cat.label)+' width 1 to 5 columns" aria-valuemin="1" aria-valuemax="5" aria-valuenow="'+place.cols+'"></div>';
+    html+='<div class="cat-width-handle" data-cat-width-handle="'+escapeHtml(cat.id)+'" data-cat-count="'+habits.length+'" role="slider" aria-label="Drag to set '+escapeHtml(cat.label)+' width 1 to 5 columns" aria-valuemin="1" aria-valuemax="5" aria-valuenow="'+shape.cols+'"></div>';
     return html+"</div>";
   }
   const CAT_STYLE_PRESETS=["#f97316","#14b8a6","#ec4899","#8b7cf7","#38bdf8","#facc15","#4ade80","#f87171","#94a3b8","#e879f9"];
@@ -9662,6 +9782,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     root.querySelectorAll("[data-cat-chip]").forEach(function(chip){
       let timer=null,fired=false,sx=0,sy=0;
       chip.addEventListener("pointerdown",function(e){
+        if (todayArrangeMode) return;
         fired=false;sx=e.clientX;sy=e.clientY;
         try{chip.setPointerCapture(e.pointerId);}catch(err){}
         if(timer)clearTimeout(timer);
@@ -9675,6 +9796,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       });
       chip.addEventListener("click",function(e){
         e.preventDefault();e.stopPropagation();
+        if (todayArrangeMode) return;
         if(!fired)openCategoryStyleEditor(chip.getAttribute("data-cat-chip"));
         fired=false;
       },true);
@@ -9772,7 +9894,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       return getTodayHabitsForCategory(cat.id).length;
     }));
     let gridHtml = '<div class="today-arrange-bar">' +
-      (todayArrangeMode ? '<span class="arrange-hint">' + (todayArrangeScope === "categories" ? "Drag headers · drag ↔ edge = width 1–5" : "Drag tiles · drag ↔ edge = width 1–5") + '</span>' +
+      (todayArrangeMode ? '<span class="arrange-hint">' + (todayArrangeScope === "categories" ? "Drag a category — it moves as one piece" : "Drag a tile to a touching empty square · edge sets width") + '</span>' +
         '<button type="button" class="arrange-scope-btn" data-arrange-scope="within" aria-pressed="' + (todayArrangeScope === "within") + '">Within category</button>' +
         '<button type="button" class="arrange-scope-btn" data-arrange-scope="categories" aria-pressed="' + (todayArrangeScope === "categories") + '">Categories</button>' +
         '<span class="daily-strip-hint">Squares</span>' + squaresAcrossHtml() +
@@ -9785,15 +9907,31 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       const entry={id:cat.id,label:cat.label,habits:habits};
       if(todayLayout().collapsed[String(cat.id).toLowerCase()])collapsedCats.push(entry);else openCats.push(entry);
     });
-    const n=squaresAcross();
     const catStyles=distinctCategoryStyles(visibleCats);
-    const placements=packBubbles(openCats.map(function(c){return c.habits.length;}), n,
-      openCats.map(function(c){const w=todayLayout().widths[String(c.id).toLowerCase()];return typeof w==="number"?w:0;}));
+    if (openCats.length && openCats.every(function(cat){
+      return cat.habits.every(function(h){ return !(todayLayout().tiles || {})[h.id]; });
+    })) { seedBubbleTiles(openCats); save(); }
+    const items=openCats.length ? ensurePolyCoords(openCats) : [];
+    if (items.changed) save();
+    let maxY=0;
+    items.forEach(function(it){ if (it.y + 1 > maxY) maxY = it.y + 1; });
+    const byCat={};
+    items.forEach(function(it){ (byCat[it.cat]=byCat[it.cat]||[]).push(it); });
     gridHtml += '<div class="today-grid bubbles' + (todayArrangeMode ? " arranging" : "") +
-      '" data-arrange-scope="' + todayArrangeScope + '" style="height:calc(' + (placements.totalBottom||0) + '*var(--pitch-y))">';
-    openCats.forEach(function(cat,ci){
-      const cst=catStyles[String(cat.id).toLowerCase()]||{accent:categoryAccentColor(cat.id),variant:0,border:"solid",width:2,bg:"solid",opacity:0.12};
-      gridHtml += catGridBubbleHtml(cat, orderedCatHabits(cat), parts, viewingToday, cst, placements[ci]);
+      '" data-arrange-scope="' + todayArrangeScope + '" style="height:calc(' + maxY + '*var(--pitch-y))">';
+    openCats.forEach(function(cat){
+      const key=String(cat.id).toLowerCase();
+      const mine=byCat[key]||[];
+      if (!mine.length) return;
+      const bb=polyBBox(mine);
+      const habitById={};
+      cat.habits.forEach(function(h){ habitById[h.id]=h; });
+      const cells=mine.slice().sort(function(a,b){ return a.y-b.y||a.x-b.x; }).map(function(it){
+        return { habit: habitById[it.id], x: it.x-bb.x0, y: it.y-bb.y0, gx: it.x, gy: it.y };
+      }).filter(function(c){ return c.habit; });
+      if (!cells.length) return;
+      const cst=catStyles[key]||{accent:categoryAccentColor(cat.id),variant:0,border:"solid",width:2,bg:"solid",opacity:0.12};
+      gridHtml += catGridBubbleHtml(cat, parts, viewingToday, cst, { x: bb.x0, y: bb.y0, cols: bb.w, rows: bb.h, cells: cells });
     });
     gridHtml += "</div>";
     collapsedCats.forEach(function(cat){
