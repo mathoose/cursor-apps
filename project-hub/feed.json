@@ -3,6 +3,32 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "title": "Project Hub v6: inline SVG icons + desktop layout",
+   "project": "project-hub",
+   "tags": [
+    "app",
+    "project-hub"
+   ],
+   "status": "v6",
+   "summary": "All feed/project icons are crisp inline SVG per app (no emoji or raster app-icon.png), scaling phone to desktop. Desktop: max-width 1280, 2-column grid at 900px, 3-column at 1280px, larger cards/icons; phone stays tight. SVG-for-all-apps rule added to repo AGENTS.md.",
+   "link": "https://mathoose.github.io/cursor-apps/project-hub/",
+   "icon": "svg:project-hub"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Mathoose Modeler v6: inline SVG project previews + desktop layout",
+   "project": "mathoose-modeler",
+   "tags": [
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v6",
+   "summary": "Project cards/detail use per-project inline SVG previews (drawer grid, printer, spool, target) instead of emoji; favorite is SVG. Desktop: max-width 1280, 3-column larger cards, side panel; phone stays tight 2-column.",
+   "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/",
+   "icon": "svg:mathoose-modeler"
+  },
+  {
+   "date": "2026-12-16",
    "title": "Drawer Builder v5: height first, compact controls, popular bins",
    "project": "mathoose-modeler",
    "tags": [

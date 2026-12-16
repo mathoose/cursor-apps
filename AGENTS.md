@@ -163,3 +163,5 @@ the main list (app files it under collapsed Audiobook not available). Hoopla lin
 be `https://www.hoopladigital.com/title/<id>` (universal link, opens the
 app) — never `/search` (opens browser) or `hoopla://`. Full rules:
 `guest-books/DAILY-UPDATE.md`.
+## SVG images + desktop (Mattheus, 2026-12-16)
+Icons, previews and diagrams in every app are inline SVG (scalable, crisp phone→desktop) — no emoji icons, no raster icon/preview images; raster only for real photos. Every app gets a responsive desktop layout (max-width container, multi-column/larger cards ≥900px) as well as tight phone layout, tested at 320/390px and 1280px with no overlap.
