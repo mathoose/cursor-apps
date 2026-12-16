@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v132 -->
+  <!-- build: habit-journal-v133 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4174,6 +4174,17 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 .habit-edit-spark{height:24px}
 .habit-hide-btn{min-height:34px}
 @media(min-width:900px){.habit-edit-panel{max-width:640px}}
+
+/* v133: ONE global column pitch everywhere; width edge-drag snap 1-5 */
+#panelToday,#panelBento{--pitch-x:calc(var(--tile-unit) + 6px);--pitch-y:calc(var(--tile-unit) + 22px)}
+#panelToday .daily-cat-bubble,#panelBento .daily-cat-bubble{padding:3px}
+#panelToday .daily-cat-tiles,#panelBento .daily-cat-tiles{gap:6px}
+#panelToday .daily-strip-scroll,#panelBento .daily-strip-scroll{gap:0;padding:0}
+.today-cat-chip[data-cat-chip]{touch-action:none;cursor:pointer}
+#panelToday .cat-width-handle{position:absolute;right:-7px;top:0;bottom:0;width:14px;z-index:8;cursor:ew-resize;touch-action:none;display:none}
+#panelToday .cat-width-handle::after{content:"↔";position:absolute;right:0;top:50%;transform:translateY(-50%);background:#ffd34d;color:#111827;font-size:.65rem;font-weight:900;padding:2px 1px;border-radius:3px}
+#panelToday .today-grid.bubbles.arranging .cat-width-handle{display:block}
+#panelToday .cat-width-badge{position:absolute;right:8px;top:18px;z-index:9;background:#ffd34d;color:#111827;font-weight:900;font-size:.7rem;padding:2px 6px;border-radius:4px;pointer-events:none}
 </style>
 </head>
 <body class="habit-journal">
@@ -4486,7 +4497,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v132 · Dec 16, 2026";
+  let habitJournalVersionText = "v133 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9093,6 +9104,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     if(items.length){lay.packV123=true;lay.packV126=true;lay.packSig=sig;}
     return items;
   }
+  function snapCatCols(px,pitch,count,n){return Math.max(1,Math.min(5,n||5,count||5,Math.round(px/pitch)));}
   function bindArrangeDrag(root) {
     if (!todayArrangeMode) return;
     const grid = root.querySelector(".today-grid.bubbles.arranging");
@@ -9102,6 +9114,25 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       const scope = grid.getAttribute("data-arrange-scope") || "within";
       const bubble = e.target.closest(".grid-cat-bubble");
       if (!bubble) return;
+      const handle=e.target.closest("[data-cat-width-handle]");
+      if(handle){
+        e.preventDefault();e.stopPropagation();
+        const gridR=grid.getBoundingClientRect(),pitch=gridR.width/squaresAcross();
+        const bubR=bubble.getBoundingClientRect(),count=parseInt(handle.getAttribute("data-cat-count"),10)||1;
+        const badge=document.createElement("div");badge.className="cat-width-badge";bubble.appendChild(badge);
+        let cols=parseInt(bubble.getAttribute("data-bubble-cols"),10)||1;
+        function wMove(ev){cols=snapCatCols(ev.clientX-bubR.left,pitch,count,squaresAcross());
+          bubble.style.width="calc("+cols+"*var(--pitch-x))";badge.textContent=cols+" col";
+          bubble.setAttribute("data-width-preview",cols);handle.setAttribute("aria-valuenow",cols);}
+        function wUp(ev){document.removeEventListener("pointermove",wMove);document.removeEventListener("pointerup",wUp);
+          document.removeEventListener("pointercancel",wUp);badge.remove();
+          const lay=todayLayout();if(!lay.widths)lay.widths={};
+          lay.widths[String(bubble.getAttribute("data-grid-cat")).toLowerCase()]=cols;
+          save();renderTodayLike();toast(cols+" column"+(cols>1?"s":""));}
+        document.addEventListener("pointermove",wMove,{passive:false});
+        document.addEventListener("pointerup",wUp);document.addEventListener("pointercancel",wUp);
+        wMove(e);return;
+      }
       const tile = scope === "within" ? e.target.closest(".daily-strip-tile") : null;
       const head = scope === "categories" ? e.target.closest(".daily-cat-head") : null;
       if (scope === "within" && !tile) return;
@@ -9307,8 +9338,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       const v = raw.widths[id];
       // migrate v103 half/full -> tile-columns; v105 stores 1-6
       if (v === "half") out.widths[String(id).toLowerCase()] = 3;
-      else if (v === "full") out.widths[String(id).toLowerCase()] = 6;
-      else if (typeof v === "number" && v >= 1 && v <= 7) out.widths[String(id).toLowerCase()] = Math.round(v);
+      else if (v === "full") out.widths[String(id).toLowerCase()] = 5;
+      else if (typeof v === "number" && v >= 1) out.widths[String(id).toLowerCase()] = Math.min(5, Math.round(v));
     });
     if (raw.collapsed && typeof raw.collapsed === "object") Object.keys(raw.collapsed).forEach(function (id) {
       if (raw.collapsed[id]) out.collapsed[String(id).toLowerCase()] = true;
@@ -9414,7 +9445,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const placed=[],out=[];
     counts.forEach(function(count,i){
       let best=null;
-      for(let cols=1;cols<=Math.min(n,count);cols++){ if(prefs&&prefs[i]&&cols!==Math.min(n,prefs[i]))continue;
+      for(let cols=1;cols<=Math.min(5,n,count);cols++){ if(prefs&&prefs[i]&&cols!==Math.min(n,prefs[i]))continue;
         const ys=[0];placed.forEach(function(p){ys.push(p.bottom);ys.push(p.y+BUBBLE_HEAD);});
         for(let x=0;x+cols<=n;x++)for(const y of ys){
           const cand=bubbleRects(count,cols,x,y);
@@ -9424,7 +9455,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         }
       }
       if(!best){const y=placed.reduce(function(m,p){return Math.max(m,p.bottom);},0);
-        const cols=Math.min(n,count),cand=bubbleRects(count,cols,0,y);
+        const cols=Math.min(5,n,count),cand=bubbleRects(count,cols,0,y);
         best={cols:cols,x:0,y:y,rows:cand.rows,rects:cand.rects,bottom:cand.bottom};}
       placed.push(best);out.push(best);
     });
@@ -9458,13 +9489,14 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '<button type="button" class="today-cat-toggle" data-today-cat-toggle="'+escapeHtml(cat.id)+
       '" aria-expanded="true" aria-label="Collapse '+escapeHtml(cat.label)+'">'+
       '<span class="today-cat-chip" data-cat-chip="'+escapeHtml(cat.id)+
-      '" title="Press and hold to edit category style" style="background:'+cst.accent+'">'+escapeHtml(cat.label)+'</span></button>'+
+      '" title="Tap or press and hold to edit category style" style="background:'+cst.accent+'">'+escapeHtml(cat.label)+'</span></button>'+
       '<span class="daily-cat-count">'+logged+"/"+total+"</span></div>";
     habits.forEach(function(habit,i){
       const c=cells[i];
       html+='<div class="grid-tile-pos" style="position:absolute;left:calc('+c.x+'*var(--pitch-x) + 3px);top:calc('+(BUBBLE_HEAD+c.y)+'*var(--pitch-y) + 3px)">'+
         renderTodayTileHtml(habit,parts,viewingToday," daily-strip-tile",cst.accent)+"</div>";
     });
+    html+='<div class="cat-width-handle" data-cat-width-handle="'+escapeHtml(cat.id)+'" data-cat-count="'+habits.length+'" role="slider" aria-label="Drag to set '+escapeHtml(cat.label)+' width 1 to 5 columns" aria-valuemin="1" aria-valuemax="5" aria-valuenow="'+place.cols+'"></div>';
     return html+"</div>";
   }
   const CAT_STYLE_PRESETS=["#f97316","#14b8a6","#ec4899","#8b7cf7","#38bdf8","#facc15","#4ade80","#f87171","#94a3b8","#e879f9"];
@@ -9520,15 +9552,24 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   function closeCategoryStyleEditor(){const el=document.getElementById("catStyleSheet");if(el)el.remove();}
   function bindCategoryStyleHold(root){
     root.querySelectorAll("[data-cat-chip]").forEach(function(chip){
-      let timer=null,fired=false;
+      let timer=null,fired=false,sx=0,sy=0;
       chip.addEventListener("pointerdown",function(e){
+        fired=false;sx=e.clientX;sy=e.clientY;
+        try{chip.setPointerCapture(e.pointerId);}catch(err){}
+        if(timer)clearTimeout(timer);
+        timer=setTimeout(function(){fired=true;openCategoryStyleEditor(chip.getAttribute("data-cat-chip"));},400);
+      });
+      chip.addEventListener("pointermove",function(e){
+        if(timer&&Math.hypot(e.clientX-sx,e.clientY-sy)>12){clearTimeout(timer);timer=null;}
+      });
+      ["pointerup","pointercancel"].forEach(function(ev){
+        chip.addEventListener(ev,function(){if(timer){clearTimeout(timer);timer=null;}});
+      });
+      chip.addEventListener("click",function(e){
+        e.preventDefault();e.stopPropagation();
+        if(!fired)openCategoryStyleEditor(chip.getAttribute("data-cat-chip"));
         fired=false;
-        timer=setTimeout(function(){fired=true;openCategoryStyleEditor(chip.getAttribute("data-cat-chip"));},450);
-      });
-      ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
-        chip.addEventListener(ev,function(){if(timer)clearTimeout(timer);});
-      });
-      chip.addEventListener("click",function(e){if(fired){e.preventDefault();e.stopPropagation();fired=false;}},true);
+      },true);
       chip.addEventListener("contextmenu",function(e){e.preventDefault();});
     });
   }
@@ -9537,7 +9578,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const logged = habits.filter(function (h) {
       return isCellFilled(h, getCellValue(cellKey(h.id, parts.y, parts.m, parts.d))); }).length;
     const total = habits.filter(function (h) { return !isNaDay(h, parts.y, parts.m, parts.d); }).length;
-    const chip = '<span class="today-cat-chip" data-cat-chip="' + escapeHtml(cat.id) + '" title="Press and hold to edit category style" style="background:' + cst.accent + '">' + escapeHtml(cat.label) + "</span>";
+    const chip = '<span class="today-cat-chip" data-cat-chip="' + escapeHtml(cat.id) + '" title="Tap or press and hold to edit category style" style="background:' + cst.accent + '">' + escapeHtml(cat.label) + "</span>";
     const head = mode === "grid"
       ? '<button type="button" class="today-cat-toggle" data-today-cat-toggle="' + escapeHtml(cat.id) +
         '" aria-expanded="true" aria-label="Collapse ' + escapeHtml(cat.label) + '">' + chip + "</button>"
@@ -9548,7 +9589,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       ' data-cat-bubble="1" data-cat-variant="' + cst.variant + '" data-cat-accent="' + cst.accent +
       '" data-daily-cols="' + cols + '" data-bubble-cols="' + cols + '" data-cat-border="' + (cst.border||"solid") +
       '" data-cat-bg="' + (cst.bg||"solid") + '" style="--daily-cols:' + cols + ';width:calc(' + cols +
-      ' * var(--tile-unit) + ' + (cols - 1) * 3 + 'px + 8px);background-color:' + cst.accent +
+      ' * var(--pitch-x));background-color:' + cst.accent +
       alphaHex(cst.opacity) + ';' + (cst.bg==="stripes" ? 'background-image:repeating-linear-gradient(45deg,'+cst.accent+'33 0 6px,transparent 6px 12px);' : '') +
       'border:' + (cst.width||0) + 'px ' + (cst.border==="none"?"solid":cst.border) + ' ' + cst.accent +
       '99;box-shadow:inset 0 0 0 1px ' + cst.accent + '55">' +
@@ -9625,7 +9666,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       return getTodayHabitsForCategory(cat.id).length;
     }));
     let gridHtml = '<div class="today-arrange-bar">' +
-      (todayArrangeMode ? '<span class="arrange-hint">' + (todayArrangeScope === "categories" ? "Drag bubble headers" : "Drag tiles in own bubble") + '</span>' +
+      (todayArrangeMode ? '<span class="arrange-hint">' + (todayArrangeScope === "categories" ? "Drag headers · drag ↔ edge = width 1–5" : "Drag tiles · drag ↔ edge = width 1–5") + '</span>' +
         '<button type="button" class="arrange-scope-btn" data-arrange-scope="within" aria-pressed="' + (todayArrangeScope === "within") + '">Within category</button>' +
         '<button type="button" class="arrange-scope-btn" data-arrange-scope="categories" aria-pressed="' + (todayArrangeScope === "categories") + '">Categories</button>' +
         '<span class="daily-strip-hint">Squares</span>' + squaresAcrossHtml() +
