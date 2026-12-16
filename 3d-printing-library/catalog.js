@@ -893,7 +893,7 @@
         title: "Milwaukee Toilet Paper Holder",
         blurb: "Mechanical style toilet paper (roll paper) holder by CHEMARK (MakerWorld 3533829), sliced for the Snapmaker U1 in PLA. The model files stay on MakerWorld. Listed on MakerWorld as \"Mechanical Style Paper Towel Holder\".",
         added: "2026-12-12T00:41:00Z",
-        updated: "2026-12-14T18:10:00-05:00",
+        updated: "2026-12-15T23:05:00-05:00",
         thumb: "box",
         image: "prints/milwaukee-toilet-paper-holder/summary.png",
         imageFit: "contain",
@@ -950,6 +950,20 @@
             caption: "Lightning bolts x5 cross-section — walls and solid layers",
             w: 1600,
             h: 1246
+          },
+          {
+            src: "prints/milwaukee-toilet-paper-holder/black-x2-exterior.jpg",
+            alt: "Snapmaker U1 plate with two sets of the black Milwaukee toilet paper holder pieces (two tubes, four caps and small parts), all black on toolhead T1, 4 hours 44 minutes, 143.62 grams",
+            caption: "Black pieces x2 exterior — two sets of the tube, caps and small parts, all black (T1)",
+            w: 1600,
+            h: 1586
+          },
+          {
+            src: "prints/milwaukee-toilet-paper-holder/black-x2-section.jpg",
+            alt: "Feature-colored cross-sections of the two sets of black Milwaukee pieces",
+            caption: "Black pieces x2 cross-section — walls, infill and solid layers",
+            w: 1600,
+            h: 1191
           }
         ],
         print: {
@@ -983,6 +997,15 @@
               total: "71.68 g",
               filaments: [
                 { name: "Black", grams: "71.68 g" }
+              ]
+            },
+            {
+              name: "Black pieces x2 (Dec 15)",
+              parts: "Two sets of the plate 2 black pieces (2 tubes, 4 caps, small parts), all on toolhead T1 black",
+              time: "4h 44m 56s",
+              total: "143.62 g",
+              filaments: [
+                { name: "Black (T1)", grams: "143.62 g" }
               ]
             },
             {
