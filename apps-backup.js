@@ -338,12 +338,40 @@
         };
       });
     }
+    var last7Ids = null;
+    if (Array.isArray(raw.last7Ids)) {
+      last7Ids = [];
+      raw.last7Ids.forEach(function (id) {
+        id = String(id || "").slice(0, 80);
+        if (id && last7Ids.indexOf(id) < 0 && last7Ids.length < 80) last7Ids.push(id);
+      });
+    }
+    var donuts = [];
+    (Array.isArray(raw.donuts) ? raw.donuts : []).slice(0, 8).forEach(function (d, i) {
+      if (!d || typeof d !== "object") return;
+      var ids = [];
+      (Array.isArray(d.habitIds) ? d.habitIds : []).forEach(function (id) {
+        id = String(id || "").slice(0, 80);
+        if (id && ids.indexOf(id) < 0 && ids.length < 40) ids.push(id);
+      });
+      donuts.push({
+        id: String(d.id || (i ? "donut" + (i + 1) : "donut")).slice(0, 40),
+        title: String(d.title || "").slice(0, 60),
+        source: d.source === "habits" ? "habits" : "categories",
+        habitIds: ids,
+        metric: d.metric === "raw" ? "raw" : "logged",
+        range: ["7", "30", "90", "global"].indexOf(String(d.range)) >= 0 ? String(d.range) : "global",
+      });
+    });
     return {
       plots: plots,
       range: ranges[raw.range] ? raw.range : "30",
       layout: cleanBentoLayout(raw.layout, []),
       habitStyles: habitStyles,
       overlayV118: raw.overlayV118 === true,
+      dailyCollapsed: !!raw.dailyCollapsed,
+      last7Ids: last7Ids,
+      donuts: donuts,
     };
   }
 
