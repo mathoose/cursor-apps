@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-16",
+      "title": "Habit Journal v136: one continuous category outline, no dips",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v136",
+      "summary": "Category boundary is now a single SVG polyomino perimeter fully encapsulating every habit: horizontal groups are slightly rounded rectangles, a 5-in-2x3 group gets a one-cell cutout with rounded corners including the concave notch, and the border never dips between habits inside a category. Tint/stripes fill and border style (solid/dashed/double/none) are preserved; Daily bubbles use the same outline.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "svg:habit-journal"
+    },
+    {
+      "date": "2026-12-16",
       "title": "Habit Journal v135: category color updates everywhere",
       "project": "habit-journal",
       "tags": [

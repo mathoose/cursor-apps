@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v135 -->
+  <!-- build: habit-journal-v136 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4139,7 +4139,6 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .today-grid.bubbles{display:block;position:relative;width:calc(var(--squares)*var(--pitch-x));max-width:100%}
 #panelToday .today-grid.bubbles.arranging{background-image:linear-gradient(90deg,rgba(127,127,127,.28) 1px,transparent 1px);background-size:var(--pitch-x) 100%}
 #panelToday .grid-cat-bubble{position:absolute;box-sizing:border-box;padding:0;background:none!important;border:0!important;box-shadow:none!important}
-#panelToday .cat-cell-bg{position:absolute;box-sizing:border-box;z-index:0}
 #panelToday .grid-cat-bubble .daily-cat-head{position:absolute;left:3px;right:3px;top:0;height:15px;z-index:3;display:flex;align-items:center}
 #panelToday .grid-cat-bubble .daily-strip-tile{position:absolute;z-index:2}
 #panelToday .bubble-ghost{position:absolute;z-index:6;pointer-events:none;border:3px solid #22c55e;background:rgba(34,197,94,.25);box-sizing:border-box}
@@ -4189,6 +4188,16 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .cat-width-handle::after{content:"↔";position:absolute;right:0;top:50%;transform:translateY(-50%);background:#ffd34d;color:#111827;font-size:.65rem;font-weight:900;padding:2px 1px;border-radius:3px}
 #panelToday .today-grid.bubbles.arranging .cat-width-handle{display:block}
 #panelToday .cat-width-badge{position:absolute;right:8px;top:18px;z-index:9;background:#ffd34d;color:#111827;font-weight:900;font-size:.7rem;padding:2px 6px;border-radius:4px;pointer-events:none}
+/* v136: ONE continuous SVG polyomino outline per category — fully
+   encapsulates every cell, no dips/notches between habits inside the
+   category; horizontal group = slightly rounded rectangle, L/step shape =
+   one-cell cutout with rounded convex AND concave corners. Fill tint /
+   stripes live inside the path; the bubble div itself paints nothing. */
+#panelToday .daily-cat-bubble,#panelBento .daily-cat-bubble{position:relative;background:none!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0}
+#panelToday .cat-outline,#panelBento .cat-outline{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block;overflow:visible}
+#panelToday .daily-cat-bubble .daily-cat-head,#panelBento .daily-cat-bubble .daily-cat-head{position:relative;z-index:3}
+#panelToday .daily-cat-bubble .daily-cat-tiles,#panelBento .daily-cat-bubble .daily-cat-tiles{position:relative;z-index:2}
+#panelToday .grid-cat-bubble .daily-cat-head{position:absolute;z-index:3}
 </style>
 </head>
 <body class="habit-journal">
@@ -4501,7 +4510,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v135 · Dec 16, 2026";
+  let habitJournalVersionText = "v136 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9452,6 +9461,97 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   // align across categories no matter which row a category starts on.
   const HEAD_BAND_PX=15;
   function bubbleCells(count,cols){const c=[];for(let i=0;i<count;i++)c.push({x:i%cols,y:Math.floor(i/cols)});return c;}
+  // v136: trace the polyomino PERIMETER as one continuous path. Only outer
+  // edges are emitted (an edge shared by two cells of the category is never
+  // drawn), so the boundary cannot dip between habits. Every corner —
+  // convex and the concave notch corner — is rounded with a quadratic arc.
+  function polyOutlinePath(cells,inset,radius){
+    inset=isFinite(inset)?inset:0.02; radius=isFinite(radius)?radius:0.09;
+    const occ={};(cells||[]).forEach(function(c){occ[c.x+","+c.y]=1;});
+    const edges={};
+    function add(x1,y1,x2,y2){const k=x1+","+y1;(edges[k]=edges[k]||[]).push({x1:x1,y1:y1,x2:x2,y2:y2,used:false});}
+    (cells||[]).forEach(function(c){
+      if(!occ[c.x+","+(c.y-1)])add(c.x,c.y,c.x+1,c.y);
+      if(!occ[(c.x+1)+","+c.y])add(c.x+1,c.y,c.x+1,c.y+1);
+      if(!occ[c.x+","+(c.y+1)])add(c.x+1,c.y+1,c.x,c.y+1);
+      if(!occ[(c.x-1)+","+c.y])add(c.x,c.y+1,c.x,c.y);
+    });
+    function fmt(n){return String(Math.round(n*1000)/1000);}
+    let d="";
+    Object.keys(edges).forEach(function(k0){
+      edges[k0].forEach(function(first){
+        if(first.used)return;
+        const verts=[];let e=first;
+        while(e&&!e.used){
+          e.used=true;verts.push({x:e.x1,y:e.y1});
+          const dx=e.x2-e.x1,dy=e.y2-e.y1;
+          const cand=(edges[e.x2+","+e.y2]||[]).filter(function(q){return !q.used;});
+          if(!cand.length)break;
+          // prefer right turn (keeps pinched loops separate), then straight
+          const pref=[[-dy,dx],[dx,dy],[dy,-dx],[-dx,-dy]];
+          e=null;
+          for(let i=0;i<pref.length&&!e;i++)
+            e=cand.find(function(q){return q.x2-q.x1===pref[i][0]&&q.y2-q.y1===pref[i][1];})||null;
+          if(!e)e=cand[0];
+        }
+        // drop collinear vertices: straight runs stay one segment, so a
+        // horizontal group is a plain rectangle outline, no joints at all
+        const pts=verts.filter(function(v,i){
+          const a=verts[(i+verts.length-1)%verts.length],b=verts[(i+1)%verts.length];
+          return !((a.x===v.x&&v.x===b.x)||(a.y===v.y&&v.y===b.y));
+        });
+        if(pts.length<3)return;
+        // inset each corner toward the interior (normal sum); concave
+        // notch corners move the opposite way, growing the cutout evenly
+        const off=pts.map(function(v,i){
+          const a=pts[(i+pts.length-1)%pts.length],b=pts[(i+1)%pts.length];
+          const d1x=Math.sign(v.x-a.x),d1y=Math.sign(v.y-a.y);
+          const d2x=Math.sign(b.x-v.x),d2y=Math.sign(b.y-v.y);
+          return {x:v.x+inset*(-d1y-d2y),y:v.y+inset*(d1x+d2x)};
+        });
+        const n=off.length,start=[],end=[];
+        for(let i=0;i<n;i++){
+          const v=off[i],a=off[(i+n-1)%n],b=off[(i+1)%n];
+          const la=Math.hypot(v.x-a.x,v.y-a.y),lb=Math.hypot(b.x-v.x,b.y-v.y);
+          const r=Math.min(radius,la/2,lb/2);
+          start.push({x:v.x-(v.x-a.x)/la*r,y:v.y-(v.y-a.y)/la*r});
+          end.push({x:v.x+(b.x-v.x)/lb*r,y:v.y+(b.y-v.y)/lb*r});
+        }
+        d+="M"+fmt(start[0].x)+" "+fmt(start[0].y);
+        for(let i=0;i<n;i++){
+          d+="Q"+fmt(off[i].x)+" "+fmt(off[i].y)+" "+fmt(end[i].x)+" "+fmt(end[i].y);
+          const nx=start[(i+1)%n];
+          d+="L"+fmt(nx.x)+" "+fmt(nx.y);
+        }
+        d+="Z";
+      });
+    });
+    return d;
+  }
+  // One SVG per category bubble: tint/stripes fill inside the outline,
+  // border style (solid/dashed/dotted/double/none) on the perimeter only.
+  function catOutlineSvg(cells,cols,rows,cst,uid){
+    const fill=cst.accent+alphaHex(cst.opacity);
+    const pid="catpat-"+String(uid).replace(/[^a-z0-9_-]/gi,"-");
+    const bw=cst.width||0,bc=cst.accent+"99",bs=cst.border||"solid";
+    const dash=bs==="dashed"?' stroke-dasharray="0.12 0.08"':bs==="dotted"?' stroke-dasharray="0.01 0.09" stroke-linecap="round"':"";
+    let inner="";
+    if(cst.bg==="stripes")
+      inner+='<defs><pattern id="'+pid+'" width="0.18" height="0.18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'+
+        '<rect width="0.18" height="0.18" fill="'+fill+'"/><rect width="0.09" height="0.18" fill="'+cst.accent+'33"/></pattern></defs>';
+    const mainFill=cst.bg==="stripes"?"url(#"+pid+")":fill;
+    if(bs==="double"&&bw>0){
+      inner+='<path class="cat-outline-path" d="'+polyOutlinePath(cells,0.02)+'" fill="'+mainFill+
+        '" stroke="'+bc+'" stroke-width="1.6" vector-effect="non-scaling-stroke"/>';
+      inner+='<path class="cat-outline-path cat-outline-inner" d="'+polyOutlinePath(cells,0.075)+
+        '" fill="none" stroke="'+bc+'" stroke-width="1.6" vector-effect="non-scaling-stroke"/>';
+    }else{
+      inner+='<path class="cat-outline-path" d="'+polyOutlinePath(cells,0.02)+'" fill="'+mainFill+'" '+
+        (bw>0&&bs!=="none"?'stroke="'+bc+'" stroke-width="'+bw+'" vector-effect="non-scaling-stroke"'+dash:'stroke="none"')+"/>";
+    }
+    return '<svg class="cat-outline" data-outline-cells="'+cells.map(function(c){return c.x+","+c.y;}).join(";")+
+      '" viewBox="0 0 '+cols+" "+rows+'" preserveAspectRatio="none" aria-hidden="true" focusable="false">'+inner+"</svg>";
+  }
   function bubbleRects(count,cols,x,y){
     const rows=Math.ceil(count/cols),rects=[];
     bubbleCells(count,cols).forEach(function(c){rects.push({x:x+c.x,y:y+c.y,w:1,h:1});});
@@ -9484,25 +9584,13 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const logged=habits.filter(function(h){return isCellFilled(h,getCellValue(cellKey(h.id,parts.y,parts.m,parts.d)));}).length;
     const total=habits.filter(function(h){return !isNaDay(h,parts.y,parts.m,parts.d);}).length;
     const cells=bubbleCells(habits.length,place.cols);
-    const occ={};cells.forEach(function(c){occ[c.x+","+c.y]=1;});
-    const bw=cst.width||0,bc=cst.accent+"99",bs=cst.border==="none"?"solid":cst.border;
     let html='<div class="daily-cat-bubble grid-cat-bubble" data-grid-cat="'+escapeHtml(cat.id)+
       '" data-cat-section="'+escapeHtml(cat.id)+'" data-cat-bubble="1" data-cat-variant="'+cst.variant+
       '" data-cat-accent="'+cst.accent+'" data-bubble-cols="'+place.cols+'" data-bubble-x="'+place.x+
       '" data-bubble-y="'+place.y+'" data-cat-border="'+(cst.border||"solid")+'" data-cat-bg="'+(cst.bg||"solid")+
       '" style="left:calc('+place.x+'*var(--pitch-x));top:calc('+place.y+'*var(--pitch-y));'+
       'width:calc('+place.cols+'*var(--pitch-x));height:calc('+place.rows+'*var(--pitch-y))">';
-    cells.forEach(function(c){
-      const top=c.y===0;
-      html+='<div class="cat-cell-bg" data-cell="'+c.x+','+c.y+'" style="left:calc('+c.x+'*var(--pitch-x));'+
-        'top:calc('+c.y+'*var(--pitch-y));width:var(--pitch-x);'+
-        'height:var(--pitch-y);background-color:'+cst.accent+alphaHex(cst.opacity)+';'+
-        (cst.bg==="stripes"?'background-image:repeating-linear-gradient(45deg,'+cst.accent+'33 0 6px,transparent 6px 12px);':'')+
-        'border-top:'+(top||!occ[c.x+","+(c.y-1)]?bw+"px "+bs+" "+bc:"0")+';'+
-        'border-bottom:'+(!occ[c.x+","+(c.y+1)]?bw+"px "+bs+" "+bc:"0")+';'+
-        'border-left:'+(!occ[(c.x-1)+","+c.y]?bw+"px "+bs+" "+bc:"0")+';'+
-        'border-right:'+(!occ[(c.x+1)+","+c.y]?bw+"px "+bs+" "+bc:"0")+'"></div>';
-    });
+    html+=catOutlineSvg(cells,place.cols,place.rows,cst,"g-"+cat.id);
     html+='<div class="daily-cat-head" data-cat-drag="'+escapeHtml(cat.id)+'">'+
       '<button type="button" class="today-cat-toggle" data-today-cat-toggle="'+escapeHtml(cat.id)+
       '" aria-expanded="true" aria-label="Collapse '+escapeHtml(cat.label)+'">'+
@@ -9609,10 +9697,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       ' data-cat-bubble="1" data-cat-variant="' + cst.variant + '" data-cat-accent="' + cst.accent +
       '" data-daily-cols="' + cols + '" data-bubble-cols="' + cols + '" data-cat-border="' + (cst.border||"solid") +
       '" data-cat-bg="' + (cst.bg||"solid") + '" style="--daily-cols:' + cols + ';width:calc(' + cols +
-      ' * var(--pitch-x));background-color:' + cst.accent +
-      alphaHex(cst.opacity) + ';' + (cst.bg==="stripes" ? 'background-image:repeating-linear-gradient(45deg,'+cst.accent+'33 0 6px,transparent 6px 12px);' : '') +
-      'border:' + (cst.width||0) + 'px ' + (cst.border==="none"?"solid":cst.border) + ' ' + cst.accent +
-      '99;box-shadow:inset 0 0 0 1px ' + cst.accent + '55">' +
+      ' * var(--pitch-x))">' +
+      catOutlineSvg(bubbleCells(cols,cols),cols,1,cst,"d-"+cat.id) +
       '<div class="daily-cat-head"' + (mode === "grid" ? ' data-cat-drag="' + escapeHtml(cat.id) + '"' : "") + ">" +
       head + '<span class="daily-cat-count">' + logged + "/" + total + "</span></div>" +
       '<div class="daily-cat-tiles' + (mode === "grid" ? " grid-cat-tiles" : "") + '"' +
