@@ -7,7 +7,7 @@
   var BQ = "https://ezdurvqypjrnwvnrcjor.supabase.co/functions/v1/bin-queue";
   var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
   var SITE = { printables: "Printables", makerworld: "MakerWorld", thangs: "Thangs" };
-  var CATS = [["all", "All"], ["bin", "Bin"], ["scoop", "Scoop"], ["tool-holder", "Tool holder"], ["label", "Label"], ["lid", "Lid"]];
+  var CATS = [["all", "All"], ["bin", "Bin"], ["scoop", "Scoop"], ["tool-holder", "Tool holder"], ["tool-holders", "Tool holders"], ["label", "Label"], ["lid", "Lid"]];
   var INFILL_LABEL = { lightning: "Lightning", grid: "Grid", gyroid: "Gyroid", cubic: "Cubic", triangles: "Triangles", honeycomb: "Honeycomb", rectilinear: "Rectilinear", crosshatch: "Crosshatch", adaptivecubic: "Adaptive cubic" };
 
   var form = L.defaultForm();
@@ -136,7 +136,7 @@
       if (settings.site !== "all" && e.site !== settings.site) return false;
       if (settings.category !== "all" && e.category !== settings.category) return false;
       if (!q) return true;
-      var hay = (e.title + " " + (e.author || "") + " " + (e.summary || "") + " " + e.id + " " + (e.category || "")).toLowerCase();
+      var hay = (e.title + " " + (e.author || "") + " " + (e.summary || "") + " " + e.id + " " + (e.category || "") + " " + (e.tool || "")).toLowerCase();
       return hay.indexOf(q) >= 0;
     });
     var key = settings.sort === "likes" ? "likes" : "downloads";
@@ -234,7 +234,7 @@
     return '<article class="gf-card' + (c.on ? " is-on" : "") + (queueable ? "" : " is-link") + '" data-id="' + esc(entry.id) + '">' +
       '<button type="button" class="gf-thumb" data-act="open-photo" data-src="' + esc(previewSrc(entry)) + '" data-alt="' + esc(entry.title) + '"><img alt="" src="' + esc(previewSrc(entry)) + '" loading="lazy"></button>' +
       '<div class="gf-copy"><h3>' + esc(entry.title) + "</h3>" +
-      '<p class="gf-meta">' + esc(entry.author || "Unknown") + " · " + esc(siteName(entry.site)) + (entry.grid_size ? " · " + esc(entry.grid_size) : "") + "</p>" +
+      '<p class="gf-meta">' + esc(entry.author || "Unknown") + " · " + esc(siteName(entry.site)) + (entry.grid_size ? " · " + esc(entry.grid_size) : "") + (entry.tool ? " · For: " + esc(entry.tool) : "") + "</p>" +
       '<p class="gf-meta">' + esc(statsLine(entry)) + "</p>" +
       '<p class="gf-meta"><button type="button" class="gf-badge" data-act="open-license" data-id="' + esc(entry.id) + '">' + esc(lic.label || "License") + "</button>" +
       (personal ? '<span class="gf-badge gf-personal">Personal use only</span>' : "") + "</p>" +
@@ -791,7 +791,7 @@
     else if (act === "open-license") openLicense(t.getAttribute("data-id"));
     else if (act === "open-variant") openVariant(t.getAttribute("data-id"));
     else if (act === "site") { settings.site = t.getAttribute("data-site"); saveSettings(); syncShopChips(); paintList(); }
-    else if (act === "cat") { settings.category = t.getAttribute("data-cat"); saveSettings(); syncShopChips(); paintList(); }
+    else if (act === "cat") { settings.category = t.getAttribute("data-cat"); if (settings.category === "tool-holders") settings.sort = "downloads"; saveSettings(); syncShopChips(); paintList(); }
     else if (act === "sort") { settings.sort = t.getAttribute("data-sort") === "likes" ? "likes" : "downloads"; saveSettings(); syncShopChips(); paintList(); }
     else if (act === "printer") setPrinter(t.getAttribute("data-printer"));
     else if (act === "infill-toggle") { var box = document.getElementById("gf-infill"); if (box) box.hidden = !box.hidden; }
