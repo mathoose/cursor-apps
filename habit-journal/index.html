@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v127 -->
+  <!-- build: habit-journal-v128 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -4137,7 +4137,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .poly-tile .today-hide-btn.today-hide-yesno,#panelToday .poly-tile.poly-headrow .today-hide-btn.today-hide-yesno{top:1px;right:1px}
 #panelToday .poly-tile .today-tile-label,#panelToday .poly-tile .today-tile-tag,
 #panelToday .daily-strip-tile .today-tile-label,#panelToday .daily-strip-tile .today-tile-tag,
-#panelBento .daily-strip-tile .today-tile-label,#panelBento .daily-strip-tile .today-tile-tag{color:#1a1408}
+#panelBento .daily-strip-tile .today-tile-label,#panelBento .daily-strip-tile .today-tile-tag{color:#f4f5f8;text-shadow:0 1px 2px rgba(0,0,0,.9)}
+#panelToday .cat-outline{position:absolute;z-index:3;pointer-events:none;border-radius:0!important;box-shadow:0 0 0 1px rgba(0,0,0,.72)}
 </style>
 </head>
 <body class="habit-journal">
@@ -4456,7 +4457,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v127 · Dec 16, 2026";
+  let habitJournalVersionText = "v128 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9222,7 +9223,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 
   let todayArrangeMode = false;
   function sanitizeTodayLayout(raw) {
-    const out = { order: [], widths: {}, collapsed: {}, tiles: {}, packV123: !!(raw && raw.packV123), packSig: raw && typeof raw.packSig === "string" ? raw.packSig.slice(0, 4000) : "" };
+    const out = { order: [], widths: {}, collapsed: {}, tiles: {}, packV123: !!(raw && raw.packV123), packV126: !!(raw && raw.packV126), packSig: raw && typeof raw.packSig === "string" ? raw.packSig.slice(0, 4000) : "" };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
     if (Array.isArray(raw.order)) raw.order.forEach(function (id) {
       const s = String(id || "").toLowerCase();
@@ -9331,6 +9332,23 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return html;
   }
 
+  function polyOutlineHtml(cells, catId, catKey, accent, n, rowCount, occCat) {
+    const t = 4;
+    let html = "";
+    cells.forEach(function (c) {
+      const L = c.x * 100 / n, T = c.y * 100 / rowCount, W = 100 / n, H = 100 / rowCount;
+      const bar = function (edge, style) {
+        html += '<div class="cat-outline" data-outline-cat="' + escapeHtml(catId) + '" data-outline-edge="' + edge +
+          '" data-outline-x="' + c.x + '" data-outline-y="' + c.y + '" style="background:' + accent + ";" + style + '"></div>';
+      };
+      if (occCat[polyKey(c.x, c.y - 1)] !== catKey) bar("top", "left:" + L + "%;top:" + T + "%;width:" + W + "%;height:" + t + "px");
+      if (occCat[polyKey(c.x, c.y + 1)] !== catKey) bar("bottom", "left:" + L + "%;top:calc(" + T + "% + " + H + "% - " + t + "px);width:" + W + "%;height:" + t + "px");
+      if (occCat[polyKey(c.x - 1, c.y)] !== catKey) bar("left", "left:" + L + "%;top:" + T + "%;width:" + t + "px;height:" + H + "%");
+      if (occCat[polyKey(c.x + 1, c.y)] !== catKey) bar("right", "left:calc(" + L + "% + " + W + "% - " + t + "px);top:" + T + "%;width:" + t + "px;height:" + H + "%");
+    });
+    return html;
+  }
+
   function renderToday() {
     pruneTodayDismissed();
     const root = document.getElementById("panelToday");
@@ -9361,6 +9379,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const byId={}; items.forEach(function(i){byId[i.id]=i;});
     const occCat={}; items.forEach(function(i){occCat[polyKey(i.x,i.y)]=i.cat;});
     const rowCount=Math.max(1,rows);
+    let outlineHtml = "";
     gridHtml += '<div class="today-grid poly' + (todayArrangeMode ? " arranging" : "") +
       '" data-rows="'+rows+'" data-poly-items=\''+escapeHtml(JSON.stringify(items.map(function(i){
         return {id:i.id,cat:i.cat,x:i.x,y:i.y};})))+'\' style="height:calc('+rowCount+' * (100cqw / var(--squares) + 20px));aspect-ratio:auto;background-size:calc(100%/'+n+') calc(100%/'+rowCount+')">';
@@ -9372,7 +9391,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       cells.forEach(function(c){
         const solid=isCategorySolid(c.habit,getCellValue(cellKey(c.habit.id,parts.y,parts.m,parts.d)));
         const b=function(dx,dy){return occCat[polyKey(c.x+dx,c.y+dy)]===catKey?"0":edge;};
-        gridHtml+='<div class="cat-cell" data-cat-bubble="1" data-cat-cell="'+escapeHtml(cat.id)+'" data-cat-variant="'+cst.variant+'" data-cat-accent="'+accent+'" data-cat-solid="'+(solid?"1":"0")+'" style="left:'+(c.x*100/n)+
+        gridHtml+='<div class="cat-cell" data-cat-bubble="1" data-cat-cell="'+escapeHtml(cat.id)+'" data-cat-x="'+c.x+'" data-cat-y="'+c.y+'" data-cat-variant="'+cst.variant+'" data-cat-accent="'+accent+'" data-cat-solid="'+(solid?"1":"0")+'" style="left:'+(c.x*100/n)+
           '%;top:'+(c.y*100/rowCount)+'%;width:'+(100/n)+'%;height:'+(100/rowCount)+
           '%;background-color:'+(solid?catGapColor(accent):catFieldColor(accent))+';border-top:'+b(0,-1)+';border-bottom:'+b(0,1)+
           ';border-left:'+b(-1,0)+';border-right:'+b(1,0)+'"></div>';
@@ -9400,7 +9419,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           '%;height:'+(100/rowCount)+'%"');
         gridHtml+=tile;
       });
+      outlineHtml += polyOutlineHtml(cells, cat.id, catKey, accent, n, rowCount, occCat);
     });
+    gridHtml += outlineHtml;
     gridHtml += "</div>";
     collapsedCats.forEach(function(cat){
       const accent=(catStyles[String(cat.id).toLowerCase()]||{}).accent||categoryAccentColor(cat.id);
