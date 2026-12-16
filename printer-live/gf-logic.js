@@ -483,6 +483,231 @@
     return lines;
   }
 
+  /* Build-plate arranger. Bins are whole Gridfinity cells (42 mm pitch, 0.5 mm
+     clearance). Half cells exist only as base-plate filler in the drawer
+     planner, not as a bin size, so the plate does not offer them.
+     Gridfinity bins never get a brim. */
+  var PLATE_MARGIN = 1;
+  var PLATE_GAP = 0.5;
+  var GRID_STEP = 1;
+
+  function bedMm(printer) { return printer === "U1" ? 270 : 256; }
+
+  function wholeCell(n, max) {
+    var num = Number(n);
+    if (!isNum(num)) return { ok: false, error: "Use a whole number of grid cells." };
+    var rounded = Math.round(num);
+    if (Math.abs(num - rounded) > 1e-6) {
+      return { ok: false, error: "Bins use whole grid cells. Half cells are only the base-plate filler, not a bin size." };
+    }
+    if (rounded < GRID_STEP || rounded > max) return { ok: false, error: "Grid size must be from 1 to " + max + "." };
+    return { ok: true, value: rounded };
+  }
+
+  function plateBinSize(bin) {
+    return { w: outerMm(bin.grid_x), d: outerMm(bin.grid_y) };
+  }
+
+  function plateRect(bin) {
+    var size = plateBinSize(bin);
+    return { x: Number(bin.x) || 0, y: Number(bin.y) || 0, w: size.w, d: size.d, id: bin.id };
+  }
+
+  function plateHits(bins, rect, ignoreId) {
+    var need = PLATE_GAP - 0.05;
+    for (var i = 0; i < bins.length; i++) {
+      var other = plateRect(bins[i]);
+      if (ignoreId && bins[i].id === ignoreId) continue;
+      var apart = rect.x + rect.w + need <= other.x || other.x + other.w + need <= rect.x ||
+        rect.y + rect.d + need <= other.y || other.y + other.d + need <= rect.y;
+      if (!apart) return true;
+    }
+    return false;
+  }
+
+  function clampPlatePos(x, y, w, d, bed) {
+    var maxX = bed - PLATE_MARGIN - w;
+    var maxY = bed - PLATE_MARGIN - d;
+    return {
+      x: round1(Math.max(PLATE_MARGIN, Math.min(maxX, x))),
+      y: round1(Math.max(PLATE_MARGIN, Math.min(maxY, y)))
+    };
+  }
+
+  function fitsBedSize(w, d, bed) {
+    return w + 2 * PLATE_MARGIN <= bed + 0.05 && d + 2 * PLATE_MARGIN <= bed + 0.05;
+  }
+
+  function findOpenSpot(bins, gridX, gridY, printer) {
+    var size = { w: outerMm(gridX), d: outerMm(gridY) };
+    var bed = bedMm(printer);
+    if (!fitsBedSize(size.w, size.d, bed)) return null;
+    var maxX = bed - PLATE_MARGIN - size.w;
+    var maxY = bed - PLATE_MARGIN - size.d;
+    var steps = [42, 7, 1];
+    for (var s = 0; s < steps.length; s++) {
+      var step = steps[s];
+      for (var y = PLATE_MARGIN; y <= maxY + 0.01; y += step) {
+        for (var x = PLATE_MARGIN; x <= maxX + 0.01; x += step) {
+          var rect = { x: round1(x), y: round1(y), w: size.w, d: size.d };
+          if (!plateHits(bins, rect, null)) return { x: rect.x, y: rect.y };
+        }
+      }
+    }
+    return null;
+  }
+
+  function cleanHeight(mm) {
+    var n = round1(mm);
+    if (!isNum(n) || n < 12 || n > 240) return { ok: false, error: "Height must be from 12 to 240 mm." };
+    return { ok: true, value: n };
+  }
+
+  function cleanCount(n) {
+    var v = Math.round(Number(n));
+    if (!isNum(Number(n)) || Math.abs(Number(n) - v) > 1e-6 || v < 0 || v > 9) {
+      return { ok: false, error: "Divider count must be a whole number from 0 to 9." };
+    }
+    return { ok: true, value: v };
+  }
+
+  function cleanPct(n) {
+    var v = Math.round(Number(n));
+    if (!isNum(Number(n)) || v < 5 || v > 100) return { ok: false, error: "Divider height must be from 5 to 100%." };
+    return { ok: true, value: v };
+  }
+
+  function blankPlateBin(spec, printer) {
+    var max = gridMax(printer);
+    var gx = wholeCell(spec.grid_x, max);
+    if (!gx.ok) return gx;
+    var gy = wholeCell(spec.grid_y, max);
+    if (!gy.ok) return gy;
+    var size = { w: outerMm(gx.value), d: outerMm(gy.value) };
+    if (!fitsBedSize(size.w, size.d, bedMm(printer))) {
+      return { ok: false, error: "That bin does not fit the " + bedMm(printer) + " mm plate." };
+    }
+    var height = cleanHeight(spec.height_mm == null ? 42 : spec.height_mm);
+    if (!height.ok) return height;
+    var dx = cleanCount(spec.divX == null ? 0 : spec.divX);
+    if (!dx.ok) return dx;
+    var dy = cleanCount(spec.divY == null ? 0 : spec.divY);
+    if (!dy.ok) return dy;
+    var pct = cleanPct(spec.divHeightPct == null ? 100 : spec.divHeightPct);
+    if (!pct.ok) return pct;
+    return {
+      ok: true,
+      bin: {
+        id: spec.id ? String(spec.id) : "",
+        x: 0,
+        y: 0,
+        grid_x: gx.value,
+        grid_y: gy.value,
+        height_mm: height.value,
+        divX: dx.value,
+        divY: dy.value,
+        divHeightPct: (dx.value || dy.value) ? pct.value : 100,
+        twoTone: printer === "U1" && !!spec.twoTone
+      }
+    };
+  }
+
+  function copyBins(bins) {
+    return (bins || []).map(function (b) {
+      return {
+        id: b.id, x: b.x, y: b.y, grid_x: b.grid_x, grid_y: b.grid_y,
+        height_mm: b.height_mm, divX: b.divX, divY: b.divY,
+        divHeightPct: b.divHeightPct, twoTone: !!b.twoTone
+      };
+    });
+  }
+
+  function tryMovePlateBin(bins, id, x, y, printer) {
+    var next = copyBins(bins);
+    var bin = null;
+    for (var i = 0; i < next.length; i++) if (next[i].id === id) bin = next[i];
+    if (!bin) return { ok: false, bins: bins, error: "That bin is not on the plate." };
+    var size = plateBinSize(bin);
+    var pos = clampPlatePos(x, y, size.w, size.d, bedMm(printer));
+    var rect = { x: pos.x, y: pos.y, w: size.w, d: size.d };
+    if (plateHits(next, rect, id)) return { ok: false, bins: bins, error: "That overlaps another bin." };
+    bin.x = pos.x;
+    bin.y = pos.y;
+    return { ok: true, bins: next, error: "" };
+  }
+
+  function tryUpdatePlateBin(bins, id, patch, printer) {
+    var next = copyBins(bins);
+    var bin = null;
+    for (var i = 0; i < next.length; i++) if (next[i].id === id) bin = next[i];
+    if (!bin) return { ok: false, bins: bins, error: "That bin is not on the plate." };
+    var spec = {
+      id: bin.id,
+      grid_x: patch.grid_x == null ? bin.grid_x : patch.grid_x,
+      grid_y: patch.grid_y == null ? bin.grid_y : patch.grid_y,
+      height_mm: patch.height_mm == null ? bin.height_mm : patch.height_mm,
+      divX: patch.divX == null ? bin.divX : patch.divX,
+      divY: patch.divY == null ? bin.divY : patch.divY,
+      divHeightPct: patch.divHeightPct == null ? bin.divHeightPct : patch.divHeightPct,
+      twoTone: patch.twoTone == null ? bin.twoTone : patch.twoTone
+    };
+    var cleaned = blankPlateBin(spec, printer);
+    if (!cleaned.ok) return { ok: false, bins: bins, error: cleaned.error };
+    var updated = cleaned.bin;
+    updated.id = bin.id;
+    updated.x = bin.x;
+    updated.y = bin.y;
+    var size = plateBinSize(updated);
+    var pos = clampPlatePos(updated.x, updated.y, size.w, size.d, bedMm(printer));
+    updated.x = pos.x;
+    updated.y = pos.y;
+    var rect = { x: updated.x, y: updated.y, w: size.w, d: size.d };
+    if (plateHits(next, rect, id)) return { ok: false, bins: bins, error: "The new size overlaps another bin." };
+    for (var j = 0; j < next.length; j++) if (next[j].id === id) next[j] = updated;
+    return { ok: true, bins: next, bin: updated, error: "" };
+  }
+
+  function addPlateBin(bins, spec, printer) {
+    var cleaned = blankPlateBin(spec, printer);
+    if (!cleaned.ok) return { ok: false, bins: bins, error: cleaned.error };
+    if ((bins || []).length >= 24) return { ok: false, bins: bins, error: "The plate holds up to 24 bins." };
+    var spot = findOpenSpot(bins, cleaned.bin.grid_x, cleaned.bin.grid_y, printer);
+    if (!spot) return { ok: false, bins: bins, error: "No open spot on the plate for that size." };
+    var bin = cleaned.bin;
+    bin.x = spot.x;
+    bin.y = spot.y;
+    bin.id = spec.id ? String(spec.id) : ("b" + Math.random().toString(36).slice(2, 8));
+    return { ok: true, bins: (bins || []).concat([bin]), bin: bin, error: "" };
+  }
+
+  function sanitizePlate(list, printer) {
+    var dropped = 0;
+    var strippedTone = false;
+    var bins = [];
+    if (!Array.isArray(list)) return { bins: bins, dropped: 0, strippedTone: false };
+    list.forEach(function (raw) {
+      if (!raw || typeof raw !== "object") { dropped++; return; }
+      var wantedTone = !!raw.twoTone;
+      var cleaned = blankPlateBin(raw, printer);
+      if (!cleaned.ok) { dropped++; return; }
+      if (wantedTone && !cleaned.bin.twoTone) strippedTone = true;
+      var size = plateBinSize(cleaned.bin);
+      var pos = clampPlatePos(Number(raw.x) || PLATE_MARGIN, Number(raw.y) || PLATE_MARGIN, size.w, size.d, bedMm(printer));
+      cleaned.bin.x = pos.x;
+      cleaned.bin.y = pos.y;
+      cleaned.bin.id = raw.id ? String(raw.id) : ("b" + bins.length);
+      var rect = plateRect(cleaned.bin);
+      if (plateHits(bins, rect, null)) {
+        var spot = findOpenSpot(bins, cleaned.bin.grid_x, cleaned.bin.grid_y, printer);
+        if (!spot) { dropped++; return; }
+        cleaned.bin.x = spot.x;
+        cleaned.bin.y = spot.y;
+      }
+      bins.push(cleaned.bin);
+    });
+    return { bins: bins, dropped: dropped, strippedTone: strippedTone };
+  }
+
   return {
     CELL: CELL,
     FLOOR: FLOOR,
@@ -515,6 +740,18 @@
     gridMax: gridMax,
     topViewSvg: topViewSvg,
     sideViewSvg: sideViewSvg,
-    readout: readout
+    readout: readout,
+    PLATE_MARGIN: PLATE_MARGIN,
+    PLATE_GAP: PLATE_GAP,
+    GRID_STEP: GRID_STEP,
+    bedMm: bedMm,
+    wholeCell: wholeCell,
+    plateBinSize: plateBinSize,
+    findOpenSpot: findOpenSpot,
+    addPlateBin: addPlateBin,
+    tryMovePlateBin: tryMovePlateBin,
+    tryUpdatePlateBin: tryUpdatePlateBin,
+    sanitizePlate: sanitizePlate,
+    plateHits: plateHits
   };
 });

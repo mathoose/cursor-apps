@@ -22,6 +22,34 @@
     github: "https://github.com/mathoose/public-playground/tree/main/3d-printing",
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
+      {
+        id: "gridfinity-plate-arranger",
+        title: "Gridfinity bin build plate",
+        blurb: "On the drawer builder Build tab, the printer bed is shown (P1P 256 mm, Snapmaker U1 270 mm). Add a whole-cell L by W Gridfinity bin, put several on the plate, and drag them. They stay on the bed and do not overlap. Press and hold a bin to change its length, width, dividers, and height. On the U1, Two tones splits the body (T0) from the lip and dividers (T1) in an Orca project 3MF with no brim. That file is not sliced gcode: open it in Snapmaker Orca on the U1 and check the toolheads before sending. Bins are whole grid cells (42 mm). Half cells stay the base-plate filler, not a bin size. Nothing was sliced, so this is not on the printer hub Ready tab.",
+        added: "2026-12-16T07:40:00-05:00",
+        updated: "2026-12-16T07:40:00-05:00",
+        thumb: "box",
+        image: "prints/gridfinity-plate-arranger/thumb.jpg",
+        href: "../mathoose-modeler/drawer.html#build",
+        links: {},
+        files: [],
+        gallery: [
+          {
+            src: "prints/gridfinity-plate-arranger/plate.jpg",
+            alt: "Build plate with four Gridfinity bins, one marked two tones",
+            caption: "U1 plate with a 2×2 two-tone bin, a 1×2, a 3×1, and a 1×1 moved to the side",
+            w: 1600,
+            h: 3463
+          },
+          {
+            src: "prints/gridfinity-plate-arranger/editor.jpg",
+            alt: "Press-and-hold editor for a 2 by 2 bin with dividers and two tones on",
+            caption: "Press and hold: length, width, height, dividers, and two tones on the U1",
+            w: 1600,
+            h: 3463
+          }
+        ]
+      },
  {
   "id": "drawer1-tall-bins",
   "title": "Dresser drawer 1: standard Gridfinity bins 4 x 2, 130 / 80 / 50 mm",

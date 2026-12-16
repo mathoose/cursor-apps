@@ -5,7 +5,12 @@
   var KEY = "printer-live-drawers-v1";
   var G = window.DrawerGeometry;
   var state = load();
-  var step = "view";
+  var HASH_STEPS = { view: 1, measure: 1, files: 1, list: 1, shop: 1, build: 1, queue: 1 };
+  function hashStep() {
+    var h = String((typeof location !== "undefined" && location.hash) || "").replace(/^#/, "");
+    return HASH_STEPS[h] ? h : "";
+  }
+  var step = hashStep() || "view";
   var selection = null;
   var built = null;
   var previewCtl = null;
@@ -120,6 +125,9 @@
     if (!root || !stage || document.getElementById("panel-drawer").hidden) return;
     var drawer = active();
     var model = plan();
+    document.querySelectorAll("#drawer-steps button").forEach(function (el) {
+      el.setAttribute("aria-pressed", el.getAttribute("data-step") === step ? "true" : "false");
+    });
     var viewing = step === "view";
     var gfStep = step === "shop" || step === "build" || step === "queue";
     stage.hidden = !viewing;
@@ -1213,6 +1221,7 @@
     if (!btn) return;
     if (step === "measure") readForm(active()), save();
     step = btn.getAttribute("data-step");
+    try { history.replaceState(null, "", "#" + step); } catch (err) { /* keep the click */ }
     document.querySelectorAll("#drawer-steps button").forEach(function (el) {
       el.setAttribute("aria-pressed", el === btn ? "true" : "false");
     });
