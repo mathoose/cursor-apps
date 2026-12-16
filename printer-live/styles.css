@@ -1087,6 +1087,27 @@ dialog.adhesion::backdrop{background:rgba(0,0,0,.72)}
 .adh-none span{font-size:.62rem}
 .adh-when{margin:3px 0 0;font:.66rem var(--mono);color:var(--muted)}
 
+/* v25: Queue tab + drawer link */
+.drawer-link{color:var(--cyan);text-decoration:none;font-weight:800}
+.bottom-nav button{letter-spacing:.04em;font-size:.72rem}
+#queue-body h2{margin:8px 0 4px;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.qrow{display:grid;grid-template-columns:44px minmax(0,1fr);gap:6px;align-items:center;margin:0 0 3px;padding:2px 4px;border:1px solid var(--cyan-dim);border-radius:3px;background:rgba(8,16,24,.86);min-width:0}
+.qthumb{display:block;width:44px;height:44px;padding:0;border:1px solid var(--cyan-dim);border-radius:3px;overflow:hidden;background:#0c0d10}
+.qthumb img{display:block;width:100%;height:100%;object-fit:cover}
+.qthumb-empty{display:flex;width:44px;height:44px;align-items:center;justify-content:center;font-size:.5rem;color:#6e8794;text-transform:uppercase}
+.qcopy{min-width:0}
+.qcopy h3{margin:0;font-size:.78rem;line-height:1.2;overflow-wrap:anywhere}
+.qmeta{margin:2px 0 0;color:var(--muted);font-size:.62rem;line-height:1.3}
+.qprinter{margin:0 0 8px;padding:4px;border:1px solid var(--cyan-dim);border-radius:4px}
+.qprinter header{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:28px;padding:2px 4px}
+.qprinter header b{font-size:.82rem}
+.qloaded,.qpick{display:inline-flex;align-items:center;gap:4px;font-size:.62rem;color:var(--muted)}
+.qpick input{width:36px;height:28px;padding:0;border:0;background:transparent}
+.qswatch{display:inline-block;width:14px;height:14px;border-radius:2px;border:1px solid rgba(255,255,255,.45);vertical-align:middle}
+.qmismatch{margin:2px 0 0;color:var(--bad);font-size:.68rem;font-weight:800}
+.qempty,.qmiss{margin:2px 0;color:var(--muted);font-size:.68rem}
+@media (max-width:360px){.qrow{grid-template-columns:40px minmax(0,1fr)}.qthumb,.qthumb-empty{width:40px;height:40px}}
+
 /* v22: Gridfinity shop, custom bin builder, request queue */
 .gf-root{flex:1;min-height:0;min-width:0;display:flex;flex-direction:column}
 .gf-root[hidden],.gf-scroll[hidden],.gf-bar[hidden],.gf-step[hidden],.gf-qty[hidden],#gf-infill[hidden],#gf-x-custom[hidden],#gf-y-custom[hidden],.gf-flash[hidden],#gf-fallback[hidden],#gf-3d-note[hidden],#gf-form-error[hidden]{display:none!important}

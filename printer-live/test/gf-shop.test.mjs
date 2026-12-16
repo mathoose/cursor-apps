@@ -5,7 +5,7 @@ import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const L = require("../gf-logic.js");
 const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
-const html = read("index.html");
+const html = readFileSync(new URL("../../mathoose-modeler/drawer.html", import.meta.url), "utf8");
 const shop = read("gf-shop.js");
 
 const params = L.exampleParams();
@@ -70,7 +70,8 @@ assert.match(html, /data-step="shop"/);
 assert.match(html, /data-step="build"/);
 assert.match(html, /data-step="queue"/);
 assert.match(html, /id="gf-root"/);
-assert.match(html, /gf-logic\.js\?v=23" defer|defer src="gf-logic\.js\?v=23"/);
+assert.match(html, /gf-shop\.js\?v=25/);
+assert.match(shop, /new URL\("gridfinity\/catalog\.json/);
 assert.match(shop, /Array\.isArray/);
 assert.match(shop, /action:"add"|action: "add"/);
 assert.match(shop, /action: "cancel"|action:"cancel"/);

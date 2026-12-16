@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Drawer builder · Mathoose Modeler</title>
-<!-- build: mathoose-modeler-v2 drawer -->
+<!-- build: mathoose-modeler-v3 drawer -->
 <meta name="theme-color" content="#05070d">
 <link rel="icon" href="app-icon.svg">
 <style>html,body{margin:0;background:#05070d;color:#e8f7fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -10,8 +10,8 @@
 #boot-fallback[hidden]{display:none}#boot-fallback button{min-height:40px;padding:8px 18px;border-radius:4px;border:1px solid #3ef0ff;background:transparent;color:#3ef0ff;font-weight:700}</style>
 <script>window.__printerBootErrors=[];window.addEventListener('error',function(e){window.__printerBootErrors.push(String(e.message||e.type||'error'));},true);
 setTimeout(function(){var b=document.getElementById('boot-fallback');if(!b||b.hidden)return;var r=document.getElementById('boot-reload');if(r)r.hidden=false;},8000);</script>
-<link rel="preload" as="style" href="../apps-shell.css?v=2" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="../apps-shell.css?v=2"></noscript>
-<link rel="preload" as="style" href="../printer-live/styles.css?v=23" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="../printer-live/styles.css?v=23"></noscript>
+<link rel="preload" as="style" href="../apps-shell.css?v=3" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="../apps-shell.css?v=3"></noscript>
+<link rel="preload" as="style" href="../printer-live/styles.css?v=25" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="../printer-live/styles.css?v=25"></noscript>
 </head><body>
 <div id="boot-fallback" role="status"><h1>Drawer builder</h1><p>Loading… your saved drawers are on this phone.</p><button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button></div>
 <main id="app"><div class="stage">
@@ -68,12 +68,12 @@ setTimeout(function(){var b=document.getElementById('boot-fallback');if(!b||b.hi
       </section>
 </div></main>
 <dialog id="gf-picker" class="gf-picker" aria-label="Shop details"></dialog>
-<script defer src="../printer-live/drawer-geometry.js?v=23"></script>
-<script defer src="../printer-live/gf-logic.js?v=23"></script>
-<script defer src="../printer-live/gf-shop.js?v=23"></script>
-<script defer src="../printer-live/drawer-ui.js?v=23"></script>
+<script defer src="../printer-live/drawer-geometry.js?v=25"></script>
+<script defer src="../printer-live/gf-logic.js?v=25"></script>
+<script defer src="../printer-live/gf-shop.js?v=25"></script>
+<script defer src="../printer-live/drawer-ui.js?v=25"></script>
 <script defer src="../apps-backup.js"></script>
-<script defer src="../apps-shell.js?v=2"></script>
+<script defer src="../apps-shell.js?v=3"></script>
 <script defer>
 window.addEventListener('load',function(){
   try{ if(window.DrawerApp) window.DrawerApp.show(); }catch(e){ window.__printerBootErrors.push(String(e&&e.message||e)); }

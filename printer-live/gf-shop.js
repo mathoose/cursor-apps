@@ -7,7 +7,7 @@
   var BQ = "https://ezdurvqypjrnwvnrcjor.supabase.co/functions/v1/bin-queue";
   var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
   var SITE = { printables: "Printables", makerworld: "MakerWorld", thangs: "Thangs" };
-  var CATS = [["all", "All"], ["bin", "Bin"], ["scoop", "Scoop"], ["tool-holder", "Tool holder"], ["tool-holders", "Tool holders"], ["label", "Label"], ["lid", "Lid"]];
+  var CATS = [["all", "All"], ["tool-holders", "Tool holders"], ["bin", "Bin"], ["scoop", "Scoop"], ["tool-holder", "Tool holder"], ["label", "Label"], ["lid", "Lid"]];
   var INFILL_LABEL = { lightning: "Lightning", grid: "Grid", gyroid: "Gyroid", cubic: "Cubic", triangles: "Triangles", honeycomb: "Honeycomb", rectilinear: "Rectilinear", crosshatch: "Crosshatch", adaptivecubic: "Adaptive cubic" };
 
   var form = L.defaultForm();
@@ -115,9 +115,14 @@
     });
   }
 
+  function assetUrl(rel) {
+    var script = document.querySelector('script[src*="gf-shop.js"]');
+    if (script && script.src) return new URL(rel, script.src).href;
+    return rel;
+  }
   function previewSrc(entry) {
     var file = entry.preview_file || ("previews/" + entry.id + ".jpg");
-    return "gridfinity/" + String(file).replace(/^\//, "");
+    return assetUrl("gridfinity/" + String(file).replace(/^\//, ""));
   }
 
   function statsLine(entry) {
@@ -1214,16 +1219,20 @@
     renderer.render(scene, camera);
   }
 
-  function loadCatalog() {
-    var ver = "";
+  function catalogUrl() {
     var script = document.querySelector('script[src*="gf-shop.js"]');
-    if (script) {
+    var ver = "";
+    if (script && script.src) {
       var m = script.src.match(/[?&]v=(\d+)/);
       if (m) ver = m[1];
+      return new URL("gridfinity/catalog.json" + (ver ? "?v=" + ver : ""), script.src).href;
     }
+    return "gridfinity/catalog.json";
+  }
+  function loadCatalog() {
     var list = document.getElementById("gf-list");
     if (list && !entries.length) list.innerHTML = '<p class="gf-empty">Loading the shop…</p>';
-    return fetch("gridfinity/catalog.json" + (ver ? "?v=" + ver : "")).then(function (r) {
+    return fetch(catalogUrl()).then(function (r) {
       if (!r.ok) throw new Error("Shop list did not load (" + r.status + ")");
       return r.json();
     }).then(function (data) {
@@ -1232,6 +1241,11 @@
       byId = {};
       entries.forEach(function (e) { byId[e.id] = e; });
       catalogNote = data.generated_at || "";
+      var toolBtn = document.querySelector('#gf-cats [data-cat="tool-holders"]');
+      if (toolBtn) {
+        var n = entries.filter(function (e) { return e.category === "tool-holders"; }).length;
+        toolBtn.textContent = n ? "Tool holders " + n : "Tool holders";
+      }
       paintList();
       paintQueue();
     }).catch(function (err) {

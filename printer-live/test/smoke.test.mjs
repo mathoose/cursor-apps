@@ -5,22 +5,24 @@ const require = createRequire(import.meta.url);
 const G = require("../drawer-geometry.js");
 const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
 const html = read("index.html"), ui = read("drawer-ui.js"), view = read("drawer-view.mjs"), ready = read("ready.js");
+const drawerHtml = readFileSync(new URL("../../mathoose-modeler/drawer.html", import.meta.url), "utf8");
 
 // Navigation traps: every panel/sheet has a visible exit
-assert.match(html, /id="drawer-backdrop"/, "sheet backdrop exists");
+assert.match(drawerHtml, /id="drawer-backdrop"/, "sheet backdrop exists");
 assert.match(ui, /sheet-x[^>]*data-act="close-sheet"/, "sheet has fixed ✕");
 assert.match(ui, /drawer-backdrop"\)\.addEventListener\("click"/, "backdrop tap closes sheet");
 assert.match(ui, /e\.key === "Escape"/, "Esc closes sheet/selection");
 assert.match(ui, /data-bar="close"/, "bin bar has ✕ deselect");
-for (const tab of ["live", "ready", "drawer"]) assert.match(html, new RegExp(`data-tab="${tab}"`), tab + " tab reachable");
-for (const step of ["view", "measure", "files", "list"]) assert.match(html, new RegExp(`data-step="${step}"`), step + " step reachable");
+for (const tab of ["live", "ready", "queue"]) assert.match(html, new RegExp(`data-tab="${tab}"`), tab + " tab reachable");
+assert.match(html, /mathoose-modeler\/drawer\.html/, "drawer lives in the modeler");
+for (const step of ["view", "measure", "files", "list", "shop"]) assert.match(drawerHtml, new RegExp(`data-step="${step}"`), step + " step reachable");
 
 // Locked camera: drag must not orbit
 assert.doesNotMatch(view, /cam\.yaw -=/, "no orbit on drag");
 assert.match(view, /Camera LOCKED/, "locked camera noted");
 
 // L W H line + catalogue + arrows
-for (const id of ["lwh-l", "lwh-w", "lwh-h", "bin-catalogue", "bin-bar"]) assert.match(html, new RegExp(`id="${id}"`), id);
+for (const id of ["lwh-l", "lwh-w", "lwh-h", "bin-catalogue", "bin-bar"]) assert.match(drawerHtml, new RegExp(`id="${id}"`), id);
 for (const dir of ["left", "right", "up", "down"]) assert.match(ui, new RegExp(`data-bar="${dir}"`), "arrow " + dir);
 assert.match(ui, /moveSelected\(-1, 0\)/, "left moves one square");
 assert.match(ui, /bins: \[\]/, "opens on empty drawer");
@@ -97,9 +99,9 @@ assert.equal(tot.count, 2); assert.ok(Math.abs(tot.minutes - 244.6) < 0.01); ass
 Q.remove(q, 1); assert.equal(Q.find(q, 1), null, "remove from queue");
 const roundTrip = Q.normalize(JSON.parse(JSON.stringify(q)));
 assert.deepEqual(roundTrip, q, "queue persistence round-trip");
-assert.match(html, /id="ready-view"/, "All projects | By printer queue toggle");
-assert.match(html, /data-view="queue"[^>]*>Queue</);
-assert.match(html, /id="printer-strip"/, "printer pictures at top");
+assert.match(html, /id="panel-queue"/, "Queue tab");
+assert.match(html, /id="ready-filter"/, "Files to print filters");
+assert.match(html, /id="queue-body"/, "queue body");
 assert.match(ready, /data-drop-printer/, "drop zones");
 assert.match(ready, /draggable="true" data-drag-id/, "plates draggable");
 assert.match(ready, /data-drag-project/, "projects draggable");
@@ -125,7 +127,7 @@ assert.match(ui, /bin-h-input/, "type desired height");
 assert.match(ui, /hStep: 10/, "height step default 10mm");
 assert.match(ui, /h-step-input/, "step adjustable in settings row");
 for (const act of ["l-plus", "l-minus", "w-plus", "w-minus"]) assert.match(ui, new RegExp(`data-bar="${act}"`), act);
-assert.match(html, /id="bin-height-badge"/, "big height badge on viewer");
+assert.match(drawerHtml, /id="bin-height-badge"/, "big height badge on viewer");
 assert.match(css, /\.bin-height-badge b\{font-size:1\.35rem/, "height dimension prominent");
 
 // v9 models from others
@@ -173,11 +175,11 @@ assert.match(css, /scroll-snap-type:x mandatory/, "swipe between plate photos");
 assert.match(ready, /data-q-note-open/, "note collapsed behind ✎");
 assert.doesNotMatch(ready, /esc\(row\.project \|\| ""\) \+ " · "/, "no slug meta in queue");
 assert.match(ready, /humanize\(project\)/, "project head humanized, no slug");
-assert.match(ready, /ready-printers.*ready-status|ready-status.*ready-printers/s, "queue view trims duplicate filters");
+assert.match(html, /id="ready-filter"/, "files view uses one filter row");
 assert.match(css, /\.apps-quick-export\{[^}]*max-height:22px!important/, "export bubble capped small");
 assert.match(css, /\.apps-quick-export\{[^}]*white-space:nowrap!important/, "export label never wraps/clips");
-assert.match(html, /printer-live-v23/, "build v22");
-assert.match(html, /styles\.css\?v=23/, "cache-bust v22");
+assert.match(html, /printer-live-v25/, "build v25");
+assert.match(html, /styles\.css\?v=25/, "cache-bust v25");
 // width math: 64 photo + copy fits 320 with compact buttons
 assert.ok(64 + 6 + 28 * 6 + 3 * 5 <= 320, "queue row fits 320px");
 console.log("v16 queue tests passed");
