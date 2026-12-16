@@ -1270,3 +1270,10 @@ dialog.gf-picker::backdrop{background:rgba(0,0,0,.72)}
 .bin-cinfo{font-size:.72rem;white-space:nowrap;color:#ffb020;flex:none}
 .bin-crow .h-type input{width:44px;min-height:30px}
 .bin-crow .adj-label{min-width:26px}
+/* drawer map v7 */
+.pop-detail-img{width:100%;max-height:180px;object-fit:cover;border-radius:6px}
+.pop-svg{display:flex;align-items:center;justify-content:center;background:#0b1620;min-height:72px}
+.pop-svg .bin-pic{width:72px}
+.style-chip{font-weight:800;color:#3ef0ff;padding:6px 8px}
+.bin-queue button{flex:1}
+@media(min-width:900px){.pop-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.bin-catalogue{max-width:1100px;margin:auto}}

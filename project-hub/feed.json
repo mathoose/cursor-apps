@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "title": "Modeler v7: drawer is a space map, queue bins to printer",
+   "project": "mathoose-modeler",
+   "tags": [
+    "app",
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v7",
+   "summary": "Popular/Gridfinity photo tap opens detail only — never fills the drawer; optional single footprint place. Two-tone default with No inner dividers / No two-tone opt-outs, other styles and grid variants/internal-drawer models removed. Gridfinity list adds scissors 3x5 and snap-on thin bins. Selected mapped bin queues to P1P/U1/Any (online queue, phone fallback) or copies spec.",
+   "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/drawer.html",
+   "icon": "svg:mathoose-modeler"
+  },
+  {
+   "date": "2026-12-16",
    "title": "Project Hub v6: inline SVG icons + desktop layout",
    "project": "project-hub",
    "tags": [
