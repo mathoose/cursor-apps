@@ -62,7 +62,7 @@
   function nextStatus(eff) { return eff === "printed" ? "remaining" : "printed"; }
   function pstatLabel(eff) { return eff === "printed" ? "printed" : eff === "printing" ? "printing" : "remaining"; }
 
-  function rowHtml(p, row, printerName) {
+  function rowHtml(p, row, printerName, job) {
     var thumb = safeUrl(p.thumb_url) || (row && safeUrl(row.preview_iso_url));
     var img = thumb
       ? '<button type="button" class="rthumb" data-plate-open="' + esc(p.id) + '" aria-label="Open images for ' + esc(p.label) + '"><img src="' + esc(thumb) + '" alt="" loading="lazy"></button>'
@@ -73,18 +73,27 @@
       ? '<span class="badge sliced">sliced</span><span class="stats">' + esc(fmtTime(row.est_minutes)) + (row.filament_g ? " · " + Math.round(row.filament_g) + "g" : "") + "</span>"
       : '<span class="badge unsliced">not sliced</span>';
     if (p.detail) chips += '<span class="stats pdetail">' + esc(p.detail) + "</span>";
+    if (job) chips += '<span class="badge queued">' + (job.status === "printing"
+      ? "printing on " + esc(printerName(job.claimed_by)) : "queued → " + esc(printerName(job.target_printer))) + "</span>";
     var done = p.eff === "printed";
     var btn = '<button type="button" class="plate-toggle" data-plate-toggle="' + esc(p.id) + '" data-plate-next="' + nextStatus(p.eff) + '" aria-pressed="' + done + '" aria-label="' +
       (done ? "Printed. Tap to mark " + esc(p.label) + " remaining" : "Mark " + esc(p.label) + " as printed") + '">' + (done ? "✓ Printed" : "Mark printed") + "</button>";
+    var addBtns = (!done && p.eff !== "printing" && !job)
+      ? '<span class="qbtns queue-assign plate-queue"><span class="addq">Add to queue</span>' +
+        ["p1p","u1","any"].map(function (pr) { return '<button type="button" class="copy-btn" data-q-plate="' + esc(p.id) + '" data-q-assign="' + pr + '">' + esc(printerName(pr).replace("either printer","Any")) + "</button>"; }).join("") + "</span>"
+      : "";
     return '<article class="plate-row" data-plate-id="' + esc(p.id) + '" data-pstat="' + esc(p.eff) + '">' + img +
-      '<div class="plate-copy"><h3 data-plate-open="' + esc(p.id) + '">' + esc(p.label) + '</h3><p class="meta line-b">' + chips + "</p></div>" + btn + "</article>";
+      '<div class="plate-copy"><h3 data-plate-open="' + esc(p.id) + '">' + esc(p.label) + '</h3><p class="meta line-b">' + chips + addBtns + "</p></div>" + btn + "</article>";
   }
   /* opts: { rows: catalog rows, live: printer_latest rows, printerName: fn } */
   function panelHtml(project, plates, opts) {
     var dec = decorate(plates, opts.live), pr = progress(dec);
-    var rows = dec.map(function (p) { return rowHtml(p, linkedRow(p, opts.rows), opts.printerName); }).join("");
+    var byPlate = {}; (opts.jobs || []).forEach(function (j) { if (j.plate_id != null) byPlate[String(j.plate_id)] = j; });
+    var rows = dec.map(function (p) { return rowHtml(p, linkedRow(p, opts.rows), opts.printerName, byPlate[String(p.id)]); }).join("");
     return '<div class="plates" data-plates="' + esc(project) + '" aria-label="Plates for ' + esc(project) + '">' +
       '<div class="plates-head"><b>Plates</b><span class="plates-count">' + esc(pr.text) + (pr.printing ? " · " + pr.printing + " printing" : "") +
+      '</span><span class="qbtns queue-assign set-queue"><span class="addq">Add set to queue</span>' +
+      ["p1p","u1","any"].map(function (pr) { return '<button type="button" class="copy-btn" data-q-set="' + esc(project) + '" data-q-assign="' + pr + '">' + esc(opts.printerName(pr).replace("either printer","Any")) + "</button>"; }).join("") +
       '</span><span class="plates-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + pr.total + '" aria-valuenow="' + pr.done + '"><i style="width:' + pr.pct + '%"></i></span></div>' +
       rows + "</div>";
   }

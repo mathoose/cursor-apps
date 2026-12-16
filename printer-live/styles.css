@@ -1210,3 +1210,11 @@ dialog.gf-picker::backdrop{background:rgba(0,0,0,.72)}
 .live-q-btn.ghost{min-width:36px;padding:6px 4px;background:transparent;color:#93aebc;border-color:#2b4a54}
 .live-q-empty{color:#93aebc;font-size:.82rem;margin:4px 0}
 .bottom-nav button{flex:1}
+
+/* v24 online queue */
+.oq-banner{margin:6px 0;padding:7px 9px;border-radius:6px;font-size:.78rem;line-height:1.35;border:1px solid rgba(62,240,255,.35);color:#bfefff;background:rgba(62,240,255,.07)}
+.oq-banner.warn{border-color:rgba(255,176,32,.6);color:#ffe1a8;background:rgba(255,176,32,.1)}
+.oq-banner.ok{border-color:rgba(125,255,168,.45);color:#c9ffe0;background:rgba(125,255,168,.07)}
+.ready-summary .oq-banner{flex:1 1 100%}
+.addq{font-size:.72rem;font-weight:700;opacity:.85;margin-right:2px;white-space:nowrap}
+.set-queue,.plate-queue{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}

@@ -6,12 +6,14 @@
   var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
   var POLL_MS = 60000;
   var Q = window.PrinterQueue;
+  var OQ = window.PrinterOnlineQueue;
+  var oq = OQ ? OQ.client(URL, ANON_KEY) : null;
   var P = window.PrinterPlates;
   var PLATE_FN = URL + "/functions/v1/plate-status";
   var QUEUE_KEY = "printer-live-queue-v1";
   function loadQueue() { try { return Q.normalize(JSON.parse(localStorage.getItem(QUEUE_KEY) || "null")); } catch (e) { return Q.empty(); } }
   var localStatus = {}; try { var _ls = JSON.parse(localStorage.getItem("ready-local-status") || "{}"); if (_ls && typeof _ls === "object" && !Array.isArray(_ls)) localStatus = _ls; } catch(e) {}
-  var state = { rows: [], printer: "all", status: "all", showDone: false, started: false, live: false, open: {}, qOpen: {}, view: "all", queue: loadQueue(), plates: [], jobs: [] };
+  var state = { rows: [], printer: "all", status: "all", showDone: false, started: false, live: false, open: {}, qOpen: {}, view: "all", queue: loadQueue(), plates: [], jobs: [], online: "unknown", onlineJobs: [] };
   function saveQueue() { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(state.queue)); } catch (e) {} }
   var NOW_KEY = "printer-live-now-v1", nowState = {};
   try { var _ns = JSON.parse(localStorage.getItem(NOW_KEY) || "{}"); if (_ns && typeof _ns === "object" && !Array.isArray(_ns)) nowState = _ns; } catch (e) {}
@@ -334,11 +336,102 @@
     return "Print " + (row.title || "part") + " (" + (row.file_name || "file") + ") on the " + printerWord(row.printer);
   }
 
+
+  /* ---- Online shared queue (Supabase RPC; see QUEUE.md) ---- */
+  function onlineBanner() {
+    if (state.online === "online") return '<p class="oq-banner ok">🌐 Online queue — grokbot sees this. Claim before starting; one active job per part.</p>';
+    if (state.online === "unknown") return '<p class="oq-banner">Checking online queue…</p>';
+    return '<p class="oq-banner warn">⚠ NOT online — queue is on this phone only, grokbot cannot see it. Run printer-live/supabase-queue.sql once in Supabase (see QUEUE.md), then reload.</p>';
+  }
+  function syncLocalFromOnline() {
+    var q = Q.empty();
+    state.onlineJobs.forEach(function (j) {
+      if (j.catalog_id == null) return;
+      var pr = j.status === "printing" ? (j.claimed_by || "any") : j.target_printer;
+      if (q[pr]) q[pr].push({ id: j.catalog_id, note: "" });
+      if (j.status === "printing") nowState[j.catalog_id] = j.claimed_by;
+    });
+    state.queue = q; saveQueue(); saveNow();
+  }
+  function pollOnline() {
+    if (!oq) { state.online = "offline"; paint(); return Promise.resolve(); }
+    return oq.list().then(function (jobs) {
+      state.online = "online"; state.onlineJobs = Array.isArray(jobs) ? jobs : [];
+      syncLocalFromOnline(); paint();
+    }).catch(function () {
+      if (state.online !== "online") state.online = "offline";
+      paint();
+    });
+  }
+  function addJobsOnline(jobs, target, label) {
+    if (!jobs.length) { toast("Nothing remaining to queue"); return; }
+    if (state.online !== "online" || !oq) {
+      jobs.forEach(function (j) { if (j.catalog_id != null) Q.assign(state.queue, j.catalog_id, target); });
+      saveQueue(); paint();
+      toast("Queued on this phone only — NOT online, grokbot can't see it");
+      return;
+    }
+    oq.add(jobs, target).then(function (res) {
+      var n = res && res.added ? res.added.length : 0, sk = res && res.skipped || 0;
+      toast("🌐 " + label + ": " + n + " queued → " + PRINTER_META[target].name + (sk ? " (" + sk + " already queued)" : ""));
+      pollOnline();
+    }).catch(function () { state.online = "offline"; paint(); toast("Online queue failed — NOT queued online"); });
+  }
+  function queueSet(project, target) {
+    var plates = (P.byProject(state.plates)[project] || []);
+    var dec = P.decorate(plates, state.jobs);
+    var jobs = OQ.setJobs(dec, state.rows, state.onlineJobs, function (pl, rows) { return P.linkedRow(pl, rows); });
+    addJobsOnline(jobs, target, humanize(project) + " set");
+  }
+  function queuePlate(plateId, target) {
+    var plate = plateById(plateId); if (!plate) return;
+    var dec = P.decorate([plate], state.jobs);
+    addJobsOnline(OQ.setJobs(dec, state.rows, state.onlineJobs, function (pl, rows) { return P.linkedRow(pl, rows); }), target, plate.label);
+  }
+  function jobById(id) { return state.onlineJobs.filter(function (j) { return String(j.id) === String(id); })[0]; }
+
+  function onlineLiveHtml() {
+    return ["p1p", "u1", "any"].map(function (pr) {
+      var m = PRINTER_META[pr];
+      var mine = state.onlineJobs.filter(function (j) {
+        return pr === "any" ? (j.status === "queued" && j.target_printer === "any")
+          : (j.claimed_by === pr && j.status === "printing") || (j.status === "queued" && j.target_printer === pr);
+      });
+      if (pr === "any" && !mine.length) return "";
+      var now = mine.filter(function (j) { return j.status === "printing"; });
+      var next = mine.filter(function (j) { return j.status === "queued"; });
+      function jrow(j, label, btns) {
+        var r = j.catalog_id != null ? rowById(j.catalog_id) : null;
+        var lead = r ? platePhotos(r)[0] : null;
+        return '<article class="live-q-row">' + (lead ? '<img src="' + esc(lead.url) + '" alt="" loading="lazy">' : '<span class="live-q-noimg">🖨️</span>') +
+          '<div class="live-q-copy"><b>' + esc(j.title || (r && shortTitle(r)) || j.file_name) + '</b><small>' + esc(humanize(j.project || "")) + " · " + label +
+          (j.file_name ? " · " + esc(j.file_name) : "") + '</small></div>' + btns + "</article>";
+      }
+      var nowHtml = now.map(function (j) {
+        return jrow(j, "Printing on " + PRINTER_META[j.claimed_by].name + (j.started_at ? " since " + new Date(j.started_at).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}) : ""),
+          '<button type="button" class="live-q-btn done" data-oq-finish="printed" data-oq-id="' + esc(j.id) + '" data-oq-printer="' + esc(j.claimed_by) + '">✓ Printed</button>' +
+          '<button type="button" class="live-q-btn ghost" data-oq-finish="failed" data-oq-id="' + esc(j.id) + '" data-oq-printer="' + esc(j.claimed_by) + '">Failed</button>');
+      }).join("");
+      var nextHtml = next.length ? '<h3 class="live-q-h">Up next</h3>' + next.map(function (j, i) {
+        var claimBtns = pr === "any"
+          ? ["p1p","u1"].map(function (x) { return '<button type="button" class="live-q-btn" data-oq-claim="' + esc(j.id) + '" data-oq-printer="' + x + '">▶ ' + PRINTER_META[x].name.replace("Snapmaker ","") + "</button>"; }).join("")
+          : (!now.length && i === 0 ? '<button type="button" class="live-q-btn" data-oq-claim="' + esc(j.id) + '" data-oq-printer="' + pr + '">▶ Start next</button>' : "");
+        return jrow(j, "#" + (i + 1) + " in queue", claimBtns +
+          '<button type="button" class="live-q-btn ghost" data-oq-up="' + esc(j.id) + '" aria-label="Move up">↑</button>' +
+          '<button type="button" class="live-q-btn ghost" data-oq-cancel="' + esc(j.id) + '" aria-label="Remove from queue">✕</button>');
+      }).join("") : "";
+      var empty = (!now.length && !next.length) ? '<p class="live-q-empty">Queue empty — Add to queue in Files to print.</p>' : "";
+      return '<section class="live-q-card" data-live-printer="' + pr + '"><header><b>' + esc(m.name) + '</b><span>' +
+        (now.length ? "printing" : "idle") + " · " + next.length + ' queued</span></header>' + nowHtml + nextHtml + empty + "</section>";
+    }).join("");
+  }
   function paintLiveQueue() {
     var el = document.getElementById("live-queue");
     if (!el) return;
+    var banner = onlineBanner();
+    if (state.online === "online") { el.innerHTML = banner + onlineLiveHtml(); return; }
     var printers = ["p1p", "u1"].concat(state.queue.any.length ? ["any"] : []);
-    el.innerHTML = printers.map(function (pr) {
+    el.innerHTML = banner + printers.map(function (pr) {
       var m = PRINTER_META[pr];
       var queued = state.queue[pr].map(function (item) { return rowById(item.id); }).filter(Boolean)
         .filter(function (r) { return !localStatus[r.id]; });
@@ -392,7 +485,7 @@
       '<span class="stat">P1P ready ' + (counts.p1p || 0) + "</span>" +
       '<span class="stat">U1 ready ' + (counts.u1 || 0) + "</span>" +
       '<span class="stat">Any ' + (counts.any || 0) + "</span>" +
-      '<span class="stat">' + esc(hours(minutes)) + " ready</span>";
+      '<span class="stat">' + esc(hours(minutes)) + " ready</span>" + onlineBanner();
     var rows = visible();
     var groups = {};
     var order = [];
@@ -433,9 +526,9 @@
           '<p class="meta line-b">' + sample +
           (row.status && row.status !== "ready" ? '<span class="badge" data-status="' + esc(row.status) + '">' + esc(statusWord(row)) + "</span>" : "") +
           '<span class="badge">' + esc(printerWord(row.printer)) + "</span>" + colorBadge(row) +
-          (queued ? '<span class="badge queued">→ ' + esc(PRINTER_META[queued.printer].name.replace("Snapmaker ", "")) + "</span>" : "") +
+          (queued ? '<span class="badge queued">' + (nowState[row.id] ? "printing on " + esc(PRINTER_META[nowState[row.id]].name.replace("Snapmaker ", "")) : "queued → " + esc(PRINTER_META[queued.printer].name.replace("Snapmaker ", ""))) + "</span>" : "") +
           '<span class="stats">' + esc(mins.replace(" min", "m")) + esc(grams.replace(" g", "g")) + "</span>" +
-          '<span class="qbtns queue-assign">' + ["p1p","u1"].map(function (pr) { return '<button type="button" class="copy-btn" data-q-assign="' + pr + '" data-q-id="' + esc(row.id) + '">→' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") +
+          '<span class="qbtns queue-assign">' +  '<span class="addq">Add to queue</span>' + ["p1p","u1","any"].map(function (pr) { return '<button type="button" class="copy-btn" data-q-assign="' + pr + '" data-q-id="' + esc(row.id) + '">' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") +
           '<button type="button" class="copy-btn" data-copy="' + esc(copyLine(row)) + '">Copy</button>' +
           '<button type="button" class="copy-btn" data-ready-act="printed" data-ready-id="' + esc(row.id) + '">✓ Printed</button>' +
           '<button type="button" class="copy-btn" data-test-result="' + esc(row.id) + '" aria-label="Record test print result">🧪 Test</button>' +
@@ -447,12 +540,12 @@
       var readyN = groups[project].filter(function (r) { return r.status === "ready"; }).length;
       var plist = platesBy[project] || [];
       var pprog = plist.length ? P.progress(P.decorate(plist, state.jobs)) : null;
-      var plateHtml = plist.length ? P.panelHtml(project, plist, { rows: state.rows.filter(function (r) { return r.project === project; }), live: state.jobs, printerName: printerWord }) : "";
+      var plateHtml = plist.length ? P.panelHtml(project, plist, { rows: state.rows.filter(function (r) { return r.project === project; }), live: state.jobs, printerName: printerWord, jobs: state.onlineJobs }) : "";
       return '<section class="project-block' + (open ? " open" : "") + '">' +
         '<div class="project-headwrap" draggable="true" data-drag-project="' + esc(project) + '"><button type="button" class="project-head" data-project="' + esc(project) + '" aria-expanded="' + open + '">' +
         '<span class="project-name">' + esc(humanize(project)) + '</span>' +
         '<span class="project-meta">' + (pprog ? '<span class="plates-chip' + (pprog.done === pprog.total ? " all" : "") + '">' + esc(pprog.done + "/" + pprog.total) + "</span> · " : "") + groups[project].length + " parts" + (readyN ? " · " + readyN + " ready" : "") + '</span>' +
-        '<span class="project-chev" aria-hidden="true">' + (open ? "▾" : "▸") + '</span></button><span class="queue-assign project-queue">' + ["p1p","u1"].map(function (pr) { return '<button type="button" class="copy-btn" data-q-project="' + esc(project) + '" data-q-assign="' + pr + '" aria-label="Queue whole project on ' + esc(PRINTER_META[pr].name) + '">→' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") + "</span></div>" +
+        '<span class="project-chev" aria-hidden="true">' + (open ? "▾" : "▸") + '</span></button><span class="queue-assign project-queue">' +  '<span class="addq">Add set to queue</span>' + ["p1p","u1","any"].map(function (pr) { return '<button type="button" class="copy-btn" data-q-project="' + esc(project) + '" data-q-assign="' + pr + '" aria-label="Add whole set to queue for ' + esc(PRINTER_META[pr].name) + '">' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") + "</span></div>" +
         (open ? '<div class="project-body">' + plateHtml + sourceHero(project, groups[project]) + cards + "</div>" : "") + "</section>";
     }).join("");
   }
@@ -806,11 +899,17 @@
     if (assign) {
       var printer = assign.getAttribute("data-q-assign");
       var project = assign.getAttribute("data-q-project");
-      if (project) {
-        state.rows.filter(function (r) { return (r.project || "Ungrouped") === project && r.status !== "done" && r.status !== "archived"; })
-          .forEach(function (r) { Q.assign(state.queue, r.id, printer); });
-        saveQueue(); paint(); toast("Project queued → " + PRINTER_META[printer].name);
-      } else queueAssign(assign.getAttribute("data-q-id"), printer);
+      var setProject = assign.getAttribute("data-q-set") || project;
+      var plateId = assign.getAttribute("data-q-plate");
+      if (plateId) queuePlate(plateId, printer);
+      else if (setProject && (P.byProject(state.plates)[setProject] || []).length) queueSet(setProject, printer);
+      else if (project) {
+        addJobsOnline(state.rows.filter(function (r) { return (r.project || "Ungrouped") === project && r.status !== "done" && r.status !== "archived" && !localStatus[r.id]; })
+          .map(function (r) { return OQ.catalogJob(r); }), printer, humanize(project) + " set");
+      } else {
+        var row = rowById(assign.getAttribute("data-q-id"));
+        if (row) addJobsOnline([OQ.catalogJob(row)], printer, shortTitle(row));
+      }
       return;
     }
     var up = e.target.closest("[data-q-up]"), down = e.target.closest("[data-q-down]"),
@@ -923,6 +1022,26 @@
     return true;
   }
   document.addEventListener("click", function (e) {
+    var oqClaim = e.target.closest && e.target.closest("[data-oq-claim]");
+    if (oqClaim && oq) {
+      oq.claim(oqClaim.getAttribute("data-oq-claim"), oqClaim.getAttribute("data-oq-printer")).then(function (res) {
+        toast(res && res.status === "claimed" ? "▶ Claimed — printing" :
+          "Already claimed" + (res && res.job && res.job.claimed_by ? " by " + PRINTER_META[res.job.claimed_by].name : ""));
+        pollOnline();
+      }).catch(function () { toast("Claim failed — do not start"); pollOnline(); });
+      return;
+    }
+    var oqFin = e.target.closest && e.target.closest("[data-oq-finish]");
+    if (oqFin && oq) {
+      oq.finish(oqFin.getAttribute("data-oq-id"), oqFin.getAttribute("data-oq-printer"), oqFin.getAttribute("data-oq-finish"))
+        .then(function () { toast(oqFin.getAttribute("data-oq-finish") === "printed" ? "Printed ✓ — next file is up" : "Failed — part released"); pollOnline(); })
+        .catch(function () { toast("Finish failed"); pollOnline(); });
+      return;
+    }
+    var oqCancel = e.target.closest && e.target.closest("[data-oq-cancel]");
+    if (oqCancel && oq) { oq.cancel(oqCancel.getAttribute("data-oq-cancel")).then(pollOnline); return; }
+    var oqUp = e.target.closest && e.target.closest("[data-oq-up]");
+    if (oqUp && oq) { oq.move(oqUp.getAttribute("data-oq-up"), -1).then(pollOnline); return; }
     var start = e.target.closest && e.target.closest("[data-live-start]");
     if (start) { nowState[start.getAttribute("data-live-start")] = start.getAttribute("data-live-printer"); saveNow(); paint(); toast("Started — now printing"); return; }
     var done = e.target.closest && e.target.closest("[data-live-printed]");
@@ -953,4 +1072,6 @@
   setConn("polling");
   subscribe();
   load();
+  pollOnline();
+  setInterval(pollOnline, 15000);
 })();

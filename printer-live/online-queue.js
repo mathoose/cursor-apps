@@ -1,0 +1,81 @@
+/* Online shared print queue (Supabase RPC). Pure job/claim logic + tiny client.
+   The atomicity lives in Postgres (supabase-queue.sql): claim is one UPDATE
+   ... WHERE status='queued', and a partial unique index allows only one
+   active (queued/printing) job per plate/catalog part. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.PrinterOnlineQueue = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+  var TARGETS = ["p1p", "u1", "any"];
+  function jobKey(job) {
+    if (job.plate_id != null) return "plate:" + job.plate_id;
+    if (job.catalog_id != null) return "catalog:" + job.catalog_id;
+    return "file:" + String(job.file_name || job.title || "").toLowerCase();
+  }
+  /* Jobs for a whole set: remaining plates only, deduped, already-active skipped. */
+  function setJobs(plates, rows, activeJobs, linkedRow) {
+    var active = {}; (activeJobs || []).forEach(function (j) { if (j.status === "queued" || j.status === "printing") active[j.job_key || jobKey(j)] = 1; });
+    var seen = {}, out = [];
+    (plates || []).forEach(function (p) {
+      var eff = p.eff || p.status;
+      if (eff === "printed" || eff === "printing") return;
+      var row = linkedRow ? linkedRow(p, rows || []) : null;
+      var job = { plate_id: p.id, catalog_id: row ? row.id : null, project: p.project || "",
+        title: p.label || (row && row.title) || "", file_name: p.file_name || (row && row.file_name) || "" };
+      job.job_key = jobKey(job);
+      if (seen[job.job_key] || active[job.job_key]) return;
+      seen[job.job_key] = 1; out.push(job);
+    });
+    return out;
+  }
+  function catalogJob(row) {
+    var job = { plate_id: null, catalog_id: row.id, project: row.project || "",
+      title: row.title || row.file_name || "", file_name: row.file_name || "" };
+    job.job_key = jobKey(job); return job;
+  }
+  function canClaim(job, printer) {
+    return !!job && job.status === "queued" && (printer === "p1p" || printer === "u1") &&
+      (job.target_printer === printer || job.target_printer === "any");
+  }
+  /* Pure mirror of the SQL claim, for tests: second claim on same job fails. */
+  function claim(jobs, id, printer, nowIso) {
+    var job = (jobs || []).filter(function (j) { return String(j.id) === String(id); })[0];
+    if (!canClaim(job, printer)) return { status: "conflict", job: job || null };
+    job.status = "printing"; job.claimed_by = printer; job.started_at = nowIso || new Date().toISOString();
+    return { status: "claimed", job: job };
+  }
+  function finish(jobs, id, printer, result) {
+    var job = (jobs || []).filter(function (j) { return String(j.id) === String(id); })[0];
+    if (!job || job.status !== "printing" || job.claimed_by !== printer) return { status: "conflict", job: job || null };
+    job.status = result === "failed" ? "failed" : "printed";
+    job.finished_at = new Date().toISOString();
+    return { status: "ok", job: job }; /* terminal: job_key free to queue again */
+  }
+  function client(baseUrl, anonKey, fetchFn) {
+    var f = fetchFn || (typeof fetch !== "undefined" ? fetch : null);
+    function rpc(name, args) {
+      if (!f) return Promise.reject(new Error("no fetch"));
+      return f(baseUrl + "/rest/v1/rpc/" + name, { method: "POST",
+        headers: { apikey: anonKey, Authorization: "Bearer " + anonKey, "Content-Type": "application/json" },
+        body: JSON.stringify(args || {}) }).then(function (r) {
+        return r.text().then(function (t) {
+          var data = null; try { data = t ? JSON.parse(t) : null; } catch (e) {}
+          if (!r.ok) { var err = new Error("queue RPC " + name + " HTTP " + r.status); err.status = r.status; err.data = data; throw err; }
+          return data;
+        });
+      });
+    }
+    return {
+      list: function () { return rpc("queue_list", {}); },
+      add: function (jobs, target) { return rpc("queue_add", { p_jobs: jobs, p_target: target }); },
+      claim: function (id, printer) { return rpc("queue_claim", { p_id: id, p_printer: printer }); },
+      claimNext: function (printer) { return rpc("queue_claim_next", { p_printer: printer }); },
+      finish: function (id, printer, result) { return rpc("queue_finish", { p_id: id, p_printer: printer, p_result: result }); },
+      cancel: function (id) { return rpc("queue_cancel", { p_id: id }); },
+      move: function (id, dir) { return rpc("queue_move", { p_id: id, p_dir: dir }); }
+    };
+  }
+  return { TARGETS: TARGETS, jobKey: jobKey, setJobs: setJobs, catalogJob: catalogJob,
+    canClaim: canClaim, claim: claim, finish: finish, client: client };
+});
