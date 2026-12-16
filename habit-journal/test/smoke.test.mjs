@@ -6,8 +6,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 assert.ok(!html.includes("yday"), "no yday");
 // v119: "Nd ago" only as Best-days table column, never tile recency
 assert.ok(html.includes("Days ago") && html.includes("d ago"), "best-days days-ago column");
-assert.ok(html.includes("build: habit-journal-v131"));
-assert.ok(html.includes('"v131 · Dec 16, 2026"'));
+assert.ok(html.includes("build: habit-journal-v132"));
+assert.ok(html.includes('"v132 · Dec 16, 2026"'));
 assert.ok(html.includes("tile-meta-days"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -88,7 +88,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 5, "5 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "bento", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v131"));
+assert.ok(html.includes("build: habit-journal-v132"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -123,7 +123,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v131") && html.includes('"v131 · Dec 16, 2026"'));
+assert.ok(html.includes("build: habit-journal-v132") && html.includes('"v132 · Dec 16, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 { const ml = html.slice(html.indexOf("function renderMonthHabitLabelHtml"), html.indexOf("function renderMonthHiddenRowHtml"));
   assert.ok(!ml.includes('">Hide</button>'), "no Hide text button in month label"); }
@@ -162,7 +162,7 @@ console.log("habit-journal v98 smoke ok");
 
 // v99: month labels flush/opaque/square, alternating category shades, no peek
 
-assert.ok(html.includes("build: habit-journal-v131") && html.includes('"v131 · Dec 16, 2026"'));
+assert.ok(html.includes("build: habit-journal-v132") && html.includes('"v132 · Dec 16, 2026"'));
 assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
 assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
@@ -181,7 +181,7 @@ for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + 
 console.log("habit-journal v99 smoke ok");
 
 // v101 GitHub-style grids
-assert.ok(html.includes("build: habit-journal-v131"));
+assert.ok(html.includes("build: habit-journal-v132"));
 assert.ok(!html.includes("#ff1a1a") && !html.includes("YEAR_HEAT_COLORS"), "no red heat scale");
 assert.ok(html.includes("grid-template-columns:26px repeat(31,minmax(0,1fr))"), "year 12x31 fits width");
 assert.ok(html.includes('labelW + "px repeat(" + dim + ",34px)"'), "v110 month label width + 34px day columns");
@@ -308,7 +308,7 @@ console.log("habit-journal smoke ok");
 }
 
 // v104 Month fix + press-hold N/A
-assert.ok(html.includes("build: habit-journal-v131") && html.includes('"v131 · Dec 16, 2026"'));
+assert.ok(html.includes("build: habit-journal-v132") && html.includes('"v132 · Dec 16, 2026"'));
 assert.ok(!html.includes("renderMonthAddBarHtml") && !html.includes("monthNewHabitName"), "no add form on Month");
 assert.ok(!html.includes("Hold ≡ to drag habits"), "no long help paragraph on Month");
 assert.ok(!html.includes("month-hint-row\"><p"), "v114 hint row out of Month");
@@ -623,7 +623,7 @@ assert.ok(html.includes("overwrite(s)") && html.includes("STEPS_IMPORT_UNDO_KEY"
 console.log("habit-journal v107 smoke ok");
 
 // v108 expanded full sheet, bright chips/meta, cog defaults, stats + yearly grid
-assert.ok(html.includes("build: habit-journal-v131") && html.includes('"v131 · Dec 16, 2026"'), "v110 signals");
+assert.ok(html.includes("build: habit-journal-v132") && html.includes('"v132 · Dec 16, 2026"'), "v110 signals");
 assert.ok(html.includes("body.layout-modern .bento-chip{color:#f4f5f8;background:#2a2f3f"), "dark chip text bright");
 assert.ok(html.includes(".bento-chip.is-on{background:#ffd34d;color:#111827"), "on chip dark on yellow");
 assert.ok(html.includes("body.layout-modern .bento-meta{color:#d6dbe8}"), "avg meta bright");
@@ -740,14 +740,14 @@ console.log("habit-journal v110 smoke ok");
   assert.ok(html.includes("monthCellTextColor(habit, value, y, m, d)"), "contrast color by heat luminance");
   const labelFn = html.slice(html.indexOf("function renderMonthHabitLabelHtml"), html.indexOf("function renderMonthHiddenRowHtml"));
   assert.ok(!labelFn.includes("👁️") && !labelFn.includes("⛶") && !labelFn.includes("data-hide"), "v110 eye/box gone in live label code");
-  assert.ok(html.includes("habit-journal-v131") && html.includes('"v131 · Dec 16, 2026"'), "version signals v112");
+  assert.ok(html.includes("habit-journal-v132") && html.includes('"v132 · Dec 16, 2026"'), "version signals v112");
 }
 console.log("habit-journal v111 smoke ok");
 
 // v112 no corner hide buttons, no category carets, HEALTH full in 1 col
 {
   const tileFn = html.slice(html.indexOf("function renderTodayTileHtml"), html.indexOf("let todayArrangeMode"));
-  assert.ok(tileFn.includes('habit.type === "yesno"') && tileFn.includes("today-hide-yesno"), "v114 x only yes/no (supersedes v112)");
+  assert.ok(tileFn.includes("today-hide-yesno") && !tileFn.includes('if (habit.type === "yesno")'), "v132 x every tile type");
   assert.ok(html.includes('data-daily-hide="') && html.includes("data-today-show"), "popup hide + Hidden tray unhide kept");
   const hi = html.indexOf('function catBubbleHtml'); const head = html.slice(hi, hi+1600);
   assert.ok(!head.includes("today-cat-caret") && !head.includes("▾") && !head.includes("▸"), "no caret in category header");
@@ -804,8 +804,7 @@ console.log("habit-journal v113 smoke ok");
     }
   }
   const tileFn2 = html.slice(html.indexOf("function renderTodayTileHtml"), html.indexOf("let todayArrangeMode"));
-  assert.ok(tileFn2.includes('if (habit.type === "yesno")'), "x gated yesno");
-  assert.ok(!tileFn2.includes('"counter"') && !tileFn2.includes('"number"') && !tileFn2.includes('"time"'), "no x counters");
+  assert.ok(!tileFn2.includes('if (habit.type === "yesno")'), "v132 x not gated yesno");
   assert.ok(html.includes(".today-hide-yesno{display:flex!important"), "white x visible");
   assert.ok(html.includes('querySelectorAll("[data-today-hide]")') && html.includes("setTodayDismissed(btn.getAttribute(\"data-today-hide\"), true)"), "x hides for today");
 }
@@ -1078,10 +1077,10 @@ console.log("habit-journal v119 smoke ok");
       const contentTop = 3 + (headrow ? 20 : 12), contentBot = U - 3 - 27;
       const zones = {
         header: headrow ? { x: 3, y: 3, w: U - 6, h: 15 } : null,
-        step: { x: U - 14, y: 3 + (headrow ? 18 : 2), w: 11, h: 9 },
+        step: { x: 3, y: 3 + (headrow ? 27 : 9), w: 11, h: 9 },
         hideX: { x: U - 17, y: headrow ? 18 : 1, w: 14, h: 14 },
         value: { x: (U - valueW) / 2, y: (contentTop + contentBot - valueH) / 2, w: valueW, h: valueH },
-        flames: { x: 5, y: U - 3 - 17 - 9, w: U - 10, h: 9 },
+        flames: { x: (U - 30) / 2, y: U - 3 - 17 - 9, w: 30, h: 9 },
         label: { x: 3, y: U - 17, w: U - 6, h: 16 },
       };
       const names = Object.keys(zones).filter(k => zones[k]);
@@ -1091,7 +1090,6 @@ console.log("habit-journal v119 smoke ok");
           `${k} inside tile at ${W}px headrow=${headrow} ${JSON.stringify(z)} U=${U}`);
       }
       for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
-        if (names[i] === "step" && names[j] === "hideX") continue; // step counters never get x; yes/no never step
         assert.ok(!overlap(zones[names[i]], zones[names[j]]),
           `${names[i]} vs ${names[j]} overlap at ${W}px headrow=${headrow}`);
       }
@@ -1726,3 +1724,38 @@ console.log("habit-journal v131 smoke ok");
     dom.window.close(); console.log("habit-journal v131 L+style DOM ok");
   } else console.log("habit-journal v131 DOM skipped (no jsdom)");
 }
+
+// v132: x on every Daily tile type + compact editor first-screen options
+{
+  assert.ok(html.includes("EVERY Daily tile"),"x unconditional");
+  assert.ok(html.includes("habitEditCatPreview")&&html.includes("updateHabitEditPreview"),"category color preview");
+  const panel=html.slice(html.indexOf('class="habit-edit-panel"'),html.indexOf('class="bottom-dock"'));
+  const order=["habitEditName","habitEditCategory","habitEditToday","habitEditFav","habitEditUnit","habitEditGoal","habitEditSpark","habitEditDailyWhen","habitEditPlotScale","habitEditStep","habitEditHide","habitEditMoveUp"];
+  const idx=order.map(id=>panel.indexOf(id));
+  assert.ok(idx.every((v,i)=>v>0&&(i===0||v>idx[i-1])),"editor options grouped early in DOM: "+idx);
+  assert.ok(html.includes("#habitEditToday{height:48px"),"today prominent");
+  let JSDOM=null;
+  try{const{createRequire}=await import("node:module");const req=createRequire(import.meta.url);
+    try{({JSDOM}=req("jsdom"));}catch(e){({JSDOM}=req("/tmp/domtest/node_modules/jsdom"));}}catch(e){}
+  if(JSDOM){
+    const mk=(id,name,type)=>({id,name,type,category:"health",pinned:false,hidden:false,dailyWhen:"morning",step:1});
+    const seed={version:2,squaresAcross:5,squaresV117Migrated:true,squaresV120Migrated:true,
+      categories:[{id:"health",label:"Health"}],
+      habits:[mk("sleep","Sleep length","time"),mk("steps","Steps","counter"),mk("weight","Weight","number"),mk("tape","Mouth tape","yesno")],
+      cells:{},todayLayout:{order:["health"],widths:{},collapsed:{},tiles:{}}};
+    const dom=new JSDOM(html,{url:"https://mathoose.github.io/cursor-apps/habit-journal/",runScripts:"dangerously",pretendToBeVisual:true,
+      beforeParse(w){w.localStorage.setItem("habit-journal-v2",JSON.stringify(seed));
+        w.matchMedia=w.matchMedia||(()=>({matches:false,addEventListener(){},addListener(){}}));w.scrollTo=()=>{};}});
+    const tick=()=>new Promise(r=>setTimeout(r,60)); await tick();
+    const {document}=dom.window;
+    for(const id of ["sleep","steps","weight","tape"])
+      assert.ok(document.querySelector('[data-today-hide="'+id+'"]'),"x hide-for-today on "+id);
+    document.querySelector('[data-habit-name-edit="sleep"]').click(); await tick();
+    assert.equal(document.getElementById("habitEditSheet").hidden,false,"editor opens");
+    assert.equal(document.getElementById("habitEditCatPreview").textContent,"Health","preview chip label");
+    assert.ok(document.getElementById("habitEditCatPreview").style.background,"preview chip colored");
+    for(const id of order) assert.ok(document.getElementById(id),"editor option present "+id);
+    dom.window.close(); console.log("habit-journal v132 x-all-types + editor DOM ok");
+  } else console.log("habit-journal v132 DOM skipped (no jsdom)");
+}
+console.log("habit-journal v132 smoke ok");

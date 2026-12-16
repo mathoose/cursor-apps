@@ -3,6 +3,32 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "title": "Jot v15: Select bar clears New sticky bar",
+   "project": "jot",
+   "tags": [
+    "app",
+    "jot"
+   ],
+   "status": "v15",
+   "summary": "Select/Select all floating bar raised with reserved 8px clearance above the New sticky thumb bar (was touching/stacking over content); capture bar height capped, content padding increased so nothing is covered.",
+   "link": "https://mathoose.github.io/cursor-apps/jot/",
+   "icon": "svg:jot"
+  },
+  {
+   "date": "2026-12-16",
+   "title": "Habit Journal v132: x on every Daily tile, compact habit editor",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v132",
+   "summary": "Every Daily tile gets the tiny white x hide-for-today regardless of type (yes/no, counter, number, time — Sleep length included). Edit habit redesigned compact and visual: category color preview chip, prominent Today value + N/A, grouped tight fields/chips so most options fit the first screen, autosave kept, no long bland form scroll.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "svg:habit-journal"
+  },
+  {
+   "date": "2026-12-16",
    "title": "Habit Journal v131: category style editor, L-shaped grid bubbles",
    "project": "habit-journal",
    "tags": [

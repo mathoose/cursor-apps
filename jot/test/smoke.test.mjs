@@ -5,7 +5,7 @@ const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const logic = readFileSync(new URL('../logic.js', import.meta.url), 'utf8');
 // version + cache bust
-assert(html.includes('jot-v14') && html.includes('styles.css?v=14') && html.includes('app.js?v=14') && html.includes('logic.js?v=14'));
+assert(html.includes('jot-v15') && html.includes('styles.css?v=15') && html.includes('app.js?v=15') && html.includes('logic.js?v=15'));
 // navigation traps: every sheet has backdrop + always-visible ✕, Esc wired, Done footers sticky
 assert.equal((html.match(/sheet-backdrop/g) || []).length, 5);
 assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 5);
@@ -126,7 +126,7 @@ assert(app.includes('closeNotes') && app.includes('takeNotes') && app.includes('
 assert(app.includes('reopenNotes') && app.includes('restoreNotes') && app.includes('restoreNotePositions'), 'undo for all three');
 assert(app.includes('bulkNewFolder') && app.includes('Board (loose)'), 'move picker loose/todo/folders/new');
 assert(css.includes('.select-bar {'), 'select bar floats');
-assert(css.includes('body.select-bar-on main{padding-bottom:calc(182px'), 'content clears select+capture+tabs');
+assert(css.includes('body.select-bar-on main{padding-bottom:calc(190px'), 'content clears select+capture+tabs');
 assert(css.includes('.sticky.selected') && css.includes('.select-badge') && css.includes('.todo-row.selected'), 'outline+check badge board and todo');
 for (const w of [320, 390]) {
   const bar = Math.min(640, w - 16);
@@ -142,12 +142,22 @@ for (const id of ['noteCapture','todoCapture','newListForm','listCapture'])
 assert(css.includes('position:fixed') && css.includes('bottom:calc(62px + env(safe-area-inset-bottom,0px))'), 'add bar fixed above tab bar');
 assert(css.includes('width:52px;height:52px'), 'big thumb + button');
 assert(css.includes('main{padding-bottom:calc(132px'), 'content clears add bar+tabs (no cover)');
-assert(css.includes('.select-bar{bottom:calc(122px'), 'Select floats above add bar, no overlap');
+assert(css.includes('.select-bar{bottom:calc(130px'), 'Select floats above add bar, no overlap');
 assert(!css.includes('#newFolderForm{position:fixed') && !css.includes('#newFolderForm,#'), 'new-category form stays inline');
 for (const w of [320, 390, 1280]) {
   const bar = Math.min(w >= 900 ? 900 : 640, w - 16);
   assert(bar - 52 - 24 > 200, `input room beside big + at ${w}`);
-  assert(62 + 60 <= 122, 'capture top clears select bar bottom');
+  assert(62 + 60 + 8 <= 130, 'capture top clears select bar with gap');
   assert(132 > 122, 'main clearance exceeds capture top');
 }
 console.log('jot v14 smoke ok');
+
+// v15 select/new-sticky clearance geometry
+assert(css.includes('height:60px;box-sizing:border-box'), 'capture height capped');
+for (const w of [320,390]) {
+  const captureTop = 62 + 60, selectBottom = 130, selectTop = selectBottom + 44;
+  assert(selectBottom - captureTop >= 8, `select clears new sticky at ${w}`);
+  assert(190 > selectTop, `main clearance exceeds select top at ${w}`);
+  assert(Math.min(640, w - 16) <= w - 16, `bars fit width ${w}`);
+}
+console.log('jot v15 smoke ok');

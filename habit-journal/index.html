@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v131 -->
+  <!-- build: habit-journal-v132 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3526,7 +3526,7 @@ table{font-size:.86rem}td,th{padding:3px 5px!important}
 /* v87 smaller squares, faint step top-right, no center letter */
 #panelToday .today-cat-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
 #panelToday .today-tile .cell .tile-initial{display:none}
-#panelToday .today-tile .cell .tile-step{position:absolute;top:1px;right:3px;z-index:2;font-size:.55rem;font-weight:700;opacity:.45;pointer-events:none;line-height:1}
+#panelToday .today-tile .cell .tile-step{position:absolute;top:11px;left:3px;z-index:2;font-size:.55rem;font-weight:700;opacity:.45;pointer-events:none;line-height:1}
 /* v93 fire/ice tile meta */
 #panelToday .today-tile .cell .tile-meta-fire{color:#ffb03a;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 #panelToday .today-tile .cell .tile-meta-ice{color:#bfe9ff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
@@ -3702,7 +3702,7 @@ body.layout-modern #panelBento .today-tile .cell{background:#151822;border-color
 #panelBento .today-tile .cell .tile-initial{display:none}
 #panelBento .today-tile .cell .tile-count{position:relative;z-index:1;font-size:1.05rem;font-weight:850;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 #panelBento .today-tile .cell .tile-star{position:absolute;top:1px;left:3px;z-index:2;font-size:.6rem;color:#ffd34d;pointer-events:none;line-height:1}
-#panelBento .today-tile .cell .tile-step{position:absolute;top:1px;right:3px;z-index:2;font-size:.55rem;font-weight:700;opacity:.45;pointer-events:none;line-height:1}
+#panelBento .today-tile .cell .tile-step{position:absolute;top:11px;left:3px;z-index:2;font-size:.55rem;font-weight:700;opacity:.45;pointer-events:none;line-height:1}
 #panelBento .today-tile .cell .tile-meta{position:absolute;left:0;right:0;bottom:3px;z-index:2;font-size:.5rem;letter-spacing:-1px;font-weight:750;line-height:1.3;padding-bottom:1px;text-align:center;pointer-events:none;opacity:.92;white-space:nowrap;overflow:hidden}
 #panelBento .today-tile .cell .tile-meta-fire{color:#ffb03a;text-shadow:0 1px 2px rgba(0,0,0,.6)}
 #panelBento .today-tile .cell .tile-meta-ice{color:#bfe9ff;text-shadow:0 1px 2px rgba(0,0,0,.6)}
@@ -3977,8 +3977,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .poly-tile.poly-headrow .cell{padding-top:20px!important}
 #panelToday .poly-tile .cell .tile-count{font-size:calc(var(--tile-unit)*.2);max-width:calc(100% - 30px);white-space:nowrap;overflow:hidden}
 #panelToday .poly-tile .cell .tile-star{display:none}
-#panelToday .poly-tile .cell .tile-step{top:2px;right:3px}
-#panelToday .poly-tile.poly-headrow .cell .tile-step{top:18px}
+#panelToday .poly-tile .cell .tile-step{top:12px;left:3px}
+#panelToday .poly-tile.poly-headrow .cell .tile-step{top:30px}
 #panelToday .poly-tile .today-hide-btn.today-hide-yesno{top:1px;right:1px;width:14px;height:14px;font-size:10px}
 #panelToday .poly-tile.poly-headrow .today-hide-btn.today-hide-yesno{top:18px}
 #panelToday .poly-tile .cell .tile-meta{bottom:17px;left:2px;right:2px;font-size:.42rem;line-height:1.15}
@@ -4156,6 +4156,24 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 .cat-style-card input[type=color]{width:44px;height:32px;border:0;background:none;padding:0}
 .cat-style-card input[type=range]{flex:1}
 .cat-style-close{float:right}
+
+/* v132 compact visual habit editor: most options first screen */
+.habit-edit-panel{padding:10px 10px calc(10px + var(--safe-bottom));max-width:560px}
+.habit-edit-head{margin-bottom:6px}
+.habit-edit-field{margin-bottom:6px;gap:2px}
+.habit-edit-field>span{font-size:.62rem}
+.habit-edit-field input,.habit-edit-field select{height:34px;padding:0 8px;font-size:.9rem;border-radius:7px;width:100%;box-sizing:border-box}
+.habit-edit-field input[type="number"]{width:100%}
+.habit-edit-row2{gap:6px}
+#habitEditTodayWrap{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px;background:var(--card-2,#1c1f2a);border:1px solid var(--border);border-radius:9px;padding:7px 8px}
+#habitEditTodayWrap>span{grid-column:1/-1}
+#habitEditToday{height:48px;font-size:1.45rem;font-weight:850;text-align:center}
+#habitEditNa{height:48px;white-space:nowrap}
+.habit-edit-catrow{display:flex;gap:6px;align-items:stretch}
+.habit-edit-catpreview{display:flex;align-items:center;padding:0 10px;border-radius:7px;font-size:.72rem;font-weight:850;text-transform:uppercase;letter-spacing:.04em;color:#111827;white-space:nowrap}
+.habit-edit-spark{height:24px}
+.habit-hide-btn{min-height:34px}
+@media(min-width:900px){.habit-edit-panel{max-width:640px}}
 </style>
 </head>
 <body class="habit-journal">
@@ -4205,8 +4223,13 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       </label>
       <label class="habit-edit-field">
         <span>Category</span>
-        <select id="habitEditCategory"></select>
+        <div class="habit-edit-catrow"><span class="habit-edit-catpreview" id="habitEditCatPreview">Category</span><select id="habitEditCategory"></select></div>
         <input type="text" id="habitEditNewCategory" maxlength="32" autocomplete="off" placeholder="…or new category" />
+      </label>
+      <label class="habit-edit-field" id="habitEditTodayWrap">
+        <span id="habitEditTodayLabel">Today</span>
+        <input type="number" id="habitEditToday" step="any" inputmode="decimal" placeholder="empty = clear" />
+        <button type="button" class="habit-hide-btn habit-edit-na" id="habitEditNa" aria-pressed="false">– N/A today (streak skips)</button>
       </label>
       <div class="habit-edit-row2">
         <label class="habit-edit-field">
@@ -4228,11 +4251,6 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           <input type="number" id="habitEditGoal" min="0" step="any" inputmode="decimal" placeholder="—" />
         </label>
       </div>
-      <label class="habit-edit-field" id="habitEditTodayWrap">
-        <span id="habitEditTodayLabel">Today</span>
-        <input type="number" id="habitEditToday" step="any" inputmode="decimal" placeholder="empty = clear" />
-        <button type="button" class="habit-hide-btn habit-edit-na" id="habitEditNa" aria-pressed="false">– N/A today (streak skips)</button>
-      </label>
       <div class="habit-edit-field" id="habitEditSparkWrap">
         <span>Last 14 days</span>
         <div class="habit-edit-spark" id="habitEditSpark"></div>
@@ -4244,7 +4262,6 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           <option value="morning">Morning — every open after 4 AM</option>
           <option value="night">Night — after 8 PM</option>
         </select>
-        <p class="hint exclude-days-hint">Any category. Hide on the morning/night prompt to send them to Hidden for today.</p>
       </label>
       <label class="habit-edit-field">
         <span>Plot scale</span>
@@ -4252,7 +4269,6 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           <option value="zero">From 0 to high</option>
           <option value="min">Lowest entry = 0%</option>
         </select>
-        <p class="hint exclude-days-hint">Use lowest for habits like Weight so the line uses the range you actually move in.</p>
       </label>
       <label class="habit-edit-field" id="habitEditStepWrap">
         <span>+ per tap</span>
@@ -4270,12 +4286,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       <div class="habit-edit-field" id="habitEditExcludeWrap" hidden>
         <span>Skip days</span>
         <div class="exclude-day-chips" id="habitEditExcludeDays"></div>
-        <p class="hint exclude-days-hint">Tap a day to exclude — those columns show grey and can’t be marked.</p>
       </div>
       <div class="habit-edit-field">
         <span>Month &amp; Year view</span>
         <button type="button" class="habit-hide-btn" id="habitEditHide" aria-pressed="false">Hide from grid</button>
-        <p class="hint exclude-days-hint">Hidden habits stay here in Habits — they won’t clutter your daily grid.</p>
       </div>
       <div class="habit-edit-field" id="habitEditRecentWrap">
         <span>Last 48 hours</span>
@@ -4472,7 +4486,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v131 · Dec 16, 2026";
+  let habitJournalVersionText = "v132 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -5318,7 +5332,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         letter +
         "</button>";
     });
-    html += '</div><p class="hint exclude-days-hint">Grey columns — not tracked (e.g. weekends for weekday shows).</p></div>';
+    html += '</div></div>';
     return html;
   }
 
@@ -6251,6 +6265,16 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
   }
 
+  function updateHabitEditPreview(){
+    const el=document.getElementById("habitEditCatPreview"); if(!el) return;
+    const sel=document.getElementById("habitEditCategory");
+    const id=sel&&sel.value?sel.value:"general";
+    const st=distinctCategoryStyles(state.categories||[])[String(id).toLowerCase()];
+    const cat=(state.categories||[]).find(c=>String(c.id).toLowerCase()===String(id).toLowerCase());
+    el.textContent=cat?cat.label:id;
+    if(st){el.style.background=st.bg==="stripes"?("repeating-linear-gradient(45deg,"+st.accent+" 0 6px,"+st.accent+"99 6px 12px)"):st.accent;
+      el.style.border=(st.width||2)+"px "+(st.border==="none"?"solid":st.border)+" "+st.accent;}
+  }
   function openHabitEdit(habitId) {
     const habit = state.habits.find(function (h) { return h.id === habitId; });
     if (!habit) return;
@@ -6315,6 +6339,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       naBtn.setAttribute("aria-pressed", String(isNa));
       naBtn.textContent = isNa ? "– N/A today ✓ (tap to clear)" : "– N/A today (streak skips)";
     }
+    updateHabitEditPreview();
     renderHabitEditSpark(habit);
     renderHabitEditChangeLog(habitId);
     document.getElementById("habitEditSheet").hidden = false;
@@ -9257,11 +9282,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       (accent ? ' style="--strip-accent:' + accent + '"' : "") + ">";
     html += '<div class="today-cell-wrap">';
     html += renderTodayCellButton(habit, parts.y, parts.m, parts.d, true);
-    // v114: tiny white x hide-for-today ONLY on single-entry yes/no tiles; counters/number/time never
-    if (habit.type === "yesno") {
-      html += '<button type="button" class="today-hide-btn today-hide-yesno" data-today-hide="' + escapeHtml(habit.id) +
-        '" aria-label="Hide ' + escapeHtml(habit.name) + ' for today">×</button>';
-    }
+    // v132: tiny white x hide-for-today on EVERY Daily tile, any type
+    // (yes/no, counter, number, time — e.g. Sleep length)
+    html += '<button type="button" class="today-hide-btn today-hide-yesno" data-today-hide="' + escapeHtml(habit.id) +
+      '" aria-label="Hide ' + escapeHtml(habit.name) + ' for today">×</button>';
     html += "</div>";
     html +=
       '<button type="button" class="today-tile-name" data-habit-name-edit="' + escapeHtml(habit.id) +
@@ -14510,7 +14534,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   });
   ["habitEditCategory","habitEditDailyWhen","habitEditPlotScale","habitEditNewCategory"].forEach(function (id) {
     const el = document.getElementById(id);
-    if (el) el.addEventListener("change", function () { autosaveHabitEdit(id); });
+    if (el) el.addEventListener("change", function () { autosaveHabitEdit(id); updateHabitEditPreview(); });
   });
   document.getElementById("habitEditNa").addEventListener("click", function () {
     const inp = document.getElementById("habitEditToday");

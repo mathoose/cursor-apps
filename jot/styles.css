@@ -997,3 +997,11 @@ body.select-bar-on main{padding-bottom:calc(182px + env(safe-area-inset-bottom,0
 .toast{bottom:calc(122px + env(safe-area-inset-bottom,0px))}
 body.select-bar-on .toast{bottom:calc(172px + env(safe-area-inset-bottom,0px))}
 @media (min-width:900px){main{width:min(900px,100%)}#noteCapture,#todoCapture,#newListForm,#listCapture,#listSuggest,.select-bar{width:min(900px,calc(100% - 32px))}}
+
+/* v15: Select bar clears New sticky bar with reserved gap (was touching at 122px) */
+#noteCapture,#todoCapture,#newListForm,#listCapture{height:60px;box-sizing:border-box}
+#noteCapture textarea,#todoCapture textarea,#listCapture textarea{max-height:52px;overflow-y:auto}
+.select-bar{bottom:calc(130px + env(safe-area-inset-bottom,0px))}
+#listSuggest{bottom:calc(130px + env(safe-area-inset-bottom,0px))}
+body.select-bar-on main{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px)) !important}
+body.select-bar-on .toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))}
