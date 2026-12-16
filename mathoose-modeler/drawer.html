@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drawer builder · Mathoose Modeler</title>
+<!-- build: mathoose-modeler-v2 drawer -->
+<meta name="theme-color" content="#05070d">
+<link rel="icon" href="app-icon.svg">
+<style>html,body{margin:0;background:#05070d;color:#e8f7fb;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+#boot-fallback{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#05070d;text-align:center;padding:24px}
+#boot-fallback[hidden]{display:none}#boot-fallback button{min-height:40px;padding:8px 18px;border-radius:4px;border:1px solid #3ef0ff;background:transparent;color:#3ef0ff;font-weight:700}</style>
+<script>window.__printerBootErrors=[];window.addEventListener('error',function(e){window.__printerBootErrors.push(String(e.message||e.type||'error'));},true);
+setTimeout(function(){var b=document.getElementById('boot-fallback');if(!b||b.hidden)return;var r=document.getElementById('boot-reload');if(r)r.hidden=false;},8000);</script>
+<link rel="preload" as="style" href="../apps-shell.css?v=2" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="../apps-shell.css?v=2"></noscript>
+<link rel="preload" as="style" href="../printer-live/styles.css?v=23" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="../printer-live/styles.css?v=23"></noscript>
+</head><body>
+<div id="boot-fallback" role="status"><h1>Drawer builder</h1><p>Loading… your saved drawers are on this phone.</p><button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button></div>
+<main id="app"><div class="stage">
+      <section id="panel-drawer" class="panel" data-panel="drawer">
+        <header class="hud-head">
+          <div class="head-row">
+            <a href="index.html" class="apps-home-back" aria-label="Back to Mathoose Modeler">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </a>
+            <div class="titles">
+              <h1>Drawer builder</h1>
+              <p class="kicker">Gridfinity · GridFlock</p>
+            </div>
+          </div>
+          <div class="filters" id="drawer-steps" role="tablist" aria-label="Drawer steps">
+            <button type="button" data-step="view" aria-pressed="true">View</button>
+            <button type="button" data-step="measure" aria-pressed="false">Size</button>
+            <button type="button" data-step="files" aria-pressed="false">Files</button>
+            <button type="button" data-step="list" aria-pressed="false">Print</button>
+            <button type="button" data-step="shop" aria-pressed="false">Shop</button>
+            <button type="button" data-step="build" aria-pressed="false">Build</button>
+            <button type="button" data-step="queue" aria-pressed="false">Queue</button>
+          </div>
+        </header>
+        <div id="drawer-lwh" class="drawer-lwh" aria-label="Drawer size in millimetres">
+          <label>L <input id="lwh-l" type="number" inputmode="numeric" min="84" step="1" aria-label="Length mm"></label>
+          <label>W <input id="lwh-w" type="number" inputmode="numeric" min="84" step="1" aria-label="Width mm"></label>
+          <label>H <input id="lwh-h" type="number" inputmode="numeric" min="21" step="1" aria-label="Height mm"></label>
+          <span class="lwh-unit">mm</span>
+        </div>
+        <div id="drawer-stage" class="drawer-stage">
+          <canvas id="drawer-canvas"></canvas>
+          <div class="view-tools">
+            <button type="button" id="view-reset">Fit</button>
+            <button type="button" id="view-joints" aria-pressed="true">Joints</button>
+          </div>
+          <p id="drawer-status" class="view-status"></p>
+          <div id="bin-height-badge" class="bin-height-badge" hidden></div>
+          <p id="drawer-warn" class="view-warn" hidden></p>
+          <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
+          <div id="drawer-sheet" class="drawer-sheet" hidden></div>
+        </div>
+        <div id="bin-bar" class="bin-bar" hidden></div>
+        <div id="bin-catalogue" class="bin-catalogue" aria-label="Bin catalogue"></div>
+        <div id="gf-root" class="gf-root" hidden>
+          <p id="gf-fallback" class="gf-error" hidden>Shop script did not load. Reload to try again.</p>
+          <p id="gf-flash" class="gf-flash" hidden role="status"></p>
+          <div id="gf-shop" class="gf-scroll" hidden></div>
+          <div id="gf-build" class="gf-scroll" hidden></div>
+          <div id="gf-queue" class="gf-scroll" hidden></div>
+          <div id="gf-bar" class="gf-bar" hidden></div>
+        </div>
+        <div id="drawer-body" class="panel-scroll" hidden></div>
+      </section>
+</div></main>
+<dialog id="gf-picker" class="gf-picker" aria-label="Shop details"></dialog>
+<script defer src="../printer-live/drawer-geometry.js?v=23"></script>
+<script defer src="../printer-live/gf-logic.js?v=23"></script>
+<script defer src="../printer-live/gf-shop.js?v=23"></script>
+<script defer src="../printer-live/drawer-ui.js?v=23"></script>
+<script defer src="../apps-backup.js"></script>
+<script defer src="../apps-shell.js?v=2"></script>
+<script defer>
+window.addEventListener('load',function(){
+  try{ if(window.DrawerApp) window.DrawerApp.show(); }catch(e){ window.__printerBootErrors.push(String(e&&e.message||e)); }
+  var b=document.getElementById('boot-fallback'); if(b && window.DrawerApp) b.hidden=true;
+});
+</script>
+</body></html>

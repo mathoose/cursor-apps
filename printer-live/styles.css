@@ -1193,3 +1193,20 @@ dialog.gf-picker::backdrop{background:rgba(0,0,0,.72)}
   .gf-views{grid-template-columns:1fr 1fr}
   .gf-pos{grid-template-columns:1fr 64px auto}
 }
+
+/* v23: Now + Queue on Live */
+.live-queue{display:grid;gap:8px;margin:8px 0}
+@media(min-width:640px){.live-queue{grid-template-columns:1fr 1fr}}
+.live-q-card{border:1px solid #1d4b57;border-radius:6px;padding:8px;background:rgba(10,25,32,.72)}
+.live-q-card header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.live-q-card header b{font-size:1rem}.live-q-card header span{color:#93aebc;font-size:.75rem}
+.live-q-h{margin:8px 0 4px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#93aebc}
+.live-q-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid rgba(62,240,255,.14)}
+.live-q-row img,.live-q-noimg{width:44px;height:44px;object-fit:cover;border-radius:4px;flex:0 0 44px;display:flex;align-items:center;justify-content:center;background:#0a1920}
+.live-q-copy{flex:1;min-width:0}.live-q-copy b{display:block;font-size:.88rem;overflow-wrap:anywhere}
+.live-q-copy small{color:#93aebc;font-size:.72rem}
+.live-q-btn{min-height:38px;border-radius:4px;border:1px solid #3ef0ff;background:rgba(62,240,255,.14);color:#dffaff;font-weight:700;padding:6px 10px}
+.live-q-btn.done{border-color:#7dffa8;background:rgba(125,255,168,.14)}
+.live-q-btn.ghost{min-width:36px;padding:6px 4px;background:transparent;color:#93aebc;border-color:#2b4a54}
+.live-q-empty{color:#93aebc;font-size:.82rem;margin:4px 0}
+.bottom-nav button{flex:1}

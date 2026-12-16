@@ -3,6 +3,21 @@
  "entries": [
   {
    "date": "2026-12-15",
+   "title": "Printer v23 + Modeler v2: Now+Queue, drawer builder moved",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "3d-print",
+    "printer-live",
+    "mathoose-modeler"
+   ],
+   "status": "v23",
+   "summary": "Printer has two tabs only: Now + Queue (P1P/U1 printing now, up-next queue, Start next, Mark printed advances) and Files to print (one filter row, project plates deduped, queue with P1P/U1 buttons). Drawer tab removed from Printer; drawer builder now lives in Mathoose Modeler Builders (drawer.html, same saved data); old #drawer link redirects there.",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "icon": "\ud83d\udda8\ufe0f"
+  },
+  {
+   "date": "2026-12-15",
    "title": "Habit Journal v119",
    "project": "habit-journal",
    "tags": [

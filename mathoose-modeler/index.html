@@ -45,7 +45,7 @@
 </nav>
 <input id="q" type="search" placeholder="Search projects…" aria-label="Search projects">
 <main class="grid" id="grid"><p class="empty">Loading…</p></main>
-<footer class="app-version-footer"><p class="app-version">v1 · Dec 13, 2026</p></footer>
+<footer class="app-version-footer"><p class="app-version">v2 · Dec 15, 2026</p></footer>
 
 <div class="sheet" id="detail" role="dialog" aria-modal="true"><div class="panel" id="detailPanel"></div></div>
 <div class="sheet" id="addSheet" role="dialog" aria-modal="true"><div class="panel">
@@ -99,7 +99,7 @@ function openDetail(id){
 }
 function closeSheets(){document.querySelectorAll('.sheet').forEach(function(s){s.classList.remove('open')})}
 document.addEventListener('click',function(e){
- var c=e.target.closest('[data-id]');if(c){openDetail(c.getAttribute('data-id'));return}
+ var c=e.target.closest('[data-id]');if(c){var pr=all().filter(function(x){return x.id===c.getAttribute('data-id')})[0];if(pr&&pr.cat==='builder'&&pr.link){location.href=pr.link;return}openDetail(c.getAttribute('data-id'));return}
  if(e.target.hasAttribute('data-close')||e.target.classList.contains('sheet'))closeSheets();
  var t=e.target.closest('[data-tab]');if(t){tab=t.getAttribute('data-tab');
   document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-pressed',b===t)});render()}
@@ -114,7 +114,7 @@ document.getElementById('fSave').onclick=function(){
   summary:document.getElementById('fSummary').value.trim(),specs:document.getElementById('fSpecs').value.trim(),
   link:document.getElementById('fLink').value.trim(),linkLabel:'Open ↗'});
  save();closeSheets();render()};
-fetch('projects.json?v=1').then(function(r){return r.json()}).then(function(d){SEED=d.projects||[];render()})
+fetch('projects.json?v=2').then(function(r){return r.json()}).then(function(d){SEED=d.projects||[];render()})
  .catch(function(){SEED=[];render()});
 </script>
 <script src="../apps-backup.js"></script>

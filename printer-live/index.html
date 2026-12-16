@@ -51,8 +51,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
               </a>
               <div class="titles">
-                <h1>Printers</h1>
-                <p class="kicker">P1P · U1 · read only</p>
+                <h1>Now + Queue</h1>
+                <p class="kicker">Printing now · up next on each printer</p>
               </div>
               <p id="conn" class="conn" data-mode="polling" role="status" aria-live="polite">
                 <span class="dot" aria-hidden="true"></span>
@@ -66,6 +66,7 @@
             </div>
           </header>
           <div id="alert" class="alert" role="alert" hidden></div>
+          <section id="live-queue" class="live-queue" aria-label="Printing now and up next"><p class="empty">Loading queue…</p></section>
           <div id="cards" class="cards"></div>
           <section class="feed" aria-label="Printer updates">
             <div class="feed-head">
@@ -84,8 +85,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
             </a>
             <div class="titles">
-              <h1>Ready</h1>
-              <p class="kicker">Catalog · plan queues</p>
+              <h1>Files to print</h1>
+              <p class="kicker">Tap →P1P or →U1 to add to that queue</p>
             </div>
             <p id="ready-conn" class="conn" data-mode="polling" role="status">
               <span class="dot" aria-hidden="true"></span>
@@ -94,85 +95,22 @@
           </div>
         </header>
         <div id="ready-summary" class="ready-summary" aria-live="polite"></div>
-        <div class="filters" id="ready-view" role="group" aria-label="Ready view">
-          <button type="button" data-view="all" aria-pressed="true">All projects</button>
-          <button type="button" data-view="queue" aria-pressed="false">Queue</button>
-        </div>
-        <div id="printer-strip" class="printer-strip" aria-label="Printer queues — drop projects or plates here"></div>
-        <div class="filters" id="ready-printers" role="group" aria-label="Filter by printer">
-          <button type="button" data-printer="all" aria-pressed="true">All</button>
-          <button type="button" data-printer="p1p" aria-pressed="false">P1P</button>
-          <button type="button" data-printer="u1" aria-pressed="false">U1</button>
-          <button type="button" data-printer="any" aria-pressed="false">Any</button>
-        </div>
-        <div class="filters" id="ready-status" role="group" aria-label="Filter by status">
+        <div class="filters" id="ready-filter" role="group" aria-label="Filter files">
           <button type="button" data-status="all" aria-pressed="true">All</button>
           <button type="button" data-status="ready" aria-pressed="false">Ready</button>
           <button type="button" data-status="queued" aria-pressed="false">Queued</button>
           <button type="button" data-status="printing" aria-pressed="false">Printing</button>
-          <button type="button" id="ready-done" data-done="0" aria-pressed="false">Show done</button>
+          <button type="button" id="ready-done" data-done="0" aria-pressed="false">Done</button>
         </div>
         <div id="ready-list" class="panel-scroll"></div>
       </section>
 
-      <section id="panel-drawer" class="panel" data-panel="drawer" hidden>
-        <header class="hud-head">
-          <div class="head-row">
-            <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
-            </a>
-            <div class="titles">
-              <h1>Drawer</h1>
-              <p class="kicker">Gridfinity · GridFlock</p>
-            </div>
-          </div>
-          <div class="filters" id="drawer-steps" role="tablist" aria-label="Drawer steps">
-            <button type="button" data-step="view" aria-pressed="true">View</button>
-            <button type="button" data-step="measure" aria-pressed="false">Size</button>
-            <button type="button" data-step="files" aria-pressed="false">Files</button>
-            <button type="button" data-step="list" aria-pressed="false">Print</button>
-            <button type="button" data-step="shop" aria-pressed="false">Shop</button>
-            <button type="button" data-step="build" aria-pressed="false">Build</button>
-            <button type="button" data-step="queue" aria-pressed="false">Queue</button>
-          </div>
-        </header>
-        <div id="drawer-lwh" class="drawer-lwh" aria-label="Drawer size in millimetres">
-          <label>L <input id="lwh-l" type="number" inputmode="numeric" min="84" step="1" aria-label="Length mm"></label>
-          <label>W <input id="lwh-w" type="number" inputmode="numeric" min="84" step="1" aria-label="Width mm"></label>
-          <label>H <input id="lwh-h" type="number" inputmode="numeric" min="21" step="1" aria-label="Height mm"></label>
-          <span class="lwh-unit">mm</span>
-        </div>
-        <div id="drawer-stage" class="drawer-stage">
-          <canvas id="drawer-canvas"></canvas>
-          <div class="view-tools">
-            <button type="button" id="view-reset">Fit</button>
-            <button type="button" id="view-joints" aria-pressed="true">Joints</button>
-          </div>
-          <p id="drawer-status" class="view-status"></p>
-          <div id="bin-height-badge" class="bin-height-badge" hidden></div>
-          <p id="drawer-warn" class="view-warn" hidden></p>
-          <div id="drawer-backdrop" class="drawer-backdrop" hidden></div>
-          <div id="drawer-sheet" class="drawer-sheet" hidden></div>
-        </div>
-        <div id="bin-bar" class="bin-bar" hidden></div>
-        <div id="bin-catalogue" class="bin-catalogue" aria-label="Bin catalogue"></div>
-        <div id="gf-root" class="gf-root" hidden>
-          <p id="gf-fallback" class="gf-error" hidden>Shop script did not load. Reload to try again.</p>
-          <p id="gf-flash" class="gf-flash" hidden role="status"></p>
-          <div id="gf-shop" class="gf-scroll" hidden></div>
-          <div id="gf-build" class="gf-scroll" hidden></div>
-          <div id="gf-queue" class="gf-scroll" hidden></div>
-          <div id="gf-bar" class="gf-bar" hidden></div>
-        </div>
-        <div id="drawer-body" class="panel-scroll" hidden></div>
-      </section>
     </div>
   </main>
 
   <nav class="bottom-nav" aria-label="Sections">
-    <button type="button" data-tab="live" aria-pressed="true">Live</button>
-    <button type="button" data-tab="ready" aria-pressed="false">Ready</button>
-    <button type="button" data-tab="drawer" aria-pressed="false">Drawer</button>
+    <button type="button" data-tab="live" aria-pressed="true">Now + Queue</button>
+    <button type="button" data-tab="ready" aria-pressed="false">Files to print</button>
   </nav>
 
   <dialog id="adhesion" class="adhesion" aria-labelledby="adhesion-title">
@@ -183,7 +121,6 @@
     <div id="adhesion-body" class="adh-body"></div>
   </dialog>
 
-  <dialog id="gf-picker" class="gf-picker" aria-label="Shop details"></dialog>
 
   <dialog id="lightbox" class="lightbox" aria-label="Printer snapshot">
     <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
@@ -192,14 +129,10 @@
 
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
   <script defer src="format.js?v=23"></script>
-  <script defer src="drawer-geometry.js?v=23"></script>
   <script defer src="app.js?v=23"></script>
   <script defer src="queue.js?v=23"></script>
   <script defer src="plates.js?v=23"></script>
   <script defer src="ready.js?v=23"></script>
-  <script defer src="gf-logic.js?v=23"></script>
-  <script defer src="gf-shop.js?v=23"></script>
-  <script defer src="drawer-ui.js?v=23"></script>
   <script defer src="tabs.js?v=23"></script>
   <script defer src="../apps-backup.js"></script>
   <script defer src="../apps-photo-picker.js"></script>

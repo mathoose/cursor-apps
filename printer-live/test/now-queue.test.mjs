@@ -1,0 +1,28 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const read = (f) => readFileSync(new URL("../" + f, import.meta.url), "utf8");
+const html = read("index.html"), ready = read("ready.js"), tabs = read("tabs.js");
+const modeler = readFileSync(new URL("../../mathoose-modeler/index.html", import.meta.url), "utf8");
+const drawer = readFileSync(new URL("../../mathoose-modeler/drawer.html", import.meta.url), "utf8");
+const projects = JSON.parse(readFileSync(new URL("../../mathoose-modeler/projects.json", import.meta.url), "utf8"));
+// Two tabs only, plain labels, no drawer in Printer
+assert.equal((html.match(/data-tab=/g) || []).length, 2, "exactly two tabs");
+assert.match(html, /Now \+ Queue/); assert.match(html, /Files to print/);
+assert.doesNotMatch(html, /panel-drawer|data-tab="drawer"|drawer-ui\.js/, "no drawer tab/panel/script in Printer");
+assert.match(tabs, /mathoose-modeler\/drawer\.html/, "#drawer redirects to Modeler builder");
+// Queue lives on Live first screen
+assert.match(html, /id="live-queue"/);
+assert.ok(html.indexOf('id="live-queue"') < html.indexOf('id="cards"'), "queue before updates/cards");
+assert.match(ready, /paintLiveQueue/); assert.match(ready, /Printing now/); assert.match(ready, /Up next/);
+assert.match(ready, /data-live-start/); assert.match(ready, /data-live-printed/);
+// One filter row in Files; dedupe plate-linked rows; queue buttons P1P/U1 only
+assert.equal((html.match(/id="ready-filter"/g) || []).length, 1);
+assert.doesNotMatch(html, /ready-view|ready-printers|ready-status|printer-strip/);
+assert.match(ready, /linkedIds/, "plate-linked rows excluded from loose cards");
+assert.doesNotMatch(ready, /Q\.PRINTERS\.map\(function \(pr\) \{ return '<button[^']*data-q-assign/, "no Any queue button");
+// Drawer builder hosted by Modeler, same storage key via shared scripts
+assert.match(drawer, /panel-drawer/); assert.match(drawer, /printer-live\/drawer-ui\.js/);
+assert.match(drawer, /Back to Mathoose Modeler/);
+assert.equal(projects.projects.find(p => p.id === "drawer-designer").link, "drawer.html");
+assert.match(modeler, /cat==='builder'/, "builder card opens builder directly");
+console.log("now-queue ok");

@@ -9,7 +9,7 @@
    "status": "Live",
    "summary": "42mm bins, locked angled view, tap-to-place + arrows",
    "specs": "Drawer 335\u00d7350\u00d780mm \u00b7 bins to 75mm \u00b7 L/W/H editable",
-   "link": "../printer-live/#drawer",
+   "link": "drawer.html",
    "linkLabel": "Open drawer builder"
   },
   {
@@ -29,7 +29,7 @@
    "cat": "builder",
    "icon": "\ud83d\udda8\ufe0f",
    "status": "Live v15",
-   "summary": "P1P + Snapmaker U1 queues, READY projects, drawer",
+   "summary": "P1P + Snapmaker U1 now + queue, files to print",
    "specs": "LIVE / READY / DRAWER \u00b7 per-printer time + grams",
    "link": "../printer-live/",
    "linkLabel": "Open Printer Live"
