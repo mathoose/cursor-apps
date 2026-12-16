@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-15",
+      "title": "Stock Purchases v8",
+      "project": "stock-purchases",
+      "tags": [
+        "app",
+        "stock-purchases"
+      ],
+      "status": "v8",
+      "summary": "Simpler: purchases since May 2026 by default (Since May|All), one card one bar per buy (grey bought, green/red gain/loss tail, bar end = now, shared $ scale labeled), since-May summary; whole position only in tap detail.",
+      "link": "https://mathoose.github.io/cursor-apps/stock-purchases/",
+      "icon": "stock-purchases/app-icon.png"
+    },
+    {
+      "date": "2026-12-15",
       "title": "Habit Journal v116",
       "project": "habit-journal",
       "tags": [

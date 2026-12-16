@@ -246,6 +246,34 @@ var tlProxy = calc.buyTimeline(tlLots.slice(0, 2), { bars: [], splits: [], divid
 assert.strictEqual(tlProxy[0].beforeNext.priceSource, "next-buy-price");
 approx(tlProxy[0].beforeNext.value, 27 * 80);
 
+// v8: since-May filter, one-bar segments, shown-buys summary
+var v8rows = [
+  { id: "apr", date: "2026-04-30", cost: 475, outcome: { gain: -121 } },
+  { id: "may1", date: "2026-05-01", cost: 1000, outcome: { gain: 84 } },
+  { id: "nov", date: "2026-11-30", cost: 786.62, outcome: { gain: 125.13 } },
+];
+assert.strictEqual(calc.SINCE_MAY, "2026-05-01");
+assert.deepStrictEqual(calc.filterBuys(v8rows, "since-may").map(function (r) { return r.id; }), ["may1", "nov"]);
+assert.strictEqual(calc.filterBuys(v8rows, "all").length, 3);
+assert.strictEqual(calc.filterBuys(v8rows, undefined).length, 2, "default since May");
+approx(calc.outcomeNow(v8rows[2]), 911.75);
+assert.strictEqual(calc.outcomeNow({ cost: 10, outcome: { gain: null } }), null);
+// shared $ scale = biggest bought-or-now among shown (1084 May now)
+approx(calc.buyBarScale(calc.filterBuys(v8rows, "since-may")), 1084);
+var upSeg = calc.buyBarSegments(1000, 1180, 1180);
+approx(upSeg.grey, 1000 / 1180); approx(upSeg.seg, 180 / 1180); assert.strictEqual(upSeg.cls, "up");
+approx(upSeg.grey + upSeg.seg, 1, 1e-9);
+var downSeg = calc.buyBarSegments(1000, 800, 1000);
+approx(downSeg.grey, 0.8); approx(downSeg.seg, 0.2); assert.strictEqual(downSeg.cls, "down");
+var flatSeg = calc.buyBarSegments(500, null, 1000);
+approx(flatSeg.grey, 0.5); approx(flatSeg.seg, 0); assert.strictEqual(flatSeg.cls, "flat");
+var v8sum = calc.summarizeBuys(calc.filterBuys(v8rows, "since-may"));
+assert.strictEqual(v8sum.count, 2);
+approx(v8sum.bought, 1786.62); approx(v8sum.now, 1995.75); approx(v8sum.gain, 209.13);
+approx(v8sum.pct, 209.13 / 1786.62);
+assert.strictEqual(calc.summarizeBuys([{ cost: 10, outcome: { gain: null } }]).now, null);
+
+
 live().then(function () {
   console.log("calc.test.js ok");
 }).catch(function (err) {

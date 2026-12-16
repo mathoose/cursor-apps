@@ -12,10 +12,10 @@
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
-  <!-- build: stock-purchases-v7 -->
+  <!-- build: stock-purchases-v8 -->
   <header class="app-header">
     <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
@@ -43,21 +43,17 @@
       <span>Hide dividends</span>
     </label>
 
-    <div class="windows" id="windows" role="tablist" aria-label="Time window">
-      <button type="button" role="tab" data-window="1M">1M</button>
-      <button type="button" role="tab" data-window="3M">3M</button>
-      <button type="button" role="tab" data-window="YTD">YTD</button>
-      <button type="button" role="tab" data-window="1Y">1Y</button>
-      <button type="button" role="tab" data-window="5Y">5Y</button>
-      <button type="button" role="tab" data-window="all" aria-selected="true">All</button>
-    </div>
     <div class="chips" id="symbolChips" aria-label="Stocks to include"></div>
 
     <section class="card">
       <div class="card-head">
-        <h2>Each buy, step by step</h2>
+        <h2>Your purchases</h2>
       </div>
       <div class="toggle-row">
+        <div class="mode-toggle" id="rangeMode" role="tablist" aria-label="Purchases shown">
+          <button type="button" role="tab" data-mode="since-may" aria-selected="true">Since May</button>
+          <button type="button" role="tab" data-mode="all" aria-selected="false">All</button>
+        </div>
         <span class="toggle-label">Buy</span>
         <div class="mode-toggle" id="buyMode" role="tablist" aria-label="Buy bar: dollars spent or shares">
           <button type="button" role="tab" data-mode="dollars" aria-selected="true">$ spent</button>
@@ -70,14 +66,22 @@
         </div>
       </div>
       <div class="pair-legend" id="pairLegend"></div>
-      <p class="card-note" id="pairNote">Left bar = $ spent · right bar = return %. Tap a pair.</p>
-<div id="pairChart" aria-label="Per purchase timeline bars"></div>
+      <p class="card-note" id="pairNote">Purchases since May 1, 2026. Bar end = now. Tap a buy for detail.</p>
+<div id="pairChart" aria-label="Purchases, bought versus now"></div>
       <div class="pair-detail" id="pairDetail" hidden></div>
     </section>
 
     <details class="card value-card">
       <summary>Value over time</summary>
       </div>
+    <div class="windows" id="windows" role="tablist" aria-label="Time window">
+      <button type="button" role="tab" data-window="1M">1M</button>
+      <button type="button" role="tab" data-window="3M">3M</button>
+      <button type="button" role="tab" data-window="YTD">YTD</button>
+      <button type="button" role="tab" data-window="1Y">1Y</button>
+      <button type="button" role="tab" data-window="5Y">5Y</button>
+      <button type="button" role="tab" data-window="all" aria-selected="true">All</button>
+    </div>
       <p class="card-note" id="valueHint">Market value of shares still held. A sale that closes the position brings the line to zero.</p>
       <div class="graph-canvas-wrap" id="valuePlot">
         <canvas id="graphCanvas" width="320" height="260" draggable="false" aria-label="Value of purchases over time"></canvas>
@@ -166,7 +170,7 @@
   <script src="../apps-backup.js" defer></script>
   <script src="../apps-photo-picker.js" defer></script>
   <script src="../apps-shell.js" defer></script>
-  <script src="calc.js?v=7" defer></script>
-  <script src="app.js?v=7" defer></script>
+  <script src="calc.js?v=8" defer></script>
+  <script src="app.js?v=8" defer></script>
 </body>
 </html>
