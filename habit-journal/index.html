@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v116 -->
+  <!-- build: habit-journal-v117 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3941,6 +3941,23 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .cat-drag-ghost{position:fixed;z-index:999;pointer-events:none;opacity:.92;box-shadow:0 10px 28px rgba(0,0,0,.5);border-radius:6px;overflow:hidden}
 #panelToday .cat-drag-src{opacity:.35;outline:2px dashed #ffd34d;outline-offset:-2px}
 .arrange-hint{font-size:.5625rem;color:var(--muted);margin-right:auto;white-space:nowrap}
+
+/* v117: 5|6|7 squares (default 7, stored 6 migrated once); 5px block inset accounted in unit.
+   Unit = column - 2*inset (span-1 Health is the constraint), so every tile is exactly
+   one unit and strictly inside its block boundary at any span. */
+#panelToday,#panelBento{--block-inset:5px;--tile-unit:calc((100cqw - 15px)/6 - 10px)}
+#panelToday[data-squares="5"],#panelBento[data-squares="5"]{--tile-unit:calc((100cqw - 12px)/5 - 10px)}
+#panelToday[data-squares="7"],#panelBento[data-squares="7"]{--tile-unit:calc((100cqw - 18px)/7 - 10px)}
+#panelToday[data-squares="7"] .today-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+#panelToday .today-cat-section,#panelToday .daily-strip,#panelBento .daily-strip{padding:5px!important;box-sizing:border-box}
+#panelToday .today-cat-grid{padding:0!important;justify-items:center}
+#panelToday .today-tile,#panelBento .today-tile{width:100%;max-width:var(--tile-unit)}
+#panelToday .daily-strip-tile,#panelBento .daily-strip-tile{flex:0 0 var(--tile-unit);max-width:var(--tile-unit)}
+#panelToday .daily-strip-scroll,#panelBento .daily-strip-scroll{padding:0}
+#panelToday .today-hide-btn.today-hide-yesno,#panelBento .today-hide-btn.today-hide-yesno{top:-3px;right:-3px}
+#panelToday[data-squares="7"] .today-tile-label,#panelBento[data-squares="7"] .today-tile-label{font-size:.46rem}
+#panelToday[data-squares="7"] .today-tile-unit,#panelBento[data-squares="7"] .today-tile-unit{font-size:.44rem}
+#panelToday[data-squares="7"] .today-grid.arranging{background-image:repeating-linear-gradient(to right,rgba(127,127,127,.16) 0 1px,transparent 1px calc((100% - 18px)/7 + 3px))}
 </style>
 </head>
 <body class="habit-journal">
@@ -4259,7 +4276,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v116 · Dec 15, 2026";
+  let habitJournalVersionText = "v117 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4770,12 +4787,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return Math.max(64, Math.min(160, Math.round(n)));
   }
 
-  function sanitizeSquaresAcross(v) { return parseInt(v, 10) === 5 ? 5 : 6; }
+  function sanitizeSquaresAcross(v) { const n = parseInt(v, 10); return n === 5 || n === 6 ? n : 7; }
   function squaresAcross() { return sanitizeSquaresAcross(state && state.squaresAcross); }
   function squaresAcrossHtml() {
     const n = squaresAcross();
     return '<span class="squares-across" role="group" aria-label="Squares across">' +
-      [5, 6].map(function (v) {
+      [5, 6, 7].map(function (v) {
         return '<button type="button" data-squares-across="' + v + '" class="' + (n === v ? "is-on" : "") +
           '" aria-pressed="' + (n === v ? "true" : "false") + '">' + v + '</button>';
       }).join("") + '</span>';
@@ -4799,7 +4816,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       categoryColors: {},
       todayLayout: { order: [], widths: {}, collapsed: {} },
       monthLabelWidth: 96,
-      squaresAcross: 6,
+      squaresAcross: 7,
+      squaresV117Migrated: true,
       bento: null,
       categories: DEFAULT_CATEGORIES.map(function (c) {
         return { id: c.id, label: c.label };
@@ -6607,7 +6625,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       }
       s.todayLayout = sanitizeTodayLayout(p.todayLayout);
       s.monthLabelWidth = sanitizeMonthLabelWidth(p.monthLabelWidth);
-      s.squaresAcross = sanitizeSquaresAcross(p.squaresAcross);
+      s.squaresAcross = (!p.squaresV117Migrated && sanitizeSquaresAcross(p.squaresAcross) === 6) ? 7 : sanitizeSquaresAcross(p.squaresAcross);
+      s.squaresV117Migrated = true;
       s.bento = p.bento && typeof p.bento === "object" ? sanitizeBento(p.bento) : null;
       s.migratedStepsDefault = !!p.migratedStepsDefault;
       if (p.dailyPrompt && typeof p.dailyPrompt === "object") {
@@ -6664,6 +6683,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
               todayLayout: s.todayLayout,
               monthLabelWidth: s.monthLabelWidth,
               squaresAcross: s.squaresAcross,
+              squaresV117Migrated: true,
               bento: s.bento,
               migratedStepsDefault: s.migratedStepsDefault,
             })
@@ -8767,7 +8787,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       // migrate v103 half/full -> tile-columns; v105 stores 1-6
       if (v === "half") out.widths[String(id).toLowerCase()] = 3;
       else if (v === "full") out.widths[String(id).toLowerCase()] = 6;
-      else if (typeof v === "number" && v >= 1 && v <= 6) out.widths[String(id).toLowerCase()] = Math.round(v);
+      else if (typeof v === "number" && v >= 1 && v <= 7) out.widths[String(id).toLowerCase()] = Math.round(v);
     });
     if (raw.collapsed && typeof raw.collapsed === "object") Object.keys(raw.collapsed).forEach(function (id) {
       if (raw.collapsed[id]) out.collapsed[String(id).toLowerCase()] = true;
@@ -12567,7 +12587,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '<button type="button" data-month-label-inc aria-label="Wider name column">+</button>' +
       '<span class="month-label-w-val" id="monthLabelWidthVal">' + sanitizeMonthLabelWidth(state.monthLabelWidth) + 'px</span></div>';
     html += '<h3 class="settings-sec-h">Today squares</h3>' +
-      '<p class="hint" style="margin:0 0 2px">Squares across (6 = smaller).</p>' +
+      '<p class="hint" style="margin:0 0 2px">Squares across (7 = smaller).</p>' +
       '<div class="squares-across-row">' + squaresAcrossHtml() + '</div>';
     html +=
       '<p class="habits-data-meta">' +
@@ -13238,7 +13258,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         categoryColors: p.categoryColors && typeof p.categoryColors === "object" ? p.categoryColors : {},
         todayLayout: p.todayLayout && typeof p.todayLayout === "object" ? p.todayLayout : { order: [], widths: {}, collapsed: {} },
         monthLabelWidth: sanitizeMonthLabelWidth(p.monthLabelWidth),
-        squaresAcross: sanitizeSquaresAcross(p.squaresAcross),
+        squaresAcross: (!p.squaresV117Migrated && sanitizeSquaresAcross(p.squaresAcross) === 6) ? 7 : sanitizeSquaresAcross(p.squaresAcross),
+        squaresV117Migrated: true,
         bento: p.bento && typeof p.bento === "object" ? p.bento : null,
         migratedStepsDefault: !!p.migratedStepsDefault,
       };
@@ -13261,6 +13282,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         todayLayout: p.todayLayout && typeof p.todayLayout === "object" ? p.todayLayout : state.todayLayout,
         monthLabelWidth: typeof p.monthLabelWidth === "number" ? sanitizeMonthLabelWidth(p.monthLabelWidth) : sanitizeMonthLabelWidth(state.monthLabelWidth),
         squaresAcross: p.squaresAcross != null ? sanitizeSquaresAcross(p.squaresAcross) : squaresAcross(),
+        squaresV117Migrated: true,
         bento: p.bento && typeof p.bento === "object" ? p.bento : state.bento,
         migratedStepsDefault: state.migratedStepsDefault,
       };

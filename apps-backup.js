@@ -267,7 +267,7 @@
     if (!isFinite(n)) return 96;
     return Math.max(64, Math.min(160, Math.round(n)));
   }
-  function cleanSquaresAcross(raw) { return parseInt(raw, 10) === 5 ? 5 : 6; }
+  function cleanSquaresAcross(raw) { var n = parseInt(raw, 10); return n === 5 || n === 6 ? n : 7; }
 
   function cleanColorMap(raw) {
     var out = {};
@@ -681,6 +681,7 @@
             todayLayout: p.todayLayout && typeof p.todayLayout === "object" && !Array.isArray(p.todayLayout) ? p.todayLayout : undefined,
             monthLabelWidth: cleanMonthLabelWidth(p.monthLabelWidth),
             squaresAcross: cleanSquaresAcross(p.squaresAcross),
+            squaresV117Migrated: !!p.squaresV117Migrated,
             categoryColors: cleanColorMap(p.categoryColors),
             bento: cleanJournalBento(p.bento),
           };
@@ -709,6 +710,7 @@
         }
         out.monthLabelWidth = cleanMonthLabelWidth(slice.monthLabelWidth);
         out.squaresAcross = cleanSquaresAcross(slice.squaresAcross);
+        out.squaresV117Migrated = !!slice.squaresV117Migrated;
         out.categoryColors = cleanColorMap(slice.categoryColors);
         var cleanBento = cleanJournalBento(slice.bento);
         if (cleanBento) out.bento = cleanBento;
@@ -736,6 +738,7 @@
           todayLayout: incoming.todayLayout && typeof incoming.todayLayout === "object" ? incoming.todayLayout : existing.todayLayout,
           monthLabelWidth: typeof incoming.monthLabelWidth === "number" ? cleanMonthLabelWidth(incoming.monthLabelWidth) : cleanMonthLabelWidth(existing.monthLabelWidth),
           squaresAcross: incoming.squaresAcross != null ? cleanSquaresAcross(incoming.squaresAcross) : cleanSquaresAcross(existing.squaresAcross),
+          squaresV117Migrated: !!(incoming.squaresV117Migrated || existing.squaresV117Migrated),
           categoryColors: Object.assign({}, cleanColorMap(existing.categoryColors), cleanColorMap(incoming.categoryColors)),
           bento: cleanJournalBento(incoming.bento) || cleanJournalBento(existing.bento),
         };
