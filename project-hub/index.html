@@ -4,14 +4,23 @@
 *{box-sizing:border-box}body{background:#0b0d12;color:#e5e7eb;font-family:system-ui;margin:0;padding:6px 6px 64px}
 .top{display:flex;align-items:center;gap:8px}.top h1{font-size:1.1rem;margin:2px 0}
 .back{color:#fff;text-decoration:none;border:1px solid #374151;border-radius:4px;padding:5px 9px;font-weight:800}
-.tabs,.filters{display:flex;gap:4px;margin:6px 0;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;margin:6px 0;flex-wrap:wrap}
+.filters{display:flex;gap:4px;margin:6px 0;flex-wrap:nowrap;overflow-x:auto;align-items:center;padding-bottom:2px}
+.filters select,.filters input{flex:none;border:1px solid #374151;background:#111827;color:#d1d5db;border-radius:4px;padding:4px 6px;font-size:.74rem;max-width:150px}
+.filters input{width:110px}
+.expbar{display:flex;gap:6px;align-items:center;margin:6px 0;font-size:.74rem;color:#9ca3af}
+.expbar button{margin-left:auto;border:1px solid #065f46;background:#052e22;color:#6ee7b7;border-radius:4px;padding:5px 9px;font-size:.76rem;font-weight:700}
+.acts{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap;align-items:center}
+.acts a{border:1px solid #374151;background:#1f2937;color:#c4b5fd!important;border-radius:4px;padding:3px 8px;font-size:.72rem;font-weight:700}
+.acts .expst{font-size:.66rem;color:#9ca3af}
 .tabs button,.filters button{border:1px solid #374151;background:#111827;color:#d1d5db;border-radius:4px;padding:5px 10px;font-size:.8rem}
 .tabs button[aria-pressed="true"],.filters button[aria-pressed="true"]{background:#8b7cf6;color:#111;font-weight:800}
 .filters button{padding:3px 8px;font-size:.72rem}
-.row{display:flex;gap:7px;align-items:center;border:1px solid #232936;border-radius:5px;padding:4px 6px;margin:3px 0;background:#11151d}
+.row{display:flex;gap:7px;align-items:flex-start;border:1px solid #232936;border-radius:5px;padding:4px 6px;margin:3px 0;background:#11151d}
 .row img{width:26px;height:26px;border-radius:5px;flex:none;background:#1f2937;object-fit:cover}
-.row .t{font-size:.82rem;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .m{font-size:.68rem;color:#9ca3af;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t{font-size:.82rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.row .m{font-size:.68rem;color:#9ca3af;line-height:1.25;overflow-wrap:anywhere}
+.row .s{font-size:.74rem;color:#d1d5db;line-height:1.3;overflow-wrap:anywhere;margin-top:1px}
 .row a{color:#a78bfa;text-decoration:none}
 .min{flex:1;min-width:0}
 .tag{display:inline-block;border:1px solid #374151;border-radius:3px;padding:0 4px;margin-right:3px;font-size:.62rem;color:#c4b5fd}
@@ -21,8 +30,8 @@
 .bgsum b{color:#c4b5fd}
 .bgnote,.bgchk{font-size:.64rem;color:#9ca3af;padding:1px 2px}
 .brow{display:flex;gap:6px;align-items:center;border:1px solid #232936;border-radius:5px;padding:3px 6px;margin:2px 0;background:#11151d}
-.brow .t{font-size:.78rem;font-weight:700;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brow .m{font-size:.64rem;color:#9ca3af;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brow .t{font-size:.78rem;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.brow .m{font-size:.64rem;color:#9ca3af;line-height:1.2;overflow-wrap:anywhere}
 .pill{display:inline-block;border:1px solid #065f46;color:#6ee7b7;border-radius:3px;padding:0 3px;font-size:.58rem;font-weight:700;vertical-align:1px}
 .pill.paused{border-color:#374151;color:#9ca3af}
 .brow.paused{opacity:.55}
@@ -43,11 +52,12 @@
 <button data-tab="projects" aria-pressed="false">Projects</button>
 <button data-tab="background" aria-pressed="false">Background checks</button>
 </nav>
+<div class="expbar"><span id="expStatus">Last export: …</span><button id="dlBackup" type="button">↓ Download latest backup</button></div>
 <div class="filters" id="filters"></div>
 <main id="list"><p>Loading…</p></main>
-<footer class="app-version-footer"><p class="app-version">v4 · Dec 13, 2026</p></footer>
+<footer class="app-version-footer"><p class="app-version">v5 · Dec 15, 2026</p></footer>
 <script>
-var ENTRIES=[],APPS={},tab='feed',filter='all',tagFilter='';
+var ENTRIES=[],APPS={},tab='feed',filter='all',tagFilter='',query='';
 
 var BG=null,BGERR=false;
 function fmtET(iso,withTime){
@@ -107,29 +117,66 @@ function visible(){
  if(tab==='feed'&&filter==='apps')rows=rows.filter(function(e){return !isPrint(e)});
  if(tab==='feed'&&filter==='prints')rows=rows.filter(isPrint);
  if(tagFilter)rows=rows.filter(function(e){return (e.tags||[]).indexOf(tagFilter)>=0||e.project===tagFilter});
+ if(query){var q=query.toLowerCase();rows=rows.filter(function(e){return (e.title+' '+e.project+' '+e.summary).toLowerCase().indexOf(q)>=0})}
  return rows;
+}
+var NAME2SLUG={'Habit Journal':'habit-journal','Habits 2.0':'habits-2','Guest Books':'guest-books','Printer Live':'printer-live','Style Lab':'style-lab','Jot':'jot','Project Hub':'project-hub','City Axes':'city-axes','Grocery Prices':'coffee-tracker','Philly Buffets':'philly-buffets'};
+function slugOf(e){
+ var m=String(e.link||'').match(/(?:cursor-apps\/|\.\.\/)([a-z0-9-]+)\//i);
+ if(m)return m[1];
+ if(/^[a-z0-9-]+$/.test(e.project||''))return e.project;
+ return NAME2SLUG[e.project]||'';
+}
+function lastExportMs(){
+ var best=0;
+ try{var meta=JSON.parse(localStorage.getItem('cursor-apps-launcher-meta-v1')||'{}');
+  var t=Date.parse(meta.lastExportedAt||''); if(!isNaN(t))best=t;}catch(e){}
+ try{var hj=parseInt(localStorage.getItem('habit-journal-last-export'),10);
+  if(hj>best)best=hj;}catch(e){}
+ return best||null;
+}
+function expStatusText(){
+ var ms=lastExportMs(); if(!ms)return 'Last export: never';
+ var d=Math.floor((Date.now()-ms)/86400000);
+ var when=new Date(ms).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+ return 'Last export '+when+' ('+(d===0?'today':d+'d ago')+')';
+}
+function actionsHtml(slug){
+ if(!slug)return '';
+ return '<div class="acts"><a href="../'+slug+'/">Open app \u2197</a>'
+  +'<a href="../'+slug+'/#export">Export \u2193</a>'
+  +'<span class="expst">'+esc(expStatusText())+'</span></div>';
 }
 function rowHtml(e){
  var tags=(e.tags||[]).map(function(t){return '<span class="tag'+(t==='3d-print'?' print':'')+'">'+esc(t)+'</span>'}).join('');
- return '<article class="row"><img src="'+esc(e.icon||'app-icon.svg')+'" alt="" onerror="this.style.visibility=\'hidden\'"><div class="min">'
+ var icon=/\.(png|svg|jpg)$/.test(e.icon||'')?e.icon:'app-icon.svg';
+ if(icon.indexOf('/')>0&&icon.indexOf('..')!==0)icon='../'+icon;
+ return '<article class="row"><img src="'+esc(icon)+'" alt="" onerror="this.style.visibility=\'hidden\'"><div class="min">'
  +'<div class="t">'+esc(e.title)+' <span class="st">'+esc(e.status)+'</span></div>'
- +'<div class="m">'+esc(e.project)+' · '+esc(e.date)+' · '+esc(e.summary)+(e.link?' · <a href="'+esc(e.link)+'">Open ↗</a>':'')+'</div>'
- +'<div>'+tags+'</div></div></article>';
+ +'<div class="m">'+esc(e.project)+' \u00b7 '+esc(e.date)+'</div>'
+ +'<div class="s">'+esc(e.summary)+'</div>'
+ +'<div>'+tags+'</div>'+actionsHtml(slugOf(e))+'</div></article>';
 }
 function renderFilters(){
  var f=document.getElementById('filters');
- if(tab==='projects'){f.innerHTML='';return}
+ if(tab==='projects'||tab==='background'){f.innerHTML='';return}
  var projects=[];ENTRIES.forEach(function(e){if(projects.indexOf(e.project)<0)projects.push(e.project)});
+ projects.sort();
  var html='';
  if(tab==='feed'){
   html+=[['all','All'],['apps','Apps'],['prints','3D print']].map(function(x){
    return '<button data-filter="'+x[0]+'" aria-pressed="'+(filter===x[0])+'">'+x[1]+'</button>'}).join('');
  }
- html+=projects.map(function(p){
-  return '<button data-tag="'+esc(p)+'" aria-pressed="'+(tagFilter===p)+'">'+esc(p)+'</button>'}).join('');
+ html+='<select id="projSel" aria-label="Project"><option value="">All projects</option>'
+  +projects.map(function(p){return '<option value="'+esc(p)+'"'+(tagFilter===p?' selected':'')+'>'+esc(p)+'</option>'}).join('')
+  +'</select><input id="q" type="search" placeholder="Search" value="'+esc(query)+'" aria-label="Search feed">';
  f.innerHTML=html;
  f.querySelectorAll('[data-filter]').forEach(function(b){b.onclick=function(){filter=b.dataset.filter;render()}});
- f.querySelectorAll('[data-tag]').forEach(function(b){b.onclick=function(){tagFilter=(tagFilter===b.dataset.tag?'':b.dataset.tag);render()}});
+ var sel=document.getElementById('projSel');
+ sel.onchange=function(){tagFilter=sel.value;render()};
+ var q=document.getElementById('q');
+ q.oninput=function(){query=q.value;var pos=q.selectionStart;render();
+  var nq=document.getElementById('q');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}};
 }
 function render(){
  document.querySelectorAll('[data-tab]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.tab===tab)});
@@ -148,6 +195,13 @@ function render(){
  list.innerHTML=rows.length?rows.map(rowHtml).join(''):'<p>Nothing here yet.</p>';
 }
 document.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){tab=b.dataset.tab;tagFilter='';render()}});
+function renderExp(){document.getElementById('expStatus').textContent=expStatusText()}
+renderExp();
+document.getElementById('dlBackup').onclick=function(){
+ function go(){try{AppsBackup.downloadBundle(AppsBackup.exportAll(),AppsBackup.defaultFilename());renderExp()}catch(e){}}
+ if(window.AppsBackup)go();
+ else{var sc=document.createElement('script');sc.src='../apps-backup.js';sc.onload=go;document.head.appendChild(sc)}
+};
 fetch('feed.json').then(function(r){return r.json()}).then(function(d){
  ENTRIES=(d.entries||[]).sort(function(a,b){return b.date.localeCompare(a.date)});
  document.getElementById('sync').textContent='feed.json · '+(d.updated||'');
@@ -156,4 +210,4 @@ fetch('feed.json').then(function(r){return r.json()}).then(function(d){
 if(location.hash==='#background'){tab='background'}
 loadBackground();
 fetch('../apps.json').then(function(r){return r.json()}).then(function(d){d.apps.forEach(function(a){APPS[a.id]=a.name});if(tab==='projects')render()}).catch(function(){});
-</script><script src="../apps-shell.js" defer></script></body></html>
+</script><script src="../apps-backup.js" defer></script><script src="../apps-shell.js" defer></script></body></html>

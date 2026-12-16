@@ -232,7 +232,39 @@
     }
   }
 
+
+  // Deep link: ../<app>/#export downloads the all-apps backup on arrival
+  // (Project Hub Export links). Loads apps-backup.js if the app didn't.
+  function runHashExport() {
+    if (window.location.hash !== "#export") return;
+    function go() {
+      try {
+        AppsBackup.downloadBundle(AppsBackup.exportAll(), AppsBackup.defaultFilename());
+        if (window.AppsQuickExport) AppsQuickExport.refresh();
+      } catch (e) { /* leave hash so a manual tap can retry */ return; }
+      try {
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+      } catch (e) {}
+    }
+    if (window.AppsBackup && AppsBackup.exportAll) { go(); return; }
+    var scripts = document.querySelectorAll("script[src]");
+    var base = "";
+    for (var i = 0; i < scripts.length; i++) {
+      var src = scripts[i].getAttribute("src") || "";
+      if (/apps-shell\.js(\?|$)/.test(src)) {
+        base = scripts[i].src.replace(/apps-shell\.js(\?.*)?$/, "");
+        break;
+      }
+    }
+    var sc = document.createElement("script");
+    sc.src = base + "apps-backup.js";
+    sc.onload = go;
+    document.head.appendChild(sc);
+  }
+  window.addEventListener("hashchange", runHashExport);
+
   document.addEventListener("DOMContentLoaded", function () {
+    runHashExport();
     document.querySelectorAll("[data-apps-home]").forEach(function (el) {
       if (!el.getAttribute("href")) el.setAttribute("href", window.APPS_HOME_URL);
     });
