@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-15",
+      "title": "Habit Journal v118",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v118",
+      "summary": "Expanded plot fixes: MA5/15/30/Daily chips toggle on habit plots and sync with cog checkboxes, Best day shows full value/date and expands top-15 table with days ago, Area/Bars sliders live-overlay fill/bars on line charts (Line/Dots verified).",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "☀️"
+    },
+    {
+      "date": "2026-12-15",
       "title": "Habit Journal v117",
       "project": "habit-journal",
       "tags": [

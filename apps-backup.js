@@ -213,7 +213,7 @@
     var lw = parseFloat(raw.lineWidth);
     if (isFinite(lw)) out.lineWidth = Math.min(5, Math.max(1, Math.round(lw * 10) / 10));
     var bo = parseFloat(raw.barOpacity);
-    if (isFinite(bo)) out.barOpacity = Math.min(1, Math.max(0.2, Math.round(bo * 100) / 100));
+    if (isFinite(bo)) out.barOpacity = Math.min(1, Math.max(0, Math.round(bo * 100) / 100));
     var ds = parseFloat(raw.dotSize);
     if (isFinite(ds)) out.dotSize = Math.min(6, Math.max(0, ds));
     var ao = parseFloat(raw.areaOpacity);
@@ -343,6 +343,7 @@
       range: ranges[raw.range] ? raw.range : "30",
       layout: cleanBentoLayout(raw.layout, []),
       habitStyles: habitStyles,
+      overlayV118: raw.overlayV118 === true,
     };
   }
 

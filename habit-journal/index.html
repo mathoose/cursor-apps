@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v117 -->
+  <!-- build: habit-journal-v118 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3801,7 +3801,7 @@ body.layout-modern .bento-expand-panel{background:var(--card);color:#f4f5f8}
 /* v108 expanded full sheet, bright chips/meta, cog, stats, yearly grid */
 .bento-chip{color:#2c2419;background:#fff;border-color:#b8ab90}
 body.layout-modern .bento-chip{color:#f4f5f8;background:#2a2f3f;border-color:#565f7d}
-.bento-chip.is-on{background:#ffd34d;color:#111827;border-color:#ffd34d}
+.bento-chip.is-on,body.layout-modern .bento-chip.is-on{background:#ffd34d;color:#111827;border-color:#ffd34d}
 .bento-meta{color:#5a5142;font-weight:650}
 body.layout-modern .bento-meta{color:#d6dbe8}
 .bento-desc,.bento-hint{color:#5a5142}
@@ -3822,6 +3822,12 @@ body.layout-modern .bento-expand{background:#141722}
 .bento-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:6px 0}
 .bento-stat{border:1px solid var(--border);border-radius:6px;padding:4px 5px;min-width:0}
 .bento-stat b{display:block;font-size:.95rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bento-stat-best{text-align:left;font:inherit;color:inherit;cursor:pointer;background:transparent;width:100%}
+.bento-stat-best b{font-size:.8rem;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+.bento-best-table{width:100%;border-collapse:collapse;margin:4px 0 8px;font-size:.78rem}
+.bento-best-table th,.bento-best-table td{padding:3px 6px;text-align:right;border-bottom:1px solid var(--border)}
+.bento-best-table th:first-child,.bento-best-table td:first-child{text-align:left}
+.bento-best-table th{font-size:.5625rem;text-transform:uppercase;letter-spacing:.05em;opacity:.75}
 .bento-stat span{font-size:.5625rem;font-weight:750;text-transform:uppercase;letter-spacing:.05em;color:#5a5142}
 body.layout-modern .bento-stat span{color:#c9cfdd}
 .bento-year{margin:8px 0}
@@ -4276,7 +4282,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v117 · Dec 15, 2026";
+  let habitJournalVersionText = "v118 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -8930,6 +8936,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   let bentoArrange = false;
   let bentoDraft = null;
   let bentoExpandKey = "";
+  let bentoBestOpen = "";
   let bentoChartStates = {};
   function sanitizeBentoPlot(p) {
     if (!p || typeof p !== "object") return null;
@@ -8959,12 +8966,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
               lineWidth:Math.min(5,Math.max(1,parseFloat(sty.lineWidth) || 2.2)),
               dotSize:Math.min(6,Math.max(0,sty.dotSize == null ? 2 : parseFloat(sty.dotSize) || 0)),
               areaOpacity:Math.min(1,Math.max(0,sty.areaOpacity == null ? 0.2 : parseFloat(sty.areaOpacity) || 0)),
-              barOpacity:Math.min(1,Math.max(0.2,parseFloat(sty.barOpacity) || 1)),
+              barOpacity:sty.barOpacity == null ? 1 : Math.min(1,Math.max(0,parseFloat(sty.barOpacity) || 0)),
               gridlines:sty.gridlines !== false, axes:sty.axes !== false, legend:sty.legend !== false,
               yMin:numOrNull(sty.yMin), yMax:numOrNull(sty.yMax) } };
   }
   function sanitizeBento(raw) {
-    const out = { plots:[], range:"30", layout:{ order:[], width:{}, height:{}, hidden:[] }, habitStyles:{} };
+    const out = { plots:[], range:"30", layout:{ order:[], width:{}, height:{}, hidden:[] }, habitStyles:{}, overlayV118:true };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
     (Array.isArray(raw.plots) ? raw.plots : []).forEach(function (p) {
       const c = sanitizeBentoPlot(p); if (c && out.plots.length < 40) out.plots.push(c);
@@ -8977,6 +8984,24 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     (Array.isArray(lay.hidden) ? lay.hidden : []).forEach(function (id) {
       id = String(id || "").slice(0,80); if (id && out.layout.hidden.indexOf(id) < 0) out.layout.hidden.push(id);
     });
+    if (!raw.overlayV118) {
+      // v118: Area/Bars sliders are live overlays on line charts; pre-v118 saved
+      // defaults (area .2 / bars 1) would suddenly paint, so start overlays off once.
+      const zeroOverlay = function (entry) {
+        if (entry && (!entry.chart || entry.chart === "line")) {
+          entry.style = entry.style || {}; entry.style.areaOpacity = 0; entry.style.barOpacity = 0;
+        }
+      };
+      out.plots.forEach(zeroOverlay);
+      if (raw.habitStyles && typeof raw.habitStyles === "object")
+        Object.keys(raw.habitStyles).forEach(function (hid) {
+          const e = raw.habitStyles[hid];
+          if (e && typeof e === "object" && (!e.chart || e.chart === "line")) {
+            e.style = e.style && typeof e.style === "object" ? e.style : {};
+            e.style.areaOpacity = 0; e.style.barOpacity = 0;
+          }
+        });
+    }
     if (raw.habitStyles && typeof raw.habitStyles === "object")
       Object.keys(raw.habitStyles).slice(0, 120).forEach(function (hid) {
         const rawStyle = raw.habitStyles[hid];
@@ -9160,14 +9185,26 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         });
       });
     } else if (!st.hideDaily || !wins.length) {
+      const areaOp = sty.areaOpacity == null ? (draw === "area" ? 0.2 : 0) : sty.areaOpacity;
+      const barOp = sty.barOpacity == null ? 0 : sty.barOpacity;
+      if (barOp > 0) {
+        const group = plotW / days.length, bw2 = group / Math.max(1, shown.length);
+        shown.forEach(function (s, si) {
+          s.vals.forEach(function (v, i) {
+            const y = yPos(v || 0);
+            svg += '<rect class="bar-overlay" x="' + (padL + i * group + si * bw2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0.4, bw2 - 1).toFixed(1) +
+              '" height="' + Math.max(0, yPos(yLo) - y).toFixed(1) + '" fill="' + s.color + '" opacity="' + barOp + '"/>';
+          });
+        });
+      }
       shown.forEach(function (s) {
-        if (draw === "area") {
+        if (areaOp > 0) {
           let d = path(s.vals);
-          if (d) svg += '<path d="' + d + "L" + xPt(days.length - 1).toFixed(1) + "," + yPos(yLo).toFixed(1) + "L" + xPt(0).toFixed(1) + "," + yPos(yLo).toFixed(1) + 'Z" fill="' + s.color + '" opacity="' + (sty.areaOpacity == null ? 0.2 : sty.areaOpacity) + '"/>';
+          if (d) svg += '<path class="area-fill" d="' + d + "L" + xPt(days.length - 1).toFixed(1) + "," + yPos(yLo).toFixed(1) + "L" + xPt(0).toFixed(1) + "," + yPos(yLo).toFixed(1) + 'Z" fill="' + s.color + '" opacity="' + areaOp + '"/>';
         }
-        svg += '<path d="' + path(s.vals) + '" fill="none" stroke="' + s.color + '" stroke-width="' + Math.max(1, lw - 0.5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
-        if (!mini && days.length <= 62 && (sty.dotSize == null || sty.dotSize > 0)) s.vals.forEach(function (v, i) {
-          if (v != null && isFinite(v)) svg += '<circle cx="' + xPt(i).toFixed(1) + '" cy="' + yPos(v).toFixed(1) + '" r="' + (sty.dotSize == null ? 2 : sty.dotSize) + '" fill="' + s.color + '"/>';
+        svg += '<path class="daily-line" d="' + path(s.vals) + '" fill="none" stroke="' + s.color + '" stroke-width="' + Math.max(1, lw - 0.5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+        if (!mini && (sty.dotSize == null || sty.dotSize > 0)) s.vals.forEach(function (v, i) {
+          if (v != null && isFinite(v)) svg += '<circle class="daily-dot" cx="' + xPt(i).toFixed(1) + '" cy="' + yPos(v).toFixed(1) + '" r="' + (sty.dotSize == null ? 2 : sty.dotSize) + '" fill="' + s.color + '"/>';
         });
       });
     }
@@ -9377,6 +9414,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     save(); renderBento();
     toast(pinIt ? "Pinned to Bento" : "Plot saved");
   }
+  function bentoKeyFromDataPlot(v) {
+    v = String(v || "");
+    return (v === "draft" || v.indexOf("habit:") === 0 || v.indexOf("plot:") === 0) ? v : "plot:" + v;
+  }
   function bentoPlotForKey(key) {
     if (key === "draft") return sanitizeBentoPlot(Object.assign({}, bentoDraft || bentoBlankDraft(), { id:"draft" }));
     if (key.indexOf("plot:") === 0) return bento().plots.filter(function (p) { return p.id === key.slice(5); })[0] || null;
@@ -9446,7 +9487,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     html += '<label><span>Line</span><input type="range" min="1" max="5" step="0.1" value="' + (sty.lineWidth || 2.2) + '" data-bento-cog-num="lineWidth"></label>';
     html += '<label><span>Dots</span><input type="range" min="0" max="6" step="0.5" value="' + (sty.dotSize == null ? 2 : sty.dotSize) + '" data-bento-cog-num="dotSize"></label>';
     html += '<label><span>Area</span><input type="range" min="0" max="1" step="0.05" value="' + (sty.areaOpacity == null ? 0.2 : sty.areaOpacity) + '" data-bento-cog-num="areaOpacity"></label>';
-    html += '<label><span>Bars</span><input type="range" min="0.2" max="1" step="0.05" value="' + (sty.barOpacity || 1) + '" data-bento-cog-num="barOpacity"></label>';
+    html += '<label><span>Bars</span><input type="range" min="0" max="1" step="0.05" value="' + (sty.barOpacity == null ? 1 : sty.barOpacity) + '" data-bento-cog-num="barOpacity"></label>';
     html += '<label><span>Y min</span><input type="number" step="any" placeholder="auto" value="' + (sty.yMin == null ? "" : sty.yMin) + '" data-bento-cog-y="yMin"></label>';
     html += '<label><span>Y max</span><input type="number" step="any" placeholder="auto" value="' + (sty.yMax == null ? "" : sty.yMax) + '" data-bento-cog-y="yMax"></label>';
     html += '<div class="cog-wide bento-form-acts"><button type="button" data-bento-cog-reset="1">Reset style</button>' +
@@ -9466,19 +9507,29 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
     let bestStreak = 0, run = 0, last = "";
     const cursor = new Date(); cursor.setHours(0,0,0,0);
+    const bestDays = [];
     for (let i = 0; i < 730; i++) {
       const d = new Date(cursor); d.setDate(d.getDate() - i);
       const raw = getCellValue(cellKey(h.id, d.getFullYear(), d.getMonth(), d.getDate()));
       if (!last && isCellFilled(h, raw)) last = (d.getMonth()+1) + "/" + d.getDate();
+      const v = bentoMetric(h, raw);
+      if (v != null && v > 0) bestDays.push({ value:v, date:new Date(d), daysAgo:i });
     }
+    bestDays.sort(function (a, b) { return b.value - a.value || a.daysAgo - b.daysAgo; });
     for (let i = 729; i >= 0; i--) {
       const d = new Date(cursor); d.setDate(d.getDate() - i);
       const raw = getCellValue(cellKey(h.id, d.getFullYear(), d.getMonth(), d.getDate()));
       if (isDayExcluded(h, d.getFullYear(), d.getMonth(), d.getDate()) || isNaValue(raw)) continue;
       if (isCellFilled(h, raw)) { run++; if (run > bestStreak) bestStreak = run; } else run = 0;
     }
+    const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const top = bestDays[0] || null;
     return { streak:habitStreak(h), bestStreak:bestStreak, avg:n ? sum / n : null, total:sum,
-      best:best, bestDate:bestDate, pct:eligible ? Math.round(filled / eligible * 100) : null, last:last || "—" };
+      best:top ? top.value : best,
+      bestDate:top ? (top.date.getMonth()+1) + "/" + top.date.getDate() : bestDate,
+      bestLabel:top ? Math.round(top.value).toLocaleString("en-US") + " · " + monthNames[top.date.getMonth()] + " " + top.date.getDate() : "",
+      bestDays:bestDays.slice(0, 15),
+      pct:eligible ? Math.round(filled / eligible * 100) : null, last:last || "—" };
   }
   function bentoExpandExtrasHtml(plot) {
     const habits = bentoResolve(plot).slice(0, 8);
@@ -9491,12 +9542,23 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         '<div class="bento-stats">' +
         [["🔥 " + st.streak + "d","streak · best " + st.bestStreak + "d"],
          [st.avg == null ? "—" : bentoFmt(st.avg),"avg"],
-         [bentoFmt(st.total),"total"],
-         [(st.best == null ? "—" : bentoFmt(st.best)) + (st.bestDate ? " · " + st.bestDate : ""),"best day"],
-         [st.pct == null ? "—" : st.pct + "%","logged"],
-         [st.last,"last"]].map(function (x) {
+         [bentoFmt(st.total),"total"]].map(function (x) {
+          return '<div class="bento-stat"><b>' + escapeHtml(x[0]) + "</b><span>" + escapeHtml(x[1]) + "</span></div>";
+        }).join("") +
+        '<button type="button" class="bento-stat bento-stat-best" data-bento-best="' + escapeHtml(h.id) +
+          '" aria-expanded="' + (bentoBestOpen === h.id) + '"><b>' +
+          escapeHtml(st.bestLabel || "—") + "</b><span>best day ▾</span></button>" +
+        [[st.pct == null ? "—" : st.pct + "%","logged"],[st.last,"last"]].map(function (x) {
           return '<div class="bento-stat"><b>' + escapeHtml(x[0]) + "</b><span>" + escapeHtml(x[1]) + "</span></div>";
         }).join("") + "</div>";
+      if (bentoBestOpen === h.id && st.bestDays && st.bestDays.length) {
+        html += '<table class="bento-best-table"><thead><tr><th>#</th><th>Date</th><th>Value</th><th>Days ago</th></tr></thead><tbody>' +
+          st.bestDays.map(function (d, i) {
+            return "<tr><td>" + (i + 1) + "</td><td>" + months[d.date.getMonth()] + " " + d.date.getDate() + ", " + d.date.getFullYear() +
+              "</td><td>" + Math.round(d.value).toLocaleString("en-US") + "</td><td>" +
+              (d.daysAgo === 0 ? "today" : d.daysAgo === 1 ? "1d ago" : d.daysAgo + "d ago") + "</td></tr>";
+          }).join("") + "</tbody></table>";
+      }
       html += '<div class="bento-year"><h4>' + year + " · " + escapeHtml(h.name) + "</h4>";
       for (let m = 0; m < 12; m++) {
         html += '<div class="bento-year-row"><span>' + months[m] + "</span>";
@@ -9534,7 +9596,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '<button type="button" class="bento-expand-btn" data-bento-cog-toggle="1" aria-label="Plot style settings" aria-expanded="' + bentoCogOpen + '">⚙️</button>' +
       '<button type="button" class="bento-expand-btn" data-bento-expand-close="1" aria-label="Close">✕</button></div>' +
       (bentoCogOpen ? bentoCogHtml(plot) : "") +
-      bentoChartHtml(plot, false) + bentoExpandExtrasHtml(plot) +
+      '<div id="bentoExpandChart">' + bentoChartHtml(plot, false) + "</div>" + bentoExpandExtrasHtml(plot) +
       (bentoExpandKey.indexOf("plot:") === 0 ?
         '<div class="bento-form-acts"><button type="button" data-bento-pin="' + escapeHtml(plot.id) + '">' + (plot.pinned ? "Unpin" : "📌 Pin") + "</button>" +
         '<button type="button" data-bento-edit="' + escapeHtml(plot.id) + '">Edit</button></div>' : "") +
@@ -9625,7 +9687,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
     root.querySelectorAll("[data-bento-toggle]").forEach(function (btn) {
       btn.onclick = function () {
-        const plot = bentoPlotForKey(btn.getAttribute("data-plot") === "draft" ? "draft" : "plot:" + btn.getAttribute("data-plot"));
+        const plot = bentoPlotForKey(bentoKeyFromDataPlot(btn.getAttribute("data-plot")));
         if (!plot) return;
         const st = bentoChartState(plot);
         const f = btn.getAttribute("data-bento-toggle");
@@ -9646,7 +9708,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     root.querySelectorAll("[data-bento-isolate]").forEach(function (btn) {
       btn.onclick = function () {
         const key = btn.getAttribute("data-plot");
-        const plot = bentoPlotForKey(key === "draft" ? "draft" : "plot:" + key);
+        const plot = bentoPlotForKey(bentoKeyFromDataPlot(key));
         if (!plot) return;
         const st = bentoChartState(plot);
         st.isolate = st.isolate === btn.getAttribute("data-bento-isolate") ? "" : btn.getAttribute("data-bento-isolate");
@@ -9756,9 +9818,21 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       };
     });
     root.querySelectorAll("[data-bento-cog-num]").forEach(function (inp) {
-      inp.onchange = function () {
+      const applyNum = function (full) {
         const f = inp.getAttribute("data-bento-cog-num");
         bentoPersistPlot(bentoExpandKey, function (pl) { pl.style = pl.style || {}; pl.style[f] = parseFloat(inp.value); });
+        if (full) { paintBentoExpand(); return; }
+        const host = document.getElementById("bentoExpandChart");
+        const pl2 = bentoPlotForKey(bentoExpandKey);
+        if (host && pl2) { host.innerHTML = bentoChartHtml(pl2, false); bindBentoPanel(host); }
+      };
+      inp.oninput = function () { applyNum(false); };
+      inp.onchange = function () { applyNum(true); };
+    });
+    root.querySelectorAll("[data-bento-best]").forEach(function (btn) {
+      btn.onclick = function () {
+        const id = btn.getAttribute("data-bento-best");
+        bentoBestOpen = bentoBestOpen === id ? "" : id;
         paintBentoExpand();
       };
     });

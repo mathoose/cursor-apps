@@ -4,9 +4,10 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 
 // No old recency text anywhere; version signals aligned
 assert.ok(!html.includes("yday"), "no yday");
-assert.ok(!html.includes("d ago"), "no Nd ago");
-assert.ok(html.includes("build: habit-journal-v117"));
-assert.ok(html.includes('"v117 · Dec 15, 2026"'));
+// v118: "Nd ago" only as Best-days table column, never tile recency
+assert.ok(html.includes("Days ago") && html.includes("d ago"), "best-days days-ago column");
+assert.ok(html.includes("build: habit-journal-v118"));
+assert.ok(html.includes('"v118 · Dec 15, 2026"'));
 assert.ok(html.includes("tile-meta-days"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -87,7 +88,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 5, "5 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "bento", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v117"));
+assert.ok(html.includes("build: habit-journal-v118"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -122,7 +123,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v117") && html.includes('"v117 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v118") && html.includes('"v118 · Dec 15, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 { const ml = html.slice(html.indexOf("function renderMonthHabitLabelHtml"), html.indexOf("function renderMonthHiddenRowHtml"));
   assert.ok(!ml.includes('">Hide</button>'), "no Hide text button in month label"); }
@@ -161,7 +162,7 @@ console.log("habit-journal v98 smoke ok");
 
 // v99: month labels flush/opaque/square, alternating category shades, no peek
 
-assert.ok(html.includes("build: habit-journal-v117") && html.includes('"v117 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v118") && html.includes('"v118 · Dec 15, 2026"'));
 assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
 assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
@@ -180,7 +181,7 @@ for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + 
 console.log("habit-journal v99 smoke ok");
 
 // v101 GitHub-style grids
-assert.ok(html.includes("build: habit-journal-v117"));
+assert.ok(html.includes("build: habit-journal-v118"));
 assert.ok(!html.includes("#ff1a1a") && !html.includes("YEAR_HEAT_COLORS"), "no red heat scale");
 assert.ok(html.includes("grid-template-columns:26px repeat(31,minmax(0,1fr))"), "year 12x31 fits width");
 assert.ok(html.includes('labelW + "px repeat(" + dim + ",34px)"'), "v110 month label width + 34px day columns");
@@ -307,7 +308,7 @@ console.log("habit-journal smoke ok");
 }
 
 // v104 Month fix + press-hold N/A
-assert.ok(html.includes("build: habit-journal-v117") && html.includes('"v117 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v118") && html.includes('"v118 · Dec 15, 2026"'));
 assert.ok(!html.includes("renderMonthAddBarHtml") && !html.includes("monthNewHabitName"), "no add form on Month");
 assert.ok(!html.includes("Hold ≡ to drag habits"), "no long help paragraph on Month");
 assert.ok(!html.includes("month-hint-row\"><p"), "v114 hint row out of Month");
@@ -478,7 +479,7 @@ assert.ok(html.includes('id="bootFallback"') && html.includes("bootFb.hidden = t
     seg + "; return { sanitizeBento, sanitizeBentoPlot, migrateBentoFromHabits2 };")(
     (v) => /^#[0-9a-f]{6}$/i.test(v || "") ? v.toLowerCase() : null,
     { getItem: (k) => store[k] ?? null });
-  assert.deepEqual(B.sanitizeBento(null), { plots: [], range: "30", layout: { order: [], width: {}, height: {}, hidden: [] }, habitStyles: {} }, "corrupt bento -> empty");
+  assert.deepEqual(B.sanitizeBento(null), { plots: [], range: "30", layout: { order: [], width: {}, height: {}, hidden: [] }, habitStyles: {}, overlayV118: true }, "corrupt bento -> empty");
   assert.deepEqual(B.sanitizeBento("junk").plots, []);
   const s = { categoryColors: { health: "#123456" }, bento: null };
   B.migrateBentoFromHabits2(s);
@@ -623,7 +624,7 @@ assert.ok(html.includes("overwrite(s)") && html.includes("STEPS_IMPORT_UNDO_KEY"
 console.log("habit-journal v107 smoke ok");
 
 // v108 expanded full sheet, bright chips/meta, cog defaults, stats + yearly grid
-assert.ok(html.includes("build: habit-journal-v117") && html.includes('"v117 · Dec 15, 2026"'), "v110 signals");
+assert.ok(html.includes("build: habit-journal-v118") && html.includes('"v118 · Dec 15, 2026"'), "v110 signals");
 assert.ok(html.includes("body.layout-modern .bento-chip{color:#f4f5f8;background:#2a2f3f"), "dark chip text bright");
 assert.ok(html.includes(".bento-chip.is-on{background:#ffd34d;color:#111827"), "on chip dark on yellow");
 assert.ok(html.includes("body.layout-modern .bento-meta{color:#d6dbe8}"), "avg meta bright");
@@ -638,7 +639,7 @@ assert.ok(html.includes("data-bento-cog-reset") && html.includes("habitStyles"),
 assert.ok(html.includes("bentoPersistPlot(bentoExpandKey"), "chip toggles persist as on-open defaults");
 assert.ok(html.includes("function bentoExpandExtrasHtml") && html.includes("bento-year-row") && html.includes("data-bento-year-cell"), "yearly grid in expanded");
 assert.ok(html.includes("cellHeatStyle(h, raw, year, m, d)") && html.includes("is-today"), "year shade kinds + today outline");
-assert.ok(html.includes('"streak · best "') && html.includes('"best day"') && html.includes('"logged"'), "stats row");
+assert.ok(html.includes('"streak · best "') && html.includes("best day ▾") && html.includes('"logged"'), "stats row");
 assert.ok(html.includes('if (e.key === "Escape" && bentoExpandKey) closeBentoExpand()'), "Esc closes sheet");
 assert.ok(html.includes("e.target === host) closeBentoExpand()"), "backdrop closes sheet");
 assert.ok(html.includes("data-bento-expand-close"), "close button reachable");
@@ -740,7 +741,7 @@ console.log("habit-journal v110 smoke ok");
   assert.ok(html.includes("monthCellTextColor(habit, value, y, m, d)"), "contrast color by heat luminance");
   const labelFn = html.slice(html.indexOf("function renderMonthHabitLabelHtml"), html.indexOf("function renderMonthHiddenRowHtml"));
   assert.ok(!labelFn.includes("👁️") && !labelFn.includes("⛶") && !labelFn.includes("data-hide"), "v110 eye/box gone in live label code");
-  assert.ok(html.includes("habit-journal-v117") && html.includes('"v117 · Dec 15, 2026"'), "version signals v112");
+  assert.ok(html.includes("habit-journal-v118") && html.includes('"v118 · Dec 15, 2026"'), "version signals v112");
 }
 console.log("habit-journal v111 smoke ok");
 
@@ -923,3 +924,96 @@ assert.ok(html.includes("justify-items:center"), "tiles centered in fractional c
   }
 }
 console.log("habit-journal v117 smoke ok");
+
+// v118: expanded habit plot — MA/Daily chips toggle + sync cog, Best day full + top-15
+// table with days ago, Area/Bars live overlays on line chart, Line/Dots live. Real DOM.
+assert.ok(html.includes("bentoKeyFromDataPlot"), "habit: chip key resolver");
+assert.ok(html.includes("body.layout-modern .bento-chip.is-on{background:#ffd34d"), "active chip wins in modern layout");
+assert.ok(html.includes('class="bar-overlay"') && html.includes('class="area-fill"'), "line-chart overlays");
+assert.ok(html.includes("overlayV118"), "overlay migration flag");
+{
+  const backup = fs.readFileSync(new URL("../../apps-backup.js", import.meta.url), "utf8");
+  assert.ok(backup.includes("overlayV118: raw.overlayV118 === true"), "all-apps carries overlay flag");
+  assert.ok(backup.includes("Math.max(0, Math.round(bo * 100) / 100)"), "all-apps barOpacity 0 allowed");
+}
+{
+  let JSDOM = null;
+  try {
+    const { createRequire } = await import("node:module");
+    const req = createRequire(import.meta.url);
+    try { ({ JSDOM } = req("jsdom")); }
+    catch (e) { ({ JSDOM } = req("/tmp/domtest/node_modules/jsdom")); }
+  } catch (e) { console.log("habit-journal v118 DOM test skipped (no jsdom)"); }
+  if (JSDOM) {
+    const cells = {}; const today = new Date(); today.setHours(0, 0, 0, 0);
+    for (let i = 89; i >= 0; i--) {
+      const d = new Date(today); d.setDate(d.getDate() - i);
+      cells[`steps1-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`] =
+        i === 3 ? 56157 : 20000 + ((89 - i) % 17) * 900;
+    }
+    const seed = { version: 2, year: today.getFullYear(), month: today.getMonth(), squaresAcross: 7, squaresV117Migrated: true,
+      categories: [{ id: "fitness", label: "Fitness" }],
+      habits: [{ id: "steps1", name: "Steps", type: "number", step: 1, category: "fitness", pinned: false, hidden: false }],
+      cells, bento: { range: "90", plots: [], layout: { order: [], width: {}, height: {}, hidden: [] },
+        habitStyles: { steps1: { chart: "line", range: "global", agg: "avg", scale: "raw", ma5: true, ma15: true, ma30: true,
+          hideDaily: false, style: { colors: {}, lineWidth: 2.2, dotSize: 2, areaOpacity: 0.2, barOpacity: 1,
+            gridlines: true, axes: true, legend: true } } } } };
+    const dom = new JSDOM(html, { url: "https://mathoose.github.io/cursor-apps/habit-journal/",
+      runScripts: "dangerously", pretendToBeVisual: true,
+      beforeParse(w) { w.localStorage.setItem("habit-journal-v2", JSON.stringify(seed));
+        w.matchMedia = w.matchMedia || (() => ({ matches: false, addEventListener() {}, addListener() {} }));
+        w.scrollTo = () => {}; } });
+    const { document } = dom.window;
+    const tick = () => new Promise(r => setTimeout(r, 60));
+    await tick();
+    document.querySelector('[data-tab="bento"]').click(); await tick();
+    document.querySelector('[data-bento-expand="habit:steps1"]').click(); await tick();
+    const host = document.getElementById("bentoExpand");
+    assert.ok(host && !host.hidden, "expanded habit plot opens");
+    assert.equal(host.querySelectorAll(".ma-line").length, 3, "MA5/15/30 drawn");
+    assert.equal(host.querySelectorAll(".area-fill").length, 0, "pre-v118 area default migrated off");
+    assert.equal(host.querySelectorAll(".bar-overlay").length, 0, "pre-v118 bars default migrated off");
+    assert.equal(host.querySelectorAll(".daily-dot").length, 90, "dots drawn at 90d");
+    assert.ok(host.querySelector("[data-bento-best]").textContent.includes("56,157"), "best day full value, not 56.2k");
+    // chip toggle off/on + cog sync
+    host.querySelector('[data-bento-toggle="ma5"]').click();
+    assert.deepEqual([...host.querySelectorAll(".ma-line")].map(e => e.getAttribute("data-win")), ["15", "30"], "MA5 chip removes MA5");
+    assert.ok(!host.querySelector('[data-bento-toggle="ma5"]').classList.contains("is-on"), "MA5 chip inactive state");
+    host.querySelector("[data-bento-cog-toggle]").click();
+    assert.equal(host.querySelector('[data-bento-cog-check="ma5"]').checked, false, "cog checkbox synced with chip");
+    const ma15 = host.querySelector('[data-bento-cog-check="ma15"]');
+    ma15.checked = false; ma15.dispatchEvent(new dom.window.Event("change", { bubbles: true }));
+    assert.deepEqual([...host.querySelectorAll(".ma-line")].map(e => e.getAttribute("data-win")), ["30"], "cog MA15 uncheck removes line");
+    assert.ok(!host.querySelector('[data-bento-toggle="ma15"]').classList.contains("is-on"), "chip synced with cog");
+    host.querySelector('[data-bento-toggle="hideDaily"]').click();
+    assert.equal(host.querySelectorAll(".daily-line").length, 0, "Daily chip hides daily line");
+    host.querySelector('[data-bento-toggle="hideDaily"]').click();
+    assert.equal(host.querySelectorAll(".daily-line").length, 1, "Daily chip restores daily line");
+    // live sliders on line chart (input event, cog stays open)
+    const setRange = (f, v) => { const inp = host.querySelector(`[data-bento-cog-num="${f}"]`);
+      inp.value = String(v); inp.dispatchEvent(new dom.window.Event("input", { bubbles: true })); };
+    setRange("areaOpacity", 0.6);
+    assert.equal(host.querySelector(".area-fill")?.getAttribute("opacity"), "0.6", "Area slider live fill opacity");
+    assert.ok(host.querySelector("[data-bento-cog-panel]"), "cog stays open while sliding");
+    setRange("barOpacity", 0.5);
+    assert.equal(host.querySelectorAll(".bar-overlay").length, 90, "Bars slider live overlay bars");
+    assert.equal(host.querySelector(".bar-overlay").getAttribute("opacity"), "0.5", "Bars overlay opacity");
+    setRange("lineWidth", 5);
+    assert.equal(host.querySelector(".daily-line").getAttribute("stroke-width"), "4.5", "Line slider live width");
+    setRange("dotSize", 0);
+    assert.equal(host.querySelectorAll(".daily-dot").length, 0, "Dots slider live off");
+    setRange("dotSize", 4);
+    assert.equal(host.querySelector(".daily-dot").getAttribute("r"), "4", "Dots slider live size");
+    // best days table
+    host.querySelector("[data-bento-best]").click();
+    const rows = host.querySelectorAll(".bento-best-table tbody tr");
+    assert.equal(rows.length, 15, "best days top 15");
+    assert.ok(rows[0].textContent.includes("56,157") && rows[0].textContent.includes("3d ago"), "rank1 value + days ago");
+    assert.ok(host.querySelector(".bento-best-table thead").textContent.includes("Days ago"), "days-ago column");
+    host.querySelector("[data-bento-best]").click();
+    assert.equal(host.querySelectorAll(".bento-best-table").length, 0, "best table collapses");
+    dom.window.close();
+    console.log("habit-journal v118 DOM ok");
+  }
+}
+console.log("habit-journal v118 smoke ok");
