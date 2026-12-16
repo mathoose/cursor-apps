@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v124 -->
+  <!-- build: habit-journal-v125 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -4095,6 +4095,25 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .daily-strip-tile .today-tile-label,#panelBento .daily-strip-tile .today-tile-label{font-size:.5rem;overflow-wrap:anywhere}
 #panelToday .daily-strip-tile .today-hide-btn.today-hide-yesno,#panelBento .daily-strip-tile .today-hide-btn.today-hide-yesno{top:2px!important;right:2px!important}
 .donut-legend em{font-style:normal;opacity:.75;font-weight:650}
+
+/* v125 Daily SIDE-SCROLLS one square tall (locked vision, revert v124 wrap);
+   category ring bubbles scroll within it, fully surrounding their boxes.
+   ALL squares exactly one global unit: Daily = category blocks = Bento.
+   Unit = grid cell (100cqw/squares) - 6px poly padding, so a Daily/Bento
+   square is pixel-identical to a category-block square; labels never inflate. */
+#panelToday,#panelBento{--squares:6;--tile-unit:calc(100cqw/var(--squares) - 6px)}
+#panelToday[data-squares="5"],#panelBento[data-squares="5"]{--squares:5}
+#panelToday[data-squares="7"],#panelBento[data-squares="7"]{--squares:7}
+#panelToday .daily-strip-scroll,#panelBento .daily-strip-scroll{display:flex;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden;align-items:stretch;gap:5px;max-width:100%;padding:3px;box-sizing:border-box;scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none}
+#panelToday .daily-cat-bubble,#panelBento .daily-cat-bubble{flex:0 0 auto;max-width:none;min-width:0;padding:4px;border-radius:7px;box-sizing:border-box;scroll-snap-align:start}
+#panelToday .daily-cat-head,#panelBento .daily-cat-head{width:auto;min-width:0;height:16px}
+#panelToday .daily-cat-tiles,#panelBento .daily-cat-tiles{display:flex;flex-wrap:nowrap;gap:3px;min-width:0}
+#panelToday .daily-strip-tile,#panelBento .daily-strip-tile{flex:0 0 var(--tile-unit)!important;width:var(--tile-unit)!important;max-width:var(--tile-unit)!important;min-width:0!important}
+#panelToday .daily-strip-tile .today-cell-wrap,#panelBento .daily-strip-tile .today-cell-wrap{width:var(--tile-unit)!important;height:var(--tile-unit)!important;max-width:none!important;aspect-ratio:auto;margin:0;position:relative}
+#panelToday .daily-strip-tile .today-tile-name,#panelBento .daily-strip-tile .today-tile-name{width:var(--tile-unit);min-width:0;overflow:hidden}
+#panelToday .daily-strip-tile .today-tile-label,#panelBento .daily-strip-tile .today-tile-label{font-size:.5rem;overflow-wrap:anywhere}
+#panelToday .daily-strip-tile .today-hide-btn.today-hide-yesno,#panelBento .daily-strip-tile .today-hide-btn.today-hide-yesno{top:2px!important;right:2px!important}
+#panelToday .today-tile,#panelBento .today-tile{max-width:var(--tile-unit);min-width:0}
 </style>
 </head>
 <body class="habit-journal">
@@ -4413,7 +4432,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v124 · Dec 16, 2026";
+  let habitJournalVersionText = "v125 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9246,10 +9265,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         const segLogged=seg.habits.filter(function(h){
           return isCellFilled(h,getCellValue(cellKey(h.id,parts.y,parts.m,parts.d)));}).length;
         const segTotal=seg.habits.filter(function(h){return !isNaDay(h,parts.y,parts.m,parts.d);}).length;
-        const dailyCols=Math.max(1,Math.min(5,seg.habits.length));
+        const dailyCols=Math.max(1,seg.habits.length);
         html += '<div class="daily-cat-bubble" data-daily-cat="'+escapeHtml(cat.id)+
           '" data-cat-variant="'+cst.variant+'" data-cat-accent="'+cst.accent+'" data-daily-cols="'+dailyCols+
-          '" style="--daily-cols:'+dailyCols+';width:min(100%,calc('+dailyCols+' * min(var(--tile-unit),76px) + '+(dailyCols-1)*3+'px + 10px));background-color:'+cst.accent+'1f;border:'+cst.width+'px '+cst.border+' '+cst.accent+'99;box-shadow:inset 0 0 0 1px '+cst.accent+'55">' +
+          '" style="--daily-cols:'+dailyCols+';width:calc('+dailyCols+' * var(--tile-unit) + '+(dailyCols-1)*3+'px + 10px);background-color:'+cst.accent+'1f;border:'+cst.width+'px '+cst.border+' '+cst.accent+'99;box-shadow:inset 0 0 0 1px '+cst.accent+'55">' +
           '<div class="daily-cat-head"><span class="today-cat-chip" style="background:'+cst.accent+'">'+
           escapeHtml(cat.label)+'</span><span class="daily-cat-count">'+segLogged+"/"+segTotal+"</span></div>" +
           '<div class="daily-cat-tiles">';

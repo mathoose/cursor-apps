@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "title": "Habit Journal v125: Daily side-scrolls, all squares one size",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v125",
+   "summary": "Correction: Daily top bar side-scrolls one square tall again (locked vision, v124 wrap reverted); category ring bubbles scroll within it fully surrounding their boxes with translucent ring + solid chip. Every square is exactly one global unit (Daily = category blocks = Bento, labels never inflate). Never-auto-hide kept.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "✅"
+  },
+  {
+   "date": "2026-12-16",
    "title": "Habit Journal v124: Daily all-visible ring bubbles, editable donut + Last 7",
    "project": "habit-journal",
    "tags": [
