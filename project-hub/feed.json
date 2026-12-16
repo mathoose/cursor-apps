@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "title": "Habit Journal v122: Calendar + Build tabs, distinct chart types, Bento donut/last-7",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v122",
+   "summary": "Tabs Today|Calendar|Bento|\uff0b Build|Habits (Stats tab removed, stats stay in expanded graphs). Calendar top Month|Year|Calendar: Month table, Year 12x31 tappable grid, Calendar 2x6 mini months with tap-month zoom, habit selector. Build tab is the full-page graph builder. Chart types truly distinct (Line lines only, Area filled stacked/overlap, Stacked bars rects, Grouped side-by-side) with distinct series colors for same-category habits. Bento gains donut category-share and Last 7 days streak cards plus a quick-add card picker.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "\u2600\ufe0f"
+  },
+  {
+   "date": "2026-12-16",
    "title": "Habit Journal v121: distinct category bubbles, fullscreen yearly grid + months",
    "project": "habit-journal",
    "tags": [

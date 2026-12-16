@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v121 -->
+  <!-- build: habit-journal-v122 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -4027,6 +4027,32 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 .yg-day .yg-num{font-size:.78rem;font-weight:850;line-height:1}
 .yg-day .yg-val{font-size:.62rem;font-weight:800;line-height:1;align-self:center;max-width:100%;overflow:hidden;white-space:nowrap}
 .gh-detail .year-fs-mode-bar{position:sticky;bottom:0;margin-top:6px;padding:4px 0 calc(4px + var(--safe-bottom,0px));background:var(--card,#171a26);z-index:3}
+
+/* v122 Calendar modes, Build tab, Bento donut/last7/quick-add */
+.cal-bar{display:flex;gap:4px;align-items:center;margin:2px 0 6px}
+.cal-bar .mode-btn{flex:1;min-height:36px;font-weight:850}
+.cal-bar .mode-btn.on{background:var(--accent,#7c6cff);color:#fff}
+.cal-habit-row{display:flex;gap:6px;align-items:center;margin:0 0 6px}
+.cal-habit-row select{flex:1;min-width:0;min-height:36px;font-weight:750}
+.cal-habit-row .cal-streak{font-weight:850;white-space:nowrap}
+#panelMonth .yg-grid{min-height:calc(100dvh - 300px)}
+.bento-add-picker{border:1px solid var(--border);border-radius:7px;padding:6px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:5px}
+.bento-add-picker h3{width:100%;font-size:.85rem;margin:0}
+.bento-add-picker button{min-height:34px;font-weight:800}
+.donut-wrap{display:flex;gap:8px;align-items:center;min-width:0}
+.donut-svg{width:92px;height:92px;flex:none}
+.donut-legend{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;font-size:.68rem;font-weight:700}
+.donut-legend span{display:flex;gap:5px;align-items:center;min-width:0}
+.donut-legend i{width:9px;height:9px;border-radius:2px;flex:none}
+.donut-legend b{margin-left:auto}
+.last7-row{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,26px) 44px;gap:3px;align-items:center;padding:2px 0}
+.last7-name{font-size:.68rem;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.last7-row .cell{width:26px;height:26px;min-width:0;min-height:0;padding:0!important;font-size:.7rem;border-radius:5px}
+.last7-streak{font-size:.68rem;font-weight:850;white-space:nowrap;text-align:right}
+.last7-head{font-size:.58rem;opacity:.7;font-weight:800;text-align:center}
+.build-head{display:flex;align-items:center;gap:8px;margin:2px 0 6px}
+.build-head h2{font-size:1.05rem;margin:0}
+.build-head span{font-size:.72rem;color:var(--muted)}
 </style>
 </head>
 <body class="habit-journal">
@@ -4045,9 +4071,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   <main>
     <div id="bootFallback">Loading Habit Journal… <a href="">Reload</a></div>
     <section class="panel on" id="panelToday" aria-label="Today"></section>
+    <section class="panel" id="panelMonth" aria-label="Calendar"></section>
     <section class="panel" id="panelBento" aria-label="Bento"></section>
-    <section class="panel" id="panelMonth" aria-label="Monthly view"></section>
-    <section class="panel" id="panelGraphs" aria-label="Stats view"></section>
+    <section class="panel" id="panelGraphs" aria-label="Build graph"></section>
     <section class="panel" id="panelLog" aria-label="Activity log"></section>
   </main>
 
@@ -4117,7 +4143,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         <p class="hint exclude-days-hint">Any category. Hide on the morning/night prompt to send them to Hidden for today.</p>
       </label>
       <label class="habit-edit-field">
-        <span>Stats plot scale</span>
+        <span>Plot scale</span>
         <select id="habitEditPlotScale">
           <option value="zero">From 0 to high</option>
           <option value="min">Lowest entry = 0%</option>
@@ -4175,17 +4201,17 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
         Today
       </button>
-      <button type="button" class="tab" data-tab="bento">
+            <button type="button" class="tab" data-tab="month">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Calendar
+      </button>
+<button type="button" class="tab" data-tab="bento">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="5" rx="1"/><rect x="13" y="10" width="8" height="11" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/></svg>
         Bento
       </button>
-      <button type="button" class="tab" data-tab="month">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        Month
-      </button>
       <button type="button" class="tab" data-tab="stats">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M6 16l4-5 4 3 5-8"/><circle cx="6" cy="16" r="1.25" fill="currentColor" stroke="none"/><circle cx="10" cy="11" r="1.25" fill="currentColor" stroke="none"/><circle cx="14" cy="14" r="1.25" fill="currentColor" stroke="none"/><circle cx="19" cy="6" r="1.25" fill="currentColor" stroke="none"/></svg>
-        Stats
+        ＋ Build
       </button>
       <button type="button" class="tab" data-tab="log">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
@@ -4218,7 +4244,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       </div>
       <div id="panelHabits" aria-label="Manage habits"></div>
       <details class="plot-defaults-details" id="plotDefaultsDetails"><summary>▶ Plot defaults</summary>
-      <p class="hint">Plot default is what Stats → Plot opens to each time you launch the app.</p>
+      <p class="hint">Plot default is what ＋ Build opens to each time you launch the app.</p>
       <label class="habit-edit-field">
         <span>Plot default · category</span>
         <select id="plotDefaultCategory"></select>
@@ -4345,7 +4371,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v121 · Dec 16, 2026";
+  let habitJournalVersionText = "v122 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4838,6 +4864,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   let dailyStripHiddenOpen = false;
   let yearFullscreenHabitId = null;
   let yearFsView = "grid"; let yearFsMonth = null; let yearFsScope = "year";
+  let calMode = "month"; let calHabitId = ""; let calZoomMonth = null; let bentoAddOpen = false;
   let habitEditId = null;
   let habitsCatPanelOpen = false;
   let pendingImport = null;
@@ -8413,7 +8440,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const show =
       activeTab === "today" ||
       activeTab === "month" ||
-      (activeTab === "stats" && graphsMode === "grid");
+      false;
     bar.hidden = !show;
     document.body.classList.toggle("has-mode-bar", show);
     if (!show) document.body.classList.remove("eraser-mode");
@@ -8473,24 +8500,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       return;
     }
     if (activeTab === "stats") {
-      const currentYear = getCurrentCalendarYear();
-      const atCurrentYear = state.year >= currentYear;
-      nav.innerHTML =
-        '<button type="button" class="nav-btn" id="yearPrev" aria-label="Previous year">‹</button>' +
-        '<span class="nav-label">' + state.year + "</span>" +
-        '<button type="button" class="nav-btn" id="yearNext" aria-label="Next year"' +
-        (atCurrentYear ? " disabled" : "") +
-        ">›</button>";
-      document.getElementById("yearPrev").onclick = function () { state.year--; save(); render(); };
-      if (!atCurrentYear) {
-        document.getElementById("yearNext").onclick = function () {
-          if (state.year < currentYear) {
-            state.year++;
-            save();
-            render();
-          }
-        };
-      }
+      nav.innerHTML = '<span class="nav-label">＋ Build graph</span>';
       return;
     }
     nav.innerHTML =
@@ -9425,11 +9435,23 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const range = !plot.range || plot.range === "global" ? bento().range : plot.range;
     const days = bentoDays(range === "all" ? "365" : range);
     const st = bentoChartState(plot);
-    const stacked = !!plot.stacked || plot.chart === "stacked-bar";
-    const draw = stacked || plot.chart === "stacked-bar" || plot.chart === "grouped-bar" ? "bar" : plot.chart;
+    const chartType = plot.chart || "line";
+    const stacked = chartType === "stacked-bar" || ((chartType === "bar" || chartType === "area") && !!plot.stacked);
+    const draw = (chartType === "stacked-bar" || chartType === "grouped-bar" || chartType === "bar") ? "bar" : chartType;
+    const usedColors = [];
     let series = habits.map(function (h) {
       const vals = bentoSeries(h, days, plot.agg);
-      return { habit:h, vals:vals, raw:vals.slice(), color:bentoColor(plot, h) };
+      let color = bentoColor(plot, h);
+      // v122: same-category series must not share one color
+      if (!(plot.style && plot.style.colors && plot.style.colors[h.id])) {
+        const shifts = [0,-32,42,-64,78,-105,125,160];
+        let vi = 0;
+        while (vi < shifts.length - 1 && usedColors.some(function (u) { return colorDist(u, color) < 85; })) {
+          vi++; color = shiftHue(bentoColor(plot, h), shifts[vi], vi % 2 ? -0.06 : 0.07);
+        }
+      }
+      usedColors.push(color);
+      return { habit:h, vals:vals, raw:vals.slice(), color:color };
     });
     const scalePct = plot.agg !== "pct" && (st.scale === "pct" || (st.scale === "auto" && series.length > 1));
     if (scalePct) series.forEach(function (sr) {
@@ -9464,7 +9486,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       });
       return d;
     };
-    let svg = '<svg class="bento-chart" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="' + (mini ? "none" : "xMidYMid meet") + '" role="img">';
+    let svg = '<svg class="bento-chart chart-' + chartType + '" data-chart="' + chartType + '" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="' + (mini ? "none" : "xMidYMid meet") + '" role="img">';
     (mini ? [0.5, 1] : [0, 0.25, 0.5, 0.75, 1]).forEach(function (f) {
       const v = yLo + (yMax - yLo) * f, y = yPos(v);
       if (sty.gridlines !== false)
@@ -9487,7 +9509,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         const bw = plotW / days.length;
         s.vals.forEach(function (v, i) {
           const top = base[i] + (v || 0);
-          svg += '<rect x="' + (padL + i * bw + 0.5).toFixed(1) + '" y="' + yPos(top).toFixed(1) + '" width="' + Math.max(0.5, bw - 1).toFixed(1) +
+          svg += '<rect class="stacked-bar-rect" x="' + (padL + i * bw + 0.5).toFixed(1) + '" y="' + yPos(top).toFixed(1) + '" width="' + Math.max(0.5, bw - 1).toFixed(1) +
             '" height="' + Math.max(0, yPos(base[i]) - yPos(top)).toFixed(1) + '" fill="' + s.color + '" opacity="' + bo + '"/>';
           base[i] = top;
         });
@@ -9497,33 +9519,38 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       shown.forEach(function (s, si) {
         s.vals.forEach(function (v, i) {
           const y = yPos(v || 0);
-          svg += '<rect x="' + (padL + i * group + si * bw2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0.4, bw2 - 1).toFixed(1) +
+          svg += '<rect class="grouped-bar-rect" x="' + (padL + i * group + si * bw2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0.4, bw2 - 1).toFixed(1) +
             '" height="' + Math.max(0, yPos(yLo) - y).toFixed(1) + '" fill="' + s.color + '" opacity="' + bo + '"/>';
         });
       });
     } else if (!st.hideDaily || !wins.length) {
-      const areaOp = sty.areaOpacity == null ? (draw === "area" ? 0.2 : 0) : sty.areaOpacity;
-      const barOp = sty.barOpacity == null ? 0 : sty.barOpacity;
-      if (barOp > 0) {
-        const group = plotW / days.length, bw2 = group / Math.max(1, shown.length);
-        shown.forEach(function (s, si) {
-          s.vals.forEach(function (v, i) {
-            const y = yPos(v || 0);
-            svg += '<rect class="bar-overlay" x="' + (padL + i * group + si * bw2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + Math.max(0.4, bw2 - 1).toFixed(1) +
-              '" height="' + Math.max(0, yPos(yLo) - y).toFixed(1) + '" fill="' + s.color + '" opacity="' + barOp + '"/>';
+      // v122: Line = lines only; Area = filled (stacked cumulative or overlap).
+      // No bar/area overlays from style sliders on the wrong chart type.
+      if (draw === "area" && stacked) {
+        const baseA = days.map(function () { return 0; });
+        shown.forEach(function (s) {
+          const tops = s.vals.map(function (v, i) { baseA[i] += v || 0; return baseA[i]; });
+          const bots = tops.map(function (t, i) { return t - (s.vals[i] || 0); });
+          let d = path(tops);
+          if (d) {
+            for (let i = days.length - 1; i >= 0; i--) d += "L" + xPt(i).toFixed(1) + "," + yPos(bots[i]).toFixed(1);
+            svg += '<path class="area-fill stacked-area" d="' + d + 'Z" fill="' + s.color + '" opacity="0.85"/>';
+          }
+          svg += '<path class="daily-line" d="' + path(tops) + '" fill="none" stroke="' + s.color + '" stroke-width="' + Math.max(1, lw - 0.5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+        });
+      } else {
+        shown.forEach(function (s) {
+          if (draw === "area") {
+            const areaOp = sty.areaOpacity == null ? 0.38 : Math.max(0.15, sty.areaOpacity);
+            let d = path(s.vals);
+            if (d) svg += '<path class="area-fill" d="' + d + "L" + xPt(days.length - 1).toFixed(1) + "," + yPos(yLo).toFixed(1) + "L" + xPt(0).toFixed(1) + "," + yPos(yLo).toFixed(1) + 'Z" fill="' + s.color + '" opacity="' + areaOp + '"/>';
+          }
+          svg += '<path class="daily-line" d="' + path(s.vals) + '" fill="none" stroke="' + s.color + '" stroke-width="' + Math.max(1, lw - 0.5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+          if (draw === "line" && !mini && (sty.dotSize == null || sty.dotSize > 0)) s.vals.forEach(function (v, i) {
+            if (v != null && isFinite(v)) svg += '<circle class="daily-dot" cx="' + xPt(i).toFixed(1) + '" cy="' + yPos(v).toFixed(1) + '" r="' + (sty.dotSize == null ? 2 : sty.dotSize) + '" fill="' + s.color + '"/>';
           });
         });
       }
-      shown.forEach(function (s) {
-        if (areaOp > 0) {
-          let d = path(s.vals);
-          if (d) svg += '<path class="area-fill" d="' + d + "L" + xPt(days.length - 1).toFixed(1) + "," + yPos(yLo).toFixed(1) + "L" + xPt(0).toFixed(1) + "," + yPos(yLo).toFixed(1) + 'Z" fill="' + s.color + '" opacity="' + areaOp + '"/>';
-        }
-        svg += '<path class="daily-line" d="' + path(s.vals) + '" fill="none" stroke="' + s.color + '" stroke-width="' + Math.max(1, lw - 0.5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
-        if (!mini && (sty.dotSize == null || sty.dotSize > 0)) s.vals.forEach(function (v, i) {
-          if (v != null && isFinite(v)) svg += '<circle class="daily-dot" cx="' + xPt(i).toFixed(1) + '" cy="' + yPos(v).toFixed(1) + '" r="' + (sty.dotSize == null ? 2 : sty.dotSize) + '" fill="' + s.color + '"/>';
-        });
-      });
     }
     wins.forEach(function (win) {
       const cum = days.map(function () { return 0; });
@@ -9539,10 +9566,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       });
     });
     svg += "</svg>";
-    const legend = '<div class="bento-legend">' + habits.map(function (h) {
+    const legend = '<div class="bento-legend">' + series.map(function (sr) {
+      const h = sr.habit;
       return '<button type="button" class="bento-legend-btn' + (st.isolate && st.isolate !== h.id ? " is-dim" : "") +
         '" data-bento-isolate="' + escapeHtml(h.id) + '" data-plot="' + escapeHtml(plot.id || "draft") + '">' +
-        '<i style="background:' + bentoColor(plot, h) + '"></i>' + escapeHtml(h.name) + "</button>";
+        '<i style="background:' + sr.color + '"></i>' + escapeHtml(h.name) + "</button>";
     }).join("") + "</div>";
     if (mini) return '<div class="bento-mini-wrap">' + svg + "</div>" + (sty.legend === false ? "" : legend);
     const scrub = { padL:padL, plotW:plotW, W:W, bar:draw === "bar",
@@ -9587,6 +9615,69 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '<button type="button" data-bento-height="' + escapeHtml(id) + '" data-def="' + defH + '">↕ ' + hgt + "</button>" +
       '<button type="button" data-bento-hide="' + escapeHtml(id) + '">Hide</button></div>';
   }
+  function bentoDonutCardHtml() {
+    const days = bentoDays(bento().range);
+    const totals = {};
+    bentoHabits().forEach(function (h) {
+      let n = 0;
+      days.forEach(function (d) {
+        const raw = getCellValue(cellKey(h.id, d.getFullYear(), d.getMonth(), d.getDate()));
+        if (isCellFilled(h, raw)) n++;
+      });
+      const cat = normalizeCategory(h.category);
+      totals[cat] = (totals[cat] || 0) + n;
+    });
+    const styles = distinctCategoryStyles(state.categories);
+    const rows = state.categories.map(function (c) {
+      const id = normalizeCategory(c.id);
+      return { label:c.label, n:totals[id] || 0,
+        color:(styles[String(c.id).toLowerCase()] || {}).accent || categoryAccentColor(c.id) };
+    }).filter(function (r) { return r.n > 0; }).sort(function (a, b) { return b.n - a.n; });
+    const total = rows.reduce(function (a, r) { return a + r.n; }, 0);
+    const C = 2 * Math.PI * 40;
+    let off = 0, segs = "";
+    rows.forEach(function (r) {
+      const frac = total ? r.n / total : 0;
+      segs += '<circle class="donut-seg" cx="50" cy="50" r="40" fill="none" stroke="' + r.color +
+        '" stroke-width="17" stroke-dasharray="' + (frac * C).toFixed(1) + " " + C.toFixed(1) +
+        '" stroke-dashoffset="' + (-off * C).toFixed(1) + '" transform="rotate(-90 50 50)"><title>' +
+        escapeHtml(r.label) + " " + Math.round(frac * 100) + "%</title></circle>";
+      off += frac;
+    });
+    if (!total) segs = '<circle cx="50" cy="50" r="40" fill="none" stroke="rgba(148,163,184,.35)" stroke-width="17"/>';
+    return '<article class="bento-card" data-card="donut">' +
+      '<div class="bento-card-head"><h3>◐ Category share</h3><span class="bento-desc">' + escapeHtml(bento().range) + 'd logged</span></div>' +
+      '<div class="donut-wrap"><svg class="donut-svg" viewBox="0 0 100 100" role="img" aria-label="Category share donut">' + segs +
+      '<text x="50" y="54" text-anchor="middle" font-size="15" font-weight="850" fill="currentColor">' + total + "</text></svg>" +
+      '<div class="donut-legend">' + (rows.length ? rows.map(function (r) {
+        return '<span><i style="background:' + r.color + '"></i>' + escapeHtml(r.label) +
+          "<b>" + Math.round(r.n / total * 100) + "%</b></span>";
+      }).join("") : "<span>Nothing logged yet</span>") + "</div></div>" +
+      bentoArrangeActs("donut", 2, 1) + "</article>";
+  }
+  function bentoLast7CardHtml(parts) {
+    const daily = bentoHabits().filter(function (h) { return h.type === "yesno"; });
+    const dates = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(parts.y, parts.m, parts.d - i);
+      dates.push(d);
+    }
+    let html = '<article class="bento-card" data-card="last7">' +
+      '<div class="bento-card-head"><h3>🔥 Last 7 days</h3><span class="bento-desc">tap a box</span></div>';
+    html += '<div class="last7-row"><span></span>' + dates.map(function (d) {
+      return '<span class="last7-head">' + "SMTWTFS"[d.getDay()] + "</span>";
+    }).join("") + '<span class="last7-head">streak</span></div>';
+    if (!daily.length) html += '<p class="bento-hint">No yes/no habits yet.</p>';
+    daily.forEach(function (h) {
+      html += '<div class="last7-row" data-last7-habit="' + escapeHtml(h.id) + '">' +
+        '<span class="last7-name">' + escapeHtml(h.name) + "</span>" +
+        dates.map(function (d) {
+          return renderCellButton(h, d.getFullYear(), d.getMonth(), d.getDate(), " last7-cell");
+        }).join("") +
+        '<span class="last7-streak">🔥' + habitStreak(h) + "d</span></div>";
+    });
+    return html + bentoArrangeActs("last7", 2, 1) + "</article>";
+  }
   function renderBento() {
     const root = document.getElementById("panelBento");
     if (!root) return;
@@ -9598,10 +9689,24 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       [["7","1W"],["30","30D"],["90","90D"],["ytd","YTD"],["365","1Y"]].map(function (r) {
         return '<button type="button" class="bento-chip' + (b.range === r[0] ? " is-on" : "") + '" data-bento-range="' + r[0] + '">' + r[1] + "</button>";
       }).join("") +
-      '<button type="button" class="bento-chip" data-bento-builder="1">+ Graph builder</button>' +
+      '<button type="button" class="bento-chip" data-bento-add-open="1" aria-expanded="' + bentoAddOpen + '">＋ Add card</button>' +
+      '<button type="button" class="bento-chip" data-bento-builder="1">＋ Build graph</button>' +
       '<button type="button" class="bento-chip' + (bentoArrange ? " is-on" : "") + '" data-bento-arrange="1">⇅ Arrange</button></div>';
     if (bentoDraft) html += bentoBuilderHtml();
+    if (bentoAddOpen) {
+      const hiddenNow = b.layout.hidden;
+      html += '<div class="bento-add-picker" data-bento-picker="1"><h3>＋ Add to Bento</h3>' +
+        '<button type="button" data-bento-add-card="donut">◐ Donut · category share</button>' +
+        '<button type="button" data-bento-add-card="last7">🔥 Last 7 days streaks</button>' +
+        '<button type="button" data-bento-builder="1">＋ Build graph</button>' +
+        bentoHabits().filter(function (h) { return hiddenNow.indexOf("habit:" + h.id) >= 0; }).map(function (h) {
+          return '<button type="button" data-bento-add-card="habit:' + escapeHtml(h.id) + '">+ ' + escapeHtml(h.name) + "</button>";
+        }).join("") +
+        '<button type="button" data-bento-add-open="1">Done</button></div>';
+    }
     const cards = [];
+    cards.push({ id:"donut", label:"Donut", defW:2, defH:1, make:function () { return bentoDonutCardHtml(); } });
+    cards.push({ id:"last7", label:"Last 7 days", defW:2, defH:1, make:function () { return bentoLast7CardHtml(parts); } });
     b.plots.filter(function (p) { return p.pinned; }).forEach(function (p) {
       cards.push({ id:"plot:" + p.id, label:p.name, defW:1, defH:1, make:function () {
         return '<article class="bento-card" data-card="plot:' + escapeHtml(p.id) + '">' +
@@ -9660,8 +9765,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     if (bentoExpandKey) paintBentoExpand();
   }
   function bentoBlankDraft() {
-    return { id:"", name:"", habitIds:[], categoryId:"", chart:"stacked-bar", range:"global",
-      agg:"avg", scale:"pct", stacked:true, ma5:true, ma15:false, ma30:false, hideDaily:false,
+    return { id:"", name:"", habitIds:[], categoryId:"", chart:"line", range:"global",
+      agg:"avg", scale:"pct", stacked:false, ma5:false, ma15:false, ma30:false, hideDaily:false,
       pinned:false, style:{ colors:{}, lineWidth:2.2, barOpacity:1 } };
   }
   function bentoBuilderHtml() {
@@ -9712,7 +9817,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       chart:form.elements.namedItem("chart").value, range:form.elements.namedItem("range").value, agg:form.elements.namedItem("agg").value,
       ma5:form.elements.namedItem("ma5").checked, ma15:form.elements.namedItem("ma15").checked, ma30:form.elements.namedItem("ma30").checked,
       hideDaily:form.elements.namedItem("hideDaily").checked, scale:form.elements.namedItem("scale").value,
-      stacked:form.elements.namedItem("stacked").checked || form.elements.namedItem("chart").value === "stacked-bar" });
+      stacked:form.elements.namedItem("chart").value === "stacked-bar" ||
+          ((form.elements.namedItem("chart").value === "bar" || form.elements.namedItem("chart").value === "area") &&
+           form.elements.namedItem("stacked").checked) });
     const st = bentoChartState(Object.assign({}, bentoDraft, { id:"draft" }));
     st.ma5 = bentoDraft.ma5; st.ma15 = bentoDraft.ma15; st.ma30 = bentoDraft.ma30;
     st.hideDaily = bentoDraft.hideDaily; st.scale = bentoDraft.scale;
@@ -9728,7 +9835,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     if (at >= 0) b.plots[at] = plot; else b.plots.push(plot);
     if (pinIt) b.layout.hidden = b.layout.hidden.filter(function (x) { return x !== "plot:" + plot.id; });
     bentoDraft = null;
-    save(); renderBento();
+    save();
+    if (activeTab === "stats") renderBuild(); else renderBento();
     toast(pinIt ? "Pinned to Bento" : "Plot saved");
   }
   function bentoKeyFromDataPlot(v) {
@@ -9935,10 +10043,31 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       btn.onclick = function () { bentoArrange = !bentoArrange; renderBento(); };
     });
     root.querySelectorAll("[data-bento-builder]").forEach(function (btn) {
-      btn.onclick = function () { bentoDraft = bentoDraft || bentoBlankDraft(); renderBento(); };
+      btn.onclick = function () {
+        bentoDraft = bentoDraft || bentoBlankDraft(); bentoAddOpen = false;
+        if (activeTab !== "stats") switchTab("stats"); else renderBuild();
+      };
     });
+    root.querySelectorAll("[data-bento-add-open]").forEach(function (btn) {
+      btn.onclick = function () { bentoAddOpen = !bentoAddOpen; renderBento(); };
+    });
+    root.querySelectorAll("[data-bento-add-card]").forEach(function (btn) {
+      btn.onclick = function () {
+        const id = btn.getAttribute("data-bento-add-card");
+        const b = bento();
+        b.layout.hidden = b.layout.hidden.filter(function (x) { return x !== id; });
+        b.layout.order = [id].concat(b.layout.order.filter(function (x) { return x !== id; }));
+        save(); renderBento();
+        toast("Added to Bento");
+      };
+    });
+    bindCells(root);
     root.querySelectorAll("[data-bento-builder-close]").forEach(function (btn) {
-      btn.onclick = function () { bentoDraft = null; renderBento(); };
+      btn.onclick = function () {
+        bentoDraft = null;
+        if (activeTab === "stats") { bentoDraft = bentoBlankDraft(); renderBuild(); }
+        else renderBento();
+      };
     });
     root.querySelectorAll("[data-bento-save-pin]").forEach(function (btn) {
       btn.onclick = function () { bentoSaveDraft(true); };
@@ -9983,7 +10112,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         if (!p) return;
         p.pinned = !p.pinned;
         if (p.pinned) bento().layout.hidden = bento().layout.hidden.filter(function (x) { return x !== "plot:" + p.id; });
-        save(); closeBentoExpand(); renderBento();
+        save(); closeBentoExpand(); if (activeTab === "stats") renderBuild(); else renderBento();
       };
     });
     root.querySelectorAll("[data-bento-edit]").forEach(function (btn) {
@@ -9992,14 +10121,15 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         if (!p) return;
         bentoDraft = JSON.parse(JSON.stringify(p));
         delete bentoChartStates.draft;
-        closeBentoExpand(); renderBento();
+        closeBentoExpand();
+        if (activeTab === "stats") renderBuild(); else switchTab("stats");
       };
     });
     root.querySelectorAll("[data-bento-delete]").forEach(function (btn) {
       btn.onclick = function () {
         const id = btn.getAttribute("data-bento-delete");
         bento().plots = bento().plots.filter(function (p) { return p.id !== id; });
-        save(); renderBento(); toast("Plot deleted");
+        save(); if (activeTab === "stats") renderBuild(); else renderBento(); toast("Plot deleted");
       };
     });
     root.querySelectorAll("[data-bento-toggle]").forEach(function (btn) {
@@ -10265,9 +10395,63 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     }
   }
 
+  function calBarHtml() {
+    return '<div class="cal-bar" role="tablist" aria-label="Calendar view">' +
+      [["month","Month"],["year","Year"],["calendar","Calendar"]].map(function (m) {
+        return '<button type="button" class="mode-btn' + (calMode === m[0] ? " on" : "") +
+          '" data-cal-mode="' + m[0] + '" aria-pressed="' + (calMode === m[0]) + '">' + m[1] + "</button>";
+      }).join("") + "</div>";
+  }
+  function calHabit() {
+    const vis = getFilteredHabits(true);
+    let h = vis.filter(function (x) { return x.id === calHabitId; })[0] || vis[0] || state.habits[0];
+    if (h) calHabitId = h.id;
+    return h;
+  }
+  function bindCalBar(root) {
+    root.querySelectorAll("[data-cal-mode]").forEach(function (btn) {
+      btn.onclick = function () {
+        calMode = btn.getAttribute("data-cal-mode");
+        if (calMode !== "calendar") calZoomMonth = null;
+        renderMonth();
+      };
+    });
+    const sel = root.querySelector("[data-cal-habit]");
+    if (sel) sel.onchange = function () { calHabitId = sel.value; renderMonth(); };
+    root.querySelectorAll("[data-yg-month]").forEach(function (btn) {
+      btn.onclick = function () { calZoomMonth = parseInt(btn.getAttribute("data-yg-month"), 10); renderMonth(); };
+    });
+    root.querySelectorAll("[data-yg-back]").forEach(function (btn) {
+      btn.onclick = function () { calZoomMonth = null; renderMonth(); };
+    });
+  }
+  function renderCalendarMode(root) {
+    const habit = calHabit();
+    let html = calBarHtml();
+    if (!habit) {
+      html += '<p class="month-empty">No habits yet. Add one in ⚙️ Manage habits.</p>' + renderVersionFooterHtml();
+      root.innerHTML = html; bindCalBar(root); return;
+    }
+    const vis = getFilteredHabits(true);
+    html += '<div class="cal-habit-row"><select data-cal-habit aria-label="Habit">' +
+      vis.map(function (h) {
+        return '<option value="' + escapeHtml(h.id) + '"' + (h.id === habit.id ? " selected" : "") + ">" +
+          escapeHtml(h.name) + "</option>";
+      }).join("") + '</select><span class="cal-streak">🔥 ' + habitStreak(habit) + "d</span>" +
+      '<span class="cal-streak">' + state.year + "</span></div>";
+    html += renderYearHeatLegendHtml(habit);
+    if (calMode === "year") html += buildYearGridHtml(habit);
+    else if (calZoomMonth != null) html += buildYearMonthZoomHtml(habit, calZoomMonth);
+    else html += buildYearMonthsHtml(habit);
+    html += renderVersionFooterHtml();
+    root.innerHTML = html;
+    bindCalBar(root);
+    bindCells(root);
+  }
   function renderMonth() {
     const root = document.getElementById("panelMonth");
     if (!root) return;
+    if (calMode !== "month") { renderCalendarMode(root); return; }
     const prevScroller = root.querySelector(".scroll-x");
     const gridKey = state.year + "-" + state.month;
     const sameMonth = monthGridKey === gridKey;
@@ -10280,7 +10464,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const filtered = getFilteredHabits(true);
     const hiddenHabits = getHiddenHabitsFiltered();
     const labelW = sanitizeMonthLabelWidth(state.monthLabelWidth);
-    let html = renderCategoryFiltersHtml(true);
+    let html = calBarHtml() + renderCategoryFiltersHtml(true);
     if (!filtered.length) {
       html +=
         '<p class="month-empty">No habits in this view. Add one in ⚙️ Manage habits.' +
@@ -10292,6 +10476,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       html += renderVersionFooterHtml();
       root.innerHTML = html;
       bindCategoryFilters(root);
+      bindCalBar(root);
       bindMonthHabitHide(root);
       bindMonthLabelWidth(root);
     bindSquaresAcross(root);
@@ -10322,6 +10507,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     html += renderVersionFooterHtml();
     root.innerHTML = html;
     bindCategoryFilters(root);
+    bindCalBar(root);
     bindCells(root);
     bindMonthHabitEdit(root);
     bindMonthHabitHide(root);
@@ -10946,43 +11132,28 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     bindStats(root);
   }
 
-  function renderGraphs() {
+  function renderBuild() {
     const root = document.getElementById("panelGraphs");
     if (!root) return;
-    let html = '<div class="graphs-mode-bar" role="toolbar" aria-label="Grid, plot, or stats">';
-    html +=
-      '<button type="button" class="graphs-mode-btn' +
-      (graphsMode === "grid" ? " on" : "") +
-      '" data-graphs-mode="grid" aria-pressed="' +
-      (graphsMode === "grid") +
-      '">Grid</button>';
-    html +=
-      '<button type="button" class="graphs-mode-btn' +
-      (graphsMode === "plot" ? " on" : "") +
-      '" data-graphs-mode="plot" aria-pressed="' +
-      (graphsMode === "plot") +
-      '">Plot</button>';
-    html +=
-      '<button type="button" class="graphs-mode-btn' +
-      (graphsMode === "stats" ? " on" : "") +
-      '" data-graphs-mode="stats" aria-pressed="' +
-      (graphsMode === "stats") +
-      '">Stats</button>';
-    html += '</div><div id="graphsBody"></div>';
+    if (!bentoDraft) bentoDraft = bentoBlankDraft();
+    const b = bento();
+    let html = '<div class="build-head"><h2>＋ Build graph</h2><span>pick habits · chart · Save &amp; pin to Bento</span></div>';
+    html += bentoBuilderHtml();
+    if (b.plots.length) {
+      html += '<div class="bento-mine"><h3>My plots</h3>' + b.plots.map(function (p) {
+        return '<div class="bento-mine-row"><span>' + escapeHtml(p.name) + " · " + escapeHtml(p.chart) + "</span>" +
+          '<button type="button" data-bento-expand="plot:' + escapeHtml(p.id) + '">⛶</button>' +
+          '<button type="button" data-bento-pin="' + escapeHtml(p.id) + '">' + (p.pinned ? "Unpin" : "📌 Pin") + "</button>" +
+          '<button type="button" data-bento-edit="' + escapeHtml(p.id) + '">Edit</button>' +
+          '<button type="button" data-bento-delete="' + escapeHtml(p.id) + '">✕</button></div>';
+      }).join("") + "</div>";
+    }
+    html += renderVersionFooterHtml();
     root.innerHTML = html;
-    root.querySelectorAll("[data-graphs-mode]").forEach(function (btn) {
-      btn.onclick = function () {
-        graphsMode = btn.getAttribute("data-graphs-mode");
-        updateModeBar();
-        renderGraphs();
-      };
-    });
-    const body = document.getElementById("graphsBody");
-    if (!body) return;
-    if (graphsMode === "grid") renderYear(body);
-    else if (graphsMode === "stats") renderStats(body);
-    else renderGraph(body);
+    bindBentoPanel(root);
+    if (bentoExpandKey) paintBentoExpand();
   }
+  function renderGraphs() { renderBuild(); }
 
   function renderYear(targetRoot) {
     const root = targetRoot || document.getElementById("graphsBody");
@@ -13825,19 +13996,20 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     }
   });
 
+  function switchTab(name) {
+    if (name !== "month") closeYearFullscreen();
+    if (name !== "bento" && name !== "stats") closeBentoExpand();
+    closeHabitEdit();
+    closeTimeAddSheet();
+    closeNumberPad();
+    activeTab = name;
+    document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("on", t.dataset.tab === name); });
+    document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("on"); });
+    document.getElementById(panelIds[activeTab]).classList.add("on");
+    render();
+  }
   document.querySelectorAll(".tab").forEach(function (tab) {
-    tab.onclick = function () {
-      if (tab.dataset.tab !== "stats") closeYearFullscreen();
-      if (tab.dataset.tab !== "bento") closeBentoExpand();
-      closeHabitEdit();
-      closeTimeAddSheet();
-      closeNumberPad();
-      activeTab = tab.dataset.tab;
-      document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("on", t === tab); });
-      document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("on"); });
-      document.getElementById(panelIds[activeTab]).classList.add("on");
-      render();
-    };
+    tab.onclick = function () { switchTab(tab.dataset.tab); };
   });
 
   (function bindTimeAddSheet() {
@@ -13948,10 +14120,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       document.body.classList.toggle("tab-bento", activeTab === "bento");
       document.body.classList.toggle(
         "eraser-mode",
-        eraserMode && (activeTab === "today" || activeTab === "month" || (activeTab === "stats" && graphsMode === "grid"))
+        eraserMode && (activeTab === "today" || activeTab === "month" || false)
       );
       updateModeBar();
-      if (activeTab === "stats") clampStatsYearIfNeeded();
       renderTopNav();
       if (activeTab === "today") renderToday();
       else if (activeTab === "bento") {
@@ -13961,12 +14132,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         }
       }
       else if (activeTab === "month") renderMonth();
-      else if (activeTab === "stats") {
-        renderGraphs();
-        if (yearFullscreenHabitId) {
-          openYearFullscreen(yearFullscreenHabitId);
-        }
-      }
+      else if (activeTab === "stats") renderBuild();
       else if (activeTab === "log") renderLog();
       const bootFb = document.getElementById("bootFallback");
       if (bootFb) bootFb.hidden = true;
@@ -14072,7 +14238,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   });
   window.addEventListener("pagehide", flushSave);
   window.addEventListener("resize", function () {
-    if (activeTab === "stats" && graphsMode === "plot") renderGraphs();
+    if (activeTab === "stats") renderGraphs();
   });
 
   try {
