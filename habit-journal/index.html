@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v115 -->
+  <!-- build: habit-journal-v116 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3929,6 +3929,18 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 .squares-across button.is-on{background:#7c6af5;color:#fff;border-color:#7c6af5}
 .today-arrange-bar .squares-across{margin:0}
 .today-arrange-bar .squares-across button{min-width:30px;min-height:20px;padding:1px 6px!important;font-size:.625rem}
+
+/* v116: zero block inset (global section padding !important shrank 1-col tiles); drag-on-grid arrange */
+#panelToday .today-cat-section,#panelToday .daily-strip,#panelBento .daily-strip{padding:0!important}
+#panelToday .today-cat-grid{padding:0!important}
+#panelToday .today-grid.arranging{position:relative;background-image:repeating-linear-gradient(to right,rgba(127,127,127,.16) 0 1px,transparent 1px calc((100% - 15px)/6 + 3px));background-position:0 0;border-radius:6px;outline:1px dashed rgba(127,127,127,.45);outline-offset:2px}
+#panelToday[data-squares="5"] .today-grid.arranging{background-image:repeating-linear-gradient(to right,rgba(127,127,127,.16) 0 1px,transparent 1px calc((100% - 12px)/5 + 3px))}
+#panelToday .today-grid.arranging .today-cat-section{touch-action:none;cursor:grab}
+#panelToday .today-grid.arranging .today-cat-head{cursor:grab}
+#panelToday .cat-resize-handle{position:absolute;top:0;right:0;bottom:0;width:16px;z-index:6;cursor:ew-resize;touch-action:none;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font-size:11px;font-weight:900;text-shadow:0 1px 2px #000}
+#panelToday .cat-drag-ghost{position:fixed;z-index:999;pointer-events:none;opacity:.92;box-shadow:0 10px 28px rgba(0,0,0,.5);border-radius:6px;overflow:hidden}
+#panelToday .cat-drag-src{opacity:.35;outline:2px dashed #ffd34d;outline-offset:-2px}
+.arrange-hint{font-size:.5625rem;color:var(--muted);margin-right:auto;white-space:nowrap}
 </style>
 </head>
 <body class="habit-journal">
@@ -4247,7 +4259,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v115 · Dec 15, 2026";
+  let habitJournalVersionText = "v116 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -8543,6 +8555,100 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     );
   }
 
+
+  /* v116 arrange drag logic (pure, tested) */
+  function arrangeInsertIndex(rects, x, y) {
+    // rects: [{left,top,right,bottom}] in current order, dragged excluded.
+    // Insert before first block whose center is after the pointer in reading order.
+    for (let i = 0; i < rects.length; i++) {
+      const r = rects[i], cy = (r.top + r.bottom) / 2, cx = (r.left + r.right) / 2;
+      if (y < r.top) return i;
+      if (y <= r.bottom && x < cx) return i;
+      if (y < cy && x < r.right) return i;
+    }
+    return rects.length;
+  }
+  function arrangeSpanFromDrag(startSpan, dx, unit, n) {
+    if (!unit || unit <= 0) return startSpan;
+    return Math.max(1, Math.min(n, Math.round(startSpan + dx / unit)));
+  }
+  function bindArrangeDrag(root) {
+    if (!todayArrangeMode) return;
+    const grid = root.querySelector(".today-grid.arranging");
+    if (!grid) return;
+    grid.querySelectorAll(".today-cat-section").forEach(function (sec) {
+      const head = sec.querySelector(".today-cat-head");
+      const handle = sec.querySelector("[data-cat-resize]");
+      function startDrag(e, resizing) {
+        if (e.button != null && e.button !== 0) return;
+        e.preventDefault(); e.stopPropagation();
+        const id = String(sec.getAttribute("data-cat-section") || "").toLowerCase();
+        const gridRect = grid.getBoundingClientRect();
+        const n = squaresAcross();
+        const unit = (gridRect.width - (n - 1) * 3) / n + 3;
+        const startX = e.clientX, startY = e.clientY;
+        const startSpan = parseInt(sec.getAttribute("data-cols"), 10) || 1;
+        const secRect = sec.getBoundingClientRect();
+        let ghost = null, moved = false;
+        if (!resizing) {
+          ghost = sec.cloneNode(true);
+          ghost.className += " cat-drag-ghost";
+          ghost.style.width = secRect.width + "px"; ghost.style.height = secRect.height + "px";
+          ghost.style.left = secRect.left + "px"; ghost.style.top = secRect.top + "px";
+          document.body.appendChild(ghost);
+          sec.classList.add("cat-drag-src");
+        }
+        function onMove(ev) {
+          const dx = ev.clientX - startX, dy = ev.clientY - startY;
+          if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+          if (resizing) {
+            const span = arrangeSpanFromDrag(startSpan, dx, unit, n);
+            sec.style.gridColumn = "span " + span;
+            sec.setAttribute("data-cols", String(span));
+            const inner = sec.querySelector(".today-cat-grid");
+            if (inner) {
+              const count = inner.querySelectorAll(".today-tile").length;
+              inner.style.gridTemplateColumns = "repeat(" + Math.max(1, Math.min(count, span)) + ",minmax(0,1fr))";
+            }
+          } else if (ghost) {
+            ghost.style.left = (secRect.left + dx) + "px";
+            ghost.style.top = (secRect.top + dy) + "px";
+            const others = Array.prototype.slice.call(grid.querySelectorAll(".today-cat-section:not(.cat-drag-src)"));
+            const rects = others.map(function (o) { const r = o.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; });
+            const idx = arrangeInsertIndex(rects, ev.clientX, ev.clientY);
+            if (idx >= others.length) grid.appendChild(sec);
+            else if (others[idx] !== sec.nextSibling) grid.insertBefore(sec, others[idx]);
+          }
+        }
+        function onUp() {
+          document.removeEventListener("pointermove", onMove);
+          document.removeEventListener("pointerup", onUp);
+          document.removeEventListener("pointercancel", onUp);
+          if (ghost) ghost.remove();
+          sec.classList.remove("cat-drag-src");
+          if (!moved) { renderTodayLike(); return; }
+          if (resizing) {
+            todayLayout().widths[id] = parseInt(sec.getAttribute("data-cols"), 10) || startSpan;
+          } else {
+            const visible = Array.prototype.map.call(grid.querySelectorAll(".today-cat-section"), function (o) {
+              return String(o.getAttribute("data-cat-section") || "").toLowerCase();
+            });
+            const rest = todayLayout().order.filter(function (x) { return visible.indexOf(x) < 0; });
+            todayLayout().order = visible.concat(rest);
+          }
+          save(); renderTodayLike();
+        }
+        document.addEventListener("pointermove", onMove, { passive: false });
+        document.addEventListener("pointerup", onUp);
+        document.addEventListener("pointercancel", onUp);
+      }
+      if (head) head.addEventListener("pointerdown", function (e) {
+        if (e.target.closest("[data-cat-resize]")) return;
+        startDrag(e, false);
+      });
+      if (handle) handle.addEventListener("pointerdown", function (e) { startDrag(e, true); });
+    });
+  }
   function renderTodayLike() {
     if (activeTab === "bento") renderBento(); else renderToday();
   }
@@ -8563,34 +8669,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       };
     });
     bindSquaresAcross(root);
+    bindArrangeDrag(root);
     root.querySelectorAll("[data-today-arrange]").forEach(function (btn) {
       btn.onclick = function () { todayArrangeMode = !todayArrangeMode; renderTodayLike(); };
     });
     root.querySelectorAll("[data-today-arrange-reset]").forEach(function (btn) {
       btn.onclick = function () { state.todayLayout = sanitizeTodayLayout(null); save(); renderTodayLike(); toast("Category layout reset"); };
-    });
-    root.querySelectorAll("[data-cat-move]").forEach(function (btn) {
-      btn.onclick = function () {
-        const id = String(btn.getAttribute("data-cat-move") || "").toLowerCase();
-        const dir = parseInt(btn.getAttribute("data-dir"), 10) || 0;
-        const visible = orderedTodayCategories(state.categories.filter(function (c) { return getTodayHabitsForCategory(c.id).length; }))
-          .map(function (c) { return String(c.id).toLowerCase(); });
-        const i = visible.indexOf(id), j = i + dir;
-        if (i < 0 || j < 0 || j >= visible.length) return;
-        const tmp = visible[i]; visible[i] = visible[j]; visible[j] = tmp;
-        const rest = todayLayout().order.filter(function (x) { return visible.indexOf(x) < 0; });
-        todayLayout().order = visible.concat(rest);
-        save(); renderTodayLike();
-      };
-    });
-    root.querySelectorAll("[data-cat-cols]").forEach(function (btn) {
-      btn.onclick = function () {
-        const id = String(btn.getAttribute("data-cat-cols") || "").toLowerCase();
-        const dir = parseInt(btn.getAttribute("data-dir"), 10) || 0;
-        const count = getTodayHabitsForCategory(id).length;
-        todayLayout().widths[id] = Math.max(1, Math.min(squaresAcross(), todayCatCols(id, count) + dir));
-        save(); renderTodayLike();
-      };
     });
     root.querySelectorAll("[data-daily-strip-hidden]").forEach(function (btn) {
       btn.onclick = function () {
@@ -8760,7 +8844,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       return getTodayHabitsForCategory(cat.id).length;
     }));
     let gridHtml = '<div class="today-arrange-bar">' +
-      (todayArrangeMode ? '<span class="daily-strip-hint">Squares</span>' + squaresAcrossHtml() +
+      (todayArrangeMode ? '<span class="arrange-hint">Drag blocks · pull right edge ↔</span><span class="daily-strip-hint">Squares</span>' + squaresAcrossHtml() +
         '<button type="button" data-today-arrange-reset="1">Reset</button>' : "") +
       '<button type="button" data-today-arrange="1" class="' + (todayArrangeMode ? "arrange-on" : "") +
       '" aria-pressed="' + (todayArrangeMode ? "true" : "false") + '">⇅ ' + (todayArrangeMode ? "Done" : "Arrange") + "</button></div>";
@@ -8783,12 +8867,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         '" aria-expanded="' + (collapsed ? "false" : "true") + '"><span class="today-cat-chip' + fitLabelClass(cat.label, cols * 7, 1) + '" style="background:' + accent + '">' +
         escapeHtml(cat.label) + '</span><span class="today-cat-count">' + logged + "/" + catTotal + "</span></button>";
       if (todayArrangeMode) {
-        gridHtml += '<span class="cat-arrange-acts">' +
-          '<button type="button" data-cat-move="' + escapeHtml(cat.id) + '" data-dir="-1"' + (catIdx === 0 ? " disabled" : "") + ' aria-label="Move ' + escapeHtml(cat.label) + ' earlier">◀</button>' +
-          '<button type="button" data-cat-move="' + escapeHtml(cat.id) + '" data-dir="1"' + (catIdx === visibleCats.length - 1 ? " disabled" : "") + ' aria-label="Move ' + escapeHtml(cat.label) + ' later">▶</button>' +
-          '<button type="button" data-cat-cols="' + escapeHtml(cat.id) + '" data-dir="-1"' + (cols <= 1 ? " disabled" : "") + ' aria-label="Narrower ' + escapeHtml(cat.label) + '">−</button>' +
-          '<span class="cat-cols-n">' + cols + '</span>' +
-          '<button type="button" data-cat-cols="' + escapeHtml(cat.id) + '" data-dir="1"' + (cols >= squaresAcross() ? " disabled" : "") + ' aria-label="Wider ' + escapeHtml(cat.label) + '">+</button></span>';
+        gridHtml += '<span class="cat-resize-handle" data-cat-resize="' + escapeHtml(cat.id) + '" aria-label="Drag to resize ' + escapeHtml(cat.label) + '">↔</span>';
       }
       gridHtml += "</div>";
       if (!collapsed) {
@@ -8815,6 +8894,16 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     html += renderVersionFooterHtml();
     root.innerHTML = html;
     bindTodayPanel(root);
+    // v116 empty-box guard: a section that should have tiles but rendered none re-renders once
+    if (any && !renderToday._retried) {
+      const secs = root.querySelectorAll(".today-cat-section:not(.cat-collapsed)");
+      let empty = false;
+      secs.forEach(function (sec) { if (!sec.querySelector(".today-tile")) empty = true; });
+      if (empty || !secs.length) {
+        renderToday._retried = true;
+        requestAnimationFrame(function () { renderToday._retried = false; renderToday(); });
+      }
+    }
   }
 
   /* v105 Bento tab: Habits 2.0 bento + graph builder on Journal data */
