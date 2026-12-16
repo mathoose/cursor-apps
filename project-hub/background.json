@@ -1,20 +1,20 @@
 {
-  "checked": "2026-12-14T21:15:00-05:00",
+  "checked": "2026-12-15T21:20:00-05:00",
   "weeklyLimit": {
-    "usedPct": 26.9,
+    "usedPct": 46.3,
     "resetsAt": "2026-12-18T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 8–Dec 15)",
-  "routineSharePct": 4,
-  "chatSharePct": 96,
+  "period": "last 7 days (Dec 9–Dec 16)",
+  "routineSharePct": 3,
+  "chatSharePct": 97,
   "routines": [
     {
       "name": "Daily Acme grocery price snapshot",
       "bot": "Deal Finder",
       "runsPerWeek": 7,
       "status": "active",
-      "sharePct": 1,
-      "shareLabel": "1%",
+      "sharePct": null,
+      "shareLabel": "<1%",
       "what": "Records Acme grocery prices each day"
     },
     {
@@ -31,8 +31,8 @@
       "bot": "Printer Control",
       "runsPerWeek": null,
       "status": "paused",
-      "sharePct": 1,
-      "shareLabel": "1%",
+      "sharePct": null,
+      "shareLabel": "<1%",
       "what": "Watched prints for bed adhesion failures and objects on the bed"
     },
     {
@@ -43,6 +43,24 @@
       "sharePct": 1,
       "shareLabel": "1%",
       "what": "Summarizes what the other bots did each night, adds the usage review and refreshes this page"
+    },
+    {
+      "name": "Print finished: stage next backlog item",
+      "bot": "Chief of Staff",
+      "runsPerWeek": null,
+      "status": "active",
+      "sharePct": 1,
+      "shareLabel": "1%",
+      "what": "When a printer finishes, marks it done on the hub and stages the next backlog print"
+    },
+    {
+      "name": "Gridfinity shop: queue new bin requests",
+      "bot": "Chief of Staff",
+      "runsPerWeek": null,
+      "status": "active",
+      "sharePct": null,
+      "shareLabel": "<1%",
+      "what": "Slices bins picked in the Gridfinity shop and adds them to the print backlog"
     },
     {
       "name": "Etsy Ads $20 budget watch",
@@ -111,42 +129,42 @@
   "chatByBot": [
     {
       "bot": "Chief of Staff",
-      "shareLabel": "21%"
-    },
-    {
-      "bot": "3d Modeler",
-      "shareLabel": "20%"
+      "shareLabel": "34%"
     },
     {
       "bot": "Printer Control",
-      "shareLabel": "18%"
+      "shareLabel": "17%"
+    },
+    {
+      "bot": "3d Modeler",
+      "shareLabel": "13%"
     },
     {
       "bot": "3d researcher",
-      "shareLabel": "11%"
+      "shareLabel": "13%"
     },
     {
       "bot": "Print Idea Bot",
-      "shareLabel": "9%"
+      "shareLabel": "8%"
     },
     {
       "bot": "Printer Files",
-      "shareLabel": "7%"
+      "shareLabel": "5%"
     },
     {
       "bot": "Recap Bot - Daily",
-      "shareLabel": "4%"
-    },
-    {
-      "bot": "Library",
       "shareLabel": "3%"
     },
     {
-      "bot": "Apps Agent",
+      "bot": "Library",
       "shareLabel": "2%"
     },
     {
-      "bot": "Grok Bot",
+      "bot": "Apps Agent",
+      "shareLabel": "1%"
+    },
+    {
+      "bot": "Product Research",
       "shareLabel": "1%"
     },
     {
