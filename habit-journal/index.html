@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v114 -->
+  <!-- build: habit-journal-v115 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3909,6 +3909,26 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .daily-strip-scroll,#panelBento .daily-strip-scroll{gap:var(--tile-gap);padding:5px 4px 2px 0}
 #panelToday .daily-strip-tile,#panelBento .daily-strip-tile{flex:0 0 var(--tile-unit);width:var(--tile-unit)}
 #panelToday .today-hide-btn.today-hide-yesno,#panelBento .today-hide-btn.today-hide-yesno{display:flex!important;position:absolute;top:-4px;right:-4px;z-index:3;width:16px;height:16px;border:1px solid #d1d5db;border-radius:3px;background:#fff;color:#374151;font-size:11px;font-weight:800;line-height:1;padding:0;cursor:pointer;align-items:center;justify-content:center}
+
+/* v115: squares-across 5|6, fractional grids so tiles can never overflow their block */
+#panelToday,#panelBento{--tile-gap:3px;--tile-unit:calc((100cqw - 15px)/6)}
+#panelToday[data-squares="5"],#panelBento[data-squares="5"]{--tile-unit:calc((100cqw - 12px)/5)}
+#panelToday .today-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--tile-gap);width:100%;max-width:100%}
+#panelToday[data-squares="5"] .today-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+#panelToday .today-cat-section{min-width:0;max-width:100%}
+#panelToday .today-cat-grid{width:100%;max-width:100%;column-gap:var(--tile-gap);row-gap:var(--tile-gap);justify-content:start}
+#panelToday .today-tile,#panelBento .today-tile{width:100%;max-width:var(--tile-unit);min-width:0}
+#panelToday .today-cell-wrap,#panelBento .today-cell-wrap{width:100%;height:auto;aspect-ratio:1;flex:none}
+#panelToday .today-tile-name,#panelBento .today-tile-name{width:100%;min-width:0}
+#panelToday[data-squares="6"] .today-tile-label,#panelBento[data-squares="6"] .today-tile-label{font-size:.52rem}
+#panelToday .daily-strip-scroll,#panelBento .daily-strip-scroll{gap:var(--tile-gap);padding:5px 4px 2px 0;max-width:100%}
+#panelToday .daily-strip-tile,#panelBento .daily-strip-tile{flex:0 0 calc((100% - 15px)/6);width:auto;max-width:calc((100% - 15px)/6)}
+#panelToday[data-squares="5"] .daily-strip-tile,#panelBento[data-squares="5"] .daily-strip-tile{flex:0 0 calc((100% - 12px)/5);max-width:calc((100% - 12px)/5)}
+.squares-across{display:flex;align-items:center;gap:6px;margin:2px 0 6px}
+.squares-across button{min-width:44px;min-height:28px;padding:3px 10px!important;font-weight:800;border:1px solid var(--border);border-radius:4px;background:transparent;color:inherit;cursor:pointer}
+.squares-across button.is-on{background:#7c6af5;color:#fff;border-color:#7c6af5}
+.today-arrange-bar .squares-across{margin:0}
+.today-arrange-bar .squares-across button{min-width:30px;min-height:20px;padding:1px 6px!important;font-size:.625rem}
 </style>
 </head>
 <body class="habit-journal">
@@ -4227,7 +4247,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v114 · Dec 15, 2026";
+  let habitJournalVersionText = "v115 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4738,6 +4758,26 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return Math.max(64, Math.min(160, Math.round(n)));
   }
 
+  function sanitizeSquaresAcross(v) { return parseInt(v, 10) === 5 ? 5 : 6; }
+  function squaresAcross() { return sanitizeSquaresAcross(state && state.squaresAcross); }
+  function squaresAcrossHtml() {
+    const n = squaresAcross();
+    return '<span class="squares-across" role="group" aria-label="Squares across">' +
+      [5, 6].map(function (v) {
+        return '<button type="button" data-squares-across="' + v + '" class="' + (n === v ? "is-on" : "") +
+          '" aria-pressed="' + (n === v ? "true" : "false") + '">' + v + '</button>';
+      }).join("") + '</span>';
+  }
+  function bindSquaresAcross(root) {
+    if (!root) return;
+    root.querySelectorAll("[data-squares-across]").forEach(function (btn) {
+      btn.onclick = function () {
+        state.squaresAcross = sanitizeSquaresAcross(btn.getAttribute("data-squares-across"));
+        save(); render();
+      };
+    });
+  }
+
   function defaultState() {
     return {
       version: 2,
@@ -4747,6 +4787,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       categoryColors: {},
       todayLayout: { order: [], widths: {}, collapsed: {} },
       monthLabelWidth: 96,
+      squaresAcross: 6,
       bento: null,
       categories: DEFAULT_CATEGORIES.map(function (c) {
         return { id: c.id, label: c.label };
@@ -6554,6 +6595,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       }
       s.todayLayout = sanitizeTodayLayout(p.todayLayout);
       s.monthLabelWidth = sanitizeMonthLabelWidth(p.monthLabelWidth);
+      s.squaresAcross = sanitizeSquaresAcross(p.squaresAcross);
       s.bento = p.bento && typeof p.bento === "object" ? sanitizeBento(p.bento) : null;
       s.migratedStepsDefault = !!p.migratedStepsDefault;
       if (p.dailyPrompt && typeof p.dailyPrompt === "object") {
@@ -6609,6 +6651,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
               categoryColors: s.categoryColors,
               todayLayout: s.todayLayout,
               monthLabelWidth: s.monthLabelWidth,
+              squaresAcross: s.squaresAcross,
               bento: s.bento,
               migratedStepsDefault: s.migratedStepsDefault,
             })
@@ -8519,6 +8562,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         save(); renderTodayLike();
       };
     });
+    bindSquaresAcross(root);
     root.querySelectorAll("[data-today-arrange]").forEach(function (btn) {
       btn.onclick = function () { todayArrangeMode = !todayArrangeMode; renderTodayLike(); };
     });
@@ -8544,7 +8588,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         const id = String(btn.getAttribute("data-cat-cols") || "").toLowerCase();
         const dir = parseInt(btn.getAttribute("data-dir"), 10) || 0;
         const count = getTodayHabitsForCategory(id).length;
-        todayLayout().widths[id] = Math.max(1, Math.min(6, todayCatCols(id, count) + dir));
+        todayLayout().widths[id] = Math.max(1, Math.min(squaresAcross(), todayCatCols(id, count) + dir));
         save(); renderTodayLike();
       };
     });
@@ -8651,9 +8695,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return state.todayLayout;
   }
   function todayCatCols(catId, count) {
+    const n = squaresAcross();
     const w = todayLayout().widths[String(catId).toLowerCase()];
-    if (typeof w === "number" && w >= 1 && w <= 6) return Math.round(w);
-    return Math.max(1, Math.min(count || 1, 6));
+    if (typeof w === "number" && w >= 1) return Math.max(1, Math.min(Math.round(w), n));
+    return Math.max(1, Math.min(count || 1, n));
   }
   function todayCatWidth(catId, count) { return todayCatCols(catId, count); }
   function orderedTodayCategories(cats) {
@@ -8706,6 +8751,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     pruneTodayDismissed();
     const root = document.getElementById("panelToday");
     if (!root) return;
+    root.dataset.squares = String(squaresAcross());
     const parts = getTodayDateParts();
     const viewingToday = isViewingActualToday();
     let html = "";
@@ -8714,7 +8760,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       return getTodayHabitsForCategory(cat.id).length;
     }));
     let gridHtml = '<div class="today-arrange-bar">' +
-      (todayArrangeMode ? '<button type="button" data-today-arrange-reset="1">Reset</button>' : "") +
+      (todayArrangeMode ? '<span class="daily-strip-hint">Squares</span>' + squaresAcrossHtml() +
+        '<button type="button" data-today-arrange-reset="1">Reset</button>' : "") +
       '<button type="button" data-today-arrange="1" class="' + (todayArrangeMode ? "arrange-on" : "") +
       '" aria-pressed="' + (todayArrangeMode ? "true" : "false") + '">⇅ ' + (todayArrangeMode ? "Done" : "Arrange") + "</button></div>";
     gridHtml += '<div class="today-grid' + (todayArrangeMode ? " arranging" : "") + '">';
@@ -8741,11 +8788,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           '<button type="button" data-cat-move="' + escapeHtml(cat.id) + '" data-dir="1"' + (catIdx === visibleCats.length - 1 ? " disabled" : "") + ' aria-label="Move ' + escapeHtml(cat.label) + ' later">▶</button>' +
           '<button type="button" data-cat-cols="' + escapeHtml(cat.id) + '" data-dir="-1"' + (cols <= 1 ? " disabled" : "") + ' aria-label="Narrower ' + escapeHtml(cat.label) + '">−</button>' +
           '<span class="cat-cols-n">' + cols + '</span>' +
-          '<button type="button" data-cat-cols="' + escapeHtml(cat.id) + '" data-dir="1"' + (cols >= 6 ? " disabled" : "") + ' aria-label="Wider ' + escapeHtml(cat.label) + '">+</button></span>';
+          '<button type="button" data-cat-cols="' + escapeHtml(cat.id) + '" data-dir="1"' + (cols >= squaresAcross() ? " disabled" : "") + ' aria-label="Wider ' + escapeHtml(cat.label) + '">+</button></span>';
       }
       gridHtml += "</div>";
       if (!collapsed) {
-        gridHtml += '<div class="today-cat-grid" style="grid-template-columns:repeat(' + cols + ',var(--tile-unit))">';
+        const innerCols = Math.max(1, Math.min(habits.length, cols));
+        gridHtml += '<div class="today-cat-grid" style="grid-template-columns:repeat(' + innerCols + ',minmax(0,1fr))">';
         habits.forEach(function (habit) {
           gridHtml += renderTodayTileHtml(habit, parts, viewingToday, "", "");
         });
@@ -9079,6 +9127,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   function renderBento() {
     const root = document.getElementById("panelBento");
     if (!root) return;
+    root.dataset.squares = String(squaresAcross());
     const b = bento();
     const parts = getTodayDateParts();
     let html = renderDailyStripHtml(parts, isViewingActualToday());
@@ -9745,6 +9794,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       bindCategoryFilters(root);
       bindMonthHabitHide(root);
       bindMonthLabelWidth(root);
+    bindSquaresAcross(root);
       return;
     }
     let cols = labelW + "px repeat(" + dim + ",34px)";
@@ -9776,6 +9826,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     bindMonthHabitEdit(root);
     bindMonthHabitHide(root);
     bindMonthLabelWidth(root);
+    bindSquaresAcross(root);
 
     const scroller = root.querySelector(".scroll-x");
     if (scroller) {
@@ -12426,6 +12477,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '<input type="range" id="monthLabelWidthRange" min="64" max="160" step="2" value="' + sanitizeMonthLabelWidth(state.monthLabelWidth) + '" aria-label="Month name column width in pixels" />' +
       '<button type="button" data-month-label-inc aria-label="Wider name column">+</button>' +
       '<span class="month-label-w-val" id="monthLabelWidthVal">' + sanitizeMonthLabelWidth(state.monthLabelWidth) + 'px</span></div>';
+    html += '<h3 class="settings-sec-h">Today squares</h3>' +
+      '<p class="hint" style="margin:0 0 2px">Squares across (6 = smaller).</p>' +
+      '<div class="squares-across-row">' + squaresAcrossHtml() + '</div>';
     html +=
       '<p class="habits-data-meta">' +
       state.habits.length +
@@ -12592,6 +12646,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     bindDataActions(root);
     bindStepsImport(root);
     bindMonthLabelWidth(root);
+    bindSquaresAcross(root);
     const habitsListMount = document.getElementById("habitsFilteredList");
     if (habitsListMount) bindHabitsCompactRowInteractions(habitsListMount);
 
@@ -13094,6 +13149,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         categoryColors: p.categoryColors && typeof p.categoryColors === "object" ? p.categoryColors : {},
         todayLayout: p.todayLayout && typeof p.todayLayout === "object" ? p.todayLayout : { order: [], widths: {}, collapsed: {} },
         monthLabelWidth: sanitizeMonthLabelWidth(p.monthLabelWidth),
+        squaresAcross: sanitizeSquaresAcross(p.squaresAcross),
         bento: p.bento && typeof p.bento === "object" ? p.bento : null,
         migratedStepsDefault: !!p.migratedStepsDefault,
       };
@@ -13115,6 +13171,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         categoryColors: Object.assign({}, state.categoryColors || {}, p.categoryColors || {}),
         todayLayout: p.todayLayout && typeof p.todayLayout === "object" ? p.todayLayout : state.todayLayout,
         monthLabelWidth: typeof p.monthLabelWidth === "number" ? sanitizeMonthLabelWidth(p.monthLabelWidth) : sanitizeMonthLabelWidth(state.monthLabelWidth),
+        squaresAcross: p.squaresAcross != null ? sanitizeSquaresAcross(p.squaresAcross) : squaresAcross(),
         bento: p.bento && typeof p.bento === "object" ? p.bento : state.bento,
         migratedStepsDefault: state.migratedStepsDefault,
       };

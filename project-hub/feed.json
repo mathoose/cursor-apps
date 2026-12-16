@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-15",
+      "title": "Habit Journal v115",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v115",
+      "summary": "Squares across setting [5|6] in Settings + Arrange (default 6, smaller); fractional grids so tiles never overflow/overlap their category block, spans clamp to the setting.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-15",
       "title": "Habit Journal v114",
       "project": "habit-journal",
       "tags": [
