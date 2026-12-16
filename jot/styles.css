@@ -983,3 +983,17 @@ body.select-bar-on .toast { bottom: calc(112px + env(safe-area-inset-bottom, 0px
 .bulk-new-row { display: flex; gap: 6px; }
 .bulk-new-row input { flex: 1; min-width: 0; min-height: 40px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
 .bulk-new-row .btn { flex-shrink: 0; }
+
+/* v14 thumb-zone add bar: capture row + big + fixed above tabs (Board/To do/Lists/list) */
+#noteCapture,#todoCapture,#newListForm,#listCapture{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(62px + env(safe-area-inset-bottom,0px));z-index:25;width:min(640px,calc(100% - 16px));margin:0;padding:4px 4px 4px 12px;background:var(--surface)}
+#noteCapture .capture-add,#todoCapture .capture-add,#newListForm .capture-add,#listCapture .capture-add{width:52px;height:52px;border-radius:8px}
+#noteCapture .capture-add svg,#todoCapture .capture-add svg,#newListForm .capture-add svg,#listCapture .capture-add svg{width:26px;height:26px}
+#noteCapture textarea,#todoCapture textarea,#newListForm input,#listCapture textarea{min-height:52px;font-size:1.05rem}
+main{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px)) !important}
+.capture-wrap{position:static;margin:0;padding:0;background:none}
+#listSuggest{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(122px + env(safe-area-inset-bottom,0px));z-index:25;width:min(640px,calc(100% - 16px));padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:var(--shadow)}
+.select-bar{bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+body.select-bar-on main{padding-bottom:calc(182px + env(safe-area-inset-bottom,0px)) !important}
+.toast{bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+body.select-bar-on .toast{bottom:calc(172px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){main{width:min(900px,100%)}#noteCapture,#todoCapture,#newListForm,#listCapture,#listSuggest,.select-bar{width:min(900px,calc(100% - 32px))}}

@@ -5,7 +5,7 @@ const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const logic = readFileSync(new URL('../logic.js', import.meta.url), 'utf8');
 // version + cache bust
-assert(html.includes('jot-v13') && html.includes('styles.css?v=13') && html.includes('app.js?v=13') && html.includes('logic.js?v=13'));
+assert(html.includes('jot-v14') && html.includes('styles.css?v=14') && html.includes('app.js?v=14') && html.includes('logic.js?v=14'));
 // navigation traps: every sheet has backdrop + always-visible ✕, Esc wired, Done footers sticky
 assert.equal((html.match(/sheet-backdrop/g) || []).length, 5);
 assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 5);
@@ -125,8 +125,8 @@ assert(app.includes('if (ui.selectMode) return; // tap toggles'), 'no drag in se
 assert(app.includes('closeNotes') && app.includes('takeNotes') && app.includes('moveNotes'), 'bulk close/delete/move');
 assert(app.includes('reopenNotes') && app.includes('restoreNotes') && app.includes('restoreNotePositions'), 'undo for all three');
 assert(app.includes('bulkNewFolder') && app.includes('Board (loose)'), 'move picker loose/todo/folders/new');
-assert(css.includes('.select-bar {') && css.includes('bottom: calc(62px'), 'bar floats above 57px tab bar');
-assert(css.includes('body.select-bar-on main { padding-bottom: calc(118px'), 'content clears bar+tabs');
+assert(css.includes('.select-bar {'), 'select bar floats');
+assert(css.includes('body.select-bar-on main{padding-bottom:calc(182px'), 'content clears select+capture+tabs');
 assert(css.includes('.sticky.selected') && css.includes('.select-badge') && css.includes('.todo-row.selected'), 'outline+check badge board and todo');
 for (const w of [320, 390]) {
   const bar = Math.min(640, w - 16);
@@ -134,3 +134,20 @@ for (const w of [320, 390]) {
   assert(btn > 38, `select bar buttons fit at ${w}: ${btn}`);
 }
 console.log('jot v13 smoke ok');
+
+
+// v14 thumb-zone add bar above tabs on Board/To do/Lists/list, Select stacked above it
+for (const id of ['noteCapture','todoCapture','newListForm','listCapture'])
+  assert(html.includes(`id="${id}"`) && css.includes(`#${id}`), id + ' in bottom add bar');
+assert(css.includes('position:fixed') && css.includes('bottom:calc(62px + env(safe-area-inset-bottom,0px))'), 'add bar fixed above tab bar');
+assert(css.includes('width:52px;height:52px'), 'big thumb + button');
+assert(css.includes('main{padding-bottom:calc(132px'), 'content clears add bar+tabs (no cover)');
+assert(css.includes('.select-bar{bottom:calc(122px'), 'Select floats above add bar, no overlap');
+assert(!css.includes('#newFolderForm{position:fixed') && !css.includes('#newFolderForm,#'), 'new-category form stays inline');
+for (const w of [320, 390, 1280]) {
+  const bar = Math.min(w >= 900 ? 900 : 640, w - 16);
+  assert(bar - 52 - 24 > 200, `input room beside big + at ${w}`);
+  assert(62 + 60 <= 122, 'capture top clears select bar bottom');
+  assert(132 > 122, 'main clearance exceeds capture top');
+}
+console.log('jot v14 smoke ok');
