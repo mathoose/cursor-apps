@@ -121,14 +121,30 @@
     var drawer = active();
     var model = plan();
     var viewing = step === "view";
+    var gfStep = step === "shop" || step === "build" || step === "queue";
     stage.hidden = !viewing;
-    root.hidden = viewing;
+    root.hidden = viewing || gfStep;
+    var gf = document.getElementById("gf-root");
+    if (gf) gf.hidden = !gfStep;
     ["drawer-lwh", "bin-catalogue", "bin-bar"].forEach(function (id) {
       var el = document.getElementById(id);
       if (el) el.hidden = !viewing || (id === "bin-bar" && selectedBin == null);
     });
     if (viewing) {
       paintView(drawer, model);
+      return;
+    }
+    if (gfStep) {
+      try {
+        if (window.GridfinityShop) window.GridfinityShop.show(step);
+        else {
+          var missing = document.getElementById("gf-fallback");
+          if (missing) { missing.hidden = false; missing.textContent = "Shop script did not load. Reload to try again."; }
+        }
+      } catch (err) {
+        var failed = document.getElementById("gf-fallback");
+        if (failed) { failed.hidden = false; failed.textContent = err && err.message ? err.message : "This section hit an error. Reload to try again."; }
+      }
       return;
     }
     if (step === "measure") root.innerHTML = measureHtml(drawer, model);
