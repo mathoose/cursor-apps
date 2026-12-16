@@ -23,8 +23,13 @@
   "stitch-grid": "5 \u00b7 Jul 27, 2026",
   "photo-calendar": "1 \u00b7 Jul 27, 2026",
   "3d-print": "15 \u00b7 Dec 2, 2026",
+<<<<<<< HEAD
   "3d-printing-library": "58 \u00b7 Dec 15, 2026",
   "printer-live": "27 \u00b7 Dec 16, 2026",
+=======
+  "3d-printing-library": "61 \u00b7 Dec 15, 2026",
+  "printer-live": "25 \u00b7 Dec 16, 2026",
+>>>>>>> 7f35f35 (3d hub: plier holder B front view from the short end, 1-wide test, 5x1.5 option, grid dashes)
   "draft-board": "5 \u00b7 Aug 30, 2026",
   "dynasty-board": "3 \u00b7 Sep 6, 2026",
   "mobile-viewer": "8 \u00b7 Nov 27, 2026",
