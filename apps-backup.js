@@ -683,6 +683,7 @@
             monthLabelWidth: cleanMonthLabelWidth(p.monthLabelWidth),
             squaresAcross: cleanSquaresAcross(p.squaresAcross),
             squaresV117Migrated: !!p.squaresV117Migrated,
+            squaresV120Migrated: !!p.squaresV120Migrated,
             categoryColors: cleanColorMap(p.categoryColors),
             bento: cleanJournalBento(p.bento),
           };
@@ -712,6 +713,7 @@
         out.monthLabelWidth = cleanMonthLabelWidth(slice.monthLabelWidth);
         out.squaresAcross = cleanSquaresAcross(slice.squaresAcross);
         out.squaresV117Migrated = !!slice.squaresV117Migrated;
+        out.squaresV120Migrated = !!slice.squaresV120Migrated;
         out.categoryColors = cleanColorMap(slice.categoryColors);
         var cleanBento = cleanJournalBento(slice.bento);
         if (cleanBento) out.bento = cleanBento;
@@ -740,6 +742,7 @@
           monthLabelWidth: typeof incoming.monthLabelWidth === "number" ? cleanMonthLabelWidth(incoming.monthLabelWidth) : cleanMonthLabelWidth(existing.monthLabelWidth),
           squaresAcross: incoming.squaresAcross != null ? cleanSquaresAcross(incoming.squaresAcross) : cleanSquaresAcross(existing.squaresAcross),
           squaresV117Migrated: !!(incoming.squaresV117Migrated || existing.squaresV117Migrated),
+          squaresV120Migrated: !!(incoming.squaresV120Migrated || existing.squaresV120Migrated),
           categoryColors: Object.assign({}, cleanColorMap(existing.categoryColors), cleanColorMap(incoming.categoryColors)),
           bento: cleanJournalBento(incoming.bento) || cleanJournalBento(existing.bento),
         };

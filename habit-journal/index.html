@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v119 -->
+  <!-- build: habit-journal-v120 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3965,23 +3965,36 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday[data-squares="7"] .today-tile-unit,#panelBento[data-squares="7"] .today-tile-unit{font-size:.44rem}
 #panelToday[data-squares="7"] .today-grid.arranging{background-image:repeating-linear-gradient(to right,rgba(127,127,127,.16) 0 1px,transparent 1px calc((100% - 18px)/7 + 3px))}
 
-/* v119 polyomino: coords, tight per-cell outline, label inside square */
-#panelToday .today-grid.poly{position:relative;display:block;width:100%;margin-top:14px}
+/* v120 category blocks: header strip INSIDE the shape top run, reserved tile zones
+   (header 0-15px / star+step+x corners / value center / flames / label bottom) so
+   text and assets never overlap; complementary shape packing, 5-across default. */
+#panelToday .today-grid.poly{position:relative;display:block;width:100%;margin-top:4px}
 #panelToday .today-grid.poly.arranging{background-image:radial-gradient(rgba(127,127,127,.5) 1px,transparent 1.2px);outline:1px dashed rgba(127,127,127,.45);outline-offset:2px;touch-action:none}
 #panelToday .cat-cell{position:absolute;box-sizing:border-box;z-index:0;border-radius:2px}
-#panelToday .poly-tile{position:absolute;box-sizing:border-box;z-index:1;padding:2px;max-width:none!important}
-#panelToday .poly-tile .today-cell-wrap{width:100%;height:100%;aspect-ratio:auto}
-#panelToday .poly-tile .today-tile-name{position:absolute;left:3px;right:3px;bottom:3px;z-index:2;width:auto;padding:0!important;background:rgba(0,0,0,.38);border-radius:2px;line-height:1.05}
-#panelToday .poly-cat-head{position:absolute;z-index:4;transform:translate(2px,-55%);display:flex;align-items:center;gap:3px;cursor:grab;touch-action:none;max-width:60%}
-#panelToday .poly-cat-head .today-cat-chip{max-width:100%}
-#panelToday .poly-cat-count{font-size:.5625rem;color:var(--muted);font-weight:800;background:rgba(0,0,0,.45);padding:1px 3px;border-radius:2px}
+#panelToday .poly-tile{position:absolute;box-sizing:border-box;z-index:1;padding:3px;max-width:none!important}
+#panelToday .poly-tile .today-cell-wrap{width:100%;height:100%;aspect-ratio:auto;position:relative}
+#panelToday .poly-tile .cell{width:100%;height:100%;box-sizing:border-box;padding:12px 2px 27px!important;display:flex;align-items:center;justify-content:center}
+#panelToday .poly-tile.poly-headrow .cell{padding-top:20px!important}
+#panelToday .poly-tile .cell .tile-count{font-size:calc(var(--tile-unit)*.2);max-width:calc(100% - 30px);white-space:nowrap;overflow:hidden}
+#panelToday .poly-tile .cell .tile-star{display:none}
+#panelToday .poly-tile .cell .tile-step{top:2px;right:3px}
+#panelToday .poly-tile.poly-headrow .cell .tile-step{top:18px}
+#panelToday .poly-tile .today-hide-btn.today-hide-yesno{top:1px;right:1px;width:14px;height:14px;font-size:10px}
+#panelToday .poly-tile.poly-headrow .today-hide-btn.today-hide-yesno{top:18px}
+#panelToday .poly-tile .cell .tile-meta{bottom:17px;left:2px;right:2px;font-size:.42rem;line-height:1.15}
+#panelToday .poly-tile .today-tile-name{position:absolute;left:3px;right:3px;bottom:1px;height:16px;z-index:2;width:auto;padding:0!important;background:rgba(0,0,0,.38);border-radius:2px;line-height:1.02;overflow:hidden}
+#panelToday .poly-tile .today-tile-label{font-size:.5rem;min-height:0;height:auto;max-height:16px;line-height:1}
+#panelToday .poly-cat-head{position:absolute;z-index:4;height:15px;box-sizing:border-box;display:flex;align-items:center;gap:3px;padding:1px 3px;cursor:grab;touch-action:none;overflow:hidden;border-radius:2px}
+#panelToday .poly-cat-head .today-cat-toggle{flex:0 1 auto;min-width:0;padding:0!important;background:none;border:0;cursor:pointer}
+#panelToday .poly-cat-head .today-cat-chip{display:block;max-width:100%;font-size:8.5px;letter-spacing:.04em;padding:1px 4px;line-height:1.15}
+#panelToday .poly-cat-head[data-head-run="1"]{gap:2px;padding:1px 2px}
+#panelToday .poly-cat-head[data-head-run="1"] .today-cat-chip{font-size:7.5px;letter-spacing:0;padding:1px 2px}
+#panelToday .poly-cat-head[data-head-run="1"] .poly-cat-count{font-size:7px;padding:1px 2px}
+#panelToday .poly-cat-count{flex:none;margin-left:auto;font-size:8px;color:var(--ink);font-weight:800;background:rgba(0,0,0,.45);padding:1px 3px;border-radius:2px;line-height:1.15}
 #panelToday .poly-ghost{position:absolute;z-index:5;box-sizing:border-box;pointer-events:none;border:3px solid #22c55e;background:rgba(34,197,94,.28)}
 #panelToday .poly-ghost.bad{border-color:#ef4444;background:rgba(239,68,68,.3)}
 #panelToday .poly-drag-src{opacity:.35}
 #panelToday .today-grid.poly.arranging .poly-tile{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
-#panelToday .poly-tile .today-tile-label{min-height:0;height:auto;max-height:calc(2*1.05em)}
-#panelToday .poly-tile .cell .tile-meta{bottom:25px}
-#panelToday .poly-tile .cell{width:100%;height:100%}
 #panelToday .cat-collapsed-row{display:flex;align-items:center;gap:6px;padding:3px 5px!important;margin-top:4px}
 </style>
 </head>
@@ -4301,7 +4314,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v119 · Dec 15, 2026";
+  let habitJournalVersionText = "v120 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4842,8 +4855,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       categoryColors: {},
       todayLayout: { order: [], widths: {}, collapsed: {} },
       monthLabelWidth: 96,
-      squaresAcross: 7,
+      squaresAcross: 5,
       squaresV117Migrated: true,
+      squaresV120Migrated: true,
       bento: null,
       categories: DEFAULT_CATEGORIES.map(function (c) {
         return { id: c.id, label: c.label };
@@ -6654,6 +6668,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       s.monthLabelWidth = sanitizeMonthLabelWidth(p.monthLabelWidth);
       s.squaresAcross = (!p.squaresV117Migrated && sanitizeSquaresAcross(p.squaresAcross) === 6) ? 7 : sanitizeSquaresAcross(p.squaresAcross);
       s.squaresV117Migrated = true;
+      // v120: 5-column screen is the default; migrate once and repack complementarily.
+      // Re-choosing 6/7 afterwards sticks (flag carried in export/backup).
+      if (!p.squaresV120Migrated) { s.squaresAcross = 5; if (s.todayLayout) s.todayLayout.tiles = {}; }
+      s.squaresV120Migrated = true;
       s.bento = p.bento && typeof p.bento === "object" ? sanitizeBento(p.bento) : null;
       s.migratedStepsDefault = !!p.migratedStepsDefault;
       if (p.dailyPrompt && typeof p.dailyPrompt === "object") {
@@ -6711,6 +6729,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
               monthLabelWidth: s.monthLabelWidth,
               squaresAcross: s.squaresAcross,
               squaresV117Migrated: true,
+              squaresV120Migrated: true,
               bento: s.bento,
               migratedStepsDefault: s.migratedStepsDefault,
             })
@@ -8637,25 +8656,75 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     cells.forEach(function(c){x0=Math.min(x0,c.x);y0=Math.min(y0,c.y);x1=Math.max(x1,c.x);y1=Math.max(y1,c.y);});
     return {x0:x0,y0:y0,x1:x1,y1:y1,w:x1-x0+1,h:y1-y0+1};
   }
-  // First-fit pack category blocks (w=cols) into occupancy; returns coords per habit id.
+  // v120 complementary pack: category shapes (row-fill polyominoes, last row at any
+  // offset) searched into the fewest rows so e.g. Fitness 7 (4+3 L) + Health 1 fill a
+  // full 2x4, and Food3+Fitness7+Health1+Media4 fill 3 rows x 5 with no empty column.
+  function polyShapes(count,n){
+    const shapes=[], seen={};
+    for(let w=1;w<=Math.min(n,count);w++){
+      const h=Math.ceil(count/w), last=count-(h-1)*w;
+      for(let off=0;off<=w-last;off++){
+        const cells=[];
+        for(let y=0;y<h;y++){const rowCount=y<h-1?w:last, x0=y<h-1?0:off;
+          for(let x=0;x<rowCount;x++)cells.push({x:x0+x,y:y});}
+        const k=cells.map(function(c){return c.x+","+c.y;}).join(";");
+        if(!seen[k]){seen[k]=1;shapes.push({cells:cells,w:w,h:h});}
+      }
+    }
+    return shapes;
+  }
   function polyPack(cats,n){
+    const total=cats.reduce(function(t,c){return t+c.ids.length;},0);
+    if(!total)return {};
+    const shapeSets=cats.map(function(c){return polyShapes(c.ids.length,n);});
+    for(let rows=Math.ceil(total/n);rows<=Math.ceil(total/n)+4;rows++){
+      const occ={}, placed=new Array(cats.length), budget={nodes:0};
+      let best=null, bestWaste=1e9;
+      const dfs=function(i,waste){
+        if(waste>=bestWaste)return false;
+        if(i===cats.length){bestWaste=waste;best=placed.slice();return false;}
+        if(++budget.nodes>120000)return false;
+        const cands=[];
+        shapeSets[i].forEach(function(sh){
+          for(let y=0;y+sh.h<=rows;y++)for(let x=0;x+sh.w<=n;x++){
+            let free=true, touch=(i===0);
+            for(const c of sh.cells){if(occ[polyKey(x+c.x,y+c.y)]){free=false;break;}
+              if(occ[polyKey(x+c.x+1,y+c.y)]||occ[polyKey(x+c.x-1,y+c.y)]||
+                 occ[polyKey(x+c.x,y+c.y+1)]||occ[polyKey(x+c.x,y+c.y-1)])touch=true;}
+            if(free&&touch)cands.push({sh:sh,x:x,y:y,
+              score:[y+sh.h, y, Math.abs(sh.w-(cats[i].cols||sh.w)), x]});
+          }
+        });
+        cands.sort(function(p,q){for(let k=0;k<4;k++)if(p.score[k]!==q.score[k])return p.score[k]-q.score[k];return 0;});
+        for(const cand of cands){
+          cand.sh.cells.forEach(function(c){occ[polyKey(cand.x+c.x,cand.y+c.y)]=1;});
+          placed[i]=cand;
+          dfs(i+1,waste+cand.sh.w*cand.sh.h-cats[i].ids.length);
+          cand.sh.cells.forEach(function(c){delete occ[polyKey(cand.x+c.x,cand.y+c.y)];});
+          if(budget.nodes>120000)return false;
+        }
+        return false;
+      };
+      dfs(0,0);
+      if(best){
+        const out={};
+        cats.forEach(function(cat,i){cat.ids.forEach(function(id,j){
+          const c=best[i].sh.cells[j];
+          out[id]={x:best[i].x+c.x,y:best[i].y+c.y};});});
+        return out;
+      }
+    }
+    // fallback: sequential row-fill (never overlaps, always connected)
     const occ={}, out={};
     cats.forEach(function(cat){
-      let best=null;
-      for(let w=1;w<=Math.min(n,cat.ids.length);w++){
-        const h=Math.ceil(cat.ids.length/w); let placed=null;
-        for(let y=0;y<500&&!placed;y++)for(let x=0;x+w<=n;x++){
-          let free=true;
-          for(let dy=0;dy<h&&free;dy++)for(let dx=0;dx<w;dx++)if(occ[polyKey(x+dx,y+dy)])free=false;
-          if(free){placed={x:x,y:y};break;}
+      const sh=shapeSets[cats.indexOf(cat)][0]; let done=false;
+      for(let y=0;y<500&&!done;y++)for(let x=0;x+sh.w<=n&&!done;x++){
+        if(sh.cells.every(function(c){return !occ[polyKey(x+c.x,y+c.y)];})){
+          cat.ids.forEach(function(id,j){const c=sh.cells[j];
+            out[id]={x:x+c.x,y:y+c.y};occ[polyKey(x+c.x,y+c.y)]=1;});
+          done=true;
         }
-        const score=[placed.y+h, w*h-cat.ids.length, Math.abs(w-(cat.cols||w)), -w];
-        if(!best||score[0]<best.score[0]||(score[0]===best.score[0]&&(score[1]<best.score[1]||(score[1]===best.score[1]&&score[2]<best.score[2]))))best={w:w,h:h,placed:placed,score:score};
       }
-      cat.ids.forEach(function(id,i){
-        const cx=best.placed.x+(i%best.w), cy=best.placed.y+Math.floor(i/best.w);
-        out[id]={x:cx,y:cy}; occ[polyKey(cx,cy)]=1;
-      });
     });
     return out;
   }
@@ -8973,7 +9042,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       return getTodayHabitsForCategory(cat.id).length;
     }));
     let gridHtml = '<div class="today-arrange-bar">' +
-      (todayArrangeMode ? '<span class="arrange-hint">Hold-drag tiles / category chips · face-contact only</span><span class="daily-strip-hint">Squares</span>' + squaresAcrossHtml() +
+      (todayArrangeMode ? '<span class="arrange-hint">Hold-drag tiles / category headers · face-contact only</span><span class="daily-strip-hint">Squares</span>' + squaresAcrossHtml() +
         '<button type="button" data-today-arrange-reset="1">Reset</button>' : "") +
       '<button type="button" data-today-arrange="1" class="' + (todayArrangeMode ? "arrange-on" : "") +
       '" aria-pressed="' + (todayArrangeMode ? "true" : "false") + '">⇅ ' + (todayArrangeMode ? "Done" : "Arrange") + "</button></div>";
@@ -9006,14 +9075,18 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         return isCellFilled(h,getCellValue(cellKey(h.id,parts.y,parts.m,parts.d)));}).length;
       const catTotal=cat.habits.filter(function(h){return !isNaDay(h,parts.y,parts.m,parts.d);}).length;
       const first=cells.slice().sort(function(a,b2){return a.y-b2.y||a.x-b2.x;})[0];
+      // v120: header strip inside the boundary, spanning the contiguous top run;
+      // tiles under it reserve the header zone (poly-headrow) so nothing overlaps.
+      let run=0; if(first)while(occCat[polyKey(first.x+run,first.y)]===catKey)run++;
+      const headCells={}; for(let ri=0;ri<run;ri++)headCells[polyKey(first.x+ri,first.y)]=1;
       if(first)gridHtml+='<div class="poly-cat-head" data-cat-drag="'+escapeHtml(cat.id)+
-        '" data-cat-section="'+escapeHtml(cat.id)+'" style="left:'+(first.x*100/n)+'%;top:'+
-        (first.y*100/Math.max(1,rows))+'%"><button type="button" class="today-cat-toggle" data-today-cat-toggle="'+
-        escapeHtml(cat.id)+'" aria-expanded="true"><span class="today-cat-chip'+fitLabelClass(cat.label,14,1)+'" style="background:'+accent+'">'+
+        '" data-cat-section="'+escapeHtml(cat.id)+'" data-head-run="'+run+'" style="left:calc('+(first.x*100/n)+'% + 3px);top:calc('+
+        (first.y*100/Math.max(1,rows))+'% + 3px);width:calc('+(run*100/n)+'% - 6px);background:'+accent+'2e"><button type="button" class="today-cat-toggle" data-today-cat-toggle="'+
+        escapeHtml(cat.id)+'" aria-expanded="true"><span class="today-cat-chip'+fitLabelClass(cat.label,run>1?14:7,1)+'" style="background:'+accent+'">'+
         escapeHtml(cat.label)+'</span></button><span class="poly-cat-count">'+logged+"/"+catTotal+"</span></div>";
       cat.habits.forEach(function(habit){
         const c=byId[habit.id]; if(!c)return;
-        let tile=renderTodayTileHtml(habit,parts,viewingToday," poly-tile","");
+        let tile=renderTodayTileHtml(habit,parts,viewingToday," poly-tile"+(headCells[polyKey(c.x,c.y)]?" poly-headrow":""),"");
         tile=tile.replace('data-habit-card="'+escapeHtml(habit.id)+'"',
           'data-habit-card="'+escapeHtml(habit.id)+'" data-poly-x="'+c.x+'" data-poly-y="'+c.y+
           '" style="left:'+(c.x*100/n)+'%;top:'+(c.y*100/Math.max(1,rows))+'%;width:'+(100/n)+
@@ -13456,6 +13529,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         monthLabelWidth: sanitizeMonthLabelWidth(p.monthLabelWidth),
         squaresAcross: (!p.squaresV117Migrated && sanitizeSquaresAcross(p.squaresAcross) === 6) ? 7 : sanitizeSquaresAcross(p.squaresAcross),
         squaresV117Migrated: true,
+        squaresV120Migrated: !!p.squaresV120Migrated,
         bento: p.bento && typeof p.bento === "object" ? p.bento : null,
         migratedStepsDefault: !!p.migratedStepsDefault,
       };
@@ -13479,6 +13553,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         monthLabelWidth: typeof p.monthLabelWidth === "number" ? sanitizeMonthLabelWidth(p.monthLabelWidth) : sanitizeMonthLabelWidth(state.monthLabelWidth),
         squaresAcross: p.squaresAcross != null ? sanitizeSquaresAcross(p.squaresAcross) : squaresAcross(),
         squaresV117Migrated: true,
+        squaresV120Migrated: true,
         bento: p.bento && typeof p.bento === "object" ? p.bento : state.bento,
         migratedStepsDefault: state.migratedStepsDefault,
       };

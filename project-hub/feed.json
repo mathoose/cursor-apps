@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-15",
+   "title": "Habit Journal v120: category blocks, complementary packing, 5-across",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v120",
+   "summary": "Category divisions restored as outlined blocks with the header strip inside the boundary (no floating chip over Coffee/KB-Abs crunch labels); complementary shape packing (Fitness 7 L + Health 1 fill a 2x4, Food/Fitness/Health/Media fill 3x5); 5-column default migrated once; reserved tile zones (header/star-in-label/step/x/value/flames/label) with bounding-box overlap tests at 320/390; hold-drag categories and squares, face-contact rule retained.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "☀️"
+  },
+  {
+   "date": "2026-12-15",
    "title": "Printer v24: online shared queue for grokbot",
    "project": "printer-live",
    "tags": [

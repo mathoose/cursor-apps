@@ -6,8 +6,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 assert.ok(!html.includes("yday"), "no yday");
 // v119: "Nd ago" only as Best-days table column, never tile recency
 assert.ok(html.includes("Days ago") && html.includes("d ago"), "best-days days-ago column");
-assert.ok(html.includes("build: habit-journal-v119"));
-assert.ok(html.includes('"v119 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v120"));
+assert.ok(html.includes('"v120 · Dec 15, 2026"'));
 assert.ok(html.includes("tile-meta-days"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -88,7 +88,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 5, "5 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "bento", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v119"));
+assert.ok(html.includes("build: habit-journal-v120"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -123,7 +123,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v119") && html.includes('"v119 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v120") && html.includes('"v120 · Dec 15, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 { const ml = html.slice(html.indexOf("function renderMonthHabitLabelHtml"), html.indexOf("function renderMonthHiddenRowHtml"));
   assert.ok(!ml.includes('">Hide</button>'), "no Hide text button in month label"); }
@@ -162,7 +162,7 @@ console.log("habit-journal v98 smoke ok");
 
 // v99: month labels flush/opaque/square, alternating category shades, no peek
 
-assert.ok(html.includes("build: habit-journal-v119") && html.includes('"v119 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v120") && html.includes('"v120 · Dec 15, 2026"'));
 assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
 assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
@@ -181,7 +181,7 @@ for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + 
 console.log("habit-journal v99 smoke ok");
 
 // v101 GitHub-style grids
-assert.ok(html.includes("build: habit-journal-v119"));
+assert.ok(html.includes("build: habit-journal-v120"));
 assert.ok(!html.includes("#ff1a1a") && !html.includes("YEAR_HEAT_COLORS"), "no red heat scale");
 assert.ok(html.includes("grid-template-columns:26px repeat(31,minmax(0,1fr))"), "year 12x31 fits width");
 assert.ok(html.includes('labelW + "px repeat(" + dim + ",34px)"'), "v110 month label width + 34px day columns");
@@ -308,7 +308,7 @@ console.log("habit-journal smoke ok");
 }
 
 // v104 Month fix + press-hold N/A
-assert.ok(html.includes("build: habit-journal-v119") && html.includes('"v119 · Dec 15, 2026"'));
+assert.ok(html.includes("build: habit-journal-v120") && html.includes('"v120 · Dec 15, 2026"'));
 assert.ok(!html.includes("renderMonthAddBarHtml") && !html.includes("monthNewHabitName"), "no add form on Month");
 assert.ok(!html.includes("Hold ≡ to drag habits"), "no long help paragraph on Month");
 assert.ok(!html.includes("month-hint-row\"><p"), "v114 hint row out of Month");
@@ -623,7 +623,7 @@ assert.ok(html.includes("overwrite(s)") && html.includes("STEPS_IMPORT_UNDO_KEY"
 console.log("habit-journal v107 smoke ok");
 
 // v108 expanded full sheet, bright chips/meta, cog defaults, stats + yearly grid
-assert.ok(html.includes("build: habit-journal-v119") && html.includes('"v119 · Dec 15, 2026"'), "v110 signals");
+assert.ok(html.includes("build: habit-journal-v120") && html.includes('"v120 · Dec 15, 2026"'), "v110 signals");
 assert.ok(html.includes("body.layout-modern .bento-chip{color:#f4f5f8;background:#2a2f3f"), "dark chip text bright");
 assert.ok(html.includes(".bento-chip.is-on{background:#ffd34d;color:#111827"), "on chip dark on yellow");
 assert.ok(html.includes("body.layout-modern .bento-meta{color:#d6dbe8}"), "avg meta bright");
@@ -740,7 +740,7 @@ console.log("habit-journal v110 smoke ok");
   assert.ok(html.includes("monthCellTextColor(habit, value, y, m, d)"), "contrast color by heat luminance");
   const labelFn = html.slice(html.indexOf("function renderMonthHabitLabelHtml"), html.indexOf("function renderMonthHiddenRowHtml"));
   assert.ok(!labelFn.includes("👁️") && !labelFn.includes("⛶") && !labelFn.includes("data-hide"), "v110 eye/box gone in live label code");
-  assert.ok(html.includes("habit-journal-v119") && html.includes('"v119 · Dec 15, 2026"'), "version signals v112");
+  assert.ok(html.includes("habit-journal-v120") && html.includes('"v120 · Dec 15, 2026"'), "version signals v112");
 }
 console.log("habit-journal v111 smoke ok");
 
@@ -770,7 +770,7 @@ console.log("habit-journal v112 smoke ok");
   const hi = html.indexOf('class="poly-cat-head"'); const head = html.slice(hi, hi+700);
   for (const g of ["▾","▸","▼","▶","▽"]) assert.ok(!head.includes(g), "no caret glyph "+g+" in Today category header");
   assert.ok(html.includes("#panelToday .cat-caret,#panelToday .today-cat-caret{display:none!important}"), "caret CSS belt");
-  assert.ok(html.includes("fitLabelClass(cat.label,14,1)"), "category chip shrink-before-ellipsis");
+  assert.ok(html.includes("fitLabelClass(cat.label,run>1?14:7,1)"), "category chip shrink-before-ellipsis");
   assert.ok(html.includes("fitLabelClass(habit.name, charsPerLine, 2)"), "Month label shrink-before-ellipsis");
   for (const c of ["fit-shrink-1","fit-shrink-2","fit-shrink-3"]) assert.ok(html.includes(c), c);
   const fs0 = html.indexOf("function fitLabelClass"); const fit = new Function(html.slice(fs0, html.indexOf("\n  }", fs0)+4) + "; return fitLabelClass;")();
@@ -814,7 +814,7 @@ console.log("habit-journal v114 smoke ok");
 // v115 squares-across 5|6, fractional no-overflow geometry
 {
   assert.ok(html.includes("function sanitizeSquaresAcross"), "sanitize squares");
-  assert.ok(html.includes("squaresAcross: 7"), "default 7 smaller");
+  assert.ok(html.includes("squaresAcross: 5"), "v120 default 5-column screen");
   assert.ok(html.includes('data-squares-across'), "setting buttons");
   assert.ok(html.includes("Today squares"), "settings section");
   assert.ok(html.includes("Squares</span>' + squaresAcrossHtml()"), "arrange setting");
@@ -879,7 +879,10 @@ assert.ok(!html.includes("data-cat-resize"), "resize handle gone");
     {cols:1,ids:["w"]},{cols:4,ids:["m1","m2","m3","m4"]}],5);
   const cells=Object.values(packed);
   assert.equal(new Set(cells.map(c=>c.x+","+c.y)).size,15,"pack no overlap");
-  assert.ok(Math.max(...cells.map(c=>c.y))<=3,"pack tight rows "+JSON.stringify(packed));
+  assert.equal(Math.max(...cells.map(c=>c.y)),2,"complementary pack fills 3 rows x 5, no empty column "+JSON.stringify(packed));
+  { const u=["d","e","f","g","h","i","j","w"].map(id=>packed[id]);
+    assert.equal(Math.max(...u.map(c=>c.x))-Math.min(...u.map(c=>c.x))+1,4,"Fitness7+Health1 span 4 cols");
+    assert.equal(Math.max(...u.map(c=>c.y))-Math.min(...u.map(c=>c.y))+1,2,"Fitness7+Health1 fit 2x4 grid"); }
   assert.ok(polyConnected(["m1","m2","m3","m4"].map(id=>packed[id])),"media connected");
 }
 console.log("habit-journal v116 smoke ok");
@@ -1041,7 +1044,13 @@ console.log("habit-journal v119 smoke ok");
     assert.equal(tiles.length,15,"all tiles poly");
     const coords=tiles.map(t=>t.dataset.polyX+","+t.dataset.polyY);
     assert.equal(new Set(coords).size,15,"no overlap coords");
-    assert.ok(Math.max(...tiles.map(t=>+t.dataset.polyY))<=3,"tight rows, no trailing stretch");
+    assert.equal(Math.max(...tiles.map(t=>+t.dataset.polyY)),2,"complementary 3x5, no empty column/stretch");
+    assert.equal(document.getElementById("panelToday").dataset.squares,"5","5-across default/migrated");
+    const heads=[...document.querySelectorAll(".poly-cat-head")];
+    assert.equal(heads.length,4,"category header per block");
+    for(const h of heads){assert.ok(h.style.top.includes("+ 3px"),"header inside boundary, not floating: "+h.style.top);
+      assert.ok(h.style.width.includes("% - 6px"),"header spans top run inside boundary");}
+    assert.equal(document.querySelectorAll(".poly-headrow").length,10,"headrow tiles reserve header zone (Food1+Fitness4+Health1+Media4)");
     assert.equal(document.querySelectorAll('[data-cat-cell="health"]').length,1,"Health outline 1 cell tight");
     assert.equal(document.querySelectorAll(".cat-cell").length,15,"outline per occupied cell only");
     // arrange + drag Weight to a face-adjacent empty fitness cell / invalid far cell
@@ -1050,12 +1059,12 @@ console.log("habit-journal v119 smoke ok");
     grid.getBoundingClientRect=()=>({left:0,top:0,width:500,height:400,right:500,bottom:400});
     const items=JSON.parse(grid.getAttribute("data-poly-items"));
     const occ=new Set(items.map(i=>i.x+","+i.y));
-    const fit=items.filter(i=>i.cat==="fitness");
+    const fit=items; // full 3x5 pack: empty cells are the row below, face-adjacent to Food/Media
     let target=null;
     for(const f of fit)for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){
       const x=f.x+dx,y=f.y+dy;
       if(x>=0&&x<5&&y>=0&&!occ.has(x+","+y)&&!target)target={x,y};}
-    assert.ok(target,"empty face-adjacent fitness cell exists "+JSON.stringify(items));
+    assert.ok(target,"empty face-adjacent cell exists "+JSON.stringify(items));
     const drag=(id,tx,ty)=>{
       const el=document.querySelector(`[data-habit-card="${id}"]`);
       const opts={bubbles:true,button:0,clientX:10,clientY:10};
@@ -1067,10 +1076,10 @@ console.log("habit-journal v119 smoke ok");
       document.dispatchEvent(new dom.window.MouseEvent("pointerup",
         {bubbles:true,clientX:tx*100+50,clientY:ty*100+50}));
       return valid;};
-    assert.equal(drag("steps",4,9),"0","far diagonal/gap ghost red invalid");
+    assert.equal(drag("steps",0,0),"0","occupied-cell ghost red invalid");
     await tick();
     let saved=JSON.parse(dom.window.localStorage.getItem("habit-journal-v2"));
-    assert.notDeepEqual(saved.todayLayout.tiles.steps,{x:4,y:4},"invalid drop not persisted");
+    assert.notDeepEqual(saved.todayLayout.tiles.steps,{x:0,y:0},"invalid drop not persisted");
     document.querySelector("[data-today-arrange]")?.click; // still arranging after rerender
     const grid2=document.querySelector(".today-grid.poly.arranging");
     if(grid2)grid2.getBoundingClientRect=()=>({left:0,top:0,width:500,height:400,right:500,bottom:400});
@@ -1078,8 +1087,57 @@ console.log("habit-journal v119 smoke ok");
     await tick();
     saved=JSON.parse(dom.window.localStorage.getItem("habit-journal-v2"));
     assert.deepEqual(saved.todayLayout.tiles.weight,target,"valid drop persisted coords");
-    assert.equal(saved.habits.find(h=>h.id==="weight").category,"fitness","cross-category drop changes category");
+    assert.equal(saved.habits.find(h=>h.id==="weight").category,items.find(i=>Math.abs(i.x-target.x)+Math.abs(i.y-target.y)===1).cat,"cross-category drop changes category to face-neighbor");
     dom.window.close(); console.log("habit-journal v119 DOM ok");
   }
 }
 console.log("habit-journal v119 smoke ok");
+
+// v120: mandatory text/asset overlap check — bounding boxes at 320/390, 5-across.
+// Zones mirror the CSS constants asserted below; header inside boundary, never over
+// the label of the tile above (Coffee/FITNESS, KB-Abs crunch/MEDIA regressions).
+{
+  for (const css of [".poly-cat-head{position:absolute;z-index:4;height:15px",
+    ".poly-tile.poly-headrow .cell{padding-top:20px!important}",
+    ".poly-tile .cell .tile-meta{bottom:17px", ".poly-tile .today-tile-name{position:absolute;left:3px;right:3px;bottom:1px;height:16px",
+    ".poly-tile .cell .tile-star{display:none}", "squaresV120Migrated"])
+    assert.ok(html.includes(css), "v120 zone CSS " + css);
+  assert.ok(!html.includes("translate(2px,-55%)"), "no floating chip over neighbor label");
+  assert.ok(html.includes("if (!p.squaresV120Migrated) { s.squaresAcross = 5;"), "migrate once to 5 + repack");
+  const backup = fs.readFileSync(new URL("../../apps-backup.js", import.meta.url), "utf8");
+  assert.ok(backup.includes("squaresV120Migrated"), "all-apps backup carries v120 flag");
+  const overlap = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
+  for (const W of [320, 390]) {
+    const U = (W - 12) / 5;                       // tile unit at 5 across
+    const tileUnit = (W - 12 - 12) / 5 - 10;      // --tile-unit at 5
+    for (const headrow of [true, false]) {
+      const valueH = tileUnit * 0.2, valueW = Math.min(U - 6 - 30, 6 * valueH * 0.62);
+      const contentTop = 3 + (headrow ? 20 : 12), contentBot = U - 3 - 27;
+      const zones = {
+        header: headrow ? { x: 3, y: 3, w: U - 6, h: 15 } : null,
+        step: { x: U - 14, y: 3 + (headrow ? 18 : 2), w: 11, h: 9 },
+        hideX: { x: U - 17, y: headrow ? 18 : 1, w: 14, h: 14 },
+        value: { x: (U - valueW) / 2, y: (contentTop + contentBot - valueH) / 2, w: valueW, h: valueH },
+        flames: { x: 5, y: U - 3 - 17 - 9, w: U - 10, h: 9 },
+        label: { x: 3, y: U - 17, w: U - 6, h: 16 },
+      };
+      const names = Object.keys(zones).filter(k => zones[k]);
+      for (const k of names) {
+        const z = zones[k];
+        assert.ok(z.x >= 0 && z.y >= 0 && z.x + z.w <= U + 0.01 && z.y + z.h <= U + 0.01,
+          `${k} inside tile at ${W}px headrow=${headrow} ${JSON.stringify(z)} U=${U}`);
+      }
+      for (let i = 0; i < names.length; i++) for (let j = i + 1; j < names.length; j++) {
+        if (names[i] === "step" && names[j] === "hideX") continue; // step counters never get x; yes/no never step
+        assert.ok(!overlap(zones[names[i]], zones[names[j]]),
+          `${names[i]} vs ${names[j]} overlap at ${W}px headrow=${headrow}`);
+      }
+      // header of tile below vs label of tile above: header y>=3 inside own tile
+      if (headrow) assert.ok(zones.header.y >= 0 && zones.label.y + zones.label.h <= U, "header/label stack tight " + W);
+    }
+    // run-1 header: chip + count fit one column (HEALTH 0/1)
+    const chip = 6 * 7.5 * 0.62 + 4, count = 3 * 7 * 0.62 + 4;
+    assert.ok(chip + count + 2 + 4 <= U - 6, `HEALTH chip+count fit 1 col at ${W}px (${(chip+count+6).toFixed(1)} <= ${(U-6).toFixed(1)})`);
+  }
+}
+console.log("habit-journal v120 smoke ok");
