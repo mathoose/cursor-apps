@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-16",
+      "title": "Habit Journal v139: example category borders + locked layout",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v139",
+      "summary": "Categories match Mattheus's example: thick 3.5px fully-visible full-color border, ~18px rounded corners including the concave notch, generous inner padding with tiles inset from the border, chip+count inside top-left, dark tint fill, clear gap between adjacent borders (5 columns kept, alignment/pitch/width-drag/style editor unchanged). Layout is locked: hiding or closing an item leaves its cell blank and categories/items never move or repack - only Arrange changes layout.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "svg:habit-journal"
+    },
+    {
+      "date": "2026-12-16",
       "title": "Habit Journal v138: category borders fully visible, tighter rows",
       "project": "habit-journal",
       "tags": [
