@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v126 -->
+  <!-- build: habit-journal-v127 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -4114,6 +4114,30 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .daily-strip-tile .today-tile-label,#panelBento .daily-strip-tile .today-tile-label{font-size:.5rem;overflow-wrap:anywhere}
 #panelToday .daily-strip-tile .today-hide-btn.today-hide-yesno,#panelBento .daily-strip-tile .today-hide-btn.today-hide-yesno{top:2px!important;right:2px!important}
 #panelToday .today-tile,#panelBento .today-tile{max-width:var(--tile-unit);min-width:0}
+
+/* v127: one category color everywhere. Richer solid bubbles (daily + grid),
+   habit names below the grid squares, logged neighbors fuse including the gaps. */
+.panel-version-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:4px 0 8px;flex-wrap:wrap}
+.panel-version-row .panel-version{margin:0!important;padding:0!important;opacity:.72}
+.panel-version-export{pointer-events:auto;min-height:32px;padding:4px 12px!important;font-size:.75rem;font-weight:800;border:1.5px solid #5b4ad4;background:#7c6af5;color:#fff;cursor:pointer}
+#panelToday .daily-strip,#panelBento .daily-strip{box-shadow:none;background:transparent}
+#panelToday .cat-cell,#panelToday .daily-cat-bubble,#panelBento .daily-cat-bubble,
+#panelToday .poly-cat-head{background-image:none}
+#panelToday .today-cat-chip,#panelBento .today-cat-chip{border:1.5px solid rgba(17,24,39,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);color:#111827}
+#panelToday .today-grid.poly{aspect-ratio:auto}
+#panelToday .poly-tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:1px;padding:2px 3px 1px!important;max-width:none!important}
+#panelToday .poly-tile.poly-headrow{padding-top:19px!important}
+#panelToday .poly-tile .today-cell-wrap{width:100%;height:auto;flex:1 1 auto;min-height:0;aspect-ratio:auto}
+#panelToday .poly-tile .cell{padding:2px!important}
+#panelToday .poly-tile.poly-headrow .cell{padding-top:2px!important}
+#panelToday .poly-tile .today-tile-name{position:static;left:auto;right:auto;bottom:auto;height:16px;max-height:16px;flex:0 0 16px;width:100%;padding:0!important;background:transparent;border-radius:0;line-height:1.05}
+#panelToday .poly-tile .today-tile-label{font-size:.48rem;min-height:0;height:16px;max-height:16px;line-height:1.05}
+#panelToday .poly-tile .cell .tile-meta{bottom:2px;left:1px;right:1px}
+#panelToday .poly-tile .cell .tile-step,#panelToday .poly-tile.poly-headrow .cell .tile-step{top:2px;right:2px}
+#panelToday .poly-tile .today-hide-btn.today-hide-yesno,#panelToday .poly-tile.poly-headrow .today-hide-btn.today-hide-yesno{top:1px;right:1px}
+#panelToday .poly-tile .today-tile-label,#panelToday .poly-tile .today-tile-tag,
+#panelToday .daily-strip-tile .today-tile-label,#panelToday .daily-strip-tile .today-tile-tag,
+#panelBento .daily-strip-tile .today-tile-label,#panelBento .daily-strip-tile .today-tile-tag{color:#1a1408}
 </style>
 </head>
 <body class="habit-journal">
@@ -4432,7 +4456,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v126 · Dec 16, 2026";
+  let habitJournalVersionText = "v127 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -7439,6 +7463,34 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return style;
   }
 
+  // v127: Today squares use their category color (border + fill). A logged tap
+  // is the solid accent — the same color for every square in that category.
+  function isCategorySolid(habit, value) {
+    if (!habit || value == null || isNaValue(value)) return false;
+    if (habit.type === "yesno") return value >= 1 && value !== YESNO_PROGRESS;
+    if (habit.type === "number") return typeof value === "number";
+    return value > 0;
+  }
+  function catFieldColor(accent) { return shadeToward(accent, 0.72, layoutMode === "modern"); }
+  function catGapColor(accent) { return accent; }
+  function todayCategorySquareStyle(habit, value, y, m, d) {
+    const accent = habitAccentColor(habit);
+    if ((habit.type === "yesno" && y != null && isDayExcluded(habit, y, m, d)) || isNaValue(value)) {
+      return cellStyle(habit, value, y, m, d);
+    }
+    if (habit.type === "yesno" && value === YESNO_PROGRESS) {
+      return "background:#c9a227;color:#1a1408;border:2px solid #c9a227";
+    }
+    if (habit.type === "yesno" && value === 0) {
+      return "background:#fb7185;color:#fff;border:2px solid #fb7185";
+    }
+    if (isCategorySolid(habit, value)) {
+      return "background:" + accent + ";color:#fff;border:2px solid " + accent;
+    }
+    const wash = shadeToward(accent, 0.84, layoutMode === "modern");
+    return "background:" + wash + ";color:#1a1408;border:2px solid " + wash;
+  }
+
   function formatCounterDisplay(value) {
     const n = Number(value);
     if (!isFinite(n)) return "0";
@@ -7602,7 +7654,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   function renderVersionFooterHtml() {
     const text = getAppVersionDisplayText();
     if (!text) return "";
-    return '<p class="panel-version" aria-label="App version">' + escapeHtml(text) + "</p>";
+    return '<div class="panel-version-row"><p class="panel-version" aria-label="App version">' + escapeHtml(text) +
+      '</p><button type="button" class="panel-version-export" data-hj-export="1" aria-label="Export Habit Journal backup">Export</button></div>';
   }
 
   function loadHabitJournalVersion() {}
@@ -8812,7 +8865,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       counterAttr +
       timeAttr +
       ' style="' +
-      cellStyle(habit, value, y, m, d) +
+      todayCategorySquareStyle(habit, value, y, m, d) +
       '" aria-label="' +
       escapeHtml(habit.name) +
       " " +
@@ -9000,7 +9053,6 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       e.preventDefault(); e.stopPropagation();
       const n = squaresAcross(), rect = grid.getBoundingClientRect();
       const rows = parseInt(grid.getAttribute("data-rows"),10)||1;
-      const unit = rect.width / n;
       const items = JSON.parse(grid.getAttribute("data-poly-items")||"[]");
       const catId = head ? String(head.getAttribute("data-cat-drag")).toLowerCase() : null;
       const habitId = tile && !head ? tile.getAttribute("data-habit-card") : null;
@@ -9012,8 +9064,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       if(tile&&!head)tile.classList.add("poly-drag-src");
       let cur=null, valid=false, targetCat=null;
       function cellAt(ev){
-        return {x:Math.floor((ev.clientX-rect.left)/unit),
-                y:Math.min(rows,Math.floor((ev.clientY-rect.top)/unit))};
+        const colW = rect.width / n;
+        const rowH = rect.height / Math.max(1, rows);
+        return {x:Math.floor((ev.clientX-rect.left)/colW),
+                y:Math.min(rows,Math.floor((ev.clientY-rect.top)/rowH))};
       }
       function onMove(ev){
         ev.preventDefault();
@@ -9262,7 +9316,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         const dailyCols=Math.max(1,seg.habits.length);
         html += '<div class="daily-cat-bubble" data-daily-cat="'+escapeHtml(cat.id)+
           '" data-cat-variant="'+cst.variant+'" data-cat-accent="'+cst.accent+'" data-daily-cols="'+dailyCols+
-          '" style="--daily-cols:'+dailyCols+';width:calc('+dailyCols+' * var(--tile-unit) + '+(dailyCols-1)*3+'px + 10px);background-color:'+cst.accent+'1f;border:'+cst.width+'px '+cst.border+' '+cst.accent+'99;box-shadow:inset 0 0 0 1px '+cst.accent+'55">' +
+          '" style="--daily-cols:'+dailyCols+';width:calc('+dailyCols+' * var(--tile-unit) + '+(dailyCols-1)*3+'px + 10px);background-color:'+catFieldColor(cst.accent)+';border:2px solid '+cst.accent+'">' +
           '<div class="daily-cat-head"><span class="today-cat-chip" style="background:'+cst.accent+'">'+
           escapeHtml(cat.label)+'</span><span class="daily-cat-count">'+segLogged+"/"+segTotal+"</span></div>" +
           '<div class="daily-cat-tiles">';
@@ -9306,19 +9360,21 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const rows=items.length?Math.max.apply(null,items.map(function(i){return i.y;}))+1:0;
     const byId={}; items.forEach(function(i){byId[i.id]=i;});
     const occCat={}; items.forEach(function(i){occCat[polyKey(i.x,i.y)]=i.cat;});
+    const rowCount=Math.max(1,rows);
     gridHtml += '<div class="today-grid poly' + (todayArrangeMode ? " arranging" : "") +
       '" data-rows="'+rows+'" data-poly-items=\''+escapeHtml(JSON.stringify(items.map(function(i){
-        return {id:i.id,cat:i.cat,x:i.x,y:i.y};})))+'\' style="aspect-ratio:'+n+'/'+Math.max(1,rows)+
-      ';background-size:calc(100%/'+n+') calc(100%/'+Math.max(1,rows)+')">';
+        return {id:i.id,cat:i.cat,x:i.x,y:i.y};})))+'\' style="height:calc('+rowCount+' * (100cqw / var(--squares) + 20px));aspect-ratio:auto;background-size:calc(100%/'+n+') calc(100%/'+rowCount+')">';
     openCats.forEach(function(cat){
       const cst=catStyles[String(cat.id).toLowerCase()]||{accent:categoryAccentColor(cat.id),variant:0,border:"solid",width:2,bgAlpha:"14",headAlpha:"2e"};
       const accent=cst.accent, catKey=String(cat.id).toLowerCase();
       const cells=cat.habits.map(function(h){return byId[h.id];}).filter(Boolean);
+      const edge="2px solid "+accent;
       cells.forEach(function(c){
-        const b=function(dx,dy){return occCat[polyKey(c.x+dx,c.y+dy)]===catKey?"0":cst.width+"px "+cst.border+" "+accent+"99";};
-        gridHtml+='<div class="cat-cell" data-cat-bubble="1" data-cat-cell="'+escapeHtml(cat.id)+'" data-cat-variant="'+cst.variant+'" data-cat-accent="'+accent+'" style="left:'+(c.x*100/n)+
-          '%;top:'+(c.y*100/Math.max(1,rows))+'%;width:'+(100/n)+'%;height:'+(100/Math.max(1,rows))+
-          '%;background-color:'+accent+'38;border-top:'+b(0,-1)+';border-bottom:'+b(0,1)+
+        const solid=isCategorySolid(c.habit,getCellValue(cellKey(c.habit.id,parts.y,parts.m,parts.d)));
+        const b=function(dx,dy){return occCat[polyKey(c.x+dx,c.y+dy)]===catKey?"0":edge;};
+        gridHtml+='<div class="cat-cell" data-cat-bubble="1" data-cat-cell="'+escapeHtml(cat.id)+'" data-cat-variant="'+cst.variant+'" data-cat-accent="'+accent+'" data-cat-solid="'+(solid?"1":"0")+'" style="left:'+(c.x*100/n)+
+          '%;top:'+(c.y*100/rowCount)+'%;width:'+(100/n)+'%;height:'+(100/rowCount)+
+          '%;background-color:'+(solid?catGapColor(accent):catFieldColor(accent))+';border-top:'+b(0,-1)+';border-bottom:'+b(0,1)+
           ';border-left:'+b(-1,0)+';border-right:'+b(1,0)+'"></div>';
       });
       const logged=cat.habits.filter(function(h){
@@ -9331,16 +9387,17 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       const headCells={}; for(let ri=0;ri<run;ri++)headCells[polyKey(first.x+ri,first.y)]=1;
       if(first)gridHtml+='<div class="poly-cat-head" data-cat-drag="'+escapeHtml(cat.id)+
         '" data-cat-section="'+escapeHtml(cat.id)+'" data-cat-variant="'+cst.variant+'" data-head-run="'+run+'" style="left:calc('+(first.x*100/n)+'% + 3px);top:calc('+
-        (first.y*100/Math.max(1,rows))+'% + 3px);width:calc('+(run*100/n)+'% - 6px);background:'+accent+cst.headAlpha+'"><button type="button" class="today-cat-toggle" data-today-cat-toggle="'+
+        (first.y*100/rowCount)+'% + 3px);width:calc('+(run*100/n)+'% - 6px);background:'+catFieldColor(accent)+'"><button type="button" class="today-cat-toggle" data-today-cat-toggle="'+
         escapeHtml(cat.id)+'" aria-expanded="true"><span class="today-cat-chip'+fitLabelClass(cat.label,run>1?14:7,1)+'" style="background:'+accent+'">'+
         escapeHtml(cat.label)+'</span></button><span class="poly-cat-count">'+logged+"/"+catTotal+"</span></div>";
       cat.habits.forEach(function(habit){
         const c=byId[habit.id]; if(!c)return;
-        let tile=renderTodayTileHtml(habit,parts,viewingToday," poly-tile"+(headCells[polyKey(c.x,c.y)]?" poly-headrow":""),accent);
+        const solidTile=isCategorySolid(habit,getCellValue(cellKey(habit.id,parts.y,parts.m,parts.d)));
+        let tile=renderTodayTileHtml(habit,parts,viewingToday," poly-tile"+(headCells[polyKey(c.x,c.y)]?" poly-headrow":"")+(solidTile?" is-solid":""),accent);
         tile=tile.replace('data-habit-card="'+escapeHtml(habit.id)+'"',
           'data-habit-card="'+escapeHtml(habit.id)+'" data-poly-x="'+c.x+'" data-poly-y="'+c.y+
-          '" style="left:'+(c.x*100/n)+'%;top:'+(c.y*100/Math.max(1,rows))+'%;width:'+(100/n)+
-          '%;height:'+(100/Math.max(1,rows))+'%"');
+          '" style="left:'+(c.x*100/n)+'%;top:'+(c.y*100/rowCount)+'%;width:'+(100/n)+
+          '%;height:'+(100/rowCount)+'%"');
         gridHtml+=tile;
       });
     });
@@ -14198,6 +14255,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const panelIds = { today: "panelToday", bento: "panelBento", month: "panelMonth", stats: "panelGraphs", log: "panelLog" };
 
   document.addEventListener("click", function (e) {
+    const exp = e.target.closest("[data-hj-export]");
+    if (exp) { e.preventDefault(); exportHabitBackup(); return; }
     const btn = e.target.closest("[data-mode-action]");
     if (!btn) return;
     setEraserMode(btn.getAttribute("data-mode-action") === "eraser");
