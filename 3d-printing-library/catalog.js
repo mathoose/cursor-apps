@@ -23,6 +23,73 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        "id": "gridfinity-p1p-4bins",
+        "title": "Gridfinity bins for the P1P: two 3x3 and two 2x3, 30 mm",
+        "blurb": "Four standard Gridfinity bins, all 30 mm tall: two 3x3 (125.5 x 125.5 mm) and two 2x3 (83.5 x 125.5 mm). One 3x3 and one 2x3 have a single full-height divider across the middle of the 3-unit side, making two compartments. No brim. P1P layout: the two 3x3 bins on the left, the two 2x3 bins on the right, divided bins on the bottom row. Sliced for the P1P only, 0.20 mm PLA, lightning 8%: 4h 17m, 196.6 g. Not sent to the printer and not started; waiting for approval. Nothing on Drive.",
+        "added": "2026-12-16T07:50:00-05:00",
+        "updated": "2026-12-16T07:50:00-05:00",
+        "thumb": "box",
+        "image": "prints/gridfinity-p1p-4bins/thumb.jpg",
+        "links": {},
+        "files": [],
+        "gallery": [
+          {
+            "src": "prints/gridfinity-p1p-4bins/p1p-layout.jpg",
+            "alt": "P1P plate layout with two 3x3 bins on the left and two 2x3 bins on the right, dividers in the bottom row, plus angled views",
+            "caption": "P1P plate layout, top view and angled views",
+            "w": 1600,
+            "h": 968
+          },
+          {
+            "src": "prints/gridfinity-p1p-4bins/four-bins-top.jpg",
+            "alt": "Top view of the four 30 mm Gridfinity bins; one 3x3 and one 2x3 have a divider across the middle",
+            "caption": "The four bins, top view",
+            "w": 1600,
+            "h": 1857
+          },
+          {
+            "src": "prints/gridfinity-p1p-4bins/four-bins-angled.jpg",
+            "alt": "Angled view of the four 30 mm Gridfinity bins showing the dividers",
+            "caption": "The four bins, angled view showing the dividers",
+            "w": 1600,
+            "h": 1857
+          },
+          {
+            "src": "prints/gridfinity-p1p-4bins/p1p-sliced-top-dividers.jpg",
+            "alt": "Sliced P1P preview: first layer with no brim, and a layer at 15 mm showing the dividers in the bottom bins",
+            "caption": "Sliced P1P preview: first layer (no brim) and 15 mm layer with dividers, 4h 17m, 196.6 g",
+            "w": 1600,
+            "h": 840
+          },
+          {
+            "src": "prints/gridfinity-p1p-4bins/p1p-sliced-layers.jpg",
+            "alt": "Six sliced layers of the P1P four-bin plate colored by line type",
+            "caption": "Sliced layers by line type",
+            "w": 1280,
+            "h": 880
+          }
+        ],
+        "print": {
+          "printer": "Bambu Lab P1P",
+          "profile": "0.20 mm",
+          "material": "PLA",
+          "walls": "2 walls",
+          "infill": "8% lightning",
+          "supports": "None",
+          "plates": [
+            {
+              "name": "Four bins on one plate",
+              "parts": "2 x 3x3 and 2 x 2x3, 30 mm tall, one divider on one 3x3 and one 2x3, no brim",
+              "time": "4h 17m",
+              "total": "196.6 g"
+            }
+          ],
+          "totalTime": "4h 17m",
+          "totalWeight": "196.6 g",
+          "note": "Total estimated time. Sliced only, not sent to the printer."
+        }
+      },
+      {
         id: "gridfinity-plate-arranger",
         title: "Gridfinity bin build plate",
         blurb: "On the drawer builder Build tab, the printer bed is shown (P1P 256 mm, Snapmaker U1 270 mm). Add a whole-cell L by W Gridfinity bin, put several on the plate, and drag them. They stay on the bed and do not overlap. Press and hold a bin to change its length, width, dividers, and height. On the U1, Two tones splits the body (T0) from the lip and dividers (T1) in an Orca project 3MF with no brim. That file is not sliced gcode: open it in Snapmaker Orca on the U1 and check the toolheads before sending. Bins are whole grid cells (42 mm). Half cells stay the base-plate filler, not a bin size. Nothing was sliced, so this is not on the printer hub Ready tab.",
