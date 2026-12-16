@@ -24,60 +24,60 @@
     projects: [
  {
   "id": "drawer1-tall-bins",
-  "title": "Dresser drawer 1: tall Gridfinity bins 130 / 80 / 50 mm (DRAFT)",
-  "blurb": "Three Gridfinity bins with the same footprint for dresser drawer 1, where TV-stand plates 1, 2, 4 and 5 sit (plates 3 and 6 are not used here). Heights 130, 80 and 50 mm including the base and lip, all under the 135 mm drawer height. Each bin has feet on 4 x 2 grid cells (167.5 x 83.5 mm) and a body of 202.75 x 93.75 mm that overhangs past the feet: 35 mm past the outer side toward the drawer edge, and 10 mm past the back edge into the empty plate 3/6 space. The overhang starts above the base at 45 degrees. The red outline was read as two side-by-side regions, each about 4 cells wide and 2 cells deep, split at the line between black cells 4 and 5. Placement assumed: 130 mm back left, 80 mm back right (mirrored so its overhang faces the right wall), 50 mm in front of the 130 mm bin. Sliced for the P1P, 0.20 mm PLA, lightning infill 8%. DRAFT: the footprint comes from the grid geometry plus a rough photo read; the left bin stops at the red line, about 44 mm short of the left wall, because reaching the wall would make it about 258 mm wide, over the 256 mm P1P bed. Nothing on Drive, nothing printed.",
+  "title": "Dresser drawer 1: standard Gridfinity bins 4 x 2, 130 / 80 / 50 mm",
+  "blurb": "Three plain standard Gridfinity bins, all 4 x 2 cells (167.5 x 83.5 mm), with the stacking lip, for dresser drawer 1 where TV-stand plates 1, 2, 4 and 5 sit. Total heights 130, 80 and 50 mm including the base and lip, all under the 135 mm drawer height. Standard size so they can be moved anywhere on the grid. Sliced for the P1P, 0.20 mm PLA, lightning infill 8%: 130 mm 2h 34m, 106 g; 80 mm 1h 55m, 80 g; 50 mm 1h 28m, 64 g. Suggested placement in the plan: 130 mm and 80 mm side by side at the back, 50 mm in front of the 130 mm bin. Nothing on Drive, nothing printed.",
   "added": "2026-12-15T22:40:00-05:00",
-  "updated": "2026-12-15T22:40:00-05:00",
+  "updated": "2026-12-15T22:50:00-05:00",
   "thumb": "box",
   "image": "prints/drawer1-tall-bins/thumb.jpg",
   "links": {},
   "files": [],
   "gallery": [
    {
-    "src": "prints/drawer1-tall-bins/plan-topdown.jpg",
-    "alt": "Top-down plan of dresser drawer 1 with the plates and three bins, overhangs shown",
+    "src": "prints/drawer1-tall-bins/plan-standard.jpg",
+    "alt": "Top-down plan of dresser drawer 1 with three standard 4 x 2 Gridfinity bins",
     "caption": "Top-down plan (estimated layout)",
-    "w": 1210,
-    "h": 1320
+    "w": 1100,
+    "h": 1210
    },
    {
     "src": "prints/drawer1-tall-bins/bin130-preview-grid.jpg",
-    "alt": "Twelve numbered preview panels of the sliced 130 mm bin",
+    "alt": "Twelve numbered preview panels of the sliced 130 mm standard bin",
     "caption": "130 mm bin: 12-panel preview",
     "w": 2000,
     "h": 1983
    },
    {
     "src": "prints/drawer1-tall-bins/bin130-cross-sections.jpg",
-    "alt": "Nine cross-section panels of the 130 mm bin colored by line type with legend",
+    "alt": "Nine cross-section panels of the 130 mm standard bin colored by line type with legend",
     "caption": "130 mm bin: cross-sections by line type",
     "w": 2000,
     "h": 1489
    },
    {
     "src": "prints/drawer1-tall-bins/bin80-preview-grid.jpg",
-    "alt": "Twelve numbered preview panels of the sliced 80 mm bin",
+    "alt": "Twelve numbered preview panels of the sliced 80 mm standard bin",
     "caption": "80 mm bin: 12-panel preview",
     "w": 2000,
     "h": 1983
    },
    {
     "src": "prints/drawer1-tall-bins/bin80-cross-sections.jpg",
-    "alt": "Nine cross-section panels of the 80 mm bin colored by line type with legend",
+    "alt": "Nine cross-section panels of the 80 mm standard bin colored by line type with legend",
     "caption": "80 mm bin: cross-sections by line type",
     "w": 2000,
     "h": 1489
    },
    {
     "src": "prints/drawer1-tall-bins/bin50-preview-grid.jpg",
-    "alt": "Twelve numbered preview panels of the sliced 50 mm bin",
+    "alt": "Twelve numbered preview panels of the sliced 50 mm standard bin",
     "caption": "50 mm bin: 12-panel preview",
     "w": 2000,
     "h": 1983
    },
    {
     "src": "prints/drawer1-tall-bins/bin50-cross-sections.jpg",
-    "alt": "Nine cross-section panels of the 50 mm bin colored by line type with legend",
+    "alt": "Nine cross-section panels of the 50 mm standard bin colored by line type with legend",
     "caption": "50 mm bin: cross-sections by line type",
     "w": 2000,
     "h": 1489
@@ -93,26 +93,26 @@
    "plates": [
     {
      "name": "130 mm bin",
-     "parts": "1 bin, 202.75 x 93.75 mm, feet 4 x 2",
-     "time": "2h 58m",
-     "total": "175.3 g"
+     "parts": "1 standard bin, 4 x 2 (167.5 x 83.5 mm)",
+     "time": "2h 34m",
+     "total": "105.9 g"
     },
     {
      "name": "80 mm bin",
-     "parts": "1 bin, same footprint",
-     "time": "2h 14m",
-     "total": "119.0 g"
+     "parts": "1 standard bin, 4 x 2 (167.5 x 83.5 mm)",
+     "time": "1h 55m",
+     "total": "79.7 g"
     },
     {
      "name": "50 mm bin",
-     "parts": "1 bin, same footprint",
-     "time": "1h 39m",
-     "total": "85.3 g"
+     "parts": "1 standard bin, 4 x 2 (167.5 x 83.5 mm)",
+     "time": "1h 28m",
+     "total": "64.0 g"
     }
    ],
-   "totalTime": "6h 52m",
-   "totalWeight": "379.6 g",
-   "note": "Body 202.75 x 93.75 mm fits the 256 mm bed. Times are model printing time."
+   "totalTime": "5h 56m",
+   "totalWeight": "249.7 g",
+   "note": "Times are model printing time."
   }
  },
       {
