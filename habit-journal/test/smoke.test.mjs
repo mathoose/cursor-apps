@@ -6,8 +6,8 @@ const html = fs.readFileSync(new URL("../index.html", import.meta.url), "utf8");
 assert.ok(!html.includes("yday"), "no yday");
 // v119: "Nd ago" only as Best-days table column, never tile recency
 assert.ok(html.includes("Days ago") && html.includes("d ago"), "best-days days-ago column");
-assert.ok(html.includes("build: habit-journal-v130"));
-assert.ok(html.includes('"v130 · Dec 16, 2026"'));
+assert.ok(html.includes("build: habit-journal-v131"));
+assert.ok(html.includes('"v131 · Dec 16, 2026"'));
 assert.ok(html.includes("tile-meta-days"));
 // v94: no yellow dots at all (grace or morning/night), no sun/moon replacement
 assert.ok(!html.includes("tile-cold-dot"), "no grace dot");
@@ -88,7 +88,7 @@ console.log("habit-journal v94 smoke ok");
 assert.equal((html.match(/data-tab=/g) || []).length, 5, "5 tabs");
 assert.ok(!html.includes('data-tab="habits"'), "old Habits tab gone");
 for (const t of ["today", "bento", "month", "stats", "log"]) assert.ok(html.includes(`data-tab="${t}"`), t + " tab");
-assert.ok(html.includes("build: habit-journal-v130"));
+assert.ok(html.includes("build: habit-journal-v131"));
 const settingsAt = html.indexOf('id="plotSettingsSheet"');
 const manageAt = html.indexOf('id="panelHabits"');
 assert.ok(manageAt > settingsAt, "manage habits inside settings sheet");
@@ -123,7 +123,7 @@ assert.deepEqual(mState.habits.map(h => h.id), ["b", "x", "c", "a"]);
 console.log("habit-journal v95 smoke ok");
 
 // v96: month label clean (no drag handle, eye icon), tight add habit
-assert.ok(html.includes("build: habit-journal-v130") && html.includes('"v130 · Dec 16, 2026"'));
+assert.ok(html.includes("build: habit-journal-v131") && html.includes('"v131 · Dec 16, 2026"'));
 assert.ok(!html.includes("data-drag-handle"), "no month drag handles");
 { const ml = html.slice(html.indexOf("function renderMonthHabitLabelHtml"), html.indexOf("function renderMonthHiddenRowHtml"));
   assert.ok(!ml.includes('">Hide</button>'), "no Hide text button in month label"); }
@@ -162,7 +162,7 @@ console.log("habit-journal v98 smoke ok");
 
 // v99: month labels flush/opaque/square, alternating category shades, no peek
 
-assert.ok(html.includes("build: habit-journal-v130") && html.includes('"v130 · Dec 16, 2026"'));
+assert.ok(html.includes("build: habit-journal-v131") && html.includes('"v131 · Dec 16, 2026"'));
 assert.ok(html.includes(".card.month-scroll{padding:0!important;margin:0 -6px;border-radius:0!important"), "scroller flush to wall, no left padding for cells to peek through");
 assert.ok(html.includes(".month-grid .habit-label{position:sticky;left:0;z-index:4;border-radius:0!important;height:100%"), "sticky opaque square full-height label");
 assert.ok(html.includes("width:calc(100% + 2px);margin-right:-2px"), "label covers grid gap, cells never peek behind");
@@ -181,7 +181,7 @@ for (const w of [390, 320]) assert.ok(132 + 28 < w, "label + first cell fit " + 
 console.log("habit-journal v99 smoke ok");
 
 // v101 GitHub-style grids
-assert.ok(html.includes("build: habit-journal-v130"));
+assert.ok(html.includes("build: habit-journal-v131"));
 assert.ok(!html.includes("#ff1a1a") && !html.includes("YEAR_HEAT_COLORS"), "no red heat scale");
 assert.ok(html.includes("grid-template-columns:26px repeat(31,minmax(0,1fr))"), "year 12x31 fits width");
 assert.ok(html.includes('labelW + "px repeat(" + dim + ",34px)"'), "v110 month label width + 34px day columns");
@@ -308,7 +308,7 @@ console.log("habit-journal smoke ok");
 }
 
 // v104 Month fix + press-hold N/A
-assert.ok(html.includes("build: habit-journal-v130") && html.includes('"v130 · Dec 16, 2026"'));
+assert.ok(html.includes("build: habit-journal-v131") && html.includes('"v131 · Dec 16, 2026"'));
 assert.ok(!html.includes("renderMonthAddBarHtml") && !html.includes("monthNewHabitName"), "no add form on Month");
 assert.ok(!html.includes("Hold ≡ to drag habits"), "no long help paragraph on Month");
 assert.ok(!html.includes("month-hint-row\"><p"), "v114 hint row out of Month");
@@ -428,7 +428,7 @@ console.log("habit-journal v104 smoke ok");
 assert.ok(html.includes("#panelToday .today-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense"), "6-col dense unit grid");
 assert.ok(html.includes(".cat-cols-1 .today-cat-count{display:none}"), "1-col header truncates count");
 assert.ok(html.includes(".cat-arrange-acts{flex-wrap:wrap;max-width:100%}"), "1-col arrange controls wrap, no overlap");
-assert.ok(html.includes("grid-cat-bubble") && html.includes("catBubbleHtml"), "v130 bubble grid");
+assert.ok(html.includes("grid-cat-bubble") && html.includes("catBubbleHtml"), "v131 bubble grid");
 assert.ok(html.includes(".poly-tile .today-tile-name{position:absolute"), "label inside square");
 assert.ok(html.indexOf('data-tab="today"') < html.indexOf('data-tab="month"') && html.indexOf('data-tab="month"') < html.indexOf('data-tab="bento"') && html.indexOf('data-tab="bento"') < html.indexOf('data-tab="stats"') && html.indexOf('data-tab="stats"') < html.indexOf('data-tab="log"'), "tab order Today|Calendar|Bento|Build|Habits");
 assert.ok(html.includes('id="panelBento"') && html.includes('bento: "panelBento"'), "bento panel + panelIds");
@@ -623,7 +623,7 @@ assert.ok(html.includes("overwrite(s)") && html.includes("STEPS_IMPORT_UNDO_KEY"
 console.log("habit-journal v107 smoke ok");
 
 // v108 expanded full sheet, bright chips/meta, cog defaults, stats + yearly grid
-assert.ok(html.includes("build: habit-journal-v130") && html.includes('"v130 · Dec 16, 2026"'), "v110 signals");
+assert.ok(html.includes("build: habit-journal-v131") && html.includes('"v131 · Dec 16, 2026"'), "v110 signals");
 assert.ok(html.includes("body.layout-modern .bento-chip{color:#f4f5f8;background:#2a2f3f"), "dark chip text bright");
 assert.ok(html.includes(".bento-chip.is-on{background:#ffd34d;color:#111827"), "on chip dark on yellow");
 assert.ok(html.includes("body.layout-modern .bento-meta{color:#d6dbe8}"), "avg meta bright");
@@ -740,7 +740,7 @@ console.log("habit-journal v110 smoke ok");
   assert.ok(html.includes("monthCellTextColor(habit, value, y, m, d)"), "contrast color by heat luminance");
   const labelFn = html.slice(html.indexOf("function renderMonthHabitLabelHtml"), html.indexOf("function renderMonthHiddenRowHtml"));
   assert.ok(!labelFn.includes("👁️") && !labelFn.includes("⛶") && !labelFn.includes("data-hide"), "v110 eye/box gone in live label code");
-  assert.ok(html.includes("habit-journal-v130") && html.includes('"v130 · Dec 16, 2026"'), "version signals v112");
+  assert.ok(html.includes("habit-journal-v131") && html.includes('"v131 · Dec 16, 2026"'), "version signals v112");
 }
 console.log("habit-journal v111 smoke ok");
 
@@ -1135,7 +1135,7 @@ console.log("habit-journal v120 smoke ok");
     assert.equal(tc.dataset.catAccent,"#ff8a3d","v123 Fitness stays orange, not red-shifted");
     assert.equal(fc.dataset.catAccent,"#fb923c","Food accent unchanged");
     assert.notEqual(fc.dataset.catVariant,tc.dataset.catVariant,"variant differs");
-    assert.ok(/dashed|double/.test(tc.getAttribute("style")),"fitness border style distinct: "+tc.getAttribute("style"));
+    assert.ok(/dashed|double/.test(tc.dataset.catBorder),"fitness border style distinct: "+tc.dataset.catBorder);
     const fh=document.querySelector('[data-grid-cat="food"]'),th=document.querySelector('[data-grid-cat="fitness"]');
     assert.notEqual(fh.dataset.catVariant,th.dataset.catVariant,"header variants distinct");
     // v122: Calendar tab -> Year mode, habit selector Smoke
@@ -1266,9 +1266,9 @@ console.log("habit-journal v123 smoke ok");
     const fc = document.querySelector('[data-grid-cat="food"]'), tc = document.querySelector('[data-grid-cat="fitness"]');
     assert.equal(tc.dataset.catAccent, "#ff8a3d", "Fitness orange not red");
     assert.notEqual(fc.dataset.catVariant, tc.dataset.catVariant, "bubble variants distinct");
-    assert.ok(/dashed|double/.test(tc.getAttribute("style")), "fitness border distinct: " + tc.getAttribute("style"));
-    assert.ok(/#ff8a3d99/i.test(tc.getAttribute("style")), "fitness translucent ring: " + tc.getAttribute("style"));
-    assert.ok(tc.style.backgroundColor && !/transparent/.test(tc.style.backgroundColor), "fitness block tinted");
+    assert.ok(/dashed|double/.test(tc.dataset.catBorder), "fitness border distinct: " + tc.dataset.catBorder);
+    assert.ok(/#ff8a3d99/i.test(tc.querySelector(".cat-cell-bg").getAttribute("style")), "fitness translucent ring on cell bg");
+    assert.ok(tc.querySelector(".cat-cell-bg").style.backgroundColor, "fitness block tinted");
     assert.equal(document.querySelectorAll(".grid-cat-bubble .daily-strip-tile").length, 12, "12 category tiles in bubbles");
     for (const bb of document.querySelectorAll(".grid-cat-bubble"))
       assert.ok(+bb.dataset.bubbleCols >= 1 && +bb.dataset.bubbleCols <= 5, "bubble cols in grid");
@@ -1449,7 +1449,7 @@ console.log("habit-journal v124 smoke ok");
 // v126 drag never recategorizes + bottom bubble tint + Health1+Fitness5 = 2x3
 {
   assert.ok(!html.includes("habit.category=cat.id"),"drag must not assign category");
-  assert.ok(html.includes("data-cat-bubble") && html.includes("'1f;border:"),"bottom bubble tint like Daily");
+  assert.ok(html.includes("data-cat-bubble") && html.includes("alphaHex(cst.opacity)"),"bottom bubble tint like Daily");
   const a=html.indexOf("function polyKey"), b=html.indexOf("function ensurePolyCoords");
   const {polyMoveValid,polyPack}=new Function(html.slice(a,b)+"; return {polyMoveValid,polyPack};")();
   const items=[{id:"weight",cat:"health",x:0,y:0},{id:"steps",cat:"fitness",x:1,y:0},{id:"squats",cat:"fitness",x:2,y:0}];
@@ -1520,11 +1520,11 @@ console.log("habit-journal v126 smoke ok");
 }
 console.log("habit-journal v127 smoke ok");
 
-// v130: bottom squares pixel-match Daily; translucent category tint (v126 style)
+// v131: bottom squares pixel-match Daily; translucent category tint (v126 style)
 {
   assert.ok(!html.includes("catFieldColor") && !html.includes("catGapColor") && !html.includes("todayCategorySquareStyle"), "opaque v128 field gone");
-  assert.ok(html.includes("catBubbleHtml(cat, orderedCatHabits(cat)"), "bottom uses shared bubble builder");
-  assert.ok(html.includes("'1f;border:'"), "shared bubble alpha 0x1f");
+  assert.ok(html.includes("catGridBubbleHtml(cat, orderedCatHabits(cat)"), "bottom uses grid bubble builder");
+  assert.ok(html.includes("alphaHex(cst.opacity)"), "shared bubble alpha from opacity");
   assert.ok(html.includes("width:calc(' + cols"), "bubble width from tile-unit");
   // rendered px equality: daily square = --tile-unit; bottom square = cell pitch (unit+6) - 2*3px tile padding
   for (const panel of [320, 390, 1280]) for (const sq of [5, 6, 7]) {
@@ -1551,15 +1551,16 @@ console.log("habit-journal v127 smoke ok");
     const alphaOf=el=>{const m=/rgba?\(([^)]+)\)/.exec(el.style.backgroundColor||"");return m&&m[1].split(",").length>3?parseFloat(m[1].split(",")[3]):1;};
     const bubbles=[...document.querySelectorAll(".daily-cat-bubble")];
     assert.ok(bubbles.length>=2,"daily + bottom bubbles render");
-    for(const bb of bubbles) assert.ok(Math.abs(alphaOf(bb)-0x1f/255)<0.02,"bubble translucent alpha .12, got "+bb.style.backgroundColor);
+    for(const bb of bubbles){const bg=bb.querySelector(".cat-cell-bg")||bb;
+      assert.ok(Math.abs(alphaOf(bg)-0x1f/255)<0.02,"bubble translucent alpha .12, got "+bg.style.backgroundColor);}
     assert.ok(document.querySelector(".today-grid.bubbles"),"bottom bubble grid");
-    assert.equal(document.querySelectorAll(".cat-cell").length,0,"no poly cat-cells");
-    dom.window.close(); console.log("habit-journal v130 DOM ok");
-  } else console.log("habit-journal v130 DOM skipped (no jsdom)");
+    assert.ok(document.querySelectorAll(".cat-cell-bg").length>=1,"L cell backgrounds render");
+    dom.window.close(); console.log("habit-journal v131 DOM ok");
+  } else console.log("habit-journal v131 DOM skipped (no jsdom)");
 }
-console.log("habit-journal v130 smoke ok");
+console.log("habit-journal v131 smoke ok");
 
-// v130: Daily Health 5 == bottom Health 5 in 1 row (identical component); both arrange scopes
+// v131: Daily Health 5 == bottom Health 5 in 1 row (identical component); both arrange scopes
 {
   assert.ok(html.includes('data-arrange-scope="within"') && html.includes('data-arrange-scope="categories"'), "arrange scope toggle");
   assert.ok(html.includes("bubblePackCols") && html.includes("habitOrder"), "pack + persisted habit order");
@@ -1599,7 +1600,9 @@ console.log("habit-journal v130 smoke ok");
     assert.equal(gridB.dataset.bubbleCols,"5","bottom Health 1 row of 5");
     assert.equal(dailyB.dataset.bubbleCols,"5","Daily Health 1 row of 5");
     // identical style/component: same inline style, chip, count, tile markup
-    assert.equal(gridB.getAttribute("style"),dailyB.getAttribute("style"),"identical bubble inline style");
+    assert.equal(gridB.dataset.catAccent,dailyB.dataset.catAccent,"identical accent");
+    assert.equal(gridB.dataset.catBorder,dailyB.dataset.catBorder,"identical border");
+    assert.equal(gridB.dataset.catBg,dailyB.dataset.catBg,"identical bg");
     assert.equal(gridB.className.replace(" grid-cat-bubble",""),dailyB.className,"identical bubble classes");
     assert.equal(gridB.querySelector(".today-cat-chip").outerHTML,dailyB.querySelector(".today-cat-chip").outerHTML,"identical chip");
     assert.equal(gridB.querySelector(".daily-cat-count").outerHTML,dailyB.querySelector(".daily-cat-count").outerHTML,"identical count");
@@ -1643,10 +1646,10 @@ console.log("habit-journal v130 smoke ok");
     saved=JSON.parse(dom.window.localStorage.getItem("habit-journal-v2"));
     assert.deepEqual(saved.todayLayout.order.slice(0,2),["fitness","health"],"category reorder persisted");
     assert.equal(document.querySelector(".grid-cat-bubble").dataset.gridCat,"fitness","bubbles repacked in new order");
-    dom.window.close(); console.log("habit-journal v130 equivalence+drag DOM ok");
-  } else console.log("habit-journal v130 DOM skipped (no jsdom)");
+    dom.window.close(); console.log("habit-journal v131 equivalence+drag DOM ok");
+  } else console.log("habit-journal v131 DOM skipped (no jsdom)");
 }
-console.log("habit-journal v130 smoke ok");
+console.log("habit-journal v131 smoke ok");
 
 // Export bubble: Export · Nd, red after 3 days deepening (shared apps-shell)
 {
@@ -1665,4 +1668,61 @@ console.log("habit-journal v130 smoke ok");
   assert.equal(light(null), light(14), "never = deepest");
   assert.ok(shell.includes("decorateExportButtons") && html.includes('data-export-days="1"'), "shell decorates app Export buttons");
   console.log("export-days shell ok");
+}
+
+// v131: L polyomino, notch packing, column alignment, category style editor
+{
+  const a=html.indexOf("function alphaHex"), b=html.indexOf("function catGridBubbleHtml");
+  const {packBubbles,bubbleCells}=new Function(html.slice(a,b)+"; return {packBubbles,bubbleCells};")();
+  assert.deepEqual(bubbleCells(3,2),[{x:0,y:0},{x:1,y:0},{x:0,y:1}],"3 in 2x2 = L cells, no (1,1)");
+  const placed=packBubbles([3,1],5,[2,0]); // Food L + 1-item packs into notch
+  assert.equal(placed[0].cols,2,"Food 2 cols");
+  assert.ok(placed[1].x===2||(placed[1].x===1&&placed[1].y>1),"notch/next-column pack: "+JSON.stringify(placed[1]));
+  const placed2=packBubbles([3,3,4],5,[2,3,0]);
+  placed2.forEach(p=>assert.ok(Number.isInteger(p.x),"bubble x on column line"));
+  assert.ok(html.includes("data-cat-chip")&&html.includes("openCategoryStyleEditor"),"press-hold chip editor");
+  assert.ok(html.includes("categoryStyles")&&html.includes("sanitizeCategoryStyles"),"style persist");
+  const backup=fs.readFileSync(new URL("../../apps-backup.js",import.meta.url),"utf8");
+  assert.ok(backup.includes("cleanCategoryStyles")&&backup.includes("categoryStyles: Object.assign"),"backup round-trip categoryStyles");
+  let JSDOM=null;
+  try{const{createRequire}=await import("node:module");const req=createRequire(import.meta.url);
+    try{({JSDOM}=req("jsdom"));}catch(e){({JSDOM}=req("/tmp/domtest/node_modules/jsdom"));}}catch(e){}
+  if(JSDOM){
+    const mk=(id,name,cat)=>({id,name,type:"yesno",category:cat,pinned:false,hidden:false});
+    const seed={version:2,squaresAcross:5,squaresV117Migrated:true,squaresV120Migrated:true,
+      categories:[{id:"food",label:"Food"},{id:"fitness",label:"Fitness"}],
+      habits:[mk("coffee","Coffee","food"),mk("yog","Greek yogurt","food"),mk("quest","Quest bars","food"),
+        mk("steps","Steps","fitness"),mk("push","Push-ups","fitness"),mk("squat","Squats","fitness"),mk("kb1","KB1","fitness"),mk("kb2","KB2","fitness")],
+      cells:{},todayLayout:{order:["food","fitness"],widths:{food:2,fitness:3},collapsed:{},tiles:{}}};
+    const dom=new JSDOM(html,{url:"https://mathoose.github.io/cursor-apps/habit-journal/",runScripts:"dangerously",pretendToBeVisual:true,
+      beforeParse(w){w.localStorage.setItem("habit-journal-v2",JSON.stringify(seed));
+        w.matchMedia=w.matchMedia||(()=>({matches:false,addEventListener(){},addListener(){}}));w.scrollTo=()=>{};}});
+    const tick=()=>new Promise(r=>setTimeout(r,60)); await tick();
+    const {document}=dom.window;
+    const food=document.querySelector('[data-grid-cat="food"]');
+    assert.ok(food,"Food bubble");
+    const cells=[...food.querySelectorAll(".cat-cell-bg")].map(e=>e.dataset.cell);
+    assert.equal(cells.length,3,"Food L: exactly 3 shaded cells, no empty shaded cell: "+cells);
+    assert.ok(!cells.includes("1,1"),"notch cell unshaded");
+    assert.ok(food.style.left.includes("var(--pitch-x)"),"left snapped to column pitch: "+food.style.left);
+    // press-hold chip opens editor, change border/bg/color/opacity autosaves
+    const chip=food.querySelector("[data-cat-chip]");
+    chip.dispatchEvent(new dom.window.MouseEvent("pointerdown",{bubbles:true,button:0}));
+    await new Promise(r=>setTimeout(r,560));
+    const sheet=document.getElementById("catStyleSheet");
+    assert.ok(sheet,"style editor opens on press-hold");
+    sheet.querySelector('[data-cat-style-border="dashed"]').click(); await tick();
+    document.getElementById("catStyleSheet").querySelector('[data-cat-style-bg="stripes"]').click(); await tick();
+    document.getElementById("catStyleSheet").querySelector('[data-cat-style-preset="#38bdf8"]').click(); await tick();
+    const saved=JSON.parse(dom.window.localStorage.getItem("habit-journal-v2"));
+    assert.equal(saved.categoryStyles.food.border,"dashed","border persisted");
+    assert.equal(saved.categoryStyles.food.bg,"stripes","bg persisted");
+    assert.equal(saved.categoryStyles.food.color,"#38bdf8","color persisted");
+    const food2=document.querySelector('[data-grid-cat="food"]');
+    assert.equal(food2.dataset.catBorder,"dashed","border applied in grid");
+    assert.equal(food2.dataset.catBg,"stripes","stripes applied in grid");
+    document.getElementById("catStyleSheet").querySelector("[data-cat-style-close]").click(); await tick();
+    assert.ok(!document.getElementById("catStyleSheet"),"editor closes");
+    dom.window.close(); console.log("habit-journal v131 L+style DOM ok");
+  } else console.log("habit-journal v131 DOM skipped (no jsdom)");
 }

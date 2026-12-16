@@ -269,6 +269,20 @@
   }
   function cleanSquaresAcross(raw) { var n = parseInt(raw, 10); return n === 5 || n === 6 ? n : 7; }
 
+  function cleanCategoryStyles(raw) {
+    var out = {};
+    if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
+    Object.keys(raw).slice(0, 60).forEach(function (id) {
+      var v = raw[id]; if (!v || typeof v !== "object") return;
+      var e = {};
+      if (/^#[0-9a-fA-F]{6}$/.test(String(v.color || ""))) e.color = String(v.color).toLowerCase();
+      if (["solid","dashed","double","none"].indexOf(v.border) >= 0) e.border = v.border;
+      if (["solid","stripes"].indexOf(v.bg) >= 0) e.bg = v.bg;
+      if (isFinite(v.opacity)) e.opacity = Math.min(0.85, Math.max(0.03, parseFloat(v.opacity)));
+      if (Object.keys(e).length) out[String(id).toLowerCase()] = e;
+    });
+    return out;
+  }
   function cleanColorMap(raw) {
     var out = {};
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
@@ -713,6 +727,7 @@
             squaresV117Migrated: !!p.squaresV117Migrated,
             squaresV120Migrated: !!p.squaresV120Migrated,
             categoryColors: cleanColorMap(p.categoryColors),
+            categoryStyles: cleanCategoryStyles(p.categoryStyles),
             bento: cleanJournalBento(p.bento),
           };
         } catch (e) {
@@ -743,6 +758,7 @@
         out.squaresV117Migrated = !!slice.squaresV117Migrated;
         out.squaresV120Migrated = !!slice.squaresV120Migrated;
         out.categoryColors = cleanColorMap(slice.categoryColors);
+        out.categoryStyles = cleanCategoryStyles(slice.categoryStyles);
         var cleanBento = cleanJournalBento(slice.bento);
         if (cleanBento) out.bento = cleanBento;
         return writeKey("habit-journal-v2", JSON.stringify(out));
@@ -772,6 +788,7 @@
           squaresV117Migrated: !!(incoming.squaresV117Migrated || existing.squaresV117Migrated),
           squaresV120Migrated: !!(incoming.squaresV120Migrated || existing.squaresV120Migrated),
           categoryColors: Object.assign({}, cleanColorMap(existing.categoryColors), cleanColorMap(incoming.categoryColors)),
+          categoryStyles: Object.assign({}, cleanCategoryStyles(existing.categoryStyles), cleanCategoryStyles(incoming.categoryStyles)),
           bento: cleanJournalBento(incoming.bento) || cleanJournalBento(existing.bento),
         };
         var habitIds = {};

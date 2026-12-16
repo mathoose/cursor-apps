@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v130 -->
+  <!-- build: habit-journal-v131 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4133,6 +4133,29 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .bubble-drop-target{outline:3px solid #22c55e;outline-offset:1px}
 #panelToday .bubble-drop-bad{outline:3px solid #ef4444;outline-offset:1px}
 #panelToday .arrange-scope-btn[aria-pressed="true"]{background:#ffd34d;color:#111827}
+
+/* v131: polyomino L bubbles snapped to column lines + category style editor */
+#panelToday{--pitch-x:calc(var(--tile-unit) + 6px);--pitch-y:calc(var(--tile-unit) + 22px)}
+#panelToday .today-grid.bubbles{display:block;position:relative;width:calc(var(--squares)*var(--pitch-x));max-width:100%}
+#panelToday .today-grid.bubbles.arranging{background-image:linear-gradient(90deg,rgba(127,127,127,.28) 1px,transparent 1px);background-size:var(--pitch-x) 100%}
+#panelToday .grid-cat-bubble{position:absolute;box-sizing:border-box;padding:0;background:none!important;border:0!important;box-shadow:none!important}
+#panelToday .cat-cell-bg{position:absolute;box-sizing:border-box;z-index:0}
+#panelToday .grid-cat-bubble .daily-cat-head{position:absolute;left:3px;right:3px;top:1px;height:16px;z-index:3;display:flex;align-items:center}
+#panelToday .grid-cat-bubble .daily-strip-tile{position:absolute;z-index:2}
+#panelToday .bubble-ghost{position:absolute;z-index:6;pointer-events:none;border:3px solid #22c55e;background:rgba(34,197,94,.25);box-sizing:border-box}
+#panelToday .bubble-ghost.bad{border-color:#ef4444;background:rgba(239,68,68,.28)}
+.today-cat-chip[data-cat-chip]{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.cat-style-sheet{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.cat-style-card{background:#1a1d29;color:#f4f5f8;width:min(480px,100%);max-height:88vh;overflow:auto;padding:12px;border-radius:10px 10px 0 0;box-sizing:border-box}
+.cat-style-card h3{margin:0 0 8px;font-size:1rem}
+.cat-style-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}
+.cat-style-row b{flex:0 0 86px;font-size:.78rem}
+.cat-style-row button{padding:6px 9px;border:1px solid rgba(255,255,255,.25);background:#242837;color:#fff;cursor:pointer}
+.cat-style-row button[aria-pressed="true"]{background:#ffd34d;color:#111}
+.cat-style-swatch{width:30px;height:30px;padding:0!important}
+.cat-style-card input[type=color]{width:44px;height:32px;border:0;background:none;padding:0}
+.cat-style-card input[type=range]{flex:1}
+.cat-style-close{float:right}
 </style>
 </head>
 <body class="habit-journal">
@@ -4449,7 +4472,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v130 · Dec 16, 2026";
+  let habitJournalVersionText = "v131 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4629,6 +4652,24 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     else if(h<240)rgb=[0,x,c];else if(h<300)rgb=[x,0,c];else rgb=[c,0,x];
     return "#"+rgb.map(v=>Math.round((v+m)*255).toString(16).padStart(2,"0")).join("");
   }
+  function sanitizeCategoryStyles(raw){
+    const out={};
+    if(!raw||typeof raw!=="object"||Array.isArray(raw))return out;
+    Object.keys(raw).slice(0,60).forEach(function(id){
+      const v=raw[id]; if(!v||typeof v!=="object")return;
+      const e={};
+      const c=normalizeHexColor(v.color); if(c)e.color=c;
+      if(["solid","dashed","double","none"].indexOf(v.border)>=0)e.border=v.border;
+      if(["solid","stripes"].indexOf(v.bg)>=0)e.bg=v.bg;
+      if(isFinite(v.opacity))e.opacity=Math.min(0.85,Math.max(0.03,parseFloat(v.opacity)));
+      if(Object.keys(e).length)out[String(id).toLowerCase()]=e;
+    });
+    return out;
+  }
+  function categoryStyle(id){
+    if(!state.categoryStyles||typeof state.categoryStyles!=="object")state.categoryStyles={};
+    return state.categoryStyles[String(id).toLowerCase()]||{};
+  }
   function distinctCategoryStyles(cats){
     const used=[],out={},borders=["solid","dashed","double","dotted"];
     (cats||[]).forEach(function(cat){
@@ -4636,8 +4677,14 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       const variant=Math.min(3,used.filter(u=>colorDist(u,base)<85).length);
       used.push(base);
       const shade=variant===1?shiftHue(base,0,-0.13):variant>=2?shiftHue(base,0,0.1):base;
-      out[String(cat.id).toLowerCase()]={accent:base,base:base,shade:shade,variant:variant,
-        border:borders[variant%borders.length],width:variant?3:2,
+      const ov=categoryStyle(cat.id);
+      const accent=ov.color||base;
+      out[String(cat.id).toLowerCase()]={accent:accent,base:accent,
+        shade:ov.color?accent:shade,variant:variant,
+        border:ov.border||borders[variant%borders.length],
+        width:ov.border==="none"?0:(ov.border==="double"?4:(variant?3:2)),
+        bg:ov.bg||(variant?"stripes":"solid"),
+        opacity:isFinite(ov.opacity)?ov.opacity:0.12,
         bgAlpha:variant===1?"42":variant>=2?"36":"2e",headAlpha:variant?"59":"40"};
     });
     return out;
@@ -5020,6 +5067,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       month: new Date().getMonth(),
       categoryFilter: "all",
       categoryColors: {},
+      categoryStyles: {},
       todayLayout: { order: [], widths: {}, collapsed: {} },
       monthLabelWidth: 96,
       squaresAcross: 5,
@@ -6854,6 +6902,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           if (hex) s.categoryColors[String(id).toLowerCase()] = hex;
         });
       }
+      s.categoryStyles = sanitizeCategoryStyles(p.categoryStyles);
       s.todayLayout = sanitizeTodayLayout(p.todayLayout);
       s.monthLabelWidth = sanitizeMonthLabelWidth(p.monthLabelWidth);
       s.squaresAcross = (!p.squaresV117Migrated && sanitizeSquaresAcross(p.squaresAcross) === 6) ? 7 : sanitizeSquaresAcross(p.squaresAcross);
@@ -6915,6 +6964,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
               categories: s.categories,
               categoryFilter: s.categoryFilter,
               categoryColors: s.categoryColors,
+              categoryStyles: s.categoryStyles,
               todayLayout: s.todayLayout,
               monthLabelWidth: s.monthLabelWidth,
               squaresAcross: s.squaresAcross,
@@ -9034,6 +9084,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       e.preventDefault(); e.stopPropagation();
       const src = tile || bubble;
       src.classList.add("bubble-drag-src");
+      const ghost = document.createElement("div");
+      ghost.className = "bubble-ghost"; ghost.setAttribute("data-bubble-ghost", "1");
+      grid.appendChild(ghost);
       const startX = e.clientX, startY = e.clientY;
       let target = null, valid = false;
       function at(ev, sel) {
@@ -9056,12 +9109,22 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           target.setAttribute("data-drop-valid", valid ? "1" : "0");
         }
         grid.setAttribute("data-drop-valid", valid ? "1" : "0");
+        const gr = grid.getBoundingClientRect(), n = squaresAcross();
+        const pitchX = gr.width / n;
+        const pitchY = pitchX * 1.18;
+        const gx = Math.max(0, Math.min(n - 1, Math.floor((ev.clientX - gr.left) / pitchX)));
+        const gy = Math.max(0, Math.floor((ev.clientY - gr.top) / pitchY));
+        ghost.style.left = (gx * pitchX) + "px"; ghost.style.top = (gy * pitchY) + "px";
+        ghost.style.width = pitchX + "px"; ghost.style.height = pitchY + "px";
+        ghost.setAttribute("data-ghost-cell", gx + "," + gy);
+        ghost.classList.toggle("bad", !valid);
       }
       function onUp(ev) {
         document.removeEventListener("pointermove", onMove);
         document.removeEventListener("pointerup", onUp);
         document.removeEventListener("pointercancel", onUp);
         src.classList.remove("bubble-drag-src");
+        ghost.remove();
         if (Math.abs(ev.clientX - startX) < 4 && Math.abs(ev.clientY - startY) < 4) { renderTodayLike(); return; }
         if (!valid || !target) {
           if (scope === "within") toast("Drag stays in its category — change category in habit settings");
@@ -9114,6 +9177,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       };
     });
     bindSquaresAcross(root);
+    bindCategoryStyleHold(root);
     bindArrangeDrag(root);
     root.querySelectorAll("[data-arrange-scope]").forEach(function (btn) {
       btn.onclick = function () { todayArrangeScope = btn.getAttribute("data-arrange-scope") === "categories" ? "categories" : "within"; renderTodayLike(); };
@@ -9307,12 +9371,149 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return cat.habits.slice().sort(function (a, b) {
       return (rank[a.id] == null ? 999 : rank[a.id]) - (rank[b.id] == null ? 999 : rank[b.id]); });
   }
+
+  function alphaHex(op){const v=Math.round(Math.min(0.85,Math.max(0.03,isFinite(op)?op:0.12))*255);
+    return v.toString(16).padStart(2,"0");}
+  // v131 polyomino packing: occupied cells only (3 in 2x2 = L, no shaded empty
+  // cell); other categories pack into the notch. x = column line, y in pitch-y
+  // units (head strip = 0.3). Greedy in category order, cols searched.
+  const BUBBLE_HEAD=0.3;
+  function bubbleCells(count,cols){const c=[];for(let i=0;i<count;i++)c.push({x:i%cols,y:Math.floor(i/cols)});return c;}
+  function bubbleRects(count,cols,x,y){
+    const rows=Math.ceil(count/cols),rects=[{x:x,y:y,w:Math.min(cols,count),h:BUBBLE_HEAD}];
+    bubbleCells(count,cols).forEach(function(c){rects.push({x:x+c.x,y:y+BUBBLE_HEAD+c.y,w:1,h:1});});
+    return {rects:rects,rows:rows,bottom:y+BUBBLE_HEAD+rows};
+  }
+  function rectsOverlap(a,b){return a.some(function(r){return b.some(function(q){
+    return r.x<q.x+q.w-0.001&&q.x<r.x+r.w-0.001&&r.y<q.y+q.h-0.001&&q.y<r.y+r.h-0.001;});});}
+  function packBubbles(counts,n,prefs){
+    const placed=[],out=[];
+    counts.forEach(function(count,i){
+      let best=null;
+      for(let cols=1;cols<=Math.min(n,count);cols++){ if(prefs&&prefs[i]&&cols!==Math.min(n,prefs[i]))continue;
+        const ys=[0];placed.forEach(function(p){ys.push(p.bottom);ys.push(p.y+BUBBLE_HEAD);});
+        for(let x=0;x+cols<=n;x++)for(const y of ys){
+          const cand=bubbleRects(count,cols,x,y);
+          if(rectsOverlap(cand.rects,placed.reduce(function(a,p){return a.concat(p.rects);},[])))continue;
+          let score=cand.bottom*10+y*0.1+x*0.01+(prefs&&prefs[i]?Math.abs(cols-prefs[i])*1.0:0);
+          if(!best||score<best.score)best={cols:cols,x:x,y:y,rows:cand.rows,rects:cand.rects,bottom:cand.bottom,score:score};
+        }
+      }
+      if(!best){const y=placed.reduce(function(m,p){return Math.max(m,p.bottom);},0);
+        const cols=Math.min(n,count),cand=bubbleRects(count,cols,0,y);
+        best={cols:cols,x:0,y:y,rows:cand.rows,rects:cand.rects,bottom:cand.bottom};}
+      placed.push(best);out.push(best);
+    });
+    out.totalBottom=placed.reduce(function(m,p){return Math.max(m,p.bottom);},0);
+    return out;
+  }
+  function catGridBubbleHtml(cat,habits,parts,viewingToday,cst,place){
+    const logged=habits.filter(function(h){return isCellFilled(h,getCellValue(cellKey(h.id,parts.y,parts.m,parts.d)));}).length;
+    const total=habits.filter(function(h){return !isNaDay(h,parts.y,parts.m,parts.d);}).length;
+    const cells=bubbleCells(habits.length,place.cols);
+    const occ={};cells.forEach(function(c){occ[c.x+","+c.y]=1;});
+    const bw=cst.width||0,bc=cst.accent+"99",bs=cst.border==="none"?"solid":cst.border;
+    let html='<div class="daily-cat-bubble grid-cat-bubble" data-grid-cat="'+escapeHtml(cat.id)+
+      '" data-cat-section="'+escapeHtml(cat.id)+'" data-cat-bubble="1" data-cat-variant="'+cst.variant+
+      '" data-cat-accent="'+cst.accent+'" data-bubble-cols="'+place.cols+'" data-bubble-x="'+place.x+
+      '" data-bubble-y="'+place.y+'" data-cat-border="'+(cst.border||"solid")+'" data-cat-bg="'+(cst.bg||"solid")+
+      '" style="left:calc('+place.x+'*var(--pitch-x));top:calc('+place.y+'*var(--pitch-y));'+
+      'width:calc('+place.cols+'*var(--pitch-x));height:calc('+(BUBBLE_HEAD+place.rows)+'*var(--pitch-y))">';
+    cells.forEach(function(c){
+      const top=c.y===0;
+      html+='<div class="cat-cell-bg" data-cell="'+c.x+','+c.y+'" style="left:calc('+c.x+'*var(--pitch-x));'+
+        'top:calc('+(top?0:BUBBLE_HEAD+c.y)+'*var(--pitch-y));width:var(--pitch-x);'+
+        'height:calc('+(top?BUBBLE_HEAD+1:1)+'*var(--pitch-y));background-color:'+cst.accent+alphaHex(cst.opacity)+';'+
+        (cst.bg==="stripes"?'background-image:repeating-linear-gradient(45deg,'+cst.accent+'33 0 6px,transparent 6px 12px);':'')+
+        'border-top:'+(top||!occ[c.x+","+(c.y-1)]?bw+"px "+bs+" "+bc:"0")+';'+
+        'border-bottom:'+(!occ[c.x+","+(c.y+1)]?bw+"px "+bs+" "+bc:"0")+';'+
+        'border-left:'+(!occ[(c.x-1)+","+c.y]?bw+"px "+bs+" "+bc:"0")+';'+
+        'border-right:'+(!occ[(c.x+1)+","+c.y]?bw+"px "+bs+" "+bc:"0")+'"></div>';
+    });
+    html+='<div class="daily-cat-head" data-cat-drag="'+escapeHtml(cat.id)+'">'+
+      '<button type="button" class="today-cat-toggle" data-today-cat-toggle="'+escapeHtml(cat.id)+
+      '" aria-expanded="true" aria-label="Collapse '+escapeHtml(cat.label)+'">'+
+      '<span class="today-cat-chip" data-cat-chip="'+escapeHtml(cat.id)+
+      '" title="Press and hold to edit category style" style="background:'+cst.accent+'">'+escapeHtml(cat.label)+'</span></button>'+
+      '<span class="daily-cat-count">'+logged+"/"+total+"</span></div>";
+    habits.forEach(function(habit,i){
+      const c=cells[i];
+      html+='<div class="grid-tile-pos" style="position:absolute;left:calc('+c.x+'*var(--pitch-x) + 3px);top:calc('+(BUBBLE_HEAD+c.y)+'*var(--pitch-y) + 3px)">'+
+        renderTodayTileHtml(habit,parts,viewingToday," daily-strip-tile",cst.accent)+"</div>";
+    });
+    return html+"</div>";
+  }
+  const CAT_STYLE_PRESETS=["#f97316","#14b8a6","#ec4899","#8b7cf7","#38bdf8","#facc15","#4ade80","#f87171","#94a3b8","#e879f9"];
+  function openCategoryStyleEditor(catId){
+    closeCategoryStyleEditor();
+    const cat=(state.categories||[]).find(function(c){return String(c.id).toLowerCase()===String(catId).toLowerCase();})||{id:catId,label:catId};
+    const ov=categoryStyle(cat.id);
+    const cur={color:ov.color||categoryAccentColor(cat.id),border:ov.border||"solid",
+      bg:ov.bg||"solid",opacity:isFinite(ov.opacity)?ov.opacity:0.12};
+    const sheet=document.createElement("div");
+    sheet.className="cat-style-sheet";sheet.id="catStyleSheet";
+    sheet.setAttribute("role","dialog");sheet.setAttribute("aria-modal","true");
+    sheet.innerHTML='<div class="cat-style-card"><button type="button" class="cat-style-close" data-cat-style-close="1" aria-label="Close">✕</button>'+
+      "<h3>"+escapeHtml(cat.label)+" style</h3>"+
+      '<div class="cat-style-row"><b>Color</b><input type="color" data-cat-style-color value="'+cur.color+'">'+
+      CAT_STYLE_PRESETS.map(function(c){return '<button type="button" class="cat-style-swatch" data-cat-style-preset="'+c+'" style="background:'+c+'" aria-label="Color '+c+'"></button>';}).join("")+"</div>"+
+      '<div class="cat-style-row"><b>Border</b>'+["solid","dashed","double","none"].map(function(b){
+        return '<button type="button" data-cat-style-border="'+b+'" aria-pressed="'+(cur.border===b)+'">'+b+"</button>";}).join("")+"</div>"+
+      '<div class="cat-style-row"><b>Background</b>'+["solid","stripes"].map(function(b){
+        return '<button type="button" data-cat-style-bg="'+b+'" aria-pressed="'+(cur.bg===b)+'">'+b+"</button>";}).join("")+"</div>"+
+      '<div class="cat-style-row"><b>Opacity</b><input type="range" min="3" max="85" value="'+Math.round(cur.opacity*100)+'" data-cat-style-opacity>'+
+      '<span data-cat-style-opacity-val>'+Math.round(cur.opacity*100)+"%</span></div>"+
+      '<div class="cat-style-row"><button type="button" data-cat-style-reset="1">Reset style</button><span>Saved ✓ automatically</span></div></div>';
+    document.body.appendChild(sheet);
+    function apply(patch){
+      if(!state.categoryStyles)state.categoryStyles={};
+      const key=String(cat.id).toLowerCase();
+      state.categoryStyles[key]=Object.assign({},state.categoryStyles[key]||{},patch);
+      state.categoryStyles=sanitizeCategoryStyles(state.categoryStyles);
+      save();renderTodayLike();
+      const fresh=document.getElementById("catStyleSheet");
+      if(!fresh){openCategoryStyleEditor(cat.id);}
+    }
+    sheet.addEventListener("click",function(e){
+      if(e.target===sheet||e.target.closest("[data-cat-style-close]")){closeCategoryStyleEditor();return;}
+      const preset=e.target.closest("[data-cat-style-preset]");
+      if(preset){apply({color:preset.getAttribute("data-cat-style-preset")});return;}
+      const border=e.target.closest("[data-cat-style-border]");
+      if(border){apply({border:border.getAttribute("data-cat-style-border")});return;}
+      const bg=e.target.closest("[data-cat-style-bg]");
+      if(bg){apply({bg:bg.getAttribute("data-cat-style-bg")});return;}
+      if(e.target.closest("[data-cat-style-reset]")){
+        if(state.categoryStyles)delete state.categoryStyles[String(cat.id).toLowerCase()];
+        save();closeCategoryStyleEditor();renderTodayLike();openCategoryStyleEditor(cat.id);
+      }
+    });
+    sheet.querySelector("[data-cat-style-color]").addEventListener("input",function(e){apply({color:e.target.value});});
+    sheet.querySelector("[data-cat-style-opacity]").addEventListener("input",function(e){
+      sheet.querySelector("[data-cat-style-opacity-val]").textContent=e.target.value+"%";
+      apply({opacity:parseInt(e.target.value,10)/100});
+    });
+  }
+  function closeCategoryStyleEditor(){const el=document.getElementById("catStyleSheet");if(el)el.remove();}
+  function bindCategoryStyleHold(root){
+    root.querySelectorAll("[data-cat-chip]").forEach(function(chip){
+      let timer=null,fired=false;
+      chip.addEventListener("pointerdown",function(e){
+        fired=false;
+        timer=setTimeout(function(){fired=true;openCategoryStyleEditor(chip.getAttribute("data-cat-chip"));},450);
+      });
+      ["pointerup","pointercancel","pointerleave"].forEach(function(ev){
+        chip.addEventListener(ev,function(){if(timer)clearTimeout(timer);});
+      });
+      chip.addEventListener("click",function(e){if(fired){e.preventDefault();e.stopPropagation();fired=false;}},true);
+      chip.addEventListener("contextmenu",function(e){e.preventDefault();});
+    });
+  }
   // ONE bubble component for Daily side-scroll AND bottom grid (v130 identical style).
   function catBubbleHtml(cat, habits, parts, viewingToday, cst, cols, mode) {
     const logged = habits.filter(function (h) {
       return isCellFilled(h, getCellValue(cellKey(h.id, parts.y, parts.m, parts.d))); }).length;
     const total = habits.filter(function (h) { return !isNaDay(h, parts.y, parts.m, parts.d); }).length;
-    const chip = '<span class="today-cat-chip" style="background:' + cst.accent + '">' + escapeHtml(cat.label) + "</span>";
+    const chip = '<span class="today-cat-chip" data-cat-chip="' + escapeHtml(cat.id) + '" title="Press and hold to edit category style" style="background:' + cst.accent + '">' + escapeHtml(cat.label) + "</span>";
     const head = mode === "grid"
       ? '<button type="button" class="today-cat-toggle" data-today-cat-toggle="' + escapeHtml(cat.id) +
         '" aria-expanded="true" aria-label="Collapse ' + escapeHtml(cat.label) + '">' + chip + "</button>"
@@ -9321,9 +9522,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       (mode === "grid" ? ' data-grid-cat="' + escapeHtml(cat.id) + '" data-cat-section="' + escapeHtml(cat.id) + '"' :
                          ' data-daily-cat="' + escapeHtml(cat.id) + '"') +
       ' data-cat-bubble="1" data-cat-variant="' + cst.variant + '" data-cat-accent="' + cst.accent +
-      '" data-daily-cols="' + cols + '" data-bubble-cols="' + cols + '" style="--daily-cols:' + cols + ';width:calc(' + cols +
+      '" data-daily-cols="' + cols + '" data-bubble-cols="' + cols + '" data-cat-border="' + (cst.border||"solid") +
+      '" data-cat-bg="' + (cst.bg||"solid") + '" style="--daily-cols:' + cols + ';width:calc(' + cols +
       ' * var(--tile-unit) + ' + (cols - 1) * 3 + 'px + 8px);background-color:' + cst.accent +
-      '1f;border:' + cst.width + 'px ' + cst.border + ' ' + cst.accent +
+      alphaHex(cst.opacity) + ';' + (cst.bg==="stripes" ? 'background-image:repeating-linear-gradient(45deg,'+cst.accent+'33 0 6px,transparent 6px 12px);' : '') +
+      'border:' + (cst.width||0) + 'px ' + (cst.border==="none"?"solid":cst.border) + ' ' + cst.accent +
       '99;box-shadow:inset 0 0 0 1px ' + cst.accent + '55">' +
       '<div class="daily-cat-head"' + (mode === "grid" ? ' data-cat-drag="' + escapeHtml(cat.id) + '"' : "") + ">" +
       head + '<span class="daily-cat-count">' + logged + "/" + total + "</span></div>" +
@@ -9413,13 +9616,13 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
     const n=squaresAcross();
     const catStyles=distinctCategoryStyles(visibleCats);
-    const bubbleCols=bubblePackCols(openCats.map(function(c){return c.habits.length;}), n,
+    const placements=packBubbles(openCats.map(function(c){return c.habits.length;}), n,
       openCats.map(function(c){const w=todayLayout().widths[String(c.id).toLowerCase()];return typeof w==="number"?w:0;}));
     gridHtml += '<div class="today-grid bubbles' + (todayArrangeMode ? " arranging" : "") +
-      '" data-arrange-scope="' + todayArrangeScope + '">';
+      '" data-arrange-scope="' + todayArrangeScope + '" style="height:calc(' + (placements.totalBottom||0) + '*var(--pitch-y))">';
     openCats.forEach(function(cat,ci){
-      const cst=catStyles[String(cat.id).toLowerCase()]||{accent:categoryAccentColor(cat.id),variant:0,border:"solid",width:2};
-      gridHtml += catBubbleHtml(cat, orderedCatHabits(cat), parts, viewingToday, cst, bubbleCols[ci]||1, "grid");
+      const cst=catStyles[String(cat.id).toLowerCase()]||{accent:categoryAccentColor(cat.id),variant:0,border:"solid",width:2,bg:"solid",opacity:0.12};
+      gridHtml += catGridBubbleHtml(cat, orderedCatHabits(cat), parts, viewingToday, cst, placements[ci]);
     });
     gridHtml += "</div>";
     collapsedCats.forEach(function(cat){
@@ -14163,6 +14366,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         categories: Array.isArray(p.categories) && p.categories.length ? p.categories : cloneDefaultCategories(),
         categoryFilter: typeof p.categoryFilter === "string" ? p.categoryFilter : "all",
         categoryColors: p.categoryColors && typeof p.categoryColors === "object" ? p.categoryColors : {},
+        categoryStyles: sanitizeCategoryStyles(p.categoryStyles),
         todayLayout: p.todayLayout && typeof p.todayLayout === "object" ? p.todayLayout : { order: [], widths: {}, collapsed: {} },
         monthLabelWidth: sanitizeMonthLabelWidth(p.monthLabelWidth),
         squaresAcross: (!p.squaresV117Migrated && sanitizeSquaresAcross(p.squaresAcross) === 6) ? 7 : sanitizeSquaresAcross(p.squaresAcross),
@@ -14187,6 +14391,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         categories: state.categories.slice(),
         categoryFilter: state.categoryFilter,
         categoryColors: Object.assign({}, state.categoryColors || {}, p.categoryColors || {}),
+        categoryStyles: Object.assign({}, sanitizeCategoryStyles(state.categoryStyles), sanitizeCategoryStyles(p.categoryStyles)),
         todayLayout: p.todayLayout && typeof p.todayLayout === "object" ? p.todayLayout : state.todayLayout,
         monthLabelWidth: typeof p.monthLabelWidth === "number" ? sanitizeMonthLabelWidth(p.monthLabelWidth) : sanitizeMonthLabelWidth(state.monthLabelWidth),
         squaresAcross: p.squaresAcross != null ? sanitizeSquaresAcross(p.squaresAcross) : squaresAcross(),
