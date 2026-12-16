@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "title": "Drawer Builder v5: height first, compact controls, popular bins",
+   "project": "mathoose-modeler",
+   "tags": [
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v5",
+   "summary": "Drawer L/W/H clearly labeled (length/width/height mm). Adding the first bin or a new drawer asks bin height first (mm + u) with Make default height checked; default persists, later bins use it, ✎ default changes it. Movement+size controls compressed to 2 tight rows. Popular/upvoted bins thin photo row (Pred, Ultimate, Rugged, Standard, Pin) — tap loads layout, ↗ opens the verified MakerWorld/Printables item.",
+   "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/drawer.html",
+   "icon": "🧰"
+  },
+  {
+   "date": "2026-12-16",
    "title": "Habit Journal v125: Daily side-scrolls, all squares one size",
    "project": "habit-journal",
    "tags": [

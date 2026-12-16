@@ -21,6 +21,9 @@
   var viewApi = null;
   var undoBins = null;
   if (!state.settings) state.settings = { hStep: 10 };
+  var pendingAdd = null;
+  function defaultBinU() { var u = state.settings && Number(state.settings.defaultBinU); return u >= 2 ? Math.round(u) : 0; }
+  function binU(extra) { return (extra && extra.u) || defaultBinU() || 6; }
 
   function load() {
     try {
@@ -241,8 +244,11 @@
         footprint(type.w, type.h) + "<b>" + esc(type.name) + "</b><small>" + type.w + "×" + type.h + "</small></button>";
     }).join("");
     var styleRow = '<div class="style-row" role="group" aria-label="Bin style">' + Object.keys(STYLE_META).map(function(k){return '<button type="button" data-style="'+k+'" aria-pressed="'+(binStyle===k)+'">'+STYLE_META[k].label+'</button>';}).join("") + '<a target="_blank" rel="noopener" href="'+STYLE_META[binStyle].url+'">MakerWorld</a></div>';
-    el.innerHTML = styleRow +
-      '<p class="cat-head">Bins — tap to add · est. grams / time at 6u</p><div class="cat-grid">' + tiles + custom +
+    var popular = '<p class="cat-head">Popular bins — tap loads layout · ↗ opens item</p><div class="pop-row">' + OTHER_MODELS.map(function(m){
+      return '<div class="pop-card"><button type="button" class="pop-add" data-pop="'+m.id+'" aria-label="Load '+esc(m.name)+' layout"><img src="'+m.photo+'" alt="" loading="lazy"><b>'+esc(m.name)+'</b><small>'+esc(m.platform)+' · '+esc(m.downloads)+'</small></button><a class="pop-link" target="_blank" rel="noopener" href="'+m.url+'" aria-label="Open '+esc(m.name)+' on '+esc(m.platform)+'">↗</a></div>';
+    }).join("") + '</div>';
+    el.innerHTML = popular + styleRow +
+      '<p class="cat-head">Bins — tap to add · height ' + (binU()*G.UNIT) + 'mm (' + binU() + 'u) <button type="button" class="def-h" data-def-height="1">✎ default</button> · est. g/time</p><div class="cat-grid">' + tiles + custom +
       '<button type="button" class="bin-tile" data-cat-custom="1"><span class="bin-pic bin-pic-plus">+</span><b>Custom</b><small>new size</small></button></div>';
   }
   function paintModelPreview() {}
@@ -259,36 +265,24 @@
       badge.innerHTML = "<small>BIN HEIGHT</small><b>" + hmm + " mm</b><span>" + bin.w + "×" + bin.h + " · " + bin.u + "u</span>";
     }
     el.innerHTML =
-      '<div class="bin-bar-head"><b>' + bin.w + "×" + bin.h + ' · <span class="bin-h-big">H ' + hmm + " mm</span> (" + bin.u + 'u)</b>' +
+      '<div class="bin-compact"><div class="bin-crow"><b class="bin-cinfo">' + bin.w + "×" + bin.h + ' · H ' + hmm + "mm (" + bin.u + 'u)</b>' +
+      '<button type="button" data-bar="left" aria-label="Move left">←</button><button type="button" data-bar="up" aria-label="Move back">↑</button><button type="button" data-bar="down" aria-label="Move forward">↓</button><button type="button" data-bar="right" aria-label="Move right">→</button>' +
+      '<button type="button" data-bar="rotate" aria-label="Rotate">⟳</button><button type="button" data-bar="stack" aria-label="Stack on top">⬆</button><button type="button" data-bar="duplicate">Copy</button><button type="button" data-bar="edit">Edit</button><button type="button" data-bar="delete" aria-label="Delete">🗑</button>' +
       '<button type="button" class="bar-x" data-bar="close" aria-label="Deselect bin">✕</button></div>' +
-      '<div class="bin-sections">' +
-      '<section class="bin-section"><h4>Movement</h4><div class="bin-bar-row"><span class="arrow-pad">' +
-      '<button type="button" data-bar="left" aria-label="Move left one square">←</button>' +
-      '<button type="button" data-bar="up" aria-label="Move back one square">↑</button>' +
-      '<button type="button" data-bar="down" aria-label="Move forward one square">↓</button>' +
-      '<button type="button" data-bar="right" aria-label="Move right one square">→</button></span>' +
-      '<button type="button" data-bar="rotate">Rotate</button></div></section>' +
-      '<section class="bin-section"><h4>Adjust bin</h4>' +
-      '<div class="bin-bar-row"><label class="h-type">H <input id="bin-h-input" type="number" inputmode="decimal" min="14" step="1" value="' + hmm + '" aria-label="Desired height mm"> mm</label>' +
-      '<button type="button" data-bar="set-height">Set</button>' +
-      '<button type="button" data-bar="shorter" aria-label="Shorter by step">H−' + step + "</button>" +
-      '<button type="button" data-bar="taller" aria-label="Taller by step">H+' + step + "</button>" +
-      '<label class="h-type">Step <input id="h-step-input" type="number" inputmode="decimal" min="1" step="1" value="' + step + '" aria-label="Height step mm"> mm</label></div>' +
-      '<div class="bin-bar-row"><span class="adj-label">L ' + bin.w + '</span><button type="button" data-bar="l-minus" aria-label="Length minus one row">L−</button>' +
-      '<button type="button" data-bar="l-plus" aria-label="Length plus one row">L+</button>' +
-      '<span class="adj-label">W ' + bin.h + '</span><button type="button" data-bar="w-minus" aria-label="Width minus one row">W−</button>' +
-      '<button type="button" data-bar="w-plus" aria-label="Width plus one row">W+</button></div></section>' +
-      '<section class="bin-section"><h4>Bin</h4><div class="bin-bar-row">' +
-      '<button type="button" data-bar="stack">⬆ Stack on top</button>' +
-      '<button type="button" data-bar="duplicate">Copy</button>' +
-      '<button type="button" data-bar="edit">Edit</button>' +
-      '<button type="button" data-bar="delete">Delete</button></div></section></div>';
+      '<div class="bin-crow"><button type="button" data-bar="shorter">H−</button><label class="h-type"><input id="bin-h-input" type="number" inputmode="decimal" min="14" step="1" value="' + hmm + '" aria-label="Bin height mm">mm</label><button type="button" data-bar="taller">H+</button>' +
+      '<span class="adj-label">L' + bin.w + '</span><button type="button" data-bar="l-minus">L−</button><button type="button" data-bar="l-plus">L+</button>' +
+      '<span class="adj-label">W' + bin.h + '</span><button type="button" data-bar="w-minus">W−</button><button type="button" data-bar="w-plus">W+</button>' +
+      '<label class="h-type">step<input id="h-step-input" type="number" inputmode="decimal" min="1" step="1" value="' + step + '" aria-label="Height step mm"></label></div></div>';
   }
   function tryPlace(draft, ignore) {
     return G.placeBin(plan(), active().bins, draft, ignore || null);
   }
   function addBin(w, h, extra) {
     var drawer = active();
+    if (!(extra && extra.u) && (!defaultBinU() || !(drawer.bins || []).length) && !(extra && extra.heightAsked)) {
+      pendingAdd = { w: w, h: h, extra: extra || {} };
+      sheet = "height-first"; render(); return;
+    }
     var model = plan();
     var cells = G.fullCells(model);
     var maxX = 0, maxY = 0;
@@ -298,7 +292,7 @@
     });
     for (var y = 0; y <= maxY; y++) {
       for (var x = 0; x <= maxX; x++) {
-        var draft = Object.assign({ x: x, y: y, w: w, h: h, u: 6, z: 0, divX: 0, divY: 0, label: false, scoop: false, snap: false }, extra || {});
+        var draft = Object.assign({ x: x, y: y, w: w, h: h, u: binU(extra), z: 0, divX: 0, divY: 0, label: false, scoop: false, snap: false }, extra || {});
         var placed = tryPlace(draft, null);
         if (placed.ok) {
           drawer.bins.push(placed.bin);
@@ -310,7 +304,7 @@
         }
       }
     }
-    pending = Object.assign({ name: w + "×" + h, w: w, h: h, u: 6, divX: 0, divY: 0 }, extra || {});
+    pending = Object.assign({ name: w + "×" + h, w: w, h: h, u: binU(extra), divX: 0, divY: 0 }, extra || {});
     toast("No free " + w + "×" + h + " spot — tap a bin to stack, or clear space");
     render();
   }
@@ -367,10 +361,11 @@
     var inner = "";
     if (sheet === "library") inner = libraryHtml();
     else if (sheet === "height") inner = heightHtml();
+    else if (sheet === "height-first") inner = heightFirstHtml();
     else if (sheet === "custom") inner = customHtml();
     else if (sheet === "edit") inner = editHtml(drawer, model);
     el.innerHTML = '<div class="sheet-head"><b>' +
-      (sheet === "edit" ? "Edit bin" : sheet === "custom" ? "Custom bin" : "Add bin") +
+      (sheet === "edit" ? "Edit bin" : sheet === "custom" ? "Custom bin" : sheet === "height-first" ? "Bin height first" : "Add bin") +
       '</b><button type="button" class="sheet-x" data-act="close-sheet" aria-label="Close">✕</button></div>' + inner;
   }
 
@@ -390,6 +385,15 @@
       '<div class="row-actions"><button type="button" class="primary" data-act="confirm-height">Place</button><button type="button" data-act="close-sheet">Cancel</button></div>';
   }
 
+  function heightFirstHtml() {
+    var u = binU(pendingAdd && pendingAdd.extra);
+    var what = pendingAdd ? (pendingAdd.w + "×" + pendingAdd.h + " bin") : "New drawer bins";
+    return '<p class="note">' + what + ' — how tall first?</p>' +
+      field("Height mm", '<input name="hf-mm" type="number" inputmode="decimal" min="14" step="1" value="' + (u * G.UNIT) + '">') +
+      '<p class="meta" id="hf-u">' + u + 'u · drawer is ' + active().height + 'mm tall (max ' + (active().height - 5) + 'mm)</p>' +
+      '<label class="check"><input type="checkbox" name="hf-default" checked><span>Make default height</span></label>' +
+      '<div class="row-actions"><button type="button" class="primary" data-act="confirm-height-first">' + (pendingAdd ? "Add bin" : "Use height") + '</button><button type="button" data-act="close-sheet">Cancel</button></div>';
+  }
   function customHtml() {
     return '<p class="note">New bin type</p><div class="grid-2">' +
       field("Name", '<input name="type-name" value="Custom">') +
@@ -737,6 +741,7 @@
         state.drawers.push(created);
         state.activeId = created.id;
         save();
+        step = "view"; pendingAdd = null; sheet = "height-first";
         render();
       } else if (name === "delete" && state.drawers.length > 1) {
         state.drawers = state.drawers.filter(function (item) { return item.id !== drawer.id; });
@@ -1024,6 +1029,9 @@
       active().bins = undoBins; undoBins = null; selectedBin = null; built = null; save(); render(); toast("Restored");
       return;
     }
+    var pop = e.target.closest("[data-pop]");
+    if (pop) { loadOtherModel(pop.getAttribute("data-pop")); return; }
+    if (e.target.closest("[data-def-height]")) { pendingAdd = null; sheet = "height-first"; render(); return; }
     var tile = e.target.closest("[data-cat],[data-cat-type],[data-cat-custom]");
     if (!tile) return;
     if (tile.getAttribute("data-cat-custom")) { sheet = "custom"; render(); return; }
@@ -1109,6 +1117,10 @@
   });
   var sheetEl = document.getElementById("drawer-sheet");
   sheetEl.addEventListener("input", function (e) {
+    if (e.target.name === "hf-mm") {
+      var hu = document.getElementById("hf-u");
+      if (hu) hu.textContent = Math.max(2, Math.round((Number(e.target.value) || 0) / G.UNIT)) + "u · drawer is " + active().height + "mm tall (max " + (active().height - 5) + "mm)";
+    }
     if (e.target.name === "units") {
       var mm = document.getElementById("height-mm");
       if (mm) mm.textContent = (Number(e.target.value) || 0) * G.UNIT + " mm";
@@ -1139,11 +1151,18 @@
     var name = act.getAttribute("data-act");
     if (name === "close-sheet") {
       sheet = "";
-      pending = null;
+      pending = null; pendingAdd = null;
       render();
     } else if (name === "custom") {
       sheet = "custom";
       render();
+    } else if (name === "confirm-height-first") {
+      var mmIn = Math.max(14, Number(sheetEl.querySelector("[name=hf-mm]").value) || 42);
+      var uIn = Math.max(2, Math.round(mmIn / G.UNIT));
+      if (sheetEl.querySelector("[name=hf-default]").checked) { state.settings = state.settings || {}; state.settings.defaultBinU = uIn; }
+      sheet = ""; save();
+      if (pendingAdd) { var pa = pendingAdd; pendingAdd = null; addBin(pa.w, pa.h, Object.assign({}, pa.extra, { u: uIn, heightAsked: true })); }
+      else { render(); toast("Default bin height " + (uIn * G.UNIT) + "mm (" + uIn + "u)"); }
     } else if (name === "confirm-height") {
       pending.u = Math.max(2, Number(sheetEl.querySelector("[name=units]").value) || 2);
       sheet = "";
