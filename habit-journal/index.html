@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v129 -->
+  <!-- build: habit-journal-v130 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -4119,7 +4119,21 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 .panel-version-row{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:4px 0 8px;flex-wrap:wrap}
 .panel-version-row .panel-version{margin:0!important;padding:0!important;opacity:.72}
 .panel-version-export{pointer-events:auto;min-height:32px;padding:4px 12px!important;font-size:.75rem;font-weight:800;border:1.5px solid #5b4ad4;background:#7c6af5;color:#fff;cursor:pointer}
-.habit-edit-saved{margin-left:auto;padding-right:8px;color:#4ade80;font-size:.8rem;font-weight:800;opacity:0;transition:opacity .2s}.habit-edit-saved.show{opacity:1}</style>
+.habit-edit-saved{margin-left:auto;padding-right:8px;color:#4ade80;font-size:.8rem;font-weight:800;opacity:0;transition:opacity .2s}.habit-edit-saved.show{opacity:1}
+/* v130: bottom categories = identical Daily bubbles, arranged in a wrapping grid */
+#panelToday .today-grid.bubbles{display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px;width:100%;margin-top:4px;box-sizing:border-box}
+#panelToday .daily-cat-bubble,#panelBento .daily-cat-bubble{padding:2px}
+#panelToday .grid-cat-bubble{flex:0 0 auto;max-width:100%}
+#panelToday .grid-cat-tiles{display:grid;gap:3px;min-width:0}
+#panelToday .grid-cat-bubble .daily-cat-head .today-cat-toggle{padding:0!important;background:none;border:0;cursor:pointer;min-width:0}
+#panelToday .today-grid.bubbles.arranging{outline:1px dashed rgba(127,127,127,.45);outline-offset:2px}
+#panelToday .today-grid.bubbles.arranging[data-arrange-scope="within"] .daily-strip-tile{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#panelToday .today-grid.bubbles.arranging[data-arrange-scope="categories"] .daily-cat-head{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#panelToday .bubble-drag-src{opacity:.35}
+#panelToday .bubble-drop-target{outline:3px solid #22c55e;outline-offset:1px}
+#panelToday .bubble-drop-bad{outline:3px solid #ef4444;outline-offset:1px}
+#panelToday .arrange-scope-btn[aria-pressed="true"]{background:#ffd34d;color:#111827}
+</style>
 </head>
 <body class="habit-journal">
   <div class="storage-banner" id="storageBanner" role="alert"></div>
@@ -4435,7 +4449,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v129 · Dec 16, 2026";
+  let habitJournalVersionText = "v130 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -6171,7 +6185,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     root.querySelectorAll("[data-habit-edit]").forEach(function (btn) {
       btn.onclick = function (e) {
         e.stopPropagation();
-        if (todayArrangeMode && btn.closest(".today-grid.poly")) return;
+        if (todayArrangeMode && btn.closest(".today-grid.bubbles")) return;
         openHabitEdit(btn.getAttribute("data-habit-edit"));
       };
     });
@@ -6725,7 +6739,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         if (eraserMode) eraseCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
         else tapCellToday(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
       };
-      if (!eraserMode && !btn.disabled && !(todayArrangeMode && btn.closest(".today-grid.poly"))) {
+      if (!eraserMode && !btn.disabled && !(todayArrangeMode && btn.closest(".today-grid.bubbles"))) {
         attachCellHold(btn, function () {
           const p = btn.dataset.key.split("|");
           if (btn.dataset.counter) decrementCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
@@ -9006,69 +9020,76 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   }
   function bindArrangeDrag(root) {
     if (!todayArrangeMode) return;
-    const grid = root.querySelector(".today-grid.poly.arranging");
+    const grid = root.querySelector(".today-grid.bubbles.arranging");
     if (!grid) return;
     grid.addEventListener("pointerdown", function (e) {
       if (e.button != null && e.button !== 0) return;
-      const head = e.target.closest("[data-cat-drag]");
-      const tile = e.target.closest(".poly-tile");
-      if (!head && !tile) return;
+      const scope = grid.getAttribute("data-arrange-scope") || "within";
+      const bubble = e.target.closest(".grid-cat-bubble");
+      if (!bubble) return;
+      const tile = scope === "within" ? e.target.closest(".daily-strip-tile") : null;
+      const head = scope === "categories" ? e.target.closest(".daily-cat-head") : null;
+      if (scope === "within" && !tile) return;
+      if (scope === "categories" && !head) return;
       e.preventDefault(); e.stopPropagation();
-      const n = squaresAcross(), rect = grid.getBoundingClientRect();
-      const rows = parseInt(grid.getAttribute("data-rows"),10)||1;
-      const items = JSON.parse(grid.getAttribute("data-poly-items")||"[]");
-      const catId = head ? String(head.getAttribute("data-cat-drag")).toLowerCase() : null;
-      const habitId = tile && !head ? tile.getAttribute("data-habit-card") : null;
-      const me = habitId ? items.filter(function(i){return i.id===habitId;})[0] : null;
-      const startX=e.clientX,startY=e.clientY;
-      const ghost=document.createElement("div"); ghost.className="poly-ghost";
-      ghost.style.width=(100/n)+"%"; ghost.style.height=(100/rows)+"%";
-      grid.appendChild(ghost);
-      if(tile&&!head)tile.classList.add("poly-drag-src");
-      let cur=null, valid=false, targetCat=null;
-      function cellAt(ev){
-        const colW = rect.width / n;
-        const rowH = rect.height / Math.max(1, rows);
-        return {x:Math.floor((ev.clientX-rect.left)/colW),
-                y:Math.min(rows,Math.floor((ev.clientY-rect.top)/rowH))};
+      const src = tile || bubble;
+      src.classList.add("bubble-drag-src");
+      const startX = e.clientX, startY = e.clientY;
+      let target = null, valid = false;
+      function at(ev, sel) {
+        let hit = null;
+        grid.querySelectorAll(sel).forEach(function (el) {
+          const r = el.getBoundingClientRect();
+          if (ev.clientX >= r.left && ev.clientX <= r.right && ev.clientY >= r.top && ev.clientY <= r.bottom) hit = el;
+        });
+        return hit;
       }
-      function onMove(ev){
+      function onMove(ev) {
         ev.preventDefault();
-        const c=cellAt(ev); cur=c;
-        if(catId){
-          const first=items.filter(function(i){return i.cat===catId;})
-            .sort(function(a,b){return a.y-b.y||a.x-b.x;})[0];
-          const dx=c.x-first.x, dy=c.y-first.y;
-          valid=polyCatMoveValid(items,catId,dx,dy,n); cur={dx:dx,dy:dy,x:c.x,y:c.y};
-          ghost.style.left=(c.x*100/n)+"%"; ghost.style.top=(c.y*100/rows)+"%";
-        } else {
-          targetCat=me.cat; // v126: reorder within own category only
-          valid=polyMoveValid(items,habitId,c.x,c.y,targetCat,n);
-          ghost.style.left=(c.x*100/n)+"%"; ghost.style.top=(Math.max(0,c.y)*100/rows)+"%";
+        grid.querySelectorAll(".bubble-drop-target,.bubble-drop-bad").forEach(function (el) {
+          el.classList.remove("bubble-drop-target", "bubble-drop-bad"); });
+        target = scope === "within" ? at(ev, ".daily-strip-tile") : at(ev, ".grid-cat-bubble");
+        valid = !!target && target !== src &&
+          (scope === "categories" || target.closest(".grid-cat-bubble") === bubble);
+        if (target && target !== src) {
+          target.classList.add(valid ? "bubble-drop-target" : "bubble-drop-bad");
+          target.setAttribute("data-drop-valid", valid ? "1" : "0");
         }
-        ghost.classList.toggle("bad",!valid);
-        ghost.setAttribute("data-poly-valid",valid?"1":"0");
+        grid.setAttribute("data-drop-valid", valid ? "1" : "0");
       }
-      function onUp(ev){
-        document.removeEventListener("pointermove",onMove);
-        document.removeEventListener("pointerup",onUp);
-        document.removeEventListener("pointercancel",onUp);
-        ghost.remove();
-        if(tile)tile.classList.remove("poly-drag-src");
-        if(!cur||(Math.abs(ev.clientX-startX)<4&&Math.abs(ev.clientY-startY)<4)){renderTodayLike();return;}
-        if(!valid){toast("Drag stays in its category — change category in habit settings");renderTodayLike();return;}
-        const lay=todayLayout();
-        if(catId){
-          items.filter(function(i){return i.cat===catId;}).forEach(function(i){
-            lay.tiles[i.id]={x:i.x+cur.dx,y:i.y+cur.dy};});
+      function onUp(ev) {
+        document.removeEventListener("pointermove", onMove);
+        document.removeEventListener("pointerup", onUp);
+        document.removeEventListener("pointercancel", onUp);
+        src.classList.remove("bubble-drag-src");
+        if (Math.abs(ev.clientX - startX) < 4 && Math.abs(ev.clientY - startY) < 4) { renderTodayLike(); return; }
+        if (!valid || !target) {
+          if (scope === "within") toast("Drag stays in its category — change category in habit settings");
+          renderTodayLike(); return;
+        }
+        const lay = todayLayout();
+        if (scope === "within") {
+          const key = String(bubble.getAttribute("data-grid-cat")).toLowerCase();
+          const ids = Array.prototype.map.call(bubble.querySelectorAll(".daily-strip-tile"),
+            function (t) { return t.getAttribute("data-habit-card"); });
+          const from = ids.indexOf(tile.getAttribute("data-habit-card"));
+          const to = ids.indexOf(target.getAttribute("data-habit-card"));
+          ids.splice(from, 1); ids.splice(to, 0, tile.getAttribute("data-habit-card"));
+          if (!lay.habitOrder) lay.habitOrder = {};
+          lay.habitOrder[key] = ids; // category unchanged (settings only)
         } else {
-          lay.tiles[habitId]={x:cur.x,y:cur.y}; // category unchanged (settings only)
+          const ids = Array.prototype.map.call(grid.querySelectorAll(".grid-cat-bubble"),
+            function (b) { return String(b.getAttribute("data-grid-cat")).toLowerCase(); });
+          const from = ids.indexOf(String(bubble.getAttribute("data-grid-cat")).toLowerCase());
+          const to = ids.indexOf(String(target.getAttribute("data-grid-cat")).toLowerCase());
+          ids.splice(from, 1); ids.splice(to, 0, String(bubble.getAttribute("data-grid-cat")).toLowerCase());
+          lay.order = ids.concat((lay.order || []).filter(function (x) { return ids.indexOf(x) < 0; }));
         }
         save(); renderTodayLike();
       }
-      document.addEventListener("pointermove",onMove,{passive:false});
-      document.addEventListener("pointerup",onUp);
-      document.addEventListener("pointercancel",onUp);
+      document.addEventListener("pointermove", onMove, { passive: false });
+      document.addEventListener("pointerup", onUp);
+      document.addEventListener("pointercancel", onUp);
       onMove(e);
     });
   }
@@ -9094,6 +9115,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
     bindSquaresAcross(root);
     bindArrangeDrag(root);
+    root.querySelectorAll("[data-arrange-scope]").forEach(function (btn) {
+      btn.onclick = function () { todayArrangeScope = btn.getAttribute("data-arrange-scope") === "categories" ? "categories" : "within"; renderTodayLike(); };
+    });
     root.querySelectorAll("[data-today-arrange]").forEach(function (btn) {
       btn.onclick = function () { todayArrangeMode = !todayArrangeMode; renderTodayLike(); };
     });
@@ -9133,13 +9157,13 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     root.querySelectorAll("[data-habit-name-edit]").forEach(function (btn) {
       btn.onclick = function (e) {
         e.stopPropagation();
-        if (todayArrangeMode && btn.closest(".today-grid.poly")) return;
+        if (todayArrangeMode && btn.closest(".today-grid.bubbles")) return;
         openHabitEdit(btn.getAttribute("data-habit-name-edit"));
       };
     });
     root.querySelectorAll(".cell[data-today]").forEach(function (btn) {
       btn.onclick = function () {
-        if (todayArrangeMode && btn.closest(".today-grid.poly")) return;
+        if (todayArrangeMode && btn.closest(".today-grid.bubbles")) return;
         if (btn._held) { btn._held = false; return; }
         if (btn.disabled || btn.classList.contains("cell-blocked")) return;
         const p = btn.dataset.key.split("|");
@@ -9153,7 +9177,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           tapCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
         }
       };
-      if (!eraserMode && !btn.disabled && !(todayArrangeMode && btn.closest(".today-grid.poly"))) {
+      if (!eraserMode && !btn.disabled && !(todayArrangeMode && btn.closest(".today-grid.bubbles"))) {
         attachCellHold(btn, function () {
           const p = btn.dataset.key.split("|");
           // counter hold = subtract; yes/no, number, time hold = N/A
@@ -9185,7 +9209,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 
   let todayArrangeMode = false;
   function sanitizeTodayLayout(raw) {
-    const out = { order: [], widths: {}, collapsed: {}, tiles: {}, packV123: !!(raw && raw.packV123), packV126: !!(raw && raw.packV126), packSig: raw && typeof raw.packSig === "string" ? raw.packSig.slice(0, 4000) : "" };
+    const out = { order: [], widths: {}, collapsed: {}, tiles: {}, habitOrder: {}, packV123: !!(raw && raw.packV123), packV126: !!(raw && raw.packV126), packSig: raw && typeof raw.packSig === "string" ? raw.packSig.slice(0, 4000) : "" };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
     if (Array.isArray(raw.order)) raw.order.forEach(function (id) {
       const s = String(id || "").toLowerCase();
@@ -9201,6 +9225,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     if (raw.collapsed && typeof raw.collapsed === "object") Object.keys(raw.collapsed).forEach(function (id) {
       if (raw.collapsed[id]) out.collapsed[String(id).toLowerCase()] = true;
     });
+    if (raw.habitOrder && typeof raw.habitOrder === "object" && !Array.isArray(raw.habitOrder))
+      Object.keys(raw.habitOrder).slice(0,40).forEach(function (id) {
+        if (Array.isArray(raw.habitOrder[id]))
+          out.habitOrder[String(id).toLowerCase()] = raw.habitOrder[id].map(String).filter(function(x,i,a){return x&&a.indexOf(x)===i;}).slice(0,200);
+      });
     if (raw.tiles && typeof raw.tiles === "object" && !Array.isArray(raw.tiles)) Object.keys(raw.tiles).forEach(function (id) {
       const t = raw.tiles[id];
       if (t && isFinite(t.x) && isFinite(t.y) && t.x >= 0 && t.y >= 0 && t.x <= 20 && t.y <= 200)
@@ -9229,6 +9258,81 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       if (ib < 0) return -1;
       return ia - ib;
     });
+  }
+
+  let todayArrangeScope = "within";
+  // v130 complementary bubble packing: choose tile-columns per category so the
+  // wrapping bubble grid is shortest (e.g. Media 2x2 + Fitness 3-wide share a row).
+  function bubblePackCols(counts, n, prefs) {
+    counts = counts || []; prefs = prefs || [];
+    if (!counts.length) return [];
+    const opts = counts.map(function (c) {
+      const o = []; for (let w = 1; w <= Math.min(n, c); w++) o.push(w); return o;
+    });
+    let best = null, bestScore = 1e18, nodes = 0;
+    const cur = new Array(counts.length);
+    function score(cols) {
+      let rowW = 0, rowH = 0, total = 0, waste = 0;
+      cols.forEach(function (w, i) {
+        const bw = w + 0.14, bh = Math.ceil(counts[i] / w) + 0.28;
+        waste += w * Math.ceil(counts[i] / w) - counts[i];
+        if (rowW > 0 && rowW + bw > n + 0.3) { total += rowH; rowW = 0; rowH = 0; }
+        rowW += bw; rowH = Math.max(rowH, bh);
+      });
+      total += rowH;
+      let pen = waste * 0.01;
+      cols.forEach(function (w, i) { if (prefs[i]) pen += Math.abs(w - prefs[i]) * 0.02; pen -= w * 0.001; });
+      return total + pen;
+    }
+    (function dfs(i) {
+      if (++nodes > 200000) return;
+      if (i === counts.length) { const sc = score(cur);
+        if (sc < bestScore) { bestScore = sc; best = cur.slice(); } return; }
+      opts[i].forEach(function (w) { cur[i] = w; dfs(i + 1); });
+    })(0);
+    return best || counts.map(function (c, i) { return Math.max(1, Math.min(prefs[i] || c, n)); });
+  }
+  function orderedCatHabits(cat) {
+    const lay = todayLayout(), key = String(cat.id).toLowerCase();
+    let ord = (lay.habitOrder && lay.habitOrder[key]) || null;
+    if (!ord || !ord.length) { // migrate current poly arrangement (row-major) once
+      const t = lay.tiles || {};
+      if (cat.habits.some(function (h) { return t[h.id]; }))
+        ord = cat.habits.slice().sort(function (a, b) {
+          const ta = t[a.id] || {x:99,y:99}, tb = t[b.id] || {x:99,y:99};
+          return ta.y - tb.y || ta.x - tb.x; }).map(function (h) { return h.id; });
+    }
+    if (!ord || !ord.length) return cat.habits;
+    const rank = {}; ord.forEach(function (id, i) { rank[id] = i; });
+    return cat.habits.slice().sort(function (a, b) {
+      return (rank[a.id] == null ? 999 : rank[a.id]) - (rank[b.id] == null ? 999 : rank[b.id]); });
+  }
+  // ONE bubble component for Daily side-scroll AND bottom grid (v130 identical style).
+  function catBubbleHtml(cat, habits, parts, viewingToday, cst, cols, mode) {
+    const logged = habits.filter(function (h) {
+      return isCellFilled(h, getCellValue(cellKey(h.id, parts.y, parts.m, parts.d))); }).length;
+    const total = habits.filter(function (h) { return !isNaDay(h, parts.y, parts.m, parts.d); }).length;
+    const chip = '<span class="today-cat-chip" style="background:' + cst.accent + '">' + escapeHtml(cat.label) + "</span>";
+    const head = mode === "grid"
+      ? '<button type="button" class="today-cat-toggle" data-today-cat-toggle="' + escapeHtml(cat.id) +
+        '" aria-expanded="true" aria-label="Collapse ' + escapeHtml(cat.label) + '">' + chip + "</button>"
+      : chip;
+    let html = '<div class="daily-cat-bubble' + (mode === "grid" ? " grid-cat-bubble" : "") + '"' +
+      (mode === "grid" ? ' data-grid-cat="' + escapeHtml(cat.id) + '" data-cat-section="' + escapeHtml(cat.id) + '"' :
+                         ' data-daily-cat="' + escapeHtml(cat.id) + '"') +
+      ' data-cat-bubble="1" data-cat-variant="' + cst.variant + '" data-cat-accent="' + cst.accent +
+      '" data-daily-cols="' + cols + '" data-bubble-cols="' + cols + '" style="--daily-cols:' + cols + ';width:calc(' + cols +
+      ' * var(--tile-unit) + ' + (cols - 1) * 3 + 'px + 8px);background-color:' + cst.accent +
+      '1f;border:' + cst.width + 'px ' + cst.border + ' ' + cst.accent +
+      '99;box-shadow:inset 0 0 0 1px ' + cst.accent + '55">' +
+      '<div class="daily-cat-head"' + (mode === "grid" ? ' data-cat-drag="' + escapeHtml(cat.id) + '"' : "") + ">" +
+      head + '<span class="daily-cat-count">' + logged + "/" + total + "</span></div>" +
+      '<div class="daily-cat-tiles' + (mode === "grid" ? " grid-cat-tiles" : "") + '"' +
+      (mode === "grid" ? ' style="grid-template-columns:repeat(' + cols + ',var(--tile-unit))"' : "") + ">";
+    habits.forEach(function (habit) {
+      html += renderTodayTileHtml(habit, parts, viewingToday, " daily-strip-tile", cst.accent);
+    });
+    return html + "</div></div>";
   }
   function renderDailyStripHtml(parts, viewingToday) {
     const habits = getDailyStripHabits();
@@ -9273,20 +9377,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       segments.forEach(function(seg){
         const cat=catById[seg.key]||{id:seg.key,label:seg.key||"General"};
         const cst=styles[seg.key]||{accent:categoryAccentColor(cat.id),shade:categoryAccentColor(cat.id),variant:0,border:"solid",width:2,bgAlpha:"2e"};
-        const segLogged=seg.habits.filter(function(h){
-          return isCellFilled(h,getCellValue(cellKey(h.id,parts.y,parts.m,parts.d)));}).length;
-        const segTotal=seg.habits.filter(function(h){return !isNaDay(h,parts.y,parts.m,parts.d);}).length;
-        const dailyCols=Math.max(1,seg.habits.length);
-        html += '<div class="daily-cat-bubble" data-daily-cat="'+escapeHtml(cat.id)+
-          '" data-cat-variant="'+cst.variant+'" data-cat-accent="'+cst.accent+'" data-daily-cols="'+dailyCols+
-          '" style="--daily-cols:'+dailyCols+';width:calc('+dailyCols+' * var(--tile-unit) + '+(dailyCols-1)*3+'px + 10px);background-color:'+cst.accent+'1f;border:'+cst.width+'px '+cst.border+' '+cst.accent+'99;box-shadow:inset 0 0 0 1px '+cst.accent+'55">' +
-          '<div class="daily-cat-head"><span class="today-cat-chip" style="background:'+cst.accent+'">'+
-          escapeHtml(cat.label)+'</span><span class="daily-cat-count">'+segLogged+"/"+segTotal+"</span></div>" +
-          '<div class="daily-cat-tiles">';
-        seg.habits.forEach(function (habit) {
-          html += renderTodayTileHtml(habit, parts, viewingToday, " daily-strip-tile", cst.accent);
-        });
-        html += "</div></div>";
+        html += catBubbleHtml(cat, seg.habits, parts, viewingToday, cst, Math.max(1,seg.habits.length), "daily");
       });
       html += "</div>";
     }
@@ -9307,7 +9398,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       return getTodayHabitsForCategory(cat.id).length;
     }));
     let gridHtml = '<div class="today-arrange-bar">' +
-      (todayArrangeMode ? '<span class="arrange-hint">Hold-drag tiles (own category only) / category headers</span><span class="daily-strip-hint">Squares</span>' + squaresAcrossHtml() +
+      (todayArrangeMode ? '<span class="arrange-hint">' + (todayArrangeScope === "categories" ? "Drag bubble headers" : "Drag tiles in own bubble") + '</span>' +
+        '<button type="button" class="arrange-scope-btn" data-arrange-scope="within" aria-pressed="' + (todayArrangeScope === "within") + '">Within category</button>' +
+        '<button type="button" class="arrange-scope-btn" data-arrange-scope="categories" aria-pressed="' + (todayArrangeScope === "categories") + '">Categories</button>' +
+        '<span class="daily-strip-hint">Squares</span>' + squaresAcrossHtml() +
         '<button type="button" data-today-arrange-reset="1">Reset</button>' : "") +
       '<button type="button" data-today-arrange="1" class="' + (todayArrangeMode ? "arrange-on" : "") +
       '" aria-pressed="' + (todayArrangeMode ? "true" : "false") + '">⇅ ' + (todayArrangeMode ? "Done" : "Arrange") + "</button></div>";
@@ -9319,48 +9413,13 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
     const n=squaresAcross();
     const catStyles=distinctCategoryStyles(visibleCats);
-    const items=ensurePolyCoords(openCats);
-    const rows=items.length?Math.max.apply(null,items.map(function(i){return i.y;}))+1:0;
-    const byId={}; items.forEach(function(i){byId[i.id]=i;});
-    const occCat={}; items.forEach(function(i){occCat[polyKey(i.x,i.y)]=i.cat;});
-    const rowCount=Math.max(1,rows);
-    gridHtml += '<div class="today-grid poly' + (todayArrangeMode ? " arranging" : "") +
-      '" data-rows="'+rows+'" data-poly-items=\''+escapeHtml(JSON.stringify(items.map(function(i){
-        return {id:i.id,cat:i.cat,x:i.x,y:i.y};})))+'\' style="width:calc('+n+' * (var(--tile-unit) + 6px));height:calc('+rowCount+' * (var(--tile-unit) + 6px));aspect-ratio:auto;background-size:calc(var(--tile-unit) + 6px) calc(var(--tile-unit) + 6px)">';
-    openCats.forEach(function(cat){
-      const cst=catStyles[String(cat.id).toLowerCase()]||{accent:categoryAccentColor(cat.id),variant:0,border:"solid",width:2,bgAlpha:"14",headAlpha:"2e"};
-      const accent=cst.accent, catKey=String(cat.id).toLowerCase();
-      const cells=cat.habits.map(function(h){return byId[h.id];}).filter(Boolean);
-      
-      cells.forEach(function(c){
-        const b=function(dx,dy){return occCat[polyKey(c.x+dx,c.y+dy)]===catKey?"0":cst.width+"px "+cst.border+" "+accent+"99";};
-        gridHtml+='<div class="cat-cell" data-cat-bubble="1" data-cat-cell="'+escapeHtml(cat.id)+'" data-cat-x="'+c.x+'" data-cat-y="'+c.y+'" data-cat-variant="'+cst.variant+'" data-cat-accent="'+accent+'" style="left:'+(c.x*100/n)+
-          '%;top:'+(c.y*100/rowCount)+'%;width:'+(100/n)+'%;height:'+(100/rowCount)+
-          '%;background-color:'+accent+'38;border-top:'+b(0,-1)+';border-bottom:'+b(0,1)+
-          ';border-left:'+b(-1,0)+';border-right:'+b(1,0)+'"></div>';
-      });
-      const logged=cat.habits.filter(function(h){
-        return isCellFilled(h,getCellValue(cellKey(h.id,parts.y,parts.m,parts.d)));}).length;
-      const catTotal=cat.habits.filter(function(h){return !isNaDay(h,parts.y,parts.m,parts.d);}).length;
-      const first=cells.slice().sort(function(a,b2){return a.y-b2.y||a.x-b2.x;})[0];
-      // v120: header strip inside the boundary, spanning the contiguous top run;
-      // tiles under it reserve the header zone (poly-headrow) so nothing overlaps.
-      let run=0; if(first)while(occCat[polyKey(first.x+run,first.y)]===catKey)run++;
-      const headCells={}; for(let ri=0;ri<run;ri++)headCells[polyKey(first.x+ri,first.y)]=1;
-      if(first)gridHtml+='<div class="poly-cat-head" data-cat-drag="'+escapeHtml(cat.id)+
-        '" data-cat-section="'+escapeHtml(cat.id)+'" data-cat-variant="'+cst.variant+'" data-head-run="'+run+'" style="left:calc('+(first.x*100/n)+'% + 3px);top:calc('+
-        (first.y*100/rowCount)+'% + 3px);width:calc('+(run*100/n)+'% - 6px);background:'+accent+cst.headAlpha+'"><button type="button" class="today-cat-toggle" data-today-cat-toggle="'+
-        escapeHtml(cat.id)+'" aria-expanded="true"><span class="today-cat-chip'+fitLabelClass(cat.label,run>1?14:7,1)+'" style="background:'+accent+'">'+
-        escapeHtml(cat.label)+'</span></button><span class="poly-cat-count">'+logged+"/"+catTotal+"</span></div>";
-      cat.habits.forEach(function(habit){
-        const c=byId[habit.id]; if(!c)return;
-        let tile=renderTodayTileHtml(habit,parts,viewingToday," poly-tile"+(headCells[polyKey(c.x,c.y)]?" poly-headrow":""),accent);
-        tile=tile.replace('data-habit-card="'+escapeHtml(habit.id)+'"',
-          'data-habit-card="'+escapeHtml(habit.id)+'" data-poly-x="'+c.x+'" data-poly-y="'+c.y+
-          '" style="left:'+(c.x*100/n)+'%;top:'+(c.y*100/rowCount)+'%;width:'+(100/n)+
-          '%;height:'+(100/rowCount)+'%"');
-        gridHtml+=tile;
-      });
+    const bubbleCols=bubblePackCols(openCats.map(function(c){return c.habits.length;}), n,
+      openCats.map(function(c){const w=todayLayout().widths[String(c.id).toLowerCase()];return typeof w==="number"?w:0;}));
+    gridHtml += '<div class="today-grid bubbles' + (todayArrangeMode ? " arranging" : "") +
+      '" data-arrange-scope="' + todayArrangeScope + '">';
+    openCats.forEach(function(cat,ci){
+      const cst=catStyles[String(cat.id).toLowerCase()]||{accent:categoryAccentColor(cat.id),variant:0,border:"solid",width:2};
+      gridHtml += catBubbleHtml(cat, orderedCatHabits(cat), parts, viewingToday, cst, bubbleCols[ci]||1, "grid");
     });
     gridHtml += "</div>";
     collapsedCats.forEach(function(cat){
@@ -9385,9 +9444,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     bindTodayPanel(root);
     // v116 empty-box guard: a section that should have tiles but rendered none re-renders once
     if (any && !renderToday._retried) {
-      const secs = root.querySelectorAll(".poly-cat-head");
+      const secs = root.querySelectorAll(".grid-cat-bubble");
       let empty = false;
-      secs.forEach(function (sec) { if (!root.querySelector(".poly-tile")) empty = true; });
+      secs.forEach(function (sec) { if (!sec.querySelector(".daily-strip-tile")) empty = true; });
       if (empty || !secs.length) {
         renderToday._retried = true;
         requestAnimationFrame(function () { renderToday._retried = false; renderToday(); });

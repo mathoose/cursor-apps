@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "title": "Habit Journal v130: bottom bubbles identical to Daily, arrange scope toggle",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v130",
+   "summary": "Non-Daily categories below use the exact same bubble component as the Daily side-scroll (one translucent rounded bubble per category, chip+count inside, same tiles/labels/x, same square size), arranged in a complementary wrapping grid. Arrange has an explicit Within category (drag tiles inside own bubble only, never recategorizes) | Categories (drag whole bubbles to reorder/repack) toggle; both orders persist.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "svg:habit-journal"
+  },
+  {
+   "date": "2026-12-16",
    "title": "Habit Journal v129: bottom squares match Daily, translucent bubbles, autosave",
    "project": "habit-journal",
    "tags": [
