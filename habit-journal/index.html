@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v137 -->
+  <!-- build: habit-journal-v138 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4214,6 +4214,24 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .today-grid.bubbles>.grid-cat-bubble.daily-cat-bubble{position:absolute;padding:0;flex:none;max-width:none}
 #panelToday .today-arrange-bar{flex-wrap:wrap;row-gap:3px}
 #panelToday .today-arrange-bar .arrange-hint{flex:1 1 100%;margin-right:0;white-space:normal;line-height:1.25}
+
+/* v138: category border fully visible, never covered. Outline is inset
+   ~2px from every cell boundary (anisotropic: pitch-x != pitch-y) and the
+   border path draws AFTER the fill, so an adjacent category's fill, a
+   notch neighbor, tiles (3px inset), chip/count (below the top border)
+   and labels (inside the pitch) cannot paint over any perimeter segment;
+   neighboring borders sit ~4px apart with a background gap between.
+   Vertical tighten: head band 15->13px, label 20->17px, row pitch
+   tile+37 -> tile+34, tile tops still on integer row lines. */
+#panelToday,#panelBento{--pitch-y:calc(var(--tile-unit) + 34px);--head-band:13px}
+#panelToday .cat-outline,#panelBento .cat-outline{z-index:1}
+#panelToday .grid-cat-bubble .daily-cat-head{top:3px;height:13px}
+#panelToday .daily-cat-head,#panelBento .daily-cat-head{height:13px}
+#panelToday .daily-cat-head .today-cat-chip,#panelBento .daily-cat-head .today-cat-chip{padding:0 4px;line-height:1.1;height:11px;display:inline-flex;align-items:center}
+#panelToday .daily-cat-count,#panelBento .daily-cat-count{padding:0 4px;line-height:1.1;height:11px;display:inline-flex;align-items:center}
+#panelToday .today-tile-label,#panelBento .today-tile-label{font-size:.53rem;line-height:1;height:17px;min-height:17px;max-height:17px}
+#panelToday .today-tile-name,#panelBento .today-tile-name{padding:0!important;height:17px;overflow:hidden}
+#panelToday .daily-strip-tile .today-hide-btn.today-hide-yesno,#panelBento .daily-strip-tile .today-hide-btn.today-hide-yesno{top:2px!important;right:2px!important}
 </style>
 </head>
 <body class="habit-journal">
@@ -4526,7 +4544,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v137 · Dec 16, 2026";
+  let habitJournalVersionText = "v138 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9153,7 +9171,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const gr = grid.getBoundingClientRect();
     const unit = grid.querySelector(".today-cell-wrap");
     const tile = unit ? unit.getBoundingClientRect().width : gr.width / n;
-    return { gr: gr, n: n, pitchX: tile + 6, pitchY: tile + 37 };
+    return { gr: gr, n: n, pitchX: tile + 6, pitchY: tile + 34 };
   }
   function readGridItems(grid){
     const items = [];
@@ -9577,14 +9595,15 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   // cell); other categories pack into the notch. v134: x AND y are integer
   // grid lines; the header band is inside every row's pitch-y, so tile tops
   // align across categories no matter which row a category starts on.
-  const HEAD_BAND_PX=15;
+  const HEAD_BAND_PX=13;
   function bubbleCells(count,cols){const c=[];for(let i=0;i<count;i++)c.push({x:i%cols,y:Math.floor(i/cols)});return c;}
   // v136: trace the polyomino PERIMETER as one continuous path. Only outer
   // edges are emitted (an edge shared by two cells of the category is never
   // drawn), so the boundary cannot dip between habits. Every corner —
   // convex and the concave notch corner — is rounded with a quadratic arc.
-  function polyOutlinePath(cells,inset,radius){
+  function polyOutlinePath(cells,inset,radius,insetY){
     inset=isFinite(inset)?inset:0.02; radius=isFinite(radius)?radius:0.09;
+    insetY=isFinite(insetY)?insetY:inset;
     const occ={};(cells||[]).forEach(function(c){occ[c.x+","+c.y]=1;});
     const edges={};
     function add(x1,y1,x2,y2){const k=x1+","+y1;(edges[k]=edges[k]||[]).push({x1:x1,y1:y1,x2:x2,y2:y2,used:false});}
@@ -9625,7 +9644,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           const a=pts[(i+pts.length-1)%pts.length],b=pts[(i+1)%pts.length];
           const d1x=Math.sign(v.x-a.x),d1y=Math.sign(v.y-a.y);
           const d2x=Math.sign(b.x-v.x),d2y=Math.sign(b.y-v.y);
-          return {x:v.x+inset*(-d1y-d2y),y:v.y+inset*(d1x+d2x)};
+          return {x:v.x+inset*(-d1y-d2y),y:v.y+insetY*(d1x+d2x)};
         });
         const n=off.length,start=[],end=[];
         for(let i=0;i<n;i++){
@@ -9658,14 +9677,20 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       inner+='<defs><pattern id="'+pid+'" width="0.18" height="0.18" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'+
         '<rect width="0.18" height="0.18" fill="'+fill+'"/><rect width="0.09" height="0.18" fill="'+cst.accent+'33"/></pattern></defs>';
     const mainFill=cst.bg==="stripes"?"url(#"+pid+")":fill;
+    // v138: inset ~2px from the cell boundary on both axes (pitch-x and
+    // pitch-y differ, hence anisotropic) and draw the border as its own
+    // path AFTER the fill: adjacent fills stop short of it, so every
+    // perimeter segment stays visible, notch edges included.
+    const OX=0.026,OY=0.019;
+    inner+='<path class="cat-outline-path" d="'+polyOutlinePath(cells,OX,0.09,OY)+'" fill="'+mainFill+'" stroke="none"/>';
     if(bs==="double"&&bw>0){
-      inner+='<path class="cat-outline-path" d="'+polyOutlinePath(cells,0.02)+'" fill="'+mainFill+
-        '" stroke="'+bc+'" stroke-width="1.6" vector-effect="non-scaling-stroke"/>';
-      inner+='<path class="cat-outline-path cat-outline-inner" d="'+polyOutlinePath(cells,0.075)+
+      inner+='<path class="cat-outline-path cat-outline-border" d="'+polyOutlinePath(cells,OX,0.09,OY)+
         '" fill="none" stroke="'+bc+'" stroke-width="1.6" vector-effect="non-scaling-stroke"/>';
-    }else{
-      inner+='<path class="cat-outline-path" d="'+polyOutlinePath(cells,0.02)+'" fill="'+mainFill+'" '+
-        (bw>0&&bs!=="none"?'stroke="'+bc+'" stroke-width="'+bw+'" vector-effect="non-scaling-stroke"'+dash:'stroke="none"')+"/>";
+      inner+='<path class="cat-outline-path cat-outline-inner" d="'+polyOutlinePath(cells,0.072,0.09,0.055)+
+        '" fill="none" stroke="'+bc+'" stroke-width="1.6" vector-effect="non-scaling-stroke"/>';
+    }else if(bw>0&&bs!=="none"){
+      inner+='<path class="cat-outline-path cat-outline-border" d="'+polyOutlinePath(cells,OX,0.09,OY)+
+        '" fill="none" stroke="'+bc+'" stroke-width="'+bw+'" vector-effect="non-scaling-stroke"'+dash+"/>";
     }
     return '<svg class="cat-outline" data-outline-cells="'+cells.map(function(c){return c.x+","+c.y;}).join(";")+
       '" viewBox="0 0 '+cols+" "+rows+'" preserveAspectRatio="none" aria-hidden="true" focusable="false">'+inner+"</svg>";
@@ -9718,7 +9743,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '" title="Tap or press and hold to edit category style" style="background:'+cst.accent+'">'+escapeHtml(cat.label)+'</span></button>'+
       '<span class="daily-cat-count">'+logged+"/"+total+"</span></div>";
     shape.cells.forEach(function(c){
-      html+='<div class="grid-tile-pos" style="position:absolute;left:calc('+c.x+'*var(--pitch-x) + 3px);top:calc('+c.y+'*var(--pitch-y) + '+(HEAD_BAND_PX+3)+'px)">'+
+      html+='<div class="grid-tile-pos" style="position:absolute;left:calc('+c.x+'*var(--pitch-x) + 3px);top:calc('+c.y+'*var(--pitch-y) + '+(HEAD_BAND_PX+2)+'px)">'+
         renderTodayTileHtml(c.habit,parts,viewingToday," daily-strip-tile",cst.accent,
           ' data-gx="'+c.gx+'" data-gy="'+c.gy+'"')+"</div>";
     });
