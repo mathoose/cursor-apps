@@ -47,7 +47,14 @@ or status the Mac hub already reports, or a `loaded_colors` array). Do not set U
 
 Other RPCs: `queue_add {"p_jobs":[...],"p_target":"any"}` (already-active
 parts are skipped), `queue_cancel {"p_id":...}` (queued only),
-`queue_move {"p_id":...,"p_dir":-1}` (reorder within a target).
+`queue_move {"p_id":...,"p_dir":-1}` (swap with neighbour within a target),
+`queue_reorder {"p_target":"p1p","p_ids":[...]}` (exact queued order for a
+target — the app's hold-drag handle; permutes `seq`, printing jobs locked,
+`conflict` if the id list is not exactly that target's queued set).
+Order is `seq`: `queue_claim_next` always claims the lowest-`seq` queued job
+for the printer (or `any`), so reordering changes what prints next.
+Re-run `supabase-queue.sql` once after updating to v26 to add `queue_reorder`
+(safe to re-run; until then drag-reorder reports it was not saved online).
 
 Job fields: `id`, `seq`, `job_key` (`plate:<id>` / `catalog:<id>`),
 `plate_id`, `catalog_id`, `project`, `title`, `file_name`,

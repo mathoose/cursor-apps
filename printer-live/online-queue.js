@@ -45,6 +45,25 @@
     job.status = "printing"; job.claimed_by = printer; job.started_at = nowIso || new Date().toISOString();
     return { status: "claimed", job: job };
   }
+  /* Reorder queued jobs for one target by permuting their existing seq
+     values, so interleaving with other targets (and claim order) is kept.
+     Printing jobs are locked: any printing/foreign id rejects the reorder. */
+  function reorderJobs(jobs, target, ids) {
+    var queued = (jobs || []).filter(function (j) { return j.status === "queued" && j.target_printer === target; })
+      .sort(function (a, b) { return a.seq - b.seq; });
+    if (!ids || ids.length !== queued.length) return { status: "conflict" };
+    var byId = {}; queued.forEach(function (j) { byId[String(j.id)] = j; });
+    var ordered = ids.map(function (id) { return byId[String(id)]; });
+    if (ordered.some(function (j) { return !j; })) return { status: "conflict" };
+    var seqs = queued.map(function (j) { return j.seq; });
+    ordered.forEach(function (j, i) { j.seq = seqs[i]; });
+    return { status: "ok", jobs: ordered };
+  }
+  function claimNext(jobs, printer) {
+    var next = (jobs || []).filter(function (j) { return canClaim(j, printer); })
+      .sort(function (a, b) { return a.seq - b.seq; })[0];
+    return next ? claim(jobs, next.id, printer) : { status: "empty" };
+  }
   function finish(jobs, id, printer, result) {
     var job = (jobs || []).filter(function (j) { return String(j.id) === String(id); })[0];
     if (!job || job.status !== "printing" || job.claimed_by !== printer) return { status: "conflict", job: job || null };
@@ -73,9 +92,10 @@
       claimNext: function (printer) { return rpc("queue_claim_next", { p_printer: printer }); },
       finish: function (id, printer, result) { return rpc("queue_finish", { p_id: id, p_printer: printer, p_result: result }); },
       cancel: function (id) { return rpc("queue_cancel", { p_id: id }); },
-      move: function (id, dir) { return rpc("queue_move", { p_id: id, p_dir: dir }); }
+      move: function (id, dir) { return rpc("queue_move", { p_id: id, p_dir: dir }); },
+      reorder: function (target, ids) { return rpc("queue_reorder", { p_target: target, p_ids: ids }); }
     };
   }
   return { TARGETS: TARGETS, jobKey: jobKey, setJobs: setJobs, catalogJob: catalogJob,
-    canClaim: canClaim, claim: claim, finish: finish, client: client };
+    canClaim: canClaim, claim: claim, claimNext: claimNext, reorderJobs: reorderJobs, finish: finish, client: client };
 });

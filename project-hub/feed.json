@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "title": "Printer Live v26: queue reorder — hold-drag handle + up/down",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "printer-live",
+    "3d-print"
+   ],
+   "status": "v26",
+   "summary": "Now + Queue rows get a hold-drag handle with live placeholder (P1P/U1/Any) plus up/down buttons; printing rows locked. Order persists online via new queue_reorder RPC (seq permutation, claim_next respects it) and in the phone-only fallback. Re-run printer-live/supabase-queue.sql once to add queue_reorder.",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "icon": "🖨️"
+  },
+  {
+   "date": "2026-12-16",
    "title": "Habit Journal v122: Calendar + Build tabs, distinct chart types, Bento donut/last-7",
    "project": "habit-journal",
    "tags": [

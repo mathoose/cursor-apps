@@ -44,6 +44,13 @@
     var t = list[cur.index]; list[cur.index] = list[j]; list[j] = t;
     return q;
   }
+  function reorder(q, printer, ids) {
+    if (PRINTERS.indexOf(printer) < 0) return q;
+    var byId = {}; q[printer].forEach(function (x) { byId[String(x.id)] = x; });
+    var next = (ids || []).map(function (id) { return byId[String(id)]; }).filter(Boolean);
+    if (next.length !== q[printer].length) return q;
+    q[printer] = next; return q;
+  }
   function setNote(q, id, note) {
     var cur = find(q, id);
     if (cur) cur.item.note = String(note || "");
@@ -68,5 +75,5 @@
     t.grams = Math.round(t.grams * 10) / 10;
     return t;
   }
-  return { PRINTERS: PRINTERS, empty: empty, normalize: normalize, find: find, assign: assign, remove: remove, move: move, setNote: setNote, colorCount: colorCount, totals: totals };
+  return { PRINTERS: PRINTERS, empty: empty, normalize: normalize, find: find, assign: assign, remove: remove, move: move, reorder: reorder, setNote: setNote, colorCount: colorCount, totals: totals };
 });

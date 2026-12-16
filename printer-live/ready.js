@@ -403,7 +403,13 @@
       function jrow(j, label, btns) {
         var r = j.catalog_id != null ? rowById(j.catalog_id) : null;
         var lead = r ? platePhotos(r)[0] : null;
-        return '<article class="live-q-row">' + (lead ? '<img src="' + esc(lead.url) + '" alt="" loading="lazy">' : '<span class="live-q-noimg">🖨️</span>') +
+        var queuedRow = j.status === "queued";
+        var handle = queuedRow
+          ? '<button type="button" class="live-q-handle" data-oq-drag="' + esc(j.id) + '" aria-label="Hold and drag to reorder" title="Hold and drag to reorder">⠿</button>'
+          : '<span class="live-q-handle locked" aria-label="Printing — locked" title="Printing — locked">🔒</span>';
+        return '<article class="live-q-row' + (queuedRow ? " reorderable" : " locked") + '"' +
+          (queuedRow ? ' data-oq-row="' + esc(j.id) + '" data-oq-target="' + esc(pr) + '"' : "") + '>' + handle +
+          (lead ? '<img src="' + esc(lead.url) + '" alt="" loading="lazy">' : '<span class="live-q-noimg">🖨️</span>') +
           '<div class="live-q-copy"><b>' + esc(j.title || (r && shortTitle(r)) || j.file_name) + '</b><small>' + esc(humanize(j.project || "")) + " · " + label +
           (j.file_name ? " · " + esc(j.file_name) : "") + '</small></div>' + btns + "</article>";
       }
@@ -418,6 +424,7 @@
           : (!now.length && i === 0 ? '<button type="button" class="live-q-btn" data-oq-claim="' + esc(j.id) + '" data-oq-printer="' + pr + '">▶ Start next</button>' : "");
         return jrow(j, "#" + (i + 1) + " in queue", claimBtns +
           '<button type="button" class="live-q-btn ghost" data-oq-up="' + esc(j.id) + '" aria-label="Move up">↑</button>' +
+          '<button type="button" class="live-q-btn ghost" data-oq-down="' + esc(j.id) + '" aria-label="Move down">↓</button>' +
           '<button type="button" class="live-q-btn ghost" data-oq-cancel="' + esc(j.id) + '" aria-label="Remove from queue">✕</button>');
       }).join("") : "";
       var empty = (!now.length && !next.length) ? '<p class="live-q-empty">Queue empty — Add to queue in Files to print.</p>' : "";
@@ -439,9 +446,14 @@
       if (!now.length) now = state.rows.filter(function (r) { return r.status === "printing" && r.printer === pr && !localStatus[r.id]; });
       var nowIds = {}; now.forEach(function (r) { nowIds[r.id] = 1; });
       var next = queued.filter(function (r) { return !nowIds[r.id]; });
-      function row(r, label, btn) {
+      function row(r, label, btn, queuedRow) {
         var photos = platePhotos(r), lead = photos[0];
-        return '<article class="live-q-row">' + (lead ? '<img src="' + esc(lead.url) + '" alt="" loading="lazy">' : '<span class="live-q-noimg">🖨️</span>') +
+        var handle = queuedRow
+          ? '<button type="button" class="live-q-handle" data-q-drag="' + esc(r.id) + '" aria-label="Hold and drag to reorder" title="Hold and drag to reorder">⠿</button>'
+          : '<span class="live-q-handle locked" aria-label="Printing — locked" title="Printing — locked">🔒</span>';
+        return '<article class="live-q-row' + (queuedRow ? " reorderable" : " locked") + '"' +
+          (queuedRow ? ' data-q-row="' + esc(r.id) + '" data-q-target="' + esc(pr) + '"' : "") + '>' + handle +
+          (lead ? '<img src="' + esc(lead.url) + '" alt="" loading="lazy">' : '<span class="live-q-noimg">🖨️</span>') +
           '<div class="live-q-copy"><b>' + esc(shortTitle(r)) + '</b><small>' + label +
           (fmtTime(r.est_minutes) ? " · " + fmtTime(r.est_minutes) : "") + (r.filament_g ? " · " + Math.round(r.filament_g) + "g" : "") +
           '</small></div>' + btn + "</article>";
@@ -453,7 +465,8 @@
         return row(r, "#" + (i + 1) + " in queue",
           (i === 0 && !now.length ? '<button type="button" class="live-q-btn" data-live-start="' + esc(r.id) + '" data-live-printer="' + pr + '">▶ Start next</button>' : "") +
           '<button type="button" class="live-q-btn ghost" data-q-up="' + esc(r.id) + '" aria-label="Move up">↑</button>' +
-          '<button type="button" class="live-q-btn ghost" data-q-remove="' + esc(r.id) + '" aria-label="Remove from queue">✕</button>');
+          '<button type="button" class="live-q-btn ghost" data-q-down="' + esc(r.id) + '" aria-label="Move down">↓</button>' +
+          '<button type="button" class="live-q-btn ghost" data-q-remove="' + esc(r.id) + '" aria-label="Remove from queue">✕</button>', true);
       }).join("") : '<p class="live-q-empty">Queue empty — add files with →' + esc(m.name.replace("Snapmaker ", "")) + ' in Files to print.</p>';
       return '<section class="live-q-card" data-live-printer="' + pr + '"><header><b>' + esc(m.name) + '</b><span>' +
         (now.length ? "printing" : "idle") + " · " + next.length + ' queued</span></header>' + nowHtml + nextHtml + "</section>";
@@ -1046,6 +1059,8 @@
     if (oqCancel && oq) { oq.cancel(oqCancel.getAttribute("data-oq-cancel")).then(pollOnline); return; }
     var oqUp = e.target.closest && e.target.closest("[data-oq-up]");
     if (oqUp && oq) { oq.move(oqUp.getAttribute("data-oq-up"), -1).then(pollOnline); return; }
+    var oqDown = e.target.closest && e.target.closest("[data-oq-down]");
+    if (oqDown && oq) { oq.move(oqDown.getAttribute("data-oq-down"), 1).then(pollOnline); return; }
     var start = e.target.closest && e.target.closest("[data-live-start]");
     if (start) { nowState[start.getAttribute("data-live-start")] = start.getAttribute("data-live-printer"); saveNow(); paint(); toast("Started — now printing"); return; }
     var done = e.target.closest && e.target.closest("[data-live-printed]");
@@ -1059,9 +1074,94 @@
     }
     var up = e.target.closest && e.target.closest("#live-queue [data-q-up]");
     if (up) { Q.move(state.queue, up.getAttribute("data-q-up"), -1); saveQueue(); paint(); return; }
+    var down = e.target.closest && e.target.closest("#live-queue [data-q-down]");
+    if (down) { Q.move(state.queue, down.getAttribute("data-q-down"), 1); saveQueue(); paint(); return; }
     var rem = e.target.closest && e.target.closest("#live-queue [data-q-remove]");
     if (rem) { Q.remove(state.queue, rem.getAttribute("data-q-remove")); saveQueue(); paint(); }
   });
+
+  /* Hold-drag reorder on the ⠿ handle (queued rows only; printing locked).
+     Live placeholder shows the drop slot; order commits on release —
+     online via queue_reorder (seq permutation), local via Q.reorder. */
+  var qDrag = null;
+  function commitReorder(target, ids, online) {
+    if (online && oq) {
+      if (OQ && OQ.reorderJobs) OQ.reorderJobs(state.onlineJobs, target, ids);
+      syncLocalFromOnline(); paint();
+      oq.reorder(target, ids).then(function (res) {
+        if (res && res.status === "conflict") toast("Queue changed — order refreshed");
+        pollOnline();
+      }).catch(function () {
+        toast("Reorder not saved online — re-run supabase-queue.sql (adds queue_reorder), then reload");
+        pollOnline();
+      });
+    } else {
+      Q.reorder(state.queue, target, ids); saveQueue(); paint();
+    }
+  }
+  document.addEventListener("pointerdown", function (e) {
+    var handle = e.target.closest && e.target.closest("[data-oq-drag],[data-q-drag]");
+    if (!handle || qDrag) return;
+    var online = handle.hasAttribute("data-oq-drag");
+    var rowEl = handle.closest(online ? "[data-oq-row]" : "[data-q-row]");
+    if (!rowEl) return;
+    var card = rowEl.closest(".live-q-card"); if (!card) return;
+    var sel = online ? "[data-oq-row]" : "[data-q-row]";
+    var target = rowEl.getAttribute(online ? "data-oq-target" : "data-q-target");
+    qDrag = { online: online, target: target, row: rowEl, card: card, sel: sel,
+      startY: e.clientY, active: false, placeholder: null, pointerId: e.pointerId };
+    qDrag.timer = setTimeout(function () { activateQDrag(e); }, 160);
+    e.preventDefault();
+  });
+  function activateQDrag(e) {
+    if (!qDrag || qDrag.active) return;
+    qDrag.active = true;
+    var rowEl = qDrag.row, rect = rowEl.getBoundingClientRect();
+    var ph = document.createElement("div");
+    ph.className = "live-q-placeholder"; ph.style.height = rect.height + "px";
+    rowEl.parentNode.insertBefore(ph, rowEl);
+    qDrag.placeholder = ph;
+    rowEl.classList.add("dragging");
+    rowEl.style.width = rect.width + "px";
+    moveQDrag(e);
+  }
+  function moveQDrag(e) {
+    if (!qDrag || !qDrag.active) return;
+    var rows = Array.prototype.slice.call(qDrag.card.querySelectorAll(qDrag.sel))
+      .filter(function (r) { return r !== qDrag.row; });
+    var placed = false;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i].getBoundingClientRect();
+      if (e.clientY < r.top + r.height / 2) {
+        rows[i].parentNode.insertBefore(qDrag.placeholder, rows[i]); placed = true; break;
+      }
+    }
+    if (!placed && rows.length) rows[rows.length - 1].parentNode.appendChild(qDrag.placeholder);
+    qDrag.row.style.transform = "translateY(" + (e.clientY - qDrag.startY) + "px)";
+  }
+  document.addEventListener("pointermove", function (e) {
+    if (!qDrag) return;
+    if (!qDrag.active && Math.abs(e.clientY - qDrag.startY) > 8) activateQDrag(e);
+    if (qDrag.active) { e.preventDefault(); moveQDrag(e); }
+  }, { passive: false });
+  function endQDrag(commit) {
+    if (!qDrag) return;
+    clearTimeout(qDrag.timer);
+    var d = qDrag; qDrag = null;
+    if (!d.active) return;
+    var ids = [];
+    Array.prototype.forEach.call(d.card.children, function () {});
+    var nodes = d.card.querySelectorAll(d.sel + ", .live-q-placeholder");
+    Array.prototype.forEach.call(nodes, function (n) {
+      if (n === d.placeholder) ids.push(d.row.getAttribute(d.online ? "data-oq-row" : "data-q-row"));
+      else if (n !== d.row) ids.push(n.getAttribute(d.online ? "data-oq-row" : "data-q-row"));
+    });
+    if (d.placeholder && d.placeholder.parentNode) d.placeholder.parentNode.removeChild(d.placeholder);
+    d.row.classList.remove("dragging"); d.row.style.transform = ""; d.row.style.width = "";
+    if (commit) commitReorder(d.target, ids, d.online); else paint();
+  }
+  document.addEventListener("pointerup", function () { endQDrag(true); });
+  document.addEventListener("pointercancel", function () { endQDrag(false); });
   window.PrinterReady = {
     show: function () { paint(); },
     rows: function () { return state.rows.slice(); },

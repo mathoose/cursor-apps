@@ -1,5 +1,5 @@
 -- Online shared print queue for Printer Live + grokbot.
--- Run ONCE: Supabase dashboard -> SQL Editor -> paste this whole file -> Run.
+-- Run ONCE (re-run after updates that add RPCs, e.g. queue_reorder): Supabase dashboard -> SQL Editor -> paste this whole file -> Run.
 -- Same project as shared-lists / print_catalog. Safe to re-run.
 -- Until this runs, the app says "NOT online" and queues only on the phone;
 -- grokbot cannot see a phone-only queue.
@@ -145,6 +145,38 @@ begin
   return jsonb_build_object('status','ok');
 end; $$;
 
+-- Reorder the queued jobs for one target to the exact id order given.
+-- Permutes the existing seq values (claim_next order follows seq), so other
+-- targets' interleaving is untouched. Printing jobs are locked: the id list
+-- must be exactly the queued set for the target or nothing changes.
+create or replace function public.queue_reorder(p_target text, p_ids uuid[])
+returns jsonb language plpgsql security definer set search_path = public as $$
+declare seqs bigint[]; n int;
+begin
+  if p_target not in ('p1p','u1','any') or p_ids is null then
+    return jsonb_build_object('status','bad_request');
+  end if;
+  perform 1 from public.print_queue
+   where status='queued' and target_printer=p_target for update;
+  select count(*) into n from public.print_queue
+   where status='queued' and target_printer=p_target;
+  if n <> coalesce(array_length(p_ids,1),0) then
+    return jsonb_build_object('status','conflict');
+  end if;
+  if exists (select 1 from unnest(p_ids) as u(id)
+             where not exists (select 1 from public.print_queue q
+                                where q.id=u.id and q.status='queued'
+                                  and q.target_printer=p_target)) then
+    return jsonb_build_object('status','conflict');
+  end if;
+  select array_agg(seq order by seq) into seqs from public.print_queue
+   where status='queued' and target_printer=p_target;
+  update public.print_queue q set seq = seqs[u.ord]
+    from unnest(p_ids) with ordinality as u(id, ord)
+   where q.id = u.id;
+  return jsonb_build_object('status','ok');
+end; $$;
+
 revoke all on function public.queue_list() from public;
 revoke all on function public.queue_add(jsonb,text) from public;
 revoke all on function public.queue_claim(uuid,text) from public;
@@ -152,6 +184,7 @@ revoke all on function public.queue_claim_next(text) from public;
 revoke all on function public.queue_finish(uuid,text,text) from public;
 revoke all on function public.queue_cancel(uuid) from public;
 revoke all on function public.queue_move(uuid,int) from public;
+revoke all on function public.queue_reorder(text,uuid[]) from public;
 grant execute on function public.queue_list() to anon, authenticated;
 grant execute on function public.queue_add(jsonb,text) to anon, authenticated;
 grant execute on function public.queue_claim(uuid,text) to anon, authenticated;
@@ -159,3 +192,4 @@ grant execute on function public.queue_claim_next(text) to anon, authenticated;
 grant execute on function public.queue_finish(uuid,text,text) to anon, authenticated;
 grant execute on function public.queue_cancel(uuid) to anon, authenticated;
 grant execute on function public.queue_move(uuid,int) to anon, authenticated;
+grant execute on function public.queue_reorder(text,uuid[]) to anon, authenticated;
