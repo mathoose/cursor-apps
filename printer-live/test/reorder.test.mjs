@@ -63,3 +63,32 @@ assert.match(css, /\.live-q-handle\{[^}]*touch-action:none/, "handle drags witho
 assert.match(css, /\.live-q-placeholder\{/, "live placeholder styled");
 assert.match(md, /queue_reorder/, "protocol documents reorder");
 console.log("reorder ok");
+
+// Copy queue for grokbot: plain text + JSON, ordered, protocol included
+const exp = OQ.buildQueueExport([
+  { id: "j2", seq: 20, status: "queued", target_printer: "p1p", title: "Plate 6", project: "tv-drawer", file_name: "p6.3mf", plate_id: 6, catalog_id: 106 },
+  { id: "j1", seq: 10, status: "printing", target_printer: "any", claimed_by: "u1", title: "Plate 3", project: "tv-drawer", file_name: "p3.3mf", plate_id: 3, catalog_id: 103, started_at: "2026-12-16T05:00:00Z" },
+  { id: "j3", seq: 15, status: "queued", target_printer: "p1p", title: "Plate 5", project: "tv-drawer", file_name: "p5.3mf", plate_id: 5, catalog_id: 105 },
+], { online: true, exportedAt: "2026-12-16T05:30:00.000Z",
+     details: { "103": { minutes: 64, grams: 37.1 }, "105": { minutes: 51, grams: 30.6 }, "106": { minutes: 52, grams: 31 } } });
+assert.match(exp.text, /Printer queue for grokbot — 2026-12-16T05:30:00/);
+assert.match(exp.text, /Source: online \(Supabase print_queue\)/);
+assert.match(exp.text, /claim before starting/i);
+assert.match(exp.text, /printer-live\/QUEUE\.md/);
+assert.ok(exp.text.indexOf("U1 #1 [printing by u1] Plate 3") < exp.text.indexOf("P1P #1 [queued] Plate 5"), "printing first, then seq order");
+assert.ok(exp.text.indexOf("Plate 5") < exp.text.indexOf("Plate 6"), "queued in seq order");
+assert.match(exp.text, /p5\.3mf · plate 5 · 51 min · 30\.6 g/);
+const payload = JSON.parse(exp.text.split("--- JSON ---")[1]);
+assert.equal(payload.online, true);
+assert.deepEqual(payload.jobs.map(j => j.title), ["Plate 3", "Plate 5", "Plate 6"]);
+assert.equal(payload.jobs[0].claimed_by, "u1");
+assert.equal(payload.jobs[1].position, 1);
+assert.equal(payload.queue_md, "printer-live/QUEUE.md");
+const local = OQ.buildQueueExport([], { online: false, exportedAt: "2026-12-16T05:30:00.000Z" });
+assert.match(local.text, /LOCAL phone-only queue — grokbot cannot see this online/);
+assert.match(local.text, /\(queue empty\)/);
+assert.ok(read("ready.js").includes("data-copy-queue"), "copy button rendered");
+assert.ok(read("ready.js").includes("navigator.clipboard.writeText"), "clipboard path");
+assert.ok(read("ready.js").includes("navigator.share"), "share fallback");
+assert.ok(read("ready.js").includes("printer-queue-for-grokbot.txt"), "download fallback");
+console.log("copy-queue ok");

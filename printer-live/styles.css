@@ -1244,3 +1244,4 @@ dialog.gf-picker::backdrop{background:rgba(0,0,0,.72)}
 .live-q-handle.locked{display:flex;align-items:center;justify-content:center;cursor:default;background:transparent;border-color:transparent;font-size:.8rem;opacity:.65}
 .live-q-row.dragging{position:relative;z-index:5;background:#0d2230;box-shadow:0 6px 18px rgba(0,0,0,.55);border:1px solid #3ef0ff;border-radius:6px;pointer-events:none}
 .live-q-placeholder{border:2px dashed #3ef0ff;border-radius:6px;background:rgba(62,240,255,.08);margin:5px 0}
+.oq-copy-row{margin:6px 0}.oq-copy-row .live-q-btn{width:100%;min-height:42px}

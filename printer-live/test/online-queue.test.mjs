@@ -50,6 +50,6 @@ const ready = read("ready.js"), html = read("index.html"), md = read("QUEUE.md")
 assert.match(ready, /queue_list|OQ\.client|\.list\(\)/, "app polls online queue");
 assert.match(ready, /NOT online/, "local fallback labeled not online");
 assert.match(ready, /Add to queue/, "add-to-queue control");
-assert.match(html, /online-queue\.js\?v=26/);
+assert.match(html, /online-queue\.js\?v=27/);
 assert.match(md, /Only start the print if/, "grokbot claim-first protocol");
 console.log("online-queue ok");

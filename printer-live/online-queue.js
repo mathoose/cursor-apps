@@ -71,6 +71,62 @@
     job.finished_at = new Date().toISOString();
     return { status: "ok", job: job }; /* terminal: job_key free to queue again */
   }
+
+  /* Plain-text + JSON queue export for grokbot (Copy queue button).
+     jobs: ordered [{target_printer,status,claimed_by,title,project,file_name,
+     plate_id,catalog_id,seq,started_at}]; meta: {online, exportedAt,
+     details: {catalogId: {minutes, grams}}}. */
+  function buildQueueExport(jobs, meta) {
+    meta = meta || {};
+    var details = meta.details || {};
+    var ordered = (jobs || []).slice().sort(function (a, b) {
+      var rank = function (j) { return j.status === "printing" ? 0 : 1; };
+      return rank(a) - rank(b) || (a.seq || 0) - (b.seq || 0);
+    });
+    var counters = {};
+    var entries = ordered.map(function (j) {
+      var key = j.status === "printing" ? (j.claimed_by || j.target_printer) : j.target_printer;
+      counters[key] = (counters[key] || 0) + 1;
+      var d = j.catalog_id != null ? details[String(j.catalog_id)] || {} : {};
+      return {
+        printer: key, position: counters[key], status: j.status,
+        claimed_by: j.claimed_by || null, target_printer: j.target_printer,
+        title: j.title || "", project: j.project || "", file_name: j.file_name || "",
+        plate_id: j.plate_id != null ? j.plate_id : null,
+        catalog_id: j.catalog_id != null ? j.catalog_id : null,
+        job_id: j.id || null, seq: j.seq != null ? j.seq : null,
+        started_at: j.started_at || null,
+        est_minutes: d.minutes != null ? d.minutes : null,
+        filament_g: d.grams != null ? d.grams : null
+      };
+    });
+    var payload = {
+      exported_at: meta.exportedAt || new Date().toISOString(),
+      source: meta.online ? "online (Supabase print_queue)" : "LOCAL phone-only queue — grokbot cannot see this online",
+      online: !!meta.online,
+      protocol: "Claim before starting: queue_claim/queue_claim_next, only start on status=claimed; finish with queue_finish printed/failed. See printer-live/QUEUE.md",
+      queue_md: "printer-live/QUEUE.md",
+      jobs: entries
+    };
+    var lines = [
+      "Printer queue for grokbot — " + payload.exported_at,
+      "Source: " + payload.source,
+      "Protocol: claim before starting (queue_claim / queue_claim_next); only start if claimed. Finish: queue_finish printed/failed. Full protocol: printer-live/QUEUE.md",
+      ""
+    ];
+    if (!entries.length) lines.push("(queue empty)");
+    entries.forEach(function (e) {
+      lines.push(e.printer.toUpperCase() + " #" + e.position + " [" + e.status +
+        (e.claimed_by ? " by " + e.claimed_by : "") + "] " + (e.title || e.file_name || "Untitled") +
+        (e.project ? " · " + e.project : "") +
+        (e.file_name ? " · " + e.file_name : "") +
+        (e.plate_id != null ? " · plate " + e.plate_id : "") +
+        (e.est_minutes != null ? " · " + e.est_minutes + " min" : "") +
+        (e.filament_g != null ? " · " + e.filament_g + " g" : ""));
+    });
+    lines.push("", "--- JSON ---", JSON.stringify(payload, null, 1));
+    return { text: lines.join("\n"), payload: payload };
+  }
   function client(baseUrl, anonKey, fetchFn) {
     var f = fetchFn || (typeof fetch !== "undefined" ? fetch : null);
     function rpc(name, args) {
@@ -97,5 +153,5 @@
     };
   }
   return { TARGETS: TARGETS, jobKey: jobKey, setJobs: setJobs, catalogJob: catalogJob,
-    canClaim: canClaim, claim: claim, claimNext: claimNext, reorderJobs: reorderJobs, finish: finish, client: client };
+    canClaim: canClaim, claim: claim, claimNext: claimNext, reorderJobs: reorderJobs, buildQueueExport: buildQueueExport, finish: finish, client: client };
 });

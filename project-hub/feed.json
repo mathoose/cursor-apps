@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "title": "Printer Live v27: Copy queue for grokbot",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "printer-live",
+    "3d-print"
+   ],
+   "status": "v27",
+   "summary": "Now + Queue gets a Copy queue for grokbot button: plain-text ordered jobs (printer/status/claimed/plate/file/time/grams) plus JSON, timestamp, online vs phone-only status, claim-before-start protocol and QUEUE.md path. Clipboard with share/download fallback. Builds on v26 hold-drag reorder (versions.json catches up to 27).",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "icon": "🖨️"
+  },
+  {
+   "date": "2026-12-16",
    "title": "Printer Live v26: queue reorder — hold-drag handle + up/down",
    "project": "printer-live",
    "tags": [

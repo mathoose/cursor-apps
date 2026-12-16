@@ -432,10 +432,59 @@
         (now.length ? "printing" : "idle") + " · " + next.length + ' queued</span></header>' + nowHtml + nextHtml + empty + "</section>";
     }).join("");
   }
+
+  function copyQueueForGrokbot() {
+    var details = {};
+    state.rows.forEach(function (r) {
+      details[String(r.id)] = { minutes: r.est_minutes != null ? Number(r.est_minutes) : null,
+        grams: r.filament_g != null ? Number(r.filament_g) : null };
+    });
+    var jobs;
+    if (state.online === "online") {
+      jobs = state.onlineJobs.slice();
+    } else {
+      jobs = [];
+      var seq = 0;
+      ["p1p", "u1", "any"].forEach(function (pr) {
+        state.queue[pr].forEach(function (item) {
+          var r = rowById(item.id); if (!r) return;
+          var printing = nowState[item.id] === pr;
+          jobs.push({ id: null, seq: ++seq, target_printer: pr,
+            status: printing ? "printing" : "queued",
+            claimed_by: printing ? pr : null, title: shortTitle(r),
+            project: r.project || "", file_name: r.file_name || "",
+            plate_id: null, catalog_id: r.id, started_at: null });
+        });
+      });
+    }
+    var out = OQ.buildQueueExport(jobs, { online: state.online === "online",
+      exportedAt: new Date().toISOString(), details: details });
+    window.__copiedQueue = out.text;
+    function download() {
+      var blob = new Blob([out.text], { type: "text/plain" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "printer-queue-for-grokbot.txt";
+      document.body.appendChild(a); a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+      toast("Queue downloaded for grokbot");
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(out.text).then(function () {
+        toast("Queue copied for grokbot (" + out.payload.jobs.length + " jobs)");
+      }).catch(function () {
+        if (navigator.share) navigator.share({ title: "Printer queue for grokbot", text: out.text }).catch(download);
+        else download();
+      });
+    } else if (navigator.share) {
+      navigator.share({ title: "Printer queue for grokbot", text: out.text }).catch(download);
+    } else download();
+  }
   function paintLiveQueue() {
     var el = document.getElementById("live-queue");
     if (!el) return;
-    var banner = onlineBanner();
+    var banner = onlineBanner() +
+      '<p class="oq-copy-row"><button type="button" class="live-q-btn" data-copy-queue>📋 Copy queue for grokbot</button></p>';
     if (state.online === "online") { el.innerHTML = banner + onlineLiveHtml(); return; }
     var printers = ["p1p", "u1"].concat(state.queue.any.length ? ["any"] : []);
     el.innerHTML = banner + printers.map(function (pr) {
@@ -1039,6 +1088,8 @@
     return true;
   }
   document.addEventListener("click", function (e) {
+    var copyQ = e.target.closest && e.target.closest("[data-copy-queue]");
+    if (copyQ) { copyQueueForGrokbot(); return; }
     var oqClaim = e.target.closest && e.target.closest("[data-oq-claim]");
     if (oqClaim && oq) {
       oq.claim(oqClaim.getAttribute("data-oq-claim"), oqClaim.getAttribute("data-oq-printer")).then(function (res) {
