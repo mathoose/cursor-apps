@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v118 -->
+  <!-- build: habit-journal-v119 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css" />
@@ -3964,6 +3964,25 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday[data-squares="7"] .today-tile-label,#panelBento[data-squares="7"] .today-tile-label{font-size:.46rem}
 #panelToday[data-squares="7"] .today-tile-unit,#panelBento[data-squares="7"] .today-tile-unit{font-size:.44rem}
 #panelToday[data-squares="7"] .today-grid.arranging{background-image:repeating-linear-gradient(to right,rgba(127,127,127,.16) 0 1px,transparent 1px calc((100% - 18px)/7 + 3px))}
+
+/* v119 polyomino: coords, tight per-cell outline, label inside square */
+#panelToday .today-grid.poly{position:relative;display:block;width:100%;margin-top:14px}
+#panelToday .today-grid.poly.arranging{background-image:radial-gradient(rgba(127,127,127,.5) 1px,transparent 1.2px);outline:1px dashed rgba(127,127,127,.45);outline-offset:2px;touch-action:none}
+#panelToday .cat-cell{position:absolute;box-sizing:border-box;z-index:0;border-radius:2px}
+#panelToday .poly-tile{position:absolute;box-sizing:border-box;z-index:1;padding:2px;max-width:none!important}
+#panelToday .poly-tile .today-cell-wrap{width:100%;height:100%;aspect-ratio:auto}
+#panelToday .poly-tile .today-tile-name{position:absolute;left:3px;right:3px;bottom:3px;z-index:2;width:auto;padding:0!important;background:rgba(0,0,0,.38);border-radius:2px;line-height:1.05}
+#panelToday .poly-cat-head{position:absolute;z-index:4;transform:translate(2px,-55%);display:flex;align-items:center;gap:3px;cursor:grab;touch-action:none;max-width:60%}
+#panelToday .poly-cat-head .today-cat-chip{max-width:100%}
+#panelToday .poly-cat-count{font-size:.5625rem;color:var(--muted);font-weight:800;background:rgba(0,0,0,.45);padding:1px 3px;border-radius:2px}
+#panelToday .poly-ghost{position:absolute;z-index:5;box-sizing:border-box;pointer-events:none;border:3px solid #22c55e;background:rgba(34,197,94,.28)}
+#panelToday .poly-ghost.bad{border-color:#ef4444;background:rgba(239,68,68,.3)}
+#panelToday .poly-drag-src{opacity:.35}
+#panelToday .today-grid.poly.arranging .poly-tile{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#panelToday .poly-tile .today-tile-label{min-height:0;height:auto;max-height:calc(2*1.05em)}
+#panelToday .poly-tile .cell .tile-meta{bottom:25px}
+#panelToday .poly-tile .cell{width:100%;height:100%}
+#panelToday .cat-collapsed-row{display:flex;align-items:center;gap:6px;padding:3px 5px!important;margin-top:4px}
 </style>
 </head>
 <body class="habit-journal">
@@ -4282,7 +4301,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v118 · Dec 15, 2026";
+  let habitJournalVersionText = "v119 · Dec 15, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4807,7 +4826,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     if (!root) return;
     root.querySelectorAll("[data-squares-across]").forEach(function (btn) {
       btn.onclick = function () {
-        state.squaresAcross = sanitizeSquaresAcross(btn.getAttribute("data-squares-across"));
+        const nv = sanitizeSquaresAcross(btn.getAttribute("data-squares-across"));
+        if (nv !== squaresAcross()) { state.squaresAcross = nv; if (state.todayLayout) state.todayLayout.tiles = {}; }
         save(); render();
       };
     });
@@ -5972,6 +5992,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     root.querySelectorAll("[data-habit-edit]").forEach(function (btn) {
       btn.onclick = function (e) {
         e.stopPropagation();
+        if (todayArrangeMode && btn.closest(".today-grid.poly")) return;
         openHabitEdit(btn.getAttribute("data-habit-edit"));
       };
     });
@@ -6514,7 +6535,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         if (eraserMode) eraseCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
         else tapCellToday(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
       };
-      if (!eraserMode && !btn.disabled) {
+      if (!eraserMode && !btn.disabled && !(todayArrangeMode && btn.closest(".today-grid.poly"))) {
         attachCellHold(btn, function () {
           const p = btn.dataset.key.split("|");
           if (btn.dataset.counter) decrementCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
@@ -8582,97 +8603,171 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   }
 
 
-  /* v116 arrange drag logic (pure, tested) */
-  function arrangeInsertIndex(rects, x, y) {
-    // rects: [{left,top,right,bottom}] in current order, dragged excluded.
-    // Insert before first block whose center is after the pointer in reading order.
-    for (let i = 0; i < rects.length; i++) {
-      const r = rects[i], cy = (r.top + r.bottom) / 2, cx = (r.left + r.right) / 2;
-      if (y < r.top) return i;
-      if (y <= r.bottom && x < cx) return i;
-      if (y < cy && x < r.right) return i;
-    }
-    return rects.length;
+  /* v119 polyomino arrange: grid coords, edge-connected categories */
+  function polyKey(x,y){return x+","+y;}
+  function polyConnected(cells){
+    if(cells.length<=1) return true;
+    const set={}; cells.forEach(function(c){set[polyKey(c.x,c.y)]=1;});
+    const seen={}, stack=[cells[0]]; seen[polyKey(cells[0].x,cells[0].y)]=1;
+    while(stack.length){const c=stack.pop();
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){const k=polyKey(c.x+d[0],c.y+d[1]);
+        if(set[k]&&!seen[k]){seen[k]=1;stack.push({x:c.x+d[0],y:c.y+d[1]});}});}
+    return Object.keys(seen).length===cells.length;
   }
-  function arrangeSpanFromDrag(startSpan, dx, unit, n) {
-    if (!unit || unit <= 0) return startSpan;
-    return Math.max(1, Math.min(n, Math.round(startSpan + dx / unit)));
+  // items:[{id,cat,x,y}] move id to (x,y) in targetCat; valid iff no overlap,
+  // in bounds, source remainder connected, target shape connected (face contact).
+  function polyMoveValid(items,id,x,y,targetCat,n){
+    if(x<0||y<0||x>=n) return false;
+    const me=items.filter(function(i){return i.id===id;})[0]; if(!me) return false;
+    if(items.some(function(i){return i.id!==id&&i.x===x&&i.y===y;})) return false;
+    const src=items.filter(function(i){return i.cat===me.cat&&i.id!==id;});
+    if(!polyConnected(src)) return false;
+    const tgt=items.filter(function(i){return i.cat===targetCat&&i.id!==id;});
+    if(tgt.length && !tgt.some(function(i){return Math.abs(i.x-x)+Math.abs(i.y-y)===1;})) return false;
+    return polyConnected(tgt.concat([{x:x,y:y}]));
+  }
+  function polyCatMoveValid(items,cat,dx,dy,n){
+    const mine=items.filter(function(i){return i.cat===cat;});
+    const others={}; items.forEach(function(i){if(i.cat!==cat)others[polyKey(i.x,i.y)]=1;});
+    return mine.every(function(i){const x=i.x+dx,y=i.y+dy;
+      return x>=0&&x<n&&y>=0&&!others[polyKey(x,y)];});
+  }
+  function polyBBox(cells){
+    let x0=1e9,y0=1e9,x1=-1,y1=-1;
+    cells.forEach(function(c){x0=Math.min(x0,c.x);y0=Math.min(y0,c.y);x1=Math.max(x1,c.x);y1=Math.max(y1,c.y);});
+    return {x0:x0,y0:y0,x1:x1,y1:y1,w:x1-x0+1,h:y1-y0+1};
+  }
+  // First-fit pack category blocks (w=cols) into occupancy; returns coords per habit id.
+  function polyPack(cats,n){
+    const occ={}, out={};
+    cats.forEach(function(cat){
+      let best=null;
+      for(let w=1;w<=Math.min(n,cat.ids.length);w++){
+        const h=Math.ceil(cat.ids.length/w); let placed=null;
+        for(let y=0;y<500&&!placed;y++)for(let x=0;x+w<=n;x++){
+          let free=true;
+          for(let dy=0;dy<h&&free;dy++)for(let dx=0;dx<w;dx++)if(occ[polyKey(x+dx,y+dy)])free=false;
+          if(free){placed={x:x,y:y};break;}
+        }
+        const score=[placed.y+h, w*h-cat.ids.length, Math.abs(w-(cat.cols||w)), -w];
+        if(!best||score[0]<best.score[0]||(score[0]===best.score[0]&&(score[1]<best.score[1]||(score[1]===best.score[1]&&score[2]<best.score[2]))))best={w:w,h:h,placed:placed,score:score};
+      }
+      cat.ids.forEach(function(id,i){
+        const cx=best.placed.x+(i%best.w), cy=best.placed.y+Math.floor(i/best.w);
+        out[id]={x:cx,y:cy}; occ[polyKey(cx,cy)]=1;
+      });
+    });
+    return out;
+  }
+  function ensurePolyCoords(visibleCats){
+    const lay=todayLayout(); if(!lay.tiles||typeof lay.tiles!=="object")lay.tiles={};
+    const n=squaresAcross(), items=[];
+    visibleCats.forEach(function(cat){cat.habits.forEach(function(h){
+      items.push({id:h.id,cat:String(cat.id).toLowerCase(),habit:h});});});
+    const seen={}, bad=[];
+    items.forEach(function(it){const t=lay.tiles[it.id];
+      if(t&&t.x<n&&!seen[polyKey(t.x,t.y)]){it.x=t.x;it.y=t.y;seen[polyKey(t.x,t.y)]=1;}
+      else bad.push(it);});
+    // disconnected category (stale/hidden returns) -> repack that category only if all bad-ish
+    const byCat={}; items.forEach(function(it){(byCat[it.cat]=byCat[it.cat]||[]).push(it);});
+    Object.keys(byCat).forEach(function(c){
+      const placed=byCat[c].filter(function(i){return i.x!=null;});
+      if(placed.length>1&&!polyConnected(placed)) placed.forEach(function(i){
+        delete seen[polyKey(i.x,i.y)]; i.x=null; if(bad.indexOf(i)<0)bad.push(i);});
+    });
+    if(bad.length===items.length&&items.length){
+      const packed=polyPack(visibleCats.map(function(cat){return {
+        cols:todayCatCols(cat.id,cat.habits.length),
+        ids:cat.habits.map(function(h){return h.id;})};}),n);
+      items.forEach(function(it){it.x=packed[it.id].x;it.y=packed[it.id].y;});
+    } else {
+      bad.forEach(function(it){
+        const mates=items.filter(function(i){return i.cat===it.cat&&i.x!=null;});
+        let spot=null;
+        for(let y=0;y<500&&!spot;y++)for(let x=0;x<n;x++){
+          if(seen[polyKey(x,y)])continue;
+          if(mates.length&&!mates.some(function(m){return Math.abs(m.x-x)+Math.abs(m.y-y)===1;}))continue;
+          spot={x:x,y:y};break;
+        }
+        if(!spot){let y=0;while(seen[polyKey(0,y)])y++;spot={x:0,y:y};}
+        it.x=spot.x;it.y=spot.y;seen[polyKey(spot.x,spot.y)]=1;
+      });
+    }
+    items.forEach(function(it){lay.tiles[it.id]={x:it.x,y:it.y};});
+    return items;
   }
   function bindArrangeDrag(root) {
     if (!todayArrangeMode) return;
-    const grid = root.querySelector(".today-grid.arranging");
+    const grid = root.querySelector(".today-grid.poly.arranging");
     if (!grid) return;
-    grid.querySelectorAll(".today-cat-section").forEach(function (sec) {
-      const head = sec.querySelector(".today-cat-head");
-      const handle = sec.querySelector("[data-cat-resize]");
-      function startDrag(e, resizing) {
-        if (e.button != null && e.button !== 0) return;
-        e.preventDefault(); e.stopPropagation();
-        const id = String(sec.getAttribute("data-cat-section") || "").toLowerCase();
-        const gridRect = grid.getBoundingClientRect();
-        const n = squaresAcross();
-        const unit = (gridRect.width - (n - 1) * 3) / n + 3;
-        const startX = e.clientX, startY = e.clientY;
-        const startSpan = parseInt(sec.getAttribute("data-cols"), 10) || 1;
-        const secRect = sec.getBoundingClientRect();
-        let ghost = null, moved = false;
-        if (!resizing) {
-          ghost = sec.cloneNode(true);
-          ghost.className += " cat-drag-ghost";
-          ghost.style.width = secRect.width + "px"; ghost.style.height = secRect.height + "px";
-          ghost.style.left = secRect.left + "px"; ghost.style.top = secRect.top + "px";
-          document.body.appendChild(ghost);
-          sec.classList.add("cat-drag-src");
-        }
-        function onMove(ev) {
-          const dx = ev.clientX - startX, dy = ev.clientY - startY;
-          if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
-          if (resizing) {
-            const span = arrangeSpanFromDrag(startSpan, dx, unit, n);
-            sec.style.gridColumn = "span " + span;
-            sec.setAttribute("data-cols", String(span));
-            const inner = sec.querySelector(".today-cat-grid");
-            if (inner) {
-              const count = inner.querySelectorAll(".today-tile").length;
-              inner.style.gridTemplateColumns = "repeat(" + Math.max(1, Math.min(count, span)) + ",minmax(0,1fr))";
-            }
-          } else if (ghost) {
-            ghost.style.left = (secRect.left + dx) + "px";
-            ghost.style.top = (secRect.top + dy) + "px";
-            const others = Array.prototype.slice.call(grid.querySelectorAll(".today-cat-section:not(.cat-drag-src)"));
-            const rects = others.map(function (o) { const r = o.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; });
-            const idx = arrangeInsertIndex(rects, ev.clientX, ev.clientY);
-            if (idx >= others.length) grid.appendChild(sec);
-            else if (others[idx] !== sec.nextSibling) grid.insertBefore(sec, others[idx]);
-          }
-        }
-        function onUp() {
-          document.removeEventListener("pointermove", onMove);
-          document.removeEventListener("pointerup", onUp);
-          document.removeEventListener("pointercancel", onUp);
-          if (ghost) ghost.remove();
-          sec.classList.remove("cat-drag-src");
-          if (!moved) { renderTodayLike(); return; }
-          if (resizing) {
-            todayLayout().widths[id] = parseInt(sec.getAttribute("data-cols"), 10) || startSpan;
-          } else {
-            const visible = Array.prototype.map.call(grid.querySelectorAll(".today-cat-section"), function (o) {
-              return String(o.getAttribute("data-cat-section") || "").toLowerCase();
-            });
-            const rest = todayLayout().order.filter(function (x) { return visible.indexOf(x) < 0; });
-            todayLayout().order = visible.concat(rest);
-          }
-          save(); renderTodayLike();
-        }
-        document.addEventListener("pointermove", onMove, { passive: false });
-        document.addEventListener("pointerup", onUp);
-        document.addEventListener("pointercancel", onUp);
+    grid.addEventListener("pointerdown", function (e) {
+      if (e.button != null && e.button !== 0) return;
+      const head = e.target.closest("[data-cat-drag]");
+      const tile = e.target.closest(".poly-tile");
+      if (!head && !tile) return;
+      e.preventDefault(); e.stopPropagation();
+      const n = squaresAcross(), rect = grid.getBoundingClientRect();
+      const rows = parseInt(grid.getAttribute("data-rows"),10)||1;
+      const unit = rect.width / n;
+      const items = JSON.parse(grid.getAttribute("data-poly-items")||"[]");
+      const catId = head ? String(head.getAttribute("data-cat-drag")).toLowerCase() : null;
+      const habitId = tile && !head ? tile.getAttribute("data-habit-card") : null;
+      const me = habitId ? items.filter(function(i){return i.id===habitId;})[0] : null;
+      const startX=e.clientX,startY=e.clientY;
+      const ghost=document.createElement("div"); ghost.className="poly-ghost";
+      ghost.style.width=(100/n)+"%"; ghost.style.height=(100/rows)+"%";
+      grid.appendChild(ghost);
+      if(tile&&!head)tile.classList.add("poly-drag-src");
+      let cur=null, valid=false, targetCat=null;
+      function cellAt(ev){
+        return {x:Math.floor((ev.clientX-rect.left)/unit),
+                y:Math.min(rows,Math.floor((ev.clientY-rect.top)/unit))};
       }
-      if (head) head.addEventListener("pointerdown", function (e) {
-        if (e.target.closest("[data-cat-resize]")) return;
-        startDrag(e, false);
-      });
-      if (handle) handle.addEventListener("pointerdown", function (e) { startDrag(e, true); });
+      function onMove(ev){
+        ev.preventDefault();
+        const c=cellAt(ev); cur=c;
+        if(catId){
+          const first=items.filter(function(i){return i.cat===catId;})
+            .sort(function(a,b){return a.y-b.y||a.x-b.x;})[0];
+          const dx=c.x-first.x, dy=c.y-first.y;
+          valid=polyCatMoveValid(items,catId,dx,dy,n); cur={dx:dx,dy:dy,x:c.x,y:c.y};
+          ghost.style.left=(c.x*100/n)+"%"; ghost.style.top=(c.y*100/rows)+"%";
+        } else {
+          // target category = category of a face-neighbor tile, else own
+          targetCat=me.cat;
+          items.forEach(function(i){if(i.id!==habitId&&Math.abs(i.x-c.x)+Math.abs(i.y-c.y)===1)targetCat=i.cat;});
+          valid=polyMoveValid(items,habitId,c.x,c.y,targetCat,n);
+          ghost.style.left=(c.x*100/n)+"%"; ghost.style.top=(Math.max(0,c.y)*100/rows)+"%";
+        }
+        ghost.classList.toggle("bad",!valid);
+        ghost.setAttribute("data-poly-valid",valid?"1":"0");
+      }
+      function onUp(ev){
+        document.removeEventListener("pointermove",onMove);
+        document.removeEventListener("pointerup",onUp);
+        document.removeEventListener("pointercancel",onUp);
+        ghost.remove();
+        if(tile)tile.classList.remove("poly-drag-src");
+        if(!cur||(Math.abs(ev.clientX-startX)<4&&Math.abs(ev.clientY-startY)<4)){renderTodayLike();return;}
+        if(!valid){toast("Tiles must share a whole face with their category");renderTodayLike();return;}
+        const lay=todayLayout();
+        if(catId){
+          items.filter(function(i){return i.cat===catId;}).forEach(function(i){
+            lay.tiles[i.id]={x:i.x+cur.dx,y:i.y+cur.dy};});
+        } else {
+          lay.tiles[habitId]={x:cur.x,y:cur.y};
+          if(targetCat&&targetCat!==me.cat){
+            const habit=state.habits.find(function(h){return h.id===habitId;});
+            const cat=state.categories.find(function(c){return String(c.id).toLowerCase()===targetCat;});
+            if(habit&&cat)habit.category=cat.id;
+          }
+        }
+        save(); renderTodayLike();
+      }
+      document.addEventListener("pointermove",onMove,{passive:false});
+      document.addEventListener("pointerup",onUp);
+      document.addEventListener("pointercancel",onUp);
+      onMove(e);
     });
   }
   function renderTodayLike() {
@@ -8688,6 +8783,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 
     root.querySelectorAll("[data-today-cat-toggle]").forEach(function (btn) {
       btn.onclick = function () {
+        if (todayArrangeMode) return;
         const id = String(btn.getAttribute("data-today-cat-toggle") || "").toLowerCase();
         const lay = todayLayout();
         if (lay.collapsed[id]) delete lay.collapsed[id]; else lay.collapsed[id] = true;
@@ -8732,11 +8828,13 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     root.querySelectorAll("[data-habit-name-edit]").forEach(function (btn) {
       btn.onclick = function (e) {
         e.stopPropagation();
+        if (todayArrangeMode && btn.closest(".today-grid.poly")) return;
         openHabitEdit(btn.getAttribute("data-habit-name-edit"));
       };
     });
     root.querySelectorAll(".cell[data-today]").forEach(function (btn) {
       btn.onclick = function () {
+        if (todayArrangeMode && btn.closest(".today-grid.poly")) return;
         if (btn._held) { btn._held = false; return; }
         if (btn.disabled || btn.classList.contains("cell-blocked")) return;
         const p = btn.dataset.key.split("|");
@@ -8750,7 +8848,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           tapCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
         }
       };
-      if (!eraserMode && !btn.disabled) {
+      if (!eraserMode && !btn.disabled && !(todayArrangeMode && btn.closest(".today-grid.poly"))) {
         attachCellHold(btn, function () {
           const p = btn.dataset.key.split("|");
           // counter hold = subtract; yes/no, number, time hold = N/A
@@ -8782,7 +8880,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 
   let todayArrangeMode = false;
   function sanitizeTodayLayout(raw) {
-    const out = { order: [], widths: {}, collapsed: {} };
+    const out = { order: [], widths: {}, collapsed: {}, tiles: {} };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
     if (Array.isArray(raw.order)) raw.order.forEach(function (id) {
       const s = String(id || "").toLowerCase();
@@ -8797,6 +8895,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
     if (raw.collapsed && typeof raw.collapsed === "object") Object.keys(raw.collapsed).forEach(function (id) {
       if (raw.collapsed[id]) out.collapsed[String(id).toLowerCase()] = true;
+    });
+    if (raw.tiles && typeof raw.tiles === "object" && !Array.isArray(raw.tiles)) Object.keys(raw.tiles).forEach(function (id) {
+      const t = raw.tiles[id];
+      if (t && isFinite(t.x) && isFinite(t.y) && t.x >= 0 && t.y >= 0 && t.x <= 20 && t.y <= 200)
+        out.tiles[String(id)] = { x: Math.round(t.x), y: Math.round(t.y) };
     });
     return out;
   }
@@ -8870,43 +8973,62 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       return getTodayHabitsForCategory(cat.id).length;
     }));
     let gridHtml = '<div class="today-arrange-bar">' +
-      (todayArrangeMode ? '<span class="arrange-hint">Drag blocks · pull right edge ↔</span><span class="daily-strip-hint">Squares</span>' + squaresAcrossHtml() +
+      (todayArrangeMode ? '<span class="arrange-hint">Hold-drag tiles / category chips · face-contact only</span><span class="daily-strip-hint">Squares</span>' + squaresAcrossHtml() +
         '<button type="button" data-today-arrange-reset="1">Reset</button>' : "") +
       '<button type="button" data-today-arrange="1" class="' + (todayArrangeMode ? "arrange-on" : "") +
       '" aria-pressed="' + (todayArrangeMode ? "true" : "false") + '">⇅ ' + (todayArrangeMode ? "Done" : "Arrange") + "</button></div>";
-    gridHtml += '<div class="today-grid' + (todayArrangeMode ? " arranging" : "") + '">';
-    visibleCats.forEach(function (cat, catIdx) {
-      const habits = getTodayHabitsForCategory(cat.id);
-      any = true;
-      const accent = categoryAccentColor(cat.id);
-      const logged = habits.filter(function (h) {
-        return isCellFilled(h, getCellValue(cellKey(h.id, parts.y, parts.m, parts.d)));
-      }).length;
-      const catTotal = habits.filter(function (h) { return !isNaDay(h, parts.y, parts.m, parts.d); }).length;
-      const cols = todayCatCols(cat.id, habits.length);
-      const collapsed = !!todayLayout().collapsed[String(cat.id).toLowerCase()];
-      gridHtml +=
-        '<section class="today-cat-section cat-cols-' + cols + (collapsed ? " cat-collapsed" : "") + '" data-cat-section="' + escapeHtml(cat.id) +
-        '" data-cols="' + cols + '" style="grid-column:span ' + cols + ';background:' + accent + '14;--cat-accent:' + accent + ';--cat-ring:' + accent + '59">';
-      gridHtml +=
-        '<div class="today-cat-head"><button type="button" class="today-cat-toggle" data-today-cat-toggle="' + escapeHtml(cat.id) +
-        '" aria-expanded="' + (collapsed ? "false" : "true") + '"><span class="today-cat-chip' + fitLabelClass(cat.label, cols * 7, 1) + '" style="background:' + accent + '">' +
-        escapeHtml(cat.label) + '</span><span class="today-cat-count">' + logged + "/" + catTotal + "</span></button>";
-      if (todayArrangeMode) {
-        gridHtml += '<span class="cat-resize-handle" data-cat-resize="' + escapeHtml(cat.id) + '" aria-label="Drag to resize ' + escapeHtml(cat.label) + '">↔</span>';
-      }
-      gridHtml += "</div>";
-      if (!collapsed) {
-        const innerCols = Math.max(1, Math.min(habits.length, cols));
-        gridHtml += '<div class="today-cat-grid" style="grid-template-columns:repeat(' + innerCols + ',minmax(0,1fr))">';
-        habits.forEach(function (habit) {
-          gridHtml += renderTodayTileHtml(habit, parts, viewingToday, "", "");
-        });
-        gridHtml += "</div>";
-      }
-      gridHtml += "</section>";
+    const openCats=[], collapsedCats=[];
+    visibleCats.forEach(function(cat){
+      const habits=getTodayHabitsForCategory(cat.id); any=true;
+      const entry={id:cat.id,label:cat.label,habits:habits};
+      if(todayLayout().collapsed[String(cat.id).toLowerCase()])collapsedCats.push(entry);else openCats.push(entry);
+    });
+    const n=squaresAcross();
+    const items=ensurePolyCoords(openCats);
+    const rows=items.length?Math.max.apply(null,items.map(function(i){return i.y;}))+1:0;
+    const byId={}; items.forEach(function(i){byId[i.id]=i;});
+    const occCat={}; items.forEach(function(i){occCat[polyKey(i.x,i.y)]=i.cat;});
+    gridHtml += '<div class="today-grid poly' + (todayArrangeMode ? " arranging" : "") +
+      '" data-rows="'+rows+'" data-poly-items=\''+escapeHtml(JSON.stringify(items.map(function(i){
+        return {id:i.id,cat:i.cat,x:i.x,y:i.y};})))+'\' style="aspect-ratio:'+n+'/'+Math.max(1,rows)+
+      ';background-size:calc(100%/'+n+') calc(100%/'+Math.max(1,rows)+')">';
+    openCats.forEach(function(cat){
+      const accent=categoryAccentColor(cat.id), catKey=String(cat.id).toLowerCase();
+      const cells=cat.habits.map(function(h){return byId[h.id];}).filter(Boolean);
+      cells.forEach(function(c){
+        const b=function(dx,dy){return occCat[polyKey(c.x+dx,c.y+dy)]===catKey?"0":"2px solid "+accent;};
+        gridHtml+='<div class="cat-cell" data-cat-cell="'+escapeHtml(cat.id)+'" style="left:'+(c.x*100/n)+
+          '%;top:'+(c.y*100/Math.max(1,rows))+'%;width:'+(100/n)+'%;height:'+(100/Math.max(1,rows))+
+          '%;background:'+accent+'14;border-top:'+b(0,-1)+';border-bottom:'+b(0,1)+
+          ';border-left:'+b(-1,0)+';border-right:'+b(1,0)+'"></div>';
+      });
+      const logged=cat.habits.filter(function(h){
+        return isCellFilled(h,getCellValue(cellKey(h.id,parts.y,parts.m,parts.d)));}).length;
+      const catTotal=cat.habits.filter(function(h){return !isNaDay(h,parts.y,parts.m,parts.d);}).length;
+      const first=cells.slice().sort(function(a,b2){return a.y-b2.y||a.x-b2.x;})[0];
+      if(first)gridHtml+='<div class="poly-cat-head" data-cat-drag="'+escapeHtml(cat.id)+
+        '" data-cat-section="'+escapeHtml(cat.id)+'" style="left:'+(first.x*100/n)+'%;top:'+
+        (first.y*100/Math.max(1,rows))+'%"><button type="button" class="today-cat-toggle" data-today-cat-toggle="'+
+        escapeHtml(cat.id)+'" aria-expanded="true"><span class="today-cat-chip'+fitLabelClass(cat.label,14,1)+'" style="background:'+accent+'">'+
+        escapeHtml(cat.label)+'</span></button><span class="poly-cat-count">'+logged+"/"+catTotal+"</span></div>";
+      cat.habits.forEach(function(habit){
+        const c=byId[habit.id]; if(!c)return;
+        let tile=renderTodayTileHtml(habit,parts,viewingToday," poly-tile","");
+        tile=tile.replace('data-habit-card="'+escapeHtml(habit.id)+'"',
+          'data-habit-card="'+escapeHtml(habit.id)+'" data-poly-x="'+c.x+'" data-poly-y="'+c.y+
+          '" style="left:'+(c.x*100/n)+'%;top:'+(c.y*100/Math.max(1,rows))+'%;width:'+(100/n)+
+          '%;height:'+(100/Math.max(1,rows))+'%"');
+        gridHtml+=tile;
+      });
     });
     gridHtml += "</div>";
+    collapsedCats.forEach(function(cat){
+      const accent=categoryAccentColor(cat.id);
+      gridHtml+='<section class="today-cat-section cat-collapsed cat-collapsed-row" data-cat-section="'+
+        escapeHtml(cat.id)+'"><button type="button" class="today-cat-toggle" data-today-cat-toggle="'+
+        escapeHtml(cat.id)+'" aria-expanded="false"><span class="today-cat-chip" style="background:'+accent+'">'+
+        escapeHtml(cat.label)+'</span></button><span class="today-cat-count">'+cat.habits.length+" habits</span></section>";
+    });
     const stripHtml = renderDailyStripHtml(parts, viewingToday);
     if (stripHtml) html += stripHtml;
     if (any) {
@@ -8922,9 +9044,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     bindTodayPanel(root);
     // v116 empty-box guard: a section that should have tiles but rendered none re-renders once
     if (any && !renderToday._retried) {
-      const secs = root.querySelectorAll(".today-cat-section:not(.cat-collapsed)");
+      const secs = root.querySelectorAll(".poly-cat-head");
       let empty = false;
-      secs.forEach(function (sec) { if (!sec.querySelector(".today-tile")) empty = true; });
+      secs.forEach(function (sec) { if (!root.querySelector(".poly-tile")) empty = true; });
       if (empty || !secs.length) {
         renderToday._retried = true;
         requestAnimationFrame(function () { renderToday._retried = false; renderToday(); });
