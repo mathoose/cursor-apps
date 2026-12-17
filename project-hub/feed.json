@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Habit Journal v146: Averages label, no halo on average lines",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v146",
+      "summary": "Plot moving-average controls relabeled everywhere (builder, expanded/Bento, cog, main graph, plot defaults): an Averages label sits above 5 day / 15 day / 30 day toggles, no more MA5/MA15/MA30. The radiant white halo underlay around average lines is removed, leaving one crisp dashed line per average so stacked averages stay readable.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "svg:habit-journal"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Habit Journal v145: year grid Months | Weekdays toggle",
       "project": "habit-journal",
       "tags": [

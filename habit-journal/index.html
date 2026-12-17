@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v145 -->
+  <!-- build: habit-journal-v146 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3773,7 +3773,14 @@ body.layout-modern .bento-builder{background:var(--card)}
 .bento-form-acts{display:flex;gap:4px;margin-top:5px}
 .bento-form-acts button{flex:1;min-height:32px;font-size:.75rem;font-weight:750;border:1px solid var(--border);border-radius:4px;background:transparent;color:inherit;cursor:pointer}
 .bento-form-acts .bento-pin-btn{background:#ffd34d;color:#111827;border-color:#ffd34d;flex:1.6}
-.bento-tools{display:flex;flex-wrap:wrap;gap:3px;align-items:center;padding:2px 0}
+.bento-tools{display:flex;flex-wrap:wrap;gap:3px;align-items:flex-end;padding:2px 0}
+.averages-group{display:inline-flex;flex-direction:column;gap:1px;align-items:flex-start}
+.averages-label{font-size:.5625rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.1}
+body.layout-modern .averages-label{color:#b7bfd4}
+.averages-row{display:inline-flex;flex-wrap:wrap;gap:3px;align-items:center}
+.bento-opts .averages-row{gap:4px 10px}
+.bento-cog .averages-group{grid-column:1/-1}
+.graph-ma-row .averages-group{gap:2px}
 .bento-hint{font-size:.625rem;color:var(--muted)}
 .bento-chart-wrap{position:relative;touch-action:pan-y}
 .bento-cross{position:absolute;top:0;bottom:0;width:1px;background:var(--muted);opacity:.7;pointer-events:none}
@@ -4529,9 +4536,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         </select>
       </label>
       <label class="plot-default-check"><input type="checkbox" id="plotDefaultDaily" /> Show daily line</label>
-      <label class="plot-default-check"><input type="checkbox" id="plotDefaultMa5" /> 5-day average (dots)</label>
-      <label class="plot-default-check"><input type="checkbox" id="plotDefaultMa15" /> 15-day average (short dashes)</label>
-      <label class="plot-default-check"><input type="checkbox" id="plotDefaultMa30" /> 30-day average (long dashes)</label>
+      <div class="averages-group" role="group" aria-label="Averages"><span class="averages-label">Averages</span><span class="averages-row">
+      <label class="plot-default-check"><input type="checkbox" id="plotDefaultMa5" /> 5 day (dots)</label>
+      <label class="plot-default-check"><input type="checkbox" id="plotDefaultMa15" /> 15 day (short dashes)</label>
+      <label class="plot-default-check"><input type="checkbox" id="plotDefaultMa30" /> 30 day (long dashes)</label>
+      </span></div>
       <div class="habit-edit-actions">
         <button type="button" class="btn btn-secondary btn-block" id="plotDefaultFromCurrent">Use what’s on the plot now</button>
         <button type="button" class="btn btn-primary btn-block" id="plotDefaultSave">Save plot default</button>
@@ -4635,7 +4644,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v145 · Dec 17, 2026";
+  let habitJournalVersionText = "v146 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -10517,8 +10526,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           return v;
         });
         const dash = win === 5 ? "0.1 4" : win === 15 ? "5 3" : "10 4";
-        svg += '<path d="' + path(vals) + '" fill="none" stroke="#fff" stroke-width="' + (lw + 2) + '" stroke-linecap="round" stroke-dasharray="' + dash + '" opacity="0.45"/>' +
-               '<path class="ma-line" data-win="' + win + '" d="' + path(vals) + '" fill="none" stroke="' + (sty.maColor || s.color) + '" stroke-width="' + lw + '" stroke-linecap="round" stroke-dasharray="' + dash + '"/>';
+        // v146: no radiant halo/underlay around average lines — one crisp dashed line each.
+        svg += '<path class="ma-line" data-win="' + win + '" d="' + path(vals) + '" fill="none" stroke="' + (sty.maColor || s.color) + '" stroke-width="' + lw + '" stroke-linecap="round" stroke-dasharray="' + dash + '"/>';
       });
     });
     svg += "</svg>";
@@ -10534,7 +10543,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       series:shown.map(function (sr) { return { name:sr.habit.name, color:sr.color, vals:sr.vals,
         ma:sr.ma.map(function (m) { return { win:m.win, vals:m.vals }; }) }; }) };
     const tools = '<div class="bento-tools">' +
-      [["ma5","MA5",st.ma5],["ma15","MA15",st.ma15],["ma30","MA30",st.ma30],["hideDaily","Daily",!st.hideDaily]].map(function (c) {
+      '<span class="averages-group" role="group" aria-label="Averages"><span class="averages-label">Averages</span><span class="averages-row">' +
+      [["ma5","5 day",st.ma5],["ma15","15 day",st.ma15],["ma30","30 day",st.ma30]].map(function (c) {
+        return '<button type="button" class="bento-chip' + (c[2] ? " is-on" : "") + '" data-bento-toggle="' + c[0] +
+          '" data-plot="' + escapeHtml(plot.id || "draft") + '" aria-pressed="' + !!c[2] + '">' + c[1] + "</button>";
+      }).join("") + "</span></span>" +
+      [["hideDaily","Daily",!st.hideDaily]].map(function (c) {
         return '<button type="button" class="bento-chip' + (c[2] ? " is-on" : "") + '" data-bento-toggle="' + c[0] +
           '" data-plot="' + escapeHtml(plot.id || "draft") + '" aria-pressed="' + !!c[2] + '">' + c[1] + "</button>";
       }).join("") +
@@ -10937,9 +10951,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         '><i class="bento-dot" style="background:' + categoryAccentColor(h.category) + '"></i><span>' + escapeHtml(h.name) + "</span></label>";
     }).join("") + "</div>";
     html += '<div class="bento-opts">' +
-      '<label><input type="checkbox" name="ma5"' + (d.ma5 ? " checked" : "") + "> MA5</label>" +
-      '<label><input type="checkbox" name="ma15"' + (d.ma15 ? " checked" : "") + "> MA15</label>" +
-      '<label><input type="checkbox" name="ma30"' + (d.ma30 ? " checked" : "") + "> MA30</label>" +
+      '<span class="averages-group" role="group" aria-label="Averages"><span class="averages-label">Averages</span><span class="averages-row">' +
+      '<label><input type="checkbox" name="ma5"' + (d.ma5 ? " checked" : "") + "> 5 day</label>" +
+      '<label><input type="checkbox" name="ma15"' + (d.ma15 ? " checked" : "") + "> 15 day</label>" +
+      '<label><input type="checkbox" name="ma30"' + (d.ma30 ? " checked" : "") + "> 30 day</label></span></span>" +
       '<label><input type="checkbox" name="hideDaily"' + (d.hideDaily ? " checked" : "") + "> Hide daily</label>" +
       '<label>Scale <select name="scale">' + [["auto","Auto"],["raw","Raw"],["pct","% of high"]].map(function (c) { return opt(c[0], c[1], d.scale); }).join("") + "</select></label>" +
       '<label><input type="checkbox" name="stacked"' + (d.stacked ? " checked" : "") + "> Stacked</label></div>";
@@ -11037,9 +11052,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       [["auto","Auto"],["raw","Raw"],["pct","% of high"]].map(function (c) { return opt(c[0], c[1], plot.scale); }).join("") + "</select></label>";
     html += '<label><span>Aggregate</span><select data-bento-cog="agg">' +
       [["avg","Average"],["pct","% done"]].map(function (c) { return opt(c[0], c[1], plot.agg); }).join("") + "</select></label>";
+    html += '<div class="averages-group" role="group" aria-label="Averages"><span class="averages-label">Averages</span><span class="averages-row cog-checks">' +
+      [["ma5","5 day",plot.ma5],["ma15","15 day",plot.ma15],["ma30","30 day",plot.ma30]].map(function (c) {
+        return '<label><input type="checkbox" data-bento-cog-check="' + c[0] + '"' + (c[2] ? " checked" : "") + "><span>" + c[1] + "</span></label>";
+      }).join("") + "</span></div>";
     html += '<div class="cog-wide cog-checks">' +
-      [["ma5","MA5",plot.ma5],["ma15","MA15",plot.ma15],["ma30","MA30",plot.ma30],
-       ["daily","Daily",!plot.hideDaily],["gridlines","Gridlines",sty.gridlines !== false],
+      [["daily","Daily",!plot.hideDaily],["gridlines","Gridlines",sty.gridlines !== false],
        ["axes","Axes",sty.axes !== false],["legend","Legend",sty.legend !== false]].map(function (c) {
         return '<label><input type="checkbox" data-bento-cog-check="' + c[0] + '"' + (c[2] ? " checked" : "") + "><span>" + c[1] + "</span></label>";
       }).join("") + "</div>";
@@ -11047,8 +11065,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       html += '<label><span>' + escapeHtml(h.name) + '</span><input type="color" value="' + bentoColor(plot, h) +
         '" data-bento-cog-color="' + escapeHtml(h.id) + '" aria-label="' + escapeHtml(h.name) + ' color"></label>';
     });
-    html += '<label><span>MA color</span><input type="color" value="' + (sty.maColor || "#ffffff") +
-      '" data-bento-cog-macolor="1" aria-label="Moving average color"></label>';
+    html += '<label><span>Average color</span><input type="color" value="' + (sty.maColor || "#ffffff") +
+      '" data-bento-cog-macolor="1" aria-label="Average line color"></label>';
     html += '<label><span>Line</span><input type="range" min="1" max="5" step="0.1" value="' + (sty.lineWidth || 2.2) + '" data-bento-cog-num="lineWidth"></label>';
     html += '<label><span>Dots</span><input type="range" min="0" max="6" step="0.5" value="' + (sty.dotSize == null ? 2 : sty.dotSize) + '" data-bento-cog-num="dotSize"></label>';
     html += '<label><span>Area</span><input type="range" min="0" max="1" step="0.05" value="' + (sty.areaOpacity == null ? 0.2 : sty.areaOpacity) + '" data-bento-cog-num="areaOpacity"></label>';
@@ -11553,7 +11571,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           read.innerHTML = "<b>" + escapeHtml(data.labels[idx]) + "</b>" + data.series.map(function (sr) {
             return '<span><i style="background:' + sr.color + '"></i>' + escapeHtml(sr.name) + " " +
               escapeHtml(sr.vals[idx] == null ? "—" : bentoFmt(sr.vals[idx])) +
-              (sr.ma && sr.ma.length ? " · MA " + sr.ma.map(function (m) { return m.win + ":" + (m.vals[idx] == null ? "—" : bentoFmt(m.vals[idx])); }).join(" ") : "") + "</span>";
+              (sr.ma && sr.ma.length ? " · avg " + sr.ma.map(function (m) { return m.win + "d:" + (m.vals[idx] == null ? "—" : bentoFmt(m.vals[idx])); }).join(" ") : "") + "</span>";
           }).join("");
         }
       };
@@ -13738,26 +13756,27 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     html += "</div>";
 
     if (graphSupportsMovingAvg(graphRange)) {
-      html += '<div class="graph-ma-row" role="group" aria-label="Moving averages">';
-      html += '<span class="graph-ma-label">Moving avg</span>';
+      html += '<div class="graph-ma-row" role="group" aria-label="Averages">';
+      html += '<span class="averages-group"><span class="averages-label">Averages</span><span class="averages-row">';
       html +=
         '<button type="button" class="graph-range-btn graph-ma-btn' +
         (graphMa5 ? " on" : "") +
         '" data-graph-ma="5" aria-pressed="' +
         graphMa5 +
-        '">5-day</button>';
+        '">5 day</button>';
       html +=
         '<button type="button" class="graph-range-btn graph-ma-btn' +
         (graphMa15 ? " on" : "") +
         '" data-graph-ma="15" aria-pressed="' +
         graphMa15 +
-        '">15-day</button>';
+        '">15 day</button>';
       html +=
         '<button type="button" class="graph-range-btn graph-ma-btn' +
         (graphMa30 ? " on" : "") +
         '" data-graph-ma="30" aria-pressed="' +
         graphMa30 +
-        '">30-day</button>';
+        '">30 day</button>';
+      html += "</span></span>";
       if (graphAnyMovingAvg()) {
         html +=
           '<button type="button" class="graph-range-btn graph-ma-btn' +
@@ -13830,9 +13849,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       if (graphSupportsMovingAvg(graphRange) && graphAnyMovingAvg()) {
         html += '<p class="graph-ma-legend hint" style="margin:8px 0 0">';
         const maBits = [];
-        if (graphMa5) maBits.push("5-day: dots");
-        if (graphMa15) maBits.push("15-day: short dashes");
-        if (graphMa30) maBits.push("30-day: longer, darker dashes");
+        if (graphMa5) maBits.push("5 day: dots");
+        if (graphMa15) maBits.push("15 day: short dashes");
+        if (graphMa30) maBits.push("30 day: longer, darker dashes");
         html += maBits.join(" · ");
         if (graphHideDaily) html += " · daily hidden";
         html += "</p>";
