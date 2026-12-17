@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Habit Journal v148: label font floor, pill folded into square, headers inset",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v148",
+      "summary": "Habit labels never shrink below 6pt (8px) \u2014 long names like Night time routine ellipsis at the floor instead of going unreadable. The label pill folds 5px into the bottom of the square so the category border stays fully visible below it, and category header chips are tightened/inset so they never overlap the border (HEALTH).",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "svg:habit-journal"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Habit Journal v147: Daily labels match bottom pill, open daily first on open",
       "project": "habit-journal",
       "tags": [
