@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Habit Journal v155: all tiles pixel-identical",
+      "project": "Habit Journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "In progress",
+      "summary": "Favorited/filled tiles no longer larger: every tile frame exactly tile-unit in Daily, bottom grid and Bento",
+      "link": "../habit-journal/",
+      "icon": "../habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Printer Live v33: Review photos + shuffle deck",
       "project": "Printer Live",
       "tags": [

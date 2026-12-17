@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v154 -->
+  <!-- build: habit-journal-v155 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4448,6 +4448,20 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday[data-squares="4"] .today-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 #panelToday[data-squares="5"] .today-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 #panelToday .today-tile-name,#panelBento .today-tile-name{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+
+/* v155: favorited/filled tiles looked larger than normal/empty.
+   Root cause: bottom-grid .grid-tile-pos had NO width and .today-tile
+   was width:100% of that shrink-to-fit frame, so tile width was
+   content-sized (star/step/count/streak pill widened fav/filled
+   tiles; empty tiles shrank). Daily strip had flex-basis tile-unit,
+   bottom grid did not. Fix: EVERY tile frame is exactly
+   --tile-unit x --tile-unit in every render path (Daily strip,
+   bottom grid, Bento), content can never size the box. */
+#panelToday .grid-tile-pos,#panelBento .grid-tile-pos{width:var(--tile-unit)!important;height:var(--tile-unit)!important;flex:none!important;box-sizing:border-box!important}
+#panelToday .today-tile,#panelBento .today-tile{width:var(--tile-unit)!important;min-width:var(--tile-unit)!important;max-width:var(--tile-unit)!important;height:var(--tile-unit)!important;flex:0 0 var(--tile-unit)!important;box-sizing:border-box!important}
+#panelToday .today-tile .today-cell-wrap,#panelBento .today-tile .today-cell-wrap{width:var(--tile-unit)!important;height:var(--tile-unit)!important;min-width:var(--tile-unit)!important;max-width:var(--tile-unit)!important;flex:none!important;box-sizing:border-box!important}
+#panelToday .today-tile .cell,#panelBento .today-tile .cell{width:100%!important;height:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#panelToday .today-tile .cell .tile-star,#panelBento .today-tile .cell .tile-star{position:absolute!important}
 </style>
 </head>
 <body class="habit-journal">
@@ -4762,7 +4776,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v154 · Dec 17, 2026";
+  let habitJournalVersionText = "v155 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
