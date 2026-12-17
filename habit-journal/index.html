@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v143 -->
+  <!-- build: habit-journal-v144 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3563,13 +3563,10 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
 #panelToday .daily-strip-head{display:flex;align-items:center;gap:5px;padding:1px 1px 3px}
 #panelToday .daily-strip-chip{font-size:.5625rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#111827;background:#ffd34d;padding:2px 6px;border-radius:3px;line-height:1.2}
 #panelToday .daily-strip-count{font-size:.5625rem;font-weight:700;color:var(--muted);white-space:nowrap}
-#panelToday .daily-strip-hidden-chip{margin-left:auto;font-size:.5625rem;font-weight:750;padding:2px 6px!important;border-radius:3px!important;white-space:nowrap}
 #panelToday .daily-strip-scroll{display:flex;gap:3px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:3px;padding:5px 5px 2px 1px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none}
 #panelToday .daily-strip-scroll::-webkit-scrollbar{display:none}
 #panelToday .daily-strip-tile{flex:0 0 calc((100% - 15px)/6);scroll-snap-align:start}
 #panelToday .daily-strip-tile .today-cell-wrap{box-shadow:inset 3px 0 0 var(--strip-accent,#ffd34d)}
-#panelToday .daily-strip-hidden-tray{display:flex;flex-wrap:wrap;gap:3px;padding:2px 1px 4px}
-#panelToday .daily-strip-hidden-tray button{font-size:.625rem;padding:3px 7px!important}
 #panelToday .today-tile-tag{font-size:.85em;font-weight:500;color:var(--muted);white-space:nowrap}
 /* v103 bento category blocks: half/full, arrange, collapse */
 #panelToday .today-grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:4px;align-items:start}
@@ -3719,13 +3716,10 @@ body.layout-modern #panelBento .today-hide-btn{background:var(--card-2)}
 #panelBento .daily-strip-chip{font-size:.5625rem;font-weight:800;text-transform:uppercase;letter-spacing:.09em;color:#111827;background:#ffd34d;padding:2px 6px;border-radius:3px;line-height:1.2}
 #panelBento .daily-strip-count{font-size:.5625rem;font-weight:700;color:var(--muted);white-space:nowrap}
 #panelBento .daily-strip-hint{font-size:.5625rem;color:var(--muted);white-space:nowrap}
-#panelBento .daily-strip-hidden-chip{margin-left:auto;font-size:.5625rem;font-weight:750;padding:2px 6px!important;border-radius:3px!important;white-space:nowrap}
 #panelBento .daily-strip-scroll{display:flex;gap:3px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding-left:3px;padding:5px 5px 2px 1px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;scrollbar-width:none}
 #panelBento .daily-strip-scroll::-webkit-scrollbar{display:none}
 #panelBento .daily-strip-tile{flex:0 0 calc((100% - 15px)/6);scroll-snap-align:start}
 #panelBento .daily-strip-tile .today-cell-wrap{box-shadow:inset 3px 0 0 var(--strip-accent,#ffd34d)}
-#panelBento .daily-strip-hidden-tray{display:flex;flex-wrap:wrap;gap:3px;padding:2px 1px 4px}
-#panelBento .daily-strip-hidden-tray button{font-size:.625rem;padding:3px 7px!important}
 #panelBento .daily-strip{border:0;padding:0;box-shadow:inset 0 0 0 1px rgba(255,211,77,.45),inset 3px 0 0 #ffd34d}
 #panelBento .daily-strip-head{height:22px;min-height:22px;max-height:22px;padding:2px 3px 2px 6px;box-sizing:border-box}
 #panelBento .daily-strip-scroll{gap:4px;padding:0}
@@ -4294,6 +4288,23 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .today-tile-name,#panelBento .today-tile-name{height:9px;max-height:9px}
 #panelToday .grid-blank-cell,#panelBento .grid-blank-cell{height:calc(var(--tile-unit) + 9px)}
 #panelToday .grid-cat-bubble .today-cat-toggle,#panelToday .cat-collapsed-row .today-cat-toggle{display:flex;align-items:center;gap:6px}
+/* v144: Daily row labels IDENTICAL to bottom category labels.
+   Root cause: the old .daily-strip-tile .today-tile-label rule (.5rem,
+   overflow-wrap:anywhere) out-specified v141's plain label rule, so Daily
+   labels rendered bigger, left-flowing and overflowing the fence while
+   bottom labels were small/centered. One rule now covers Daily strip,
+   bottom grid and Bento tiles: small, centered, inside the tile width,
+   shrink-to-fit classes before any ellipsis, never overflow. */
+#panelToday .daily-strip-tile .today-tile-name,#panelBento .daily-strip-tile .today-tile-name{display:flex;flex-direction:column;align-items:center;width:var(--tile-unit);max-width:var(--tile-unit);overflow:hidden;text-align:center}
+#panelToday .daily-strip-tile .today-tile-label,#panelBento .daily-strip-tile .today-tile-label{width:100%;max-width:100%;font-size:.44rem;font-weight:600;line-height:9px;height:9px;min-height:9px;max-height:9px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;word-break:normal}
+#panelToday .today-tile-label.fit-shrink-1,#panelBento .today-tile-label.fit-shrink-1{font-size:.38rem}
+#panelToday .today-tile-label.fit-shrink-2,#panelBento .today-tile-label.fit-shrink-2{font-size:.34rem;letter-spacing:-.01em}
+#panelToday .today-tile-label.fit-shrink-3,#panelBento .today-tile-label.fit-shrink-3{font-size:.30rem;letter-spacing:-.02em}
+/* v144: hidden daily items move to the BACK of the Daily row (unhidden
+   first), dimmed, with a + corner button to bring them back. */
+#panelToday .daily-strip-tile.is-daily-hidden .today-cell-wrap,#panelBento .daily-strip-tile.is-daily-hidden .today-cell-wrap{opacity:.42}
+#panelToday .daily-strip-tile.is-daily-hidden .today-tile-name,#panelBento .daily-strip-tile.is-daily-hidden .today-tile-name{opacity:.55}
+#panelToday .today-hide-btn.today-show-btn,#panelBento .today-hide-btn.today-show-btn{background:#ffd34d;color:#111827;font-weight:900}
 </style>
 </head>
 <body class="habit-journal">
@@ -4606,7 +4617,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v143 · Dec 16, 2026";
+  let habitJournalVersionText = "v144 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -6078,11 +6089,17 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       .filter(function (x) {
         const h = x.h;
         if (h.hidden || !isDailyTaggedHabit(h)) return false;
-        // v141: dismissed daily habits contract out of the bubble (below)
         if (isDayExcluded(h, parts.y, parts.m, parts.d)) return false;
+        // v144: dismissed (hidden) daily habits stay in the row but move
+        // to the BACK, so unhidden daily habits are seen first. Only on
+        // the actual today view; other days keep them out.
+        if (isTodayDismissed(h.id) && !isViewingActualToday()) return false;
         return true;
       })
       .sort(function (a, b) {
+        const da = isTodayDismissed(a.h.id) ? 1 : 0;
+        const db = isTodayDismissed(b.h.id) ? 1 : 0;
+        if (da !== db) return da - db; // unhidden first, hidden at back
         const wa = normalizeDailyWhen(a.h.dailyWhen) === "morning" ? 0 : 1;
         const wb = normalizeDailyWhen(b.h.dailyWhen) === "morning" ? 0 : 1;
         if (wa !== wb) return wa - wb;
@@ -7706,11 +7723,13 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   }
 
   function todayTileLabelHtml(habit) {
-    const unit = todayHabitUnitParen(habit);
-    const daily = dailyWhenLabel(habit.dailyWhen);
-    let html = '<span class="today-tile-label">' + (habit.pinned ? "★ " : "") + escapeHtml(habit.name);
+    // v144: no Morning/Night suffix on habit labels anywhere (the
+    // dailyWhen tag data stays for the morning/night popup). Long names
+    // shrink before ellipsis, identically in Daily row and bottom grid.
+    const labelText = (habit.pinned ? "★ " : "") + habit.name + (habit.unit ? " " + habit.unit : "");
+    let html = '<span class="today-tile-label' + fitLabelClass(labelText, 16, 1) + '">' +
+      (habit.pinned ? "★ " : "") + escapeHtml(habit.name);
     if (habit.unit) html += ' <span class="today-tile-tag">' + escapeHtml(habit.unit) + "</span>";
-    if (daily) html += ' <span class="today-tile-tag">· ' + escapeHtml(daily) + "</span>";
     return html + "</span>";
   }
 
@@ -9522,15 +9541,20 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   }
 
   function renderTodayTileHtml(habit, parts, viewingToday, extraCls, accent, extraAttr) {
-    let html = '<div class="today-tile' + (extraCls || "") + '" data-habit-card="' + escapeHtml(habit.id) + '"' +
+    const dailyHidden = !!(viewingToday && isDailyTaggedHabit(habit) && isTodayDismissed(habit.id));
+    let html = '<div class="today-tile' + (extraCls || "") + (dailyHidden ? " is-daily-hidden" : "") +
+      '" data-habit-card="' + escapeHtml(habit.id) + '"' +
       (extraAttr || "") +
       (accent ? ' style="--strip-accent:' + accent + '"' : "") + ">";
     html += '<div class="today-cell-wrap">';
     html += renderTodayCellButton(habit, parts.y, parts.m, parts.d, true);
     // v132: tiny white x hide-for-today on EVERY Daily tile, any type
     // (yes/no, counter, number, time — e.g. Sleep length)
-    html += '<button type="button" class="today-hide-btn today-hide-yesno" data-today-hide="' + escapeHtml(habit.id) +
-      '" aria-label="Hide ' + escapeHtml(habit.name) + ' for today">×</button>';
+    html += dailyHidden
+      ? '<button type="button" class="today-hide-btn today-hide-yesno today-show-btn" data-today-show="' + escapeHtml(habit.id) +
+        '" aria-label="Show ' + escapeHtml(habit.name) + ' again">+</button>'
+      : '<button type="button" class="today-hide-btn today-hide-yesno" data-today-hide="' + escapeHtml(habit.id) +
+        '" aria-label="Hide ' + escapeHtml(habit.name) + ' for today">×</button>';
     html += "</div>";
     html +=
       '<button type="button" class="today-tile-name" data-habit-name-edit="' + escapeHtml(habit.id) +
@@ -9938,10 +9962,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       return isCellFilled(h, getCellValue(cellKey(h.id, parts.y, parts.m, parts.d))); }).length;
     const total = habits.filter(function (h) { return !isNaDay(h, parts.y, parts.m, parts.d); }).length;
     const chip = '<span class="today-cat-chip" data-cat-chip="' + escapeHtml(cat.id) + '" title="Press and hold to customize" style="background:' + cst.accent + '">' + escapeHtml(cat.label) + "</span>";
-    // v141: Daily bubble contracts when items are hidden — hidden habits
-    // leave no blank cell; the bubble shrinks toward its header (left).
-    const shownHabits = (mode === "daily" && viewingToday)
-      ? habits.filter(function (h) { return !isTodayDismissed(h.id); }) : habits;
+    // v144: hidden daily habits are NOT removed — getDailyStripHabits
+    // already sorted them to the back, so their category bubble re-forms
+    // at the end of the row. Bubble width = habits actually shown.
+    const shownHabits = habits;
     const effCols = mode === "daily" ? Math.max(1, shownHabits.length) : cols;
     const head = mode === "grid"
       ? '<button type="button" class="today-cat-toggle" data-today-cat-toggle="' + escapeHtml(cat.id) +
@@ -9978,19 +10002,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       (!dailyCollapsed) + '" aria-label="' + (dailyCollapsed ? "Expand" : "Collapse") + ' daily row">' + (dailyCollapsed ? "▸" : "▾") +
       '</button><span class="daily-strip-chip">Daily</span>' +
       '<span class="daily-strip-count">' + logged + "/" + stripTotal + " logged</span><span class=\"daily-strip-hint\">hold = N/A</span>";
-    if (hiddenDaily.length) {
-      html += '<button type="button" class="daily-strip-hidden-chip" data-daily-strip-hidden="1" aria-expanded="' +
-        (dailyStripHiddenOpen ? "true" : "false") + '">Hidden ' + hiddenDaily.length + (dailyStripHiddenOpen ? " ▴" : " ▾") + "</button>";
-    }
+    // v144: no Hidden chip/tray — hidden daily items sit dimmed at the
+    // back of the row itself, + brings one back to the front group.
     html += "</div>";
-    if (!dailyCollapsed && dailyStripHiddenOpen && hiddenDaily.length) {
-      html += '<div class="daily-strip-hidden-tray">';
-      hiddenDaily.forEach(function (habit) {
-        html += '<button type="button" data-today-show="' + escapeHtml(habit.id) +
-          '" aria-label="Unhide ' + escapeHtml(habit.name) + '">+ ' + escapeHtml(habit.name) + "</button>";
-      });
-      html += "</div>";
-    }
     if (habits.length && !dailyCollapsed) {
       // v123: contiguous category segments as tinted bubbles (header+count,
       // shade of the category color inside the bubble around the squares).
@@ -13769,12 +13783,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     if (habit.type === "counter") type = "Counter +" + formatStepBracket(habit.step);
     else if (habit.type === "number") type = "Number";
     else if (habit.type === "time") type = "Time";
-    const daily = dailyWhenLabel(habit.dailyWhen);
+    // v144: no Morning/Night suffix in habit labels/meta either.
     return (
       categoryLabel(habit.category) +
       " · " +
       type +
-      (daily ? " · " + daily : "") +
       (habit.pinned ? " · ★" : "")
     );
   }
