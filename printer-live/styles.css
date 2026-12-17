@@ -1319,3 +1319,24 @@ dialog.gf-picker::backdrop{background:rgba(0,0,0,.72)}
 .qhandle{width:22px}
 @media(max-width:360px){.card{grid-template-columns:minmax(0,1fr) 96px}.now-pic .shot{height:88px}}
 @media(min-width:900px){.cards{display:grid;grid-template-columns:1fr 1fr}.live-queue{grid-template-columns:1fr 1fr}}
+
+/* v29: Files rows = full name + caret + P1P/U1/Any; per-plate queue; hold-to-archive */
+#ready-list .project-headwrap{display:flex;align-items:center;gap:4px;min-height:34px;padding:2px 4px;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#ready-list .project-head{flex:1;min-width:0;display:flex;align-items:center;gap:6px;min-height:30px;padding:2px 4px}
+#ready-list .project-name{flex:1;min-width:0;font-size:.8rem;line-height:1.2;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word;word-break:normal}
+#ready-list .project-chev{flex:none;font-size:.95rem}
+#ready-list .project-queue{flex:none;flex-wrap:nowrap}
+#ready-list .project-queue .copy-btn{min-width:36px;min-height:26px;padding:0 7px;font-size:.62rem}
+#ready-list .queue-assign .copy-btn.on{background:var(--cyan);color:#001015;border-color:var(--cyan)}
+#ready-list .plate-row{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#ready-list .plate-copy{min-width:0}
+#ready-list .plate-queue{display:inline-flex;gap:3px;margin-top:3px;flex-wrap:nowrap}
+#ready-list .plate-queue .copy-btn{min-width:36px;min-height:24px;padding:0 7px;font-size:.62rem}
+#ready-list .ready-card{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.archive-sheet{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.62);padding:12px calc(12px + env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px))}
+.archive-card{width:min(100%,460px);display:flex;flex-direction:column;gap:6px;padding:14px;border:1px solid var(--cyan-dim);border-radius:6px;background:#08131c;color:var(--ink)}
+.archive-card b{font-size:.95rem;line-height:1.25;overflow-wrap:break-word}
+.archive-card span{font-size:.78rem;color:var(--muted)}
+.archive-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.archive-btns button{flex:1;min-height:38px;padding:6px 8px;border-radius:4px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.08);color:var(--ink);font-size:.78rem;font-weight:800;cursor:pointer;white-space:nowrap}
+@media (min-width:900px){#ready-list .project-name{font-size:.92rem}.archive-sheet{align-items:center}}

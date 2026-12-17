@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Live Printers</title>
-  <!-- build: printer-live-v28 -->
+  <!-- build: printer-live-v29 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Printers" />
@@ -33,10 +33,10 @@
       var r=document.getElementById('boot-reload');if(r)r.hidden=false;
     },8000);
   </script>
-  <link rel="preload" as="style" href="../apps-shell.css?v=28" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="../apps-shell.css?v=28" /></noscript>
-  <link rel="preload" as="style" href="styles.css?v=28" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="styles.css?v=28" /></noscript>
+  <link rel="preload" as="style" href="../apps-shell.css?v=29" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="../apps-shell.css?v=29" /></noscript>
+  <link rel="preload" as="style" href="styles.css?v=29" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="styles.css?v=29" /></noscript>
 </head>
 <body>
   <div id="boot-fallback" role="status"><h1>Printers</h1><p id="boot-msg">Loading live printers…</p><button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button></div>
@@ -86,7 +86,7 @@
             </a>
             <div class="titles">
               <h1>Files to print</h1>
-              <p class="kicker">Add to queue: whole set or one plate → P1P / U1 / Any</p>
+              <p class="kicker">P1P / U1 / Any queues all plates · ▸ for per-plate · hold to archive</p>
             </div>
             <p id="ready-conn" class="conn" data-mode="polling" role="status">
               <span class="dot" aria-hidden="true"></span>
@@ -144,17 +144,17 @@
   </dialog>
 
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-  <script defer src="format.js?v=28"></script>
-  <script defer src="app.js?v=28"></script>
-  <script defer src="queue.js?v=28"></script>
-  <script defer src="online-queue.js?v=28"></script>
-  <script defer src="plates.js?v=28"></script>
-  <script defer src="ready.js?v=28"></script>
-  <script defer src="queue-colors.js?v=28"></script>
-  <script defer src="queue-tab.js?v=28"></script>
-  <script defer src="tabs.js?v=28"></script>
+  <script defer src="format.js?v=29"></script>
+  <script defer src="app.js?v=29"></script>
+  <script defer src="queue.js?v=29"></script>
+  <script defer src="online-queue.js?v=29"></script>
+  <script defer src="plates.js?v=29"></script>
+  <script defer src="ready.js?v=29"></script>
+  <script defer src="queue-colors.js?v=29"></script>
+  <script defer src="queue-tab.js?v=29"></script>
+  <script defer src="tabs.js?v=29"></script>
   <script defer src="../apps-backup.js"></script>
   <script defer src="../apps-photo-picker.js"></script>
-  <script defer src="../apps-shell.js?v=28"></script>
+  <script defer src="../apps-shell.js?v=29"></script>
 </body>
 </html>

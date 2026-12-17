@@ -20,7 +20,7 @@ assert.match(ready, /data-live-start/); assert.match(ready, /data-live-printed/)
 assert.equal((html.match(/id="ready-filter"/g) || []).length, 1);
 assert.doesNotMatch(html, /ready-view|ready-printers|ready-status|printer-strip/);
 assert.match(ready, /linkedIds/, "plate-linked rows excluded from loose cards");
-assert.match(ready, /Add set to queue/, "whole-set add to queue"); assert.match(ready, /"p1p","u1","any"/, "P1P/U1/Any targets");
+assert.doesNotMatch(ready, /Add set to queue|Add to queue/, "v29: no add-to-queue text"); assert.match(ready, /data-q-project/, "top buttons queue all plates"); assert.match(ready, /"p1p","u1","any"/, "P1P/U1/Any targets");
 // Drawer builder hosted by Modeler, same storage key via shared scripts
 assert.match(drawer, /panel-drawer/); assert.match(drawer, /printer-live\/drawer-ui\.js/);
 assert.match(drawer, /Back to Mathoose Modeler/);

@@ -13,6 +13,10 @@
   var QUEUE_KEY = "printer-live-queue-v1";
   function loadQueue() { try { return Q.normalize(JSON.parse(localStorage.getItem(QUEUE_KEY) || "null")); } catch (e) { return Q.empty(); } }
   var localStatus = {}; try { var _ls = JSON.parse(localStorage.getItem("ready-local-status") || "{}"); if (_ls && typeof _ls === "object" && !Array.isArray(_ls)) localStatus = _ls; } catch(e) {}
+  var archivedProjects = {}, archivedPlates = {};
+  try { var _ap = JSON.parse(localStorage.getItem("printer-archived-projects-v1") || "{}"); if (_ap && typeof _ap === "object" && !Array.isArray(_ap)) archivedProjects = _ap; } catch(e) {}
+  try { var _apl = JSON.parse(localStorage.getItem("printer-archived-plates-v1") || "{}"); if (_apl && typeof _apl === "object" && !Array.isArray(_apl)) archivedPlates = _apl; } catch(e) {}
+  function saveArchived() { try { localStorage.setItem("printer-archived-projects-v1", JSON.stringify(archivedProjects)); localStorage.setItem("printer-archived-plates-v1", JSON.stringify(archivedPlates)); } catch(e) {} }
   var state = { rows: [], printer: "all", status: "all", showDone: false, started: false, live: false, open: {}, qOpen: {}, view: "all", queue: loadQueue(), plates: [], jobs: [], online: "unknown", onlineJobs: [] };
   function saveQueue() { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(state.queue)); } catch (e) {} }
   var NOW_KEY = "printer-live-now-v1", nowState = {};
@@ -371,17 +375,31 @@
       toast("Queued on this phone only — NOT online, grokbot can't see it");
       return;
     }
-    oq.add(jobs, target).then(function (res) {
+    var retarget = jobs.map(function (j) {
+      var ex = state.onlineJobs.filter(function (x) { return x.job_key === j.job_key && x.status === "queued" && x.target_printer !== target; })[0];
+      return ex ? oq.cancel(ex.id).catch(function () {}) : Promise.resolve();
+    });
+    Promise.all(retarget).then(function () { return oq.add(jobs, target); }).then(function (res) {
       var n = res && res.added ? res.added.length : 0, sk = res && res.skipped || 0;
       toast("🌐 " + label + ": " + n + " queued → " + PRINTER_META[target].name + (sk ? " (" + sk + " already queued)" : ""));
       pollOnline();
     }).catch(function () { state.online = "offline"; paint(); toast("Online queue failed — NOT queued online"); });
   }
+  function projectJobs(project) {
+    var plates = P ? (P.byProject(state.plates)[project] || []).filter(function (pl) { return !archivedPlates[pl.id]; }) : [];
+    var dec = P ? P.decorate(plates, state.jobs) : [];
+    var jobs = P ? OQ.setJobs(dec, state.rows, state.onlineJobs, function (pl, rows) { return P.linkedRow(pl, rows); }) : [];
+    var linked = {};
+    if (P) plates.forEach(function (pl) { var lr = P.linkedRow(pl, state.rows); if (lr) linked[lr.id] = 1; });
+    state.rows.filter(function (row) {
+      return (row.project || "Ungrouped") === project && !linked[row.id] &&
+        row.status !== "done" && row.status !== "archived" && !localStatus[row.id];
+    }).forEach(function (row) { jobs.push(OQ.catalogJob(row)); });
+    var seen = {};
+    return jobs.filter(function (j) { if (seen[j.job_key]) return false; seen[j.job_key] = 1; return true; });
+  }
   function queueSet(project, target) {
-    var plates = (P.byProject(state.plates)[project] || []);
-    var dec = P.decorate(plates, state.jobs);
-    var jobs = OQ.setJobs(dec, state.rows, state.onlineJobs, function (pl, rows) { return P.linkedRow(pl, rows); });
-    addJobsOnline(jobs, target, humanize(project) + " set");
+    addJobsOnline(projectJobs(project), target, humanize(project));
   }
   function queuePlate(plateId, target) {
     var plate = plateById(plateId); if (!plate) return;
@@ -451,7 +469,7 @@
           '<button type="button" class="live-q-btn ghost" data-oq-down="' + esc(j.id) + '" aria-label="Move down">↓</button>' +
           '<button type="button" class="live-q-btn ghost" data-oq-cancel="' + esc(j.id) + '" aria-label="Remove from queue">✕</button>');
       }).join("") : "";
-      var empty = (!now.length && !next.length) ? '<p class="live-q-empty">Queue empty — Add to queue in Files to print.</p>' : "";
+      var empty = (!now.length && !next.length) ? '<p class="live-q-empty">Queue empty — queue a file in Files to print.</p>' : "";
       var cands = next.map(function (j) {
         var r = j.catalog_id != null ? rowById(j.catalog_id) : null;
         var lead = r ? platePhotos(r)[0] : null;
@@ -560,6 +578,34 @@
         overnightHtml(pr, cands, !!now.length) + nextHtml + "</section>";
     }).join("");
   }
+
+  function platePanelHtml(project, plist) {
+    var dec = P.decorate(plist, state.jobs), pr = P.progress(dec);
+    var rows = dec.filter(function (p) { return state.showDone || !archivedPlates[p.id]; }).map(function (p) {
+      var row = P.linkedRow(p, state.rows);
+      var thumb = safeUrl(p.thumb_url) || (row && safeUrl(row.preview_iso_url));
+      var img = thumb
+        ? '<button type="button" class="rthumb" data-plate-open="' + esc(p.id) + '" aria-label="Open images for ' + esc(p.label) + '"><img src="' + esc(thumb) + '" alt="" loading="lazy"></button>'
+        : '<span class="rthumb rthumb-empty" aria-hidden="true">no<br>image</span>';
+      var chips = '<span class="badge pstat" data-pstat="' + esc(p.eff) + '">' + esc(p.eff) + (p.auto ? " · live" : "") + "</span>" +
+        (row ? '<span class="stats">' + esc(fmtTime(row.est_minutes)) + (row.filament_g ? " · " + Math.round(row.filament_g) + "g" : "") + "</span>" : '<span class="badge unsliced">not sliced</span>') +
+        (archivedPlates[p.id] ? '<span class="badge">archived</span>' : "");
+      var queued = row ? Q.find(state.queue, row.id) : null;
+      var qbtns = '<span class="queue-assign plate-queue" role="group" aria-label="Queue plate for">' +
+        ["p1p", "u1", "any"].map(function (pr2) {
+          var on = queued && queued.printer === pr2;
+          return '<button type="button" class="copy-btn' + (on ? " on" : "") + '" data-q-plate="' + esc(p.id) + '" data-q-assign="' + pr2 + '" aria-pressed="' + !!on + '" aria-label="Queue ' + esc(p.label) + ' for ' + esc(PRINTER_META[pr2].name) + '">' + esc(PRINTER_META[pr2].name.replace("Snapmaker ", "")) + "</button>";
+        }).join("") + "</span>";
+      var done = p.eff === "printed";
+      var toggle = '<button type="button" class="plate-toggle" data-plate-toggle="' + esc(p.id) + '" data-plate-next="' + P.nextStatus(p.eff) + '" aria-pressed="' + done + '">' + (done ? "✓ Printed" : "Mark printed") + "</button>";
+      return '<article class="plate-row" data-plate-id="' + esc(p.id) + '" data-pstat="' + esc(p.eff) + '" data-hold-plate="' + esc(p.id) + '">' + img +
+        '<div class="plate-copy"><h3 data-plate-open="' + esc(p.id) + '">' + esc(p.label) + '</h3><p class="meta line-b">' + chips + "</p>" + qbtns + "</div>" + toggle + "</article>";
+    }).join("");
+    return '<div class="plates" data-plates="' + esc(project) + '" aria-label="Plates for ' + esc(project) + '">' +
+      '<div class="plates-head"><b>Plates</b><span class="plates-count">' + esc(pr.text) + (pr.printing ? " · " + pr.printing + " printing" : "") +
+      '</span><span class="plates-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + pr.total + '" aria-valuenow="' + pr.done + '"><i style="width:' + pr.pct + '%"></i></span></div>' +
+      rows + "</div>";
+  }
   function paint() {
     try { paintLiveQueue(); } catch (e) {}
     try { paintInner(); } catch (e) {
@@ -614,6 +660,8 @@
       return;
     }
     order.sort();
+    if (!state.showDone) order = order.filter(function (project) { return !archivedProjects[project]; });
+    if (!order.length) { list.innerHTML = '<p class="empty">Nothing in this view.</p>'; return; }
     list.innerHTML = order.map(function (project) {
       var plist0 = platesBy[project] || [];
       var linkedIds = {};
@@ -625,7 +673,7 @@
         var sample = isSample(row) ? '<span class="sample" title="sample / test data">test</span>' : "";
         var queued = Q.find(state.queue, row.id);
         return (
-          '<article class="ready-card" draggable="true" data-drag-id="' + esc(row.id) + '" data-id="' + esc(row.id) + '" data-status="' + esc(row.status || "") + '" data-printer="' + esc(row.printer || "") + '">' +
+          '<article class="ready-card" draggable="true" data-hold-id="' + esc(row.id) + '" data-drag-id="' + esc(row.id) + '" data-id="' + esc(row.id) + '" data-status="' + esc(row.status || "") + '" data-printer="' + esc(row.printer || "") + '">' +
           thumbHtml(row) +
           '<div class="ready-copy"><h3 data-open="' + esc(row.id) + '">' + esc(row.title || row.file_name || "Untitled") + "</h3>" +
           '<p class="meta line-b">' + sample +
@@ -633,7 +681,7 @@
           '<span class="badge">' + esc(printerWord(row.printer)) + "</span>" + colorBadge(row) +
           (queued ? '<span class="badge queued">' + (nowState[row.id] ? "printing on " + esc(PRINTER_META[nowState[row.id]].name.replace("Snapmaker ", "")) : "queued → " + esc(PRINTER_META[queued.printer].name.replace("Snapmaker ", ""))) + "</span>" : "") +
           '<span class="stats">' + esc(mins.replace(" min", "m")) + esc(grams.replace(" g", "g")) + "</span>" +
-          '<span class="qbtns queue-assign">' +  '<span class="addq">Add to queue</span>' + ["p1p","u1","any"].map(function (pr) { return '<button type="button" class="copy-btn" data-q-assign="' + pr + '" data-q-id="' + esc(row.id) + '">' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") +
+          '<span class="qbtns queue-assign" role="group" aria-label="Queue for">' + ["p1p","u1","any"].map(function (pr) { var on = queued && queued.printer === pr; return '<button type="button" class="copy-btn' + (on ? " on" : "") + '" data-q-assign="' + pr + '" data-q-id="' + esc(row.id) + '" aria-pressed="' + !!on + '" aria-label="Queue for ' + esc(PRINTER_META[pr].name) + '">' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") +
           '<button type="button" class="copy-btn" data-copy="' + esc(copyLine(row)) + '">Copy</button>' +
           '<button type="button" class="copy-btn" data-ready-act="printed" data-ready-id="' + esc(row.id) + '">✓ Printed</button>' +
           '<button type="button" class="copy-btn" data-test-result="' + esc(row.id) + '" aria-label="Record test print result">🧪 Test</button>' +
@@ -645,12 +693,12 @@
       var readyN = groups[project].filter(function (r) { return r.status === "ready"; }).length;
       var plist = platesBy[project] || [];
       var pprog = plist.length ? P.progress(P.decorate(plist, state.jobs)) : null;
-      var plateHtml = plist.length ? P.panelHtml(project, plist, { rows: state.rows.filter(function (r) { return r.project === project; }), live: state.jobs, printerName: printerWord, jobs: state.onlineJobs }) : "";
+      var plateHtml = plist.length ? platePanelHtml(project, plist) : "";
       return '<section class="project-block' + (open ? " open" : "") + '">' +
-        '<div class="project-headwrap" draggable="true" data-drag-project="' + esc(project) + '"><button type="button" class="project-head" data-project="' + esc(project) + '" aria-expanded="' + open + '">' +
-        '<span class="project-name">' + esc(humanize(project)) + '</span>' +
-        '<span class="project-meta">' + (pprog ? '<span class="plates-chip' + (pprog.done === pprog.total ? " all" : "") + '">' + esc(pprog.done + "/" + pprog.total) + "</span> · " : "") + groups[project].length + " parts" + (readyN ? " · " + readyN + " ready" : "") + '</span>' +
-        '<span class="project-chev" aria-hidden="true">' + (open ? "▾" : "▸") + '</span></button><span class="queue-assign project-queue">' +  '<span class="addq">Add set to queue</span>' + ["p1p","u1","any"].map(function (pr) { return '<button type="button" class="copy-btn" data-q-project="' + esc(project) + '" data-q-assign="' + pr + '" aria-label="Add whole set to queue for ' + esc(PRINTER_META[pr].name) + '">' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") + "</span></div>" +
+        '<div class="project-headwrap" draggable="true" data-drag-project="' + esc(project) + '" data-hold-project="' + esc(project) + '"><button type="button" class="project-head" data-project="' + esc(project) + '" aria-expanded="' + open + '" aria-label="' + (open ? "Collapse " : "Expand ") + esc(humanize(project)) + '">' +
+        '<span class="project-chev" aria-hidden="true">' + (open ? "▾" : "▸") + '</span>' +
+        '<span class="project-name">' + esc(humanize(project)) + (archivedProjects[project] ? ' <span class="badge">archived</span>' : "") + '</span></button>' +
+        '<span class="queue-assign project-queue" role="group" aria-label="Queue all plates for">' + ["p1p","u1","any"].map(function (pr) { return '<button type="button" class="copy-btn" data-q-project="' + esc(project) + '" data-q-assign="' + pr + '" aria-label="Queue all plates of ' + esc(humanize(project)) + ' for ' + esc(PRINTER_META[pr].name) + '">' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") + "</span></div>" +
         (open ? '<div class="project-body">' + plateHtml + sourceHero(project, groups[project]) + cards + "</div>" : "") + "</section>";
     }).join("");
   }
@@ -1007,11 +1055,8 @@
       var setProject = assign.getAttribute("data-q-set") || project;
       var plateId = assign.getAttribute("data-q-plate");
       if (plateId) queuePlate(plateId, printer);
-      else if (setProject && (P.byProject(state.plates)[setProject] || []).length) queueSet(setProject, printer);
-      else if (project) {
-        addJobsOnline(state.rows.filter(function (r) { return (r.project || "Ungrouped") === project && r.status !== "done" && r.status !== "archived" && !localStatus[r.id]; })
-          .map(function (r) { return OQ.catalogJob(r); }), printer, humanize(project) + " set");
-      } else {
+      else if (project) queueSet(project, printer);
+      else {
         var row = rowById(assign.getAttribute("data-q-id"));
         if (row) addJobsOnline([OQ.catalogJob(row)], printer, shortTitle(row));
       }
@@ -1074,6 +1119,90 @@
     } else queueAssign(dragPayload.id, printer);
     dragPayload = null;
   });
+
+
+  /* Press-hold any project / plate / file row -> archive sheet (confirm + print again?) */
+  var holdTimer = null, holdFired = false, archiveTarget = null;
+  function closeArchiveSheet() {
+    var el = document.getElementById("archive-sheet");
+    if (el) el.remove();
+    archiveTarget = null;
+  }
+  function archiveRow(id, again) {
+    localStatus[id] = "archived:" + again;
+    try { localStorage.setItem("ready-local-status", JSON.stringify(localStatus)); } catch (e) {}
+    Q.remove(state.queue, id); saveQueue();
+    logReadyUpdate(id, "archived", again);
+  }
+  function doArchive(again) {
+    if (!archiveTarget) return;
+    var t = archiveTarget, n = 0;
+    if (t.kind === "project") {
+      archivedProjects[t.project] = again; saveArchived();
+      state.rows.filter(function (row) { return (row.project || "Ungrouped") === t.project && !localStatus[row.id]; })
+        .forEach(function (row) { archiveRow(row.id, again); n++; });
+      if (P) (P.byProject(state.plates)[t.project] || []).forEach(function (pl) { archivedPlates[pl.id] = again; });
+      saveArchived();
+      toast("Archived " + humanize(t.project) + (again === "yes" ? " · print again ↻" : ""));
+    } else if (t.kind === "plate") {
+      var plate = plateById(t.id);
+      archivedPlates[t.id] = again; saveArchived();
+      var linked = plate && P ? P.linkedRow(plate, state.rows) : null;
+      if (linked && !localStatus[linked.id]) archiveRow(linked.id, again);
+      toast("Archived " + (plate ? plate.label : "plate") + (again === "yes" ? " · print again ↻" : ""));
+    } else {
+      archiveRow(t.id, again);
+      var row = rowById(t.id);
+      toast("Archived " + (row ? shortTitle(row) : "file") + (again === "yes" ? " · print again ↻" : ""));
+    }
+    closeArchiveSheet();
+    paint();
+  }
+  function openArchiveSheet(target, label) {
+    closeArchiveSheet();
+    archiveTarget = target;
+    var el = document.createElement("div");
+    el.id = "archive-sheet";
+    el.className = "archive-sheet";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", "Archive " + label);
+    el.innerHTML = '<div class="archive-card"><b>Archive ' + esc(label) + '?</b>' +
+      '<span>Print again later?</span><div class="archive-btns">' +
+      '<button type="button" data-archive-again="yes">↻ Yes, archive</button>' +
+      '<button type="button" data-archive-again="no">✕ No, archive</button>' +
+      '<button type="button" data-archive-cancel>Cancel</button></div></div>';
+    document.body.appendChild(el);
+    el.addEventListener("click", function (e) {
+      if (e.target === el || e.target.closest("[data-archive-cancel]")) { closeArchiveSheet(); return; }
+      var b = e.target.closest("[data-archive-again]");
+      if (b) doArchive(b.getAttribute("data-archive-again"));
+    });
+    var first = el.querySelector("[data-archive-again]");
+    if (first) first.focus();
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeArchiveSheet(); });
+  document.getElementById("ready-list").addEventListener("pointerdown", function (e) {
+    var proj = e.target.closest("[data-hold-project]");
+    var plate = e.target.closest("[data-hold-plate]");
+    var card = e.target.closest("[data-hold-id]");
+    if (!proj && !plate && !card) return;
+    clearTimeout(holdTimer); holdFired = false;
+    holdTimer = setTimeout(function () {
+      holdFired = true;
+      if (proj) openArchiveSheet({ kind: "project", project: proj.getAttribute("data-hold-project") }, humanize(proj.getAttribute("data-hold-project")));
+      else if (plate) { var pl = plateById(plate.getAttribute("data-hold-plate")); openArchiveSheet({ kind: "plate", id: plate.getAttribute("data-hold-plate") }, pl ? pl.label : "plate"); }
+      else { var row = rowById(card.getAttribute("data-hold-id")); openArchiveSheet({ kind: "row", id: card.getAttribute("data-hold-id") }, row ? shortTitle(row) : "file"); }
+    }, 500);
+  });
+  ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+    document.getElementById("ready-list").addEventListener(ev, function () { clearTimeout(holdTimer); });
+  });
+  document.getElementById("ready-list").addEventListener("contextmenu", function (e) {
+    if (e.target.closest("[data-hold-project],[data-hold-plate],[data-hold-id]")) e.preventDefault();
+  });
+  document.getElementById("ready-list").addEventListener("click", function (e) {
+    if (holdFired) { holdFired = false; e.preventDefault(); e.stopPropagation(); }
+  }, true);
 
   function openItem(id) {
     var row = rowById(id);
