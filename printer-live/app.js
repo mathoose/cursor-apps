@@ -238,17 +238,84 @@
     else adhesionEl.removeAttribute("open");
   }
 
-  function catalogMatch(row) {
-    var file = String(row && row.file || "").toLowerCase().replace(/\.(gcode\.3mf|gcode|3mf|stl)$/, "").replace(/[_\-]+/g, " ").trim();
-    if (!file) return null;
-    var rows = catalogRows();
-    for (var i = 0; i < rows.length; i++) {
-      var names = [rows[i].file_name, rows[i].title].map(function (s) {
-        return String(s || "").toLowerCase().replace(/\.(gcode\.3mf|gcode|3mf|stl)$/, "").replace(/[_\-]+/g, " ").trim();
+  /* v30 fuzzy catalog/plate match. Live filenames look like
+     TVdrawer_plate_2_front-middle_5x3_P1P_PLA_0.2mm.gcode while the catalog
+     row / plate tracker may name the same plate differently, so exact
+     equality missed and plate image + grams vanished. Score on plate
+     number + distinctive tokens (project words, dimensions), ignoring
+     printer/material/layer noise. */
+  function normTokens(s) {
+    var dims = [];
+    var text = String(s || "").toLowerCase()
+      .replace(/\.(gcode\.3mf|gcode|3mf|stl)$/, "")
+      .replace(/(\d+)x(\d+)/g, function (m) { dims.push(m); return " dim" + (dims.length - 1) + " "; })
+      .replace(/([a-z])(\d)/g, "$1 $2").replace(/(\d)([a-z])/g, "$1 $2");
+    var out = [];
+    text.split(/[^a-z0-9]+/).filter(Boolean).forEach(function (t) {
+      var dm = /^dim(\d+)$/.exec(t);
+      if (dm) { out.push(dims[Number(dm[1])]); return; }
+      out.push(t);
+      /* compound names: tvdrawer -> tv + drawer */
+      ["tv", "drawer", "plate", "milwaukee", "gridfinity", "holder"].forEach(function (w) {
+        if (t.length > w.length && t.indexOf(w) >= 0) out.push(w);
       });
-      if (names.indexOf(file) >= 0) return rows[i];
+    });
+    return out;
+  }
+  var MATCH_NOISE = { p1p:1, p1s:1, u1:1, pla:1, petg:1, abs:1, asa:1, tpu:1, mm:1, gcode:1, plate:1, front:1, back:1, middle:1, left:1, right:1, top:1, bottom:1, "0":1, "2":1, "4":1, "6":1, "8":1, "20":1, "28":1 };
+  function plateNumber(tokens) {
+    for (var i = 0; i < tokens.length - 1; i++) if (tokens[i] === "plate" && /^\d+$/.test(tokens[i + 1])) return tokens[i + 1];
+    return "";
+  }
+  function matchScore(liveTokens, candTokens) {
+    var livePlate = plateNumber(liveTokens), candPlate = plateNumber(candTokens);
+    if (livePlate && candPlate && livePlate !== candPlate) return -1;
+    var cand = {}; candTokens.forEach(function (t) { cand[t] = 1; });
+    var score = 0, distinctive = 0;
+    liveTokens.forEach(function (t) {
+      if (MATCH_NOISE[t] || /^\d+$/.test(t)) return;
+      if (cand[t]) { score += /^\d+x\d+$/.test(t) ? 3 : 2; distinctive++; }
+    });
+    if (livePlate && candPlate) score += 4;
+    if (!distinctive) return -1;
+    return score;
+  }
+  function catalogMatch(row) {
+    var file = String(row && row.file || "");
+    if (!file) return null;
+    var liveTokens = normTokens(file);
+    var rows = catalogRows();
+    var best = null, bestScore = 5; /* need plate# or several tokens */
+    rows.forEach(function (r) {
+      var score = Math.max(
+        matchScore(liveTokens, normTokens(r.file_name)),
+        matchScore(liveTokens, normTokens((r.project || "") + " " + (r.title || ""))));
+      if (score > bestScore) { bestScore = score; best = r; }
+    });
+    /* Plate tracker: thumb_url is the slice image; link back to the
+       catalog row by its file_name for grams/title. */
+    var plates = (window.PrinterReady && window.PrinterReady.plates) ? window.PrinterReady.plates() : [];
+    var bestPlate = null, bestPlateScore = 5;
+    plates.forEach(function (p) {
+      var score = Math.max(
+        matchScore(liveTokens, normTokens(p.file_name)),
+        matchScore(liveTokens, normTokens((p.project || "") + " " + (p.label || ""))));
+      if (score > bestPlateScore) { bestPlateScore = score; bestPlate = p; }
+    });
+    if (bestPlate) {
+      var linked = null, linkedScore = 5;
+      var plateTokens = normTokens((bestPlate.project || "") + " " + (bestPlate.label || "") + " " + (bestPlate.file_name || ""));
+      rows.forEach(function (r) {
+        var sc = Math.max(matchScore(plateTokens, normTokens(r.file_name)),
+          matchScore(plateTokens, normTokens((r.project || "") + " " + (r.title || ""))));
+        if (sc > linkedScore) { linkedScore = sc; linked = r; }
+      });
+      var merged = Object.assign({}, linked || best || {});
+      if (bestPlate.thumb_url) merged.preview_iso_url = bestPlate.thumb_url;
+      if (!merged.title) merged.title = bestPlate.label || file;
+      return merged;
     }
-    return null;
+    return best;
   }
   function paintCards() {
     var now = new Date();
@@ -284,11 +351,14 @@
         '<p class="ago" data-time="' + esc(when) + '">' + esc(F.relTime(when, now) || "—") + "</p>" +
         "</div></div>" +
         '<div class="now-progress" role="progressbar" aria-valuenow="' + (pct == null ? 0 : Math.round(pct)) + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(name) + ' progress"><i style="width:' + (pct == null ? 0 : Math.max(0, Math.min(100, pct))) + '%"></i></div></div>' +
-        '<div class="card-side"><figure class="now-pic">' + shotHtml(image || plateUrl, name + (image ? " latest picture" : " plate preview"), true) +
-        '<figcaption>' + (image ? "Latest picture" + (imageInfo.at ? " · " + esc(F.finishClock(new Date(imageInfo.at))) : "") : plateUrl ? "Plate preview · no camera picture" : "No picture yet") + "</figcaption></figure>" +
-        photoAgeHtml(imageInfo, row, now) +
-        (image && plateUrl ? '<figure class="now-plate">' + shotHtml(plateUrl, name + " plate", false) + "<figcaption>Plate</figcaption></figure>" : "") +
-        "</div>" +
+        '<div class="now-shots">' +
+        '<figure class="now-plate">' + (plateUrl ? shotHtml(plateUrl, name + " plate slice", true)
+          : '<div class="shot shot-empty now-placeholder"><span>Plate</span><small>no slice image</small></div>') +
+        "<figcaption>Plate</figcaption></figure>" +
+        '<figure class="now-pic">' + (image ? shotHtml(image, name + " latest camera picture", true)
+          : '<div class="shot shot-empty now-placeholder"><span>Camera</span><small>no picture yet</small></div>') +
+        '<figcaption>Camera' + (image && imageInfo.at ? " · " + esc(F.finishClock(new Date(imageInfo.at))) : "") + "</figcaption></figure>" +
+        "</div>" + photoAgeHtml(imageInfo, row, now) +
         "</article>"
       );
     }).join("");

@@ -58,6 +58,6 @@ assert.match(ready, /Escape.*closeArchiveSheet/, "Esc closes sheet");
 assert.match(v29, /\.archive-sheet\{position:fixed/, "sheet overlays, clear of bars");
 
 // Version signals aligned
-assert.match(html, /printer-live-v29/);
+assert.match(html, /printer-live-v30/);
 assert.ok(!html.includes("?v=28"), "no stale v28 assets");
 console.log("files-v29 ok");

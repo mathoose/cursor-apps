@@ -30,7 +30,7 @@ assert.ok(!ready.includes("Copy queue for grokbot</button>"), "copy button shrun
 
 // Now hero: latest picture labeled, plate, start/done/%/grams/bar; cards above queue
 assert.ok(html.indexOf('id="cards"') < html.indexOf('id="live-queue"'), "Now cards first");
-for (const s of ["Latest picture", "Plate preview · no camera picture", "now-progress", "filament", ">Start<", ">Done<"])
+for (const s of ["Camera", "no slice image", "now-shots", "now-progress", "filament", ">Start<", ">Done<"])
   assert.ok(app.includes(s), "now card: " + s);
 assert.ok(app.includes("adhesionPhotos"), "start time from started row, not invented");
 

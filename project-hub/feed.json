@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-16",
+   "title": "Printer Live v30: Now scrolls, Plate beside Camera, no idle duplicates",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "printer-live",
+    "3d-print"
+   ],
+   "status": "v30",
+   "summary": "Now landing page scrolls (the hud is the scroll container with clearance above the fixed footer/nav; only the timeline scrolled before, so cards+queue overflowed). Current-print cards show Plate slice and Camera side by side, both labeled, with labeled placeholders when one is missing. Fuzzy filename/plate-number matching fixes TVdrawer_plate_2/4 so plate image and filament grams show. Idle duplicate printer sections under the current cards are removed.",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "icon": "svg:printer-live"
+  },
+  {
+   "date": "2026-12-16",
    "title": "Printer Live v29: Files rows name + queue only, per-plate queue, hold to archive",
    "project": "printer-live",
    "tags": [

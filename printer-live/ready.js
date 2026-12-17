@@ -469,7 +469,7 @@
           '<button type="button" class="live-q-btn ghost" data-oq-down="' + esc(j.id) + '" aria-label="Move down">↓</button>' +
           '<button type="button" class="live-q-btn ghost" data-oq-cancel="' + esc(j.id) + '" aria-label="Remove from queue">✕</button>');
       }).join("") : "";
-      var empty = (!now.length && !next.length) ? '<p class="live-q-empty">Queue empty — queue a file in Files to print.</p>' : "";
+      if (!now.length && !next.length) return ""; /* v30: current card above already shows this printer; no idle duplicate */
       var cands = next.map(function (j) {
         var r = j.catalog_id != null ? rowById(j.catalog_id) : null;
         var lead = r ? platePhotos(r)[0] : null;
@@ -478,8 +478,8 @@
           btn: '<button type="button" class="live-q-btn" data-oq-claim="' + esc(j.id) + '" data-oq-printer="' + pr + '">▶ Start</button>' };
       });
       return '<section class="live-q-card" data-live-printer="' + pr + '"><header><b>' + esc(m.name) + '</b><span>' +
-        (now.length ? "printing" : "idle") + " · " + next.length + ' queued</span></header>' + nowHtml +
-        overnightHtml(pr, cands, !!now.length) + nextHtml + empty + "</section>";
+        next.length + ' queued</span></header>' + nowHtml +
+        overnightHtml(pr, cands, !!now.length) + nextHtml + "</section>";
     }).join("");
   }
 
@@ -559,22 +559,23 @@
       }
       var nowHtml = now.length ? now.map(function (r) {
         return row(r, "Printing now", '<button type="button" class="live-q-btn done" data-live-printed="' + esc(r.id) + '">✓ Mark printed</button>');
-      }).join("") : '<p class="live-q-empty">Nothing printing. Start the next file below, or queue one in Files to print.</p>';
+      }).join("") : ""; /* v30: no idle duplicate under the current-print card */
       var nextHtml = next.length ? '<h3 class="live-q-h">Up next</h3>' + next.map(function (r, i) {
         return row(r, "#" + (i + 1) + " in queue",
           (i === 0 && !now.length ? '<button type="button" class="live-q-btn" data-live-start="' + esc(r.id) + '" data-live-printer="' + pr + '">▶ Start</button>' : "") + moonBtn(pr, r.id) +
           '<button type="button" class="live-q-btn ghost" data-q-up="' + esc(r.id) + '" aria-label="Move up">↑</button>' +
           '<button type="button" class="live-q-btn ghost" data-q-down="' + esc(r.id) + '" aria-label="Move down">↓</button>' +
           '<button type="button" class="live-q-btn ghost" data-q-remove="' + esc(r.id) + '" aria-label="Remove from queue">✕</button>', true);
-      }).join("") : '<p class="live-q-empty">Queue empty — add files with →' + esc(m.name.replace("Snapmaker ", "")) + ' in Files to print.</p>';
+      }).join("") : "";
       var cands = next.map(function (r) {
         var lead = platePhotos(r)[0];
         return { key: r.id, title: shortTitle(r), minutes: r.est_minutes, grams: r.filament_g,
           img: lead ? lead.url : "",
           btn: '<button type="button" class="live-q-btn" data-live-start="' + esc(r.id) + '" data-live-printer="' + pr + '">▶ Start</button>' };
       });
+      if (!now.length && !next.length) return ""; /* v30 dedupe idle */
       return '<section class="live-q-card" data-live-printer="' + pr + '"><header><b>' + esc(m.name) + '</b><span>' +
-        (now.length ? "printing" : "idle") + " · " + next.length + ' queued</span></header>' + nowHtml +
+        next.length + ' queued</span></header>' + nowHtml +
         overnightHtml(pr, cands, !!now.length) + nextHtml + "</section>";
     }).join("");
   }

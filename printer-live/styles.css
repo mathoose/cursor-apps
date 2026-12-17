@@ -1340,3 +1340,24 @@ dialog.gf-picker::backdrop{background:rgba(0,0,0,.72)}
 .archive-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .archive-btns button{flex:1;min-height:38px;padding:6px 8px;border-radius:4px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.08);color:var(--ink);font-size:.78rem;font-weight:800;cursor:pointer;white-space:nowrap}
 @media (min-width:900px){#ready-list .project-name{font-size:.92rem}.archive-sheet{align-items:center}}
+
+/* v30: Now landing scrolls; Plate | Camera side by side.
+   Root cause: .hud was a fixed-height flex column and only .timeline
+   scrolled, so cards+queue overflowed the stage and touch had nowhere
+   to go. The whole hud is now the scroll container with clearance
+   above the fixed version footer + bottom nav. */
+#panel-live .hud{overflow-y:auto;overflow-x:hidden;min-height:0;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:18px}
+#panel-live .hud>*{flex:none}
+#panel-live .feed{flex:none}
+#panel-live .timeline{overflow:visible;flex:none}
+.card{display:block}
+.now-shots{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.now-shots figure{margin:0;min-width:0}
+.now-shots .shot{width:100%;height:112px;display:block;padding:0;overflow:hidden}
+.now-shots .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.now-placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px dashed rgba(62,240,255,.35);border-radius:6px;color:#93aebc;background:#070b10}
+.now-placeholder span{font-size:.8rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.now-placeholder small{font-size:.66rem}
+.now-shots figcaption{font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:#93aebc;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:360px){.now-shots .shot{height:92px}}
+@media(min-width:900px){.now-shots .shot{height:150px}}
