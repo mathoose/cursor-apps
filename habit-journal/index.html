@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v153 -->
+  <!-- build: habit-journal-v154 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4437,6 +4437,17 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .today-tile .today-tile-label.fit-shrink-3,#panelBento .today-tile .today-tile-label.fit-shrink-3{font-size:5.3px!important}
 #panelToday .today-tile .today-tile-label.fit-shrink-4,#panelBento .today-tile .today-tile-label.fit-shrink-4{font-size:5.3px!important}
 .habit-label-streak,.last7-streak{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif!important;font-weight:800!important;letter-spacing:0!important}
+/* v154: squares across 3|4|5 only (5 max; 6/7 removed, saved >5 -> 5).
+   Pitch/tile derive from --squares, so Daily, bottom grid and Bento
+   scale together at every option; category widths clamp to n in JS. */
+#panelToday,#panelBento{--squares:5}
+#panelToday[data-squares="3"],#panelBento[data-squares="3"]{--squares:3}
+#panelToday[data-squares="4"],#panelBento[data-squares="4"]{--squares:4}
+#panelToday[data-squares="5"],#panelBento[data-squares="5"]{--squares:5}
+#panelToday[data-squares="3"] .today-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#panelToday[data-squares="4"] .today-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#panelToday[data-squares="5"] .today-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+#panelToday .today-tile-name,#panelBento .today-tile-name{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 </style>
 </head>
 <body class="habit-journal">
@@ -4751,7 +4762,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v153 · Dec 17, 2026";
+  let habitJournalVersionText = "v154 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -5340,12 +5351,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return Math.max(64, Math.min(160, Math.round(n)));
   }
 
-  function sanitizeSquaresAcross(v) { const n = parseInt(v, 10); return n === 5 || n === 6 ? n : 7; }
+  function sanitizeSquaresAcross(v) { const n = parseInt(v, 10); return n === 3 || n === 4 || n === 5 ? n : 5; } // v154: 3|4|5, saved 6/7 migrate to 5
   function squaresAcross() { return sanitizeSquaresAcross(state && state.squaresAcross); }
   function squaresAcrossHtml() {
     const n = squaresAcross();
     return '<span class="squares-across" role="group" aria-label="Squares across">' +
-      [5, 6, 7].map(function (v) {
+      [3, 4, 5].map(function (v) {
         return '<button type="button" data-squares-across="' + v + '" class="' + (n === v ? "is-on" : "") +
           '" aria-pressed="' + (n === v ? "true" : "false") + '">' + v + '</button>';
       }).join("") + '</span>';
@@ -6537,7 +6548,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     html += '<div class="habit-label-name-row">';
     html +=
       '<button type="button" class="habit-label-edit" data-habit-edit="' +
-      escapeHtml(habit.id) + '" aria-label="Edit ' + escapeHtml(habit.name) + '">' +
+      escapeHtml(habit.id) + '" title="Press and hold to edit" aria-label="Press and hold to edit ' + escapeHtml(habit.name) + '">' +
       habitMonthLabelHtml(habit) +
       (streak > 0 ? ' <span class="habit-label-streak">🔥' + streak + "d</span>" : "") +
       "</button>";
@@ -6571,13 +6582,41 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return html;
   }
 
+  // v154: a habit is editable ONLY by press-and-hold on its name.
+  // Tap on the name does nothing (no edit, no log); the click after a
+  // hold is swallowed. Explicit "Edit habit" buttons stay tappable.
+  function bindHabitNameHold(btn, habitId) {
+    let timer = null, fired = false, sx = 0, sy = 0;
+    btn.addEventListener("pointerdown", function (e) {
+      if (todayArrangeMode && btn.closest(".today-grid.bubbles")) return;
+      fired = false; sx = e.clientX; sy = e.clientY;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () { fired = true; timer = null; openHabitEdit(habitId); }, 450);
+    });
+    btn.addEventListener("pointermove", function (e) {
+      if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 12) { clearTimeout(timer); timer = null; }
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+      btn.addEventListener(ev, function () { if (timer) { clearTimeout(timer); timer = null; } });
+    });
+    btn.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation(); fired = false;
+    }, true);
+    btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openHabitEdit(habitId); }
+    });
+  }
   function bindMonthHabitEdit(root) {
     root.querySelectorAll("[data-habit-edit]").forEach(function (btn) {
-      btn.onclick = function (e) {
-        e.stopPropagation();
-        if (todayArrangeMode && btn.closest(".today-grid.bubbles")) return;
-        openHabitEdit(btn.getAttribute("data-habit-edit"));
-      };
+      if (btn.classList.contains("habit-label-edit")) {
+        bindHabitNameHold(btn, btn.getAttribute("data-habit-edit"));
+      } else {
+        btn.onclick = function (e) {
+          e.stopPropagation();
+          openHabitEdit(btn.getAttribute("data-habit-edit"));
+        };
+      }
     });
   }
 
@@ -7258,11 +7297,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       s.categoryStyles = sanitizeCategoryStyles(p.categoryStyles);
       s.todayLayout = sanitizeTodayLayout(p.todayLayout);
       s.monthLabelWidth = sanitizeMonthLabelWidth(p.monthLabelWidth);
-      s.squaresAcross = (!p.squaresV117Migrated && sanitizeSquaresAcross(p.squaresAcross) === 6) ? 7 : sanitizeSquaresAcross(p.squaresAcross);
+      s.squaresAcross = sanitizeSquaresAcross(p.squaresAcross);
       s.squaresV117Migrated = true;
-      // v120: 5-column screen is the default; migrate once and repack complementarily.
-      // Re-choosing 6/7 afterwards sticks (flag carried in export/backup).
-      if (!p.squaresV120Migrated) { s.squaresAcross = 5; if (s.todayLayout) s.todayLayout.tiles = {}; }
+      // v154: saved 6/7 -> 5 (sanitize above) and repack tiles that were
+      // laid out wider than 5; a saved 3/4 choice sticks.
+      if (parseInt(p.squaresAcross, 10) > 5 && s.todayLayout) s.todayLayout.tiles = {};
       s.squaresV120Migrated = true;
       s.bento = p.bento && typeof p.bento === "object" ? sanitizeBento(p.bento) : null;
       s.migratedStepsDefault = !!p.migratedStepsDefault;
@@ -9723,11 +9762,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       };
     });
     root.querySelectorAll("[data-habit-name-edit]").forEach(function (btn) {
-      btn.onclick = function (e) {
-        e.stopPropagation();
-        if (todayArrangeMode && btn.closest(".today-grid.bubbles")) return;
-        openHabitEdit(btn.getAttribute("data-habit-name-edit"));
-      };
+      bindHabitNameHold(btn, btn.getAttribute("data-habit-name-edit"));
     });
     root.querySelectorAll(".cell[data-today]").forEach(function (btn) {
       btn.onclick = function () {
@@ -9771,11 +9806,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         '" aria-label="Show ' + escapeHtml(habit.name) + ' again">+</button>'
       : '<button type="button" class="today-hide-btn today-hide-yesno" data-today-hide="' + escapeHtml(habit.id) +
         '" aria-label="Hide ' + escapeHtml(habit.name) + ' for today">×</button>';
-    // v149: label INSIDE the bottom of the square (his red zone), still
-    // its own tappable button for edit-settings; no pill below the tile.
+    // v149: label INSIDE the bottom of the square (his red zone).
+    // v154: press-and-hold the name to edit; tap does nothing.
     html +=
       '<button type="button" class="today-tile-name" data-habit-name-edit="' + escapeHtml(habit.id) +
-      '" aria-label="Edit ' + escapeHtml(habit.name) + ' settings">' + todayTileLabelHtml(habit) + "</button>";
+      '" title="Press and hold to edit" aria-label="Press and hold to edit ' + escapeHtml(habit.name) + '">' + todayTileLabelHtml(habit) + "</button>";
     html += "</div></div>";
     return html;
   }
@@ -10096,7 +10131,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         :renderTodayTileHtml(c.habit,parts,viewingToday," daily-strip-tile",cst.accent,
           ' data-gx="'+c.gx+'" data-gy="'+c.gy+'"'))+"</div>";
     });
-    html+='<div class="cat-width-handle" data-cat-width-handle="'+escapeHtml(cat.id)+'" data-cat-count="'+habits.length+'" role="slider" aria-label="Drag to set '+escapeHtml(cat.label)+' width 1 to 5 columns" aria-valuemin="1" aria-valuemax="5" aria-valuenow="'+shape.cols+'"></div>';
+    html+='<div class="cat-width-handle" data-cat-width-handle="'+escapeHtml(cat.id)+'" data-cat-count="'+habits.length+'" role="slider" aria-label="Drag to set '+escapeHtml(cat.label)+' width 1 to '+squaresAcross()+' columns" aria-valuemin="1" aria-valuemax="'+squaresAcross()+'" aria-valuenow="'+shape.cols+'"></div>';
     return html+"</div>";
   }
   const CAT_STYLE_PRESETS=["#f97316","#14b8a6","#ec4899","#8b7cf7","#38bdf8","#facc15","#4ade80","#f87171","#94a3b8","#e879f9"];
@@ -14565,7 +14600,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '<button type="button" data-month-label-inc aria-label="Wider name column">+</button>' +
       '<span class="month-label-w-val" id="monthLabelWidthVal">' + sanitizeMonthLabelWidth(state.monthLabelWidth) + 'px</span></div>';
     html += '<h3 class="settings-sec-h">Today squares</h3>' +
-      '<p class="hint" style="margin:0 0 2px">Squares across (7 = smaller).</p>' +
+      '<p class="hint" style="margin:0 0 2px">Squares across (3 = bigger, 5 = max).</p>' +
       '<div class="squares-across-row">' + squaresAcrossHtml() + '</div>';
     html +=
       '<p class="habits-data-meta">' +
@@ -15237,7 +15272,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         categoryStyles: sanitizeCategoryStyles(p.categoryStyles),
         todayLayout: p.todayLayout && typeof p.todayLayout === "object" ? p.todayLayout : { order: [], widths: {}, collapsed: {} },
         monthLabelWidth: sanitizeMonthLabelWidth(p.monthLabelWidth),
-        squaresAcross: (!p.squaresV117Migrated && sanitizeSquaresAcross(p.squaresAcross) === 6) ? 7 : sanitizeSquaresAcross(p.squaresAcross),
+        squaresAcross: sanitizeSquaresAcross(p.squaresAcross),
         squaresV117Migrated: true,
         squaresV120Migrated: !!p.squaresV120Migrated,
         bento: p.bento && typeof p.bento === "object" ? p.bento : null,

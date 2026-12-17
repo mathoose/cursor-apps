@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Habit Journal v154: 3|4|5 columns, hold name to edit",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v154",
+      "summary": "Squares across is now 3, 4 or 5 columns only (5 max; saved 6/7 migrate to 5 and repack). A habit is editable only by press-and-hold on its name; tapping the name does nothing. Category press-hold still opens style.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "svg:habit-journal"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Habit Journal v153: smaller name bubbles, no star prefix",
       "project": "habit-journal",
       "tags": [
