@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Habit Journal v152: streak emoji capped at 2",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v152",
+      "summary": "Fire/ice streak marks max 2 emoji everywhere (tiles, Daily, Bento, legacy strip) so the day count is never cut off; tiers now 1 under 5d fire / 4d ice, 2 above.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "svg:habit-journal"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Habit Journal v151: hidden-category boxes 5% smaller",
       "project": "habit-journal",
       "tags": [

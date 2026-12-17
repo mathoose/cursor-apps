@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v151 -->
+  <!-- build: habit-journal-v152 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4428,6 +4428,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .today-tile .cell .tile-meta-many,#panelBento .today-tile .cell .tile-meta-many{font-size:10px!important;letter-spacing:0!important}
 #panelToday .today-tile .cell .tile-meta-fire .tile-meta-days,#panelBento .today-tile .cell .tile-meta-fire .tile-meta-days{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#ffd166!important;font-weight:900!important}
 #panelToday .today-tile .cell .tile-meta-ice .tile-meta-days,#panelBento .today-tile .cell .tile-meta-ice .tile-meta-days{color:#aee6ff!important;font-weight:900!important}
+/* v152: max 2 streak emoji + pill font scales with tile so Nd never clips */
+#panelToday .today-tile .cell .tile-meta,#panelBento .today-tile .cell .tile-meta{font-size:min(11px,calc((var(--tile-unit) - 12px)/4.9))!important;padding:0 4px;white-space:nowrap;overflow:visible}
 .habit-label-streak,.last7-streak{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif!important;font-weight:800!important;letter-spacing:0!important}
 </style>
 </head>
@@ -4743,7 +4745,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v151 · Dec 17, 2026";
+  let habitJournalVersionText = "v152 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9172,8 +9174,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
   }
 
-  function fireTier(n) { return n >= 10 ? 3 : n >= 5 ? 2 : 1; }
-  function iceTier(n) { return n >= 7 ? 3 : n >= 4 ? 2 : 1; }
+  function fireTier(n) { return n >= 5 ? 2 : 1; } // v152 cap 2: 3 cut off Nd
+  function iceTier(n) { return n >= 4 ? 2 : 1; } // v152 cap 2
   // Pure label decision: filled+streak, or days since last log (null = never).
   function tileMetaForState(filled, streak, daysSince) {
     if (filled) {
@@ -9181,7 +9183,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       return { kind: "fire", tier: tier, icons: "🔥".repeat(tier), days: streak + "d", text: "🔥".repeat(tier) + " " + streak + "d" };
     }
     if (daysSince === 1) return { kind: "dot", tier: 0, text: "" };
-    if (daysSince == null) return { kind: "ice", tier: 3, icons: "🧊🧊🧊", days: "—", text: "🧊🧊🧊 —" };
+    if (daysSince == null) return { kind: "ice", tier: 2, icons: "🧊🧊", days: "—", text: "🧊🧊 —" };
     const tier = iceTier(daysSince);
     return { kind: "ice", tier: tier, icons: "🧊".repeat(tier), days: daysSince + "d", text: "🧊".repeat(tier) + " " + daysSince + "d" };
   }
@@ -15734,7 +15736,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     var last=null;Object.keys(s.cells||{}).forEach(function(k){if(k.indexOf(habit.id+"-")===0&&filledV(s.cells[k])){var dt=k.slice(habit.id.length+1);if(!last||dt>last)last=dt;}});
     var dsl=last?Math.round((new Date().setHours(0,0,0,0)-new Date(last+"T00:00:00"))/864e5):null;
     var streak=0;if(dsl===0){var cur=new Date();cur.setHours(0,0,0,0);for(var g=0;g<4000;g++){var iso=cur.getFullYear()+"-"+String(cur.getMonth()+1).padStart(2,"0")+"-"+String(cur.getDate()).padStart(2,"0");if(!filledV((s.cells||{})[habit.id+"-"+iso]))break;streak++;cur.setDate(cur.getDate()-1);}}
-    var dslTxt=dsl==null?'🧊🧊🧊 <span style="color:#7dd7ff;font-weight:900">—</span>':dsl===0?"🔥".repeat(streak>=10?3:streak>=5?2:1)+' <span style="font-weight:900;background:linear-gradient(90deg,#ff3b1f,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent">'+streak+"d</span>":dsl===1?"":"🧊".repeat(dsl>=7?3:dsl>=4?2:1)+' <span style="color:#7dd7ff;font-weight:900">'+dsl+"d</span>";
+    var dslTxt=dsl==null?'🧊🧊 <span style="color:#7dd7ff;font-weight:900">—</span>':dsl===0?"🔥".repeat(streak>=5?2:1)+' <span style="font-weight:900;background:linear-gradient(90deg,#ff3b1f,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent">'+streak+"d</span>":dsl===1?"":"🧊".repeat(dsl>=4?2:1)+' <span style="color:#7dd7ff;font-weight:900">'+dsl+"d</span>";
     row.innerHTML='<button data-open style="flex:1;text-align:left;font-size:.85rem;background:none;border:0;color:inherit;padding:2px 0;cursor:pointer">'+esc(habit.name)+' <small style="opacity:.65">'+dslTxt+'</small></button><button data-up aria-label="Move up" style="background:none;border:0;color:inherit">↑</button><button data-down aria-label="Move down" style="background:none;border:0;color:inherit">↓</button><label style="font-size:.65rem">step <input type="number" min="1" value="'+(habit.step||1)+'" style="width:44px"></label><button data-eye aria-label="Hide or unhide" style="font-size:1rem;background:none;border:0">'+(habit.hidden?"🙈":"👁️")+'</button>';
     row.querySelector("[data-open]").onclick=function(){document.dispatchEvent(new CustomEvent("hj-open-habit",{detail:{id:habit.id}}));};
     row.querySelector("[data-eye]").onclick=function(){document.dispatchEvent(new CustomEvent("hj-toggle-hidden",{detail:{id:habit.id}}));};
