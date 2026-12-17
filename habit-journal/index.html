@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v152 -->
+  <!-- build: habit-journal-v153 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -1143,7 +1143,7 @@
       white-space: nowrap;
     }
     .year-habit-card.pin .year-habit-card-title::before {
-      content: "★ ";
+      content: "";
       color: var(--accent);
     }
     .year-habit-card-meta {
@@ -1372,7 +1372,7 @@
       color: var(--ink);
     }
     .year-grid-card.pin .year-grid-card-title::before {
-      content: "★ ";
+      content: "";
       color: var(--accent);
     }
     .year-grid-card.is-collapsed .year-grid-card-title {
@@ -3976,7 +3976,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .poly-tile .cell{width:100%;height:100%;box-sizing:border-box;padding:12px 2px 27px!important;display:flex;align-items:center;justify-content:center}
 #panelToday .poly-tile.poly-headrow .cell{padding-top:20px!important}
 #panelToday .poly-tile .cell .tile-count{font-size:calc(var(--tile-unit)*.2);max-width:calc(100% - 30px);white-space:nowrap;overflow:hidden}
-#panelToday .poly-tile .cell .tile-star{display:none}
+#panelToday .poly-tile .cell .tile-star{display:block}/* v153 corner star stays */
 #panelToday .poly-tile .cell .tile-step{top:12px;left:3px}
 #panelToday .poly-tile.poly-headrow .cell .tile-step{top:30px}
 #panelToday .poly-tile .today-hide-btn.today-hide-yesno{top:1px;right:1px;width:14px;height:14px;font-size:10px}
@@ -4430,6 +4430,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .today-tile .cell .tile-meta-ice .tile-meta-days,#panelBento .today-tile .cell .tile-meta-ice .tile-meta-days{color:#aee6ff!important;font-weight:900!important}
 /* v152: max 2 streak emoji + pill font scales with tile so Nd never clips */
 #panelToday .today-tile .cell .tile-meta,#panelBento .today-tile .cell .tile-meta{font-size:min(11px,calc((var(--tile-unit) - 12px)/4.9))!important;padding:0 4px;white-space:nowrap;overflow:visible}
+/* v153: name-bubble text 1pt smaller all tiers, min 4pt (9.5->8.2, 8.5->7.2, 7.5->6.2, 6.7->5.3) */
+#panelToday .today-tile .today-tile-label,#panelBento .today-tile .today-tile-label{font-size:8.2px!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-1,#panelBento .today-tile .today-tile-label.fit-shrink-1{font-size:7.2px!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-2,#panelBento .today-tile .today-tile-label.fit-shrink-2{font-size:6.2px!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-3,#panelBento .today-tile .today-tile-label.fit-shrink-3{font-size:5.3px!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-4,#panelBento .today-tile .today-tile-label.fit-shrink-4{font-size:5.3px!important}
 .habit-label-streak,.last7-streak{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif!important;font-weight:800!important;letter-spacing:0!important}
 </style>
 </head>
@@ -4745,7 +4751,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v152 · Dec 17, 2026";
+  let habitJournalVersionText = "v153 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -7897,15 +7903,15 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     // v144: no Morning/Night suffix on habit labels anywhere (the
     // dailyWhen tag data stays for the morning/night popup). Long names
     // shrink before ellipsis, identically in Daily row and bottom grid.
-    const labelText = (habit.pinned ? "★ " : "") + habit.name + (habit.unit ? " " + habit.unit : "");
+    const labelText = habit.name + (habit.unit ? " " + habit.unit : "");
     let html = '<span class="today-tile-label' + fitLabelClass(labelText, 13, 2) + '">' +
-      (habit.pinned ? "★ " : "") + escapeHtml(habit.name);
+      escapeHtml(habit.name);
     if (habit.unit) html += ' <span class="today-tile-tag">' + escapeHtml(habit.unit) + "</span>";
     return html + "</span>";
   }
 
   function habitMonthLabelHtml(habit) {
-    let html = habit.pinned ? '<span class="habit-label-star" aria-hidden="true">★</span>' : "";
+    let html = ""; // v153 no star prefix in names
     const charsPerLine = Math.max(6, (sanitizeMonthLabelWidth(state.monthLabelWidth) - 34) / 6.2);
     html += '<span class="habit-label-name' + fitLabelClass(habit.name, charsPerLine, 2) + '">' + escapeHtml(habit.name);
     if (habit.type === "counter") {

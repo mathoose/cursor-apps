@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Habit Journal v153: smaller name bubbles, no star prefix",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v153",
+      "summary": "Habit name-bubble text 1pt smaller at every tier, min label now 4pt; favorite names no longer carry a star prefix, corner star stays and shows on category tiles too.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "svg:habit-journal"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Habit Journal v152: streak emoji capped at 2",
       "project": "habit-journal",
       "tags": [
