@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Live Printers</title>
-  <!-- build: printer-live-v30 -->
+  <!-- build: printer-live-v31 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Printers" />
@@ -33,10 +33,10 @@
       var r=document.getElementById('boot-reload');if(r)r.hidden=false;
     },8000);
   </script>
-  <link rel="preload" as="style" href="../apps-shell.css?v=30" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="../apps-shell.css?v=30" /></noscript>
-  <link rel="preload" as="style" href="styles.css?v=30" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="styles.css?v=30" /></noscript>
+  <link rel="preload" as="style" href="../apps-shell.css?v=31" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="../apps-shell.css?v=31" /></noscript>
+  <link rel="preload" as="style" href="styles.css?v=31" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="styles.css?v=31" /></noscript>
 </head>
 <body>
   <div id="boot-fallback" role="status"><h1>Printers</h1><p id="boot-msg">Loading live printers…</p><button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button></div>
@@ -59,10 +59,11 @@
                 <span id="conn-label">Polling</span>
               </p>
             </div>
-            <div class="filters" role="group" aria-label="Filter updates">
+            <div class="filters" role="group" aria-label="Filter and settings">
               <button type="button" data-filter="all" aria-pressed="true">All</button>
               <button type="button" data-filter="p1p" aria-pressed="false">P1P</button>
               <button type="button" data-filter="u1" aria-pressed="false">U1</button>
+              <button type="button" id="open-printer-settings" aria-haspopup="dialog" aria-controls="printer-settings" aria-expanded="false">Settings</button>
             </div>
           </header>
           <div id="alert" class="alert" role="alert" hidden></div>
@@ -138,23 +139,36 @@
   </dialog>
 
 
+  <dialog id="printer-settings" class="printer-settings" aria-labelledby="printer-settings-title">
+    <header class="ps-head">
+      <div class="ps-titles">
+        <h2 id="printer-settings-title">Settings</h2>
+        <p id="ps-total" class="ps-total">Foreign object clears</p>
+      </div>
+      <button type="button" class="ps-close" id="printer-settings-close">Close</button>
+    </header>
+    <div id="printer-settings-body" class="ps-body"></div>
+  </dialog>
+
   <dialog id="lightbox" class="lightbox" aria-label="Printer snapshot">
     <button type="button" class="lightbox-close" id="lightbox-close">Close</button>
     <img id="lightbox-img" alt="" />
   </dialog>
 
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-  <script defer src="format.js?v=30"></script>
-  <script defer src="app.js?v=30"></script>
-  <script defer src="queue.js?v=30"></script>
-  <script defer src="online-queue.js?v=30"></script>
-  <script defer src="plates.js?v=30"></script>
-  <script defer src="ready.js?v=30"></script>
-  <script defer src="queue-colors.js?v=30"></script>
-  <script defer src="queue-tab.js?v=30"></script>
-  <script defer src="tabs.js?v=30"></script>
+  <script defer src="format.js?v=31"></script>
+  <script defer src="clears.js?v=31"></script>
+  <script defer src="settings.js?v=31"></script>
+  <script defer src="app.js?v=31"></script>
+  <script defer src="queue.js?v=31"></script>
+  <script defer src="online-queue.js?v=31"></script>
+  <script defer src="plates.js?v=31"></script>
+  <script defer src="ready.js?v=31"></script>
+  <script defer src="queue-colors.js?v=31"></script>
+  <script defer src="queue-tab.js?v=31"></script>
+  <script defer src="tabs.js?v=31"></script>
   <script defer src="../apps-backup.js"></script>
   <script defer src="../apps-photo-picker.js"></script>
-  <script defer src="../apps-shell.js?v=30"></script>
+  <script defer src="../apps-shell.js?v=31"></script>
 </body>
 </html>

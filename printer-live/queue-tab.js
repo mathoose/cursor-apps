@@ -174,9 +174,9 @@
       root.innerHTML =
         '<h2>Ready to print</h2>' + readyHtml() +
         '<h2>Printers</h2>' +
-        printerCard("p1p", "Bambu P1P", p1pLoaded(),
+        printerCard("p1p", (window.PrinterFormat && PrinterFormat.printerName("p1p")) || "Bambu P1P", p1pLoaded(),
           '<label class="qpick">Set loaded color <input id="q-p1p-color" type="color" value="' + esc(p1pHex) + '" aria-label="P1P loaded color"></label>') +
-        printerCard("u1", "Snapmaker U1", u1Loaded(),
+        printerCard("u1", (window.PrinterFormat && PrinterFormat.printerName("u1")) || "Snapmaker U1", u1Loaded(),
           '<p class="qmeta">Colors come from the printer report (tool names in the file or status).</p>') +
         eitherHtml +
         (note ? '<p class="qmeta">' + esc(note) + "</p>" : "");
@@ -205,5 +205,6 @@
   document.addEventListener("change", function (e) {
     if (e.target && e.target.id === "q-p1p-color") saveP1p(e.target.value);
   });
+  window.addEventListener("printer-names", function () { try { paint(); } catch (e) { /* queue paint stays up */ } });
   window.PrinterQueueTab = { show: show, paint: paint };
 })();
