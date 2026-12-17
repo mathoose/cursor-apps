@@ -18,9 +18,45 @@
     test_result: "Test result"
   };
   var READY_WINDOW_MS = 15 * 60 * 1000;
+  var NAME_KEY = "printer-live-names";
+
+  function defaultPrinterName(id) {
+    return NAMES[id] || String(id || "Printer");
+  }
+
+  function readStoredNames() {
+    try {
+      if (typeof localStorage === "undefined" || !localStorage) return {};
+      var raw = JSON.parse(localStorage.getItem(NAME_KEY) || "");
+      if (!raw || typeof raw !== "object" || Array.isArray(raw)) return {};
+      var out = {};
+      ["p1p", "u1"].forEach(function (id) {
+        if (typeof raw[id] !== "string") return;
+        var s = raw[id].replace(/\s+/g, " ").trim().slice(0, 40);
+        if (s) out[id] = s;
+      });
+      return out;
+    } catch (e) { return {}; }
+  }
 
   function printerName(id) {
-    return NAMES[id] || String(id || "Printer");
+    var stored = readStoredNames();
+    if (stored[id]) return stored[id];
+    return defaultPrinterName(id);
+  }
+
+  function savePrinterName(id, value) {
+    if (id !== "p1p" && id !== "u1") return printerName(id);
+    var stored = readStoredNames();
+    var s = String(value == null ? "" : value).replace(/\s+/g, " ").trim().slice(0, 40);
+    if (!s || s === NAMES[id]) delete stored[id];
+    else stored[id] = s;
+    try {
+      if (typeof localStorage !== "undefined" && localStorage) {
+        localStorage.setItem(NAME_KEY, JSON.stringify(stored));
+      }
+    } catch (e) { /* private mode */ }
+    return printerName(id);
   }
 
   function printerShort(id) {
@@ -528,6 +564,8 @@
 
   root.PrinterFormat = {
     printerName: printerName,
+    defaultPrinterName: defaultPrinterName,
+    savePrinterName: savePrinterName,
     printerShort: printerShort,
     kindLabel: kindLabel,
     isAlertKind: isAlertKind,

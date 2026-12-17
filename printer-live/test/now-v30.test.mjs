@@ -14,7 +14,7 @@ assert.match(app, /no slice image/); assert.match(app, /no picture yet/);
 assert.doesNotMatch(ready, /Nothing printing/);
 assert.match(ready, /v30 dedupe idle/); assert.match(ready, /no idle duplicate/);
 // version alignment
-assert.match(idx, /printer-live-v30/); assert.doesNotMatch(idx, /\?v=29/);
+assert.match(idx, /printer-live-v31/); assert.doesNotMatch(idx, /\?v=29/);
 
 // fuzzy match: extract real functions from app.js
 const seg = app.slice(app.indexOf("function normTokens"), app.indexOf("function paintCards"));

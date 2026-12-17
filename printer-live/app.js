@@ -602,7 +602,7 @@
     var btn = e.target.closest("button[data-filter]");
     if (!btn) return;
     state.filter = btn.getAttribute("data-filter") || "all";
-    btn.parentElement.querySelectorAll("button").forEach(function (el) {
+    btn.parentElement.querySelectorAll("button[data-filter]").forEach(function (el) {
       el.setAttribute("aria-pressed", el === btn ? "true" : "false");
     });
     render();
@@ -630,6 +630,11 @@
     openShot(btn.getAttribute("data-full"), btn.getAttribute("data-alt"));
   });
 
+  window.addEventListener("printer-names", function () {
+    state.cardsSig = "";
+    state.feedSig = "";
+    render();
+  });
   window.addEventListener("printer-catalog", function () {
     state.feedSig = "";
     render();
