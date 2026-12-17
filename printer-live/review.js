@@ -1,4 +1,4 @@
-/* Printer Live Review (v32): Instagram print-idea card slider.
+/* Printer Live Review (v33): Instagram print-idea card slider.
    Pure core (filter/decide/rank/queue-job/export) is exported for node tests;
    browser UI below it. Decisions persist in localStorage and round-trip
    through the unified apps backup (apps-backup.js printer-live slice)
@@ -10,7 +10,7 @@
   "use strict";
   var KEY = "printer-live-review-v1";
   var FILTERS = ["all", "free", "paid", "unknown", "want"];
-  function empty() { return { decisions: {}, rank: [], filter: "all", cursor: 0 }; }
+  function empty() { return { decisions: {}, rank: [], filter: "all", cursor: 0, order: [], seen: {} }; }
   function normalize(s) {
     var out = empty();
     if (!s || typeof s !== "object" || Array.isArray(s)) return out;
@@ -35,6 +35,9 @@
       var st = out.decisions[id].status;
       if ((st === "want" || st === "queued") && out.rank.indexOf(id) < 0) out.rank.push(id);
     });
+    if (Array.isArray(s.order)) s.order.forEach(function (id) { id = String(id); if (out.order.indexOf(id) < 0) out.order.push(id); });
+    if (s.seen && typeof s.seen === "object" && !Array.isArray(s.seen))
+      Object.keys(s.seen).forEach(function (id) { if (s.seen[id]) out.seen[String(id)] = 1; });
     if (FILTERS.indexOf(s.filter) >= 0) out.filter = s.filter;
     out.cursor = Math.max(0, parseInt(s.cursor, 10) || 0);
     return out;
@@ -50,7 +53,11 @@
      is the one place wants/queued come back (for notes + ranking). */
   function visible(items, state, filter) {
     var f = filter || state.filter;
-    return (items || []).filter(function (x) {
+    var pos = {}; (state.order || []).forEach(function (id, i) { pos[String(id)] = i; });
+    return (items || []).slice().sort(function (a, b) {
+      var pa = pos[String(a.id)], pb = pos[String(b.id)];
+      return (pa == null ? 1e9 : pa) - (pb == null ? 1e9 : pb);
+    }).filter(function (x) {
       var d = state.decisions[String(x.id)];
       if (f === "want") return !!(d && (d.status === "want" || d.status === "queued"));
       if (d && d.status) return false;
@@ -95,6 +102,55 @@
       job_key: "file:" + String(item.url || item.id).toLowerCase()
     };
   }
+
+  function shuffleIds(ids, rand) {
+    var a = ids.map(String), r = rand || Math.random;
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  /* Persisted deck: first load shuffles everything; later loads keep the
+     saved order and shuffle-append only new ids, so cards never repeat. */
+  function ensureOrder(state, items, rand) {
+    var ids = (items || []).map(function (x) { return String(x.id); });
+    var have = {}; state.order = (state.order || []).filter(function (id) {
+      if (ids.indexOf(String(id)) < 0 || have[String(id)]) return false;
+      have[String(id)] = 1; return true;
+    }).map(String);
+    var missing = ids.filter(function (id) { return !have[id]; });
+    if (missing.length) state.order = state.order.concat(shuffleIds(missing, rand));
+    return state;
+  }
+  function seenCount(state, items) {
+    return (items || []).filter(function (x) { return state.seen[String(x.id)]; }).length;
+  }
+  function markSeen(state, id) { state.seen[String(id)] = 1; return state; }
+  /* Next card never seen before (and not shown this session); null when the
+     unseen deck for this filter is exhausted. */
+  function nextCandidate(state, items, filter, sessionIds) {
+    var shown = {}; (sessionIds || []).forEach(function (id) { shown[String(id)] = 1; });
+    var l = visible(items, state, filter);
+    for (var i = 0; i < l.length; i++)
+      if (!state.seen[String(l[i].id)] && !shown[String(l[i].id)]) return l[i];
+    return null;
+  }
+  /* Shuffle button: reshuffle unreviewed, clear their seen flags so the
+     deck starts fresh; reviewed cards stay reviewed and never return. */
+  function reshuffle(state, items, rand) {
+    ensureOrder(state, items, rand);
+    var open = [], done = [];
+    state.order.forEach(function (id) { (isReviewed(state, id) ? done : open).push(id); });
+    state.order = shuffleIds(open, rand).concat(done);
+    open.forEach(function (id) { delete state.seen[id]; });
+    return state;
+  }
+  /* Official Instagram embed: cover photo + inline play, no expiring CDN
+     thumbnail needed (saved payload carries none). */
+  function embedUrl(item) {
+    var m = String((item && item.url) || "").match(/instagram\.com\/(reel|p|tv)\/([A-Za-z0-9_-]+)/);
+    if (m) return "https://www.instagram.com/" + m[1] + "/" + m[2] + "/embed/";
+    if (item && item.shortcode) return "https://www.instagram.com/reel/" + item.shortcode + "/embed/";
+    return "";
+  }
   function exportState(state, nowIso) {
     return { app: "printer-live-review", version: 1, exportedAt: nowIso || new Date().toISOString(), state: normalize(state) };
   }
@@ -106,7 +162,8 @@
   }
   return { KEY: KEY, FILTERS: FILTERS, empty: empty, normalize: normalize, isReviewed: isReviewed,
     reviewedCount: reviewedCount, visible: visible, decide: decide, setNote: setNote,
-    moveRank: moveRank, queueJob: queueJob, exportState: exportState, importState: importState };
+    moveRank: moveRank, queueJob: queueJob, shuffleIds: shuffleIds, ensureOrder: ensureOrder,
+    seenCount: seenCount, markSeen: markSeen, nextCandidate: nextCandidate, reshuffle: reshuffle, embedUrl: embedUrl, exportState: exportState, importState: importState };
 });
 
 /* ---- Browser UI (skipped under node) ---- */
@@ -116,6 +173,7 @@
   var R = window.PrinterReview;
   var SB_URL = "https://ezdurvqypjrnwvnrcjor.supabase.co", SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
   var items = [], byId = {}, loaded = false, showRank = false, msg = "";
+  var history = [], hpos = -1; /* session-only Prev stack; seen persists */
   var state = R.empty();
   try { state = R.normalize(JSON.parse(localStorage.getItem(R.KEY) || "null")); } catch (e) { state = R.empty(); }
   function save() { try { localStorage.setItem(R.KEY, JSON.stringify(state)); } catch (e) {} }
@@ -133,11 +191,25 @@
   };
   function list() { return R.visible(items, state); }
   function current() {
-    var l = list();
-    if (!l.length) return null;
-    if (state.cursor >= l.length) state.cursor = l.length - 1;
-    if (state.cursor < 0) state.cursor = 0;
-    return l[state.cursor];
+    if (state.filter === "want") {
+      var l = list(); if (!l.length) return null;
+      state.cursor = Math.max(0, Math.min(state.cursor, l.length - 1));
+      return l[state.cursor];
+    }
+    if (hpos >= 0 && history[hpos] && byId[history[hpos]]) return byId[history[hpos]];
+    var nxt = R.nextCandidate(state, items, state.filter, history);
+    if (!nxt) return null;
+    history.push(String(nxt.id)); hpos = history.length - 1;
+    R.markSeen(state, nxt.id); save();
+    return nxt;
+  }
+  function advanceCard() {
+    if (state.filter === "want") { save(); paint(); return; }
+    if (hpos < history.length - 1) { hpos++; paint(); return; }
+    var nxt = R.nextCandidate(state, items, state.filter, history);
+    if (nxt) { history.push(String(nxt.id)); hpos = history.length - 1; R.markSeen(state, nxt.id); }
+    else hpos = history.length; /* deck exhausted -> empty state */
+    save(); paint();
   }
   function counts() {
     var c = { all: 0, free: 0, paid: 0, unknown: 0, want: 0 };
@@ -159,7 +231,7 @@
   function paintInner(host) {
     var total = items.length, done = R.reviewedCount(state, items), c = counts();
     var prog = document.getElementById("review-progress");
-    if (prog) prog.textContent = done + " / " + total + " reviewed";
+    if (prog) prog.textContent = done + " / " + total + " reviewed · " + R.seenCount(state, items) + " seen";
     document.querySelectorAll("[data-rv-filter]").forEach(function (b) {
       var f = b.getAttribute("data-rv-filter");
       b.setAttribute("aria-pressed", state.filter === f ? "true" : "false");
@@ -174,23 +246,29 @@
     if (showRank) { host.innerHTML = rankHtml() + prevNextHtml(null); return; }
     var x = current();
     if (!x) {
+      var left = list().length;
       host.innerHTML = '<div class="rv-empty"><b>' + (state.filter === "want"
         ? "No wants yet — tap Want or Queue on a card."
-        : "All caught up in this filter.") + "</b><span>" + done + " / " + total +
-        " reviewed. Reviewed cards don't reappear here; wants live under Want / Rank.</span></div>" + prevNextHtml(null);
+        : left ? "You've seen every card in this filter." : "All caught up in this filter.") + "</b><span>" + done + " / " + total +
+        " reviewed · " + R.seenCount(state, items) + " seen. Seen/reviewed cards don't repeat; wants live under Want / Rank.</span>" +
+        (left && state.filter !== "want" ? '<button type="button" class="rv-shuffle-btn" data-rv-shuffle>Shuffle &amp; restart deck (' + left + ' left)</button>' : "") +
+        "</div>" + prevNextHtml(null);
       return;
     }
     var d = state.decisions[String(x.id)] || {};
     var l = list();
     host.innerHTML =
       '<article class="rv-card">' +
-        '<div class="rv-media" aria-hidden="true">' + ICON.printer +
-          "<span>No image saved</span><small>Open the reel to see it</small></div>" +
+        '<div class="rv-media">' + (R.embedUrl(x)
+          ? '<iframe class="rv-embed" src="' + esc(R.embedUrl(x)) + '" title="Instagram reel by @' + esc(x.username || "") +
+            '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+            '<span class="rv-media-fallback">Photo/video loads from Instagram — if blank, tap Open reel</span>'
+          : ICON.printer + "<span>No image saved</span><small>Open the reel to see it</small>") + "</div>" +
         '<div class="rv-main">' +
           '<div class="rv-meta">' + badge(x) +
             '<span class="rv-cat">' + esc(x.category || "") + "</span>" +
             (d.status ? '<span class="rv-badge st">' + esc(d.status.toUpperCase() + (d.printer ? " · " + d.printer.toUpperCase() : "") + (d.status === "queued" ? (d.online ? " · online" : " · phone only") : "")) + "</span>" : "") +
-            '<span class="rv-pos">' + (state.cursor + 1) + " / " + l.length + "</span></div>" +
+            '<span class="rv-pos">' + done + " reviewed · " + l.length + " left</span></div>" +
           "<h2>" + esc(x.title || "Untitled print idea") + "</h2>" +
           '<p class="rv-user">@' + esc(x.username || "?") + "</p>" +
           (x.caption ? '<p class="rv-cap">' + esc(x.caption) + "</p>" : "") +
@@ -213,11 +291,13 @@
     if (note) note.addEventListener("input", function () { R.setNote(state, x.id, note.value); save(); });
   }
   function prevNextHtml(x) {
-    var l = list();
+    var l = list(), want = state.filter === "want";
+    var canPrev = want ? state.cursor > 0 : hpos > 0;
+    var canNext = want ? state.cursor < l.length - 1 : !!x || hpos < history.length;
     return '<div class="rv-prevnext">' +
-      '<button type="button" data-rv-nav="-1"' + (!x || state.cursor <= 0 ? " disabled" : "") + ">‹ Prev</button>" +
-      '<span>' + (x ? (state.cursor + 1) + " / " + l.length : "—") + "</span>" +
-      '<button type="button" data-rv-nav="1"' + (!x || state.cursor >= l.length - 1 ? " disabled" : "") + ">Next ›</button></div>";
+      '<button type="button" data-rv-nav="-1"' + (canPrev ? "" : " disabled") + ">‹ Prev</button>" +
+      '<span>' + R.reviewedCount(state, items) + " / " + items.length + "</span>" +
+      '<button type="button" data-rv-nav="1"' + (canNext ? "" : " disabled") + ">Next ›</button></div>";
   }
   function rankHtml() {
     if (!state.rank.length) return '<div class="rv-empty"><b>No favorites to rank yet.</b><span>Want or Queue a card and it lands here.</span></div>';
@@ -234,7 +314,7 @@
           '<button type="button" data-rv-rank-down="' + esc(id) + '"' + (i === state.rank.length - 1 ? " disabled" : "") + ' aria-label="Move down">↓</button></div>';
       }).join("") + "</section>";
   }
-  function advance() { /* decided card leaves the list; cursor now points at the next one */ save(); paint(); }
+  function advance() { advanceCard(); }
   function queue(x, target) {
     msg = "Queueing → " + target.toUpperCase() + "…"; paint();
     var oq = window.PrinterOnlineQueue ? window.PrinterOnlineQueue.client(SB_URL, SB_ANON) : null;
@@ -252,8 +332,12 @@
     });
   }
   function onClick(e) {
+    if (e.target.closest("[data-rv-shuffle]")) {
+      R.reshuffle(state, items); history = []; hpos = -1; showRank = false;
+      msg = "Shuffled — fresh deck, reviewed cards stay done."; save(); paint(); return;
+    }
     var f = e.target.closest("[data-rv-filter]");
-    if (f) { state.filter = f.getAttribute("data-rv-filter"); state.cursor = 0; showRank = false; msg = ""; save(); paint(); return; }
+    if (f) { state.filter = f.getAttribute("data-rv-filter"); state.cursor = 0; history = []; hpos = -1; showRank = false; msg = ""; save(); paint(); return; }
     if (e.target.closest("#rv-rank-toggle")) { showRank = !showRank; paint(); return; }
     if (e.target.closest("#rv-export")) { exportJson(); return; }
     if (e.target.closest("#rv-import-btn")) { document.getElementById("rv-import").click(); return; }
@@ -261,7 +345,13 @@
     if (up) { R.moveRank(state, up.getAttribute("data-rv-rank-up"), -1); save(); paint(); return; }
     if (dn) { R.moveRank(state, dn.getAttribute("data-rv-rank-down"), 1); save(); paint(); return; }
     var nav = e.target.closest("[data-rv-nav]");
-    if (nav && !nav.disabled) { state.cursor += parseInt(nav.getAttribute("data-rv-nav"), 10); msg = ""; save(); paint(); return; }
+    if (nav && !nav.disabled) {
+      var dir = parseInt(nav.getAttribute("data-rv-nav"), 10); msg = "";
+      if (state.filter === "want") { state.cursor += dir; save(); paint(); }
+      else if (dir < 0) { if (hpos > 0) hpos--; paint(); }
+      else advanceCard();
+      return;
+    }
     var x = current(); if (!x) return;
     var q = e.target.closest("[data-rv-queue]");
     if (q) { queue(x, q.getAttribute("data-rv-queue")); return; }
@@ -284,12 +374,13 @@
   }
   function load() {
     if (loaded) { paint(); return; }
-    fetch("review-data.json?v=32").then(function (r) {
+    fetch("review-data.json?v=33").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (data) {
       items = data && Array.isArray(data.items) ? data.items : [];
       byId = {}; items.forEach(function (x) { byId[String(x.id)] = x; });
+      R.ensureOrder(state, items); save();
       loaded = true; paint();
     }).catch(function (err) {
       var host = document.getElementById("review-body");
@@ -309,7 +400,7 @@
       file.text().then(function (t) {
         var next = R.importState(JSON.parse(t));
         if (!next) { msg = "Import failed: not a review export."; paint(); return; }
-        state = next; state.cursor = 0; save();
+        state = next; state.cursor = 0; history = []; hpos = -1; if (loaded) R.ensureOrder(state, items); save();
         msg = "Imported " + Object.keys(state.decisions).length + " decisions, rank of " + state.rank.length + ".";
         paint();
       }).catch(function () { msg = "Import failed: unreadable file."; paint(); });

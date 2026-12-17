@@ -267,7 +267,7 @@
     if (!isFinite(n)) return 96;
     return Math.max(64, Math.min(160, Math.round(n)));
   }
-  function cleanSquaresAcross(raw) { var n = parseInt(raw, 10); return n === 3 || n === 4 || n === 5 ? n : 5; }
+  function cleanSquaresAcross(raw) { var n = parseInt(raw, 10); return n === 5 || n === 6 ? n : 7; }
 
   function cleanCategoryStyles(raw) {
     var out = {};
@@ -546,40 +546,67 @@
       storageKey: "printer-live-drawers-v1",
       legacyKeys: [],
       readSlice: function () {
+        var drawers = [], activeId = "";
         var raw = readKey("printer-live-drawers-v1");
-        if (!raw) return null;
-        try {
-          var p = JSON.parse(raw);
-          if (!p || !Array.isArray(p.drawers) || !p.drawers.length) return null;
-          return { version: 1, activeId: p.activeId || p.drawers[0].id, drawers: p.drawers };
-        } catch (e) {
-          return null;
+        if (raw) {
+          try {
+            var p = JSON.parse(raw);
+            if (p && Array.isArray(p.drawers)) { drawers = p.drawers; activeId = p.activeId || (drawers[0] && drawers[0].id) || ""; }
+          } catch (e) { /* keep empty drawers; review may still exist */ }
         }
+        var review = null;
+        var rraw = readKey("printer-live-review-v1");
+        if (rraw) {
+          try {
+            var rp = JSON.parse(rraw);
+            if (rp && rp.decisions && typeof rp.decisions === "object" && (Object.keys(rp.decisions).length || (Array.isArray(rp.order) && rp.order.length) || (rp.seen && Object.keys(rp.seen).length))) review = rp;
+          } catch (e2) { review = null; }
+        }
+        if (!drawers.length && !review) return null;
+        return { version: 1, activeId: activeId, drawers: drawers, review: review };
       },
       writeSlice: function (slice) {
-        if (!slice || !Array.isArray(slice.drawers)) return false;
-        return writeKey("printer-live-drawers-v1", JSON.stringify({
-          version: 1,
-          app: "printer-live",
-          activeId: slice.activeId || (slice.drawers[0] && slice.drawers[0].id) || "",
-          drawers: slice.drawers,
-        }));
+        if (!slice || (!Array.isArray(slice.drawers) && !slice.review)) return false;
+        var ok = true;
+        if (Array.isArray(slice.drawers) && slice.drawers.length) {
+          ok = writeKey("printer-live-drawers-v1", JSON.stringify({
+            version: 1,
+            app: "printer-live",
+            activeId: slice.activeId || (slice.drawers[0] && slice.drawers[0].id) || "",
+            drawers: slice.drawers,
+          })) && ok;
+        }
+        if (slice.review && slice.review.decisions) {
+          ok = writeKey("printer-live-review-v1", JSON.stringify(slice.review)) && ok;
+        }
+        return ok;
       },
       isLegacy: function (obj) {
         return !!(obj && obj.app === "printer-live" && Array.isArray(obj.drawers) && obj.format !== FORMAT);
       },
       summarize: function (slice) {
         var n = slice && slice.drawers ? slice.drawers.length : 0;
-        return n + " drawer" + (n === 1 ? "" : "s");
+        var r = slice && slice.review && slice.review.decisions ? Object.keys(slice.review.decisions).length : 0;
+        return n + " drawer" + (n === 1 ? "" : "s") + (r ? ", " + r + " review decision" + (r === 1 ? "" : "s") : "");
       },
       mergeSlice: function (existing, incoming) {
-        if (!incoming || !incoming.drawers) return existing;
-        if (!existing || !existing.drawers) return incoming;
+        if (!incoming || (!incoming.drawers && !incoming.review)) return existing;
+        if (!existing || (!existing.drawers && !existing.review)) return incoming;
         var map = {};
         existing.drawers.forEach(function (row) { if (row && row.id) map[row.id] = row; });
         incoming.drawers.forEach(function (row) { if (row && row.id) map[row.id] = row; });
         var drawers = Object.keys(map).map(function (id) { return map[id]; });
-        return { version: 1, activeId: incoming.activeId || existing.activeId, drawers: drawers };
+        var review = incoming.review || (existing && existing.review) || null;
+        if (incoming.review && existing && existing.review) {
+          var dec = {};
+          [existing.review.decisions || {}, incoming.review.decisions || {}].forEach(function (src) {
+            Object.keys(src).forEach(function (id) { dec[id] = src[id]; });
+          });
+          var rank = (incoming.review.rank || []).slice();
+          (existing.review.rank || []).forEach(function (id) { if (rank.indexOf(id) < 0 && dec[id]) rank.push(id); });
+          review = { decisions: dec, rank: rank, filter: incoming.review.filter || "all", cursor: 0 };
+        }
+        return { version: 1, activeId: incoming.activeId || existing.activeId, drawers: drawers, review: review };
       },
     },
     "democracy-now": {

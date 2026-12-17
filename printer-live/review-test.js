@@ -68,7 +68,7 @@ const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(__dirname, "styles.css"), "utf8");
 const tabs = fs.readFileSync(path.join(__dirname, "tabs.js"), "utf8");
 assert.ok(html.includes('data-tab="review"') && html.includes('id="panel-review"'));
-assert.ok(html.includes("printer-live-v32") && html.includes("review.js?v=32") && !html.includes("?v=31"));
+assert.ok(html.includes("printer-live-v33") && html.includes("review.js?v=33") && !html.includes("?v=32"));
 assert.ok(html.includes("0 / 312 reviewed") && html.includes('data-rv-filter="unknown"'));
 assert.ok(tabs.includes('"review"') && tabs.includes("PrinterReviewTab"));
 assert.ok(css.includes(".rv-prevnext{position:fixed") && css.includes("padding:5px 8px 132px"),
@@ -77,10 +77,52 @@ assert.ok(css.includes("@media(min-width:900px)") && css.includes(".rv-card{disp
   "desktop two-column card");
 assert.ok(!/\.rv-[^{]*\{[^}]*border-radius:(9|999)/.test(css), "no round bubbles in review CSS");
 const versions = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "versions.json"), "utf8"));
-assert.ok(versions.apps["printer-live"].startsWith("32"), "versions.json printer-live 32");
+assert.ok(versions.apps["printer-live"].startsWith("33"), "versions.json printer-live 33");
 const backup = fs.readFileSync(path.join(__dirname, "..", "apps-backup.js"), "utf8");
 assert.ok(backup.includes('readKey("printer-live-review-v1")') &&
           backup.includes('writeKey("printer-live-review-v1"'),
   "unified backup round-trips review state");
 
-console.log("review-test: all assertions passed (312 cards, filters, decisions, queue job, rank, export round-trip)");
+
+/* v33: embed photo, shuffled deck, seen never repeats */
+assert.ok(items.every(x => /^https:\/\/www\.instagram\.com\/(reel|p)\/[A-Za-z0-9_-]+\/embed\/$/.test(R.embedUrl(x))),
+  "every card has an official embed URL");
+assert.strictEqual(R.embedUrl({ url: "https://example.com/x" }), "");
+let seed = 42; const rand = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
+let d = R.empty(); R.ensureOrder(d, items, rand);
+assert.strictEqual(d.order.length, 312);
+assert.strictEqual(new Set(d.order).size, 312, "deck is a permutation");
+assert.notDeepStrictEqual(d.order, items.map(x => String(x.id)), "deck actually shuffled");
+const orderBefore = d.order.slice();
+R.ensureOrder(d, items, rand);
+assert.deepStrictEqual(d.order, orderBefore, "saved order stable across loads");
+/* Walk the whole deck: no card repeats, then exhausted */
+const walked = [];
+let nxt;
+while ((nxt = R.nextCandidate(d, items, "all", walked))) { walked.push(String(nxt.id)); R.markSeen(d, nxt.id); }
+assert.strictEqual(walked.length, 312);
+assert.strictEqual(new Set(walked).size, 312, "no repeats walking deck");
+assert.strictEqual(R.nextCandidate(d, items, "all", []), null, "seen deck exhausted, no repeat");
+assert.strictEqual(R.seenCount(d, items), 312);
+/* Seen/order survive export-import (new session continues, no repeats) */
+const d2 = R.importState(JSON.parse(JSON.stringify(R.exportState(d))));
+assert.deepStrictEqual(d2.order, d.order); assert.strictEqual(R.seenCount(d2, items), 312);
+assert.strictEqual(R.nextCandidate(d2, items, "all", []), null);
+/* Reshuffle: reviewed stay out, seen cleared only for unreviewed */
+R.decide(d, walked[0], "skip"); R.decide(d, walked[1], "want");
+R.reshuffle(d, items, rand);
+assert.strictEqual(R.seenCount(d, items), 2, "only reviewed remain seen");
+assert.strictEqual(R.visible(items, d, "all").length, 310);
+const again = []; while ((nxt = R.nextCandidate(d, items, "all", again))) { again.push(String(nxt.id)); R.markSeen(d, nxt.id); }
+assert.strictEqual(again.length, 310); assert.strictEqual(new Set(again).size, 310);
+assert.ok(!again.includes(walked[0]) && !again.includes(walked[1]), "reviewed never return after reshuffle");
+/* Filter deck respects seen */
+let fd = R.empty(); R.ensureOrder(fd, items, rand);
+const freeSeen = []; while ((nxt = R.nextCandidate(fd, items, "free", freeSeen))) { freeSeen.push(String(nxt.id)); R.markSeen(fd, nxt.id); }
+assert.strictEqual(freeSeen.length, 36); assert.strictEqual(new Set(freeSeen).size, 36);
+assert.ok(html.includes("data-rv-shuffle"), "Shuffle button in filters");
+assert.ok(css.includes(".rv-embed{position:absolute"), "embed fills media well");
+const reviewJs = fs.readFileSync(path.join(__dirname, "review.js"), "utf8");
+assert.ok(reviewJs.includes("history = []") && reviewJs.includes("markSeen"), "session Prev + seen marking wired");
+
+console.log("review-test: all assertions passed (312 cards, embed, shuffle/no-repeat deck, filters, decisions, queue job, rank, export round-trip)");

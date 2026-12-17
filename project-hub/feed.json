@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Printer Live v33: Review photos + shuffle deck",
+      "project": "Printer Live",
+      "tags": [
+        "3d-print",
+        "app"
+      ],
+      "status": "In progress",
+      "summary": "Review cards show Instagram embed photo/video; Shuffle deck persisted, seen/reviewed never repeat until reshuffle, session Prev",
+      "link": "../printer-live/#review",
+      "icon": "../printer-live/app-icon.png"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Project Hub v7: feed opens collapsed to the title and the date",
       "project": "project-hub",
       "tags": [
