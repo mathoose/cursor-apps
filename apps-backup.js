@@ -267,7 +267,7 @@
     if (!isFinite(n)) return 96;
     return Math.max(64, Math.min(160, Math.round(n)));
   }
-  function cleanSquaresAcross(raw) { var n = parseInt(raw, 10); return n === 5 || n === 6 ? n : 7; }
+  function cleanSquaresAcross(raw) { var n = parseInt(raw, 10); return n === 3 || n === 4 || n === 5 ? n : 5; }
 
   function cleanCategoryStyles(raw) {
     var out = {};

@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v147 -->
+  <!-- build: habit-journal-v154 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -1143,7 +1143,7 @@
       white-space: nowrap;
     }
     .year-habit-card.pin .year-habit-card-title::before {
-      content: "★ ";
+      content: "";
       color: var(--accent);
     }
     .year-habit-card-meta {
@@ -1372,7 +1372,7 @@
       color: var(--ink);
     }
     .year-grid-card.pin .year-grid-card-title::before {
-      content: "★ ";
+      content: "";
       color: var(--accent);
     }
     .year-grid-card.is-collapsed .year-grid-card-title {
@@ -3976,7 +3976,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .poly-tile .cell{width:100%;height:100%;box-sizing:border-box;padding:12px 2px 27px!important;display:flex;align-items:center;justify-content:center}
 #panelToday .poly-tile.poly-headrow .cell{padding-top:20px!important}
 #panelToday .poly-tile .cell .tile-count{font-size:calc(var(--tile-unit)*.2);max-width:calc(100% - 30px);white-space:nowrap;overflow:hidden}
-#panelToday .poly-tile .cell .tile-star{display:none}
+#panelToday .poly-tile .cell .tile-star{display:block}/* v153 corner star stays */
 #panelToday .poly-tile .cell .tile-step{top:12px;left:3px}
 #panelToday .poly-tile.poly-headrow .cell .tile-step{top:30px}
 #panelToday .poly-tile .today-hide-btn.today-hide-yesno{top:1px;right:1px;width:14px;height:14px;font-size:10px}
@@ -4347,6 +4347,107 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .today-tile .today-tile-label.fit-shrink-2,#panelBento .today-tile .today-tile-label.fit-shrink-2{font-size:.34rem!important;letter-spacing:-.01em}
 #panelToday .today-tile .today-tile-label.fit-shrink-3,#panelBento .today-tile .today-tile-label.fit-shrink-3{font-size:.30rem!important;letter-spacing:-.02em}
 #panelToday .today-tile .today-tile-label.fit-shrink-4,#panelBento .today-tile .today-tile-label.fit-shrink-4{font-size:.25rem!important;letter-spacing:-.03em}
+
+/* v148: label font floor 6pt = 8px (never smaller; long names ellipsis
+   at the floor instead of shrinking to unreadable), label pill folded
+   5px INTO the bottom of the square so its bottom clears the category
+   border stroke, headers tightened/inset so the chip never overlaps
+   the border (HEALTH 1-col chip was touching both sides).
+   Geometry (pitch-y = tile+44, tile top = head 22+2 = 24):
+   pill top = 24+tile-5 (5px fold over square), height 15 ->
+   pill bottom = tile+34; border center ~tile+40.3, inner stroke edge
+   ~tile+38.8 -> ~4.8px clear gap, border fully visible below pill.
+   Chip: top 8 + height 14 = bottom 22 (tile top 24); border inner
+   edge ~5.2 -> 2.8px clear above chip; left inset 12, max-width
+   tile-3 keeps right edge >=9px inside the pitch. */
+#panelToday .today-tile .today-tile-name,#panelBento .today-tile .today-tile-name{position:relative!important;z-index:3!important;margin-top:-5px!important;height:15px!important;max-height:15px!important;padding:2px 1px!important}
+#panelToday .today-tile .today-tile-label,#panelBento .today-tile .today-tile-label{font-size:9.5px!important;line-height:11px!important;height:11px!important;min-height:11px!important;max-height:11px!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-1,#panelBento .today-tile .today-tile-label.fit-shrink-1{font-size:9px!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-2,#panelBento .today-tile .today-tile-label.fit-shrink-2{font-size:8.5px!important;letter-spacing:0}
+#panelToday .today-tile .today-tile-label.fit-shrink-3,#panelBento .today-tile .today-tile-label.fit-shrink-3{font-size:8px!important;letter-spacing:0}
+#panelToday .today-tile .today-tile-label.fit-shrink-4,#panelBento .today-tile .today-tile-label.fit-shrink-4{font-size:8px!important;letter-spacing:0}
+#panelToday .grid-cat-bubble .daily-cat-head{top:8px;height:14px;margin-left:3px}
+#panelToday .daily-cat-head,#panelBento .daily-cat-head{height:14px}
+#panelToday .daily-cat-head .today-cat-chip,#panelBento .daily-cat-head .today-cat-chip{padding:0 7px;height:14px;border-radius:7px;font-size:.58rem;letter-spacing:.04em;max-width:calc(var(--tile-unit) - 3px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-sizing:border-box}
+#panelToday .grid-blank-cell,#panelBento .grid-blank-cell{height:calc(var(--tile-unit) + 10px)}
+
+/* v149: labels INSIDE the square. Min font 5pt (~6.7px), up to 2 rows,
+   ellipsis (…) after 2 rows if still too long. The name button is an
+   absolute zone across the bottom INSIDE the square (his red zone),
+   tappable for edit-settings; NO pill below the tile, so nothing can
+   paint over the category boundary. Same component Daily + bottom +
+   Bento. Pitch-y tightens tile+44 -> tile+32 (head 22 + tile + 8 clear
+   below tile; border inner stroke ~4px below tile bottom). Daily
+   bubble height = exactly one pitch-y row, tiles at the same inset
+   (left 9, top 24) as bottom grid tiles, so Daily follows bottom
+   rules: label/tile never overlap the category boundary.
+   Label zone: left/right 2, bottom 2, height 19 (2 rows x 8px lines
+   + padding); meta (streak) sits above it at bottom:21px; count
+   centers in the space above via cell padding-bottom. */
+#panelToday[data-squares],#panelBento[data-squares]{--pitch-y:calc(var(--tile-unit) + 32px)}
+#panelToday .today-tile .today-cell-wrap,#panelBento .today-tile .today-cell-wrap{position:relative!important;overflow:hidden}
+#panelToday .today-tile .today-tile-name,#panelBento .today-tile .today-tile-name{position:absolute!important;left:2px!important;right:2px!important;bottom:2px!important;top:auto!important;width:auto!important;max-width:none!important;height:19px!important;max-height:19px!important;margin:0!important;padding:1px 2px!important;z-index:4!important;display:flex!important;align-items:center!important;justify-content:center!important;background:rgba(0,0,0,.38)!important;border-radius:5px!important;box-sizing:border-box!important;overflow:hidden!important;cursor:pointer}
+#panelToday .today-tile .today-tile-label,#panelBento .today-tile .today-tile-label{display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;line-clamp:2!important;width:100%!important;max-width:100%!important;min-width:0!important;font-size:9.5px!important;font-weight:600;line-height:8px!important;height:auto!important;min-height:0!important;max-height:16px!important;text-align:center!important;white-space:normal!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:break-word!important;word-break:break-word!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-1,#panelBento .today-tile .today-tile-label.fit-shrink-1{font-size:8.5px!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-2,#panelBento .today-tile .today-tile-label.fit-shrink-2{font-size:7.5px!important;letter-spacing:0}
+#panelToday .today-tile .today-tile-label.fit-shrink-3,#panelBento .today-tile .today-tile-label.fit-shrink-3{font-size:6.7px!important;letter-spacing:0}
+#panelToday .today-tile .today-tile-label.fit-shrink-4,#panelBento .today-tile .today-tile-label.fit-shrink-4{font-size:6.7px!important;letter-spacing:0}
+#panelToday .today-tile .cell .tile-meta,#panelBento .today-tile .cell .tile-meta{bottom:21px!important}
+#panelToday .today-tile .cell,#panelBento .today-tile .cell{padding-bottom:30px!important;box-sizing:border-box}
+#panelToday .grid-blank-cell,#panelBento .grid-blank-cell{width:var(--tile-unit);height:var(--tile-unit)}
+#panelToday .daily-cat-bubble:not(.grid-cat-bubble),#panelBento .daily-cat-bubble:not(.grid-cat-bubble){height:var(--pitch-y);box-sizing:border-box;padding:0!important}
+#panelToday .daily-cat-bubble:not(.grid-cat-bubble) .daily-cat-head,#panelBento .daily-cat-bubble:not(.grid-cat-bubble) .daily-cat-head{position:absolute;left:12px;top:8px;height:14px;margin:0;z-index:3}
+#panelToday .daily-cat-bubble:not(.grid-cat-bubble) .daily-cat-tiles,#panelBento .daily-cat-bubble:not(.grid-cat-bubble) .daily-cat-tiles{position:absolute;left:9px;top:24px;gap:18px}
+/* v150: Categories toggle next to Arrange shows/hides category label
+   chips (persisted in todayLayout.catLabelsHidden). Hidden: header
+   strip reclaimed - chips display:none, tile inset 9->6, gap 18->12,
+   tile = pitch-12 (larger squares), pitch-y tile+32 -> tile+12
+   (tile top 6, 6 clear below). Borders/outlines unchanged and still
+   fully visible (border inset ~4 < tile inset 6). 5 pitches still
+   exactly container width, even spacing. Daily + bottom + Bento strip.
+   Arrange forces labels back on (category drag needs the chip). */
+#panelToday[data-cat-labels="hidden"][data-squares],#panelBento[data-cat-labels="hidden"][data-squares]{--tile-unit:calc(var(--pitch-x) - 12px);--pitch-y:calc(var(--tile-unit) + 12px);--head-band:0px}
+#panelToday[data-cat-labels="hidden"] .daily-cat-head,#panelBento[data-cat-labels="hidden"] .daily-cat-head{display:none!important}
+#panelToday[data-cat-labels="hidden"] .daily-cat-bubble:not(.grid-cat-bubble) .daily-cat-tiles,#panelBento[data-cat-labels="hidden"] .daily-cat-bubble:not(.grid-cat-bubble) .daily-cat-tiles{left:6px;top:6px;gap:12px}
+#panelToday .cat-labels-btn[aria-pressed="false"]{opacity:.55}
+/* v151: hidden-category boxes 5% smaller than v150 hidden size.
+   v150 hidden tile = pitch-12 (66px at 390 pitch 78); v151 tile =
+   0.95*(pitch-12) = 62.7px at 390. Pitch unchanged (5 cols fit
+   exactly), tile centered in its pitch on both axes: inset =
+   (pitch-tile)/2 = 7.65px at 390, gap = pitch-tile = 15.3px,
+   pitch-y = pitch-x so vertical centering matches horizontal.
+   Border clearance grows: outline inset ~0.05*pitch (3.9px at 390)
+   + half stroke vs tile inset 7.65px -> boxes never touch/overlap
+   the category border. Shown state unchanged. Daily+bottom+Bento. */
+#panelToday[data-cat-labels="hidden"][data-squares],#panelBento[data-cat-labels="hidden"][data-squares]{--tile-unit:calc((var(--pitch-x) - 12px)*0.95);--pitch-y:var(--pitch-x)}
+#panelToday[data-cat-labels="hidden"] .daily-cat-bubble:not(.grid-cat-bubble) .daily-cat-tiles,#panelBento[data-cat-labels="hidden"] .daily-cat-bubble:not(.grid-cat-bubble) .daily-cat-tiles{left:calc((var(--pitch-x) - var(--tile-unit))/2);top:calc((var(--pitch-y) - var(--tile-unit))/2);gap:calc(var(--pitch-x) - var(--tile-unit))}
+/* v150 streak readability: plain system sans, larger/bolder, solid
+   high-contrast colors on a dark pill. Kills the gradient-transparent
+   days text + negative letter-spacing that made Nd unreadable. */
+#panelToday .today-tile .cell .tile-meta,#panelBento .today-tile .cell .tile-meta{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif!important;font-size:11px!important;font-weight:800!important;letter-spacing:0!important;line-height:1.25!important;opacity:1!important;color:#fff!important;background:rgba(0,0,0,.55);border-radius:6px;padding:0 5px;width:max-content;max-width:calc(100% - 4px);left:50%;right:auto;transform:translateX(-50%);text-shadow:none!important;box-sizing:border-box}
+#panelToday .today-tile .cell .tile-meta-many,#panelBento .today-tile .cell .tile-meta-many{font-size:10px!important;letter-spacing:0!important}
+#panelToday .today-tile .cell .tile-meta-fire .tile-meta-days,#panelBento .today-tile .cell .tile-meta-fire .tile-meta-days{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#ffd166!important;font-weight:900!important}
+#panelToday .today-tile .cell .tile-meta-ice .tile-meta-days,#panelBento .today-tile .cell .tile-meta-ice .tile-meta-days{color:#aee6ff!important;font-weight:900!important}
+/* v152: max 2 streak emoji + pill font scales with tile so Nd never clips */
+#panelToday .today-tile .cell .tile-meta,#panelBento .today-tile .cell .tile-meta{font-size:min(11px,calc((var(--tile-unit) - 12px)/4.9))!important;padding:0 4px;white-space:nowrap;overflow:visible}
+/* v153: name-bubble text 1pt smaller all tiers, min 4pt (9.5->8.2, 8.5->7.2, 7.5->6.2, 6.7->5.3) */
+#panelToday .today-tile .today-tile-label,#panelBento .today-tile .today-tile-label{font-size:8.2px!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-1,#panelBento .today-tile .today-tile-label.fit-shrink-1{font-size:7.2px!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-2,#panelBento .today-tile .today-tile-label.fit-shrink-2{font-size:6.2px!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-3,#panelBento .today-tile .today-tile-label.fit-shrink-3{font-size:5.3px!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-4,#panelBento .today-tile .today-tile-label.fit-shrink-4{font-size:5.3px!important}
+.habit-label-streak,.last7-streak{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif!important;font-weight:800!important;letter-spacing:0!important}
+/* v154: squares across 3|4|5 only (5 max; 6/7 removed, saved >5 -> 5).
+   Pitch/tile derive from --squares, so Daily, bottom grid and Bento
+   scale together at every option; category widths clamp to n in JS. */
+#panelToday,#panelBento{--squares:5}
+#panelToday[data-squares="3"],#panelBento[data-squares="3"]{--squares:3}
+#panelToday[data-squares="4"],#panelBento[data-squares="4"]{--squares:4}
+#panelToday[data-squares="5"],#panelBento[data-squares="5"]{--squares:5}
+#panelToday[data-squares="3"] .today-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#panelToday[data-squares="4"] .today-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#panelToday[data-squares="5"] .today-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+#panelToday .today-tile-name,#panelBento .today-tile-name{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
 </style>
 </head>
 <body class="habit-journal">
@@ -4661,7 +4762,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v147 · Dec 17, 2026";
+  let habitJournalVersionText = "v154 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -5250,12 +5351,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return Math.max(64, Math.min(160, Math.round(n)));
   }
 
-  function sanitizeSquaresAcross(v) { const n = parseInt(v, 10); return n === 5 || n === 6 ? n : 7; }
+  function sanitizeSquaresAcross(v) { const n = parseInt(v, 10); return n === 3 || n === 4 || n === 5 ? n : 5; } // v154: 3|4|5, saved 6/7 migrate to 5
   function squaresAcross() { return sanitizeSquaresAcross(state && state.squaresAcross); }
   function squaresAcrossHtml() {
     const n = squaresAcross();
     return '<span class="squares-across" role="group" aria-label="Squares across">' +
-      [5, 6, 7].map(function (v) {
+      [3, 4, 5].map(function (v) {
         return '<button type="button" data-squares-across="' + v + '" class="' + (n === v ? "is-on" : "") +
           '" aria-pressed="' + (n === v ? "true" : "false") + '">' + v + '</button>';
       }).join("") + '</span>';
@@ -6447,7 +6548,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     html += '<div class="habit-label-name-row">';
     html +=
       '<button type="button" class="habit-label-edit" data-habit-edit="' +
-      escapeHtml(habit.id) + '" aria-label="Edit ' + escapeHtml(habit.name) + '">' +
+      escapeHtml(habit.id) + '" title="Press and hold to edit" aria-label="Press and hold to edit ' + escapeHtml(habit.name) + '">' +
       habitMonthLabelHtml(habit) +
       (streak > 0 ? ' <span class="habit-label-streak">🔥' + streak + "d</span>" : "") +
       "</button>";
@@ -6481,13 +6582,41 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return html;
   }
 
+  // v154: a habit is editable ONLY by press-and-hold on its name.
+  // Tap on the name does nothing (no edit, no log); the click after a
+  // hold is swallowed. Explicit "Edit habit" buttons stay tappable.
+  function bindHabitNameHold(btn, habitId) {
+    let timer = null, fired = false, sx = 0, sy = 0;
+    btn.addEventListener("pointerdown", function (e) {
+      if (todayArrangeMode && btn.closest(".today-grid.bubbles")) return;
+      fired = false; sx = e.clientX; sy = e.clientY;
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(function () { fired = true; timer = null; openHabitEdit(habitId); }, 450);
+    });
+    btn.addEventListener("pointermove", function (e) {
+      if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 12) { clearTimeout(timer); timer = null; }
+    });
+    ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) {
+      btn.addEventListener(ev, function () { if (timer) { clearTimeout(timer); timer = null; } });
+    });
+    btn.addEventListener("click", function (e) {
+      e.preventDefault(); e.stopPropagation(); fired = false;
+    }, true);
+    btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    btn.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openHabitEdit(habitId); }
+    });
+  }
   function bindMonthHabitEdit(root) {
     root.querySelectorAll("[data-habit-edit]").forEach(function (btn) {
-      btn.onclick = function (e) {
-        e.stopPropagation();
-        if (todayArrangeMode && btn.closest(".today-grid.bubbles")) return;
-        openHabitEdit(btn.getAttribute("data-habit-edit"));
-      };
+      if (btn.classList.contains("habit-label-edit")) {
+        bindHabitNameHold(btn, btn.getAttribute("data-habit-edit"));
+      } else {
+        btn.onclick = function (e) {
+          e.stopPropagation();
+          openHabitEdit(btn.getAttribute("data-habit-edit"));
+        };
+      }
     });
   }
 
@@ -7168,11 +7297,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       s.categoryStyles = sanitizeCategoryStyles(p.categoryStyles);
       s.todayLayout = sanitizeTodayLayout(p.todayLayout);
       s.monthLabelWidth = sanitizeMonthLabelWidth(p.monthLabelWidth);
-      s.squaresAcross = (!p.squaresV117Migrated && sanitizeSquaresAcross(p.squaresAcross) === 6) ? 7 : sanitizeSquaresAcross(p.squaresAcross);
+      s.squaresAcross = sanitizeSquaresAcross(p.squaresAcross);
       s.squaresV117Migrated = true;
-      // v120: 5-column screen is the default; migrate once and repack complementarily.
-      // Re-choosing 6/7 afterwards sticks (flag carried in export/backup).
-      if (!p.squaresV120Migrated) { s.squaresAcross = 5; if (s.todayLayout) s.todayLayout.tiles = {}; }
+      // v154: saved 6/7 -> 5 (sanitize above) and repack tiles that were
+      // laid out wider than 5; a saved 3/4 choice sticks.
+      if (parseInt(p.squaresAcross, 10) > 5 && s.todayLayout) s.todayLayout.tiles = {};
       s.squaresV120Migrated = true;
       s.bento = p.bento && typeof p.bento === "object" ? sanitizeBento(p.bento) : null;
       s.migratedStepsDefault = !!p.migratedStepsDefault;
@@ -7813,15 +7942,15 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     // v144: no Morning/Night suffix on habit labels anywhere (the
     // dailyWhen tag data stays for the morning/night popup). Long names
     // shrink before ellipsis, identically in Daily row and bottom grid.
-    const labelText = (habit.pinned ? "★ " : "") + habit.name + (habit.unit ? " " + habit.unit : "");
-    let html = '<span class="today-tile-label' + fitLabelClass(labelText, 13, 1) + '">' +
-      (habit.pinned ? "★ " : "") + escapeHtml(habit.name);
+    const labelText = habit.name + (habit.unit ? " " + habit.unit : "");
+    let html = '<span class="today-tile-label' + fitLabelClass(labelText, 13, 2) + '">' +
+      escapeHtml(habit.name);
     if (habit.unit) html += ' <span class="today-tile-tag">' + escapeHtml(habit.unit) + "</span>";
     return html + "</span>";
   }
 
   function habitMonthLabelHtml(habit) {
-    let html = habit.pinned ? '<span class="habit-label-star" aria-hidden="true">★</span>' : "";
+    let html = ""; // v153 no star prefix in names
     const charsPerLine = Math.max(6, (sanitizeMonthLabelWidth(state.monthLabelWidth) - 34) / 6.2);
     html += '<span class="habit-label-name' + fitLabelClass(habit.name, charsPerLine, 2) + '">' + escapeHtml(habit.name);
     if (habit.type === "counter") {
@@ -9090,8 +9219,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
   }
 
-  function fireTier(n) { return n >= 10 ? 3 : n >= 5 ? 2 : 1; }
-  function iceTier(n) { return n >= 7 ? 3 : n >= 4 ? 2 : 1; }
+  function fireTier(n) { return n >= 5 ? 2 : 1; } // v152 cap 2: 3 cut off Nd
+  function iceTier(n) { return n >= 4 ? 2 : 1; } // v152 cap 2
   // Pure label decision: filled+streak, or days since last log (null = never).
   function tileMetaForState(filled, streak, daysSince) {
     if (filled) {
@@ -9099,7 +9228,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       return { kind: "fire", tier: tier, icons: "🔥".repeat(tier), days: streak + "d", text: "🔥".repeat(tier) + " " + streak + "d" };
     }
     if (daysSince === 1) return { kind: "dot", tier: 0, text: "" };
-    if (daysSince == null) return { kind: "ice", tier: 3, icons: "🧊🧊🧊", days: "—", text: "🧊🧊🧊 —" };
+    if (daysSince == null) return { kind: "ice", tier: 2, icons: "🧊🧊", days: "—", text: "🧊🧊 —" };
     const tier = iceTier(daysSince);
     return { kind: "ice", tier: tier, icons: "🧊".repeat(tier), days: daysSince + "d", text: "🧊".repeat(tier) + " " + daysSince + "d" };
   }
@@ -9378,7 +9507,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const gr = grid.getBoundingClientRect();
     const unit = grid.querySelector(".today-cell-wrap");
     const tile = unit ? unit.getBoundingClientRect().width : gr.width / n;
-    return { gr: gr, n: n, pitchX: tile + 18, pitchY: tile + 44 };
+    const hid=catLabelsHiddenEffective();
+    return { gr: gr, n: n, pitchX: gr.width / n, pitchY: hid ? gr.width / n : tile + 32 };
   }
   function readGridItems(grid){
     const items = [];
@@ -9592,6 +9722,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     root.querySelectorAll("[data-arrange-scope]").forEach(function (btn) {
       btn.onclick = function () { todayArrangeScope = btn.getAttribute("data-arrange-scope") === "categories" ? "categories" : "within"; renderTodayLike(); };
     });
+    root.querySelectorAll("[data-cat-labels-toggle]").forEach(function (btn) {
+      btn.onclick = function () { todayLayout().catLabelsHidden = !catLabelsHidden(); save(); renderTodayLike(); };
+    });
     root.querySelectorAll("[data-today-arrange]").forEach(function (btn) {
       btn.onclick = function () { todayArrangeMode = !todayArrangeMode; renderTodayLike(); };
     });
@@ -9629,11 +9762,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       };
     });
     root.querySelectorAll("[data-habit-name-edit]").forEach(function (btn) {
-      btn.onclick = function (e) {
-        e.stopPropagation();
-        if (todayArrangeMode && btn.closest(".today-grid.bubbles")) return;
-        openHabitEdit(btn.getAttribute("data-habit-name-edit"));
-      };
+      bindHabitNameHold(btn, btn.getAttribute("data-habit-name-edit"));
     });
     root.querySelectorAll(".cell[data-today]").forEach(function (btn) {
       btn.onclick = function () {
@@ -9677,18 +9806,19 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         '" aria-label="Show ' + escapeHtml(habit.name) + ' again">+</button>'
       : '<button type="button" class="today-hide-btn today-hide-yesno" data-today-hide="' + escapeHtml(habit.id) +
         '" aria-label="Hide ' + escapeHtml(habit.name) + ' for today">×</button>';
-    html += "</div>";
+    // v149: label INSIDE the bottom of the square (his red zone).
+    // v154: press-and-hold the name to edit; tap does nothing.
     html +=
       '<button type="button" class="today-tile-name" data-habit-name-edit="' + escapeHtml(habit.id) +
-      '" aria-label="Edit ' + escapeHtml(habit.name) + ' settings">' + todayTileLabelHtml(habit) + "</button>";
-    html += "</div>";
+      '" title="Press and hold to edit" aria-label="Press and hold to edit ' + escapeHtml(habit.name) + '">' + todayTileLabelHtml(habit) + "</button>";
+    html += "</div></div>";
     return html;
   }
 
 
   let todayArrangeMode = false;
   function sanitizeTodayLayout(raw) {
-    const out = { order: [], widths: {}, collapsed: {}, tiles: {}, habitOrder: {}, packV123: !!(raw && raw.packV123), packV126: !!(raw && raw.packV126), packSig: raw && typeof raw.packSig === "string" ? raw.packSig.slice(0, 4000) : "" };
+    const out = { order: [], widths: {}, collapsed: {}, tiles: {}, habitOrder: {}, catLabelsHidden: !!(raw && raw.catLabelsHidden), packV123: !!(raw && raw.packV123), packV126: !!(raw && raw.packV126), packSig: raw && typeof raw.packSig === "string" ? raw.packSig.slice(0, 4000) : "" };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
     if (Array.isArray(raw.order)) raw.order.forEach(function (id) {
       const s = String(id || "").toLowerCase();
@@ -9720,6 +9850,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     if (!state.todayLayout || typeof state.todayLayout !== "object") state.todayLayout = sanitizeTodayLayout(null);
     return state.todayLayout;
   }
+  function catLabelsHidden(){ return !!todayLayout().catLabelsHidden; }
+  // Arrange needs the chip as drag handle / collapse target, so labels
+  // force-show while arranging; stored preference is untouched.
+  function catLabelsHiddenEffective(){ return catLabelsHidden() && !todayArrangeMode; }
   function todayCatCols(catId, count) {
     const n = squaresAcross();
     const w = todayLayout().widths[String(catId).toLowerCase()];
@@ -9990,13 +10124,14 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       "</button></div>";
     shape.cells.forEach(function(c){
       const blank=viewingToday&&isTodayDismissed(c.habit.id);
-      html+='<div class="grid-tile-pos" style="position:absolute;left:calc('+c.x+'*var(--pitch-x) + 9px);top:calc('+c.y+'*var(--pitch-y) + '+(HEAD_BAND_PX+2)+'px)">'+
+      const hid150=catLabelsHiddenEffective();
+      html+='<div class="grid-tile-pos" style="position:absolute;left:calc('+c.x+'*var(--pitch-x) + '+(hid150?'(var(--pitch-x) - var(--tile-unit))/2':'9px')+');top:calc('+c.y+'*var(--pitch-y) + '+(hid150?'(var(--pitch-y) - var(--tile-unit))/2':(HEAD_BAND_PX+2)+'px')+')">'+
         (blank?'<div class="grid-blank-cell" data-blank-habit="'+escapeHtml(c.habit.id)+
           '" data-gx="'+c.gx+'" data-gy="'+c.gy+'" aria-hidden="true"></div>'
         :renderTodayTileHtml(c.habit,parts,viewingToday," daily-strip-tile",cst.accent,
           ' data-gx="'+c.gx+'" data-gy="'+c.gy+'"'))+"</div>";
     });
-    html+='<div class="cat-width-handle" data-cat-width-handle="'+escapeHtml(cat.id)+'" data-cat-count="'+habits.length+'" role="slider" aria-label="Drag to set '+escapeHtml(cat.label)+' width 1 to 5 columns" aria-valuemin="1" aria-valuemax="5" aria-valuenow="'+shape.cols+'"></div>';
+    html+='<div class="cat-width-handle" data-cat-width-handle="'+escapeHtml(cat.id)+'" data-cat-count="'+habits.length+'" role="slider" aria-label="Drag to set '+escapeHtml(cat.label)+' width 1 to '+squaresAcross()+' columns" aria-valuemin="1" aria-valuemax="'+squaresAcross()+'" aria-valuenow="'+shape.cols+'"></div>';
     return html+"</div>";
   }
   const CAT_STYLE_PRESETS=["#f97316","#14b8a6","#ec4899","#8b7cf7","#38bdf8","#facc15","#4ade80","#f87171","#94a3b8","#e879f9"];
@@ -10156,6 +10291,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const root = document.getElementById("panelToday");
     if (!root) return;
     root.dataset.squares = String(squaresAcross());
+    root.dataset.catLabels = catLabelsHiddenEffective() ? "hidden" : "shown";
     const parts = getTodayDateParts();
     const viewingToday = isViewingActualToday();
     let html = "";
@@ -10169,6 +10305,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         '<button type="button" class="arrange-scope-btn" data-arrange-scope="categories" aria-pressed="' + (todayArrangeScope === "categories") + '">Categories</button>' +
         '<span class="daily-strip-hint">Squares</span>' + squaresAcrossHtml() +
         '<button type="button" data-today-arrange-reset="1">Reset</button>' : "") +
+      '<button type="button" data-cat-labels-toggle="1" class="cat-labels-btn" aria-pressed="' + (!catLabelsHidden()) +
+      '" title="Show or hide category labels">Categories</button>' +
       '<button type="button" data-today-arrange="1" class="' + (todayArrangeMode ? "arrange-on" : "") +
       '" aria-pressed="' + (todayArrangeMode ? "true" : "false") + '">⇅ ' + (todayArrangeMode ? "Done" : "Arrange") + "</button></div>";
     const openCats=[], collapsedCats=[];
@@ -10881,6 +11019,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const root = document.getElementById("panelBento");
     if (!root) return;
     root.dataset.squares = String(squaresAcross());
+    root.dataset.catLabels = catLabelsHidden() ? "hidden" : "shown";
     const b = bento();
     const parts = getTodayDateParts();
     let html = renderDailyStripHtml(parts, isViewingActualToday());
@@ -14461,7 +14600,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '<button type="button" data-month-label-inc aria-label="Wider name column">+</button>' +
       '<span class="month-label-w-val" id="monthLabelWidthVal">' + sanitizeMonthLabelWidth(state.monthLabelWidth) + 'px</span></div>';
     html += '<h3 class="settings-sec-h">Today squares</h3>' +
-      '<p class="hint" style="margin:0 0 2px">Squares across (7 = smaller).</p>' +
+      '<p class="hint" style="margin:0 0 2px">Squares across (3 = bigger, 5 = max).</p>' +
       '<div class="squares-across-row">' + squaresAcrossHtml() + '</div>';
     html +=
       '<p class="habits-data-meta">' +
@@ -15133,7 +15272,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         categoryStyles: sanitizeCategoryStyles(p.categoryStyles),
         todayLayout: p.todayLayout && typeof p.todayLayout === "object" ? p.todayLayout : { order: [], widths: {}, collapsed: {} },
         monthLabelWidth: sanitizeMonthLabelWidth(p.monthLabelWidth),
-        squaresAcross: (!p.squaresV117Migrated && sanitizeSquaresAcross(p.squaresAcross) === 6) ? 7 : sanitizeSquaresAcross(p.squaresAcross),
+        squaresAcross: sanitizeSquaresAcross(p.squaresAcross),
         squaresV117Migrated: true,
         squaresV120Migrated: !!p.squaresV120Migrated,
         bento: p.bento && typeof p.bento === "object" ? p.bento : null,
@@ -15638,7 +15777,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     var last=null;Object.keys(s.cells||{}).forEach(function(k){if(k.indexOf(habit.id+"-")===0&&filledV(s.cells[k])){var dt=k.slice(habit.id.length+1);if(!last||dt>last)last=dt;}});
     var dsl=last?Math.round((new Date().setHours(0,0,0,0)-new Date(last+"T00:00:00"))/864e5):null;
     var streak=0;if(dsl===0){var cur=new Date();cur.setHours(0,0,0,0);for(var g=0;g<4000;g++){var iso=cur.getFullYear()+"-"+String(cur.getMonth()+1).padStart(2,"0")+"-"+String(cur.getDate()).padStart(2,"0");if(!filledV((s.cells||{})[habit.id+"-"+iso]))break;streak++;cur.setDate(cur.getDate()-1);}}
-    var dslTxt=dsl==null?'🧊🧊🧊 <span style="color:#7dd7ff;font-weight:900">—</span>':dsl===0?"🔥".repeat(streak>=10?3:streak>=5?2:1)+' <span style="font-weight:900;background:linear-gradient(90deg,#ff3b1f,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent">'+streak+"d</span>":dsl===1?"":"🧊".repeat(dsl>=7?3:dsl>=4?2:1)+' <span style="color:#7dd7ff;font-weight:900">'+dsl+"d</span>";
+    var dslTxt=dsl==null?'🧊🧊 <span style="color:#7dd7ff;font-weight:900">—</span>':dsl===0?"🔥".repeat(streak>=5?2:1)+' <span style="font-weight:900;background:linear-gradient(90deg,#ff3b1f,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent">'+streak+"d</span>":dsl===1?"":"🧊".repeat(dsl>=4?2:1)+' <span style="color:#7dd7ff;font-weight:900">'+dsl+"d</span>";
     row.innerHTML='<button data-open style="flex:1;text-align:left;font-size:.85rem;background:none;border:0;color:inherit;padding:2px 0;cursor:pointer">'+esc(habit.name)+' <small style="opacity:.65">'+dslTxt+'</small></button><button data-up aria-label="Move up" style="background:none;border:0;color:inherit">↑</button><button data-down aria-label="Move down" style="background:none;border:0;color:inherit">↓</button><label style="font-size:.65rem">step <input type="number" min="1" value="'+(habit.step||1)+'" style="width:44px"></label><button data-eye aria-label="Hide or unhide" style="font-size:1rem;background:none;border:0">'+(habit.hidden?"🙈":"👁️")+'</button>';
     row.querySelector("[data-open]").onclick=function(){document.dispatchEvent(new CustomEvent("hj-open-habit",{detail:{id:habit.id}}));};
     row.querySelector("[data-eye]").onclick=function(){document.dispatchEvent(new CustomEvent("hj-toggle-hidden",{detail:{id:habit.id}}));};

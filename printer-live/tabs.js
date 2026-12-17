@@ -11,6 +11,7 @@
     });
     if (id === "ready" && window.PrinterReady) window.PrinterReady.show();
     if (id === "queue" && window.PrinterQueueTab) window.PrinterQueueTab.show();
+    if (id === "review" && window.PrinterReviewTab) window.PrinterReviewTab.show();
     if (window.AppsQuickExport && window.AppsQuickExport.syncPad) window.AppsQuickExport.syncPad();
     try {
       if (id === "live") history.replaceState(null, "", location.pathname + location.search);
@@ -26,7 +27,7 @@
 
   var hash = (location.hash || "").replace("#", "");
   if (hash === "drawer") { location.replace("../mathoose-modeler/drawer.html"); return; }
-  if (hash === "ready" || hash === "live" || hash === "queue") show(hash);
+  if (hash === "ready" || hash === "live" || hash === "queue" || hash === "review") show(hash);
   window.PrinterTabs = { show: show };
   if (window.__printerBooted) window.__printerBooted();
 })();

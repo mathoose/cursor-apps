@@ -1391,3 +1391,67 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
   dialog.printer-settings{width:min(860px,calc(100vw - 48px));margin:auto;border-radius:12px;border-bottom:1px solid var(--cyan-dim)}
   .ps-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 }
+
+/* v32: Review tab — max-tight card slider. Fixed Prev/Next sits above the
+   bottom nav; scroll content keeps clearance so nothing is covered. */
+.rv-head-btns{display:flex;gap:4px;flex:none}
+.rv-head-btns button{min-height:32px;padding:3px 8px;border-radius:4px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.06);color:var(--ink);font-size:.68rem;font-weight:800;cursor:pointer}
+.rv-filters{display:flex;gap:4px;flex-wrap:wrap;padding:5px 8px 2px}
+.rv-filters button{min-height:32px;padding:3px 9px;border-radius:4px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.04);color:#d8fbff;font-size:.72rem;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.rv-filters button[aria-pressed="true"]{background:var(--cyan);color:#041014;border-color:transparent}
+.rv-filters svg{width:14px;height:14px}
+.rv-scroll{padding:5px 8px 132px}
+.rv-card{border:1px solid var(--cyan-dim);border-radius:6px;background:rgba(8,16,24,.92);overflow:hidden}
+.rv-media{height:92px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#93aebc;background:repeating-linear-gradient(45deg,#070b10,#070b10 10px,#0a1119 10px,#0a1119 20px);border-bottom:1px dashed rgba(62,240,255,.3)}
+.rv-media svg{width:40px;height:40px;color:var(--cyan)}
+.rv-media span{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.rv-media small{font-size:.64rem}
+.rv-main{padding:7px 9px 9px;display:flex;flex-direction:column;gap:5px;min-width:0}
+.rv-meta{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.rv-badge{padding:2px 6px;border-radius:4px;font:.64rem var(--mono);font-weight:800;letter-spacing:.05em;border:1px solid}
+.rv-badge.free{color:#7dffa8;border-color:rgba(125,255,168,.5);background:rgba(125,255,168,.08)}
+.rv-badge.paid{color:#ffb020;border-color:rgba(255,176,32,.5);background:rgba(255,176,32,.08)}
+.rv-badge.unknown{color:#93aebc;border-color:rgba(147,174,188,.45)}
+.rv-badge.st{color:var(--cyan);border-color:var(--cyan-dim)}
+.rv-cat{font-size:.68rem;color:var(--muted);min-width:0}
+.rv-pos{margin-left:auto;font:.68rem var(--mono);color:var(--muted)}
+.rv-main h2{margin:0;font-size:1rem;line-height:1.25;overflow-wrap:break-word}
+.rv-user{margin:0;font-size:.76rem;font-weight:700;color:var(--cyan)}
+.rv-cap{margin:0;font-size:.78rem;line-height:1.35;color:var(--ink);overflow-wrap:break-word;white-space:pre-wrap}
+.rv-ev{margin:0;font-size:.66rem;line-height:1.3;color:var(--muted)}
+.rv-open{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;border-radius:4px;background:var(--cyan);color:#041014;font-size:.95rem;font-weight:900;text-decoration:none}
+.rv-open svg{width:18px;height:18px}
+.rv-model{font-size:.74rem;font-weight:700;color:var(--cyan)}
+.rv-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.rv-actions button,.rv-queue button{min-height:42px;border-radius:4px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.07);color:var(--ink);font-size:.86rem;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.rv-actions svg{width:17px;height:17px}
+.rv-want{color:#7dffa8!important;border-color:rgba(125,255,168,.55)!important}
+.rv-skip{color:#ff9d9d!important;border-color:rgba(255,157,157,.45)!important}
+.rv-queue{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:5px;align-items:stretch}
+.rv-queue>span{display:flex;align-items:center;font:.66rem var(--mono);font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rv-note{display:flex;flex-direction:column;gap:2px;font:.62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.rv-note textarea{width:100%;box-sizing:border-box;min-height:40px;padding:6px;border-radius:4px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.05);color:var(--ink);font:600 16px var(--sans);resize:vertical}
+.rv-msg{margin:0;font-size:.74rem;line-height:1.35;color:var(--cyan)}
+.rv-empty{display:flex;flex-direction:column;gap:4px;padding:14px 10px;border:1px dashed var(--cyan-dim);border-radius:6px;color:var(--ink)}
+.rv-empty span{font-size:.76rem;color:var(--muted)}
+.rv-prevnext{position:fixed;left:0;right:0;bottom:calc(52px + env(safe-area-inset-bottom,0px));z-index:29;display:flex;align-items:center;gap:6px;padding:5px 8px;background:rgba(5,7,13,.96);border-top:1px solid var(--cyan-dim)}
+.rv-prevnext button{flex:1;min-height:42px;border-radius:4px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.08);color:var(--ink);font-size:.9rem;font-weight:900;cursor:pointer}
+.rv-prevnext button:disabled{opacity:.35;cursor:default}
+.rv-prevnext span{font:.72rem var(--mono);color:var(--muted);min-width:52px;text-align:center}
+.rv-rank h2{margin:2px 0 6px;font-size:.9rem;letter-spacing:.06em;text-transform:uppercase}
+.rv-rank-row{display:grid;grid-template-columns:26px minmax(0,1fr) 36px 36px 36px;gap:4px;align-items:center;padding:5px 6px;border:1px solid rgba(62,240,255,.18);border-radius:4px;margin-bottom:4px;background:rgba(8,16,24,.9)}
+.rv-rank-row>b{font:800 .9rem var(--mono);color:var(--cyan);text-align:center}
+.rv-rank-copy{display:flex;flex-direction:column;min-width:0}
+.rv-rank-copy span{font-size:.78rem;font-weight:700;line-height:1.25;overflow-wrap:break-word}
+.rv-rank-copy small{font-size:.66rem;color:var(--muted);overflow-wrap:break-word}
+.rv-rank-row a,.rv-rank-row button{display:flex;align-items:center;justify-content:center;min-height:36px;border-radius:4px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.06);color:var(--cyan);font-weight:900;cursor:pointer;text-decoration:none}
+.rv-rank-row a svg{width:15px;height:15px}
+.rv-rank-row button:disabled{opacity:.3}
+@media(max-width:360px){.rv-media{height:76px}.rv-main h2{font-size:.92rem}.rv-filters button{padding:3px 6px;font-size:.68rem}}
+@media(min-width:900px){
+  .rv-scroll{max-width:980px;margin:0 auto;width:100%;box-sizing:border-box}
+  .rv-card{display:grid;grid-template-columns:300px minmax(0,1fr)}
+  .rv-media{height:auto;min-height:320px;border-bottom:0;border-right:1px dashed rgba(62,240,255,.3)}
+  .rv-media svg{width:84px;height:84px}
+  .rv-prevnext{left:50%;right:auto;transform:translateX(-50%);width:min(980px,100vw);box-sizing:border-box}
+}

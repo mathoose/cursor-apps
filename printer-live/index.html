@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Live Printers</title>
-  <!-- build: printer-live-v31 -->
+  <!-- build: printer-live-v32 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Printers" />
@@ -33,10 +33,10 @@
       var r=document.getElementById('boot-reload');if(r)r.hidden=false;
     },8000);
   </script>
-  <link rel="preload" as="style" href="../apps-shell.css?v=31" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="../apps-shell.css?v=31" /></noscript>
-  <link rel="preload" as="style" href="styles.css?v=31" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="styles.css?v=31" /></noscript>
+  <link rel="preload" as="style" href="../apps-shell.css?v=32" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="../apps-shell.css?v=32" /></noscript>
+  <link rel="preload" as="style" href="styles.css?v=32" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="styles.css?v=32" /></noscript>
 </head>
 <body>
   <div id="boot-fallback" role="status"><h1>Printers</h1><p id="boot-msg">Loading live printers…</p><button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button></div>
@@ -121,6 +121,34 @@
         <div id="queue-body" class="panel-scroll"></div>
       </section>
 
+      <section id="panel-review" class="panel" data-panel="review" hidden>
+        <header class="hud-head">
+          <div class="head-row">
+            <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+            </a>
+            <div class="titles">
+              <h1>Review prints</h1>
+              <p class="kicker">Instagram print ideas · <span id="review-progress">0 / 312 reviewed</span></p>
+            </div>
+            <div class="rv-head-btns">
+              <button type="button" id="rv-export">Export</button>
+              <button type="button" id="rv-import-btn">Import</button>
+              <input type="file" id="rv-import" accept="application/json" hidden />
+            </div>
+          </div>
+          <div class="rv-filters" role="group" aria-label="Filter review cards">
+            <button type="button" data-rv-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-rv-filter="free" aria-pressed="false">Free</button>
+            <button type="button" data-rv-filter="paid" aria-pressed="false">Paid</button>
+            <button type="button" data-rv-filter="unknown" aria-pressed="false">Unknown</button>
+            <button type="button" data-rv-filter="want" aria-pressed="false">Want</button>
+            <button type="button" id="rv-rank-toggle" aria-pressed="false">Rank</button>
+          </div>
+        </header>
+        <div id="review-body" class="panel-scroll rv-scroll"><p class="rv-msg">Loading review cards…</p></div>
+      </section>
+
     </div>
   </main>
 
@@ -128,6 +156,7 @@
     <button type="button" data-tab="live" aria-pressed="true">Now</button>
     <button type="button" data-tab="ready" aria-pressed="false">Files</button>
     <button type="button" data-tab="queue" aria-pressed="false">Queue</button>
+    <button type="button" data-tab="review" aria-pressed="false">Review</button>
   </nav>
 
   <dialog id="adhesion" class="adhesion" aria-labelledby="adhesion-title">
@@ -156,19 +185,20 @@
   </dialog>
 
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-  <script defer src="format.js?v=31"></script>
-  <script defer src="clears.js?v=31"></script>
-  <script defer src="settings.js?v=31"></script>
-  <script defer src="app.js?v=31"></script>
-  <script defer src="queue.js?v=31"></script>
-  <script defer src="online-queue.js?v=31"></script>
-  <script defer src="plates.js?v=31"></script>
-  <script defer src="ready.js?v=31"></script>
-  <script defer src="queue-colors.js?v=31"></script>
-  <script defer src="queue-tab.js?v=31"></script>
-  <script defer src="tabs.js?v=31"></script>
+  <script defer src="format.js?v=32"></script>
+  <script defer src="clears.js?v=32"></script>
+  <script defer src="settings.js?v=32"></script>
+  <script defer src="app.js?v=32"></script>
+  <script defer src="queue.js?v=32"></script>
+  <script defer src="online-queue.js?v=32"></script>
+  <script defer src="plates.js?v=32"></script>
+  <script defer src="ready.js?v=32"></script>
+  <script defer src="queue-colors.js?v=32"></script>
+  <script defer src="queue-tab.js?v=32"></script>
+  <script defer src="review.js?v=32"></script>
+  <script defer src="tabs.js?v=32"></script>
   <script defer src="../apps-backup.js"></script>
   <script defer src="../apps-photo-picker.js"></script>
-  <script defer src="../apps-shell.js?v=31"></script>
+  <script defer src="../apps-shell.js?v=32"></script>
 </body>
 </html>

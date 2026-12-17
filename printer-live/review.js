@@ -1,0 +1,321 @@
+/* Printer Live Review (v32): Instagram print-idea card slider.
+   Pure core (filter/decide/rank/queue-job/export) is exported for node tests;
+   browser UI below it. Decisions persist in localStorage and round-trip
+   through the unified apps backup (apps-backup.js printer-live slice)
+   plus this tab's own Export/Import. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.PrinterReview = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+  var KEY = "printer-live-review-v1";
+  var FILTERS = ["all", "free", "paid", "unknown", "want"];
+  function empty() { return { decisions: {}, rank: [], filter: "all", cursor: 0 }; }
+  function normalize(s) {
+    var out = empty();
+    if (!s || typeof s !== "object" || Array.isArray(s)) return out;
+    if (s.decisions && typeof s.decisions === "object" && !Array.isArray(s.decisions)) {
+      Object.keys(s.decisions).forEach(function (id) {
+        var d = s.decisions[id];
+        if (!d || typeof d !== "object") return;
+        out.decisions[id] = {
+          status: ["want", "skip", "queued"].indexOf(d.status) >= 0 ? d.status : "",
+          note: String(d.note || ""), printer: ["p1p", "u1", "any"].indexOf(d.printer) >= 0 ? d.printer : "",
+          online: !!d.online, at: String(d.at || "")
+        };
+      });
+    }
+    if (Array.isArray(s.rank)) s.rank.forEach(function (id) {
+      id = String(id);
+      if (out.rank.indexOf(id) < 0 && out.decisions[id] &&
+          (out.decisions[id].status === "want" || out.decisions[id].status === "queued")) out.rank.push(id);
+    });
+    /* Any want/queued missing from rank joins the end, in decision order. */
+    Object.keys(out.decisions).forEach(function (id) {
+      var st = out.decisions[id].status;
+      if ((st === "want" || st === "queued") && out.rank.indexOf(id) < 0) out.rank.push(id);
+    });
+    if (FILTERS.indexOf(s.filter) >= 0) out.filter = s.filter;
+    out.cursor = Math.max(0, parseInt(s.cursor, 10) || 0);
+    return out;
+  }
+  function isReviewed(state, id) {
+    var d = state.decisions[String(id)];
+    return !!(d && d.status);
+  }
+  function reviewedCount(state, items) {
+    return (items || []).filter(function (x) { return isReviewed(state, x.id); }).length;
+  }
+  /* Reviewed cards never reappear in all/free/paid/unknown; the Want filter
+     is the one place wants/queued come back (for notes + ranking). */
+  function visible(items, state, filter) {
+    var f = filter || state.filter;
+    return (items || []).filter(function (x) {
+      var d = state.decisions[String(x.id)];
+      if (f === "want") return !!(d && (d.status === "want" || d.status === "queued"));
+      if (d && d.status) return false;
+      if (f === "free") return x.paidFree === "FREE";
+      if (f === "paid") return x.paidFree === "PAID";
+      if (f === "unknown") return x.paidFree !== "FREE" && x.paidFree !== "PAID";
+      return true;
+    });
+  }
+  function decide(state, id, status, printer, online, nowIso) {
+    id = String(id);
+    var prev = state.decisions[id] || {};
+    state.decisions[id] = {
+      status: status, note: prev.note || "",
+      printer: printer || prev.printer || "", online: !!online,
+      at: nowIso || new Date().toISOString()
+    };
+    if ((status === "want" || status === "queued") && state.rank.indexOf(id) < 0) state.rank.push(id);
+    if (status === "skip") state.rank = state.rank.filter(function (x) { return x !== id; });
+    return state;
+  }
+  function setNote(state, id, note) {
+    id = String(id);
+    var prev = state.decisions[id] || { status: "", printer: "", online: false, at: "" };
+    prev.note = String(note || "");
+    state.decisions[id] = prev;
+    return state;
+  }
+  function moveRank(state, id, dir) {
+    var i = state.rank.indexOf(String(id)), j = i + (dir < 0 ? -1 : 1);
+    if (i < 0 || j < 0 || j >= state.rank.length) return state;
+    var t = state.rank[i]; state.rank[i] = state.rank[j]; state.rank[j] = t;
+    return state;
+  }
+  /* Online queue job: same shape ready.js sends queue_add. Title + reel URL
+     ride along (file_name = reel URL) so grokbot/Queue tab can open it.
+     job_key dedupes repeat taps server-side. */
+  function queueJob(item) {
+    return {
+      plate_id: null, catalog_id: null, project: "Instagram review",
+      title: item.title || "Instagram print idea", file_name: item.url || "",
+      job_key: "file:" + String(item.url || item.id).toLowerCase()
+    };
+  }
+  function exportState(state, nowIso) {
+    return { app: "printer-live-review", version: 1, exportedAt: nowIso || new Date().toISOString(), state: normalize(state) };
+  }
+  function importState(payload) {
+    if (!payload || typeof payload !== "object") return null;
+    if (payload.app === "printer-live-review" && payload.state) return normalize(payload.state);
+    if (payload.decisions) return normalize(payload); /* bare state */
+    return null;
+  }
+  return { KEY: KEY, FILTERS: FILTERS, empty: empty, normalize: normalize, isReviewed: isReviewed,
+    reviewedCount: reviewedCount, visible: visible, decide: decide, setNote: setNote,
+    moveRank: moveRank, queueJob: queueJob, exportState: exportState, importState: importState };
+});
+
+/* ---- Browser UI (skipped under node) ---- */
+(function () {
+  "use strict";
+  if (typeof document === "undefined" || typeof window === "undefined") return;
+  var R = window.PrinterReview;
+  var SB_URL = "https://ezdurvqypjrnwvnrcjor.supabase.co", SB_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
+  var items = [], byId = {}, loaded = false, showRank = false, msg = "";
+  var state = R.empty();
+  try { state = R.normalize(JSON.parse(localStorage.getItem(R.KEY) || "null")); } catch (e) { state = R.empty(); }
+  function save() { try { localStorage.setItem(R.KEY, JSON.stringify(state)); } catch (e) {} }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  var ICON = {
+    play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>',
+    skip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+    printer: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="3"/><path d="M14 5v10h20V5M14 32h20M17 38h14"/><rect x="20" y="19" width="8" height="6" fill="currentColor" stroke="none"/></svg>',
+    rank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>'
+  };
+  function list() { return R.visible(items, state); }
+  function current() {
+    var l = list();
+    if (!l.length) return null;
+    if (state.cursor >= l.length) state.cursor = l.length - 1;
+    if (state.cursor < 0) state.cursor = 0;
+    return l[state.cursor];
+  }
+  function counts() {
+    var c = { all: 0, free: 0, paid: 0, unknown: 0, want: 0 };
+    R.FILTERS.forEach(function (f) { c[f] = R.visible(items, state, f).length; });
+    return c;
+  }
+  function badge(x) {
+    var cls = x.paidFree === "FREE" ? "free" : x.paidFree === "PAID" ? "paid" : "unknown";
+    var label = x.paidFree === "FREE" ? "FREE" : x.paidFree === "PAID" ? "PAID" : "UNKNOWN price";
+    return '<span class="rv-badge ' + cls + '">' + label + "</span>";
+  }
+  function paint() {
+    var host = document.getElementById("review-body");
+    if (!host) return;
+    try { paintInner(host); } catch (e) {
+      host.innerHTML = '<p class="rv-msg">Review failed to draw: ' + esc(e.message) + "</p>";
+    }
+  }
+  function paintInner(host) {
+    var total = items.length, done = R.reviewedCount(state, items), c = counts();
+    var prog = document.getElementById("review-progress");
+    if (prog) prog.textContent = done + " / " + total + " reviewed";
+    document.querySelectorAll("[data-rv-filter]").forEach(function (b) {
+      var f = b.getAttribute("data-rv-filter");
+      b.setAttribute("aria-pressed", state.filter === f ? "true" : "false");
+      b.textContent = f.charAt(0).toUpperCase() + f.slice(1) + " " + c[f];
+    });
+    var rankBtn = document.getElementById("rv-rank-toggle");
+    if (rankBtn) {
+      rankBtn.setAttribute("aria-pressed", showRank ? "true" : "false");
+      rankBtn.innerHTML = ICON.rank + "<span>Rank " + state.rank.length + "</span>";
+    }
+    if (!loaded) { host.innerHTML = '<p class="rv-msg">Loading review cards…</p>'; return; }
+    if (showRank) { host.innerHTML = rankHtml() + prevNextHtml(null); return; }
+    var x = current();
+    if (!x) {
+      host.innerHTML = '<div class="rv-empty"><b>' + (state.filter === "want"
+        ? "No wants yet — tap Want or Queue on a card."
+        : "All caught up in this filter.") + "</b><span>" + done + " / " + total +
+        " reviewed. Reviewed cards don't reappear here; wants live under Want / Rank.</span></div>" + prevNextHtml(null);
+      return;
+    }
+    var d = state.decisions[String(x.id)] || {};
+    var l = list();
+    host.innerHTML =
+      '<article class="rv-card">' +
+        '<div class="rv-media" aria-hidden="true">' + ICON.printer +
+          "<span>No image saved</span><small>Open the reel to see it</small></div>" +
+        '<div class="rv-main">' +
+          '<div class="rv-meta">' + badge(x) +
+            '<span class="rv-cat">' + esc(x.category || "") + "</span>" +
+            (d.status ? '<span class="rv-badge st">' + esc(d.status.toUpperCase() + (d.printer ? " · " + d.printer.toUpperCase() : "") + (d.status === "queued" ? (d.online ? " · online" : " · phone only") : "")) + "</span>" : "") +
+            '<span class="rv-pos">' + (state.cursor + 1) + " / " + l.length + "</span></div>" +
+          "<h2>" + esc(x.title || "Untitled print idea") + "</h2>" +
+          '<p class="rv-user">@' + esc(x.username || "?") + "</p>" +
+          (x.caption ? '<p class="rv-cap">' + esc(x.caption) + "</p>" : "") +
+          (x.evidence ? '<p class="rv-ev">' + esc(x.evidence) + "</p>" : "") +
+          '<a class="rv-open" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + ICON.play + "<span>Open reel</span></a>" +
+          (x.modelUrl ? '<a class="rv-model" href="' + esc(x.modelUrl) + '" target="_blank" rel="noopener">Model / shop link</a>' : "") +
+          '<div class="rv-actions">' +
+            '<button type="button" class="rv-want" data-rv-act="want">' + ICON.heart + "<span>Want</span></button>" +
+            '<button type="button" class="rv-skip" data-rv-act="skip">' + ICON.skip + "<span>Skip</span></button>" +
+          "</div>" +
+          '<div class="rv-queue" role="group" aria-label="Queue to printer"><span>Queue</span>' +
+            ["p1p", "u1", "any"].map(function (p) {
+              return '<button type="button" data-rv-queue="' + p + '">' + p.toUpperCase() + "</button>";
+            }).join("") + "</div>" +
+          '<label class="rv-note"><span>Note</span><textarea id="rv-note" rows="2" placeholder="Filament, size, who it\'s for…">' +
+            esc(d.note || "") + "</textarea></label>" +
+          (msg ? '<p class="rv-msg" role="status">' + esc(msg) + "</p>" : "") +
+        "</div></article>" + prevNextHtml(x);
+    var note = document.getElementById("rv-note");
+    if (note) note.addEventListener("input", function () { R.setNote(state, x.id, note.value); save(); });
+  }
+  function prevNextHtml(x) {
+    var l = list();
+    return '<div class="rv-prevnext">' +
+      '<button type="button" data-rv-nav="-1"' + (!x || state.cursor <= 0 ? " disabled" : "") + ">‹ Prev</button>" +
+      '<span>' + (x ? (state.cursor + 1) + " / " + l.length : "—") + "</span>" +
+      '<button type="button" data-rv-nav="1"' + (!x || state.cursor >= l.length - 1 ? " disabled" : "") + ">Next ›</button></div>";
+  }
+  function rankHtml() {
+    if (!state.rank.length) return '<div class="rv-empty"><b>No favorites to rank yet.</b><span>Want or Queue a card and it lands here.</span></div>';
+    return '<section class="rv-rank" aria-label="Ranked favorites"><h2>Rank favorites</h2>' +
+      state.rank.map(function (id, i) {
+        var x = byId[id]; if (!x) return "";
+        var d = state.decisions[id] || {};
+        return '<div class="rv-rank-row"><b>' + (i + 1) + '</b><div class="rv-rank-copy"><span>' +
+          esc(x.title || "Untitled") + "</span><small>@" + esc(x.username || "?") + " · " +
+          esc(d.status || "") + (d.printer ? " · " + esc(d.printer.toUpperCase()) : "") +
+          (d.note ? " · " + esc(d.note) : "") + '</small></div>' +
+          '<a href="' + esc(x.url) + '" target="_blank" rel="noopener" aria-label="Open reel">' + ICON.play + "</a>" +
+          '<button type="button" data-rv-rank-up="' + esc(id) + '"' + (i === 0 ? " disabled" : "") + ' aria-label="Move up">↑</button>' +
+          '<button type="button" data-rv-rank-down="' + esc(id) + '"' + (i === state.rank.length - 1 ? " disabled" : "") + ' aria-label="Move down">↓</button></div>';
+      }).join("") + "</section>";
+  }
+  function advance() { /* decided card leaves the list; cursor now points at the next one */ save(); paint(); }
+  function queue(x, target) {
+    msg = "Queueing → " + target.toUpperCase() + "…"; paint();
+    var oq = window.PrinterOnlineQueue ? window.PrinterOnlineQueue.client(SB_URL, SB_ANON) : null;
+    var done = function (online, text) {
+      R.decide(state, x.id, "queued", target, online);
+      msg = text; advance();
+    };
+    if (!oq) { done(false, "Queued on this phone only (" + target.toUpperCase() + ") — online queue unavailable."); return; }
+    oq.add([R.queueJob(x)], target).then(function (res) {
+      var added = res && res.added ? res.added.length : 0;
+      done(true, added ? "Queued online → " + target.toUpperCase() + " (grokbot sees title + reel link)."
+                       : "Already in the online queue → " + target.toUpperCase() + ".");
+    }).catch(function () {
+      done(false, "Online queue unreachable — queued on this phone only (" + target.toUpperCase() + "). Title + reel link saved in Rank/Export.");
+    });
+  }
+  function onClick(e) {
+    var f = e.target.closest("[data-rv-filter]");
+    if (f) { state.filter = f.getAttribute("data-rv-filter"); state.cursor = 0; showRank = false; msg = ""; save(); paint(); return; }
+    if (e.target.closest("#rv-rank-toggle")) { showRank = !showRank; paint(); return; }
+    if (e.target.closest("#rv-export")) { exportJson(); return; }
+    if (e.target.closest("#rv-import-btn")) { document.getElementById("rv-import").click(); return; }
+    var up = e.target.closest("[data-rv-rank-up]"), dn = e.target.closest("[data-rv-rank-down]");
+    if (up) { R.moveRank(state, up.getAttribute("data-rv-rank-up"), -1); save(); paint(); return; }
+    if (dn) { R.moveRank(state, dn.getAttribute("data-rv-rank-down"), 1); save(); paint(); return; }
+    var nav = e.target.closest("[data-rv-nav]");
+    if (nav && !nav.disabled) { state.cursor += parseInt(nav.getAttribute("data-rv-nav"), 10); msg = ""; save(); paint(); return; }
+    var x = current(); if (!x) return;
+    var q = e.target.closest("[data-rv-queue]");
+    if (q) { queue(x, q.getAttribute("data-rv-queue")); return; }
+    var act = e.target.closest("[data-rv-act]");
+    if (act) {
+      var st = act.getAttribute("data-rv-act");
+      R.decide(state, x.id, st, "", false);
+      msg = st === "want" ? "Saved to Want / Rank." : "Skipped — won't reappear.";
+      advance();
+    }
+  }
+  function exportJson() {
+    var blob = new Blob([JSON.stringify(R.exportState(state), null, 1)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "printer-live-review-export.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    msg = "Exported review decisions + notes + rank."; paint();
+  }
+  function load() {
+    if (loaded) { paint(); return; }
+    fetch("review-data.json?v=32").then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (data) {
+      items = data && Array.isArray(data.items) ? data.items : [];
+      byId = {}; items.forEach(function (x) { byId[String(x.id)] = x; });
+      loaded = true; paint();
+    }).catch(function (err) {
+      var host = document.getElementById("review-body");
+      if (host) host.innerHTML = '<p class="rv-msg">Review data failed to load (' + esc(err.message) +
+        '). <button type="button" id="rv-retry">Retry</button></p>';
+      var b = document.getElementById("rv-retry");
+      if (b) b.addEventListener("click", load);
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    var panel = document.getElementById("panel-review");
+    if (!panel) return;
+    panel.addEventListener("click", onClick);
+    var imp = document.getElementById("rv-import");
+    if (imp) imp.addEventListener("change", function () {
+      var file = imp.files && imp.files[0]; if (!file) return;
+      file.text().then(function (t) {
+        var next = R.importState(JSON.parse(t));
+        if (!next) { msg = "Import failed: not a review export."; paint(); return; }
+        state = next; state.cursor = 0; save();
+        msg = "Imported " + Object.keys(state.decisions).length + " decisions, rank of " + state.rank.length + ".";
+        paint();
+      }).catch(function () { msg = "Import failed: unreadable file."; paint(); });
+      imp.value = "";
+    });
+    if (!panel.hidden) load();
+  });
+  window.PrinterReviewTab = { show: load, paint: paint };
+})();
