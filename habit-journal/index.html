@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v155 -->
+  <!-- build: habit-journal-v156 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4218,9 +4218,13 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .daily-cat-tiles,#panelBento .daily-cat-tiles{gap:6px}
 #panelToday .daily-strip-scroll,#panelBento .daily-strip-scroll{gap:0;padding:0}
 .today-cat-chip[data-cat-chip]{touch-action:none;cursor:pointer}
-#panelToday .cat-width-handle{position:absolute;right:-7px;top:0;bottom:0;width:14px;z-index:8;cursor:ew-resize;touch-action:none;display:none}
+#panelToday .cat-width-handle{position:absolute;right:0;top:0;bottom:0;width:14px;z-index:8;cursor:ew-resize;touch-action:none;display:none}
 #panelToday .cat-width-handle::after{content:"↔";position:absolute;right:0;top:50%;transform:translateY(-50%);background:#ffd34d;color:#111827;font-size:.65rem;font-weight:900;padding:2px 1px;border-radius:3px}
 #panelToday .today-grid.bubbles.arranging .cat-width-handle{display:block}
+#panelToday .cat-height-handle{position:absolute;left:0;right:0;bottom:0;height:16px;z-index:8;cursor:ns-resize;touch-action:none;display:none}
+#panelToday .cat-height-handle::after{content:"↕";position:absolute;left:50%;bottom:0;transform:translateX(-50%);background:#ffd34d;color:#111827;font-size:.65rem;font-weight:900;padding:1px 3px;border-radius:3px}
+#panelToday .today-grid.bubbles.arranging .cat-height-handle{display:block}
+#panelToday .grid-cat-bubble .cat-height-handle{pointer-events:auto}
 #panelToday .cat-width-badge{position:absolute;right:8px;top:18px;z-index:9;background:#ffd34d;color:#111827;font-weight:900;font-size:.7rem;padding:2px 6px;border-radius:4px;pointer-events:none}
 /* v136: ONE continuous SVG polyomino outline per category — fully
    encapsulates every cell, no dips/notches between habits inside the
@@ -4776,7 +4780,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v155 · Dec 17, 2026";
+  let habitJournalVersionText = "v156 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9516,6 +9520,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return items;
   }
   function snapCatCols(px,pitch,count,n){return Math.max(1,Math.min(5,n||5,count||5,Math.round(px/pitch)));}
+  function snapCatRows(py,pitch,count,n){const minRows=Math.ceil((count||1)/Math.max(1,n||5));return Math.max(minRows,Math.min(count||1,Math.round(py/pitch)));}
+  function colsForRows(count,rows,n){return Math.max(1,Math.min(5,n||5,count||1,Math.ceil((count||1)/Math.max(1,rows))));}
   function gridPitches(grid){
     const n = squaresAcross();
     const gr = grid.getBoundingClientRect();
@@ -9561,7 +9567,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     lay.packV126 = true;
     lay.packSig = ids.slice().sort().join(",");
   }
-  function reshapeCatWidth(catId, cols){
+  function reshapeCatWidth(catId, cols, toastLabel){
     // v140: resizing reflows COMPACTLY — every open category is repacked
     // as one connected piece at its chosen width (fewest rows, notch
     // packing), so a resize can never split a category or leave it
@@ -9594,7 +9600,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
     save();
     renderTodayLike();
-    toast(cols + " column" + (cols > 1 ? "s" : ""));
+    toast(toastLabel||(cols + " column" + (cols > 1 ? "s" : "")));
+  }
+  function reshapeCatRows(catId, rows){
+    const habits=getTodayHabitsForCategory(catId), count=habits.length||1, n=squaresAcross();
+    rows=snapCatRows(rows*1000,1000,count,n);
+    reshapeCatWidth(catId, colsForRows(count,rows,n), rows+" row"+(rows>1?"s":""));
   }
   function bindArrangeDrag(root) {
     if (!todayArrangeMode) return;
@@ -9605,6 +9616,23 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       const scope = grid.getAttribute("data-arrange-scope") || "within";
       const bubble = e.target.closest(".grid-cat-bubble");
       if (!bubble) return;
+      const hHandle=e.target.closest("[data-cat-height-handle]");
+      if(hHandle){
+        e.preventDefault();e.stopPropagation();
+        const pitches=gridPitches(grid),bubR=bubble.getBoundingClientRect();
+        const count=parseInt(hHandle.getAttribute("data-cat-count"),10)||1;
+        const badge=document.createElement("div");badge.className="cat-width-badge";bubble.appendChild(badge);
+        let rows=parseInt(bubble.getAttribute("data-bubble-rows"),10)||1;
+        function hMove(ev){ev.preventDefault();rows=snapCatRows(ev.clientY-bubR.top,pitches.pitchY,count,squaresAcross());
+          bubble.style.height="calc("+rows+"*var(--pitch-y))";badge.textContent=rows+" row"+(rows>1?"s":"");
+          bubble.setAttribute("data-height-preview",rows);hHandle.setAttribute("aria-valuenow",rows);}
+        function hUp(){document.removeEventListener("pointermove",hMove);document.removeEventListener("pointerup",hUp);
+          document.removeEventListener("pointercancel",hUp);badge.remove();
+          reshapeCatRows(bubble.getAttribute("data-grid-cat"),rows);}
+        document.addEventListener("pointermove",hMove,{passive:false});
+        document.addEventListener("pointerup",hUp);document.addEventListener("pointercancel",hUp);
+        hMove(e);return;
+      }
       const handle=e.target.closest("[data-cat-width-handle]");
       if(handle){
         e.preventDefault();e.stopPropagation();
@@ -10125,7 +10153,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const head=shape.headCell||shape.cells.filter(function(c){return c.y===0;}).sort(function(a,b){return a.x-b.x;})[0]||shape.cells[0]||{x:0,y:0};
     let html='<div class="daily-cat-bubble grid-cat-bubble" data-grid-cat="'+escapeHtml(cat.id)+
       '" data-cat-section="'+escapeHtml(cat.id)+'" data-cat-bubble="1" data-cat-variant="'+cst.variant+
-      '" data-cat-accent="'+cst.accent+'" data-bubble-cols="'+shape.cols+'" data-bubble-x="'+shape.x+
+      '" data-cat-accent="'+cst.accent+'" data-bubble-cols="'+shape.cols+'" data-bubble-rows="'+shape.rows+'" data-bubble-x="'+shape.x+
       '" data-bubble-y="'+shape.y+'"'+(shape.cells.length?'':' data-cat-empty="1"')+' data-cat-border="'+(cst.border||"solid")+'" data-cat-bg="'+(cst.bg||"solid")+
       '" style="left:calc('+shape.x+'*var(--pitch-x));top:calc('+shape.y+'*var(--pitch-y));'+
       'width:calc('+shape.cols+'*var(--pitch-x));height:calc('+shape.rows+'*var(--pitch-y))">';
@@ -10145,6 +10173,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         :renderTodayTileHtml(c.habit,parts,viewingToday," daily-strip-tile",cst.accent,
           ' data-gx="'+c.gx+'" data-gy="'+c.gy+'"'))+"</div>";
     });
+    html+='<div class="cat-height-handle" data-cat-height-handle="'+escapeHtml(cat.id)+'" data-cat-count="'+habits.length+'" role="slider" aria-label="Drag bottom edge to set '+escapeHtml(cat.label)+' height in rows" aria-valuemin="1" aria-valuemax="'+habits.length+'" aria-valuenow="'+shape.rows+'"></div>';
     html+='<div class="cat-width-handle" data-cat-width-handle="'+escapeHtml(cat.id)+'" data-cat-count="'+habits.length+'" role="slider" aria-label="Drag to set '+escapeHtml(cat.label)+' width 1 to '+squaresAcross()+' columns" aria-valuemin="1" aria-valuemax="'+squaresAcross()+'" aria-valuenow="'+shape.cols+'"></div>';
     return html+"</div>";
   }
