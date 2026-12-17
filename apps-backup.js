@@ -377,8 +377,14 @@
         range: ["7", "30", "90", "global"].indexOf(String(d.range)) >= 0 ? String(d.range) : "global",
       });
     });
+    var widgets = [];
+    (Array.isArray(raw.widgets) ? raw.widgets : []).forEach(function (id) {
+      id = String(id || "").slice(0, 40);
+      if (id && widgets.indexOf(id) < 0 && widgets.length < 20) widgets.push(id);
+    });
     return {
       plots: plots,
+      widgets: widgets,
       range: ranges[raw.range] ? raw.range : "30",
       layout: cleanBentoLayout(raw.layout, []),
       habitStyles: habitStyles,

@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v142 -->
+  <!-- build: habit-journal-v143 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3766,7 +3766,6 @@ body.layout-modern .bento-builder{background:var(--card)}
 .bento-field{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:.75rem}
 .bento-field>span{flex:0 0 92px;font-weight:700;color:var(--muted)}
 .bento-field input,.bento-field select{flex:1 1 auto;min-width:0;font:inherit;font-size:.8125rem;padding:4px 6px;border:1px solid var(--border);border-radius:4px;background:transparent;color:inherit}
-.group-colors{display:flex;flex-direction:column;gap:2px;margin:5px 0}
 .gc-head{font-size:.625rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .gc-row{display:flex;align-items:center;gap:6px;font-size:.8125rem}
 .gc-row>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -4039,6 +4038,22 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 .bento-add-picker{border:1px solid var(--border);border-radius:7px;padding:6px;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:5px}
 .bento-add-picker h3{width:100%;font-size:.85rem;margin:0}
 .bento-add-picker button{min-height:34px;font-weight:800}
+.bento-preview{border:1px solid var(--border);border-radius:7px;padding:4px;margin:5px 0}
+.bento-preview .gc-head{display:block;margin:0 0 2px}
+.widget-big{font-size:1.6rem;font-weight:900;line-height:1.1}
+.widget-sub{font-size:.68rem;color:var(--muted);line-height:1.35}
+.widget-form{display:flex;flex-wrap:wrap;gap:4px}
+.widget-form input,.widget-form select{flex:1 1 90px;min-width:0;font:inherit;font-size:.8rem;padding:6px;border:1px solid var(--border);border-radius:4px;background:transparent;color:inherit}
+.widget-form button{flex:1 1 100%;min-height:34px;font-weight:850;border:0;border-radius:4px;background:#ffd34d;color:#111827;cursor:pointer}
+.widget-quick{display:flex;flex-wrap:wrap;gap:4px}
+.widget-quick button{min-height:30px;padding:3px 8px!important;font-size:.72rem;font-weight:800;border:1px solid var(--border);border-radius:4px;background:transparent;color:inherit;cursor:pointer}
+.widget-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;font-size:.6rem;text-align:center}
+.widget-cal span{padding:3px 0;border-radius:3px;background:rgba(148,163,184,.14)}
+.widget-cal span.on{background:#ffd34d;color:#111827;font-weight:850}
+.widget-ring{display:flex;align-items:center;gap:8px}
+.habits-add-prominent{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0;padding:6px;border:2px solid #ffd34d;border-radius:7px}
+.habits-add-prominent input,.habits-add-prominent select{flex:1 1 100px;min-width:0;font:inherit;padding:8px;border:1px solid var(--border);border-radius:4px;background:transparent;color:inherit}
+.habits-add-prominent button{flex:1 1 100%;min-height:40px;font-size:1rem;font-weight:900;border:0;border-radius:4px;background:#ffd34d;color:#111827;cursor:pointer}
 .donut-wrap{display:flex;gap:8px;align-items:center;min-width:0}
 .donut-svg{width:92px;height:92px;flex:none}
 .donut-legend{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px;font-size:.68rem;font-weight:700}
@@ -4591,7 +4606,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v142 · Dec 16, 2026";
+  let habitJournalVersionText = "v143 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -10077,7 +10092,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       gridHtml+='<section class="today-cat-section cat-collapsed cat-collapsed-row" data-cat-section="'+
         escapeHtml(cat.id)+'"><button type="button" class="today-cat-toggle" data-today-cat-toggle="'+
         escapeHtml(cat.id)+'" aria-expanded="false" aria-label="Expand '+escapeHtml(cat.label)+'"><span class="today-cat-chip" data-cat-chip="'+escapeHtml(cat.id)+'" title="Tap to expand · press and hold to customize" style="background:'+accent+'">'+
-        escapeHtml(cat.label)+'</span></button></section>";
+        escapeHtml(cat.label)+"</span></button></section>";
     });
     const stripHtml = renderDailyStripHtml(parts, viewingToday);
     if (stripHtml) html += stripHtml;
@@ -10143,7 +10158,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
               yMin:numOrNull(sty.yMin), yMax:numOrNull(sty.yMax) } };
   }
   function sanitizeBento(raw) {
-    const out = { plots:[], range:"30", layout:{ order:[], width:{}, height:{}, hidden:[] }, habitStyles:{}, overlayV118:true, dailyCollapsed:false, last7Ids:null, donuts:[{id:"donut",title:"",source:"categories",habitIds:[],metric:"logged",range:"global"}] };
+    const out = { plots:[], range:"30", layout:{ order:[], width:{}, height:{}, hidden:[] }, habitStyles:{}, overlayV118:true, dailyCollapsed:false, last7Ids:null, widgets:[], donuts:[{id:"donut",title:"",source:"categories",habitIds:[],metric:"logged",range:"global"}] };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
     (Array.isArray(raw.plots) ? raw.plots : []).forEach(function (p) {
       const c = sanitizeBentoPlot(p); if (c && out.plots.length < 40) out.plots.push(c);
@@ -10184,6 +10199,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           ma30:clean.ma30, hideDaily:clean.hideDaily, style:clean.style };
       });
     out.dailyCollapsed = !!raw.dailyCollapsed;
+    if (Array.isArray(raw.widgets)) raw.widgets.forEach(function (id) {
+      id = String(id || "").slice(0,40);
+      if (id && out.widgets.indexOf(id) < 0 && out.widgets.length < 20) out.widgets.push(id);
+    });
     if (Array.isArray(raw.last7Ids)) {
       out.last7Ids = [];
       raw.last7Ids.forEach(function (id) { id=String(id||"").slice(0,80); if(id&&out.last7Ids.indexOf(id)<0&&out.last7Ids.length<80)out.last7Ids.push(id); });
@@ -10615,6 +10634,108 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
     return html + bentoArrangeActs("last7", 2, 1) + "</article>";
   }
+
+  const BENTO_WIDGETS = [
+    { id:"add-habit", label:"＋ Add a new habit", defW:2 },
+    { id:"best-streak", label:"Best streak", defW:1 },
+    { id:"today-ring", label:"Today progress", defW:1 },
+    { id:"steps-pace", label:"Steps / run-rate", defW:1 },
+    { id:"sleep-avg", label:"Sleep average", defW:1 },
+    { id:"category-donut", label:"Category donut", defW:2 },
+    { id:"quick-log", label:"Quick log", defW:2 },
+    { id:"calendar-mini", label:"Calendar mini", defW:1 },
+    { id:"goal-pace", label:"Goal pace", defW:1 }
+  ];
+  function widgetHabitByName(re) {
+    return bentoHabits().filter(function (h) { return re.test(h.name); })[0] || null;
+  }
+  function widgetCardHtml(id, parts) {
+    const def = BENTO_WIDGETS.filter(function (w) { return w.id === id; })[0];
+    if (!def) return "";
+    let body = "";
+    if (id === "add-habit") {
+      body = '<div class="widget-form"><input type="text" maxlength="40" placeholder="New habit name" data-widget-add-name="1" aria-label="New habit name">' +
+        '<select data-widget-add-cat="1" aria-label="Category">' + state.categories.map(function (c) {
+          return '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.label) + "</option>"; }).join("") + "</select>" +
+        '<select data-widget-add-type="1" aria-label="Type"><option value="yesno">Yes / No</option><option value="counter">Counter</option><option value="number">Number</option><option value="time">Time</option></select>' +
+        '<button type="button" data-widget-add-habit="1">＋ Add a new habit</button></div>';
+    } else if (id === "best-streak") {
+      let best = null;
+      bentoHabits().forEach(function (h) { const n = habitStreak(h); if (!best || n > best.n) best = { h:h, n:n }; });
+      body = best ? '<div class="widget-big">🔥 ' + best.n + 'd</div><div class="widget-sub">' + escapeHtml(best.h.name) + "</div>"
+        : '<div class="widget-sub">No habits yet</div>';
+    } else if (id === "today-ring") {
+      const hs = bentoHabits();
+      const done = hs.filter(function (h) { return isCellFilled(h, getCellValue(cellKey(h.id, parts.y, parts.m, parts.d))); }).length;
+      const pct = hs.length ? Math.round(done / hs.length * 100) : 0, C = 2 * Math.PI * 26;
+      body = '<div class="widget-ring"><svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Today ' + pct + '%">' +
+        '<circle cx="32" cy="32" r="26" fill="none" stroke="rgba(148,163,184,.3)" stroke-width="8"/>' +
+        '<circle cx="32" cy="32" r="26" fill="none" stroke="#ffd34d" stroke-width="8" stroke-linecap="round" stroke-dasharray="' +
+        (pct / 100 * C).toFixed(1) + " " + C.toFixed(1) + '" transform="rotate(-90 32 32)"/>' +
+        '<text x="32" y="37" text-anchor="middle" font-size="14" font-weight="900" fill="currentColor">' + pct + '%</text></svg>' +
+        '<div class="widget-sub">' + done + " of " + hs.length + " habits logged today</div></div>";
+    } else if (id === "steps-pace") {
+      const h = widgetHabitByName(/steps/i);
+      if (!h) body = '<div class="widget-sub">No Steps habit found</div>';
+      else {
+        const today = getCellValue(cellKey(h.id, parts.y, parts.m, parts.d)) || 0;
+        let sum = 0, n = 0;
+        for (let i = 0; i < 7; i++) { const d = new Date(parts.y, parts.m, parts.d - i);
+          const v = getCellValue(cellKey(h.id, d.getFullYear(), d.getMonth(), d.getDate()));
+          if (v != null && isFinite(v)) { sum += v; n++; } }
+        let ySum = 0, yN = 0; const jan1 = new Date(parts.y, 0, 1);
+        const doy = Math.floor((new Date(parts.y, parts.m, parts.d) - jan1) / 86400000) + 1;
+        for (let i = 0; i < doy; i++) { const d = new Date(parts.y, 0, 1 + i);
+          const v = getCellValue(cellKey(h.id, d.getFullYear(), d.getMonth(), d.getDate()));
+          if (v != null && isFinite(v)) { ySum += v; yN++; } }
+        const daysLeft = Math.max(0, (new Date(parts.y, 11, 31) - new Date(parts.y, parts.m, parts.d)) / 86400000);
+        const need = daysLeft > 0 ? Math.max(0, Math.ceil((30000 * 365 - ySum) / daysLeft)) : 0;
+        body = '<div class="widget-big">' + escapeHtml(bentoFmt(today)) + '</div><div class="widget-sub">today · 7d avg ' +
+          escapeHtml(bentoFmt(n ? sum / n : 0)) + "<br>year avg " + escapeHtml(bentoFmt(yN ? ySum / yN : 0)) +
+          " · need " + escapeHtml(bentoFmt(need)) + "/day for 30k avg</div>";
+      }
+    } else if (id === "sleep-avg") {
+      const h = widgetHabitByName(/sleep.*(length|duration)|sleep$/i) || bentoHabits().filter(function (x) { return x.type === "time"; })[0];
+      if (!h) body = '<div class="widget-sub">No sleep/time habit found</div>';
+      else {
+        let sum = 0, n = 0;
+        for (let i = 0; i < 7; i++) { const d = new Date(parts.y, parts.m, parts.d - i);
+          const v = getCellValue(cellKey(h.id, d.getFullYear(), d.getMonth(), d.getDate()));
+          if (v != null && isFinite(v) && v > 0) { sum += v; n++; } }
+        const avgH = n ? (h.type === "time" ? sum / n / 3600 : sum / n) : 0;
+        body = '<div class="widget-big">' + avgH.toFixed(1) + 'h</div><div class="widget-sub">' + escapeHtml(h.name) +
+          " · last " + n + " logged night(s)</div>";
+      }
+    } else if (id === "category-donut") {
+      body = bentoDonutCardHtml({ id:"widget-donut", title:"", source:"categories", habitIds:[], metric:"logged", range:"global" })
+        .replace(/^<article[^>]*>/, "").replace(/<\/article>$/, "");
+    } else if (id === "quick-log") {
+      body = '<div class="widget-quick">' + bentoHabits().slice(0, 10).map(function (h) {
+        const v = getCellValue(cellKey(h.id, parts.y, parts.m, parts.d));
+        return '<button type="button" data-widget-quick="' + escapeHtml(h.id) + '">' +
+          (isCellFilled(h, v) ? "✓ " : "＋ ") + escapeHtml(h.name) + "</button>"; }).join("") + "</div>";
+    } else if (id === "calendar-mini") {
+      const dim = new Date(parts.y, parts.m + 1, 0).getDate(), first = new Date(parts.y, parts.m, 1).getDay();
+      let cells = "";
+      for (let i = 0; i < first; i++) cells += "<span></span>";
+      for (let d = 1; d <= dim; d++) {
+        const any = bentoHabits().some(function (h) { return isCellFilled(h, getCellValue(cellKey(h.id, parts.y, parts.m, d))); });
+        cells += '<span class="' + (any ? "on" : "") + '">' + d + "</span>";
+      }
+      body = '<div class="widget-cal">' + cells + '</div><div class="widget-sub">days with anything logged</div>';
+    } else if (id === "goal-pace") {
+      const rows = bentoHabits().filter(function (h) { return h.goal > 0; }).slice(0, 5).map(function (h) {
+        const v = getCellValue(cellKey(h.id, parts.y, parts.m, parts.d)) || 0;
+        const pct = Math.min(100, Math.round(v / h.goal * 100));
+        return '<div class="widget-sub"><b>' + escapeHtml(h.name) + "</b> " + escapeHtml(bentoFmt(v)) + " / " +
+          escapeHtml(bentoFmt(h.goal)) + " · " + pct + "%</div>";
+      });
+      body = rows.length ? rows.join("") : '<div class="widget-sub">Set a goal in a habit’s settings</div>';
+    }
+    return '<article class="bento-card" data-card="widget:' + escapeHtml(id) + '">' +
+      '<div class="bento-card-head"><h3>' + escapeHtml(def.label) + "</h3></div>" + body +
+      bentoArrangeActs("widget:" + id, def.defW, 1) + "</article>";
+  }
   function renderBento() {
     const root = document.getElementById("panelBento");
     if (!root) return;
@@ -10635,6 +10756,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         '<button type="button" data-bento-add-card="donut">◐ Donut · category share</button>' +
         '<button type="button" data-bento-add-card="last7">🔥 Last 7 days streaks</button>' +
         '<button type="button" data-bento-add-donut="1">◐ ＋ New donut</button>' +
+        BENTO_WIDGETS.map(function (w) {
+          const on = (b.widgets || []).indexOf(w.id) >= 0;
+          return '<button type="button" data-bento-add-widget="' + w.id + '" aria-pressed="' + on + '">' +
+            (on ? "✓ " : "＋ ") + escapeHtml(w.label) + "</button>";
+        }).join("") +
         bentoHabits().filter(function (h) { return hiddenNow.indexOf("habit:" + h.id) >= 0; }).map(function (h) {
           return '<button type="button" data-bento-add-card="habit:' + escapeHtml(h.id) + '">+ ' + escapeHtml(h.name) + "</button>";
         }).join("") +
@@ -10645,6 +10771,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       cards.push({ id:cfg.id, label:"Donut", defW:2, defH:1, make:function () { return bentoDonutCardHtml(cfg); } });
     });
     cards.push({ id:"last7", label:"Last 7 days", defW:2, defH:1, make:function () { return bentoLast7CardHtml(parts); } });
+    (b.widgets || []).forEach(function (wid) {
+      const def = BENTO_WIDGETS.filter(function (w) { return w.id === wid; })[0];
+      if (!def) return;
+      cards.push({ id:"widget:" + wid, label:def.label, defW:def.defW, defH:1,
+        make:function () { return widgetCardHtml(wid, parts); } });
+    });
     b.plots.filter(function (p) { return p.pinned; }).forEach(function (p) {
       cards.push({ id:"plot:" + p.id, label:p.name, defW:1, defH:1, make:function () {
         return '<article class="bento-card" data-card="plot:' + escapeHtml(p.id) + '">' +
@@ -10722,12 +10854,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       [["avg","Average"],["pct","% done"]].map(function (c) { return opt(c[0], c[1], d.agg); }).join("") + "</select></label>";
     html += '<label class="bento-field"><span>Whole category</span><select name="categoryId">' + opt("", "Pick habits below", d.categoryId) +
       state.categories.map(function (c) { return opt(c.id, c.label, d.categoryId); }).join("") + "</select></label>";
-    html += '<div class="group-colors"><span class="gc-head">Group colors</span>' + state.categories.map(function (c) {
-      const col = categoryAccentColor(c.id);
-      return '<label class="gc-row"><i class="bento-dot" style="background:' + col + '"></i><span>' + escapeHtml(c.label) + "</span>" +
-        '<input type="color" value="' + col + '" data-bento-group-color="' + escapeHtml(c.id) + '" aria-label="' + escapeHtml(c.label) + ' group color">' +
-        '<input type="text" value="' + col + '" data-bento-group-hex="' + escapeHtml(c.id) + '" maxlength="7" spellcheck="false" aria-label="' + escapeHtml(c.label) + ' group hex"></label>';
-    }).join("") + "</div>";
+    html += '<div class="bento-preview"><span class="gc-head">Preview</span><div id="bentoPreview">' +
+      bentoChartHtml(sanitizeBentoPlot(Object.assign({}, d, { id:"draft" })) || d, false) + "</div></div>";
     html += '<div class="bento-checks">' + bentoHabits().map(function (h) {
       const on = d.categoryId ? h.category === d.categoryId : d.habitIds.indexOf(h.id) >= 0;
       return '<label class="bento-check"><input type="checkbox" name="habit" value="' + escapeHtml(h.id) + '" data-cat="' + escapeHtml(h.category) + '"' + (on ? " checked" : "") +
@@ -10740,7 +10868,6 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '<label><input type="checkbox" name="hideDaily"' + (d.hideDaily ? " checked" : "") + "> Hide daily</label>" +
       '<label>Scale <select name="scale">' + [["auto","Auto"],["raw","Raw"],["pct","% of high"]].map(function (c) { return opt(c[0], c[1], d.scale); }).join("") + "</select></label>" +
       '<label><input type="checkbox" name="stacked"' + (d.stacked ? " checked" : "") + "> Stacked</label></div>";
-    html += '<div id="bentoPreview">' + bentoChartHtml(sanitizeBentoPlot(Object.assign({}, d, { id:"draft" })) || d, false) + "</div>";
     html += '<div class="bento-form-acts"><button type="button" class="bento-pin-btn" data-bento-save-pin="1">📌 Save &amp; pin to Bento</button>' +
       '<button type="submit">Save only</button><button type="button" data-bento-builder-close="1">Close</button></div></form>';
     return html;
@@ -10999,6 +11126,42 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         toast("Added to Bento");
       };
     });
+    root.querySelectorAll("[data-bento-add-widget]").forEach(function (btn) {
+      btn.onclick = function () {
+        const id = btn.getAttribute("data-bento-add-widget"), b = bento();
+        b.widgets = Array.isArray(b.widgets) ? b.widgets : [];
+        if (b.widgets.indexOf(id) >= 0) { b.widgets = b.widgets.filter(function (x) { return x !== id; }); toast("Widget removed"); }
+        else {
+          b.widgets.push(id);
+          b.layout.hidden = b.layout.hidden.filter(function (x) { return x !== "widget:" + id; });
+          b.layout.order = ["widget:" + id].concat(b.layout.order.filter(function (x) { return x !== "widget:" + id; }));
+          toast("Widget added to Bento");
+        }
+        save(); renderBento();
+      };
+    });
+    root.querySelectorAll("[data-widget-add-habit]").forEach(function (btn) {
+      btn.onclick = function () {
+        const card = btn.closest(".bento-card");
+        const name = card && card.querySelector("[data-widget-add-name]");
+        if (!name || !name.value.trim()) { toast("Enter a habit name"); if (name) name.focus(); return; }
+        const cat = card.querySelector("[data-widget-add-cat]"), type = card.querySelector("[data-widget-add-type]");
+        if (addHabitToState(name.value, cat ? cat.value : "general", 1, type ? type.value : "yesno", "")) {
+          toast("Added " + name.value.trim()); renderBento();
+        }
+      };
+    });
+    root.querySelectorAll("[data-widget-quick]").forEach(function (btn) {
+      btn.onclick = function () {
+        const h = state.habits.filter(function (x) { return x.id === btn.getAttribute("data-widget-quick"); })[0];
+        if (!h) return;
+        const parts = getTodayDateParts(), key = cellKey(h.id, parts.y, parts.m, parts.d);
+        const v = getCellValue(key);
+        if (h.type === "yesno") state.cells[key] = v >= 1 ? 0 : 1;
+        else state.cells[key] = (typeof v === "number" && isFinite(v) ? v : 0) + (h.step || 1);
+        save(); renderBento();
+      };
+    });
     root.querySelectorAll("[data-donut-edit]").forEach(function (btn) {
       btn.onclick = function () { const id=btn.getAttribute("data-donut-edit"); bentoDonutEditId = bentoDonutEditId===id?"":id; renderBento(); };
     });
@@ -11077,20 +11240,6 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         bentoReadDraft();
         const prev = document.getElementById("bentoPreview");
         if (prev) { prev.innerHTML = bentoChartHtml(sanitizeBentoPlot(Object.assign({}, bentoDraft, { id:"draft" })), false); bindBentoPanel(prev); }
-      });
-      form.querySelectorAll("[data-bento-group-color],[data-bento-group-hex]").forEach(function (inp) {
-        inp.addEventListener("input", function () {
-          const id = inp.getAttribute("data-bento-group-color") || inp.getAttribute("data-bento-group-hex");
-          const hex = normalizeHexColor(inp.value);
-          if (!hex) return;
-          setCategoryAccentColor(id, hex);
-          save();
-          const row = inp.closest(".gc-row");
-          if (row) row.querySelectorAll("input").forEach(function (x) { if (x !== inp) x.value = hex; });
-          bentoReadDraft();
-          const prev = document.getElementById("bentoPreview");
-          if (prev) { prev.innerHTML = bentoChartHtml(sanitizeBentoPlot(Object.assign({}, bentoDraft, { id:"draft" })), false); bindBentoPanel(prev); }
-        });
       });
     }
     root.querySelectorAll("[data-bento-expand]").forEach(function (btn) {
@@ -15185,6 +15334,13 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     if (moveHabitInCategory(e.detail && e.detail.id, (e.detail && e.detail.dir) || 1)) render();
     restoreHabitsScroll(y);
   });
+  document.addEventListener("hj-add-habit", function (e) {
+    const d = e.detail || {};
+    if (!String(d.name || "").trim()) { toast("Enter a habit name"); return; }
+    if (addHabitToState(d.name, d.category || "general", 1, d.type || "yesno", "")) {
+      toast("Added " + String(d.name).trim()); render();
+    }
+  });
   document.addEventListener("hj-set-step", function (e) {
     const habit = state.habits.find(function (h) { return h.id === (e.detail && e.detail.id); });
     if (!habit) return;
@@ -15292,8 +15448,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   var old=panel.querySelector("#habitsBase"); if(old)old.remove();
   var s=load(); if(!s||!s.habits)return;
   var wrap=document.createElement("div"); wrap.id="habitsBase";
-  wrap.innerHTML='<div style="display:flex;gap:4px;margin:4px 0"><button data-mode="habits" style="flex:1;padding:6px;border-radius:4px;font-weight:800">Habits</button><button data-mode="logs" style="flex:1;padding:6px;border-radius:4px;font-weight:800">Logs</button></div><div id="habitsBaseList"></div>';
+  var catOpts=(s.categories||[]).map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.label)+'</option>'}).join("");
+  wrap.innerHTML='<div class="habits-add-prominent"><input type="text" maxlength="40" placeholder="New habit name" data-habits-add-name aria-label="New habit name"><select data-habits-add-cat aria-label="Category">'+catOpts+'</select><select data-habits-add-type aria-label="Type"><option value="yesno">Yes / No</option><option value="counter">Counter</option><option value="number">Number</option><option value="time">Time</option></select><button type="button" data-habits-add-btn>＋ Add habit</button></div><div style="display:flex;gap:4px;margin:4px 0"><button data-mode="habits" style="flex:1;padding:6px;border-radius:4px;font-weight:800">Habits</button><button data-mode="logs" style="flex:1;padding:6px;border-radius:4px;font-weight:800">Logs</button></div><div id="habitsBaseList"></div>';
   panel.prepend(wrap);
+  var addBtn=wrap.querySelector("[data-habits-add-btn]");
+  if(addBtn)addBtn.onclick=function(){var n=wrap.querySelector("[data-habits-add-name]"),c=wrap.querySelector("[data-habits-add-cat]"),t=wrap.querySelector("[data-habits-add-type]");document.dispatchEvent(new CustomEvent("hj-add-habit",{detail:{name:n?n.value:"",category:c?c.value:"general",type:t?t.value:"yesno"}}));};
   wrap.querySelectorAll("[data-mode]").forEach(function(b){b.style.background=b.dataset.mode===mode?"#8b7cf6":"#1f2937";b.style.color=b.dataset.mode===mode?"#111":"#e5e7eb";b.onclick=function(){mode=b.dataset.mode;localStorage.setItem("habit-habits-mode",mode);apply(panel)};});
   var list=wrap.querySelector("#habitsBaseList");
   if(mode!=="habits"){list.innerHTML="";return;}
