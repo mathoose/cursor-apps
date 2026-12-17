@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v144 -->
+  <!-- build: habit-journal-v145 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4020,6 +4020,24 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 .yg-day .yg-num{font-size:.78rem;font-weight:850;line-height:1}
 .yg-day .yg-val{font-size:.62rem;font-weight:800;line-height:1;align-self:center;max-width:100%;overflow:hidden;white-space:nowrap}
 .gh-detail .year-fs-mode-bar{position:sticky;bottom:0;margin-top:6px;padding:4px 0 calc(4px + var(--safe-bottom,0px));background:var(--card,#171a26);z-index:3}
+/* v145: year grid Months | Weekdays toggle; Weekdays = 7 columns Sun-Sat,
+   Jan 1 in its actual weekday column, days flow left-right, weeks down */
+.yg-layout-bar{display:flex;gap:4px;align-items:center;margin:4px 0}
+.yg-layout-bar .mode-btn{flex:1;min-height:30px;font-weight:800}
+.yg-layout-bar .mode-btn.on{background:var(--accent,#7c6cff);color:#fff}
+.bento-year-head{display:flex;gap:6px;align-items:center}
+.bento-year-head h4{flex:1;min-width:0}
+.bento-year-head .yg-layout-bar{flex:0 0 168px;margin:0}
+.yg-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;width:100%}
+.yg-wd-head{font-size:.62rem;text-align:center;opacity:.7;font-weight:800;padding:2px 0}
+.yg-wd-blank{aspect-ratio:.82;background:transparent!important;box-shadow:none!important;pointer-events:none}
+.yg-wd-cell{position:relative}
+.yg-wd-cell.is-month-start{box-shadow:inset 0 0 0 1.5px rgba(167,139,250,.85)}
+.yg-wd-cell.is-today{outline:2.5px solid #f59e0b;outline-offset:-2.5px}
+.yg-month-marker{font-size:.52rem;font-weight:900;text-transform:uppercase;letter-spacing:.04em;line-height:1;opacity:.95}
+.bento-year .yg-wd-cell{aspect-ratio:.82;border-radius:4px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:3px!important;color:inherit;font:inherit;text-align:left}
+.bento-year .yg-wd-cell .yg-num{font-size:.68rem;font-weight:850;line-height:1}
+.bento-year .yg-wd-cell .yg-val{font-size:.58rem;font-weight:800;line-height:1;align-self:center;max-width:100%;overflow:hidden;white-space:nowrap}
 
 /* v122 Calendar modes, Build tab, Bento donut/last7/quick-add */
 .cal-bar{display:flex;gap:4px;align-items:center;margin:2px 0 6px}
@@ -4617,7 +4635,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v144 · Dec 17, 2026";
+  let habitJournalVersionText = "v145 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -5148,6 +5166,14 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   let yearFullscreenHabitId = null;
   let yearFsView = "grid"; let yearFsMonth = null; let yearFsScope = "year";
   let calMode = "month"; let calHabitId = ""; let calZoomMonth = null; let bentoAddOpen = false;
+  // v145: year-grid layout toggle Months | Weekdays, persisted on phone
+  const YEAR_GRID_LAYOUT_KEY = "habit-journal-year-grid-layout";
+  let yearGridLayout = "months";
+  try { const ygl = localStorage.getItem(YEAR_GRID_LAYOUT_KEY); if (ygl === "weekdays" || ygl === "months") yearGridLayout = ygl; } catch (e) {}
+  function setYearGridLayout(v) {
+    yearGridLayout = v === "weekdays" ? "weekdays" : "months";
+    try { localStorage.setItem(YEAR_GRID_LAYOUT_KEY, yearGridLayout); } catch (e) {}
+  }
   let habitEditId = null;
   let habitsCatPanelOpen = false;
   let pendingImport = null;
@@ -8247,6 +8273,41 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       ' style="'+cellHeatStyle(habit,value,year,m,d)+'" aria-label="'+escapeHtml(habit.name)+" "+MONTHS_FULL[m]+" "+d+
       (excluded?": skip":value!=null?": "+escapeHtml(cellValueLabel(habit,value)):"")+'">'+(inner||"")+"</button>";
   }
+  // v145: pure weekday layout — blanks before Jan 1 so it lands in its
+  // actual Sun-Sat column, then every day of the year in order, trailing
+  // blanks completing the last week row.
+  function yearWeekdayCells(year){
+    const cells=[];
+    const off=weekdayIndex(year,0,1);
+    for(let i=0;i<off;i++)cells.push({blank:true});
+    for(let m=0;m<12;m++){
+      const dim=daysInMonth(year,m);
+      for(let d=1;d<=dim;d++)cells.push({m:m,d:d,dow:weekdayIndex(year,m,d),monthStart:d===1});
+    }
+    while(cells.length%7!==0)cells.push({blank:true});
+    return cells;
+  }
+  function yearGridToggleHtml(){
+    return '<div class="yg-layout-bar" role="tablist" aria-label="Year grid layout">' +
+      [["months","Months"],["weekdays","Weekdays"]].map(function (o) {
+        return '<button type="button" class="mode-btn' + (yearGridLayout === o[0] ? " on" : "") +
+          '" data-yg-layout="' + o[0] + '" aria-pressed="' + (yearGridLayout === o[0]) + '">' + o[1] + "</button>";
+      }).join("") + "</div>";
+  }
+  // 7 columns Sun-Sat; cellFn(m,d,innerHtml,isMonthStart) renders a tappable day
+  function buildYearWeekdaysHtml(habit,year,cellFn){
+    let html='<div class="yg-weekdays" role="grid" aria-label="'+escapeHtml(habit.name)+" "+year+' weekdays grid">';
+    ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(function(w){html+='<span class="yg-wd-head">'+w+"</span>";});
+    yearWeekdayCells(year).forEach(function(c){
+      if(c.blank){html+='<span class="yg-wd-blank" aria-hidden="true"></span>';return;}
+      const v=getCellValue(cellKey(habit.id,year,c.m,c.d));
+      const inner='<span class="yg-num">'+c.d+'</span>'+
+        (c.monthStart?'<span class="yg-month-marker">'+MONTHS[c.m]+"</span>":"")+
+        '<span class="yg-val">'+(v!=null?escapeHtml(cellValueLabel(habit,v)):"")+"</span>";
+      html+=cellFn(c.m,c.d,inner,c.monthStart);
+    });
+    return html+"</div>";
+  }
   function buildYearGridHtml(habit){
     let html='<div class="yg-grid" role="grid" aria-label="'+escapeHtml(habit.name)+' '+state.year+' yearly grid">';
     html+='<span class="yg-dhead"></span>';
@@ -11063,8 +11124,18 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
               (d.daysAgo === 0 ? "today" : d.daysAgo === 1 ? "1d ago" : d.daysAgo + "d ago") + "</td></tr>";
           }).join("") + "</tbody></table>";
       }
-      html += '<div class="bento-year"><h4>' + year + " · " + escapeHtml(h.name) + "</h4>";
-      for (let m = 0; m < 12; m++) {
+      html += '<div class="bento-year"><div class="bento-year-head"><h4>' + year + " · " + escapeHtml(h.name) + "</h4>" + yearGridToggleHtml() + "</div>";
+      if (yearGridLayout === "weekdays") {
+        html += buildYearWeekdaysHtml(h, year, function (m, d, inner, monthStart) {
+          const raw = getCellValue(cellKey(h.id, year, m, d));
+          const isToday = year === today.getFullYear() && m === today.getMonth() && d === today.getDate();
+          return '<button type="button" class="bento-year-cell yg-wd-cell cell-' + cellStateKind(h, raw, year, m, d) +
+            (monthStart ? " is-month-start" : "") + (isToday ? " is-today" : "") +
+            '" style="' + cellHeatStyle(h, raw, year, m, d) +
+            '" data-bento-year-cell="' + escapeHtml(h.id) + "|" + year + "|" + m + "|" + d +
+            '" aria-label="' + escapeHtml(h.name + " " + months[m] + " " + d) + '">' + inner + "</button>";
+        });
+      } else for (let m = 0; m < 12; m++) {
         html += '<div class="bento-year-row"><span>' + months[m] + "</span>";
         const dim = daysInMonth(year, m);
         for (let d = 1; d <= 31; d++) {
@@ -11449,6 +11520,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         paintBentoExpand();
       };
     });
+    root.querySelectorAll("[data-yg-layout]").forEach(function (btn) {
+      btn.onclick = function () { setYearGridLayout(btn.getAttribute("data-yg-layout")); paintBentoExpand(); };
+    });
     root.querySelectorAll("[data-bento-year-cell]").forEach(function (btn) {
       btn.onclick = function () {
         const parts = btn.getAttribute("data-bento-year-cell").split("|");
@@ -11574,6 +11648,9 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     });
     const sel = root.querySelector("[data-cal-habit]");
     if (sel) sel.onchange = function () { calHabitId = sel.value; renderMonth(); };
+    root.querySelectorAll("[data-yg-layout]").forEach(function (btn) {
+      btn.onclick = function () { setYearGridLayout(btn.getAttribute("data-yg-layout")); renderMonth(); };
+    });
     root.querySelectorAll("[data-yg-month]").forEach(function (btn) {
       btn.onclick = function () { calZoomMonth = parseInt(btn.getAttribute("data-yg-month"), 10); renderMonth(); };
     });
@@ -11596,7 +11673,14 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       }).join("") + '</select><span class="cal-streak">🔥 ' + habitStreak(habit) + "d</span>" +
       '<span class="cal-streak">' + state.year + "</span></div>";
     html += renderYearHeatLegendHtml(habit);
-    if (calMode === "year") html += buildYearGridHtml(habit);
+    if (calMode === "year") {
+      html += yearGridToggleHtml();
+      html += yearGridLayout === "weekdays"
+        ? buildYearWeekdaysHtml(habit, state.year, function (m, d, inner, monthStart) {
+            return ygCellHtml(habit, m, d, "yg-day yg-wd-cell" + (monthStart ? " is-month-start" : ""), inner);
+          })
+        : buildYearGridHtml(habit);
+    }
     else if (calZoomMonth != null) html += buildYearMonthZoomHtml(habit, calZoomMonth);
     else html += buildYearMonthsHtml(habit);
     html += renderVersionFooterHtml();

@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Habit Journal v145: year grid Months | Weekdays toggle",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v145",
+      "summary": "Calendar/year grids get a Months | Weekdays toggle in the expanded habit view and Calendar Year view, persisted on the phone. Weekdays is 7 columns Sun-Sat with Sunday top-left: Jan 1 sits in its actual weekday column (blanks before it), days flow left-right with weeks going down, month markers on each 1st, today outlined, cells tappable.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "svg:habit-journal"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Habit Journal v144: Daily labels match, hidden daily to back, no Morning/Night",
       "project": "habit-journal",
       "tags": [
