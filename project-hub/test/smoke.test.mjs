@@ -3,7 +3,7 @@ const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const feed=JSON.parse(fs.readFileSync(new URL('../feed.json',import.meta.url),'utf8'));
 assert(!html.includes('text-overflow:ellipsis'),'no ellipsis truncation');
 assert(html.includes('flex-wrap:nowrap;overflow-x:auto'),'filters one scroll row');
-assert(html.includes('v5 · Dec 15, 2026'));
+assert(html.includes('v7 · Dec 17, 2026'));
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const els={}; const mk=()=>({innerHTML:'',textContent:'',value:'',querySelectorAll:()=>[],focus(){},setSelectionRange(){}});
 const sandbox={console,location:{hash:''},localStorage:{getItem:k=>k==='cursor-apps-launcher-meta-v1'?JSON.stringify({lastExportedAt:new Date().toISOString()}):null},
@@ -13,6 +13,13 @@ vm.createContext(sandbox); vm.runInContext(script,sandbox);
 await new Promise(r=>setTimeout(r,30));
 const list=els.list.innerHTML, filt=els.filters.innerHTML;
 assert(list.includes(feed.entries[1].summary),'full summary, not truncated');
+assert(list.includes('<details class="fold"><summary>'),'each row is a closed title');
+assert(!list.includes('class="fold" open'),'the feed opens collapsed');
+assert((list.match(/<details class="fold">/g)||[]).length===feed.entries.length,'every entry is one row');
+const newest=feed.entries.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];
+const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const dp=newest.date.split('-');
+assert(list.includes(newest.title)&&list.includes(months[+dp[1]-1]+' '+ +dp[2]),'title and date of change');
 assert(list.includes('href="../project-hub/"')&&list.includes('href="../project-hub/#export"'),'open+export links');
 assert(list.includes('href="../habit-journal/#export"'),'habit export link');
 assert(list.includes('Last export'),'per-card export status');
@@ -29,4 +36,4 @@ const sb2={console,URL,fetch:()=>Promise.resolve({ok:false}),getComputedStyle:()
 sb2.window=sb2; sb2.window.addEventListener=()=>{}; sb2.window.location=sb2.location;
 vm.createContext(sb2); vm.runInContext(shell,sb2); domReady();
 assert(downloaded===1,'#export downloads backup once');
-console.log('project-hub v5 smoke OK');
+console.log('project-hub v7 smoke OK');

@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Project Hub v7: feed opens collapsed to the title and the date",
+      "project": "project-hub",
+      "tags": [
+        "app",
+        "project-hub"
+      ],
+      "status": "v7",
+      "summary": "The feed opens as a list of titles and the date each one changed. Tap a title for the summary, the tags, and the Open and Export links. The filters, the project list, and search stay where they are.",
+      "link": "https://mathoose.github.io/cursor-apps/project-hub/",
+      "icon": "svg:project-hub"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Habit Journal v147: Daily labels match bottom pill, open daily first on open",
       "project": "habit-journal",
       "tags": [

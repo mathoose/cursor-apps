@@ -8,7 +8,7 @@ c("filters all/apps/3d",h.includes("'All'")&&h.includes("'Apps'")&&h.includes("'
 c("project tag chips",h.includes("data-tag")&&h.includes("tagFilter"));
 c("tags rendered",h.includes('class="tag')&&h.includes("3d-print"));
 c("compact rows",h.includes("padding:4px 6px"));
-c("version v4",h.includes("v4 · Dec 13, 2026"));
+c("version v7",h.includes("v7 · Dec 17, 2026"));
 c("feed entries",feed.entries.length>=16);
 c("entry shape",feed.entries.every(e=>e.date&&e.title&&e.project&&Array.isArray(e.tags)&&e.status&&e.summary&&"link"in e&&"icon"in e));
 c("print entries tagged",feed.entries.filter(e=>e.tags.includes("3d-print")).length>=7);
