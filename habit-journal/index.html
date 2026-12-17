@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v141 -->
+  <!-- build: habit-journal-v142 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4591,7 +4591,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v141 · Dec 16, 2026";
+  let habitJournalVersionText = "v142 · Dec 16, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9826,7 +9826,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '" aria-expanded="true" aria-label="Collapse '+escapeHtml(cat.label)+'">'+
       '<span class="today-cat-chip" data-cat-chip="'+escapeHtml(cat.id)+
       '" title="Tap to collapse · press and hold to customize" style="background:'+cst.accent+'">'+escapeHtml(cat.label)+'</span>'+
-      '<span class="daily-cat-count">'+logged+"/"+total+"</span></button></div>";
+      "</button></div>";
     shape.cells.forEach(function(c){
       const blank=viewingToday&&isTodayDismissed(c.habit.id);
       html+='<div class="grid-tile-pos" style="position:absolute;left:calc('+c.x+'*var(--pitch-x) + 9px);top:calc('+c.y+'*var(--pitch-y) + '+(HEAD_BAND_PX+2)+'px)">'+
@@ -9941,7 +9941,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       ' * var(--pitch-x))">' +
       catOutlineSvg(bubbleCells(effCols,effCols),effCols,1,cst,"d-"+cat.id) +
       '<div class="daily-cat-head"' + (mode === "grid" ? ' data-cat-drag="' + escapeHtml(cat.id) + '"' : "") + ">" +
-      head + '<span class="daily-cat-count">' + logged + "/" + total + "</span></div>" +
+      head + "</div>" +
       '<div class="daily-cat-tiles' + (mode === "grid" ? " grid-cat-tiles" : "") + '"' +
       (mode === "grid" ? ' style="grid-template-columns:repeat(' + cols + ',var(--tile-unit))"' : "") + ">";
     shownHabits.forEach(function (habit) {
@@ -10050,6 +10050,10 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
           hidden: !!(viewingToday && isTodayDismissed(it.id)) };
       }).filter(function(c){ return c.habit; });
       if (!allCells.length) return;
+      // v142: a category with no open habits disappears entirely; it
+      // returns only when an item is unhidden from the Hidden dropdown.
+      // Arrange still shows the full footprint so it can be organized.
+      if (viewingToday && !todayArrangeMode && allCells.every(function(c){return c.hidden;})) return;
       let shape;
       if (viewingToday && !todayArrangeMode) {
         const contracted=contractCatCells(allCells);
@@ -10068,11 +10072,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       '" data-arrange-scope="' + todayArrangeScope + '" style="height:calc(' + maxY + '*var(--pitch-y))">' +
       bubblesHtml + "</div>";
     collapsedCats.forEach(function(cat){
+      if (viewingToday && !todayArrangeMode && cat.habits.every(function(h){return isTodayDismissed(h.id);})) return;
       const accent=(catStyles[String(cat.id).toLowerCase()]||{}).accent||categoryAccentColor(cat.id);
       gridHtml+='<section class="today-cat-section cat-collapsed cat-collapsed-row" data-cat-section="'+
         escapeHtml(cat.id)+'"><button type="button" class="today-cat-toggle" data-today-cat-toggle="'+
         escapeHtml(cat.id)+'" aria-expanded="false" aria-label="Expand '+escapeHtml(cat.label)+'"><span class="today-cat-chip" data-cat-chip="'+escapeHtml(cat.id)+'" title="Tap to expand · press and hold to customize" style="background:'+accent+'">'+
-        escapeHtml(cat.label)+'</span><span class="today-cat-count">'+cat.habits.length+" habits</span></button></section>";
+        escapeHtml(cat.label)+'</span></button></section>";
     });
     const stripHtml = renderDailyStripHtml(parts, viewingToday);
     if (stripHtml) html += stripHtml;
