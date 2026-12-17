@@ -13,7 +13,7 @@ assert.doesNotMatch(html, /panel-drawer|data-tab="drawer"|drawer-ui\.js/, "no dr
 assert.match(tabs, /mathoose-modeler\/drawer\.html/, "#drawer redirects to Modeler builder");
 // Queue lives on Live first screen
 assert.match(html, /id="live-queue"/);
-assert.ok(html.indexOf('id="live-queue"') < html.indexOf('id="cards"'), "queue before updates/cards");
+assert.ok(html.indexOf('id="cards"') < html.indexOf('id="live-queue"'), "v28: Now cards before overnight/up-next");
 assert.match(ready, /paintLiveQueue/); assert.match(ready, /Printing now/); assert.match(ready, /Up next/);
 assert.match(ready, /data-live-start/); assert.match(ready, /data-live-printed/);
 // One filter row in Files; dedupe plate-linked rows; queue buttons P1P/U1 only

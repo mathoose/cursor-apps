@@ -134,19 +134,34 @@
         " " + swatches(colors) + "</p></div></article>";
     }).join("");
   }
-  function jobHtml(job, loaded) {
+  function jobHtml(job, loaded, printer) {
     var row = job.catalog_id != null ? rowById(job.catalog_id) : null;
     var need = C.neededColors(row && row.filament);
     var missing = C.mismatch(need, loaded);
     var flag = missing.length ? '<p class="qmismatch">Needs a color that is not loaded</p>' : "";
     var title = job.title || (row && (row.title || row.file_name)) || job.file_name || "Print";
-    return '<article class="qrow"><div class="qthumbwrap">' + thumb(row || { title: title, image_url: "" }) + '</div><div class="qcopy"><h3>' + esc(title) + '</h3>' +
-      '<p class="qmeta">' + esc(job.status === "printing" ? "Printing" : "Queued") + " " + swatches(need) + "</p>" + flag + "</div></article>";
+    var online = !job.local;
+    var queued = job.status === "queued";
+    var attrs = queued ? (online
+      ? ' data-oq-row="' + esc(job.id) + '" data-oq-target="' + esc(printer) + '"'
+      : ' data-q-row="' + esc(job.catalog_id) + '" data-q-target="' + esc(printer) + '"') : "";
+    var handle = queued
+      ? '<button type="button" class="live-q-handle qhandle" ' + (online ? 'data-oq-drag="' + esc(job.id) + '"' : 'data-q-drag="' + esc(job.catalog_id) + '"') + ' aria-label="Hold and drag to reorder" title="Hold and drag to reorder">⠿</button>'
+      : '<span class="live-q-handle locked qhandle" title="Printing — locked">🔒</span>';
+    var btns = queued ? '<span class="qbtns">' +
+      '<button type="button" class="live-q-btn ghost" ' + (online ? 'data-oq-up="' + esc(job.id) + '"' : 'data-q-up="' + esc(job.catalog_id) + '"') + ' aria-label="Move up">↑</button>' +
+      '<button type="button" class="live-q-btn ghost" ' + (online ? 'data-oq-down="' + esc(job.id) + '"' : 'data-q-down="' + esc(job.catalog_id) + '"') + ' aria-label="Move down">↓</button>' +
+      '<button type="button" class="live-q-btn ghost" ' + (online ? 'data-oq-cancel="' + esc(job.id) + '"' : 'data-q-remove="' + esc(job.catalog_id) + '"') + ' aria-label="Remove from queue">✕</button></span>' : "";
+    var meta = [job.status === "printing" ? "Printing" : "Queued",
+      row && row.est_minutes ? Math.round(row.est_minutes) + "m" : "",
+      row && row.filament_g ? Math.round(row.filament_g) + "g" : ""].filter(Boolean).join(" · ");
+    return '<article class="qrow live-q-row"' + attrs + '>' + handle + '<div class="qthumbwrap">' + thumb(row || { title: title, image_url: "" }) + '</div><div class="qcopy"><h3>' + esc(title) + '</h3>' +
+      '<p class="qmeta">' + esc(meta) + " " + swatches(need) + "</p>" + flag + "</div>" + btns + "</article>";
   }
   function printerCard(id, name, loaded, extra) {
     var jobs = jobsFor(id);
-    var body = jobs.length ? jobs.map(function (j) { return jobHtml(j, loaded); }).join("") : '<p class="qempty">Queue empty.</p>';
-    return '<section class="qprinter"><header><b>' + esc(name) + '</b><span class="qloaded">Loaded ' + swatches(loaded) + "</span></header>" +
+    var body = jobs.length ? jobs.map(function (j) { return jobHtml(j, loaded, id); }).join("") : '<p class="qempty">Queue empty.</p>';
+    return '<section class="qprinter live-q-card"><header><b>' + esc(name) + '</b><span class="qloaded">Loaded ' + swatches(loaded) + "</span></header>" +
       (extra || "") + body + "</section>";
   }
   function paint() {
@@ -154,8 +169,8 @@
     if (!root || document.getElementById("panel-queue").hidden) return;
     try {
       var either = eitherJobs();
-      var eitherHtml = either.length ? '<section class="qprinter"><header><b>Either printer</b></header>' +
-        either.map(function (j) { return jobHtml(j, p1pLoaded().concat(u1Loaded())); }).join("") + "</section>" : "";
+      var eitherHtml = either.length ? '<section class="qprinter live-q-card"><header><b>Either printer</b></header>' +
+        either.map(function (j) { return jobHtml(j, p1pLoaded().concat(u1Loaded()), "any"); }).join("") + "</section>" : "";
       root.innerHTML =
         '<h2>Ready to print</h2>' + readyHtml() +
         '<h2>Printers</h2>' +

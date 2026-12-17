@@ -339,9 +339,9 @@
 
   /* ---- Online shared queue (Supabase RPC; see QUEUE.md) ---- */
   function onlineBanner() {
-    if (state.online === "online") return '<p class="oq-banner ok">🌐 Online queue — grokbot sees this. Claim before starting; one active job per part.</p>';
+    if (state.online === "online") return '<p class="oq-banner ok">🌐 Online — grokbot sees this · claim before starting</p>';
     if (state.online === "unknown") return '<p class="oq-banner">Checking online queue…</p>';
-    return '<p class="oq-banner warn">⚠ NOT online — queue is on this phone only, grokbot cannot see it. Run printer-live/supabase-queue.sql once in Supabase (see QUEUE.md), then reload.</p>';
+    return '<p class="oq-banner warn" title="Run printer-live/supabase-queue.sql once in Supabase (see QUEUE.md), then reload">⚠ NOT online — phone only, grokbot can\'t see it · run supabase-queue.sql once</p>';
   }
   function syncLocalFromOnline() {
     var q = Q.empty();
@@ -390,6 +390,30 @@
   }
   function jobById(id) { return state.onlineJobs.filter(function (j) { return String(j.id) === String(id); })[0]; }
 
+  var OVERNIGHT_KEY = "printer-live-overnight-v1", overnightTag = {};
+  try { var _ov = JSON.parse(localStorage.getItem(OVERNIGHT_KEY) || "{}"); if (_ov && typeof _ov === "object" && !Array.isArray(_ov)) overnightTag = _ov; } catch (e) {}
+  function saveOvernight() { try { localStorage.setItem(OVERNIGHT_KEY, JSON.stringify(overnightTag)); } catch (e) {} }
+  function clock(ms) { return new Date(ms).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
+  /* cands: [{key,title,minutes,grams,img,btn}] queued only */
+  function overnightHtml(pr, cands, busy) {
+    if (pr === "any" || !cands.length) return "";
+    var pick = Q.overnightPick(cands, overnightTag[pr]);
+    if (!pick) return "";
+    var plan = Q.overnightPlan(pick.minutes, Date.now());
+    var tagged = String(overnightTag[pr]) === String(pick.key);
+    return '<div class="overnight"><div class="overnight-head"><b>🌙 Overnight ready</b><span>' +
+      (tagged ? "tagged" : "longest queued") + '</span></div><div class="overnight-row">' +
+      (pick.img ? '<img src="' + esc(pick.img) + '" alt="" loading="lazy">' : '<span class="live-q-noimg">🌙</span>') +
+      '<div class="live-q-copy"><b>' + esc(pick.title) + '</b><small>' + fmtTime(pick.minutes) +
+      (pick.grams ? " · " + Math.round(pick.grams) + "g" : "") + " · start " +
+      (plan.tonight ? "tonight " : "now ") + clock(plan.startMs) + " → done " + clock(plan.endMs) +
+      '</small></div>' + (busy ? "" : pick.btn || "") + "</div></div>";
+  }
+  function moonBtn(pr, key) {
+    var on = String(overnightTag[pr]) === String(key);
+    return '<button type="button" class="live-q-btn ghost moon' + (on ? " on" : "") + '" data-overnight="' + esc(key) +
+      '" data-overnight-printer="' + pr + '" aria-pressed="' + on + '" title="Tag as overnight print" aria-label="Tag as overnight print">🌙</button>';
+  }
   function onlineLiveHtml() {
     return ["p1p", "u1", "any"].map(function (pr) {
       var m = PRINTER_META[pr];
@@ -422,14 +446,22 @@
         var claimBtns = pr === "any"
           ? ["p1p","u1"].map(function (x) { return '<button type="button" class="live-q-btn" data-oq-claim="' + esc(j.id) + '" data-oq-printer="' + x + '">▶ ' + PRINTER_META[x].name.replace("Snapmaker ","") + "</button>"; }).join("")
           : (!now.length && i === 0 ? '<button type="button" class="live-q-btn" data-oq-claim="' + esc(j.id) + '" data-oq-printer="' + pr + '">▶ Start next</button>' : "");
-        return jrow(j, "#" + (i + 1) + " in queue", claimBtns +
+        return jrow(j, "#" + (i + 1) + " in queue", claimBtns + moonBtn(pr, j.id) +
           '<button type="button" class="live-q-btn ghost" data-oq-up="' + esc(j.id) + '" aria-label="Move up">↑</button>' +
           '<button type="button" class="live-q-btn ghost" data-oq-down="' + esc(j.id) + '" aria-label="Move down">↓</button>' +
           '<button type="button" class="live-q-btn ghost" data-oq-cancel="' + esc(j.id) + '" aria-label="Remove from queue">✕</button>');
       }).join("") : "";
       var empty = (!now.length && !next.length) ? '<p class="live-q-empty">Queue empty — Add to queue in Files to print.</p>' : "";
+      var cands = next.map(function (j) {
+        var r = j.catalog_id != null ? rowById(j.catalog_id) : null;
+        var lead = r ? platePhotos(r)[0] : null;
+        return { key: j.id, title: j.title || (r && shortTitle(r)) || j.file_name, minutes: r ? r.est_minutes : 0,
+          grams: r ? r.filament_g : 0, img: lead ? lead.url : "",
+          btn: '<button type="button" class="live-q-btn" data-oq-claim="' + esc(j.id) + '" data-oq-printer="' + pr + '">▶ Start</button>' };
+      });
       return '<section class="live-q-card" data-live-printer="' + pr + '"><header><b>' + esc(m.name) + '</b><span>' +
-        (now.length ? "printing" : "idle") + " · " + next.length + ' queued</span></header>' + nowHtml + nextHtml + empty + "</section>";
+        (now.length ? "printing" : "idle") + " · " + next.length + ' queued</span></header>' + nowHtml +
+        overnightHtml(pr, cands, !!now.length) + nextHtml + empty + "</section>";
     }).join("");
   }
 
@@ -483,8 +515,8 @@
   function paintLiveQueue() {
     var el = document.getElementById("live-queue");
     if (!el) return;
-    var banner = onlineBanner() +
-      '<p class="oq-copy-row"><button type="button" class="live-q-btn" data-copy-queue>📋 Copy queue for grokbot</button></p>';
+    var banner = '<div class="oq-toprow">' + onlineBanner() +
+      '<button type="button" class="live-q-btn oq-copy" data-copy-queue>📋 Copy for grokbot</button></div>';
     if (state.online === "online") { el.innerHTML = banner + onlineLiveHtml(); return; }
     var printers = ["p1p", "u1"].concat(state.queue.any.length ? ["any"] : []);
     el.innerHTML = banner + printers.map(function (pr) {
@@ -512,13 +544,20 @@
       }).join("") : '<p class="live-q-empty">Nothing printing. Start the next file below, or queue one in Files to print.</p>';
       var nextHtml = next.length ? '<h3 class="live-q-h">Up next</h3>' + next.map(function (r, i) {
         return row(r, "#" + (i + 1) + " in queue",
-          (i === 0 && !now.length ? '<button type="button" class="live-q-btn" data-live-start="' + esc(r.id) + '" data-live-printer="' + pr + '">▶ Start next</button>' : "") +
+          (i === 0 && !now.length ? '<button type="button" class="live-q-btn" data-live-start="' + esc(r.id) + '" data-live-printer="' + pr + '">▶ Start</button>' : "") + moonBtn(pr, r.id) +
           '<button type="button" class="live-q-btn ghost" data-q-up="' + esc(r.id) + '" aria-label="Move up">↑</button>' +
           '<button type="button" class="live-q-btn ghost" data-q-down="' + esc(r.id) + '" aria-label="Move down">↓</button>' +
           '<button type="button" class="live-q-btn ghost" data-q-remove="' + esc(r.id) + '" aria-label="Remove from queue">✕</button>', true);
       }).join("") : '<p class="live-q-empty">Queue empty — add files with →' + esc(m.name.replace("Snapmaker ", "")) + ' in Files to print.</p>';
+      var cands = next.map(function (r) {
+        var lead = platePhotos(r)[0];
+        return { key: r.id, title: shortTitle(r), minutes: r.est_minutes, grams: r.filament_g,
+          img: lead ? lead.url : "",
+          btn: '<button type="button" class="live-q-btn" data-live-start="' + esc(r.id) + '" data-live-printer="' + pr + '">▶ Start</button>' };
+      });
       return '<section class="live-q-card" data-live-printer="' + pr + '"><header><b>' + esc(m.name) + '</b><span>' +
-        (now.length ? "printing" : "idle") + " · " + next.length + ' queued</span></header>' + nowHtml + nextHtml + "</section>";
+        (now.length ? "printing" : "idle") + " · " + next.length + ' queued</span></header>' + nowHtml +
+        overnightHtml(pr, cands, !!now.length) + nextHtml + "</section>";
     }).join("");
   }
   function paint() {
@@ -1090,6 +1129,12 @@
   document.addEventListener("click", function (e) {
     var copyQ = e.target.closest && e.target.closest("[data-copy-queue]");
     if (copyQ) { copyQueueForGrokbot(); return; }
+    var moon = e.target.closest && e.target.closest("[data-overnight]");
+    if (moon) {
+      var mpr = moon.getAttribute("data-overnight-printer"), mkey = moon.getAttribute("data-overnight");
+      if (String(overnightTag[mpr]) === String(mkey)) delete overnightTag[mpr]; else overnightTag[mpr] = mkey;
+      saveOvernight(); paint(); return;
+    }
     var oqClaim = e.target.closest && e.target.closest("[data-oq-claim]");
     if (oqClaim && oq) {
       oq.claim(oqClaim.getAttribute("data-oq-claim"), oqClaim.getAttribute("data-oq-printer")).then(function (res) {
@@ -1123,11 +1168,14 @@
       logReadyUpdate(id, "printed", ""); paint(); toast("Printed ✓ — next file is up");
       return;
     }
-    var up = e.target.closest && e.target.closest("#live-queue [data-q-up]");
+    var up = e.target.closest && e.target.closest("[data-q-up]");
+    if (up && up.closest("#ready-list")) up = null;
     if (up) { Q.move(state.queue, up.getAttribute("data-q-up"), -1); saveQueue(); paint(); return; }
-    var down = e.target.closest && e.target.closest("#live-queue [data-q-down]");
+    var down = e.target.closest && e.target.closest("[data-q-down]");
+    if (down && down.closest("#ready-list")) down = null;
     if (down) { Q.move(state.queue, down.getAttribute("data-q-down"), 1); saveQueue(); paint(); return; }
-    var rem = e.target.closest && e.target.closest("#live-queue [data-q-remove]");
+    var rem = e.target.closest && e.target.closest("[data-q-remove]");
+    if (rem && rem.closest("#ready-list")) rem = null;
     if (rem) { Q.remove(state.queue, rem.getAttribute("data-q-remove")); saveQueue(); paint(); }
   });
 
@@ -1224,6 +1272,7 @@
     togglePlate: togglePlate,
     queue: function () { return state.queue; },
     onlineJobs: function () { return state.onlineJobs.slice(); },
+    online: function () { return state.online === "online"; },
     latest: function () { return state.jobs.slice(); }
   };
   setConn("polling");

@@ -75,5 +75,23 @@
     t.grams = Math.round(t.grams * 10) / 10;
     return t;
   }
-  return { PRINTERS: PRINTERS, empty: empty, normalize: normalize, find: find, assign: assign, remove: remove, move: move, reorder: reorder, setNote: setNote, colorCount: colorCount, totals: totals };
+  /* Overnight pick: tagged item wins, else longest queued print (maximizes
+     unattended time). items: [{key, minutes}] */
+  function overnightPick(items, taggedKey) {
+    var list = (items || []).filter(function (x) { return x && Number(x.minutes) > 0; });
+    if (!list.length) return null;
+    if (taggedKey != null) {
+      var tagged = list.filter(function (x) { return String(x.key) === String(taggedKey); })[0];
+      if (tagged) return tagged;
+    }
+    return list.slice().sort(function (a, b) { return Number(b.minutes) - Number(a.minutes); })[0];
+  }
+  /* Start tonight at 22:00 if still ahead, else now; returns {startMs,endMs,tonight} */
+  function overnightPlan(minutes, nowMs) {
+    var start = new Date(nowMs); start.setHours(22, 0, 0, 0);
+    var tonight = start.getTime() > nowMs;
+    var startMs = tonight ? start.getTime() : nowMs;
+    return { startMs: startMs, endMs: startMs + (Number(minutes) || 0) * 60000, tonight: tonight };
+  }
+  return { PRINTERS: PRINTERS, empty: empty, normalize: normalize, find: find, assign: assign, remove: remove, move: move, reorder: reorder, setNote: setNote, colorCount: colorCount, totals: totals, overnightPick: overnightPick, overnightPlan: overnightPlan };
 });

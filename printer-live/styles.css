@@ -1277,3 +1277,45 @@ dialog.gf-picker::backdrop{background:rgba(0,0,0,.72)}
 .style-chip{font-weight:800;color:#3ef0ff;padding:6px 8px}
 .bin-queue button{flex:1}
 @media(min-width:900px){.pop-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}.bin-catalogue{max-width:1100px;margin:auto}}
+
+/* v28: Now hero + overnight + thin queue rows. Title column is minmax(0,1fr)
+   with nowrap/ellipsis — never per-letter wrap; controls are fixed small. */
+.cards{margin:6px 0}
+.card{grid-template-columns:minmax(0,1fr) 118px}
+.now-progress{height:8px;border-radius:99px;background:rgba(62,240,255,.14);overflow:hidden;margin-top:6px}
+.now-progress i{display:block;height:100%;background:var(--cyan);border-radius:99px;transition:width .4s}
+.now-pic,.now-plate{margin:0}
+.now-pic .shot{width:100%;height:104px}
+.now-pic .shot img{width:100%;height:100%;object-fit:cover}
+.now-plate .thumb{width:100%;height:52px}
+.now-plate .thumb img{width:100%;height:100%;object-fit:cover}
+.now-pic figcaption,.now-plate figcaption{font-size:.62rem;color:#93aebc;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oq-toprow{display:flex;gap:6px;align-items:stretch;margin:4px 0}
+.oq-toprow .oq-banner{flex:1;min-width:0;margin:0;padding:4px 7px;font-size:.7rem;line-height:1.25;display:flex;align-items:center}
+.oq-toprow .oq-copy{flex:none;min-height:28px;padding:3px 8px;font-size:.74rem}
+.live-q-card{padding:6px}
+.live-q-row{display:grid;grid-template-columns:22px 36px minmax(0,1fr) auto;gap:6px;align-items:center;padding:3px 0;min-height:42px}
+.live-q-row img,.live-q-row .live-q-noimg{width:36px;height:36px;flex:none}
+.live-q-copy{min-width:0}
+.live-q-copy b{font-size:.8rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;word-break:normal}
+.live-q-copy small{display:block;font-size:.68rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-q-btn{min-height:26px;padding:2px 7px;font-size:.74rem;flex:none}
+.live-q-btn.ghost{min-width:26px;padding:2px 3px}
+.live-q-btn.moon.on{border-color:#ffb020;background:rgba(255,176,32,.25)}
+.live-q-handle{flex:none;width:22px;min-height:34px;font-size:.85rem;padding:0}
+.live-q-empty{font-size:.74rem;margin:2px 0}
+.live-q-h{margin:5px 0 1px;font-size:.7rem}
+.overnight{border:1px solid rgba(255,176,32,.55);background:rgba(255,176,32,.08);border-radius:6px;padding:5px 6px;margin:4px 0}
+.overnight-head{display:flex;justify-content:space-between;font-size:.74rem;color:#ffd98a}
+.overnight-head span{color:#93aebc;font-size:.66rem}
+.overnight-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:7px;align-items:center;margin-top:3px}
+.overnight-row img{width:44px;height:44px;object-fit:cover;border-radius:4px}
+.qrow{display:grid;grid-template-columns:22px 36px minmax(0,1fr) auto;gap:6px;align-items:center;min-height:42px;padding:2px 4px}
+.qrow:not(:has(.qhandle)){grid-template-columns:36px minmax(0,1fr)}
+.qthumb,.qthumb-empty{width:36px;height:36px}
+.qcopy h3{font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;word-break:normal}
+.qmeta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qbtns{display:flex;gap:3px;flex:none}
+.qhandle{width:22px}
+@media(max-width:360px){.card{grid-template-columns:minmax(0,1fr) 96px}.now-pic .shot{height:88px}}
+@media(min-width:900px){.cards{display:grid;grid-template-columns:1fr 1fr}.live-queue{grid-template-columns:1fr 1fr}}

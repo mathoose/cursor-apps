@@ -238,6 +238,18 @@
     else adhesionEl.removeAttribute("open");
   }
 
+  function catalogMatch(row) {
+    var file = String(row && row.file || "").toLowerCase().replace(/\.(gcode\.3mf|gcode|3mf|stl)$/, "").replace(/[_\-]+/g, " ").trim();
+    if (!file) return null;
+    var rows = catalogRows();
+    for (var i = 0; i < rows.length; i++) {
+      var names = [rows[i].file_name, rows[i].title].map(function (s) {
+        return String(s || "").toLowerCase().replace(/\.(gcode\.3mf|gcode|3mf|stl)$/, "").replace(/[_\-]+/g, " ").trim();
+      });
+      if (names.indexOf(file) >= 0) return rows[i];
+    }
+    return null;
+  }
   function paintCards() {
     var now = new Date();
     cardsEl.innerHTML = PRINTERS.map(function (id) {
@@ -248,22 +260,35 @@
       var image = imageInfo.url;
       var when = row.updated_at || "";
       var plan = F.eta(row.remaining_min, when, now);
+      var cat = catalogMatch(row);
+      var adh = F.adhesionPhotos(adhesionRows(), id, row);
+      var started = adh.startedAt ? F.finishClock(new Date(adh.startedAt)) : "—";
+      var pct = F.percentNumber(row.percent);
+      var plateUrl = safeUrl(row.preview_iso_url) || safeUrl(cat && cat.preview_iso_url) || safeUrl(cat && cat.preview_top_url);
+      var grams = cat && cat.filament_g ? Math.round(Number(cat.filament_g)) + "g" : "—";
+      var title = cat ? (cat.title || file) : file;
       var alertClass = F.isAlertKind(row.kind) ? " is-alert" : "";
       var finishAttr = plan.finishMs == null ? "" : String(plan.finishMs);
       return (
         '<article class="card' + alertClass + '" data-printer="' + esc(id) + '" data-state="' + esc(row.state || "") + '" data-file="' + esc(row.file || "") + '" data-percent="' + esc(row.percent == null ? "" : row.percent) + '">' +
         '<div class="card-copy">' +
         '<div class="card-top"><h2>' + esc(name) + '</h2><span class="card-badges"><span class="state" data-state="' + esc(row.state || "") + '">' + esc(F.stateText(row.state)) + "</span>" + adhesionBtnHtml(id) + "</span></div>" +
-        '<p class="file" title="' + esc(file) + '">' + esc(file) + "</p>" +
+        '<p class="file" title="' + esc(file) + '">' + esc(title) + "</p>" +
         '<div class="metrics">' +
         ringHtml(row.percent) +
         '<div class="readout">' +
-        '<p><span class="k">Layer</span> <b class="layer">' + esc(F.layerText(row.layer, row.total_layers)) + "</b></p>" +
-        '<p><span class="k">Left</span> <b class="left" data-finish="' + esc(finishAttr) + '">' + esc(plan.left) + "</b></p>" +
+        '<p><span class="k">Start</span> <b>' + esc(started) + '</b></p>' +
         '<p><span class="k">Done</span> <b class="done" data-finish="' + esc(finishAttr) + '">' + esc(plan.done) + "</b></p>" +
+        '<p><span class="k">Left</span> <b class="left">' + esc(plan.left) + '</b> <span class="k">·</span> <b>' + esc(grams) + '</b> <span class="k">filament</span></p>' +
+        '<p><span class="k">Layer</span> <b class="layer">' + esc(F.layerText(row.layer, row.total_layers)) + "</b></p>" +
         '<p class="ago" data-time="' + esc(when) + '">' + esc(F.relTime(when, now) || "—") + "</p>" +
-        "</div></div></div>" +
-        '<div class="card-side">' + shotHtml(image, name + " snapshot", true) + photoAgeHtml(imageInfo, row, now) + sliceHtml(row) + "</div>" +
+        "</div></div>" +
+        '<div class="now-progress" role="progressbar" aria-valuenow="' + (pct == null ? 0 : Math.round(pct)) + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(name) + ' progress"><i style="width:' + (pct == null ? 0 : Math.max(0, Math.min(100, pct))) + '%"></i></div></div>' +
+        '<div class="card-side"><figure class="now-pic">' + shotHtml(image || plateUrl, name + (image ? " latest picture" : " plate preview"), true) +
+        '<figcaption>' + (image ? "Latest picture" + (imageInfo.at ? " · " + esc(F.finishClock(new Date(imageInfo.at))) : "") : plateUrl ? "Plate preview · no camera picture" : "No picture yet") + "</figcaption></figure>" +
+        photoAgeHtml(imageInfo, row, now) +
+        (image && plateUrl ? '<figure class="now-plate">' + shotHtml(plateUrl, name + " plate", false) + "<figcaption>Plate</figcaption></figure>" : "") +
+        "</div>" +
         "</article>"
       );
     }).join("");
