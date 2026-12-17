@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Habit Journal v147: Daily labels match bottom pill, open daily first on open",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v147",
+      "summary": "Daily row labels now use the exact same centered dark pill as the bottom categories, hard-clipped inside the tile with stronger shrink for long names (no more overflow into the gap). On each new app open the Daily row reorders unfilled/open items first, then filled, hidden last; the order is snapshotted at load and stays stable while logging during the session.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "svg:habit-journal"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Habit Journal v146: Averages label, no halo on average lines",
       "project": "habit-journal",
       "tags": [

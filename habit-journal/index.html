@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v146 -->
+  <!-- build: habit-journal-v147 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4330,6 +4330,23 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday .daily-strip-tile.is-daily-hidden .today-cell-wrap,#panelBento .daily-strip-tile.is-daily-hidden .today-cell-wrap{opacity:.42}
 #panelToday .daily-strip-tile.is-daily-hidden .today-tile-name,#panelBento .daily-strip-tile.is-daily-hidden .today-tile-name{opacity:.55}
 #panelToday .today-hide-btn.today-show-btn,#panelBento .today-hide-btn.today-show-btn{background:#ffd34d;color:#111827;font-weight:900}
+/* v147: Daily labels STILL overflowed in v146 screenshots (long names
+   painted past the tile into the gap, left-flowing) while bottom labels
+   sat centered in a dark pill. Root causes hunted across every render
+   path: (1) the label span kept display:-webkit-box/line-clamp from an
+   old rule, so nowrap text painted outside its box instead of clipping;
+   (2) the name button was a flex column, whose item min-width:auto let
+   long text widen the span past the tile; (3) shrink thresholds were
+   too lax (16 chars at .44rem is wider than a 60px tile). Fix: ONE
+   identical label component for Daily strip, bottom grid and Bento —
+   block pill exactly tile-width, block label clipped inside it,
+   centered, shrink classes first, ellipsis only as last resort. */
+#panelToday .today-tile .today-tile-name,#panelBento .today-tile .today-tile-name{display:block!important;width:var(--tile-unit)!important;max-width:var(--tile-unit)!important;min-width:0!important;height:13px!important;max-height:13px!important;padding:2px 1px!important;box-sizing:border-box!important;overflow:hidden!important;text-align:center!important;background:rgba(0,0,0,.38)!important;border:0!important;border-radius:6px!important}
+#panelToday .today-tile .today-tile-label,#panelBento .today-tile .today-tile-label{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;font-size:.44rem;font-weight:600;line-height:9px!important;height:9px!important;min-height:9px!important;max-height:9px!important;text-align:center!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;overflow-wrap:normal!important;word-break:normal!important;-webkit-line-clamp:unset!important;line-clamp:unset!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-1,#panelBento .today-tile .today-tile-label.fit-shrink-1{font-size:.38rem!important}
+#panelToday .today-tile .today-tile-label.fit-shrink-2,#panelBento .today-tile .today-tile-label.fit-shrink-2{font-size:.34rem!important;letter-spacing:-.01em}
+#panelToday .today-tile .today-tile-label.fit-shrink-3,#panelBento .today-tile .today-tile-label.fit-shrink-3{font-size:.30rem!important;letter-spacing:-.02em}
+#panelToday .today-tile .today-tile-label.fit-shrink-4,#panelBento .today-tile .today-tile-label.fit-shrink-4{font-size:.25rem!important;letter-spacing:-.03em}
 </style>
 </head>
 <body class="habit-journal">
@@ -4644,7 +4661,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v146 · Dec 17, 2026";
+  let habitJournalVersionText = "v147 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -4658,7 +4675,8 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     if (len <= cap) return "";
     if (len <= cap * 1.25) return " fit-shrink-1";
     if (len <= cap * 1.55) return " fit-shrink-2";
-    return " fit-shrink-3";
+    if (len <= cap * 1.9) return " fit-shrink-3";
+    return " fit-shrink-4";
   }
   const WEEKDAY_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   const YESNO_PROGRESS = 2;
@@ -6115,11 +6133,34 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return !!normalizeDailyWhen(habit && habit.dailyWhen);
   }
 
+  // v147: Daily row order is snapshotted ONCE per app open (first strip
+  // render of the actual today): unfilled/open first, then filled, hidden
+  // last. The snapshot is stable for the whole session — logging an item
+  // never makes it jump; only a fresh open re-sorts. Explicitly hiding
+  // still sends that item to the back immediately (v144), and unhiding
+  // returns it to its snapshot slot.
+  let dailyStripOrderSnapshot = null;
+  function dailyStripRank(habit, parts) {
+    if (isTodayDismissed(habit.id)) return 2; // hidden last
+    if (isNaDay(habit, parts.y, parts.m, parts.d)) return 1; // N/A = done
+    const val = getCellValue(cellKey(habit.id, parts.y, parts.m, parts.d));
+    if (habit.type === "yesno" && val === YESNO_PROGRESS) return 0; // maybe = open
+    return isCellFilled(habit, val) ? 1 : 0; // open first, filled after
+  }
   function getDailyStripHabits() {
     const parts = getTodayDateParts();
     const catOrder = {};
     (state.categories || []).forEach(function (cat, i) { catOrder[cat.id] = i; });
-    return state.habits
+    const baseSort = function (a, b) {
+      const wa = normalizeDailyWhen(a.h.dailyWhen) === "morning" ? 0 : 1;
+      const wb = normalizeDailyWhen(b.h.dailyWhen) === "morning" ? 0 : 1;
+      if (wa !== wb) return wa - wb;
+      const ca = catOrder[a.h.category] != null ? catOrder[a.h.category] : 999;
+      const cb = catOrder[b.h.category] != null ? catOrder[b.h.category] : 999;
+      if (ca !== cb) return ca - cb;
+      return a.i - b.i;
+    };
+    const rows = state.habits
       .map(function (h, i) { return { h: h, i: i }; })
       .filter(function (x) {
         const h = x.h;
@@ -6130,20 +6171,31 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         // the actual today view; other days keep them out.
         if (isTodayDismissed(h.id) && !isViewingActualToday()) return false;
         return true;
-      })
-      .sort(function (a, b) {
-        const da = isTodayDismissed(a.h.id) ? 1 : 0;
-        const db = isTodayDismissed(b.h.id) ? 1 : 0;
-        if (da !== db) return da - db; // unhidden first, hidden at back
-        const wa = normalizeDailyWhen(a.h.dailyWhen) === "morning" ? 0 : 1;
-        const wb = normalizeDailyWhen(b.h.dailyWhen) === "morning" ? 0 : 1;
-        if (wa !== wb) return wa - wb;
-        const ca = catOrder[a.h.category] != null ? catOrder[a.h.category] : 999;
-        const cb = catOrder[b.h.category] != null ? catOrder[b.h.category] : 999;
-        if (ca !== cb) return ca - cb;
-        return a.i - b.i;
-      })
-      .map(function (x) { return x.h; });
+      });
+    if (!isViewingActualToday()) return rows.sort(baseSort).map(function (x) { return x.h; });
+    const dateKey = parts.y + "-" + parts.m + "-" + parts.d;
+    if (!dailyStripOrderSnapshot || dailyStripOrderSnapshot.date !== dateKey) {
+      dailyStripOrderSnapshot = {
+        date: dateKey,
+        ids: rows.slice().sort(function (a, b) {
+          const ra = dailyStripRank(a.h, parts), rb = dailyStripRank(b.h, parts);
+          return ra !== rb ? ra - rb : baseSort(a, b);
+        }).map(function (x) { return String(x.h.id); })
+      };
+    }
+    const snapIndex = {};
+    dailyStripOrderSnapshot.ids.forEach(function (id, i) { snapIndex[id] = i; });
+    return rows.sort(function (a, b) {
+      const da = isTodayDismissed(a.h.id) ? 1 : 0;
+      const db = isTodayDismissed(b.h.id) ? 1 : 0;
+      if (da !== db) return da - db; // hidden at back, always
+      const sa = snapIndex[String(a.h.id)], sb = snapIndex[String(b.h.id)];
+      if (sa != null && sb != null) return sa - sb; // stable session order
+      if (sa != null) return -1;
+      if (sb != null) return 1;
+      const ra = dailyStripRank(a.h, parts), rb = dailyStripRank(b.h, parts);
+      return ra !== rb ? ra - rb : baseSort(a, b);
+    }).map(function (x) { return x.h; });
   }
 
   function getDailyStripHiddenHabits() {
@@ -7762,7 +7814,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     // dailyWhen tag data stays for the morning/night popup). Long names
     // shrink before ellipsis, identically in Daily row and bottom grid.
     const labelText = (habit.pinned ? "★ " : "") + habit.name + (habit.unit ? " " + habit.unit : "");
-    let html = '<span class="today-tile-label' + fitLabelClass(labelText, 16, 1) + '">' +
+    let html = '<span class="today-tile-label' + fitLabelClass(labelText, 13, 1) + '">' +
       (habit.pinned ? "★ " : "") + escapeHtml(habit.name);
     if (habit.unit) html += ' <span class="today-tile-tag">' + escapeHtml(habit.unit) + "</span>";
     return html + "</span>";
