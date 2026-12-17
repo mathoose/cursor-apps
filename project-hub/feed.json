@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-16",
+      "title": "Habit Journal v141: smaller labels, hide contracts to header, tap-collapse/hold-customize",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v141",
+      "summary": "Includes the unshipped v140 fixes (5th column fits with even spacing, labels inside the fence, compact resize). Habit labels cut to the red line (13px to 9px band, smaller font, tighter rows) on grid, Daily and Bento. Hiding an item now contracts its category toward the header anchor - remaining habits pull into the cells nearest the header, the header never moves, other categories never move, all-hidden shrinks to the header cell, and the Daily bubble shrinks too; Arrange still shows the full footprint. Header tap collapses/expands, press-and-hold opens customize, and a tap no longer opens the style editor.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "svg:habit-journal"
+    },
+    {
+      "date": "2026-12-16",
       "title": "Habit Journal v139: example category borders + locked layout",
       "project": "habit-journal",
       "tags": [
