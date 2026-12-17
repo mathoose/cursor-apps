@@ -23,6 +23,11 @@
 .row .t{font-size:.82rem;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
 .row .m{font-size:.68rem;color:#9ca3af;line-height:1.25;overflow-wrap:anywhere}
 .row .s{font-size:.74rem;color:#d1d5db;line-height:1.3;overflow-wrap:anywhere;margin-top:1px}
+.fold{flex:1;min-width:0}.fold summary{display:flex;gap:8px;align-items:baseline;cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary .t::before{content:"\25B8\00a0";color:#6b7280;font-weight:400}
+.fold[open] summary .t::before{content:"\25BE\00a0"}
+.when{flex:none;font-size:.68rem;color:#9ca3af;white-space:nowrap}.fold .more{margin-top:3px}
 .row a{color:#a78bfa;text-decoration:none}
 .min{flex:1;min-width:0}
 .tag{display:inline-block;border:1px solid #374151;border-radius:3px;padding:0 4px;margin-right:3px;font-size:.62rem;color:#c4b5fd}
@@ -57,7 +62,7 @@
 <div class="expbar"><span id="expStatus">Last export: …</span><button id="dlBackup" type="button">↓ Download latest backup</button></div>
 <div class="filters" id="filters"></div>
 <main id="list"><p>Loading…</p></main>
-<footer class="app-version-footer"><p class="app-version">v6 · Dec 16, 2026</p></footer>
+<footer class="app-version-footer"><p class="app-version">v7 · Dec 17, 2026</p></footer>
 <script>
 document.getElementById('hubIcon').innerHTML=svgIcon('project-hub','Project Hub');var ENTRIES=[],APPS={},tab='feed',filter='all',tagFilter='',query='';
 
@@ -167,13 +172,19 @@ function actionsHtml(slug){
   +'<a href="../'+slug+'/#export">Export \u2193</a>'
   +'<span class="expst">'+esc(expStatusText())+'</span></div>';
 }
+function shortDate(iso){
+ var p=String(iso||'').split('-'),months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ var mi=parseInt(p[1],10)-1,day=parseInt(p[2],10);
+ if(!months[mi]||!(day>0))return String(iso||'');
+ return months[mi]+' '+day+(p[0]===String(new Date().getFullYear())?'':', '+p[0]);
+}
 function rowHtml(e){
  var tags=(e.tags||[]).map(function(t){return '<span class="tag'+(t==='3d-print'?' print':'')+'">'+esc(t)+'</span>'}).join('');
- return '<article class="row">'+svgIcon(e.project||e.title,e.project)+'<div class="min">'
- +'<div class="t">'+esc(e.title)+' <span class="st">'+esc(e.status)+'</span></div>'
- +'<div class="m">'+esc(e.project)+' \u00b7 '+esc(e.date)+'</div>'
+ return '<article class="row"><details class="fold"><summary>'
+ +'<span class="t">'+esc(e.title)+'</span><span class="when">'+esc(shortDate(e.date))+'</span></summary>'
+ +'<div class="more"><div class="m">'+esc(e.project)+(e.status?' \u00b7 <span class="st">'+esc(e.status)+'</span>':'')+'</div>'
  +'<div class="s">'+esc(e.summary)+'</div>'
- +'<div>'+tags+'</div>'+actionsHtml(slugOf(e))+'</div></article>';
+ +'<div>'+tags+'</div>'+actionsHtml(slugOf(e))+'</div></details></article>';
 }
 function renderFilters(){
  var f=document.getElementById('filters');
