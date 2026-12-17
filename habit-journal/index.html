@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v150 -->
+  <!-- build: habit-journal-v151 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4410,6 +4410,17 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 #panelToday[data-cat-labels="hidden"] .daily-cat-head,#panelBento[data-cat-labels="hidden"] .daily-cat-head{display:none!important}
 #panelToday[data-cat-labels="hidden"] .daily-cat-bubble:not(.grid-cat-bubble) .daily-cat-tiles,#panelBento[data-cat-labels="hidden"] .daily-cat-bubble:not(.grid-cat-bubble) .daily-cat-tiles{left:6px;top:6px;gap:12px}
 #panelToday .cat-labels-btn[aria-pressed="false"]{opacity:.55}
+/* v151: hidden-category boxes 5% smaller than v150 hidden size.
+   v150 hidden tile = pitch-12 (66px at 390 pitch 78); v151 tile =
+   0.95*(pitch-12) = 62.7px at 390. Pitch unchanged (5 cols fit
+   exactly), tile centered in its pitch on both axes: inset =
+   (pitch-tile)/2 = 7.65px at 390, gap = pitch-tile = 15.3px,
+   pitch-y = pitch-x so vertical centering matches horizontal.
+   Border clearance grows: outline inset ~0.05*pitch (3.9px at 390)
+   + half stroke vs tile inset 7.65px -> boxes never touch/overlap
+   the category border. Shown state unchanged. Daily+bottom+Bento. */
+#panelToday[data-cat-labels="hidden"][data-squares],#panelBento[data-cat-labels="hidden"][data-squares]{--tile-unit:calc((var(--pitch-x) - 12px)*0.95);--pitch-y:var(--pitch-x)}
+#panelToday[data-cat-labels="hidden"] .daily-cat-bubble:not(.grid-cat-bubble) .daily-cat-tiles,#panelBento[data-cat-labels="hidden"] .daily-cat-bubble:not(.grid-cat-bubble) .daily-cat-tiles{left:calc((var(--pitch-x) - var(--tile-unit))/2);top:calc((var(--pitch-y) - var(--tile-unit))/2);gap:calc(var(--pitch-x) - var(--tile-unit))}
 /* v150 streak readability: plain system sans, larger/bolder, solid
    high-contrast colors on a dark pill. Kills the gradient-transparent
    days text + negative letter-spacing that made Nd unreadable. */
@@ -4732,7 +4743,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v150 · Dec 17, 2026";
+  let habitJournalVersionText = "v151 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9450,7 +9461,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const unit = grid.querySelector(".today-cell-wrap");
     const tile = unit ? unit.getBoundingClientRect().width : gr.width / n;
     const hid=catLabelsHiddenEffective();
-    return { gr: gr, n: n, pitchX: tile + (hid?12:18), pitchY: tile + (hid?12:32) };
+    return { gr: gr, n: n, pitchX: gr.width / n, pitchY: hid ? gr.width / n : tile + 32 };
   }
   function readGridItems(grid){
     const items = [];
@@ -10071,7 +10082,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     shape.cells.forEach(function(c){
       const blank=viewingToday&&isTodayDismissed(c.habit.id);
       const hid150=catLabelsHiddenEffective();
-      html+='<div class="grid-tile-pos" style="position:absolute;left:calc('+c.x+'*var(--pitch-x) + '+(hid150?6:9)+'px);top:calc('+c.y+'*var(--pitch-y) + '+(hid150?6:(HEAD_BAND_PX+2))+'px)">'+
+      html+='<div class="grid-tile-pos" style="position:absolute;left:calc('+c.x+'*var(--pitch-x) + '+(hid150?'(var(--pitch-x) - var(--tile-unit))/2':'9px')+');top:calc('+c.y+'*var(--pitch-y) + '+(hid150?'(var(--pitch-y) - var(--tile-unit))/2':(HEAD_BAND_PX+2)+'px')+')">'+
         (blank?'<div class="grid-blank-cell" data-blank-habit="'+escapeHtml(c.habit.id)+
           '" data-gx="'+c.gx+'" data-gy="'+c.gy+'" aria-hidden="true"></div>'
         :renderTodayTileHtml(c.habit,parts,viewingToday," daily-strip-tile",cst.accent,

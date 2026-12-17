@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Habit Journal v151: hidden-category boxes 5% smaller",
+      "project": "habit-journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "v151",
+      "summary": "With category labels hidden, squares are 5% smaller than v150 hidden size (66 to 62.7px at 390px), centered evenly in their pitch on both axes with clear space from category borders; shown state unchanged. Daily, bottom grid and Bento alike.",
+      "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+      "icon": "svg:habit-journal"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Printer Live v32: Review tab — 312 Instagram print ideas",
       "project": "printer-live",
       "tags": [
