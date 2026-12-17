@@ -83,4 +83,4 @@ node things-to-do/build-ics.js
 
 ## Last refresh
 
-Dec 14, 2026, covering Dec 14 through Dec 28. The Grand Court Wanamaker show stays paused through 2027. While We Wait runs through Dec 23. Christmas Village is closed Christmas Day and ends Dec 27. Comcast Holiday Spectacular and Shrek’s Festive Flight run daily.
+Dec 17, 2026, covering Dec 17 through Dec 31. The Grand Court Wanamaker show stays paused through 2027. While We Wait runs through Dec 23. Christmas Village ends Dec 27. New Year’s Eve adds waterfront fireworks at 6:00 PM and midnight, and the Philadelphia Orchestra at 7:00 PM. RiverRink on Dec 31 is 10:00 AM–2:00 PM.
