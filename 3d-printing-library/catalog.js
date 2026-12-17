@@ -23,6 +23,98 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        "id": "gridfinity-2x4-angled-3plier-bin",
+        "title": "Gridfinity 2x4 Angled 3-Plier Drawer Bin",
+        "blurb": "Custom 2x4 Gridfinity drawer bin (83.5 x 167.5 x 56.7 mm) built on the Dec 17 custom_bin.scad foot template (42 mm pitch, 0.5 mm clearance, 4.75 mm feet). Holds three closed pliers headfirst at a 10\u00b0 upward tilt toward the user with tips stacked vertically at the back: bottom needle-nose (6 in / 152.4 mm), middle big thick pliers (HOUSERAN diagonal cutters), and top small 3D-printing flush cutters. Self-supporting 30\u00b0-pitched arched roofs keep all overhangs above the feet at <= 58.5\u00b0 (Supports: NO). Total loaded height is 68.7 mm (2.70 in < 2.75 in drawer target) and needle-nose handles stay 11.9 mm inside the front edge.",
+        "added": "2026-12-17T18:58:00-05:00",
+        "updated": "2026-12-17T18:58:00-05:00",
+        "thumb": "box",
+        "image": "prints/gridfinity-2x4-angled-3plier-bin/thumb.jpg",
+        "links": {
+          "drive": "https://drive.google.com/drive/folders/1Qg-PSgTQcgtI-H_r1ngRD6DdTtZ9QZn2"
+        },
+        "files": [
+          {
+            "label": "Gridfinity 2x4 Angled 3-Plier Bin (STL)",
+            "kind": "stl",
+            "href": "https://drive.google.com/file/d/17bUiEyxsc_pQhqD5n24eBXn69bNa0a95/view?usp=drivesdk"
+          },
+          {
+            "label": "Print & Fit Instructions (PDF)",
+            "kind": "pdf",
+            "href": "https://drive.google.com/file/d/1H_ha9VgxeAxZlBwXVZ5-K8zAjdhZn4Q8/view?usp=drivesdk"
+          },
+          {
+            "label": "Drive Folder (Absolutely Print Next)",
+            "kind": "folder",
+            "href": "https://drive.google.com/drive/folders/1Qg-PSgTQcgtI-H_r1ngRD6DdTtZ9QZn2"
+          }
+        ],
+        "gallery": [
+          {
+            "src": "prints/gridfinity-2x4-angled-3plier-bin/multi-angle-renders.jpg",
+            "alt": "Empty and loaded 3D renders of the 2x4 Gridfinity 3-plier bin showing the 10-degree upward tilt",
+            "caption": "Empty and loaded 3D renders (red: needle-nose, blue: big thick, green: small 3D-printing)",
+            "w": 1600,
+            "h": 1262
+          },
+          {
+            "src": "prints/gridfinity-2x4-angled-3plier-bin/cross-section-dimensions.jpg",
+            "alt": "Dimensioned side cross-section and zoomed arched slot profiles showing 68.7 mm max height and 58.5 deg max overhang",
+            "caption": "Side cross-section, drawer clearance math (2.70 in < 2.75 in), and 58.5\u00b0 self-supporting arches",
+            "w": 1600,
+            "h": 960
+          },
+          {
+            "src": "prints/gridfinity-2x4-angled-3plier-bin/build-plate.jpg",
+            "alt": "Build plate orientation on a 256 x 256 mm bed printing flat on the 2x4 Gridfinity feet",
+            "caption": "Build-plate orientation (prints flat on Gridfinity feet, no supports, no brim)",
+            "w": 1200,
+            "h": 960
+          },
+          {
+            "src": "prints/gridfinity-2x4-angled-3plier-bin/grid-a-exterior.jpg",
+            "alt": "GRID_A exterior slicer previews stamped with print time and grams",
+            "caption": "GRID_A \u2014 Exterior slicer previews (2h 21m 48s, 72.66 g PLA, 15% gyroid)",
+            "w": 1600,
+            "h": 1586
+          },
+          {
+            "src": "prints/gridfinity-2x4-angled-3plier-bin/grid-b-cross-sections.jpg",
+            "alt": "GRID_B feature-colored slicer cross-sections",
+            "caption": "GRID_B \u2014 Slicer cross-sections by line type",
+            "w": 1600,
+            "h": 1191
+          },
+          {
+            "src": "prints/gridfinity-2x4-angled-3plier-bin/grid-c-overhangs.jpg",
+            "alt": "GRID_C overhang angle map with supports hidden showing Supports: NO",
+            "caption": "GRID_C \u2014 Overhang angle map (Supports: NO; max 58.5\u00b0 above standard Gridfinity feet)",
+            "w": 1600,
+            "h": 2635
+          }
+        ],
+        "print": {
+          "printer": "Bambu Lab P1P",
+          "profile": "0.20 mm Standard",
+          "material": "PLA",
+          "walls": "2 walls",
+          "infill": "15% gyroid",
+          "supports": "None",
+          "plates": [
+            {
+              "name": "Gridfinity 2x4 Angled 3-Plier Bin",
+              "parts": "1x 2x4 angled 3-plier bin (83.5 x 167.5 x 56.7 mm)",
+              "time": "2h 21m 48s",
+              "total": "72.66 g"
+            }
+          ],
+          "totalTime": "2h 21m 48s",
+          "totalWeight": "72.66 g",
+          "note": "Sliced for verification only; not sent to or started on any printer."
+        }
+      },
+      {
         "id": "gridfinity-p1p-4bins",
         "title": "Gridfinity bins for the P1P: two 3x3 and two 2x3, 30 mm",
         "blurb": "Four standard Gridfinity bins, all 30 mm tall: two 3x3 (125.5 x 125.5 mm) and two 2x3 (83.5 x 125.5 mm). One 3x3 and one 2x3 have a single full-height divider across the middle of the 3-unit side, making two compartments. No brim. P1P layout: the two 3x3 bins on the left, the two 2x3 bins on the right, divided bins on the bottom row. Sliced for the P1P only, 0.20 mm PLA, lightning 8%: 4h 17m, 196.6 g. Not sent to the printer and not started; waiting for approval. Nothing on Drive.",
