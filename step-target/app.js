@@ -418,10 +418,9 @@
     els.statTarget.textContent = result.target == null ? "—" : formatSteps(result.target) + " / day";
     els.statCurrentAvg.textContent = currentAvg == null ? "Current average: —"
       : "Current average: " + formatSteps(Math.round(currentAvg)) + " / day";
-    els.statDaysLeftLabel.textContent = result.bounds
-      ? result.openCount + (result.openCount === 1 ? " day" : " days") + " left in " + periodLabel
-      : "Days left";
-    els.statLeft.textContent = result.bounds ? String(result.openCount) : "—";
+    els.statNeedDays.textContent = result.bounds
+      ? "for " + result.openCount + (result.openCount === 1 ? " day" : " days")
+      : "for — days";
     els.statRemainingLabel.textContent = "Steps remaining in " + periodLabel;
     var noMath = result.status === "need-target" || result.status === "need-baseline";
     els.statGap.textContent = noMath ? "—" : formatSteps(result.gapSteps);
@@ -1377,7 +1376,7 @@
       "headerSub", "settingsBtn", "todayCard", "todayDate", "todayForm", "todaySteps",
       "todaySave", "todayError", "todayMeter", "todayFill", "todayStatus",
       "heroKicker", "heroNum", "heroSub", "avgNum", "avgSub", "meter", "meterNow", "meterCurrent",
-      "meterGoal", "meterFill", "sentence", "statTarget", "statCurrentAvg", "statDaysLeftLabel", "statLeft", "statRemainingLabel", "statGap", "statSoFar",
+      "meterGoal", "meterFill", "sentence", "statTarget", "statCurrentAvg", "statNeedDays", "statRemainingLabel", "statGap", "statSoFar",
       "statLogged", "calTitle", "calGrid",
       "legend", "prevMonth", "nextMonth", "explainBody", "settingsDialog", "settingsForm",
       "settingsDone", "asOfInput", "useToday", "settingsPeriod", "weekHint",

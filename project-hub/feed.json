@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Steps v33: need-to-average tall box",
+      "project": "Steps",
+      "tags": [
+        "app",
+        "step-target"
+      ],
+      "status": "In progress",
+      "summary": "Right stat boxes joined into one tall box: You need to average X steps for N days (dynamic)",
+      "link": "../step-target/",
+      "icon": "../step-target/app-icon.png"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Habit Journal v159: tiny Weekdays year grid + shaded averages",
       "project": "Habit Journal",
       "tags": [

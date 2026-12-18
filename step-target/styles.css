@@ -948,3 +948,8 @@ dialog.story-dialog.met::backdrop { background: #1b8f3c; }
 .stat-sub{margin:2px 0 0!important;font-size:.8125rem!important;font-weight:650!important;color:var(--muted);white-space:nowrap}
 .stat dt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:360px){.stat dd{font-size:1rem}.stat-sub{font-size:.75rem!important}}
+
+/* v33 tall need box */
+.stat-tall{grid-row:span 2;display:flex;flex-direction:column;justify-content:center}
+.stat-tall dd{font-size:1.375rem}
+@media(max-width:360px){.stat-tall dd{font-size:1.125rem}}
