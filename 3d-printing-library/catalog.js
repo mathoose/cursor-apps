@@ -25,9 +25,9 @@
       {
         "id": "flat-alien-mask",
         "title": "Completely Flat Alien Mask with Separate Hex-Mesh Eyes",
-        "blurb": "Completely flat version of Mattheus's green alien mask reference photo: 168.0 x 218.7 x 3.0 mm flat slab traced from the photo (wide rounded cranium tapering to a rounded chin), large slanted almond alien eyes (57.4 x 54.4 mm each, 17.7 mm inner gap), and two 3.6 x 14 mm temple strap slots. The eyes print separately: the mask prints face-down with open eye cutouts and a 1.2 mm deep back rabbet, 2.5 mm wide, around each eye (z = 1.8-3.0 mm, facing up, so no supports). Two hex-mesh eye inserts (3.5 mm pitch, 1.05 mm struts, 2.45 mm openings, 1.2 mm thick) have a 2.3 mm flange, giving 0.20 mm clearance in the rabbet; they drop in from the back, sit flush with the back face, and are stopped by the 1.8 mm front lip. Mask sliced for the Snapmaker U1 on toolhead T1 (green #519F61); eye insert pair sliced for the Bambu Lab P1P in black PLA. Both 0.20 mm, 3 walls, 12% gyroid, no brim, no supports. Not started.",
+        "blurb": "Completely flat version of Mattheus's green alien mask reference photo: 168.0 x 218.7 x 3.0 mm flat slab traced from the photo (wide rounded cranium tapering to a rounded chin), large slanted almond alien eyes (57.4 x 54.4 mm each, 17.7 mm inner gap), and two 3.6 x 14 mm temple strap slots. The eyes print separately: the mask prints face-down with open eye cutouts and a 1.2 mm deep back rabbet, 2.5 mm wide, around each eye (z = 1.8-3.0 mm, facing up, so no supports). Two hex-mesh eye inserts (3.5 mm pitch, 1.05 mm struts, 2.45 mm openings, 1.2 mm thick) have a 2.3 mm flange, giving 0.20 mm clearance in the rabbet; they drop in from the back, sit flush with the back face, and are stopped by the 1.8 mm front lip. Mask sliced for the Snapmaker U1 on toolhead T1 (green #519F61); eye insert pair sliced for the Bambu Lab P1P in black PLA. Both 0.20 mm, 3 walls, no brim, no supports. Mask: 3 top / 3 bottom shell layers, 10% gyroid. Eye inserts: 12% gyroid. Not started.",
         "added": "2026-12-18T14:15:00-05:00",
-        "updated": "2026-12-18T14:15:00-05:00",
+        "updated": "2026-12-18T14:20:00-05:00",
         "thumb": "box",
         "image": "prints/flat-alien-mask/hub_u1_mask_sliced.jpg",
         "links": {},
@@ -57,7 +57,7 @@
           {
             "src": "prints/flat-alien-mask/hub_u1_mask_sliced.jpg",
             "alt": "2-panel sliced preview of the flat alien mask for the Snapmaker U1 on T1 green",
-            "caption": "Mask, Snapmaker U1 T1 green - 1h 30m 48s, 58.48 g PLA, 15 layers, no brim, no supports",
+            "caption": "Mask, Snapmaker U1 T1 green - 1h 17m 18s, 47.64 g PLA, 15 layers, 3 top / 3 bottom layers, 10% gyroid, no brim, no supports",
             "w": 1600,
             "h": 663
           },
@@ -88,14 +88,14 @@
           "profile": "0.20 mm Standard",
           "material": "PLA - U1 T1 green #519F61; P1P black",
           "walls": "3 walls",
-          "infill": "12% gyroid",
+          "infill": "10% gyroid (mask, 3 top / 3 bottom layers); 12% gyroid (eye inserts)",
           "supports": "None (no brim)",
           "plates": [
             {
               "name": "Mask - Snapmaker U1, T1 green",
               "parts": "1x flat alien mask (168.0 x 218.7 x 3.0 mm) with back eye rabbets",
-              "time": "1h 30m 48s",
-              "total": "58.48 g"
+              "time": "1h 17m 18s",
+              "total": "47.64 g"
             },
             {
               "name": "Eye inserts - Bambu Lab P1P",
@@ -104,8 +104,8 @@
               "total": "4.44 g"
             }
           ],
-          "totalTime": "2h 0m 20s",
-          "totalWeight": "62.92 g",
+          "totalTime": "1h 46m 50s",
+          "totalWeight": "52.08 g",
           "note": "Sliced only; neither print started."
         }
       },
