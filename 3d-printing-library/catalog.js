@@ -23,99 +23,129 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
-          "id": "screwdriver-bin-5x1",
-          "title": "5×1 Gridfinity Electric Screwdriver & 36-Bit Bin",
-          "blurb": "Custom 5×1 Gridfinity bin (209.5 × 41.5 × 35.0 mm, flat top, standard 42 mm pitch feet) sized from rectified cutting-mat measurements of the Precise Electric Screwdriver (Ø16.0 mm handle, ~201.8 mm total length with an installed 4 mm hex bit). Centered U-trough cradle (Ø17.2 mm × 175.0 mm handle + Ø10.0 mm × 30.9 mm chuck/bit channel = 205.9 mm internal) seats the driver ~64% into the plastic while holding it flat with a bit installed. Two symmetrical rows of 18 chamfered 4.60 mm AF hex holes (36 holes total, 11.0 mm pitch, 19.0 mm deep) wrap both sides for all 24 kit bits plus 12 spares. Sliced for Bambu Lab P1P in single-color PLA (0.20 mm, 3 walls, 12% gyroid, no brim, no supports). A quick 5-hole hex fit-test strip (62 × 17 × 12 mm; holes 4.2 / 4.4 / 4.6 / 4.8 / 5.0 mm across flats) is included so the best bit clearance can be checked before printing the full bin.",
-          "added": "2026-12-17T21:58:00-05:00",
-          "updated": "2026-12-17T22:35:00-05:00",
-          "thumb": "box",
-          "image": "prints/screwdriver-bin-5x1/thumb.jpg",
-          "links": {},
-          "files": [
-            {
-              "label": "5×1 Screwdriver & 36-Bit Bin (STL)",
-              "kind": "stl",
-              "href": "prints/screwdriver-bin-5x1/screwdriver_bin_5x1.stl"
-            },
-            {
-              "label": "Parametric Source (OpenSCAD)",
-              "kind": "scad",
-              "href": "prints/screwdriver-bin-5x1/screwdriver_bin_5x1.scad"
-            },
-            {
-              "label": "Hex bit fit test, 5 holes (STL)",
-              "kind": "stl",
-              "href": "prints/screwdriver-bin-5x1/hex_fit_test_5holes.stl"
-            },
-            {
-              "label": "Hex bit fit test source (OpenSCAD)",
-              "kind": "scad",
-              "href": "prints/screwdriver-bin-5x1/hex_fit_test_5holes.scad"
-            }
-          ],
-          "gallery": [
-            {
-              "src": "prints/screwdriver-bin-5x1/preview-3d.jpg",
-              "alt": "3D G-code preview contact sheet of the 5x1 Gridfinity electric screwdriver and 36-bit bin on the Bambu Lab P1P plate",
-              "caption": "3D slice preview — 3h 25m 38s, 103.19 g PLA, 175 layers, 3 walls, 12% gyroid, no brim, no supports",
-              "w": 1600,
-              "h": 1826
-            },
-            {
-              "src": "prints/screwdriver-bin-5x1/preview-infill.jpg",
-              "alt": "Feature-colored cutaway G-code preview showing 3 wall loops around all 36 hex holes and 12% gyroid infill",
-              "caption": "Feature-colored cutaway — 3 wall loops around every hex bit hole and cradle, 12% gyroid infill",
-              "w": 1600,
-              "h": 1245
-            },
-            {
-              "src": "prints/screwdriver-bin-5x1/cad-overview.jpg",
-              "alt": "4-panel CAD overview showing isometric view, 5x1 Gridfinity feet, top dimensioned layout, and cross-section with driver and 28 mm bit depths",
-              "caption": "CAD overview — 209.5 × 41.5 × 35.0 mm, 36× 4.60 mm AF hex holes (19 mm deep), driver ~64% recessed",
-              "w": 1600,
-              "h": 1000
-            },
-            {
-              "src": "prints/screwdriver-bin-5x1/hex-test-preview-3d.jpg",
-              "alt": "3D G-code preview contact sheet of the 5-hole hex bit fit test strip with debossed labels 4.2 to 5.0",
-              "caption": "Hex fit test, 5 holes (4.2 / 4.4 / 4.6 / 4.8 / 5.0 mm AF) — 23m 3s, 7.64 g PLA, 60 layers, 3 walls, 12% gyroid, no brim, no supports",
-              "w": 1600,
-              "h": 1826
-            },
-            {
-              "src": "prints/screwdriver-bin-5x1/hex-test-preview-infill.jpg",
-              "alt": "Feature-colored cutaway G-code preview of the hex bit fit test strip",
-              "caption": "Hex fit test — feature-colored cutaway (3 walls, 12% gyroid, 2 mm floor under the 10 mm holes)",
-              "w": 1600,
-              "h": 1245
-            }
-          ],
-          "print": {
-            "printer": "Bambu Lab P1P",
-            "profile": "0.20 mm Standard @BBL P1P",
-            "material": "Single-color PLA",
-            "walls": "3 walls",
-            "infill": "12% gyroid",
-            "supports": "None (no brim)",
-            "plates": [
+            "id": "screwdriver-bin-5x1",
+            "title": "5×1 Gridfinity Electric Screwdriver & 24-Bit Bin (v2)",
+            "blurb": "v2 of the custom 5×1 Gridfinity bin (209.5 × 41.5 × 35.0 mm, flat top, standard 42 mm pitch feet) for the Precise Electric Screwdriver, sized from Mattheus's caliper measurements (16.0 mm diameter, 196.0 mm tip-to-end). Stepped cradle: Ø17.2 mm × 170 mm handle cradle (about 64% of the driver recessed) plus Ø10.4 mm × 30 mm chuck/bit channel, 200.0 mm internal length with 4.75 mm end walls, so the driver lies flat with a bit installed. 24 hex bit holes at 4.4 mm across flats (the size Mattheus picked from the 5-hole fit test), 0.8 mm top chamfer, 19 mm deep, in 4 groups of 6 at 11.5 mm pitch on both sides, flanking the middle finger-pinch scoops. Grabbing cutouts: 30 mm wide rounded finger-pinch scoops through both side walls at the middle of the handle (down to 12 mm below the top), and a rounded thumb divot in the butt-end wall. Sliced for the Bambu Lab P1P in single-color PLA (0.20 mm, 3 walls, 12% gyroid, no brim, no supports). Earlier versions: v1 with 36 holes at 4.6 mm AF, and the 5-hole fit-test strip.",
+            "added": "2026-12-17T21:58:00-05:00",
+            "updated": "2026-12-18T00:20:00-05:00",
+            "thumb": "box",
+            "image": "prints/screwdriver-bin-5x1/v2-preview-3d.jpg",
+            "links": {},
+            "files": [
               {
-                "name": "Plate 1",
-                "parts": "1× 5×1 Gridfinity screwdriver & 36-bit bin (209.5 × 41.5 × 35.0 mm)",
-                "time": "3h 25m 38s",
-                "total": "103.19 g"
+                "label": "v2 5×1 Screwdriver & 24-Bit Bin (STL)",
+                "kind": "stl",
+                "href": "prints/screwdriver-bin-5x1/screwdriver_bin_5x1_v2.stl"
               },
               {
-                "name": "Fit test",
-                "parts": "1× hex bit fit test strip, 5 holes (62 × 17 × 12 mm)",
-                "time": "23m 3s",
-                "total": "7.64 g"
+                "label": "v2 source (OpenSCAD)",
+                "kind": "scad",
+                "href": "prints/screwdriver-bin-5x1/screwdriver_bin_5x1_v2.scad"
+              },
+              {
+                "label": "5×1 Screwdriver & 36-Bit Bin (STL)",
+                "kind": "stl",
+                "href": "prints/screwdriver-bin-5x1/screwdriver_bin_5x1.stl"
+              },
+              {
+                "label": "Parametric Source (OpenSCAD)",
+                "kind": "scad",
+                "href": "prints/screwdriver-bin-5x1/screwdriver_bin_5x1.scad"
+              },
+              {
+                "label": "Hex bit fit test, 5 holes (STL)",
+                "kind": "stl",
+                "href": "prints/screwdriver-bin-5x1/hex_fit_test_5holes.stl"
+              },
+              {
+                "label": "Hex bit fit test source (OpenSCAD)",
+                "kind": "scad",
+                "href": "prints/screwdriver-bin-5x1/hex_fit_test_5holes.scad"
               }
             ],
-            "totalTime": "3h 25m 38s",
-            "totalWeight": "103.19 g",
-            "note": "Sliced as Gridfinity_5x1_Screwdriver_36Bit_Bin_P1P.gcode.3mf (brim_type=no_brim, 0 brim moves, 0 support moves). Ready in printer-live; waiting for approval before printing. Fit-test strip sliced as Hex_Bit_Fit_Test_5holes_P1P.gcode.3mf (23m 3s, 7.64 g, no brim, no supports); Ready in printer-live, not started."
-          }
-        },
+            "gallery": [
+              {
+                "src": "prints/screwdriver-bin-5x1/v2-preview-3d.jpg",
+                "alt": "3D G-code preview contact sheet of the v2 5x1 screwdriver and 24-bit bin with middle pinch scoops and butt divot",
+                "caption": "v2 3D slice preview — 3h 2m 46s, 93.95 g PLA, 175 layers, 3 walls, 12% gyroid, no brim, no supports",
+                "w": 1600,
+                "h": 1826
+              },
+              {
+                "src": "prints/screwdriver-bin-5x1/v2-preview-infill.jpg",
+                "alt": "Feature-colored cutaway G-code preview of the v2 bin showing the pinch scoops, hex holes and gyroid infill",
+                "caption": "v2 feature-colored cutaway — 3 walls, 12% gyroid",
+                "w": 1600,
+                "h": 1245
+              },
+              {
+                "src": "prints/screwdriver-bin-5x1/preview-3d.jpg",
+                "alt": "3D G-code preview contact sheet of the 5x1 Gridfinity electric screwdriver and 36-bit bin on the Bambu Lab P1P plate",
+                "caption": "3D slice preview — 3h 25m 38s, 103.19 g PLA, 175 layers, 3 walls, 12% gyroid, no brim, no supports",
+                "w": 1600,
+                "h": 1826
+              },
+              {
+                "src": "prints/screwdriver-bin-5x1/preview-infill.jpg",
+                "alt": "Feature-colored cutaway G-code preview showing 3 wall loops around all 36 hex holes and 12% gyroid infill",
+                "caption": "Feature-colored cutaway — 3 wall loops around every hex bit hole and cradle, 12% gyroid infill",
+                "w": 1600,
+                "h": 1245
+              },
+              {
+                "src": "prints/screwdriver-bin-5x1/cad-overview.jpg",
+                "alt": "4-panel CAD overview showing isometric view, 5x1 Gridfinity feet, top dimensioned layout, and cross-section with driver and 28 mm bit depths",
+                "caption": "CAD overview — 209.5 × 41.5 × 35.0 mm, 36× 4.60 mm AF hex holes (19 mm deep), driver ~64% recessed",
+                "w": 1600,
+                "h": 1000
+              },
+              {
+                "src": "prints/screwdriver-bin-5x1/hex-test-preview-3d.jpg",
+                "alt": "3D G-code preview contact sheet of the 5-hole hex bit fit test strip with debossed labels 4.2 to 5.0",
+                "caption": "Hex fit test, 5 holes (4.2 / 4.4 / 4.6 / 4.8 / 5.0 mm AF) — 23m 3s, 7.64 g PLA, 60 layers, 3 walls, 12% gyroid, no brim, no supports",
+                "w": 1600,
+                "h": 1826
+              },
+              {
+                "src": "prints/screwdriver-bin-5x1/hex-test-preview-infill.jpg",
+                "alt": "Feature-colored cutaway G-code preview of the hex bit fit test strip",
+                "caption": "Hex fit test — feature-colored cutaway (3 walls, 12% gyroid, 2 mm floor under the 10 mm holes)",
+                "w": 1600,
+                "h": 1245
+              }
+            ],
+            "print": {
+              "printer": "Bambu Lab P1P",
+              "profile": "0.20 mm Standard @BBL P1P",
+              "material": "Single-color PLA",
+              "walls": "3 walls",
+              "infill": "12% gyroid",
+              "supports": "None (no brim)",
+              "plates": [
+                {
+                  "name": "v2",
+                  "parts": "1× v2 5×1 Gridfinity screwdriver & 24-bit bin (209.5 × 41.5 × 35.0 mm)",
+                  "time": "3h 2m 46s",
+                  "total": "93.95 g"
+                },
+                {
+                  "name": "Plate 1",
+                  "parts": "1× 5×1 Gridfinity screwdriver & 36-bit bin (209.5 × 41.5 × 35.0 mm)",
+                  "time": "3h 25m 38s",
+                  "total": "103.19 g"
+                },
+                {
+                  "name": "Fit test",
+                  "parts": "1× hex bit fit test strip, 5 holes (62 × 17 × 12 mm)",
+                  "time": "23m 3s",
+                  "total": "7.64 g"
+                }
+              ],
+              "totalTime": "3h 25m 38s",
+              "totalWeight": "103.19 g",
+              "note": "v2 sliced as Gridfinity_5x1_Screwdriver_24Bit_Bin_v2_P1P.gcode.3mf (no brim, no supports) and printing on the Bambu Lab P1P. Sliced as Gridfinity_5x1_Screwdriver_36Bit_Bin_P1P.gcode.3mf (brim_type=no_brim, 0 brim moves, 0 support moves). Ready in printer-live; waiting for approval before printing. Fit-test strip sliced as Hex_Bit_Fit_Test_5holes_P1P.gcode.3mf (23m 3s, 7.64 g, no brim, no supports); Ready in printer-live, not started."
+            }
+          },
       {
         "id": "small-but-sturdy-shelf",
         "title": "Small but sturdy shelf",
