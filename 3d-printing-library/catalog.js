@@ -23,6 +23,69 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        "id": "small-but-sturdy-shelf",
+        "title": "Small but sturdy shelf",
+        "blurb": "Small wall shelf by finlepi (MakerWorld 1784832), 116 x 44 x 114 mm with two screw holes in the mounting flange, sliced for the Bambu Lab P1P in single-color PLA with 8% gyroid infill and the author's 3 walls. Prints standing on its mounting flange with no supports (Supports: NO; the only steep faces are the rounded lip under the top edge, which is anchored and prints as a short overhang). Uploaded to the P1P SD card, not started. The model files stay on MakerWorld.",
+        "added": "2026-12-17T21:40:00-05:00",
+        "updated": "2026-12-17T21:40:00-05:00",
+        "thumb": "box",
+        "image": "prints/small-but-sturdy-shelf/thumb.jpg",
+        "links": {
+          "makerworld": "https://makerworld.com/models/1784832"
+        },
+        "files": [],
+        "gallery": [
+          {
+            "src": "prints/small-but-sturdy-shelf/grid-a-exterior.jpg",
+            "alt": "GRID_A exterior slicer previews of the shelf on the P1P plate, 2h 9m 3s, 78.98 g",
+            "caption": "GRID_A — Exterior slicer previews (2h 9m 3s, 78.98 g PLA, 8% gyroid)",
+            "w": 1600,
+            "h": 1662
+          },
+          {
+            "src": "prints/small-but-sturdy-shelf/grid-b-cross-sections.jpg",
+            "alt": "GRID_B feature-colored slicer cross-sections showing 3 walls and gyroid infill",
+            "caption": "GRID_B — Slicer cross-sections by line type (3 walls, 8% gyroid)",
+            "w": 1600,
+            "h": 1261
+          },
+          {
+            "src": "prints/small-but-sturdy-shelf/grid-c-overhangs.jpg",
+            "alt": "GRID_C overhang angle map with supports hidden showing Supports: NO",
+            "caption": "GRID_C — Overhang angle map (Supports: NO)",
+            "w": 1600,
+            "h": 2635
+          },
+          {
+            "src": "prints/small-but-sturdy-shelf/build-plate.jpg",
+            "alt": "Build plate layout of the shelf on the 256 x 256 mm P1P bed",
+            "caption": "Build plate — 116 x 44 mm footprint on the P1P bed, standing on its mounting flange",
+            "w": 1200,
+            "h": 1242
+          }
+        ],
+        "print": {
+          "printer": "Bambu Lab P1P",
+          "profile": "0.20 mm Standard",
+          "material": "PLA",
+          "walls": "3 walls",
+          "infill": "8% gyroid",
+          "supports": "None",
+          "plates": [
+            {
+              "name": "Plate 1",
+              "parts": "1x small wall shelf (116 x 44 x 114 mm)",
+              "time": "2h 9m 3s",
+              "total": "78.98 g"
+            }
+          ],
+          "totalTime": "2h 9m 3s",
+          "totalWeight": "78.98 g",
+          "note": "Uploaded to the P1P SD card as Small_but_sturdy_shelf_P1P_8pct_gyroid.gcode.3mf and waiting for confirmation; not started.",
+          "license": "MakerWorld Standard Digital File License. The mesh and G-code stay on MakerWorld."
+        }
+      },
+      {
         "id": "gridfinity-2x4-angled-3plier-bin",
         "title": "Gridfinity 2x4 Angled 3-Plier Drawer Bin",
         "blurb": "Custom 2x4 Gridfinity drawer bin (83.5 x 167.5 x 56.7 mm) built on the Dec 17 custom_bin.scad foot template (42 mm pitch, 0.5 mm clearance, 4.75 mm feet). Holds three closed pliers headfirst at a 10\u00b0 upward tilt toward the user with tips stacked vertically at the back: bottom needle-nose (6 in / 152.4 mm), middle big thick pliers (HOUSERAN diagonal cutters), and top small 3D-printing flush cutters. Self-supporting 30\u00b0-pitched arched roofs keep all overhangs above the feet at <= 58.5\u00b0 (Supports: NO). Total loaded height is 68.7 mm (2.70 in < 2.75 in drawer target) and needle-nose handles stay 11.9 mm inside the front edge.",
