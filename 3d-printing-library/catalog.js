@@ -86,6 +86,68 @@
         }
       },
       {
+        "id": "tectonic-dogs-u1",
+        "title": "Tectonic-Drift dogs: Westie + Staffordshire Bull Terrier (black & white, U1)",
+        "blurb": "Staffie source: https://makerworld.com/en/models/3797678-tectonic-drift-staffordshire-bull-terrier-staffbul#profileId-4377842 . Two dogs from Blooder3DPrint's Tectonic-Drift Collection on MakerWorld, sliced together on one Snapmaker U1 plate at default size in black and white: the West Highland White Terrier (white body, black nose and eyes) and the Staffordshire Bull Terrier (black body, white blaze, muzzle, chest and paws). T0 white, T1 black only. Sliced, not printed yet. Personal use only: both models are under the MakerWorld Standard Digital File License, so only previews, stats and the source links are shared here.",
+        "added": "2026-12-17T21:35:00-05:00",
+        "updated": "2026-12-17T21:35:00-05:00",
+        "thumb": "box",
+        "image": "prints/tectonic-dogs-u1/thumb.jpg",
+        "imageFit": "contain",
+        "links": {
+          "makerworld": "https://makerworld.com/en/models/3782789-tectonic-drift-west-highland-white-terrier-westie#profileId-4358057",
+                  },
+        "files": [],
+        "gallery": [
+          {
+            "src": "prints/tectonic-dogs-u1/preview.jpg",
+            "alt": "Preview of the Westie and the Staffordshire Bull Terrier in black and white on one Snapmaker U1 plate, with plate layout, print time 4 h 7 min and filament use",
+            "caption": "One U1 plate: Westie (left) and Staffie (right), T0 white + T1 black, 4 h 7 min, 48.46 g",
+            "w": 1600,
+            "h": 942
+          }
+        ],
+        "print": {
+          "printer": "Snapmaker U1",
+          "profile": "0.20 mm Standard @Snapmaker U1 (0.4 nozzle), Snapmaker Orca 2.4.1",
+          "material": "Generic PLA, T0 white (#FFFFFF) and T1 black (#000000)",
+          "walls": "2 walls",
+          "infill": "15% gyroid",
+          "supports": "Tree (auto); outer brim only, 5 mm; no prime tower",
+          "plates": [
+            {
+              "name": "Plate 1 (both dogs)",
+              "parts": "1 Westie (49.5 x 69.2 x 60.2 mm) + 1 Staffordshire Bull Terrier (77.5 x 85.7 x 60.9 mm), 100% size",
+              "time": "4h 7m",
+              "total": "48.46 g",
+              "filaments": [
+                {
+                  "name": "T0 white PLA",
+                  "grams": "22.50 g"
+                },
+                {
+                  "name": "T1 black PLA",
+                  "grams": "25.96 g"
+                }
+              ]
+            }
+          ],
+          "colors": [
+            {
+              "name": "T0 white PLA",
+              "grams": "22.50 g"
+            },
+            {
+              "name": "T1 black PLA",
+              "grams": "25.96 g"
+            }
+          ],
+          "totalTime": "4h 7m",
+          "totalWeight": "48.46 g",
+          "note": "304 layers at 0.20 mm, 300 tool changes, only T0 and T1 used. Original X2D colours remapped: Westie filament 2 white -> T0 and filament 1 black -> T1; Staffie filament 5 black -> T1 and filament 6 white -> T0. Sliced only, not printed. Personal use only; do not share or sell."
+        }
+      },
+      {
         "id": "gridfinity-2x4-angled-3plier-bin",
         "title": "Gridfinity 2x4 Angled 3-Plier Drawer Bin",
         "blurb": "Custom 2x4 Gridfinity drawer bin (83.5 x 167.5 x 56.7 mm) built on the Dec 17 custom_bin.scad foot template (42 mm pitch, 0.5 mm clearance, 4.75 mm feet). Holds three closed pliers headfirst at a 10\u00b0 upward tilt toward the user with tips stacked vertically at the back: bottom needle-nose (6 in / 152.4 mm), middle big thick pliers (HOUSERAN diagonal cutters), and top small 3D-printing flush cutters. Self-supporting 30\u00b0-pitched arched roofs keep all overhangs above the feet at <= 58.5\u00b0 (Supports: NO). Total loaded height is 68.7 mm (2.70 in < 2.75 in drawer target) and needle-nose handles stay 11.9 mm inside the front edge.",
