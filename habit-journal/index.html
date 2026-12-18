@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v159 -->
+  <!-- build: habit-journal-v160 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3874,6 +3874,18 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
 .yg-weekdays .yg-month-marker{font-size:.44rem;line-height:1}
 .yg-weekdays .yg-wd-cell.is-today{outline-width:1.5px;outline-offset:-1.5px}
 .yg-weekdays .yg-wd-cell.is-month-start{box-shadow:inset 0 0 0 1px rgba(167,139,250,.9)}
+/* v160: floppy save next to cog + no iOS text selection/callout on graph hold.
+   Readout highlight (v158) unchanged; cog inputs stay selectable/editable. */
+.bento-save-btn{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.bento-save-btn svg{width:15px;height:15px;display:block}
+.bento-save-btn.is-dirty{border-color:#f5b301!important;background:rgba(245,179,1,.18);color:#f5b301}
+.bento-save-btn.is-dirty::after{content:"";position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:#f5b301;border:1.5px solid #141722}
+.bento-expand,.bento-expand-panel,.bento-chart-wrap,.bento-chart,.bento-tools,.bento-legend,.bento-stats,.bento-year,.bento-read,.bento-ma-legend{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+.bento-expand-panel input,.bento-expand-panel select,.bento-expand-panel textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+.bento-chart-wrap{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.bento-chart text,.bento-read,.bento-tools,.bento-year-cell{pointer-events:none}
+.bento-read.is-pinned{pointer-events:auto}
+.bento-year-cell{pointer-events:auto;touch-action:manipulation}
 
 /* v107 Month: near-row-height squares, one synchronized side scroller, today column */
 .card.month-scroll{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
@@ -4816,7 +4828,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v159 · Dec 17, 2026";
+  let habitJournalVersionText = "v160 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -8534,11 +8546,12 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     while(cells.length%7!==0)cells.push({blank:true});
     return cells;
   }
-  function yearGridToggleHtml(){
+  function yearGridToggleHtml(layout){
+    const curLayout = layout === "weekdays" || layout === "months" ? layout : yearGridLayout;
     return '<div class="yg-layout-bar" role="tablist" aria-label="Year grid layout">' +
       [["months","Months"],["weekdays","Weekdays"]].map(function (o) {
-        return '<button type="button" class="mode-btn' + (yearGridLayout === o[0] ? " on" : "") +
-          '" data-yg-layout="' + o[0] + '" aria-pressed="' + (yearGridLayout === o[0]) + '">' + o[1] + "</button>";
+        return '<button type="button" class="mode-btn' + (curLayout === o[0] ? " on" : "") +
+          '" data-yg-layout="' + o[0] + '" aria-pressed="' + (curLayout === o[0]) + '">' + o[1] + "</button>";
       }).join("") + "</div>";
   }
   // 7 columns Sun-Sat; cellFn(m,d,innerHtml,isMonthStart) renders a tappable day
@@ -10526,6 +10539,8 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       agg:["avg","sum","pct"].indexOf(p.agg) >= 0 ? p.agg : "avg",
       scale:["auto","raw","pct"].indexOf(p.scale) >= 0 ? p.scale : "auto",
       stacked:!!p.stacked || p.chart === "stacked-bar",
+      yearLayout:p.yearLayout === "weekdays" ? "weekdays" : p.yearLayout === "months" ? "months" : "",
+      isolate:String(p.isolate || "").slice(0,80),
       ma5:!!p.ma5, ma15:!!p.ma15, ma30:!!p.ma30, hideDaily:!!p.hideDaily,
       pinned:!!p.pinned,
       style:{ colors:colors, maColor:normalizeHexColor(sty.maColor) || "",
@@ -10574,7 +10589,8 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
         if (!rawStyle || typeof rawStyle !== "object") return;
         const clean = sanitizeBentoPlot(Object.assign({}, rawStyle, { id:"habit:" + hid, habitIds:[hid] }));
         if (clean) out.habitStyles[String(hid).slice(0,80)] = { chart:clean.chart, range:clean.range,
-          agg:clean.agg, scale:clean.scale, stacked:clean.stacked, ma5:clean.ma5, ma15:clean.ma15,
+          agg:clean.agg, scale:clean.scale, stacked:clean.stacked, yearLayout:clean.yearLayout,
+          isolate:clean.isolate, ma5:clean.ma5, ma15:clean.ma15,
           ma30:clean.ma30, hideDaily:clean.hideDaily, style:clean.style };
       });
     out.dailyCollapsed = !!raw.dailyCollapsed;
@@ -10688,7 +10704,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     const key = plot.id || "draft";
     if (!bentoChartStates[key]) bentoChartStates[key] = {
       ma5:!!plot.ma5, ma15:!!plot.ma15, ma30:!!plot.ma30,
-      hideDaily:!!plot.hideDaily, scale:plot.scale || "auto", isolate:"" };
+      hideDaily:!!plot.hideDaily, scale:plot.scale || "auto", isolate:plot.isolate || "" };
     return bentoChartStates[key];
   }
   function bentoTrailing(vals, win) {
@@ -11312,7 +11328,54 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     v = String(v || "");
     return (v === "draft" || v.indexOf("habit:") === 0 || v.indexOf("plot:") === 0) ? v : "plot:" + v;
   }
+  // v160: expanded graph edits are a draft until the floppy saves them
+  // per habit/plot. Closing discards unsaved changes; reopening restores
+  // the saved view (Months/Weekdays, averages, Daily/Raw, range/type/scale,
+  // aggregate, stacked, isolate, cog style).
+  let bentoExpandDraft = null;
+  function expandViewJson(plot) {
+    const c = sanitizeBentoPlot(plot) || {};
+    return JSON.stringify({ chart:c.chart, range:c.range, agg:c.agg, scale:c.scale,
+      stacked:c.stacked, yearLayout:c.yearLayout, isolate:c.isolate, ma5:c.ma5,
+      ma15:c.ma15, ma30:c.ma30, hideDaily:c.hideDaily, style:c.style });
+  }
+  function ensureExpandDraft(key) {
+    if (!key || key === "draft") return null;
+    if (bentoExpandDraft && bentoExpandDraft.key === key) return bentoExpandDraft;
+    const saved = bentoSavedPlotForKey(key);
+    if (!saved) { bentoExpandDraft = null; return null; }
+    const plot = sanitizeBentoPlot(JSON.parse(JSON.stringify(saved))) || saved;
+    if (!plot.yearLayout) plot.yearLayout = yearGridLayout;
+    delete bentoChartStates[plot.id];
+    bentoExpandDraft = { key:key, plot:plot, savedJson:expandViewJson(plot) };
+    return bentoExpandDraft;
+  }
+  function expandDraftDirty() {
+    return !!(bentoExpandDraft && expandViewJson(bentoExpandDraft.plot) !== bentoExpandDraft.savedJson);
+  }
+  function saveExpandDraft() {
+    const d = bentoExpandDraft; if (!d) return;
+    const clean = sanitizeBentoPlot(d.plot); if (!clean) return;
+    d.plot = clean;
+    if (d.key.indexOf("plot:") === 0) {
+      const at = bento().plots.findIndex(function (pl) { return pl.id === clean.id; });
+      if (at >= 0) bento().plots[at] = clean;
+    } else if (d.key.indexOf("habit:") === 0) {
+      bento().habitStyles = bento().habitStyles || {};
+      bento().habitStyles[d.key.slice(6)] = { chart:clean.chart, range:clean.range, agg:clean.agg,
+        scale:clean.scale, stacked:clean.stacked, yearLayout:clean.yearLayout, isolate:clean.isolate,
+        ma5:clean.ma5, ma15:clean.ma15, ma30:clean.ma30, hideDaily:clean.hideDaily, style:clean.style };
+    } else return;
+    save();
+    d.savedJson = expandViewJson(clean);
+    toast("Saved " + clean.name + " view ✓");
+    paintBentoExpand();
+  }
   function bentoPlotForKey(key) {
+    if (bentoExpandDraft && bentoExpandDraft.key === key) return bentoExpandDraft.plot;
+    return bentoSavedPlotForKey(key);
+  }
+  function bentoSavedPlotForKey(key) {
     if (key === "draft") return sanitizeBentoPlot(Object.assign({}, bentoDraft || bentoBlankDraft(), { id:"draft" }));
     if (key.indexOf("plot:") === 0) return bento().plots.filter(function (p) { return p.id === key.slice(5); })[0] || null;
     if (key.indexOf("habit:") === 0) {
@@ -11331,7 +11394,18 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   let bentoCogOpen = false;
   function bentoPersistPlot(key, mutate) {
     if (!key || key === "draft") return;
-    const plot = bentoPlotForKey(key);
+    // v160: while expanded, edits go to the draft only — floppy persists.
+    if (bentoExpandKey === key) {
+      const d = ensureExpandDraft(key); if (!d) return;
+      mutate(d.plot);
+      const cleanD = sanitizeBentoPlot(d.plot); if (!cleanD) return;
+      d.plot = cleanD;
+      const stD = bentoChartStates[cleanD.id];
+      if (stD) { stD.ma5 = cleanD.ma5; stD.ma15 = cleanD.ma15; stD.ma30 = cleanD.ma30;
+        stD.hideDaily = cleanD.hideDaily; stD.scale = cleanD.scale; stD.isolate = cleanD.isolate || ""; }
+      return;
+    }
+    const plot = bentoSavedPlotForKey(key);
     if (!plot) return;
     mutate(plot);
     const clean = sanitizeBentoPlot(plot);
@@ -11343,7 +11417,8 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       const hid = key.slice(6);
       bento().habitStyles = bento().habitStyles || {};
       bento().habitStyles[hid] = { chart:clean.chart, range:clean.range, agg:clean.agg,
-        scale:clean.scale, stacked:clean.stacked, ma5:clean.ma5, ma15:clean.ma15, ma30:clean.ma30,
+        scale:clean.scale, stacked:clean.stacked, yearLayout:clean.yearLayout, isolate:clean.isolate,
+        ma5:clean.ma5, ma15:clean.ma15, ma30:clean.ma30,
         hideDaily:clean.hideDaily, style:clean.style };
     } else return;
     const st = bentoChartStates[clean.id];
@@ -11456,8 +11531,10 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
               (d.daysAgo === 0 ? "today" : d.daysAgo === 1 ? "1d ago" : d.daysAgo + "d ago") + "</td></tr>";
           }).join("") + "</tbody></table>";
       }
-      html += '<div class="bento-year"><div class="bento-year-head"><h4>' + year + " · " + escapeHtml(h.name) + "</h4>" + yearGridToggleHtml() + "</div>";
-      if (yearGridLayout === "weekdays") {
+      const expandLayout = bentoExpandDraft && plot && bentoExpandDraft.key === bentoExpandKey
+        ? (bentoExpandDraft.plot.yearLayout || yearGridLayout) : yearGridLayout;
+      html += '<div class="bento-year"><div class="bento-year-head"><h4>' + year + " · " + escapeHtml(h.name) + "</h4>" + yearGridToggleHtml(expandLayout) + "</div>";
+      if (expandLayout === "weekdays") {
         html += buildYearWeekdaysHtml(h, year, function (m, d, inner, monthStart) {
           const raw = getCellValue(cellKey(h.id, year, m, d));
           const isToday = year === today.getFullYear() && m === today.getMonth() && d === today.getDate();
@@ -11492,14 +11569,17 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       document.body.appendChild(host);
       host.addEventListener("click", function (e) { if (e.target === host) closeBentoExpand(); });
     }
+    ensureExpandDraft(bentoExpandKey);
     const plot = bentoPlotForKey(bentoExpandKey);
     if (!plot) { closeBentoExpand(); return; }
+    const dirty = expandDraftDirty();
     host.hidden = false;
     const prevPanel = host.querySelector(".bento-expand-panel");
     const prevScroll = prevPanel ? prevPanel.scrollTop : 0;
     host.innerHTML = '<div class="bento-expand-panel" role="dialog" aria-modal="true" aria-label="' + escapeHtml(plot.name) + '">' +
       '<div class="bento-card-head"><h3>' + escapeHtml(plot.name) + "</h3>" +
       '<span class="bento-desc">' + escapeHtml(plot.chart + " · " + (plot.scale === "pct" ? "%" : plot.scale) + " · " + (plot.range === "global" ? bento().range + "d" : plot.range)) + "</span>" +
+      '<button type="button" class="bento-expand-btn bento-save-btn' + (dirty ? " is-dirty" : "") + '" data-bento-save-view="1" aria-label="' + (dirty ? "Save view — unsaved changes" : "Save view") + '" title="' + (dirty ? "Unsaved changes — tap to save this view" : "View saved") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v13H5z"/><path d="M8 3v5h8V3"/><path d="M8 21v-7h8v7"/></svg></button>' +
       '<button type="button" class="bento-expand-btn" data-bento-cog-toggle="1" aria-label="Plot style settings" aria-expanded="' + bentoCogOpen + '">⚙️</button>' +
       '<button type="button" class="bento-expand-btn" data-bento-expand-close="1" aria-label="Close">✕</button></div>' +
       (bentoCogOpen ? bentoCogHtml(plot) : "") +
@@ -11513,6 +11593,9 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     if (newPanel && prevScroll) newPanel.scrollTop = prevScroll;
   }
   function closeBentoExpand() {
+    // v160: unsaved draft is discarded; reopening restores the saved view.
+    if (bentoExpandDraft) delete bentoChartStates[bentoExpandDraft.plot.id];
+    bentoExpandDraft = null;
     bentoExpandKey = ""; bentoCogOpen = false;
     const host = document.getElementById("bentoExpand");
     if (host) host.hidden = true;
@@ -11561,6 +11644,17 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     if (closeBtn) closeBtn.onclick = closeDaySnapshot;
   }
   function bindBentoPanel(root) {
+    // v160: iOS hold on graph/readout/grid must not select text or call out.
+    root.querySelectorAll(".bento-expand-panel,.bento-chart-wrap,.bento-tools,.bento-year,.bento-read").forEach(function (el) {
+      if (el.dataset && el.dataset.noSelectGuard) return;
+      if (el.dataset) el.dataset.noSelectGuard = "1";
+      ["contextmenu","selectstart","dragstart"].forEach(function (ev) {
+        el.addEventListener(ev, function (e) { e.preventDefault(); });
+      });
+    });
+    root.querySelectorAll("[data-bento-save-view]").forEach(function (btn) {
+      btn.onclick = function () { saveExpandDraft(); };
+    });
     root.querySelectorAll("[data-bento-range]").forEach(function (btn) {
       btn.onclick = function () { bento().range = btn.getAttribute("data-bento-range"); save(); renderBento(); };
     });
@@ -11761,6 +11855,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
         if (!plot) return;
         const st = bentoChartState(plot);
         st.isolate = st.isolate === btn.getAttribute("data-bento-isolate") ? "" : btn.getAttribute("data-bento-isolate");
+        if (bentoExpandKey && bentoExpandKey !== "draft") bentoPersistPlot(bentoExpandKey, function (pl) { pl.isolate = st.isolate; });
         if (bentoExpandKey) paintBentoExpand(); else renderBento();
       };
     });
@@ -11815,10 +11910,12 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     });
     root.querySelectorAll("[data-bento-cog-reset]").forEach(function (btn) {
       btn.onclick = function () {
-        if (bentoExpandKey.indexOf("habit:") === 0) {
-          if (bento().habitStyles) delete bento().habitStyles[bentoExpandKey.slice(6)];
-          save();
-        } else bentoPersistPlot(bentoExpandKey, function (pl) {
+        // v160: reset edits the draft; floppy makes it permanent.
+        bentoPersistPlot(bentoExpandKey, function (pl) {
+          if (bentoExpandKey.indexOf("habit:") === 0) {
+            pl.chart = "line"; pl.range = "global"; pl.agg = "avg"; pl.stacked = false;
+            pl.yearLayout = yearGridLayout; pl.isolate = "";
+          }
           pl.ma5 = true; pl.ma15 = true; pl.ma30 = true; pl.hideDaily = false; pl.scale = "raw";
           pl.style = { colors:{}, lineWidth:2.2, barOpacity:1 };
         });
@@ -11870,6 +11967,8 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       const applyNum = function (full) {
         const f = inp.getAttribute("data-bento-cog-num");
         bentoPersistPlot(bentoExpandKey, function (pl) { pl.style = pl.style || {}; pl.style[f] = parseFloat(inp.value); });
+        const saveBtn = document.querySelector("[data-bento-save-view]");
+        if (saveBtn) saveBtn.classList.toggle("is-dirty", expandDraftDirty());
         if (full) { paintBentoExpand(); return; }
         const host = document.getElementById("bentoExpandChart");
         const pl2 = bentoPlotForKey(bentoExpandKey);
@@ -11896,7 +11995,12 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       };
     });
     root.querySelectorAll("[data-yg-layout]").forEach(function (btn) {
-      btn.onclick = function () { setYearGridLayout(btn.getAttribute("data-yg-layout")); paintBentoExpand(); };
+      btn.onclick = function () {
+        const v = btn.getAttribute("data-yg-layout") === "weekdays" ? "weekdays" : "months";
+        if (bentoExpandKey) bentoPersistPlot(bentoExpandKey, function (pl) { pl.yearLayout = v; });
+        else setYearGridLayout(v);
+        paintBentoExpand();
+      };
     });
     root.querySelectorAll("[data-bento-year-cell]").forEach(function (btn) {
       btn.onclick = function () {
@@ -11936,6 +12040,8 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       };
       wrap.addEventListener("pointerdown", function (e) {
         if (e.target.closest && e.target.closest(".bento-read.is-pinned")) return;
+        e.preventDefault();
+        try { const sel = window.getSelection && window.getSelection(); if (sel) sel.removeAllRanges(); } catch (err) {}
         scrubbing = true; try { wrap.setPointerCapture(e.pointerId); } catch (err) {} at(e.clientX);
       });
       wrap.addEventListener("pointermove", function (e) { if (scrubbing) at(e.clientX); });

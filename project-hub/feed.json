@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Habit Journal v160: floppy save graph view + no text selection on hold",
+      "project": "Habit Journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "In progress",
+      "summary": "Floppy SVG next to the cog saves the expanded graph view per habit/plot (Months/Weekdays, averages, Daily/Raw, range/type/scale/aggregate, isolate, cog style); amber dot = unsaved changes, saved toast, closing discards unsaved and reopening restores the saved view, export round-trips it. Graph hold no longer selects text or triggers iOS callout (user-select/callout off, contextmenu/selectstart prevented); scrub readout highlight unchanged.",
+      "link": "../habit-journal/",
+      "icon": "../habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Steps v33: need-to-average tall box",
       "project": "Steps",
       "tags": [
