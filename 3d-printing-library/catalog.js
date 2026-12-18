@@ -23,6 +23,93 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        "id": "flat-alien-mask",
+        "title": "Completely Flat Alien Mask with Separate Hex-Mesh Eyes",
+        "blurb": "Completely flat version of Mattheus's green alien mask reference photo: 168.0 x 218.7 x 3.0 mm flat slab traced from the photo (wide rounded cranium tapering to a rounded chin), large slanted almond alien eyes (57.4 x 54.4 mm each, 17.7 mm inner gap), and two 3.6 x 14 mm temple strap slots. The eyes print separately: the mask prints face-down with open eye cutouts and a 1.2 mm deep back rabbet, 2.5 mm wide, around each eye (z = 1.8-3.0 mm, facing up, so no supports). Two hex-mesh eye inserts (3.5 mm pitch, 1.05 mm struts, 2.45 mm openings, 1.2 mm thick) have a 2.3 mm flange, giving 0.20 mm clearance in the rabbet; they drop in from the back, sit flush with the back face, and are stopped by the 1.8 mm front lip. Mask sliced for the Snapmaker U1 on toolhead T1 (green #519F61); eye insert pair sliced for the Bambu Lab P1P in black PLA. Both 0.20 mm, 3 walls, 12% gyroid, no brim, no supports. Not started.",
+        "added": "2026-12-18T14:15:00-05:00",
+        "updated": "2026-12-18T14:15:00-05:00",
+        "thumb": "box",
+        "image": "prints/flat-alien-mask/hub_u1_mask_sliced.jpg",
+        "links": {},
+        "files": [
+          {
+            "label": "Flat alien mask with back eye rabbets (STL, U1)",
+            "kind": "stl",
+            "href": "prints/flat-alien-mask/alien_flat_mask_u1.stl"
+          },
+          {
+            "label": "Hex-mesh eye inserts, pair (STL, P1P)",
+            "kind": "stl",
+            "href": "prints/flat-alien-mask/alien_flat_eyes_p1p.stl"
+          },
+          {
+            "label": "Flat alien mask, open eye cutouts (STL)",
+            "kind": "stl",
+            "href": "prints/flat-alien-mask/alien_flat_v1_cutouts.stl"
+          },
+          {
+            "label": "Flat alien mask, integrated hex eye mesh (STL)",
+            "kind": "stl",
+            "href": "prints/flat-alien-mask/alien_flat_v2_mesh.stl"
+          }
+        ],
+        "gallery": [
+          {
+            "src": "prints/flat-alien-mask/hub_u1_mask_sliced.jpg",
+            "alt": "2-panel sliced preview of the flat alien mask for the Snapmaker U1 on T1 green",
+            "caption": "Mask, Snapmaker U1 T1 green - 1h 30m 48s, 58.48 g PLA, 15 layers, no brim, no supports",
+            "w": 1600,
+            "h": 663
+          },
+          {
+            "src": "prints/flat-alien-mask/hub_p1p_eyes_sliced.jpg",
+            "alt": "2-panel sliced preview of the hex-mesh eye insert pair for the Bambu Lab P1P",
+            "caption": "Eye inserts, Bambu Lab P1P - 29m 32s total, 4.44 g PLA, 6 layers, no brim, no supports",
+            "w": 1600,
+            "h": 663
+          },
+          {
+            "src": "prints/flat-alien-mask/hub_design_comparison.jpg",
+            "alt": "Unsliced design preview of the completely flat alien mask variants",
+            "caption": "Approved flat design traced from the reference photo",
+            "w": 1600,
+            "h": 1879
+          },
+          {
+            "src": "prints/flat-alien-mask/hub_design_annotated.jpg",
+            "alt": "Annotated CAD sheet and blueprint of the flat alien mask with reference photo",
+            "caption": "Annotated CAD + blueprint - 168.0 x 218.7 x 3.0 mm",
+            "w": 1600,
+            "h": 1364
+          }
+        ],
+        "print": {
+          "printer": "Snapmaker U1 (mask) + Bambu Lab P1P (eyes)",
+          "profile": "0.20 mm Standard",
+          "material": "PLA - U1 T1 green #519F61; P1P black",
+          "walls": "3 walls",
+          "infill": "12% gyroid",
+          "supports": "None (no brim)",
+          "plates": [
+            {
+              "name": "Mask - Snapmaker U1, T1 green",
+              "parts": "1x flat alien mask (168.0 x 218.7 x 3.0 mm) with back eye rabbets",
+              "time": "1h 30m 48s",
+              "total": "58.48 g"
+            },
+            {
+              "name": "Eye inserts - Bambu Lab P1P",
+              "parts": "2x hex-mesh eye inserts with flange (1.2 mm thick)",
+              "time": "29m 32s",
+              "total": "4.44 g"
+            }
+          ],
+          "totalTime": "2h 0m 20s",
+          "totalWeight": "62.92 g",
+          "note": "Sliced only; neither print started."
+        }
+      },
+      {
         "id": "gridfinity-2x4-vertical-3plier-bin",
         "title": "Gridfinity 2x4 Vertical 3-Plier Bin (v2)",
         "blurb": "v2 of the 2x4 Gridfinity 3-plier drawer bin (83.5 x 167.5 x 60.8 mm), same foot template as v1. Instead of three horizontal slots stacked vertically, the three closed pliers stand on edge (rotated 90 deg) in enclosed, roofed housings side by side across the 83.5 mm width, still angled 10 deg upward toward the user with tips toward the back. Left to right: needle-nose 6 in (housing 15.5 W x 27.0 H + 7.75 roof, 92 mm deep), big thick diagonal cutters (17.5 x 29.0 + 8.75, 84 mm deep), small 3D-printing flush cutters (15.0 x 25.0 + 7.5, 82 mm deep). The 45 deg peaked roofs trap both handles so the spring cannot open the pliers. Handles stay exposed at the front to grab (about 60 / 51 / 46 mm); loaded height stays about 60.8 mm, under the 2.75 in (69.85 mm) drawer limit. Supports: NO.",
