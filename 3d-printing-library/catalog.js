@@ -83,6 +83,9 @@
           "totalWeight": "78.98 g",
           "note": "Uploaded to the P1P SD card as Small_but_sturdy_shelf_P1P_8pct_gyroid.gcode.3mf and waiting for confirmation; not started.",
           "license": "MakerWorld Standard Digital File License. The mesh and G-code stay on MakerWorld."
+        }
+      },
+      {
         "id": "tectonic-dogs-u1",
         "title": "Tectonic-Drift dogs: Westie + Staffordshire Bull Terrier (black & white, U1)",
         "blurb": "Staffie source: https://makerworld.com/en/models/3797678-tectonic-drift-staffordshire-bull-terrier-staffbul#profileId-4377842 . Two dogs from Blooder3DPrint's Tectonic-Drift Collection on MakerWorld, sliced together on one Snapmaker U1 plate at default size in black and white: the West Highland White Terrier (white body, black nose and eyes) and the Staffordshire Bull Terrier (black body, white blaze, muzzle, chest and paws). T0 white, T1 black only. Sliced, not printed yet. Personal use only: both models are under the MakerWorld Standard Digital File License, so only previews, stats and the source links are shared here.",
