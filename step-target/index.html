@@ -25,14 +25,14 @@
     window.__stepsBooted=function(){var b=document.getElementById('boot-fallback');if(b)b.hidden=true;};
     setTimeout(function(){var b=document.getElementById('boot-fallback');if(!b||b.hidden)return;var m=document.getElementById('boot-msg');if(m)m.textContent='Still loading \u2014 a script or connection is slow.'+(window.__stepsBootErrors.length?' Error: '+window.__stepsBootErrors[0]:'');var r=document.getElementById('boot-reload');if(r)r.hidden=false;},8000);
   </script>
-  <link rel="preload" as="style" href="../apps-shell.css?v=31" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="../apps-shell.css?v=31" /></noscript>
-  <link rel="preload" as="style" href="styles.css?v=31" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="styles.css?v=31" /></noscript>
+  <link rel="preload" as="style" href="../apps-shell.css?v=32" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="../apps-shell.css?v=32" /></noscript>
+  <link rel="preload" as="style" href="styles.css?v=32" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="styles.css?v=32" /></noscript>
 </head>
 <body>
   <div id="boot-fallback" role="status"><h1>Steps</h1><p id="boot-msg">Loading steps\u2026</p><button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button></div>
-  <!-- build: step-target-v31 -->
+  <!-- build: step-target-v32 -->
   <div class="app">
     <header class="app-header">
       <div class="header-row">
@@ -100,19 +100,21 @@
 
       <dl class="stats">
         <div class="stat">
-          <dt>Target</dt>
+          <dt>Goal</dt>
           <dd id="statTarget">—</dd>
+          <dd class="stat-sub" id="statCurrentAvg">—</dd>
         </div>
         <div class="stat">
-          <dt>Left</dt>
+          <dt id="statDaysLeftLabel">Days left</dt>
           <dd id="statLeft">—</dd>
         </div>
         <div class="stat">
-          <dt>To go</dt>
+          <dt id="statRemainingLabel">Steps remaining</dt>
           <dd id="statGap">—</dd>
+          <dd class="stat-sub" id="statSoFar">Steps so far: —</dd>
         </div>
         <div class="stat">
-          <dt>Logged</dt>
+          <dt>Need to average</dt>
           <dd id="statLogged">—</dd>
         </div>
       </dl>
@@ -211,7 +213,7 @@
   <script defer src="../apps-backup.js"></script>
   <script defer src="../apps-photo-picker.js"></script>
   <script defer src="calc.js?v=7"></script>
-  <script defer src="app.js?v=31"></script>
-  <script defer src="../apps-shell.js?v=31"></script>
+  <script defer src="app.js?v=32"></script>
+  <script defer src="../apps-shell.js?v=32"></script>
 </body>
 </html>

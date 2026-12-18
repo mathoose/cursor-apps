@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Steps v32: goal / remaining / days-left boxes",
+      "project": "Steps",
+      "tags": [
+        "app",
+        "step-target"
+      ],
+      "status": "In progress",
+      "summary": "Stat boxes: 30,000/day goal + current year average; steps remaining in 2026 + steps so far; dynamic days left in 2026; need-to-average steps",
+      "link": "../step-target/",
+      "icon": "../step-target/app-icon.png"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Habit Journal v158: graph scrub highlight + day snapshot",
       "project": "Habit Journal",
       "tags": [

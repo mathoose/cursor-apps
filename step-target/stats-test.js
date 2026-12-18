@@ -1,0 +1,23 @@
+const assert=require('assert'),fs=require('fs'),path=require('path');
+const C=require('./calc.js');
+// Screenshot fixture: thru Nov 19 avg 29,103, 28 logged ahead, Dec17, 14 open
+// Reconstruct math invariants directly
+let r=C.compute({period:'year',asOf:'2026-11-19',baseline:29103,target:30000,days:{}});
+assert.strictEqual(r.totalDays,365); assert.strictEqual(r.targetTotal,10950000);
+// known so far + remaining = target total; need avg = ceil(remaining/open)
+assert.strictEqual(Math.round(r.knownSteps)+r.gapSteps, r.targetTotal);
+assert.strictEqual(r.paceSteps, Math.ceil(r.gapSteps/r.openCount));
+// Dec 17: 14 days after (open if unlogged future) when asOf Dec17? upcoming Dec18-31=14
+let r2=C.compute({period:'year',asOf:'2026-12-17',baseline:29103,target:30000,days:{}});
+assert.strictEqual(r2.openCount,14);
+assert.strictEqual(r2.paceSteps, Math.ceil(r2.gapSteps/14));
+// current average formula used in app
+let counted=r2.elapsedCount+r2.loggedUpcomingCount;
+assert.ok(Math.abs(r2.knownSteps/counted-29103)<1);
+const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8');
+const app=fs.readFileSync(path.join(__dirname,'app.js'),'utf8');
+for(const t of ['statCurrentAvg','statDaysLeftLabel','statRemainingLabel','statSoFar','Need to average','Steps so far:']) assert.ok(html.includes(t)||app.includes(t),t);
+assert.ok(app.includes('" / day"')&&app.includes('Steps remaining in ')&&app.includes('days") + " left in "'));
+assert.ok(!html.includes('<dt>Left</dt>')&&!html.includes('<dt>Logged</dt>'));
+assert.ok(html.includes('?v=32'));
+console.log('stats-test ok', {open:r2.openCount,pace:r2.paceSteps,gap:r2.gapSteps,known:Math.round(r2.knownSteps)});

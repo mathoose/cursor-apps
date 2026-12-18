@@ -409,13 +409,25 @@
   }
 
   function renderStats(result) {
-    var logged = result.loggedElapsedCount + result.loggedUpcomingCount;
-    els.statTarget.textContent = formatSteps(result.target);
+    var year = result.bounds ? result.bounds.start.slice(0, 4) : "";
+    var periodLabel = result.period === "year" ? year
+      : result.period === "month" && result.bounds ? MONTHS_SHORT[C.parseISO(result.bounds.start).getMonth()] + " " + year
+      : "this week";
+    var countedDays = result.elapsedCount + result.loggedUpcomingCount;
+    var currentAvg = countedDays && result.averageSoFar != null ? result.knownSteps / countedDays : null;
+    els.statTarget.textContent = result.target == null ? "—" : formatSteps(result.target) + " / day";
+    els.statCurrentAvg.textContent = currentAvg == null ? "Current average: —"
+      : "Current average: " + formatSteps(Math.round(currentAvg)) + " / day";
+    els.statDaysLeftLabel.textContent = result.bounds
+      ? result.openCount + (result.openCount === 1 ? " day" : " days") + " left in " + periodLabel
+      : "Days left";
     els.statLeft.textContent = result.bounds ? String(result.openCount) : "—";
-    els.statGap.textContent = result.status === "need-target" || result.status === "need-baseline"
-      ? "—"
-      : formatSteps(result.gapSteps);
-    els.statLogged.textContent = String(logged);
+    els.statRemainingLabel.textContent = "Steps remaining in " + periodLabel;
+    var noMath = result.status === "need-target" || result.status === "need-baseline";
+    els.statGap.textContent = noMath ? "—" : formatSteps(result.gapSteps);
+    els.statSoFar.textContent = "Steps so far: " + (noMath ? "—" : formatSteps(Math.round(result.knownSteps)));
+    els.statLogged.textContent = noMath || result.paceSteps == null ? "—"
+      : formatSteps(result.paceSteps) + " steps";
   }
 
   function renderPeriods() {
@@ -1365,7 +1377,7 @@
       "headerSub", "settingsBtn", "todayCard", "todayDate", "todayForm", "todaySteps",
       "todaySave", "todayError", "todayMeter", "todayFill", "todayStatus",
       "heroKicker", "heroNum", "heroSub", "avgNum", "avgSub", "meter", "meterNow", "meterCurrent",
-      "meterGoal", "meterFill", "sentence", "statTarget", "statLeft", "statGap",
+      "meterGoal", "meterFill", "sentence", "statTarget", "statCurrentAvg", "statDaysLeftLabel", "statLeft", "statRemainingLabel", "statGap", "statSoFar",
       "statLogged", "calTitle", "calGrid",
       "legend", "prevMonth", "nextMonth", "explainBody", "settingsDialog", "settingsForm",
       "settingsDone", "asOfInput", "useToday", "settingsPeriod", "weekHint",

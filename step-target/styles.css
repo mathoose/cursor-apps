@@ -943,3 +943,8 @@ dialog.story-dialog.met::backdrop { background: #1b8f3c; }
 .story-versus{margin:1px 0 0;font-size:.95rem;white-space:nowrap}
 .gauge-wrap{width:min(98%,400px)}
 .story-kicker{margin:0}.story-pace{font-size:clamp(2rem,10vw,2.8rem);white-space:nowrap}.story-line{margin:0;white-space:nowrap;max-width:100%}.story-streak{margin:4px 0 0;font-size:.95rem;white-space:nowrap}
+
+/* v32 stat boxes */
+.stat-sub{margin:2px 0 0!important;font-size:.8125rem!important;font-weight:650!important;color:var(--muted);white-space:nowrap}
+.stat dt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:360px){.stat dd{font-size:1rem}.stat-sub{font-size:.75rem!important}}
