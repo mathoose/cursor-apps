@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v161 -->
+  <!-- build: habit-journal-v162 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3672,8 +3672,10 @@ body:not(.layout-modern) .cell-na{background:repeating-linear-gradient(45deg,#cf
 #panelToday .daily-strip-head{height:22px;min-height:22px;max-height:22px;padding:2px 3px 2px 6px;box-sizing:border-box}
 #panelToday .daily-strip-scroll{gap:4px;padding:0}
 #panelToday .daily-strip-tile{flex:0 0 calc((100% - 20px)/6)}
-#panelToday .today-tile,#panelToday .daily-strip,#panelBento .daily-strip,.month-grid .cell,.month-grid .habit-label,button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-input,textarea,select,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+/* v162: press-hold must never start iOS text selection/callout anywhere
+   (tile, label, editor labels) — inputs stay selectable/editable. */
+body,body *:not(input):not(textarea):not(select):not([contenteditable="true"]){-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
+input,textarea,select,[contenteditable="true"]{-webkit-user-select:text!important;user-select:text!important;-webkit-touch-callout:default!important}
 
 /* v105 Bento tab + Journal-identical daily strip tiles in Bento */
 body.tab-bento main{padding:6px 6px 4px}
@@ -4241,6 +4243,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
 /* v132 compact visual habit editor: most options first screen */
 .habit-edit-panel{padding:10px 10px calc(10px + var(--safe-bottom));max-width:560px}
 .habit-edit-head{margin-bottom:6px}
+.habit-edit-stats{margin-left:auto;padding:6px 10px;border-radius:6px;border:1px solid var(--border);background:var(--card,#1a1d29);color:var(--text);font-weight:700;cursor:pointer}
 .habit-edit-field{margin-bottom:6px;gap:2px}
 .habit-edit-field>span{font-size:.62rem}
 .habit-edit-field input,.habit-edit-field select{height:34px;padding:0 8px;font-size:.9rem;border-radius:7px;width:100%;box-sizing:border-box}
@@ -4554,6 +4557,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     <div class="habit-edit-panel">
       <div class="habit-edit-head">
         <h2 id="habitEditTitle">Edit habit</h2>
+        <button type="button" class="habit-edit-stats" id="habitEditShowStats">Show stats</button>
         <span class="habit-edit-saved" id="habitEditSaved" role="status" aria-live="polite">Saved ✓</span>
         <button type="button" class="habit-edit-close" id="habitEditClose" aria-label="Close">×</button>
       </div>
@@ -4828,7 +4832,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v161 · Dec 18, 2026";
+  let habitJournalVersionText = "v162 · Dec 18, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -6671,11 +6675,13 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   // hold is swallowed. Explicit "Edit habit" buttons stay tappable.
   function bindHabitNameHold(btn, habitId) {
     let timer = null, fired = false, sx = 0, sy = 0;
+    function clearSel162() { const sel = window.getSelection ? window.getSelection() : null; if (sel && sel.removeAllRanges) sel.removeAllRanges(); }
     btn.addEventListener("pointerdown", function (e) {
+      clearSel162();
       if (todayArrangeMode && btn.closest(".today-grid.bubbles")) return;
       fired = false; sx = e.clientX; sy = e.clientY;
       if (timer) clearTimeout(timer);
-      timer = setTimeout(function () { fired = true; timer = null; openHabitEdit(habitId); }, 450);
+      timer = setTimeout(function () { fired = true; timer = null; clearSel162(); openHabitEdit(habitId); }, 450);
     });
     btn.addEventListener("pointermove", function (e) {
       if (timer && Math.hypot(e.clientX - sx, e.clientY - sy) > 12) { clearTimeout(timer); timer = null; }
@@ -6686,7 +6692,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     btn.addEventListener("click", function (e) {
       e.preventDefault(); e.stopPropagation(); fired = false;
     }, true);
-    btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+    ["contextmenu","selectstart","dragstart"].forEach(function (ev) { btn.addEventListener(ev, function (e) { e.preventDefault(); }); });
     btn.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openHabitEdit(habitId); }
     });
@@ -6793,6 +6799,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     updateHabitEditPreview();
     renderHabitEditSpark(habit);
     renderHabitEditChangeLog(habitId);
+    const sel162 = window.getSelection ? window.getSelection() : null; if (sel162 && sel162.removeAllRanges) sel162.removeAllRanges();
     document.getElementById("habitEditSheet").hidden = false;
     document.body.classList.add("habit-edit-open");
     /* no autofocus: keyboard stays closed */
@@ -15736,6 +15743,23 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   })();
 
   document.getElementById("habitEditClose").addEventListener("click", closeHabitEdit);
+  // v162: no iOS selection/callout on press-hold anywhere except inputs.
+  ["contextmenu","selectstart","dragstart"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) {
+      const t = e.target;
+      if (t && t.closest && t.closest('input,textarea,select,[contenteditable="true"]')) return;
+      e.preventDefault();
+      const sel = window.getSelection ? window.getSelection() : null;
+      if (sel && sel.removeAllRanges) sel.removeAllRanges();
+    }, true);
+  });
+  // v162: Show stats (top row of Edit habit) opens the expanded Bento plot.
+  document.getElementById("habitEditShowStats").addEventListener("click", function () {
+    const id = habitEditId; if (!id) return;
+    closeHabitEdit();
+    bentoExpandKey = "habit:" + id;
+    paintBentoExpand();
+  });
   document.getElementById("habitEditBackdrop").addEventListener("click", closeHabitEdit);
   ["habitEditName","habitEditUnit","habitEditGoal","habitEditToday","habitEditStep","habitEditStepMin","habitEditStepSec"].forEach(function (id) {
     const el = document.getElementById(id);

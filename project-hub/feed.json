@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-18",
+      "title": "Habit Journal v162: no selection on hold + Show stats",
+      "project": "Habit Journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "In progress",
+      "summary": "Press-hold on a tile/label no longer highlights text or raises the iOS Copy/Look Up callout (global no-select/no-callout, inputs exempt, selection cleared on hold/open). Edit habit top row gains Show stats, opening that habit's expanded Bento plot.",
+      "link": "../habit-journal/",
+      "icon": "../habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-18",
       "title": "Habit Journal v161: editable after save + one-source series color",
       "project": "Habit Journal",
       "tags": [
