@@ -715,6 +715,9 @@
       if (!res[0].error) state.plates = res[0].data || [];
       if (res[1] && !res[1].error) state.jobs = res[1].data || [];
       paint();
+      /* v34: plates often arrive after the first Now paint. Repaint those
+         cards now instead of waiting for the next printer status poll. */
+      try { window.dispatchEvent(new Event("printer-catalog")); } catch (e) {}
     }).catch(function () { /* tracker is optional: keep the catalog usable */ });
   }
   var platesTimer = null;
