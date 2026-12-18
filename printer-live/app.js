@@ -238,22 +238,34 @@
     else adhesionEl.removeAttribute("open");
   }
 
-  /* v30 fuzzy catalog/plate match. Live filenames look like
+  /* Fuzzy catalog/plate match. Live filenames look like
      TVdrawer_plate_2_front-middle_5x3_P1P_PLA_0.2mm.gcode while the catalog
      row / plate tracker may name the same plate differently, so exact
      equality missed and plate image + grams vanished. Score on plate
      number + distinctive tokens (project words, dimensions), ignoring
-     printer/material/layer noise. */
+     printer/material/layer noise.
+     v34: keep 2x4/5x5 whole (a "dim0" placeholder was split into the generic
+     tokens dim + 0, so every sized plate matched every other). Keep p1p/u1
+     whole and drop single letters (p1p was p,1,p and that p matched old
+     plates). A plate thumb is used only when that plate is an exact file
+     hit or scores strictly above the catalog row. */
   function normTokens(s) {
-    var dims = [];
     var text = String(s || "").toLowerCase()
-      .replace(/\.(gcode\.3mf|gcode|3mf|stl)$/, "")
-      .replace(/(\d+)x(\d+)/g, function (m) { dims.push(m); return " dim" + (dims.length - 1) + " "; })
-      .replace(/([a-z])(\d)/g, "$1 $2").replace(/(\d)([a-z])/g, "$1 $2");
+      .replace(/\.(gcode\.3mf|gcode|3mf|stl)$/g, "")
+      .replace(/\u00d7/g, "x");
+    /* Tool colors (T1black, T0white) and layer heights are slicer noise.
+       Strip them before letter/digit splits turn T2red into t + red. */
+    text = text.replace(/(^|[^a-z0-9])t\d[a-z]{3,}(?![a-z0-9])/g, "$1 ");
+    text = text.replace(/(^|[^a-z0-9])0?\.\d+mm(?![a-z0-9])/g, "$1 ");
+    text = text.replace(/(^|[^a-z0-9])(p1p|p1s|a1mini|x1c|h2d|u1|a1)(?![a-z0-9])/g, "$1 ");
+    /* 3plier -> 3 plier, then glue 2 x 4 back into 2x4. */
+    text = text.replace(/([a-z])(\d)/g, "$1 $2").replace(/(\d)([a-z])/g, "$1 $2");
+    text = text.replace(/(\d+)\s+x\s+(\d+)/g, "$1x$2");
     var out = [];
     text.split(/[^a-z0-9]+/).filter(Boolean).forEach(function (t) {
-      var dm = /^dim(\d+)$/.exec(t);
-      if (dm) { out.push(dims[Number(dm[1])]); return; }
+      /* Lone letters are leftover printer/quantity fragments (p, u, x, t).
+         Digits stay: plate 2 / 4 / 6 are a single character and plateNumber needs them. */
+      if (t.length === 1 && /[a-z]/.test(t)) return;
       out.push(t);
       /* compound names: tvdrawer -> tv + drawer */
       ["tv", "drawer", "plate", "milwaukee", "gridfinity", "holder"].forEach(function (w) {
@@ -262,7 +274,12 @@
     });
     return out;
   }
-  var MATCH_NOISE = { p1p:1, p1s:1, u1:1, pla:1, petg:1, abs:1, asa:1, tpu:1, mm:1, gcode:1, plate:1, front:1, back:1, middle:1, left:1, right:1, top:1, bottom:1, "0":1, "2":1, "4":1, "6":1, "8":1, "20":1, "28":1 };
+  var MATCH_NOISE = { p1p:1, p1s:1, u1:1, a1:1, pla:1, petg:1, abs:1, asa:1, tpu:1, mm:1, gcode:1, plate:1, front:1, back:1, middle:1, left:1, right:1, top:1, bottom:1, of:1, the:1, and:1, for:1, with:1, no:1, pcs:1, pc:1, "0":1, "2":1, "4":1, "6":1, "8":1, "20":1, "28":1 };
+  function fileKey(s) {
+    return String(s || "").toLowerCase()
+      .replace(/\.(gcode\.3mf|gcode|3mf|stl)$/g, "")
+      .replace(/[^a-z0-9]+/g, "");
+  }
   function plateNumber(tokens) {
     for (var i = 0; i < tokens.length - 1; i++) if (tokens[i] === "plate" && /^\d+$/.test(tokens[i + 1])) return tokens[i + 1];
     return "";
@@ -273,11 +290,27 @@
     var cand = {}; candTokens.forEach(function (t) { cand[t] = 1; });
     var score = 0, distinctive = 0;
     liveTokens.forEach(function (t) {
-      if (MATCH_NOISE[t] || /^\d+$/.test(t)) return;
-      if (cand[t]) { score += /^\d+x\d+$/.test(t) ? 3 : 2; distinctive++; }
+      if (MATCH_NOISE[t] || /^\d+$/.test(t) || t.length < 2) return;
+      if (!cand[t]) return;
+      /* tvdrawer already counted: don't also score the tv/drawer pieces. */
+      for (var i = 0; i < liveTokens.length; i++) {
+        var longer = liveTokens[i];
+        if (longer.length > t.length && longer.indexOf(t) >= 0 && cand[longer]) return;
+      }
+      score += /^\d+x\d+$/.test(t) ? 3 : 2;
+      distinctive++;
     });
     if (livePlate && candPlate) score += 4;
     if (!distinctive) return -1;
+    return score;
+  }
+  function scorePair(liveFile, liveTokens, candFile, candText) {
+    var score = Math.max(
+      matchScore(liveTokens, normTokens(candFile)),
+      matchScore(liveTokens, normTokens(candText)));
+    if (candFile && fileKey(liveFile) && fileKey(liveFile) === fileKey(candFile)) {
+      score = (score < 0 ? 0 : score) + 40;
+    }
     return score;
   }
   function catalogMatch(row) {
@@ -287,27 +320,25 @@
     var rows = catalogRows();
     var best = null, bestScore = 5; /* need plate# or several tokens */
     rows.forEach(function (r) {
-      var score = Math.max(
-        matchScore(liveTokens, normTokens(r.file_name)),
-        matchScore(liveTokens, normTokens((r.project || "") + " " + (r.title || ""))));
+      var score = scorePair(file, liveTokens, r.file_name, (r.project || "") + " " + (r.title || ""));
       if (score > bestScore) { bestScore = score; best = r; }
     });
     /* Plate tracker: thumb_url is the slice image; link back to the
-       catalog row by its file_name for grams/title. */
+       catalog row by its file_name for grams/title. A weak plate must not
+       replace a direct or higher-scoring catalog row. */
     var plates = (window.PrinterReady && window.PrinterReady.plates) ? window.PrinterReady.plates() : [];
     var bestPlate = null, bestPlateScore = 5;
     plates.forEach(function (p) {
-      var score = Math.max(
-        matchScore(liveTokens, normTokens(p.file_name)),
-        matchScore(liveTokens, normTokens((p.project || "") + " " + (p.label || ""))));
+      var score = scorePair(file, liveTokens, p.file_name, (p.project || "") + " " + (p.label || ""));
       if (score > bestPlateScore) { bestPlateScore = score; bestPlate = p; }
     });
-    if (bestPlate) {
+    var plateExact = bestPlate && fileKey(file) === fileKey(bestPlate.file_name);
+    if (bestPlate && (plateExact || bestPlateScore > bestScore)) {
       var linked = null, linkedScore = 5;
       var plateTokens = normTokens((bestPlate.project || "") + " " + (bestPlate.label || "") + " " + (bestPlate.file_name || ""));
+      var plateFile = bestPlate.file_name || "";
       rows.forEach(function (r) {
-        var sc = Math.max(matchScore(plateTokens, normTokens(r.file_name)),
-          matchScore(plateTokens, normTokens((r.project || "") + " " + (r.title || ""))));
+        var sc = scorePair(plateFile, plateTokens, r.file_name, (r.project || "") + " " + (r.title || ""));
         if (sc > linkedScore) { linkedScore = sc; linked = r; }
       });
       var merged = Object.assign({}, linked || best || {});
@@ -466,7 +497,14 @@
       var i = F.adhesionPhotos(adhesionRows(), id, latestRow(id));
       return [id, i.file, i.startedAt, i.active, i.layers[2] && i.layers[2].url, i.layers[10] && i.layers[10].url, i.early && i.early.url].join("~");
     }).join("|");
-    return images + "|" + adhSig + "|" + JSON.stringify(state.latest.map(function (row) {
+    var rows = catalogRows();
+    var plates = (window.PrinterReady && window.PrinterReady.plates) ? window.PrinterReady.plates() : [];
+    var matchSig = rows.map(function (r) {
+      return [r.id, r.title, r.file_name, r.filament_g, r.preview_iso_url].join("~");
+    }).join("|") + "#" + plates.map(function (p) {
+      return [p.id, p.label, p.file_name, p.thumb_url].join("~");
+    }).join("|");
+    return images + "|" + adhSig + "|" + matchSig + "|" + JSON.stringify(state.latest.map(function (row) {
       return [row.printer, row.update_id, row.updated_at, row.kind, row.state, row.file, row.percent, row.layer, row.total_layers, row.remaining_min, row.message, row.image_url, row.image_at, row.preview_iso_url, row.preview_top_url, previewHidden(row)];
     }));
   }
@@ -636,6 +674,8 @@
     render();
   });
   window.addEventListener("printer-catalog", function () {
+    /* Catalog and project_plates load after the first Now paint. */
+    state.cardsSig = "";
     state.feedSig = "";
     render();
   });
