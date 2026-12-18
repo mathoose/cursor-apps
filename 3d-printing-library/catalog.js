@@ -181,10 +181,10 @@
       },
       {
         "id": "tectonic-dogs-u1",
-        "title": "Tectonic-Drift dogs: Westie + Staffordshire Bull Terrier (black & white, U1)",
-        "blurb": "Staffie source: https://makerworld.com/en/models/3797678-tectonic-drift-staffordshire-bull-terrier-staffbul#profileId-4377842 . Two dogs from Blooder3DPrint's Tectonic-Drift Collection on MakerWorld, sliced together on one Snapmaker U1 plate at default size in black and white: the West Highland White Terrier (white body, black nose and eyes) and the Staffordshire Bull Terrier (black body, white blaze, muzzle, chest and paws). T0 white, T1 black only. Sliced, not printed yet. Personal use only: both models are under the MakerWorld Standard Digital File License, so only previews, stats and the source links are shared here.",
+        "title": "Tectonic-Drift dogs: Westie + Staffordshire Bull Terrier (black & white, U1, 128%)",
+        "blurb": "Staffie source: https://makerworld.com/en/models/3797678-tectonic-drift-staffordshire-bull-terrier-staffbul#profileId-4377842 . Two dogs from Blooder3DPrint's Tectonic-Drift Collection on MakerWorld, sliced together on one Snapmaker U1 plate at 128% of default size in black and white, scaled up so the print takes about 6.5 hours: the West Highland White Terrier (white body, black nose and eyes) and the Staffordshire Bull Terrier (black body, white blaze, muzzle, chest and paws). T0 white, T1 black only. Sliced, not printed yet. Personal use only: both models are under the MakerWorld Standard Digital File License, so only previews, stats and the source links are shared here.",
         "added": "2026-12-17T21:35:00-05:00",
-        "updated": "2026-12-17T21:35:00-05:00",
+        "updated": "2026-12-17T22:40:00-05:00",
         "thumb": "box",
         "image": "prints/tectonic-dogs-u1/thumb.jpg",
         "imageFit": "contain",
@@ -195,8 +195,8 @@
         "gallery": [
           {
             "src": "prints/tectonic-dogs-u1/preview.jpg",
-            "alt": "Preview of the Westie and the Staffordshire Bull Terrier in black and white on one Snapmaker U1 plate, with plate layout, print time 4 h 7 min and filament use",
-            "caption": "One U1 plate: Westie (left) and Staffie (right), T0 white + T1 black, 4 h 7 min, 48.46 g",
+            "alt": "Preview of the Westie and the Staffordshire Bull Terrier in black and white on one Snapmaker U1 plate, at 128% with plate layout, print time 6 h 30 min and filament use",
+            "caption": "One U1 plate at 128%: Westie (left) and Staffie (right), T0 white + T1 black, 6 h 30 min, 86.07 g",
             "w": 1600,
             "h": 942
           }
@@ -211,17 +211,17 @@
           "plates": [
             {
               "name": "Plate 1 (both dogs)",
-              "parts": "1 Westie (49.5 x 69.2 x 60.2 mm) + 1 Staffordshire Bull Terrier (77.5 x 85.7 x 60.9 mm), 100% size",
-              "time": "4h 7m",
-              "total": "48.46 g",
+              "parts": "1 Westie (63.4 x 88.5 x 77.0 mm) + 1 Staffordshire Bull Terrier (99.3 x 109.8 x 77.9 mm), 128% size",
+              "time": "6h 30m",
+              "total": "86.07 g",
               "filaments": [
                 {
                   "name": "T0 white PLA",
-                  "grams": "22.50 g"
+                  "grams": "41.36 g"
                 },
                 {
                   "name": "T1 black PLA",
-                  "grams": "25.96 g"
+                  "grams": "44.71 g"
                 }
               ]
             }
@@ -229,16 +229,16 @@
           "colors": [
             {
               "name": "T0 white PLA",
-              "grams": "22.50 g"
+              "grams": "41.36 g"
             },
             {
               "name": "T1 black PLA",
-              "grams": "25.96 g"
+              "grams": "44.71 g"
             }
           ],
-          "totalTime": "4h 7m",
-          "totalWeight": "48.46 g",
-          "note": "304 layers at 0.20 mm, 300 tool changes, only T0 and T1 used. Original X2D colours remapped: Westie filament 2 white -> T0 and filament 1 black -> T1; Staffie filament 5 black -> T1 and filament 6 white -> T0. Sliced only, not printed. Personal use only; do not share or sell."
+          "totalTime": "6h 30m",
+          "totalWeight": "86.07 g",
+          "note": "Scaled to 128% of default size so the print takes about 6.5 h (6 h 30 min 27 s). 389 layers at 0.20 mm, 385 tool changes, only T0 and T1 used. Total filament 28.86 m; supports (incl. interface) 19.80 g. Original X2D colours remapped: Westie filament 2 white -> T0 and filament 1 black -> T1; Staffie filament 5 black -> T1 and filament 6 white -> T0. Sliced only, not printed. Personal use only; do not share or sell."
         }
       },
       {
