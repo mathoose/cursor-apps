@@ -23,6 +23,98 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
       {
+        "id": "gridfinity-2x4-vertical-3plier-bin",
+        "title": "Gridfinity 2x4 Vertical 3-Plier Bin (v2)",
+        "blurb": "v2 of the 2x4 Gridfinity 3-plier drawer bin (83.5 x 167.5 x 60.8 mm), same foot template as v1. Instead of three horizontal slots stacked vertically, the three closed pliers stand on edge (rotated 90 deg) in enclosed, roofed housings side by side across the 83.5 mm width, still angled 10 deg upward toward the user with tips toward the back. Left to right: needle-nose 6 in (housing 15.5 W x 27.0 H + 7.75 roof, 92 mm deep), big thick diagonal cutters (17.5 x 29.0 + 8.75, 84 mm deep), small 3D-printing flush cutters (15.0 x 25.0 + 7.5, 82 mm deep). The 45 deg peaked roofs trap both handles so the spring cannot open the pliers. Handles stay exposed at the front to grab (about 60 / 51 / 46 mm); loaded height stays about 60.8 mm, under the 2.75 in (69.85 mm) drawer limit. Supports: NO.",
+        "added": "2026-12-18T12:50:00-05:00",
+        "updated": "2026-12-18T12:50:00-05:00",
+        "thumb": "box",
+        "image": "prints/gridfinity-2x4-vertical-3plier-bin/thumb.jpg",
+        "links": {
+          "drive": "https://drive.google.com/drive/folders/1xn14rkywFxEsD-0IX8EPooenZYgVkhyf"
+        },
+        "files": [
+          {
+            "label": "Gridfinity 2x4 Vertical 3-Plier Bin (STL)",
+            "kind": "stl",
+            "href": "https://drive.google.com/file/d/10vJjBIcF_qFmcHikCKdsvYcM09L3orTG/view?usp=drivesdk"
+          },
+          {
+            "label": "Print & Fit Instructions (PDF)",
+            "kind": "pdf",
+            "href": "https://drive.google.com/file/d/189qz1nT1iBYVW-GPdxorxGWcxY4epMEB/view?usp=drivesdk"
+          },
+          {
+            "label": "Drive Folder (Absolutely Print Next)",
+            "kind": "folder",
+            "href": "https://drive.google.com/drive/folders/1xn14rkywFxEsD-0IX8EPooenZYgVkhyf"
+          }
+        ],
+        "gallery": [
+          {
+            "src": "prints/gridfinity-2x4-vertical-3plier-bin/multi-angle-renders.jpg",
+            "alt": "Empty and loaded renders of the vertical 3-plier bin with three closed pliers on edge side by side",
+            "caption": "Empty and loaded renders (red: needle-nose, blue: big thick, green: small 3D-printing)",
+            "w": 1600,
+            "h": 942
+          },
+          {
+            "src": "prints/gridfinity-2x4-vertical-3plier-bin/cross-section-dimensions.jpg",
+            "alt": "Dimensioned transverse section, lengthwise section and top view of the three vertical housings",
+            "caption": "Cross-sections and top-down layout with housing sizes",
+            "w": 1600,
+            "h": 1067
+          },
+          {
+            "src": "prints/gridfinity-2x4-vertical-3plier-bin/build-plate.jpg",
+            "alt": "Build plate view on the P1P bed, printed flat on the Gridfinity feet",
+            "caption": "Build plate (flat on Gridfinity feet, no supports, no brim)",
+            "w": 1200,
+            "h": 1125
+          },
+          {
+            "src": "prints/gridfinity-2x4-vertical-3plier-bin/grid-a-exterior.jpg",
+            "alt": "GRID_A exterior slicer previews",
+            "caption": "GRID_A - Exterior slicer previews (3h 9m 13s, 123.69 g PLA, 8% gyroid, 3 walls)",
+            "w": 1600,
+            "h": 1662
+          },
+          {
+            "src": "prints/gridfinity-2x4-vertical-3plier-bin/grid-b-cross-sections.jpg",
+            "alt": "GRID_B cross-sections coloured by feature",
+            "caption": "GRID_B - Slicer cross-sections by line type",
+            "w": 1600,
+            "h": 1261
+          },
+          {
+            "src": "prints/gridfinity-2x4-vertical-3plier-bin/grid-c-overhangs.jpg",
+            "alt": "GRID_C overhang map, supports hidden, Supports: NO",
+            "caption": "GRID_C - Overhang map (Supports: NO; roofs <= 45 deg above the feet)",
+            "w": 1600,
+            "h": 2635
+          }
+        ],
+        "print": {
+          "printer": "Bambu Lab P1P",
+          "profile": "0.20 mm Standard",
+          "material": "PLA",
+          "walls": "3 walls",
+          "infill": "8% gyroid",
+          "supports": "None",
+          "plates": [
+            {
+              "name": "Gridfinity 2x4 Vertical 3-Plier Bin",
+              "parts": "1x 2x4 vertical 3-plier bin (83.5 x 167.5 x 60.8 mm)",
+              "time": "3h 9m 13s",
+              "total": "123.69 g"
+            }
+          ],
+          "totalTime": "3h 9m 13s",
+          "totalWeight": "123.69 g",
+          "note": "Uploaded to the P1P SD card; not started."
+        }
+      },
+      {
             "id": "screwdriver-bin-5x1",
             "title": "5×1 Gridfinity Electric Screwdriver & 24-Bit Bin (v2)",
             "blurb": "v2 of the custom 5×1 Gridfinity bin (209.5 × 41.5 × 35.0 mm, flat top, standard 42 mm pitch feet) for the Precise Electric Screwdriver, sized from Mattheus's caliper measurements (16.0 mm diameter, 196.0 mm tip-to-end). Stepped cradle: Ø17.2 mm × 170 mm handle cradle (about 64% of the driver recessed) plus Ø10.4 mm × 30 mm chuck/bit channel, 200.0 mm internal length with 4.75 mm end walls, so the driver lies flat with a bit installed. 24 hex bit holes at 4.4 mm across flats (the size Mattheus picked from the 5-hole fit test), 0.8 mm top chamfer, 19 mm deep, in 4 groups of 6 at 11.5 mm pitch on both sides, flanking the middle finger-pinch scoops. Grabbing cutouts: 30 mm wide rounded finger-pinch scoops through both side walls at the middle of the handle (down to 12 mm below the top), and a rounded thumb divot in the butt-end wall. Sliced for the Bambu Lab P1P in single-color PLA (0.20 mm, 3 walls, 12% gyroid, no brim, no supports). Earlier versions: v1 with 36 holes at 4.6 mm AF, and the 5-hole fit-test strip.",
