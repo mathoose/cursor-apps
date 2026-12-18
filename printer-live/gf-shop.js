@@ -42,6 +42,8 @@
   var plateAdd = { grid_x: 2, grid_y: 2 };
   var platePointer = null;
   var editId = null;
+  var cutUnit = "mm";
+  var cutMulti = false;
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -298,6 +300,7 @@
       dividerBlock("x", "Across (vertical)") + dividerBlock("y", "Along (horizontal)") +
       '<label class="gf-slider">Curve where dividers meet floor<input id="gf-fillet" type="range" min="0" max="15" step="0.5" value="5" aria-label="Divider curve millimetres"><b id="gf-fillet-mm">5 mm</b></label>' +
       "</section>" +
+      compartmentBlock() +
       '<details class="gf-advanced" id="gf-advanced"><summary id="gf-adv-sum">Advanced</summary>' +
       '<label class="gf-slider">Wall thickness mm<input id="gf-wall" type="number" min="0.8" max="3" step="0.1" inputmode="decimal" value="1.2"></label>' +
       '<label class="gf-slider">Divider thickness mm<input id="gf-divt" type="number" min="0.8" max="3" step="0.1" inputmode="decimal" value="1.2"></label>' +
@@ -311,6 +314,31 @@
       '<p class="gf-footnote">A queued request waits in the box backlog. It is staged when the printer finishes. Say clear in chat to start it.</p></section>';
     builtShell = true;
     if (renderer) { renderer.dispose(); renderer = null; scene = null; camera = null; }
+  }
+
+  function compartmentBlock() {
+    var presets = L.COMPARTMENT_PRESETS.map(function (p) {
+      return '<button type="button" data-act="comp-preset" data-preset="' + p.id + '">' + p.label + "</button>";
+    }).join("");
+    var chips = [7, 14, 21, 28, 42].map(function (mm) {
+      return '<button type="button" data-act="cut-chip" data-mm="' + mm + '">' + (mm / 7) + "U</button>";
+    }).join("") + '<button type="button" data-act="cut-chip" data-full="1">Full</button>';
+    return '<section class="gf-block" id="gf-compartments"><div class="gf-block-head"><h2>Pockets</h2>' +
+      '<button type="button" id="gf-cut-multi" data-act="cut-multi" aria-pressed="false">Multi</button>' +
+      '<button type="button" id="gf-select-all" data-act="cut-all" aria-pressed="false">Select all</button></div>' +
+      '<p class="gf-sub">Tap a pocket in the top view to set its cutout height. Multi adds more pockets to the selection. Select all changes every pocket together.</p>' +
+      '<div class="gf-chips" id="gf-comp-presets">' + presets + "</div>" +
+      '<div class="gf-rowacts"><button type="button" id="gf-split-x" data-act="split" data-axis="x">Split across</button>' +
+      '<button type="button" id="gf-split-y" data-act="split" data-axis="y">Split along</button>' +
+      '<button type="button" id="gf-merge" data-act="merge">Remove divider</button></div>' +
+      '<label class="gf-slider" id="gf-split-wrap">This pocket’s share<input id="gf-split-at" type="range" min="15" max="85" step="1" value="50" aria-label="Split percent"><b id="gf-split-pct">50%</b></label>' +
+      '<div class="gf-height"><span>Cutout</span><button type="button" data-act="cut-step" data-dir="-1" aria-label="Shallower cutout">−</button>' +
+      '<input id="gf-cut" inputmode="decimal" type="number" step="1" aria-label="Cutout height">' +
+      '<button type="button" data-act="cut-step" data-dir="1" aria-label="Deeper cutout">+</button>' +
+      '<button type="button" id="gf-cut-unit" data-act="cut-unit">mm</button></div>' +
+      '<p class="gf-sub" id="gf-cut-eq"></p>' +
+      '<div class="gf-chips" id="gf-cut-chips">' + chips + "</div>" +
+      '<button type="button" class="gf-add" data-act="plate-add-built">Add this bin to the plate</button></section>';
   }
 
   function dividerBlock(axis, label) {
@@ -383,6 +411,7 @@
     var max = L.gridMax(settings.printer);
     if (plusX) plusX.disabled = form.grid_x >= max;
     if (plusY) plusY.disabled = form.grid_y >= max;
+    syncCutControls();
     setText("gf-adv-sum", "Advanced · lip " + (form.stacking_lip ? "on" : "off") + " · magnets " + (form.magnets ? "on" : "off") + " · wall " + L.round1(form.wall_mm));
     var checked = L.validateParams(currentParams(), settings.printer);
     showFormError(checked.ok ? "" : checked.error);
@@ -391,6 +420,96 @@
     updatePreview();
     syncPlateAdd();
     paintPlate();
+  }
+
+  function cavityNow() {
+    return L.cavityMm({ height_mm: form.height_mm, stacking_lip: form.stacking_lip });
+  }
+  function selectedCuts() {
+    if (!form.layout) return [];
+    var wanted = {};
+    (form.cutSel || []).forEach(function (id) { wanted[id] = 1; });
+    var cuts = [];
+    L.flattenLayout(form.layout).leaves.forEach(function (leaf) {
+      if (wanted[leaf.id]) cuts.push(L.round1(leaf.cut));
+    });
+    return cuts;
+  }
+  function syncCutControls() {
+    var btn = document.getElementById("gf-select-all");
+    var ids = form.layout ? L.leafIds(form.layout) : [];
+    form.cutSel = (form.cutSel || []).filter(function (id) { return ids.indexOf(id) >= 0; });
+    var all = ids.length > 0 && form.cutSel.length === ids.length;
+    if (btn) btn.setAttribute("aria-pressed", all ? "true" : "false");
+    var multi = document.getElementById("gf-cut-multi");
+    if (multi) multi.setAttribute("aria-pressed", cutMulti ? "true" : "false");
+    var one = form.cutSel.length === 1;
+    var share = one ? L.leafShare(form.layout, form.cutSel[0]) : null;
+    var splitX = document.getElementById("gf-split-x");
+    var splitY = document.getElementById("gf-split-y");
+    var merge = document.getElementById("gf-merge");
+    if (splitX) splitX.disabled = !one;
+    if (splitY) splitY.disabled = !one;
+    if (merge) merge.disabled = share == null;
+    var wrap = document.getElementById("gf-split-wrap");
+    if (wrap) wrap.hidden = share == null;
+    var slider = document.getElementById("gf-split-at");
+    if (slider && share != null && document.activeElement !== slider) slider.value = String(Math.round(share * 100));
+    if (share != null) setText("gf-split-pct", Math.round(share * 100) + "%");
+    var cuts = selectedCuts();
+    var mixed = cuts.length > 1 && cuts.some(function (n) { return n !== cuts[0]; });
+    var input = document.getElementById("gf-cut");
+    var shown = mixed || !cuts.length ? "" : (cutUnit === "u" ? String(Math.round((cuts[0] / 7) * 10) / 10) : String(cuts[0]));
+    if (input && document.activeElement !== input) {
+      input.step = cutUnit === "u" ? "0.5" : "1";
+      input.value = shown;
+      input.placeholder = form.layout ? (mixed ? "Mixed" : "Cutout") : "Pick a layout";
+    }
+    setText("gf-cut-unit", cutUnit === "u" ? "U" : "mm");
+    var full = cavityNow();
+    var eq = document.getElementById("gf-cut-eq");
+    if (eq) {
+      if (!form.layout) eq.textContent = "Choose a layout, then set each pocket. Full depth here is " + full + " mm (" + (Math.round((full / 7) * 10) / 10) + "U).";
+      else if (!cuts.length) eq.textContent = ids.length + " pockets. Select one, or Select all. Full is " + full + " mm.";
+      else if (mixed) eq.textContent = "Mixed depths. The next change sets every selected pocket. Full is " + full + " mm.";
+      else eq.textContent = cuts[0] + " mm = " + (Math.round((cuts[0] / 7) * 10) / 10) + "U. Full depth " + full + " mm. Darker pockets are deeper.";
+    }
+    document.querySelectorAll("#gf-cut-chips button").forEach(function (b) {
+      var mm = b.getAttribute("data-full") ? full : Number(b.getAttribute("data-mm"));
+      var on = !mixed && cuts.length && Math.abs(mm - cuts[0]) < 0.2;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll("#gf-comp-presets button").forEach(function (b) {
+      b.setAttribute("aria-pressed", "false");
+    });
+  }
+  function setHeightMm(mm) {
+    var prev = form.height_mm;
+    form.height_mm = L.round1(mm);
+    if (form.layout) {
+      form.layout = L.refitLayout(form.layout, { height_mm: prev, stacking_lip: form.stacking_lip }, { height_mm: form.height_mm, stacking_lip: form.stacking_lip });
+    }
+  }
+  function clearLayout(message) {
+    if (!form.layout) return;
+    form.layout = null;
+    form.cutSel = [];
+    syncCutControls();
+    if (message) flash(message);
+  }
+  function applyCut(mm) {
+    if (!form.layout || !(form.cutSel || []).length) { flash("Select a pocket, or Select all."); return; }
+    form.layout = L.setCuts(form.layout, form.cutSel, mm, cavityNow());
+    syncControls();
+  }
+  function adoptLayout(layout, select) {
+    form.layout = layout;
+    var ids = L.leafIds(layout);
+    form.cutSel = select && select.length ? select.filter(function (id) { return ids.indexOf(id) >= 0; }) : ids.slice();
+    if (!form.cutSel.length) form.cutSel = ids.slice();
+    form.x = { mode: "count", count: 0, height_pct: 100, positions: [] };
+    form.y = { mode: "count", count: 0, height_pct: 100, positions: [] };
+    syncControls();
   }
 
   function paintPositions(axis) {
@@ -412,9 +531,10 @@
       var lines = L.readout(params);
       setText("gf-readout", lines[0] || "");
       setText("gf-readout2", lines[1] || "");
-      var handles = { x: form.x.mode === "pos", y: form.y.mode === "pos" };
-      host.innerHTML = '<figure><figcaption>Top</figcaption>' + L.topViewSvg(params, { handles: handles }) + "</figure>" +
-        '<figure><figcaption>Side cut</figcaption>' + L.sideViewSvg(params) + "</figure>";
+      var handles = form.layout ? {} : { x: form.x.mode === "pos", y: form.y.mode === "pos" };
+      var selected = form.cutSel || [];
+      host.innerHTML = '<figure><figcaption>Top</figcaption>' + L.topViewSvg(params, { handles: handles, selected: selected }) + "</figure>" +
+        '<figure><figcaption>Side cut</figcaption>' + L.sideViewSvg(params, { selected: selected }) + "</figure>";
       schedule3d();
     } catch (err) {
       host.innerHTML = '<p class="gf-error">' + esc(err.message || "Preview failed") + "</p>";
@@ -760,7 +880,7 @@
   }
   function cleanParams(p) {
     if (!p || typeof p !== "object") return null;
-    return {
+    var out = {
       grid_x: p.grid_x, grid_y: p.grid_y, height_mm: p.height_mm,
       wall_mm: p.wall_mm, divider_mm: p.divider_mm,
       stacking_lip: p.stacking_lip, magnets: p.magnets,
@@ -772,6 +892,12 @@
         return row;
       }) : []
     };
+    if (p.layout && Array.isArray(p.compartments)) {
+      out.layout = p.layout;
+      out.compartments = p.compartments;
+      out.walls = Array.isArray(p.walls) ? p.walls : [];
+    }
+    return out;
   }
 
   function buildItems() {
@@ -789,7 +915,7 @@
     if (!h) return;
     var n = Number(h.value);
     if (!isFinite(n)) return;
-    form.height_mm = form.unit === "in" ? L.inToMm(n) : L.round1(n);
+    setHeightMm(form.unit === "in" ? L.inToMm(n) : n);
     setText("gf-height-eq", L.round1(form.height_mm) + " mm = " + L.mmToIn(form.height_mm).toFixed(2) + " in");
     ["x", "y"].forEach(function (axis) {
       setText("gf-" + axis + "-hmm", L.dividerTopMm({ height_mm: form.height_mm, stacking_lip: form.stacking_lip }, form[axis].height_pct) + " mm");
@@ -826,11 +952,17 @@
     var dividers = [];
     if (bin.divX) dividers.push({ axis: "x", count: bin.divX, height_pct: bin.divHeightPct });
     if (bin.divY) dividers.push({ axis: "y", count: bin.divY, height_pct: bin.divHeightPct });
-    return {
+    var params = {
       grid_x: bin.grid_x, grid_y: bin.grid_y, height_mm: bin.height_mm,
       wall_mm: 1.2, divider_mm: 1.2, stacking_lip: true, magnets: false,
       dividers: dividers
     };
+    if (bin.compartments && bin.compartments.length) {
+      params.compartments = bin.compartments;
+      params.walls = bin.walls || [];
+      params.dividers = [];
+    }
+    return params;
   }
   function paintPlate() {
     var svg = document.getElementById("gf-plate");
@@ -863,7 +995,9 @@
       parts.push('<rect x="' + (x + inset) + '" y="' + (y + inset) + '" width="' + Math.max(0, size.w - inset * 2) + '" height="' + Math.max(0, size.d - inset * 2) + '" fill="' + body + '"/>');
       var wall = 1.2;
       parts.push('<rect x="' + (x + wall) + '" y="' + (y + wall) + '" width="' + Math.max(0, size.w - 2 * wall) + '" height="' + Math.max(0, size.d - 2 * wall) + '" fill="#d5e4f5"/>');
-      L.expandedDividers(params).forEach(function (div) {
+      if (params.compartments && params.compartments.length) {
+        parts.push(L.compartmentOverlay(params, x, y, size.w, size.d, { mini: true }));
+      } else L.expandedDividers(params).forEach(function (div) {
         var partial = div.height_pct < 99.5;
         var fill = partial ? "#8fb4e4" : "#1e4e96";
         var t = 1.2;
@@ -1008,7 +1142,7 @@
     if (busy) return;
     busy = true;
     flash("Building the 3MF…");
-    import("./drawer-mesh.mjs?v=4").then(function (mesh) {
+    import("./drawer-mesh.mjs?v=5").then(function (mesh) {
       var solids = [];
       var objects = [];
       var chain = Promise.resolve();
@@ -1019,6 +1153,9 @@
             u: Math.max(2, Math.ceil(bin.height_mm / 7)),
             divX: bin.divX || 0, divY: bin.divY || 0,
             divHeightPct: bin.divHeightPct == null ? 100 : bin.divHeightPct,
+            compartments: bin.compartments || null,
+            walls: bin.walls || null,
+            divider_mm: 1.2,
             label: false, scoop: false
           };
           var label = bin.grid_x + "x" + bin.grid_y + " " + bin.height_mm + "mm";
@@ -1100,7 +1237,7 @@
     else if (act === "reload-catalog") loadCatalog();
     else if (act === "grid") bumpGrid(t.getAttribute("data-axis"), Number(t.getAttribute("data-dir")));
     else if (act === "hstep") bumpHeight(Number(t.getAttribute("data-dir")));
-    else if (act === "hchip") { form.height_mm = L.round1(t.getAttribute("data-mm")); syncControls(); }
+    else if (act === "hchip") { setHeightMm(t.getAttribute("data-mm")); syncControls(); }
     else if (act === "unit") { form.unit = form.unit === "in" ? "mm" : "in"; saveSettings(); syncControls(); }
     else if (act === "count") setCount(t.getAttribute("data-axis"), form[t.getAttribute("data-axis")].count + Number(t.getAttribute("data-dir")));
     else if (act === "mode") setMode(t.getAttribute("data-axis"), t.getAttribute("data-mode"));
@@ -1108,6 +1245,19 @@
     else if (act === "pos-del") removePosition(t.getAttribute("data-axis"), Number(t.getAttribute("data-i")));
     else if (act === "toggle") toggleKey(t.getAttribute("data-key"));
     else if (act === "example") { var unit = form.unit; form = L.paramsToForm(L.exampleParams(), unit); syncControls(); }
+    else if (act === "comp-preset") applyPreset(t.getAttribute("data-preset"));
+    else if (act === "pick-cut") toggleCut(t.getAttribute("data-id"));
+    else if (act === "cut-all") toggleAllCuts();
+    else if (act === "cut-multi") { cutMulti = !cutMulti; syncCutControls(); }
+    else if (act === "split") splitSelected(t.getAttribute("data-axis"));
+    else if (act === "merge") mergeSelected();
+    else if (act === "cut-step") bumpCut(Number(t.getAttribute("data-dir")));
+    else if (act === "cut-unit") { cutUnit = cutUnit === "mm" ? "u" : "mm"; syncCutControls(); }
+    else if (act === "cut-chip") {
+      if (t.getAttribute("data-full")) applyCut(cavityNow());
+      else applyCut(Number(t.getAttribute("data-mm")));
+    }
+    else if (act === "plate-add-built") addBuiltToPlate();
     else if (act === "preset-save") savePreset();
     else if (act === "preset-load") loadPreset(Number(t.getAttribute("data-i")));
     else if (act === "preset-del") { presets.splice(Number(t.getAttribute("data-i")), 1); saveJson("gfshop.presets", presets); paintPresets(); }
@@ -1120,6 +1270,8 @@
     var t = e.target;
     if (t.id === "gf-search") { clearTimeout(searchTimer); searchTimer = setTimeout(paintList, 80); return; }
     if (t.id === "gf-height") { onHeightInput(); return; }
+    if (t.id === "gf-cut") { onCutInput(); return; }
+    if (t.id === "gf-split-at") { onShareInput(); return; }
     if (t.id === "gf-pattern") { if (L.INFILL.indexOf(t.value) >= 0) { settings.pattern = t.value; saveSettings(); syncBar(); } return; }
     if (t.id === "gf-pct") {
       var n = Math.round(Number(t.value));
@@ -1131,6 +1283,7 @@
     if (t.id === "gf-wall") { var w = L.round1(t.value); if (w >= 0.8 && w <= 3) { form.wall_mm = w; setText("gf-adv-sum", "Advanced · lip " + (form.stacking_lip ? "on" : "off") + " · magnets " + (form.magnets ? "on" : "off") + " · wall " + w); updatePreview(); } return; }
     if (t.id === "gf-divt") { var d = L.round1(t.value); if (d >= 0.8 && d <= 3) { form.divider_mm = d; updatePreview(); } return; }
     if (t.id === "gf-x-h" || t.id === "gf-y-h") {
+      clearLayout("Straight dividers replaced the pocket layout.");
       var axis = t.id === "gf-x-h" ? "x" : "y";
       var pct = Math.max(5, Math.min(100, Math.round(Number(t.value))));
       form[axis].height_pct = pct;
@@ -1141,6 +1294,7 @@
       return;
     }
     if (t.getAttribute("data-pos")) {
+      clearLayout("Straight dividers replaced the pocket layout.");
       var row = form[t.getAttribute("data-axis")];
       var i = Number(t.getAttribute("data-i"));
       var pos = Number(t.value);
@@ -1148,6 +1302,7 @@
       return;
     }
     if (t.getAttribute("data-posh")) {
+      clearLayout("Straight dividers replaced the pocket layout.");
       var row2 = form[t.getAttribute("data-axis")];
       var j = Number(t.getAttribute("data-i"));
       var hp = Math.round(Number(t.value));
@@ -1167,11 +1322,12 @@
   function bumpHeight(dir) {
     if (form.unit === "in") {
       var inches = Math.round((L.mmToIn(form.height_mm) + dir * 0.1) * 100) / 100;
-      form.height_mm = L.inToMm(inches);
-    } else form.height_mm = L.round1(form.height_mm + dir);
+      setHeightMm(L.inToMm(inches));
+    } else setHeightMm(form.height_mm + dir);
     syncControls();
   }
   function setCount(axis, n) {
+    clearLayout("Straight dividers replaced the pocket layout.");
     form[axis].mode = "count";
     form[axis].count = Math.max(0, Math.min(9, n));
     seedPositions(axis);
@@ -1179,6 +1335,7 @@
     syncControls();
   }
   function setMode(axis, mode) {
+    clearLayout("Straight dividers replaced the pocket layout.");
     if (mode === "pos") {
       if (!form[axis].positions || !form[axis].positions.length) seedPositions(axis);
       form[axis].mode = "pos";
@@ -1196,6 +1353,7 @@
     return n;
   }
   function addPosition(axis) {
+    clearLayout("Straight dividers replaced the pocket layout.");
     if ((form[axis].positions || []).length >= 9) { flash("Up to 9 positions on one axis."); return; }
     if (dividerCount() >= 16) { flash("params.dividers: up to 16"); return; }
     form[axis].mode = "pos";
@@ -1204,14 +1362,101 @@
     syncControls();
   }
   function removePosition(axis, i) {
+    clearLayout("Straight dividers replaced the pocket layout.");
     form[axis].positions.splice(i, 1);
     if (!form[axis].positions.length) { form[axis].mode = "count"; form[axis].count = 0; }
     syncControls();
   }
   function toggleKey(key) {
     if (key !== "stacking_lip" && key !== "magnets") return;
+    var prevLip = form.stacking_lip;
     form[key] = !form[key];
+    if (key === "stacking_lip" && form.layout) {
+      form.layout = L.refitLayout(form.layout, { height_mm: form.height_mm, stacking_lip: prevLip }, { height_mm: form.height_mm, stacking_lip: form.stacking_lip });
+    }
     syncControls();
+  }
+  function applyPreset(id) {
+    var layout = L.presetLayout(id, cavityNow());
+    if (!layout) return;
+    adoptLayout(layout);
+  }
+  function toggleCut(id) {
+    if (!form.layout || !id) return;
+    if (!cutMulti) {
+      form.cutSel = [id];
+      syncControls();
+      return;
+    }
+    var sel = (form.cutSel || []).slice();
+    var at = sel.indexOf(id);
+    if (at >= 0) sel.splice(at, 1);
+    else sel.push(id);
+    form.cutSel = sel;
+    syncControls();
+  }
+  function toggleAllCuts() {
+    if (!form.layout) {
+      adoptLayout(L.presetLayout("open", cavityNow()));
+      flash("Open pocket is on. Pick a layout chip for more compartments.");
+      return;
+    }
+    var ids = L.leafIds(form.layout);
+    var all = ids.length && (form.cutSel || []).length === ids.length;
+    form.cutSel = all ? [] : ids.slice();
+    syncControls();
+  }
+  function splitSelected(axis) {
+    if (!form.layout || (form.cutSel || []).length !== 1) { flash("Select one pocket to split."); return; }
+    var result = L.splitLeaf(form.layout, form.cutSel[0], axis);
+    if (!result.ok) { flash(result.error); return; }
+    adoptLayout(result.layout, result.select);
+  }
+  function mergeSelected() {
+    if (!form.layout || (form.cutSel || []).length !== 1) { flash("Select one pocket to merge."); return; }
+    var result = L.mergeLeaf(form.layout, form.cutSel[0]);
+    if (!result.ok) { flash(result.error); return; }
+    adoptLayout(result.layout, result.select);
+  }
+  function bumpCut(dir) {
+    var cuts = selectedCuts();
+    if (!cuts.length) { flash("Select a pocket, or Select all."); return; }
+    var step = cutUnit === "u" ? 7 : 1;
+    applyCut(cuts[0] + dir * step);
+  }
+  function onCutInput() {
+    var input = document.getElementById("gf-cut");
+    if (!input) return;
+    var n = Number(input.value);
+    if (!isFinite(n)) return;
+    applyCut(cutUnit === "u" ? n * 7 : n);
+  }
+  function onShareInput() {
+    if (!form.layout || (form.cutSel || []).length !== 1) return;
+    var slider = document.getElementById("gf-split-at");
+    if (!slider) return;
+    form.layout = L.setShare(form.layout, form.cutSel[0], Number(slider.value) / 100);
+    setText("gf-split-pct", Math.round(Number(slider.value)) + "%");
+    updatePreview();
+  }
+  function addBuiltToPlate() {
+    var params = currentParams();
+    var checked = L.validateParams(params, settings.printer);
+    if (!checked.ok) { flash(checked.error); return; }
+    var added = L.addPlateBin(plateBins, {
+      grid_x: params.grid_x,
+      grid_y: params.grid_y,
+      height_mm: params.height_mm,
+      divX: 0,
+      divY: 0,
+      layout: params.layout || null,
+      twoTone: false
+    }, settings.printer);
+    if (!added.ok) { flash(added.error); return; }
+    plateBins = added.bins;
+    savePlate();
+    paintPlate();
+    flash("Added this bin to the plate.");
   }
   function keepCopy() {
     var checked = L.validateParams(currentParams(), settings.printer);
@@ -1503,6 +1748,45 @@
     mesh.rotation.y = rotY || 0;
     binGroup.add(mesh);
   }
+  function addCompartmentMeshes(THREE, params, W, D, wall, divT, H) {
+    var lip = params.stacking_lip === false ? 0 : L.LIP;
+    var innerW = Math.max(0.2, W - 2 * wall);
+    var innerD = Math.max(0.2, D - 2 * wall);
+    var x0 = -W / 2 + wall;
+    var z0 = -D / 2 + wall;
+    var selected = {};
+    (form.cutSel || []).forEach(function (id) { selected[id] = 1; });
+    params.compartments.forEach(function (leaf) {
+      var floorTop = H - lip - Number(leaf.cut_mm);
+      var rise = floorTop - L.FLOOR;
+      if (rise < 0.3) return;
+      var xInset0 = leaf.x0 <= 0.004 ? 0 : divT / 2;
+      var xInset1 = leaf.x1 >= 0.996 ? 0 : divT / 2;
+      var zInset0 = leaf.y0 <= 0.004 ? 0 : divT / 2;
+      var zInset1 = leaf.y1 >= 0.996 ? 0 : divT / 2;
+      var w = (leaf.x1 - leaf.x0) * innerW - xInset0 - xInset1;
+      var d = (leaf.y1 - leaf.y0) * innerD - zInset0 - zInset1;
+      if (w < 0.3 || d < 0.3) return;
+      var cx = x0 + leaf.x0 * innerW + xInset0 + w / 2;
+      var cz = z0 + leaf.y0 * innerD + zInset0 + d / 2;
+      addBox(THREE, w, rise, d, cx, L.FLOOR + rise / 2, cz, selected[leaf.id] ? matPart : matMain);
+    });
+    (params.walls || []).forEach(function (seg) {
+      var h = H - lip - L.FLOOR;
+      if (h < 0.3) return;
+      if (seg.axis === "x") {
+        var len = (seg.s1 - seg.s0) * innerD;
+        var cx = x0 + seg.pos * innerW;
+        var cz = z0 + ((seg.s0 + seg.s1) / 2) * innerD;
+        addBox(THREE, divT, h, Math.max(0.2, len), cx, L.FLOOR + h / 2, cz, matMain);
+      } else {
+        var len2 = (seg.s1 - seg.s0) * innerW;
+        var cx2 = x0 + ((seg.s0 + seg.s1) / 2) * innerW;
+        var cz2 = z0 + seg.pos * innerD;
+        addBox(THREE, Math.max(0.2, len2), h, divT, cx2, L.FLOOR + h / 2, cz2, matMain);
+      }
+    });
+  }
   function rebuildBin(THREE) {
     if (!binGroup) return;
     clearGroup(binGroup);
@@ -1538,14 +1822,16 @@
     var fillet = Number(params.fillet_mm) || 0;
     var floorR = Math.min(Number(params.floor_fillet_mm) || 0, 6);
     if (floorR >= 0.2) {
-      var innerW = W - 2 * wall;
-      var innerD = D - 2 * wall;
-      addFillet(THREE, floorR, innerD, -W / 2 + wall, L.FLOOR, 0, 0);
-      addFillet(THREE, floorR, innerD, W / 2 - wall, L.FLOOR, 0, Math.PI);
-      addFillet(THREE, floorR, innerW, 0, L.FLOOR, -D / 2 + wall, -Math.PI / 2);
-      addFillet(THREE, floorR, innerW, 0, L.FLOOR, D / 2 - wall, Math.PI / 2);
+      var innerW0 = W - 2 * wall;
+      var innerD0 = D - 2 * wall;
+      addFillet(THREE, floorR, innerD0, -W / 2 + wall, L.FLOOR, 0, 0);
+      addFillet(THREE, floorR, innerD0, W / 2 - wall, L.FLOOR, 0, Math.PI);
+      addFillet(THREE, floorR, innerW0, 0, L.FLOOR, -D / 2 + wall, -Math.PI / 2);
+      addFillet(THREE, floorR, innerW0, 0, L.FLOOR, D / 2 - wall, Math.PI / 2);
     }
-    L.expandedDividers(params).forEach(function (div) {
+    if (params.compartments && params.compartments.length) {
+      addCompartmentMeshes(THREE, params, W, D, wall, divT, H);
+    } else L.expandedDividers(params).forEach(function (div) {
       var top = L.dividerTopMm(params, div.height_pct);
       var h = top - L.FLOOR;
       if (h < 0.3) return;

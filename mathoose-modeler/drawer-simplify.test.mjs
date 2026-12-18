@@ -4,7 +4,7 @@ const ui=fs.readFileSync(root+'printer-live/drawer-ui.js','utf8');
 const css=fs.readFileSync(root+'printer-live/styles.css','utf8');
 const html=fs.readFileSync(root+'mathoose-modeler/drawer.html','utf8');
 // labeled drawer size
-for(const t of ['Drawer length mm','Drawer width mm','Drawer height mm','mathoose-modeler-v5','drawer-ui.js?v=5'])assert(html.includes(t),t);
+for(const t of ['Drawer length mm','Drawer width mm','Drawer height mm','mathoose-modeler-v8','drawer-ui.js?v=7'])assert(html.includes(t),t);
 // height-first + default
 for(const t of ['height-first','Make default height','defaultBinU','pendingAdd','confirm-height-first','data-def-height'])assert(ui.includes(t),t);
 assert(ui.includes('!(drawer.bins || []).length'),'first bin prompts');
