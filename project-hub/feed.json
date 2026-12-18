@@ -1,6 +1,19 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "entries": [
+    {
+      "date": "2026-12-18",
+      "title": "Habit Journal v161: editable after save + one-source series color",
+      "project": "Habit Journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "In progress",
+      "summary": "After a floppy save the expanded graph stays editable: Daily/averages/Raw/isolate flip the draft and can be saved again (no stale chart-state veto). Series color is one source: live draft then saved per-habit style drives Bento card/mini, year grid Months/Weekdays, Calendar/Month heat and legends; saving writes colors through per habit.",
+      "link": "../habit-journal/",
+      "icon": "../habit-journal/app-icon.png"
+    },
     {
       "date": "2026-12-17",
       "title": "Habit Journal v160: floppy save graph view + no text selection on hold",

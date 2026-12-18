@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v160 -->
+  <!-- build: habit-journal-v161 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4828,7 +4828,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v160 · Dec 17, 2026";
+  let habitJournalVersionText = "v161 · Dec 18, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -5077,6 +5077,21 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   function habitAccentColor(habit) {
     if (!habit) return CATEGORY_ACCENTS.general;
     return categoryAccentColor(habit.category);
+  }
+  // v161: ONE source for a habit's series color — live expanded draft first,
+  // then the saved per-habit style, then category accent. Bento card/mini,
+  // year grid (Months/Weekdays), Calendar/Month heat and legends all read it.
+  function habitSeriesColor(habit) {
+    if (!habit) return CATEGORY_ACCENTS.general;
+    try {
+      const d = (typeof bentoExpandDraft !== "undefined") ? bentoExpandDraft : null;
+      const dc = d && d.plot && d.plot.style && d.plot.style.colors && d.plot.style.colors[habit.id];
+      const live = normalizeHexColor(dc);
+      if (live) return live;
+    } catch (e) { /* draft not initialized yet */ }
+    const saved = state.bento && state.bento.habitStyles && state.bento.habitStyles[habit.id];
+    const sc = saved && saved.style && saved.style.colors && saved.style.colors[habit.id];
+    return normalizeHexColor(sc) || categoryAccentColor(habit.category);
   }
 
   function loadGraphMaPrefs() {
@@ -8395,7 +8410,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   function yearHeatColor(habit, value) {
     const idx = yearHeatIndex(habit, value);
     if (idx === 0) return layoutMode === "modern" ? "#1c1f2b" : "#e9e4da";
-    return shadeToward(habitAccentColor(habit), YEAR_HEAT_AMTS[idx], layoutMode === "modern");
+    return shadeToward(habitSeriesColor(habit), YEAR_HEAT_AMTS[idx], layoutMode === "modern");
   }
   function shadeToward(accent, amt, modern) {
     const hex = normalizeHexColor(accent, "#94a3b8");
@@ -8412,7 +8427,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     let html = '<div class="year-cal-legend" aria-label="Contribution scale, faint is empty and full category color is the high">';
     html += '<span class="year-cal-legend-item">Less</span>';
     [0, 1, 2, 3, 4].forEach(function (i) {
-      const color = habit ? shadeToward(habitAccentColor(habit), YEAR_HEAT_AMTS[i], layoutMode === "modern") : shadeToward("#94a3b8", YEAR_HEAT_AMTS[i], layoutMode === "modern");
+      const color = habit ? shadeToward(habitSeriesColor(habit), YEAR_HEAT_AMTS[i], layoutMode === "modern") : shadeToward("#94a3b8", YEAR_HEAT_AMTS[i], layoutMode === "modern");
       html += '<span class="year-cal-legend-item"><span class="year-cal-legend-swatch" style="background:' + color + '"></span></span>';
     });
     html += '<span class="year-cal-legend-item">More</span>';
@@ -10688,7 +10703,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     return vis.filter(function (h) { return set[h.id]; });
   }
   function bentoColor(plot, h) {
-    return (plot && plot.style && plot.style.colors[h.id]) || categoryAccentColor(h.category);
+    return (plot && plot.style && plot.style.colors[h.id]) || habitSeriesColor(h);
   }
     // v159: average shades — 5d lighter, 15d base, 30d darker
   function maShade(color, win) {
@@ -10705,6 +10720,13 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     if (!bentoChartStates[key]) bentoChartStates[key] = {
       ma5:!!plot.ma5, ma15:!!plot.ma15, ma30:!!plot.ma30,
       hideDaily:!!plot.hideDaily, scale:plot.scale || "auto", isolate:plot.isolate || "" };
+    // v161: while expanded, the draft plot is the single source — cached
+    // chart state can never veto a toggle after a floppy save.
+    if (typeof bentoExpandDraft !== "undefined" && bentoExpandDraft && bentoExpandDraft.plot === plot) {
+      const st = bentoChartStates[key];
+      st.ma5 = !!plot.ma5; st.ma15 = !!plot.ma15; st.ma30 = !!plot.ma30;
+      st.hideDaily = !!plot.hideDaily; st.scale = plot.scale || "auto"; st.isolate = plot.isolate || "";
+    }
     return bentoChartStates[key];
   }
   function bentoTrailing(vals, win) {
@@ -10729,7 +10751,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       const vals = bentoSeries(h, days, plot.agg);
       let color = bentoColor(plot, h);
       // v122: same-category series must not share one color
-      if (!(plot.style && plot.style.colors && plot.style.colors[h.id])) {
+      if (!(plot.style && plot.style.colors && plot.style.colors[h.id]) && habitSeriesColor(h) === categoryAccentColor(h.category)) {
         const shifts = [0,-32,42,-64,78,-105,125,160];
         let vi = 0;
         while (vi < shifts.length - 1 && usedColors.some(function (u) { return colorDist(u, color) < 85; })) {
@@ -10898,7 +10920,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       const x = gut + (vals.length === 1 ? plotW / 2 : i / (vals.length - 1) * plotW);
       return x.toFixed(1) + "," + y(v).toFixed(1);
     });
-    const color = categoryAccentColor(h.category);
+    const color = habitSeriesColor(h);
     return '<svg class="bento-spark" viewBox="0 0 360 104" preserveAspectRatio="none" role="img" aria-label="max ' +
       escapeHtml(bentoFmt(max)) + ', mean ' + escapeHtml(bentoFmt(mean)) + '">' +
       '<text class="y-gut spark-max" x="62" y="' + (y(max)+3).toFixed(1) + '" text-anchor="end" font-size="10">max ' + escapeHtml(bentoFmt(max)) + "</text>" +
@@ -10935,10 +10957,10 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     if (cfg.source === "habits") {
       const used = [];
       rows = bentoHabits().filter(function (h) { return cfg.habitIds.indexOf(h.id) >= 0; }).map(function (h) {
-        let color = categoryAccentColor(h.category), vi = 0;
+        let color = habitSeriesColor(h), vi = 0;
         const shifts = [0,-38,48,-72,90,-115,140,170];
-        while (vi < shifts.length - 1 && used.some(function (u) { return colorDist(u, color) < 85; })) {
-          vi++; color = shiftHue(categoryAccentColor(h.category), shifts[vi], vi % 2 ? -0.05 : 0.07);
+        while (habitSeriesColor(h) === categoryAccentColor(h.category) && vi < shifts.length - 1 && used.some(function (u) { return colorDist(u, color) < 85; })) {
+          vi++; color = shiftHue(habitSeriesColor(h), shifts[vi], vi % 2 ? -0.05 : 0.07);
         }
         used.push(color);
         return { label:h.name, n:value(h), color:color };
@@ -11210,7 +11232,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
         const avg = vals.length ? vals.reduce(function (a, v) { return a + v; }, 0) / vals.length : 0;
         const last = bentoMetric(h, getCellValue(cellKey(h.id, parts.y, parts.m, parts.d)));
         return '<article class="bento-card" data-card="habit:' + escapeHtml(h.id) + '">' +
-          '<div class="bento-card-head"><i class="bento-dot" style="background:' + categoryAccentColor(h.category) + '"></i><h3>' + escapeHtml(h.name) + "</h3>" +
+          '<div class="bento-card-head"><i class="bento-dot" style="background:' + habitSeriesColor(h) + '"></i><h3>' + escapeHtml(h.name) + "</h3>" +
           '<button type="button" class="bento-expand-btn" data-bento-expand="habit:' + escapeHtml(h.id) + '" aria-label="Expand ' + escapeHtml(h.name) + '">⛶</button></div>' +
           bentoSpark(h) +
           '<div class="bento-meta"><b>🔥' + habitStreak(h) + "d</b><span>avg " + escapeHtml(bentoFmt(avg)) + "</span><span>" +
@@ -11366,8 +11388,21 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
         scale:clean.scale, stacked:clean.stacked, yearLayout:clean.yearLayout, isolate:clean.isolate,
         ma5:clean.ma5, ma15:clean.ma15, ma30:clean.ma30, hideDaily:clean.hideDaily, style:clean.style };
     } else return;
+    // v161: series colors write through to each habit's saved style so
+    // Bento/mini, year grid, Calendar and legend share one source.
+    const cols = (clean.style && clean.style.colors) || {};
+    Object.keys(cols).forEach(function (hid) {
+      bento().habitStyles = bento().habitStyles || {};
+      const cur = bento().habitStyles[hid] || {};
+      cur.style = cur.style || {}; cur.style.colors = cur.style.colors || {};
+      cur.style.colors[hid] = cols[hid];
+      bento().habitStyles[hid] = cur;
+    });
     save();
     d.savedJson = expandViewJson(clean);
+    // v161: saving never locks the view — draft stays open and editable,
+    // chart-state cache is dropped so toggles read the saved draft fresh.
+    delete bentoChartStates[clean.id];
     toast("Saved " + clean.name + " view ✓");
     paintBentoExpand();
   }
@@ -11630,7 +11665,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       const note = getCellNote(cellKey(h.id, y, m, d));
       const val = isDayExcluded(h, y, m, d) ? "skip" : cellValueLabel(h, raw);
       return '<div class="day-snapshot-row' + (raw == null ? " is-empty" : "") + '">' +
-        '<i style="background:' + categoryAccentColor(h.category) + '"></i>' +
+        '<i style="background:' + habitSeriesColor(h) + '"></i>' +
         '<span class="ds-name">' + escapeHtml(h.name) +
         (note ? '<span class="ds-note">' + escapeHtml(note) + "</span>" : "") + "</span>" +
         '<span class="ds-val">' + escapeHtml(val + (h.unit && raw != null && !isNaValue(raw) ? " " + h.unit : "")) + "</span></div>";
@@ -11834,12 +11869,20 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
         if (!plot) return;
         const st = bentoChartState(plot);
         const f = btn.getAttribute("data-bento-toggle");
-        if (f === "scale") st.scale = st.scale === "pct" ? "raw" : "pct";
-        else st[f] = !st[f];
-        if (bentoExpandKey && bentoExpandKey !== "draft") bentoPersistPlot(bentoExpandKey, function (pl) {
-          pl.ma5 = st.ma5; pl.ma15 = st.ma15; pl.ma30 = st.ma30;
-          pl.hideDaily = st.hideDaily; pl.scale = st.scale;
-        });
+        // v161: expanded toggles flip the DRAFT plot value (Daily included),
+        // so they keep working after a floppy save and can be saved again.
+        if (bentoExpandKey && bentoExpandKey !== "draft") {
+          bentoPersistPlot(bentoExpandKey, function (pl) {
+            if (f === "scale") pl.scale = pl.scale === "pct" ? "raw" : "pct";
+            else pl[f] = !pl[f];
+          });
+          const pl2 = bentoPlotForKey(bentoExpandKey);
+          if (pl2) { st.ma5 = pl2.ma5; st.ma15 = pl2.ma15; st.ma30 = pl2.ma30;
+            st.hideDaily = pl2.hideDaily; st.scale = pl2.scale; }
+        } else {
+          if (f === "scale") st.scale = st.scale === "pct" ? "raw" : "pct";
+          else st[f] = !st[f];
+        }
         if (bentoExpandKey) paintBentoExpand();
         else if (bentoDraft) {
           bentoReadDraft();
@@ -11854,8 +11897,10 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
         const plot = bentoPlotForKey(bentoKeyFromDataPlot(key));
         if (!plot) return;
         const st = bentoChartState(plot);
-        st.isolate = st.isolate === btn.getAttribute("data-bento-isolate") ? "" : btn.getAttribute("data-bento-isolate");
-        if (bentoExpandKey && bentoExpandKey !== "draft") bentoPersistPlot(bentoExpandKey, function (pl) { pl.isolate = st.isolate; });
+        const wantIso = btn.getAttribute("data-bento-isolate");
+        if (bentoExpandKey && bentoExpandKey !== "draft")
+          bentoPersistPlot(bentoExpandKey, function (pl) { pl.isolate = pl.isolate === wantIso ? "" : wantIso; });
+        else st.isolate = st.isolate === wantIso ? "" : wantIso;
         if (bentoExpandKey) paintBentoExpand(); else renderBento();
       };
     });
