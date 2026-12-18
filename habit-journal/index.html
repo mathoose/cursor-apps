@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v157 -->
+  <!-- build: habit-journal-v158 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3838,6 +3838,32 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
 .bento-year-cell{aspect-ratio:1;min-height:0;padding:0!important;border:0;border-radius:2px;cursor:pointer}
 .bento-year-cell.is-today{box-shadow:inset 0 0 0 2px #a78bfa}
 .bento-year-pad{aspect-ratio:1}
+/* v158: scrub readout highlight, MA legend under cog, scrub-day + snapshot */
+.bento-tools{position:relative}
+.bento-ma-legend{position:absolute;right:0;top:1px;display:flex;gap:7px;align-items:center;font-size:.5625rem;font-weight:800;color:var(--muted);pointer-events:none;white-space:nowrap}
+body.layout-modern .bento-ma-legend{color:#c9cfdd}
+.bento-ma-legend .ma-key{display:inline-flex;align-items:center;gap:2px}
+.bento-ma-legend .ma-key.is-off{opacity:.35}
+.bento-ma-legend svg{display:block}
+.bento-read.is-scrubbing,.bento-read.is-pinned{background:#ffd34d!important;color:#111827!important;border-color:#ffd34d;box-shadow:0 2px 10px rgba(0,0,0,.45);font-weight:750}
+.bento-read.is-scrubbing b,.bento-read.is-pinned b{background:#111827;color:#ffd34d;border-radius:3px;padding:0 4px}
+.bento-read.is-pinned{pointer-events:auto;cursor:pointer}
+.bento-read .read-tap{font-size:.5625rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em}
+.is-scrub-day{box-shadow:inset 0 0 0 2px #ffd34d,0 0 0 2px #ffd34d!important;position:relative;z-index:2}
+.day-snapshot{position:fixed;inset:0;z-index:140;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;padding:10px}
+.day-snapshot[hidden]{display:none!important}
+.day-snapshot-panel{width:100%;max-width:520px;max-height:82dvh;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:8px;background:#fff;color:var(--ink)}
+body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
+.day-snapshot-head{display:flex;align-items:center;gap:6px;position:sticky;top:0;background:inherit;padding-bottom:5px}
+.day-snapshot-head h3{flex:1 1 auto;margin:0;font-size:.95rem}
+.day-snapshot-close{min-width:34px;min-height:34px;font-size:1rem;font-weight:900;border:1px solid var(--border);border-radius:5px;background:transparent;color:inherit;cursor:pointer}
+.day-snapshot-row{display:flex;align-items:center;gap:6px;padding:4px 0;border-top:1px solid var(--border);font-size:.8rem}
+.day-snapshot-row i{flex:none;width:9px;height:9px;border-radius:3px}
+.day-snapshot-row .ds-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.day-snapshot-row .ds-val{font-weight:900;white-space:nowrap}
+.day-snapshot-row .ds-note{display:block;font-size:.68rem;font-weight:500;opacity:.75;white-space:normal}
+.day-snapshot-row.is-empty{opacity:.5}
+@media (max-width:340px){.bento-ma-legend{gap:4px;font-size:.5rem}.bento-ma-legend svg{width:12px}}
 
 /* v107 Month: near-row-height squares, one synchronized side scroller, today column */
 .card.month-scroll{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
@@ -4780,7 +4806,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v157 · Dec 17, 2026";
+  let habitJournalVersionText = "v158 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -10798,6 +10824,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     if (mini) return '<div class="bento-mini-wrap">' + svg + "</div>" + (sty.legend === false ? "" : legend);
     const scrub = { padL:padL, plotW:plotW, W:W, bar:draw === "bar",
       labels:days.map(function (d) { return (d.getMonth() + 1) + "/" + d.getDate(); }),
+      dates:days.map(function (d) { return [d.getFullYear(), d.getMonth(), d.getDate()]; }),
       series:shown.map(function (sr) { return { name:sr.habit.name, color:sr.color, vals:sr.vals,
         ma:sr.ma.map(function (m) { return { win:m.win, vals:m.vals }; }) }; }) };
     const tools = '<div class="bento-tools">' +
@@ -10812,7 +10839,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
       }).join("") +
       '<button type="button" class="bento-chip' + (scalePct ? " is-on" : "") + '" data-bento-toggle="scale" data-plot="' +
         escapeHtml(plot.id || "draft") + '">' + (scalePct ? "% high" : "Raw") + "</button>" +
-      '<span class="bento-hint">hold + drag</span></div>';
+      '<span class="bento-hint">hold + drag</span>' +
+      '<span class="bento-ma-legend" aria-label="Average line legend">' +
+      [[5,st.ma5,"0.1 4"],[15,st.ma15,"5 3"],[30,st.ma30,"10 4"]].map(function (k) {
+        return '<span class="ma-key' + (k[1] ? "" : " is-off") + '"><svg width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><line x1="0" y1="2" x2="16" y2="2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="' + k[2] + '"/></svg>' + k[0] + "d</span>";
+      }).join("") + "</span></div>";
     return tools + '<div class="bento-chart-wrap" data-scrub="' + escapeHtml(JSON.stringify(scrub)) + '">' + svg +
       '<div class="bento-cross" hidden></div><div class="bento-read" hidden></div></div>' + (sty.legend === false ? "" : legend);
   }
@@ -11464,6 +11495,49 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     const host = document.getElementById("bentoExpand");
     if (host) host.hidden = true;
   }
+  // v158: scrub highlights that date in the year grid below and in the
+  // Calendar/Month views (same data-key suffix); tapping a year-grid date
+  // or the pinned scrub readout opens that day's snapshot popup.
+  function highlightScrubDate(y, m, d) {
+    document.querySelectorAll(".is-scrub-day").forEach(function (el) { el.classList.remove("is-scrub-day"); });
+    if (y == null) return;
+    const suffix = "|" + y + "|" + m + "|" + d;
+    document.querySelectorAll('[data-bento-year-cell$="' + suffix + '"],[data-key$="' + suffix + '"]').forEach(function (el) {
+      el.classList.add("is-scrub-day");
+    });
+  }
+  function closeDaySnapshot() {
+    const host = document.getElementById("daySnapshot");
+    if (host) host.hidden = true;
+  }
+  function openDaySnapshot(y, m, d) {
+    let host = document.getElementById("daySnapshot");
+    if (!host) {
+      host = document.createElement("div");
+      host.id = "daySnapshot"; host.className = "day-snapshot"; host.hidden = true;
+      document.body.appendChild(host);
+      host.addEventListener("click", function (e) { if (e.target === host) closeDaySnapshot(); });
+    }
+    const date = new Date(y, m, d);
+    const title = date.toLocaleDateString(undefined, { weekday:"short", month:"short", day:"numeric", year:"numeric" });
+    const rows = state.habits.filter(function (h) { return !h.hidden; }).map(function (h) {
+      const raw = getCellValue(cellKey(h.id, y, m, d));
+      const note = getCellNote(cellKey(h.id, y, m, d));
+      const val = isDayExcluded(h, y, m, d) ? "skip" : cellValueLabel(h, raw);
+      return '<div class="day-snapshot-row' + (raw == null ? " is-empty" : "") + '">' +
+        '<i style="background:' + categoryAccentColor(h.category) + '"></i>' +
+        '<span class="ds-name">' + escapeHtml(h.name) +
+        (note ? '<span class="ds-note">' + escapeHtml(note) + "</span>" : "") + "</span>" +
+        '<span class="ds-val">' + escapeHtml(val + (h.unit && raw != null && !isNaValue(raw) ? " " + h.unit : "")) + "</span></div>";
+    }).join("");
+    host.innerHTML = '<div class="day-snapshot-panel" role="dialog" aria-modal="true" aria-label="Snapshot ' + escapeHtml(title) + '">' +
+      '<div class="day-snapshot-head"><h3>' + escapeHtml(title) + '</h3>' +
+      '<button type="button" class="day-snapshot-close" data-day-snapshot-close="1" aria-label="Close snapshot">✕</button></div>' +
+      (rows || '<p class="bento-hint">No habits.</p>') + "</div>";
+    host.hidden = false;
+    const closeBtn = host.querySelector("[data-day-snapshot-close]");
+    if (closeBtn) closeBtn.onclick = closeDaySnapshot;
+  }
   function bindBentoPanel(root) {
     root.querySelectorAll("[data-bento-range]").forEach(function (btn) {
       btn.onclick = function () { bento().range = btn.getAttribute("data-bento-range"); save(); renderBento(); };
@@ -11808,13 +11882,12 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         const h = state.habits.filter(function (x) { return x.id === parts[0]; })[0];
         if (!h) return;
         const y = +parts[1], m = +parts[2], d = +parts[3];
-        const raw = getCellValue(cellKey(h.id, y, m, d));
-        const label = isNaValue(raw) ? "N/A" : raw == null ? "empty" : cellValueLabel(h, raw);
-        toast(h.name + " · " + (m + 1) + "/" + d + "/" + y + " · " + label);
+        highlightScrubDate(y, m, d);
+        openDaySnapshot(y, m, d);
       };
     });
     root.querySelectorAll(".bento-chart-wrap[data-scrub]").forEach(function (wrap) {
-      let scrubbing = false;
+      let scrubbing = false, scrubDate = null;
       const at = function (clientX) {
         let data; try { data = JSON.parse(wrap.getAttribute("data-scrub")); } catch (e) { return; }
         const rect = wrap.getBoundingClientRect();
@@ -11823,33 +11896,47 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
         let idx = data.bar ? Math.floor((xSvg - data.padL) / data.plotW * data.labels.length)
           : Math.round((xSvg - data.padL) / data.plotW * (data.labels.length - 1));
         idx = Math.max(0, Math.min(data.labels.length - 1, idx));
+        scrubDate = data.dates && data.dates[idx] ? data.dates[idx] : null;
+        if (scrubDate) highlightScrubDate(scrubDate[0], scrubDate[1], scrubDate[2]);
         const cross = wrap.querySelector(".bento-cross"), read = wrap.querySelector(".bento-read");
         const leftPct = (data.padL + (data.bar ? (idx + 0.5) / data.labels.length : data.labels.length <= 1 ? 0.5 : idx / (data.labels.length - 1)) * data.plotW) / data.W * 100;
         if (cross) { cross.hidden = false; cross.style.left = leftPct + "%"; }
         if (read) {
           read.hidden = false;
+          read.classList.add("is-scrubbing"); read.classList.remove("is-pinned");
           read.style.left = Math.max(2, Math.min(72, leftPct)) + "%";
           read.innerHTML = "<b>" + escapeHtml(data.labels[idx]) + "</b>" + data.series.map(function (sr) {
             return '<span><i style="background:' + sr.color + '"></i>' + escapeHtml(sr.name) + " " +
               escapeHtml(sr.vals[idx] == null ? "—" : bentoFmt(sr.vals[idx])) +
-              (sr.ma && sr.ma.length ? " · avg " + sr.ma.map(function (m) { return m.win + "d:" + (m.vals[idx] == null ? "—" : bentoFmt(m.vals[idx])); }).join(" ") : "") + "</span>";
+              (sr.ma && sr.ma.length ? " · avg " + sr.ma.map(function (mm) { return mm.win + "d:" + (mm.vals[idx] == null ? "—" : bentoFmt(mm.vals[idx])); }).join(" ") : "") + "</span>";
           }).join("");
         }
       };
-      wrap.addEventListener("pointerdown", function (e) { scrubbing = true; try { wrap.setPointerCapture(e.pointerId); } catch (err) {} at(e.clientX); });
+      wrap.addEventListener("pointerdown", function (e) {
+        if (e.target.closest && e.target.closest(".bento-read.is-pinned")) return;
+        scrubbing = true; try { wrap.setPointerCapture(e.pointerId); } catch (err) {} at(e.clientX);
+      });
       wrap.addEventListener("pointermove", function (e) { if (scrubbing) at(e.clientX); });
       ["pointerup","pointercancel"].forEach(function (ev) {
         wrap.addEventListener(ev, function () {
+          if (!scrubbing) return;
           scrubbing = false;
-          const cross = wrap.querySelector(".bento-cross"), read = wrap.querySelector(".bento-read");
-          if (cross) cross.hidden = true; if (read) read.hidden = true;
+          // v158: readout stays pinned + highlighted; tap it for the snapshot.
+          const read = wrap.querySelector(".bento-read");
+          if (read && scrubDate) {
+            read.classList.remove("is-scrubbing"); read.classList.add("is-pinned");
+            read.title = "Tap for this day's snapshot";
+            if (!read.querySelector(".read-tap"))
+              read.innerHTML += '<span class="read-tap">tap = day snapshot</span>';
+            read.onclick = function () { openDaySnapshot(scrubDate[0], scrubDate[1], scrubDate[2]); };
+          }
         });
       });
     });
   }
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && bentoExpandKey) closeBentoExpand();
+    if (e.key === "Escape") { const snap = document.getElementById("daySnapshot"); if (snap && !snap.hidden) closeDaySnapshot(); else if (bentoExpandKey) closeBentoExpand(); }
   });
 
   function monthTodayScrollLeft(todayOffsetLeft, cellWidth, clientWidth, labelWidth) {

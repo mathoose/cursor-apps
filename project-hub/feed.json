@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Habit Journal v158: graph scrub highlight + day snapshot",
+      "project": "Habit Journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "In progress",
+      "summary": "Hold/scrub highlights readout text; average dash legend (5/15/30) sits in empty space below cog with no layout shift; scrub highlights that date in year grid and Calendar; tap year date or pinned readout for day snapshot popup with X close",
+      "link": "../habit-journal/",
+      "icon": "../habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Habit Journal v157: Bento scroll preserved",
       "project": "Habit Journal",
       "tags": [
