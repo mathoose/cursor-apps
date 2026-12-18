@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-17",
+      "title": "Habit Journal v157: Bento scroll preserved",
+      "project": "Habit Journal",
+      "tags": [
+        "app",
+        "habit-journal"
+      ],
+      "status": "In progress",
+      "summary": "Bento/Today changes, reorders and re-renders keep scroll position instead of snapping to top",
+      "link": "../habit-journal/",
+      "icon": "../habit-journal/app-icon.png"
+    },
+    {
+      "date": "2026-12-17",
       "title": "Honeymoon Directory v10",
       "project": "honeymoon-directory",
       "tags": [

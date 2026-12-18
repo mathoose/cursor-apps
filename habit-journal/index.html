@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v156 -->
+  <!-- build: habit-journal-v157 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4780,7 +4780,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v156 · Dec 17, 2026";
+  let habitJournalVersionText = "v157 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -10329,10 +10329,34 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     return html;
   }
 
+  /* v157: innerHTML re-render collapses page height and the browser
+     clamps scroll to top. Capture window + strip scroll before replacing
+     panel content and restore it after, so Bento/Today changes and
+     reorders never snap to the top. Tab switches opt out. */
+  let scrollKeepSuppress = false;
+  function capturePanelScroll(root) {
+    if (scrollKeepSuppress || !root || !root.classList.contains("on")) return null;
+    const strips = [];
+    root.querySelectorAll(".daily-strip-scroll").forEach(function (el) { strips.push(el.scrollLeft || 0); });
+    return { x: window.scrollX || 0, y: window.scrollY || 0, strips: strips };
+  }
+  function restorePanelScroll(root, keep) {
+    if (!keep) return;
+    const apply = function () {
+      if ((window.scrollY || 0) !== keep.y || (window.scrollX || 0) !== keep.x)
+        window.scrollTo(keep.x, keep.y);
+      if (root) root.querySelectorAll(".daily-strip-scroll").forEach(function (el, i) {
+        if (keep.strips[i]) el.scrollLeft = keep.strips[i];
+      });
+    };
+    apply();
+    requestAnimationFrame(apply);
+  }
   function renderToday() {
     pruneTodayDismissed();
     const root = document.getElementById("panelToday");
     if (!root) return;
+    const keepScroll = capturePanelScroll(root);
     root.dataset.squares = String(squaresAcross());
     root.dataset.catLabels = catLabelsHiddenEffective() ? "hidden" : "shown";
     const parts = getTodayDateParts();
@@ -10424,6 +10448,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     html += renderVersionFooterHtml();
     root.innerHTML = html;
     bindTodayPanel(root);
+    restorePanelScroll(root, keepScroll);
     // v116 empty-box guard: a section that should have tiles but rendered none re-renders once
     if (any && !renderToday._retried) {
       const secs = root.querySelectorAll(".grid-cat-bubble");
@@ -11061,6 +11086,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
   function renderBento() {
     const root = document.getElementById("panelBento");
     if (!root) return;
+    const keepScroll = capturePanelScroll(root);
     root.dataset.squares = String(squaresAcross());
     root.dataset.catLabels = catLabelsHidden() ? "hidden" : "shown";
     const b = bento();
@@ -11155,6 +11181,7 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     root.innerHTML = html;
     bindTodayPanel(root);
     bindBentoPanel(root);
+    restorePanelScroll(root, keepScroll);
     if (bentoExpandKey) paintBentoExpand();
   }
   function bentoBlankDraft() {
@@ -15512,10 +15539,11 @@ body.layout-modern .bento-year-row>span{color:#c9cfdd}
     closeTimeAddSheet();
     closeNumberPad();
     activeTab = name;
+    scrollKeepSuppress = true;
     document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("on", t.dataset.tab === name); });
     document.querySelectorAll(".panel").forEach(function (p) { p.classList.remove("on"); });
     document.getElementById(panelIds[activeTab]).classList.add("on");
-    render();
+    try { render(); } finally { scrollKeepSuppress = false; }
   }
   document.querySelectorAll(".tab").forEach(function (tab) {
     tab.onclick = function () { switchTab(tab.dataset.tab); };
