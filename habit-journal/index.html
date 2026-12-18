@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v158 -->
+  <!-- build: habit-journal-v159 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3864,6 +3864,16 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
 .day-snapshot-row .ds-note{display:block;font-size:.68rem;font-weight:500;opacity:.75;white-space:normal}
 .day-snapshot-row.is-empty{opacity:.5}
 @media (max-width:340px){.bento-ma-legend{gap:4px;font-size:.5rem}.bento-ma-legend svg{width:12px}}
+/* v159: Weekdays = tiny whole-year grid (7 cols x ~53 rows, 10px color
+   strips like Months grid) so weekday trends read by column in one view.
+   Also MA shades: 5d lighter, 15d base, 30d darker (legend = chart). */
+.yg-weekdays{grid-auto-rows:10px;gap:1.5px;max-width:560px;margin:0 auto}
+.yg-wd-head{font-size:.58rem;padding:0;line-height:1.2}
+.yg-wd-blank{aspect-ratio:auto;height:10px}
+.yg-weekdays .yg-wd-cell,.bento-year .yg-weekdays .yg-wd-cell{aspect-ratio:auto;height:10px;min-height:0;padding:0 2px!important;border-radius:2px;display:flex;align-items:center;justify-content:flex-start;overflow:hidden}
+.yg-weekdays .yg-month-marker{font-size:.44rem;line-height:1}
+.yg-weekdays .yg-wd-cell.is-today{outline-width:1.5px;outline-offset:-1.5px}
+.yg-weekdays .yg-wd-cell.is-month-start{box-shadow:inset 0 0 0 1px rgba(167,139,250,.9)}
 
 /* v107 Month: near-row-height squares, one synchronized side scroller, today column */
 .card.month-scroll{overflow-x:auto!important;overflow-y:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin}
@@ -4806,7 +4816,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v158 · Dec 17, 2026";
+  let habitJournalVersionText = "v159 · Dec 17, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -6175,6 +6185,9 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
         if (btn._held) { btn._held = false; return; }
         if (btn.disabled || btn.classList.contains("cell-blocked")) return;
         const p = btn.dataset.key.split("|");
+        if (btn.classList.contains("yg-wd-cell")) { // v159 tiny weekdays: tap = day snapshot
+          highlightScrubDate(+p[1], +p[2], +p[3]); openDaySnapshot(+p[1], +p[2], +p[3]); return;
+        }
         tapCellToday(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
       };
       if (!btn.disabled) {
@@ -8534,10 +8547,8 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(function(w){html+='<span class="yg-wd-head">'+w+"</span>";});
     yearWeekdayCells(year).forEach(function(c){
       if(c.blank){html+='<span class="yg-wd-blank" aria-hidden="true"></span>';return;}
-      const v=getCellValue(cellKey(habit.id,year,c.m,c.d));
-      const inner='<span class="yg-num">'+c.d+'</span>'+
-        (c.monthStart?'<span class="yg-month-marker">'+MONTHS[c.m]+"</span>":"")+
-        '<span class="yg-val">'+(v!=null?escapeHtml(cellValueLabel(habit,v)):"")+"</span>";
+      // v159 tiny cells: color carries the value; only month markers label
+      const inner=c.monthStart?'<span class="yg-month-marker">'+MONTHS[c.m]+"</span>":"";
       html+=cellFn(c.m,c.d,inner,c.monthStart);
     });
     return html+"</div>";
@@ -9253,7 +9264,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
         if (eraserMode) eraseCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
         else tapCell(p[0], parseInt(p[1], 10), parseInt(p[2], 10), parseInt(p[3], 10));
       };
-      if (eraserMode || btn.disabled) return;
+      if (eraserMode || btn.disabled || btn.classList.contains("yg-wd-cell")) return;
       const inGrid = btn.classList.contains("gh-cell") || btn.classList.contains("gh-day-row") || btn.classList.contains("yg-cell") || btn.classList.contains("yg-mini-cell") || btn.classList.contains("yg-day");
       attachCellHold(btn, function () {
         const p = btn.dataset.key.split("|");
@@ -10663,6 +10674,16 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   function bentoColor(plot, h) {
     return (plot && plot.style && plot.style.colors[h.id]) || categoryAccentColor(h.category);
   }
+    // v159: average shades — 5d lighter, 15d base, 30d darker
+  function maShade(color, win) {
+    const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(String(color || "").trim());
+    if (!m) return color;
+    let h = m[1]; if (h.length === 3) h = h.split("").map(function(c){return c+c;}).join("");
+    const rgb = [0,2,4].map(function(i){return parseInt(h.slice(i,i+2),16);});
+    const t = win === 5 ? 0.5 : win === 30 ? -0.42 : 0;
+    const out = rgb.map(function(v){ return Math.round(t >= 0 ? v + (255-v)*t : v*(1+t)); });
+    return "#" + out.map(function(v){return v.toString(16).padStart(2,"0");}).join("");
+  }
   function bentoChartState(plot) {
     const key = plot.id || "draft";
     if (!bentoChartStates[key]) bentoChartStates[key] = {
@@ -10811,7 +10832,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
         });
         const dash = win === 5 ? "0.1 4" : win === 15 ? "5 3" : "10 4";
         // v146: no radiant halo/underlay around average lines — one crisp dashed line each.
-        svg += '<path class="ma-line" data-win="' + win + '" d="' + path(vals) + '" fill="none" stroke="' + (sty.maColor || s.color) + '" stroke-width="' + lw + '" stroke-linecap="round" stroke-dasharray="' + dash + '"/>';
+        svg += '<path class="ma-line" data-win="' + win + '" d="' + path(vals) + '" fill="none" stroke="' + maShade(sty.maColor || s.color, win) + '" stroke-width="' + lw + '" stroke-linecap="round" stroke-dasharray="' + dash + '"/>';
       });
     });
     svg += "</svg>";
@@ -10842,7 +10863,8 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       '<span class="bento-hint">hold + drag</span>' +
       '<span class="bento-ma-legend" aria-label="Average line legend">' +
       [[5,st.ma5,"0.1 4"],[15,st.ma15,"5 3"],[30,st.ma30,"10 4"]].map(function (k) {
-        return '<span class="ma-key' + (k[1] ? "" : " is-off") + '"><svg width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><line x1="0" y1="2" x2="16" y2="2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="' + k[2] + '"/></svg>' + k[0] + "d</span>";
+        const maBase = sty.maColor || (shown[0] && shown[0].color) || "#c9cfdd";
+        return '<span class="ma-key' + (k[1] ? "" : " is-off") + '" style="color:' + maShade(maBase, k[0]) + '"><svg width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><line x1="0" y1="2" x2="16" y2="2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="' + k[2] + '"/></svg>' + k[0] + "d</span>";
       }).join("") + "</span></div>";
     return tools + '<div class="bento-chart-wrap" data-scrub="' + escapeHtml(JSON.stringify(scrub)) + '">' + svg +
       '<div class="bento-cross" hidden></div><div class="bento-read" hidden></div></div>' + (sty.legend === false ? "" : legend);
