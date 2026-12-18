@@ -33,9 +33,9 @@ Rules for every app update:
 - **Align version signals** (build comment, cache-bust `?v=`, registry)
   and fetch every asset URL the new index references, asserting 200.
 
-## 3D printing hubs: update them on every change (Mattheus, 2026-12-14)
+## 3D printing hubs: update them when a project is locked and sliced (Mattheus, 2026-12-18)
 
-Any bot that designs, slices, prints, or changes files for a 3D printing project updates the 3d print hub (`3d-printing-library/`) and, for print-ready plates, the printer hub's Ready tab in the same run, without being asked. Exact steps: [3d-printing-library/HOW-TO-UPDATE.md](3d-printing-library/HOW-TO-UPDATE.md). Work in your own clone, not the shared box checkout.
+Draft design edits stay off the hubs. On the first go and on every geometry edit, write the STL and the three fast unsliced previews only. Do not slice, do not render G-code grids, do not upload to Drive, and do not update either hub until Mattheus approves the geometry and explicitly says to slice. After that, slice once, use the fast 2-panel preview, and update the 3d print hub (`3d-printing-library/`) and the printer hub's Ready tab in the same run, without being asked. The 21-panel grids stay off unless he asks. Exact steps: [3d-printing-library/HOW-TO-UPDATE.md](3d-printing-library/HOW-TO-UPDATE.md). Work in your own clone, not the shared box checkout.
 
 ## Merge your own pull request
 
