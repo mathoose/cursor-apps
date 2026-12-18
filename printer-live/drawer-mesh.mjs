@@ -289,6 +289,64 @@ function dividerRise(bin, floorZ, lip0) {
   return Math.max(0.4, full * (pct / 100));
 }
 
+function compartmentPieces(wasm, bin, ctx) {
+  var comps = bin.compartments;
+  if (!comps || !comps.length) return null;
+  var thick = Number(bin.divider_mm || 1.2);
+  if (!(thick >= 0.4)) thick = 1.2;
+  var floors = [];
+  var walls = [];
+  comps.forEach(function (c) {
+    var cut = Number(c.cut_mm);
+    if (!isFinite(cut)) return;
+    var floorTop = ctx.lip0 - cut;
+    if (floorTop - ctx.floorZ < 0.35) return;
+    var xInset0 = c.x0 <= 0.004 ? 0 : thick / 2;
+    var xInset1 = c.x1 >= 0.996 ? 0 : thick / 2;
+    var yInset0 = c.y0 <= 0.004 ? 0 : thick / 2;
+    var yInset1 = c.y1 >= 0.996 ? 0 : thick / 2;
+    var w = (c.x1 - c.x0) * ctx.innerW - xInset0 - xInset1;
+    var d = (c.y1 - c.y0) * ctx.innerD - yInset0 - yInset1;
+    if (w < 0.4 || d < 0.4) return;
+    var x = ctx.ox + c.x0 * ctx.innerW + xInset0;
+    var y = ctx.oy + c.y0 * ctx.innerD + yInset0;
+    var cs = wasm.CrossSection.square([w, d], false).translate([x, y]);
+    floors.push(extrudeBetween(cs, ctx.floorZ - 0.15, floorTop));
+    drop(cs);
+  });
+  (bin.walls || []).forEach(function (seg) {
+    var top = ctx.lip0;
+    var z0 = ctx.floorZ - 0.2;
+    if (top - z0 < 0.4) return;
+    var cs;
+    if (seg.axis === "x") {
+      var len = (seg.s1 - seg.s0) * ctx.innerD;
+      if (len < 0.4) return;
+      cs = wasm.CrossSection.square([thick, len], false).translate([
+        ctx.ox + seg.pos * ctx.innerW - thick / 2,
+        ctx.oy + seg.s0 * ctx.innerD
+      ]);
+    } else {
+      var len2 = (seg.s1 - seg.s0) * ctx.innerW;
+      if (len2 < 0.4) return;
+      cs = wasm.CrossSection.square([len2, thick], false).translate([
+        ctx.ox + seg.s0 * ctx.innerW,
+        ctx.oy + seg.pos * ctx.innerD - thick / 2
+      ]);
+    }
+    walls.push(extrudeBetween(cs, z0, top));
+    drop(cs);
+  });
+  return { floors: unionAll(wasm, floors), walls: unionAll(wasm, walls) };
+}
+
+function addPiece(solid, piece) {
+  if (!piece) return solid;
+  var next = solid.add(piece);
+  drop(solid, piece);
+  return next;
+}
+
 function makeDividers(wasm, bin, ctx, z0) {
   var divs = [];
   var top = ctx.floorZ + ctx.divH;
@@ -381,11 +439,13 @@ export async function buildBinMesh(bin) {
   var ctx = await prepareHollow(bin);
   var wasm = ctx.wasm;
   var solid = ctx.hollow;
-  var divUnion = unionAll(wasm, makeDividers(wasm, bin, ctx, ctx.floorZ));
-  if (divUnion) {
-    var withDiv = solid.add(divUnion);
-    drop(solid, divUnion);
-    solid = withDiv;
+  var pieces = compartmentPieces(wasm, bin, ctx);
+  if (pieces) {
+    solid = addPiece(solid, pieces.floors);
+    solid = addPiece(solid, pieces.walls);
+  } else {
+    var divUnion = unionAll(wasm, makeDividers(wasm, bin, ctx, ctx.floorZ));
+    solid = addPiece(solid, divUnion);
   }
   if (bin.label) {
     var tab = wasm.CrossSection.square([18, 1.8], false).translate([0.25 + ctx.body.w / 2 - 9, 0.25 - 1.8]);
@@ -418,7 +478,13 @@ export async function buildBinParts(bin) {
   var body = ctx.hollow.intersect(below);
   var lip = ctx.hollow.intersect(above);
   drop(ctx.hollow, below, above);
-  var divUnion = unionAll(wasm, makeDividers(wasm, bin, ctx, ctx.floorZ - 0.2));
+  var pieces = compartmentPieces(wasm, bin, ctx);
+  var divUnion = pieces ? pieces.walls : unionAll(wasm, makeDividers(wasm, bin, ctx, ctx.floorZ - 0.2));
+  if (pieces && pieces.floors) {
+    var withFloor = body.add(pieces.floors);
+    drop(body, pieces.floors);
+    body = withFloor;
+  }
   var accent = lip;
   if (divUnion) {
     var joined = lip.add(divUnion);

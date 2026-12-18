@@ -6,7 +6,7 @@ assert(ps.length>=12,'seeded projects');
 for(const c of ['builder','test','stl'])assert(ps.some(p=>p.cat===c),c+' present');
 for(const n of ['Gridfinity Drawer Designer','GridShelf','Printer Live','Ridge','Calibration','Spool Core','Milwaukee','Christmas','Closet','Clips'])
  assert(ps.some(p=>p.name.includes(n)),n);
-for(const t of ['All','Builders','Test prints','STL / Models','+ Project','data-close','Escape','mathoose-modeler-v1','apps-shell.js','v4 · Dec 16, 2026','projects.json?v=4'])
+for(const t of ['All','Builders','Test prints','STL / Models','+ Project','data-close','Escape','mathoose-modeler-v1','apps-shell.js','v8 · Dec 18, 2026','projects.json?v=7'])
  assert(html.includes(t),t);
 // filter logic mirror
 const vis=(tab,q)=>ps.filter(p=>(tab==='all'||p.cat===tab)&&(!q||(p.name+p.summary).toLowerCase().includes(q)));
@@ -14,5 +14,6 @@ assert(vis('builder','').length===3);assert(vis('test','').length>=4);assert(vis
 assert(vis('stl','milwaukee')[0].specs.includes('188.87g'));
 // phone width: 2-col grid at 390, 1-col <=340, no fixed wide elements
 assert(html.includes('grid-template-columns:1fr 1fr')&&html.includes('max-width:340px'));
-assert(!/width:\s*[4-9]\d\dpx/.test(html),'no wide fixed widths');
+const phone=html.replace(/@media\(min-width:900px\)\{[\s\S]*?\}\}/,'');
+assert(!/(?<!min-)width:\s*[4-9]\d\dpx/.test(phone),'no wide fixed widths');
 console.log('smoke ok',ps.length,'projects');

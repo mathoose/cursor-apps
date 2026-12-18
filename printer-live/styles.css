@@ -1178,6 +1178,10 @@ dialog.adhesion::backdrop{background:rgba(0,0,0,.72)}
 .gf-div{margin-top:8px;padding-top:6px;border-top:1px solid rgba(62,240,255,.14)}
 .gf-div-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
 .gf-slider{display:block;margin-top:6px;font-size:.68rem;color:var(--muted)}
+#gf-split-wrap[hidden]{display:none!important}
+#gf-select-all[aria-pressed="true"],#gf-cut-multi[aria-pressed="true"],#gf-compartments button[aria-pressed="true"]{background:var(--cyan);color:#041014;border-color:transparent}
+#gf-compartments button:disabled{opacity:.4}
+#gf-top-svg [data-act="pick-cut"]{cursor:pointer}
 .gf-slider input[type="range"]{width:100%;min-height:32px;margin:0;accent-color:var(--cyan)}
 .gf-advanced{margin-top:8px}
 .gf-advanced summary{min-height:40px;display:flex;align-items:center;cursor:pointer;font-size:.75rem}

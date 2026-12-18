@@ -70,7 +70,7 @@ assert.match(html, /data-step="shop"/);
 assert.match(html, /data-step="build"/);
 assert.match(html, /data-step="queue"/);
 assert.match(html, /id="gf-root"/);
-assert.match(html, /gf-shop\.js\?v=4/);
+assert.match(html, /gf-shop\.js\?v=5/);
 assert.match(shop, /data-act="plate-add"/);
 assert.match(shop, /Press and hold/);
 assert.match(shop, /no brim/i);
