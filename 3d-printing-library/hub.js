@@ -278,9 +278,11 @@
     );
   }
 
-  function projectRow(project, meta, end) {
+  var FAV_FLAG = '<span class="flag flag-fav" title="Favorite">★ Favorite</span>';
+
+  function projectRow(project, meta, end, prefix) {
     return rowHtml({
-      key: "p:" + project.id,
+      key: (prefix || "p:") + project.id,
       id: project.id,
       preview: previewBand(project),
       title: project.title,
@@ -617,12 +619,26 @@
             p,
             '<span class="row-status">' + esc(statusLabel(p)) + "</span>" +
               '<time datetime="' + esc(p.updated) + '">' + esc(rel(p.updated)) + "</time>",
-            (badge ? '<span class="flag">' + esc(badge) + "</span>" : "") +
+            (p.favorite ? FAV_FLAG : "") +
+              (badge ? '<span class="flag">' + esc(badge) + "</span>" : "") +
               (p.preview ? '<span class="flag flag-quiet">Preview</span>' : "")
           );
         }).join(""));
+    var favs = list.filter(function (p) { return p.favorite; });
+    var favHtml = !favs.length ? "" :
+      sectionHead("★ Favorites", '<span class="flag flag-fav">' + favs.length + "</span>", "favoritesHead") +
+      rowsHtml(favs.map(function (p) {
+        return projectRow(
+          p,
+          '<span class="row-status">' + esc(statusLabel(p)) + "</span>" +
+            '<time datetime="' + esc(p.updated) + '">' + esc(rel(p.updated)) + "</time>",
+          FAV_FLAG,
+          "fav:"
+        );
+      }).join(""));
     view.innerHTML =
       reviewHtml() +
+      favHtml +
       sectionHead("Projects", list.length ? '<span class="flag flag-quiet">' + list.length + "</span>" : "") +
       feed;
   }
@@ -706,7 +722,7 @@
         p,
         '<span class="row-status">' + esc(statusLabel(p)) + "</span>" +
           "<span>" + esc(fileCount(p)) + "</span>",
-        p.preview ? '<span class="flag flag-quiet">Preview</span>' : ""
+        (p.favorite ? FAV_FLAG : "") + (p.preview ? '<span class="flag flag-quiet">Preview</span>' : "")
       );
     }).join(""));
   }
@@ -780,6 +796,7 @@
     var q = query.trim().toLowerCase();
     if (filter === "designers" && !(project.designer || project.href)) return false;
     if (filter === "files" && !(project.files && project.files.length)) return false;
+    if (filter === "favorites" && !project.favorite) return false;
     if (!q) return true;
     var extra = [];
     galleryItems(project).forEach(function (item) {
@@ -807,8 +824,8 @@
       '<div class="tools">' +
         '<input id="q" type="search" placeholder="Search models" value="' + esc(query) + '" autocomplete="off">' +
         '<div class="filters" role="tablist">' +
-          ["all", "designers", "files"].map(function (id) {
-            var label = id === "all" ? "All" : id === "designers" ? "Designers" : "Files";
+          ["all", "favorites", "designers", "files"].map(function (id) {
+            var label = id === "all" ? "All" : id === "favorites" ? "★ Favorites" : id === "designers" ? "Designers" : "Files";
             return '<button type="button" class="chip' + (filter === id ? " chip-solid" : "") + '" data-filter="' + id + '">' + label + "</button>";
           }).join("") +
         "</div>" +

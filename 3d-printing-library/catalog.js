@@ -22,6 +22,77 @@
     github: "https://github.com/mathoose/public-playground/tree/main/3d-printing",
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
+    {
+      "id": "branch-hanger",
+      "title": "Branch Hanger",
+      "favorite": true,
+      "blurb": "Sculpted tree-branch coat hanger from Mattheus's reference photos: 100.7 x 57.9 x 155.0 mm, flat mounting back, bark-grain texture, knots, two forward-upward branch hooks (left and right) plus a short upper-right stub, and two 4.5 mm screw holes with countersinks 105.2 mm apart. Favorite. Sliced for the Bambu Lab P1P in single-color PLA, printed flat-back-down: 0.20 mm layers, 4 walls, 20% gyroid, no brim, auto tree supports from the build plate only (the slicer flagged floating regions under the branch hooks without supports). 1h 56m 10s, 39.96 g, 288 layers. #4 on the P1P print backlog, not started.",
+      "added": "2026-12-18T19:00:00-05:00",
+      "updated": "2026-12-18T19:00:00-05:00",
+      "thumb": "box",
+      "image": "prints/branch-hanger/banner.jpg",
+      "links": {},
+      "files": [
+        {
+          "label": "Branch Hanger STL",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1PydVj0dfq56r8KXS936zSs5a5Dlee7HT/view?usp=drivesdk"
+        },
+        {
+          "label": "Absolutely Print Next (Drive)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1qY7W6GLJakiRmFt0rZo7J28Xcvg1fEr7"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/branch-hanger/cad_iso.jpg",
+          "alt": "Annotated CAD isometric of the Branch Hanger, 100.7 x 57.9 x 155.0 mm",
+          "caption": "CAD isometric - 100.7 x 57.9 x 155.0 mm, 64.0 cm3",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/branch-hanger/views.jpg",
+          "alt": "Six views of the Branch Hanger: front, side, isos, from below and above",
+          "caption": "Six views: front, left side, isos, from below and above",
+          "w": 1600,
+          "h": 880
+        },
+        {
+          "src": "prints/branch-hanger/blueprint.jpg",
+          "alt": "Blueprint of the Branch Hanger with dimensions and screw hole spacing",
+          "caption": "Blueprint - dimensions and screw holes",
+          "w": 1600,
+          "h": 1051
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm Standard",
+        "material": "PLA (single color)",
+        "walls": "4 walls",
+        "infill": "20% gyroid",
+        "supports": "Auto tree, build plate only",
+        "plates": [
+          {
+            "name": "Plate 1",
+            "parts": "Branch Hanger, flat back on the bed",
+            "time": "1h 56m 10s",
+            "total": "39.96 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "39.96 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "1h 56m 10s",
+        "totalWeight": "39.96 g",
+        "note": "288 layers, no brim. Without supports the slicer warned about floating regions under the branch hooks, so auto tree supports from the build plate only are on. #4 on the P1P backlog; not started."
+      }
+    },
       {
         "id": "flat-alien-mask",
         "title": "Completely Flat Alien Mask with Separate Hex-Mesh Eyes",
