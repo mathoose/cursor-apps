@@ -1,12 +1,12 @@
 {
-  "checked": "2026-12-16T21:15:00-05:00",
+  "checked": "2026-12-17T21:15:00-05:00",
   "weeklyLimit": {
-    "usedPct": 63.3,
+    "usedPct": 77.4,
     "resetsAt": "2026-12-18T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 10–Dec 17)",
-  "routineSharePct": 3,
-  "chatSharePct": 97,
+  "period": "last 7 days (Dec 11–Dec 18)",
+  "routineSharePct": 7,
+  "chatSharePct": 93,
   "routines": [
     {
       "name": "Daily Acme grocery price snapshot",
@@ -22,8 +22,8 @@
       "bot": "Deal Finder",
       "runsPerWeek": 35,
       "status": "active",
-      "sharePct": 1,
-      "shareLabel": "1%",
+      "sharePct": null,
+      "shareLabel": "<1%",
       "what": "Records Quest bar prices several times a day"
     },
     {
@@ -49,8 +49,8 @@
       "bot": "Chief of Staff",
       "runsPerWeek": null,
       "status": "active",
-      "sharePct": 1,
-      "shareLabel": "1%",
+      "sharePct": 2,
+      "shareLabel": "2%",
       "what": "When a printer finishes, marks it done on the hub and stages the next backlog print"
     },
     {
@@ -129,23 +129,23 @@
   "chatByBot": [
     {
       "bot": "Chief of Staff",
-      "shareLabel": "46%"
+      "shareLabel": "54%"
     },
     {
       "bot": "Printer Control",
-      "shareLabel": "14%"
+      "shareLabel": "12%"
     },
     {
       "bot": "3d researcher",
-      "shareLabel": "10%"
-    },
-    {
-      "bot": "3d Modeler",
       "shareLabel": "9%"
     },
     {
+      "bot": "3d Modeler",
+      "shareLabel": "8%"
+    },
+    {
       "bot": "Print Idea Bot",
-      "shareLabel": "6%"
+      "shareLabel": "5%"
     },
     {
       "bot": "Printer Files",
@@ -165,7 +165,7 @@
     },
     {
       "bot": "Bambu Bot",
-      "shareLabel": "1%"
+      "shareLabel": "<1%"
     },
     {
       "bot": "Product Research",
@@ -173,7 +173,7 @@
     },
     {
       "bot": "others",
-      "shareLabel": "<1%"
+      "shareLabel": "1%"
     }
   ]
 }
