@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-17T21:15:00-05:00",
+  "checked": "2026-12-18T21:05:00-05:00",
   "weeklyLimit": {
-    "usedPct": 77.4,
-    "resetsAt": "2026-12-18T14:41:00-05:00"
+    "usedPct": 9,
+    "resetsAt": "2026-12-25T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 11–Dec 18)",
+  "period": "last 7 days (Dec 12–Dec 19)",
   "routineSharePct": 7,
   "chatSharePct": 93,
   "routines": [
@@ -129,11 +129,11 @@
   "chatByBot": [
     {
       "bot": "Chief of Staff",
-      "shareLabel": "54%"
+      "shareLabel": "56%"
     },
     {
       "bot": "Printer Control",
-      "shareLabel": "12%"
+      "shareLabel": "9%"
     },
     {
       "bot": "3d researcher",
@@ -141,23 +141,23 @@
     },
     {
       "bot": "3d Modeler",
-      "shareLabel": "8%"
+      "shareLabel": "11%"
     },
     {
       "bot": "Print Idea Bot",
-      "shareLabel": "5%"
-    },
-    {
-      "bot": "Printer Files",
       "shareLabel": "4%"
     },
     {
+      "bot": "Printer Files",
+      "shareLabel": "2%"
+    },
+    {
       "bot": "Recap Bot - Daily",
-      "shareLabel": "3%"
+      "shareLabel": "4%"
     },
     {
       "bot": "Library",
-      "shareLabel": "2%"
+      "shareLabel": "1%"
     },
     {
       "bot": "Apps Agent",
@@ -173,7 +173,7 @@
     },
     {
       "bot": "others",
-      "shareLabel": "1%"
+      "shareLabel": "2%"
     }
   ]
 }
