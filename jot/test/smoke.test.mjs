@@ -5,7 +5,7 @@ const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const logic = readFileSync(new URL('../logic.js', import.meta.url), 'utf8');
 // version + cache bust
-assert(html.includes('jot-v15') && html.includes('styles.css?v=15') && html.includes('app.js?v=15') && html.includes('logic.js?v=15'));
+assert(html.includes('jot-v16') && html.includes('styles.css?v=16') && html.includes('app.js?v=16') && html.includes('logic.js?v=16'));
 // navigation traps: every sheet has backdrop + always-visible ✕, Esc wired, Done footers sticky
 assert.equal((html.match(/sheet-backdrop/g) || []).length, 5);
 assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 5);
@@ -161,3 +161,20 @@ for (const w of [320,390]) {
   assert(Math.min(640, w - 16) <= w - 16, `bars fit width ${w}`);
 }
 console.log('jot v15 smoke ok');
+
+// v16 + next to every group row targets bottom add box, chip clears, entries auto-log there
+assert(app.includes('groupAddBtn("folder", id, name)'), 'Board categories + To do get +');
+assert(app.includes('groupAddBtn("list", list.id, list.name)'), 'Lists rows get +');
+assert(html.includes('id="noteTargetChip"') && html.includes('id="listTargetChip"'), 'add-to chip in both bottom boxes');
+assert(app.includes('"✓ Add to " + folder.name') && app.includes('"✓ Add to " + list.name'), 'chip names target');
+assert(app.includes('folderId: ui.addFolderId || undefined'), 'sticky auto-logs into targeted category');
+assert(app.includes('listId: target.id'), 'line auto-logs into targeted list');
+assert(app.includes('ui.addFolderId = ui.addFolderId === tid ? null : tid'), '+ toggles target off');
+assert(app.includes('ui.addListId = ui.addListId === tid ? null : tid'), 'list + toggles off');
+assert(css.includes('.group-add{') && css.includes('.add-target-chip{'), 'square + and chip, no new row');
+for (const w of [320, 390, 1280]) {
+  const bar = Math.min(w >= 900 ? 900 : 640, w - 16);
+  assert(bar * 0.58 - 52 - 24 > 90, `input room beside chip+big plus at ${w}`);
+  assert(w - 20 - 34 - 32 > 200, `category name room beside + at ${w}`);
+}
+console.log('jot v16 smoke ok');

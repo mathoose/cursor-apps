@@ -44,6 +44,8 @@
     alertKey: "",
     selectMode: false,
     selected: {},
+    addFolderId: null,
+    addListId: null,
   };
   var drag = { active: false, pending: null, quietUntil: 0 };
   var toastTimer = null;
@@ -332,6 +334,28 @@
     });
   }
 
+  // v16: + on a group row targets the bottom add box at that group.
+  function groupAddBtn(kind, id, name) {
+    var on = kind === "folder" ? ui.addFolderId === id : ui.addListId === id;
+    return h("button", { type: "button", class: "group-add" + (on ? " on" : ""), "data-act": "group-add",
+      "data-kind": kind, "data-target": id, "aria-pressed": String(on),
+      "aria-label": (on ? "Stop adding to " : "Add to ") + name, text: on ? "✓" : "+" });
+  }
+  function renderAddTargets() {
+    var folder = ui.addFolderId === L.TODO_FOLDER_ID ? { name: "To do" } : L.findFolder(state, ui.addFolderId);
+    if (ui.addFolderId && !folder) ui.addFolderId = null;
+    var list = L.findList(state, ui.addListId);
+    if (ui.addListId && (!list || list.archivedAt)) { ui.addListId = null; list = null; }
+    var chip = $("noteTargetChip");
+    chip.hidden = !folder;
+    if (folder) chip.textContent = "✓ Add to " + folder.name + " ✕";
+    $("noteInput").placeholder = folder ? "Add to " + folder.name + "…" : "New sticky…";
+    var lchip = $("listTargetChip");
+    lchip.hidden = !list;
+    if (list) lchip.textContent = "✓ Add to " + list.name + " ✕";
+    $("newListInput").placeholder = list ? "Add to " + list.name + "…" : "Name a new list…";
+  }
+
   function renderNow() {
     var area = $("nowArea");
     var now = new Date();
@@ -514,6 +538,7 @@
             h("span", { text: progressText(p) }),
             meter,
           ]),
+          groupAddBtn("list", list.id, list.name),
           fully ? h("button", {
             type: "button", class: "archive-square", "data-act": "archive-list", "data-list": list.id,
             "aria-label": "Archive " + list.name,
@@ -685,6 +710,7 @@
           isTodo ? h("span", { class: "todo-tag", text: "TO DO" }) : null,
           h("span", { class: "folder-count", text: String(openNotes.length), "aria-label": plural(openNotes.length, "open sticky") }),
         ]),
+        groupAddBtn("folder", id, name),
         isTodo ? null : h("button", { type: "button", class: "folder-more", "data-act": "folder-edit", "aria-label": "Rename or delete " + name }, [icon("more")]),
       ]),
     ];
@@ -819,6 +845,7 @@
     }
     var tab = ui.view === "list" ? "lists" : ui.view;
     renderNow();
+    renderAddTargets();
     $("viewNotes").hidden = ui.view !== "notes";
     $("viewTodo").hidden = ui.view !== "todo";
     $("viewMatrix").hidden = ui.view !== "matrix";
@@ -1210,6 +1237,20 @@
         var folder = L.findFolder(state, folderId);
         if (folder) commit(L.setFolderCollapsed(state, folderId, !folder.collapsed));
         break;
+      case "group-add": {
+        var kind = actEl.getAttribute("data-kind"), tid = actEl.getAttribute("data-target");
+        if (kind === "folder") {
+          ui.addFolderId = ui.addFolderId === tid ? null : tid;
+          if (ui.addFolderId === L.TODO_FOLDER_ID) ui.todoCollapsed = false;
+          else if (ui.addFolderId) { var tf = L.findFolder(state, tid); if (tf && tf.collapsed) { state = L.setFolderCollapsed(state, tid, false); save(); } }
+          render(); if (ui.addFolderId) $("noteInput").focus();
+        } else {
+          ui.addListId = ui.addListId === tid ? null : tid;
+          if (ui.addListId) { var tl = L.findList(state, tid); if (tl && !tl.expanded) { state = L.setListExpanded(state, tid, true); save(); } }
+          render(); if (ui.addListId) $("newListInput").focus();
+        }
+        break;
+      }
       case "folder-edit":
         openFolderSheet(folderId);
         break;
@@ -1520,7 +1561,7 @@
 
     function saveNote() {
       var id = L.uid("n");
-      var next = L.addNote(state, { id: id, text: input.value, now: new Date() });
+      var next = L.addNote(state, { id: id, text: input.value, folderId: ui.addFolderId || undefined, now: new Date() });
       input.value = "";
       grow();
       if (next !== state) {
@@ -2056,6 +2097,21 @@
 
   function createList() {
     var input = $("newListInput");
+    var target = L.findList(state, ui.addListId);
+    if (target && !target.archivedAt) {
+      var lines = L.splitLines(input.value);
+      if (!lines.length) { input.focus(); return; }
+      var next2 = state, now2 = new Date();
+      lines.slice().reverse().forEach(function (text) {
+        var iid = L.uid("i"); ui.fresh[iid] = true;
+        next2 = L.addItem(next2, { id: iid, text: text, listId: target.id, now: now2 });
+      });
+      input.value = "";
+      commit(next2);
+      if (lines.length > 1) toast("Added " + lines.length + " lines to " + target.name);
+      input.focus();
+      return;
+    }
     var id = L.uid("l");
     var next = L.addList(state, { id: id, name: input.value, now: new Date() });
     if (next === state) {
@@ -2276,6 +2332,8 @@
 
     bindNoteCapture();
     bindTodoCapture();
+    $("noteTargetChip").addEventListener("click", function () { ui.addFolderId = null; render(); $("noteInput").focus(); });
+    $("listTargetChip").addEventListener("click", function () { ui.addListId = null; render(); $("newListInput").focus(); });
     bindDrag();
     dockExport();
     if (window.MutationObserver) new MutationObserver(dockExport).observe(document.body, { childList: true });
