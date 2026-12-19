@@ -449,6 +449,10 @@ h1 {
   color: var(--muted);
   border: 1px solid var(--line);
 }
+.flag-fav {
+  background: #f5b942;
+  color: #2a1d00;
+}
 .flag-archived {
   background: #fff;
   color: #12141c;
