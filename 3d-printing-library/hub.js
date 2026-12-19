@@ -637,8 +637,8 @@
         );
       }).join(""));
     view.innerHTML =
-      reviewHtml() +
       favHtml +
+      reviewHtml() +
       sectionHead("Projects", list.length ? '<span class="flag flag-quiet">' + list.length + "</span>" : "") +
       feed;
   }
