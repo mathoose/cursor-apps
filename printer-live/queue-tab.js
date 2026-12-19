@@ -1,214 +1,374 @@
-/* Queue tab: ready files on top, one card per printer underneath.
-   Reads the catalog and the online queue. P1P loaded color is saved with
-   loaded_color_set when that RPC exists; otherwise it stays on this phone.
-   Does not insert queue rows. */
+/* Queue tab v38: ONE queue total. Top = every queued item (online jobs,
+   phone-only queue, Review Want, worked/approved ready files). Bambu P1P /
+   U1 at bottom are assignment views of that same queue (Any in both).
+   Tap = detail (what + when worked). Hold-drag = reorder, or drop on a
+   bottom printer preview to assign. Printing/printed-today leaves queue. */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.PrinterUnifiedQueue = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+  function keyFor(o) {
+    if (o.job_key) return String(o.job_key);
+    if (o.plate_id != null) return "plate:" + o.plate_id;
+    if (o.catalog_id != null) return "catalog:" + o.catalog_id;
+    if (o.file_name) return "file:" + String(o.file_name).toLowerCase();
+    return "file:" + String(o.title || "").toLowerCase();
+  }
+  function buildUnified(input) {
+    input = input || {};
+    var meta = input.meta || {}, today = input.today || "";
+    var rowsById = {}, items = {}, orderSeq = 0;
+    (input.rows || []).forEach(function (r) { if (r && r.id != null) rowsById[String(r.id)] = r; });
+    var printingKeys = {};
+    (input.onlineJobs || []).forEach(function (j) { if (j && j.status === "printing") printingKeys[keyFor(j)] = 1; });
+    function add(item) {
+      if (!item || !item.key || printingKeys[item.key]) return null;
+      if (meta.doneToday && meta.doneToday[item.key] === today) return null;
+      var cur = items[item.key];
+      if (!cur) { item._seq = orderSeq++; items[item.key] = item; return item; }
+      ["title","file_name","project","url","note","workedAt","queuedAt","minutes","grams","thumb","reviewId","catalogId","plateId"].forEach(function (f) {
+        if ((cur[f] == null || cur[f] === "") && item[f] != null && item[f] !== "") cur[f] = item[f];
+      });
+      if (item.job) { cur.job = item.job; cur.target = item.target; }
+      if (cur.sources.indexOf(item.sources[0]) < 0) cur.sources.push(item.sources[0]);
+      return cur;
+    }
+    (input.onlineJobs || []).filter(function (j) { return j && j.status === "queued"; })
+      .slice().sort(function (a, b) { return (a.seq || 0) - (b.seq || 0); })
+      .forEach(function (j) {
+        var row = j.catalog_id != null ? rowsById[String(j.catalog_id)] : null;
+        add({ key: keyFor(j), job: j, target: j.target_printer || "any", sources: ["Queued"],
+          title: j.title || (row && row.title) || j.file_name || "Print", file_name: j.file_name || (row && row.file_name) || "",
+          project: j.project || (row && row.project) || "", catalogId: j.catalog_id, plateId: j.plate_id,
+          url: /^https?:/.test(String(j.file_name || "")) ? j.file_name : ((row && (row.source_url || row.instagram_url)) || ""),
+          workedAt: (row && row.created_at) || "", queuedAt: j.queued_at || "",
+          minutes: row && row.est_minutes, grams: row && row.filament_g,
+          thumb: row && (row.preview_iso_url || row.preview_top_url || row.image_url), row: row || null });
+      });
+    var lq = input.localQueue || {};
+    ["p1p","u1","any"].forEach(function (pr) {
+      (lq[pr] || []).forEach(function (it) {
+        var row = rowsById[String(it.id)];
+        add({ key: "catalog:" + it.id, target: pr, sources: ["Queued"], local: true, catalogId: it.id,
+          title: (row && row.title) || "Print", file_name: (row && row.file_name) || "", project: (row && row.project) || "",
+          note: it.note || "", workedAt: (row && row.created_at) || "", minutes: row && row.est_minutes,
+          grams: row && row.filament_g, thumb: row && (row.preview_iso_url || row.preview_top_url || row.image_url), row: row || null });
+      });
+    });
+    var reviewById = {};
+    (input.reviewItems || []).forEach(function (x) { if (x) reviewById[String(x.id)] = x; });
+    var rs = input.reviewState || {}, decisions = rs.decisions || {};
+    var rank = Array.isArray(rs.rank) ? rs.rank.map(String) : Object.keys(decisions);
+    rank.forEach(function (id) {
+      var d = decisions[id]; if (!d || (d.status !== "want" && d.status !== "queued")) return;
+      var x = reviewById[id] || {}, url = x.url || "";
+      add({ key: url ? "file:" + url.toLowerCase() : "review:" + id, target: d.printer || "any",
+        sources: ["Review Want"], reviewId: id, reviewItem: x, title: x.title || "Instagram print idea",
+        file_name: url, url: url, project: "Instagram review", note: d.note || "",
+        workedAt: d.at || "", queuedAt: d.status === "queued" ? (d.at || "") : "" });
+    });
+    (input.rows || []).filter(function (r) { return r && r.status === "ready"; })
+      .slice().sort(function (a, b) { return String(b.created_at || "").localeCompare(String(a.created_at || "")) || Number(b.id) - Number(a.id); })
+      .forEach(function (r) {
+        add({ key: "catalog:" + r.id, target: (r.printer === "p1p" || r.printer === "u1") ? r.printer : "any",
+          sources: ["Worked file"], catalogId: r.id, title: r.title || r.file_name || "Print",
+          file_name: r.file_name || "", project: r.project || "", workedAt: r.created_at || "",
+          minutes: r.est_minutes, grams: r.filament_g, url: r.source_url || r.instagram_url || "",
+          thumb: r.preview_iso_url || r.preview_top_url || r.image_url, row: r });
+      });
+    var list = Object.keys(items).map(function (k) { return items[k]; }).filter(function (it) {
+      return !(meta.removed && meta.removed[it.key] && !it.job);
+    });
+    list.forEach(function (it) {
+      if (!it.job && meta.assign && meta.assign[it.key]) it.target = meta.assign[it.key];
+      if (["p1p","u1","any"].indexOf(it.target) < 0) it.target = "any";
+    });
+    var pos = {}; (meta.order || []).forEach(function (k, i) { pos[String(k)] = i; });
+    list.sort(function (a, b) {
+      var pa = pos[a.key], pb = pos[b.key];
+      if (pa != null || pb != null) return (pa == null ? 1e9 : pa) - (pb == null ? 1e9 : pb);
+      return a._seq - b._seq;
+    });
+    return list;
+  }
+  function forPrinter(list, printer) {
+    return (list || []).filter(function (it) { return it.target === printer || it.target === "any"; });
+  }
+  return { buildUnified: buildUnified, forPrinter: forPrinter, keyFor: keyFor };
+});
 (function () {
   "use strict";
-  var C = window.QueueColors;
+  if (typeof document === "undefined" || typeof window === "undefined") return;
+  var U = window.PrinterUnifiedQueue, C = window.QueueColors;
   var URL = "https://ezdurvqypjrnwvnrcjor.supabase.co";
   var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
-  var P1P_KEY = "printer-live-p1p-loaded";
-  var p1pHex = "#ffffff";
-  var note = "";
-
-  function esc(s) {
-    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
-  function readP1p() {
-    try {
-      var raw = JSON.parse(localStorage.getItem(P1P_KEY) || "");
-      var hex = C && C.normHex(raw && raw.hex);
-      if (hex) p1pHex = hex;
-    } catch (e) { /* ignore */ }
-  }
-  function saveP1pLocal(hex) {
-    try { localStorage.setItem(P1P_KEY, JSON.stringify({ hex: hex })); } catch (e) { /* ignore */ }
-  }
+  var META_KEY = "printer-live-unified-queue-v1", P1P_KEY = "printer-live-p1p-loaded";
+  var meta = { order: [], assign: {}, removed: {}, doneToday: {}, synced: {}, baselineReady: null };
+  try { var _m = JSON.parse(localStorage.getItem(META_KEY) || "null"); if (_m && typeof _m === "object") meta = Object.assign(meta, _m); } catch (e) {}
+  function saveMeta() { try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch (e) {} }
+  var p1pHex = "#ffffff", note = "", expandedKey = "", expandedPrinter = "", reviewItems = null, syncing = {}, suppressClick = 0;
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function today() { var d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+  function when(iso) { if (!iso) return ""; var d = new Date(iso); if (isNaN(d)) return String(iso);
+    return d.toLocaleDateString([], { month: "short", day: "numeric" }) + " " + d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }); }
   function rpc(name, args) {
-    return fetch(URL + "/rest/v1/rpc/" + name, {
-      method: "POST",
+    return fetch(URL + "/rest/v1/rpc/" + name, { method: "POST",
       headers: { apikey: ANON, Authorization: "Bearer " + ANON, "Content-Type": "application/json" },
-      body: JSON.stringify(args || {})
-    }).then(function (r) {
-      return r.text().then(function (t) {
-        var data = null;
-        try { data = t ? JSON.parse(t) : null; } catch (e) {}
-        if (!r.ok) { var err = new Error("HTTP " + r.status); err.data = data; throw err; }
-        return data;
-      });
-    });
+      body: JSON.stringify(args || {}) }).then(function (r) {
+        return r.text().then(function (t) { var data = null; try { data = t ? JSON.parse(t) : null; } catch (e) {}
+          if (!r.ok) throw new Error("HTTP " + r.status); return data; }); });
   }
-  function loadSharedColor() {
-    return rpc("loaded_colors_list", {}).then(function (rows) {
-      if (!Array.isArray(rows)) return;
-      rows.forEach(function (row) {
-        if (!row || row.printer !== "p1p" || !Array.isArray(row.colors) || !row.colors[0]) return;
-        var hex = C.normHex(row.colors[0].hex || row.colors[0]);
-        if (hex) { p1pHex = hex; saveP1pLocal(hex); }
-      });
-    }).catch(function () { note = "P1P color is saved on this phone until loaded_color_set is installed."; });
+  function oq() { return window.PrinterOnlineQueue ? window.PrinterOnlineQueue.client(URL, ANON) : null; }
+  function ready() { return window.PrinterReady || {}; }
+  function reviewState() { try { return JSON.parse(localStorage.getItem("printer-live-review-v1") || "null") || {}; } catch (e) { return {}; } }
+  function loadReviewItems() {
+    if (reviewItems) return; reviewItems = [];
+    fetch("review-data.json?v=38").then(function (r) { return r.json(); }).then(function (d) {
+      reviewItems = d && Array.isArray(d.items) ? d.items : []; paint();
+    }).catch(function () {});
   }
-  function saveP1p(hex) {
-    hex = C.normHex(hex) || "#ffffff";
-    p1pHex = hex;
-    saveP1pLocal(hex);
-    var input = document.getElementById("q-p1p-color");
-    if (input) input.value = hex;
-    return rpc("loaded_color_set", { p_printer: "p1p", p_colors: [{ hex: hex, name: "" }] }).then(function () {
-      note = "P1P color saved.";
-      paint();
-    }).catch(function () {
-      note = "Saved on this phone. Run printer-live/supabase-loaded-color.sql once to share it.";
-      paint();
-    });
-  }
-  function rows() {
-    var ready = window.PrinterReady;
-    return ready && ready.rows ? ready.rows() : [];
-  }
-  function rowById(id) {
-    var list = rows();
-    for (var i = 0; i < list.length; i++) if (String(list[i].id) === String(id)) return list[i];
-    return null;
-  }
-  function jobsFor(printer) {
-    var ready = window.PrinterReady;
-    var online = ready && ready.onlineJobs ? ready.onlineJobs() : [];
-    if (online.length) {
-      return online.filter(function (j) {
-        if (j.claimed_by === printer && j.status === "printing") return true;
-        return j.status === "queued" && j.target_printer === printer;
-      });
-    }
-    var q = ready && ready.queue ? ready.queue() : null;
-    return ((q && q[printer]) || []).map(function (item) {
-      var row = rowById(item.id);
-      return { id: item.id, title: row ? row.title : "", file_name: row ? row.file_name : "", catalog_id: item.id, status: "queued", local: true };
-    });
-  }
-  function eitherJobs() {
-    var ready = window.PrinterReady;
-    var online = ready && ready.onlineJobs ? ready.onlineJobs() : [];
-    return online.filter(function (j) { return j.status === "queued" && j.target_printer === "any"; });
-  }
-  function latest(printer) {
-    var ready = window.PrinterReady;
-    var list = ready && ready.latest ? ready.latest() : [];
-    for (var i = 0; i < list.length; i++) if (list[i] && list[i].printer === printer) return list[i];
-    return null;
-  }
+  function readP1p() { try { var raw = JSON.parse(localStorage.getItem(P1P_KEY) || ""); var hex = C && C.normHex(raw && raw.hex); if (hex) p1pHex = hex; } catch (e) {} }
+  function latest(printer) { var list = ready().latest ? ready().latest() : []; for (var i = 0; i < list.length; i++) if (list[i] && list[i].printer === printer) return list[i]; return null; }
   function u1Loaded() {
-    var row = latest("u1");
-    var text = ((row && row.file) || "") + " " + ((row && row.message) || "");
-    if (row && Array.isArray(row.loaded_colors)) {
-      return row.loaded_colors.map(function (c) {
-        return { slot: c.slot || "", name: c.name || "", hex: C.normHex(c.hex || c) };
-      }).filter(function (c) { return c.hex; });
+    var row = latest("u1"), text = ((row && row.file) || "") + " " + ((row && row.message) || "");
+    if (row && Array.isArray(row.loaded_colors)) return row.loaded_colors.map(function (c) { return { slot: c.slot || "", name: c.name || "", hex: C.normHex(c.hex || c) }; }).filter(function (c) { return c.hex; });
+    return C ? C.loadedFromText(text) : [];
+  }
+  function p1pLoaded() { return [{ slot: "", name: "", hex: (C && C.normHex(p1pHex)) || "#ffffff" }]; }
+  function swatches(list) { if (!list || !list.length) return "";
+    return list.map(function (c) { return '<i class="qswatch" style="background:' + esc(c.hex) + '" title="' + esc((c.slot ? c.slot + " " : "") + (c.name || c.hex)) + '"></i>'; }).join(""); }
+  function items() {
+    return U.buildUnified({ onlineJobs: ready().onlineJobs ? ready().onlineJobs() : [],
+      localQueue: ready().queue ? ready().queue() : {}, rows: ready().rows ? ready().rows() : [],
+      reviewState: reviewState(), reviewItems: reviewItems || [], meta: meta, today: today() });
+  }
+  function jobFor(it) {
+    return { plate_id: it.plateId != null ? it.plateId : null, catalog_id: it.catalogId != null ? it.catalogId : null,
+      project: it.project || "", title: it.title, file_name: it.file_name || "", job_key: it.key };
+  }
+  function autoSync(list) {
+    var rows = ready().rows ? ready().rows() : [];
+    if (rows.length && !meta.baselineReady) {
+      meta.baselineReady = rows.filter(function (r) { return r.status === "ready"; }).map(function (r) { return "catalog:" + r.id; });
+      saveMeta();
     }
-    return C.loadedFromText(text);
-  }
-  function p1pLoaded() {
-    return [{ slot: "", name: "", hex: C.normHex(p1pHex) || "#ffffff" }];
-  }
-  function swatches(list) {
-    if (!list || !list.length) return '<span class="qmiss">No color reported</span>';
-    return list.map(function (c) {
-      return '<i class="qswatch" style="background:' + esc(c.hex) + '" title="' + esc((c.slot ? c.slot + " " : "") + (c.name || c.hex)) + '"></i>';
-    }).join("");
-  }
-  function thumb(row) {
-    var src = "";
-    if (row) src = row.preview_iso_url || row.preview_top_url || row.image_url || "";
-    if (!/^https:\/\//i.test(String(src))) return '<span class="qthumb qthumb-empty">Print</span>';
-    return '<button type="button" class="qthumb" data-q-photo="' + esc(src) + '" data-q-alt="' + esc(row.title || "Print") + '"><img alt="" src="' + esc(src) + '" loading="lazy"></button>';
-  }
-  function readyHtml() {
-    /* v37: newest ready files on top (by created_at, then id). Per-printer queues keep their print order. */
-    var list = rows().filter(function (r) { return r && r.status === "ready"; }).sort(function (a, b) {
-      function rec(r) { var t = r.created_at ? Date.parse(r.created_at) : NaN; return isNaN(t) ? (Number(r.id) || 0) : t; }
-      return rec(b) - rec(a) || Number(b.id) - Number(a.id);
+    if (!(ready().online && ready().online()) || !oq()) return;
+    list.forEach(function (it) {
+      if (it.job || syncing[it.key] || meta.synced[it.key]) return;
+      var isWant = it.sources.indexOf("Review Want") >= 0;
+      var isNewWorked = it.sources.indexOf("Worked file") >= 0 && meta.baselineReady && meta.baselineReady.indexOf(it.key) < 0;
+      if (!isWant && !isNewWorked) return;
+      syncing[it.key] = 1;
+      oq().add([jobFor(it)], it.target || "any").then(function () {
+        meta.synced[it.key] = today(); saveMeta(); delete syncing[it.key];
+        if (ready().queueRefresh) ready().queueRefresh();
+      }).catch(function () { delete syncing[it.key]; });
     });
-    if (!list.length) return '<p class="qempty">Nothing ready.</p>';
-    return list.map(function (r) {
-      var colors = C.neededColors(r.filament);
-      return '<article class="qrow"><div class="qthumbwrap">' + thumb(r) + '</div><div class="qcopy"><h3>' + esc(r.title || r.file_name || "Print") + '</h3>' +
-        '<p class="qmeta">' + esc(String(r.printer || "").toUpperCase()) +
-        (r.est_minutes ? " · " + esc(String(r.est_minutes)) + "m" : "") +
-        (r.filament_g ? " · " + esc(String(Math.round(Number(r.filament_g)))) + "g" : "") +
-        " " + swatches(colors) + "</p></div></article>";
-    }).join("");
   }
-  function jobHtml(job, loaded, printer) {
-    var row = job.catalog_id != null ? rowById(job.catalog_id) : null;
-    var need = C.neededColors(row && row.filament);
-    var missing = C.mismatch(need, loaded);
-    var flag = missing.length ? '<p class="qmismatch">Needs a color that is not loaded</p>' : "";
-    var title = job.title || (row && (row.title || row.file_name)) || job.file_name || "Print";
-    var online = !job.local;
-    var queued = job.status === "queued";
-    var attrs = queued ? (online
-      ? ' data-oq-row="' + esc(job.id) + '" data-oq-target="' + esc(printer) + '"'
-      : ' data-q-row="' + esc(job.catalog_id) + '" data-q-target="' + esc(printer) + '"') : "";
-    var handle = queued
-      ? '<button type="button" class="live-q-handle qhandle" ' + (online ? 'data-oq-drag="' + esc(job.id) + '"' : 'data-q-drag="' + esc(job.catalog_id) + '"') + ' aria-label="Hold and drag to reorder" title="Hold and drag to reorder">⠿</button>'
-      : '<span class="live-q-handle locked qhandle" title="Printing — locked">🔒</span>';
-    var btns = queued ? '<span class="qbtns">' +
-      '<button type="button" class="live-q-btn ghost" ' + (online ? 'data-oq-up="' + esc(job.id) + '"' : 'data-q-up="' + esc(job.catalog_id) + '"') + ' aria-label="Move up">↑</button>' +
-      '<button type="button" class="live-q-btn ghost" ' + (online ? 'data-oq-down="' + esc(job.id) + '"' : 'data-q-down="' + esc(job.catalog_id) + '"') + ' aria-label="Move down">↓</button>' +
-      '<button type="button" class="live-q-btn ghost" ' + (online ? 'data-oq-cancel="' + esc(job.id) + '"' : 'data-q-remove="' + esc(job.catalog_id) + '"') + ' aria-label="Remove from queue">✕</button></span>' : "";
-    var meta = [job.status === "printing" ? "Printing" : "Queued",
-      row && row.est_minutes ? Math.round(row.est_minutes) + "m" : "",
-      row && row.filament_g ? Math.round(row.filament_g) + "g" : ""].filter(Boolean).join(" · ");
-    return '<article class="qrow live-q-row"' + attrs + '>' + handle + '<div class="qthumbwrap">' + thumb(row || { title: title, image_url: "" }) + '</div><div class="qcopy"><h3>' + esc(title) + '</h3>' +
-      '<p class="qmeta">' + esc(meta) + " " + swatches(need) + "</p>" + flag + "</div>" + btns + "</article>";
+  function assign(it, target) {
+    meta.assign[it.key] = target; delete meta.removed[it.key]; saveMeta();
+    var client = oq();
+    if (it.job && client && it.job.target_printer !== target) {
+      note = "Moving to " + target.toUpperCase() + "…"; paint();
+      client.cancel(it.job.id).catch(function () {}).then(function () { return client.add([jobFor(it)], target); })
+        .then(function () { note = "Assigned " + target.toUpperCase() + " in the one queue."; if (ready().queueRefresh) ready().queueRefresh(); paint(); })
+        .catch(function () { note = "Assignment saved on this phone — online move failed."; paint(); });
+      return;
+    }
+    if (!it.job && client && ready().online && ready().online()) {
+      client.add([jobFor(it)], target).then(function () {
+        meta.synced[it.key] = today(); saveMeta(); note = "Assigned " + target.toUpperCase() + " — online in the one queue.";
+        if (ready().queueRefresh) ready().queueRefresh(); paint();
+      }).catch(function () { note = "Assigned " + target.toUpperCase() + " on this phone only."; paint(); });
+      return;
+    }
+    if (!it.job && it.catalogId != null && ready().queueAssignLocal) ready().queueAssignLocal(it.catalogId, target);
+    note = "Assigned " + target.toUpperCase() + "."; paint();
   }
-  function printerCard(id, name, loaded, extra) {
-    var jobs = jobsFor(id);
-    var body = jobs.length ? jobs.map(function (j) { return jobHtml(j, loaded, id); }).join("") : '<p class="qempty">Queue empty.</p>';
-    return '<section class="qprinter live-q-card"><header><b>' + esc(name) + '</b><span class="qloaded">Loaded ' + swatches(loaded) + "</span></header>" +
-      (extra || "") + body + "</section>";
+  function removeItem(it) {
+    meta.removed[it.key] = today(); delete meta.synced[it.key]; saveMeta(); expandedKey = "";
+    if (it.job && oq()) oq().cancel(it.job.id).then(function () { if (ready().queueRefresh) ready().queueRefresh(); paint(); }).catch(paint);
+    if (it.catalogId != null && ready().queueRemoveLocal) ready().queueRemoveLocal(it.catalogId);
+    paint();
+  }
+  function doneItem(it, printed) {
+    meta.doneToday[it.key] = today(); delete meta.synced[it.key]; saveMeta(); expandedKey = "";
+    if (it.job && oq()) {
+      var pr = it.target === "u1" ? "u1" : "p1p";
+      oq().claim(it.job.id, pr).then(function (res) {
+        if (printed && res && res.status === "claimed") return oq().finish(it.job.id, pr, "printed");
+      }).catch(function () {}).then(function () { if (ready().queueRefresh) ready().queueRefresh(); paint(); });
+    }
+    if (printed && it.catalogId != null && ready().queueMarkPrinted) ready().queueMarkPrinted(it.catalogId);
+    else if (it.catalogId != null && ready().queueRemoveLocal) ready().queueRemoveLocal(it.catalogId);
+    note = printed ? "Printed today — removed from queue." : "Printing — removed from queue.";
+    paint();
+  }
+  function thumb(it) {
+    if (!/^https:\/\//i.test(String(it.thumb || ""))) return '<span class="qthumb qthumb-empty">' + esc(it.sources[0] === "Review Want" ? "Want" : "Print") + "</span>";
+    return '<span class="qthumb"><img alt="" src="' + esc(it.thumb) + '" loading="lazy"></span>';
+  }
+  function detailHtml(it) {
+    var need = C ? C.neededColors(it.row && it.row.filament) : [];
+    var bits = [["What", it.title], ["Source", it.sources.join(" + ")],
+      ["Assigned", it.target.toUpperCase() + (it.target === "any" ? " (either printer)" : "")],
+      ["Worked / wanted", when(it.workedAt)], ["Queued", when(it.queuedAt)], ["Project", it.project],
+      ["File", /^https?:/.test(it.file_name || "") ? "" : it.file_name],
+      ["Time / filament", [it.minutes ? Math.round(it.minutes) + "m" : "", it.grams ? Math.round(it.grams) + "g" : ""].filter(Boolean).join(" · ")],
+      ["Note", it.note]].filter(function (b) { return b[1]; });
+    return '<div class="uq-detail">' + bits.map(function (b) { return "<p><b>" + esc(b[0]) + "</b> " + esc(b[1]) + "</p>"; }).join("") +
+      (need.length ? "<p><b>Colors</b> " + swatches(need) + "</p>" : "") +
+      (it.url ? '<p><a href="' + esc(it.url) + '" target="_blank" rel="noopener">Open source ↗</a></p>' : "") +
+      '<div class="uq-actions" role="group" aria-label="Assign printer">' +
+      ["p1p","u1","any"].map(function (p) { return '<button type="button" data-uq-assign="' + p + '" data-uq-key="' + esc(it.key) + '" aria-pressed="' + (it.target === p) + '">' + p.toUpperCase() + "</button>"; }).join("") +
+      '<button type="button" data-uq-printing="' + esc(it.key) + '">▶ Printing</button>' +
+      '<button type="button" data-uq-printed="' + esc(it.key) + '">✓ Printed today</button>' +
+      '<button type="button" data-uq-remove="' + esc(it.key) + '">✕ Remove</button></div></div>';
+  }
+  function rowHtml(it, i, listId) {
+    var open = expandedKey === it.key;
+    var metaLine = [it.sources.join(" + "), it.target.toUpperCase(), it.minutes ? Math.round(it.minutes) + "m" : "",
+      it.grams ? Math.round(it.grams) + "g" : "", it.workedAt ? when(it.workedAt) : ""].filter(Boolean).join(" · ");
+    return '<article class="qrow uq-row' + (open ? " open" : "") + '" data-uq-row="' + esc(it.key) + '" data-uq-list="' + listId + '">' +
+      '<button type="button" class="live-q-handle qhandle" data-uq-handle="' + esc(it.key) + '" aria-label="Hold and drag to reorder or assign" title="Hold-drag: reorder, or drop on Bambu/U1 below">⠿</button>' +
+      '<div class="qthumbwrap">' + thumb(it) + '</div><div class="qcopy"><h3><span class="uq-pos">' + (i + 1) + "</span> " + esc(it.title) + "</h3>" +
+      '<p class="qmeta">' + esc(metaLine) + "</p></div>" +
+      '<span class="qbtns"><button type="button" class="live-q-btn ghost" data-uq-up="' + esc(it.key) + '" aria-label="Move up">↑</button>' +
+      '<button type="button" class="live-q-btn ghost" data-uq-down="' + esc(it.key) + '" aria-label="Move down">↓</button></span>' +
+      (open ? detailHtml(it) : "") + "</article>";
+  }
+  function previewHtml(printer, name, list, loaded) {
+    var mine = U.forPrinter(list, printer);
+    return '<section class="uq-preview" data-q-preview="' + printer + '" aria-label="' + esc(name) + ' queue preview">' +
+      '<button type="button" class="uq-preview-head" data-uq-expand-printer="' + printer + '" aria-expanded="' + (expandedPrinter === printer) + '">' +
+      "<b>" + esc(name) + '</b><span>' + mine.length + " · Loaded " + swatches(loaded) + "</span></button>" +
+      (mine.length ? mine.slice(0, 6).map(function (it, i) {
+        return '<p class="uq-mini"><b>' + (i + 1) + "</b><span>" + esc(it.title) + "</span>" + (it.target === "any" ? "<em>Any</em>" : "") + "</p>";
+      }).join("") + (mine.length > 6 ? '<p class="uq-mini more">+' + (mine.length - 6) + " more — tap to expand</p>" : "")
+      : '<p class="qempty">Nothing assigned. Drag an item here.</p>') + "</section>";
   }
   function paint() {
     var root = document.getElementById("queue-body");
     if (!root || document.getElementById("panel-queue").hidden) return;
+    var scroll = root.scrollTop;
     try {
-      var either = eitherJobs();
-      var eitherHtml = either.length ? '<section class="qprinter live-q-card"><header><b>Either printer</b></header>' +
-        either.map(function (j) { return jobHtml(j, p1pLoaded().concat(u1Loaded()), "any"); }).join("") + "</section>" : "";
+      var list = items(); autoSync(list);
+      var online = ready().online && ready().online();
+      var expanded = expandedPrinter ? U.forPrinter(list, expandedPrinter) : [];
       root.innerHTML =
-        '<h2>Ready to print</h2>' + readyHtml() +
-        '<h2>Printers</h2>' +
-        printerCard("p1p", (window.PrinterFormat && PrinterFormat.printerName("p1p")) || "Bambu P1P", p1pLoaded(),
-          '<label class="qpick">Set loaded color <input id="q-p1p-color" type="color" value="' + esc(p1pHex) + '" aria-label="P1P loaded color"></label>') +
-        printerCard("u1", (window.PrinterFormat && PrinterFormat.printerName("u1")) || "Snapmaker U1", u1Loaded(),
-          '<p class="qmeta">Colors come from the printer report (tool names in the file or status).</p>') +
-        eitherHtml +
+        '<div class="uq-top"><h2>Queue · ' + list.length + '</h2><span class="uq-chip">' + (online ? "🌐 one online queue" : "phone queue — grokbot can't see it yet") + "</span></div>" +
+        '<p class="uq-hint">One queue: Review Want + Queue P1P/U1/Any + worked files. Tap an item for what/when. Hold-drag to reorder or drop on Bambu/U1.</p>' +
+        '<div class="uq-list" data-uq-listbox="all">' +
+        (list.length ? list.map(function (it, i) { return rowHtml(it, i, "all"); }).join("") : '<p class="qempty">Queue empty. Want a Review card or approve a worked file and it lands here.</p>') + "</div>" +
+        '<div class="uq-split">' +
+          previewHtml("p1p", (window.PrinterFormat && PrinterFormat.printerName("p1p")) || "Bambu P1P", list, p1pLoaded()) +
+          previewHtml("u1", (window.PrinterFormat && PrinterFormat.printerName("u1")) || "Snapmaker U1", list, u1Loaded()) + "</div>" +
+        (expandedPrinter ? '<section class="uq-expanded"><h2>' + esc(expandedPrinter === "p1p" ? "Bambu P1P" : "Snapmaker U1") + " queue · " + expanded.length + "</h2>" +
+          (expandedPrinter === "p1p" ? '<label class="qpick">Set loaded color <input id="q-p1p-color" type="color" value="' + esc(p1pHex) + '" aria-label="P1P loaded color"></label>' : "") +
+          '<div class="uq-list" data-uq-listbox="' + expandedPrinter + '">' +
+          (expanded.length ? expanded.map(function (it, i) { return rowHtml(it, i, expandedPrinter); }).join("") : '<p class="qempty">Nothing for this printer.</p>') +
+          "</div></section>" : "") +
         (note ? '<p class="qmeta">' + esc(note) + "</p>" : "");
+      root.scrollTop = scroll;
     } catch (err) {
       root.innerHTML = '<p class="qmismatch">' + esc(err && err.message ? err.message : "Queue failed to draw.") + "</p>";
     }
   }
-  function openPhoto(src, alt) {
-    var box = document.getElementById("lightbox");
-    var img = document.getElementById("lightbox-img");
-    if (!box || !img || !src) return;
-    img.src = src;
-    img.alt = alt || "Print";
-    if (typeof box.showModal === "function" && !box.open) box.showModal();
-    else box.setAttribute("open", "");
+  function byKey(key) { return items().filter(function (it) { return it.key === key; })[0] || null; }
+  function saveOrder(list) { meta.order = list.map(function (it) { return it.key; }); saveMeta(); }
+  function moveKey(key, dir) {
+    var list = items(), i = list.findIndex(function (it) { return it.key === key; }), j = i + dir;
+    if (i < 0 || j < 0 || j >= list.length) return;
+    var t = list[i]; list[i] = list[j]; list[j] = t; saveOrder(list); syncOnlineOrder(list); paint();
   }
-  function show() {
-    readP1p();
-    paint();
-    loadSharedColor().then(paint, paint);
+  function syncOnlineOrder(list) {
+    if (!oq() || !(ready().online && ready().online())) return;
+    ["p1p","u1","any"].forEach(function (target) {
+      var ids = list.filter(function (it) { return it.job && it.target === target; }).map(function (it) { return it.job.id; });
+      var all = (ready().onlineJobs() || []).filter(function (j) { return j.status === "queued" && j.target_printer === target; });
+      if (ids.length && ids.length === all.length) oq().reorder(target, ids).catch(function () {});
+    });
   }
   document.addEventListener("click", function (e) {
-    var photo = e.target.closest && e.target.closest("[data-q-photo]");
-    if (photo) { openPhoto(photo.getAttribute("data-q-photo"), photo.getAttribute("data-q-alt")); return; }
+    if (Date.now() < suppressClick) return;
+    var root = document.getElementById("queue-body");
+    if (!root || !root.contains(e.target)) return;
+    var exp = e.target.closest("[data-uq-expand-printer]");
+    if (exp) { var p = exp.getAttribute("data-uq-expand-printer"); expandedPrinter = expandedPrinter === p ? "" : p; paint(); return; }
+    var asg = e.target.closest("[data-uq-assign]");
+    if (asg) { var it1 = byKey(asg.getAttribute("data-uq-key")); if (it1) assign(it1, asg.getAttribute("data-uq-assign")); return; }
+    var rem = e.target.closest("[data-uq-remove]"); if (rem) { var it2 = byKey(rem.getAttribute("data-uq-remove")); if (it2) removeItem(it2); return; }
+    var prn = e.target.closest("[data-uq-printing]"); if (prn) { var it3 = byKey(prn.getAttribute("data-uq-printing")); if (it3) doneItem(it3, false); return; }
+    var prd = e.target.closest("[data-uq-printed]"); if (prd) { var it4 = byKey(prd.getAttribute("data-uq-printed")); if (it4) doneItem(it4, true); return; }
+    var up = e.target.closest("[data-uq-up]"); if (up) { moveKey(up.getAttribute("data-uq-up"), -1); return; }
+    var dn = e.target.closest("[data-uq-down]"); if (dn) { moveKey(dn.getAttribute("data-uq-down"), 1); return; }
+    if (e.target.closest("a,button,input,label")) return;
+    var row = e.target.closest("[data-uq-row]");
+    if (row) { var k = row.getAttribute("data-uq-row"); expandedKey = expandedKey === k ? "" : k; paint(); }
   });
   document.addEventListener("change", function (e) {
-    if (e.target && e.target.id === "q-p1p-color") saveP1p(e.target.value);
+    if (!e.target || e.target.id !== "q-p1p-color") return;
+    var hex = (C && C.normHex(e.target.value)) || "#ffffff"; p1pHex = hex;
+    try { localStorage.setItem(P1P_KEY, JSON.stringify({ hex: hex })); } catch (err) {}
+    rpc("loaded_color_set", { p_printer: "p1p", p_colors: [{ hex: hex, name: "" }] })
+      .then(function () { note = "P1P color saved."; paint(); })
+      .catch(function () { note = "Saved on this phone. Run printer-live/supabase-loaded-color.sql once to share it."; paint(); });
   });
-  window.addEventListener("printer-names", function () { try { paint(); } catch (e) { /* queue paint stays up */ } });
-  window.PrinterQueueTab = { show: show, paint: paint };
+  var drag = null;
+  document.addEventListener("pointerdown", function (e) {
+    var root = document.getElementById("queue-body");
+    if (!root || !root.contains(e.target) || drag) return;
+    var row = e.target.closest("[data-uq-row]"); if (!row) return;
+    if (e.target.closest("a,input") || (e.target.closest("button") && !e.target.closest("[data-uq-handle]"))) return;
+    drag = { key: row.getAttribute("data-uq-row"), row: row, listId: row.getAttribute("data-uq-list"),
+      startX: e.clientX, startY: e.clientY, active: false, pointerId: e.pointerId };
+    drag.timer = setTimeout(function () { activate(e); }, e.target.closest("[data-uq-handle]") ? 120 : 320);
+  });
+  function activate(e) {
+    if (!drag || drag.active) return;
+    drag.active = true; drag.row.classList.add("dragging");
+    drag.row.style.width = drag.row.getBoundingClientRect().width + "px"; moveDrag(e);
+  }
+  function moveDrag(e) {
+    if (!drag || !drag.active) return;
+    drag.row.style.transform = "translate(" + (e.clientX - drag.startX) + "px," + (e.clientY - drag.startY) + "px)";
+    document.querySelectorAll("[data-q-preview]").forEach(function (el) { el.classList.remove("drop-hot"); });
+    var under = document.elementFromPoint(e.clientX, e.clientY);
+    var prev = under && under.closest && under.closest("[data-q-preview]");
+    if (prev) prev.classList.add("drop-hot");
+  }
+  document.addEventListener("pointermove", function (e) {
+    if (!drag) return;
+    if (!drag.active && Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 10) activate(e);
+    if (drag.active) { e.preventDefault(); moveDrag(e); }
+  }, { passive: false });
+  function endDrag(commit, e) {
+    if (!drag) return;
+    clearTimeout(drag.timer);
+    var d = drag; drag = null;
+    document.querySelectorAll("[data-q-preview]").forEach(function (el) { el.classList.remove("drop-hot"); });
+    if (!d.active) return;
+    suppressClick = Date.now() + 350;
+    d.row.classList.remove("dragging"); d.row.style.transform = ""; d.row.style.width = "";
+    if (!commit || !e) { paint(); return; }
+    var under = document.elementFromPoint(e.clientX, e.clientY);
+    var prev = under && under.closest && under.closest("[data-q-preview]");
+    var it = byKey(d.key); if (!it) { paint(); return; }
+    if (prev) { assign(it, prev.getAttribute("data-q-preview")); return; }
+    var targetRow = under && under.closest && under.closest("[data-uq-row]");
+    if (targetRow && targetRow.getAttribute("data-uq-row") !== d.key) {
+      var list = items();
+      var from = list.findIndex(function (x) { return x.key === d.key; });
+      var to = list.findIndex(function (x) { return x.key === targetRow.getAttribute("data-uq-row"); });
+      if (from >= 0 && to >= 0) { var moved = list.splice(from, 1)[0]; list.splice(to, 0, moved); saveOrder(list); syncOnlineOrder(list); }
+    }
+    paint();
+  }
+  document.addEventListener("pointerup", function (e) { endDrag(true, e); });
+  document.addEventListener("pointercancel", function (e) { endDrag(false, e); });
+  function show() { readP1p(); loadReviewItems(); paint(); }
+  window.addEventListener("printer-names", paint);
+  window.addEventListener("printer-catalog", paint);
+  window.PrinterQueueTab = { show: show, paint: paint, items: items };
 })();

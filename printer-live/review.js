@@ -325,8 +325,8 @@
     if (!oq) { done(false, "Queued on this phone only (" + target.toUpperCase() + ") — online queue unavailable."); return; }
     oq.add([R.queueJob(x)], target).then(function (res) {
       var added = res && res.added ? res.added.length : 0;
-      done(true, added ? "Queued online → " + target.toUpperCase() + " (grokbot sees title + reel link)."
-                       : "Already in the online queue → " + target.toUpperCase() + ".");
+      done(true, added ? "In the one Queue online → " + target.toUpperCase() + " (grokbot sees title + reel link)."
+                       : "Already in the one Queue → " + target.toUpperCase() + ".");
     }).catch(function () {
       done(false, "Online queue unreachable — queued on this phone only (" + target.toUpperCase() + "). Title + reel link saved in Rank/Export.");
     });
@@ -358,8 +358,9 @@
     var act = e.target.closest("[data-rv-act]");
     if (act) {
       var st = act.getAttribute("data-rv-act");
+      if (st === "want") { queue(x, "any"); return; } /* Want = into the one Queue (Any) */
       R.decide(state, x.id, st, "", false);
-      msg = st === "want" ? "Saved to Want / Rank." : "Skipped — won't reappear.";
+      msg = "Skipped — won't reappear.";
       advance();
     }
   }
@@ -374,7 +375,7 @@
   }
   function load() {
     if (loaded) { paint(); return; }
-    fetch("review-data.json?v=35").then(function (r) {
+    fetch("review-data.json?v=38").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (data) {

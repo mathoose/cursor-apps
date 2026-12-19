@@ -550,23 +550,34 @@
       legacyKeys: [],
       readSlice: function () {
         var raw = readKey("printer-live-drawers-v1");
-        if (!raw) return null;
+        var reviewRaw = readKey("printer-live-review-v1");
+        var unifiedRaw = readKey("printer-live-unified-queue-v1");
+        var queueRaw = readKey("printer-live-queue-v1");
+        if (!raw && !reviewRaw && !unifiedRaw && !queueRaw) return null;
         try {
-          var p = JSON.parse(raw);
-          if (!p || !Array.isArray(p.drawers) || !p.drawers.length) return null;
-          return { version: 1, activeId: p.activeId || p.drawers[0].id, drawers: p.drawers };
+          var p = raw ? JSON.parse(raw) : {};
+          var out = { version: 1, activeId: p.activeId || (Array.isArray(p.drawers) && p.drawers[0] && p.drawers[0].id) || "",
+            drawers: Array.isArray(p.drawers) ? p.drawers : [] };
+          if (reviewRaw) out.review = JSON.parse(reviewRaw);
+          if (unifiedRaw) out.unifiedQueue = JSON.parse(unifiedRaw);
+          if (queueRaw) out.localQueue = JSON.parse(queueRaw);
+          return out;
         } catch (e) {
           return null;
         }
       },
       writeSlice: function (slice) {
-        if (!slice || !Array.isArray(slice.drawers)) return false;
-        return writeKey("printer-live-drawers-v1", JSON.stringify({
-          version: 1,
-          app: "printer-live",
+        if (!slice || typeof slice !== "object") return false;
+        var ok = true;
+        if (Array.isArray(slice.drawers)) ok = writeKey("printer-live-drawers-v1", JSON.stringify({
+          version: 1, app: "printer-live",
           activeId: slice.activeId || (slice.drawers[0] && slice.drawers[0].id) || "",
           drawers: slice.drawers,
-        }));
+        })) && ok;
+        if (slice.review) ok = writeKey("printer-live-review-v1", JSON.stringify(slice.review)) && ok;
+        if (slice.unifiedQueue) ok = writeKey("printer-live-unified-queue-v1", JSON.stringify(slice.unifiedQueue)) && ok;
+        if (slice.localQueue) ok = writeKey("printer-live-queue-v1", JSON.stringify(slice.localQueue)) && ok;
+        return ok;
       },
       isLegacy: function (obj) {
         return !!(obj && obj.app === "printer-live" && Array.isArray(obj.drawers) && obj.format !== FORMAT);
@@ -576,13 +587,16 @@
         return n + " drawer" + (n === 1 ? "" : "s");
       },
       mergeSlice: function (existing, incoming) {
-        if (!incoming || !incoming.drawers) return existing;
+        if (!incoming) return existing;
+        if (!incoming.drawers && !incoming.review && !incoming.unifiedQueue) return existing;
         if (!existing || !existing.drawers) return incoming;
         var map = {};
         existing.drawers.forEach(function (row) { if (row && row.id) map[row.id] = row; });
         incoming.drawers.forEach(function (row) { if (row && row.id) map[row.id] = row; });
         var drawers = Object.keys(map).map(function (id) { return map[id]; });
-        return { version: 1, activeId: incoming.activeId || existing.activeId, drawers: drawers };
+        return { version: 1, activeId: incoming.activeId || existing.activeId, drawers: drawers,
+          review: incoming.review || existing.review, unifiedQueue: incoming.unifiedQueue || existing.unifiedQueue,
+          localQueue: incoming.localQueue || existing.localQueue };
       },
     },
     "democracy-now": {

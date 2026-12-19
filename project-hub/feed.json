@@ -3,6 +3,20 @@
   "entries": [
     {
       "date": "2026-12-19",
+      "title": "Printer Live v38: one unified Queue",
+      "project": "Printer Live",
+      "tags": [
+        "app",
+        "3d-print",
+        "printer-live"
+      ],
+      "status": "In progress",
+      "summary": "Queue page is one queue total at top: Review Want, Queue P1P/U1/Any and worked/approved files (branch holder, schemer hanger) all land in it, deduped. Tap an item for what/when worked; hold-drag reorders or drops onto the bottom split Bambu P1P (left) / U1 (right) previews in order; tap a preview to expand that printer's view and rearrange/expand items. Printing/printed-today leaves the queue; online grokbot claim queue preserved.",
+      "link": "../printer-live/#queue",
+      "icon": "../printer-live/app-icon.png"
+    },
+    {
+      "date": "2026-12-19",
       "title": "Jot v16: + on every group targets the add box",
       "project": "Jot",
       "tags": [

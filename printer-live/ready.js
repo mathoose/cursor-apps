@@ -1432,6 +1432,10 @@
     queue: function () { return state.queue; },
     onlineJobs: function () { return state.onlineJobs.slice(); },
     online: function () { return state.online === "online"; },
+    queueRefresh: pollOnline,
+    queueAssignLocal: function (id, printer) { Q.assign(state.queue, id, printer); saveQueue(); paint(); },
+    queueRemoveLocal: function (id) { Q.remove(state.queue, id); saveQueue(); paint(); },
+    queueMarkPrinted: function (id) { Q.remove(state.queue, id); saveQueue(); localStatus[id] = "printed"; try { localStorage.setItem("ready-local-status", JSON.stringify(localStatus)); } catch (x) {} paint(); },
     latest: function () { return state.jobs.slice(); }
   };
   setConn("polling");

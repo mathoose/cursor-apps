@@ -1,6 +1,6 @@
 # Online print queue — grokbot protocol
 
-One shared queue for both printers, in Supabase (same project as
+ONE queue total for both printers. Review Want, Queue P1P/U1/Any, and worked/approved files all land in this same queue; Bambu/U1 in the app are assignment views of it (Any = either). Printing/printed-today items leave the queue. One shared queue for both printers, in Supabase (same project as
 `print_catalog` / `project_plates`). Mattheus queues whole plate sets
 (e.g. TV stand drawer) or single plates in Printer Live → **Files to print**
 → **Add to queue → P1P / U1 / Any**. The app polls the queue; grokbot reads
