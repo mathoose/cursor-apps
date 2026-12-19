@@ -274,7 +274,10 @@
     });
     return out;
   }
-  var MATCH_NOISE = { p1p:1, p1s:1, u1:1, a1:1, pla:1, petg:1, abs:1, asa:1, tpu:1, mm:1, gcode:1, plate:1, front:1, back:1, middle:1, left:1, right:1, top:1, bottom:1, of:1, the:1, and:1, for:1, with:1, no:1, pcs:1, pc:1, "0":1, "2":1, "4":1, "6":1, "8":1, "20":1, "28":1 };
+  var MATCH_NOISE = { p1p:1, p1s:1, u1:1, a1:1, pla:1, petg:1, abs:1, asa:1, tpu:1, mm:1, gcode:1, plate:1, front:1, back:1, middle:1, left:1, right:1, top:1, bottom:1, of:1, the:1, and:1, for:1, with:1, no:1, pcs:1, pc:1, "0":1, "2":1, "4":1, "6":1, "8":1, "20":1, "28":1,
+    /* v36: family / slicer words shared by unrelated prints. "gridfinity" + "bin" + "lightning"
+       alone tied an unlisted Gridfinity_4x3_120mm_Bin to plier bin A. */
+    gridfinity:1, bin:1, bins:1, lightning:1, pct:1, gyroid:1, infill:1 };
   function fileKey(s) {
     return String(s || "").toLowerCase()
       .replace(/\.(gcode\.3mf|gcode|3mf|stl)$/g, "")
