@@ -123,7 +123,11 @@
     return '<button type="button" class="qthumb" data-q-photo="' + esc(src) + '" data-q-alt="' + esc(row.title || "Print") + '"><img alt="" src="' + esc(src) + '" loading="lazy"></button>';
   }
   function readyHtml() {
-    var list = rows().filter(function (r) { return r && r.status === "ready"; });
+    /* v37: newest ready files on top (by created_at, then id). Per-printer queues keep their print order. */
+    var list = rows().filter(function (r) { return r && r.status === "ready"; }).sort(function (a, b) {
+      function rec(r) { var t = r.created_at ? Date.parse(r.created_at) : NaN; return isNaN(t) ? (Number(r.id) || 0) : t; }
+      return rec(b) - rec(a) || Number(b.id) - Number(a.id);
+    });
     if (!list.length) return '<p class="qempty">Nothing ready.</p>';
     return list.map(function (r) {
       var colors = C.neededColors(r.filament);

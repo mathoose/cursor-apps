@@ -1463,3 +1463,9 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
 .rv-embed{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;z-index:1}
 .rv-media-fallback{position:absolute;left:0;right:0;bottom:0;padding:4px 8px;font-size:.64rem;color:#93aebc;background:rgba(5,7,13,.85);text-align:center;z-index:0}
 .rv-shuffle-btn{min-height:42px;border-radius:4px;border:1px solid var(--cyan);background:rgba(62,240,255,.1);color:var(--cyan);font-size:.85rem;font-weight:900;cursor:pointer}
+
+/* v37: Now tab printer filter hides the other printer's card and queue card. */
+#panel-live[data-printer-filter="p1p"] #cards .card[data-printer="u1"],
+#panel-live[data-printer-filter="u1"] #cards .card[data-printer="p1p"],
+#panel-live[data-printer-filter="p1p"] #live-queue .live-q-card[data-live-printer="u1"],
+#panel-live[data-printer-filter="u1"] #live-queue .live-q-card[data-live-printer="p1p"] { display: none !important; }
