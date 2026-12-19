@@ -524,6 +524,13 @@
     }).join("|");
   }
 
+  /* v37: All / P1P / U1 also shows only that printer's Now card and queue card. */
+  function applyPrinterFilter() {
+    var panel = document.getElementById("panel-live");
+    if (panel) panel.setAttribute("data-printer-filter", state.filter || "all");
+  }
+  applyPrinterFilter();
+
   function render() {
     try { renderInner(); } catch (e) {
       if (window.__printerBootErrors) window.__printerBootErrors.push(String(e && e.message || e));
@@ -643,6 +650,7 @@
     var btn = e.target.closest("button[data-filter]");
     if (!btn) return;
     state.filter = btn.getAttribute("data-filter") || "all";
+    applyPrinterFilter();
     btn.parentElement.querySelectorAll("button[data-filter]").forEach(function (el) {
       el.setAttribute("aria-pressed", el === btn ? "true" : "false");
     });

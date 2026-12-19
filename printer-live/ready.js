@@ -181,6 +181,32 @@
     var h = (Number(minutes) || 0) / 60;
     return (Math.round(h * 10) / 10).toFixed(1) + " h";
   }
+  /* v37: newest files first. Recency = created_at (when the file was added), falling back to id. */
+  function recency(row) {
+    var t = row && row.created_at ? Date.parse(row.created_at) : NaN;
+    if (!isNaN(t)) return t;
+    return Number(row && row.id) || 0;
+  }
+  function newestFirst(list) {
+    return (list || []).slice().sort(function (a, b) {
+      return recency(b) - recency(a) || Number(b.id) - Number(a.id);
+    });
+  }
+  function projectRecency(project, rows, plates) {
+    var best = -Infinity;
+    (rows || []).forEach(function (r) { best = Math.max(best, recency(r)); });
+    if (best === -Infinity) (plates || []).forEach(function (pl) {
+      var t = pl && pl.created_at ? Date.parse(pl.created_at) : NaN;
+      if (!isNaN(t)) best = Math.max(best, t);
+    });
+    return best === -Infinity ? 0 : best;
+  }
+  function projectsNewestFirst(order, groups, platesBy) {
+    return (order || []).slice().sort(function (a, b) {
+      var d = projectRecency(b, groups[b], platesBy && platesBy[b]) - projectRecency(a, groups[a], platesBy && platesBy[a]);
+      return d || String(a).localeCompare(String(b));
+    });
+  }
   function visible() {
     return state.rows.filter(function (row) {
       var ls = localStatus[row.id]; if (!state.showDone && (ls || row.status === "done" || row.status === "archived")) return false;
@@ -660,14 +686,14 @@
       list.innerHTML = '<p class="empty">Nothing in this view.</p>';
       return;
     }
-    order.sort();
+    order = projectsNewestFirst(order, groups, platesBy);
     if (!state.showDone) order = order.filter(function (project) { return !archivedProjects[project]; });
     if (!order.length) { list.innerHTML = '<p class="empty">Nothing in this view.</p>'; return; }
     list.innerHTML = order.map(function (project) {
       var plist0 = platesBy[project] || [];
       var linkedIds = {};
       if (plist0.length && P) plist0.forEach(function (pl) { var lr = P.linkedRow(pl, groups[project]); if (lr) linkedIds[lr.id] = 1; });
-      var loose = groups[project].filter(function (r) { return !linkedIds[r.id]; });
+      var loose = newestFirst(groups[project].filter(function (r) { return !linkedIds[r.id]; }));
       var cards = loose.map(function (row) {
         var grams = row.filament_g == null || row.filament_g === "" ? "" : " · " + row.filament_g + " g";
         var mins = row.est_minutes == null ? "" : row.est_minutes + " min";
