@@ -892,7 +892,7 @@ main { padding: 3px 8px 0; }
 .section-head { margin-top: 3px; gap: 6px; }
 .section-title { font-size: 0.95rem; flex-shrink: 0; }
 .section-hint { flex: 1; min-width: 0; color: var(--muted); font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.section-head .link { min-height: 30px; flex-shrink: 0; font-size: 0.9rem; }
+.section-head .link { min-height: 30px; flex-shrink: 0; font-size: 0.85rem; padding: 0 2px; }
 .folder { margin-bottom: 4px; }
 .folder-toggle { min-height: 34px; padding: 0 3px 0 7px; gap: 5px; }
 .folder-name { flex: 0 1 auto; }

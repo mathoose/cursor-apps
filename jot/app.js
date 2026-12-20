@@ -781,6 +781,9 @@
     $("newFolderForm").hidden = !ui.newFolder;
     $("newFolderBtn").setAttribute("aria-expanded", String(ui.newFolder));
     $("newFolderBtn").textContent = ui.newFolder ? "Cancel" : "New category";
+    var anyCatOpen = !ui.todoCollapsed || state.folders.some(function (f) { return !f.collapsed; });
+    $("collapseAllBtn").textContent = anyCatOpen ? "Collapse all" : "Expand all";
+    $("collapseAllBtn").setAttribute("aria-expanded", String(anyCatOpen));
     $("newFolderInput").placeholder = ui.pendingNoteId ? "Name its new category…" : "Name a new category…";
     $("boardHint").textContent = !loose.length && !looseClosed.length
       ? (state.notes.length ? "Board clear · new land here" : "No stickies yet")
@@ -2337,6 +2340,11 @@
     bindDrag();
     dockExport();
     if (window.MutationObserver) new MutationObserver(dockExport).observe(document.body, { childList: true });
+    $("collapseAllBtn").addEventListener("click", function () {
+      var collapse = !ui.todoCollapsed || state.folders.some(function (f) { return !f.collapsed; });
+      ui.todoCollapsed = collapse;
+      commit(L.setAllFoldersCollapsed(state, collapse));
+    });
     $("newFolderBtn").addEventListener("click", function () {
       if (ui.newFolder) closeNewFolder();
       else openNewFolder();

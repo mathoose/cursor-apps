@@ -948,6 +948,15 @@
     });
   }
 
+  function setAllFoldersCollapsed(state, collapsed) {
+    var want = collapsed === true, changed = false;
+    var folders = state.folders.map(function (f) {
+      if (f.collapsed === want) return f;
+      changed = true; return assign({}, f, { collapsed: want });
+    });
+    return changed ? assign({}, state, { folders: folders }) : state;
+  }
+
   /** Deleting a folder never deletes stickies: they go back to the loose pile. */
   function removeFolder(state, id) {
     if (id === TODO_FOLDER_ID) return { state: state, folder: null, index: -1, noteIds: [] };
@@ -1426,6 +1435,7 @@
     addFolder: addFolder,
     renameFolder: renameFolder,
     setFolderCollapsed: setFolderCollapsed,
+    setAllFoldersCollapsed: setAllFoldersCollapsed,
     removeFolder: removeFolder,
     restoreFolder: restoreFolder,
     addTimer: addTimer,

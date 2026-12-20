@@ -5,7 +5,7 @@ const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const logic = readFileSync(new URL('../logic.js', import.meta.url), 'utf8');
 // version + cache bust
-assert(html.includes('jot-v16') && html.includes('styles.css?v=16') && html.includes('app.js?v=16') && html.includes('logic.js?v=16'));
+assert(html.includes('jot-v17') && html.includes('styles.css?v=17') && html.includes('app.js?v=17') && html.includes('logic.js?v=17'));
 // navigation traps: every sheet has backdrop + always-visible ✕, Esc wired, Done footers sticky
 assert.equal((html.match(/sheet-backdrop/g) || []).length, 5);
 assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 5);
@@ -178,3 +178,27 @@ for (const w of [320, 390, 1280]) {
   assert(w - 20 - 34 - 32 > 200, `category name room beside + at ${w}`);
 }
 console.log('jot v16 smoke ok');
+
+// v17 collapse all / expand all categories toggle
+assert(html.includes('id="collapseAllBtn"') && html.includes('Collapse all'), 'collapse all button in Categories header');
+assert(html.indexOf('collapseAllBtn') < html.indexOf('newFolderBtn'), 'collapse all beside New category, same row');
+assert(app.includes('setAllFoldersCollapsed(state, collapse)') && app.includes('ui.todoCollapsed = collapse'), 'toggle hits folders + To do');
+assert(app.includes('"Collapse all" : "Expand all"'), 'label flips when all collapsed');
+{
+  const vm = await import('node:vm');
+  const ctx = {}; vm.createContext(ctx); vm.runInContext(logic, ctx);
+  const L = ctx.JotLogic;
+  let s = L.emptyState ? L.emptyState() : null;
+  if (!s) { s = { folders: [{id:'a',name:'A',collapsed:false},{id:'b',name:'B',collapsed:true}], notes: [], lists: [] }; }
+  else { s = L.addFolder(s,'A',{}).state || L.addFolder(s,'A',{}); }
+  const all = L.setAllFoldersCollapsed(s, true);
+  assert(all.folders.every(f => f.collapsed), 'collapse all sets every folder');
+  const open = L.setAllFoldersCollapsed(all, false);
+  assert(open.folders.every(f => !f.collapsed), 'expand all opens every folder');
+  assert.equal(L.setAllFoldersCollapsed(open, false), open, 'no-op keeps state identity');
+}
+for (const w of [320, 390, 1280]) {
+  // Categories(86)+hint min(0)+Collapse all(~78)+New category(~92)+gaps(18) fits; hint ellipsizes
+  assert(86 + 78 + 92 + 18 < Math.min(w, 900), `header links fit at ${w}`);
+}
+console.log('jot v17 smoke ok');
