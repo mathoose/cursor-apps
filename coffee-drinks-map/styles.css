@@ -2408,3 +2408,10 @@ body.on-map:has(.screen-map.here-open) .app-version-footer { display: none; }
 #screen-home.is-searching #home-hoods{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:26px}
 #screen-home.is-searching .find-launch,#screen-home.is-searching .home-lead{display:none}
 #screen-home.is-searching .page-body{padding-top:6px}
+
+/* v64: split search — what's on map | all places, one tight row */
+.home-search-split{display:flex;gap:4px;margin:0 0 5px}
+.home-search-split .home-search{flex:1 1 0;min-width:0;margin:0}
+.home-search-split input{width:100%;box-sizing:border-box;padding:7px 7px;border-radius:7px;font-size:.8rem}
+#screen-home.is-map-searching #home-hoods{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:26px}
+#screen-home.is-map-searching .find-launch{display:none}

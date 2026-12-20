@@ -2375,12 +2375,29 @@
       return '<button type="button" class="chip' + (homeHoods[h] ? ' active' : '') + '" data-home-hood="' + escapeHtml(h) + '" aria-pressed="' + !!homeHoods[h] + '">' + escapeHtml(h) + ' ' + counts[h] + '</button>';
     }).join('');
   }
+  function homeMapBounds() {
+    try { return homeScrollMap ? homeScrollMap.getBounds() : null; } catch (e) { return null; }
+  }
+  function onHomeMap(p) {
+    var b = homeMapBounds();
+    if (!b || !hasCoords(p)) return false;
+    return b.contains([p.lat, p.lng]);
+  }
   function renderHomeList() {
-    var search = (($('home-search') && $('home-search').value) || '').trim().toLowerCase();
-    var homeScreen = $('screen-home'); if (homeScreen) homeScreen.classList.toggle('is-searching', !!search);
-    var list = (search ? searchPlaces() : allPlaces).filter(function (p) {
-      if (!search && !hasCoords(p)) return false;
-      if (search && !matchesPlaceSearch(p, search)) return false;
+    var mapSearch = (($('home-search-map') && $('home-search-map').value) || '').trim().toLowerCase();
+    var allSearch = (($('home-search-all') && $('home-search-all').value) || '').trim().toLowerCase();
+    var searchMode = allSearch ? 'all' : (mapSearch ? 'map' : '');
+    var search = allSearch || mapSearch;
+    var homeScreen = $('screen-home');
+    if (homeScreen) {
+      homeScreen.classList.toggle('is-searching', searchMode === 'all');
+      homeScreen.classList.toggle('is-map-searching', searchMode === 'map');
+    }
+    var list = (searchMode === 'all' ? searchPlaces() : allPlaces).filter(function (p) {
+      if (searchMode === 'all') return matchesPlaceSearch(p, search);
+      if (!hasCoords(p)) return false;
+      if (searchMode === 'map' && !matchesPlaceSearch(p, search)) return false;
+      if (searchMode === 'map' && homeMapBounds() && !onHomeMap(p)) return false;
       var types = ['coffee','food','drinks'].filter(function(k){return homeSel[k];});
       if (types.length && !types.some(function(k){return p.kinds && p.kinds[k];})) return false;
       var hoods = Object.keys(homeHoods).filter(function(k){return homeHoods[k];});
@@ -2395,6 +2412,7 @@
       if (homeSel.open && !(hoursOpenStatus(p) === 'open' || hhNow(p))) return false;
       return true;
     }).filter(function (p) {
+      if (searchMode === 'all') return true;
       var on = Object.keys(homeQuick).filter(function (k) { return homeQuick[k]; });
       if (!on.length) return true;
       var tags = quickTags(p);
@@ -2434,13 +2452,15 @@
     var hoodNames = Object.keys(homeHoods).filter(function(k){return homeHoods[k];});
     var quickLabels = { brunch: 'Brunch', savory: 'Savory', sweet: 'Sweet', sitdown: 'Sit down', takeout: 'Take out' };
     selNames = selNames.concat(Object.keys(quickLabels).filter(function(k){return homeQuick[k];}).map(function(k){return quickLabels[k];}));
-    if ($('home-sub')) $('home-sub').textContent = (selNames.concat(hoodNames).join(' · ') || 'All places') + ' · ' + list.length;
+    if ($('home-sub')) $('home-sub').textContent = (searchMode === 'all' ? 'Search all places' : (searchMode === 'map' ? "On map" + (selNames.concat(hoodNames).length ? ' · ' + selNames.concat(hoodNames).join(' · ') : '') : (selNames.concat(hoodNames).join(' · ') || 'All places'))) + ' · ' + list.length;
     if ($('home-slide-these')) $('home-slide-these').textContent = '🃏 Slide these ' + list.length;
     buildHomeHoods();
     var shown = list.slice(0, 60);
     var lead = $('home-lead');
     if (lead) {
-      if (homeSel.near && !homeFix) lead.textContent = 'Finding you…';
+      if (searchMode === 'map') lead.textContent = "On this part of the map, matching your filters. Pan or zoom to change it.";
+      else if (searchMode === 'all') lead.textContent = 'Every place, filters ignored.';
+      else if (homeSel.near && !homeFix) lead.textContent = 'Finding you…';
       else if (list.length > shown.length) lead.textContent = 'Showing ' + shown.length + ' of ' + list.length + '. Search to narrow.';
       else if (homeSel.hhnow) lead.textContent = 'Happy hour running right now.' + (homeFix ? ' Sorted by walk.' : '');
       else if (homeSel.open) lead.textContent = 'Open right now.' + (homeFix ? ' Sorted by walk.' : ' Near me sorts by walk.');
@@ -2457,7 +2477,7 @@
     drawHomeScrollMap(shown);
     if (!shown.length) {
       box.innerHTML = '<p class="empty-state">' +
-        (homeSel.near && !homeFix ? 'Allow location to see a 20 minute walk.' : 'Nothing in this list.') +
+        (searchMode === 'map' ? 'Nothing on this part of the map matches — pan/zoom, or search all places.' : (searchMode === 'all' ? 'No places match that search.' : (homeSel.near && !homeFix ? 'Allow location to see a 20 minute walk.' : 'Nothing in this list.'))) +
         '</p>';
       return;
     }
@@ -2645,6 +2665,15 @@
       PhillyWalkMap.addTiles(homeScrollMap);
       PhillyWalkMap.ensurePinPane(homeScrollMap);
       homeScrollLayer = L.layerGroup().addTo(homeScrollMap);
+      homeScrollMap.on('moveend', function () {
+        var q = (($('home-search-map') && $('home-search-map').value) || '').trim();
+        if (!q) return;
+        var b = homeMapBounds(); if (!b) return;
+        var key = b.toBBoxString();
+        if (key === homeScrollMap._lastSearchBounds) return;
+        homeScrollMap._lastSearchBounds = key;
+        homeSliderIdx = 0; renderHomeList();
+      });
       attachMeButton(homeScrollMap).addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
@@ -4494,7 +4523,7 @@
       var btn = e.target.closest('[data-home-filter]');
       if (!btn) return;
       var name = btn.getAttribute('data-home-filter');
-      if (name === 'all') { homeSel = {}; homeHoods = {}; homeQuick = {}; homeHoodsBuiltFor = -1; document.querySelectorAll('#home-quick [data-quick]').forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); }); }
+      if (name === 'all') { if ($('home-search-map')) $('home-search-map').value = ''; if ($('home-search-all')) $('home-search-all').value = ''; homeSel = {}; homeHoods = {}; homeQuick = {}; homeHoodsBuiltFor = -1; document.querySelectorAll('#home-quick [data-quick]').forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); }); }
       else if (name === 'near' && !homeSel.near && !homeFix) { homeSel.near = true; syncHomeChips(); locateHome(); return; }
       else if (homeSel[name]) delete homeSel[name]; else homeSel[name] = true;
       homeSliderIdx = 0;
@@ -4509,7 +4538,8 @@
       homeSliderIdx = 0; renderHomeList();
     });
     $('home-slide-these').addEventListener('click', function () { homeSliderIdx = 0; setHomeView('slider'); });
-    $('home-search').addEventListener('input', function () { homeSliderIdx = 0; renderHomeList(); });
+    $('home-search-map').addEventListener('input', function () { if (this.value) $('home-search-all').value = ''; homeSliderIdx = 0; renderHomeList(); });
+    $('home-search-all').addEventListener('input', function () { if (this.value) $('home-search-map').value = ''; homeSliderIdx = 0; renderHomeList(); });
     $('home-quick').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-quick]');
       if (!btn) return;
