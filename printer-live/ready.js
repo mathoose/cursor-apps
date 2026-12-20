@@ -17,7 +17,18 @@
   try { var _ap = JSON.parse(localStorage.getItem("printer-archived-projects-v1") || "{}"); if (_ap && typeof _ap === "object" && !Array.isArray(_ap)) archivedProjects = _ap; } catch(e) {}
   try { var _apl = JSON.parse(localStorage.getItem("printer-archived-plates-v1") || "{}"); if (_apl && typeof _apl === "object" && !Array.isArray(_apl)) archivedPlates = _apl; } catch(e) {}
   function saveArchived() { try { localStorage.setItem("printer-archived-projects-v1", JSON.stringify(archivedProjects)); localStorage.setItem("printer-archived-plates-v1", JSON.stringify(archivedPlates)); } catch(e) {} }
-  var state = { rows: [], printer: "all", status: "all", showDone: false, started: false, live: false, open: {}, qOpen: {}, view: "all", queue: loadQueue(), plates: [], jobs: [], online: "unknown", onlineJobs: [] };
+  var state = { rows: [], printer: "all", status: "all", showDone: false, started: false, live: false, open: {}, qOpen: {}, groupOpen: {}, view: "all", queue: loadQueue(), plates: [], jobs: [], online: "unknown", onlineJobs: [] };
+  var FG = window.PrinterQueueGroups || null;
+  var fileGroups = {}; try { var _fg = JSON.parse(localStorage.getItem("printer-file-groups-v1") || "{}"); if (_fg && typeof _fg === "object" && !Array.isArray(_fg)) fileGroups = _fg; } catch(e) {}
+  function saveFileGroups() { try { localStorage.setItem("printer-file-groups-v1", JSON.stringify(fileGroups)); } catch(e) {} }
+  /* v39 Files group for a project: his override wins, else by ready time. */
+  function projectGroup(project, rows) {
+    var ready = (rows || []).filter(function (r) { return r.status === "ready" || r.status === "queued"; });
+    var minutes = ready.reduce(function (n, r) { return n + (Number(r.est_minutes) || 0); }, 0);
+    var g = FG ? FG.classify({ override: fileGroups[project], readyCount: ready.length, minutes: minutes })
+               : (ready.length ? "quick" : "future");
+    return { id: g, minutes: minutes, readyCount: ready.length };
+  }
   function saveQueue() { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(state.queue)); } catch (e) {} }
   var NOW_KEY = "printer-live-now-v1", nowState = {};
   try { var _ns = JSON.parse(localStorage.getItem(NOW_KEY) || "{}"); if (_ns && typeof _ns === "object" && !Array.isArray(_ns)) nowState = _ns; } catch (e) {}
@@ -427,6 +438,38 @@
   function queueSet(project, target) {
     addJobsOnline(projectJobs(project), target, humanize(project));
   }
+  /* v39 one tap: queue every remaining plate/file of the project and put
+     them at the TOP of the one queue (unified meta order + local queue). */
+  function moveProjectToTop(project) {
+    var jobs = projectJobs(project);
+    if (!jobs.length) { toast("Nothing remaining to queue"); return; }
+    var keys = jobs.map(function (j) { return j.job_key; });
+    var target = "any";
+    jobs.forEach(function (j) {
+      var ex = state.onlineJobs.filter(function (x) { return x.job_key === j.job_key && x.status === "queued"; })[0];
+      if (ex && target === "any") target = ex.target_printer || "any";
+      if (j.catalog_id != null) { var f = Q.find(state.queue, j.catalog_id); if (f && target === "any") target = f.printer; }
+    });
+    try {
+      var meta = JSON.parse(localStorage.getItem("printer-live-unified-queue-v1") || "null") || {};
+      if (!Array.isArray(meta.order)) meta.order = [];
+      if (!meta.removed || typeof meta.removed !== "object") meta.removed = {};
+      keys.forEach(function (k) { delete meta.removed[k]; });
+      meta.order = keys.concat(meta.order.filter(function (k) { return keys.indexOf(k) < 0; }));
+      localStorage.setItem("printer-live-unified-queue-v1", JSON.stringify(meta));
+    } catch (e) {}
+    /* local queue: these catalog ids first, in project order */
+    var ids = jobs.map(function (j) { return j.catalog_id; }).filter(function (x) { return x != null; });
+    ["p1p","u1","any"].forEach(function (pr) {
+      var mine = (state.queue[pr] || []).filter(function (it) { return ids.indexOf(it.id) >= 0; })
+        .sort(function (a, b) { return ids.indexOf(a.id) - ids.indexOf(b.id); });
+      var rest = (state.queue[pr] || []).filter(function (it) { return ids.indexOf(it.id) < 0; });
+      state.queue[pr] = mine.concat(rest);
+    });
+    saveQueue();
+    addJobsOnline(jobs, target, humanize(project) + " → top of queue");
+    try { window.dispatchEvent(new Event("printer-catalog")); } catch (e) {}
+  }
   function queuePlate(plateId, target) {
     var plate = plateById(plateId); if (!plate) return;
     var dec = P.decorate([plate], state.jobs);
@@ -633,6 +676,18 @@
       '</span><span class="plates-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + pr.total + '" aria-valuenow="' + pr.done + '"><i style="width:' + pr.pct + '%"></i></span></div>' +
       rows + "</div>";
   }
+  function projectActionsHtml(project, rows) {
+    var g = projectGroup(project, rows);
+    var chips = (FG ? FG.GROUPS : []).map(function (d) {
+      return '<button type="button" class="copy-btn' + (g.id === d.id ? " on" : "") + '" data-file-group="' + d.id +
+        '" data-file-group-project="' + esc(project) + '" aria-pressed="' + (g.id === d.id) + '">' +
+        esc(d.label.replace(" prints", "").replace(" projects", "")) + "</button>";
+    }).join("");
+    return '<div class="project-actions">' +
+      '<button type="button" class="copy-btn top-queue-btn" data-q-top="' + esc(project) + '">⬆ Move to top of queue</button>' +
+      '<span class="queue-assign" role="group" aria-label="File group">' + chips + "</span>" +
+      (g.minutes ? '<span class="stats">' + esc(fmtTime(g.minutes)) + " ready</span>" : "") + "</div>";
+  }
   function paint() {
     try { paintLiveQueue(); } catch (e) {}
     try { paintInner(); } catch (e) {
@@ -689,7 +744,7 @@
     order = projectsNewestFirst(order, groups, platesBy);
     if (!state.showDone) order = order.filter(function (project) { return !archivedProjects[project]; });
     if (!order.length) { list.innerHTML = '<p class="empty">Nothing in this view.</p>'; return; }
-    list.innerHTML = order.map(function (project) {
+    var projectHtml = {}; order.forEach(function (project) {
       var plist0 = platesBy[project] || [];
       var linkedIds = {};
       if (plist0.length && P) plist0.forEach(function (pl) { var lr = P.linkedRow(pl, groups[project]); if (lr) linkedIds[lr.id] = 1; });
@@ -721,12 +776,30 @@
       var plist = platesBy[project] || [];
       var pprog = plist.length ? P.progress(P.decorate(plist, state.jobs)) : null;
       var plateHtml = plist.length ? platePanelHtml(project, plist) : "";
-      return '<section class="project-block' + (open ? " open" : "") + '">' +
+      projectHtml[project] = '<section class="project-block' + (open ? " open" : "") + '">' +
         '<div class="project-headwrap" draggable="true" data-drag-project="' + esc(project) + '" data-hold-project="' + esc(project) + '"><button type="button" class="project-head" data-project="' + esc(project) + '" aria-expanded="' + open + '" aria-label="' + (open ? "Collapse " : "Expand ") + esc(humanize(project)) + '">' +
         '<span class="project-chev" aria-hidden="true">' + (open ? "▾" : "▸") + '</span>' +
         '<span class="project-name">' + esc(humanize(project)) + (archivedProjects[project] ? ' <span class="badge">archived</span>' : "") + '</span></button>' +
         '<span class="queue-assign project-queue" role="group" aria-label="Queue all plates for">' + ["p1p","u1","any"].map(function (pr) { return '<button type="button" class="copy-btn" data-q-project="' + esc(project) + '" data-q-assign="' + pr + '" aria-label="Queue all plates of ' + esc(humanize(project)) + ' for ' + esc(PRINTER_META[pr].name) + '">' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") + "</span></div>" +
-        (open ? '<div class="project-body">' + plateHtml + sourceHero(project, groups[project]) + cards + "</div>" : "") + "</section>";
+        (open ? '<div class="project-body">' + projectActionsHtml(project, groups[project]) + plateHtml + sourceHero(project, groups[project]) + cards + "</div>" : "") + "</section>";
+    });
+    var buckets = { overnight: [], quick: [], future: [] }, bucketMin = { overnight: 0, quick: 0, future: 0 };
+    order.forEach(function (project) {
+      var g = projectGroup(project, groups[project]);
+      buckets[g.id].push(project); bucketMin[g.id] += g.minutes;
+    });
+    var groupDefs = FG ? FG.GROUPS : [{ id: "quick", label: "Quick prints", hint: "" }];
+    list.innerHTML = groupDefs.map(function (g) {
+      var names = buckets[g.id] || [];
+      var openG = state.groupOpen[g.id] !== false;
+      return '<section class="file-group" data-file-group-section="' + g.id + '">' +
+        '<button type="button" class="file-group-head" data-file-group-toggle="' + g.id + '" aria-expanded="' + openG + '">' +
+        '<span aria-hidden="true">' + (openG ? "▾" : "▸") + '</span><b>' + esc(g.label) + '</b>' +
+        '<span class="file-group-meta">' + names.length + (bucketMin[g.id] ? " · " + esc(hours(bucketMin[g.id])) : "") +
+        (g.hint ? " · " + esc(g.hint) : "") + "</span></button>" +
+        (openG ? (names.length ? names.map(function (n) { return projectHtml[n]; }).join("")
+                               : '<p class="empty file-group-empty">Nothing here. Open a project and tap a group to move it.</p>') : "") +
+        "</section>";
     }).join("");
   }
   /* Projects with unfinished plates start open so the plate list is the first thing you see; tapping the header still toggles. */
@@ -1077,6 +1150,21 @@
       var qid = qExp.getAttribute("data-q-expand");
       state.qOpen[qid] = !state.qOpen[qid]; paint();
       return;
+    }
+    var topBtn = e.target.closest("[data-q-top]");
+    if (topBtn) { moveProjectToTop(topBtn.getAttribute("data-q-top")); return; }
+    var fgBtn = e.target.closest("[data-file-group]");
+    if (fgBtn) {
+      var fp = fgBtn.getAttribute("data-file-group-project");
+      if (fileGroups[fp] === fgBtn.getAttribute("data-file-group")) delete fileGroups[fp];
+      else fileGroups[fp] = fgBtn.getAttribute("data-file-group");
+      saveFileGroups(); paint(); return;
+    }
+    var fgToggle = e.target.closest("[data-file-group-toggle]");
+    if (fgToggle) {
+      var gid = fgToggle.getAttribute("data-file-group-toggle");
+      state.groupOpen[gid] = state.groupOpen[gid] === false ? true : false;
+      paint(); return;
     }
     var assign = e.target.closest("[data-q-assign]");
     if (assign) {

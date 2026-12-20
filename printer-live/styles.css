@@ -1498,3 +1498,23 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
 .uq-expanded{margin-top:6px}
 @media(max-width:360px){.uq-preview-head b{font-size:.7rem}.uq-chip{white-space:normal;text-align:right}}
 @media(min-width:900px){#queue-body{max-width:980px;margin:0 auto}.uq-list{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}}
+
+/* v39 Files groups + short/long-term queues */
+.file-group{margin:0 0 8px}
+.file-group-head{display:flex;width:100%;align-items:center;gap:6px;min-height:34px;padding:4px 8px;border:1px solid var(--cyan-dim);border-radius:4px;background:rgba(62,240,255,.07);color:var(--ink);text-align:left;cursor:pointer}
+.file-group-head b{font-size:.82rem;letter-spacing:.04em;text-transform:uppercase}
+.file-group-meta{margin-left:auto;font-size:.62rem;color:var(--muted);white-space:nowrap}
+.file-group-empty{margin:4px 2px;font-size:.7rem}
+.file-group .project-block{margin-top:3px}
+.project-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:5px 4px;border-bottom:1px solid var(--cyan-dim)}
+.project-actions .top-queue-btn{min-height:32px;padding:4px 10px;font-weight:800;background:var(--cyan);color:#001015;border-color:var(--cyan)}
+.project-actions .copy-btn{min-height:28px}
+.uq-horizon{margin-top:8px}
+.uq-horizon-head{display:flex;align-items:center;gap:6px;padding:3px 2px}
+.uq-horizon-head b{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.uq-horizon-head>span{font-size:.64rem;color:var(--muted)}
+.uq-sort{margin-left:auto;display:inline-flex;gap:3px}
+.uq-sort button{min-height:28px;padding:3px 9px;border-radius:3px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.06);color:#dffaff;font-weight:700;font-size:.68rem}
+.uq-sort button[aria-pressed="true"]{background:var(--cyan);color:#001015;border-color:var(--cyan)}
+@media(max-width:360px){.file-group-meta{white-space:normal;text-align:right}.uq-horizon-head{flex-wrap:wrap}}
+@media(min-width:900px){.file-group{max-width:980px;margin-left:auto;margin-right:auto}}

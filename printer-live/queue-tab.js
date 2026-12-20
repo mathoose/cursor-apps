@@ -1,4 +1,4 @@
-/* Queue tab v38: ONE queue total. Top = every queued item (online jobs,
+/* Queue tab v39: Files groups + short/long-term per printer, sort priority/time. v38: ONE queue total. Top = every queued item (online jobs,
    phone-only queue, Review Want, worked/approved ready files). Bambu P1P /
    U1 at bottom are assignment views of that same queue (Any in both).
    Tap = detail (what + when worked). Hold-drag = reorder, or drop on a
@@ -100,11 +100,11 @@
 (function () {
   "use strict";
   if (typeof document === "undefined" || typeof window === "undefined") return;
-  var U = window.PrinterUnifiedQueue, C = window.QueueColors;
+  var U = window.PrinterUnifiedQueue, C = window.QueueColors, G = window.PrinterQueueGroups;
   var URL = "https://ezdurvqypjrnwvnrcjor.supabase.co";
   var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
   var META_KEY = "printer-live-unified-queue-v1", P1P_KEY = "printer-live-p1p-loaded";
-  var meta = { order: [], assign: {}, removed: {}, doneToday: {}, synced: {}, baselineReady: null };
+  var meta = { order: [], assign: {}, removed: {}, doneToday: {}, synced: {}, baselineReady: null, horizon: {}, sort: {} };
   try { var _m = JSON.parse(localStorage.getItem(META_KEY) || "null"); if (_m && typeof _m === "object") meta = Object.assign(meta, _m); } catch (e) {}
   function saveMeta() { try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch (e) {} }
   var p1pHex = "#ffffff", note = "", expandedKey = "", expandedPrinter = "", reviewItems = null, syncing = {}, suppressClick = 0;
@@ -124,7 +124,7 @@
   function reviewState() { try { return JSON.parse(localStorage.getItem("printer-live-review-v1") || "null") || {}; } catch (e) { return {}; } }
   function loadReviewItems() {
     if (reviewItems) return; reviewItems = [];
-    fetch("review-data.json?v=38").then(function (r) { return r.json(); }).then(function (d) {
+    fetch("review-data.json?v=39").then(function (r) { return r.json(); }).then(function (d) {
       reviewItems = d && Array.isArray(d.items) ? d.items : []; paint();
     }).catch(function () {});
   }
@@ -224,6 +224,8 @@
       ["p1p","u1","any"].map(function (p) { return '<button type="button" data-uq-assign="' + p + '" data-uq-key="' + esc(it.key) + '" aria-pressed="' + (it.target === p) + '">' + p.toUpperCase() + "</button>"; }).join("") +
       '<button type="button" data-uq-printing="' + esc(it.key) + '">▶ Printing</button>' +
       '<button type="button" data-uq-printed="' + esc(it.key) + '">✓ Printed today</button>' +
+      '<button type="button" data-uq-horizon="short" data-uq-key="' + esc(it.key) + '">Short-term</button>' +
+      '<button type="button" data-uq-horizon="long" data-uq-key="' + esc(it.key) + '">Long-term</button>' +
       '<button type="button" data-uq-remove="' + esc(it.key) + '">✕ Remove</button></div></div>';
   }
   function rowHtml(it, i, listId) {
@@ -242,11 +244,42 @@
     var mine = U.forPrinter(list, printer);
     return '<section class="uq-preview" data-q-preview="' + printer + '" aria-label="' + esc(name) + ' queue preview">' +
       '<button type="button" class="uq-preview-head" data-uq-expand-printer="' + printer + '" aria-expanded="' + (expandedPrinter === printer) + '">' +
-      "<b>" + esc(name) + '</b><span>' + mine.length + " · Loaded " + swatches(loaded) + "</span></button>" +
+      "<b>" + esc(name) + '</b><span>' + mine.length + " · " +
+      (G ? (function(){var h=G.splitHorizon(mine, meta.horizon, printer); return h.short.length + "S/" + h.long.length + "L · ";})() : "") +
+      "Loaded " + swatches(loaded) + "</span></button>" +
       (mine.length ? mine.slice(0, 6).map(function (it, i) {
         return '<p class="uq-mini"><b>' + (i + 1) + "</b><span>" + esc(it.title) + "</span>" + (it.target === "any" ? "<em>Any</em>" : "") + "</p>";
       }).join("") + (mine.length > 6 ? '<p class="uq-mini more">+' + (mine.length - 6) + " more — tap to expand</p>" : "")
       : '<p class="qempty">Nothing assigned. Drag an item here.</p>') + "</section>";
+  }
+  function sortMode(printer, horizon) {
+    var m = meta.sort && meta.sort[printer + ":" + horizon];
+    return m === "time" ? "time" : "priority";
+  }
+  function horizonHtml(printer, horizon, label, items) {
+    var mode = sortMode(printer, horizon);
+    var shown = G ? G.sortItems(items, mode) : items;
+    var totalMin = items.reduce(function (n, it) { return n + (Number(it.minutes) || 0); }, 0);
+    return '<section class="uq-horizon" data-uq-horizon-section="' + horizon + '">' +
+      '<div class="uq-horizon-head"><b>' + label + '</b><span>' + items.length +
+      (totalMin ? " · " + Math.round(totalMin / 6) / 10 + "h" : "") + '</span>' +
+      '<span class="uq-sort" role="group" aria-label="Sort ' + label + '">' +
+      ["priority", "time"].map(function (m) {
+        return '<button type="button" data-uq-sort="' + printer + ":" + horizon + ":" + m +
+          '" aria-pressed="' + (mode === m) + '">' + (m === "priority" ? "Priority" : "Time") + "</button>";
+      }).join("") + "</span></div>" +
+      '<div class="uq-list" data-uq-listbox="' + printer + "-" + horizon + '">' +
+      (shown.length ? shown.map(function (it, i) { return rowHtml(it, i, printer); }).join("")
+                    : '<p class="qempty">Nothing ' + label.toLowerCase() + ". Tap an item above → " + label + ".</p>") +
+      "</div></section>";
+  }
+  function expandedHtml(printer, expanded) {
+    var split = G ? G.splitHorizon(expanded, meta.horizon, printer) : { short: expanded, long: [] };
+    return '<section class="uq-expanded"><h2>' + esc(printer === "p1p" ? "Bambu P1P" : "Snapmaker U1") + " queue · " + expanded.length + "</h2>" +
+      (printer === "p1p" ? '<label class="qpick">Set loaded color <input id="q-p1p-color" type="color" value="' + esc(p1pHex) + '" aria-label="P1P loaded color"></label>' : "") +
+      horizonHtml(printer, "short", "Short-term", split.short) +
+      horizonHtml(printer, "long", "Long-term", split.long) +
+      "</section>";
   }
   function paint() {
     var root = document.getElementById("queue-body");
@@ -264,11 +297,7 @@
         '<div class="uq-split">' +
           previewHtml("p1p", (window.PrinterFormat && PrinterFormat.printerName("p1p")) || "Bambu P1P", list, p1pLoaded()) +
           previewHtml("u1", (window.PrinterFormat && PrinterFormat.printerName("u1")) || "Snapmaker U1", list, u1Loaded()) + "</div>" +
-        (expandedPrinter ? '<section class="uq-expanded"><h2>' + esc(expandedPrinter === "p1p" ? "Bambu P1P" : "Snapmaker U1") + " queue · " + expanded.length + "</h2>" +
-          (expandedPrinter === "p1p" ? '<label class="qpick">Set loaded color <input id="q-p1p-color" type="color" value="' + esc(p1pHex) + '" aria-label="P1P loaded color"></label>' : "") +
-          '<div class="uq-list" data-uq-listbox="' + expandedPrinter + '">' +
-          (expanded.length ? expanded.map(function (it, i) { return rowHtml(it, i, expandedPrinter); }).join("") : '<p class="qempty">Nothing for this printer.</p>') +
-          "</div></section>" : "") +
+        (expandedPrinter ? expandedHtml(expandedPrinter, expanded) : "") +
         (note ? '<p class="qmeta">' + esc(note) + "</p>" : "");
       root.scrollTop = scroll;
     } catch (err) {
@@ -296,6 +325,18 @@
     if (!root || !root.contains(e.target)) return;
     var exp = e.target.closest("[data-uq-expand-printer]");
     if (exp) { var p = exp.getAttribute("data-uq-expand-printer"); expandedPrinter = expandedPrinter === p ? "" : p; paint(); return; }
+    var srt = e.target.closest("[data-uq-sort]");
+    if (srt) { var parts = srt.getAttribute("data-uq-sort").split(":");
+      if (!meta.sort || typeof meta.sort !== "object") meta.sort = {};
+      meta.sort[parts[0] + ":" + parts[1]] = parts[2]; saveMeta(); paint(); return; }
+    var hor = e.target.closest("[data-uq-horizon]");
+    if (hor) { var hk = hor.getAttribute("data-uq-key"), hv = hor.getAttribute("data-uq-horizon");
+      if (!meta.horizon || typeof meta.horizon !== "object") meta.horizon = {};
+      var hit = byKey(hk);
+      var printers = expandedPrinter ? [expandedPrinter]
+        : (hit && (hit.target === "p1p" || hit.target === "u1") ? [hit.target] : ["p1p", "u1"]);
+      printers.forEach(function (pr) { meta.horizon[pr + ":" + hk] = hv; });
+      saveMeta(); note = "Moved to " + hv + "-term queue."; paint(); return; }
     var asg = e.target.closest("[data-uq-assign]");
     if (asg) { var it1 = byKey(asg.getAttribute("data-uq-key")); if (it1) assign(it1, asg.getAttribute("data-uq-assign")); return; }
     var rem = e.target.closest("[data-uq-remove]"); if (rem) { var it2 = byKey(rem.getAttribute("data-uq-remove")); if (it2) removeItem(it2); return; }

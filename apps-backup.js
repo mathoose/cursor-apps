@@ -553,7 +553,8 @@
         var reviewRaw = readKey("printer-live-review-v1");
         var unifiedRaw = readKey("printer-live-unified-queue-v1");
         var queueRaw = readKey("printer-live-queue-v1");
-        if (!raw && !reviewRaw && !unifiedRaw && !queueRaw) return null;
+        var fileGroupsRaw = readKey("printer-file-groups-v1");
+        if (!raw && !reviewRaw && !unifiedRaw && !queueRaw && !fileGroupsRaw) return null;
         try {
           var p = raw ? JSON.parse(raw) : {};
           var out = { version: 1, activeId: p.activeId || (Array.isArray(p.drawers) && p.drawers[0] && p.drawers[0].id) || "",
@@ -561,6 +562,7 @@
           if (reviewRaw) out.review = JSON.parse(reviewRaw);
           if (unifiedRaw) out.unifiedQueue = JSON.parse(unifiedRaw);
           if (queueRaw) out.localQueue = JSON.parse(queueRaw);
+          if (fileGroupsRaw) out.fileGroups = JSON.parse(fileGroupsRaw);
           return out;
         } catch (e) {
           return null;
@@ -577,6 +579,7 @@
         if (slice.review) ok = writeKey("printer-live-review-v1", JSON.stringify(slice.review)) && ok;
         if (slice.unifiedQueue) ok = writeKey("printer-live-unified-queue-v1", JSON.stringify(slice.unifiedQueue)) && ok;
         if (slice.localQueue) ok = writeKey("printer-live-queue-v1", JSON.stringify(slice.localQueue)) && ok;
+        if (slice.fileGroups) ok = writeKey("printer-file-groups-v1", JSON.stringify(slice.fileGroups)) && ok;
         return ok;
       },
       isLegacy: function (obj) {
@@ -596,7 +599,7 @@
         var drawers = Object.keys(map).map(function (id) { return map[id]; });
         return { version: 1, activeId: incoming.activeId || existing.activeId, drawers: drawers,
           review: incoming.review || existing.review, unifiedQueue: incoming.unifiedQueue || existing.unifiedQueue,
-          localQueue: incoming.localQueue || existing.localQueue };
+          localQueue: incoming.localQueue || existing.localQueue, fileGroups: incoming.fileGroups || existing.fileGroups };
       },
     },
     "democracy-now": {
