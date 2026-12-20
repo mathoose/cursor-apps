@@ -2402,6 +2402,7 @@ body.on-map:has(.screen-map.here-open) .app-version-footer { display: none; }
 .home-search{margin:0 0 5px}
 .home-search input{padding:7px 9px;border-radius:8px}
 .slide-these{padding:6px;margin:4px 0;font-size:14px;border-radius:7px}
+.slide-split{display:flex;gap:4px}.slide-split .slide-these{flex:1 1 0;min-width:0;width:auto;font-size:13px;padding:7px 2px;white-space:nowrap;overflow:hidden}.slide-split .slide-all{background:#4c1d95}.slide-split .slide-these:disabled{opacity:.45}
 .home-view-toggle{margin-bottom:6px;padding:2px;border-radius:7px}
 .home-view-toggle button{min-height:30px;padding:4px 8px;border-radius:5px}
 #screen-home.is-searching .home-scroll-map{display:none}

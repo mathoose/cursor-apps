@@ -2356,6 +2356,9 @@
   var homeView = 'maplist';
   var homeSliderIdx = 0;
   var homeListAll = [];
+  var homeMapList = [];
+  var homeSlideMode = 'all';
+  function homeSliderList(){ return homeSlideMode === 'map' ? homeMapList : homeListAll; }
 
   function syncHomeChips() {
     document.querySelectorAll('#home-filters [data-home-filter]').forEach(function (b) {
@@ -2453,7 +2456,9 @@
     var quickLabels = { brunch: 'Brunch', savory: 'Savory', sweet: 'Sweet', sitdown: 'Sit down', takeout: 'Take out' };
     selNames = selNames.concat(Object.keys(quickLabels).filter(function(k){return homeQuick[k];}).map(function(k){return quickLabels[k];}));
     if ($('home-sub')) $('home-sub').textContent = (searchMode === 'all' ? 'Search all places' : (searchMode === 'map' ? "On map" + (selNames.concat(hoodNames).length ? ' · ' + selNames.concat(hoodNames).join(' · ') : '') : (selNames.concat(hoodNames).join(' · ') || 'All places'))) + ' · ' + list.length;
-    if ($('home-slide-these')) $('home-slide-these').textContent = '🃏 Slide these ' + list.length;
+    homeMapList = list.filter(onHomeMap);
+    if ($('home-slide-map')) { $('home-slide-map').textContent = "🃏 Slide what's on map " + homeMapList.length; $('home-slide-map').disabled = !homeMapList.length; }
+    if ($('home-slide-all')) { $('home-slide-all').textContent = '🃏 Slide all ' + list.length; $('home-slide-all').disabled = !list.length; }
     buildHomeHoods();
     var shown = list.slice(0, 60);
     var lead = $('home-lead');
@@ -2475,6 +2480,8 @@
     var box = $('home-list');
     if (!box) return;
     drawHomeScrollMap(shown);
+    homeMapList = list.filter(onHomeMap);
+    if ($('home-slide-map')) { $('home-slide-map').textContent = "🃏 Slide what's on map " + homeMapList.length; $('home-slide-map').disabled = !homeMapList.length; }
     if (!shown.length) {
       box.innerHTML = '<p class="empty-state">' +
         (searchMode === 'map' ? 'Nothing on this part of the map matches — pan/zoom, or search all places.' : (searchMode === 'all' ? 'No places match that search.' : (homeSel.near && !homeFix ? 'Allow location to see a 20 minute walk.' : 'Nothing in this list.'))) +
@@ -2598,9 +2605,9 @@
   function renderHomeSlider() {
     var card = $('home-slider-card');
     if (!card) return;
-    var list = homeListAll;
+    var list = homeSliderList();
     if (!list.length) {
-      card.innerHTML = '<p class="empty-state">Nothing matches those filters.</p>';
+      card.innerHTML = '<p class="empty-state">' + (homeSlideMode === 'map' ? 'Nothing in view of the map — pan/zoom or Slide all.' : 'Nothing matches those filters.') + '</p>';
       $('home-slider-count').textContent = '0 of 0';
       return;
     }
@@ -2666,8 +2673,6 @@
       PhillyWalkMap.ensurePinPane(homeScrollMap);
       homeScrollLayer = L.layerGroup().addTo(homeScrollMap);
       homeScrollMap.on('moveend', function () {
-        var q = (($('home-search-map') && $('home-search-map').value) || '').trim();
-        if (!q) return;
         var b = homeMapBounds(); if (!b) return;
         var key = b.toBBoxString();
         if (key === homeScrollMap._lastSearchBounds) return;
@@ -4537,7 +4542,8 @@
       btn.classList.toggle('active', !!homeHoods[h]); btn.setAttribute('aria-pressed', homeHoods[h] ? 'true' : 'false');
       homeSliderIdx = 0; renderHomeList();
     });
-    $('home-slide-these').addEventListener('click', function () { homeSliderIdx = 0; setHomeView('slider'); });
+    $('home-slide-map').addEventListener('click', function () { homeSlideMode = 'map'; homeSliderIdx = 0; setHomeView('slider'); });
+    $('home-slide-all').addEventListener('click', function () { homeSlideMode = 'all'; homeSliderIdx = 0; setHomeView('slider'); });
     $('home-search-map').addEventListener('input', function () { if (this.value) $('home-search-all').value = ''; homeSliderIdx = 0; renderHomeList(); });
     $('home-search-all').addEventListener('input', function () { if (this.value) $('home-search-map').value = ''; homeSliderIdx = 0; renderHomeList(); });
     $('home-quick').addEventListener('click', function (e) {
@@ -4566,14 +4572,14 @@
       if (homeTouchX == null) return;
       var dx = e.changedTouches[0].clientX - homeTouchX;
       homeTouchX = null;
-      if (dx < -50) homeSliderIdx = Math.min(homeListAll.length - 1, homeSliderIdx + 1);
+      if (dx < -50) homeSliderIdx = Math.min(homeSliderList().length - 1, homeSliderIdx + 1);
       else if (dx > 50) homeSliderIdx = Math.max(0, homeSliderIdx - 1);
       else return;
       homeSwipeAt = Date.now();
       renderHomeSlider();
     }, { passive: true });
     $('home-slider-card').addEventListener('click', function (e) {
-      var p = homeListAll[homeSliderIdx];
+      var p = homeSliderList()[homeSliderIdx];
       if (!p) return;
       var nearBtn = e.target.closest('[data-near-key]');
       if (nearBtn) { handleNearPress(p, placeByPersonalKey(nearBtn.getAttribute('data-near-key'))); return; }

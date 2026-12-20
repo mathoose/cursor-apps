@@ -11,7 +11,7 @@ function filt(places,sel,hoods,open,hh){return places.filter(p=>{
 const P=[{name:'A',kinds:{coffee:1},hood:'Rittenhouse'},{name:'B',kinds:{coffee:1},hood:'Old City'},{name:'C',kinds:{drinks:1},hood:'Old City'},{name:'D',kinds:{drinks:1},hood:'Center City'},{name:'E',kinds:{drinks:1},hood:'Rittenhouse'}];
 assert.deepStrictEqual(filt(P,{coffee:1,open:1},['Rittenhouse'],p=>p.name==='A',()=>false).map(p=>p.name),['A']);
 assert.deepStrictEqual(filt(P,{hhnow:1},['Old City','Center City','Rittenhouse'],()=>true,p=>['C','D'].includes(p.name)).map(p=>p.name),['C','D']);
-assert(html.includes('id="home-hoods"')&&html.includes('id="home-slide-these"'));
-assert(js.includes("Slide these ' + list.length")&&js.includes("setHomeView('slider')"));
+assert(html.includes('id="home-hoods"')&&html.includes('id="home-slide-all"'));
+assert(js.includes("Slide all ' + list.length")&&js.includes("setHomeView('slider')"));
 assert(js.includes('data-home-hood')&&js.includes('homeHoods'));
 console.log('filter-slider-test ok');

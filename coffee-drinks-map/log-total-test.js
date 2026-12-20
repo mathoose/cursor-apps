@@ -30,5 +30,5 @@ assert(/\.chip-row \{\s*display: flex;\s*gap: 4px;/s.test(css),'tight chip gap')
 const labels=['No charge','Unknown','+$0.50','+$0.75','+$1.00','+$1.50'];
 const widths=labels.map(s=>s.length*7.5+16);
 assert(Math.max(...widths)<=272,'single cost button fits 320');
-assert(html.includes('coffee-drinks-map-v64')&&js.includes('BRUNCH_RE'));
+assert(html.includes('coffee-drinks-map-v65')&&js.includes('BRUNCH_RE'));
 console.log('log-total-test ok');
