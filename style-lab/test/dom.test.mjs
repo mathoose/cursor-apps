@@ -30,6 +30,8 @@ class El {
   getAttribute(k) { return this.attrs[k]; }
   addEventListener(t, fn) { (this.listeners[t] ||= []).push(fn); }
   click() { (this.listeners.click || []).forEach(fn => fn({ target: this, preventDefault() {} })); }
+  select() {}
+  removeChild(c) { this.children = this.children.filter(x => x !== c); if (c) c.parent = null; }
   querySelector(sel) { return queryAll(this, sel)[0] || null; }
   querySelectorAll(sel) { return queryAll(this, sel); }
 }
@@ -79,7 +81,7 @@ for (const [key, val] of [['edgePad', 4], ['rowGap', 3], ['fontSize', 14], ['hea
   const input = mk('input'); input.dataset.slider = key; input.value = val;
   const out = mk('output'); out.dataset.sliderOut = key;
 }
-mk('button', 'copyBtn'); mk('p', 'copyStatus');
+mk('button', 'copyBtn'); mk('button', 'exportSpecBtn'); mk('p', 'copyStatus');
 // v19-era elements (removed in v20) so the same harness can run the old build
 mk('div', 'bubbleRows'); mk('ul', 'sampleList');
 const sampleEl = mk('div', 'sample'); mk('button', null, 'sample-btn', sampleEl);
@@ -280,3 +282,15 @@ assert.ok(listHtml.includes('My comments · 13 · 6 ♥'), 'all 13 comments, 6 h
 assert.ok((listHtml.match(/changed — awaiting/g) || []).length >= 7, 'changed awaiting status rows');
 assert.ok(listHtml.includes('habits:bento') && listHtml.includes('dates:slider') && listHtml.includes('grocery:chart'), 'cleared comments still listed');
 console.log('style-lab v26 revisions screenshot-state ok');
+
+// v27: STYLE-SPEC.md markdown from live state (legacy comments + tokens)
+const specApi = sandbox.__styleSpec;
+assert.ok(specApi && typeof specApi.markdown === 'function', '__styleSpec exposed');
+const md = specApi.markdown();
+for (const r of ['# Style Lab spec', '## Active style', '## Locked principles', 'Minimal empty space', 'No round bubbles', '## Theme tokens', '### Colors', '| paper |', '### Radii', '### Typography', '### Spacing / density', '### Plot settings', '## Favorites and comments', '♥']) assert.ok(md.includes(r), 'markdown ' + r);
+assert.ok(md.includes('jot:categories') && md.includes('Very nice, tight'), 'markdown includes live comment');
+assert.ok(md.includes('dates:rows') && md.includes('♥'), 'markdown includes hearts');
+assert.ok(byId.exportSpecBtn, 'export button in DOM harness');
+byId.exportSpecBtn.click();
+assert.ok(String(byId.copyStatus.textContent || '').length > 0, 'export sets status: ' + byId.copyStatus.textContent);
+console.log('style-lab v27 STYLE-SPEC.md export ok');

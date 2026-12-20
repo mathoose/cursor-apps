@@ -649,6 +649,11 @@ main {
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
 }
+.read-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px;
+}
 .copy {
   margin-top: 12px;
   min-height: var(--tap);
@@ -657,6 +662,14 @@ main {
   background: var(--lab-ink);
   color: #fffaf6;
   font-weight: 700;
+}
+.read-actions .copy {
+  margin-top: 0;
+  width: 100%;
+  min-width: 0;
+  padding: 4px 6px;
+  line-height: 1.15;
+  white-space: normal;
 }
 .copy:active { transform: scale(0.98); }
 .status {
@@ -1770,6 +1783,7 @@ body.changes-open .sidebar{grid-column:2;grid-row:1/span 2;position:static;width
 .sidebar .look{min-height:30px;padding:0 7px;border-radius:4px;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sidebar .look-x{width:30px;min-height:30px;border-radius:4px;font-size:.9rem}
 .sidebar .copy{min-height:30px;padding:0 8px;border-radius:4px;font-size:.82rem}
+.sidebar .read-actions .copy{min-height:30px;padding:3px 5px;font-size:.72rem;border-radius:4px}
 .sidebar .sentence,.sidebar .shift,.sidebar .tokens{font-size:.74rem;margin:2px 0}
 
 /* v18: rich app mocks, comments, one save, locked principles */
@@ -1866,6 +1880,7 @@ body.changes-open .sidebar{grid-column:2;grid-row:1/span 2;position:static;width
 .starter-dot{width:22px;height:6px;border-radius:2px;border:1px solid var(--lab-line);background:#fff;padding:0}
 .starter-dot.is-on{background:var(--lab-ink)}
 .sidebar .read .copy{width:100%}
+.sidebar .read-actions{gap:3px}
 
 /* v20: no Always banner/APPS heading, original plot + bento, visible starters/colors, spacing sliders */
 .top{padding-right:118px}
