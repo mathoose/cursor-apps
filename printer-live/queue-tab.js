@@ -1,4 +1,4 @@
-/* Queue tab v39: Files groups + short/long-term per printer, sort priority/time. v38: ONE queue total. Top = every queued item (online jobs,
+/* Queue tab v40: Joint queue (all in one, #joint + P1P/U1 #) and per-printer Project/Short/Long queues. v39: Files groups + short/long-term per printer, sort priority/time. v38: ONE queue total. Top = every queued item (online jobs,
    phone-only queue, Review Want, worked/approved ready files). Bambu P1P /
    U1 at bottom are assignment views of that same queue (Any in both).
    Tap = detail (what + when worked). Hold-drag = reorder, or drop on a
@@ -124,7 +124,7 @@
   function reviewState() { try { return JSON.parse(localStorage.getItem("printer-live-review-v1") || "null") || {}; } catch (e) { return {}; } }
   function loadReviewItems() {
     if (reviewItems) return; reviewItems = [];
-    fetch("review-data.json?v=39").then(function (r) { return r.json(); }).then(function (d) {
+    fetch("review-data.json?v=40").then(function (r) { return r.json(); }).then(function (d) {
       reviewItems = d && Array.isArray(d.items) ? d.items : []; paint();
     }).catch(function () {});
   }
@@ -224,17 +224,22 @@
       ["p1p","u1","any"].map(function (p) { return '<button type="button" data-uq-assign="' + p + '" data-uq-key="' + esc(it.key) + '" aria-pressed="' + (it.target === p) + '">' + p.toUpperCase() + "</button>"; }).join("") +
       '<button type="button" data-uq-printing="' + esc(it.key) + '">▶ Printing</button>' +
       '<button type="button" data-uq-printed="' + esc(it.key) + '">✓ Printed today</button>' +
+      '<button type="button" data-uq-horizon="project" data-uq-key="' + esc(it.key) + '">Project queue</button>' +
       '<button type="button" data-uq-horizon="short" data-uq-key="' + esc(it.key) + '">Short-term</button>' +
       '<button type="button" data-uq-horizon="long" data-uq-key="' + esc(it.key) + '">Long-term</button>' +
       '<button type="button" data-uq-remove="' + esc(it.key) + '">✕ Remove</button></div></div>';
   }
-  function rowHtml(it, i, listId) {
+  function rowHtml(it, i, listId, pos) {
     var open = expandedKey === it.key;
-    var metaLine = [it.sources.join(" + "), it.target.toUpperCase(), it.minutes ? Math.round(it.minutes) + "m" : "",
+    var jointLine = pos ? ["Joint #" + pos.joint,
+      pos.p1p ? "P1P #" + pos.p1p + (pos.bucket.p1p ? " " + pos.bucket.p1p : "") : "",
+      pos.u1 ? "U1 #" + pos.u1 + (pos.bucket.u1 ? " " + pos.bucket.u1 : "") : ""].filter(Boolean).join(" · ") : "";
+    var metaLine = [jointLine, it.sources.join(" + "), it.target.toUpperCase(), it.project || "",
+      it.minutes ? Math.round(it.minutes) + "m" : "",
       it.grams ? Math.round(it.grams) + "g" : "", it.workedAt ? when(it.workedAt) : ""].filter(Boolean).join(" · ");
     return '<article class="qrow uq-row' + (open ? " open" : "") + '" data-uq-row="' + esc(it.key) + '" data-uq-list="' + listId + '">' +
       '<button type="button" class="live-q-handle qhandle" data-uq-handle="' + esc(it.key) + '" aria-label="Hold and drag to reorder or assign" title="Hold-drag: reorder, or drop on Bambu/U1 below">⠿</button>' +
-      '<div class="qthumbwrap">' + thumb(it) + '</div><div class="qcopy"><h3><span class="uq-pos">' + (i + 1) + "</span> " + esc(it.title) + "</h3>" +
+      '<div class="qthumbwrap">' + thumb(it) + '</div><div class="qcopy"><h3><span class="uq-pos">#' + (i + 1) + "</span> " + esc(it.title) + "</h3>" +
       '<p class="qmeta">' + esc(metaLine) + "</p></div>" +
       '<span class="qbtns"><button type="button" class="live-q-btn ghost" data-uq-up="' + esc(it.key) + '" aria-label="Move up">↑</button>' +
       '<button type="button" class="live-q-btn ghost" data-uq-down="' + esc(it.key) + '" aria-label="Move down">↓</button></span>' +
@@ -245,10 +250,12 @@
     return '<section class="uq-preview" data-q-preview="' + printer + '" aria-label="' + esc(name) + ' queue preview">' +
       '<button type="button" class="uq-preview-head" data-uq-expand-printer="' + printer + '" aria-expanded="' + (expandedPrinter === printer) + '">' +
       "<b>" + esc(name) + '</b><span>' + mine.length + " · " +
-      (G ? (function(){var h=G.splitHorizon(mine, meta.horizon, printer); return h.short.length + "S/" + h.long.length + "L · ";})() : "") +
+      (G ? (function(){var h=G.splitHorizon(mine, meta.horizon, printer); return h.project.length + "P/" + h.short.length + "S/" + h.long.length + "L · ";})() : "") +
       "Loaded " + swatches(loaded) + "</span></button>" +
       (mine.length ? mine.slice(0, 6).map(function (it, i) {
-        return '<p class="uq-mini"><b>' + (i + 1) + "</b><span>" + esc(it.title) + "</span>" + (it.target === "any" ? "<em>Any</em>" : "") + "</p>";
+        var bk = G ? G.bucketOf(mine, meta.horizon, printer, it.key) : "";
+        return '<p class="uq-mini"><b>#' + (i + 1) + "</b><span>" + esc(it.title) + "</span><em>" +
+          (bk ? bk.charAt(0).toUpperCase() : "") + (it.target === "any" ? " Any" : "") + "</em></p>";
       }).join("") + (mine.length > 6 ? '<p class="uq-mini more">+' + (mine.length - 6) + " more — tap to expand</p>" : "")
       : '<p class="qempty">Nothing assigned. Drag an item here.</p>') + "</section>";
   }
@@ -256,7 +263,7 @@
     var m = meta.sort && meta.sort[printer + ":" + horizon];
     return m === "time" ? "time" : "priority";
   }
-  function horizonHtml(printer, horizon, label, items) {
+  function horizonHtml(printer, horizon, label, items, positions) {
     var mode = sortMode(printer, horizon);
     var shown = G ? G.sortItems(items, mode) : items;
     var totalMin = items.reduce(function (n, it) { return n + (Number(it.minutes) || 0); }, 0);
@@ -269,16 +276,23 @@
           '" aria-pressed="' + (mode === m) + '">' + (m === "priority" ? "Priority" : "Time") + "</button>";
       }).join("") + "</span></div>" +
       '<div class="uq-list" data-uq-listbox="' + printer + "-" + horizon + '">' +
-      (shown.length ? shown.map(function (it, i) { return rowHtml(it, i, printer); }).join("")
-                    : '<p class="qempty">Nothing ' + label.toLowerCase() + ". Tap an item above → " + label + ".</p>") +
+      (shown.length ? shown.map(function (it, i) {
+          var head = "";
+          if (horizon === "project" && mode === "priority" && it.project &&
+              (i === 0 || shown[i - 1].project !== it.project))
+            head = '<p class="uq-project-head">' + esc(it.project) + "</p>";
+          return head + rowHtml(it, i, printer, positions && positions[it.key]);
+        }).join("")
+                    : '<p class="qempty">Nothing in ' + label.toLowerCase() + ". Tap an item → " + label + ".</p>") +
       "</div></section>";
   }
-  function expandedHtml(printer, expanded) {
-    var split = G ? G.splitHorizon(expanded, meta.horizon, printer) : { short: expanded, long: [] };
+  function expandedHtml(printer, expanded, positions) {
+    var split = G ? G.splitBuckets(expanded, meta.horizon, printer) : { project: [], short: expanded, long: [] };
     return '<section class="uq-expanded"><h2>' + esc(printer === "p1p" ? "Bambu P1P" : "Snapmaker U1") + " queue · " + expanded.length + "</h2>" +
       (printer === "p1p" ? '<label class="qpick">Set loaded color <input id="q-p1p-color" type="color" value="' + esc(p1pHex) + '" aria-label="P1P loaded color"></label>' : "") +
-      horizonHtml(printer, "short", "Short-term", split.short) +
-      horizonHtml(printer, "long", "Long-term", split.long) +
+      horizonHtml(printer, "project", "Project queue", split.project, positions) +
+      horizonHtml(printer, "short", "Short-term", split.short, positions) +
+      horizonHtml(printer, "long", "Long-term", split.long, positions) +
       "</section>";
   }
   function paint() {
@@ -289,15 +303,20 @@
       var list = items(); autoSync(list);
       var online = ready().online && ready().online();
       var expanded = expandedPrinter ? U.forPrinter(list, expandedPrinter) : [];
+      var positions = G ? G.jointPositions(list, meta.horizon) : {};
       root.innerHTML =
-        '<div class="uq-top"><h2>Queue · ' + list.length + '</h2><span class="uq-chip">' + (online ? "🌐 one online queue" : "phone queue — grokbot can't see it yet") + "</span></div>" +
-        '<p class="uq-hint">One queue: Review Want + Queue P1P/U1/Any + worked files. Tap an item for what/when. Hold-drag to reorder or drop on Bambu/U1.</p>' +
+        '<div class="uq-top"><h2>Joint queue · ' + list.length + '</h2><span class="uq-chip">' + (online ? "🌐 one online queue" : "phone queue — grokbot can't see it yet") + "</span></div>" +
+        '<div class="uq-views" role="group" aria-label="Queue view">' +
+          [["", "Joint queue"], ["p1p", "Bambu P1P"], ["u1", "Snapmaker U1"]].map(function (v) {
+            return '<button type="button" data-uq-expand-printer="' + v[0] + '" aria-pressed="' +
+              (expandedPrinter === v[0]) + '">' + v[1] + "</button>"; }).join("") + "</div>" +
+        '<p class="uq-hint">One joint queue: every item with its Joint # and P1P/U1 # + Project/Short/Long bucket. Any prints on either. Tap a printer for its Project, Short-term and Long-term queues. Hold-drag to reorder or drop on Bambu/U1.</p>' +
         '<div class="uq-list" data-uq-listbox="all">' +
-        (list.length ? list.map(function (it, i) { return rowHtml(it, i, "all"); }).join("") : '<p class="qempty">Queue empty. Want a Review card or approve a worked file and it lands here.</p>') + "</div>" +
+        (list.length ? list.map(function (it, i) { return rowHtml(it, i, "all", positions[it.key]); }).join("") : '<p class="qempty">Queue empty. Want a Review card or approve a worked file and it lands here.</p>') + "</div>" +
         '<div class="uq-split">' +
           previewHtml("p1p", (window.PrinterFormat && PrinterFormat.printerName("p1p")) || "Bambu P1P", list, p1pLoaded()) +
           previewHtml("u1", (window.PrinterFormat && PrinterFormat.printerName("u1")) || "Snapmaker U1", list, u1Loaded()) + "</div>" +
-        (expandedPrinter ? expandedHtml(expandedPrinter, expanded) : "") +
+        (expandedPrinter ? expandedHtml(expandedPrinter, expanded, positions) : "") +
         (note ? '<p class="qmeta">' + esc(note) + "</p>" : "");
       root.scrollTop = scroll;
     } catch (err) {
@@ -336,7 +355,7 @@
       var printers = expandedPrinter ? [expandedPrinter]
         : (hit && (hit.target === "p1p" || hit.target === "u1") ? [hit.target] : ["p1p", "u1"]);
       printers.forEach(function (pr) { meta.horizon[pr + ":" + hk] = hv; });
-      saveMeta(); note = "Moved to " + hv + "-term queue."; paint(); return; }
+      saveMeta(); note = "Moved to " + (hv === "project" ? "Project queue" : hv + "-term queue") + "."; paint(); return; }
     var asg = e.target.closest("[data-uq-assign]");
     if (asg) { var it1 = byKey(asg.getAttribute("data-uq-key")); if (it1) assign(it1, asg.getAttribute("data-uq-assign")); return; }
     var rem = e.target.closest("[data-uq-remove]"); if (rem) { var it2 = byKey(rem.getAttribute("data-uq-remove")); if (it2) removeItem(it2); return; }

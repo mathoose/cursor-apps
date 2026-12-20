@@ -1518,3 +1518,13 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
 .uq-sort button[aria-pressed="true"]{background:var(--cyan);color:#001015;border-color:var(--cyan)}
 @media(max-width:360px){.file-group-meta{white-space:normal;text-align:right}.uq-horizon-head{flex-wrap:wrap}}
 @media(min-width:900px){.file-group{max-width:980px;margin-left:auto;margin-right:auto}}
+
+/* v40 Joint queue + per-printer Project/Short/Long queues */
+.uq-views{display:flex;gap:3px;margin:2px 0 4px}
+.uq-views button{flex:1;min-height:30px;padding:3px 4px;border-radius:3px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.06);color:#dffaff;font-weight:800;font-size:.7rem;white-space:nowrap}
+.uq-views button[aria-pressed="true"]{background:var(--cyan);color:#001015;border-color:var(--cyan)}
+.uq-project-head{margin:6px 2px 2px;font-size:.68rem;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:var(--cyan)}
+.uq-horizon[data-uq-horizon-section="project"]{border-left:3px solid var(--cyan);padding-left:4px}
+.uq-horizon[data-uq-horizon-section="short"]{border-left:3px solid var(--ok,#3ddc84);padding-left:4px}
+.uq-horizon[data-uq-horizon-section="long"]{border-left:3px solid var(--muted);padding-left:4px}
+@media(max-width:360px){.uq-views button{font-size:.64rem;padding:3px 2px}}

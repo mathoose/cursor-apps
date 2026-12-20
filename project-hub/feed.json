@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-20",
+   "title": "Printer Live v40: Joint queue + Project/Short/Long per printer",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "3d-print",
+    "printer-live"
+   ],
+   "status": "v40",
+   "summary": "Queue is a Joint queue view: all items in one list with Joint # plus P1P/U1 # and bucket (Any in both). Each printer expands to Project queue (worked/project files, grouped by project), Short-term and Long-term queues, each Priority|Time sortable; tap an item to move it between Project/Short/Long per printer.",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "icon": "svg:printer-live"
+  },
+  {
+   "date": "2026-12-20",
    "title": "Coffee & Drinks v65: split Slide \u2014 what's on map | all",
    "project": "coffee-drinks-map",
    "tags": [
