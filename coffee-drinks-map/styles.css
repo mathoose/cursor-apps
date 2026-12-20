@@ -2386,3 +2386,25 @@ body.on-map:has(.screen-map.here-open) .app-version-footer { display: none; }
 
 .slide-these{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:0;background:#7c3aed;color:#fff;font-weight:700;font-size:16px}
 #home-hoods{max-height:76px;overflow-y:auto}
+
+/* v63: tags much much tighter everywhere; search keeps list visible */
+.chip-row{gap:3px}
+.chip{min-height:22px;padding:0 6px;border-radius:5px;font-size:.72rem;line-height:1.15}
+.filter-chips{gap:3px;padding:0 6px 3px}
+.filter-chips .chip{min-height:22px;padding:0 6px;font-size:.72rem}
+.tag-row,.pill-row{gap:2px}
+.tag{font-size:.58rem;padding:1px 4px;border-radius:4px;letter-spacing:.03em}
+.pill{font-size:.66rem;padding:1px 4px;border-radius:4px}
+.card-mark{font-size:.62rem;padding:1px 5px;border-radius:4px}
+.page-body .chip-row{margin-bottom:4px}
+#home-quick{margin-bottom:4px}
+#home-hoods{max-height:50px;overflow-y:auto}
+.home-search{margin:0 0 5px}
+.home-search input{padding:7px 9px;border-radius:8px}
+.slide-these{padding:6px;margin:4px 0;font-size:14px;border-radius:7px}
+.home-view-toggle{margin-bottom:6px;padding:2px;border-radius:7px}
+.home-view-toggle button{min-height:30px;padding:4px 8px;border-radius:5px}
+#screen-home.is-searching .home-scroll-map{display:none}
+#screen-home.is-searching #home-hoods{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-height:26px}
+#screen-home.is-searching .find-launch,#screen-home.is-searching .home-lead{display:none}
+#screen-home.is-searching .page-body{padding-top:6px}

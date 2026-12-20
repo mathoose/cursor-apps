@@ -1,4 +1,4 @@
-/* coffee-drinks-map v62 · Dec 20, 2026 */
+/* coffee-drinks-map v63 · Dec 20, 2026 */
 (function () {
   'use strict';
 
@@ -928,12 +928,14 @@
   }
   var SWEET_RE = /donut|bakery|pastr|ice cream|gelato|water ice|dessert|cake|chocolate|bubble tea|boba|cookie|candy|froyo|sweet/;
   var TAKEOUT_RE = /pizza|sandwich|hoagie|deli|burger|cheesesteak|taco|taqueria|bakery|donut|bagel|coffee|bubble tea|boba|fried chicken|pretzel|ice cream|water ice|pho|takeout|take-out|take out|pickup|counter/;
+  var BRUNCH_RE = /brunch|breakfast|\bdiner\b|pancake/;
   var SITDOWN_RE = /italian|trattoria|osteria|french|bistro|steakhouse|sushi|omakase|japanese|izakaya|thai|indian|mexican|cantina|american|seafood|mediterranean|greek|korean|vietnamese|chinese|brewery|wine|brunch|diner|tavern|pub|restaurant|seating|reservations|dining room/;
   function quickTags(p) {
     var text = ((p.name || '') + ' ' + (p.cuisine || '') + ' ' + (cuisineLabel(p) || '') + ' ' + (p.description || '')).toLowerCase();
     var sweet = SWEET_RE.test(text);
     var tags = {};
     if (sweet) tags.sweet = true;
+    if (BRUNCH_RE.test(text)) tags.brunch = true;
     if ((p.kinds.food || p.kinds.drinks) && !(sweet && !p.kinds.drinks && /donut|ice cream|gelato|water ice|bubble tea|boba|candy/.test(text))) tags.savory = true;
     if (TAKEOUT_RE.test(text) || p.kinds.coffee) tags.takeout = true;
     if ((p.kinds.food || p.kinds.drinks) && (SITDOWN_RE.test(text) || p.kinds.drinks)) tags.sitdown = true;
@@ -2375,6 +2377,7 @@
   }
   function renderHomeList() {
     var search = (($('home-search') && $('home-search').value) || '').trim().toLowerCase();
+    var homeScreen = $('screen-home'); if (homeScreen) homeScreen.classList.toggle('is-searching', !!search);
     var list = (search ? searchPlaces() : allPlaces).filter(function (p) {
       if (!search && !hasCoords(p)) return false;
       if (search && !matchesPlaceSearch(p, search)) return false;
@@ -2429,6 +2432,8 @@
     };
     var selNames = Object.keys(labels).filter(function(k){return homeSel[k];}).map(function(k){return labels[k];});
     var hoodNames = Object.keys(homeHoods).filter(function(k){return homeHoods[k];});
+    var quickLabels = { brunch: 'Brunch', savory: 'Savory', sweet: 'Sweet', sitdown: 'Sit down', takeout: 'Take out' };
+    selNames = selNames.concat(Object.keys(quickLabels).filter(function(k){return homeQuick[k];}).map(function(k){return quickLabels[k];}));
     if ($('home-sub')) $('home-sub').textContent = (selNames.concat(hoodNames).join(' · ') || 'All places') + ' · ' + list.length;
     if ($('home-slide-these')) $('home-slide-these').textContent = '🃏 Slide these ' + list.length;
     buildHomeHoods();
@@ -2549,7 +2554,7 @@
     var unconfirmed = isUnconfirmedPlace(p);
     var status = hhNow(p) ? '' : (hoursOpenStatus(p) === 'open' ? '🟢 Open' : (hoursOpenStatus(p) === 'closed' ? '🔴 Closed' : ''));
     var tags = quickTags(p);
-    var tagHtml = [['savory', '🧂 Savory'], ['sweet', '🍰 Sweet'], ['sitdown', '🪑 Sit down'], ['takeout', '🥡 Take out']]
+    var tagHtml = [['brunch', '🍳 Brunch'], ['savory', '🧂 Savory'], ['sweet', '🍰 Sweet'], ['sitdown', '🪑 Sit down'], ['takeout', '🥡 Take out']]
       .filter(function (t) { return tags[t[0]]; })
       .map(function (t) { return '<span class="tag tag-plain">' + t[1] + '</span>'; }).join('');
     return '<article class="home-slider-card">' +
@@ -4489,7 +4494,7 @@
       var btn = e.target.closest('[data-home-filter]');
       if (!btn) return;
       var name = btn.getAttribute('data-home-filter');
-      if (name === 'all') { homeSel = {}; homeHoods = {}; homeHoodsBuiltFor = -1; }
+      if (name === 'all') { homeSel = {}; homeHoods = {}; homeQuick = {}; homeHoodsBuiltFor = -1; document.querySelectorAll('#home-quick [data-quick]').forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); }); }
       else if (name === 'near' && !homeSel.near && !homeFix) { homeSel.near = true; syncHomeChips(); locateHome(); return; }
       else if (homeSel[name]) delete homeSel[name]; else homeSel[name] = true;
       homeSliderIdx = 0;

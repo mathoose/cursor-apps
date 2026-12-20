@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-20",
+   "title": "Coffee & Drinks v63: much tighter tags, Brunch, search list visible",
+   "project": "coffee-drinks-map",
+   "tags": [
+    "app",
+    "coffee-drinks-map"
+   ],
+   "status": "v63",
+   "summary": "Tags/chips much much tighter everywhere (22px chips, smaller tags). New 🍳 Brunch quick filter/tag, composable with Open now/hoods/types and Slide these N; All clears it too. While searching, map and plan button hide and neighborhoods collapse to one scroll row so results stay visible right under search.",
+   "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+   "icon": "coffee-drinks-map/app-icon.png"
+  },
+  {
+   "date": "2026-12-20",
    "title": "Coffee & Drinks v62: tight bubbles + total charged",
    "project": "coffee-drinks-map",
    "tags": [
