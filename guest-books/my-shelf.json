@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-19T07:07:19-05:00",
+  "checked": "2026-12-20T07:08:28-05:00",
   "accounts": [
     {
       "source": "libby",
@@ -75,9 +75,9 @@
       "title": "End Times Fascism",
       "author": "Naomi Klein",
       "libbyId": "12771010",
-      "position": 123,
-      "waitWeeks": 17,
-      "waitLabel": "~17 wk",
+      "position": 121,
+      "waitWeeks": 16,
+      "waitLabel": "~16 wk",
       "placed": "2026-12-13"
     }
   ]
