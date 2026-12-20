@@ -3,6 +3,19 @@
   "entries": [
     {
       "date": "2026-12-19",
+      "title": "Honeymoon Directory v11",
+      "project": "honeymoon-directory",
+      "tags": [
+        "app",
+        "honeymoon-directory"
+      ],
+      "status": "v11",
+      "summary": "Dec 19 sync: Instagram collection 123 reels (new Cais do Sodré → Cacilhas ferry reel; O Palmeiral back in collection, card restored); 124 cards (101 places + 23 stays, 120 reels) with Dec 19 Expedia/Airbnb prices. Browns Boutique + Browns Central: no Expedia inventory (1n and 5n). Alfama River View Airbnb $349.01; Graça View + Studio River View still unavailable. Nothing booked.",
+      "link": "https://mathoose.github.io/cursor-apps/honeymoon-directory/",
+      "icon": "honeymoon-directory/app-icon.svg"
+    },
+    {
+      "date": "2026-12-19",
       "title": "Printer Live v38: one unified Queue",
       "project": "Printer Live",
       "tags": [
