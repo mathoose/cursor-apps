@@ -996,6 +996,7 @@
     window.__styleRevisions = { seed: REVISION_SEED, clean: cleanRevisions, migrate: migrateRevisionComments, queue: revisionQueue, update: updateRevisionComment, state: state };
     window.__stylePlots = { plotHtml: mockPlotHtml, bentoHtml: mockBentoHtml, variantHtml: variantHtml,
       expandedHtml: mockExpandedHtml, state: mockPlot, habits: MOCK_HABITS, appState: state };
+    window.__styleSpec = { markdown: styleSpecMarkdown, export: exportStyleSpec, comments: commentExportRows };
   }
 
   function buildChartControls() {
@@ -1027,6 +1028,8 @@
     document.getElementById("sliderValue").textContent = event.target.value;
   });
   document.getElementById("copyBtn").addEventListener("click", copyStyle);
+  var exportSpecBtn = document.getElementById("exportSpecBtn");
+  if (exportSpecBtn) exportSpecBtn.addEventListener("click", exportStyleSpec);
   (document.getElementById("saveForm")||{addEventListener:function(){}}).addEventListener("submit", function (event) {
     event.preventDefault();
     saveLook();
@@ -1861,6 +1864,191 @@
     }).join("\n");
   }
 
+  function starterLabel(current) {
+    var id = (current && current.starter) || "custom";
+    var found = starterList().filter(function (s) { return s.id === id; })[0];
+    if (found) return found.label;
+    return id === "custom" ? "Custom" : id;
+  }
+  function savedStyleName() {
+    var look = (state.looks || []).filter(function (item) { return item.id === activeThemeId; })[0];
+    return look && look.name ? look.name : "";
+  }
+  function activeStyleName() {
+    var saved = savedStyleName();
+    if (saved) return saved;
+    if (state.current.starter && state.current.starter !== "custom") return starterLabel(state.current);
+    return styleLabel();
+  }
+  function specBorder(current) {
+    if (!(current.colors && current.colors.paper)) return paperOf(current).borderHex || paperOf(current).border;
+    var named = PAPERS[current.paper];
+    if (named && named.border) return named.borderHex || named.border;
+    return paperOf(current).borderHex || paperOf(current).border;
+  }
+  function mdCell(value) {
+    return String(value == null ? "" : value).replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
+  }
+  function commentExportRows() {
+    var seen = {}, rows = [];
+    (state.revisions || []).forEach(function (r) {
+      if (!r || !r.section) return;
+      seen[r.section] = 1;
+      var c = (state.comments || {})[r.section];
+      var fav, text, status;
+      if (c && (c.fav || c.text) && String(c.updatedAt || "") > String(r.commentUpdatedAt || "")) {
+        status = r.history && r.history.length ? "updated" : "current";
+        fav = !!c.fav || !!r.fav; text = c.text || r.text;
+      } else if (r.changed) {
+        status = "changed — awaiting update";
+        fav = !!r.fav; text = r.text;
+      } else {
+        status = "current"; fav = !!r.fav || !!(c && c.fav); text = (c && c.text) || r.text;
+      }
+      if (fav || text) rows.push({ key: r.section, label: r.label || r.section, fav: fav, text: text || "", status: status, style: (c && c.style) || r.style || "" });
+    });
+    Object.keys(state.comments || {}).sort().forEach(function (k) {
+      var c = state.comments[k];
+      if (!seen[k] && c && (c.fav || c.text)) rows.push({ key: k, label: k, fav: !!c.fav, text: c.text || "", status: "current", style: c.style || "" });
+    });
+    return rows;
+  }
+  function styleSpecMarkdown() {
+    var current = state.current;
+    var paper = paperOf(current);
+    var accent = accentOf(current);
+    var name = activeStyleName();
+    var starter = starterLabel(current);
+    var chart = (current.colors && current.colors.chart) || accent.hexDisplay || accent.hex;
+    var fontStack = FONTS[current.type] || FONTS.system;
+    var rows = commentExportRows();
+    var hearts = rows.filter(function (row) { return row.fav; });
+    var lines = [
+      "# Style Lab spec",
+      "",
+      "Repo-ready export for `mathoose/cursor-apps`. Agents read this file before creating or editing any web app, and enforce the locked principles and tokens below.",
+      "",
+      "## Active style",
+      "",
+      "- Name: " + mdCell(name),
+      "- Starter base: " + mdCell(starter) + " (`" + mdCell(current.starter || "custom") + "`)",
+      "",
+      "## Locked principles",
+      "",
+      "Always enforced:",
+      "",
+      "- Minimal empty space",
+      "- Tight rows",
+      "- Max info in one place",
+      "- No round bubbles",
+      "- Top/bottom bars never cover content (back, Export, and version always accessible)",
+      "",
+      "## Theme tokens",
+      "",
+      "### Colors",
+      "",
+      "| Token | Value |",
+      "| --- | --- |",
+      "| paper | `" + mdCell(paper.bgHex || paper.bg) + "` |",
+      "| surface | `" + mdCell(paper.surfaceHex || paper.surface) + "` |",
+      "| ink | `" + mdCell(paper.inkHex || paper.ink) + "` |",
+      "| muted | `" + mdCell(paper.mutedHex || paper.muted) + "` |",
+      "| border | `" + mdCell(specBorder(current)) + "` |",
+      "| accent | `" + mdCell(accent.hexDisplay || accent.hex) + "` |",
+      "| on-accent | `" + mdCell(accent.on) + "` |",
+      "| chart | `" + mdCell(chart) + "` |",
+      "",
+      "### Radii",
+      "",
+      "| Token | Value |",
+      "| --- | --- |",
+      "| corners | `" + mdCell(radiusOf(current)) + "` |",
+      "| chips | `" + mdCell(current.chipShape) + " · " + mdCell(current.chipSize) + "` |",
+      "| chip-radius | `" + (current.chipShape === "soft" ? "8px" : "3px") + "` |",
+      "| plot-corners | `" + mdCell(current.plotRadius) + "px` |",
+      "",
+      "### Typography",
+      "",
+      "| Token | Value |",
+      "| --- | --- |",
+      "| type | `" + mdCell(current.type) + "` |",
+      "| font | `" + mdCell(fontStack) + "` |",
+      "| font-size | `" + mdCell(current.fontSize) + "px` |",
+      "| heading-scale | `" + mdCell(current.headingScale) + "%` |",
+      "| number-scale | `" + mdCell(current.numberScale) + "%` |",
+      "",
+      "### Spacing / density",
+      "",
+      "| Token | Value |",
+      "| --- | --- |",
+      "| density | `" + mdCell(current.density) + "` |",
+      "| edge-padding | `" + mdCell(current.edgePad) + "px` |",
+      "| row-gap | `" + mdCell(current.rowGap) + "px` |",
+      "",
+      "### Plot settings",
+      "",
+      "| Token | Value |",
+      "| --- | --- |",
+      "| graph | `" + mdCell(current.graph) + "` |",
+      "| chart-height | `" + mdCell(current.chartHeight) + "%` |",
+      "| line-width | `" + mdCell(current.lineWidth) + "` |",
+      "| dot-size | `" + mdCell(current.dotSize) + "` |",
+      "| bar-gap | `" + mdCell(current.barGap) + "%` |",
+      "| smoothing | `" + mdCell(current.smoothing) + "%` |",
+      "| gridlines | `" + mdCell(current.gridlines) + "` |",
+      "| axis-labels | `" + mdCell(current.axisLabels) + "` |",
+      "| legend | `" + mdCell(current.legendPos) + "` |",
+      "",
+      "## Favorites and comments",
+      ""
+    ];
+    if (!rows.length) {
+      lines.push("No ♥s or comments yet.");
+    } else {
+      lines.push(hearts.length + " ♥ · " + rows.length + " commented sections");
+      lines.push("");
+      rows.forEach(function (row) {
+        lines.push("- `" + mdCell(row.key) + "`" + (row.fav ? " ♥" : "") + (row.label && row.label !== row.key ? " · " + mdCell(row.label) : "") + (row.text ? ": " + mdCell(row.text) : "") + (row.style ? " [" + mdCell(row.style) + "]" : "") + (row.status && row.status !== "current" ? " _(" + mdCell(row.status) + ")_" : ""));
+      });
+    }
+    lines.push("");
+    return lines.join("\n");
+  }
+  function downloadTextFile(filename, text) {
+    if (typeof Blob === "undefined" || typeof URL === "undefined" || !URL.createObjectURL) return false;
+    var blob = new Blob([text], { type: "text/markdown;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    if (link.click) link.click();
+    if (link.remove) link.remove();
+    else if (document.body.removeChild) document.body.removeChild(link);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    return true;
+  }
+  function exportStyleSpec() {
+    var text = styleSpecMarkdown();
+    var downloaded = false;
+    try { downloaded = downloadTextFile("STYLE-SPEC.md", text); } catch (e) { downloaded = false; }
+    function done(copied) {
+      copyStatus.textContent = downloaded
+        ? (copied ? "Downloaded STYLE-SPEC.md · Markdown copied." : "Downloaded STYLE-SPEC.md.")
+        : (copied ? "Copied STYLE-SPEC.md Markdown." : "STYLE-SPEC.md ready.");
+      window.clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(function () { copyStatus.textContent = ""; }, 2500);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () {
+        fallbackCopy(text, function () { done(true); });
+      });
+      return;
+    }
+    fallbackCopy(text, function () { done(true); });
+  }
+
   /* v25/v26: revision review — old comments move to history on changed sections */
   function cleanRevisions(src) {
     var byId = {};
@@ -2370,9 +2558,10 @@
     area.style.position = "fixed";
     area.style.left = "-999px";
     document.body.appendChild(area);
-    area.select();
+    if (area.select) area.select();
     try { document.execCommand("copy"); } catch (e) { /* the sentence is still on screen */ }
-    document.body.removeChild(area);
+    if (area.remove) area.remove();
+    else if (document.body && document.body.removeChild) document.body.removeChild(area);
     done();
   }
 
