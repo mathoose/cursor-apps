@@ -13,6 +13,9 @@
   var MAX_NAME = 80;
   var MAX_NOTE = 4000;
   var NOTE_COLORS = ["yellow", "pink", "blue", "green", "orange", "purple"];
+  // Category colors reuse the sticky palette; null = no color (default row).
+  var FOLDER_COLORS = NOTE_COLORS.slice();
+  function cleanFolderColor(value) { return FOLDER_COLORS.indexOf(value) >= 0 ? value : null; }
   var MAX_TIMER_MINUTES = 24 * 60;
   var DEFAULT_SETTINGS = {
     timerShortcut: "Jot Timer",
@@ -151,6 +154,7 @@
         name: cleanText(f.name, MAX_NAME) || "Untitled folder",
         createdAt: isoOrNull(f.createdAt) || toIso(),
         collapsed: f.collapsed === true,
+        color: cleanFolderColor(f.color),
       }));
     });
 
@@ -326,7 +330,7 @@
       { id: "uncategorized", name: "Uncategorized" },
       { id: "folder:" + TODO_FOLDER_ID, name: "To do" },
     ];
-    state.folders.forEach(function (f) { cats.push({ id: "folder:" + f.id, name: f.name }); });
+    state.folders.forEach(function (f) { cats.push({ id: "folder:" + f.id, name: f.name, color: cleanFolderColor(f.color) }); });
     activeLists(state).forEach(function (l) { cats.push({ id: "list:" + l.id, name: l.name }); });
     return cats;
   }
@@ -918,7 +922,7 @@
     opts = opts || {};
     var name = cleanText(opts.name, MAX_NAME);
     if (!name || isTodoName(name)) return state;
-    var folder = { id: opts.id || uid("f"), name: name, createdAt: toIso(opts.now), collapsed: false };
+    var folder = { id: opts.id || uid("f"), name: name, createdAt: toIso(opts.now), collapsed: false, color: cleanFolderColor(opts.color) };
     return assign({}, state, { folders: [folder].concat(state.folders) });
   }
 
@@ -938,6 +942,13 @@
     if (!clean) return state;
     return mapFolder(state, id, function (f) {
       return f.name === clean ? f : assign({}, f, { name: clean });
+    });
+  }
+
+  function setFolderColor(state, id, color) {
+    var clean = cleanFolderColor(color);
+    return mapFolder(state, id, function (f) {
+      return cleanFolderColor(f.color) === clean ? f : assign({}, f, { color: clean });
     });
   }
 
@@ -1367,6 +1378,8 @@
     DEFAULT_SETTINGS: DEFAULT_SETTINGS,
     PRIORITIES: PRIORITIES,
     NOTE_COLORS: NOTE_COLORS,
+    FOLDER_COLORS: FOLDER_COLORS,
+    cleanFolderColor: cleanFolderColor,
     uid: uid,
     cleanText: cleanText,
     cleanNote: cleanNote,
@@ -1434,6 +1447,7 @@
     todoNotes: todoNotes,
     addFolder: addFolder,
     renameFolder: renameFolder,
+    setFolderColor: setFolderColor,
     setFolderCollapsed: setFolderCollapsed,
     setAllFoldersCollapsed: setAllFoldersCollapsed,
     removeFolder: removeFolder,

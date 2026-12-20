@@ -5,7 +5,7 @@ const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
 const logic = readFileSync(new URL('../logic.js', import.meta.url), 'utf8');
 // version + cache bust
-assert(html.includes('jot-v17') && html.includes('styles.css?v=17') && html.includes('app.js?v=17') && html.includes('logic.js?v=17'));
+assert(html.includes('jot-v18') && html.includes('styles.css?v=18') && html.includes('app.js?v=18') && html.includes('logic.js?v=18'));
 // navigation traps: every sheet has backdrop + always-visible ✕, Esc wired, Done footers sticky
 assert.equal((html.match(/sheet-backdrop/g) || []).length, 5);
 assert.equal((html.match(/class="sheet-close" data-close-sheet/g) || []).length, 5);
@@ -202,3 +202,45 @@ for (const w of [320, 390, 1280]) {
   assert(86 + 78 + 92 + 18 < Math.min(w, 900), `header links fit at ${w}`);
 }
 console.log('jot v17 smoke ok');
+
+// v18 category colors: picker in category sheet, applied row/border, persists
+assert(html.includes('jot-v18') && html.includes('styles.css?v=18') && html.includes('app.js?v=18') && html.includes('logic.js?v=18'), 'v18 signals aligned');
+assert(app.includes('"folder-color"') && app.includes('setFolderColor(state, folderId'), 'sheet swatches wired to logic');
+assert(app.includes('swatch-none') && app.includes('"No color"'), 'None option clears color');
+assert(app.includes('folder-color-" + color') && app.includes('cleanFolderColor(folder.color)'), 'row class from folder color');
+assert(css.includes('.folder.folder-color{border-color:var(--folder-color);box-shadow:inset 4px 0 0 var(--folder-color)}'), 'border + left edge applied');
+assert(css.includes('.folder.folder-color .folder-head{background:color-mix'), 'head tinted');
+for (const c of ['yellow','pink','blue','green','orange','purple'])
+  assert(css.includes(`.folder-color-${c}{--folder-color:`), c + ' edge color');
+assert(!css.includes('border-radius: 50%') && !css.includes('border-radius:999px'), 'swatches stay square-ish, no round bubbles');
+{
+  const vm = await import('node:vm');
+  const ctx = {}; vm.createContext(ctx); vm.runInContext(logic, ctx);
+  const L = ctx.JotLogic;
+  let s = L.addFolder(L.emptyState(), { id: 'buy', name: 'Things to buy' });
+  assert.equal(L.findFolder(s, 'buy').color, null, 'new category defaults no color');
+  s = L.setFolderColor(s, 'buy', 'purple');
+  assert.equal(L.findFolder(s, 'buy').color, 'purple', 'set color');
+  assert.equal(L.setFolderColor(s, 'buy', 'purple'), s, 'same color no-op identity');
+  // legacy folder without color + bogus color normalize safely, records stay visible
+  const legacy = L.normalizeState({ folders: [{ id: 'a', name: 'Work' }, { id: 'b', name: 'Apps', color: 'chartreuse' }, { id: 'c', name: 'Gifts', color: 'green' }], notes: [], items: [], lists: [] });
+  assert.equal(JSON.stringify(legacy.folders.map(f => [f.name, f.color])), JSON.stringify([['Work', null], ['Apps', null], ['Gifts', 'green']]), 'legacy/bogus -> null, valid kept');
+  // export/import round-trip: JSON + mergeState (all-apps backup passes folders whole)
+  const round = L.normalizeState(JSON.parse(JSON.stringify(s)));
+  assert.equal(L.findFolder(round, 'buy').color, 'purple', 'JSON round-trip keeps color');
+  const merged = L.mergeState(L.emptyState(), s);
+  assert.equal(L.findFolder(merged, 'buy').color, 'purple', 'merge/import keeps color');
+  s = L.setFolderColor(s, 'buy', null);
+  assert.equal(L.findFolder(s, 'buy').color, null, 'None clears');
+  assert.equal(L.matrixCategories(L.setFolderColor(s, 'buy', 'blue')).find(c => c.id === 'folder:buy').color, 'blue', 'matrix chip carries color');
+  // delete + undo restore keeps color
+  const colored = L.setFolderColor(s, 'buy', 'orange');
+  const snap = L.removeFolder(colored, 'buy');
+  assert.equal(L.findFolder(L.restoreFolder(snap.state, snap), 'buy').color, 'orange', 'undo delete restores color');
+}
+for (const w of [320, 390, 1280]) {
+  const swatches = 7 * 36 + 6 * 6; // None + 6 colors, 36px + 6px gaps
+  assert(swatches < Math.min(w, 640) - 24, `picker row fits one line at ${w}: ${swatches}`);
+  assert(w - 16 - 34 - 32 > 200, `category name room beside +/... at ${w} (color adds no width)`);
+}
+console.log('jot v18 smoke ok');

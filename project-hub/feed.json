@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-20",
+   "title": "Jot v18: category colors",
+   "project": "jot",
+   "tags": [
+    "app",
+    "jot"
+   ],
+   "status": "v18",
+   "summary": "Color picker (sticky palette + None) in the category sheet; chosen color tints the category row head, border and left edge, and shows on Matrix filter chips and drag drop chips. Color persists on the folder and round-trips export/import.",
+   "link": "https://mathoose.github.io/cursor-apps/jot/",
+   "icon": "jot/app-icon.png"
+  },
+  {
+   "date": "2026-12-20",
    "title": "Coffee & Drinks v64: split search — what's on map | all places",
    "project": "coffee-drinks-map",
    "tags": [

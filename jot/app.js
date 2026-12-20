@@ -600,7 +600,7 @@
         "data-act": "matrix-filter",
         "data-filter": f.id,
         "aria-pressed": String(filter === f.id),
-      }, [h("span", { text: f.name }), n ? h("span", { class: "filter-count", text: String(n) }) : null]));
+      }, [f.color ? h("span", { class: "mcard-dot sticky-" + f.color }) : null, h("span", { text: f.name }), n ? h("span", { class: "filter-count", text: String(n) }) : null]));
     });
 
     var groups = L.matrixEntries(state, filter);
@@ -697,7 +697,7 @@
     return wrap;
   }
 
-  function categorySection(id, name, collapsed, isTodo) {
+  function categorySection(id, name, collapsed, isTodo, color) {
     var openNotes = isTodo ? L.todoNotes(state) : L.notesIn(state, id, false);
     var closed = L.notesIn(state, id, true);
     var open = !collapsed;
@@ -711,14 +711,14 @@
           h("span", { class: "folder-count", text: String(openNotes.length), "aria-label": plural(openNotes.length, "open sticky") }),
         ]),
         groupAddBtn("folder", id, name),
-        isTodo ? null : h("button", { type: "button", class: "folder-more", "data-act": "folder-edit", "aria-label": "Rename or delete " + name }, [icon("more")]),
+        isTodo ? null : h("button", { type: "button", class: "folder-more", "data-act": "folder-edit", "aria-label": "Rename, color or delete " + name }, [icon("more")]),
       ]),
     ];
     if (open) {
       if (openNotes.length) children.push(stickyGrid(openNotes, id));
       children.push(closedDropdown(id || "loose", closed));
     }
-    return h("div", { class: "folder" + (open ? " open" : "") + (isTodo ? " folder-todo" : ""), "data-folder": id, "data-drop": "folder:" + id }, children);
+    return h("div", { class: "folder" + (open ? " open" : "") + (isTodo ? " folder-todo" : "") + (!isTodo && color ? " folder-color folder-color-" + color : ""), "data-folder": id, "data-drop": "folder:" + id }, children);
   }
 
   function shortDate(iso) {
@@ -792,7 +792,7 @@
     clear(list);
     list.appendChild(categorySection(L.TODO_FOLDER_ID, "To do", ui.todoCollapsed, true));
     state.folders.forEach(function (folder) {
-      list.appendChild(categorySection(folder.id, folder.name, folder.collapsed, false));
+      list.appendChild(categorySection(folder.id, folder.name, folder.collapsed, false, L.cleanFolderColor(folder.color)));
     });
   }
 
@@ -1733,6 +1733,28 @@
       var nameField = h("input", { type: "text", id: "folderName", maxlength: "80", autocomplete: "off", enterkeyhint: "done" });
       nameField.value = folder.name;
       body.appendChild(nameField);
+      body.appendChild(h("p", { class: "sheet-label", text: "Color" }));
+      var folderSwatches = h("div", { class: "chip-row folder-swatches" });
+      folderSwatches.appendChild(h("button", {
+        type: "button",
+        class: "swatch swatch-none",
+        "data-nsheet": "folder-color",
+        "data-color": "",
+        "aria-pressed": String(!L.cleanFolderColor(folder.color)),
+        "aria-label": "No color",
+        text: "✕",
+      }));
+      L.FOLDER_COLORS.forEach(function (color) {
+        folderSwatches.appendChild(h("button", {
+          type: "button",
+          class: "swatch sticky-" + color,
+          "data-nsheet": "folder-color",
+          "data-color": color,
+          "aria-pressed": String(L.cleanFolderColor(folder.color) === color),
+          "aria-label": COLOR_NAMES[color],
+        }));
+      });
+      body.appendChild(folderSwatches);
       body.appendChild(h("p", { class: "fine sheet-note", text: held ? "Holds " + plural(held, "sticky") + ". Deleting the category keeps them on the board." : "Nothing in this folder." }));
       body.appendChild(sheetFoot("Delete category", "delete-folder"));
       return;
@@ -1850,6 +1872,10 @@
         closeSheets();
         deleteNote(noteId);
         break;
+      case "folder-color":
+        commit(L.setFolderColor(state, folderId, el.getAttribute("data-color") || null));
+        renderNoteSheet();
+        break;
       case "delete-folder":
         closeSheets();
         deleteFolder(folderId);
@@ -1897,7 +1923,7 @@
     if (note.folderId !== L.TODO_FOLDER_ID) row.appendChild(h("div", { class: "drop-chip drop-todo", "data-drop": "folder:" + L.TODO_FOLDER_ID }, [h("span", { text: "✓ To do" })]));
     state.folders.forEach(function (f) {
       if (f.id === note.folderId) return;
-      row.appendChild(h("div", { class: "drop-chip", "data-drop": "folder:" + f.id }, [icon("folder"), h("span", { text: f.name })]));
+      row.appendChild(h("div", { class: "drop-chip" + (f.color ? " folder-color folder-color-" + L.cleanFolderColor(f.color) : ""), "data-drop": "folder:" + f.id }, [icon("folder"), h("span", { text: f.name })]));
     });
     if (note.folderId) row.appendChild(h("div", { class: "drop-chip", "data-drop": "loose" }, [h("span", { text: "Board" })]));
     row.appendChild(h("div", { class: "drop-chip drop-new", "data-drop": "new-folder" }, [h("span", { text: "+ New category" })]));

@@ -1013,3 +1013,22 @@ body.select-bar-on .toast{bottom:calc(180px + env(safe-area-inset-bottom,0px))}
 .add-target-chip{flex-shrink:0;align-self:center;max-width:42%;min-height:34px;padding:2px 7px;border:1.5px solid var(--good);border-radius:6px;background:var(--accent-soft);color:var(--ink);font-size:.78rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .add-target-chip[hidden]{display:none}
 @media (min-width:900px){.group-add{width:38px;height:38px}}
+
+/* v18 category colors: picker in category sheet, applied to row/border.
+   Saturated edge + tinted head; sticky palette, square swatches. */
+.folder-color-yellow{--folder-color:#d9a400}
+.folder-color-pink{--folder-color:#e56b8c}
+.folder-color-blue{--folder-color:#4a90d9}
+.folder-color-green{--folder-color:#5da83c}
+.folder-color-orange{--folder-color:#e07f2e}
+.folder-color-purple{--folder-color:#8b6fd8}
+.folder.folder-color{border-color:var(--folder-color);box-shadow:inset 4px 0 0 var(--folder-color)}
+.folder.folder-color .folder-head{background:color-mix(in srgb,var(--folder-color) 20%,var(--surface))}
+.folder.folder-color .folder-toggle svg:nth-child(2){color:var(--folder-color)}
+.folder.folder-color .folder-count{background:color-mix(in srgb,var(--folder-color) 32%,var(--bg));color:var(--ink)}
+.folder.folder-color .group-add{border-color:var(--folder-color)}
+.drop-chip.folder-color{border-color:var(--folder-color)}
+.drop-chip.folder-color svg{color:var(--folder-color)}
+.folder-swatches{gap:6px}
+.swatch-none{background:var(--surface);color:var(--muted);font-weight:900;font-size:1rem;line-height:1}
+@media (min-width:900px){.folder-swatches .swatch{width:40px;height:40px}}
