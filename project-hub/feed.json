@@ -16,6 +16,20 @@
   },
   {
    "date": "2026-12-20",
+   "title": "Printer Live v39: Files groups + short/long-term queues",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "3d-print",
+    "printer-live"
+   ],
+   "status": "v39",
+   "summary": "Files grouped Overnight prints / Quick prints / Future projects (by ready time, tap a group chip in an expanded project to override); expanded project has one-tap Move to top of queue. Queue: tapping Bambu/U1 expands short-term + long-term queues per printer, each sortable by Priority or Time; tap an item to move it short/long-term.",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "icon": "svg:printer-live"
+  },
+  {
+   "date": "2026-12-20",
    "title": "Habit Journal v163: date-range buttons up top",
    "project": "habit-journal",
    "tags": [
