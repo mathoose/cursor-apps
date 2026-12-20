@@ -3,17 +3,16 @@
  "entries": [
   {
    "date": "2026-12-20",
-   "title": "Printer Live v39: Files groups + short/long-term queues",
-   "project": "printer-live",
+   "title": "Coffee & Drinks v62: tight bubbles + total charged",
+   "project": "coffee-drinks-map",
    "tags": [
     "app",
-    "3d-print",
-    "printer-live"
+    "coffee-drinks-map"
    ],
-   "status": "v39",
-   "summary": "Files grouped Overnight prints / Quick prints / Future projects (by ready time, tap a group chip in an expanded project to override); expanded project has one-tap Move to top of queue. Queue: tapping Bambu/U1 expands short-term + long-term queues per printer, each sortable by Priority or Time; tap an item to move it short/long-term.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
-   "icon": "svg:printer-live"
+   "status": "v62",
+   "summary": "Order-log bubbles much tighter and square-ish like Habit (chips/pills/upcharge buttons). Upcharge quick picks add +$1.00 and +$1.50 plus Unknown. New Total charged entry: enter what you were charged and select items, exact item costs optional/unknown (shown as —, visit total uses the entered charge).",
+   "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+   "icon": "coffee-drinks-map/app-icon.png"
   },
   {
    "date": "2026-12-20",

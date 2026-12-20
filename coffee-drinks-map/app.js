@@ -1,4 +1,4 @@
-/* coffee-drinks-map v61 · Dec 19, 2026 */
+/* coffee-drinks-map v62 · Dec 20, 2026 */
 (function () {
   'use strict';
 
@@ -1114,11 +1114,22 @@
   }
 
   function itemTotal(item) {
-    var extras = (item.extras || []).reduce(function (sum, e) { return sum + (+e.cost || 0); }, 0);
-    return Math.round(((+item.price || 0) + extras) * 100) / 100;
+    var extras = (item.extras || []).reduce(function (sum, e) { return sum + (typeof e.cost === 'number' ? e.cost : 0); }, 0);
+    return Math.round(((typeof item.price === 'number' ? item.price : 0) + extras) * 100) / 100;
+  }
+
+  /* Exact cost unknown: no item price, or an extra marked Unknown (cost null). */
+  function itemCostUnknown(item) {
+    return typeof item.price !== 'number' ||
+      (item.extras || []).some(function (e) { return typeof e.cost !== 'number'; });
+  }
+
+  function itemPriceText(item) {
+    return itemCostUnknown(item) ? '\u2014' : fmtMoney(itemTotal(item));
   }
 
   function visitTotal(v) {
+    if (typeof v.total === 'number') return Math.round(v.total * 100) / 100;
     return Math.round((v.items || []).reduce(function (sum, it) { return sum + itemTotal(it); }, 0) * 100) / 100;
   }
 
@@ -1213,7 +1224,7 @@
 
   function itemLine(it) {
     var extras = (it.extras || []).map(function (e) {
-      return escapeHtml(e.label) + (e.cost ? ' +' + fmtMoney(e.cost) : '');
+      return escapeHtml(e.label) + (typeof e.cost !== 'number' ? ' +?' : (e.cost ? ' +' + fmtMoney(e.cost) : ''));
     }).join(', ');
     return '<span class="visit-item-name">' + escapeHtml(it.name || 'Order') + '</span>' +
       (extras ? ' <span class="visit-item-extras">' + extras + '</span>' : '') +
@@ -1237,7 +1248,7 @@
           '</span><span class="visit-total">' + fmtMoney(visitTotal(v)) + '</span>' +
           '<button type="button" class="visit-del" data-del-visit="' + escapeHtml(v.id) + '" aria-label="Remove this order">\u00d7</button></div>' +
           (v.items || []).map(function (it) {
-            return '<p class="visit-item">' + itemLine(it) + '<span class="visit-item-price">' + fmtMoney(itemTotal(it)) + '</span></p>';
+            return '<p class="visit-item">' + itemLine(it) + '<span class="visit-item-price">' + itemPriceText(it) + '</span></p>';
           }).join('') +
           (v.note ? '<p class="visit-note">' + escapeHtml(v.note) + '</p>' : '') + '</div>';
       }).join('');
@@ -3270,7 +3281,7 @@
       { id: 'shot', label: 'Extra shot', chip: 'Extra shot' }
     ] }
   ];
-  var QUICK_COSTS = [0.5, 0.75];
+  var QUICK_COSTS = [0.5, 0.75, 1, 1.5];
   var SUGGEST = {
     coffee: ['Latte', 'Cappuccino', 'Drip coffee', 'Cold brew', 'Americano', 'Cortado', 'Espresso', 'Mocha', 'Matcha latte', 'Chai latte', 'Tea', 'Pastry'],
     drinks: ['Beer', 'Cocktail', 'Wine', 'Margarita', 'Happy hour special', 'Appetizer'],
@@ -3292,7 +3303,7 @@
       name: String(d.name).trim() || 'Order',
       price: parseMoney(d.price),
       extras: d.extras.map(function (e) {
-        var extra = { id: e.id, group: e.group, label: e.label, cost: +e.cost || 0 };
+        var extra = { id: e.id, group: e.group, label: e.label, cost: typeof e.cost === 'number' ? e.cost : null };
         if (e.custom) extra.custom = true;
         return extra;
       }),
@@ -3346,7 +3357,7 @@
     logState.again = again;
     $('log-suggest').innerHTML = again.map(function (it, i) {
       return '<button type="button" class="chip chip-again" data-again="' + i + '">' + escapeHtml(it.name) +
-        (it.price != null || (it.extras || []).length ? ' · ' + fmtMoney(itemTotal(it)) : '') + '</button>';
+        (!itemCostUnknown(it) ? ' · ' + fmtMoney(itemTotal(it)) : '') + '</button>';
     }).join('') + names.slice(0, 12).map(function (n) {
       return '<button type="button" class="chip" data-suggest="' + escapeHtml(n) + '">' + escapeHtml(n) + '</button>';
     }).join('');
@@ -3365,11 +3376,11 @@
         var picked = d.extras.filter(function (e) { return e.id === o.id; })[0];
         return '<button type="button" class="chip chip-extra' + (picked ? ' active' : '') + '" data-extra="' + o.id +
           '" data-group="' + group.id + '" aria-pressed="' + (picked ? 'true' : 'false') + '">' + escapeHtml(o.chip) +
-          (picked && picked.cost ? ' <b>+' + fmtMoney(picked.cost) + '</b>' : '') + '</button>';
+          (picked && typeof picked.cost !== 'number' ? ' <b>+?</b>' : (picked && picked.cost ? ' <b>+' + fmtMoney(picked.cost) + '</b>' : '')) + '</button>';
       }).join('');
       chips += d.extras.filter(function (e) { return e.group === group.id && e.custom; }).map(function (e) {
         return '<button type="button" class="chip chip-extra active" data-extra="' + escapeHtml(e.id) + '" data-group="' + group.id +
-          '" aria-pressed="true">' + escapeHtml(e.label) + (e.cost ? ' <b>+' + fmtMoney(e.cost) + '</b>' : '') + '</button>';
+          '" aria-pressed="true">' + escapeHtml(e.label) + (typeof e.cost !== 'number' ? ' <b>+?</b>' : (e.cost ? ' <b>+' + fmtMoney(e.cost) + '</b>' : '')) + '</button>';
       }).join('');
       if (group.other) {
         chips += '<button type="button" class="chip chip-other" data-extra-other="' + group.id + '">+ Other</button>';
@@ -3397,6 +3408,7 @@
       (prompt.custom ? '<input type="text" class="field" id="log-cost-name" placeholder="What was it? (pistachio, whipped cream…)" autocomplete="off" />' : '') +
       '<div class="cost-options">' +
       '<button type="button" class="cost-btn' + (known === 0 ? ' last' : '') + '" data-cost="0">No charge</button>' +
+      '<button type="button" class="cost-btn" data-cost="unknown">Unknown</button>' +
       costs.map(function (c) {
         return '<button type="button" class="cost-btn' + (known === c ? ' last' : '') + '" data-cost="' + c + '">+' + fmtMoney(c) +
           (known === c ? '<small>last time</small>' : '') + '</button>';
@@ -3411,7 +3423,7 @@
     var items = logState.items;
     el.hidden = !items.length;
     el.innerHTML = items.map(function (it, i) {
-      return '<div class="log-item"><p class="visit-item">' + itemLine(it) + '<span class="visit-item-price">' + fmtMoney(itemTotal(it)) + '</span></p>' +
+      return '<div class="log-item"><p class="visit-item">' + itemLine(it) + '<span class="visit-item-price">' + itemPriceText(it) + '</span></p>' +
         '<button type="button" class="visit-del" data-del-item="' + i + '" aria-label="Remove ' + escapeHtml(it.name) + '">\u00d7</button></div>';
     }).join('');
     $('log-name-label').textContent = items.length ? 'Next item' : 'What did you get?';
@@ -3421,14 +3433,22 @@
     var d = logState.draft;
     var draftItem = draftToItem(d);
     var hasDraft = draftHasContent(d);
-    var extrasSum = d.extras.reduce(function (sum, e) { return sum + (+e.cost || 0); }, 0);
-    $('log-item-total').textContent = hasDraft && (draftItem.price != null || extrasSum)
-      ? 'This item ' + fmtMoney(itemTotal(draftItem)) + (extrasSum ? ' (incl. ' + fmtMoney(extrasSum) + ' extras)' : '')
-      : '';
-    var total = logState.items.reduce(function (sum, it) { return sum + itemTotal(it); }, 0) + (hasDraft ? itemTotal(draftItem) : 0);
+    var extrasSum = d.extras.reduce(function (sum, e) { return sum + (typeof e.cost === 'number' ? e.cost : 0); }, 0);
+    var charged = parseMoney(logState.total);
+    var known = logState.items.reduce(function (sum, it) { return sum + itemTotal(it); }, 0) + (hasDraft ? itemTotal(draftItem) : 0);
+    var unknown = logState.items.some(itemCostUnknown) || (hasDraft && itemCostUnknown(draftItem));
+    if (charged != null) {
+      $('log-item-total').textContent = 'Total charged ' + fmtMoney(charged) +
+        (unknown ? ' · exact item costs unknown' : (Math.abs(known - charged) > 0.004 ? ' · items add to ' + fmtMoney(known) : ''));
+    } else {
+      $('log-item-total').textContent = hasDraft && draftItem.price != null
+        ? 'This item ' + fmtMoney(itemTotal(draftItem)) + (extrasSum ? ' (incl. ' + fmtMoney(extrasSum) + ' extras)' : '')
+        : '';
+    }
     var count = logState.items.length + (hasDraft ? 1 : 0);
     $('log-save').textContent = count
-      ? 'Save ' + (count === 1 ? 'order' : count + ' items') + ' · ' + fmtMoney(total)
+      ? 'Save ' + (count === 1 ? 'order' : count + ' items') +
+        (charged != null ? ' · ' + fmtMoney(charged) : (unknown ? '' : ' · ' + fmtMoney(known)))
       : 'Save order';
   }
 
@@ -3447,6 +3467,7 @@
   function renderLogForm() {
     $('log-name').value = logState.draft.name;
     $('log-price').value = logState.draft.price;
+    $('log-total').value = logState.total;
     renderLogItems();
     renderLogSuggest();
     renderLogExtras();
@@ -3460,6 +3481,7 @@
       items: [],
       draft: emptyDraft(),
       prompt: null,
+      total: '',
       placeStars: getRating(place),
       showExtras: !!place.kinds.coffee || !KIND_ORDER.some(function (k) { return place.kinds[k]; }),
       again: []
@@ -3505,7 +3527,7 @@
   function applyCost(cost) {
     var prompt = logState.prompt;
     if (!prompt) return;
-    cost = Math.round((+cost || 0) * 100) / 100;
+    cost = cost === 'unknown' || cost == null ? null : Math.round((+cost || 0) * 100) / 100;
     var d = logState.draft;
     if (prompt.custom) {
       var group = EXTRA_GROUPS.filter(function (g) { return g.id === prompt.group; })[0];
@@ -3547,12 +3569,13 @@
       name: place.name,
       at: new Date().toISOString(),
       items: logState.items,
+      total: parseMoney(logState.total),
       note: $('log-note').value.trim()
     };
     store.visits.push(visit);
     visit.items.forEach(function (it) {
       it.extras.forEach(function (e) {
-        if (e.custom) return;
+        if (e.custom || typeof e.cost !== 'number') return;
         store.extraCosts[e.id] = e.cost;
         store.extraCosts[place.keys[0] + '|' + e.id] = e.cost;
       });
@@ -3588,7 +3611,7 @@
 
     $('log-cancel').addEventListener('click', function () {
       var place = logState && logState.place;
-      var dirty = logState && (logState.items.length || draftHasContent(logState.draft));
+      var dirty = logState && (logState.items.length || draftHasContent(logState.draft) || parseMoney(logState.total) != null);
       if (dirty && !window.confirm('Discard this order?')) return;
       closeLog();
       if (place && !place.loose) openDetail(place);
@@ -3606,6 +3629,13 @@
       renderLogTotals();
     });
     $('log-price').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
+    });
+    $('log-total').addEventListener('input', function (e) {
+      logState.total = e.target.value;
+      renderLogTotals();
+    });
+    $('log-total').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); e.target.blur(); }
     });
     $('log-suggest').addEventListener('click', function (e) {
@@ -3626,7 +3656,6 @@
       logState.draft.name = chip.getAttribute('data-suggest');
       $('log-name').value = logState.draft.name;
       renderLogTotals();
-      if (!$('log-price').value) $('log-price').focus();
     });
     $('log-extras-toggle').addEventListener('click', function () {
       logState.showExtras = true;
@@ -3634,7 +3663,7 @@
     });
     $('log-extras').addEventListener('click', function (e) {
       var cost = e.target.closest('[data-cost]');
-      if (cost) { applyCost(+cost.getAttribute('data-cost')); return; }
+      if (cost) { var cv = cost.getAttribute('data-cost'); applyCost(cv === 'unknown' ? 'unknown' : +cv); return; }
       if (e.target.closest('[data-cost-set]')) {
         var amount = parseMoney($('log-cost-other').value);
         if (amount == null) { toast('Type the extra amount'); $('log-cost-other').focus(); return; }

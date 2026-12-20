@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v61 · Dec 19, 2026 -->
+<!-- build: coffee-drinks-map-v62 · Dec 20, 2026 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=45" />
+  <link rel="stylesheet" href="styles.css?v=46" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -576,13 +576,21 @@
           <span class="mark-label">Nope</span>
         </button>
       </div>
+      <div class="log-total-row">
+        <label class="field-label" for="log-total">Total charged <span class="field-optional">(optional)</span></label>
+        <div class="money-field">
+          <span aria-hidden="true">$</span>
+          <input type="text" inputmode="decimal" id="log-total" placeholder="0.00" autocomplete="off" enterkeyhint="done" />
+        </div>
+        <p class="log-total-hint">Just enter what you were charged and pick the items — exact item costs are optional.</p>
+      </div>
       <div class="log-items" id="log-items" hidden></div>
 
       <label class="field-label" for="log-name" id="log-name-label">What did you get?</label>
       <input type="text" class="field" id="log-name" placeholder="Latte, sandwich, beer…" autocomplete="off" autocapitalize="sentences" enterkeyhint="next" />
       <div class="chip-row wrap" id="log-suggest"></div>
 
-      <label class="field-label" for="log-price">Price</label>
+      <label class="field-label" for="log-price">Item price <span class="field-optional">(optional)</span></label>
       <div class="money-field">
         <span aria-hidden="true">$</span>
         <input type="text" inputmode="decimal" id="log-price" placeholder="0.00" autocomplete="off" enterkeyhint="done" />
@@ -616,7 +624,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=51" defer></script>
+  <script src="app.js?v=52" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
