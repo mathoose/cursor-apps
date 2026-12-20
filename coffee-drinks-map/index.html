@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v60 · Dec 13, 2026 -->
+<!-- build: coffee-drinks-map-v61 · Dec 19, 2026 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=44" />
+  <link rel="stylesheet" href="styles.css?v=45" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -58,6 +58,8 @@
         <button type="button" class="chip" data-quick="sitdown" aria-pressed="false">🪑 Sit down</button>
         <button type="button" class="chip" data-quick="takeout" aria-pressed="false">🥡 Take out</button>
       </div>
+      <div class="chip-row wrap" id="home-hoods" aria-label="Neighborhoods"></div>
+      <button type="button" class="slide-these" id="home-slide-these">🃏 Slide these</button>
       <div class="home-view-toggle" id="home-view" role="tablist" aria-label="View">
         <button type="button" class="active" data-home-view="maplist" role="tab" aria-selected="true">🗺️ Map + List</button>
         <button type="button" data-home-view="slider" role="tab" aria-selected="false">🃏 Slider</button>
@@ -614,7 +616,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=50" defer></script>
+  <script src="app.js?v=51" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
