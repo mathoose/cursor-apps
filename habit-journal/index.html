@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v162 -->
+  <!-- build: habit-journal-v163 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3743,6 +3743,7 @@ body.layout-modern .bento-card{background:var(--card)}
 .pin-ic{flex:none;font-size:9px;line-height:1}
 .bento-expand-btn{flex:none;min-width:24px;min-height:22px;padding:1px 5px!important;font-size:.75rem;font-weight:800;border:1px solid var(--border);border-radius:4px;background:transparent;color:inherit;cursor:pointer}
 .bento-desc{font-size:.625rem;color:var(--muted);white-space:nowrap}
+.bento-expand-panel .bento-card-head{flex-wrap:wrap}.expand-range{display:flex;gap:3px;flex:0 1 auto;margin-left:auto}.expand-range .bento-chip{padding:3px 5px!important}.bento-expand-panel .bento-card-head h3{flex:0 1 auto;max-width:32%}
 .bento-chart,.bento-spark{display:block;width:100%;height:auto}
 .bento-chart .y-gut,.bento-spark .y-gut{fill:var(--muted);font-weight:700}
 .bento-mini-wrap{width:100%}
@@ -4832,7 +4833,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v162 · Dec 18, 2026";
+  let habitJournalVersionText = "v163 · Dec 20, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -11477,16 +11478,10 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     let html = '<div class="bento-cog" data-bento-cog-panel="1">';
     html += '<label><span>Chart</span><select data-bento-cog="chart">' +
       [["line","Line"],["area","Area"],["bar","Bar"],["grouped-bar","Grouped bars"],["stacked-bar","Stacked bars"]].map(function (c) { return opt(c[0], c[1], plot.chart); }).join("") + "</select></label>";
-    html += '<label><span>Range</span><select data-bento-cog="range">' +
-      [["global","Global"],["7","1 week"],["30","30 days"],["90","90 days"],["ytd","YTD"],["365","1 year"]].map(function (c) { return opt(c[0], c[1], plot.range); }).join("") + "</select></label>";
     html += '<label><span>Scale</span><select data-bento-cog="scale">' +
       [["auto","Auto"],["raw","Raw"],["pct","% of high"]].map(function (c) { return opt(c[0], c[1], plot.scale); }).join("") + "</select></label>";
     html += '<label><span>Aggregate</span><select data-bento-cog="agg">' +
       [["avg","Average"],["pct","% done"]].map(function (c) { return opt(c[0], c[1], plot.agg); }).join("") + "</select></label>";
-    html += '<div class="averages-group" role="group" aria-label="Averages"><span class="averages-label">Averages</span><span class="averages-row cog-checks">' +
-      [["ma5","5 day",plot.ma5],["ma15","15 day",plot.ma15],["ma30","30 day",plot.ma30]].map(function (c) {
-        return '<label><input type="checkbox" data-bento-cog-check="' + c[0] + '"' + (c[2] ? " checked" : "") + "><span>" + c[1] + "</span></label>";
-      }).join("") + "</span></div>";
     html += '<div class="cog-wide cog-checks">' +
       [["daily","Daily",!plot.hideDaily],["gridlines","Gridlines",sty.gridlines !== false],
        ["axes","Axes",sty.axes !== false],["legend","Legend",sty.legend !== false]].map(function (c) {
@@ -11620,7 +11615,13 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     const prevScroll = prevPanel ? prevPanel.scrollTop : 0;
     host.innerHTML = '<div class="bento-expand-panel" role="dialog" aria-modal="true" aria-label="' + escapeHtml(plot.name) + '">' +
       '<div class="bento-card-head"><h3>' + escapeHtml(plot.name) + "</h3>" +
-      '<span class="bento-desc">' + escapeHtml(plot.chart + " · " + (plot.scale === "pct" ? "%" : plot.scale) + " · " + (plot.range === "global" ? bento().range + "d" : plot.range)) + "</span>" +
+      '<span class="expand-range" role="group" aria-label="Date range">' +
+      [["7","1W"],["30","30D"],["90","90D"],["ytd","YTD"],["365","1Y"]].map(function (r) {
+        const cur = plot.range === "global" ? bento().range : plot.range;
+        return '<button type="button" class="bento-chip' + (String(cur) === r[0] ? " is-on" : "") +
+          '" data-expand-range="' + r[0] + '" aria-pressed="' + (String(cur) === r[0]) + '">' + r[1] + "</button>";
+      }).join("") + "</span>" +
+      '<span class="bento-desc">' + escapeHtml(plot.chart + " · " + (plot.scale === "pct" ? "%" : plot.scale)) + "</span>" +
       '<button type="button" class="bento-expand-btn bento-save-btn' + (dirty ? " is-dirty" : "") + '" data-bento-save-view="1" aria-label="' + (dirty ? "Save view — unsaved changes" : "Save view") + '" title="' + (dirty ? "Unsaved changes — tap to save this view" : "View saved") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v13H5z"/><path d="M8 3v5h8V3"/><path d="M8 21v-7h8v7"/></svg></button>' +
       '<button type="button" class="bento-expand-btn" data-bento-cog-toggle="1" aria-label="Plot style settings" aria-expanded="' + bentoCogOpen + '">⚙️</button>' +
       '<button type="button" class="bento-expand-btn" data-bento-expand-close="1" aria-label="Close">✕</button></div>' +
@@ -11696,6 +11697,15 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     });
     root.querySelectorAll("[data-bento-save-view]").forEach(function (btn) {
       btn.onclick = function () { saveExpandDraft(); };
+    });
+    // v163: date-range buttons in the top empty space — draft edit,
+    // floppy saves per habit/plot (range already in expandViewJson).
+    root.querySelectorAll("[data-expand-range]").forEach(function (btn) {
+      btn.onclick = function () {
+        const d = ensureExpandDraft(bentoExpandKey); if (!d) return;
+        d.plot.range = btn.getAttribute("data-expand-range");
+        paintBentoExpand();
+      };
     });
     root.querySelectorAll("[data-bento-range]").forEach(function (btn) {
       btn.onclick = function () { bento().range = btn.getAttribute("data-bento-range"); save(); renderBento(); };

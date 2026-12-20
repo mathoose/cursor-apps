@@ -1,6 +1,19 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "entries": [
+  {
+   "date": "2026-12-20",
+   "title": "Habit Journal v163: date-range buttons up top",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v163",
+   "summary": "Expanded plot header gains 1W/30D/90D/YTD/1Y buttons styled like the average chips in the empty top space; clickable draft edits saved by the floppy. Range and averages duplicates removed from the cog.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "svg:habit-journal"
+  },
   {
    "date": "2026-12-19",
    "title": "Coffee & Drinks v61: slide through selected places",
