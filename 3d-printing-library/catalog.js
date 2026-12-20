@@ -23,6 +23,127 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
     {
+      "id": "gridshelf-spice-rack-v4",
+      "title": "GridShelf Spice Rack v4",
+      "blurb": "Original GridShelf spice rack: standard 20 mm panels, 420 x 100 mm (21 x 5 cells), split 10 + 11 at the x=200 seam. Left plate 200.0 x 100.0 x 12.7 mm; right plate 220.0 x 100.0 x 12.7 mm. Assembled height 146.05 mm (5.75 in): 133.35 mm legs plus the 12.7 mm plate. Four Warren-truss cutout legs sit at the outer corners; one Y-connector leg at the front seam (x=200, y=10) carries two 14.10 mm pegs 20 mm apart. A 39 x 39 x 4 mm 4-pin plate on rows 3-4 (y=50, 70) locks the halves from below. Every foot is engraved 133.4. Back legs reach y=101.1, so total depth is 101.1 mm and fits inside a 114.3 mm cabinet. Sliced 0.20 mm PLA, 2 walls, 15% crosshatch, supports off: P1P plate is the right shelf + 1 cutout leg + Y leg + 4-pin plate (4h 34m 3s, 139.91 g); U1 plate is the left shelf + 3 cutout legs (4h 36m 36s, 139.84 g, T0). Not started.",
+      "added": "2026-12-20T01:10:00-05:00",
+      "updated": "2026-12-20T01:10:00-05:00",
+      "thumb": "shelf",
+      "image": "prints/gridshelf-spice-rack-v4/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1_JHKKhLpDHdAO_5dVz5QF-9d7bjDGuKA"
+      },
+      "files": [
+        {
+          "label": "Left shelf plate, 10 x 5 (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-spice-rack-v4/shelf_plate_left.stl"
+        },
+        {
+          "label": "Right shelf plate, 11 x 5 (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-spice-rack-v4/shelf_plate_right.stl"
+        },
+        {
+          "label": "Cutout base leg, 5.75 in (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-spice-rack-v4/leg_cutout_5p75in.stl"
+        },
+        {
+          "label": "Y-connector leg, 5.75 in (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-spice-rack-v4/leg_y_connector_5p75in.stl"
+        },
+        {
+          "label": "4-pin connector plate (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-spice-rack-v4/connector_4pin_plate.stl"
+        },
+        {
+          "label": "All STLs (zip)",
+          "kind": "zip",
+          "href": "https://drive.google.com/file/d/1BVXwiUMA8W61hgEwPmo23pwfedqnGOz9/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1_JHKKhLpDHdAO_5dVz5QF-9d7bjDGuKA"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridshelf-spice-rack-v4/assembled.jpg",
+          "alt": "Assembled GridShelf Spice Rack v4 CAD view, 420 x 100 mm, 146.05 mm tall",
+          "caption": "Assembled unsliced CAD - 420 x 100 mm, 146.05 mm / 5.75 in, split 10 + 11",
+          "w": 1600,
+          "h": 1607
+        },
+        {
+          "src": "prints/gridshelf-spice-rack-v4/underside-plan.jpg",
+          "alt": "Underside plan of GridShelf Spice Rack v4 showing legs, Y-connector, and 4-pin plate",
+          "caption": "Underside plan - 4 cutout legs, 1 Y leg, 4-pin plate, seam at x=200",
+          "w": 1600,
+          "h": 704
+        },
+        {
+          "src": "prints/gridshelf-spice-rack-v4/exploded-below.jpg",
+          "alt": "Exploded underside CAD view of GridShelf Spice Rack v4",
+          "caption": "Exploded from below - 4-pin plate and Y-connector leg at the front seam",
+          "w": 1600,
+          "h": 1831
+        },
+        {
+          "src": "prints/gridshelf-spice-rack-v4/engraving-closeup.jpg",
+          "alt": "Close-up of the 133.4 engraving on the cutout and Y-connector feet",
+          "caption": "Foot engraving 133.4 - 133.35 mm floor to underside of the shelf",
+          "w": 1600,
+          "h": 757
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P + Snapmaker U1",
+        "profile": "0.20 mm Standard",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "15% crosshatch",
+        "supports": "None (auto brim)",
+        "plates": [
+          {
+            "name": "P1P - right shelf, 1 cutout leg, Y leg, 4-pin plate",
+            "parts": "1x right shelf 220.0 x 100.0 x 12.7 mm, 1x cutout leg, 1x Y-connector leg, 1x 4-pin plate",
+            "time": "4h 34m 3s",
+            "total": "139.91 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "139.91 g"
+              }
+            ]
+          },
+          {
+            "name": "U1 T0 - left shelf, 3 cutout legs",
+            "parts": "1x left shelf 200.0 x 100.0 x 12.7 mm, 3x cutout legs",
+            "time": "4h 36m 36s",
+            "total": "139.84 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "139.84 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "9h 10m 39s",
+        "totalWeight": "279.75 g",
+        "note": "Sliced, not started. P1P: 90 layers, 0.20 mm first layer, Bambu PLA Basic. U1: 90 layers, 0.25 mm first layer, T0. Supports off on both plates."
+      },
+      "testPrint": {
+        "requested": "2026-12-20T01:10:00-05:00",
+        "by": "agent"
+      }
+    },
+    {
       "id": "branch-hanger",
       "title": "Branch Hanger",
       "favorite": true,
