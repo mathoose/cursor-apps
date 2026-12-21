@@ -3,7 +3,7 @@ const fs=require("fs"),path=require("path");const d=JSON.parse(fs.readFileSync(p
 const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");
 const css=fs.readFileSync(path.join(__dirname,"styles.css"),"utf8");
 const html=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");
-c("v17 build/cache tags",html.includes("guest-books-v17")&&html.includes("app.js?v=17")&&html.includes("styles.css?v=17"));
+c("v18 build/cache tags",html.includes("guest-books-v18")&&html.includes("app.js?v=18")&&html.includes("styles.css?v=18"));
 c("compact cover 30x45",css.includes(".book-collapsed .cover,.book-collapsed .cover-fallback{width:30px;height:45px}"));
 c("row chips square-ish, no round bubbles",css.includes(".row-actions a,.row-actions .fav")&&!/\.row-actions[^{]*\{[^}]*999px/.test(css));
 c("green/red/grey chip states",css.includes("avail-yes")&&css.includes("#137333")&&css.includes("avail-no")&&css.includes("#b3261e")&&css.includes("avail-unknown"));
@@ -104,8 +104,8 @@ if(f)process.exit(1);console.log("v14 checks passed");
 
 // v15 verified bubbles + Spotify + Audiobook not available + My library redesign
 const hasAudio=b=>!!((b.libby&&b.libby.audiobook)||(b.hoopla&&b.hoopla.audiobook)||(b.spotify&&b.spotify.url));
-c("counts libby49 hoopla38 spotify21 (v17 refresh +3 books)",d.books.filter(b=>b.libby&&b.libby.audiobook).length===49&&d.books.filter(b=>b.hoopla&&b.hoopla.audiobook).length===38&&d.books.filter(b=>b.spotify&&b.spotify.url).length===21);
-c("main 57 not-available 24",d.books.filter(hasAudio).length===57&&d.books.filter(b=>!hasAudio(b)).length===24);
+c("counts libby49 hoopla39 spotify21 (v18 weekly refresh)",d.books.filter(b=>b.libby&&b.libby.audiobook).length===49&&d.books.filter(b=>b.hoopla&&b.hoopla.audiobook).length===39&&d.books.filter(b=>b.spotify&&b.spotify.url).length===21);
+c("main 57 not-available 24",d.books.filter(hasAudio).length===58&&d.books.filter(b=>!hasAudio(b)).length===25);
 c("spotify urls verified shape",d.books.filter(b=>b.spotify).every(b=>/^https:\/\/open\.spotify\.com\/(album|show)\//.test(b.spotify.url)));
 c("after nations hoopla rescued",d.books.find(b=>b.id==="after-nations").hoopla.audiobook==="19055054");
 c("bubbles only verified",app.includes("if (libby.audiobook)")&&app.includes("function spotifyLink")&&app.includes('if (!id) return "";'));
@@ -145,3 +145,9 @@ c("appearances well formed",d.books.every(b=>(b.appearances||[]).every(a=>a.show
 c("v17 refresh books present",["the-socialist-manifesto","the-squad","lawless"].every(id=>d.books.some(b=>b.id===id)));
 c("refresh script documented + no dupes guard",scr.includes("USAGE")&&scr.includes("--apply")&&scr.includes("existing_match")&&scr.includes("thunder.api.overdrive.com")&&scr.includes("patron-api-gateway.hoopladigital.com"));
 if(f)process.exit(1);console.log("v17 checks passed");
+
+// v18 weekly refresh + taller favorite star
+c("silicon empires + before the storm added",["silicon-empires","before-the-storm"].every(id=>d.books.some(b=>b.id===id)));
+c("before the storm hoopla audiobook verified",d.books.find(b=>b.id==="before-the-storm").hoopla.audiobook==="11996646");
+c("row favorite star taller vertically",css.split(".row-actions .fav{").slice(1).every(x=>x.slice(0,x.indexOf("}")).includes("transform:scaleY(1.2)"))&&css.split(".row-actions .fav{").length===3);
+if(f)process.exit(1);console.log("v18 checks passed");

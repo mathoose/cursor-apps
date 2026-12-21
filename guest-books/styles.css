@@ -494,7 +494,7 @@ main {
 .app-version { color: var(--muted); }
 .row-actions{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap;align-items:center}
 .row-actions a,.row-actions .fav{font-size:.68rem;font-weight:700;line-height:1.25;padding:2px 7px;border-radius:6px;border:1px solid #7f1d2d;color:#7f1d2d;background:#fff8ec;text-decoration:none;white-space:nowrap}
-.row-actions .fav{font-size:.9rem;line-height:1;padding:1px 7px}
+.row-actions .fav{font-size:.9rem;line-height:1;padding:1px 7px;display:inline-block;transform:scaleY(1.2)}
 .row-actions a.avail-yes,.actions a.avail-yes{background:#137333;border-color:#137333;color:#fff}
 .row-actions a.avail-no,.actions a.avail-no{background:#b3261e;border-color:#b3261e;color:#fff}
 .row-actions a.avail-unknown,.actions a.avail-unknown{background:#e8e2d6;border-color:#9a8f80;color:#5e534c}
@@ -518,7 +518,7 @@ main {
 .book-summary-end{gap:5px}
 .row-actions{margin-top:0;flex-wrap:nowrap}
 .row-actions a,.row-actions .fav{font-size:.64rem;padding:3px 6px}
-.row-actions .fav{font-size:.85rem;padding:2px 6px}
+.row-actions .fav{font-size:.85rem;padding:2px 6px;display:inline-block;transform:scaleY(1.2)}
 .logo-chip{padding:3px 12px 3px 6px!important}
 .logo-chip.is-search{padding-right:6px!important}
 .search-mark{margin-left:3px;font-size:.58rem;font-weight:700;letter-spacing:0;text-transform:lowercase}

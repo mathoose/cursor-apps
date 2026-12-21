@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-21",
   "libraryDefault": "freelibrary",
   "libraryName": "Free Library of Philadelphia",
   "shows": {
@@ -40,6 +40,63 @@
     "saved": "Books you tapped Save on. They stay on this phone."
   },
   "books": [
+    {
+      "id": "silicon-empires",
+      "title": "Silicon Empires",
+      "subtitle": "The Fight for the Future of AI",
+      "author": "Nick Srnicek",
+      "year": 2025,
+      "about": "Nick Srnicek is the author. On Democracy Now, 2026-12-15, in the segment “\"Silicon Empires\": U.S.-China AI Race, Tech Billionaires & the G20 Summit at Trump's Miami Resort”.",
+      "shelves": [
+        "democracy-now"
+      ],
+      "appearances": [
+        {
+          "show": "democracy-now",
+          "date": "2026-12-15",
+          "guest": "Nick Srnicek",
+          "url": "https://www.democracynow.org/2026/12/15/g20_summit"
+        }
+      ],
+      "libby": {},
+      "hoopla": {},
+      "cover": "",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
+    {
+      "id": "before-the-storm",
+      "title": "Before the Storm",
+      "subtitle": "Barry Goldwater and the Unmaking of the American Consensus",
+      "author": "Rick Perlstein",
+      "year": 2001,
+      "about": "Rick Perlstein's history of the rise of the modern conservative movement, from the tail end of the 1950s through Barry Goldwater's 1964 presidential campaign.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-12-16",
+          "guest": "Rick Perlstein",
+          "url": "https://majorityreportradio.com/2026/12/16/12-16-pretti-killer-charged-republican-authoritarianism-is-not-new-w-rick-perlstein/"
+        }
+      ],
+      "libby": {
+        "ebook": "966679"
+      },
+      "hoopla": {
+        "audiobook": "11996646",
+        "ebook": "14957516"
+      },
+      "cover": "https://img1.od-cdn.com/ImageType-400/0017-1/%7B1F947061-D116-4768-BCCD-49145433EA6F%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
     {
       "id": "the-socialist-manifesto",
       "title": "The Socialist Manifesto",
