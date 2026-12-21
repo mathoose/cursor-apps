@@ -1190,22 +1190,56 @@
     updated.x = pos.x;
     updated.y = pos.y;
     var rect = { x: updated.x, y: updated.y, w: size.w, d: size.d };
-    if (plateHits(next, rect, id)) return { ok: false, bins: bins, error: "The new size overlaps another bin." };
+    var rotated = false;
+    if (plateHits(next, rect, id) && updated.grid_x !== updated.grid_y) {
+      var altSpec = rotatedSpec(spec); altSpec.id = bin.id;
+      var alt = blankPlateBin(altSpec, printer);
+      if (alt.ok) {
+        var aSize = plateBinSize(alt.bin);
+        var aPos = clampPlatePos(bin.x, bin.y, aSize.w, aSize.d, bedMm(printer));
+        var aRect = { x: aPos.x, y: aPos.y, w: aSize.w, d: aSize.d };
+        if (!plateHits(next, aRect, id)) { updated = alt.bin; updated.id = bin.id; updated.x = aPos.x; updated.y = aPos.y; rotated = true; }
+        else {
+          var spot = findOpenSpot(next.filter(function (b) { return b.id !== id; }), alt.bin.grid_x, alt.bin.grid_y, printer);
+          if (spot) { updated = alt.bin; updated.id = bin.id; updated.x = spot.x; updated.y = spot.y; rotated = true; }
+        }
+      }
+    }
+    if (!rotated && plateHits(next, { x: updated.x, y: updated.y, w: plateBinSize(updated).w, d: plateBinSize(updated).d }, id)) return { ok: false, bins: bins, error: "The new size overlaps another bin, even rotated." };
     for (var j = 0; j < next.length; j++) if (next[j].id === id) next[j] = updated;
-    return { ok: true, bins: next, bin: updated, error: "" };
+    return { ok: true, bins: next, bin: updated, rotated: rotated, error: "" };
   }
 
+  /* A 1x3 bin is the same bin as 3x1: if the asked orientation has no
+     open spot, auto-rotate it (dividers swap axes too) and fit that. */
+  function rotatedSpec(spec) {
+    var out = {};
+    for (var k in spec) out[k] = spec[k];
+    out.grid_x = spec.grid_y; out.grid_y = spec.grid_x;
+    out.divX = spec.divY == null ? 0 : spec.divY;
+    out.divY = spec.divX == null ? 0 : spec.divX;
+    if (spec.layout) out.layout = null; /* pocket layout is orientation-specific */
+    return out;
+  }
   function addPlateBin(bins, spec, printer) {
     var cleaned = blankPlateBin(spec, printer);
     if (!cleaned.ok) return { ok: false, bins: bins, error: cleaned.error };
     if ((bins || []).length >= 24) return { ok: false, bins: bins, error: "The plate holds up to 24 bins." };
     var spot = findOpenSpot(bins, cleaned.bin.grid_x, cleaned.bin.grid_y, printer);
-    if (!spot) return { ok: false, bins: bins, error: "No open spot on the plate for that size." };
+    var rotated = false;
+    if (!spot && cleaned.bin.grid_x !== cleaned.bin.grid_y) {
+      var alt = blankPlateBin(rotatedSpec(spec), printer);
+      if (alt.ok) {
+        spot = findOpenSpot(bins, alt.bin.grid_x, alt.bin.grid_y, printer);
+        if (spot) { cleaned = alt; rotated = true; }
+      }
+    }
+    if (!spot) return { ok: false, bins: bins, error: "No open spot on the plate for that size, even rotated." };
     var bin = cleaned.bin;
     bin.x = spot.x;
     bin.y = spot.y;
     bin.id = spec.id ? String(spec.id) : ("b" + Math.random().toString(36).slice(2, 8));
-    return { ok: true, bins: (bins || []).concat([bin]), bin: bin, error: "" };
+    return { ok: true, bins: (bins || []).concat([bin]), bin: bin, rotated: rotated, error: "" };
   }
 
   function sanitizePlate(list, printer) {
@@ -1292,6 +1326,7 @@
     plateBinSize: plateBinSize,
     findOpenSpot: findOpenSpot,
     addPlateBin: addPlateBin,
+    rotatedSpec: rotatedSpec,
     tryMovePlateBin: tryMovePlateBin,
     tryUpdatePlateBin: tryUpdatePlateBin,
     sanitizePlate: sanitizePlate,

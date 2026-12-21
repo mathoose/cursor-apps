@@ -13,6 +13,7 @@
 .tabs button{flex:1;border:1px solid #2b3a32;background:#111a15;color:#c9d8cf;border-radius:4px;padding:6px 2px;font-size:.76rem;font-weight:700}
 .tabs button[aria-pressed="true"]{background:#6ee7b7;color:#0b100e}
 #q{width:100%;background:#111a15;border:1px solid #2b3a32;color:#e7f0ea;border-radius:4px;padding:7px 9px;font-size:.85rem;margin-bottom:6px}
+.builder-links{display:flex;gap:5px;margin:0 0 6px}.builder-links a{flex:1;text-align:center;padding:8px 2px;border:1px solid #065f46;border-radius:4px;background:#0b2e24;color:#6ee7b7;font-weight:800;font-size:.78rem;text-decoration:none}.open-chip{color:#6ee7b7;font-weight:800}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 @media(max-width:340px){.grid{grid-template-columns:1fr}}
 .card .ic .svgic{width:34px;height:34px}.fav .svgic{width:16px;height:16px}h2 .svgic{width:26px;height:26px;vertical-align:-6px}
@@ -45,9 +46,10 @@
 <button data-tab="test" aria-pressed="false">Test prints</button>
 <button data-tab="stl" aria-pressed="false">STL / Models</button>
 </nav>
+<nav class="builder-links" aria-label="Builder pages"><a href="drawer.html">Drawer builder ↗</a><a href="drawer.html#build">Plate builder ↗</a><a href="../printer-live/">Printer Live ↗</a></nav>
 <input id="q" type="search" placeholder="Search projects…" aria-label="Search projects">
 <main class="grid" id="grid"><p class="empty">Loading…</p></main>
-<footer class="app-version-footer"><p class="app-version">v9 · Dec 20, 2026</p></footer>
+<footer class="app-version-footer"><p class="app-version">v10 · Dec 21, 2026</p></footer>
 
 <div class="sheet" id="detail" role="dialog" aria-modal="true"><div class="panel" id="detailPanel"></div></div>
 <div class="sheet" id="addSheet" role="dialog" aria-modal="true"><div class="panel">
@@ -134,7 +136,7 @@ document.getElementById('fSave').onclick=function(){
   summary:document.getElementById('fSummary').value.trim(),specs:document.getElementById('fSpecs').value.trim(),
   link:document.getElementById('fLink').value.trim(),linkLabel:'Open ↗'});
  save();closeSheets();render()};
-fetch('projects.json?v=7').then(function(r){return r.json()}).then(function(d){SEED=d.projects||[];render()})
+fetch('projects.json?v=10').then(function(r){return r.json()}).then(function(d){SEED=d.projects||[];render()})
  .catch(function(){SEED=[];render()});
 </script>
 <script src="../apps-backup.js"></script>

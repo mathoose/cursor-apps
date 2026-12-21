@@ -39,7 +39,7 @@
   var view = { yaw: 0.82, pitch: 0.55 };
   var builtShell = false;
   var plateBins = [];
-  var plateAdd = { grid_x: 2, grid_y: 3, height_mm: 42 };
+  var plateAdd = { grid_x: 2, grid_y: 3, height_mm: 42, divX: 0, divY: 0 };
   var platePointer = null;
   var editId = null;
   var cutUnit = "mm";
@@ -274,10 +274,16 @@
       '<section class="gf-block" id="gf-plate-block">' +
       '<div class="gf-block-head"><h2>Build plate</h2><button type="button" data-act="plate-3mf">3MF</button></div>' +
       '<p class="gf-sub" id="gf-plate-hint"></p>' +
-      '<div class="gf-chips gf-size-chips" aria-label="Bin size">' + [[1,1],[1,2],[2,2],[2,3],[3,3],[2,4],[3,4],[4,4]].map(function(z){return '<button type="button" data-act="plate-size" data-x="'+z[0]+'" data-y="'+z[1]+'">'+z[0]+'×'+z[1]+'</button>';}).join("") + '</div>' +
-      '<div class="gf-pair gf-plate-controls"><div class="gf-step"><span>Length × Width</span><button type="button" data-act="plate-grid" data-axis="x" data-dir="-1" aria-label="Shorter bin">−</button><b id="gf-plate-l">2</b><button type="button" data-act="plate-grid" data-axis="x" data-dir="1" aria-label="Longer bin">+</button><span class="gf-x">×</span><button type="button" data-act="plate-grid" data-axis="y" data-dir="-1" aria-label="Narrower bin">−</button><b id="gf-plate-w">3</b><button type="button" data-act="plate-grid" data-axis="y" data-dir="1" aria-label="Wider bin">+</button></div>' +
-      '<div class="gf-step"><span>Height mm</span><button type="button" data-act="plate-h" data-dir="-7" aria-label="Shorter height">−</button><input id="gf-plate-h" type="number" inputmode="decimal" min="14" step="1" value="42" aria-label="Bin height mm"><button type="button" data-act="plate-h" data-dir="7" aria-label="Taller height">+</button></div></div>' +
-      '<div class="gf-chips" aria-label="Height presets">' + [21,28,35,42,56,70].map(function(mm){return '<button type="button" data-act="plate-hchip" data-mm="'+mm+'">'+mm+'mm · '+(mm/7)+'u</button>';}).join("") + '</div>' +
+      '<div class="gf-plate-group"><span class="gf-plate-label">1 · Size</span>' +
+      '<div class="gf-chips gf-size-chips" aria-label="Bin size">' + [[1,1],[1,2],[1,3],[2,2],[2,3],[3,3],[2,4],[3,4],[4,4]].map(function(z){return '<button type="button" data-act="plate-size" data-x="'+z[0]+'" data-y="'+z[1]+'">'+z[0]+'×'+z[1]+'</button>';}).join("") + '</div>' +
+      '<div class="gf-step gf-plate-lw"><span>Length × Width</span><button type="button" data-act="plate-grid" data-axis="x" data-dir="-1" aria-label="Shorter bin">−</button><b id="gf-plate-l">2</b><button type="button" data-act="plate-grid" data-axis="x" data-dir="1" aria-label="Longer bin">+</button><span class="gf-x">×</span><button type="button" data-act="plate-grid" data-axis="y" data-dir="-1" aria-label="Narrower bin">−</button><b id="gf-plate-w">3</b><button type="button" data-act="plate-grid" data-axis="y" data-dir="1" aria-label="Wider bin">+</button></div></div>' +
+      '<div class="gf-plate-group"><span class="gf-plate-label">2 · Height <b id="gf-plate-hu">42mm · 6u</b></span>' +
+      '<div class="gf-chips gf-h-presets" aria-label="Height presets">' + [21,28,35,42,56,70].map(function(mm){return '<button type="button" data-act="plate-hchip" data-mm="'+mm+'">'+mm+'<small>'+(mm/7)+'u</small></button>';}).join("") + '</div>' +
+      '<div class="gf-step gf-plate-hstep"><button type="button" data-act="plate-h" data-dir="-7" aria-label="Shorter height">−</button><input id="gf-plate-h" type="number" inputmode="decimal" min="14" step="1" value="42" aria-label="Bin height mm"><span class="gf-mm">mm</span><button type="button" data-act="plate-h" data-dir="7" aria-label="Taller height">+</button></div></div>' +
+      '<div class="gf-plate-group"><span class="gf-plate-label">3 · Divider <b id="gf-plate-div-label">none</b></span>' +
+      '<div class="gf-chips gf-div-presets" aria-label="Divider option">' + [["none","No divider"],["across","1 across"],["along","1 along"],["cross","Cross"]].map(function(z){return '<button type="button" data-act="plate-div" data-mode="'+z[0]+'">'+z[1]+'</button>';}).join("") + '</div>' +
+      '<div class="gf-pair gf-div-counts"><div class="gf-step"><span>Across</span><button type="button" data-act="plate-divstep" data-axis="x" data-dir="-1" aria-label="Fewer dividers across">−</button><b id="gf-plate-dx">0</b><button type="button" data-act="plate-divstep" data-axis="x" data-dir="1" aria-label="More dividers across">+</button></div>' +
+      '<div class="gf-step"><span>Along</span><button type="button" data-act="plate-divstep" data-axis="y" data-dir="-1" aria-label="Fewer dividers along">−</button><b id="gf-plate-dy">0</b><button type="button" data-act="plate-divstep" data-axis="y" data-dir="1" aria-label="More dividers along">+</button></div></div></div>' +
       '<button type="button" class="gf-add gf-plate-add" id="gf-plate-add-btn" data-act="plate-add">+ Add 2×3 · 42mm to plate</button>' +
       '<div class="gf-plate-wrap"><svg id="gf-plate" role="img" aria-label="Printer build plate"></svg></div>' +
       '<div class="gf-desc" id="gf-plate-desc" aria-label="Plate description"></div>' +
@@ -948,7 +954,12 @@
     setText("gf-plate-w", plateAdd.grid_y);
     var ph = document.getElementById("gf-plate-h");
     if (ph && document.activeElement !== ph) ph.value = plateAdd.height_mm;
-    setText("gf-plate-add-btn", "+ Add " + plateAdd.grid_x + "×" + plateAdd.grid_y + " · " + plateAdd.height_mm + "mm to plate");
+    setText("gf-plate-dx", plateAdd.divX); setText("gf-plate-dy", plateAdd.divY);
+    var divLabel = (!plateAdd.divX && !plateAdd.divY) ? "none" : [plateAdd.divX ? plateAdd.divX + " across" : "", plateAdd.divY ? plateAdd.divY + " along" : ""].filter(Boolean).join(" + ");
+    setText("gf-plate-div-label", divLabel);
+    document.querySelectorAll("[data-act='plate-div']").forEach(function(b){ var m=b.getAttribute("data-mode"); b.setAttribute("aria-pressed", ((m==="none"&&!plateAdd.divX&&!plateAdd.divY)||(m==="across"&&plateAdd.divX===1&&!plateAdd.divY)||(m==="along"&&!plateAdd.divX&&plateAdd.divY===1)||(m==="cross"&&plateAdd.divX===1&&plateAdd.divY===1)) ? "true" : "false"); });
+    setText("gf-plate-hu", plateAdd.height_mm + "mm · " + (Math.round(plateAdd.height_mm/7*10)/10) + "u");
+    setText("gf-plate-add-btn", "+ Add " + plateAdd.grid_x + "×" + plateAdd.grid_y + " · " + plateAdd.height_mm + "mm" + ((plateAdd.divX||plateAdd.divY) ? " · divider" : "") + " to plate");
     document.querySelectorAll("[data-act='plate-size']").forEach(function(b){ b.setAttribute("aria-pressed", (Number(b.getAttribute("data-x"))===plateAdd.grid_x && Number(b.getAttribute("data-y"))===plateAdd.grid_y) ? "true" : "false"); });
     document.querySelectorAll("[data-act='plate-hchip']").forEach(function(b){ b.setAttribute("aria-pressed", Number(b.getAttribute("data-mm"))===plateAdd.height_mm ? "true" : "false"); });
     paintPlateDesc();
@@ -981,6 +992,13 @@
     var sorted = plateBins.slice().sort(function(a,b){ return (b.grid_x*b.grid_y)-(a.grid_x*a.grid_y); });
     sorted.forEach(function(b){
       var sz = L.plateBinSize(b);
+      /* 1x3 is 3x1: rotate when only the turned bin fits this row/plate */
+      if ((x + sz.w > bed - gap || y + sz.d > bed - gap) && b.grid_x !== b.grid_y) {
+        var rw2 = L.outerMm(b.grid_y), rd2 = L.outerMm(b.grid_x);
+        var fitsRow = x + rw2 <= bed - gap && y + rd2 <= bed - gap;
+        var fitsNewRow = gap + rw2 <= bed - gap && y + rowH + gap + rd2 <= bed - gap;
+        if (fitsRow || fitsNewRow) { var t=b.grid_x; b.grid_x=b.grid_y; b.grid_y=t; t=b.divX; b.divX=b.divY; b.divY=t; sz = L.plateBinSize(b); }
+      }
       if (x + sz.w > bed - gap) { x = gap; y += rowH + gap; rowH = 0; }
       if (y + sz.d > bed - gap) { ok = false; return; }
       b.x = x; b.y = y; x += sz.w + gap; rowH = Math.max(rowH, sz.d);
@@ -1075,11 +1093,12 @@
       grid_x: plateAdd.grid_x,
       grid_y: plateAdd.grid_y,
       height_mm: plateAdd.height_mm,
-      divX: 0,
-      divY: 0,
+      divX: plateAdd.divX,
+      divY: plateAdd.divY,
       twoTone: false
     }, settings.printer);
     if (!added.ok) { flash(added.error); return; }
+    if (added.rotated) flash("Rotated to " + added.bin.grid_x + "×" + added.bin.grid_y + " to fit — same bin.");
     plateBins = added.bins;
     savePlate();
     paintPlate();
@@ -1267,6 +1286,8 @@
     else if (act === "plate-size") { plateAdd.grid_x = Number(t.getAttribute("data-x")); plateAdd.grid_y = Number(t.getAttribute("data-y")); syncPlateAdd(); }
     else if (act === "plate-h") { plateAdd.height_mm = Math.max(14, Math.min(140, plateAdd.height_mm + Number(t.getAttribute("data-dir")))); syncPlateAdd(); }
     else if (act === "plate-hchip") { plateAdd.height_mm = Number(t.getAttribute("data-mm")); syncPlateAdd(); }
+    else if (act === "plate-div") { var dm = t.getAttribute("data-mode"); plateAdd.divX = (dm === "across" || dm === "cross") ? 1 : 0; plateAdd.divY = (dm === "along" || dm === "cross") ? 1 : 0; syncPlateAdd(); }
+    else if (act === "plate-divstep") { var dk = t.getAttribute("data-axis") === "y" ? "divY" : "divX"; plateAdd[dk] = Math.max(0, Math.min(9, plateAdd[dk] + Number(t.getAttribute("data-dir")))); syncPlateAdd(); }
     else if (act === "plate-arrange") arrangePlate();
     else if (act === "plate-copy") { var txt = plateDesc(); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ flash("Description copied."); }, function(){ flash(txt); }); else flash(txt); }
     else if (act === "plate-3mf") downloadPlate();
@@ -1493,12 +1514,13 @@
       grid_x: params.grid_x,
       grid_y: params.grid_y,
       height_mm: params.height_mm,
-      divX: 0,
-      divY: 0,
+      divX: plateAdd.divX,
+      divY: plateAdd.divY,
       layout: params.layout || null,
       twoTone: false
     }, settings.printer);
     if (!added.ok) { flash(added.error); return; }
+    if (added.rotated) flash("Rotated to " + added.bin.grid_x + "×" + added.bin.grid_y + " to fit — same bin.");
     plateBins = added.bins;
     savePlate();
     paintPlate();

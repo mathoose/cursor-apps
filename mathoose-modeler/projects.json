@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13",
+ "updated": "2026-12-21",
  "projects": [
   {
    "id": "drawer-designer",
@@ -11,6 +11,17 @@
    "specs": "Drawer 335×350×80mm · build plate arranger · U1 two tones",
    "link": "drawer.html",
    "linkLabel": "Open drawer builder"
+  },
+  {
+   "id": "plate-builder",
+   "name": "Build Plate Builder",
+   "cat": "builder",
+   "icon": "svg:plate-builder",
+   "status": "Live",
+   "summary": "Size + height + divider, + to plate, drag or auto-arrange (auto-rotates to fit)",
+   "specs": "Visible description to screenshot to your modeler",
+   "link": "drawer.html#build",
+   "linkLabel": "Open plate builder"
   },
   {
    "id": "gridshelf-builder",
@@ -28,7 +39,7 @@
    "name": "Printer Live",
    "cat": "builder",
    "icon": "svg:printer-live",
-   "status": "Live v15",
+   "status": "Live",
    "summary": "P1P + Snapmaker U1 now + queue, files to print",
    "specs": "LIVE / READY / DRAWER · per-printer time + grams",
    "link": "../printer-live/",

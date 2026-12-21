@@ -4,7 +4,7 @@ const ui=fs.readFileSync(root+'printer-live/drawer-ui.js','utf8');
 const css=fs.readFileSync(root+'printer-live/styles.css','utf8');
 const html=fs.readFileSync(root+'mathoose-modeler/drawer.html','utf8');
 // labeled drawer size
-for(const t of ['Drawer length mm','Drawer width mm','Drawer height mm','mathoose-modeler-v9','drawer-ui.js?v=9'])assert(html.includes(t),t);
+for(const t of ['Drawer length mm','Drawer width mm','Drawer height mm','mathoose-modeler-v10','drawer-ui.js?v=10','gf-shop.js?v=10','gf-logic.js?v=10'])assert(html.includes(t),t);
 // height-first + default
 for(const t of ['height-first','Make default height','defaultBinU','pendingAdd','confirm-height-first','data-def-height'])assert(ui.includes(t),t);
 assert(ui.includes('!(drawer.bins || []).length'),'first bin prompts');
@@ -21,3 +21,17 @@ assert(css.includes('.bin-crow button{min-height:30px'),'compact height');
 // overlap zones: link badge reserved top-right, name clamps, rows nowrap scroll
 assert(css.includes('flex-wrap:nowrap;overflow-x:auto'),'rows no wrap overlap');
 console.log('drawer simplify ok');
+
+// v10: organized height, divider option, auto-rotate 1x3->3x1
+for(const t of ['1 · Size','2 · Height','3 · Divider','gf-h-presets','gf-plate-hu','plate-div','No divider','1 across','Cross','gf-plate-dx','Rotated to'])assert(shop.includes(t),t);
+import {createRequire} from 'module'; const L=createRequire(import.meta.url)('../printer-live/gf-logic.js');
+// fill plate leaving only a 3-wide x 1-deep slot: blockers 6x5 on U1 (270) leaves bottom strip
+let bins=[]; let r=L.addPlateBin(bins,{grid_x:6,grid_y:5,height_mm:42},'U1'); assert(r.ok); bins=r.bins;
+r=L.addPlateBin(bins,{grid_x:1,grid_y:3,height_mm:42,divX:1,divY:0},'U1');
+assert(r.ok&&r.rotated&&r.bin.grid_x===3&&r.bin.grid_y===1,'1x3 auto-rotates to 3x1: '+JSON.stringify(r));
+assert(r.bin.divY===1&&r.bin.divX===0,'divider axis swaps on rotate');
+// requested orientation preferred when it fits
+r=L.addPlateBin([],{grid_x:1,grid_y:3,height_mm:42},'U1'); assert(r.ok&&!r.rotated&&r.bin.grid_x===1);
+// divider counts pass through add
+r=L.addPlateBin([],{grid_x:2,grid_y:3,height_mm:42,divX:1,divY:1},'U1'); assert(r.bin.divX===1&&r.bin.divY===1);
+console.log('v10 plate ok');
