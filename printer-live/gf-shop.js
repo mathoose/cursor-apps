@@ -39,7 +39,7 @@
   var view = { yaw: 0.82, pitch: 0.55 };
   var builtShell = false;
   var plateBins = [];
-  var plateAdd = { grid_x: 2, grid_y: 2 };
+  var plateAdd = { grid_x: 2, grid_y: 3, height_mm: 42 };
   var platePointer = null;
   var editId = null;
   var cutUnit = "mm";
@@ -274,11 +274,15 @@
       '<section class="gf-block" id="gf-plate-block">' +
       '<div class="gf-block-head"><h2>Build plate</h2><button type="button" data-act="plate-3mf">3MF</button></div>' +
       '<p class="gf-sub" id="gf-plate-hint"></p>' +
+      '<div class="gf-chips gf-size-chips" aria-label="Bin size">' + [[1,1],[1,2],[2,2],[2,3],[3,3],[2,4],[3,4],[4,4]].map(function(z){return '<button type="button" data-act="plate-size" data-x="'+z[0]+'" data-y="'+z[1]+'">'+z[0]+'×'+z[1]+'</button>';}).join("") + '</div>' +
+      '<div class="gf-pair gf-plate-controls"><div class="gf-step"><span>Length × Width</span><button type="button" data-act="plate-grid" data-axis="x" data-dir="-1" aria-label="Shorter bin">−</button><b id="gf-plate-l">2</b><button type="button" data-act="plate-grid" data-axis="x" data-dir="1" aria-label="Longer bin">+</button><span class="gf-x">×</span><button type="button" data-act="plate-grid" data-axis="y" data-dir="-1" aria-label="Narrower bin">−</button><b id="gf-plate-w">3</b><button type="button" data-act="plate-grid" data-axis="y" data-dir="1" aria-label="Wider bin">+</button></div>' +
+      '<div class="gf-step"><span>Height mm</span><button type="button" data-act="plate-h" data-dir="-7" aria-label="Shorter height">−</button><input id="gf-plate-h" type="number" inputmode="decimal" min="14" step="1" value="42" aria-label="Bin height mm"><button type="button" data-act="plate-h" data-dir="7" aria-label="Taller height">+</button></div></div>' +
+      '<div class="gf-chips" aria-label="Height presets">' + [21,28,35,42,56,70].map(function(mm){return '<button type="button" data-act="plate-hchip" data-mm="'+mm+'">'+mm+'mm · '+(mm/7)+'u</button>';}).join("") + '</div>' +
+      '<button type="button" class="gf-add gf-plate-add" id="gf-plate-add-btn" data-act="plate-add">+ Add 2×3 · 42mm to plate</button>' +
       '<div class="gf-plate-wrap"><svg id="gf-plate" role="img" aria-label="Printer build plate"></svg></div>' +
-      '<div class="gf-pair"><div class="gf-step"><span>Length</span><button type="button" data-act="plate-grid" data-axis="x" data-dir="-1" aria-label="Shorter bin">−</button><b id="gf-plate-l">2</b><button type="button" data-act="plate-grid" data-axis="x" data-dir="1" aria-label="Longer bin">+</button></div>' +
-      '<div class="gf-step"><span>Width</span><button type="button" data-act="plate-grid" data-axis="y" data-dir="-1" aria-label="Narrower bin">−</button><b id="gf-plate-w">2</b><button type="button" data-act="plate-grid" data-axis="y" data-dir="1" aria-label="Wider bin">+</button></div></div>' +
-      '<button type="button" class="gf-add gf-plate-add" data-act="plate-add">Add L×W bin</button>' +
-      '<p class="gf-sub">Drag a bin to move it. Press and hold to edit that piece. Bins stay on the plate and do not overlap. No brim.</p>' +
+      '<div class="gf-desc" id="gf-plate-desc" aria-label="Plate description"></div>' +
+      '<div class="gf-rowacts"><button type="button" data-act="plate-arrange">Auto-arrange</button><button type="button" data-act="plate-copy">Copy description</button></div>' +
+      '<p class="gf-sub">Drag a bin to arrange it. Press and hold to edit that piece. Screenshot the description to send your modeler.</p>' +
       '<p class="gf-sub" id="gf-plate-note"></p></section>' +
       '<div id="gf-preview"><p id="gf-readout" class="gf-readout"></p><p id="gf-readout2" class="gf-sub"></p>' +
       '<div class="gf-stage3d"><canvas id="gf-canvas" aria-label="Bin preview, drag to turn"></canvas>' +
@@ -934,6 +938,7 @@
 
   function savePlate() {
     saveJson("gfshop.plate", plateBins);
+    paintPlateDesc();
   }
   function syncPlateAdd() {
     var max = L.gridMax(settings.printer);
@@ -941,12 +946,47 @@
     if (plateAdd.grid_y > max) plateAdd.grid_y = max;
     setText("gf-plate-l", plateAdd.grid_x);
     setText("gf-plate-w", plateAdd.grid_y);
+    var ph = document.getElementById("gf-plate-h");
+    if (ph && document.activeElement !== ph) ph.value = plateAdd.height_mm;
+    setText("gf-plate-add-btn", "+ Add " + plateAdd.grid_x + "×" + plateAdd.grid_y + " · " + plateAdd.height_mm + "mm to plate");
+    document.querySelectorAll("[data-act='plate-size']").forEach(function(b){ b.setAttribute("aria-pressed", (Number(b.getAttribute("data-x"))===plateAdd.grid_x && Number(b.getAttribute("data-y"))===plateAdd.grid_y) ? "true" : "false"); });
+    document.querySelectorAll("[data-act='plate-hchip']").forEach(function(b){ b.setAttribute("aria-pressed", Number(b.getAttribute("data-mm"))===plateAdd.height_mm ? "true" : "false"); });
+    paintPlateDesc();
     var hint = (settings.printer === "U1" ? "Snapmaker U1" : "Bambu P1P") + " · " + L.bedMm(settings.printer) + " mm · " + plateBins.length + (plateBins.length === 1 ? " bin" : " bins");
     setText("gf-plate-hint", hint);
     var note = settings.printer === "U1"
       ? "Two tones is on the U1. Press and hold a bin, then turn it on. The 3MF puts the body on T0 and the lip and dividers on T1."
       : "Two tones is only on the Snapmaker U1.";
     setText("gf-plate-note", note);
+  }
+  function plateDesc() {
+    var head = "Gridfinity plate — " + (settings.printer === "U1" ? "Snapmaker U1" : "Bambu P1P") + " " + L.bedMm(settings.printer) + "mm bed · " + plateBins.length + (plateBins.length===1?" bin":" bins");
+    if (!plateBins.length) return head + "\n(empty — pick a size like 2×3, set height, tap + Add to plate)";
+    return head + "\n" + plateBins.map(function(b,i){
+      var bits = [(i+1)+". "+b.grid_x+"×"+b.grid_y+" · "+b.height_mm+"mm ("+Math.round(b.height_mm/7*10)/10+"u) · "+L.outerMm(b.grid_x)+"×"+L.outerMm(b.grid_y)+"mm"];
+      if (b.divX) bits.push(b.divX+" divider"+(b.divX>1?"s":"")+" across");
+      if (b.divY) bits.push(b.divY+" divider"+(b.divY>1?"s":"")+" along");
+      if (b.twoTone) bits.push("two-tone");
+      bits.push("at "+Math.round(b.x)+","+Math.round(b.y)+"mm");
+      return bits.join(" · ");
+    }).join("\n");
+  }
+  function paintPlateDesc() {
+    var el = document.getElementById("gf-plate-desc");
+    if (el) el.textContent = plateDesc();
+  }
+  function arrangePlate() {
+    if (!plateBins.length) { flash("Add a bin first."); return; }
+    var bed = L.bedMm(settings.printer), gap = 2, x = gap, y = gap, rowH = 0, ok = true;
+    var sorted = plateBins.slice().sort(function(a,b){ return (b.grid_x*b.grid_y)-(a.grid_x*a.grid_y); });
+    sorted.forEach(function(b){
+      var sz = L.plateBinSize(b);
+      if (x + sz.w > bed - gap) { x = gap; y += rowH + gap; rowH = 0; }
+      if (y + sz.d > bed - gap) { ok = false; return; }
+      b.x = x; b.y = y; x += sz.w + gap; rowH = Math.max(rowH, sz.d);
+    });
+    if (!ok) { flash("Not everything fits one plate — left as-is where it ran out."); }
+    savePlate(); paintPlate();
   }
   function plateParams(bin) {
     var dividers = [];
@@ -1034,7 +1074,7 @@
     var added = L.addPlateBin(plateBins, {
       grid_x: plateAdd.grid_x,
       grid_y: plateAdd.grid_y,
-      height_mm: 42,
+      height_mm: plateAdd.height_mm,
       divX: 0,
       divY: 0,
       twoTone: false
@@ -1224,6 +1264,11 @@
     else if (act === "printer") setPrinter(t.getAttribute("data-printer"));
     else if (act === "plate-grid") bumpPlateAdd(t.getAttribute("data-axis"), Number(t.getAttribute("data-dir")));
     else if (act === "plate-add") addToPlate();
+    else if (act === "plate-size") { plateAdd.grid_x = Number(t.getAttribute("data-x")); plateAdd.grid_y = Number(t.getAttribute("data-y")); syncPlateAdd(); }
+    else if (act === "plate-h") { plateAdd.height_mm = Math.max(14, Math.min(140, plateAdd.height_mm + Number(t.getAttribute("data-dir")))); syncPlateAdd(); }
+    else if (act === "plate-hchip") { plateAdd.height_mm = Number(t.getAttribute("data-mm")); syncPlateAdd(); }
+    else if (act === "plate-arrange") arrangePlate();
+    else if (act === "plate-copy") { var txt = plateDesc(); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ flash("Description copied."); }, function(){ flash(txt); }); else flash(txt); }
     else if (act === "plate-3mf") downloadPlate();
     else if (act === "infill-toggle") { var box = document.getElementById("gf-infill"); if (box) box.hidden = !box.hidden; }
     else if (act === "add-shop") sendItems(selectedItems());
@@ -1270,6 +1315,7 @@
     var t = e.target;
     if (t.id === "gf-search") { clearTimeout(searchTimer); searchTimer = setTimeout(paintList, 80); return; }
     if (t.id === "gf-height") { onHeightInput(); return; }
+    if (t.id === "gf-plate-h") { var hv = Number(t.value); if (hv >= 14 && hv <= 140) { plateAdd.height_mm = hv; syncPlateAdd(); } return; }
     if (t.id === "gf-cut") { onCutInput(); return; }
     if (t.id === "gf-split-at") { onShareInput(); return; }
     if (t.id === "gf-pattern") { if (L.INFILL.indexOf(t.value) >= 0) { settings.pattern = t.value; saveSettings(); syncBar(); } return; }

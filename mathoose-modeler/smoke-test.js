@@ -6,7 +6,7 @@ assert(ps.length>=12,'seeded projects');
 for(const c of ['builder','test','stl'])assert(ps.some(p=>p.cat===c),c+' present');
 for(const n of ['Gridfinity Drawer Designer','GridShelf','Printer Live','Ridge','Calibration','Spool Core','Milwaukee','Christmas','Closet','Clips'])
  assert(ps.some(p=>p.name.includes(n)),n);
-for(const t of ['All','Builders','Test prints','STL / Models','+ Project','data-close','Escape','mathoose-modeler-v1','apps-shell.js','v8 · Dec 18, 2026','projects.json?v=7'])
+for(const t of ['All','Builders','Test prints','STL / Models','+ Project','data-close','Escape','mathoose-modeler-v1','apps-shell.js','v9 · Dec 20, 2026','projects.json?v=7'])
  assert(html.includes(t),t);
 // filter logic mirror
 const vis=(tab,q)=>ps.filter(p=>(tab==='all'||p.cat===tab)&&(!q||(p.name+p.summary).toLowerCase().includes(q)));

@@ -279,13 +279,8 @@
     }).join("");
     var styleRow = '<div class="style-row" role="group" aria-label="Bin style"><span class="style-chip">Two-tone</span>' +
       '<button type="button" data-toggle="no-dividers" aria-pressed="'+noDividers+'">No inner dividers</button>' +
-      '<button type="button" data-toggle="no-two-tone" aria-pressed="'+noTwoTone+'">No two-tone</button>' +
-      '<a target="_blank" rel="noopener" href="'+TWO_TONE_URL+'">MakerWorld</a></div>';
-    var popular = '<p class="cat-head">Gridfinity list — tap for detail (never fills drawer) · ↗ opens item</p><div class="pop-row">' + OTHER_MODELS.map(function(m){
-      var pic = m.photo ? '<img src="'+m.photo+'" alt="" loading="lazy">' : '<span class="pop-svg">'+footprint(m.w||2,m.h||2)+'</span>';
-      return '<div class="pop-card"><button type="button" class="pop-add" data-pop="'+m.id+'" aria-label="Details '+esc(m.name)+'">'+pic+'<b>'+esc(m.name)+'</b><small>'+esc(m.platform)+' · '+esc(m.downloads)+'</small></button><a class="pop-link" target="_blank" rel="noopener" href="'+m.url+'" aria-label="Open '+esc(m.name)+' on '+esc(m.platform)+'">↗</a></div>';
-    }).join("") + '</div>';
-    el.innerHTML = popular + styleRow +
+      '<button type="button" data-toggle="no-two-tone" aria-pressed="'+noTwoTone+'">No two-tone</button></div>';
+    el.innerHTML = styleRow +
       '<p class="cat-head">Bins — tap to add · height ' + (binU()*G.UNIT) + 'mm (' + binU() + 'u) <button type="button" class="def-h" data-def-height="1">✎ default</button> · est. g/time</p><div class="cat-grid">' + tiles + custom +
       '<button type="button" class="bin-tile" data-cat-custom="1"><span class="bin-pic bin-pic-plus">+</span><b>Custom</b><small>new size</small></button></div>';
   }

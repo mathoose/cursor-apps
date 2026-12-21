@@ -1539,3 +1539,14 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
 .uq-actions button:disabled{opacity:.45}
 .uq-short-note{flex:1 1 100%;margin:0;color:var(--muted);font-size:.66rem}
 .uq-horizon[data-uq-horizon-section="long"]{border-left:3px solid #ffb454;padding-left:4px}
+
+/* Modeler v9: drawer dead space gone, plate maker easy */
+#panel-drawer .drawer-stage{flex:none;height:min(46vw,300px);min-height:190px}
+.bin-catalogue{flex:1 1 auto;max-height:none;min-height:0}
+.gf-desc{white-space:pre-line;margin-top:6px;padding:8px;border:1.5px solid var(--cyan-dim);border-radius:4px;background:#0a141c;color:#e8f7fb;font:600 .82rem/1.45 ui-monospace,monospace}
+.gf-size-chips button[aria-pressed="true"],.gf-chips button[aria-pressed="true"]{background:var(--cyan);color:#041014}
+.gf-plate-controls{grid-template-columns:1.4fr 1fr}
+.gf-plate-controls .gf-step b{flex:none;min-width:22px}
+.gf-plate-controls input{width:56px;min-height:44px;text-align:center;font-size:1.1rem;font-weight:800}
+.gf-x{font-weight:900;color:var(--cyan)}
+@media(min-width:900px){#panel-drawer .drawer-stage{height:380px}}

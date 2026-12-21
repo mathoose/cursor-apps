@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-20",
+   "title": "Mathoose Modeler v9: easy plate maker, drawer dead space gone",
+   "project": "mathoose-modeler",
+   "tags": [
+    "app",
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v9",
+   "summary": "Build plate: tap a size like 2×3, set height with chips/stepper/input, + Add to plate, drag or Auto-arrange; visible plate description to screenshot/copy for his modeler. Drawer builder stage squeezed (no dead space) and Gridfinity links list deleted.",
+   "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/drawer.html",
+   "icon": "svg:mathoose-modeler"
+  },
+  {
+   "date": "2026-12-20",
    "title": "Habit Journal v165: missing days gap on plots",
    "project": "habit-journal",
    "tags": [
