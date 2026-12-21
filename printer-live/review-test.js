@@ -68,7 +68,7 @@ const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(__dirname, "styles.css"), "utf8");
 const tabs = fs.readFileSync(path.join(__dirname, "tabs.js"), "utf8");
 assert.ok(html.includes('data-tab="review"') && html.includes('id="panel-review"'));
-assert.ok(html.includes("printer-live-v40") && html.includes("review.js?v=40") && !html.includes("?v=39"));
+assert.ok(html.includes("printer-live-v41") && html.includes("review.js?v=41") && !html.includes("?v=40"));
 assert.ok(html.includes("0 / 312 reviewed") && html.includes('data-rv-filter="unknown"'));
 assert.ok(tabs.includes('"review"') && tabs.includes("PrinterReviewTab"));
 assert.ok(css.includes(".rv-prevnext{position:fixed") && css.includes("padding:5px 8px 132px"),

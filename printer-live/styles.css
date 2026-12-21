@@ -1528,3 +1528,14 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
 .uq-horizon[data-uq-horizon-section="short"]{border-left:3px solid var(--ok,#3ddc84);padding-left:4px}
 .uq-horizon[data-uq-horizon-section="long"]{border-left:3px solid var(--muted);padding-left:4px}
 @media(max-width:360px){.uq-views button{font-size:.64rem;padding:3px 2px}}
+
+/* v41 duration tags + short-queue top/bottom */
+.uq-tag{display:inline-block;border:1px solid;border-radius:3px;padding:0 4px;margin-right:4px;font-size:.6rem;font-weight:900;white-space:nowrap;vertical-align:1px}
+.uq-tag.short{color:#3ddc84;border-color:rgba(61,220,132,.55);background:rgba(61,220,132,.1)}
+.uq-tag.long{color:#ffb454;border-color:rgba(255,180,84,.55);background:rgba(255,180,84,.1)}
+.uq-tag.unknown{color:var(--muted);border-color:var(--cyan-dim)}
+.uq-tag.project{color:var(--cyan);border-color:var(--cyan-dim);background:rgba(62,240,255,.08)}
+.uq-actions button.uq-wide{flex:1 1 100%;min-height:38px;font-size:.78rem}
+.uq-actions button:disabled{opacity:.45}
+.uq-short-note{flex:1 1 100%;margin:0;color:var(--muted);font-size:.66rem}
+.uq-horizon[data-uq-horizon-section="long"]{border-left:3px solid #ffb454;padding-left:4px}

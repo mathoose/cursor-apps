@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-20",
+   "title": "Printer Live v41: Short/Long-term auto by print time + top/bottom of short-term queue",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "3d-print",
+    "printer-live"
+   ],
+   "status": "v41",
+   "summary": "Short-term/Long-term are no longer hand-picked: under 3h auto-tags Short print and sits in the Short-term queue, 3h+ is Long print / Long-term, ? time unknown sits in Project queue (worked/project files keep a Project tag). Manual Project/Short/Long buttons replaced in item detail by Set to top / Set to bottom of short-term queue \u2014 ANY means top/bottom of both P1P and U1 short-term queues, assigned means that printer only; joint order persists and Joint/P1P/U1 numbers update.",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "icon": "svg:printer-live"
+  },
+  {
+   "date": "2026-12-20",
    "title": "Printer Live v40: Joint queue + Project/Short/Long per printer",
    "project": "printer-live",
    "tags": [
