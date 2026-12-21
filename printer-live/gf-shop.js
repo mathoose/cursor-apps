@@ -42,6 +42,8 @@
   var plateAdd = { grid_x: 2, grid_y: 3, height_mm: 42, divX: 0, divY: 0 };
   var platePointer = null;
   var editId = null;
+  var plateUndo = null;
+  var clearArmed = false;
   var cutUnit = "mm";
   var cutMulti = false;
 
@@ -287,8 +289,11 @@
       '<button type="button" class="gf-add gf-plate-add" id="gf-plate-add-btn" data-act="plate-add">+ Add 2×3 · 42mm to plate</button>' +
       '<div class="gf-plate-wrap"><svg id="gf-plate" role="img" aria-label="Printer build plate"></svg></div>' +
       '<div class="gf-desc" id="gf-plate-desc" aria-label="Plate description"></div>' +
-      '<div class="gf-rowacts"><button type="button" data-act="plate-arrange">Auto-arrange</button><button type="button" data-act="plate-copy">Copy description</button></div>' +
-      '<p class="gf-sub">Drag a bin to arrange it. Press and hold to edit that piece. Screenshot the description to send your modeler.</p>' +
+      '<div class="gf-rowacts gf-plate-acts"><button type="button" data-act="plate-arrange">Auto-arrange</button><button type="button" data-act="plate-copy">Copy description</button>' +
+      '<button type="button" class="gf-danger" id="gf-plate-delete" data-act="plate-delete" disabled>Delete selection</button>' +
+      '<button type="button" class="gf-danger" id="gf-plate-clear" data-act="plate-clear" disabled>Clear plate</button>' +
+      '<button type="button" id="gf-plate-undo" data-act="plate-undo" hidden>Undo</button></div>' +
+      '<p class="gf-sub">Tap a bin to select it, drag to arrange, press and hold to edit. Screenshot the description to send your modeler.</p>' +
       '<p class="gf-sub" id="gf-plate-note"></p></section>' +
       '<div id="gf-preview"><p id="gf-readout" class="gf-readout"></p><p id="gf-readout2" class="gf-sub"></p>' +
       '<div class="gf-stage3d"><canvas id="gf-canvas" aria-label="Bin preview, drag to turn"></canvas>' +
@@ -963,6 +968,13 @@
     document.querySelectorAll("[data-act='plate-size']").forEach(function(b){ b.setAttribute("aria-pressed", (Number(b.getAttribute("data-x"))===plateAdd.grid_x && Number(b.getAttribute("data-y"))===plateAdd.grid_y) ? "true" : "false"); });
     document.querySelectorAll("[data-act='plate-hchip']").forEach(function(b){ b.setAttribute("aria-pressed", Number(b.getAttribute("data-mm"))===plateAdd.height_mm ? "true" : "false"); });
     paintPlateDesc();
+    var sel = editBin();
+    var delBtn = document.getElementById("gf-plate-delete");
+    if (delBtn) { delBtn.disabled = !sel; delBtn.textContent = sel ? "Delete " + sel.grid_x + "×" + sel.grid_y + " selection" : "Delete selection"; }
+    var clrBtn = document.getElementById("gf-plate-clear");
+    if (clrBtn) { clrBtn.disabled = !plateBins.length; clrBtn.textContent = clearArmed ? "Tap again to clear " + plateBins.length : "Clear plate"; }
+    var undoBtn = document.getElementById("gf-plate-undo");
+    if (undoBtn) undoBtn.hidden = !plateUndo;
     var hint = (settings.printer === "U1" ? "Snapmaker U1" : "Bambu P1P") + " · " + L.bedMm(settings.printer) + " mm · " + plateBins.length + (plateBins.length === 1 ? " bin" : " bins");
     setText("gf-plate-hint", hint);
     var note = settings.printer === "U1"
@@ -1100,8 +1112,10 @@
     if (!added.ok) { flash(added.error); return; }
     if (added.rotated) flash("Rotated to " + added.bin.grid_x + "×" + added.bin.grid_y + " to fit — same bin.");
     plateBins = added.bins;
+    editId = added.bin.id;
     savePlate();
     paintPlate();
+    syncPlateAdd();
   }
   function editBin() {
     for (var i = 0; i < plateBins.length; i++) if (plateBins[i].id === editId) return plateBins[i];
@@ -1289,6 +1303,9 @@
     else if (act === "plate-div") { var dm = t.getAttribute("data-mode"); plateAdd.divX = (dm === "across" || dm === "cross") ? 1 : 0; plateAdd.divY = (dm === "along" || dm === "cross") ? 1 : 0; syncPlateAdd(); }
     else if (act === "plate-divstep") { var dk = t.getAttribute("data-axis") === "y" ? "divY" : "divX"; plateAdd[dk] = Math.max(0, Math.min(9, plateAdd[dk] + Number(t.getAttribute("data-dir")))); syncPlateAdd(); }
     else if (act === "plate-arrange") arrangePlate();
+    else if (act === "plate-delete") { if (editId) { plateUndo = plateBins; plateBins = plateBins.filter(function (b) { return b.id !== editId; }); editId = null; clearArmed = false; savePlate(); paintPlate(); syncPlateAdd(); flash("Selection deleted. Undo is under the plate."); } }
+    else if (act === "plate-clear") { if (!plateBins.length) return; if (!clearArmed) { clearArmed = true; syncPlateAdd(); flash("Tap Clear plate again to remove all " + plateBins.length + " bins."); return; } plateUndo = plateBins; plateBins = []; editId = null; clearArmed = false; savePlate(); paintPlate(); syncPlateAdd(); flash("Plate cleared. Undo is under the plate."); }
+    else if (act === "plate-undo") { if (plateUndo) { plateBins = plateUndo; plateUndo = null; editId = null; clearArmed = false; savePlate(); paintPlate(); syncPlateAdd(); } }
     else if (act === "plate-copy") { var txt = plateDesc(); if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function(){ flash("Description copied."); }, function(){ flash(txt); }); else flash(txt); }
     else if (act === "plate-3mf") downloadPlate();
     else if (act === "infill-toggle") { var box = document.getElementById("gf-infill"); if (box) box.hidden = !box.hidden; }
@@ -1735,6 +1752,7 @@
     if (platePointer) {
       clearTimeout(platePointer.timer);
       if (platePointer.dragged) savePlate();
+      else if (!platePointer.held) { editId = platePointer.id; paintPlate(); syncPlateAdd(); }
       platePointer = null;
     }
     drag = null;

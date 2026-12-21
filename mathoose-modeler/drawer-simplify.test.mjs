@@ -4,7 +4,7 @@ const ui=fs.readFileSync(root+'printer-live/drawer-ui.js','utf8');
 const css=fs.readFileSync(root+'printer-live/styles.css','utf8');
 const html=fs.readFileSync(root+'mathoose-modeler/drawer.html','utf8');
 // labeled drawer size
-for(const t of ['Drawer length mm','Drawer width mm','Drawer height mm','mathoose-modeler-v10','drawer-ui.js?v=10','gf-shop.js?v=10','gf-logic.js?v=10'])assert(html.includes(t),t);
+for(const t of ['Drawer length mm','Drawer width mm','Drawer height mm','mathoose-modeler-v11','drawer-ui.js?v=10','gf-shop.js?v=11','gf-logic.js?v=10'])assert(html.includes(t),t);
 // height-first + default
 for(const t of ['height-first','Make default height','defaultBinU','pendingAdd','confirm-height-first','data-def-height'])assert(ui.includes(t),t);
 assert(ui.includes('!(drawer.bins || []).length'),'first bin prompts');
@@ -35,3 +35,6 @@ r=L.addPlateBin([],{grid_x:1,grid_y:3,height_mm:42},'U1'); assert(r.ok&&!r.rotat
 // divider counts pass through add
 r=L.addPlateBin([],{grid_x:2,grid_y:3,height_mm:42,divX:1,divY:1},'U1'); assert(r.bin.divX===1&&r.bin.divY===1);
 console.log('v10 plate ok');
+
+for(const t of ['Delete selection','Clear plate','plate-delete','plate-clear','plate-undo','Tap again to clear'])assert(shop.includes(t),t);
+console.log('v11 delete/clear ok');

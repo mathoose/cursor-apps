@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-21",
+   "title": "Mathoose Modeler v11: Delete selection + Clear plate",
+   "project": "mathoose-modeler",
+   "tags": [
+    "app",
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v11",
+   "summary": "Plate builder: tap a bin to select it, Delete selection removes it, Clear plate removes all (tap-again confirm), Undo restores either. Auto-arrange/Copy in the same tight grid.",
+   "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/",
+   "icon": "svg:mathoose-modeler"
+  },
+  {
+   "date": "2026-12-21",
    "title": "Mathoose Modeler v10: builder links, organized plate height + divider, auto-rotate fit",
    "project": "mathoose-modeler",
    "tags": [

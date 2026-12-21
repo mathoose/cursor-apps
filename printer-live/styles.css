@@ -1610,3 +1610,8 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
 @media (max-width:360px){.gf-div-presets{grid-template-columns:repeat(2,1fr)}}
 
 #panel-drawer .drawer-stage{flex:none;height:min(46vw,300px);min-height:0}
+.gf-plate-acts{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.gf-plate-acts button{min-height:38px}
+.gf-danger{border-color:rgba(255,90,90,.55)!important;color:#ffb3be!important}
+.gf-danger:disabled{opacity:.38}
+#gf-plate-undo{grid-column:1/-1}
