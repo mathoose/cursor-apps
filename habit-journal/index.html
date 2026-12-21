@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v164 -->
+  <!-- build: habit-journal-v165 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4837,7 +4837,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v164 · Dec 20, 2026";
+  let habitJournalVersionText = "v165 · Dec 20, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -10742,7 +10742,9 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     return bentoChartStates[key];
   }
   function bentoTrailing(vals, win) {
+    // v165: missing day = gap, not carried baseline (0 and 20 looked same)
     return vals.map(function (_, i) {
+      if (vals[i] == null || !isFinite(vals[i])) return null;
       let sum = 0, n = 0;
       for (let j = Math.max(0, i - win + 1); j <= i; j++)
         if (vals[j] != null && isFinite(vals[j])) { sum += vals[j]; n++; }
@@ -10923,14 +10925,16 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     const days = bentoDays(bento().range);
     const rawVals = bentoSeries(h, days, "avg");
     const logged = rawVals.filter(function (v) { return v != null && isFinite(v); });
-    const vals = rawVals.map(function (v) { return v == null ? 0 : v; });
+    const vals = rawVals; // v165 missing = gap
     const max = Math.max.apply(null, logged.concat([0.001]));
     const mean = logged.length ? logged.reduce(function (a,v){return a+v;},0) / logged.length : 0;
     const gut = 66, W = 360, H = 104, padT = 8, padB = 6, plotW = W - gut - 6, plotH = H - padT - padB;
     const y = function (v) { return padT + (1 - v / max) * plotH; };
-    const pts = vals.map(function (v, i) {
+    let sparkD = "", sparkPen = false;
+    vals.forEach(function (v, i) {
+      if (v == null || !isFinite(v)) { sparkPen = false; return; }
       const x = gut + (vals.length === 1 ? plotW / 2 : i / (vals.length - 1) * plotW);
-      return x.toFixed(1) + "," + y(v).toFixed(1);
+      sparkD += (sparkPen ? "L" : "M") + x.toFixed(1) + "," + y(v).toFixed(1); sparkPen = true;
     });
     const color = habitSeriesColor(h);
     return '<svg class="bento-spark" viewBox="0 0 360 104" preserveAspectRatio="none" role="img" aria-label="max ' +
@@ -10938,8 +10942,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       '<text class="y-gut spark-max" x="62" y="' + (y(max)+3).toFixed(1) + '" text-anchor="end" font-size="10">max ' + escapeHtml(bentoFmt(max)) + "</text>" +
       '<text class="y-gut spark-mean" x="62" y="' + Math.min(H-3,Math.max(11,y(mean)+3)).toFixed(1) + '" text-anchor="end" font-size="10">mean ' + escapeHtml(bentoFmt(mean)) + "</text>" +
       '<line x1="' + gut + '" y1="' + y(mean).toFixed(1) + '" x2="' + (W-6) + '" y2="' + y(mean).toFixed(1) + '" stroke="rgba(148,163,184,.55)" stroke-dasharray="3 3"/>' +
-      '<polygon points="' + gut + "," + (H-padB) + " " + pts.join(" ") + " " + (W-6) + "," + (H-padB) + '" fill="' + color + '" opacity="0.2"/>' +
-      '<polyline points="' + pts.join(" ") + '" fill="none" stroke="' + color + '" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>';
+      '<path d="' + sparkD + '" fill="none" stroke="' + color + '" stroke-width="1.8" vector-effect="non-scaling-stroke"/></svg>';
   }
   function bentoArrangeActs(id, defW, defH) {
     if (!bentoArrange) return "";
@@ -13419,6 +13422,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   function movingAverageNorms(points, windowSize) {
     const out = [];
     for (let i = 0; i < points.length; i++) {
+      if (points[i].norm == null) { out.push(null); continue; } // v165 gap
       let sum = 0;
       let n = 0;
       const from = Math.max(0, i - windowSize + 1);
@@ -13433,7 +13437,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   }
 
   function movingAverageRawAt(points, windowSize, index) {
-    if (index < 0 || index >= points.length) return null;
+    if (index < 0 || index >= points.length || points[index].raw == null) return null; // v165
     let sum = 0;
     let n = 0;
     const from = Math.max(0, index - windowSize + 1);
