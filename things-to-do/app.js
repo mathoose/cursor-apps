@@ -2,7 +2,7 @@
   "use strict";
 
   var STORAGE_KEY = "local-events-v1";
-  var EVENTS_URL = "events.json?v=20";
+  var EVENTS_URL = "events.json?v=21";
   var HOODS_URL = "../coffee-drinks-map/neighborhoods.json?v=15";
   var ICS = window.LocalEventsICS;
   var DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];

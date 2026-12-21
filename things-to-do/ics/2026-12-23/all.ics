@@ -20,6 +20,25 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:shrek-flight-20261223@mathoose-local-events
+DTSTAMP:20261223T120000Z
+DTSTART;TZID=America/New_York:20261223T090000
+DTEND;TZID=America/New_York:20261223T200000
+SUMMARY:Shrek’s Festive Flight
+LOCATION:Universal Sphere\, Comcast Technology Center\, 1800 Arch Street\, 
+ Philadelphia\, PA 19103
+DESCRIPTION:A free Shrek film at the Universal Sphere\, with a digital stop
+  to decorate gingerbread at the North Pole Bakery.\nPrice: Free\nComcast C
+ enter Campus lists this as a complimentary cinematic show at the Universal
+  Sphere. Daily hours are 9:00 AM–8:00 PM. The last show is 15 minutes be
+ fore closing. Sensory-friendly shows are offered multiple times a day. Res
+ erve a complimentary ticket.\nTickets: https://www.theuniversalsphere.com/
+ home\nWebsite: https://comcastcentercampus.com/holidays/\nSource: https://
+ comcastcentercampus.com/holidays/
+URL:https://comcastcentercampus.com/holidays/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:comcast-spectacular-20261223@mathoose-local-events
 DTSTAMP:20261223T120000Z
 DTSTART;TZID=America/New_York:20261223T100000
@@ -36,24 +55,6 @@ DESCRIPTION:A free 15-minute holiday film on the lobby video wall\, with si
  stmas Eve or Christmas Day time for this show.\nTickets: Walk in\nWebsite:
   https://comcastcentercampus.com/holidays/\nSource: https://comcastcenterc
  ampus.com/holidays/
-URL:https://comcastcentercampus.com/holidays/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:shrek-flight-20261223@mathoose-local-events
-DTSTAMP:20261223T120000Z
-DTSTART;TZID=America/New_York:20261223T100000
-DTEND;TZID=America/New_York:20261223T200000
-SUMMARY:Shrek’s Festive Flight
-LOCATION:Universal Sphere\, Comcast Technology Center\, 1800 Arch Street\, 
- Philadelphia\, PA 19103
-DESCRIPTION:A free Shrek film at the Universal Sphere\, with a digital stop
-  to decorate gingerbread at the North Pole Bakery.\nPrice: Free\nComcast C
- enter Campus lists this as a complimentary cinematic show at the Universal
-  Sphere. Daily hours are 10:00 AM–8:00 PM. Sensory-friendly shows are of
- fered multiple times a day. Reserve a complimentary ticket.\nTickets: http
- s://www.theuniversalsphere.com/home\nWebsite: https://comcastcentercampus.
- com/holidays/\nSource: https://comcastcentercampus.com/holidays/
 URL:https://comcastcentercampus.com/holidays/
 STATUS:CONFIRMED
 END:VEVENT
@@ -251,15 +252,15 @@ LOCATION:Independence Visitor Center\, 599 Market Street\, Philadelphia\, P
  A 19106
 DESCRIPTION:A free projected Wanamaker light show at the Independence Visit
  or Center while the Grand Court show is paused.\nPrice: Free\nVisit Philad
- elphia\, updated December 4\, 2026\, says this free 30-foot projection run
- s December 10–23 from 5:00 to 8:00 PM\, first come\, first served\, with
-  screenings every half hour. Julie Andrews narrates. Organ performances ar
- e on select days\; the page does not list which days. The Grand Court show
-  at the Wanamaker Building is still paused. The visitor center also hosts 
- daily Dickens Village screenings and a holiday market\; separate clock tim
- es for those are not posted.\nTickets: Walk in\nWebsite: https://www.visit
- philly.com/things-to-do/events/wanamaker-light-show/\nSource: https://www.
- visitphilly.com/things-to-do/events/wanamaker-light-show/
+ elphia\, re-checked December 21\, 2026\, says this free 30-foot projection
+  runs December 10–23 from 5:00 to 8:00 PM\, first come\, first served\, 
+ with screenings every half hour. Julie Andrews narrates. Organ performance
+ s are on select days\; the page does not list which days. The Grand Court 
+ show at the Wanamaker Building is still paused. The visitor center also ho
+ sts daily Dickens Village screenings and a holiday market\; separate clock
+  times for those are not posted.\nTickets: Walk in\nWebsite: https://www.v
+ isitphilly.com/things-to-do/events/wanamaker-light-show/\nSource: https://
+ www.visitphilly.com/things-to-do/events/wanamaker-light-show/
 URL:https://www.visitphilly.com/things-to-do/events/wanamaker-light-show/
 STATUS:CONFIRMED
 END:VEVENT

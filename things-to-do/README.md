@@ -83,4 +83,4 @@ node things-to-do/build-ics.js
 
 ## Last refresh
 
-Dec 17, 2026, covering Dec 17 through Dec 31. The Grand Court Wanamaker show stays paused through 2027. While We Wait runs through Dec 23. Christmas Village ends Dec 27. New Year’s Eve adds waterfront fireworks at 6:00 PM and midnight, and the Philadelphia Orchestra at 7:00 PM. RiverRink on Dec 31 is 10:00 AM–2:00 PM.
+Dec 21, 2026, covering Dec 21 through Jan 4. The Grand Court Wanamaker show stays paused through 2027. While We Wait runs through Dec 23. New Year’s Day adds the Mummers Parade. Jan 2 has Wonderful Waltzes, and Jan 3 has Three Kings Day. Jan 4 lists the Rothman rink’s posted Monday hours, RiverRink, and a free Music Mondays concert.

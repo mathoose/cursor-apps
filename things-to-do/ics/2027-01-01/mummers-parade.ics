@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:mummers-parade-20270101@mathoose-local-events
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=America/New_York:20270101T090000
+DTEND;TZID=America/New_York:20270101T190000
+SUMMARY:Mummers Parade
+LOCATION:City Hall to Washington Avenue\, Philadelphia City Hall\, Philadel
+ phia\, PA 19107
+DESCRIPTION:The Mummers start at City Hall at 9:00 AM and strut south on Br
+ oad Street to Washington Avenue.\nPrice: Free along the route\nVisit Phila
+ delphia says the parade is free to watch along the 1.5-mile route. Bleache
+ r tickets by the judging stand at Dilworth Park are $28. The page says the
+  parade ends around 7:00 PM\, which is the end time used here.\nTickets: h
+ ttps://www.visitphilly.com/things-to-do/events/the-mummers-parade/\nWebsit
+ e: https://www.visitphilly.com/things-to-do/events/the-mummers-parade/\nSo
+ urce: https://www.visitphilly.com/things-to-do/events/the-mummers-parade/
+URL:https://www.visitphilly.com/things-to-do/events/the-mummers-parade/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
