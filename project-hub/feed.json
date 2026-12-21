@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-20",
+   "title": "Habit Journal v164: average/Daily/Raw buttons work again",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v164",
+   "summary": "Fix: the expanded plot tools row had pointer-events:none from the v160 no-select sweep, so 5/15/30 day, Daily and Raw chips never received taps. Chips are tappable again in expanded plot and builder preview; no-select kept.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "svg:habit-journal"
+  },
+  {
+   "date": "2026-12-20",
    "title": "Printer Live v41: Short/Long-term auto by print time + top/bottom of short-term queue",
    "project": "printer-live",
    "tags": [

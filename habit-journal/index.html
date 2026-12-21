@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v163 -->
+  <!-- build: habit-journal-v164 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3886,7 +3886,11 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
 .bento-expand,.bento-expand-panel,.bento-chart-wrap,.bento-chart,.bento-tools,.bento-legend,.bento-stats,.bento-year,.bento-read,.bento-ma-legend{-webkit-user-select:none!important;user-select:none!important;-webkit-touch-callout:none!important}
 .bento-expand-panel input,.bento-expand-panel select,.bento-expand-panel textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 .bento-chart-wrap{touch-action:pan-y;-webkit-tap-highlight-color:transparent}
-.bento-chart text,.bento-read,.bento-tools,.bento-year-cell{pointer-events:none}
+.bento-chart text,.bento-read,.bento-year-cell{pointer-events:none}
+/* v164: tools row holds the average/Daily/Raw chips — it must receive taps.
+   v160 grouped it into pointer-events:none, killing every chip in expanded
+   plot + builder preview. No-select above still prevents text highlight. */
+.bento-tools,.bento-tools .bento-chip{pointer-events:auto;touch-action:manipulation}
 .bento-read.is-pinned{pointer-events:auto}
 .bento-year-cell{pointer-events:auto;touch-action:manipulation}
 
@@ -4833,7 +4837,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v163 · Dec 20, 2026";
+  let habitJournalVersionText = "v164 · Dec 20, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
