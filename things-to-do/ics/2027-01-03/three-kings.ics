@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:three-kings-20270103@mathoose-local-events
+DTSTAMP:20270103T120000Z
+DTSTART;TZID=America/New_York:20270103T150000
+DTEND;TZID=America/New_York:20270103T170000
+SUMMARY:Three Kings Day
+LOCATION:Commonwealth Plaza\, Kimmel Center\, 300 S Broad Street\, Philadel
+ phia\, PA 19102
+DESCRIPTION:A free family celebration with performances\, letters to the Th
+ ree Kings\, piñatas\, Rosca de Reyes\, and Mexican hot chocolate.\nPrice:
+  Free\nEnsemble Arts Philly lists this free event at 3:00 PM and asks gues
+ ts to RSVP. The Mexican Cultural Center\, a partner on the celebration\, l
+ ists 3:00–5:00 PM\, which is the end time used here.\nTickets: https://w
+ ww.ensembleartsphilly.org/meta/three-kings-day-rsvp\nWebsite: https://www.
+ ensembleartsphilly.org/tickets-and-events/free-events/three-kings\nSource:
+  https://www.ensembleartsphilly.org/tickets-and-events/free-events/three-k
+ ings
+URL:https://www.ensembleartsphilly.org/tickets-and-events/free-events/three
+ -kings
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

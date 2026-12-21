@@ -20,6 +20,25 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:shrek-flight-20261228@mathoose-local-events
+DTSTAMP:20261228T120000Z
+DTSTART;TZID=America/New_York:20261228T090000
+DTEND;TZID=America/New_York:20261228T200000
+SUMMARY:Shrek’s Festive Flight
+LOCATION:Universal Sphere\, Comcast Technology Center\, 1800 Arch Street\, 
+ Philadelphia\, PA 19103
+DESCRIPTION:A free Shrek film at the Universal Sphere\, with a digital stop
+  to decorate gingerbread at the North Pole Bakery.\nPrice: Free\nComcast C
+ enter Campus lists this as a complimentary cinematic show at the Universal
+  Sphere. Daily hours are 9:00 AM–8:00 PM. The last show is 15 minutes be
+ fore closing. Sensory-friendly shows are offered multiple times a day. Res
+ erve a complimentary ticket.\nTickets: https://www.theuniversalsphere.com/
+ home\nWebsite: https://comcastcentercampus.com/holidays/\nSource: https://
+ comcastcentercampus.com/holidays/
+URL:https://comcastcentercampus.com/holidays/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:comcast-spectacular-20261228@mathoose-local-events
 DTSTAMP:20261228T120000Z
 DTSTART;TZID=America/New_York:20261228T100000
@@ -36,24 +55,6 @@ DESCRIPTION:A free 15-minute holiday film on the lobby video wall\, with si
  stmas Eve or Christmas Day time for this show.\nTickets: Walk in\nWebsite:
   https://comcastcentercampus.com/holidays/\nSource: https://comcastcenterc
  ampus.com/holidays/
-URL:https://comcastcentercampus.com/holidays/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:shrek-flight-20261228@mathoose-local-events
-DTSTAMP:20261228T120000Z
-DTSTART;TZID=America/New_York:20261228T100000
-DTEND;TZID=America/New_York:20261228T200000
-SUMMARY:Shrek’s Festive Flight
-LOCATION:Universal Sphere\, Comcast Technology Center\, 1800 Arch Street\, 
- Philadelphia\, PA 19103
-DESCRIPTION:A free Shrek film at the Universal Sphere\, with a digital stop
-  to decorate gingerbread at the North Pole Bakery.\nPrice: Free\nComcast C
- enter Campus lists this as a complimentary cinematic show at the Universal
-  Sphere. Daily hours are 10:00 AM–8:00 PM. Sensory-friendly shows are of
- fered multiple times a day. Reserve a complimentary ticket.\nTickets: http
- s://www.theuniversalsphere.com/home\nWebsite: https://comcastcentercampus.
- com/holidays/\nSource: https://comcastcentercampus.com/holidays/
 URL:https://comcastcentercampus.com/holidays/
 STATUS:CONFIRMED
 END:VEVENT
