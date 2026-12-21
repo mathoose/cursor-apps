@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-21",
+   "title": "Mathoose Modeler v12: collapsible plate rows, height one row",
+   "project": "mathoose-modeler",
+   "tags": [
+    "app",
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v12",
+   "summary": "Plate builder Size / Height / Divider rows are smaller and collapsible: tap the header (summary + chevron) to collapse or reopen, and picking a size, height preset or divider collapses that row once set. Height drops the 70mm option (21/28/35/42/56) and fits presets plus the - / mm / + stepper in one row.",
+   "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/",
+   "icon": "svg:mathoose-modeler"
+  },
+  {
+   "date": "2026-12-21",
    "title": "Mathoose Modeler v11: Delete selection + Clear plate",
    "project": "mathoose-modeler",
    "tags": [

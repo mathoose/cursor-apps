@@ -40,6 +40,15 @@
   var builtShell = false;
   var plateBins = [];
   var plateAdd = { grid_x: 2, grid_y: 3, height_mm: 42, divX: 0, divY: 0 };
+  var plateCollapsed = { size: false, height: false, divider: false };
+  function setPlateCollapsed(group, collapsed) {
+    plateCollapsed[group] = !!collapsed;
+    var el = document.querySelector('[data-plate-group="' + group + '"]');
+    if (!el) return;
+    el.classList.toggle('is-collapsed', !!collapsed);
+    var head = el.querySelector('[data-act="plate-toggle"]');
+    if (head) { head.setAttribute('aria-expanded', collapsed ? 'false' : 'true'); var chev = head.querySelector('.gf-chev'); if (chev) chev.textContent = collapsed ? '▸' : '▾'; }
+  }
   var platePointer = null;
   var editId = null;
   var plateUndo = null;
@@ -276,16 +285,16 @@
       '<section class="gf-block" id="gf-plate-block">' +
       '<div class="gf-block-head"><h2>Build plate</h2><button type="button" data-act="plate-3mf">3MF</button></div>' +
       '<p class="gf-sub" id="gf-plate-hint"></p>' +
-      '<div class="gf-plate-group"><span class="gf-plate-label">1 · Size</span>' +
-      '<div class="gf-chips gf-size-chips" aria-label="Bin size">' + [[1,1],[1,2],[1,3],[2,2],[2,3],[3,3],[2,4],[3,4],[4,4]].map(function(z){return '<button type="button" data-act="plate-size" data-x="'+z[0]+'" data-y="'+z[1]+'">'+z[0]+'×'+z[1]+'</button>';}).join("") + '</div>' +
-      '<div class="gf-step gf-plate-lw"><span>Length × Width</span><button type="button" data-act="plate-grid" data-axis="x" data-dir="-1" aria-label="Shorter bin">−</button><b id="gf-plate-l">2</b><button type="button" data-act="plate-grid" data-axis="x" data-dir="1" aria-label="Longer bin">+</button><span class="gf-x">×</span><button type="button" data-act="plate-grid" data-axis="y" data-dir="-1" aria-label="Narrower bin">−</button><b id="gf-plate-w">3</b><button type="button" data-act="plate-grid" data-axis="y" data-dir="1" aria-label="Wider bin">+</button></div></div>' +
-      '<div class="gf-plate-group"><span class="gf-plate-label">2 · Height <b id="gf-plate-hu">42mm · 6u</b></span>' +
-      '<div class="gf-chips gf-h-presets" aria-label="Height presets">' + [21,28,35,42,56,70].map(function(mm){return '<button type="button" data-act="plate-hchip" data-mm="'+mm+'">'+mm+'<small>'+(mm/7)+'u</small></button>';}).join("") + '</div>' +
-      '<div class="gf-step gf-plate-hstep"><button type="button" data-act="plate-h" data-dir="-7" aria-label="Shorter height">−</button><input id="gf-plate-h" type="number" inputmode="decimal" min="14" step="1" value="42" aria-label="Bin height mm"><span class="gf-mm">mm</span><button type="button" data-act="plate-h" data-dir="7" aria-label="Taller height">+</button></div></div>' +
-      '<div class="gf-plate-group"><span class="gf-plate-label">3 · Divider <b id="gf-plate-div-label">none</b></span>' +
-      '<div class="gf-chips gf-div-presets" aria-label="Divider option">' + [["none","No divider"],["across","1 across"],["along","1 along"],["cross","Cross"]].map(function(z){return '<button type="button" data-act="plate-div" data-mode="'+z[0]+'">'+z[1]+'</button>';}).join("") + '</div>' +
+      '<div class="gf-plate-group" data-plate-group="size"><button type="button" class="gf-plate-label gf-plate-toggle" data-act="plate-toggle" data-group="size" aria-expanded="true"><span>1 · Size</span><b id="gf-plate-size-label">2×3</b><span class="gf-chev" aria-hidden="true">▾</span></button>' +
+      '<div class="gf-plate-body"><div class="gf-chips gf-size-chips" aria-label="Bin size">' + [[1,1],[1,2],[1,3],[2,2],[2,3],[3,3],[2,4],[3,4],[4,4]].map(function(z){return '<button type="button" data-act="plate-size" data-x="'+z[0]+'" data-y="'+z[1]+'">'+z[0]+'×'+z[1]+'</button>';}).join("") + '</div>' +
+      '<div class="gf-step gf-plate-lw"><span>Length × Width</span><button type="button" data-act="plate-grid" data-axis="x" data-dir="-1" aria-label="Shorter bin">−</button><b id="gf-plate-l">2</b><button type="button" data-act="plate-grid" data-axis="x" data-dir="1" aria-label="Longer bin">+</button><span class="gf-x">×</span><button type="button" data-act="plate-grid" data-axis="y" data-dir="-1" aria-label="Narrower bin">−</button><b id="gf-plate-w">3</b><button type="button" data-act="plate-grid" data-axis="y" data-dir="1" aria-label="Wider bin">+</button></div></div></div>' +
+      '<div class="gf-plate-group" data-plate-group="height"><button type="button" class="gf-plate-label gf-plate-toggle" data-act="plate-toggle" data-group="height" aria-expanded="true"><span>2 · Height</span><b id="gf-plate-hu">42mm · 6u</b><span class="gf-chev" aria-hidden="true">▾</span></button>' +
+      '<div class="gf-plate-body"><div class="gf-h-row" aria-label="Height presets and stepper">' + [21,28,35,42,56].map(function(mm){return '<button type="button" data-act="plate-hchip" data-mm="'+mm+'">'+mm+'<small>'+(mm/7)+'u</small></button>';}).join("") +
+      '<button type="button" data-act="plate-h" data-dir="-7" aria-label="Shorter height">−</button><input id="gf-plate-h" type="number" inputmode="decimal" min="14" step="1" value="42" aria-label="Bin height mm"><button type="button" data-act="plate-h" data-dir="7" aria-label="Taller height">+</button></div></div></div>' +
+      '<div class="gf-plate-group" data-plate-group="divider"><button type="button" class="gf-plate-label gf-plate-toggle" data-act="plate-toggle" data-group="divider" aria-expanded="true"><span>3 · Divider</span><b id="gf-plate-div-label">none</b><span class="gf-chev" aria-hidden="true">▾</span></button>' +
+      '<div class="gf-plate-body"><div class="gf-chips gf-div-presets" aria-label="Divider option">' + [["none","No divider"],["across","1 across"],["along","1 along"],["cross","Cross"]].map(function(z){return '<button type="button" data-act="plate-div" data-mode="'+z[0]+'">'+z[1]+'</button>';}).join("") + '</div>' +
       '<div class="gf-pair gf-div-counts"><div class="gf-step"><span>Across</span><button type="button" data-act="plate-divstep" data-axis="x" data-dir="-1" aria-label="Fewer dividers across">−</button><b id="gf-plate-dx">0</b><button type="button" data-act="plate-divstep" data-axis="x" data-dir="1" aria-label="More dividers across">+</button></div>' +
-      '<div class="gf-step"><span>Along</span><button type="button" data-act="plate-divstep" data-axis="y" data-dir="-1" aria-label="Fewer dividers along">−</button><b id="gf-plate-dy">0</b><button type="button" data-act="plate-divstep" data-axis="y" data-dir="1" aria-label="More dividers along">+</button></div></div></div>' +
+      '<div class="gf-step"><span>Along</span><button type="button" data-act="plate-divstep" data-axis="y" data-dir="-1" aria-label="Fewer dividers along">−</button><b id="gf-plate-dy">0</b><button type="button" data-act="plate-divstep" data-axis="y" data-dir="1" aria-label="More dividers along">+</button></div></div></div></div>' +
       '<button type="button" class="gf-add gf-plate-add" id="gf-plate-add-btn" data-act="plate-add">+ Add 2×3 · 42mm to plate</button>' +
       '<div class="gf-plate-wrap"><svg id="gf-plate" role="img" aria-label="Printer build plate"></svg></div>' +
       '<div class="gf-desc" id="gf-plate-desc" aria-label="Plate description"></div>' +
@@ -955,6 +964,7 @@
     var max = L.gridMax(settings.printer);
     if (plateAdd.grid_x > max) plateAdd.grid_x = max;
     if (plateAdd.grid_y > max) plateAdd.grid_y = max;
+    setText("gf-plate-size-label", plateAdd.grid_x + "×" + plateAdd.grid_y);
     setText("gf-plate-l", plateAdd.grid_x);
     setText("gf-plate-w", plateAdd.grid_y);
     var ph = document.getElementById("gf-plate-h");
@@ -1297,10 +1307,11 @@
     else if (act === "printer") setPrinter(t.getAttribute("data-printer"));
     else if (act === "plate-grid") bumpPlateAdd(t.getAttribute("data-axis"), Number(t.getAttribute("data-dir")));
     else if (act === "plate-add") addToPlate();
-    else if (act === "plate-size") { plateAdd.grid_x = Number(t.getAttribute("data-x")); plateAdd.grid_y = Number(t.getAttribute("data-y")); syncPlateAdd(); }
+    else if (act === "plate-toggle") { var pg = t.getAttribute("data-group"); setPlateCollapsed(pg, !plateCollapsed[pg]); }
+    else if (act === "plate-size") { plateAdd.grid_x = Number(t.getAttribute("data-x")); plateAdd.grid_y = Number(t.getAttribute("data-y")); syncPlateAdd(); setPlateCollapsed("size", true); }
     else if (act === "plate-h") { plateAdd.height_mm = Math.max(14, Math.min(140, plateAdd.height_mm + Number(t.getAttribute("data-dir")))); syncPlateAdd(); }
-    else if (act === "plate-hchip") { plateAdd.height_mm = Number(t.getAttribute("data-mm")); syncPlateAdd(); }
-    else if (act === "plate-div") { var dm = t.getAttribute("data-mode"); plateAdd.divX = (dm === "across" || dm === "cross") ? 1 : 0; plateAdd.divY = (dm === "along" || dm === "cross") ? 1 : 0; syncPlateAdd(); }
+    else if (act === "plate-hchip") { plateAdd.height_mm = Number(t.getAttribute("data-mm")); syncPlateAdd(); setPlateCollapsed("height", true); }
+    else if (act === "plate-div") { var dm = t.getAttribute("data-mode"); plateAdd.divX = (dm === "across" || dm === "cross") ? 1 : 0; plateAdd.divY = (dm === "along" || dm === "cross") ? 1 : 0; syncPlateAdd(); setPlateCollapsed("divider", true); }
     else if (act === "plate-divstep") { var dk = t.getAttribute("data-axis") === "y" ? "divY" : "divX"; plateAdd[dk] = Math.max(0, Math.min(9, plateAdd[dk] + Number(t.getAttribute("data-dir")))); syncPlateAdd(); }
     else if (act === "plate-arrange") arrangePlate();
     else if (act === "plate-delete") { if (editId) { plateUndo = plateBins; plateBins = plateBins.filter(function (b) { return b.id !== editId; }); editId = null; clearArmed = false; savePlate(); paintPlate(); syncPlateAdd(); flash("Selection deleted. Undo is under the plate."); } }

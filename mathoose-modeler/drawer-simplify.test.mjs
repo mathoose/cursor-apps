@@ -4,7 +4,7 @@ const ui=fs.readFileSync(root+'printer-live/drawer-ui.js','utf8');
 const css=fs.readFileSync(root+'printer-live/styles.css','utf8');
 const html=fs.readFileSync(root+'mathoose-modeler/drawer.html','utf8');
 // labeled drawer size
-for(const t of ['Drawer length mm','Drawer width mm','Drawer height mm','mathoose-modeler-v11','drawer-ui.js?v=10','gf-shop.js?v=11','gf-logic.js?v=10'])assert(html.includes(t),t);
+for(const t of ['Drawer length mm','Drawer width mm','Drawer height mm','mathoose-modeler-v12','drawer-ui.js?v=10','gf-shop.js?v=12','gf-logic.js?v=10'])assert(html.includes(t),t);
 // height-first + default
 for(const t of ['height-first','Make default height','defaultBinU','pendingAdd','confirm-height-first','data-def-height'])assert(ui.includes(t),t);
 assert(ui.includes('!(drawer.bins || []).length'),'first bin prompts');
@@ -23,7 +23,7 @@ assert(css.includes('flex-wrap:nowrap;overflow-x:auto'),'rows no wrap overlap');
 console.log('drawer simplify ok');
 
 // v10: organized height, divider option, auto-rotate 1x3->3x1
-for(const t of ['1 · Size','2 · Height','3 · Divider','gf-h-presets','gf-plate-hu','plate-div','No divider','1 across','Cross','gf-plate-dx','Rotated to'])assert(shop.includes(t),t);
+for(const t of ['1 · Size','2 · Height','3 · Divider','gf-h-row','gf-plate-hu','plate-div','No divider','1 across','Cross','gf-plate-dx','Rotated to'])assert(shop.includes(t),t);
 import {createRequire} from 'module'; const L=createRequire(import.meta.url)('../printer-live/gf-logic.js');
 // fill plate leaving only a 3-wide x 1-deep slot: blockers 6x5 on U1 (270) leaves bottom strip
 let bins=[]; let r=L.addPlateBin(bins,{grid_x:6,grid_y:5,height_mm:42},'U1'); assert(r.ok); bins=r.bins;
@@ -38,3 +38,12 @@ console.log('v10 plate ok');
 
 for(const t of ['Delete selection','Clear plate','plate-delete','plate-clear','plate-undo','Tap again to clear'])assert(shop.includes(t),t);
 console.log('v11 delete/clear ok');
+
+// v12: collapsible rows, smaller, height one row with one less option
+for(const t of ['data-plate-group="size"','data-plate-group="height"','data-plate-group="divider"','plate-toggle','setPlateCollapsed("size", true)','setPlateCollapsed("height", true)','setPlateCollapsed("divider", true)','gf-plate-size-label','[21,28,35,42,56]'])assert(shop.includes(t),t);
+assert(!shop.includes('[21,28,35,42,56,70]'),'70mm height option removed');
+assert(!shop.includes('gf-plate-hstep'),'height stepper merged into one row');
+for(const t of ['.gf-plate-group.is-collapsed .gf-plate-body{display:none}','.gf-h-row{display:grid;grid-template-columns:repeat(5,1fr) 32px 46px 32px','.gf-size-chips button{min-height:28px'])assert(css.includes(t),t);
+// width math 320/390: height row fixed cells + 5 presets fit one row
+for(const w of [320,390]){const inner=w-24-8;const fixed=(w<=360?28+40+28:32+46+32)+3*7;assert((inner-fixed)/5>=28,'height preset cell at '+w);assert(inner/9>=28,'size chip at '+w)}
+console.log('v12 collapsible rows ok');
