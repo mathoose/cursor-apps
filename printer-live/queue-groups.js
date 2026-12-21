@@ -1,4 +1,4 @@
-/* v41: Short/Long-term auto by duration (<3h short print); Project = worked/project or ? time unknown. Top/bottom of short-term queue. v40: per-printer Project / Short-term / Long-term queues + joint positions.
+/* v42: Project queue = all project plates grouped by project (image-style, tighter); regular queue = short/long/unknown non-project. v41: Short/Long-term auto by duration (<3h short print); Project = worked/project or ? time unknown. Top/bottom of short-term queue. v40: per-printer Project / Short-term / Long-term queues + joint positions.
    v39: Files groups + per-printer short/long-term queue horizons.
    Pure logic, shared by ready.js (Files) and queue-tab.js (Queue). */
 (function (root, factory) {
@@ -32,7 +32,7 @@
     { id: "long", label: "Long-term queue", hint: "long prints, 3h+ \u2014 auto" },
     { id: "project", label: "Project queue \u00b7 ? time unknown", hint: "worked/project files + no time estimate yet" }
   ];
-  /* v41: duration decides. Under 3h = Short print -> Short-term queue;
+  /* v42: Project queue = all project plates grouped by project (image-style, tighter); regular queue = short/long/unknown non-project. v41: duration decides. Under 3h = Short print -> Short-term queue;
      3h+ = Long print -> Long-term queue; no estimate = ? time unknown ->
      Project queue (worked/project files live there until they have a
      time; a short/long project file sits in Short/Long-term and keeps
@@ -136,10 +136,42 @@
         return ma - mb || a.i - b.i;
       }).map(function (x) { return x.it; });
   }
+  /* v42 display sections per printer: project plates live in the Project
+     queue whatever their duration (each card still tagged shorter/longer);
+     the regular queue is the non-project short/long/unknown items. The
+     one joint order and short-term ranks (splitBuckets/jointPositions)
+     are unchanged underneath. */
+  function splitSections(list) {
+    var out = { project: [], short: [], long: [], unknown: [] };
+    (list || []).forEach(function (it) {
+      if (isProjectItem(it)) out.project.push(it);
+      else out[durationTag(it)].push(it);
+    });
+    return out;
+  }
+  /* Project items grouped by project, groups in first-appearance (queue)
+     order, items in queue order inside each group. */
+  function projectGroups(list) {
+    var order = [], by = {};
+    (list || []).forEach(function (it) {
+      var name = it.project || "Project";
+      if (!by[name]) { by[name] = []; order.push(name); }
+      by[name].push(it);
+    });
+    return order.map(function (name) { return { project: name, items: by[name] }; });
+  }
+  function sumStats(list) {
+    var minutes = 0, grams = 0;
+    (list || []).forEach(function (it) {
+      minutes += Number(it.minutes) || 0; grams += Number(it.grams) || 0;
+    });
+    return { count: (list || []).length, minutes: minutes, grams: grams };
+  }
   return { GROUPS: GROUPS, QUICK_MAX_MIN: QUICK_MAX_MIN, isGroup: isGroup,
     classify: classify, splitHorizon: splitHorizon, splitBuckets: splitBuckets,
     bucketOf: bucketOf, isProjectItem: isProjectItem, jointPositions: jointPositions,
     SHORT_MAX_MIN: SHORT_MAX_MIN, durationTag: durationTag, tagLabel: tagLabel,
     bucketOfItem: bucketOfItem, moveToShortEdge: moveToShortEdge,
-    BUCKETS: BUCKETS, sortItems: sortItems };
+    BUCKETS: BUCKETS, sortItems: sortItems,
+    splitSections: splitSections, projectGroups: projectGroups, sumStats: sumStats };
 });

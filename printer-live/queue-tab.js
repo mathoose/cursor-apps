@@ -1,4 +1,4 @@
-/* Queue tab v41: Short/Long-term auto by duration (<3h = Short print), top/bottom of short-term queue. v40: Joint queue (all in one, #joint + P1P/U1 #) and per-printer Project/Short/Long queues. v39: Files groups + short/long-term per printer, sort priority/time. v38: ONE queue total. Top = every queued item (online jobs,
+/* Queue tab v42: Project queue grouped by project like his print-plan image but tighter (progress, PRINTED, STILL TO PRINT, plate snapshots, time/grams right, shorter/longer pill); regular queue same tight snapshot cards. Real plates/catalog data only. v41: Short/Long-term auto by duration (<3h = Short print), top/bottom of short-term queue. v40: Joint queue (all in one, #joint + P1P/U1 #) and per-printer Project/Short/Long queues. v39: Files groups + short/long-term per printer, sort priority/time. v38: ONE queue total. Top = every queued item (online jobs,
    phone-only queue, Review Want, worked/approved ready files). Bambu P1P /
    U1 at bottom are assignment views of that same queue (Any in both).
    Tap = detail (what + when worked). Hold-drag = reorder, or drop on a
@@ -124,7 +124,7 @@
   function reviewState() { try { return JSON.parse(localStorage.getItem("printer-live-review-v1") || "null") || {}; } catch (e) { return {}; } }
   function loadReviewItems() {
     if (reviewItems) return; reviewItems = [];
-    fetch("review-data.json?v=41").then(function (r) { return r.json(); }).then(function (d) {
+    fetch("review-data.json?v=42").then(function (r) { return r.json(); }).then(function (d) {
       reviewItems = d && Array.isArray(d.items) ? d.items : []; paint();
     }).catch(function () {});
   }
@@ -138,10 +138,43 @@
   function p1pLoaded() { return [{ slot: "", name: "", hex: (C && C.normHex(p1pHex)) || "#ffffff" }]; }
   function swatches(list) { if (!list || !list.length) return "";
     return list.map(function (c) { return '<i class="qswatch" style="background:' + esc(c.hex) + '" title="' + esc((c.slot ? c.slot + " " : "") + (c.name || c.hex)) + '"></i>'; }).join(""); }
+  function normFile(s2) {
+    return String(s2 == null ? "" : s2).split(/[\\/]/).pop().replace(/\.(gcode\.3mf|3mf|gcode)$/i, "")
+      .toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+  }
+  function allPlates() { return ready().plates ? ready().plates() : []; }
+  function linkedRowFor(plate, rows) {
+    if (!plate || !plate.file_name) return null;
+    var n = normFile(plate.file_name);
+    return (rows || []).filter(function (r) { return normFile(r.file_name) === n; })[0] || null;
+  }
   function items() {
-    return U.buildUnified({ onlineJobs: ready().onlineJobs ? ready().onlineJobs() : [],
-      localQueue: ready().queue ? ready().queue() : {}, rows: ready().rows ? ready().rows() : [],
+    var rows = ready().rows ? ready().rows() : [];
+    var list = U.buildUnified({ onlineJobs: ready().onlineJobs ? ready().onlineJobs() : [],
+      localQueue: ready().queue ? ready().queue() : {}, rows: rows,
       reviewState: reviewState(), reviewItems: reviewItems || [], meta: meta, today: today() });
+    /* Plate snapshot/stats enrichment from the real project_plates data:
+       plate-only jobs otherwise have no thumb, time, grams or colors. */
+    var plates = allPlates(), byId = {}, byFile = {};
+    plates.forEach(function (pl) {
+      if (pl.id != null) byId[String(pl.id)] = pl;
+      if (pl.file_name) byFile[normFile(pl.file_name)] = pl;
+    });
+    list.forEach(function (it) {
+      var plate = (it.plateId != null && byId[String(it.plateId)]) ||
+        byFile[normFile(it.file_name)] || (it.row && byFile[normFile(it.row.file_name)]) || null;
+      if (!plate) return;
+      it.plate = plate;
+      if (!it.project && plate.project) it.project = plate.project;
+      if (!it.thumb && plate.thumb_url) it.thumb = plate.thumb_url;
+      if (!it.row) it.row = linkedRowFor(plate, rows);
+      if (it.row) {
+        if (!it.minutes && it.row.est_minutes) it.minutes = it.row.est_minutes;
+        if (!it.grams && it.row.filament_g) it.grams = it.row.filament_g;
+        if (!it.thumb) it.thumb = it.row.preview_iso_url || it.row.preview_top_url || it.row.image_url;
+      }
+    });
+    return list;
   }
   function jobFor(it) {
     return { plate_id: it.plateId != null ? it.plateId : null, catalog_id: it.catalogId != null ? it.catalogId : null,
@@ -205,9 +238,31 @@
     note = printed ? "Printed today — removed from queue." : "Printing — removed from queue.";
     paint();
   }
+  function fmtDur(min) {
+    min = Math.round(Number(min) || 0);
+    if (!min) return "?";
+    return min >= 60 ? Math.floor(min / 60) + "h" + String(min % 60).padStart(2, "0") : min + "m";
+  }
+  function fmtGrams(g) {
+    g = Number(g) || 0;
+    if (!g) return "";
+    return (g >= 100 ? Math.round(g) : Math.round(g * 10) / 10) + "g";
+  }
   function thumb(it) {
-    if (!/^https:\/\//i.test(String(it.thumb || ""))) return '<span class="qthumb qthumb-empty">' + esc(it.sources[0] === "Review Want" ? "Want" : "Print") + "</span>";
-    return '<span class="qthumb"><img alt="" src="' + esc(it.thumb) + '" loading="lazy"></span>';
+    if (!/^https:\/\//i.test(String(it.thumb || "")))
+      return '<span class="qthumb qthumb-empty"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 14h20M24 14v7M16 34h16" stroke="currentColor" stroke-width="2.5" fill="none"/></svg><em>' +
+        esc(it.sources && it.sources[0] === "Review Want" ? "Want" : "no plate photo") + "</em></span>";
+    return '<span class="qthumb"><img alt="Plate snapshot" src="' + esc(it.thumb) + '" loading="lazy"></span>';
+  }
+  function durPill(it) {
+    var tag = G ? G.durationTag(it) : "unknown";
+    var label = tag === "short" ? "shorter" : tag === "long" ? "longer" : "? time";
+    var title = tag === "short" ? "Short print, under 3h" : tag === "long" ? "Long print, 3h+" : "No time estimate yet";
+    return '<span class="uq-pill ' + tag + '" title="' + title + '">' + label + "</span>";
+  }
+  function colorDots(it) {
+    var need = C ? C.neededColors(it.row && it.row.filament) : [];
+    return need.length ? '<span class="uq-colors">' + swatches(need) + "</span>" : "";
   }
   function detailHtml(it, pos) {
     var need = C ? C.neededColors(it.row && it.row.filament) : [];
@@ -215,8 +270,9 @@
       ["Assigned", it.target.toUpperCase() + (it.target === "any" ? " (either printer)" : "")],
       ["Worked / wanted", when(it.workedAt)], ["Queued", when(it.queuedAt)], ["Project", it.project],
       ["Print length", G ? G.tagLabel(it) + (it.minutes ? " \u2014 " + Math.round(it.minutes) + "m" : "") +
-        (G.durationTag(it) === "short" ? ", under 3h \u2192 Short-term queue" :
-         G.durationTag(it) === "long" ? ", 3h+ \u2192 Long-term queue" : " \u2192 Project queue until it has a time estimate") +
+        (G.isProjectItem(it) ? ", in the Project queue" :
+         G.durationTag(it) === "short" ? ", under 3h \u2192 Short-term queue" :
+         G.durationTag(it) === "long" ? ", 3h+ \u2192 Long-term queue" : ", no time estimate yet") +
         (pos && pos.short && (pos.short.p1p || pos.short.u1) ?
           " \u00b7 short-term " + [pos.short.p1p ? "P1P #" + pos.short.p1p : "", pos.short.u1 ? "U1 #" + pos.short.u1 : ""].filter(Boolean).join(" \u00b7 ") : "") : ""],
       ["File", /^https?:/.test(it.file_name || "") ? "" : it.file_name],
@@ -235,42 +291,65 @@
           ? (it.target === "any" ? "ANY printer: top/bottom of BOTH the P1P and U1 short-term queues."
                                   : "Top/bottom of the " + it.target.toUpperCase() + " short-term queue.")
           : "Only short prints (under 3h) sit in the short-term queue \u2014 this is " +
-            (tag === "long" ? "a long print (3h+), in the Long-term queue." : "? time unknown, in the Project queue until it has a time estimate.");
+            (tag === "long" ? "a long print (3h+)." : "? time unknown, no time estimate yet.");
         return '<button type="button" class="uq-wide" data-uq-short-edge="top" data-uq-key="' + esc(it.key) + '"' + (isShort ? "" : " disabled") + '>\u2b06 Set to top of short-term queue</button>' +
           '<button type="button" class="uq-wide" data-uq-short-edge="bottom" data-uq-key="' + esc(it.key) + '"' + (isShort ? "" : " disabled") + '>\u2b07 Set to bottom of short-term queue</button>' +
           '<p class="uq-short-note">' + esc(note) + "</p>";
       })() +
       '<button type="button" data-uq-remove="' + esc(it.key) + '">✕ Remove</button></div></div>';
   }
-  function rowHtml(it, i, listId, pos) {
+  /* Tight print-plan card (his image, squeezed): plate snapshot left,
+     title + chips + color dots middle, time/grams + shorter/longer right. */
+  function rowHtml(it, i, listId, pos, inProject) {
     var open = expandedKey === it.key;
-    var bucketLabel = { short: "short-term", long: "long-term", project: "project/?" };
+    var bucketLabel = { short: "short-term", long: "long-term", project: "project" };
+    function dispBucket(pr) {
+      if (G && G.isProjectItem(it)) return "project";
+      return pos && pos.bucket[pr] ? bucketLabel[pos.bucket[pr]] : "";
+    }
     var jointLine = pos ? ["Joint #" + pos.joint,
-      pos.p1p ? "P1P #" + pos.p1p + (pos.bucket.p1p ? " " + bucketLabel[pos.bucket.p1p] : "") : "",
-      pos.u1 ? "U1 #" + pos.u1 + (pos.bucket.u1 ? " " + bucketLabel[pos.bucket.u1] : "") : ""].filter(Boolean).join(" · ") : "";
-    var tag = G ? G.durationTag(it) : "unknown";
-    var chips = '<span class="uq-tag ' + tag + '">' + esc(G ? G.tagLabel(it) : "? time unknown") + "</span>" +
-      (G && G.isProjectItem(it) ? '<span class="uq-tag project">Project</span>' : "");
-    var metaLine = [jointLine, it.sources.join(" + "), it.target.toUpperCase(), it.project || "",
-      it.minutes ? Math.round(it.minutes) + "m" : "",
-      it.grams ? Math.round(it.grams) + "g" : "", it.workedAt ? when(it.workedAt) : ""].filter(Boolean).join(" · ");
-    return '<article class="qrow uq-row' + (open ? " open" : "") + '" data-uq-row="' + esc(it.key) + '" data-uq-list="' + listId + '">' +
-      '<button type="button" class="live-q-handle qhandle" data-uq-handle="' + esc(it.key) + '" aria-label="Hold and drag to reorder or assign" title="Hold-drag: reorder, or drop on Bambu/U1 below">⠿</button>' +
-      '<div class="qthumbwrap">' + thumb(it) + '</div><div class="qcopy"><h3><span class="uq-pos">#' + (i + 1) + "</span> " + esc(it.title) + "</h3>" +
-      '<p class="qmeta">' + chips + esc(metaLine) + "</p></div>" +
-      '<span class="qbtns"><button type="button" class="live-q-btn ghost" data-uq-up="' + esc(it.key) + '" aria-label="Move up">↑</button>' +
-      '<button type="button" class="live-q-btn ghost" data-uq-down="' + esc(it.key) + '" aria-label="Move down">↓</button></span>' +
+      pos.p1p ? "P1P #" + pos.p1p + " " + dispBucket("p1p") : "",
+      pos.u1 ? "U1 #" + pos.u1 + " " + dispBucket("u1") : ""].filter(Boolean).join(" \u00b7 ") : "";
+    var plate = it.plate || {};
+    var sub = [inProject ? "" : (it.project || ""),
+      plate.detail || "",
+      it.sources.indexOf("Review Want") >= 0 ? "Review Want" : ""].filter(Boolean).join(" \u00b7 ");
+    return '<article class="qrow uq-row uq-card' + (open ? " open" : "") + '" data-uq-row="' + esc(it.key) + '" data-uq-list="' + listId + '">' +
+      '<div class="qthumbwrap">' + thumb(it) +
+      '<button type="button" class="live-q-handle qhandle" data-uq-handle="' + esc(it.key) + '" aria-label="Hold and drag to reorder or assign" title="Hold-drag: reorder, or drop on Bambu/U1 below">\u283f</button></div>' +
+      '<div class="qcopy"><h3><span class="uq-pos">#' + (i + 1) + "</span> " + esc(it.title) +
+      (inProject ? ' <span class="uq-pill toprint">TO PRINT</span>' : "") + "</h3>" +
+      '<p class="qmeta"><span class="uq-tag target">' + esc(it.target.toUpperCase()) + "</span>" + colorDots(it) +
+      esc(sub) + "</p>" +
+      '<p class="qmeta uq-joint">' + esc(jointLine) + "</p></div>" +
+      '<div class="uq-side"><b>' + fmtDur(it.minutes) + "</b>" +
+      (it.grams ? "<span>" + fmtGrams(it.grams) + "</span>" : "") + durPill(it) +
+      '<span class="qbtns"><button type="button" class="live-q-btn ghost" data-uq-up="' + esc(it.key) + '" aria-label="Move up">\u2191</button>' +
+      '<button type="button" class="live-q-btn ghost" data-uq-down="' + esc(it.key) + '" aria-label="Move down">\u2193</button></span></div>' +
       (open ? detailHtml(it, pos) : "") + "</article>";
+  }
+  function printedRowHtml(plate, rows) {
+    var row = linkedRowFor(plate, rows);
+    var url = plate.thumb_url || (row && (row.preview_iso_url || row.preview_top_url));
+    var fake = { thumb: url, sources: [] };
+    return '<article class="uq-card uq-done">' +
+      '<div class="qthumbwrap">' + thumb(fake) + "</div>" +
+      '<div class="qcopy"><h3>' + esc(plate.label || plate.file_name || "Plate") +
+      ' <span class="uq-pill done">\u2713 DONE</span></h3>' +
+      (plate.detail ? '<p class="qmeta">' + esc(plate.detail) + "</p>" : "") + "</div>" +
+      '<div class="uq-side"><b>' + fmtDur(row && row.est_minutes) + "</b>" +
+      (row && row.filament_g ? "<span>" + fmtGrams(row.filament_g) + "</span>" : "") +
+      (row ? durPill({ minutes: row.est_minutes }) : "") + "</div></article>";
   }
   function previewHtml(printer, name, list, loaded) {
     var mine = U.forPrinter(list, printer);
     return '<section class="uq-preview" data-q-preview="' + printer + '" aria-label="' + esc(name) + ' queue preview">' +
       '<button type="button" class="uq-preview-head" data-uq-expand-printer="' + printer + '" aria-expanded="' + (expandedPrinter === printer) + '">' +
       "<b>" + esc(name) + '</b><span>' + mine.length + " · " +
-      (G ? (function(){var h=G.splitHorizon(mine, meta.horizon, printer); return h.short.length + "S/" + h.long.length + "L/" + h.project.length + "P · ";})() : "") +
+      (G ? (function(){var h=G.splitSections(mine); return h.project.length + "P/" + h.short.length + "S/" + h.long.length + "L" + (h.unknown.length ? "/" + h.unknown.length + "?" : "") + " \u00b7 ";})() : "") +
       "Loaded " + swatches(loaded) + "</span></button>" +
       (mine.length ? mine.slice(0, 6).map(function (it, i) {
-        var bk = G ? G.bucketOf(mine, meta.horizon, printer, it.key) : "";
+        var bk = G ? (G.isProjectItem(it) ? "project" : G.bucketOfItem(it)) : "";
         return '<p class="uq-mini"><b>#' + (i + 1) + "</b><span>" + esc(it.title) + "</span><em>" +
           (bk ? bk.charAt(0).toUpperCase() : "") + (it.target === "any" ? " Any" : "") + "</em></p>";
       }).join("") + (mine.length > 6 ? '<p class="uq-mini more">+' + (mine.length - 6) + " more — tap to expand</p>" : "")
@@ -280,37 +359,101 @@
     var m = meta.sort && meta.sort[printer + ":" + horizon];
     return m === "time" ? "time" : "priority";
   }
-  function horizonHtml(printer, horizon, label, hint, items, positions) {
+  function sortBtns(printer, horizon, label) {
     var mode = sortMode(printer, horizon);
-    var shown = G ? G.sortItems(items, mode) : items;
-    var totalMin = items.reduce(function (n, it) { return n + (Number(it.minutes) || 0); }, 0);
-    return '<section class="uq-horizon" data-uq-horizon-section="' + horizon + '">' +
-      '<div class="uq-horizon-head"><b>' + label + '</b><span>' + items.length +
-      (totalMin ? " · " + Math.round(totalMin / 6) / 10 + "h" : "") + '</span>' +
-      '<span class="uq-horizon-hint">' + esc(hint) + "</span>" +
-      '<span class="uq-sort" role="group" aria-label="Sort ' + label + '">' +
+    return '<span class="uq-sort" role="group" aria-label="Sort ' + label + '">' +
       ["priority", "time"].map(function (m) {
         return '<button type="button" data-uq-sort="' + printer + ":" + horizon + ":" + m +
           '" aria-pressed="' + (mode === m) + '">' + (m === "priority" ? "Priority" : "Time") + "</button>";
-      }).join("") + "</span></div>" +
+      }).join("") + "</span>";
+  }
+  function horizonHtml(printer, horizon, label, hint, items, positions) {
+    var mode = sortMode(printer, horizon);
+    var shown = G ? G.sortItems(items, mode) : items;
+    var st = G ? G.sumStats(items) : { minutes: 0, grams: 0 };
+    return '<section class="uq-horizon" data-uq-horizon-section="' + horizon + '">' +
+      '<div class="uq-horizon-head"><b>' + label + '</b><span>' + items.length +
+      (st.minutes ? " \u00b7 " + fmtDur(st.minutes) : "") +
+      (st.grams ? " \u00b7 " + fmtGrams(st.grams) : "") + '</span>' +
+      '<span class="uq-horizon-hint">' + esc(hint) + "</span>" +
+      sortBtns(printer, horizon, label) + "</div>" +
       '<div class="uq-list" data-uq-listbox="' + printer + "-" + horizon + '">' +
       (shown.length ? shown.map(function (it, i) {
-          var head = "";
-          if (horizon === "project" && mode === "priority" && it.project &&
-              (i === 0 || shown[i - 1].project !== it.project))
-            head = '<p class="uq-project-head">' + esc(it.project) + "</p>";
-          return head + rowHtml(it, i, printer, positions && positions[it.key]);
+          return rowHtml(it, i, printer, positions && positions[it.key]);
         }).join("")
-                    : '<p class="qempty">Nothing here — ' + esc(hint) + ".</p>") +
+                    : '<p class="qempty">Nothing here \u2014 ' + esc(hint) + ".</p>") +
       "</div></section>";
   }
+  /* Project queue, print-plan style but tighter: per project a progress
+     header from the real plates data, PRINTED tight rows, then
+     STILL TO PRINT snapshot cards. No plates data = queued count/time. */
+  function projectHtml(printer, projectItems, positions) {
+    var mode = sortMode(printer, "project");
+    var rows = ready().rows ? ready().rows() : [];
+    var groups = G ? G.projectGroups(projectItems) : [];
+    var st = G ? G.sumStats(projectItems) : { minutes: 0, grams: 0 };
+    var body = groups.map(function (g) {
+      var plates = allPlates().filter(function (pl) {
+        return pl.project === g.project && (!pl.printer || pl.printer === "any" || pl.printer === printer);
+      });
+      var done = plates.filter(function (pl) { return pl.status === "printed"; })
+        .sort(function (a, b) { return (Number(a.position) || 0) - (Number(b.position) || 0); });
+      var gst = G.sumStats(g.items);
+      var head = '<div class="uq-proj-head"><b>' + esc(g.project) + "</b><span>" +
+        (plates.length ? done.length + " of " + plates.length + " plates printed" : g.items.length + " queued") +
+        (gst.minutes ? " \u00b7 " + fmtDur(gst.minutes) + " left" : "") +
+        (gst.grams ? " \u00b7 " + fmtGrams(gst.grams) : "") + "</span></div>" +
+        (plates.length ? '<div class="uq-proj-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + plates.length +
+          '" aria-valuenow="' + done.length + '"><i style="width:' + Math.round(done.length * 100 / plates.length) + '%"></i></div>' : "");
+      var printed = done.length
+        ? '<p class="uq-subhead">\u2713 PRINTED<span>' + done.length + " plates</span></p>" +
+          '<div class="uq-list uq-done-list">' + done.map(function (pl) { return printedRowHtml(pl, rows); }).join("") + "</div>"
+        : "";
+      var shown = G.sortItems(g.items, mode);
+      var still = '<p class="uq-subhead">STILL TO PRINT<span>' + g.items.length + " plates" +
+        (gst.minutes ? " \u00b7 " + fmtDur(gst.minutes) : "") + "</span></p>" +
+        '<div class="uq-list" data-uq-listbox="' + printer + '-project">' +
+        shown.map(function (it, i) { return rowHtml(it, i, printer, positions && positions[it.key], true); }).join("") + "</div>";
+      return '<section class="uq-proj">' + head + printed + still + "</section>";
+    }).join("");
+    return '<section class="uq-horizon" data-uq-horizon-section="project">' +
+      '<div class="uq-horizon-head"><b>Project queue</b><span>' + projectItems.length +
+      (st.minutes ? " \u00b7 " + fmtDur(st.minutes) : "") + '</span>' +
+      '<span class="uq-horizon-hint">project plates, grouped</span>' +
+      sortBtns(printer, "project", "Project queue") + "</div>" +
+      (body || '<p class="qempty">No project plates queued here.</p>') + "</section>";
+  }
+  function statsHtml(list) {
+    if (!G) return "";
+    var sec = G.splitSections(list), st = G.sumStats(list);
+    var boxes = [[list.length, "plates left"], [fmtDur(st.minutes), "time left"],
+      [sec.short.length + sec.project.filter(function (it) { return G.durationTag(it) === "short"; }).length, "shorter"],
+      [sec.long.length + sec.project.filter(function (it) { return G.durationTag(it) === "long"; }).length, "longer"]];
+    return '<div class="uq-stats">' + boxes.map(function (b) {
+      return "<div><b>" + esc(b[0]) + "</b><span>" + esc(b[1]) + "</span></div>";
+    }).join("") + "</div>";
+  }
+  function nextHtml(printer, list, loaded) {
+    if (!list.length) return "";
+    var it = list[0];
+    var need = C ? C.neededColors(it.row && it.row.filament) : [];
+    var missing = C ? C.mismatch(need, loaded) : [];
+    var name = printer === "p1p" ? "P1P" : "U1";
+    return '<p class="uq-next"><b>' + name + " NEXT</b><span>" + esc(it.title) + "</span>" +
+      (missing.length ? '<em>load ' + swatches(missing) + "</em>"
+        : need.length ? '<em>colors loaded \u2713</em>'
+        : '<em>loaded ' + swatches(loaded) + "</em>") + "</p>";
+  }
   function expandedHtml(printer, expanded, positions) {
-    var split = G ? G.splitBuckets(expanded, meta.horizon, printer) : { project: [], short: [], long: expanded };
-    return '<section class="uq-expanded"><h2>' + esc(printer === "p1p" ? "Bambu P1P" : "Snapmaker U1") + " queue · " + expanded.length + "</h2>" +
+    var sec = G ? G.splitSections(expanded) : { project: [], short: [], long: expanded, unknown: [] };
+    var loaded = printer === "p1p" ? p1pLoaded() : u1Loaded();
+    return '<section class="uq-expanded"><h2>' + esc(printer === "p1p" ? "Bambu P1P" : "Snapmaker U1") + " queue \u00b7 " + expanded.length + "</h2>" +
       (printer === "p1p" ? '<label class="qpick">Set loaded color <input id="q-p1p-color" type="color" value="' + esc(p1pHex) + '" aria-label="P1P loaded color"></label>' : "") +
-      horizonHtml(printer, "short", "Short-term queue", "short prints, under 3h — auto", split.short, positions) +
-      horizonHtml(printer, "long", "Long-term queue", "long prints, 3h+ — auto", split.long, positions) +
-      horizonHtml(printer, "project", "Project queue · ? time unknown", "worked/project files + no time estimate yet", split.project, positions) +
+      statsHtml(expanded) + nextHtml(printer, expanded, loaded) +
+      projectHtml(printer, sec.project, positions) +
+      horizonHtml(printer, "short", "Short-term queue", "short prints, under 3h \u2014 auto", sec.short, positions) +
+      horizonHtml(printer, "long", "Long-term queue", "long prints, 3h+ \u2014 auto", sec.long, positions) +
+      (sec.unknown.length ? horizonHtml(printer, "unknown", "? time unknown", "no time estimate yet", sec.unknown, positions) : "") +
       "</section>";
   }
   function paint() {
@@ -328,9 +471,11 @@
           [["", "Joint queue"], ["p1p", "Bambu P1P"], ["u1", "Snapmaker U1"]].map(function (v) {
             return '<button type="button" data-uq-expand-printer="' + v[0] + '" aria-pressed="' +
               (expandedPrinter === v[0]) + '">' + v[1] + "</button>"; }).join("") + "</div>" +
-        '<p class="uq-hint">One joint queue. Short-term = short prints under 3h, Long-term = long prints 3h+ (both auto by print time); Project = worked/project files with ? time unknown. Any prints on either printer. Tap an item for ⬆ top / ⬇ bottom of the short-term queue. Hold-drag to reorder or drop on Bambu/U1.</p>' +
-        '<div class="uq-list" data-uq-listbox="all">' +
-        (list.length ? list.map(function (it, i) { return rowHtml(it, i, "all", positions[it.key]); }).join("") : '<p class="qempty">Queue empty. Want a Review card or approve a worked file and it lands here.</p>') + "</div>" +
+        statsHtml(list) +
+        '<p class="uq-hint">One joint queue. Tap Bambu/U1 for its Project queue (grouped plates, printed + still to print) and Short-term (under 3h) / Long-term (3h+) regular queue \u2014 auto by print time. Tap an item for \u2b06 top / \u2b07 bottom of the short-term queue. Hold-drag to reorder or drop on Bambu/U1.</p>' +
+        (expandedPrinter ? "" :
+          '<div class="uq-list" data-uq-listbox="all">' +
+          (list.length ? list.map(function (it, i) { return rowHtml(it, i, "all", positions[it.key]); }).join("") : '<p class="qempty">Queue empty. Want a Review card or approve a worked file and it lands here.</p>') + "</div>") +
         '<div class="uq-split">' +
           previewHtml("p1p", (window.PrinterFormat && PrinterFormat.printerName("p1p")) || "Bambu P1P", list, p1pLoaded()) +
           previewHtml("u1", (window.PrinterFormat && PrinterFormat.printerName("u1")) || "Snapmaker U1", list, u1Loaded()) + "</div>" +

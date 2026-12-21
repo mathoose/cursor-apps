@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-20",
+   "title": "Printer Live v42: project queue print-plan cards, tighter",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "3d-print",
+    "printer-live"
+   ],
+   "status": "v42",
+   "summary": "Per-printer Project queue grouped by project like his print-plan image but tighter: stats strip, NEXT + load-colors banner, progress bar from real plates data, PRINTED tight rows, STILL TO PRINT plate-snapshot cards with TO PRINT + shorter/longer pills, time/grams right, color dots. Regular joint/short/long queue uses the same tight snapshot cards; plate-only jobs now get snapshot/time/grams/colors from project_plates. One joint queue, auto short/long and top/bottom of short-term unchanged.",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "icon": "svg:printer-live"
+  },
+  {
+   "date": "2026-12-20",
    "title": "Mathoose Modeler v9: easy plate maker, drawer dead space gone",
    "project": "mathoose-modeler",
    "tags": [

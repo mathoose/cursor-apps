@@ -20,7 +20,7 @@ c("files groups rendered",rd.includes("data-file-group-section")&&rd.includes("O
 c("move to top one tap",rd.includes("data-q-top")&&rd.includes("Move to top of queue")&&rd.includes("meta.order = keys.concat"));
 c("group override persisted+backup",rd.includes("printer-file-groups-v1")&&bk.includes("fileGroups"));
 c("queue short/long + sort, no manual bucket buttons",qt.includes("Short-term queue")&&qt.includes("Long-term queue")&&qt.includes("data-uq-sort")&&!qt.includes('data-uq-horizon="'));
-c("v41 signals",idx.includes("printer-live-v41")&&idx.includes("queue-groups.js?v=41")&&idx.includes("queue-tab.js?v=41")&&idx.includes("ready.js?v=41"));
+c("v42 signals",idx.includes("printer-live-v42")&&idx.includes("queue-groups.js?v=42")&&idx.includes("queue-tab.js?v=42")&&idx.includes("ready.js?v=42"));
 const mixed=[{key:"a",target:"any",project:"Branch Hanger",catalogId:1,sources:["Worked file"],minutes:116},
 {key:"b",target:"p1p",sources:["Review Want"],minutes:60},{key:"c",target:"u1",sources:["Queued"],minutes:300},
 {key:"d",target:"any",sources:["Review Want"]},{key:"e",target:"any",sources:["Worked file"],minutes:400},
@@ -60,4 +60,15 @@ c("top/bottom UI wired + persisted order",qt.includes("Set to top of short-term 
 c("duration chips wired",qt.includes("uq-tag")&&qt.includes("tagLabel(it)"));
 c("joint/project UI wired",qt.includes("Joint queue")&&qt.includes("Project queue")&&qt.includes("jointPositions")&&qt.includes("uq-views"));
 c("empty joint safe",Object.keys(G.jointPositions([],{})).length===0&&G.splitBuckets([],{},"p1p").project.length===0);
+const sec=G.splitSections(mixed);
+c("v42 project queue = all project plates any duration",sec.project.map(x=>x.key).join()==="a,e");
+c("v42 regular queue = non-project short/long/unknown",sec.short.map(x=>x.key).join()==="b,f"&&sec.long.map(x=>x.key).join()==="c,g"&&sec.unknown.map(x=>x.key).join()==="d");
+c("v42 project groups preserve queue order",JSON.stringify(G.projectGroups([{project:"B",key:"1"},{project:"A",key:"2"},{project:"B",key:"3"}]).map(g=>g.project+":"+g.items.map(x=>x.key).join("")))==='["B:13","A:2"]');
+c("v42 sumStats",G.sumStats([{minutes:60,grams:10.5},{minutes:30,grams:2}]).minutes===90&&Math.abs(G.sumStats([{grams:10.5},{grams:2}]).grams-12.5)<1e-9);
+c("v42 project print-plan UI wired",qt.includes("STILL TO PRINT")&&qt.includes("PRINTED")&&qt.includes("uq-proj-bar")&&qt.includes("plates printed")&&qt.includes("uq-next")&&qt.includes("NEXT")&&qt.includes("uq-stats"));
+c("v42 snapshot cards + shorter/longer pills",qt.includes("Plate snapshot")&&qt.includes("uq-card")&&qt.includes('"shorter"')&&qt.includes('"longer"')&&qt.includes("TO PRINT")&&qt.includes("DONE"));
+c("v42 plate enrichment real data only",qt.includes("allPlates()")&&qt.includes("plate.thumb_url")&&!qt.toLowerCase().includes("pokemon"));
+const css=fs.readFileSync(__dirname+"/styles.css","utf8");
+c("v42 tight card CSS 320/390/1280",css.includes(".uq-card{display:grid;grid-template-columns:92px")&&css.includes("@media(max-width:360px)")&&css.includes("72px")&&css.includes("@media(min-width:900px)"));
+
 if(f)process.exit(1);console.log("All queue-groups tests passed");
