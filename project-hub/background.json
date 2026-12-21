@@ -1,12 +1,12 @@
 {
-  "checked": "2026-12-19T21:05:00-05:00",
+  "checked": "2026-12-20T21:15:00-05:00",
   "weeklyLimit": {
-    "usedPct": 16.9,
+    "usedPct": 47.7,
     "resetsAt": "2026-12-25T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 13–Dec 20)",
-  "routineSharePct": 8,
-  "chatSharePct": 92,
+  "period": "last 7 days (Dec 14–Dec 21)",
+  "routineSharePct": 7,
+  "chatSharePct": 93,
   "routines": [
     {
       "name": "Daily Acme grocery price snapshot",
@@ -49,8 +49,8 @@
       "bot": "Chief of Staff",
       "runsPerWeek": null,
       "status": "active",
-      "sharePct": 3,
-      "shareLabel": "3%",
+      "sharePct": 4,
+      "shareLabel": "4%",
       "what": "When a printer finishes, marks it done on the hub and stages the next backlog print"
     },
     {
@@ -124,56 +124,65 @@
       "sharePct": null,
       "shareLabel": "<1%",
       "what": "Adds the latest Democracy Now and Majority Report guests' books to Guest Books every Monday"
+    },
+    {
+      "name": "U1 plate 4 second-layer photo watch",
+      "bot": "Chief of Staff",
+      "runsPerWeek": null,
+      "status": "paused",
+      "sharePct": null,
+      "shareLabel": "<1%",
+      "what": "Watched the U1 for a second-layer photo on plate 4"
     }
   ],
   "chatByBot": [
     {
       "bot": "Chief of Staff",
-      "shareLabel": "60%"
-    },
-    {
-      "bot": "Printer Control",
-      "shareLabel": "9%"
-    },
-    {
-      "bot": "3d researcher",
-      "shareLabel": "9%"
+      "shareLabel": "51%"
     },
     {
       "bot": "3d Modeler",
-      "shareLabel": "10%"
+      "shareLabel": "7%"
+    },
+    {
+      "bot": "3d researcher",
+      "shareLabel": "7%"
+    },
+    {
+      "bot": "Printer Control",
+      "shareLabel": "7%"
+    },
+    {
+      "bot": "Modeler #2",
+      "shareLabel": "4%"
     },
     {
       "bot": "Print Idea Bot",
       "shareLabel": "4%"
     },
     {
-      "bot": "Printer Files",
+      "bot": "Animator",
+      "shareLabel": "2%"
+    },
+    {
+      "bot": "Process Optimizer",
       "shareLabel": "2%"
     },
     {
       "bot": "Recap Bot - Daily",
-      "shareLabel": "4%"
-    },
-    {
-      "bot": "Library",
-      "shareLabel": "<1%"
-    },
-    {
-      "bot": "Apps Agent",
       "shareLabel": "1%"
-    },
-    {
-      "bot": "Bambu Bot",
-      "shareLabel": "<1%"
     },
     {
       "bot": "Product Research",
       "shareLabel": "1%"
     },
     {
+      "bot": "Apps Agent",
+      "shareLabel": "1%"
+    },
+    {
       "bot": "others",
-      "shareLabel": "2%"
+      "shareLabel": "<1%"
     }
   ]
 }
