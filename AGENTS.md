@@ -95,6 +95,10 @@ At the **end of every turn** where code changed, include a **PR summary table** 
 - Push the **feature branch** (not `main`) and create/update the PR before finishing the turn.
 - Squash-merge the PR yourself once it is ready (see the rule at the top). Then send Mattheus the live GitHub Pages link and a one-line summary of what changed. Do not leave it open for Mattheus.
 
+## The Hive
+
+The Hive is not built yet. [HIVE.md](HIVE.md) is the handoff: rooms, an archive that takes an app off the home screen, notes he copies for an agent, and a report on Project Hub with every pull request. Build that first. Named agents with their own desks are the pull request after it.
+
 ## Icon redesigns
 
 When the user asks to **redesign** app icons: follow [docs/ICON_REDESIGN.md](docs/ICON_REDESIGN.md) and the **icon-redesign** skill. Generate four style options, run `./scripts/export-icon-style-options.sh`, attach the comparison PNG, and **do not open a PR** until they pick. `icon-options/` is gitignored.
