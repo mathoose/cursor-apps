@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-20T07:08:28-05:00",
+  "checked": "2026-12-22T07:02:33-05:00",
   "accounts": [
     {
       "source": "libby",
@@ -62,9 +62,9 @@
       "title": "Gouged",
       "author": "Lindsay Owens",
       "libbyId": "12845016",
-      "position": 32,
-      "waitWeeks": 13,
-      "waitLabel": "~13 wk",
+      "position": 31,
+      "waitWeeks": 12,
+      "waitLabel": "~12 wk",
       "placed": "2026-12-03"
     },
     {
@@ -75,7 +75,7 @@
       "title": "End Times Fascism",
       "author": "Naomi Klein",
       "libbyId": "12771010",
-      "position": 121,
+      "position": 116,
       "waitWeeks": 16,
       "waitLabel": "~16 wk",
       "placed": "2026-12-13"
