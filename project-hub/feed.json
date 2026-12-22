@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-22",
+   "title": "Habit Journal v168: a logged 0 is a no for streaks",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v168",
+   "summary": "Streak logic: a reported 0 now counts as a no, not a yes — Drinks reported 0 most days no longer builds a fire streak, and 4 zero days then 1 in office is a 1-day streak. Applies to tile fire/ice, current and best streak, last-yes and the Habits list; a 0 still counts as logged for logged %, counts and averages.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "svg:habit-journal"
+  },
+  {
+   "date": "2026-12-22",
    "title": "Habit Journal v167: snapshot by category + plot window zoom",
    "project": "habit-journal",
    "tags": [

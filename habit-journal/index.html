@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v167 -->
+  <!-- build: habit-journal-v168 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4853,7 +4853,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v167 · Dec 22, 2026";
+  let habitJournalVersionText = "v168 · Dec 22, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -7876,11 +7876,22 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     if (el) el.value = text || "";
   }
 
+  // Logged/marked: a reported 0 still counts as a log (logged %, counts,
+  // heat, answered prompts) — it is not missing.
   function isCellFilled(habit, value) {
     if (value === null || value === undefined || isNaValue(value)) return false;
     if (habit.type === "yesno") return value >= 1;
     if (habit.type === "number") return typeof value === "number" && value >= 0;
     return value > 0;
+  }
+
+  // v168: yes for streaks — a logged 0 is a "no" (Drinks reported 0 most
+  // days is not a fire streak; 4 zero days then 1 in office = 1 yes day).
+  // Only a positive value (yesno: >= 1) extends a streak / counts as last yes.
+  function isCellYes(habit, value) {
+    if (value === null || value === undefined || isNaValue(value)) return false;
+    if (habit.type === "yesno") return value >= 1;
+    return typeof value === "number" && value > 0;
   }
 
   function habitStreak(habit) {
@@ -7896,7 +7907,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
         continue;
       }
       const val = getCellValue(cellKey(habit.id, y, m, d));
-      if (!isCellFilled(habit, val)) break;
+      if (!isCellYes(habit, val)) break;
       streak++;
       cursor.setDate(cursor.getDate() - 1);
     }
@@ -9346,14 +9357,14 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   function tileMeta(habit, y, m, d) {
     if (isNaDay(habit, y, m, d)) return { kind: "na", tier: 0, icons: "–", days: "N/A", text: "– N/A" };
     const viewed = new Date(y, m, d);
-    const filled = isCellFilled(habit, getCellValue(cellKey(habit.id, y, m, d)));
+    const filled = isCellYes(habit, getCellValue(cellKey(habit.id, y, m, d)));
     if (filled) {
       let streak = 0;
       const cursor = new Date(viewed);
       for (let guard = 0; guard < 4000; guard++) {
         const cy = cursor.getFullYear(), cm = cursor.getMonth(), cd = cursor.getDate();
         if (!isDayExcluded(habit, cy, cm, cd) && !isNaDay(habit, cy, cm, cd)) {
-          if (!isCellFilled(habit, getCellValue(cellKey(habit.id, cy, cm, cd)))) break;
+          if (!isCellYes(habit, getCellValue(cellKey(habit.id, cy, cm, cd)))) break;
           streak++;
         }
         cursor.setDate(cursor.getDate() - 1);
@@ -9366,7 +9377,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       if (k.indexOf(prefix) !== 0) return;
       const dt = new Date(k.slice(prefix.length) + "T00:00:00");
       if (isNaN(dt) || dt >= viewed) return;
-      if (!isCellFilled(habit, state.cells[k])) return;
+      if (!isCellYes(habit, state.cells[k])) return;
       if (!last || dt > last) last = dt;
     });
     const daysSince = last ? Math.round((viewed - last) / 864e5) : null;
@@ -11572,7 +11583,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     for (let i = 0; i < 730; i++) {
       const d = new Date(cursor); d.setDate(d.getDate() - i);
       const raw = getCellValue(cellKey(h.id, d.getFullYear(), d.getMonth(), d.getDate()));
-      if (!last && isCellFilled(h, raw)) last = (d.getMonth()+1) + "/" + d.getDate();
+      if (!last && isCellYes(h, raw)) last = (d.getMonth()+1) + "/" + d.getDate();
       const v = bentoMetric(h, raw);
       if (v != null && v > 0) bestDays.push({ value:v, date:new Date(d), daysAgo:i });
     }
@@ -11581,7 +11592,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       const d = new Date(cursor); d.setDate(d.getDate() - i);
       const raw = getCellValue(cellKey(h.id, d.getFullYear(), d.getMonth(), d.getDate()));
       if (isDayExcluded(h, d.getFullYear(), d.getMonth(), d.getDate()) || isNaValue(raw)) continue;
-      if (isCellFilled(h, raw)) { run++; if (run > bestStreak) bestStreak = run; } else run = 0;
+      if (isCellYes(h, raw)) { run++; if (run > bestStreak) bestStreak = run; } else run = 0;
     }
     const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     const top = bestDays[0] || null;
@@ -16289,7 +16300,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
    if(!collapsed[cat.id]) s.habits.filter(function(x){return x.category===cat.id}).forEach(function(habit){
     var row=document.createElement("div"); row.dataset.habit=habit.id;
     row.style.cssText="display:flex;align-items:center;gap:6px;padding:3px 5px;border:1px solid #232936;border-radius:4px;margin:2px 0;"+(habit.hidden?"opacity:.45":"");
-    var filledV=function(v){return habit.type==="yesno"?v>=1:habit.type==="number"?(typeof v==="number"&&v>=0):v>0;};
+    var filledV=function(v){return habit.type==="yesno"?v>=1:(typeof v==="number"&&v>0);}; // v168: 0 = no
     var last=null;Object.keys(s.cells||{}).forEach(function(k){if(k.indexOf(habit.id+"-")===0&&filledV(s.cells[k])){var dt=k.slice(habit.id.length+1);if(!last||dt>last)last=dt;}});
     var dsl=last?Math.round((new Date().setHours(0,0,0,0)-new Date(last+"T00:00:00"))/864e5):null;
     var streak=0;if(dsl===0){var cur=new Date();cur.setHours(0,0,0,0);for(var g=0;g<4000;g++){var iso=cur.getFullYear()+"-"+String(cur.getMonth()+1).padStart(2,"0")+"-"+String(cur.getDate()).padStart(2,"0");if(!filledV((s.cells||{})[habit.id+"-"+iso]))break;streak++;cur.setDate(cur.getDate()-1);}}
