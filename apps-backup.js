@@ -53,6 +53,7 @@
     "democracy-now": "Democracy Now",
     "media-catch-up": "Media Catch Up",
     "printer-live": "Live Printers",
+    "hive": "Hive",
   };
 
   var PHOTO_DATABASES = [
@@ -3068,6 +3069,46 @@
           expanded: newer ? theirs.expanded : mine.expanded,
           journal: journal,
         };
+      },
+    },
+    "hive": {
+      storageKey: "hive-v1",
+      legacyKeys: [],
+      readSlice: function () {
+        var raw = readKey("hive-v1");
+        if (!raw) return null;
+        try {
+          var p = JSON.parse(raw);
+          if (!p || typeof p !== "object") return null;
+          return {
+            version: 1,
+            rooms: Array.isArray(p.rooms) ? p.rooms : [],
+            notes: Array.isArray(p.notes) ? p.notes : [],
+            archived: Array.isArray(p.archived) ? p.archived : [],
+            tab: p.tab === "notes" || p.tab === "desk" ? p.tab : "rooms",
+          };
+        } catch (e) {
+          return null;
+        }
+      },
+      writeSlice: function (slice) {
+        if (!slice || typeof slice !== "object") return false;
+        return writeKey("hive-v1", JSON.stringify({
+          version: 1,
+          rooms: Array.isArray(slice.rooms) ? slice.rooms : [],
+          notes: Array.isArray(slice.notes) ? slice.notes : [],
+          archived: Array.isArray(slice.archived) ? slice.archived : [],
+          tab: slice.tab === "notes" || slice.tab === "desk" ? slice.tab : "rooms",
+        }));
+      },
+      isLegacy: function (obj) {
+        return !!(obj && obj.app === "hive" && obj.format !== FORMAT);
+      },
+      summarize: function (slice) {
+        var rooms = slice && Array.isArray(slice.rooms) ? slice.rooms.length : 0;
+        var notes = slice && Array.isArray(slice.notes) ? slice.notes.filter(function (n) { return n && !n.closed; }).length : 0;
+        var archived = slice && Array.isArray(slice.archived) ? slice.archived.length : 0;
+        return rooms + " rooms, " + notes + " open notes, " + archived + " archived";
       },
     },
   };

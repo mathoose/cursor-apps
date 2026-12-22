@@ -46,18 +46,50 @@
     .grid-toolbar {
       display: flex;
       justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 10px;
     }
+    .view-toggle {
+      display: flex;
+      gap: 6px;
+      margin-right: auto;
+    }
+    .view-toggle button,
     .edit-toggle {
       border: none;
       background: rgba(255, 255, 255, 0.12);
       color: #fff;
-      border-radius: 999px;
-      padding: 6px 14px;
+      border-radius: 3px;
+      padding: 6px 10px;
       font-size: 0.8125rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
+    }
+    .view-toggle button[aria-pressed="true"] {
+      background: rgba(255, 255, 255, 0.92);
+      color: #1a1a2e;
+    }
+    .hive-room {
+      margin: 0 0 16px;
+    }
+    .hive-room h2 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin: 0 0 8px;
+      color: #fff;
+    }
+    .hive-room .grid {
+      margin-bottom: 4px;
+    }
+    body.rooms-view .grid-wrap {
+      max-width: 400px;
+    }
+    .edit-toggle {
+      border-radius: 3px;
+      padding: 6px 14px;
     }
     .edit-toggle.active {
       background: rgba(255, 255, 255, 0.92);
@@ -68,6 +100,10 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 20px 12px;
+    }
+    #grid[hidden],
+    #roomsView[hidden] {
+      display: none;
     }
     .app-slot {
       position: relative;
@@ -639,9 +675,14 @@
   <h1 class="page-title" id="pageTitle">Mathoose's apps</h1>
   <div class="grid-wrap">
     <div class="grid-toolbar">
+      <div class="view-toggle" role="group" aria-label="Home view">
+        <button type="button" id="gridToggle" aria-pressed="true">Grid</button>
+        <button type="button" id="roomsToggle" aria-pressed="false">Rooms</button>
+      </div>
       <button type="button" class="edit-toggle" id="editToggle" hidden>Edit</button>
     </div>
     <div class="grid" id="grid"></div>
+    <div id="roomsView" hidden></div>
   </div>
 
   <div class="dock-wrap">
@@ -772,13 +813,14 @@
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="apps-backup.js"></script>
+  <script src="hive/store.js"></script>
   <script src="apps-shell.js" defer></script>
   <script>
 (function () {
   "use strict";
 
   const REPO = "mathoose/cursor-apps";
-  const HOME_VERSION_FALLBACK = "85 · Dec 6, 2026";
+  const HOME_VERSION_FALLBACK = "97 · Dec 22, 2026";
   const ICON_VERSION = "14";
   var launcherVersion = HOME_VERSION_FALLBACK;
   var appVersions = {};
@@ -794,6 +836,8 @@
   };
 
   var launcherData = { title: "Mathoose's apps", apps: [] };
+  var hiveBuilding = { rooms: [] };
+  var hiveView = "grid";
   var editMode = false;
   var longPressTimer = null;
   var longPressTarget = null;
@@ -1259,6 +1303,44 @@
     });
   }
 
+  function hiveRoomsForHome(visibleApps) {
+    var byId = {};
+    visibleApps.forEach(function (app) { byId[app.id] = app; });
+    var catalogIds = launcherData.apps.map(function (app) { return app.id; });
+    var localRooms = [];
+    if (window.HiveStore) {
+      localRooms = HiveStore.readState().rooms;
+    } else {
+      try {
+        var raw = JSON.parse(localStorage.getItem("hive-v1") || "null");
+        localRooms = raw && Array.isArray(raw.rooms) ? raw.rooms : [];
+      } catch (e) {
+        localRooms = [];
+      }
+    }
+    var rooms = window.HiveStore
+      ? HiveStore.mergeLayout(hiveBuilding, localRooms, catalogIds)
+      : (Array.isArray(hiveBuilding.rooms) ? hiveBuilding.rooms : []);
+    if (!rooms.length) rooms = [{ id: "all", name: "All apps", apps: catalogIds }];
+    return rooms.map(function (room) {
+      return {
+        id: room.id,
+        name: room.name,
+        apps: (Array.isArray(room.apps) ? room.apps : []).map(function (id) { return byId[id]; }).filter(Boolean),
+      };
+    }).filter(function (room) { return room.apps.length; });
+  }
+
+  function setHiveView(view) {
+    hiveView = view === "rooms" ? "rooms" : "grid";
+    document.body.classList.toggle("rooms-view", hiveView === "rooms");
+    var gridBtn = document.getElementById("gridToggle");
+    var roomsBtn = document.getElementById("roomsToggle");
+    if (gridBtn) gridBtn.setAttribute("aria-pressed", hiveView === "grid" ? "true" : "false");
+    if (roomsBtn) roomsBtn.setAttribute("aria-pressed", hiveView === "rooms" ? "true" : "false");
+    renderLauncher();
+  }
+
   function renderLauncher() {
     var hiddenSet = getHiddenSet();
     var visibleApps = orderAppsForGrid(launcherData.apps.filter(function (a) {
@@ -1270,15 +1352,36 @@
     if (hiddenSet.size) {
       statusParts.push(hiddenSet.size + " hidden");
     }
+    if (hiveView === "rooms") statusParts.push("rooms");
     if (editMode) statusParts.push("edit mode");
     document.getElementById("status").textContent = statusParts.join(" · ");
 
     var editBtn = document.getElementById("editToggle");
     if (editBtn) editBtn.hidden = !launcherData.apps.length;
 
-    document.getElementById("grid").innerHTML = visibleApps.map(function (app) {
-      return renderApp(app, hiddenSet);
-    }).join("");
+    var grid = document.getElementById("grid");
+    var roomsView = document.getElementById("roomsView");
+    if (hiveView === "rooms" && roomsView) {
+      grid.hidden = true;
+      roomsView.hidden = false;
+      roomsView.innerHTML = hiveRoomsForHome(visibleApps).map(function (room) {
+        return (
+          '<section class="hive-room" data-room="' + escapeHtml(room.id) + '">' +
+          "<h2>" + escapeHtml(room.name) + "</h2>" +
+          '<div class="grid">' + room.apps.map(function (app) { return renderApp(app, hiddenSet); }).join("") + "</div>" +
+          "</section>"
+        );
+      }).join("");
+    } else {
+      if (roomsView) {
+        roomsView.hidden = true;
+        roomsView.innerHTML = "";
+      }
+      grid.hidden = false;
+      grid.innerHTML = visibleApps.map(function (app) {
+        return renderApp(app, hiddenSet);
+      }).join("");
+    }
     bindIconFallbacks();
     bindLongPressHide();
     bindEditReorder();
@@ -1820,12 +1923,34 @@
     if (document.visibilityState === "visible") refreshStorageStats();
   });
 
-  loadManifest()
-    .then(function (manifest) {
-      return discoverApps(manifest);
-    })
-    .then(function (data) {
-      render(data);
+  var gridToggle = document.getElementById("gridToggle");
+  var roomsToggle = document.getElementById("roomsToggle");
+  if (gridToggle) gridToggle.addEventListener("click", function () { setHiveView("grid"); });
+  if (roomsToggle) roomsToggle.addEventListener("click", function () { setHiveView("rooms"); });
+
+  function loadHiveBuilding() {
+    return fetch("hive/building.json?" + Date.now())
+      .then(function (r) { return r.ok ? r.json() : { rooms: [] }; })
+      .then(function (data) {
+        hiveBuilding = data && Array.isArray(data.rooms) ? data : { rooms: [] };
+      })
+      .catch(function () {
+        hiveBuilding = { rooms: [] };
+      });
+  }
+
+  Promise.all([
+    loadManifest().then(function (manifest) {
+      return discoverApps(manifest).catch(function () {
+        return { title: FALLBACK_MANIFEST.title, apps: appsFromManifest(FALLBACK_MANIFEST), offline: true };
+      });
+    }),
+    loadHiveBuilding(),
+  ])
+    .then(function (parts) {
+      var data = parts[0];
+      if (data && data.offline) renderOffline(FALLBACK_MANIFEST);
+      else render(data);
       pruneStaleHiddenApps();
       renderLauncher();
       maybeShowExportReminder();

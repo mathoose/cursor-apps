@@ -63,6 +63,7 @@ Instructions for Cloud Agents and other automated contributors working in this r
 |-------|---------|-----------------|
 | [github-pr-edits](cursor-user-skills/github-pr-edits/SKILL.md) | [`scripts/install-github-pr-edits-skill.sh`](scripts/install-github-pr-edits-skill.sh) | PRs, pushes, repo changes on GitHub |
 | [add-app](cursor-user-skills/add-app/SKILL.md) | [`scripts/install-add-app-skill.sh`](scripts/install-add-app-skill.sh) | Creating a new app, scaffolding app folders, home-screen icon setup |
+| [app-hive](cursor-user-skills/app-hive/SKILL.md) | [`scripts/install-app-hive-skill.sh`](scripts/install-app-hive-skill.sh) | Every pull request files a Hive report; a new app gets a room in the same pull request |
 | [icon-redesign](cursor-user-skills/icon-redesign/SKILL.md) | [`scripts/install-icon-redesign-skill.sh`](scripts/install-icon-redesign-skill.sh) | Redesigning Home Screen icons — Current vs tone/PixelPot/DayCity/Passage export before any PR |
 | [mobile-canvas-plot-inspect](cursor-user-skills/mobile-canvas-plot-inspect/SKILL.md) | [`scripts/install-mobile-canvas-plot-inspect-skill.sh`](scripts/install-mobile-canvas-plot-inspect-skill.sh) | Canvas plot press-and-hold scrub, tooltips, crosshairs (especially Habit Journal Stats plot) |
 
@@ -97,7 +98,7 @@ At the **end of every turn** where code changed, include a **PR summary table** 
 
 ## The Hive
 
-The Hive is not built yet. [HIVE.md](HIVE.md) is the handoff: rooms, an archive that takes an app off the home screen, notes he copies for an agent, and a report on Project Hub with every pull request. Build that first. Named agents with their own desks are the pull request after it.
+The Hive is `hive/`: rooms, an archive that takes an app off the home screen on that phone, notes he copies for an agent, and a Desk report on Project Hub with every pull request. Every pull request files a report with `node scripts/hive-report.js`, and a new app gets a room in `hive/building.json` in the same pull request. Named agents with their own desks are the next pull request. Spec: [HIVE.md](HIVE.md). Skill: [app-hive](cursor-user-skills/app-hive/SKILL.md).
 
 ## Icon redesigns
 

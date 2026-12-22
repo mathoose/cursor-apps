@@ -27,7 +27,7 @@ After the merge, **link the PR** and end with the **version change table** below
 3. **Version bump** — If the repo tracks versions (see below), bump every component you changed.
 4. **Commit** — Clear message; end with `Versions: …` when versions were bumped.
 5. **Push the feature branch** — `git push -u origin <branch-name>` (not `main`).
-6. **Pull request** — Open a **new** PR to the default branch. One PR per round of work; if the previous PR merged, start a new branch and new PR.
+6. **Pull request** — Open a **new** PR to the default branch. One PR per round of work; if the previous PR merged, start a new branch and new PR. On `mathoose/cursor-apps`, file a Hive report with `node scripts/hive-report.js` and put that block at the top of the description. A new app also gets a room in `hive/building.json` in the same pull request.
 7. **Merge** — Squash-merge it yourself once it is ready. Do not wait on a pending status with zero checks.
 8. **Summarize** — Link the PR, then end your message with the **version change table** (see below).
 

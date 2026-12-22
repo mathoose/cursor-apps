@@ -1,0 +1,97 @@
+{
+ "rooms": [
+  {
+   "id": "daily",
+   "name": "Daily",
+   "apps": [
+    "habit-journal",
+    "habits-2",
+    "step-target",
+    "stamp-book",
+    "photo-calendar",
+    "adhd-task-tracker",
+    "jot",
+    "process-guide",
+    "dont-forget",
+    "index-card-planner",
+    "done-today",
+    "stride-flow"
+   ]
+  },
+  {
+   "id": "home-food",
+   "name": "Home & food",
+   "apps": [
+    "meal-menu",
+    "shopping-list",
+    "shared-lists",
+    "coffee-tracker",
+    "quest-tracker",
+    "aruba-packing"
+   ]
+  },
+  {
+   "id": "philly-trips",
+   "name": "Philly & trips",
+   "apps": [
+    "things-to-do",
+    "coffee-drinks-map",
+    "coffee-map",
+    "city-axes",
+    "philly-dates",
+    "philly-buffets",
+    "trip-packing",
+    "honeymoon-directory"
+   ]
+  },
+  {
+   "id": "media",
+   "name": "Media",
+   "apps": [
+    "media-shelf",
+    "guest-books",
+    "left-reckoning",
+    "media-catch-up",
+    "democracy-now",
+    "quick-reader",
+    "idea-notes",
+    "things-book"
+   ]
+  },
+  {
+   "id": "printing",
+   "name": "3D printing",
+   "apps": [
+    "mathoose-modeler",
+    "3d-print",
+    "3d-printing-library",
+    "printer-live",
+    "stitch-grid"
+   ]
+  },
+  {
+   "id": "sports-games",
+   "name": "Sports & games",
+   "apps": [
+    "fantasy-hub",
+    "draft-board",
+    "dynasty-board",
+    "mobile-viewer",
+    "footy-fixtures",
+    "dice-square",
+    "world-cup-2026",
+    "times-tables"
+   ]
+  },
+  {
+   "id": "work-tools",
+   "name": "Work & tools",
+   "apps": [
+    "hive",
+    "project-hub",
+    "style-lab",
+    "stock-purchases"
+   ]
+  }
+ ]
+}

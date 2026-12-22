@@ -86,6 +86,7 @@ The Export pill sits in a fixed bar just above the bottom chrome (`.bottom-dock`
 3. **Icon** — create `app-icon.png` (180×180). Optional `app-icon.svg` as source; run rasterize script.
 4. **`apps.json`** — add entry with `id`, `name`, `subtitle`, and `storageKey` if the app persists data.
 5. **`versions.json`** — add `"your-app-name": "1 · Mon D, YYYY"`.
+5b. **Hive room** — seat the new app in `hive/building.json` in the same pull request, with its neighbours. Do not add a room for one app.
 6. **Shared shell** in `index.html`:
 
 ```html
@@ -111,7 +112,7 @@ Before `</body>`:
 7. **Backup** (if app stores data) — register in `apps.json` → `backup.apps` and `apps-backup.js` → `APP_REGISTRY`. See [ADD_APP.md](../../ADD_APP.md#unified-backup).
 8. **Photo picker** — if users add photos, use `AppsPhotoPicker` (gallery **and** camera). See [ADD_APP.md](../../ADD_APP.md#photo-picker-gallery--camera).
 9. **Version bump** — bump `apps.your-app-name` on every change to that folder; bump `launcher` if you touch shared shell files.
-10. **PR** — one PR per round; include the summary table from github-pr-edits.
+10. **PR** — one PR per round; include the summary table from github-pr-edits. File the Hive report with `node scripts/hive-report.js` and put that block at the top of the pull request description.
 
 ## Do not
 

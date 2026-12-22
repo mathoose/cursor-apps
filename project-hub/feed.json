@@ -3,6 +3,26 @@
  "entries": [
   {
    "date": "2026-12-22",
+   "title": "Hive v1: rooms, notes, and desk",
+   "project": "hive",
+   "tags": [
+    "app",
+    "hive",
+    "hive-report"
+   ],
+   "status": "report",
+   "summary": "Hive is on the home screen with rooms, archive, notes, and a Desk. The home screen still opens on the grid, and Rooms groups apps under the Hive room names. Needs you: nothing. Footer: Hive v1 · Dec 22, 2026 · Launcher v97 · Dec 22, 2026 · Project Hub v8 · Dec 22, 2026. PR #538.",
+   "link": "https://mathoose.github.io/cursor-apps/hive/",
+   "icon": "svg:hive",
+   "kind": "hive-report",
+   "changed": "Hive is on the home screen with rooms, archive, notes, and a Desk. The home screen still opens on the grid, and Rooms groups apps under the Hive room names.",
+   "needsYou": "",
+   "footer": "Hive v1 · Dec 22, 2026 · Launcher v97 · Dec 22, 2026 · Project Hub v8 · Dec 22, 2026",
+   "pr": 538,
+   "noteIds": []
+  },
+  {
+   "date": "2026-12-22",
    "title": "Hive handoff: the write-up for the cursor-apps agent",
    "project": "repo",
    "tags": [

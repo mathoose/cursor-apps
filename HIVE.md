@@ -2,7 +2,7 @@
 
 This is the write-up for the cursor-apps agent. Mattheus is handing the Hive to that agent. Build it in this repo. Do not copy the work hive from his work PC. That page is a different thing: it tracks work agents, mail, and lot files, and none of that belongs in this public repo.
 
-The Hive is not on `main` yet. A first build exists only on the work PC, on the local branch `hive-rooms-notes-reports`, which was never pushed. That branch is far behind `main` and it also carries Tracker Viewer changes. Do not merge that branch. Rebuild on current `main`. Use the notes below as the spec. If he can give you the branch, read it for the behavior, then port it.
+The first ship is the Hive in this repo: `hive/`, the home-screen Rooms view, `scripts/hive-report.js`, and the app-hive skill. A first unpublished build lived only on the work PC, on the local branch `hive-rooms-notes-reports`, which was never pushed. That branch is far behind `main` and it also carries Tracker Viewer changes. Do not merge that branch. Rebuild on current `main`. Use the notes below as the spec.
 
 ## What he asked for
 
@@ -14,7 +14,7 @@ One app where he looks over every cursor app at once.
 - **Desk.** A short report comes back with every pull request: what changed, what is waiting on him, and the footer to check on his phone. The report is an entry in `project-hub/feed.json`, and the same text goes at the top of the pull request description.
 - **Home screen.** A Rooms view groups the apps under the Hive's room names. One grid is still what opens first. An app archived in the Hive is hidden on that phone.
 
-He chose this first ship, and he chose the next one separately. The next pull request, after this one is merged, is a staff list of named agents by job, each with its own desk. Do not build that in the first pull request.
+He chose this first ship, and he chose the next one separately. The next pull request, after the first Hive ship is merged, is a staff list of named agents by job, each with its own desk. Do not build that in the first pull request.
 
 ## What the first ship contains
 
