@@ -4,7 +4,7 @@ const ui=fs.readFileSync(root+'printer-live/drawer-ui.js','utf8');
 const css=fs.readFileSync(root+'printer-live/styles.css','utf8');
 const html=fs.readFileSync(root+'mathoose-modeler/drawer.html','utf8');
 // labeled drawer size
-for(const t of ['Drawer length mm','Drawer width mm','Drawer height mm','mathoose-modeler-v12','drawer-ui.js?v=10','gf-shop.js?v=12','gf-logic.js?v=10'])assert(html.includes(t),t);
+for(const t of ['Drawer length mm','Drawer width mm','Drawer height mm','mathoose-modeler-v13','drawer-ui.js?v=10','gf-shop.js?v=13','gf-logic.js?v=10'])assert(html.includes(t),t);
 // height-first + default
 for(const t of ['height-first','Make default height','defaultBinU','pendingAdd','confirm-height-first','data-def-height'])assert(ui.includes(t),t);
 assert(ui.includes('!(drawer.bins || []).length'),'first bin prompts');
@@ -47,3 +47,19 @@ for(const t of ['.gf-plate-group.is-collapsed .gf-plate-body{display:none}','.gf
 // width math 320/390: height row fixed cells + 5 presets fit one row
 for(const w of [320,390]){const inner=w-24-8;const fixed=(w<=360?28+40+28:32+46+32)+3*7;assert((inner-fixed)/5>=28,'height preset cell at '+w);assert(inner/9>=28,'size chip at '+w)}
 console.log('v12 collapsible rows ok');
+
+// v13: bottom bin-generation section removed, small bin outline window up top
+const buildBlock=shop.slice(shop.indexOf('function renderBuild'),shop.indexOf('function compartmentBlock'));
+for(const t of ['gf-binwin','gf-bin-outline','gf-binwin-title','gf-binwin-sub','paintBinOutline','binOutlineSvg'])assert(shop.includes(t),t);
+assert(buildBlock.indexOf('gf-bin-outline')<buildBlock.indexOf('1 · Size'),'outline window above Size row');
+for(const t of ['gf-stage3d','Reset view','gf-svgs','Side cut','gf-gx','gf-height-eq','7 mm units and inch heights','Crossed at 50%','compartmentBlock()','gf-advanced','gf-preset-name','gf-build-queue','Keep & copy'])assert(!buildBlock.includes(t),'bottom bin generation gone: '+t);
+assert(shop.includes('Add plate to queue')&&shop.includes('Add a bin to the plate first'),'bar queues plate bins');
+assert(css.includes('.gf-binwin{display:flex')&&css.includes('.gf-binwin-view{flex:none;width:104px'),'bin window small');
+// outline geometry stays inside its 118-wide viewBox for extremes
+for(const [gx,gy,h] of [[1,1,14],[2,3,42],[6,6,140],[1,6,56],[6,1,21]]){
+  const tw=Math.min(72,26+gx*11),dx=Math.min(30,8+gy*6),dy=dx*0.52,wh=Math.max(10,Math.min(30,h*0.42));
+  assert(8+tw+dx<=118,'outline width '+gx+'x'+gy); assert(6+dy+wh+4<=64,'outline height '+h);
+}
+// 320/390: window row fits (104/88 view + copy)
+for(const w of [320,390])assert((w<=360?88:104)+8+120<=w-24,'binwin fits '+w);
+console.log('v13 bin outline ok');

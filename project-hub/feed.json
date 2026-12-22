@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-21",
+   "title": "Mathoose Modeler v13: small bin outline up top, bottom bin generation removed",
+   "project": "mathoose-modeler",
+   "tags": [
+    "app",
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v13",
+   "summary": "Plate builder now opens with a small rough bin outline window (size, height, dividers, outer mm) that updates as you set the bin; the big bottom bin-generation section (3D preview, top/side views, width/depth/height, pockets, advanced, presets) is removed, and Add to queue queues the plate bins.",
+   "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/",
+   "icon": "\ud83e\uddca"
+  },
+  {
+   "date": "2026-12-21",
    "title": "Steps v34: steps needed + steps by day total",
    "project": "step-target",
    "tags": [
