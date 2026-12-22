@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Live Printers</title>
-  <!-- build: printer-live-v42 -->
+  <!-- build: printer-live-v43 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Printers" />
@@ -33,10 +33,10 @@
       var r=document.getElementById('boot-reload');if(r)r.hidden=false;
     },8000);
   </script>
-  <link rel="preload" as="style" href="../apps-shell.css?v=42" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="../apps-shell.css?v=42" /></noscript>
-  <link rel="preload" as="style" href="styles.css?v=42" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="styles.css?v=42" /></noscript>
+  <link rel="preload" as="style" href="../apps-shell.css?v=43" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="../apps-shell.css?v=43" /></noscript>
+  <link rel="preload" as="style" href="styles.css?v=43" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="styles.css?v=43" /></noscript>
 </head>
 <body>
   <div id="boot-fallback" role="status"><h1>Printers</h1><p id="boot-msg">Loading live printers…</p><button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button></div>
@@ -86,8 +86,8 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
             </a>
             <div class="titles">
-              <h1>Files to print</h1>
-              <p class="kicker">Overnight · Quick · Future · expand a project → top of queue</p>
+              <h1>Project log</h1>
+              <p class="kicker">Binder · latest edits by model/plate · a page per project</p>
             </div>
             <p id="ready-conn" class="conn" data-mode="polling" role="status">
               <span class="dot" aria-hidden="true"></span>
@@ -96,11 +96,10 @@
           </div>
         </header>
         <div id="ready-summary" class="ready-summary" aria-live="polite"></div>
-        <div class="filters" id="ready-filter" role="group" aria-label="Filter files">
-          <button type="button" data-status="all" aria-pressed="true">All</button>
-          <button type="button" data-status="ready" aria-pressed="false">Ready</button>
-          <button type="button" data-status="queued" aria-pressed="false">Queued</button>
-          <button type="button" data-status="printing" aria-pressed="false">Printing</button>
+        <div class="filters log-controls" id="ready-filter" role="group" aria-label="Project log views">
+          <button type="button" data-log-view="latest" aria-pressed="true">Latest edits</button>
+          <button type="button" data-log-view="projects" aria-pressed="false">By project</button>
+          <input type="search" id="log-search" placeholder="Search project / model…" aria-label="Search project or model" autocomplete="off" />
           <button type="button" id="ready-done" data-done="0" aria-pressed="false">Done</button>
         </div>
         <div id="ready-list" class="panel-scroll"></div>
@@ -155,7 +154,7 @@
 
   <nav class="bottom-nav" aria-label="Sections">
     <button type="button" data-tab="live" aria-pressed="true">Now</button>
-    <button type="button" data-tab="ready" aria-pressed="false">Files</button>
+    <button type="button" data-tab="ready" aria-pressed="false">Log</button>
     <button type="button" data-tab="queue" aria-pressed="false">Queue</button>
     <button type="button" data-tab="review" aria-pressed="false">Review</button>
   </nav>
@@ -186,21 +185,22 @@
   </dialog>
 
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-  <script defer src="format.js?v=42"></script>
-  <script defer src="clears.js?v=42"></script>
-  <script defer src="settings.js?v=42"></script>
-  <script defer src="app.js?v=42"></script>
-  <script defer src="queue.js?v=42"></script>
-  <script defer src="online-queue.js?v=42"></script>
-  <script defer src="plates.js?v=42"></script>
-  <script defer src="queue-groups.js?v=42"></script>
-  <script defer src="ready.js?v=42"></script>
-  <script defer src="queue-colors.js?v=42"></script>
-  <script defer src="queue-tab.js?v=42"></script>
-  <script defer src="review.js?v=42"></script>
-  <script defer src="tabs.js?v=42"></script>
+  <script defer src="format.js?v=43"></script>
+  <script defer src="clears.js?v=43"></script>
+  <script defer src="settings.js?v=43"></script>
+  <script defer src="app.js?v=43"></script>
+  <script defer src="queue.js?v=43"></script>
+  <script defer src="online-queue.js?v=43"></script>
+  <script defer src="plates.js?v=43"></script>
+  <script defer src="queue-groups.js?v=43"></script>
+  <script defer src="project-log.js?v=43"></script>
+  <script defer src="ready.js?v=43"></script>
+  <script defer src="queue-colors.js?v=43"></script>
+  <script defer src="queue-tab.js?v=43"></script>
+  <script defer src="review.js?v=43"></script>
+  <script defer src="tabs.js?v=43"></script>
   <script defer src="../apps-backup.js"></script>
   <script defer src="../apps-photo-picker.js"></script>
-  <script defer src="../apps-shell.js?v=42"></script>
+  <script defer src="../apps-shell.js?v=43"></script>
 </body>
 </html>

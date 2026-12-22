@@ -68,7 +68,7 @@ const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(__dirname, "styles.css"), "utf8");
 const tabs = fs.readFileSync(path.join(__dirname, "tabs.js"), "utf8");
 assert.ok(html.includes('data-tab="review"') && html.includes('id="panel-review"'));
-assert.ok(html.includes("printer-live-v42") && html.includes("review.js?v=42") && !html.includes("?v=41"));
+assert.ok(html.includes("printer-live-v43") && html.includes("review.js?v=43") && !html.includes("?v=42"));
 assert.ok(html.includes("0 / 312 reviewed") && html.includes('data-rv-filter="unknown"'));
 assert.ok(tabs.includes('"review"') && tabs.includes("PrinterReviewTab"));
 assert.ok(css.includes(".rv-prevnext{position:fixed") && css.includes("padding:5px 8px 132px"),
@@ -77,7 +77,7 @@ assert.ok(css.includes("@media(min-width:900px)") && css.includes(".rv-card{disp
   "desktop two-column card");
 assert.ok(!/\.rv-[^{]*\{[^}]*border-radius:(9|999)/.test(css), "no round bubbles in review CSS");
 const versions = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "versions.json"), "utf8"));
-assert.ok(versions.apps["printer-live"].startsWith("42"), "versions.json printer-live 42");
+assert.ok(versions.apps["printer-live"].startsWith("43"), "versions.json printer-live 43");
 const backup = fs.readFileSync(path.join(__dirname, "..", "apps-backup.js"), "utf8");
 assert.ok(backup.includes('readKey("printer-live-review-v1")') &&
           backup.includes('writeKey("printer-live-review-v1"'),

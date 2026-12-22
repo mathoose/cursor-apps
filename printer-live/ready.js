@@ -21,6 +21,17 @@
   var FG = window.PrinterQueueGroups || null;
   var fileGroups = {}; try { var _fg = JSON.parse(localStorage.getItem("printer-file-groups-v1") || "{}"); if (_fg && typeof _fg === "object" && !Array.isArray(_fg)) fileGroups = _fg; } catch(e) {}
   function saveFileGroups() { try { localStorage.setItem("printer-file-groups-v1", JSON.stringify(fileGroups)); } catch(e) {} }
+  /* v43 project log binder: view + open project page persist on-device. */
+  var LOG = window.PrinterProjectLog || null;
+  var logPrefs = { view: "latest", project: "" };
+  try { var _lp = JSON.parse(localStorage.getItem("printer-project-log-v1") || "null");
+    if (_lp && typeof _lp === "object" && !Array.isArray(_lp)) {
+      if (_lp.view === "projects" || _lp.view === "latest") logPrefs.view = _lp.view;
+      if (typeof _lp.project === "string") logPrefs.project = _lp.project;
+    } } catch (e) {}
+  state.logView = logPrefs.view; state.logProject = logPrefs.project; state.logQuery = "";
+  function saveLogPrefs() { try { localStorage.setItem("printer-project-log-v1",
+    JSON.stringify({ view: state.logView, project: state.logProject })); } catch (e) {} }
   /* v39 Files group for a project: his override wins, else by ready time. */
   function projectGroup(project, rows) {
     var ready = (rows || []).filter(function (r) { return r.status === "ready" || r.status === "queued"; });
@@ -701,106 +712,165 @@
       try { window.PrinterQueueTab.paint(); } catch (e2) { /* queue section stays on its own message */ }
     }
   }
+  /* v43 project log binder. Latest edits = chronological log by
+     model/plate across projects; By project = binder divider tabs, one
+     page per project (Gridfinity gets its own page): started, total
+     prints / print time / grams, latest generated PNG even if out of
+     date with a comment on changes since it, then the project log and
+     the old queue/plate actions so nothing from Files is lost. */
+  function logDate(at) {
+    if (!at) return "date not recorded";
+    return new Date(at).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+  }
+  function logDateTime(at) {
+    if (!at) return "";
+    return new Date(at).toLocaleDateString([], { month: "short", day: "numeric" }) + " " +
+      new Date(at).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  }
+  function logGrams(g) { return (Math.round(g * 10) / 10) + "g"; }
+  function logEntryHtml(e, showProject) {
+    var thumb = e.thumb
+      ? '<img class="log-thumb" src="' + esc(e.thumb) + '" alt="" loading="lazy">'
+      : '<span class="log-thumb log-thumb-empty" aria-hidden="true">no<br>png</span>';
+    var stats = [fmtTime(e.minutes), e.grams ? logGrams(e.grams) : ""].filter(Boolean).join(" · ");
+    return '<button type="button" class="log-entry" data-log-open-project="' + esc(e.project) + '"' +
+      ' aria-label="Open ' + esc(humanize(e.project)) + ' page: ' + esc(e.title) + '">' + thumb +
+      '<span class="log-entry-copy"><b>' + (showProject ? esc(humanize(e.project)) + " · " : "") + esc(e.title) + "</b>" +
+      '<small><span class="badge log-kind" data-kind="' + esc(e.kind) + '">' + esc(e.detail) + "</span> " +
+      esc(logDateTime(e.at)) + (stats ? " · " + esc(stats) : "") + "</small></span></button>";
+  }
+  function looseCardsHtml(project, rows, platesBy) {
+    var plist0 = platesBy[project] || [];
+    var linkedIds = {};
+    if (plist0.length && P) plist0.forEach(function (pl) { var lr = P.linkedRow(pl, rows); if (lr) linkedIds[lr.id] = 1; });
+    var loose = newestFirst(rows.filter(function (r) {
+      if (linkedIds[r.id]) return false;
+      if (!state.showDone && (localStatus[r.id] || r.status === "done" || r.status === "archived")) return false;
+      return true;
+    }));
+    return loose.map(function (row) {
+      var grams = row.filament_g == null || row.filament_g === "" ? "" : " · " + row.filament_g + " g";
+      var mins = row.est_minutes == null ? "" : row.est_minutes + " min";
+      var sample = isSample(row) ? '<span class="sample" title="sample / test data">test</span>' : "";
+      var queued = Q.find(state.queue, row.id);
+      return (
+        '<article class="ready-card" draggable="true" data-hold-id="' + esc(row.id) + '" data-drag-id="' + esc(row.id) + '" data-id="' + esc(row.id) + '" data-status="' + esc(row.status || "") + '" data-printer="' + esc(row.printer || "") + '">' +
+        thumbHtml(row) +
+        '<div class="ready-copy"><h3 data-open="' + esc(row.id) + '">' + esc(row.title || row.file_name || "Untitled") + "</h3>" +
+        '<p class="meta line-b">' + sample +
+        (row.status && row.status !== "ready" ? '<span class="badge" data-status="' + esc(row.status) + '">' + esc(statusWord(row)) + "</span>" : "") +
+        '<span class="badge">' + esc(printerWord(row.printer)) + "</span>" + colorBadge(row) +
+        (queued ? '<span class="badge queued">' + (nowState[row.id] ? "printing on " + esc(PRINTER_META[nowState[row.id]].name.replace("Snapmaker ", "")) : "queued → " + esc(PRINTER_META[queued.printer].name.replace("Snapmaker ", ""))) + "</span>" : "") +
+        '<span class="stats">' + esc(mins.replace(" min", "m")) + esc(grams.replace(" g", "g")) + "</span>" +
+        '<span class="qbtns queue-assign" role="group" aria-label="Queue for">' + ["p1p","u1","any"].map(function (pr) { var on = queued && queued.printer === pr; return '<button type="button" class="copy-btn' + (on ? " on" : "") + '" data-q-assign="' + pr + '" data-q-id="' + esc(row.id) + '" aria-pressed="' + !!on + '" aria-label="Queue for ' + esc(PRINTER_META[pr].name) + '">' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") +
+        '<button type="button" class="copy-btn" data-copy="' + esc(copyLine(row)) + '">Copy</button>' +
+        '<button type="button" class="copy-btn" data-ready-act="printed" data-ready-id="' + esc(row.id) + '">✓ Printed</button>' +
+        '<button type="button" class="copy-btn" data-test-result="' + esc(row.id) + '" aria-label="Record test print result">🧪 Test</button>' +
+        '<button type="button" class="copy-btn" data-ready-act="archived" data-ready-id="' + esc(row.id) + '">Archive</button></span></p></div></article>'
+      );
+    }).join("");
+  }
+  function projectPageHtml(pg, platesBy) {
+    var t = pg.totals;
+    var photo = pg.photo;
+    var photoHtml = photo
+      ? '<button type="button" class="log-photo" data-open-photo="' + esc(photo.url) +
+        '" data-photo-title="' + esc(humanize(pg.project)) + " · " + esc(photo.label) +
+        '" aria-label="Open latest generated image for ' + esc(humanize(pg.project)) + '">' +
+        '<img src="' + esc(photo.url) + '" alt="Latest generated image for ' + esc(humanize(pg.project)) + '" loading="lazy"></button>'
+      : '<span class="log-photo log-photo-empty" aria-hidden="true">no generated<br>PNG yet</span>';
+    var stat = function (label, big, small) {
+      return '<span class="log-stat"><small>' + esc(label) + "</small><b>" + esc(big) + "</b>" +
+        (small ? "<small>" + esc(small) + "</small>" : "") + "</span>";
+    };
+    var entries = pg.entries.slice(0, 20).map(function (e) { return logEntryHtml(e, false); }).join("");
+    var plist = platesBy[pg.project] || [];
+    return '<section class="log-page" data-log-page="' + esc(pg.project) + '">' +
+      '<div class="log-page-head"><h2>' + esc(humanize(pg.project)) + "</h2>" +
+      '<span class="log-started">Started ' + esc(logDate(pg.startedAt)) +
+      (pg.firstPrintedAt && pg.firstPrintedAt !== pg.startedAt
+        ? " · first printed " + esc(logDate(pg.firstPrintedAt)) : "") +
+      (pg.latestEditAt ? " · latest edit " + esc(logDate(pg.latestEditAt)) : "") + "</span></div>" +
+      '<div class="log-stats">' +
+      stat("Prints", t.printed + " / " + t.items, t.remaining + " to go" + (t.printing ? " · " + t.printing + " printing" : "")) +
+      stat("Print time", fmtTime(t.printedMinutes) || "0m", "of " + (fmtTime(t.minutes) || "0m") + " total") +
+      stat("Grams", logGrams(t.printedGrams), "of " + logGrams(t.grams) + " total") +
+      stat("Remaining", fmtTime(t.remainingMinutes) || "0m", logGrams(t.remainingGrams) +
+        (t.unknownEstimates ? " · " + t.unknownEstimates + " no estimate" : "")) +
+      "</div>" +
+      '<span class="plates-bar log-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + t.items +
+      '" aria-valuenow="' + t.printed + '"><i style="width:' + t.pct + '%"></i></span>' +
+      '<div class="log-photo-row">' + photoHtml +
+      '<div class="log-photo-note"><b>' + (photo ? esc(photo.label) : "Latest generated PNG") + "</b>" +
+      (photo && photo.title ? "<small>" + esc(photo.title) + "</small>" : "") +
+      (photo ? "<small>" + esc(logDate(photo.at)) + "</small>" : "") +
+      '<p>' + esc(pg.changes.text) + "</p></div></div>" +
+      '<h3 class="log-h">Log</h3>' +
+      (entries || '<p class="empty">No dated edits yet for this project.</p>') +
+      (pg.entries.length > 20 ? '<p class="log-more">Showing latest 20 of ' + pg.entries.length + " log entries.</p>" : "") +
+      '<h3 class="log-h">Files &amp; plates</h3>' +
+      '<div class="project-headwrap" data-hold-project="' + esc(pg.project) + '">' +
+      '<span class="queue-assign project-queue" role="group" aria-label="Queue all plates for">' +
+      ["p1p","u1","any"].map(function (pr) { return '<button type="button" class="copy-btn" data-q-project="' + esc(pg.project) + '" data-q-assign="' + pr + '" aria-label="Queue all plates of ' + esc(humanize(pg.project)) + ' for ' + esc(PRINTER_META[pr].name) + '">' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") +
+      "</span><small class=\"log-hold\">hold name area to archive project</small></div>" +
+      projectActionsHtml(pg.project, pg.rows) +
+      (plist.length ? platePanelHtml(pg.project, plist) : "") +
+      sourceHero(pg.project, pg.rows) +
+      looseCardsHtml(pg.project, pg.rows, platesBy) +
+      "</section>";
+  }
   function paintInner() {
     var summary = document.getElementById("ready-summary");
     var list = document.getElementById("ready-list");
     if (!summary || !list) return;
-    var readyRows = state.rows.filter(function (row) {
-      return row.status === "ready" && (state.printer === "all" || row.printer === state.printer);
+    document.querySelectorAll("#ready-filter [data-log-view]").forEach(function (el) {
+      el.setAttribute("aria-pressed", el.getAttribute("data-log-view") === state.logView ? "true" : "false");
     });
-    var counts = { p1p: 0, u1: 0, any: 0 };
-    var minutes = 0;
-    readyRows.forEach(function (row) {
-      counts[row.printer] = (counts[row.printer] || 0) + 1;
-      minutes += Number(row.est_minutes) || 0;
+    if (!LOG) { list.innerHTML = '<p class="empty">Project log failed to load — tap Reload.</p>'; return; }
+    var decorated = P ? P.decorate(state.plates, state.jobs) : state.plates;
+    var projects = LOG.buildProjects(state.rows, decorated, {
+      localStatus: localStatus, archivedProjects: archivedProjects, showDone: state.showDone });
+    var platesBy = P ? P.byProject(decorated) : {};
+    var q = String(state.logQuery || "").trim().toLowerCase();
+    var shown = q ? projects.filter(function (pg) {
+      return pg.project.toLowerCase().indexOf(q) >= 0 ||
+        pg.entries.some(function (e) { return e.title.toLowerCase().indexOf(q) >= 0; });
+    }) : projects;
+    var totPrints = 0, totMinutes = 0, totGrams = 0;
+    projects.forEach(function (pg) {
+      totPrints += pg.totals.printed; totMinutes += pg.totals.printedMinutes; totGrams += pg.totals.printedGrams;
     });
     summary.innerHTML =
-      '<span class="stat">P1P ready ' + (counts.p1p || 0) + "</span>" +
-      '<span class="stat">U1 ready ' + (counts.u1 || 0) + "</span>" +
-      '<span class="stat">Any ' + (counts.any || 0) + "</span>" +
-      '<span class="stat">' + esc(hours(minutes)) + " ready</span>" + onlineBanner();
-    var rows = visible();
-    var groups = {};
-    var order = [];
-    rows.forEach(function (row) {
-      var key = row.project || "Ungrouped";
-      if (!groups[key]) {
-        groups[key] = [];
-        order.push(key);
-      }
-      groups[key].push(row);
-    });
-    /* projects that have a plate tracker but nothing sliced yet still get a block */
-    var platesBy = P ? P.byProject(state.plates) : {};
-    if (state.printer === "all" && state.status === "all") {
-      Object.keys(platesBy).forEach(function (key) {
-        if (!groups[key]) { groups[key] = []; order.push(key); }
-      });
-    }
-    if (!order.length) {
-      list.innerHTML = '<p class="empty">Nothing in this view.</p>';
+      '<span class="stat">' + projects.length + " projects</span>" +
+      '<span class="stat">' + totPrints + " prints done</span>" +
+      '<span class="stat">' + esc(fmtTime(totMinutes) || "0m") + " printed</span>" +
+      '<span class="stat">' + esc(logGrams(totGrams)) + " printed</span>" + onlineBanner();
+    if (!shown.length) {
+      list.innerHTML = '<p class="empty">' + (q
+        ? "No project or model matches that search."
+        : "No projects yet — sliced files and plates will start a binder page here.") + "</p>";
       return;
     }
-    order = projectsNewestFirst(order, groups, platesBy);
-    if (!state.showDone) order = order.filter(function (project) { return !archivedProjects[project]; });
-    if (!order.length) { list.innerHTML = '<p class="empty">Nothing in this view.</p>'; return; }
-    var projectHtml = {}; order.forEach(function (project) {
-      var plist0 = platesBy[project] || [];
-      var linkedIds = {};
-      if (plist0.length && P) plist0.forEach(function (pl) { var lr = P.linkedRow(pl, groups[project]); if (lr) linkedIds[lr.id] = 1; });
-      var loose = newestFirst(groups[project].filter(function (r) { return !linkedIds[r.id]; }));
-      var cards = loose.map(function (row) {
-        var grams = row.filament_g == null || row.filament_g === "" ? "" : " · " + row.filament_g + " g";
-        var mins = row.est_minutes == null ? "" : row.est_minutes + " min";
-        var sample = isSample(row) ? '<span class="sample" title="sample / test data">test</span>' : "";
-        var queued = Q.find(state.queue, row.id);
-        return (
-          '<article class="ready-card" draggable="true" data-hold-id="' + esc(row.id) + '" data-drag-id="' + esc(row.id) + '" data-id="' + esc(row.id) + '" data-status="' + esc(row.status || "") + '" data-printer="' + esc(row.printer || "") + '">' +
-          thumbHtml(row) +
-          '<div class="ready-copy"><h3 data-open="' + esc(row.id) + '">' + esc(row.title || row.file_name || "Untitled") + "</h3>" +
-          '<p class="meta line-b">' + sample +
-          (row.status && row.status !== "ready" ? '<span class="badge" data-status="' + esc(row.status) + '">' + esc(statusWord(row)) + "</span>" : "") +
-          '<span class="badge">' + esc(printerWord(row.printer)) + "</span>" + colorBadge(row) +
-          (queued ? '<span class="badge queued">' + (nowState[row.id] ? "printing on " + esc(PRINTER_META[nowState[row.id]].name.replace("Snapmaker ", "")) : "queued → " + esc(PRINTER_META[queued.printer].name.replace("Snapmaker ", ""))) + "</span>" : "") +
-          '<span class="stats">' + esc(mins.replace(" min", "m")) + esc(grams.replace(" g", "g")) + "</span>" +
-          '<span class="qbtns queue-assign" role="group" aria-label="Queue for">' + ["p1p","u1","any"].map(function (pr) { var on = queued && queued.printer === pr; return '<button type="button" class="copy-btn' + (on ? " on" : "") + '" data-q-assign="' + pr + '" data-q-id="' + esc(row.id) + '" aria-pressed="' + !!on + '" aria-label="Queue for ' + esc(PRINTER_META[pr].name) + '">' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") +
-          '<button type="button" class="copy-btn" data-copy="' + esc(copyLine(row)) + '">Copy</button>' +
-          '<button type="button" class="copy-btn" data-ready-act="printed" data-ready-id="' + esc(row.id) + '">✓ Printed</button>' +
-          '<button type="button" class="copy-btn" data-test-result="' + esc(row.id) + '" aria-label="Record test print result">🧪 Test</button>' +
-          '<button type="button" class="copy-btn" data-ready-act="archived" data-ready-id="' + esc(row.id) + '">Archive</button></span></p></div></article>'
-
-        );
+    if (state.logView === "projects") {
+      var current = shown.filter(function (pg) { return pg.project === state.logProject; })[0] || shown[0];
+      if (current.project !== state.logProject) { state.logProject = current.project; saveLogPrefs(); }
+      var tabs = shown.map(function (pg) {
+        var on = pg.project === current.project;
+        return '<button type="button" class="binder-tab' + (on ? " on" : "") +
+          '" data-log-project="' + esc(pg.project) + '" aria-pressed="' + on + '">' +
+          esc(humanize(pg.project)) + "<small>" + pg.totals.printed + "/" + pg.totals.items + "</small></button>";
       }).join("");
-      var open = isOpen(project);
-      var readyN = groups[project].filter(function (r) { return r.status === "ready"; }).length;
-      var plist = platesBy[project] || [];
-      var pprog = plist.length ? P.progress(P.decorate(plist, state.jobs)) : null;
-      var plateHtml = plist.length ? platePanelHtml(project, plist) : "";
-      projectHtml[project] = '<section class="project-block' + (open ? " open" : "") + '">' +
-        '<div class="project-headwrap" draggable="true" data-drag-project="' + esc(project) + '" data-hold-project="' + esc(project) + '"><button type="button" class="project-head" data-project="' + esc(project) + '" aria-expanded="' + open + '" aria-label="' + (open ? "Collapse " : "Expand ") + esc(humanize(project)) + '">' +
-        '<span class="project-chev" aria-hidden="true">' + (open ? "▾" : "▸") + '</span>' +
-        '<span class="project-name">' + esc(humanize(project)) + (archivedProjects[project] ? ' <span class="badge">archived</span>' : "") + '</span></button>' +
-        '<span class="queue-assign project-queue" role="group" aria-label="Queue all plates for">' + ["p1p","u1","any"].map(function (pr) { return '<button type="button" class="copy-btn" data-q-project="' + esc(project) + '" data-q-assign="' + pr + '" aria-label="Queue all plates of ' + esc(humanize(project)) + ' for ' + esc(PRINTER_META[pr].name) + '">' + esc(PRINTER_META[pr].name.replace("Snapmaker ", "")) + "</button>"; }).join("") + "</span></div>" +
-        (open ? '<div class="project-body">' + projectActionsHtml(project, groups[project]) + plateHtml + sourceHero(project, groups[project]) + cards + "</div>" : "") + "</section>";
+      list.innerHTML = '<div class="binder-tabs" role="group" aria-label="Project binder tabs">' + tabs + "</div>" +
+        projectPageHtml(current, platesBy);
+      return;
+    }
+    var edits = LOG.latestEdits(shown, 80).filter(function (e) {
+      return !q || e.project.toLowerCase().indexOf(q) >= 0 || e.title.toLowerCase().indexOf(q) >= 0;
     });
-    var buckets = { overnight: [], quick: [], future: [] }, bucketMin = { overnight: 0, quick: 0, future: 0 };
-    order.forEach(function (project) {
-      var g = projectGroup(project, groups[project]);
-      buckets[g.id].push(project); bucketMin[g.id] += g.minutes;
-    });
-    var groupDefs = FG ? FG.GROUPS : [{ id: "quick", label: "Quick prints", hint: "" }];
-    list.innerHTML = groupDefs.map(function (g) {
-      var names = buckets[g.id] || [];
-      var openG = state.groupOpen[g.id] !== false;
-      return '<section class="file-group" data-file-group-section="' + g.id + '">' +
-        '<button type="button" class="file-group-head" data-file-group-toggle="' + g.id + '" aria-expanded="' + openG + '">' +
-        '<span aria-hidden="true">' + (openG ? "▾" : "▸") + '</span><b>' + esc(g.label) + '</b>' +
-        '<span class="file-group-meta">' + names.length + (bucketMin[g.id] ? " · " + esc(hours(bucketMin[g.id])) : "") +
-        (g.hint ? " · " + esc(g.hint) : "") + "</span></button>" +
-        (openG ? (names.length ? names.map(function (n) { return projectHtml[n]; }).join("")
-                               : '<p class="empty file-group-empty">Nothing here. Open a project and tap a group to move it.</p>') : "") +
-        "</section>";
-    }).join("");
+    list.innerHTML = '<section class="log-latest" aria-label="Latest edits by model and plate">' +
+      '<h2 class="log-h">Latest edits · by model / plate</h2>' +
+      (edits.length ? edits.map(function (e) { return logEntryHtml(e, true); }).join("")
+        : '<p class="empty">No dated edits yet.</p>') + "</section>";
   }
   /* Projects with unfinished plates start open so the plate list is the first thing you see; tapping the header still toggles. */
   function isOpen(project) { return !!state.open[project]; }
@@ -1084,19 +1154,37 @@
     if (done) {
       state.showDone = !state.showDone;
       done.setAttribute("aria-pressed", state.showDone ? "true" : "false");
-      done.textContent = "Done";
       paint();
       return;
     }
-    var btn = e.target.closest("[data-status]");
+    var btn = e.target.closest("[data-log-view]");
     if (!btn) return;
-    state.status = btn.getAttribute("data-status");
-    document.querySelectorAll("#ready-filter [data-status]").forEach(function (el) {
-      el.setAttribute("aria-pressed", el === btn ? "true" : "false");
-    });
+    state.logView = btn.getAttribute("data-log-view") === "projects" ? "projects" : "latest";
+    saveLogPrefs();
+    paint();
+  });
+  var logSearch = document.getElementById("log-search");
+  if (logSearch) logSearch.addEventListener("input", function () {
+    state.logQuery = logSearch.value || "";
     paint();
   });
   document.getElementById("ready-list").addEventListener("click", function (e) {
+    var tab = e.target.closest("[data-log-project]");
+    if (tab) {
+      state.logProject = tab.getAttribute("data-log-project");
+      state.logView = "projects"; saveLogPrefs(); paint();
+      var listEl = document.getElementById("ready-list");
+      if (listEl) listEl.scrollTop = 0;
+      return;
+    }
+    var openPg = e.target.closest("[data-log-open-project]");
+    if (openPg && state.logView !== "projects") {
+      state.logProject = openPg.getAttribute("data-log-open-project");
+      state.logView = "projects"; saveLogPrefs(); paint();
+      var listEl2 = document.getElementById("ready-list");
+      if (listEl2) listEl2.scrollTop = 0;
+      return;
+    }
     var head = e.target.closest("[data-project]");
     if (head) {
       var key = head.getAttribute("data-project");
@@ -1341,9 +1429,11 @@
     state.printer = "all";
     state.status = "all";
     state.open[row.project || "Ungrouped"] = true;
-    document.querySelectorAll("#ready-filter [data-status]").forEach(function (el) {
-      el.setAttribute("aria-pressed", el.getAttribute("data-status") === "all" ? "true" : "false");
-    });
+    state.logView = "projects";
+    state.logProject = row.project || "Ungrouped";
+    state.logQuery = "";
+    var ls = document.getElementById("log-search"); if (ls) ls.value = "";
+    saveLogPrefs();
     if (window.PrinterTabs) window.PrinterTabs.show("ready");
     else paint();
     var sets = viewerSets(row);
@@ -1364,11 +1454,14 @@
   function openProject(project) {
     state.view = "all"; state.printer = "all"; state.status = "all"; state.showDone = true;
     state.open[project] = true;
+    state.logView = "projects"; state.logProject = project; state.logQuery = "";
+    var ls2 = document.getElementById("log-search"); if (ls2) ls2.value = "";
+    saveLogPrefs();
     if (window.PrinterTabs) window.PrinterTabs.show("ready"); else paint();
     requestAnimationFrame(function () {
-      var heads = document.querySelectorAll("[data-project]");
+      var heads = document.querySelectorAll("[data-log-page]");
       for (var i = 0; i < heads.length; i++) {
-        if (heads[i].getAttribute("data-project") === project) { heads[i].scrollIntoView({ block: "start" }); break; }
+        if (heads[i].getAttribute("data-log-page") === project) { heads[i].scrollIntoView({ block: "start" }); break; }
       }
     });
     return true;

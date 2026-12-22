@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-21",
+   "title": "Printer Live v43: Files becomes project log binder",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "3d-print",
+    "printer-live"
+   ],
+   "status": "v43",
+   "summary": "Files tab is now a project-based log binder: Latest edits (chronological by model/plate) | By project divider tabs with a page per project (e.g. Gridfinity) showing started date, total prints / print time / grams (printed of total, remaining, unknown estimates flagged), latest generated PNG kept even if out of date with a comment beside it on prints/adds/edits since that image, project log entries, and the old queue/plate actions kept under Files & plates. Search by project/model; view + open page persist.",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "icon": "svg:printer-live"
+  },
+  {
+   "date": "2026-12-21",
    "title": "Mathoose Modeler v14: larger square bin preview, 1\u00d71/3\u00d73/5\u00d75 quick sizes, pocket sizes",
    "project": "mathoose-modeler",
    "tags": [

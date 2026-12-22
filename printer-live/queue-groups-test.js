@@ -16,11 +16,11 @@ c("priority sort = queue order",G.sortItems(items,"priority").map(x=>x.key).join
 c("time sort shortest first unknown last stable",G.sortItems(items,"time").map(x=>x.key).join()==="k2,k5,k4,k1,k3");
 c("empty safe",G.splitHorizon([],{},"p1p").short.length===0&&G.sortItems(null,"time").length===0);
 const fs=require("fs"),rd=fs.readFileSync(__dirname+"/ready.js","utf8"),qt=fs.readFileSync(__dirname+"/queue-tab.js","utf8"),idx=fs.readFileSync(__dirname+"/index.html","utf8"),bk=fs.readFileSync(__dirname+"/../apps-backup.js","utf8");
-c("files groups rendered",rd.includes("data-file-group-section")&&rd.includes("Overnight")===false||rd.includes("file-group-head"));
+c("v43 project log binder replaces files groups",rd.includes("binder-tab")&&rd.includes("Latest edits")&&!rd.includes("data-file-group-section"));
 c("move to top one tap",rd.includes("data-q-top")&&rd.includes("Move to top of queue")&&rd.includes("meta.order = keys.concat"));
 c("group override persisted+backup",rd.includes("printer-file-groups-v1")&&bk.includes("fileGroups"));
 c("queue short/long + sort, no manual bucket buttons",qt.includes("Short-term queue")&&qt.includes("Long-term queue")&&qt.includes("data-uq-sort")&&!qt.includes('data-uq-horizon="'));
-c("v42 signals",idx.includes("printer-live-v42")&&idx.includes("queue-groups.js?v=42")&&idx.includes("queue-tab.js?v=42")&&idx.includes("ready.js?v=42"));
+c("v43 signals",idx.includes("printer-live-v43")&&idx.includes("queue-groups.js?v=43")&&idx.includes("queue-tab.js?v=43")&&idx.includes("ready.js?v=43")&&idx.includes("project-log.js?v=43"));
 const mixed=[{key:"a",target:"any",project:"Branch Hanger",catalogId:1,sources:["Worked file"],minutes:116},
 {key:"b",target:"p1p",sources:["Review Want"],minutes:60},{key:"c",target:"u1",sources:["Queued"],minutes:300},
 {key:"d",target:"any",sources:["Review Want"]},{key:"e",target:"any",sources:["Worked file"],minutes:400},
