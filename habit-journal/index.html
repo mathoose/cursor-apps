@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v165 -->
+  <!-- build: habit-journal-v166 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4837,7 +4837,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v165 · Dec 20, 2026";
+  let habitJournalVersionText = "v166 · Dec 22, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -10742,13 +10742,15 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     return bentoChartStates[key];
   }
   function bentoTrailing(vals, win) {
-    // v165: missing day = gap, not carried baseline (0 and 20 looked same)
+    // v166: MA never breaks — a zero/unlogged day counts as 0 in the window
+    // and the average is recalculated over every calendar day in it.
+    // (The daily line still gaps on unlogged days; only the MA is continuous.)
     return vals.map(function (_, i) {
-      if (vals[i] == null || !isFinite(vals[i])) return null;
-      let sum = 0, n = 0;
-      for (let j = Math.max(0, i - win + 1); j <= i; j++)
-        if (vals[j] != null && isFinite(vals[j])) { sum += vals[j]; n++; }
-      return n ? sum / n : null;
+      const from = Math.max(0, i - win + 1);
+      let sum = 0;
+      for (let j = from; j <= i; j++)
+        if (vals[j] != null && isFinite(vals[j])) sum += vals[j];
+      return sum / (i - from + 1);
     });
   }
   function bentoChartHtml(plot, mini) {
@@ -13420,33 +13422,26 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   }
 
   function movingAverageNorms(points, windowSize) {
+    // v166: continuous MA — zero/unlogged days count as 0 (see bentoTrailing)
     const out = [];
     for (let i = 0; i < points.length; i++) {
-      if (points[i].norm == null) { out.push(null); continue; } // v165 gap
       let sum = 0;
-      let n = 0;
       const from = Math.max(0, i - windowSize + 1);
-      for (let j = from; j <= i; j++) {
-        if (points[j].norm == null) continue;
-        sum += points[j].norm;
-        n++;
-      }
-      out.push(n ? sum / n : null);
+      for (let j = from; j <= i; j++)
+        if (points[j].norm != null && isFinite(points[j].norm)) sum += points[j].norm;
+      out.push(sum / (i - from + 1));
     }
     return out;
   }
 
   function movingAverageRawAt(points, windowSize, index) {
-    if (index < 0 || index >= points.length || points[index].raw == null) return null; // v165
+    // v166: readout MA on a zero/unlogged day too — that day counts as 0
+    if (index < 0 || index >= points.length) return null;
     let sum = 0;
-    let n = 0;
     const from = Math.max(0, index - windowSize + 1);
-    for (let j = from; j <= index; j++) {
-      if (points[j].raw == null) continue;
-      sum += points[j].raw;
-      n++;
-    }
-    return n ? sum / n : null;
+    for (let j = from; j <= index; j++)
+      if (points[j].raw != null && isFinite(points[j].raw)) sum += points[j].raw;
+    return sum / (index - from + 1);
   }
 
   /** Darken (factor < 1) or lighten (factor > 1) a #rrggbb color toward black/white. */
