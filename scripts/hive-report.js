@@ -38,6 +38,9 @@ function todayStamp() {
 }
 
 function detectIndent(text) {
+  var after = String(text).split('"entries": [')[1] || "";
+  var entry = after.match(/\n([ \t]+)\{/);
+  if (entry) return entry[1];
   var match = String(text).match(/\n([ \t]+)"/);
   return match ? match[1] : " ";
 }
