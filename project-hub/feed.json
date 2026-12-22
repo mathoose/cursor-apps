@@ -3,6 +3,18 @@
  "entries": [
   {
    "date": "2026-12-22",
+   "title": "Hive handoff: the write-up for the cursor-apps agent",
+   "project": "repo",
+   "tags": [
+    "repo"
+   ],
+   "status": "docs",
+   "summary": "HIVE.md says what the Hive is for and what the first pull request builds. The app itself is not on the home screen yet.",
+   "link": "https://github.com/mathoose/cursor-apps/blob/main/HIVE.md",
+   "icon": "svg:repo"
+  },
+  {
+   "date": "2026-12-22",
    "title": "Habit Journal v166: averages never break \u2014 zero days count as 0",
    "project": "habit-journal",
    "tags": [
