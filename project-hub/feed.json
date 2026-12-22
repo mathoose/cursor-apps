@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-22",
+   "title": "Habit Journal v169: Move blocks in today's shape",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v169",
+   "summary": "New Move toggle between Categories and Arrange on Today: highlight Move, then drag a whole category block around the screen in its current contracted shape as things close out during the day. Moves are for today only (per-day offsets, pruned tomorrow, Reset today clears them) and never change the permanent Arrange footprint; blocks snap to the grid, cannot overlap or leave the grid, and a stale offset that no longer fits falls to the nearest valid spot.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "svg:habit-journal"
+  },
+  {
+   "date": "2026-12-22",
    "title": "Habit Journal v168: a logged 0 is a no for streaks",
    "project": "habit-journal",
    "tags": [
