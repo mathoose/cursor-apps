@@ -1,12 +1,12 @@
 {
-  "checked": "2026-12-20T21:15:00-05:00",
+  "checked": "2026-12-21T21:12:00-05:00",
   "weeklyLimit": {
-    "usedPct": 47.7,
+    "usedPct": 52.1,
     "resetsAt": "2026-12-25T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 14–Dec 21)",
-  "routineSharePct": 7,
-  "chatSharePct": 93,
+  "period": "last 7 days (Dec 15–Dec 22)",
+  "routineSharePct": 9,
+  "chatSharePct": 91,
   "routines": [
     {
       "name": "Daily Acme grocery price snapshot",
@@ -22,8 +22,8 @@
       "bot": "Deal Finder",
       "runsPerWeek": 35,
       "status": "active",
-      "sharePct": null,
-      "shareLabel": "<1%",
+      "sharePct": 1,
+      "shareLabel": "1%",
       "what": "Records Quest bar prices several times a day"
     },
     {
@@ -138,26 +138,26 @@
   "chatByBot": [
     {
       "bot": "Chief of Staff",
-      "shareLabel": "51%"
+      "shareLabel": "57%"
     },
     {
-      "bot": "3d Modeler",
-      "shareLabel": "7%"
+      "bot": "Modeler #1",
+      "shareLabel": "12%"
     },
     {
       "bot": "3d researcher",
-      "shareLabel": "7%"
+      "shareLabel": "5%"
     },
     {
       "bot": "Printer Control",
-      "shareLabel": "7%"
+      "shareLabel": "5%"
     },
     {
       "bot": "Modeler #2",
       "shareLabel": "4%"
     },
     {
-      "bot": "Print Idea Bot",
+      "bot": "Recap Bot - Daily",
       "shareLabel": "4%"
     },
     {
@@ -169,15 +169,15 @@
       "shareLabel": "2%"
     },
     {
-      "bot": "Recap Bot - Daily",
-      "shareLabel": "1%"
-    },
-    {
       "bot": "Product Research",
       "shareLabel": "1%"
     },
     {
       "bot": "Apps Agent",
+      "shareLabel": "1%"
+    },
+    {
+      "bot": "Print Idea Bot",
       "shareLabel": "1%"
     },
     {
