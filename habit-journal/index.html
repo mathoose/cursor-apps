@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v166 -->
+  <!-- build: habit-journal-v167 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3866,6 +3866,22 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
 .day-snapshot-row .ds-val{font-weight:900;white-space:nowrap}
 .day-snapshot-row .ds-note{display:block;font-size:.68rem;font-weight:500;opacity:.75;white-space:normal}
 .day-snapshot-row.is-empty{opacity:.5}
+/* v167: snapshot grouped by category, collapse/expand all, expanded default */
+.day-snapshot-head{flex-wrap:wrap}
+.ds-tools{display:flex;gap:4px;margin-left:auto}
+.ds-tools button{min-height:30px;padding:3px 7px;font-size:.68rem;font-weight:800;border:1px solid var(--border);border-radius:5px;background:transparent;color:inherit;cursor:pointer;white-space:nowrap}
+.ds-cat{border-top:2px solid var(--border)}
+.ds-cat-head{display:flex;align-items:center;gap:6px;width:100%;padding:6px 2px;border:0;background:transparent;color:inherit;font:inherit;font-size:.78rem;font-weight:900;text-align:left;cursor:pointer}
+.ds-cat-head i{flex:none;width:10px;height:10px;border-radius:3px}
+.ds-cat-head .ds-cat-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ds-cat-head .ds-cat-count{font-size:.68rem;opacity:.7;font-weight:800}
+.ds-cat-head .ds-chev{font-size:.8rem;line-height:1}
+.ds-cat-body[hidden]{display:none!important}
+.ds-cat-body .day-snapshot-row{padding-left:16px}
+/* v167: plot window zoom — highlighted ends + drag selection */
+.bento-zoom-end{position:absolute;top:0;bottom:18px;width:5px;margin-left:-2px;background:#ffd34d;box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 10px #ffd34d;border-radius:3px;pointer-events:none;z-index:2}
+.bento-zoom-sel{position:absolute;top:0;bottom:18px;background:rgba(255,211,77,.28);border-left:2px solid #ffd34d;border-right:2px solid #ffd34d;pointer-events:none;z-index:1}
+.bento-chart-wrap.is-zoom-armed{cursor:ew-resize;touch-action:none}
 @media (max-width:340px){.bento-ma-legend{gap:4px;font-size:.5rem}.bento-ma-legend svg{width:12px}}
 /* v159: Weekdays = tiny whole-year grid (7 cols x ~53 rows, 10px color
    strips like Months grid) so weekday trends read by column in one view.
@@ -4837,7 +4853,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v166 · Dec 22, 2026";
+  let habitJournalVersionText = "v167 · Dec 22, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -10731,7 +10747,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     const key = plot.id || "draft";
     if (!bentoChartStates[key]) bentoChartStates[key] = {
       ma5:!!plot.ma5, ma15:!!plot.ma15, ma30:!!plot.ma30,
-      hideDaily:!!plot.hideDaily, scale:plot.scale || "auto", isolate:plot.isolate || "" };
+      hideDaily:!!plot.hideDaily, scale:plot.scale || "auto", isolate:plot.isolate || "", zoom:null, zoomArmed:false };
     // v161: while expanded, the draft plot is the single source — cached
     // chart state can never veto a toggle after a floppy save.
     if (typeof bentoExpandDraft !== "undefined" && bentoExpandDraft && bentoExpandDraft.plot === plot) {
@@ -10757,7 +10773,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     const habits = bentoResolve(plot).slice(0, 8);
     if (!habits.length) return '<p class="bento-hint">Pick a habit or a category.</p>';
     const range = !plot.range || plot.range === "global" ? bento().range : plot.range;
-    const days = bentoDays(range === "all" ? "365" : range);
+    let days = bentoDays(range === "all" ? "365" : range);
     const st = bentoChartState(plot);
     const chartType = plot.chart || "line";
     const stacked = chartType === "stacked-bar" || ((chartType === "bar" || chartType === "area") && !!plot.stacked);
@@ -10787,6 +10803,23 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       sr.ma = wins.map(function (w) { return { win:w, vals:bentoTrailing(sr.vals, w) }; });
     });
     const shown = st.isolate ? series.filter(function (sr) { return sr.habit.id === st.isolate; }) : series;
+    // v167: window zoom — slice to the dragged x range (MA computed on the
+    // full range first, so averages keep their pre-window context).
+    const isExpandPlot = typeof bentoExpandDraft !== "undefined" && bentoExpandDraft && bentoExpandDraft.plot === plot;
+    let zoomLabel = "";
+    if (!mini && isExpandPlot && st.zoom) {
+      const zkey = function (d) { return d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); };
+      const za = days.findIndex(function (d) { return zkey(d) === st.zoom.from; });
+      const zb = days.findIndex(function (d) { return zkey(d) === st.zoom.to; });
+      if (za >= 0 && zb > za) {
+        zoomLabel = (days[za].getMonth() + 1) + "/" + days[za].getDate() + "–" + (days[zb].getMonth() + 1) + "/" + days[zb].getDate();
+        days = days.slice(za, zb + 1);
+        series.forEach(function (sr) {
+          sr.vals = sr.vals.slice(za, zb + 1); sr.raw = sr.raw.slice(za, zb + 1);
+          sr.ma.forEach(function (m) { m.vals = m.vals.slice(za, zb + 1); });
+        });
+      } else st.zoom = null;
+    }
     const W = 360, H = mini ? 104 : 190, padL = 38, padR = 6, padT = 8, padB = mini ? 6 : 18;
     const plotW = W - padL - padR, plotH = H - padT - padB;
     let peak = 0;
@@ -10914,13 +10947,23 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
       }).join("") +
       '<button type="button" class="bento-chip' + (scalePct ? " is-on" : "") + '" data-bento-toggle="scale" data-plot="' +
         escapeHtml(plot.id || "draft") + '">' + (scalePct ? "% high" : "Raw") + "</button>" +
-      '<span class="bento-hint">hold + drag</span>' +
+      (isExpandPlot ? '<button type="button" class="bento-chip' + (st.zoomArmed ? " is-on" : "") + '" data-bento-zoom="1" data-plot="' +
+        escapeHtml(plot.id || "draft") + '" aria-pressed="' + !!st.zoomArmed + '">⤢ Window</button>' +
+        (st.zoom ? '<button type="button" class="bento-chip" data-bento-zoom-clear="1" data-plot="' +
+          escapeHtml(plot.id || "draft") + '">✕ Clear window</button>' : "") : "") +
+      '<span class="bento-hint">' + (st.zoomArmed ? "drag across the plot, release to zoom" : zoomLabel ? "window " + zoomLabel : "hold + drag") + '</span>' +
       '<span class="bento-ma-legend" aria-label="Average line legend">' +
       [[5,st.ma5,"0.1 4"],[15,st.ma15,"5 3"],[30,st.ma30,"10 4"]].map(function (k) {
         const maBase = sty.maColor || (shown[0] && shown[0].color) || "#c9cfdd";
         return '<span class="ma-key' + (k[1] ? "" : " is-off") + '" style="color:' + maShade(maBase, k[0]) + '"><svg width="16" height="4" viewBox="0 0 16 4" aria-hidden="true"><line x1="0" y1="2" x2="16" y2="2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="' + k[2] + '"/></svg>' + k[0] + "d</span>";
       }).join("") + "</span></div>";
-    return tools + '<div class="bento-chart-wrap" data-scrub="' + escapeHtml(JSON.stringify(scrub)) + '">' + svg +
+    const zoomEnds = isExpandPlot && st.zoomArmed
+      ? '<div class="bento-zoom-end" style="left:' + (padL / W * 100) + '%"></div>' +
+        '<div class="bento-zoom-end" style="left:' + ((W - padR) / W * 100) + '%"></div>' : "";
+    return tools + '<div class="bento-chart-wrap' + (isExpandPlot && st.zoomArmed ? " is-zoom-armed" : "") +
+      '" data-plot="' + escapeHtml(plot.id || "draft") + '" data-zoom-armed="' + (isExpandPlot && st.zoomArmed ? "1" : "") +
+      '" data-scrub="' + escapeHtml(JSON.stringify(scrub)) + '">' + svg + zoomEnds +
+      '<div class="bento-zoom-sel" hidden></div>' +
       '<div class="bento-cross" hidden></div><div class="bento-read" hidden></div></div>' + (sty.legend === false ? "" : legend);
   }
   function bentoSpark(h) {
@@ -11677,7 +11720,13 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     }
     const date = new Date(y, m, d);
     const title = date.toLocaleDateString(undefined, { weekday:"short", month:"short", day:"numeric", year:"numeric" });
-    const rows = state.habits.filter(function (h) { return !h.hidden; }).map(function (h) {
+    // v167: grouped by category (category order, habits in their order),
+    // every category expanded by default; Collapse all / Expand all +
+    // per-category tap to collapse.
+    const visHabits = state.habits.filter(function (h) { return !h.hidden; });
+    const catOrder = (state.categories || []).map(function (c) { return c.id; });
+    visHabits.forEach(function (h) { if (catOrder.indexOf(h.category) < 0) catOrder.push(h.category); });
+    const rowHtml = function (h) {
       const raw = getCellValue(cellKey(h.id, y, m, d));
       const note = getCellNote(cellKey(h.id, y, m, d));
       const val = isDayExcluded(h, y, m, d) ? "skip" : cellValueLabel(h, raw);
@@ -11686,14 +11735,46 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
         '<span class="ds-name">' + escapeHtml(h.name) +
         (note ? '<span class="ds-note">' + escapeHtml(note) + "</span>" : "") + "</span>" +
         '<span class="ds-val">' + escapeHtml(val + (h.unit && raw != null && !isNaValue(raw) ? " " + h.unit : "")) + "</span></div>";
+    };
+    const rows = catOrder.map(function (catId) {
+      const hs = visHabits.filter(function (h) { return h.category === catId; });
+      if (!hs.length) return "";
+      return '<div class="ds-cat" data-ds-cat="' + escapeHtml(catId) + '">' +
+        '<button type="button" class="ds-cat-head" data-ds-cat-toggle="' + escapeHtml(catId) + '" aria-expanded="true">' +
+        '<i style="background:' + categoryAccentColor(catId) + '"></i>' +
+        '<span class="ds-cat-name">' + escapeHtml(categoryLabel(catId)) + "</span>" +
+        '<span class="ds-cat-count">' + hs.length + '</span><span class="ds-chev">▾</span></button>' +
+        '<div class="ds-cat-body">' + hs.map(rowHtml).join("") + "</div></div>";
     }).join("");
     host.innerHTML = '<div class="day-snapshot-panel" role="dialog" aria-modal="true" aria-label="Snapshot ' + escapeHtml(title) + '">' +
-      '<div class="day-snapshot-head"><h3>' + escapeHtml(title) + '</h3>' +
+      '<div class="day-snapshot-head"><h3>' + escapeHtml(title) + "</h3>" +
+      '<span class="ds-tools"><button type="button" data-ds-collapse-all="1">Collapse all</button>' +
+      '<button type="button" data-ds-expand-all="1">Expand all</button></span>' +
       '<button type="button" class="day-snapshot-close" data-day-snapshot-close="1" aria-label="Close snapshot">✕</button></div>' +
       (rows || '<p class="bento-hint">No habits.</p>') + "</div>";
     host.hidden = false;
     const closeBtn = host.querySelector("[data-day-snapshot-close]");
     if (closeBtn) closeBtn.onclick = closeDaySnapshot;
+    const setCat = function (catEl, open) {
+      const body = catEl.querySelector(".ds-cat-body"), head = catEl.querySelector("[data-ds-cat-toggle]");
+      if (body) body.hidden = !open;
+      if (head) { head.setAttribute("aria-expanded", String(open));
+        const chev = head.querySelector(".ds-chev"); if (chev) chev.textContent = open ? "▾" : "▸"; }
+    };
+    host.querySelectorAll("[data-ds-cat-toggle]").forEach(function (btn) {
+      btn.onclick = function () {
+        const catEl = btn.closest(".ds-cat");
+        if (catEl) setCat(catEl, btn.getAttribute("aria-expanded") !== "true");
+      };
+    });
+    const collapseAll = host.querySelector("[data-ds-collapse-all]");
+    if (collapseAll) collapseAll.onclick = function () {
+      host.querySelectorAll(".ds-cat").forEach(function (el) { setCat(el, false); });
+    };
+    const expandAll = host.querySelector("[data-ds-expand-all]");
+    if (expandAll) expandAll.onclick = function () {
+      host.querySelectorAll(".ds-cat").forEach(function (el) { setCat(el, true); });
+    };
   }
   function bindBentoPanel(root) {
     // v160: iOS hold on graph/readout/grid must not select text or call out.
@@ -11712,7 +11793,27 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     root.querySelectorAll("[data-expand-range]").forEach(function (btn) {
       btn.onclick = function () {
         const d = ensureExpandDraft(bentoExpandKey); if (!d) return;
+        // v167: picking a range (incl. 90D again) clears any window zoom.
+        const zst = bentoChartStates[d.plot.id];
+        if (zst) { zst.zoom = null; zst.zoomArmed = false; }
         d.plot.range = btn.getAttribute("data-expand-range");
+        paintBentoExpand();
+      };
+    });
+    // v167: Window arms drag-zoom (ends highlight); Clear window resets.
+    root.querySelectorAll("[data-bento-zoom]").forEach(function (btn) {
+      btn.onclick = function () {
+        const d = ensureExpandDraft(bentoExpandKey); if (!d) return;
+        const st = bentoChartState(d.plot);
+        st.zoomArmed = !st.zoomArmed;
+        paintBentoExpand();
+      };
+    });
+    root.querySelectorAll("[data-bento-zoom-clear]").forEach(function (btn) {
+      btn.onclick = function () {
+        const d = ensureExpandDraft(bentoExpandKey); if (!d) return;
+        const st = bentoChartState(d.plot);
+        st.zoom = null; st.zoomArmed = false;
         paintBentoExpand();
       };
     });
@@ -12085,6 +12186,24 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
     });
     root.querySelectorAll(".bento-chart-wrap[data-scrub]").forEach(function (wrap) {
       let scrubbing = false, scrubDate = null;
+      // v167: window drag — first end on pointerdown, second on release.
+      let zoomDrag = null;
+      const zoomIdxAt = function (clientX) {
+        let data; try { data = JSON.parse(wrap.getAttribute("data-scrub")); } catch (e) { return null; }
+        const rect = wrap.getBoundingClientRect(); if (!rect.width) return null;
+        const xSvg = (clientX - rect.left) / rect.width * data.W;
+        let idx = data.bar ? Math.floor((xSvg - data.padL) / data.plotW * data.labels.length)
+          : Math.round((xSvg - data.padL) / data.plotW * (data.labels.length - 1));
+        idx = Math.max(0, Math.min(data.labels.length - 1, idx));
+        const leftPct = (data.padL + (data.bar ? idx / data.labels.length : data.labels.length <= 1 ? 0.5 : idx / (data.labels.length - 1)) * data.plotW) / data.W * 100;
+        return { idx:idx, leftPct:leftPct, dates:data.dates };
+      };
+      const paintZoomSel = function (a, b) {
+        const sel = wrap.querySelector(".bento-zoom-sel"); if (!sel) return;
+        sel.hidden = false;
+        sel.style.left = Math.min(a.leftPct, b.leftPct) + "%";
+        sel.style.width = Math.abs(b.leftPct - a.leftPct) + "%";
+      };
       const at = function (clientX) {
         let data; try { data = JSON.parse(wrap.getAttribute("data-scrub")); } catch (e) { return; }
         const rect = wrap.getBoundingClientRect();
@@ -12110,14 +12229,43 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
         }
       };
       wrap.addEventListener("pointerdown", function (e) {
+        if (wrap.getAttribute("data-zoom-armed") === "1") {
+          e.preventDefault();
+          try { const sel0 = window.getSelection && window.getSelection(); if (sel0) sel0.removeAllRanges(); } catch (err) {}
+          zoomDrag = zoomIdxAt(e.clientX);
+          try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+          if (zoomDrag) paintZoomSel(zoomDrag, zoomDrag);
+          return;
+        }
         if (e.target.closest && e.target.closest(".bento-read.is-pinned")) return;
         e.preventDefault();
         try { const sel = window.getSelection && window.getSelection(); if (sel) sel.removeAllRanges(); } catch (err) {}
         scrubbing = true; try { wrap.setPointerCapture(e.pointerId); } catch (err) {} at(e.clientX);
       });
-      wrap.addEventListener("pointermove", function (e) { if (scrubbing) at(e.clientX); });
+      wrap.addEventListener("pointermove", function (e) {
+        if (zoomDrag) { const cur = zoomIdxAt(e.clientX); if (cur) paintZoomSel(zoomDrag, cur); return; }
+        if (scrubbing) at(e.clientX);
+      });
       ["pointerup","pointercancel"].forEach(function (ev) {
-        wrap.addEventListener(ev, function () {
+        wrap.addEventListener(ev, function (e) {
+          if (zoomDrag) {
+            const start = zoomDrag; zoomDrag = null;
+            const end = ev === "pointerup" ? zoomIdxAt(e.clientX) : null;
+            const d = ensureExpandDraft(bentoExpandKey);
+            if (d) {
+              const st = bentoChartState(d.plot);
+              st.zoomArmed = false;
+              // Second end set: resize the plot to that x range (either
+              // drag direction; a tap with no drag just disarms).
+              if (end && end.idx !== start.idx && start.dates && end.dates) {
+                const lo = Math.min(start.idx, end.idx), hi = Math.max(start.idx, end.idx);
+                const dk = function (dt) { return dt[0] + "-" + (dt[1] + 1) + "-" + dt[2]; };
+                st.zoom = { from:dk(start.dates[lo]), to:dk(start.dates[hi]) };
+              }
+              paintBentoExpand();
+            }
+            return;
+          }
           if (!scrubbing) return;
           scrubbing = false;
           // v158: readout stays pinned + highlighted; tap it for the snapshot.
