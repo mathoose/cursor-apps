@@ -2452,3 +2452,15 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
 .gf-binwin-copy span{font-size:.66rem;line-height:1.25;overflow-wrap:anywhere}
 @media(max-width:360px){.gf-binwin-view,.gf-binwin-view svg{width:88px}.gf-binwin-copy b{font-size:.84rem}}
 @media(min-width:900px){.gf-binwin{max-width:640px}}
+
+/* v14: larger square bin preview, 1x1/3x3/5x5 quick sizes, larger/smaller, pocket sizes */
+.gf-binwin-view{width:152px;height:152px}
+.gf-binwin-view svg{width:152px;height:152px;max-height:none}
+.gf-binwin-copy b{font-size:1.05rem}
+#gf-binwin-pockets{font-weight:700}
+.gf-size-chips{display:grid;grid-template-columns:repeat(3,1fr)}
+.gf-size-chips button{min-height:40px;font-size:.95rem;font-weight:800}
+.gf-scale-row{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:4px}
+.gf-scale-row button{min-height:40px;font-size:.9rem;font-weight:800}
+.gf-pocket-size{margin:4px 0 0;font-size:.72rem;font-weight:700;color:#bfe9f7}
+@media(max-width:360px){.gf-binwin-view,.gf-binwin-view svg{width:128px;height:128px}}

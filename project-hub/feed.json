@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-21",
+   "title": "Mathoose Modeler v14: larger square bin preview, 1\u00d71/3\u00d73/5\u00d75 quick sizes, pocket sizes",
+   "project": "mathoose-modeler",
+   "tags": [
+    "app",
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v14",
+   "summary": "Plate builder bin preview is a larger square window; quick sizes are 1\u00d71, 3\u00d73 and 5\u00d75 with \u2212 Smaller / + Larger buttons (Length \u00d7 Width steppers kept); divider pocket sizes are listed in the preview, the Divider row and the plate description (pockets across \u00d7 along, each pocket mm).",
+   "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/",
+   "icon": "\ud83e\uddca"
+  },
+  {
+   "date": "2026-12-21",
    "title": "Mathoose Modeler v13: small bin outline up top, bottom bin generation removed",
    "project": "mathoose-modeler",
    "tags": [

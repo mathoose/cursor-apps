@@ -4,7 +4,7 @@ const ui=fs.readFileSync(root+'printer-live/drawer-ui.js','utf8');
 const css=fs.readFileSync(root+'printer-live/styles.css','utf8');
 const html=fs.readFileSync(root+'mathoose-modeler/drawer.html','utf8');
 // labeled drawer size
-for(const t of ['Drawer length mm','Drawer width mm','Drawer height mm','mathoose-modeler-v13','drawer-ui.js?v=10','gf-shop.js?v=13','gf-logic.js?v=10'])assert(html.includes(t),t);
+for(const t of ['Drawer length mm','Drawer width mm','Drawer height mm','mathoose-modeler-v14','drawer-ui.js?v=10','gf-shop.js?v=14','gf-logic.js?v=10'])assert(html.includes(t),t);
 // height-first + default
 for(const t of ['height-first','Make default height','defaultBinU','pendingAdd','confirm-height-first','data-def-height'])assert(ui.includes(t),t);
 assert(ui.includes('!(drawer.bins || []).length'),'first bin prompts');
@@ -54,12 +54,24 @@ for(const t of ['gf-binwin','gf-bin-outline','gf-binwin-title','gf-binwin-sub','
 assert(buildBlock.indexOf('gf-bin-outline')<buildBlock.indexOf('1 · Size'),'outline window above Size row');
 for(const t of ['gf-stage3d','Reset view','gf-svgs','Side cut','gf-gx','gf-height-eq','7 mm units and inch heights','Crossed at 50%','compartmentBlock()','gf-advanced','gf-preset-name','gf-build-queue','Keep & copy'])assert(!buildBlock.includes(t),'bottom bin generation gone: '+t);
 assert(shop.includes('Add plate to queue')&&shop.includes('Add a bin to the plate first'),'bar queues plate bins');
-assert(css.includes('.gf-binwin{display:flex')&&css.includes('.gf-binwin-view{flex:none;width:104px'),'bin window small');
+assert(css.includes('.gf-binwin{display:flex'),'bin window row');
 // outline geometry stays inside its 118-wide viewBox for extremes
 for(const [gx,gy,h] of [[1,1,14],[2,3,42],[6,6,140],[1,6,56],[6,1,21]]){
-  const tw=Math.min(72,26+gx*11),dx=Math.min(30,8+gy*6),dy=dx*0.52,wh=Math.max(10,Math.min(30,h*0.42));
-  assert(8+tw+dx<=118,'outline width '+gx+'x'+gy); assert(6+dy+wh+4<=64,'outline height '+h);
+  const tw=Math.min(92,34+gx*13),dx=Math.min(38,10+gy*7),dy=dx*0.52,wh=Math.max(14,Math.min(46,h*0.55));
+  assert(tw+dx<=140,'outline width '+gx+'x'+gy); assert(dy+wh<=140,'outline height '+h);
 }
-// 320/390: window row fits (104/88 view + copy)
-for(const w of [320,390])assert((w<=360?88:104)+8+120<=w-24,'binwin fits '+w);
 console.log('v13 bin outline ok');
+
+// v14: larger square preview, quick sizes 1/3/5, larger/smaller, pocket sizes
+assert(shop.includes('[[1,1],[3,3],[5,5]]'),'quick sizes 1x1 3x3 5x5');
+assert(!shop.includes('[2,3],[3,3],[2,4]'),'old quick size row gone');
+for(const t of ['plate-scale','− Smaller','+ Larger','gf-binwin-pockets','gf-pocket-size','pocketLine','pocketMm','viewBox="0 0 140 140"'])assert(shop.includes(t),t);
+for(const t of ['.gf-binwin-view{width:152px;height:152px}','.gf-size-chips{display:grid;grid-template-columns:repeat(3,1fr)}','.gf-scale-row{','.gf-pocket-size{'])assert(css.includes(t),t);
+// pocket math: outer 42n-0.5, walls+dividers 1.2mm
+const pocketMm=(cells,divs)=>Math.round(((42*cells-0.5-2.4-divs*1.2)/(divs+1))*10)/10;
+assert(pocketMm(3,1)===61,'3 cells 1 divider pocket 61mm: '+pocketMm(3,1));
+assert(pocketMm(1,0)===39.1,'1 cell open pocket');
+assert(pocketMm(5,2)===68.2,'5 cells 2 dividers');
+// 320/390: square window (128/152) + copy fits
+for(const w of [320,390])assert((w<=360?128:152)+8+110<=w-24,'square binwin fits '+w);
+console.log('v14 square preview/quick sizes/pockets ok');
