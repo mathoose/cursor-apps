@@ -25,14 +25,14 @@
     window.__stepsBooted=function(){var b=document.getElementById('boot-fallback');if(b)b.hidden=true;};
     setTimeout(function(){var b=document.getElementById('boot-fallback');if(!b||b.hidden)return;var m=document.getElementById('boot-msg');if(m)m.textContent='Still loading \u2014 a script or connection is slow.'+(window.__stepsBootErrors.length?' Error: '+window.__stepsBootErrors[0]:'');var r=document.getElementById('boot-reload');if(r)r.hidden=false;},8000);
   </script>
-  <link rel="preload" as="style" href="../apps-shell.css?v=33" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="../apps-shell.css?v=33" /></noscript>
-  <link rel="preload" as="style" href="styles.css?v=33" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="styles.css?v=33" /></noscript>
+  <link rel="preload" as="style" href="../apps-shell.css?v=34" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="../apps-shell.css?v=34" /></noscript>
+  <link rel="preload" as="style" href="styles.css?v=34" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="styles.css?v=34" /></noscript>
 </head>
 <body>
   <div id="boot-fallback" role="status"><h1>Steps</h1><p id="boot-msg">Loading steps\u2026</p><button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button></div>
-  <!-- build: step-target-v33 -->
+  <!-- build: step-target-v34 -->
   <div class="app">
     <header class="app-header">
       <div class="header-row">
@@ -210,7 +210,7 @@
   <script defer src="../apps-backup.js"></script>
   <script defer src="../apps-photo-picker.js"></script>
   <script defer src="calc.js?v=7"></script>
-  <script defer src="app.js?v=33"></script>
-  <script defer src="../apps-shell.js?v=33"></script>
+  <script defer src="app.js?v=34"></script>
+  <script defer src="../apps-shell.js?v=34"></script>
 </body>
 </html>

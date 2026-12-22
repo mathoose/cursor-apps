@@ -506,13 +506,13 @@
     var phrase = targetPhrase(after);
     if (after.status === "ahead" || after.status === "done" || story.remainPace === 0) {
       var aheadRange = remainRange(story);
-      return { kicker: "✓ set", pace: "0", line: (aheadRange ? aheadRange + " · " : "") + "→ " + phrase };
+      return { kicker: "✓ steps needed / day", pace: "0", line: (aheadRange ? aheadRange + " · " : "") + "→ " + phrase };
     }
     if (story.remainPace == null) {
       return { kicker: "short", pace: "", line: "All logged · under " + phrase };
     }
     return {
-      kicker: "need / day",
+      kicker: "steps needed / day",
       pace: formatSteps(story.remainPace),
       line: remainRange(story) + " → " + phrase,
     };
@@ -520,8 +520,9 @@
 
   function dayResult(story) {
     if (story.blank || story.steps == null) return "";
-    if (!(story.goal > 0)) return formatSteps(story.steps);
-    return (story.steps >= story.goal ? "🏆 " : "😢 ") + formatSteps(story.steps);
+    var total = formatSteps(story.steps) + '<span class="story-unit">steps</span>';
+    if (!(story.goal > 0)) return total;
+    return (story.steps >= story.goal ? "🏆 " : "😢 ") + total;
   }
 
   function dayVersus(story) {
@@ -746,7 +747,7 @@
     var story = C.storyFor(activeInput(), editingISO, read.steps);
     var copy = storyCopy(story);
     renderGauge(story.steps, story.goal);
-    els.storyResult.textContent = dayResult(story);
+    els.storyResult.innerHTML = dayResult(story);
     els.dayDialog.classList.toggle("met", !!story.met);
     els.storyVersus.textContent = dayVersus(story);
     els.storyKicker.textContent = copy.kicker;

@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-21",
+   "title": "Steps v34: steps needed + steps by day total",
+   "project": "step-target",
+   "tags": [
+    "app",
+    "step-target"
+   ],
+   "status": "v34",
+   "summary": "Day popup now labels the pace steps needed / day and puts steps next to that day's total.",
+   "link": "https://mathoose.github.io/cursor-apps/step-target/",
+   "icon": "\ud83d\udc63"
+  },
+  {
+   "date": "2026-12-21",
    "title": "Honeymoon Directory v12: Dec 21 sync, Basuku added",
    "project": "honeymoon-directory",
    "tags": [

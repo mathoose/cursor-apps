@@ -953,3 +953,6 @@ dialog.story-dialog.met::backdrop { background: #1b8f3c; }
 .stat-tall{grid-row:span 2;display:flex;flex-direction:column;justify-content:center}
 .stat-tall dd{font-size:1.375rem}
 @media(max-width:360px){.stat-tall dd{font-size:1.125rem}}
+
+/* v34 popup labels: steps next to day total, steps needed kicker */
+.story-result .story-unit{font-size:.38em;font-weight:800;letter-spacing:0;margin-left:.22em;vertical-align:.08em}
