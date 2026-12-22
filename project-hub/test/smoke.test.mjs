@@ -3,7 +3,7 @@ const html=fs.readFileSync(new URL('../index.html',import.meta.url),'utf8');
 const feed=JSON.parse(fs.readFileSync(new URL('../feed.json',import.meta.url),'utf8'));
 assert(!html.includes('text-overflow:ellipsis'),'no ellipsis truncation');
 assert(html.includes('flex-wrap:nowrap;overflow-x:auto'),'filters one scroll row');
-assert(html.includes('v7 · Dec 17, 2026'));
+assert(html.includes('v8 · Dec 22, 2026'));
 const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const els={}; const mk=()=>({innerHTML:'',textContent:'',value:'',querySelectorAll:()=>[],focus(){},setSelectionRange(){}});
 const sandbox={console,location:{hash:''},localStorage:{getItem:k=>k==='cursor-apps-launcher-meta-v1'?JSON.stringify({lastExportedAt:new Date().toISOString()}):null},

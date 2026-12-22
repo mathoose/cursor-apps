@@ -19,7 +19,7 @@
 <link rel="apple-touch-icon" href="app-icon.png" />
 ```
 
-5. Add an entry to **`apps.json`** (name + subtitle for the label under the icon).
+5. Add an entry to **`apps.json`** (name + subtitle for the label under the icon). Seat the new app in **`hive/building.json`** in the same pull request.
 6. In `index.html` `<head>`, include the shared back button to the launcher:
 
 ```html

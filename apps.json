@@ -168,10 +168,19 @@
    },
    "mathoose-modeler": {
     "storageKey": "mathoose-modeler-v1"
+   },
+   "hive": {
+    "storageKey": "hive-v1"
    }
   }
  },
  "apps": [
+  {
+   "id": "hive",
+   "name": "Hive",
+   "subtitle": "Rooms, notes, and desk",
+   "storageKey": "hive-v1"
+  },
   {
    "id": "project-hub",
    "name": "Project Hub",
