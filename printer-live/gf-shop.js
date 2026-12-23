@@ -40,6 +40,8 @@
   var builtShell = false;
   var plateBins = [];
   var plateAdd = { grid_x: 2, grid_y: 3, height_mm: 42, divX: 0, divY: 0 };
+  var previewView = { yaw: -0.6, pitch: 0.62, name: "iso" };
+  var previewOrbit = null;
   var plateCollapsed = { size: false, height: false, divider: false };
   function setPlateCollapsed(group, collapsed) {
     plateCollapsed[group] = !!collapsed;
@@ -284,7 +286,8 @@
       '<p class="gf-sub" id="gf-plate-hint"></p>' +
       '<div class="gf-builder-grid">' +
       '<div class="gf-cell gf-cell-preview" data-zone="1-preview"><div class="gf-cell-label"><span>1 · Preview</span></div>' +
-      '<div class="gf-binwin"><div class="gf-binwin-view" id="gf-bin-outline" role="img" aria-label="Rough outline of the bin being set up"></div>' +
+      '<div class="gf-binwin"><div class="gf-binwin-view" id="gf-bin-outline" role="img" aria-label="Bin preview. Drag to orbit." title="Drag to orbit"></div>' +
+      '<div class="gf-view-row" role="group" aria-label="Preview view">' + [["iso","Iso"],["top","Top"],["front","Front"],["side","Side"]].map(function(v){return '<button type="button" data-act="preview-view" data-view="'+v[0]+'" aria-pressed="'+(v[0]==="iso")+'">'+v[1]+'</button>';}).join("") + '<span>drag to orbit</span></div>' +
       '<div class="gf-binwin-copy"><b id="gf-binwin-title">2×3 · 42mm</b><span id="gf-binwin-sub"></span><span id="gf-binwin-pockets"></span></div></div></div>' +
       '<div class="gf-cell" data-plate-group="size" data-zone="2-lxw"><div class="gf-cell-label"><span>2 · L × W</span><b id="gf-plate-size-label">2×3</b></div>' +
       '<div class="gf-plate-body"><div class="gf-chips gf-size-chips" aria-label="Bin size">' + [[1,1],[3,3],[5,5]].map(function(z){return '<button type="button" data-act="plate-size" data-x="'+z[0]+'" data-y="'+z[1]+'">'+z[0]+'×'+z[1]+'</button>';}).join("") + '</div>' +
@@ -943,32 +946,58 @@
 
   /* Rough bin outline at the top of the plate builder (v13, larger square v14):
      isometric-ish SVG of the bin being set up, dividers included. */
+  /* Orbitable bin preview (v16): true proportions at a FIXED scale
+     (a 6-cell bin fills the window), so 2x4 vs 2x5 vs 2x6 visibly differ
+     instead of all being stretched to the same outline. Drag to orbit;
+     Iso/Top/Front/Side presets. Cell gridlines show the 42mm pitch. */
   function binOutlineSvg() {
-    var gx = plateAdd.grid_x, gy = plateAdd.grid_y;
-    var tw = Math.min(92, 34 + gx * 13);          /* top-face width */
-    var dx = Math.min(38, 10 + gy * 7), dy = dx * 0.52;  /* depth offset */
-    var wh = Math.max(14, Math.min(46, plateAdd.height_mm * 0.55)); /* wall height */
-    var x0 = (140 - tw - dx) / 2, yTop = (140 - dy - wh) / 2; /* centered in square window */
-    var A = [x0, yTop + dy], B = [x0 + tw, yTop + dy], C = [x0 + tw + dx, yTop], D = [x0 + dx, yTop];
-    var A2 = [A[0], A[1] + wh], B2 = [B[0], B[1] + wh], C2 = [C[0], C[1] + wh];
-    function pt(p) { return Math.round(p[0] * 10) / 10 + "," + Math.round(p[1] * 10) / 10; }
-    function poly(pts, fill) { return '<polygon points="' + pts.map(pt).join(" ") + '" fill="' + fill + '" stroke="#7fd8ef" stroke-width="1.4" stroke-linejoin="round"/>'; }
-    var inner = 6;
-    var iA = [A[0] + inner, A[1] - inner * 0.4], iB = [B[0] - inner * 0.4, B[1] - inner * 0.4],
-        iC = [C[0] - inner, C[1] + inner * 0.4], iD = [D[0] + inner * 0.4, D[1] + inner * 0.4];
-    var lines = "";
-    var i, t, p1, p2;
-    for (i = 1; i <= plateAdd.divX; i++) { t = i / (plateAdd.divX + 1);
-      p1 = [iA[0] + (iD[0] - iA[0]) * t, iA[1] + (iD[1] - iA[1]) * t];
-      p2 = [iB[0] + (iC[0] - iB[0]) * t, iB[1] + (iC[1] - iB[1]) * t];
-      lines += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="#bfe9f7" stroke-width="2"/>'; }
-    for (i = 1; i <= plateAdd.divY; i++) { t = i / (plateAdd.divY + 1);
-      p1 = [iA[0] + (iB[0] - iA[0]) * t, iA[1] + (iB[1] - iA[1]) * t];
-      p2 = [iD[0] + (iC[0] - iD[0]) * t, iD[1] + (iC[1] - iD[1]) * t];
-      lines += '<line x1="' + p1[0].toFixed(1) + '" y1="' + p1[1].toFixed(1) + '" x2="' + p2[0].toFixed(1) + '" y2="' + p2[1].toFixed(1) + '" stroke="#bfe9f7" stroke-width="2"/>'; }
-    return '<svg viewBox="0 0 140 140" aria-hidden="true">' +
-      poly([B, C, C2, B2], "#1d4a7d") + poly([A, B, B2, A2], "#245a94") +
-      poly([A, B, C, D], "#2f6fb4") + poly([iA, iB, iC, iD], "#173d63") + lines + "</svg>";
+    var W = L.outerMm(plateAdd.grid_x), D = L.outerMm(plateAdd.grid_y), H = plateAdd.height_mm;
+    var wall = 1.2, yaw = previewView.yaw, pitch = previewView.pitch;
+    var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    function proj(x, y, z) { /* x across, y depth, z up, all mm, centered */
+      var rx = x * cy - y * sy, ry = x * sy + y * cy;
+      return [rx, ry * sp - z * cp, ry * cp + z * sp];
+    }
+    /* fixed scale: fit a 6x6x56 reference, never rescale per bin */
+    var ref = [];
+    [[-126,-126,0],[126,-126,0],[126,126,0],[-126,126,0],[-126,-126,56],[126,-126,56],[126,126,56],[-126,126,56]].forEach(function(c){ ref.push(proj(c[0],c[1],c[2])); });
+    var rxs = ref.map(function(q){return q[0];}), rys = ref.map(function(q){return q[1];});
+    var scale = Math.min(128 / (Math.max.apply(null,rxs)-Math.min.apply(null,rxs)), 128 / (Math.max.apply(null,rys)-Math.min.apply(null,rys)));
+    function P(x,y,z){ var q=proj(x-W/2,y-D/2,z-H/2); return [70+q[0]*scale, 70+q[1]*scale, q[2]]; }
+    function pt(q){ return q[0].toFixed(1)+","+q[1].toFixed(1); }
+    var faces = [];
+    function face(pts, fill, extra){ var d=0; pts.forEach(function(q){d+=q[2];}); faces.push({d:d/pts.length, s:'<polygon points="'+pts.map(pt).join(" ")+'" fill="'+fill+'" stroke="#7fd8ef" stroke-width="1.2" stroke-linejoin="round"'+(extra||"")+'/>'}); }
+    function line(a,b,stroke,w){ var d=(a[2]+b[2])/2; faces.push({d:d+0.01, s:'<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'}); }
+    /* outer walls + floor */
+    face([P(0,0,0),P(W,0,0),P(W,D,0),P(0,D,0)], "#173d63");
+    face([P(0,0,0),P(W,0,0),P(W,0,H),P(0,0,H)], "#245a94");
+    face([P(W,0,0),P(W,D,0),P(W,D,H),P(W,0,H)], "#1d4a7d");
+    face([P(W,D,0),P(0,D,0),P(0,D,H),P(W,D,H)], "#2a639e");
+    face([P(0,D,0),P(0,0,0),P(0,0,H),P(0,D,H)], "#20507f");
+    /* inner cavity: floor + inner walls down from rim */
+    var iw = wall, ih = Math.max(2, H - 2);
+    face([P(iw,iw,2),P(W-iw,iw,2),P(W-iw,D-iw,2),P(iw,D-iw,2)], "#122f4f");
+    face([P(iw,iw,H),P(W-iw,iw,H),P(W-iw,iw,2),P(iw,iw,2)], "#1a4268");
+    face([P(W-iw,iw,H),P(W-iw,D-iw,H),P(W-iw,D-iw,2),P(W-iw,iw,2)], "#163a5e");
+    face([P(W-iw,D-iw,H),P(iw,D-iw,H),P(iw,D-iw,2),P(W-iw,D-iw,2)], "#1e4a73");
+    face([P(iw,D-iw,H),P(iw,iw,H),P(iw,iw,2),P(iw,D-iw,2)], "#1a4268");
+    /* rim */
+    face([P(0,0,H),P(W,0,H),P(W-iw,iw,H),P(iw,iw,H)], "#3d84c4");
+    face([P(W,0,H),P(W,D,H),P(W-iw,D-iw,H),P(W-iw,iw,H)], "#3576b2");
+    face([P(W,D,H),P(0,D,H),P(iw,D-iw,H),P(W-iw,D-iw,H)], "#3d84c4");
+    face([P(0,D,H),P(0,0,H),P(iw,iw,H),P(iw,D-iw,H)], "#3576b2");
+    /* dividers as walls */
+    var i, t;
+    for (i=1;i<=plateAdd.divX;i++){ t=iw+(W-2*iw)*i/(plateAdd.divX+1);
+      face([P(t,iw,2),P(t,D-iw,2),P(t,D-iw,H),P(t,iw,H)], "#bfe9f7", ' fill-opacity="0.85"'); }
+    for (i=1;i<=plateAdd.divY;i++){ t=iw+(D-2*iw)*i/(plateAdd.divY+1);
+      face([P(iw,t,2),P(W-iw,t,2),P(W-iw,t,H),P(iw,t,H)], "#9fd4ee", ' fill-opacity="0.85"'); }
+    /* 42mm cell gridlines on the rim plane: count = cells, proves size */
+    for (i=1;i<plateAdd.grid_x;i++) line(P(i*42-0.25,0,H),P(i*42-0.25,D,H),"rgba(191,233,247,.55)",1);
+    for (i=1;i<plateAdd.grid_y;i++) line(P(0,i*42-0.25,H),P(W,i*42-0.25,H),"rgba(191,233,247,.55)",1);
+    faces.sort(function(a,b){return a.d-b.d;});
+    return '<svg viewBox="0 0 140 140" aria-hidden="true" data-preview-yaw="'+yaw.toFixed(3)+'" data-preview-pitch="'+pitch.toFixed(3)+'">' +
+      faces.map(function(f){return f.s;}).join("") + "</svg>";
   }
   /* Pocket size across/along: inner span (outer - 2 walls) minus divider
      thickness, split evenly. Wall/divider 1.2mm, matching bin params. */
@@ -1347,6 +1376,11 @@
     else if (act === "plate-hchip") { plateAdd.height_mm = Number(t.getAttribute("data-mm")); syncPlateAdd(); setPlateCollapsed("height", true); }
     else if (act === "plate-div") { var dm = t.getAttribute("data-mode"); plateAdd.divX = (dm === "across" || dm === "cross") ? 1 : 0; plateAdd.divY = (dm === "along" || dm === "cross") ? 1 : 0; syncPlateAdd(); setPlateCollapsed("divider", true); }
     else if (act === "plate-divstep") { var dk = t.getAttribute("data-axis") === "y" ? "divY" : "divX"; plateAdd[dk] = Math.max(0, Math.min(9, plateAdd[dk] + Number(t.getAttribute("data-dir")))); syncPlateAdd(); }
+    else if (act === "preview-view") { var pv = t.getAttribute("data-view");
+      var presets = { iso: [-0.6, 0.62], top: [0, 1.52], front: [0, 0.08], side: [Math.PI/2, 0.08] };
+      if (presets[pv]) { previewView.yaw = presets[pv][0]; previewView.pitch = presets[pv][1]; previewView.name = pv;
+        document.querySelectorAll("[data-act='preview-view']").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-view")===pv ? "true" : "false"); });
+        paintBinOutline(); } }
     else if (act === "plate-arrange") arrangePlate();
     else if (act === "plate-delete") { if (editId) { plateUndo = plateBins; plateBins = plateBins.filter(function (b) { return b.id !== editId; }); editId = null; clearArmed = false; savePlate(); paintPlate(); syncPlateAdd(); flash("Selection deleted. Undo is under the plate."); } }
     else if (act === "plate-clear") { if (!plateBins.length) return; if (!clearArmed) { clearArmed = true; syncPlateAdd(); flash("Tap Clear plate again to remove all " + plateBins.length + " bins."); return; } plateUndo = plateBins; plateBins = []; editId = null; clearArmed = false; savePlate(); paintPlate(); syncPlateAdd(); flash("Plate cleared. Undo is under the plate."); }
@@ -1714,6 +1748,9 @@
     };
   }
   function onPointerDown(e) {
+    var pvEl = e.target.closest && e.target.closest("#gf-bin-outline");
+    if (pvEl && e.button !== 2) { e.preventDefault(); previewOrbit = { x: e.clientX, y: e.clientY, yaw: previewView.yaw, pitch: previewView.pitch };
+      try { pvEl.setPointerCapture(e.pointerId); } catch (err) {} return; }
     var binEl = e.target.closest && e.target.closest("[data-plate-bin]");
     if (binEl && e.button !== 2) {
       var svg = document.getElementById("gf-plate");
@@ -1749,6 +1786,11 @@
     drag = { axis: h.getAttribute("data-axis"), i: Number(h.getAttribute("data-i")) };
   }
   function onPointerMove(e) {
+    if (previewOrbit) { previewView.yaw = previewOrbit.yaw + (e.clientX - previewOrbit.x) * 0.014;
+      previewView.pitch = Math.max(0.03, Math.min(1.54, previewOrbit.pitch + (e.clientY - previewOrbit.y) * 0.01));
+      previewView.name = "orbit";
+      document.querySelectorAll("[data-act='preview-view']").forEach(function(b){ b.setAttribute("aria-pressed","false"); });
+      paintBinOutline(); return; }
     if (platePointer && !platePointer.held) {
       var dist = Math.hypot(e.clientX - platePointer.px, e.clientY - platePointer.py);
       if (dist > 10) {
@@ -1802,6 +1844,7 @@
     }
     drag = null;
     orbit = null;
+    previewOrbit = null;
   }
 
   function loadThree() {

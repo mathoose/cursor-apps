@@ -2500,3 +2500,11 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
 .gf-desc{margin-top:4px;font-size:.68rem;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
 @media(max-width:360px){.gf-cell .gf-scale-row button{font-size:.66rem}.gf-cell-preview .gf-binwin-copy b{font-size:.8rem}.gf-lw-row{grid-template-columns:minmax(0,1fr) 28px 20px 28px}.gf-lw-row button{width:28px}}
 @media(min-width:900px){.gf-builder-grid{grid-template-columns:repeat(4,1fr)}.gf-plate-preview{max-width:720px}}
+
+/* v16 orbitable bin preview */
+#gf-bin-outline{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#gf-bin-outline:active{cursor:grabbing}
+.gf-view-row{display:flex;gap:3px;align-items:center;margin-top:3px}
+.gf-view-row button{flex:1;min-height:26px;padding:2px 0;font-size:.66rem;font-weight:700;border:1px solid rgba(62,240,255,.35);border-radius:4px;background:#0d1620;color:#bfe9f7}
+.gf-view-row button[aria-pressed="true"]{background:#3ef0ff;color:#04222b}
+.gf-view-row span{font-size:.58rem;color:#7fa8b8;white-space:nowrap}

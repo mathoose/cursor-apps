@@ -2,6 +2,18 @@
   "updated": "2026-12-23",
   "entries": [
     {
+      "id": "mathoose-modeler-v16-20261223",
+      "date": "2026-12-23",
+      "title": "Mathoose Modeler v16 \u2014 orbitable true-proportion preview",
+      "body": "Bin preview no longer stretches every size to the same outline (2x4/2x5/2x6 looked identical): fixed scale against a 6-cell reference with 42mm cell gridlines, so width/length/height read true. Drag the preview to orbit; Iso/Top/Front/Side preset buttons. Dividers render as walls inside the cavity.",
+      "tags": [
+        "app",
+        "3d-print"
+      ],
+      "app": "mathoose-modeler",
+      "version": "16"
+    },
+    {
       "id": "habit-v176-20261223",
       "date": "2026-12-23",
       "title": "Habit Journal v176 \u2014 Move preserves layout, islands",
