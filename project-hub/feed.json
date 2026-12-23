@@ -2,6 +2,17 @@
   "updated": "2026-12-23",
   "entries": [
     {
+      "id": "habit-v176-20261223",
+      "date": "2026-12-23",
+      "title": "Habit Journal v176 \u2014 Move preserves layout, islands",
+      "body": "Entering Move keeps exact visible layout (no repack); empty dotted cells are drop targets; drag item to empty slot to island it out with category outline, drop on item to swap, press-hold group moves whole group incl. islands; today only, Reset restores.",
+      "tags": [
+        "app"
+      ],
+      "app": "habit-journal",
+      "version": "176"
+    },
+    {
       "id": "habit-journal",
       "date": "2026-12-23",
       "title": "Habit Journal v175 \u2014 Move uses visible items only",

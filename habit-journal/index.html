@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v175 -->
+  <!-- build: habit-journal-v176 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3586,7 +3586,10 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
 #panelToday .today-grid.bubbles.moving{outline:1px dashed rgba(255,211,77,.65);outline-offset:2px;background-image:linear-gradient(90deg,rgba(127,127,127,.28) 1px,transparent 1px);background-size:var(--pitch-x) 100%}
 #panelToday .today-grid.bubbles.moving .daily-strip-tile,#panelToday .today-grid.bubbles.moving .daily-cat-head{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #panelToday .today-grid.bubbles.moving .grid-cat-bubble.piece-moving{cursor:grabbing}
-/* v174 Move item/category; v175 Move geometry = visible items only */
+/* v174 Move item/category; v175 visible-only; v176 Move preserves layout, islands + empty drop cells */
+#panelToday .today-grid.bubbles.moving .move-empty-cell{position:absolute;border:1.5px dotted rgba(255,211,77,.45);border-radius:8px;box-sizing:border-box;pointer-events:none}
+#panelToday .grid-cat-bubble.island-bubble{z-index:3}
+#panelToday .grid-cat-bubble.island-bubble .daily-cat-head{display:none}
 #panelToday .today-grid.bubbles.moving .grid-tile-pos.item-moving{z-index:9;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
 #panelToday .today-grid.bubbles.moving .grid-tile-pos.item-moving .daily-strip-tile{outline:3px solid #ffd34d;outline-offset:1px}
 #panelToday .today-grid.bubbles.moving .grid-cat-bubble.cat-hold-armed{outline:3px solid #ffd34d;outline-offset:2px;z-index:8}
@@ -4914,7 +4917,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v175 · Dec 23, 2026";
+  let habitJournalVersionText = "v176 · Dec 23, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9850,7 +9853,8 @@ main{padding-bottom:110px!important}
           y: Math.floor((ev.clientY - pitches.gr.top) / pitches.pitchY)
         };
       }
-      const origin = cellOf(e);
+      const origin = tile ? { x: parseInt(tile.getAttribute("data-dx"),10), y: parseInt(tile.getAttribute("data-dy"),10) } : cellOf(e);
+      if (!isFinite(origin.x) || !isFinite(origin.y)) { const oc = cellOf(e); origin.x = oc.x; origin.y = oc.y; }
       function onMove(ev) {
         ev.preventDefault();
         const now = cellOf(ev);
@@ -9858,6 +9862,10 @@ main{padding-bottom:110px!important}
           dx = now.x - origin.x; dy = now.y - origin.y;
           valid = !dx && !dy ? true : polyCatMoveValid(items, cat, dx, dy, pitches.n);
           bubble.style.transform = "translate(" + (dx * pitches.pitchX) + "px," + (dy * pitches.pitchY) + "px)";
+        grid.querySelectorAll('.island-bubble[data-grid-cat]').forEach(function(ib){
+          if (String(ib.getAttribute("data-grid-cat")).toLowerCase() === cat)
+            ib.style.transform = bubble.style.transform;
+        });
           bubble.classList.toggle("piece-bad", !valid);
         } else {
           gx = Math.max(0, Math.min(pitches.n - 1, now.x));
@@ -9960,17 +9968,20 @@ main{padding-bottom:110px!important}
         if (badge && badge.parentNode) badge.remove();
         bubble.classList.remove("piece-moving", "piece-bad", "cat-hold-armed");
         bubble.style.transform = "";
+        grid.querySelectorAll(".island-bubble").forEach(function(ib){ ib.style.transform = ""; });
         if (tilePos) { tilePos.classList.remove("item-moving"); tilePos.style.transform = ""; }
       }
       // --- individual item drag (default) ---
       const tilePos = tile ? tile.closest(".grid-tile-pos") : null;
       const dragId = tile ? tile.getAttribute("data-habit-card") : null;
-      let targetId = null;
+      let targetId = null, dropCell = null;
       function itemMove(ev) {
         const now = cellOf(ev);
+        dropCell = now;
         const occ = items.filter(function (i) { return i.x === now.x && i.y === now.y && i.id !== dragId; })[0];
-        targetId = occ && occ.cat === cat ? occ.id : null;
-        valid = !!targetId || (now.x === origin.x && now.y === origin.y);
+        targetId = occ ? occ.id : null;
+        // v176: any in-bounds empty cell is a valid island drop; occupied = swap
+        valid = now.x >= 0 && now.x < pitches.n && now.y >= 0;
         if (!ghost.parentNode) grid.appendChild(ghost);
         ghost.style.left = (now.x * pitches.pitchX) + "px";
         ghost.style.top = (now.y * pitches.pitchY) + "px";
@@ -9982,19 +9993,18 @@ main{padding-bottom:110px!important}
       }
       function itemUp(ev) {
         const moved = Math.hypot(ev.clientX - startX, ev.clientY - startY) >= 4;
+        const cell = dropCell, tgt = targetId, ok = valid;
         cleanup();
-        if (!moved || !targetId || targetId === dragId) {
-          if (moved && !targetId) toast("Drop it on another item in this category — items stay in their category");
-          return;
+        if (!moved || !ok || !cell) return;
+        if (cell.x === origin.x && cell.y === origin.y) return;
+        if (tgt && tgt !== dragId) {
+          // swap positions today only; both island, categories unchanged
+          setDayIsland(dragId, cell.x, cell.y);
+          setDayIsland(tgt, origin.x, origin.y);
+        } else {
+          // island out to the empty slot; group stays locked in place
+          setDayIsland(dragId, cell.x, cell.y);
         }
-        // current displayed order of this category, swap the two, today only
-        const order = items.filter(function (i) { return i.cat === cat; })
-          .sort(function (a, b) { return a.y - b.y || a.x - b.x; })
-          .map(function (i) { return i.id; });
-        const a = order.indexOf(dragId), b = order.indexOf(targetId);
-        if (a < 0 || b < 0) return;
-        order[a] = targetId; order[b] = dragId;
-        setDayItemOrder(cat, order);
         save(); renderTodayLike();
       }
       // --- whole category: press-and-hold header/fence only ---
@@ -10003,6 +10013,10 @@ main{padding-bottom:110px!important}
         dx = now.x - origin.x; dy = now.y - origin.y;
         valid = !dx && !dy ? true : polyCatMoveValid(items, cat, dx, dy, pitches.n);
         bubble.style.transform = "translate(" + (dx * pitches.pitchX) + "px," + (dy * pitches.pitchY) + "px)";
+        grid.querySelectorAll('.island-bubble[data-grid-cat]').forEach(function(ib){
+          if (String(ib.getAttribute("data-grid-cat")).toLowerCase() === cat)
+            ib.style.transform = bubble.style.transform;
+        });
         bubble.classList.toggle("piece-bad", !valid);
       }
       function catUp(ev) {
@@ -10011,6 +10025,11 @@ main{padding-bottom:110px!important}
         if (!valid) { toast("That spot is taken — the block stays put"); return; }
         const cur = getDayMove(cat);
         setDayMove(cat, cur.dx + dx, cur.dy + dy);
+        // v176: the group's islands travel with the whole group
+        const isl = getDayIslands();
+        items.filter(function(i){ return i.cat === cat && isl[i.id]; }).forEach(function(i){
+          setDayIsland(i.id, isl[i.id].x + dx, isl[i.id].y + dy);
+        });
         save(); renderTodayLike();
       }
       function onMove(ev) {
@@ -10095,6 +10114,7 @@ main{padding-bottom:110px!important}
         const moves = pruneDayMoves();
         delete moves[todayDateKey()];
         delete pruneDayItemOrder()[todayDateKey()];
+        delete pruneDayIslands()[todayDateKey()];
         save(); renderTodayLike(); toast("Today's moves reset");
       };
     });
@@ -10197,7 +10217,7 @@ main{padding-bottom:110px!important}
   let todayArrangeMode = false;
   let todayMoveMode = false;
   function sanitizeTodayLayout(raw) {
-    const out = { order: [], widths: {}, collapsed: {}, tiles: {}, habitOrder: {}, dayMoves: {}, dayItemOrder: {}, catLabelsHidden: !!(raw && raw.catLabelsHidden), packV123: !!(raw && raw.packV123), packV126: !!(raw && raw.packV126), packSig: raw && typeof raw.packSig === "string" ? raw.packSig.slice(0, 4000) : "" };
+    const out = { order: [], widths: {}, collapsed: {}, tiles: {}, habitOrder: {}, dayMoves: {}, dayItemOrder: {}, dayIslands: {}, catLabelsHidden: !!(raw && raw.catLabelsHidden), packV123: !!(raw && raw.packV123), packV126: !!(raw && raw.packV126), packSig: raw && typeof raw.packSig === "string" ? raw.packSig.slice(0, 4000) : "" };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
     if (Array.isArray(raw.order)) raw.order.forEach(function (id) {
       const s = String(id || "").toLowerCase();
@@ -10246,6 +10266,20 @@ main{padding-bottom:110px!important}
             kept[String(id).toLowerCase()] = day[id].map(String).filter(function(x,i,a){return x&&a.indexOf(x)===i;}).slice(0,200);
         });
         if (Object.keys(kept).length) out.dayItemOrder[date] = kept;
+      });
+    // v176: per-day island positions { "YYYY-MM-DD": { habitId: {x,y} } }
+    if (raw.dayIslands && typeof raw.dayIslands === "object" && !Array.isArray(raw.dayIslands))
+      Object.keys(raw.dayIslands).slice(0, 4).forEach(function (date) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+        const day = raw.dayIslands[date];
+        if (!day || typeof day !== "object" || Array.isArray(day)) return;
+        const kept = {};
+        Object.keys(day).slice(0, 200).forEach(function (id) {
+          const m = day[id];
+          if (m && isFinite(m.x) && isFinite(m.y) && m.x >= 0 && m.x <= 20 && m.y >= 0 && m.y <= 200)
+            kept[String(id)] = { x: Math.round(m.x), y: Math.round(m.y) };
+        });
+        if (Object.keys(kept).length) out.dayIslands[date] = kept;
       });
     if (raw.tiles && typeof raw.tiles === "object" && !Array.isArray(raw.tiles)) Object.keys(raw.tiles).forEach(function (id) {
       const t = raw.tiles[id];
@@ -10300,10 +10334,26 @@ main{padding-bottom:110px!important}
     if (!all[today]) all[today] = {};
     all[today][String(catId).toLowerCase()] = ids.slice();
   }
+  function pruneDayIslands() {
+    const lay = todayLayout();
+    if (!lay.dayIslands || typeof lay.dayIslands !== "object" || Array.isArray(lay.dayIslands)) lay.dayIslands = {};
+    const today = todayDateKey();
+    Object.keys(lay.dayIslands).forEach(function (k) { if (k !== today) delete lay.dayIslands[k]; });
+    return lay.dayIslands;
+  }
+  function getDayIslands() { return pruneDayIslands()[todayDateKey()] || {}; }
+  function setDayIsland(id, x, y) {
+    const all = pruneDayIslands(), today = todayDateKey();
+    if (!all[today]) all[today] = {};
+    if (x == null) delete all[today][String(id)];
+    else all[today][String(id)] = { x: Math.round(x), y: Math.round(y) };
+    if (!Object.keys(all[today]).length) delete all[today];
+  }
   function hasDayMoves() {
     const day = pruneDayMoves()[todayDateKey()];
     const items = pruneDayItemOrder()[todayDateKey()];
-    return !!((day && Object.keys(day).length) || (items && Object.keys(items).length));
+    const islands = pruneDayIslands()[todayDateKey()];
+    return !!((day && Object.keys(day).length) || (items && Object.keys(items).length) || (islands && Object.keys(islands).length));
   }
   function dayOffsetValid(cells, baseX, baseY, off, occupied, n) {
     return (cells || []).every(function (c) {
@@ -10587,7 +10637,7 @@ main{padding-bottom:110px!important}
     const total=habits.filter(function(h){return !isNaDay(h,parts.y,parts.m,parts.d);}).length;
     const cells=shape.outlineCells||shape.cells.map(function(c){return {x:c.x,y:c.y};});
     const head=shape.headCell||shape.cells.filter(function(c){return c.y===0;}).sort(function(a,b){return a.x-b.x;})[0]||shape.cells[0]||{x:0,y:0};
-    let html='<div class="daily-cat-bubble grid-cat-bubble" data-grid-cat="'+escapeHtml(cat.id)+
+    let html='<div class="daily-cat-bubble grid-cat-bubble'+(shape.island?' island-bubble':'')+'"'+(shape.island?' data-island="1"':'')+' data-grid-cat="'+escapeHtml(cat.id)+
       '" data-cat-section="'+escapeHtml(cat.id)+'" data-cat-bubble="1" data-cat-variant="'+cst.variant+
       '" data-cat-accent="'+cst.accent+'" data-bubble-cols="'+shape.cols+'" data-bubble-rows="'+shape.rows+'" data-bubble-x="'+shape.x+
       '" data-bubble-y="'+shape.y+'"'+(shape.cells.length?'':' data-cat-empty="1"')+' data-cat-border="'+(cst.border||"solid")+'" data-cat-bg="'+(cst.bg||"solid")+
@@ -10804,7 +10854,7 @@ main{padding-bottom:110px!important}
       return getTodayHabitsForCategory(cat.id).length;
     }));
     let gridHtml = '<div class="today-arrange-bar">' +
-      (todayMoveMode ? '<span class="arrange-hint">' + (viewingToday ? "Drag an item to swap it in its category · hold a category label to move the whole block — today only" : "Move is for today — jump to today to drag blocks") + '</span>' +
+      (todayMoveMode ? '<span class="arrange-hint">' + (viewingToday ? "Drag an item to any empty dotted slot (it islands out) or onto an item to swap · hold a category label to move the whole group — today only" : "Move is for today — jump to today to drag blocks") + '</span>' +
         (hasDayMoves() ? '<button type="button" data-today-move-reset="1">Reset today</button>' : "") : "") +
       (todayArrangeMode ? '<span class="arrange-hint">' + (todayArrangeScope === "categories" ? "Drag a category — it moves as one piece" : "Drag a tile to a touching empty square · edge sets width") + '</span>' +
         '<button type="button" class="arrange-scope-btn" data-arrange-scope="within" aria-pressed="' + (todayArrangeScope === "within") + '">Within category</button>' +
@@ -10815,7 +10865,7 @@ main{padding-bottom:110px!important}
       '" title="Show or hide category labels">Categories</button>' +
       '<button type="button" data-today-move="1" class="' + (todayMoveMode ? "arrange-on" : "") +
       '" aria-pressed="' + (todayMoveMode ? "true" : "false") +
-      '" title="Drag items for today; press-hold a category to move its block">Move</button>' +
+      '" title="Drag items to empty slots for today; press-hold a category to move its group">Move</button>' +
       '<button type="button" data-today-arrange="1" class="' + (todayArrangeMode ? "arrange-on" : "") +
       '" aria-pressed="' + (todayArrangeMode ? "true" : "false") + '">⇅ ' + (todayArrangeMode ? "Done" : "Arrange") + "</button></div>";
     const openCats=[], collapsedCats=[];
@@ -10828,27 +10878,13 @@ main{padding-bottom:110px!important}
     if (openCats.length && openCats.every(function(cat){
       return cat.habits.every(function(h){ return !(todayLayout().tiles || {})[h.id]; });
     })) { seedBubbleTiles(openCats); save(); }
-    // v175 Move: geometry from VISIBLE items only — hidden-for-today
-    // items reserve no slots, fences pack compactly around visible
-    // squares, drag/swap/drop targets are the visible set. Stored
-    // footprint/order/category untouched; leaving Move restores v141.
-    let items;
-    if (todayMoveMode && viewingToday && openCats.length) {
-      const visCats = openCats.map(function(cat){
-        const vis = orderedCatHabits(cat).filter(function(hb){ return !isTodayDismissed(hb.id); });
-        return { cat: cat, vis: vis };
-      }).filter(function(v){ return v.vis.length; });
-      const packed = polyPack(visCats.map(function(v){ return {
-        cols: Math.min(todayCatCols(v.cat.id, v.vis.length), v.vis.length),
-        ids: v.vis.map(function(hb){ return hb.id; }) }; }), squaresAcross());
-      items = [];
-      visCats.forEach(function(v){ v.vis.forEach(function(hb){
-        if (packed[hb.id]) items.push({ id: hb.id, cat: String(v.cat.id).toLowerCase(),
-          habit: hb, x: packed[hb.id].x, y: packed[hb.id].y }); }); });
-    } else {
-      items = openCats.length ? ensurePolyCoords(openCats) : [];
-      if (items.changed) save();
-    }
+    // v176 Move PRESERVES the exact visible layout: same coordinates/
+    // shapes as normal Today (contracted, hidden reserve no slots).
+    // NO repack into rows on entering Move. Empty cells stay empty
+    // drop targets; moved items island out (dayIslands, today only);
+    // other groups are locked and never reflow.
+    const items = openCats.length ? ensurePolyCoords(openCats) : [];
+    if (items.changed) save();
     const byCat={};
     items.forEach(function(it){ (byCat[it.cat]=byCat[it.cat]||[]).push(it); });
     // v141: build bubbles first so grid height follows the CONTRACTED
@@ -10856,6 +10892,11 @@ main{padding-bottom:110px!important}
     // Arrange mode shows the full footprint incl. blank hidden cells.
     let maxY=0, bubblesHtml="";
     const occupiedCells={};
+    const dayIslands = viewingToday && !todayArrangeMode ? getDayIslands() : {};
+    Object.keys(dayIslands).forEach(function(id){
+      occupiedCells[dayIslands[id].x+","+dayIslands[id].y]=1;
+      if (dayIslands[id].y+1>maxY) maxY=dayIslands[id].y+1;
+    });
     openCats.forEach(function(cat){
       const key=String(cat.id).toLowerCase();
       const mine=byCat[key]||[];
@@ -10896,6 +10937,14 @@ main{padding-bottom:110px!important}
       }
       // v169: today's Move offset shifts the contracted shape as one
       // piece; Arrange / other days show the permanent footprint.
+      // v176: islanded items leave the fence; remaining fence redraws
+      // around remaining items in place (group locked, no reflow).
+      const islandCells = shape.cells.filter(function(c){ return dayIslands[c.habit.id]; });
+      if (islandCells.length) {
+        shape.cells = shape.cells.filter(function(c){ return !dayIslands[c.habit.id]; });
+        shape.outlineCells = shape.cells.map(function(c){ return {x:c.x,y:c.y}; });
+        if (shape.cells.length) shape.headCell = shape.cells.slice().sort(function(a,b){return a.y-b.y||a.x-b.x;})[0];
+      }
       const outlineCells = shape.outlineCells || shape.cells.map(function(c){return {x:c.x,y:c.y};});
       const desiredOff = (viewingToday && !todayArrangeMode) ? getDayMove(cat.id) : { dx: 0, dy: 0 };
       const off = resolveDayOffset(outlineCells, bb.x0, bb.y0, desiredOff, occupiedCells, squaresAcross());
@@ -10903,11 +10952,25 @@ main{padding-bottom:110px!important}
       outlineCells.forEach(function(c){ occupiedCells[(shape.x + c.x) + "," + (shape.y + c.y)] = 1; });
       if (shape.y + shape.rows > maxY) maxY = shape.y + shape.rows;
       const cst=catStyles[key]||{accent:categoryAccentColor(cat.id),variant:0,border:"solid",width:2,bg:"solid",opacity:0.12};
-      bubblesHtml += catGridBubbleHtml(cat, parts, viewingToday, cst, shape);
+      if (shape.cells.length) bubblesHtml += catGridBubbleHtml(cat, parts, viewingToday, cst, shape);
+      islandCells.forEach(function(c){
+        const pos = dayIslands[c.habit.id];
+        bubblesHtml += catGridBubbleHtml(cat, parts, viewingToday, cst, {
+          island: true, x: pos.x, y: pos.y, cols: 1, rows: 1,
+          cells: [{ habit: c.habit, x: 0, y: 0, gx: pos.x, gy: pos.y }],
+          outlineCells: [{x:0,y:0}], headCell: {x:0,y:0}, allHabits: [c.habit] });
+      });
     });
+    let emptyCellsHtml = "";
+    const gridRows = (todayMoveMode && viewingToday) ? maxY + 1 : maxY;
+    if (todayMoveMode && viewingToday) {
+      for (let ey = 0; ey < gridRows; ey++) for (let ex = 0; ex < squaresAcross(); ex++)
+        if (!occupiedCells[ex+","+ey])
+          emptyCellsHtml += '<div class="move-empty-cell" data-empty-cell="'+ex+','+ey+'" style="left:calc('+ex+'*var(--pitch-x) + 4px);top:calc('+ey+'*var(--pitch-y) + 4px);width:calc(var(--pitch-x) - 8px);height:calc(var(--pitch-y) - 8px)"></div>';
+    }
     gridHtml += '<div class="today-grid bubbles' + (todayArrangeMode ? " arranging" : "") + (todayMoveMode ? " moving" : "") +
-      '" data-arrange-scope="' + todayArrangeScope + '" style="height:calc(' + maxY + '*var(--pitch-y))">' +
-      bubblesHtml + "</div>";
+      '" data-arrange-scope="' + todayArrangeScope + '" style="height:calc(' + gridRows + '*var(--pitch-y))">' +
+      emptyCellsHtml + bubblesHtml + "</div>";
     collapsedCats.forEach(function(cat){
       if (viewingToday && !todayArrangeMode && cat.habits.every(function(h){return isTodayDismissed(h.id);})) return;
       const accent=(catStyles[String(cat.id).toLowerCase()]||{}).accent||categoryAccentColor(cat.id);

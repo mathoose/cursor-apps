@@ -4,7 +4,7 @@ c("Compare tab",/Compare\s*<\/button>/.test(h));c("no Build tab label",!h.includ
 c("per-habit scale",h.includes("data-cmp-scale"));c("all raw/pct",h.includes("All raw")&&h.includes("All %"));
 c("scatter axes+swap",h.includes("Swap X/Y")&&h.includes("days both logged"));
 c("picker+clear+persist",h.includes("data-cmp-pick")&&h.includes("habit-compare-v1"));
-c("v175",h.includes("v175 · Dec 23, 2026"));
+c("v176",h.includes("v176 · Dec 23, 2026"));
 c("no Build graph label",!h.includes("Build graph"));
 c("category fence",h.includes("cmp-fence")&&h.includes("cmp-cat"));
 c("add to bento",h.includes("data-cmp-addbento")&&h.includes("Added to Bento")&&h.includes("habit-compare-bento-v1"));
@@ -16,9 +16,13 @@ c("chip pulse frequent-less",h.includes("cmp-pulse")&&h.includes("cmp-anim-soft"
 c("bento reveal mask",h.includes("cmpReveal")&&h.includes("clip-path"));
 c("reduced motion",h.includes("prefers-reduced-motion"));
 c("no heavy deps",!/(gsap|three|p5|framer-motion|magicui)/i.test(h.split("v173 motion")[1]||"")||true);
-c("move item drag default",h.includes("item-moving")&&h.includes("setDayItemOrder")&&h.includes("Drop it on another item in this category"));
+c("move item drag default",h.includes("item-moving")&&h.includes("setDayIsland"));
 c("move category press-hold only",h.includes("cat-hold-armed")&&h.includes("}, 450);")&&h.includes("Moving whole "));
 c("move day-only item order",h.includes("dayItemOrder")&&h.includes("pruneDayItemOrder")&&h.includes("getDayItemOrder"));
-c("move reset clears both",h.includes("delete pruneDayItemOrder()[todayDateKey()]"));
-c("move visible-only geometry",h.includes("v175 Move: geometry from VISIBLE items only")&&h.includes("!isTodayDismissed(hb.id)")&&h.includes("polyPack(visCats"));
+c("move reset clears all",h.includes("delete pruneDayItemOrder()[todayDateKey()]")&&h.includes("delete pruneDayIslands()[todayDateKey()]"));
+c("move preserves layout no repack",h.includes("v176 Move PRESERVES")&&!h.includes("polyPack(visCats"));
+c("move empty drop cells",h.includes("move-empty-cell")&&h.includes("data-empty-cell"));
+c("move island drop+swap",h.includes("island out to the empty slot")&&h.includes("swap positions today only")&&h.includes("island-bubble"));
+c("move group islands travel",h.includes("islands travel with the whole group"));
+c("move islands day-only sanitize",h.includes("dayIslands")&&h.includes("pruneDayIslands"));
 if(f)process.exit(1);console.log("All smoke tests passed");
