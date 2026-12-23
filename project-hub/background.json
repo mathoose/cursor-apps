@@ -1,12 +1,12 @@
 {
-  "checked": "2026-12-21T21:12:00-05:00",
+  "checked": "2026-12-22T21:09:00-05:00",
   "weeklyLimit": {
-    "usedPct": 52.1,
+    "usedPct": 53.8,
     "resetsAt": "2026-12-25T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 15–Dec 22)",
-  "routineSharePct": 9,
-  "chatSharePct": 91,
+  "period": "last 7 days (Dec 16–Dec 23)",
+  "routineSharePct": 7,
+  "chatSharePct": 93,
   "routines": [
     {
       "name": "Daily Acme grocery price snapshot",
@@ -49,8 +49,8 @@
       "bot": "Chief of Staff",
       "runsPerWeek": null,
       "status": "active",
-      "sharePct": 4,
-      "shareLabel": "4%",
+      "sharePct": 5,
+      "shareLabel": "5%",
       "what": "When a printer finishes, marks it done on the hub and stages the next backlog print"
     },
     {
@@ -138,14 +138,14 @@
   "chatByBot": [
     {
       "bot": "Chief of Staff",
-      "shareLabel": "57%"
+      "shareLabel": "54%"
     },
     {
       "bot": "Modeler #1",
-      "shareLabel": "12%"
+      "shareLabel": "14%"
     },
     {
-      "bot": "3d researcher",
+      "bot": "Modeler #2",
       "shareLabel": "5%"
     },
     {
@@ -153,31 +153,27 @@
       "shareLabel": "5%"
     },
     {
-      "bot": "Modeler #2",
-      "shareLabel": "4%"
-    },
-    {
       "bot": "Recap Bot - Daily",
       "shareLabel": "4%"
     },
     {
+      "bot": "3d researcher",
+      "shareLabel": "3%"
+    },
+    {
       "bot": "Animator",
-      "shareLabel": "2%"
+      "shareLabel": "3%"
     },
     {
       "bot": "Process Optimizer",
-      "shareLabel": "2%"
-    },
-    {
-      "bot": "Product Research",
-      "shareLabel": "1%"
+      "shareLabel": "3%"
     },
     {
       "bot": "Apps Agent",
       "shareLabel": "1%"
     },
     {
-      "bot": "Print Idea Bot",
+      "bot": "Product Research",
       "shareLabel": "1%"
     },
     {
