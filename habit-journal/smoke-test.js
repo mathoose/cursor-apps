@@ -4,5 +4,10 @@ c("Compare tab",/Compare\s*<\/button>/.test(h));c("no Build tab label",!h.includ
 c("per-habit scale",h.includes("data-cmp-scale"));c("all raw/pct",h.includes("All raw")&&h.includes("All %"));
 c("scatter axes+swap",h.includes("Swap X/Y")&&h.includes("days both logged"));
 c("picker+clear+persist",h.includes("data-cmp-pick")&&h.includes("habit-compare-v1"));
-c("v171",h.includes("v171"));
+c("v172",h.includes("v172 · Dec 22, 2026"));
+c("no Build graph label",!h.includes("Build graph"));
+c("category fence",h.includes("cmp-fence")&&h.includes("cmp-cat"));
+c("add to bento",h.includes("data-cmp-addbento")&&h.includes("Added to Bento")&&h.includes("habit-compare-bento-v1"));
+c("bento card remove/open",h.includes("data-cmp-remove")&&h.includes("data-cmp-open"));
+c("footer clearance",h.includes("padding-bottom:110px"));
 if(f)process.exit(1);console.log("All smoke tests passed");
