@@ -1,19 +1,29 @@
 {
  "updated": "2026-12-22",
  "entries": [
- {
-  "date": "2026-12-22",
-  "title": "Hive v4: Notes room board \u2014 4 columns, side-scroll rooms",
-  "project": "hive",
-  "tags": [
-   "app",
-   "hive"
-  ],
-  "status": "v4",
-  "summary": "Notes page now opens with a room board about 15% of the page tall: it side-scrolls through the rooms with 4 columns visible, each column scrolls up and down on its own, and every project is a clear icon button (same SVG icons as Rooms, Mathoose Modeler included) with an open-note count badge. Tapping a project targets the note compose below and highlights it; tapping again goes back to a general note. The compose select stays in sync both ways, and Rooms' Note button highlights the project on the board.",
-  "link": "https://mathoose.github.io/cursor-apps/hive/",
-  "icon": "svg:hive"
- },
+  {
+   "date": "2026-12-22",
+   "title": "Habit Journal v171: Compare tab (scatter/bars/stacked, raw/%)",
+   "project": "habit-journal",
+   "tags": [
+    "app"
+   ],
+   "status": "v171",
+   "summary": "Build tab becomes Compare: quick multi-pick chips, scatter X/Y per day, grouped/stacked bars, stacked area, lines, per-habit raw or % of max."
+  },
+  {
+   "date": "2026-12-22",
+   "title": "Hive v4: Notes room board \u2014 4 columns, side-scroll rooms",
+   "project": "hive",
+   "tags": [
+    "app",
+    "hive"
+   ],
+   "status": "v4",
+   "summary": "Notes page now opens with a room board about 15% of the page tall: it side-scrolls through the rooms with 4 columns visible, each column scrolls up and down on its own, and every project is a clear icon button (same SVG icons as Rooms, Mathoose Modeler included) with an open-note count badge. Tapping a project targets the note compose below and highlights it; tapping again goes back to a general note. The compose select stays in sync both ways, and Rooms' Note button highlights the project on the board.",
+   "link": "https://mathoose.github.io/cursor-apps/hive/",
+   "icon": "svg:hive"
+  },
   {
    "date": "2026-12-22",
    "title": "Hive v3 + Launcher v98: collapsible Rooms, latest revision first",
@@ -53,20 +63,20 @@
    "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
    "icon": "svg:habit-journal"
   },
- {
-  "date": "2026-12-22",
-  "title": "Mathoose Modeler v15: annotated plate-builder layout",
-  "project": "mathoose-modeler",
-  "tags": [
-   "app",
-   "3d-print",
-   "mathoose-modeler"
-  ],
-  "status": "v15",
-  "summary": "Plate builder follows the annotated layout: 1 bin preview top-left, 2 L\u00d7W adjustments top-right (1\u00d71/3\u00d73/5\u00d75, Smaller/Larger, Length and Width steppers), 3 dividers bottom-left with pocket sizes, 4 height bottom-right, 5 plate preview full-width at the bottom. Preview copy (size, outer mm, pockets) now stacks on separate lines instead of running together, and every control is sized to its half-width cell so nothing overlaps at phone widths.",
-  "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/drawer.html#build",
-  "icon": "svg:mathoose-modeler"
- },
+  {
+   "date": "2026-12-22",
+   "title": "Mathoose Modeler v15: annotated plate-builder layout",
+   "project": "mathoose-modeler",
+   "tags": [
+    "app",
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v15",
+   "summary": "Plate builder follows the annotated layout: 1 bin preview top-left, 2 L\u00d7W adjustments top-right (1\u00d71/3\u00d73/5\u00d75, Smaller/Larger, Length and Width steppers), 3 dividers bottom-left with pocket sizes, 4 height bottom-right, 5 plate preview full-width at the bottom. Preview copy (size, outer mm, pockets) now stacks on separate lines instead of running together, and every control is sized to its half-width cell so nothing overlaps at phone widths.",
+   "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/drawer.html#build",
+   "icon": "svg:mathoose-modeler"
+  },
   {
    "date": "2026-12-22",
    "title": "Habit Journal v169: Move blocks in today's shape",
@@ -89,7 +99,7 @@
     "habit-journal"
    ],
    "status": "v168",
-   "summary": "Streak logic: a reported 0 now counts as a no, not a yes — Drinks reported 0 most days no longer builds a fire streak, and 4 zero days then 1 in office is a 1-day streak. Applies to tile fire/ice, current and best streak, last-yes and the Habits list; a 0 still counts as logged for logged %, counts and averages.",
+   "summary": "Streak logic: a reported 0 now counts as a no, not a yes \u2014 Drinks reported 0 most days no longer builds a fire streak, and 4 zero days then 1 in office is a 1-day streak. Applies to tile fire/ice, current and best streak, last-yes and the Habits list; a 0 still counts as logged for logged %, counts and averages.",
    "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
    "icon": "svg:habit-journal"
   },
@@ -116,13 +126,13 @@
     "hive-report"
    ],
    "status": "report",
-   "summary": "Hive is on the home screen with rooms, archive, notes, and a Desk. The home screen still opens on the grid, and Rooms groups apps under the Hive room names. Needs you: nothing. Footer: Hive v1 · Dec 22, 2026 · Launcher v97 · Dec 22, 2026 · Project Hub v8 · Dec 22, 2026. PR #538.",
+   "summary": "Hive is on the home screen with rooms, archive, notes, and a Desk. The home screen still opens on the grid, and Rooms groups apps under the Hive room names. Needs you: nothing. Footer: Hive v1 \u00b7 Dec 22, 2026 \u00b7 Launcher v97 \u00b7 Dec 22, 2026 \u00b7 Project Hub v8 \u00b7 Dec 22, 2026. PR #538.",
    "link": "https://mathoose.github.io/cursor-apps/hive/",
    "icon": "svg:hive",
    "kind": "hive-report",
    "changed": "Hive is on the home screen with rooms, archive, notes, and a Desk. The home screen still opens on the grid, and Rooms groups apps under the Hive room names.",
    "needsYou": "",
-   "footer": "Hive v1 · Dec 22, 2026 · Launcher v97 · Dec 22, 2026 · Project Hub v8 · Dec 22, 2026",
+   "footer": "Hive v1 \u00b7 Dec 22, 2026 \u00b7 Launcher v97 \u00b7 Dec 22, 2026 \u00b7 Project Hub v8 \u00b7 Dec 22, 2026",
    "pr": 538,
    "noteIds": []
   },
