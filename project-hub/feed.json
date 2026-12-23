@@ -1,6 +1,20 @@
 {
  "updated": "2026-12-22",
  "entries": [
+ {
+  "date": "2026-12-22",
+  "title": "Mathoose Modeler v15: annotated plate-builder layout",
+  "project": "mathoose-modeler",
+  "tags": [
+   "app",
+   "3d-print",
+   "mathoose-modeler"
+  ],
+  "status": "v15",
+  "summary": "Plate builder follows the annotated layout: 1 bin preview top-left, 2 L\u00d7W adjustments top-right (1\u00d71/3\u00d73/5\u00d75, Smaller/Larger, Length and Width steppers), 3 dividers bottom-left with pocket sizes, 4 height bottom-right, 5 plate preview full-width at the bottom. Preview copy (size, outer mm, pockets) now stacks on separate lines instead of running together, and every control is sized to its half-width cell so nothing overlaps at phone widths.",
+  "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/drawer.html#build",
+  "icon": "svg:mathoose-modeler"
+ },
   {
    "date": "2026-12-22",
    "title": "Habit Journal v169: Move blocks in today's shape",

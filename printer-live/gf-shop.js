@@ -276,24 +276,32 @@
   }
 
   function renderBuild() {
+    /* Annotated layout (v15): 1 preview top-left, 2 LxW top-right,
+       3 dividers bottom-left, 4 height bottom-right, 5 plate preview bottom. */
     document.getElementById("gf-build").innerHTML =
       '<section class="gf-block" id="gf-plate-block">' +
       '<div class="gf-block-head"><h2>Build plate</h2><button type="button" data-act="plate-3mf">3MF</button></div>' +
       '<p class="gf-sub" id="gf-plate-hint"></p>' +
+      '<div class="gf-builder-grid">' +
+      '<div class="gf-cell gf-cell-preview" data-zone="1-preview"><div class="gf-cell-label"><span>1 · Preview</span></div>' +
       '<div class="gf-binwin"><div class="gf-binwin-view" id="gf-bin-outline" role="img" aria-label="Rough outline of the bin being set up"></div>' +
-      '<div class="gf-binwin-copy"><b id="gf-binwin-title">2×3 · 42mm</b><span id="gf-binwin-sub"></span><span id="gf-binwin-pockets"></span></div></div>' +
-      '<div class="gf-plate-group" data-plate-group="size"><button type="button" class="gf-plate-label gf-plate-toggle" data-act="plate-toggle" data-group="size" aria-expanded="true"><span>1 · Size</span><b id="gf-plate-size-label">2×3</b><span class="gf-chev" aria-hidden="true">▾</span></button>' +
+      '<div class="gf-binwin-copy"><b id="gf-binwin-title">2×3 · 42mm</b><span id="gf-binwin-sub"></span><span id="gf-binwin-pockets"></span></div></div></div>' +
+      '<div class="gf-cell" data-plate-group="size" data-zone="2-lxw"><div class="gf-cell-label"><span>2 · L × W</span><b id="gf-plate-size-label">2×3</b></div>' +
       '<div class="gf-plate-body"><div class="gf-chips gf-size-chips" aria-label="Bin size">' + [[1,1],[3,3],[5,5]].map(function(z){return '<button type="button" data-act="plate-size" data-x="'+z[0]+'" data-y="'+z[1]+'">'+z[0]+'×'+z[1]+'</button>';}).join("") + '</div>' +
       '<div class="gf-scale-row"><button type="button" data-act="plate-scale" data-dir="-1" aria-label="Make bin smaller">− Smaller</button><button type="button" data-act="plate-scale" data-dir="1" aria-label="Make bin larger">+ Larger</button></div>' +
-      '<div class="gf-step gf-plate-lw"><span>Length × Width</span><button type="button" data-act="plate-grid" data-axis="x" data-dir="-1" aria-label="Shorter bin">−</button><b id="gf-plate-l">2</b><button type="button" data-act="plate-grid" data-axis="x" data-dir="1" aria-label="Longer bin">+</button><span class="gf-x">×</span><button type="button" data-act="plate-grid" data-axis="y" data-dir="-1" aria-label="Narrower bin">−</button><b id="gf-plate-w">3</b><button type="button" data-act="plate-grid" data-axis="y" data-dir="1" aria-label="Wider bin">+</button></div></div></div>' +
-      '<div class="gf-plate-group" data-plate-group="height"><button type="button" class="gf-plate-label gf-plate-toggle" data-act="plate-toggle" data-group="height" aria-expanded="true"><span>2 · Height</span><b id="gf-plate-hu">42mm · 6u</b><span class="gf-chev" aria-hidden="true">▾</span></button>' +
-      '<div class="gf-plate-body"><div class="gf-h-row" aria-label="Height presets and stepper">' + [21,28,35,42,56].map(function(mm){return '<button type="button" data-act="plate-hchip" data-mm="'+mm+'">'+mm+'<small>'+(mm/7)+'u</small></button>';}).join("") +
-      '<button type="button" data-act="plate-h" data-dir="-7" aria-label="Shorter height">−</button><input id="gf-plate-h" type="number" inputmode="decimal" min="14" step="1" value="42" aria-label="Bin height mm"><button type="button" data-act="plate-h" data-dir="7" aria-label="Taller height">+</button></div></div></div>' +
-      '<div class="gf-plate-group" data-plate-group="divider"><button type="button" class="gf-plate-label gf-plate-toggle" data-act="plate-toggle" data-group="divider" aria-expanded="true"><span>3 · Divider</span><b id="gf-plate-div-label">none</b><span class="gf-chev" aria-hidden="true">▾</span></button>' +
+      '<div class="gf-lw-row"><span>Length</span><button type="button" data-act="plate-grid" data-axis="x" data-dir="-1" aria-label="Shorter bin">−</button><b id="gf-plate-l">2</b><button type="button" data-act="plate-grid" data-axis="x" data-dir="1" aria-label="Longer bin">+</button></div>' +
+      '<div class="gf-lw-row"><span>Width</span><button type="button" data-act="plate-grid" data-axis="y" data-dir="-1" aria-label="Narrower bin">−</button><b id="gf-plate-w">3</b><button type="button" data-act="plate-grid" data-axis="y" data-dir="1" aria-label="Wider bin">+</button></div></div></div>' +
+      '<div class="gf-cell" data-plate-group="divider" data-zone="3-dividers"><div class="gf-cell-label"><span>3 · Dividers</span><b id="gf-plate-div-label">none</b></div>' +
       '<div class="gf-plate-body"><div class="gf-chips gf-div-presets" aria-label="Divider option">' + [["none","No divider"],["across","1 across"],["along","1 along"],["cross","Cross"]].map(function(z){return '<button type="button" data-act="plate-div" data-mode="'+z[0]+'">'+z[1]+'</button>';}).join("") + '</div>' +
-      '<div class="gf-pair gf-div-counts"><div class="gf-step"><span>Across</span><button type="button" data-act="plate-divstep" data-axis="x" data-dir="-1" aria-label="Fewer dividers across">−</button><b id="gf-plate-dx">0</b><button type="button" data-act="plate-divstep" data-axis="x" data-dir="1" aria-label="More dividers across">+</button></div>' +
-      '<div class="gf-step"><span>Along</span><button type="button" data-act="plate-divstep" data-axis="y" data-dir="-1" aria-label="Fewer dividers along">−</button><b id="gf-plate-dy">0</b><button type="button" data-act="plate-divstep" data-axis="y" data-dir="1" aria-label="More dividers along">+</button></div></div><p class="gf-pocket-size" id="gf-pocket-size"></p></div></div>' +
+      '<div class="gf-lw-row"><span>Across</span><button type="button" data-act="plate-divstep" data-axis="x" data-dir="-1" aria-label="Fewer dividers across">−</button><b id="gf-plate-dx">0</b><button type="button" data-act="plate-divstep" data-axis="x" data-dir="1" aria-label="More dividers across">+</button></div>' +
+      '<div class="gf-lw-row"><span>Along</span><button type="button" data-act="plate-divstep" data-axis="y" data-dir="-1" aria-label="Fewer dividers along">−</button><b id="gf-plate-dy">0</b><button type="button" data-act="plate-divstep" data-axis="y" data-dir="1" aria-label="More dividers along">+</button></div>' +
+      '<p class="gf-pocket-size" id="gf-pocket-size"></p></div></div>' +
+      '<div class="gf-cell" data-plate-group="height" data-zone="4-height"><div class="gf-cell-label"><span>4 · Height</span><b id="gf-plate-hu">42mm · 6u</b></div>' +
+      '<div class="gf-plate-body"><div class="gf-h-presets" aria-label="Height presets">' + [21,28,35,42,56].map(function(mm){return '<button type="button" data-act="plate-hchip" data-mm="'+mm+'">'+mm+'<small>'+(mm/7)+'u</small></button>';}).join("") + '</div>' +
+      '<div class="gf-h-step"><button type="button" data-act="plate-h" data-dir="-7" aria-label="Shorter height">−</button><input id="gf-plate-h" type="number" inputmode="decimal" min="14" step="1" value="42" aria-label="Bin height mm"><span class="gf-mm">mm</span><button type="button" data-act="plate-h" data-dir="7" aria-label="Taller height">+</button></div></div></div>' +
+      '</div>' +
       '<button type="button" class="gf-add gf-plate-add" id="gf-plate-add-btn" data-act="plate-add">+ Add 2×3 · 42mm to plate</button>' +
+      '<div class="gf-plate-preview" data-zone="5-plate-preview"><div class="gf-cell-label"><span>5 · Plate preview</span></div>' +
       '<div class="gf-plate-wrap"><svg id="gf-plate" role="img" aria-label="Printer build plate"></svg></div>' +
       '<div class="gf-desc" id="gf-plate-desc" aria-label="Plate description"></div>' +
       '<div class="gf-rowacts gf-plate-acts"><button type="button" data-act="plate-arrange">Auto-arrange</button><button type="button" data-act="plate-copy">Copy description</button>' +
@@ -301,7 +309,7 @@
       '<button type="button" class="gf-danger" id="gf-plate-clear" data-act="plate-clear" disabled>Clear plate</button>' +
       '<button type="button" id="gf-plate-undo" data-act="plate-undo" hidden>Undo</button></div>' +
       '<p class="gf-sub">Tap a bin to select it, drag to arrange, press and hold to edit. Screenshot the description to send your modeler.</p>' +
-      '<p class="gf-sub" id="gf-plate-note"></p></section>' ;
+      '<p class="gf-sub" id="gf-plate-note"></p></div></section>' ;
     builtShell = true;
   }
 
