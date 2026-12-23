@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v172 -->
+  <!-- build: habit-journal-v173 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4552,7 +4552,7 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
 #panelToday .today-tile .cell,#panelBento .today-tile .cell{width:100%!important;height:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
 #panelToday .today-tile .cell .tile-star,#panelBento .today-tile .cell .tile-star{position:absolute!important}
 
-/* v172 compare fences + bento cards + footer clearance */
+/* v173 motion + v172 compare fences + bento cards + footer clearance */
 main{padding-bottom:110px!important}
 .panel-version-row{margin-bottom:6px}
 .cmp-wrap{padding:4px 2px}
@@ -4576,6 +4576,23 @@ main{padding-bottom:110px!important}
 .cmp-card-head{display:flex;align-items:center;gap:4px}
 .cmp-card-head h3{margin:0;font-size:.78rem;flex:1;cursor:pointer}
 .cmp-card-head button{background:none;border:1px solid #333a4d;color:#dbe4ff;border-radius:4px;width:24px;height:24px;cursor:pointer}
+
+/* v173 motion: GSAP/Motion patterns in vanilla CSS/WAAPI (no deps) */
+@keyframes cmpBlurIn{from{opacity:.25;filter:blur(6px);transform:scale(.985)}to{opacity:1;filter:blur(0);transform:scale(1)}}
+@keyframes cmpBarUp{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes cmpDotIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+@keyframes cmpPulse{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes cmpReveal{from{opacity:.3;clip-path:inset(0 0 92% 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+.cmp-chart{transform-origin:50% 60%}
+.cmp-chart.cmp-anim-plot{animation:cmpBlurIn .32s ease-out}
+.cmp-chart.cmp-anim-soft{animation:cmpBlurIn .18s ease-out}
+.cmp-chart rect{transform-box:fill-box;transform-origin:50% 100%;animation:cmpBarUp .3s ease-out both}
+.cmp-chart circle{transform-box:fill-box;transform-origin:center;animation:cmpDotIn .25s ease-out both}
+.cmp-chart polyline,.cmp-chart path{animation:cmpBlurIn .3s ease-out}
+.cmp-chip.cmp-pulse{animation:cmpPulse .22s ease-out}
+.cmp-add.cmp-pulse{animation:cmpPulse .3s ease-out}
+.cmp-card.cmp-reveal{animation:cmpReveal .35s ease-out}
+@media (prefers-reduced-motion: reduce){.cmp-chart,.cmp-chart rect,.cmp-chart circle,.cmp-chart polyline,.cmp-chart path,.cmp-chip.cmp-pulse,.cmp-add.cmp-pulse,.cmp-card.cmp-reveal{animation:none!important}}
 </style>
 </head>
 <body class="habit-journal">
@@ -4891,7 +4908,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v172 · Dec 22, 2026";
+  let habitJournalVersionText = "v173 · Dec 23, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -16540,7 +16557,7 @@ main{padding-bottom:110px!important}
 
 
 <script>
-/* v172 Compare: dense category fences, Add to Bento cards */
+/* v173 motion; v172 Compare: dense category fences, Add to Bento cards */
 (function(){
  var KEY="habit-compare-v1", BKEY="habit-compare-bento-v1";
  var COLORS=["#ff8a3d","#3ef0ff","#a78bfa","#2dd4a8","#f472b6","#fbbf24","#60a5fa","#fb7185","#a3e635","#e879f9"];
@@ -16565,7 +16582,7 @@ main{padding-bottom:110px!important}
    var mx=Math.max.apply(null,pts.map(function(p){return p.x}).concat([1])),my=Math.max.apply(null,pts.map(function(p){return p.y}).concat([1]));
    var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img">';
    for(var g=0;g<=4;g++){var y=T+ph-g/4*ph,x=L+g/4*pw;s+='<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#ffffff22"/><text x="'+(L-4)+'" y="'+(y+3)+'" fill="#aaa" font-size="10" text-anchor="end">'+Math.round(my*g/4)+'</text><text x="'+x+'" y="'+(H-B+14)+'" fill="#aaa" font-size="10" text-anchor="middle">'+Math.round(mx*g/4)+'</text>'}
-   pts.forEach(function(p){s+='<circle cx="'+(L+p.x/mx*pw)+'" cy="'+(T+ph-p.y/my*ph)+'" r="4" fill="'+COLORS[1]+'" fill-opacity=".75"><title>'+p.d+' · '+esc(name(sel[0]))+' '+p.xr+' · '+esc(name(sel[1]))+' '+p.yr+'</title></circle>'});
+   pts.forEach(function(p,pi){s+='<circle style="animation-delay:'+Math.min(90,pi*1.5)+'ms" cx="'+(L+p.x/mx*pw)+'" cy="'+(T+ph-p.y/my*ph)+'" r="4" fill="'+COLORS[1]+'" fill-opacity=".75"><title>'+p.d+' · '+esc(name(sel[0]))+' '+p.xr+' · '+esc(name(sel[1]))+' '+p.yr+'</title></circle>'});
    s+='<text x="'+(L+pw/2)+'" y="'+(H-4)+'" fill="#ddd" font-size="12" text-anchor="middle">'+esc(name(sel[0]))+(S[0].pct?' (% max)':'')+' →</text><text x="14" y="'+(T+ph/2)+'" fill="#ddd" font-size="12" text-anchor="middle" transform="rotate(-90 14 '+(T+ph/2)+')">'+esc(name(sel[1]))+(S[1].pct?' (% max)':'')+' →</text></svg>';
    return s+'<p style="font-size:.72rem;opacity:.75;margin:2px 0">'+pts.length+' days both logged'+(sel.length>2?' · scatter uses first two picked':'')+(compact?'':' <button data-cmp-swap>⇄ Swap X/Y</button>')+'</p>';
   }
@@ -16577,8 +16594,8 @@ main{padding-bottom:110px!important}
   var step=pw/ds.length;
   if(cfg.mode==="bars"||cfg.mode==="stackbars"){
    ds.forEach(function(d,i){var base=0;S.forEach(function(sr,j){var v=sr.vals[i]||0,h=v/maxY*ph;
-    if(cfg.mode==="stackbars"){s2+='<rect x="'+(L+i*step)+'" y="'+(T+ph-base-h)+'" width="'+Math.max(1,step-0.5)+'" height="'+h+'" fill="'+COLORS[j%10]+'"><title>'+d+' '+esc(name(sel[j]))+' '+(sr.raw[i]==null?"—":sr.raw[i])+'</title></rect>';base+=h}
-    else{var bw=Math.max(1,step/sel.length-0.5);s2+='<rect x="'+(L+i*step+j*bw)+'" y="'+(T+ph-h)+'" width="'+bw+'" height="'+h+'" fill="'+COLORS[j%10]+'"><title>'+d+' '+esc(name(sel[j]))+' '+(sr.raw[i]==null?"—":sr.raw[i])+'</title></rect>'}})});
+    if(cfg.mode==="stackbars"){s2+='<rect style="animation-delay:'+Math.min(90,i*1.2)+'ms" x="'+(L+i*step)+'" y="'+(T+ph-base-h)+'" width="'+Math.max(1,step-0.5)+'" height="'+h+'" fill="'+COLORS[j%10]+'"><title>'+d+' '+esc(name(sel[j]))+' '+(sr.raw[i]==null?"—":sr.raw[i])+'</title></rect>';base+=h}
+    else{var bw=Math.max(1,step/sel.length-0.5);s2+='<rect style="animation-delay:'+Math.min(90,i*1.2)+'ms" x="'+(L+i*step+j*bw)+'" y="'+(T+ph-h)+'" width="'+bw+'" height="'+h+'" fill="'+COLORS[j%10]+'"><title>'+d+' '+esc(name(sel[j]))+' '+(sr.raw[i]==null?"—":sr.raw[i])+'</title></rect>'}})});
   }else{
    var cum=ds.map(function(){return 0});
    S.forEach(function(sr,j){
@@ -16610,7 +16627,7 @@ main{padding-bottom:110px!important}
   var sel=prefs.sel.filter(function(id){return habits.some(function(h){return h.id===id})});
   function name(id){var h=habits.find(function(x){return x.id===id});return h?h.name:id}
   function catColor(cat){return (state.categoryColors&&state.categoryColors[String(cat).toLowerCase()])||CATC[String(cat).toLowerCase()]||"#94a3b8"}
-  function render(){
+  function render(anim,pulseId){
    var html='<div class="cmp-wrap"><div class="cmp-head"><h2>Compare</h2><span>'+sel.length+' picked</span><button data-cmp-clear>Clear</button><button data-cmp-addbento class="cmp-add">＋ Add to Bento</button></div>';
    html+='<div class="cmp-row">'+[["scatter","Scatter"],["bars","Bars"],["stackbars","Stacked bars"],["stackarea","Stacked area"],["lines","Lines"]].map(function(m){return '<button data-cmp-mode="'+m[0]+'" class="'+(prefs.mode===m[0]?'on':'')+'">'+m[1]+'</button>'}).join("")+'</div>';
    html+='<div class="cmp-row">'+[[30,"30D"],[90,"90D"],[-1,"YTD"],[365,"1Y"],[0,"All"]].map(function(r){return '<button data-cmp-range="'+r[0]+'" class="'+(prefs.range===r[0]?'on2':'')+'">'+r[1]+'</button>'}).join("")+'<button data-cmp-all="raw">All raw</button><button data-cmp-all="pct">All %</button></div>';
@@ -16625,19 +16642,20 @@ main{padding-bottom:110px!important}
    });
    html+='</div>';
    if(sel.length)html+='<div class="cmp-row cmp-legend">'+sel.map(function(id,i){return '<span style="border-color:'+COLORS[i%10]+'"><b style="color:'+COLORS[i%10]+'">■</b> '+esc(name(id))+' <button data-cmp-scale="'+esc(id)+'">'+(prefs.scale[id]==="pct"?"% max":"raw")+'</button></span>'}).join("")+'</div>';
-   html+=chart(state,{sel:sel,mode:prefs.mode,range:prefs.range,scale:prefs.scale},false)+footerHtml+'</div>';
+   html+='<div class="cmp-chart'+(anim?' cmp-anim-'+anim:'')+'">'+chart(state,{sel:sel,mode:prefs.mode,range:prefs.range,scale:prefs.scale},false)+'</div>'+footerHtml+'</div>';
    root.innerHTML=html;
-   root.querySelectorAll("[data-cmp-pick]").forEach(function(b){b.onclick=function(){var id=b.dataset.cmpPick,i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else sel.push(id);prefs.sel=sel;save();render()}});
-   root.querySelectorAll("[data-cmp-mode]").forEach(function(b){b.onclick=function(){prefs.mode=b.dataset.cmpMode;save();render()}});
-   root.querySelectorAll("[data-cmp-range]").forEach(function(b){b.onclick=function(){prefs.range=+b.dataset.cmpRange;save();render()}});
-   root.querySelectorAll("[data-cmp-scale]").forEach(function(b){b.onclick=function(){var id=b.dataset.cmpScale;prefs.scale[id]=prefs.scale[id]==="pct"?"raw":"pct";save();render()}});
-   root.querySelectorAll("[data-cmp-all]").forEach(function(b){b.onclick=function(){sel.forEach(function(id){prefs.scale[id]=b.dataset.cmpAll});save();render()}});
+   if(pulseId){var pc=root.querySelector('[data-cmp-pick="'+pulseId+'"]');if(pc)pc.classList.add('cmp-pulse')}
+   root.querySelectorAll("[data-cmp-pick]").forEach(function(b){b.onclick=function(){var id=b.dataset.cmpPick,i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else sel.push(id);prefs.sel=sel;save();render('soft',id)}});
+   root.querySelectorAll("[data-cmp-mode]").forEach(function(b){b.onclick=function(){prefs.mode=b.dataset.cmpMode;save();render('plot')}});
+   root.querySelectorAll("[data-cmp-range]").forEach(function(b){b.onclick=function(){prefs.range=+b.dataset.cmpRange;save();render('plot')}});
+   root.querySelectorAll("[data-cmp-scale]").forEach(function(b){b.onclick=function(){var id=b.dataset.cmpScale;prefs.scale[id]=prefs.scale[id]==="pct"?"raw":"pct";save();render('plot')}});
+   root.querySelectorAll("[data-cmp-all]").forEach(function(b){b.onclick=function(){sel.forEach(function(id){prefs.scale[id]=b.dataset.cmpAll});save();render('plot')}});
    var cl=root.querySelector("[data-cmp-clear]");if(cl)cl.onclick=function(){sel=[];prefs.sel=[];save();render()};
-   var sw=root.querySelector("[data-cmp-swap]");if(sw)sw.onclick=function(){var t=sel[0];sel[0]=sel[1];sel[1]=t;prefs.sel=sel;save();render()};
+   var sw=root.querySelector("[data-cmp-swap]");if(sw)sw.onclick=function(){var t=sel[0];sel[0]=sel[1];sel[1]=t;prefs.sel=sel;save();render('plot')};
    var ab=root.querySelector("[data-cmp-addbento]");if(ab)ab.onclick=function(){
     if(!sel.length){ab.textContent="Pick habits first";setTimeout(render,900);return}
     var cards=load(BKEY,[]);cards.push({id:"cmp"+Date.now(),sel:sel.slice(),mode:prefs.mode,range:prefs.range,scale:Object.assign({},prefs.scale)});
-    localStorage.setItem(BKEY,JSON.stringify(cards));ab.textContent="✓ Added to Bento";setTimeout(render,1200);
+    localStorage.setItem(BKEY,JSON.stringify(cards));ab.textContent="✓ Added to Bento";ab.classList.add('cmp-pulse');setTimeout(render,1200);
    };
   }
   render();
@@ -16650,11 +16668,11 @@ main{padding-bottom:110px!important}
   if(!cards.length)return;
   var st=stateLS();
   var div=document.createElement("div");div.id="cmpBentoCards";div.className="cmp-bento";
-  div.innerHTML=cards.map(function(cfg,i){
+  window.__cmpSeen=window.__cmpSeen||{};div.innerHTML=cards.map(function(cfg,i){
    return '<article class="cmp-card"><div class="cmp-card-head"><h3 data-cmp-open="'+i+'" title="Open in Compare">'+esc(title(st,cfg))+'</h3><button data-cmp-remove="'+i+'" aria-label="Remove compare card">×</button></div>'+chart(st,cfg,true)+'</article>';
   }).join("");
   var footer=panel.querySelector(".panel-version-row");
-  if(footer)panel.insertBefore(div,footer);else panel.appendChild(div);
+  if(footer)panel.insertBefore(div,footer);else panel.appendChild(div);cards.forEach(function(cfg){window.__cmpSeen[cfg.id]=1});
   div.querySelectorAll("[data-cmp-remove]").forEach(function(b){b.onclick=function(e){e.stopPropagation();var c=load(BKEY,[]);c.splice(+b.dataset.cmpRemove,1);localStorage.setItem(BKEY,JSON.stringify(c));paintBento()}});
   div.querySelectorAll("[data-cmp-open]").forEach(function(h){h.onclick=function(){var cfg=load(BKEY,[])[+h.dataset.cmpOpen];if(!cfg)return;
    localStorage.setItem(KEY,JSON.stringify({sel:cfg.sel,mode:cfg.mode,range:cfg.range,scale:cfg.scale}));

@@ -1,6 +1,17 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "entries": [
+    {
+      "id": "habit-v173-20261223",
+      "date": "2026-12-23",
+      "title": "Habit Journal v173 motion",
+      "body": "Compare groups as dense category fences with label inside, small dark chips; Add to Bento saves compare graph as live Bento card (remove, tap opens Compare); Build graph header removed; Export/version clear of tab bar.",
+      "tags": [
+        "app"
+      ],
+      "app": "habit-journal",
+      "version": "172"
+    },
     {
       "id": "habit-journal-v172-2026-12-22",
       "date": "2026-12-22",
