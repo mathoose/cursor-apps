@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-22",
+   "title": "Hive v2: latest-edit dates in Rooms",
+   "project": "hive",
+   "tags": [
+    "app",
+    "hive"
+   ],
+   "status": "v2",
+   "summary": "Rooms now shows each app's latest edit date (from versions.json) beside its name, and every room header shows the newest edit date among the apps visible in that room. Archived apps keep their date too; an app with no versions entry simply shows no date.",
+   "link": "https://mathoose.github.io/cursor-apps/hive/",
+   "icon": "svg:hive"
+  },
+  {
+   "date": "2026-12-22",
    "title": "Habit Journal v170: Months | Calendar | Weekdays year views",
    "project": "habit-journal",
    "tags": [

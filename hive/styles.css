@@ -84,6 +84,10 @@ button.primary {
   min-width: 0;
 }
 .muted { color: var(--muted); font-size: 0.72rem; }
+.edit-date { color: var(--muted); font-size: 0.72rem; white-space: nowrap; }
+.seat-title { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.seat-title a, .seat-title strong { min-width: 0; overflow-wrap: anywhere; }
+.seat-title .edit-date { margin-left: auto; }
 .seat, .note, .report {
   display: grid;
   grid-template-columns: 28px 1fr;

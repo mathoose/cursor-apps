@@ -6,6 +6,7 @@
   var names = {};
   var building = { rooms: [] };
   var feed = { entries: [] };
+  var versions = { apps: {} };
   var state = Store ? Store.readState() : { version: 1, rooms: [], notes: [], archived: [], tab: "rooms" };
 
   function $(id) { return document.getElementById(id); }
@@ -77,6 +78,38 @@
     save(state);
   }
 
+
+  function versionLabel(id) {
+    if (!versions || typeof versions !== "object") return "";
+    var apps = versions.apps && typeof versions.apps === "object" ? versions.apps : {};
+    var raw = apps[id] || versions[id] || "";
+    return typeof raw === "string" ? raw : "";
+  }
+
+  // "170 \u00b7 Dec 22, 2026" -> { label: "Dec 22, 2026", time: <ms> }
+  function editDate(id) {
+    var raw = versionLabel(id);
+    var parts = raw.split("\u00b7");
+    var label = (parts.length > 1 ? parts.slice(1).join("\u00b7") : raw).trim();
+    var time = label ? Date.parse(label) : NaN;
+    return { label: label, time: isNaN(time) ? null : time };
+  }
+
+  function latestEdit(ids) {
+    var best = null;
+    (ids || []).forEach(function (id) {
+      var d = editDate(id);
+      if (d.label && d.time != null && (!best || d.time > best.time)) best = d;
+    });
+    return best;
+  }
+
+  function editDateHtml(id) {
+    var d = editDate(id);
+    if (!d.label) return "";
+    return '<span class="edit-date" title="Latest edit">' + esc(d.label) + "</span>";
+  }
+
   function appName(id) {
     return names[id] || id;
   }
@@ -123,7 +156,10 @@
     rooms.forEach(function (room) {
       var seats = room.apps.filter(function (id) { return !archived[id]; });
       html += '<article class="room" data-room="' + esc(room.id) + '">';
-      html += '<div class="room-head"><h2>' + esc(room.name) + '</h2><span class="muted">' + seats.length + "</span></div>";
+      var roomLatest = latestEdit(seats);
+      html += '<div class="room-head"><h2>' + esc(room.name) + "</h2>" +
+        (roomLatest ? '<span class="edit-date" title="Latest edit in this room">latest ' + esc(roomLatest.label) + "</span>" : "") +
+        '<span class="muted">' + seats.length + "</span></div>";
       html += '<div class="room-actions">' +
         '<button type="button" data-act="room-up" data-room="' + esc(room.id) + '">Up</button>' +
         '<button type="button" data-act="room-down" data-room="' + esc(room.id) + '">Down</button>' +
@@ -133,7 +169,7 @@
       if (!seats.length) html += '<p class="muted">No apps in this room on this phone.</p>';
       seats.forEach(function (id) {
         html += '<div class="seat">' + svgIcon(id, appName(id)) +
-          '<div><a href="../' + esc(id) + '/">' + esc(appName(id)) + "</a>" +
+          '<div><div class="seat-title"><a href="../' + esc(id) + '/">' + esc(appName(id)) + "</a>" + editDateHtml(id) + "</div>" +
           '<div class="row-actions">' +
           '<select data-act="move-app" data-app="' + esc(id) + '" aria-label="Move ' + esc(appName(id)) + '">';
         rooms.forEach(function (opt) {
@@ -151,7 +187,7 @@
     if (!archivedIds.length) html += '<p class="muted">Archived apps leave the home screen on this phone.</p>';
     archivedIds.forEach(function (id) {
       html += '<div class="seat">' + svgIcon(id, appName(id)) +
-        '<div><strong>' + esc(appName(id)) + "</strong>" +
+        '<div><div class="seat-title"><strong>' + esc(appName(id)) + "</strong>" + editDateHtml(id) + "</div>" +
         '<div class="row-actions"><button type="button" data-act="restore-app" data-app="' + esc(id) + '">Put back</button></div></div></div>';
     });
     html += "</article>";
@@ -337,6 +373,7 @@
       loadJson("../apps.json?" + Date.now()).catch(function () { return { apps: [] }; }),
       loadJson("building.json?" + Date.now()).catch(function () { return { rooms: [] }; }),
       loadJson("../project-hub/feed.json?" + Date.now()).catch(function () { return { entries: [] }; }),
+      loadJson("../versions.json?" + Date.now()).catch(function () { return { apps: {} }; }),
     ]).then(function (parts) {
       var manifest = parts[0] && typeof parts[0] === "object" ? parts[0] : { apps: [] };
       catalog = Array.isArray(manifest.apps) ? manifest.apps.filter(function (app) { return app && app.id; }) : [];
@@ -348,6 +385,8 @@
       building = Store.cleanBuilding(parts[1]);
       feed = parts[2] && typeof parts[2] === "object" ? parts[2] : { entries: [] };
       if (!Array.isArray(feed.entries)) feed.entries = [];
+      versions = parts[3] && typeof parts[3] === "object" && !Array.isArray(parts[3]) ? parts[3] : { apps: {} };
+      if (!versions.apps || typeof versions.apps !== "object" || Array.isArray(versions.apps)) versions.apps = {};
       state = Store.readState();
       if (!state.rooms.length) state.rooms = Store.mergeLayout(building, [], catalogIds());
       var closed = Store.closeNotesFromFeed(state, feed);

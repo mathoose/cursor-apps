@@ -89,6 +89,32 @@ async function main() {
     assert.ok(doc.querySelector(".seat a"), "first seat rendered");
     assert.ok(doc.getElementById("boot-fallback").hidden);
 
+    // Latest-edit dates come from versions.json: every seat shows its date,
+    // and each room header shows the newest date among its visible seats.
+    var versions = JSON.parse(fs.readFileSync(path.join(ROOT, "versions.json"), "utf8"));
+    function dateOf(id) {
+      var raw = (versions.apps && versions.apps[id]) || versions[id] || "";
+      return String(raw).split("\u00b7").slice(1).join("\u00b7").trim();
+    }
+    var seats = doc.querySelectorAll(".room .seat");
+    assert.ok(seats.length > 0, "seats rendered for date check");
+    seats.forEach(function (seat) {
+      var link = seat.querySelector("a");
+      var id = link.getAttribute("href").replace(/^\.\.\//, "").replace(/\/$/, "");
+      var el = seat.querySelector(".edit-date");
+      assert.ok(el, "edit date shown for " + id);
+      assert.strictEqual(el.textContent.trim(), dateOf(id), "edit date matches versions.json for " + id);
+    });
+    doc.querySelectorAll(".room").forEach(function (room) {
+      var dates = Array.prototype.map.call(room.querySelectorAll(".seat .edit-date"), function (el) {
+        return Date.parse(el.textContent.trim());
+      }).filter(function (t) { return !isNaN(t); });
+      var head = room.querySelector(".room-head .edit-date");
+      if (!dates.length) { assert.ok(!head, "empty room has no latest date"); return; }
+      assert.ok(head, "room header latest date");
+      assert.strictEqual(Date.parse(head.textContent.replace(/^latest\s+/, "").trim()), Math.max.apply(null, dates), "room header is newest seat date");
+    });
+
     hive.window.document.querySelector('[data-tab="notes"]').click();
     assert.ok(doc.getElementById("noteText"), "notes view");
     hive.window.document.querySelector('[data-tab="desk"]').click();
