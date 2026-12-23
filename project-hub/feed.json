@@ -1,6 +1,19 @@
 {
  "updated": "2026-12-22",
  "entries": [
+ {
+  "date": "2026-12-22",
+  "title": "Hive v4: Notes room board \u2014 4 columns, side-scroll rooms",
+  "project": "hive",
+  "tags": [
+   "app",
+   "hive"
+  ],
+  "status": "v4",
+  "summary": "Notes page now opens with a room board about 15% of the page tall: it side-scrolls through the rooms with 4 columns visible, each column scrolls up and down on its own, and every project is a clear icon button (same SVG icons as Rooms, Mathoose Modeler included) with an open-note count badge. Tapping a project targets the note compose below and highlights it; tapping again goes back to a general note. The compose select stays in sync both ways, and Rooms' Note button highlights the project on the board.",
+  "link": "https://mathoose.github.io/cursor-apps/hive/",
+  "icon": "svg:hive"
+ },
   {
    "date": "2026-12-22",
    "title": "Hive v3 + Launcher v98: collapsible Rooms, latest revision first",

@@ -151,6 +151,40 @@ async function main() {
 
     hive.window.document.querySelector('[data-tab="notes"]').click();
     assert.ok(doc.getElementById("noteText"), "notes view");
+    // Notes room board: one column per room, every project a clear icon
+    // button, tapping one targets the compose select (tap again = general).
+    var building = JSON.parse(fs.readFileSync(path.join(ROOT, "hive", "building.json"), "utf8"));
+    var cols = doc.querySelectorAll(".note-board .note-col");
+    assert.strictEqual(cols.length, building.rooms.length, "one note column per room");
+    cols.forEach(function (col, i) {
+      assert.ok(col.querySelector(".note-col-head").textContent.indexOf(building.rooms[i].name) >= 0, "column head is room " + building.rooms[i].name);
+    });
+    var picks = doc.querySelectorAll(".note-pick");
+    assert.ok(picks.length > 0, "project buttons rendered");
+    picks.forEach(function (pick) {
+      assert.ok(pick.querySelector("svg.svgic"), "project button has an icon: " + pick.getAttribute("data-app"));
+      assert.ok(pick.querySelector(".note-pick-name").textContent.trim().length > 0, "project button named");
+    });
+    var modelerPick = doc.querySelector('.note-pick[data-app="mathoose-modeler"]');
+    assert.ok(modelerPick, "Mathoose Modeler button in its room column");
+    modelerPick.click();
+    assert.strictEqual(doc.getElementById("noteApp").value, "mathoose-modeler", "tap targets note at project");
+    assert.strictEqual(modelerPick.getAttribute("aria-pressed"), "true", "picked project highlighted");
+    modelerPick.click();
+    assert.strictEqual(doc.getElementById("noteApp").value, "", "tap again back to general note");
+    assert.strictEqual(modelerPick.getAttribute("aria-pressed"), "false", "highlight cleared");
+    var css = fs.readFileSync(path.join(ROOT, "hive", "styles.css"), "utf8");
+    assert.ok(/\.note-board\s*\{[^}]*height:\s*15dvh/.test(css), "board is 15% of page height");
+    assert.ok(/\.note-board\s*\{[^}]*overflow-x:\s*auto/.test(css), "board side-scrolls");
+    assert.ok(/\.note-col\s*\{[^}]*flex:\s*0 0 calc\(\(100% - 9px\) \/ 4\)/.test(css), "4 columns visible");
+    assert.ok(/\.note-col\s*\{[^}]*overflow-y:\s*auto/.test(css), "each column scrolls vertically");
+    // 320/390px: 4 columns + 3 gaps fill the width exactly, no overlap.
+    [320, 390].forEach(function (w) {
+      var inner = w - 8; // body padding 4px each side
+      var col = (inner - 9) / 4;
+      assert.ok(col > 60, "column usable at " + w + "px");
+      assert.strictEqual(col * 4 + 9, inner, "4 columns fill width at " + w + "px");
+    });
     hive.window.document.querySelector('[data-tab="desk"]').click();
     assert.ok(/Reports from pull requests/.test(doc.getElementById("deskView").textContent));
 

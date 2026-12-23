@@ -42,7 +42,7 @@
     function P(d, f) { return '<path d="' + d + '" fill="' + (f || c) + '"/>'; }
     var s = "";
     if (/printer|print/.test(k)) s = P("M8 14h24v14H8z") + P("M12 6h16v10H12z", c2) + P("M14 24h12v10H14z", "#fffaf6");
-    else if (/drawer|grid|bin|shelf|cubby|closet/.test(k)) s = P("M6 8h28v24H6z", c2) + P("M9 11h10v8H9zM21 11h10v8H21zM9 21h10v8H9zM21 21h10v8H21z");
+    else if (/drawer|grid|bin|shelf|cubby|closet|modeler|mathoose/.test(k)) s = P("M6 8h28v24H6z", c2) + P("M9 11h10v8H9zM21 11h10v8H21zM9 21h10v8H9zM21 21h10v8H21z");
     else if (/habit|step|chart|stock|grocery|price/.test(k)) s = P("M7 32V18h6v14zM17 32V10h6v22zM27 32V14h6v18z") + P("M6 12l10-5 8 4 10-6-1 4-9 5-8-4-9 5z", c2);
     else if (/coffee|drink|buffet|food/.test(k)) s = P("M9 13h19l-3 19H12z") + P("M28 16h3a5 5 0 1 1 0 10h-4l1-4h3a1.5 1.5 0 1 0 0-3h-3z", c2);
     else if (/book|guest|democracy|read/.test(k)) s = P("M10 6h18a4 4 0 0 1 4 4v24H14a4 4 0 0 1-4-4z") + P("M14 11h13v4H14zM14 18h13v3H14z", "#2c1c12");
@@ -225,7 +225,30 @@
     var root = $("notesView");
     var open = state.notes.filter(function (note) { return !note.closed; });
     var closed = state.notes.filter(function (note) { return note.closed; });
-    var html = '<div class="compose"><div class="fields">' +
+    var archived = archivedNow();
+    var openByApp = {};
+    open.forEach(function (note) { if (note.appId) openByApp[note.appId] = (openByApp[note.appId] || 0) + 1; });
+    // Room board: ~15% of the page tall, side-scrolls through rooms with
+    // 4 columns visible; each column scrolls up/down on its own and every
+    // project is a clear icon button that targets the note below.
+    var html = '<div class="note-board" aria-label="Pick a project by room">';
+    roomsNow().forEach(function (room) {
+      var seats = room.apps.filter(function (id) { return !archived[id]; });
+      html += '<div class="note-col"><div class="note-col-head">' + esc(room.name) +
+        ' <span class="muted">' + seats.length + "</span></div>";
+      if (!seats.length) html += '<p class="muted note-col-empty">No apps</p>';
+      seats.forEach(function (id) {
+        var count = openByApp[id] || 0;
+        html += '<button type="button" class="note-pick" data-act="pick-note-app" data-app="' + esc(id) +
+          '" aria-pressed="false" title="Note on ' + esc(appName(id)) + '">' + svgIcon(id, appName(id)) +
+          '<span class="note-pick-name">' + esc(appName(id)) + "</span>" +
+          (count ? '<span class="note-pick-count" title="' + count + ' open note' + (count === 1 ? "" : "s") + '">' + count + "</span>" : "") +
+          "</button>";
+      });
+      html += "</div>";
+    });
+    html += "</div>";
+    html += '<div class="compose"><div class="fields">' +
       '<select id="noteApp" aria-label="Note on app"><option value="">General note</option>';
     catalog.forEach(function (app) {
       html += '<option value="' + esc(app.id) + '">' + esc(app.name) + "</option>";
@@ -352,8 +375,21 @@
       render();
       var select = $("noteApp");
       if (select) select.value = btn.getAttribute("data-app") || "";
+      document.querySelectorAll(".note-pick").forEach(function (el) {
+        el.setAttribute("aria-pressed", el.getAttribute("data-app") === (btn.getAttribute("data-app") || "") ? "true" : "false");
+      });
       var area = $("noteText");
       if (area) area.focus();
+    } else if (act === "pick-note-app") {
+      var pickId = btn.getAttribute("data-app") || "";
+      var pickSelect = $("noteApp");
+      var nextId = pickSelect && pickSelect.value === pickId ? "" : pickId;
+      if (pickSelect) pickSelect.value = nextId;
+      document.querySelectorAll(".note-pick").forEach(function (el) {
+        el.setAttribute("aria-pressed", el.getAttribute("data-app") === nextId ? "true" : "false");
+      });
+      var pickArea = $("noteText");
+      if (pickArea) pickArea.focus();
     } else if (act === "add-note") {
       var text = $("noteText") ? $("noteText").value : "";
       var appId = $("noteApp") ? $("noteApp").value : "";
@@ -379,6 +415,12 @@
   }
 
   function onChange(ev) {
+    if (ev.target && ev.target.id === "noteApp") {
+      document.querySelectorAll(".note-pick").forEach(function (el) {
+        el.setAttribute("aria-pressed", el.getAttribute("data-app") === ev.target.value ? "true" : "false");
+      });
+      return;
+    }
     var select = ev.target.closest('select[data-act="move-app"]');
     if (!select) return;
     persistRooms(Store.moveApp(roomsNow(), select.getAttribute("data-app"), select.value));

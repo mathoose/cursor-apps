@@ -116,6 +116,83 @@ button.primary {
 .svgic { width: 28px; height: 28px; display: block; }
 .seat a { color: var(--ink); font-weight: 700; text-decoration: none; }
 .seat .meta, .note p, .report p { margin: 1px 0 0; }
+/* Notes room board: 15% of the page tall, side-scrolls through rooms,
+   4 columns visible, each column scrolls vertically on its own. */
+.note-board {
+  display: flex;
+  gap: 3px;
+  height: 15dvh;
+  min-height: 104px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  margin: 3px 0;
+  padding-bottom: 2px;
+}
+.note-col {
+  flex: 0 0 calc((100% - 9px) / 4);
+  min-width: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-align: start;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 0 3px 3px;
+}
+.note-col-head {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  font-weight: 700;
+  font-size: 0.72rem;
+  padding: 3px 1px 2px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.note-col-empty { margin: 3px 1px; }
+.note-pick {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 26px;
+  margin-top: 3px;
+  padding: 2px 4px;
+  text-align: left;
+  border-radius: 3px;
+}
+.note-pick .svgic { width: 20px; height: 20px; flex: 0 0 20px; }
+.note-pick-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.note-pick-count {
+  flex: 0 0 auto;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+.note-pick[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+.note-pick[aria-pressed="true"] .note-pick-count {
+  background: var(--on-accent);
+  color: var(--accent);
+}
 .compose textarea, .paste textarea {
   width: 100%;
   min-height: 52px;
