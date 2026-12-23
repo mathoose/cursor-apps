@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v173 -->
+  <!-- build: habit-journal-v174 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3586,6 +3586,12 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
 #panelToday .today-grid.bubbles.moving{outline:1px dashed rgba(255,211,77,.65);outline-offset:2px;background-image:linear-gradient(90deg,rgba(127,127,127,.28) 1px,transparent 1px);background-size:var(--pitch-x) 100%}
 #panelToday .today-grid.bubbles.moving .daily-strip-tile,#panelToday .today-grid.bubbles.moving .daily-cat-head{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #panelToday .today-grid.bubbles.moving .grid-cat-bubble.piece-moving{cursor:grabbing}
+/* v174 Move: drag = one item; press-hold header/fence = whole category */
+#panelToday .today-grid.bubbles.moving .grid-tile-pos.item-moving{z-index:9;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
+#panelToday .today-grid.bubbles.moving .grid-tile-pos.item-moving .daily-strip-tile{outline:3px solid #ffd34d;outline-offset:1px}
+#panelToday .today-grid.bubbles.moving .grid-cat-bubble.cat-hold-armed{outline:3px solid #ffd34d;outline-offset:2px;z-index:8}
+#panelToday .today-grid.bubbles.moving .grid-cat-bubble.cat-hold-armed .today-cat-chip{box-shadow:0 0 0 2px #111827,0 0 0 4px #ffd34d}
+#panelToday .move-cat-badge{position:absolute;z-index:10;pointer-events:none;background:#ffd34d;color:#111827;font-size:.625rem;font-weight:850;padding:2px 6px;border-radius:3px;white-space:nowrap}
 #panelToday .cat-arrange-acts{display:flex;gap:2px;flex:none}
 #panelToday .cat-arrange-acts button{min-width:24px;min-height:22px;padding:1px 4px!important;font-size:.6875rem;font-weight:800}
 #panelToday .cat-arrange-acts button:disabled{opacity:.3}
@@ -4908,7 +4914,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v173 · Dec 23, 2026";
+  let habitJournalVersionText = "v174 · Dec 23, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9914,10 +9920,11 @@ main{padding-bottom:110px!important}
     });
   }
 
-  // v169 Move: drag a category block around in its CURRENT shape (the
-  // contracted shape left after closing/hiding things today). The offset
-  // is stored per category for today only (todayLayout.dayMoves, pruned
-  // tomorrow); the permanent footprint Arrange edits is never touched.
+  // v174 Move: drag = ONE item (swap within its category, today only);
+  // whole-category block move ONLY via press-and-hold (~450ms) on the
+  // category header/fence, then drag in its current shape. Neither
+  // touches stored category, tiles, or permanent order; both expire
+  // tomorrow (dayItemOrder / dayMoves, pruned by date).
   function bindMoveDrag(root) {
     if (!todayMoveMode || !isViewingActualToday()) return;
     const grid = root.querySelector(".today-grid.bubbles.moving");
@@ -9931,8 +9938,7 @@ main{padding-bottom:110px!important}
       const items = readGridItems(grid);
       const cat = String(bubble.getAttribute("data-grid-cat") || "").toLowerCase();
       const startX = e.clientX, startY = e.clientY;
-      let dx = 0, dy = 0, valid = true;
-      bubble.classList.add("piece-moving");
+      const tile = e.target.closest(".daily-strip-tile");
       function cellOf(ev) {
         const gr = grid.getBoundingClientRect();
         return {
@@ -9941,37 +9947,110 @@ main{padding-bottom:110px!important}
         };
       }
       const origin = cellOf(e);
-      function onMove(ev) {
-        ev.preventDefault();
-        if (ev.clientY < 70) window.scrollBy(0, -12);
-        else if (ev.clientY > window.innerHeight - 90) window.scrollBy(0, 12);
+      let dx = 0, dy = 0, valid = true, armed = false, holdTimer = null, badge = null;
+      const ghost = document.createElement("div");
+      ghost.className = "bubble-ghost"; ghost.setAttribute("data-bubble-ghost", "1");
+
+      function cleanup() {
+        if (holdTimer) { clearTimeout(holdTimer); holdTimer = null; }
+        document.removeEventListener("pointermove", onMove);
+        document.removeEventListener("pointerup", onUp);
+        document.removeEventListener("pointercancel", cleanup);
+        if (ghost.parentNode) ghost.remove();
+        if (badge && badge.parentNode) badge.remove();
+        bubble.classList.remove("piece-moving", "piece-bad", "cat-hold-armed");
+        bubble.style.transform = "";
+        if (tilePos) { tilePos.classList.remove("item-moving"); tilePos.style.transform = ""; }
+      }
+      // --- individual item drag (default) ---
+      const tilePos = tile ? tile.closest(".grid-tile-pos") : null;
+      const dragId = tile ? tile.getAttribute("data-habit-card") : null;
+      let targetId = null;
+      function itemMove(ev) {
+        const now = cellOf(ev);
+        const occ = items.filter(function (i) { return i.x === now.x && i.y === now.y && i.id !== dragId; })[0];
+        targetId = occ && occ.cat === cat ? occ.id : null;
+        valid = !!targetId || (now.x === origin.x && now.y === origin.y);
+        if (!ghost.parentNode) grid.appendChild(ghost);
+        ghost.style.left = (now.x * pitches.pitchX) + "px";
+        ghost.style.top = (now.y * pitches.pitchY) + "px";
+        ghost.style.width = pitches.pitchX + "px";
+        ghost.style.height = pitches.pitchY + "px";
+        ghost.classList.toggle("bad", !valid);
+        if (tilePos) tilePos.style.transform =
+          "translate(" + (ev.clientX - startX) + "px," + (ev.clientY - startY) + "px) scale(1.06)";
+      }
+      function itemUp(ev) {
+        const moved = Math.hypot(ev.clientX - startX, ev.clientY - startY) >= 4;
+        cleanup();
+        if (!moved || !targetId || targetId === dragId) {
+          if (moved && !targetId) toast("Drop it on another item in this category — items stay in their category");
+          return;
+        }
+        // current displayed order of this category, swap the two, today only
+        const order = items.filter(function (i) { return i.cat === cat; })
+          .sort(function (a, b) { return a.y - b.y || a.x - b.x; })
+          .map(function (i) { return i.id; });
+        const a = order.indexOf(dragId), b = order.indexOf(targetId);
+        if (a < 0 || b < 0) return;
+        order[a] = targetId; order[b] = dragId;
+        setDayItemOrder(cat, order);
+        save(); renderTodayLike();
+      }
+      // --- whole category: press-and-hold header/fence only ---
+      function catMove(ev) {
         const now = cellOf(ev);
         dx = now.x - origin.x; dy = now.y - origin.y;
         valid = !dx && !dy ? true : polyCatMoveValid(items, cat, dx, dy, pitches.n);
         bubble.style.transform = "translate(" + (dx * pitches.pitchX) + "px," + (dy * pitches.pitchY) + "px)";
         bubble.classList.toggle("piece-bad", !valid);
       }
-      function cleanup() {
-        document.removeEventListener("pointermove", onMove);
-        document.removeEventListener("pointerup", onUp);
-        document.removeEventListener("pointercancel", onCancel);
-        bubble.classList.remove("piece-moving", "piece-bad");
-        bubble.style.transform = "";
-      }
-      function onCancel() { cleanup(); }
-      function onUp(ev) {
+      function catUp(ev) {
         cleanup();
-        if (Math.abs(ev.clientX - startX) < 4 && Math.abs(ev.clientY - startY) < 4) return;
         if (!dx && !dy) return;
         if (!valid) { toast("That spot is taken — the block stays put"); return; }
         const cur = getDayMove(cat);
         setDayMove(cat, cur.dx + dx, cur.dy + dy);
         save(); renderTodayLike();
       }
+      function onMove(ev) {
+        ev.preventDefault();
+        if (ev.clientY < 70) window.scrollBy(0, -12);
+        else if (ev.clientY > window.innerHeight - 90) window.scrollBy(0, 12);
+        if (tile) { itemMove(ev); return; }
+        if (!armed) {
+          // moving before the hold fires cancels the category grab
+          if (Math.hypot(ev.clientX - startX, ev.clientY - startY) > 10 && holdTimer) {
+            clearTimeout(holdTimer); holdTimer = null;
+          }
+          return;
+        }
+        catMove(ev);
+      }
+      function onUp(ev) {
+        if (tile) { itemUp(ev); return; }
+        if (!armed) { cleanup(); return; }
+        catUp(ev);
+      }
+      if (tile) {
+        if (tilePos) tilePos.classList.add("item-moving");
+        itemMove(e);
+      } else {
+        holdTimer = setTimeout(function () {
+          armed = true; holdTimer = null;
+          bubble.classList.add("cat-hold-armed", "piece-moving");
+          badge = document.createElement("span");
+          badge.className = "move-cat-badge";
+          const chip = bubble.querySelector(".today-cat-chip");
+          badge.textContent = "Moving whole " + (chip ? chip.textContent : "category") + " — today only";
+          badge.style.left = "6px"; badge.style.top = "-14px";
+          bubble.appendChild(badge);
+          if (navigator.vibrate) navigator.vibrate(10);
+        }, 450);
+      }
       document.addEventListener("pointermove", onMove, { passive: false });
       document.addEventListener("pointerup", onUp);
-      document.addEventListener("pointercancel", onCancel);
-      onMove(e);
+      document.addEventListener("pointercancel", cleanup);
     });
   }
   function renderTodayLike() {
@@ -10015,6 +10094,7 @@ main{padding-bottom:110px!important}
       btn.onclick = function () {
         const moves = pruneDayMoves();
         delete moves[todayDateKey()];
+        delete pruneDayItemOrder()[todayDateKey()];
         save(); renderTodayLike(); toast("Today's moves reset");
       };
     });
@@ -10117,7 +10197,7 @@ main{padding-bottom:110px!important}
   let todayArrangeMode = false;
   let todayMoveMode = false;
   function sanitizeTodayLayout(raw) {
-    const out = { order: [], widths: {}, collapsed: {}, tiles: {}, habitOrder: {}, dayMoves: {}, catLabelsHidden: !!(raw && raw.catLabelsHidden), packV123: !!(raw && raw.packV123), packV126: !!(raw && raw.packV126), packSig: raw && typeof raw.packSig === "string" ? raw.packSig.slice(0, 4000) : "" };
+    const out = { order: [], widths: {}, collapsed: {}, tiles: {}, habitOrder: {}, dayMoves: {}, dayItemOrder: {}, catLabelsHidden: !!(raw && raw.catLabelsHidden), packV123: !!(raw && raw.packV123), packV126: !!(raw && raw.packV126), packSig: raw && typeof raw.packSig === "string" ? raw.packSig.slice(0, 4000) : "" };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
     if (Array.isArray(raw.order)) raw.order.forEach(function (id) {
       const s = String(id || "").toLowerCase();
@@ -10153,6 +10233,19 @@ main{padding-bottom:110px!important}
           if (dx || dy) kept[String(id).toLowerCase()] = { dx: dx, dy: dy };
         });
         if (Object.keys(kept).length) out.dayMoves[date] = kept;
+      });
+    // v174: per-day item order { "YYYY-MM-DD": { catId: [habitId...] } }
+    if (raw.dayItemOrder && typeof raw.dayItemOrder === "object" && !Array.isArray(raw.dayItemOrder))
+      Object.keys(raw.dayItemOrder).slice(0, 4).forEach(function (date) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return;
+        const day = raw.dayItemOrder[date];
+        if (!day || typeof day !== "object" || Array.isArray(day)) return;
+        const kept = {};
+        Object.keys(day).slice(0, 40).forEach(function (id) {
+          if (Array.isArray(day[id]))
+            kept[String(id).toLowerCase()] = day[id].map(String).filter(function(x,i,a){return x&&a.indexOf(x)===i;}).slice(0,200);
+        });
+        if (Object.keys(kept).length) out.dayItemOrder[date] = kept;
       });
     if (raw.tiles && typeof raw.tiles === "object" && !Array.isArray(raw.tiles)) Object.keys(raw.tiles).forEach(function (id) {
       const t = raw.tiles[id];
@@ -10190,9 +10283,27 @@ main{padding-bottom:110px!important}
     else delete moves[today][String(catId).toLowerCase()];
     if (!Object.keys(moves[today]).length) delete moves[today];
   }
+  function pruneDayItemOrder() {
+    const lay = todayLayout();
+    if (!lay.dayItemOrder || typeof lay.dayItemOrder !== "object" || Array.isArray(lay.dayItemOrder)) lay.dayItemOrder = {};
+    const today = todayDateKey();
+    Object.keys(lay.dayItemOrder).forEach(function (k) { if (k !== today) delete lay.dayItemOrder[k]; });
+    return lay.dayItemOrder;
+  }
+  function getDayItemOrder(catId) {
+    const day = pruneDayItemOrder()[todayDateKey()] || {};
+    const ord = day[String(catId).toLowerCase()];
+    return Array.isArray(ord) ? ord.slice() : null;
+  }
+  function setDayItemOrder(catId, ids) {
+    const all = pruneDayItemOrder(), today = todayDateKey();
+    if (!all[today]) all[today] = {};
+    all[today][String(catId).toLowerCase()] = ids.slice();
+  }
   function hasDayMoves() {
     const day = pruneDayMoves()[todayDateKey()];
-    return !!(day && Object.keys(day).length);
+    const items = pruneDayItemOrder()[todayDateKey()];
+    return !!((day && Object.keys(day).length) || (items && Object.keys(items).length));
   }
   function dayOffsetValid(cells, baseX, baseY, off, occupied, n) {
     return (cells || []).every(function (c) {
@@ -10693,7 +10804,7 @@ main{padding-bottom:110px!important}
       return getTodayHabitsForCategory(cat.id).length;
     }));
     let gridHtml = '<div class="today-arrange-bar">' +
-      (todayMoveMode ? '<span class="arrange-hint">' + (viewingToday ? "Drag a block — it moves in its current shape, for today only" : "Move is for today — jump to today to drag blocks") + '</span>' +
+      (todayMoveMode ? '<span class="arrange-hint">' + (viewingToday ? "Drag an item to swap it in its category · hold a category label to move the whole block — today only" : "Move is for today — jump to today to drag blocks") + '</span>' +
         (hasDayMoves() ? '<button type="button" data-today-move-reset="1">Reset today</button>' : "") : "") +
       (todayArrangeMode ? '<span class="arrange-hint">' + (todayArrangeScope === "categories" ? "Drag a category — it moves as one piece" : "Drag a tile to a touching empty square · edge sets width") + '</span>' +
         '<button type="button" class="arrange-scope-btn" data-arrange-scope="within" aria-pressed="' + (todayArrangeScope === "within") + '">Within category</button>' +
@@ -10704,7 +10815,7 @@ main{padding-bottom:110px!important}
       '" title="Show or hide category labels">Categories</button>' +
       '<button type="button" data-today-move="1" class="' + (todayMoveMode ? "arrange-on" : "") +
       '" aria-pressed="' + (todayMoveMode ? "true" : "false") +
-      '" title="Move blocks in their current shape for today">Move</button>' +
+      '" title="Drag items for today; press-hold a category to move its block">Move</button>' +
       '<button type="button" data-today-arrange="1" class="' + (todayArrangeMode ? "arrange-on" : "") +
       '" aria-pressed="' + (todayArrangeMode ? "true" : "false") + '">⇅ ' + (todayArrangeMode ? "Done" : "Arrange") + "</button></div>";
     const openCats=[], collapsedCats=[];
@@ -10738,6 +10849,18 @@ main{padding-bottom:110px!important}
           hidden: !!(viewingToday && isTodayDismissed(it.id)) };
       }).filter(function(c){ return c.habit; });
       if (!allCells.length) return;
+      // v174: today's item order remaps habits onto the same squares —
+      // stored tiles/category/order untouched, expires tomorrow.
+      if (viewingToday && !todayArrangeMode) {
+        const dayOrd = getDayItemOrder(cat.id);
+        if (dayOrd && dayOrd.length) {
+          const vis = allCells.filter(function(c){ return !c.hidden; });
+          const visIds = vis.map(function(c){ return c.habit.id; });
+          const ordered = dayOrd.filter(function(id){ return visIds.indexOf(id) >= 0; })
+            .concat(visIds.filter(function(id){ return dayOrd.indexOf(id) < 0; }));
+          vis.forEach(function(c, i){ if (habitById[ordered[i]]) c.habit = habitById[ordered[i]]; });
+        }
+      }
       // v142: a category with no open habits disappears entirely; it
       // returns only when an item is unhidden from the Hidden dropdown.
       // Arrange still shows the full footprint so it can be organized.
