@@ -1,6 +1,19 @@
 {
  "updated": "2026-12-22",
  "entries": [
+  {
+   "date": "2026-12-22",
+   "title": "Habit Journal v170: Months | Calendar | Weekdays year views",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v170",
+   "summary": "Year-grid toggle reordered to Months | Calendar | Weekdays: Months moved to the first spot and the new Calendar option sits where Months was. Calendar shows a 3x4 grid of the 12 months individually, each its own mini calendar with weekday alignment, heat colors and day numbers; tapping a day opens its snapshot. Applies in the expanded Bento plot and Calendar tab Year mode, and the choice persists per plot and in export/import.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "svg:habit-journal"
+  },
  {
   "date": "2026-12-22",
   "title": "Mathoose Modeler v15: annotated plate-builder layout",

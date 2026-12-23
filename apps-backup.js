@@ -257,7 +257,7 @@
       goal: isFinite(goal) ? goal : null,
       compare: !!p.compare,
       stacked: !!p.stacked,
-      yearLayout: p.yearLayout === "weekdays" ? "weekdays" : p.yearLayout === "months" ? "months" : "",
+      yearLayout: ["weekdays","months","calendar"].indexOf(p.yearLayout) >= 0 ? p.yearLayout : "",
       isolate: String(p.isolate || "").slice(0, 80),
       pinned: !!p.pinned,
       style: cleanPlotStyle(p.style),
