@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v174 -->
+  <!-- build: habit-journal-v175 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3586,7 +3586,7 @@ main{scroll-padding-bottom:calc(140px + var(--safe-bottom))}
 #panelToday .today-grid.bubbles.moving{outline:1px dashed rgba(255,211,77,.65);outline-offset:2px;background-image:linear-gradient(90deg,rgba(127,127,127,.28) 1px,transparent 1px);background-size:var(--pitch-x) 100%}
 #panelToday .today-grid.bubbles.moving .daily-strip-tile,#panelToday .today-grid.bubbles.moving .daily-cat-head{touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #panelToday .today-grid.bubbles.moving .grid-cat-bubble.piece-moving{cursor:grabbing}
-/* v174 Move: drag = one item; press-hold header/fence = whole category */
+/* v174 Move item/category; v175 Move geometry = visible items only */
 #panelToday .today-grid.bubbles.moving .grid-tile-pos.item-moving{z-index:9;filter:drop-shadow(0 6px 10px rgba(0,0,0,.55))}
 #panelToday .today-grid.bubbles.moving .grid-tile-pos.item-moving .daily-strip-tile{outline:3px solid #ffd34d;outline-offset:1px}
 #panelToday .today-grid.bubbles.moving .grid-cat-bubble.cat-hold-armed{outline:3px solid #ffd34d;outline-offset:2px;z-index:8}
@@ -4914,7 +4914,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v174 · Dec 23, 2026";
+  let habitJournalVersionText = "v175 · Dec 23, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -10828,8 +10828,27 @@ main{padding-bottom:110px!important}
     if (openCats.length && openCats.every(function(cat){
       return cat.habits.every(function(h){ return !(todayLayout().tiles || {})[h.id]; });
     })) { seedBubbleTiles(openCats); save(); }
-    const items=openCats.length ? ensurePolyCoords(openCats) : [];
-    if (items.changed) save();
+    // v175 Move: geometry from VISIBLE items only — hidden-for-today
+    // items reserve no slots, fences pack compactly around visible
+    // squares, drag/swap/drop targets are the visible set. Stored
+    // footprint/order/category untouched; leaving Move restores v141.
+    let items;
+    if (todayMoveMode && viewingToday && openCats.length) {
+      const visCats = openCats.map(function(cat){
+        const vis = orderedCatHabits(cat).filter(function(hb){ return !isTodayDismissed(hb.id); });
+        return { cat: cat, vis: vis };
+      }).filter(function(v){ return v.vis.length; });
+      const packed = polyPack(visCats.map(function(v){ return {
+        cols: Math.min(todayCatCols(v.cat.id, v.vis.length), v.vis.length),
+        ids: v.vis.map(function(hb){ return hb.id; }) }; }), squaresAcross());
+      items = [];
+      visCats.forEach(function(v){ v.vis.forEach(function(hb){
+        if (packed[hb.id]) items.push({ id: hb.id, cat: String(v.cat.id).toLowerCase(),
+          habit: hb, x: packed[hb.id].x, y: packed[hb.id].y }); }); });
+    } else {
+      items = openCats.length ? ensurePolyCoords(openCats) : [];
+      if (items.changed) save();
+    }
     const byCat={};
     items.forEach(function(it){ (byCat[it.cat]=byCat[it.cat]||[]).push(it); });
     // v141: build bubbles first so grid height follows the CONTRACTED
