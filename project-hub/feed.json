@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-22",
+   "title": "Hive v3 + Launcher v98: collapsible Rooms, latest revision first",
+   "project": "hive",
+   "tags": [
+    "app",
+    "hive"
+   ],
+   "status": "v3",
+   "summary": "Rooms on the app home page and in Hive are collapsible (tap the room header; Collapse all / Expand all; collapsed state is shared between home and Hive and round-trips in backup). Rooms are ordered by latest revision \u2014 newest room first by its newest app, apps inside each room newest-first \u2014 on both surfaces. Manual room Up/Down is gone since latest-revision order now governs; stored layout order is untouched.",
+   "link": "https://mathoose.github.io/cursor-apps/hive/",
+   "icon": "svg:hive"
+  },
+  {
+   "date": "2026-12-22",
    "title": "Hive v2: latest-edit dates in Rooms",
    "project": "hive",
    "tags": [

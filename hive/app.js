@@ -146,50 +146,74 @@
 
   function renderRooms() {
     var root = $("roomsView");
-    var rooms = roomsNow();
+    // Display order is latest revision first (rooms and apps); the stored
+    // layout order is untouched, so move/rename/remove still act on it.
+    var rooms = Store.sortRoomsByLatest(roomsNow(), versions);
     var archived = archivedNow();
+    var collapsed = {};
+    (state.collapsedRooms || []).forEach(function (id) { collapsed[id] = true; });
     var html = '<div class="toolbar">' +
       '<button type="button" class="primary" data-act="add-room">Add room</button>' +
       '<button type="button" data-act="copy-layout">Copy layout</button>' +
       '<button type="button" data-act="paste-layout">Paste layout</button>' +
+      '<button type="button" data-act="collapse-all">Collapse all</button>' +
+      '<button type="button" data-act="expand-all">Expand all</button>' +
       "</div>";
     rooms.forEach(function (room) {
       var seats = room.apps.filter(function (id) { return !archived[id]; });
-      html += '<article class="room" data-room="' + esc(room.id) + '">';
+      var isCollapsed = !!collapsed[room.id];
+      html += '<article class="room' + (isCollapsed ? " collapsed" : "") + '" data-room="' + esc(room.id) + '">';
       var roomLatest = latestEdit(seats);
-      html += '<div class="room-head"><h2>' + esc(room.name) + "</h2>" +
+      html += '<div class="room-head">' +
+        '<button type="button" class="room-toggle" data-act="toggle-room" data-room="' + esc(room.id) + '"' +
+        ' aria-expanded="' + (isCollapsed ? "false" : "true") + '"' +
+        ' aria-label="' + (isCollapsed ? "Expand " : "Collapse ") + esc(room.name) + '">' +
+        '<span class="chev" aria-hidden="true">' + (isCollapsed ? "\u25b8" : "\u25be") + "</span>" +
+        "<h2>" + esc(room.name) + "</h2></button>" +
         (roomLatest ? '<span class="edit-date" title="Latest edit in this room">latest ' + esc(roomLatest.label) + "</span>" : "") +
         '<span class="muted">' + seats.length + "</span></div>";
-      html += '<div class="room-actions">' +
-        '<button type="button" data-act="room-up" data-room="' + esc(room.id) + '">Up</button>' +
-        '<button type="button" data-act="room-down" data-room="' + esc(room.id) + '">Down</button>' +
-        '<button type="button" data-act="rename-room" data-room="' + esc(room.id) + '">Rename</button>' +
-        '<button type="button" data-act="remove-room" data-room="' + esc(room.id) + '">Remove</button>' +
-        "</div>";
-      if (!seats.length) html += '<p class="muted">No apps in this room on this phone.</p>';
-      seats.forEach(function (id) {
-        html += '<div class="seat">' + svgIcon(id, appName(id)) +
-          '<div><div class="seat-title"><a href="../' + esc(id) + '/">' + esc(appName(id)) + "</a>" + editDateHtml(id) + "</div>" +
-          '<div class="row-actions">' +
-          '<select data-act="move-app" data-app="' + esc(id) + '" aria-label="Move ' + esc(appName(id)) + '">';
-        rooms.forEach(function (opt) {
-          html += '<option value="' + esc(opt.id) + '"' + (opt.id === room.id ? " selected" : "") + ">" + esc(opt.name) + "</option>";
+      if (!isCollapsed) {
+        html += '<div class="room-actions">' +
+          '<button type="button" data-act="rename-room" data-room="' + esc(room.id) + '">Rename</button>' +
+          '<button type="button" data-act="remove-room" data-room="' + esc(room.id) + '">Remove</button>' +
+          "</div>";
+        if (!seats.length) html += '<p class="muted">No apps in this room on this phone.</p>';
+        seats.forEach(function (id) {
+          html += '<div class="seat">' + svgIcon(id, appName(id)) +
+            '<div><div class="seat-title"><a href="../' + esc(id) + '/">' + esc(appName(id)) + "</a>" + editDateHtml(id) + "</div>" +
+            '<div class="row-actions">' +
+            '<select data-act="move-app" data-app="' + esc(id) + '" aria-label="Move ' + esc(appName(id)) + '">';
+          rooms.forEach(function (opt) {
+            html += '<option value="' + esc(opt.id) + '"' + (opt.id === room.id ? " selected" : "") + ">" + esc(opt.name) + "</option>";
+          });
+          html += "</select>" +
+            '<button type="button" data-act="archive-app" data-app="' + esc(id) + '">Archive</button>' +
+            '<button type="button" data-act="note-app" data-app="' + esc(id) + '">Note</button>' +
+            "</div></div></div>";
         });
-        html += "</select>" +
-          '<button type="button" data-act="archive-app" data-app="' + esc(id) + '">Archive</button>' +
-          '<button type="button" data-act="note-app" data-app="' + esc(id) + '">Note</button>' +
-          "</div></div></div>";
-      });
+      }
       html += "</article>";
     });
-    var archivedIds = Object.keys(archived).filter(function (id) { return names[id] || catalogIds().indexOf(id) >= 0 || id === "hive"; });
-    html += '<article class="archive"><div class="room-head"><h2>Archive</h2><span class="muted">' + archivedIds.length + "</span></div>";
-    if (!archivedIds.length) html += '<p class="muted">Archived apps leave the home screen on this phone.</p>';
-    archivedIds.forEach(function (id) {
-      html += '<div class="seat">' + svgIcon(id, appName(id)) +
-        '<div><div class="seat-title"><strong>' + esc(appName(id)) + "</strong>" + editDateHtml(id) + "</div>" +
-        '<div class="row-actions"><button type="button" data-act="restore-app" data-app="' + esc(id) + '">Put back</button></div></div></div>';
-    });
+    var archivedIds = Store.sortIdsByLatest(
+      Object.keys(archived).filter(function (id) { return names[id] || catalogIds().indexOf(id) >= 0 || id === "hive"; }),
+      versions
+    );
+    var archiveCollapsed = !!collapsed.archive;
+    html += '<article class="archive' + (archiveCollapsed ? " collapsed" : "") + '"><div class="room-head">' +
+      '<button type="button" class="room-toggle" data-act="toggle-room" data-room="archive"' +
+      ' aria-expanded="' + (archiveCollapsed ? "false" : "true") + '"' +
+      ' aria-label="' + (archiveCollapsed ? "Expand Archive" : "Collapse Archive") + '">' +
+      '<span class="chev" aria-hidden="true">' + (archiveCollapsed ? "\u25b8" : "\u25be") + "</span>" +
+      "<h2>Archive</h2></button>" +
+      '<span class="muted">' + archivedIds.length + "</span></div>";
+    if (!archiveCollapsed) {
+      if (!archivedIds.length) html += '<p class="muted">Archived apps leave the home screen on this phone.</p>';
+      archivedIds.forEach(function (id) {
+        html += '<div class="seat">' + svgIcon(id, appName(id)) +
+          '<div><div class="seat-title"><strong>' + esc(appName(id)) + "</strong>" + editDateHtml(id) + "</div>" +
+          '<div class="row-actions"><button type="button" data-act="restore-app" data-app="' + esc(id) + '">Put back</button></div></div></div>';
+      });
+    }
     html += "</article>";
     html += '<div class="paste"><label class="muted" for="layoutPaste">Paste a layout that starts with Hive layout from my phone</label>' +
       '<textarea id="layoutPaste" rows="3"></textarea>' +
@@ -296,8 +320,15 @@
       if (!nextName) return;
       persistRooms(Store.renameRoom(rooms, roomId, nextName));
       render();
-    } else if (act === "room-up" || act === "room-down") {
-      persistRooms(Store.reorderRoom(rooms, btn.getAttribute("data-room"), act === "room-up" ? -1 : 1));
+    } else if (act === "toggle-room") {
+      state = Store.toggleCollapsedRoom(state, btn.getAttribute("data-room"));
+      save(state);
+      render();
+    } else if (act === "collapse-all" || act === "expand-all") {
+      state.collapsedRooms = act === "collapse-all"
+        ? rooms.map(function (room) { return room.id; }).concat(["archive"])
+        : [];
+      save(state);
       render();
     } else if (act === "remove-room") {
       if (rooms.length < 2) { toast("Keep at least one room"); return; }

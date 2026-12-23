@@ -74,12 +74,53 @@
     .hive-room {
       margin: 0 0 16px;
     }
-    .hive-room h2 {
+    .hive-room-head {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      width: 100%;
+      border: none;
+      background: none;
+      color: #fff;
+      font-family: inherit;
+      text-align: left;
+      padding: 2px 0;
+      margin: 0 0 6px;
+      cursor: pointer;
+    }
+    .hive-room-head h2 {
       font-size: 0.9rem;
       font-weight: 700;
       letter-spacing: 0.02em;
-      margin: 0 0 8px;
+      margin: 0;
       color: #fff;
+    }
+    .hive-room-head .chev { opacity: 0.7; font-size: 0.8rem; line-height: 1; }
+    .hive-room-head .room-latest {
+      margin-left: auto;
+      font-size: 0.72rem;
+      opacity: 0.7;
+      white-space: nowrap;
+    }
+    .hive-room-head .room-count { font-size: 0.72rem; opacity: 0.7; }
+    .hive-room.collapsed { margin-bottom: 6px; }
+    .hive-room.collapsed .hive-room-head { margin-bottom: 0; }
+    .rooms-collapse-all {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+      margin: 0 0 8px;
+    }
+    .rooms-collapse-all button {
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-radius: 3px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
     }
     .hive-room .grid {
       margin-bottom: 4px;
@@ -812,15 +853,15 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="apps-backup.js"></script>
-  <script src="hive/store.js"></script>
+  <script src="apps-backup.js?v=3"></script>
+  <script src="hive/store.js?v=3"></script>
   <script src="apps-shell.js" defer></script>
   <script>
 (function () {
   "use strict";
 
   const REPO = "mathoose/cursor-apps";
-  const HOME_VERSION_FALLBACK = "97 · Dec 22, 2026";
+  const HOME_VERSION_FALLBACK = "98 · Dec 22, 2026";
   const ICON_VERSION = "14";
   var launcherVersion = HOME_VERSION_FALLBACK;
   var appVersions = {};
@@ -875,9 +916,10 @@
   function applyVersions(versions) {
     if (!versions || typeof versions !== "object") return;
     if (versions.launcher) launcherVersion = versions.launcher;
-    if (versions.apps && typeof versions.apps === "object") appVersions = versions.apps;
+    appVersions = versions;
     var homeVersion = document.getElementById("homeVersion");
     if (homeVersion) homeVersion.textContent = "Launcher v" + launcherVersion;
+    if (hiveView === "rooms" && launcherData.apps.length) renderLauncher();
   }
 
   function fetchRootDirs() {
@@ -1116,6 +1158,30 @@
   }
 
   function bindLauncherActions() {
+    document.getElementById("roomsView").addEventListener("click", function (e) {
+      var toggle = e.target.closest("[data-toggle-room]");
+      if (toggle) {
+        toggleHiveRoom(toggle.getAttribute("data-toggle-room"));
+        renderLauncher();
+        return;
+      }
+      var bulk = e.target.closest("[data-rooms-collapse]");
+      if (bulk) {
+        setAllHiveRoomsCollapsed(bulk.getAttribute("data-rooms-collapse") === "all");
+        renderLauncher();
+        return;
+      }
+      if (exportReminderOpen && e.target.closest(".app[data-app-id]")) {
+        e.preventDefault();
+        showToast("Export or answer the math first");
+        return;
+      }
+      var hideBtn = e.target.closest("[data-hide-id]");
+      if (hideBtn) {
+        e.preventDefault();
+        hideAppById(hideBtn.getAttribute("data-hide-id"));
+      }
+    });
     document.getElementById("grid").addEventListener("click", function (e) {
       if (exportReminderOpen) {
         var appLink = e.target.closest(".app[data-app-id]");
@@ -1303,6 +1369,60 @@
     });
   }
 
+  function hiveCollapsedRooms() {
+    if (window.HiveStore) return HiveStore.readState().collapsedRooms || [];
+    try {
+      var raw = JSON.parse(localStorage.getItem("hive-v1") || "null");
+      return raw && Array.isArray(raw.collapsedRooms) ? raw.collapsedRooms : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function toggleHiveRoom(roomId) {
+    if (window.HiveStore) {
+      HiveStore.writeState(HiveStore.toggleCollapsedRoom(HiveStore.readState(), roomId));
+      return;
+    }
+    try {
+      var raw = JSON.parse(localStorage.getItem("hive-v1") || "null") || {};
+      var list = Array.isArray(raw.collapsedRooms) ? raw.collapsedRooms.slice() : [];
+      var at = list.indexOf(roomId);
+      if (at >= 0) list.splice(at, 1); else list.push(roomId);
+      raw.collapsedRooms = list;
+      localStorage.setItem("hive-v1", JSON.stringify(raw));
+    } catch (e) {}
+  }
+
+  function setAllHiveRoomsCollapsed(collapse) {
+    var ids = collapse ? hiveRoomsForHome(launcherData.apps).map(function (r) { return r.id; }) : [];
+    if (window.HiveStore) {
+      var state = HiveStore.readState();
+      state.collapsedRooms = ids;
+      HiveStore.writeState(state);
+      return;
+    }
+    try {
+      var raw = JSON.parse(localStorage.getItem("hive-v1") || "null") || {};
+      raw.collapsedRooms = ids;
+      localStorage.setItem("hive-v1", JSON.stringify(raw));
+    } catch (e) {}
+  }
+
+  function roomLatestLabel(ids) {
+    var best = null;
+    var bestLabel = "";
+    ids.forEach(function (id) {
+      var raw = (appVersions.apps && appVersions.apps[id]) || appVersions[id] || "";
+      if (typeof raw !== "string") return;
+      var parts = raw.split("\u00b7");
+      var label = (parts.length > 1 ? parts.slice(1).join("\u00b7") : raw).trim();
+      var time = label ? Date.parse(label) : NaN;
+      if (!isNaN(time) && (best == null || time > best)) { best = time; bestLabel = label; }
+    });
+    return bestLabel;
+  }
+
   function hiveRoomsForHome(visibleApps) {
     var byId = {};
     visibleApps.forEach(function (app) { byId[app.id] = app; });
@@ -1322,13 +1442,29 @@
       ? HiveStore.mergeLayout(hiveBuilding, localRooms, catalogIds)
       : (Array.isArray(hiveBuilding.rooms) ? hiveBuilding.rooms : []);
     if (!rooms.length) rooms = [{ id: "all", name: "All apps", apps: catalogIds }];
-    return rooms.map(function (room) {
+    // Latest revision first: rooms by their newest visible app, apps inside
+    // each room newest-first. Sorting is display-only.
+    var visibleRooms = rooms.map(function (room) {
       return {
         id: room.id,
         name: room.name,
-        apps: (Array.isArray(room.apps) ? room.apps : []).map(function (id) { return byId[id]; }).filter(Boolean),
+        apps: (Array.isArray(room.apps) ? room.apps : []).filter(function (id) { return byId[id]; }),
       };
     }).filter(function (room) { return room.apps.length; });
+    if (window.HiveStore && HiveStore.sortRoomsByLatest) {
+      visibleRooms = HiveStore.sortRoomsByLatest(visibleRooms, appVersions);
+    }
+    var collapsed = {};
+    hiveCollapsedRooms().forEach(function (id) { collapsed[id] = true; });
+    return visibleRooms.map(function (room) {
+      return {
+        id: room.id,
+        name: room.name,
+        collapsed: !!collapsed[room.id],
+        latest: roomLatestLabel(room.apps),
+        apps: room.apps.map(function (id) { return byId[id]; }).filter(Boolean),
+      };
+    });
   }
 
   function setHiveView(view) {
@@ -1364,14 +1500,25 @@
     if (hiveView === "rooms" && roomsView) {
       grid.hidden = true;
       roomsView.hidden = false;
-      roomsView.innerHTML = hiveRoomsForHome(visibleApps).map(function (room) {
-        return (
-          '<section class="hive-room" data-room="' + escapeHtml(room.id) + '">' +
-          "<h2>" + escapeHtml(room.name) + "</h2>" +
-          '<div class="grid">' + room.apps.map(function (app) { return renderApp(app, hiddenSet); }).join("") + "</div>" +
-          "</section>"
-        );
-      }).join("");
+      roomsView.innerHTML =
+        '<div class="rooms-collapse-all">' +
+        '<button type="button" data-rooms-collapse="all">Collapse all</button>' +
+        '<button type="button" data-rooms-collapse="none">Expand all</button></div>' +
+        hiveRoomsForHome(visibleApps).map(function (room) {
+          return (
+            '<section class="hive-room' + (room.collapsed ? " collapsed" : "") + '" data-room="' + escapeHtml(room.id) + '">' +
+            '<button type="button" class="hive-room-head" data-toggle-room="' + escapeHtml(room.id) + '"' +
+            ' aria-expanded="' + (room.collapsed ? "false" : "true") + '"' +
+            ' aria-label="' + (room.collapsed ? "Expand " : "Collapse ") + escapeHtml(room.name) + '">' +
+            '<span class="chev" aria-hidden="true">' + (room.collapsed ? "\u25b8" : "\u25be") + "</span>" +
+            "<h2>" + escapeHtml(room.name) + "</h2>" +
+            (room.latest ? '<span class="room-latest">latest ' + escapeHtml(room.latest) + "</span>" : "") +
+            '<span class="room-count">' + room.apps.length + "</span></button>" +
+            (room.collapsed ? "" :
+              '<div class="grid">' + room.apps.map(function (app) { return renderApp(app, hiddenSet); }).join("") + "</div>") +
+            "</section>"
+          );
+        }).join("");
     } else {
       if (roomsView) {
         roomsView.hidden = true;

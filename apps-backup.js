@@ -3085,6 +3085,7 @@
             rooms: Array.isArray(p.rooms) ? p.rooms : [],
             notes: Array.isArray(p.notes) ? p.notes : [],
             archived: Array.isArray(p.archived) ? p.archived : [],
+            collapsedRooms: Array.isArray(p.collapsedRooms) ? p.collapsedRooms : [],
             tab: p.tab === "notes" || p.tab === "desk" ? p.tab : "rooms",
           };
         } catch (e) {
@@ -3098,6 +3099,7 @@
           rooms: Array.isArray(slice.rooms) ? slice.rooms : [],
           notes: Array.isArray(slice.notes) ? slice.notes : [],
           archived: Array.isArray(slice.archived) ? slice.archived : [],
+          collapsedRooms: Array.isArray(slice.collapsedRooms) ? slice.collapsedRooms : [],
           tab: slice.tab === "notes" || slice.tab === "desk" ? slice.tab : "rooms",
         }));
       },

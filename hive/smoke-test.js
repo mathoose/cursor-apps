@@ -115,6 +115,40 @@ async function main() {
       assert.strictEqual(Date.parse(head.textContent.replace(/^latest\s+/, "").trim()), Math.max.apply(null, dates), "room header is newest seat date");
     });
 
+
+    // Rooms latest-first + collapsible in Hive.
+    var roomHeads = doc.querySelectorAll(".room .room-head .edit-date");
+    var roomTimes = Array.prototype.map.call(roomHeads, function (el) {
+      return Date.parse(el.textContent.replace(/^latest\s+/, "").trim());
+    });
+    for (var ri = 1; ri < roomTimes.length; ri += 1) {
+      assert.ok(roomTimes[ri - 1] >= roomTimes[ri], "hive rooms latest-first");
+    }
+    doc.querySelectorAll(".room").forEach(function (room) {
+      var times = Array.prototype.map.call(room.querySelectorAll(".seat .edit-date"), function (el) {
+        return Date.parse(el.textContent.trim());
+      });
+      for (var si = 1; si < times.length; si += 1) {
+        assert.ok(times[si - 1] >= times[si], "hive seats latest-first");
+      }
+    });
+    var firstToggle = doc.querySelector('.room [data-act="toggle-room"]');
+    assert.ok(firstToggle, "room toggle rendered");
+    assert.strictEqual(firstToggle.getAttribute("aria-expanded"), "true");
+    var firstRoomId = firstToggle.getAttribute("data-room");
+    firstToggle.click();
+    var collapsedRoom = doc.querySelector('.room[data-room="' + firstRoomId + '"]');
+    assert.ok(collapsedRoom.classList.contains("collapsed"), "room collapses");
+    assert.strictEqual(collapsedRoom.querySelectorAll(".seat").length, 0, "collapsed room hides seats");
+    assert.strictEqual(collapsedRoom.querySelector('[data-act="toggle-room"]').getAttribute("aria-expanded"), "false");
+    assert.ok(JSON.parse(hive.window.localStorage.getItem("hive-v1")).collapsedRooms.indexOf(firstRoomId) >= 0, "collapse persisted");
+    collapsedRoom.querySelector('[data-act="toggle-room"]').click();
+    assert.ok(doc.querySelector('.room[data-room="' + firstRoomId + '"] .seat'), "room re-expands");
+    doc.querySelector('[data-act="collapse-all"]').click();
+    assert.strictEqual(doc.querySelectorAll(".room .seat").length, 0, "collapse all hides every seat");
+    doc.querySelector('[data-act="expand-all"]').click();
+    assert.ok(doc.querySelector(".room .seat"), "expand all restores seats");
+
     hive.window.document.querySelector('[data-tab="notes"]').click();
     assert.ok(doc.getElementById("noteText"), "notes view");
     hive.window.document.querySelector('[data-tab="desk"]').click();
@@ -135,6 +169,31 @@ async function main() {
     assert.ok(home.window.document.getElementById("roomsToggle"), "rooms toggle");
     home.window.document.getElementById("roomsToggle").click();
     assert.ok(home.window.document.querySelector(".hive-room"), "rooms view rendered");
+
+
+    // Home Rooms: latest-first, collapsible, shared collapsed state.
+    var homeRoomLatest = Array.prototype.map.call(
+      home.window.document.querySelectorAll(".hive-room .room-latest"),
+      function (el) { return Date.parse(el.textContent.replace(/^latest\s+/, "").trim()); }
+    );
+    assert.ok(homeRoomLatest.length > 1, "home room latest dates");
+    for (var hi = 1; hi < homeRoomLatest.length; hi += 1) {
+      assert.ok(homeRoomLatest[hi - 1] >= homeRoomLatest[hi], "home rooms latest-first");
+    }
+    var homeToggle = home.window.document.querySelector("[data-toggle-room]");
+    assert.ok(homeToggle, "home room toggle");
+    var homeRoomId = homeToggle.getAttribute("data-toggle-room");
+    homeToggle.click();
+    var homeCollapsed = home.window.document.querySelector('.hive-room[data-room="' + homeRoomId + '"]');
+    assert.ok(homeCollapsed.classList.contains("collapsed"), "home room collapses");
+    assert.strictEqual(homeCollapsed.querySelectorAll(".app").length, 0, "home collapsed hides apps");
+    assert.ok(JSON.parse(home.window.localStorage.getItem("hive-v1")).collapsedRooms.indexOf(homeRoomId) >= 0, "home collapse persisted to hive state");
+    homeCollapsed.querySelector("[data-toggle-room]").click();
+    assert.ok(home.window.document.querySelector('.hive-room[data-room="' + homeRoomId + '"] .app'), "home room re-expands");
+    home.window.document.querySelector('[data-rooms-collapse="all"]').click();
+    assert.strictEqual(home.window.document.querySelectorAll("#roomsView .app").length, 0, "home collapse all");
+    home.window.document.querySelector('[data-rooms-collapse="none"]').click();
+    assert.ok(home.window.document.querySelector("#roomsView .app"), "home expand all");
 
     var hiddenHome = await loadPage(path.join(ROOT, "index.html"), "http://127.0.0.1:" + PORT + "/", {
       "cursor-apps-launcher-meta-v1": JSON.stringify({ hiddenApps: ["habit-journal"] }),

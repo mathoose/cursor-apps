@@ -123,11 +123,20 @@
       archived.push(id);
     });
     var building = cleanBuilding({ rooms: obj.rooms });
+    var collapsedRooms = [];
+    var seenCollapsed = {};
+    asArray(obj.collapsedRooms).forEach(function (roomId) {
+      var clean = cleanId(roomId);
+      if (!clean || seenCollapsed[clean]) return;
+      seenCollapsed[clean] = true;
+      collapsedRooms.push(clean);
+    });
     return {
       version: 1,
       rooms: building.rooms,
       notes: notes,
       archived: archived,
+      collapsedRooms: collapsedRooms,
       tab: obj.tab === "notes" || obj.tab === "desk" ? obj.tab : "rooms",
     };
   }
@@ -401,6 +410,70 @@
     });
   }
 
+  // "170 \u00b7 Dec 22, 2026" -> ms, or null when unknown/unparseable.
+  function versionTime(versions, id) {
+    var obj = asObject(versions);
+    if (!obj) return null;
+    var apps = asObject(obj.apps) || {};
+    var raw = apps[id] || obj[id] || "";
+    if (typeof raw !== "string") return null;
+    var parts = raw.split("\u00b7");
+    var label = (parts.length > 1 ? parts.slice(1).join("\u00b7") : raw).trim();
+    var time = label ? Date.parse(label) : NaN;
+    return isNaN(time) ? null : time;
+  }
+
+  // Display order only: rooms newest-first by their newest app's latest
+  // revision, apps newest-first inside each room. Unknown dates go last;
+  // ties keep the stored order. Stored layout is never rewritten by sorting.
+  function sortRoomsByLatest(rooms, versions) {
+    var decorated = cleanBuilding({ rooms: rooms }).rooms.map(function (room, roomIndex) {
+      var apps = room.apps.map(function (id, appIndex) {
+        return { id: id, index: appIndex, time: versionTime(versions, id) };
+      }).sort(function (a, b) {
+        var at = a.time == null ? -Infinity : a.time;
+        var bt = b.time == null ? -Infinity : b.time;
+        return bt !== at ? bt - at : a.index - b.index;
+      });
+      var latest = null;
+      apps.forEach(function (app) {
+        if (app.time != null && (latest == null || app.time > latest)) latest = app.time;
+      });
+      return {
+        room: { id: room.id, name: room.name, apps: apps.map(function (a) { return a.id; }) },
+        index: roomIndex,
+        latest: latest,
+      };
+    }).sort(function (a, b) {
+      var at = a.latest == null ? -Infinity : a.latest;
+      var bt = b.latest == null ? -Infinity : b.latest;
+      return bt !== at ? bt - at : a.index - b.index;
+    });
+    return decorated.map(function (d) { return d.room; });
+  }
+
+  function sortIdsByLatest(ids, versions) {
+    return asArray(ids).map(function (id, index) {
+      return { id: id, index: index, time: versionTime(versions, id) };
+    }).sort(function (a, b) {
+      var at = a.time == null ? -Infinity : a.time;
+      var bt = b.time == null ? -Infinity : b.time;
+      return bt !== at ? bt - at : a.index - b.index;
+    }).map(function (d) { return d.id; });
+  }
+
+  function toggleCollapsedRoom(state, roomId) {
+    var clean = cleanState(state);
+    var id = cleanId(roomId);
+    if (!id) return clean;
+    if (clean.collapsedRooms.indexOf(id) >= 0) {
+      clean.collapsedRooms = clean.collapsedRooms.filter(function (r) { return r !== id; });
+    } else {
+      clean.collapsedRooms.push(id);
+    }
+    return clean;
+  }
+
   function archivedSet(state, hiddenIds) {
     var set = {};
     cleanState(state).archived.forEach(function (id) { set[id] = true; });
@@ -436,5 +509,9 @@
     hiveReports: hiveReports,
     archivedSet: archivedSet,
     seatedIds: seatedIds,
+    versionTime: versionTime,
+    sortRoomsByLatest: sortRoomsByLatest,
+    sortIdsByLatest: sortIdsByLatest,
+    toggleCollapsedRoom: toggleCollapsedRoom,
   };
 });
