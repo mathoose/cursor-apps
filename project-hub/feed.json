@@ -2,24 +2,38 @@
  "updated": "2026-12-24",
  "entries": [
   {
-    "date": "2026-12-24",
-    "title": "Printer Live v47: P1P Manual Jog + Live Frame",
-    "project": "hive",
-    "tags": [
-      "app",
-      "hive",
-      "hive-report"
-    ],
-    "status": "report",
-    "summary": "Adds a compact Jog button on the Bambu P1P card that opens a phone jog panel with live camera, stepped X/Y/Z controls, home/stop/refresh, print-time safety lock, and a single-in-flight command queue. Needs you: nothing. Footer: Printer Live v47 · Dec 24, 2026 · Project Hub v9 · Dec 24, 2026. PR #539.",
-    "link": "https://mathoose.github.io/cursor-apps/hive/",
-    "icon": "svg:hive",
-    "kind": "hive-report",
-    "changed": "Adds a compact Jog button on the Bambu P1P card that opens a phone jog panel with live camera, stepped X/Y/Z controls, home/stop/refresh, print-time safety lock, and a single-in-flight command queue.",
-    "needsYou": "",
-    "footer": "Printer Live v47 · Dec 24, 2026 · Project Hub v9 · Dec 24, 2026",
-    "pr": 539,
-    "noteIds": []
+   "date": "2026-12-24",
+   "title": "Printer Live v48 — Review selections stay, square Instagram, auto tags",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "3d-print",
+    "printer-live"
+   ],
+   "status": "v48",
+   "summary": "Review Want/Later/Skip/Queue selections stay on the card (combinable, e.g. Any + Later) until Next card; Instagram embed is a smaller fully-visible square; thin side-scrolling tag row auto-tags Baby, Toddler/child, Gags, Organization, Tools and more. Merged onto v47 P1P jog.",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
+   "icon": "printer-live/app-icon.svg"
+  },
+  {
+   "date": "2026-12-24",
+   "title": "Printer Live v47: P1P Manual Jog + Live Frame",
+   "project": "hive",
+   "tags": [
+    "app",
+    "hive",
+    "hive-report"
+   ],
+   "status": "report",
+   "summary": "Adds a compact Jog button on the Bambu P1P card that opens a phone jog panel with live camera, stepped X/Y/Z controls, home/stop/refresh, print-time safety lock, and a single-in-flight command queue. Needs you: nothing. Footer: Printer Live v47 · Dec 24, 2026 · Project Hub v9 · Dec 24, 2026. PR #539.",
+   "link": "https://mathoose.github.io/cursor-apps/hive/",
+   "icon": "svg:hive",
+   "kind": "hive-report",
+   "changed": "Adds a compact Jog button on the Bambu P1P card that opens a phone jog panel with live camera, stepped X/Y/Z controls, home/stop/refresh, print-time safety lock, and a single-in-flight command queue.",
+   "needsYou": "",
+   "footer": "Printer Live v47 · Dec 24, 2026 · Project Hub v9 · Dec 24, 2026",
+   "pr": 539,
+   "noteIds": []
   },
   {
    "date": "2026-12-24",

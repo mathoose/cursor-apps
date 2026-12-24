@@ -68,7 +68,7 @@ const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(__dirname, "styles.css"), "utf8");
 const tabs = fs.readFileSync(path.join(__dirname, "tabs.js"), "utf8");
 assert.ok(html.includes('data-tab="review"') && html.includes('id="panel-review"'));
-assert.ok(html.includes("printer-live-v47") && html.includes("review.js?v=47") && !html.includes("?v=46"));
+assert.ok(html.includes("printer-live-v48") && html.includes("review.js?v=48") && !html.includes("?v=47"));
 assert.ok(html.includes("317 left to review · 0 reviewed") && html.includes('data-rv-filter="unknown"'));
 assert.ok(tabs.includes('"review"') && tabs.includes("PrinterReviewTab"));
 assert.ok(css.includes(".rv-prevnext{position:static") && css.includes(".rv-scroll{flex:1;min-height:0;overflow:hidden"),
@@ -86,7 +86,7 @@ assert.ok(css.includes(".rv-prevnext .rv-next{flex:1;background:#e11d78"), "big 
 assert.ok(css.includes("@media(max-width:390px)") && css.includes("@media(max-width:320px)"), "320/390 phone widths");
 assert.ok(css.includes('grid-template-areas:"main media" "foot media"'), "desktop 1280 two-column card");
 const versions = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "versions.json"), "utf8"));
-assert.ok(versions.apps["printer-live"].startsWith("47"), "versions.json printer-live 47");
+assert.ok(versions.apps["printer-live"].startsWith("48"), "versions.json printer-live 48");
 const backup = fs.readFileSync(path.join(__dirname, "..", "apps-backup.js"), "utf8");
 assert.ok(backup.includes('readKey("printer-live-review-v1")') &&
           backup.includes('writeKey("printer-live-review-v1"'),
@@ -143,7 +143,7 @@ assert.ok(rv.indexOf("rv-eyebrow") < rv.indexOf("rv-media") &&
 assert.ok(rv.includes('" of "') && rv.includes('" left"') && rv.includes("Next card"), "x of N left counter + Next card");
 assert.ok(rv.includes('data-rv-act="want"') && rv.includes('data-rv-act="skip"') &&
           rv.includes("data-rv-queue") && rv.includes('id="rv-note"'), "Want/Skip/Queue/Note kept");
-assert.ok(html.includes('class="rv-summary"') && html.includes("v47") &&
+assert.ok(html.includes('class="rv-summary"') && html.includes("v48") &&
           html.includes('id="rv-export" data-export-days'), "summary pill, visible version, Export bubble hook");
 assert.ok(html.includes('data-tab="review"') && html.includes("apps-home-back"), "back + tab reachable");
 console.log("printer v44 style assertions passed");
@@ -167,3 +167,22 @@ assert.ok(rv.includes('data-rv-act="later"') && rv.includes('id="rv-tag"') && rv
   "Later button + tag input with Patrick older suggestion");
 assert.ok(html.includes('data-rv-filter="later"'), "Later filter chip");
 console.log("printer v45 one-slide + Later assertions passed");
+
+/* v48 selections stay + combinable Any+Later, square insta, auto tags */
+let cs=R.empty(); const cx=items[0];
+R.decide(cs,cx.id,"queued","any",false); R.decide(cs,cx.id,"later","",null);
+assert.ok(R.hasFlag(cs.decisions[cx.id],"queued")&&R.hasFlag(cs.decisions[cx.id],"later"),"Any+Later combine");
+assert.ok(R.visible(items,cs,"later").some(x=>x.id===cx.id)&&R.visible(items,cs,"want").some(x=>x.id===cx.id));
+assert.ok(cs.rank.includes(String(cx.id)),"queued+later stays ranked");
+const csBack=R.importState(JSON.parse(JSON.stringify(R.exportState(cs))));
+assert.ok(R.hasFlag(csBack.decisions[cx.id],"later")&&R.hasFlag(csBack.decisions[cx.id],"queued"),"flags round-trip");
+assert.ok(R.TAG_CATEGORIES.length>=6&&["Baby","Toddler/child","Gags","Organization","Tools"].every(t=>R.TAG_CATEGORIES.includes(t)));
+assert.ok(R.autoTags({title:"baby diaper holder",caption:"",category:""}).includes("Baby"));
+assert.ok(R.autoTags({title:"funny toilet gag",caption:"",category:""}).includes("Gags"));
+assert.ok(items.every(x=>R.autoTags(x).length>=1),"every card auto-tagged");
+let ts=R.empty(); ts.decisions[cx.id]={status:"",flags:{},tags:R.autoTags(cx),note:"",tag:"",printer:"",online:false,at:""};
+R.toggleTag(ts,cx.id,"Gags"); assert.ok(ts.decisions[cx.id].tags.includes("Gags")!==R.autoTags(cx).includes("Gags"));
+assert.ok(!rv.includes("msg = text; advance()")&&rv.includes("selections stay; Next advances"),"no auto-advance on selection");
+assert.ok(css.includes(".rv-media{flex:none;width:min(58vw,230px);aspect-ratio:1/1"),"smaller square insta");
+assert.ok(css.includes(".rv-tags{display:flex")&&css.includes("overflow-x:auto"),"thin side-scroll tags");
+console.log("printer v48 stay/square/tags assertions passed");
