@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Coffee & Drinks v72: Logan Square/Fairmount independent, highlighted neighborhoods on top",
+   "project": "coffee-drinks-map",
+   "tags": [
+    "app",
+    "coffee-drinks-map"
+   ],
+   "status": "v72",
+   "summary": "Logan Square is no longer aliased to Fairmount, so highlighting either neighborhood in the fullscreen picker (outline or name row) no longer highlights the other; each has its own polygon, check, and place count. Highlighted neighborhoods now shoot to the top of the picker list, above favorites, then favorites, then A-Z.",
+   "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+   "icon": "coffee-drinks-map/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Habit Journal v185: shade legend — purple / blue / green both",
    "project": "habit-journal",
    "tags": [

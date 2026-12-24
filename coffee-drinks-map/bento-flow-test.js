@@ -14,7 +14,7 @@ assert(js.includes('socialLinksHtml(p)')&&js.includes('hhCardHtml(p)')&&js.inclu
 assert(js.includes("openFind(1)")); // plan later flow kept
 assert(js.includes('homePanGuard')); // pan to pin doesn't rerender away selection
 assert(css.includes('.bento-grid{display:grid')&&css.includes('@media(min-width:900px)'));
-assert(html.includes('coffee-drinks-map-v71')&&html.includes('styles.css?v=71')&&html.includes('app.js?v=71'));
+assert(html.includes('coffee-drinks-map-v72')&&html.includes('styles.css?v=72')&&html.includes('app.js?v=72'));
 // phone geometry: two tiles at 320, detail full width
 assert((320-24-6)/2>=140);
 // v71 landing

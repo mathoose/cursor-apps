@@ -1,4 +1,4 @@
-/* coffee-drinks-map v71 · Dec 24, 2026 */
+/* coffee-drinks-map v72 · Dec 24, 2026 */
 (function () {
   'use strict';
 
@@ -7,7 +7,6 @@
   var NEIGHBORHOOD_ALIASES = {
     'Midtown Village': 'Midtown',
     'Washington Square West': 'Midtown',
-    'Logan Square': 'Fairmount',
     'Society Hill': 'Old City',
     "Penn's Landing": 'Old City',
     'South Street': 'Queen Village',
@@ -2974,8 +2973,10 @@
     allPlaces.forEach(function (p) { var h = canonicalNeighborhood(p.neighborhood); if (h) counts[h] = (counts[h] || 0) + 1; });
     var favs = hoodFavs();
     var rows = hoodPolys.slice().sort(function (a, b) {
+      /* highlighted first (above favorites), then favorites, then A-Z */
+      var sa = homeHoods[canonicalNeighborhood(a.name)] ? 0 : 1, sb = homeHoods[canonicalNeighborhood(b.name)] ? 0 : 1;
       var fa = favs.indexOf(a.name) >= 0 ? 0 : 1, fb = favs.indexOf(b.name) >= 0 ? 0 : 1;
-      return fa - fb || a.name.localeCompare(b.name);
+      return sa - sb || fa - fb || a.name.localeCompare(b.name);
     });
     box.innerHTML = rows.map(function (h) {
       var on = !!homeHoods[canonicalNeighborhood(h.name)], fav = favs.indexOf(h.name) >= 0;

@@ -1,4 +1,4 @@
-// v71 slider: zoomable map, physical swipe, stay-on-card actions, neighborhood outlines
+// v72 slider: zoomable map, physical swipe, stay-on-card actions, neighborhood outlines
 const fs=require('fs'),assert=require('assert');
 const js=fs.readFileSync(__dirname+'/app.js','utf8'),html=fs.readFileSync(__dirname+'/index.html','utf8'),css=fs.readFileSync(__dirname+'/styles.css','utf8');
 const hoods=JSON.parse(fs.readFileSync(__dirname+'/neighborhoods.json','utf8')).neighborhoods;
@@ -19,5 +19,8 @@ assert(js.includes('drawHoodPickerOutlines')&&js.includes("toggleHomeHood(h.name
 assert(js.includes('data-hood-row')&&js.includes('data-hood-pick')); // table rows + slider list clickable
 assert(js.includes('sliderHoodsOpen = false')); // slider hood bento collapsed default
 assert(css.includes('.slider-map{position:absolute')&&css.includes('touch-action:pan-y'));
-assert(html.includes('coffee-drinks-map-v71')&&html.includes('styles.css?v=71')&&html.includes('app.js?v=71'));
+assert(html.includes('coffee-drinks-map-v72')&&html.includes('styles.css?v=72')&&html.includes('app.js?v=72'));
 console.log('slider-hood ok');
+assert(!js.includes("'Logan Square': 'Fairmount'")); // Logan Square highlights independently of Fairmount
+assert(hoods.some(h=>h.name==='Logan Square')&&hoods.some(h=>h.name==='Fairmount')); // separate polygons
+assert(js.includes('highlighted first (above favorites)')&&js.includes('return sa - sb || fa - fb')); // selected shoot to top
