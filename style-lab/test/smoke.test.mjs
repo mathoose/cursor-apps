@@ -4,7 +4,7 @@ const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const html=read('style-lab/index.html'),css=read('style-lab/styles.css'),app=read('style-lab/app.js');
 const versions=JSON.parse(read('versions.json'));
 const ver=versions.apps['style-lab'].split(' ')[0];
-assert.equal(ver,'27');
+assert.equal(ver,'28');
 assert.ok(html.includes('style-lab-v'+ver),'build comment matches versions.json');
 for(const m of html.matchAll(/\?v=(\d+)/g)) assert.equal(m[1],ver,'asset cache-bust matches version');
 assert.ok(html.includes('id="labVersion"')&&html.includes("versions.json"),'header version fetched from versions.json');
@@ -83,7 +83,7 @@ assert.ok(html.indexOf('class="starters"')<html.indexOf('class="edit"')&&html.in
 for(const w of [320,390]){const panel=w*.58;const tile=(panel-12-6)/3;assert.ok(tile>=52,`starter tile ${tile}px at ${w}`);const bento=(w-12-14-6)/3;assert.ok(bento>=90,`bento card ${bento}px at ${w}`);const slider=panel-82-40-10;assert.ok(slider>=50,`slider track ${slider}px at ${w}`);}
 console.log('style-lab v20 smoke ok');
 // v21: split toggle, heading vs number, inline row tags, truncation fixes
-assert.equal(ver,'27');
+assert.equal(ver,'28');
 assert.ok(html.includes('data-split="side"')&&html.includes('data-split="horizontal"'),'split toggle buttons');
 assert.ok(html.includes("localStorage.setItem('style-lab-split'")&&html.includes("localStorage.getItem('style-lab-split')"),'split mode persisted');
 assert.ok(html.includes('split-horizontal')&&css.includes('body.changes-open.split-horizontal{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,45dvh) minmax(0,1fr)}'),'horizontal split preview top/Changes bottom');
@@ -109,7 +109,7 @@ for(const w of [320,390]){
 console.log('style-lab v21 smoke ok');
 
 // v22: Habits 2.0-type plots + no expand btn in expanded view
-assert.equal(ver,'27');
+assert.equal(ver,'28');
 for(const r of ['mockPlotHtml','mockBentoHtml','mockExpandedHtml','initMockPlots','data-plot-act','data-scrub','plot-cross','plot-read','legend-btn','hold + drag']) assert.ok(app.includes(r),'v22 plot '+r);
 for(const r of ['"1W"','"30D"','"90D"','"YTD"','"1Y"','"MA5"','"MA15"','"MA30"','"Daily"','% high','Raw']) assert.ok(app.includes(r),'v22 control '+r);
 assert.ok(app.includes('expanded ? "" :')&&app.includes('aria-label="Expand '),'expand btn only when not expanded');
@@ -165,7 +165,7 @@ for(const r of ['contrib-cell','contrib-month','contrib-dow','contrib-detail','c
 assert.ok(css.includes('.plot-axis text,.plot-grid text{font-size:9px'),'y tick text styled 9px muted (was unstyled)');
 assert.ok(css.includes('grid-template-columns:14px repeat(12,minmax(0,1fr))'),'calendar 12 week cols + day gutter');
 for(const w of [320,390]){ const col=(w-32-14-11*2)/12; assert.ok(col>=14,`contrib cell ${col.toFixed(1)}px tappable-ish at ${w}`); }
-assert.ok(html.includes('style-lab-v27')&&![...html.matchAll(/\?v=(\d+)/g)].some(m=>m[1]!=='27'),'all cache-busts v27');
+assert.ok(html.includes('style-lab-v28')&&![...html.matchAll(/\?v=(\d+)/g)].some(m=>m[1]!=='28'),'all cache-busts v28');
 
 // v25 revision slider
 for(const r of ['REVISION_SEED','renderRevisions','revisionSlider','data-ap-tab="revisions"','rev-then','rev-now','Update comment','✓ Reviewed','migrateRevisionComments','cleanStyleRevisions','revisions: cleanStyleRevisions(data.revisions)','revisionId']) assert.ok((app+html+css+backup).includes(r),'v25 '+r);
@@ -189,3 +189,21 @@ for(const r of ['# Style Lab spec','## Locked principles','Minimal empty space',
 const agents=read('AGENTS.md');
 assert.ok(agents.includes('style-lab/STYLE-SPEC.md')&&agents.includes('Before creating or editing any web app'),'AGENTS.md reads STYLE-SPEC.md');
 console.log('style-lab v27 smoke ok');
+
+// v28: reference + lab preview layouts on the live app mocks
+const preview=read('style-lab/preview-layouts.js');
+assert.ok(html.includes('id="previewLayoutPicker"')&&html.includes('id="labLayoutPicker"')&&html.includes('id="previewLayoutAbout"'),'layout switcher on main preview');
+assert.ok(html.includes('preview-layouts.js'),'preview-layouts.js loaded');
+for(const id of ['current','eloyb','refero','mobbin','awwwards','cosmos','fps']) assert.ok(preview.includes('id: "'+id+'"'),'ref layout '+id);
+for(const id of ['scroll','tabs','thin','expand','bento','table','timeline','dashboard','stack','magazine','calendar']) assert.ok(preview.includes('id: "'+id+'"'),'lab layout kept '+id);
+assert.ok(css.includes('.layout-chip{')&&css.includes('border-radius:3px'),'square layout chips');
+assert.ok(css.includes('data-preview-layout="refero"')&&css.includes('refero-tokens')&&css.includes('refero-spec'),'refero dense tokens+spec');
+assert.ok(css.includes('mobbin-split')&&css.includes('mobbin-delta.up')&&css.includes('mobbin-delta.down'),'mobbin compare + deltas');
+assert.ok(css.includes('data-preview-layout="awwwards"')&&css.includes('1.4fr .8fr'),'awwwards asymmetric editorial');
+assert.ok(css.includes('data-preview-layout="cosmos"')&&css.includes('cosmos-drawer')&&css.includes('columns:2'),'cosmos masonry + drawer');
+assert.ok(css.includes('data-preview-layout="fps"')&&css.includes('fps-callout'),'60fps callouts');
+assert.ok(css.includes('data-preview-layout="eloyb"'),'eloyb layered layout');
+assert.ok(app.includes('previewLayout')&&app.includes('StylePreviewLayouts'),'preview layout persisted');
+assert.ok(app.includes('ref:refero')&&app.includes('ref:mobbin')&&app.includes('ref:awwwards'),'reference starters');
+assert.ok(!css.includes('.layout-chip{')||!/\.layout-chip\{[^}]*border-radius:\s*999/.test(css),'layout chips are not pills');
+console.log('style-lab v28 smoke ok');
