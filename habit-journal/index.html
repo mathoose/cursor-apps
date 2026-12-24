@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v178 -->
+  <!-- build: habit-journal-v179 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4933,7 +4933,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v178 · Dec 24, 2026";
+  let habitJournalVersionText = "v179 · Dec 24, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -9984,7 +9984,7 @@ main{padding-bottom:110px!important}
         if (badge && badge.parentNode) badge.remove();
         bubble.classList.remove("piece-moving", "piece-bad", "cat-hold-armed");
         bubble.style.transform = "";
-        grid.querySelectorAll(".island-bubble").forEach(function(ib){ ib.style.transform = ""; });
+        grid.querySelectorAll(".grid-cat-bubble").forEach(function(ib){ ib.style.transform = ""; });
         if (tilePos) { tilePos.classList.remove("item-moving"); tilePos.style.transform = ""; }
       }
       // --- individual item drag (default) ---
@@ -10029,7 +10029,7 @@ main{padding-bottom:110px!important}
         dx = now.x - origin.x; dy = now.y - origin.y;
         valid = !dx && !dy ? true : polyCatMoveValid(items, cat, dx, dy, pitches.n);
         bubble.style.transform = "translate(" + (dx * pitches.pitchX) + "px," + (dy * pitches.pitchY) + "px)";
-        grid.querySelectorAll('.island-bubble[data-grid-cat]').forEach(function(ib){
+        grid.querySelectorAll('.grid-cat-bubble[data-grid-cat]').forEach(function(ib){
           if (String(ib.getAttribute("data-grid-cat")).toLowerCase() === cat)
             ib.style.transform = bubble.style.transform;
         });
@@ -10647,19 +10647,70 @@ main{padding-bottom:110px!important}
     return {cells:out,anchor:anchor,cols:cols,rows:rows,
       outlineCells:spots.map(function(c){return {x:c.x,y:c.y};})};
   }
+  // v179: Move islands that land edge-adjacent to their own category
+  // (main fence or another island) merge back into ONE fence bubble,
+  // like the Fitness L in normal Today — not separate 1x1 islands.
+  // Diagonal-only contact stays separate (a corner pinch is not a
+  // group). Pure geometry on absolute grid cells; dayIslands data,
+  // category membership and permanent layout are untouched, so
+  // dragging a tile away again re-islands it on the next render.
+  function mergeAdjacentCatCells(absCells, headKey) {
+    const byKey = {};
+    (absCells || []).forEach(function (c) { byKey[c.ax + "," + c.ay] = c; });
+    const seen = {}, comps = [];
+    (absCells || []).forEach(function (start) {
+      const sk = start.ax + "," + start.ay;
+      if (seen[sk]) return;
+      const comp = [], stack = [start]; seen[sk] = 1;
+      while (stack.length) {
+        const c = stack.pop(); comp.push(c);
+        [[1,0],[-1,0],[0,1],[0,-1]].forEach(function (d) {
+          const nb = byKey[(c.ax + d[0]) + "," + (c.ay + d[1])];
+          if (nb && !seen[nb.ax + "," + nb.ay]) { seen[nb.ax + "," + nb.ay] = 1; stack.push(nb); }
+        });
+      }
+      comps.push(comp);
+    });
+    const shapes = comps.map(function (comp) {
+      comp.sort(function (a, b) { return a.ay - b.ay || a.ax - b.ax; });
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      comp.forEach(function (c) {
+        x0 = Math.min(x0, c.ax); y0 = Math.min(y0, c.ay);
+        x1 = Math.max(x1, c.ax); y1 = Math.max(y1, c.ay);
+      });
+      const isHead = !!headKey && comp.some(function (c) { return c.ax + "," + c.ay === headKey; });
+      const headAbs = isHead ? byKey[headKey] : comp[0];
+      return {
+        // only the component holding the category head shows the label;
+        // merged island-only groups stay label-less like islands did
+        island: !isHead, merged: comp.length > 1,
+        x: x0, y: y0, cols: x1 - x0 + 1, rows: y1 - y0 + 1,
+        cells: comp.map(function (c) {
+          return { habit: c.habit, x: c.ax - x0, y: c.ay - y0, gx: c.gx, gy: c.gy };
+        }),
+        outlineCells: comp.map(function (c) { return { x: c.ax - x0, y: c.ay - y0 }; }),
+        headCell: { x: headAbs.ax - x0, y: headAbs.ay - y0 },
+        allHabits: comp.map(function (c) { return c.habit; })
+      };
+    });
+    shapes.sort(function (a, b) {
+      return (a.island ? 1 : 0) - (b.island ? 1 : 0) || a.y - b.y || a.x - b.x;
+    });
+    return shapes;
+  }
   function catGridBubbleHtml(cat,parts,viewingToday,cst,shape){
     const habits=shape.allHabits||shape.cells.map(function(c){return c.habit;});
     const logged=habits.filter(function(h){return isCellFilled(h,getCellValue(cellKey(h.id,parts.y,parts.m,parts.d)));}).length;
     const total=habits.filter(function(h){return !isNaDay(h,parts.y,parts.m,parts.d);}).length;
     const cells=shape.outlineCells||shape.cells.map(function(c){return {x:c.x,y:c.y};});
     const head=shape.headCell||shape.cells.filter(function(c){return c.y===0;}).sort(function(a,b){return a.x-b.x;})[0]||shape.cells[0]||{x:0,y:0};
-    let html='<div class="daily-cat-bubble grid-cat-bubble'+(shape.island?' island-bubble':'')+'"'+(shape.island?' data-island="1"':'')+' data-grid-cat="'+escapeHtml(cat.id)+
+    let html='<div class="daily-cat-bubble grid-cat-bubble'+(shape.island?' island-bubble':'')+'"'+(shape.island?' data-island="1"':'')+(shape.merged?' data-merged-fence="1"':'')+' data-grid-cat="'+escapeHtml(cat.id)+
       '" data-cat-section="'+escapeHtml(cat.id)+'" data-cat-bubble="1" data-cat-variant="'+cst.variant+
       '" data-cat-accent="'+cst.accent+'" data-bubble-cols="'+shape.cols+'" data-bubble-rows="'+shape.rows+'" data-bubble-x="'+shape.x+
       '" data-bubble-y="'+shape.y+'"'+(shape.cells.length?'':' data-cat-empty="1"')+' data-cat-border="'+(cst.border||"solid")+'" data-cat-bg="'+(cst.bg||"solid")+
       '" style="left:calc('+shape.x+'*var(--pitch-x));top:calc('+shape.y+'*var(--pitch-y));'+
       'width:calc('+shape.cols+'*var(--pitch-x));height:calc('+shape.rows+'*var(--pitch-y))">';
-    html+=catOutlineSvg(cells,shape.cols,shape.rows,cst,"g-"+cat.id);
+    html+=catOutlineSvg(cells,shape.cols,shape.rows,cst,"g-"+cat.id+"-"+shape.x+"-"+shape.y);
     html+='<div class="daily-cat-head" data-cat-drag="'+escapeHtml(cat.id)+'" style="left:calc('+head.x+'*var(--pitch-x) + 9px);right:auto;width:max-content">'+
       '<button type="button" class="today-cat-toggle" data-today-cat-toggle="'+escapeHtml(cat.id)+
       '" aria-expanded="true" aria-label="Collapse '+escapeHtml(cat.label)+'">'+
@@ -10870,7 +10921,7 @@ main{padding-bottom:110px!important}
       return getTodayHabitsForCategory(cat.id).length;
     }));
     let gridHtml = '<div class="today-arrange-bar">' +
-      (todayMoveMode ? '<span class="arrange-hint">' + (viewingToday ? "Drag an item to any empty dotted slot (it islands out) or onto an item to swap · hold a category label to move the whole group — today only" : "Move is for today — jump to today to drag blocks") + '</span>' +
+      (todayMoveMode ? '<span class="arrange-hint">' + (viewingToday ? "Drag an item to any empty dotted slot or onto an item to swap · next to its own category it rejoins that fence · hold a category label to move the whole group — today only" : "Move is for today — jump to today to drag blocks") + '</span>' +
         (hasDayMoves() ? '<button type="button" data-today-move-reset="1">Reset today</button>' : "") : "") +
       (todayArrangeMode ? '<span class="arrange-hint">' + (todayArrangeScope === "categories" ? "Drag a category — it moves as one piece" : "Drag a tile to a touching empty square · edge sets width") + '</span>' +
         '<button type="button" class="arrange-scope-btn" data-arrange-scope="within" aria-pressed="' + (todayArrangeScope === "within") + '">Within category</button>' +
@@ -10968,14 +11019,22 @@ main{padding-bottom:110px!important}
       outlineCells.forEach(function(c){ occupiedCells[(shape.x + c.x) + "," + (shape.y + c.y)] = 1; });
       if (shape.y + shape.rows > maxY) maxY = shape.y + shape.rows;
       const cst=catStyles[key]||{accent:categoryAccentColor(cat.id),variant:0,border:"solid",width:2,bg:"solid",opacity:0.12};
-      if (shape.cells.length) bubblesHtml += catGridBubbleHtml(cat, parts, viewingToday, cst, shape);
-      islandCells.forEach(function(c){
-        const pos = dayIslands[c.habit.id];
-        bubblesHtml += catGridBubbleHtml(cat, parts, viewingToday, cst, {
-          island: true, x: pos.x, y: pos.y, cols: 1, rows: 1,
-          cells: [{ habit: c.habit, x: 0, y: 0, gx: pos.x, gy: pos.y }],
-          outlineCells: [{x:0,y:0}], headCell: {x:0,y:0}, allHabits: [c.habit] });
-      });
+      if (!islandCells.length) {
+        if (shape.cells.length) bubblesHtml += catGridBubbleHtml(cat, parts, viewingToday, cst, shape);
+      } else {
+        // v179: adjacent same-category cells share one fence bubble
+        const absCells = shape.cells.map(function(c){
+          return { habit: c.habit, ax: shape.x + c.x, ay: shape.y + c.y, gx: c.gx, gy: c.gy };
+        }).concat(islandCells.map(function(c){
+          const pos = dayIslands[c.habit.id];
+          return { habit: c.habit, ax: pos.x, ay: pos.y, gx: pos.x, gy: pos.y };
+        }));
+        const headKey = shape.cells.length && shape.headCell
+          ? (shape.x + shape.headCell.x) + "," + (shape.y + shape.headCell.y) : null;
+        mergeAdjacentCatCells(absCells, headKey).forEach(function(compShape){
+          bubblesHtml += catGridBubbleHtml(cat, parts, viewingToday, cst, compShape);
+        });
+      }
     });
     let emptyCellsHtml = "";
     const gridRows = (todayMoveMode && viewingToday) ? maxY + 1 : maxY;
@@ -16876,7 +16935,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js?v=178" defer></script>
+  <script src="../apps-backup.js?v=179" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>

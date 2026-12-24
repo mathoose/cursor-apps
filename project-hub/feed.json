@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Habit Journal v179 \u2014 Move: adjacent category tiles share one fence",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v179",
+   "summary": "In Move (today only), a tile dropped edge-adjacent to its own category \u2014 main fence or another island \u2014 rejoins that fence as one grouped bubble like Fitness, instead of staying a separate island. Diagonal-only contact stays separate; dragging away re-islands. Permanent layout, categories and day-only expiry unchanged.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "habit-journal/app-icon.svg"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Travel Journal v1 \u2014 pencil dreams, inked memories",
    "project": "travel-journal",
    "tags": [

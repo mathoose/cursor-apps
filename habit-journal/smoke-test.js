@@ -4,7 +4,7 @@ c("Compare tab",/Compare\s*<\/button>/.test(h));c("no Build tab label",!h.includ
 c("per-habit scale",h.includes("data-cmp-scale"));c("all raw/pct",h.includes("All raw")&&h.includes("All %"));
 c("scatter axes+swap",h.includes("Swap X/Y")&&h.includes("days both logged"));
 c("picker+clear+persist",h.includes("data-cmp-pick")&&h.includes("habit-compare-v1"));
-c("v178",h.includes("v178 · Dec 24, 2026")&&h.includes("habit-journal-v178"));
+c("v179",h.includes("v179 · Dec 24, 2026")&&h.includes("habit-journal-v179"));
 c("no Build graph label",!h.includes("Build graph"));
 c("category fence",h.includes("cmp-fence")&&h.includes("cmp-cat"));
 c("add to bento",h.includes("data-cmp-addbento")&&h.includes("Added to top of Bento")&&h.includes("habit-compare-bento-v1"));
@@ -34,9 +34,13 @@ c("v177 arrange scroll pair",h.includes('data-bento-scroll="top"')&&h.includes('
 c("v177 move steps 1/6/all",h.includes("Move down 6")&&h.includes("Move to bottom")&&h.includes("Move up 6")&&h.includes("Move to top")&&h.includes("mv(6,")&&h.includes("mv(999,"));
 c("v177 move clamp splice",h.includes("Math.max(0, Math.min(ids.length - 1, i + dir))")&&h.includes("ids.splice(j, 0, ids.splice(i, 1)[0])"));
 c("v177 export migrates compare",h.includes("migrate Compare cards into state before exporting"));
-c("v178 backup cache-bust",h.includes("apps-backup.js?v=178"));
+c("v179 backup cache-bust",h.includes("apps-backup.js?v=179"));
 c("v178 expanded line style row",h.includes("expandLineStyleHtml(plot)")&&h.includes("data-expand-line-style")&&h.includes('data-bento-cog-num="lineWidth"'));
 c("v178 thickness range+readout",h.includes('min="0.5" max="6"')&&h.includes("data-els-val")&&h.includes("Math.min(6,Math.max(0.5"));
 c("v178 color live input",h.includes("repaintExpandChart")&&h.includes("applyColor(false)")&&h.includes("applyMa(false)"));
 c("v178 cog no duplicate line/color",(h.match(/data-bento-cog-num="lineWidth"/g)||[]).length===1&&(h.match(/data-bento-cog-macolor/g)||[]).length>=1&&h.includes("not duplicated here"));
+c("v179 adjacent merge helper",h.includes("function mergeAdjacentCatCells")&&h.includes("data-merged-fence"));
+c("v179 merge edge-only",h.includes("[[1,0],[-1,0],[0,1],[0,-1]]")&&h.includes("Diagonal-only contact stays separate"));
+c("v179 merge render path",h.includes("adjacent same-category cells share one fence bubble")&&h.includes("mergeAdjacentCatCells(absCells, headKey)"));
+c("v179 group drag all fences",h.includes("grid.querySelectorAll('.grid-cat-bubble[data-grid-cat]')"));
 if(f)process.exit(1);console.log("All smoke tests passed");
