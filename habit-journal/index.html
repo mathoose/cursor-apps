@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v176 -->
+  <!-- build: habit-journal-v177 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4585,6 +4585,14 @@ main{padding-bottom:110px!important}
 .cmp-card-head{display:flex;align-items:center;gap:4px}
 .cmp-card-head h3{margin:0;font-size:.78rem;flex:1;cursor:pointer}
 .cmp-card-head button{background:none;border:1px solid #333a4d;color:#dbe4ff;border-radius:4px;width:24px;height:24px;cursor:pointer}
+/* v177: Compare cards are normal Bento cards; arrange acts wrap, never overlap */
+.bento-acts{flex-wrap:wrap}
+.bento-acts button{flex:1 1 30px;min-width:28px}
+.bento-acts button[data-bento-hide]{flex-basis:44px}
+.bento-card.cmp-card svg{width:100%;height:auto;display:block}
+.bento-card.cmp-card .cmp-card-head h3{cursor:pointer}
+.bento-scroll-row{justify-content:flex-end}
+.bento-hidden-tray button[data-bento-scroll]{font-weight:800}
 
 /* v173 motion: GSAP/Motion patterns in vanilla CSS/WAAPI (no deps) */
 @keyframes cmpBlurIn{from{opacity:.25;filter:blur(6px);transform:scale(.985)}to{opacity:1;filter:blur(0);transform:scale(1)}}
@@ -4917,7 +4925,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v176 · Dec 23, 2026";
+  let habitJournalVersionText = "v177 · Dec 23, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -11045,13 +11053,37 @@ main{padding-bottom:110px!important}
               gridlines:sty.gridlines !== false, axes:sty.axes !== false, legend:sty.legend !== false,
               yMin:numOrNull(sty.yMin), yMax:numOrNull(sty.yMax) } };
   }
+  function sanitizeCompareCard(c) {
+    if (!c || typeof c !== "object") return null;
+    const id = String(c.id || "").slice(0, 40); if (!id) return null;
+    const sel = [];
+    (Array.isArray(c.sel) ? c.sel : []).forEach(function (x) {
+      x = String(x || "").slice(0, 80); if (x && sel.indexOf(x) < 0 && sel.length < 40) sel.push(x);
+    });
+    const scale = {};
+    if (c.scale && typeof c.scale === "object") Object.keys(c.scale).slice(0, 40).forEach(function (k) {
+      scale[String(k).slice(0, 80)] = c.scale[k] === "pct" ? "pct" : "raw";
+    });
+    const range = parseInt(c.range, 10);
+    return { id:id, sel:sel,
+      mode:["scatter","bars","stackbars","stackarea","lines"].indexOf(c.mode) >= 0 ? c.mode : "lines",
+      range:[-1,0,30,90,365].indexOf(range) >= 0 ? range : 90, scale:scale };
+  }
   function sanitizeBento(raw) {
-    const out = { plots:[], range:"30", layout:{ order:[], width:{}, height:{}, hidden:[] }, habitStyles:{}, overlayV118:true, dailyCollapsed:false, last7Ids:null, widgets:[], donuts:[{id:"donut",title:"",source:"categories",habitIds:[],metric:"logged",range:"global"}] };
+    const out = { plots:[], compareCards:[], compareMigrated:false, range:"30", layout:{ order:[], width:{}, height:{}, hidden:[] }, habitStyles:{}, overlayV118:true, dailyCollapsed:false, last7Ids:null, widgets:[], donuts:[{id:"donut",title:"",source:"categories",habitIds:[],metric:"logged",range:"global"}] };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
     (Array.isArray(raw.plots) ? raw.plots : []).forEach(function (p) {
       const c = sanitizeBentoPlot(p); if (c && out.plots.length < 40) out.plots.push(c);
     });
     if (["7","30","90","ytd","365"].indexOf(String(raw.range)) >= 0) out.range = String(raw.range);
+    // v177: Compare plots live in state.bento so export/import round-trips them
+    // with their layout (order/width/height/hidden), not a side storage key.
+    out.compareMigrated = !!raw.compareMigrated;
+    (Array.isArray(raw.compareCards) ? raw.compareCards : []).forEach(function (c) {
+      const clean = sanitizeCompareCard(c);
+      if (clean && out.compareCards.length < 20 &&
+          !out.compareCards.some(function (x) { return x.id === clean.id; })) out.compareCards.push(clean);
+    });
     const lay = raw.layout && typeof raw.layout === "object" ? raw.layout : {};
     (Array.isArray(lay.order) ? lay.order : []).forEach(function (id) {
       id = String(id || "").slice(0,80); if (id && out.layout.order.indexOf(id) < 0) out.layout.order.push(id);
@@ -11135,9 +11167,36 @@ main{padding-bottom:110px!important}
     } catch (e) { /* optional */ }
     return s;
   }
+  function bentoMoveToTop(id) {
+    const b = bento();
+    b.layout.hidden = b.layout.hidden.filter(function (x) { return x !== id; });
+    b.layout.order = [id].concat(b.layout.order.filter(function (x) { return x !== id; }));
+  }
   function bento() {
-    if (!state.bento || typeof state.bento !== "object") state.bento = sanitizeBento(null);
-    return state.bento;
+    if (!state.bento || typeof state.bento !== "object") state.bento = sanitizeBento(state.bento);
+    const b = state.bento;
+    if (!Array.isArray(b.compareCards)) b.compareCards = [];
+    if (!b.compareMigrated) {
+      // v177 one-time migration: pre-v177 Compare cards sat in their own key,
+      // unarrangeable below the grid. Move them into state.bento at the top;
+      // drop the legacy key only after the migrated state is persisted.
+      b.compareMigrated = true;
+      let legacy = [];
+      try { legacy = JSON.parse(localStorage.getItem("habit-compare-bento-v1") || "[]"); } catch (e) { legacy = []; }
+      const moved = [];
+      (Array.isArray(legacy) ? legacy : []).forEach(function (c) {
+        const clean = sanitizeCompareCard(c);
+        if (clean && !b.compareCards.some(function (x) { return x.id === clean.id; })) moved.push(clean);
+      });
+      if (moved.length) {
+        b.compareCards = moved.concat(b.compareCards).slice(0, 20);
+        const ids = moved.map(function (c) { return "cmp:" + c.id; });
+        b.layout.hidden = b.layout.hidden.filter(function (x) { return ids.indexOf(x) < 0; });
+        b.layout.order = ids.concat(b.layout.order.filter(function (x) { return ids.indexOf(x) < 0; }));
+      }
+      if (save()) { try { localStorage.removeItem("habit-compare-bento-v1"); } catch (e) { /* ok */ } }
+    }
+    return b;
   }
   function bentoHabits() { return state.habits.filter(function (h) { return !h.hidden; }); }
   function bentoMetric(h, v) {
@@ -11444,9 +11503,15 @@ main{padding-bottom:110px!important}
     if (!bentoArrange) return "";
     const lay = bento().layout;
     const w = lay.width[id] || defW, hgt = lay.height[id] || defH;
+    // v177 move steps: 1, >> = 6, >>> = all the way (mirrored up: <<< << ▲)
+    const mv = function (dir, label, aria) {
+      return '<button type="button" data-bento-move="' + escapeHtml(id) + '" data-dir="' + dir +
+        '" aria-label="' + aria + '" title="' + aria + '">' + label + "</button>";
+    };
     return '<div class="bento-acts">' +
-      '<button type="button" data-bento-move="' + escapeHtml(id) + '" data-dir="-1" aria-label="Move earlier">◀</button>' +
-      '<button type="button" data-bento-move="' + escapeHtml(id) + '" data-dir="1" aria-label="Move later">▶</button>' +
+      mv(-999, "&lt;&lt;&lt;", "Move to top") + mv(-6, "&lt;&lt;", "Move up 6") +
+      mv(-1, "▲", "Move up 1") + mv(1, "▼", "Move down 1") +
+      mv(6, "&gt;&gt;", "Move down 6") + mv(999, "&gt;&gt;&gt;", "Move to bottom") +
       '<button type="button" data-bento-width="' + escapeHtml(id) + '" data-def="' + defW + '">↔ ' + w + "</button>" +
       '<button type="button" data-bento-height="' + escapeHtml(id) + '" data-def="' + defH + '">↕ ' + hgt + "</button>" +
       '<button type="button" data-bento-hide="' + escapeHtml(id) + '">Hide</button></div>';
@@ -11718,6 +11783,20 @@ main{padding-bottom:110px!important}
         '<button type="button" data-bento-add-open="1">Done</button></div>';
     }
     const cards = [];
+    // v177: Compare plots are ordinary Bento cards in the same grid/layout.
+    (b.compareCards || []).forEach(function (cfg) {
+      const title = window.__compareTitle ? window.__compareTitle(state, cfg) : "Compare plot";
+      cards.push({ id:"cmp:" + cfg.id, label:title, defW:2, defH:1, make:function () {
+        const body = window.__compareChart ? window.__compareChart(state, cfg, true)
+          : '<p class="bento-hint">Compare chart loading…</p>';
+        return '<article class="bento-card cmp-card" data-card="cmp:' + escapeHtml(cfg.id) + '">' +
+          '<div class="cmp-card-head"><h3 data-cmp-open-id="' + escapeHtml(cfg.id) +
+          '" title="Open in Compare">' + escapeHtml(title) + "</h3>" +
+          '<button type="button" data-cmp-remove-id="' + escapeHtml(cfg.id) +
+          '" aria-label="Remove compare card">×</button></div>' + body +
+          bentoArrangeActs("cmp:" + cfg.id, 2, 1) + "</article>";
+      }});
+    });
     b.donuts.forEach(function (cfg) {
       cards.push({ id:cfg.id, label:"Donut", defW:2, defH:1, make:function () { return bentoDonutCardHtml(cfg); } });
     });
@@ -11758,7 +11837,9 @@ main{padding-bottom:110px!important}
     visible.forEach(function (c) { if (ordered.indexOf(c.id) < 0) ordered.push(c.id); });
     if (bentoArrange) {
       const hiddenCards = cards.filter(function (c) { return hidden.indexOf(c.id) >= 0; });
-      html += '<div class="bento-hidden-tray"><span>Hidden</span>' + (hiddenCards.length ? hiddenCards.map(function (c) {
+      const scrollPair = '<button type="button" data-bento-scroll="top" aria-label="Scroll to top of page">⤒ Top</button>' +
+        '<button type="button" data-bento-scroll="bottom" aria-label="Scroll to bottom of page">⤓ Bottom</button>';
+      html += '<div class="bento-hidden-tray">' + scrollPair + '<span>Hidden</span>' + (hiddenCards.length ? hiddenCards.map(function (c) {
         return '<button type="button" data-bento-show="' + escapeHtml(c.id) + '">+ ' + escapeHtml(c.label || c.id) + "</button>";
       }).join("") : '<span>none</span>') +
       '<button type="button" data-bento-reset="1">Reset layout</button></div>';
@@ -11770,6 +11851,11 @@ main{padding-bottom:110px!important}
       html += '<div class="bento-slot' + (w === 2 ? " w2" : "") + (hgt > 1 ? " h" + hgt : "") + '">' + c.make() + "</div>";
     });
     html += "</div>";
+    if (bentoArrange) {
+      html += '<div class="bento-hidden-tray bento-scroll-row">' +
+        '<button type="button" data-bento-scroll="top" aria-label="Scroll to top of page">⤒ Top</button>' +
+        '<button type="button" data-bento-scroll="bottom" aria-label="Scroll to bottom of page">⤓ Bottom</button></div>';
+    }
     if (b.plots.length) {
       html += '<div class="bento-mine"><h3>My plots</h3>' + b.plots.map(function (p) {
         return '<div class="bento-mine-row"><span>' + escapeHtml(p.name) + "</span>" +
@@ -11850,8 +11936,10 @@ main{padding-bottom:110px!important}
     if (!plot.name) plot.name = "Plot";
     const b = bento();
     const at = b.plots.findIndex(function (p) { return p.id === plot.id; });
+    const wasPinned = at >= 0 && !!b.plots[at].pinned;
     if (at >= 0) b.plots[at] = plot; else b.plots.push(plot);
-    if (pinIt) b.layout.hidden = b.layout.hidden.filter(function (x) { return x !== "plot:" + plot.id; });
+    if (pinIt && !wasPinned) bentoMoveToTop("plot:" + plot.id);
+    else if (pinIt) b.layout.hidden = b.layout.hidden.filter(function (x) { return x !== "plot:" + plot.id; });
     bentoDraft = null;
     save();
     if (activeTab === "stats") renderBuild(); else renderBento();
@@ -12283,6 +12371,34 @@ main{padding-bottom:110px!important}
     root.querySelectorAll("[data-bento-arrange]").forEach(function (btn) {
       btn.onclick = function () { bentoArrange = !bentoArrange; renderBento(); };
     });
+    root.querySelectorAll("[data-bento-scroll]").forEach(function (btn) {
+      btn.onclick = function () {
+        const bottom = btn.getAttribute("data-bento-scroll") === "bottom";
+        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: bottom ? document.documentElement.scrollHeight : 0,
+          behavior: reduce ? "auto" : "smooth" });
+      };
+    });
+    root.querySelectorAll("[data-cmp-remove-id]").forEach(function (btn) {
+      btn.onclick = function () {
+        const id = btn.getAttribute("data-cmp-remove-id"), b = bento(), key = "cmp:" + id;
+        b.compareCards = (b.compareCards || []).filter(function (c) { return c.id !== id; });
+        b.layout.order = b.layout.order.filter(function (x) { return x !== key; });
+        b.layout.hidden = b.layout.hidden.filter(function (x) { return x !== key; });
+        delete b.layout.width[key]; delete b.layout.height[key];
+        save(); renderBento(); toast("Compare card removed");
+      };
+    });
+    root.querySelectorAll("[data-cmp-open-id]").forEach(function (el) {
+      el.onclick = function () {
+        const cfg = (bento().compareCards || []).filter(function (c) {
+          return c.id === el.getAttribute("data-cmp-open-id"); })[0];
+        if (!cfg) return;
+        try { localStorage.setItem("habit-compare-v1", JSON.stringify(
+          { sel:cfg.sel, mode:cfg.mode, range:cfg.range, scale:cfg.scale })); } catch (e) { /* ok */ }
+        switchTab("stats");
+      };
+    });
     root.querySelectorAll("[data-bento-builder]").forEach(function (btn) {
       btn.onclick = function () {
         bentoDraft = bentoDraft || bentoBlankDraft(); bentoAddOpen = false;
@@ -12429,7 +12545,7 @@ main{padding-bottom:110px!important}
         const p = bento().plots.filter(function (x) { return x.id === btn.getAttribute("data-bento-pin"); })[0];
         if (!p) return;
         p.pinned = !p.pinned;
-        if (p.pinned) bento().layout.hidden = bento().layout.hidden.filter(function (x) { return x !== "plot:" + p.id; });
+        if (p.pinned) bentoMoveToTop("plot:" + p.id);
         save(); closeBentoExpand(); if (activeTab === "stats") renderBuild(); else renderBento();
       };
     });
@@ -12496,9 +12612,12 @@ main{padding-bottom:110px!important}
       btn.onclick = function () {
         const id = btn.getAttribute("data-bento-move"), dir = parseInt(btn.getAttribute("data-dir"), 10) || 0;
         const ids = Array.from(root.querySelectorAll(".bento-slot .bento-card")).map(function (el) { return el.getAttribute("data-card"); });
-        const i = ids.indexOf(id), j = i + dir;
-        if (i < 0 || j < 0 || j >= ids.length) return;
-        const t = ids[i]; ids[i] = ids[j]; ids[j] = t;
+        const i = ids.indexOf(id);
+        if (i < 0 || !dir) return;
+        // v177: dir is 1 / 6 / 999 (all the way); clamp at either end.
+        const j = Math.max(0, Math.min(ids.length - 1, i + dir));
+        if (j === i) return;
+        ids.splice(j, 0, ids.splice(i, 1)[0]);
         lay.order = ids.concat(lay.order.filter(function (x) { return ids.indexOf(x) < 0; }));
         save(); renderBento();
       };
@@ -15031,6 +15150,7 @@ main{padding-bottom:110px!important}
   }
 
   function exportHabitBackup() {
+    bento(); // v177: migrate Compare cards into state before exporting
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -16603,6 +16723,20 @@ main{padding-bottom:110px!important}
     if (moveHabitInCategory(e.detail && e.detail.id, (e.detail && e.detail.dir) || 1)) render();
     restoreHabitsScroll(y);
   });
+  document.addEventListener("hj-compare-add", function (e) {
+    // v177: newly added Compare plot goes to the TOP of Bento.
+    const clean = sanitizeCompareCard(e.detail || {});
+    if (!clean) return;
+    const b = bento();
+    b.compareCards = [clean].concat((b.compareCards || []).filter(function (c) { return c.id !== clean.id; })).slice(0, 20);
+    bentoMoveToTop("cmp:" + clean.id);
+    save();
+    if (activeTab === "bento") renderBento();
+  });
+  document.addEventListener("hj-compare-ready", function () {
+    bento(); // run the one-time legacy Compare-card migration on load
+    if (activeTab === "bento") renderBento();
+  });
   document.addEventListener("hj-add-habit", function (e) {
     const d = e.detail || {};
     if (!String(d.name || "").trim()) { toast("Enter a habit name"); return; }
@@ -16703,7 +16837,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js" defer></script>
+  <script src="../apps-backup.js?v=177" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>
@@ -16859,32 +16993,15 @@ main{padding-bottom:110px!important}
    var sw=root.querySelector("[data-cmp-swap]");if(sw)sw.onclick=function(){var t=sel[0];sel[0]=sel[1];sel[1]=t;prefs.sel=sel;save();render('plot')};
    var ab=root.querySelector("[data-cmp-addbento]");if(ab)ab.onclick=function(){
     if(!sel.length){ab.textContent="Pick habits first";setTimeout(render,900);return}
-    var cards=load(BKEY,[]);cards.push({id:"cmp"+Date.now(),sel:sel.slice(),mode:prefs.mode,range:prefs.range,scale:Object.assign({},prefs.scale)});
-    localStorage.setItem(BKEY,JSON.stringify(cards));ab.textContent="✓ Added to Bento";ab.classList.add('cmp-pulse');setTimeout(render,1200);
+    document.dispatchEvent(new CustomEvent("hj-compare-add",{detail:{id:"cmp"+Date.now(),sel:sel.slice(),mode:prefs.mode,range:prefs.range,scale:Object.assign({},prefs.scale)}}));
+    ab.textContent="✓ Added to top of Bento";ab.classList.add('cmp-pulse');setTimeout(render,1200);
    };
   }
   render();
  };
- /* Bento cards */
- function paintBento(){
-  var panel=document.getElementById("panelBento");if(!panel)return;
-  var cards=load(BKEY,[]);
-  var old=panel.querySelector("#cmpBentoCards");if(old)old.remove();
-  if(!cards.length)return;
-  var st=stateLS();
-  var div=document.createElement("div");div.id="cmpBentoCards";div.className="cmp-bento";
-  window.__cmpSeen=window.__cmpSeen||{};div.innerHTML=cards.map(function(cfg,i){
-   return '<article class="cmp-card"><div class="cmp-card-head"><h3 data-cmp-open="'+i+'" title="Open in Compare">'+esc(title(st,cfg))+'</h3><button data-cmp-remove="'+i+'" aria-label="Remove compare card">×</button></div>'+chart(st,cfg,true)+'</article>';
-  }).join("");
-  var footer=panel.querySelector(".panel-version-row");
-  if(footer)panel.insertBefore(div,footer);else panel.appendChild(div);cards.forEach(function(cfg){window.__cmpSeen[cfg.id]=1});
-  div.querySelectorAll("[data-cmp-remove]").forEach(function(b){b.onclick=function(e){e.stopPropagation();var c=load(BKEY,[]);c.splice(+b.dataset.cmpRemove,1);localStorage.setItem(BKEY,JSON.stringify(c));paintBento()}});
-  div.querySelectorAll("[data-cmp-open]").forEach(function(h){h.onclick=function(){var cfg=load(BKEY,[])[+h.dataset.cmpOpen];if(!cfg)return;
-   localStorage.setItem(KEY,JSON.stringify({sel:cfg.sel,mode:cfg.mode,range:cfg.range,scale:cfg.scale}));
-   var tab=document.querySelector('[data-tab="stats"]');if(tab)tab.click();}});
- }
- var bp=document.getElementById("panelBento");
- if(bp){new MutationObserver(function(){if(!bp.querySelector("#cmpBentoCards")&&load(BKEY,[]).length)paintBento()}).observe(bp,{childList:true});paintBento();}
+ /* v177: Bento cards render in the main grid (arrangeable like any card);
+    this script only supplies chart/title and signals readiness. */
+ document.dispatchEvent(new CustomEvent("hj-compare-ready"));
 })();
 </script>
 </body>

@@ -386,8 +386,33 @@
       id = String(id || "").slice(0, 40);
       if (id && widgets.indexOf(id) < 0 && widgets.length < 20) widgets.push(id);
     });
+    // v177: Compare plots pinned to Bento round-trip with the journal slice.
+    var compareCards = [];
+    (Array.isArray(raw.compareCards) ? raw.compareCards : []).forEach(function (c) {
+      if (!c || typeof c !== "object" || compareCards.length >= 20) return;
+      var cid = String(c.id || "").slice(0, 40);
+      if (!cid || compareCards.some(function (x) { return x.id === cid; })) return;
+      var sel = [];
+      (Array.isArray(c.sel) ? c.sel : []).forEach(function (id) {
+        id = String(id || "").slice(0, 80);
+        if (id && sel.indexOf(id) < 0 && sel.length < 40) sel.push(id);
+      });
+      var scale = {};
+      if (c.scale && typeof c.scale === "object") Object.keys(c.scale).slice(0, 40).forEach(function (k) {
+        scale[String(k).slice(0, 80)] = c.scale[k] === "pct" ? "pct" : "raw";
+      });
+      var crange = parseInt(c.range, 10);
+      compareCards.push({
+        id: cid, sel: sel,
+        mode: ["scatter", "bars", "stackbars", "stackarea", "lines"].indexOf(c.mode) >= 0 ? c.mode : "lines",
+        range: [-1, 0, 30, 90, 365].indexOf(crange) >= 0 ? crange : 90,
+        scale: scale,
+      });
+    });
     return {
       plots: plots,
+      compareCards: compareCards,
+      compareMigrated: !!raw.compareMigrated,
       widgets: widgets,
       range: ranges[raw.range] ? raw.range : "30",
       layout: cleanBentoLayout(raw.layout, []),
