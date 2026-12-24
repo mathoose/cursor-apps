@@ -68,7 +68,7 @@ const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(__dirname, "styles.css"), "utf8");
 const tabs = fs.readFileSync(path.join(__dirname, "tabs.js"), "utf8");
 assert.ok(html.includes('data-tab="review"') && html.includes('id="panel-review"'));
-assert.ok(html.includes("printer-live-v46") && html.includes("review.js?v=46") && !html.includes("?v=45"));
+assert.ok(html.includes("printer-live-v47") && html.includes("review.js?v=47") && !html.includes("?v=46"));
 assert.ok(html.includes("317 left to review · 0 reviewed") && html.includes('data-rv-filter="unknown"'));
 assert.ok(tabs.includes('"review"') && tabs.includes("PrinterReviewTab"));
 assert.ok(css.includes(".rv-prevnext{position:static") && css.includes(".rv-scroll{flex:1;min-height:0;overflow:hidden"),
@@ -86,7 +86,7 @@ assert.ok(css.includes(".rv-prevnext .rv-next{flex:1;background:#e11d78"), "big 
 assert.ok(css.includes("@media(max-width:390px)") && css.includes("@media(max-width:320px)"), "320/390 phone widths");
 assert.ok(css.includes('grid-template-areas:"main media" "foot media"'), "desktop 1280 two-column card");
 const versions = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "versions.json"), "utf8"));
-assert.ok(versions.apps["printer-live"].startsWith("46"), "versions.json printer-live 46");
+assert.ok(versions.apps["printer-live"].startsWith("47"), "versions.json printer-live 47");
 const backup = fs.readFileSync(path.join(__dirname, "..", "apps-backup.js"), "utf8");
 assert.ok(backup.includes('readKey("printer-live-review-v1")') &&
           backup.includes('writeKey("printer-live-review-v1"'),
@@ -143,7 +143,7 @@ assert.ok(rv.indexOf("rv-eyebrow") < rv.indexOf("rv-media") &&
 assert.ok(rv.includes('" of "') && rv.includes('" left"') && rv.includes("Next card"), "x of N left counter + Next card");
 assert.ok(rv.includes('data-rv-act="want"') && rv.includes('data-rv-act="skip"') &&
           rv.includes("data-rv-queue") && rv.includes('id="rv-note"'), "Want/Skip/Queue/Note kept");
-assert.ok(html.includes('class="rv-summary"') && html.includes("v46") &&
+assert.ok(html.includes('class="rv-summary"') && html.includes("v47") &&
           html.includes('id="rv-export" data-export-days'), "summary pill, visible version, Export bubble hook");
 assert.ok(html.includes('data-tab="review"') && html.includes("apps-home-back"), "back + tab reachable");
 console.log("printer v44 style assertions passed");

@@ -26,4 +26,7 @@ assert.match(read("ready.js"), /try \{ paintInner\(\)/, "ready list isolated");
 // v18: a card never shows a previous project's camera picture.
 assert.match(read("app.js"), /String\(item\.file \|\| ""\) !== file/, "photo fallback limited to the same file");
 assert.match(read("app.js"), /photoAgeHtml/, "old camera pictures carry a capture-time tag");
+assert.match(html, /jog\.js\?v=/, "jog script is on the page");
+assert.match(html, /id="p1p-jog"/, "jog dialog exists in static HTML");
+assert.match(read("jog.js"), /function paint\(\) \{[\s\S]*try \{[\s\S]*paintInner\(\)/, "jog paint isolated");
 console.log("boot ok");

@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Live Printers</title>
-  <!-- build: printer-live-v46 -->
+  <!-- build: printer-live-v47 -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Printers" />
@@ -33,10 +33,10 @@
       var r=document.getElementById('boot-reload');if(r)r.hidden=false;
     },8000);
   </script>
-  <link rel="preload" as="style" href="../apps-shell.css?v=46" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="../apps-shell.css?v=46" /></noscript>
-  <link rel="preload" as="style" href="styles.css?v=46" onload="this.onload=null;this.rel='stylesheet'" />
-  <noscript><link rel="stylesheet" href="styles.css?v=46" /></noscript>
+  <link rel="preload" as="style" href="../apps-shell.css?v=47" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="../apps-shell.css?v=47" /></noscript>
+  <link rel="preload" as="style" href="styles.css?v=47" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="styles.css?v=47" /></noscript>
 </head>
 <body>
   <div id="boot-fallback" role="status"><h1>Printers</h1><p id="boot-msg">Loading live printers…</p><button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button></div>
@@ -128,7 +128,7 @@
             </a>
             <div class="titles">
               <h1>Review prints</h1>
-              <p class="kicker">Instagram print ideas · v46</p>
+              <p class="kicker">Instagram print ideas · v47</p>
             </div>
             <div class="rv-head-btns">
               <button type="button" id="rv-export" data-export-days>Export</button>
@@ -186,23 +186,32 @@
     <img id="lightbox-img" alt="" />
   </dialog>
 
+  <dialog id="p1p-jog" class="p1p-jog" aria-labelledby="p1p-jog-title">
+    <header class="jog-head">
+      <h2 id="p1p-jog-title">P1P Manual Jog</h2>
+      <button type="button" class="jog-close" id="p1p-jog-close">Close</button>
+    </header>
+    <div id="p1p-jog-body" class="jog-body"></div>
+  </dialog>
+
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-  <script defer src="format.js?v=46"></script>
-  <script defer src="clears.js?v=46"></script>
-  <script defer src="settings.js?v=46"></script>
-  <script defer src="app.js?v=46"></script>
-  <script defer src="queue.js?v=46"></script>
-  <script defer src="online-queue.js?v=46"></script>
-  <script defer src="plates.js?v=46"></script>
-  <script defer src="queue-groups.js?v=46"></script>
-  <script defer src="project-log.js?v=46"></script>
-  <script defer src="ready.js?v=46"></script>
-  <script defer src="queue-colors.js?v=46"></script>
-  <script defer src="queue-tab.js?v=46"></script>
-  <script defer src="review.js?v=46"></script>
-  <script defer src="tabs.js?v=46"></script>
+  <script defer src="format.js?v=47"></script>
+  <script defer src="clears.js?v=47"></script>
+  <script defer src="settings.js?v=47"></script>
+  <script defer src="app.js?v=47"></script>
+  <script defer src="jog.js?v=47"></script>
+  <script defer src="queue.js?v=47"></script>
+  <script defer src="online-queue.js?v=47"></script>
+  <script defer src="plates.js?v=47"></script>
+  <script defer src="queue-groups.js?v=47"></script>
+  <script defer src="project-log.js?v=47"></script>
+  <script defer src="ready.js?v=47"></script>
+  <script defer src="queue-colors.js?v=47"></script>
+  <script defer src="queue-tab.js?v=47"></script>
+  <script defer src="review.js?v=47"></script>
+  <script defer src="tabs.js?v=47"></script>
   <script defer src="../apps-backup.js"></script>
   <script defer src="../apps-photo-picker.js"></script>
-  <script defer src="../apps-shell.js?v=46"></script>
+  <script defer src="../apps-shell.js?v=47"></script>
 </body>
 </html>

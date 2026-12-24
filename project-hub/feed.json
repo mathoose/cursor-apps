@@ -2,6 +2,26 @@
  "updated": "2026-12-24",
  "entries": [
   {
+    "date": "2026-12-24",
+    "title": "Printer Live v47: P1P Manual Jog + Live Frame",
+    "project": "hive",
+    "tags": [
+      "app",
+      "hive",
+      "hive-report"
+    ],
+    "status": "report",
+    "summary": "Adds a compact Jog button on the Bambu P1P card that opens a phone jog panel with live camera, stepped X/Y/Z controls, home/stop/refresh, print-time safety lock, and a single-in-flight command queue. Needs you: nothing. Footer: Printer Live v47 · Dec 24, 2026 · Project Hub v9 · Dec 24, 2026. PR #539.",
+    "link": "https://mathoose.github.io/cursor-apps/hive/",
+    "icon": "svg:hive",
+    "kind": "hive-report",
+    "changed": "Adds a compact Jog button on the Bambu P1P card that opens a phone jog panel with live camera, stepped X/Y/Z controls, home/stop/refresh, print-time safety lock, and a single-in-flight command queue.",
+    "needsYou": "",
+    "footer": "Printer Live v47 · Dec 24, 2026 · Project Hub v9 · Dec 24, 2026",
+    "pr": 539,
+    "noteIds": []
+  },
+  {
    "date": "2026-12-24",
    "title": "Coffee & Drinks v66 — 3 new Philly dates saves to Review",
    "project": "coffee-drinks-map",

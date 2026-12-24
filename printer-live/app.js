@@ -183,6 +183,11 @@
     return state.updates.concat(state.adh);
   }
 
+  function jogBtnHtml(id) {
+    if (id !== "p1p") return "";
+    return '<button type="button" class="jog-btn" data-p1p-jog aria-haspopup="dialog" aria-controls="p1p-jog" aria-label="P1P manual jog">Jog</button>';
+  }
+
   function adhesionBtnHtml(id) {
     var info = F.adhesionPhotos(adhesionRows(), id, latestRow(id));
     var has = !!(info.layers[2] && info.layers[2].url) || !!(info.layers[10] && info.layers[10].url) || !!(info.early && info.early.url);
@@ -373,7 +378,7 @@
       return (
         '<article class="card' + alertClass + '" data-printer="' + esc(id) + '" data-state="' + esc(row.state || "") + '" data-file="' + esc(row.file || "") + '" data-percent="' + esc(row.percent == null ? "" : row.percent) + '">' +
         '<div class="card-copy">' +
-        '<div class="card-top"><h2>' + esc(name) + '</h2><span class="card-badges"><span class="state" data-state="' + esc(row.state || "") + '">' + esc(F.stateText(row.state)) + "</span>" + adhesionBtnHtml(id) + "</span></div>" +
+        '<div class="card-top"><h2>' + esc(name) + '</h2><span class="card-badges"><span class="state" data-state="' + esc(row.state || "") + '">' + esc(F.stateText(row.state)) + "</span>" + jogBtnHtml(id) + adhesionBtnHtml(id) + "</span></div>" +
         '<p class="file" title="' + esc(file) + '">' + esc(title) + "</p>" +
         '<div class="metrics">' +
         ringHtml(row.percent) +
@@ -559,6 +564,7 @@
     var next = state.latest.filter(function (item) { return item.printer !== row.printer; });
     next.push(row);
     state.latest = next;
+    try { window.dispatchEvent(new CustomEvent("printer-latest", { detail: row })); } catch (e) { /* jog panel optional */ }
     render();
   }
 
@@ -658,6 +664,11 @@
   });
 
   document.getElementById("panel-live").addEventListener("click", function (e) {
+    var jog = e.target.closest("[data-p1p-jog]");
+    if (jog) {
+      if (window.PrinterJog && window.PrinterJog.open) window.PrinterJog.open();
+      return;
+    }
     var adh = e.target.closest("[data-adhesion]");
     if (adh) {
       openAdhesion(adh.getAttribute("data-adhesion"));
