@@ -716,12 +716,32 @@
     return month + " " + Number(parts[2]);
   }
 
+  function waitWeeksOf(entry) {
+    if (entry.waitWeeks) return Number(entry.waitWeeks) || 0;
+    var m = String(entry.waitLabel || "").match(/(\d+(?:\.\d+)?)\s*wk/);
+    return m ? Number(m[1]) : 0;
+  }
+  function estWaitDate(entry) {
+    // Libby's ~wk is its estimated wait until the hold is delivered to you,
+    // as of the my-shelf check date. Show the rough calendar date too.
+    var weeks = waitWeeksOf(entry);
+    var base = mine && mine.checked ? new Date(mine.checked) : null;
+    if (!weeks || !base || isNaN(base.getTime())) return "";
+    var d = new Date(base.getTime() + weeks * 7 * 86400000);
+    return "~" + MONTHS[d.getMonth()] + " " + d.getDate();
+  }
+  function waitText(entry) {
+    var weeks = waitWeeksOf(entry);
+    if (!weeks) return entry.waitLabel ? "est. " + entry.waitLabel + " wait" : "";
+    var when = estWaitDate(entry);
+    return "est. ~" + weeks + " wk wait" + (when ? " · " + when : "");
+  }
   function mineText(item) {
     var entry = item.entry || {};
     if (item.kind === "loan") return "On loan · due " + dueLabel(entry.due);
-    if (entry.status === "suspended") return "Hold paused · #" + entry.position;
-    var wait = entry.waitLabel || (entry.waitWeeks ? "~" + entry.waitWeeks + " wk" : "");
-    return "On hold · #" + entry.position + (wait ? " · " + wait : "");
+    if (entry.status === "suspended") return "My hold, paused · #" + entry.position + " in line";
+    var wait = waitText(entry);
+    return "My hold · #" + entry.position + " in line" + (wait ? " · " + wait : "");
   }
 
   function mineHref(item) {
@@ -852,8 +872,8 @@
       lastListenedHtml(item) + "</span></div>";
   }
   function waitNote(entry) {
-    if (entry.status === "suspended") return "paused";
-    return entry.waitLabel || (entry.waitWeeks ? "~" + entry.waitWeeks + " wk" : "");
+    if (entry.status === "suspended") return "hold paused";
+    return waitText(entry);
   }
   function waitRow(item) {
     var entry = item.entry || {};
@@ -862,8 +882,8 @@
       '<span class="mine-wait-copy"><span class="mine-track-top"><span class="mine-track-title"><span class="mine-pos' + (entry.status === "suspended" ? " is-paused" : "") + '">#' + esc(entry.position) + "</span> " + esc(mineTitle(item)) + '</span>' +
       mineQuickLinks(item) + (note ? '<span class="mine-meta-right">' + esc(note) + "</span>" : "") + "</span></span></div>";
   }
-  function mineGroup(title, items, rowFn) {
-    var html = '<h3 class="mine-group">' + esc(title) + "</h3>";
+  function mineGroup(title, items, rowFn, note) {
+    var html = '<h3 class="mine-group">' + esc(title) + (note ? ' <span class="mine-group-note">' + esc(note) + "</span>" : "") + "</h3>";
     if (!items.length) return html + '<p class="mine-meta">None right now.</p>';
     return html + items.map(rowFn).join("");
   }
@@ -872,7 +892,7 @@
     if (!mine) return '<p class="empty">No library check yet.</p>';
     var ongoing = mineItems.filter(function (item) { return item.kind === "loan"; });
     var waiting = mineItems.filter(function (item) { return item.kind !== "loan"; });
-    return mineIntro() + mineGroup("Ongoing", ongoing, ongoingRow) + mineGroup("Waitlist", waiting, waitRow);
+    return mineIntro() + mineGroup("Ongoing", ongoing, ongoingRow) + mineGroup("My holds", waiting, waitRow, "books I\u2019ve put on hold \u00b7 # = place in line \u00b7 est. wk = Libby\u2019s estimated wait until it\u2019s delivered to me");
   }
 
   function mineSection() {
@@ -1030,7 +1050,7 @@
     var when = avail.checkedAt && avail.library === libraryCode()
       ? "checked " + new Date(avail.checkedAt).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
       : availChecking ? "checking…" : availFailed ? "couldn't check from here" : "not checked yet";
-    return '<div class="avail-bar"><span class="dot dot-yes"></span>Libby now <span class="dot dot-no"></span>waitlist <span class="dot dot-unknown"></span>unknown · ' + esc(when) +
+    return '<div class="avail-bar"><span class="dot dot-yes"></span>Libby now <span class="dot dot-no"></span>hold wait <span class="dot dot-unknown"></span>unknown · ' + esc(when) +
       ' <button type="button" id="refresh-avail" aria-label="Refresh Libby availability">↻</button></div>';
   }
 
@@ -1153,7 +1173,7 @@
     var named = code === catalog.libraryDefault ? catalog.libraryName : code;
     return (
       '<details class="library"><summary>Libby card: ' + esc(named) + "</summary>" +
-      "<p>Bubbles show only verified audiobooks: Libby (green = borrow now, red = waitlist), Hoopla (opens the book in the Hoopla app), Spotify. No bubble = not verified on that service. Books with none sit in Audiobook not available. <a class=\"my-hoopla\" href=\"https://www.hoopladigital.com/my/hoopla\" target=\"_blank\" rel=\"noopener\">My Hoopla</a> opens your shelf in the app. Libby links open the Free Library of Philadelphia; paste another library short code, like freelibrary, to change card.</p>" +
+      "<p>Bubbles show only verified audiobooks: Libby (green = borrow now, red = hold wait), Hoopla (opens the book in the Hoopla app), Spotify. No bubble = not verified on that service. Books with none sit in Audiobook not available. <a class=\"my-hoopla\" href=\"https://www.hoopladigital.com/my/hoopla\" target=\"_blank\" rel=\"noopener\">My Hoopla</a> opens your shelf in the app. Libby links open the Free Library of Philadelphia; paste another library short code, like freelibrary, to change card.</p>" +
       '<div class="library-row"><input id="library-code" value="' + esc(code) + '" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Libby library code" />' +
       '<button type="button" id="apply-library">Use this card</button></div></details>'
     );

@@ -525,6 +525,7 @@ main {
 .library a{color:var(--wine);font-weight:700}
 .library a.my-hoopla{display:inline-flex;align-items:center;min-height:32px}
 .mine-meta{margin:0 0 4px;font-family:"Avenir Next","Segoe UI",sans-serif;font-size:.7rem;color:var(--muted);line-height:1.3}
+.mine-group-note{font-weight:600;font-size:.68rem;color:var(--muted)}
 .mine-group{margin:8px 0 4px;font-family:"Avenir Next","Segoe UI",sans-serif;font-size:.78rem;font-weight:800}
 a.mine-track,a.mine-wait{display:grid;gap:2px 8px;align-items:center;margin:0 0 4px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;text-decoration:none}
 a.mine-track{grid-template-columns:minmax(0,1fr) auto}

@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Guest Books v20: My holds + estimated wait labels",
+   "project": "guest-books",
+   "tags": [
+    "app",
+    "guest-books"
+   ],
+   "status": "v20",
+   "summary": "Waitlist renamed My holds (books I've put on hold) with # = place in line; ~wk labeled as Libby's estimated wait until delivery with the rough calendar date from the last check; paused holds say hold paused.",
+   "link": "https://mathoose.github.io/cursor-apps/guest-books/",
+   "icon": "guest-books/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Coffee & Drinks v70: zoomable slider map, neighborhood outlines, physical swipe",
    "project": "coffee-drinks-map",
    "tags": [
