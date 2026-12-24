@@ -5,12 +5,17 @@ const preview = fs.readFileSync(path.join(__dirname, "preview-layouts.js"), "utf
 let f = 0;
 function c(n, x) { console.log((x ? "PASS " : "FAIL ") + n); if (!x) f++; }
 c("index loads", html.length > 1000);
-c("build v28", html.includes("style-lab-v28"));
-c("layout switcher", html.includes('id="previewLayoutPicker"') && html.includes('id="labLayoutPicker"'));
+c("build v29", html.includes("style-lab-v29"));
+c("layout switcher", html.includes('id="previewLayoutPicker"') && html.includes('id="labLayoutPicker"') && html.includes('id="denseLayoutPicker"'));
 c("preview layouts script", html.includes("preview-layouts.js"));
+c("dense explorations", ["splitdeck", "ticker", "mixbento", "minirail", "groupfold"].every(function (id) { return preview.includes('id: "' + id + '"'); }));
 c("reference layouts", ["eloyb", "refero", "mobbin", "awwwards", "cosmos", "fps"].every(function (id) { return preview.includes('id: "' + id + '"'); }));
 c("lab layouts kept", ["scroll", "tabs", "thin", "bento", "magazine", "calendar"].every(function (id) { return preview.includes('id: "' + id + '"'); }));
 c("square chips", css.includes(".layout-chip{") && css.includes("border-radius:3px"));
 c("no pill layout chips", !/\.layout-chip\{[^}]*999px/.test(css));
+c("changes not fixed overlay", css.includes(".sidebar-toggle{position:static") && !css.includes(".sidebar-toggle{position:fixed"));
+c("board not uniform 2-col", css.includes('data-preview-layout="dashboard"] .ap-panel{display:flex'));
+c("bento mixed spans", css.includes('data-bento="third"') && css.includes("repeat(6,minmax(0,1fr))"));
+c("mix customize persist", preview.includes("style-lab-mixbento") && preview.includes("Customize"));
 if (f) process.exit(1);
 console.log("All smoke tests passed");
