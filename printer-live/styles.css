@@ -2622,3 +2622,48 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
  .rv-prevnext{transform:none;width:auto}
  .rv-summary span{display:inline}
 }
+
+/* v47: P1P Manual Jog + Live Frame. Tight sheet, 4px controls, no pills. */
+.jog-btn{flex:none;min-width:40px;min-height:32px;margin:-4px 0;padding:2px 7px;border-radius:4px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.08);color:var(--cyan);font:800 .68rem/1 var(--sans);letter-spacing:.04em;cursor:pointer;touch-action:manipulation}
+.jog-btn:active{background:rgba(62,240,255,.22)}
+dialog.p1p-jog{width:min(100vw,420px);max-width:100vw;max-height:min(94dvh,760px);margin:auto auto 0;padding:0;border:1px solid var(--cyan-dim);border-bottom:0;border-radius:8px 8px 0 0;background:#07101a;color:var(--ink);overflow:hidden}
+dialog.p1p-jog::backdrop{background:rgba(0,0,0,.72)}
+.jog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;background:#07101a;border-bottom:1px solid var(--cyan-dim)}
+.jog-head h2{margin:0;font-size:.86rem;letter-spacing:.02em}
+.jog-close{flex:none;min-width:64px;min-height:36px;border-radius:4px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.4);color:#fff;font-size:.78rem;font-weight:700}
+.jog-body{padding:6px 8px calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:5px;max-height:calc(94dvh - 48px);overflow:auto}
+.jog-frame{margin:0;position:relative;width:100%;height:148px;border:1px solid var(--cyan-dim);border-radius:4px;background:#070b10;overflow:hidden}
+.jog-frame img{display:block;width:100%;height:100%;object-fit:contain;background:#070b10}
+.jog-empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.74rem;font-weight:700}
+.jog-empty[hidden],.jog-frame img[hidden]{display:none}
+.jog-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.jog-meta p{margin:0;min-width:0;font:.66rem var(--mono);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jog-meta button,.jog-seg button,.jog-util button,.jog-pad button,.jog-z button{border-radius:4px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.08);color:var(--ink);font:800 .7rem/1.1 var(--sans);cursor:pointer;touch-action:manipulation}
+.jog-meta button{flex:none;min-height:28px;padding:2px 8px;color:var(--cyan)}
+.jog-lock{margin:0;padding:5px 6px;border:1px solid rgba(255,176,32,.7);border-radius:4px;background:rgba(255,176,32,.12);color:#ffe2b0;font-size:.72rem;font-weight:800}
+.jog-lock[hidden]{display:none}
+.jog-pad{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+.jog-pad button,.jog-z button,.jog-util button{min-height:40px;padding:4px 3px}
+.jog-home{display:flex;align-items:center;justify-content:center;min-height:40px;border:1px dashed var(--cyan-dim);border-radius:4px;color:var(--cyan);font:800 .72rem var(--mono)}
+.jog-z,.jog-util{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.jog-util{grid-template-columns:1fr 1fr 1fr 1fr}
+.jog-z button{font-size:.72rem}
+.jog-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.jog-seg[aria-label="Jog speed"]{grid-template-columns:1fr 1fr}
+.jog-seg button{min-height:32px;padding:3px 2px;font-size:.68rem}
+.jog-seg button[aria-pressed="true"]{border-color:var(--cyan);background:rgba(62,240,255,.22);color:#d8fbff}
+.jog-util button{font-size:.64rem;padding:3px 2px}
+.jog-stop{border-color:rgba(255,93,115,.8)!important;background:rgba(255,93,115,.16)!important;color:#ffd0d6!important}
+.jog-pad button:disabled,.jog-z button:disabled,.jog-util button:disabled,.jog-meta button:disabled{opacity:.42;cursor:not-allowed}
+.jog-stop:disabled{opacity:1;cursor:pointer}
+.jog-status{margin:0;min-height:1.1em;font:.66rem var(--mono);color:var(--cyan);overflow-wrap:anywhere}
+.jog-recent{margin:0;padding:0;list-style:none;color:var(--muted);font:.62rem/1.35 var(--mono)}
+.jog-fail{margin:8px;color:var(--amber);font-size:.78rem}
+@media(max-width:360px){
+  .jog-frame{height:124px}
+  .jog-pad button,.jog-z button,.jog-util button{min-height:36px;font-size:.62rem}
+}
+@media(min-width:900px){
+  dialog.p1p-jog{width:min(440px,calc(100vw - 48px));margin:auto;border-radius:8px;border-bottom:1px solid var(--cyan-dim)}
+  .jog-frame{height:180px}
+}
