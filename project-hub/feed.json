@@ -3,6 +3,20 @@
  "entries": [
   {
     "date": "2026-12-24",
+    "title": "Printer Live v50 \u2014 Review tightened: video left, no follow header",
+    "project": "printer-live",
+    "tags": [
+      "app",
+      "3d-print",
+      "printer-live"
+    ],
+    "status": "v50",
+    "summary": "Review slide squeezed: video flush left with the Instagram profile/follow header cropped out, tags + note + file tag fill the right rail, Want/Later/Skip and Queue shrunk, top Import/Export removed (Import in Settings via the cog, Export stays the bottom bubble). Whole card still one slide, selections stay until Next.",
+    "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
+    "icon": "printer-live/app-icon.svg"
+  },
+  {
+    "date": "2026-12-24",
     "title": "Printer Live v49: jog photo refresh and card Refresh",
     "project": "printer-live",
     "tags": [

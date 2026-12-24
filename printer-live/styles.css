@@ -2687,3 +2687,54 @@ dialog.p1p-jog::backdrop{background:rgba(0,0,0,.72)}
   dialog.p1p-jog{width:min(440px,calc(100vw - 48px));margin:auto;border-radius:8px;border-bottom:1px solid var(--cyan-dim)}
   .jog-frame{height:180px}
 }
+
+/* v50 Review tighten: video flush left, Instagram profile/follow header
+   cropped out of the embed, tags+note fill the right rail, small actions,
+   no top Import/Export (import in Settings, export bubble at bottom).
+   Whole slide visible, no scroll. */
+#panel-review .hud-head{padding:calc(3px + env(safe-area-inset-top,0px)) 6px 0}
+#panel-review .head-row{display:flex;align-items:center;gap:6px}
+#panel-review .apps-home-back{width:28px;height:28px;flex:none}
+#panel-review .titles{flex:1;min-width:0}
+#panel-review .titles h1{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+#panel-review .rv-ver{font-size:.62rem;color:#9fc6c0;font-weight:800}
+#rv-settings{flex:none;width:28px;height:28px;padding:4px;border-radius:6px;border:1px solid rgba(159,198,192,.6);background:transparent;color:#eaf4f2;cursor:pointer}
+#rv-settings svg{width:100%;height:100%;display:block}
+.rv-summary{margin:4px 0 0;padding:3px 10px}
+.rv-summary strong{font-size:.76rem}
+.rv-filters{padding:4px 0 2px;gap:3px}
+.rv-filters button{min-height:26px;padding:2px 9px;font-size:.7rem}
+.rv-scroll{padding:4px 4px 5px;gap:5px}
+.rv-main{padding:7px 10px 3px}
+.rv-main h2{font-size:1.02rem}
+.rv-cap{-webkit-line-clamp:1}
+.rv-mid{display:flex;align-items:stretch;gap:6px;min-height:0}
+.rv-media{flex:none;width:min(63vw,252px);aspect-ratio:1/1;height:auto;margin:0;border-radius:0 10px 10px 0;overflow:hidden}
+/* Crop the embed's profile/follow header: shift iframe up under the well */
+.rv-embed{position:absolute;left:0;top:-58px;width:100%;height:calc(100% + 58px);border:0}
+.rv-rail{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;padding:0 8px 0 0}
+.rv-rail .rv-tags{flex-wrap:wrap;overflow:visible;padding:0;gap:3px}
+.rv-tagchip{min-height:22px;padding:1px 7px;font-size:.64rem}
+.rv-rail .rv-note-row{display:flex;flex-direction:column;gap:4px;margin-top:auto}
+.rv-note input{min-height:30px;padding:3px 6px}
+.rv-foot{padding:5px 8px 8px;gap:4px}
+.rv-actions{gap:4px}
+.rv-actions button,.rv-queue button{min-height:32px;border-radius:8px;font-size:.8rem;padding:2px 4px}
+.rv-actions svg{width:13px;height:13px}
+.rv-queue{gap:4px}
+.rv-prevnext button{min-height:38px}
+.rv-prevnext .rv-next{font-size:.9rem}
+.ps-review{margin:10px 0 2px;padding:8px;border:1px solid rgba(62,240,255,.3);border-radius:6px}
+.ps-review h3{margin:0 0 3px;font-size:.82rem}
+.ps-review p{margin:0 0 6px;font-size:.72rem;color:var(--muted)}
+#rv-import-btn{min-height:32px;padding:3px 12px;border-radius:6px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.08);color:var(--ink);font-size:.76rem;font-weight:800;cursor:pointer}
+@media(max-width:320px){.rv-media{width:min(60vw,200px)}.rv-actions button{font-size:.74rem}}
+@media(min-width:900px){
+ .rv-card{display:flex;flex-direction:column}
+ .rv-media{width:min(38vw,360px)}
+ .rv-rail .rv-tags{flex-wrap:wrap}
+ .rv-rail .rv-note-row{flex-direction:row}
+ .rv-rail .rv-note{flex:1}
+}
+@media(max-height:720px){.rv-media{width:min(54vw,216px)}.rv-cap{display:none}}
+@media(max-height:600px){.rv-media{width:min(46vw,180px)}.rv-main h2{-webkit-line-clamp:1}}
