@@ -11,14 +11,14 @@
       "hive-report"
     ],
     "status": "report",
-    "summary": "Style Lab adds five dense preview layouts, separates Board from Bento, and keeps Changes in the header so it no longer covers layout labels. Needs you: Verify the five dense layouts on your phone.. Footer: Style Lab v29 · Dec 24, 2026. PR pending.",
+    "summary": "Style Lab adds five dense preview layouts, separates Board from Bento, and keeps Changes in the header so it no longer covers layout labels. Needs you: Verify the five dense layouts on your phone.. Footer: Style Lab v29 · Dec 24, 2026. PR #542.",
     "link": "https://mathoose.github.io/cursor-apps/hive/",
     "icon": "svg:hive",
     "kind": "hive-report",
     "changed": "Style Lab adds five dense preview layouts, separates Board from Bento, and keeps Changes in the header so it no longer covers layout labels.",
     "needsYou": "Verify the five dense layouts on your phone.",
     "footer": "Style Lab v29 · Dec 24, 2026",
-    "pr": null,
+    "pr": 542,
     "noteIds": []
   },
   {
