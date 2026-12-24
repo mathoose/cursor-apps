@@ -1,4 +1,4 @@
-/* Printer Live Review (v46): Instagram print-idea card slider.
+/* Printer Live Review (v48): Instagram print-idea card slider.
    Pure core (filter/decide/rank/queue-job/export) is exported for node tests;
    browser UI below it. Decisions persist in localStorage and round-trip
    through the unified apps backup (apps-backup.js printer-live slice)
@@ -18,8 +18,13 @@
       Object.keys(s.decisions).forEach(function (id) {
         var d = s.decisions[id];
         if (!d || typeof d !== "object") return;
+        var flags = {};
+        ["want","skip","queued","later"].forEach(function(k){ if(d.flags && d.flags[k]) flags[k]=1; });
+        if(["want","skip","queued","later"].indexOf(d.status)>=0) flags[d.status]=1;
         out.decisions[id] = {
-          status: ["want", "skip", "queued", "later"].indexOf(d.status) >= 0 ? d.status : "",
+          status: ["want", "skip", "queued", "later"].indexOf(d.status) >= 0 ? d.status : (Object.keys(flags)[0]||""),
+          flags: flags,
+          tags: Array.isArray(d.tags) ? d.tags.map(String).filter(function(t,i,a){return t&&a.indexOf(t)===i;}) : [],
           note: String(d.note || ""), tag: String(d.tag || ""), printer: ["p1p", "u1", "any"].indexOf(d.printer) >= 0 ? d.printer : "",
           online: !!d.online, at: String(d.at || "")
         };
@@ -28,12 +33,11 @@
     if (Array.isArray(s.rank)) s.rank.forEach(function (id) {
       id = String(id);
       if (out.rank.indexOf(id) < 0 && out.decisions[id] &&
-          (out.decisions[id].status === "want" || out.decisions[id].status === "queued")) out.rank.push(id);
+          hasFlag(out.decisions[id],"want") || hasFlag(out.decisions[id],"queued")) out.rank.push(id);
     });
     /* Any want/queued missing from rank joins the end, in decision order. */
     Object.keys(out.decisions).forEach(function (id) {
-      var st = out.decisions[id].status;
-      if ((st === "want" || st === "queued") && out.rank.indexOf(id) < 0) out.rank.push(id);
+      if ((hasFlag(out.decisions[id],"want") || hasFlag(out.decisions[id],"queued")) && out.rank.indexOf(id) < 0) out.rank.push(id);
     });
     if (Array.isArray(s.order)) s.order.forEach(function (id) { id = String(id); if (out.order.indexOf(id) < 0) out.order.push(id); });
     if (s.seen && typeof s.seen === "object" && !Array.isArray(s.seen))
@@ -42,9 +46,35 @@
     out.cursor = Math.max(0, parseInt(s.cursor, 10) || 0);
     return out;
   }
+  function hasFlag(d,k){ return !!(d && ((d.flags&&d.flags[k]) || d.status===k)); }
+  var TAG_CATEGORIES = ["Baby","Toddler/child","Gags","Organization","Tools","Kitchen","Toys & games","Decor & art","Gifts","Wearables","Garden","Seasonal"];
+  function autoTags(item){
+    var t=((item&&item.title||"")+" "+(item&&item.caption||"")+" "+(item&&item.category||"")).toLowerCase(), out=[];
+    function add(x){ if(out.indexOf(x)<0) out.push(x); }
+    if(/baby|infant|newborn|diaper|pacifier|stroller|crib/.test(t)) add("Baby");
+    if(/toddler|child|kid|patrick|play food|toy food|children/.test(t)) add("Toddler/child");
+    if(/gag|prank|funny|joke|meme|fart|poop|toilet/.test(t)) add("Gags");
+    if(/organiz|storage|holder|box|drawer|rack|shelf|clip|dispenser|stand|mount/.test(t)) add("Organization");
+    if(/tool|wrench|screwdriver|workshop|printer upgrade|calibrat|jig/.test(t)) add("Tools");
+    if(/kitchen|food|drink|coffee|cooking|fridge/.test(t)) add("Kitchen");
+    if(/toy|game|fidget|puzzle|board game/.test(t)) add("Toys & games");
+    if(/decor|art|figure|statue|lamp|vase|wall/.test(t)) add("Decor & art");
+    if(/gift|present|christmas|holiday|birthday/.test(t)) add("Gifts");
+    if(/wearable|cosplay|costume|mask|glasses|hat/.test(t)) add("Wearables");
+    if(/plant|garden|outdoor/.test(t)) add("Garden");
+    if(/seasonal|christmas|halloween|easter|valentine/.test(t)) add("Seasonal");
+    if(!out.length) add("Organization");
+    return out;
+  }
+  function toggleTag(state,id,tag){
+    id=String(id); var prev=state.decisions[id]||{status:"",flags:{},tags:[],note:"",tag:"",printer:"",online:false,at:""};
+    prev.tags=Array.isArray(prev.tags)?prev.tags.slice():autoTags({title:""});
+    var i=prev.tags.indexOf(tag); if(i>=0) prev.tags.splice(i,1); else prev.tags.push(tag);
+    state.decisions[id]=prev; return state;
+  }
   function isReviewed(state, id) {
     var d = state.decisions[String(id)];
-    return !!(d && d.status);
+    return !!(d && (d.status || (d.flags&&Object.keys(d.flags).length)));
   }
   function reviewedCount(state, items) {
     return (items || []).filter(function (x) { return isReviewed(state, x.id); }).length;
@@ -59,9 +89,9 @@
       return (pa == null ? 1e9 : pa) - (pb == null ? 1e9 : pb);
     }).filter(function (x) {
       var d = state.decisions[String(x.id)];
-      if (f === "want") return !!(d && (d.status === "want" || d.status === "queued"));
-      if (f === "later") return !!(d && d.status === "later");
-      if (d && d.status) return false;
+      if (f === "want") return hasFlag(d,"want")||hasFlag(d,"queued");
+      if (f === "later") return hasFlag(d,"later");
+      if (d && (d.status||(d.flags&&Object.keys(d.flags).length))) return false;
       if (f === "free") return x.paidFree === "FREE";
       if (f === "paid") return x.paidFree === "PAID";
       if (f === "unknown") return x.paidFree !== "FREE" && x.paidFree !== "PAID";
@@ -71,18 +101,21 @@
   function decide(state, id, status, printer, online, nowIso) {
     id = String(id);
     var prev = state.decisions[id] || {};
+    var flags={}; ["want","skip","queued","later"].forEach(function(k){ if(hasFlag(prev,k)) flags[k]=1; });
+    if(status) flags[status]=1; else flags={}; if(status==="skip"){delete flags.want;delete flags.queued;delete flags.later;} else if(status){delete flags.skip;}
     state.decisions[id] = {
-      status: status, note: prev.note || "", tag: prev.tag || "",
-      printer: printer || prev.printer || "", online: !!online,
+      status: status || Object.keys(flags)[0] || "", flags: flags, tags: prev.tags||[],
+      note: prev.note || "", tag: prev.tag || "",
+      printer: printer || prev.printer || "", online: online!=null?!!online:!!prev.online,
       at: nowIso || new Date().toISOString()
     };
-    if ((status === "want" || status === "queued") && state.rank.indexOf(id) < 0) state.rank.push(id);
-    if (status === "skip" || status === "later" || status === "") state.rank = state.rank.filter(function (x) { return x !== id; });
+    if ((flags.want||flags.queued) && state.rank.indexOf(id) < 0) state.rank.push(id);
+    if (!flags.want && !flags.queued) state.rank = state.rank.filter(function (x) { return x !== id; });
     return state;
   }
   function setNote(state, id, note) {
     id = String(id);
-    var prev = state.decisions[id] || { status: "", note: "", tag: "", printer: "", online: false, at: "" };
+    var prev = state.decisions[id] || { status: "", flags:{}, tags:[], note: "", tag: "", printer: "", online: false, at: "" };
     prev.note = String(note || "");
     state.decisions[id] = prev;
     return state;
@@ -91,7 +124,7 @@
      deck like a decision, browsable/editable under the Later filter. */
   function setTag(state, id, tag) {
     id = String(id);
-    var prev = state.decisions[id] || { status: "", note: "", tag: "", printer: "", online: false, at: "" };
+    var prev = state.decisions[id] || { status: "", flags:{}, tags:[], note: "", tag: "", printer: "", online: false, at: "" };
     prev.tag = String(tag || "");
     state.decisions[id] = prev;
     return state;
@@ -172,7 +205,7 @@
   }
   return { KEY: KEY, FILTERS: FILTERS, empty: empty, normalize: normalize, isReviewed: isReviewed,
     reviewedCount: reviewedCount, visible: visible, decide: decide, setNote: setNote, setTag: setTag,
-    moveRank: moveRank, queueJob: queueJob, shuffleIds: shuffleIds, ensureOrder: ensureOrder,
+    moveRank: moveRank, hasFlag: hasFlag, TAG_CATEGORIES: TAG_CATEGORIES, autoTags: autoTags, toggleTag: toggleTag, queueJob: queueJob, shuffleIds: shuffleIds, ensureOrder: ensureOrder,
     seenCount: seenCount, markSeen: markSeen, nextCandidate: nextCandidate, reshuffle: reshuffle, embedUrl: embedUrl, exportState: exportState, importState: importState };
 });
 
@@ -275,7 +308,7 @@
         '<div class="rv-main">' +
           '<p class="rv-eyebrow">' + badge(x) + '<span class="rv-cat">' + esc(x.category || "") + "</span>" +
             '<span class="rv-user">@' + esc(x.username || "?") + "</span>" +
-            (d.status ? '<span class="rv-badge st">' + esc(d.status.toUpperCase() + (d.tag ? " \u00b7 " + d.tag : "") + (d.printer ? " \u00b7 " + d.printer.toUpperCase() : "") + (d.status === "queued" ? (d.online ? " \u00b7 online" : " \u00b7 phone only") : "")) + "</span>" : "") +
+            (d.status ? '<span class="rv-badge st">' + esc(Object.keys(d.flags||{}).concat(d.status).filter(function(v,i,a){return a.indexOf(v)===i;}).join(' + ').toUpperCase() + (d.tag ? " \u00b7 " + d.tag : "") + (d.printer ? " \u00b7 " + d.printer.toUpperCase() : "") + (d.status === "queued" ? (d.online ? " \u00b7 online" : " \u00b7 phone only") : "")) + "</span>" : "") +
             '<a class="rv-open" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + ICON.play + "<span>Reel</span></a>" +
             (x.modelUrl ? '<a class="rv-model" href="' + esc(x.modelUrl) + '" target="_blank" rel="noopener">Model</a>' : "") + "</p>" +
           "<h2>" + esc(x.title || "Untitled print idea") + "</h2>" +
@@ -288,19 +321,20 @@
             '<span class="rv-media-fallback">Photo/video loads from Instagram \u2014 if blank, tap Open reel</span>'
           : ICON.printer + "<span>No image saved</span><small>Open the reel to see it</small>") + "</div>" +
         '<div class="rv-foot">' +
+          '<div class="rv-tags" role="group" aria-label="Tags">' + R.TAG_CATEGORIES.map(function(t){ var sel=(d.tags&&d.tags.length?d.tags:R.autoTags(x)).indexOf(t)>=0; return '<button type="button" class="rv-tagchip" data-rv-tagchip="'+esc(t)+'" aria-pressed="'+sel+'">'+esc(t)+'</button>'; }).join("") + "</div>" +
           '<div class="rv-note-row">' +
             '<label class="rv-note"><span>Note</span><input id="rv-note" type="text" placeholder="Filament, size, who it\'s for\u2026" value="' + esc(d.note || "") + '"></label>' +
             '<label class="rv-note rv-tag"><span>File tag</span><input id="rv-tag" type="text" list="rv-tag-list" placeholder="e.g. Patrick older" value="' + esc(d.tag || "") + '"></label>' +
             '<datalist id="rv-tag-list"><option value="Patrick older"></option><option value="Gift"></option><option value="Holiday"></option><option value="Big print"></option><option value="Needs filament"></option></datalist>' +
           "</div>" +
           '<div class="rv-actions">' +
-            '<button type="button" class="rv-want" data-rv-act="want">' + ICON.heart + "<span>Want</span></button>" +
-            '<button type="button" class="rv-later" data-rv-act="later">' + ICON.later + "<span>Later</span></button>" +
-            '<button type="button" class="rv-skip" data-rv-act="skip">' + ICON.skip + "<span>Skip</span></button>" +
+            '<button type="button" class="rv-want" data-rv-act="want" aria-pressed="'+R.hasFlag(d,"want")+'">' + ICON.heart + "<span>Want</span></button>" +
+            '<button type="button" class="rv-later" data-rv-act="later" aria-pressed="'+R.hasFlag(d,"later")+'">' + ICON.later + "<span>Later</span></button>" +
+            '<button type="button" class="rv-skip" data-rv-act="skip" aria-pressed="'+R.hasFlag(d,"skip")+'">' + ICON.skip + "<span>Skip</span></button>" +
           "</div>" +
           '<div class="rv-queue" role="group" aria-label="Queue to printer"><span>Queue</span>' +
             ["p1p", "u1", "any"].map(function (p) {
-              return '<button type="button" data-rv-queue="' + p + '">' + p.toUpperCase() + "</button>";
+              return '<button type="button" data-rv-queue="' + p + '" aria-pressed="'+(R.hasFlag(d,"queued")&&d.printer===p)+'">' + p.toUpperCase() + "</button>";
             }).join("") + "</div>" +
           (msg ? '<p class="rv-msg" role="status">' + esc(msg) + "</p>" : "") +
         "</div></article>" + prevNextHtml(x);
@@ -346,8 +380,10 @@
     msg = "Queueing → " + target.toUpperCase() + "…"; paint();
     var oq = window.PrinterOnlineQueue ? window.PrinterOnlineQueue.client(SB_URL, SB_ANON) : null;
     var done = function (online, text) {
+      if(!(state.decisions[String(x.id)]||{}).tags || !(state.decisions[String(x.id)].tags||[]).length) { var dd=state.decisions[String(x.id)]||{}; dd.tags=R.autoTags(x); state.decisions[String(x.id)]=dd; }
       R.decide(state, x.id, "queued", target, online);
-      msg = text; advance();
+      if(target==="any" && !R.hasFlag(state.decisions[String(x.id)],"want")) R.decide(state,x.id,"want","any",online);
+      msg = text + " Add Later/tags, then Next card."; save(); paint(); /* selections stay; Next advances */
     };
     if (!oq) { done(false, "Queued on this phone only (" + target.toUpperCase() + ") — online queue unavailable."); return; }
     oq.add([R.queueJob(x)], target).then(function (res) {
@@ -380,16 +416,19 @@
       return;
     }
     var x = current(); if (!x) return;
+    var tc = e.target.closest("[data-rv-tagchip]");
+    if (tc) { if(!(state.decisions[String(x.id)]||{}).tags || !(state.decisions[String(x.id)].tags||[]).length){var dd3=state.decisions[String(x.id)]||{};dd3.tags=R.autoTags(x);state.decisions[String(x.id)]=dd3;} R.toggleTag(state,x.id,tc.getAttribute("data-rv-tagchip")); save(); paint(); return; }
     var q = e.target.closest("[data-rv-queue]");
     if (q) { queue(x, q.getAttribute("data-rv-queue")); return; }
     var act = e.target.closest("[data-rv-act]");
     if (act) {
       var st = act.getAttribute("data-rv-act");
       if (st === "want") { queue(x, "any"); return; } /* Want = into the one Queue (Any) */
-      R.decide(state, x.id, st, "", false);
+      if(!(state.decisions[String(x.id)]||{}).tags || !(state.decisions[String(x.id)].tags||[]).length) { var dd2=state.decisions[String(x.id)]||{}; dd2.tags=R.autoTags(x); state.decisions[String(x.id)]=dd2; }
+      R.decide(state, x.id, st, "", null);
       var tg = (state.decisions[String(x.id)] || {}).tag;
-      msg = st === "later" ? "Filed for later" + (tg ? " \u00b7 " + tg : "") + " \u2014 find it under Later." : "Skipped — won't reappear.";
-      advance();
+      msg = (st === "later" ? "Filed for later" + (tg ? " \u00b7 " + tg : "") + "." : "Skipped.") + " Add more selections, then Next card.";
+      save(); paint(); /* selections stay; Next advances */
     }
   }
   function exportJson() {
