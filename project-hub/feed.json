@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Coffee & Drinks v71: tighter Nearby, fullscreen neighborhood picker, Coffee/HH lists",
+   "project": "coffee-drinks-map",
+   "tags": [
+    "app",
+    "coffee-drinks-map"
+   ],
+   "status": "v71",
+   "summary": "Right Nearby column much tighter with no Open text (green dot carries it) and no bleed or horizontal scroll; card slider is one Slide option with no side-scrolling choices. Neighborhoods is one button under the map opening a fullscreen picker: outline map with no numbered pins to misclick, tight name table with counts and star favorites, Done returns to the split map/list. Nearby gains All | Coffee | HH now+2h lists: coffee open now, and happy hours open now plus starting within 2 hours labeled with start time. List tap highlights the pin and detail is below on scroll.",
+   "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+   "icon": "coffee-drinks-map/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Habit Journal v181: yes-day shading on mixed line charts",
    "project": "habit-journal",
    "tags": [
