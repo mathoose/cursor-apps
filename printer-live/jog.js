@@ -1,4 +1,4 @@
-/* P1P Manual Jog + Live Frame (v47).
+/* P1P Manual Jog + Live Frame (v49).
    Phone queues a row in public.p1p_jog_commands; the Mac bridge runs it and
    writes snapshot_url. This file never talks to the printer directly. */
 (function (root) {
@@ -13,7 +13,9 @@
   var DEFAULT_FEED = 600;
   var POLL_MS = 400;
   var TIMEOUT_MS = 20000;
+  var PRELOAD_MS = 4000;
   var TERMINAL = { done: 1, failed: 1, rejected: 1 };
+  var PHOTO_ACTIONS = { move: 1, home_xy: 1, home_all: 1, snapshot: 1 };
   var LOCK_STATES = { running: 1, prepare: 1, printing: 1 };
 
   function clampStep(n) {
@@ -44,11 +46,28 @@
     return !!TERMINAL[String(status || "").toLowerCase()];
   }
 
+  function wantsPhotoRefresh(action) {
+    return !!PHOTO_ACTIONS[String(action || "").toLowerCase()];
+  }
+
+  function clampPrinter(id) {
+    return String(id || "").toLowerCase() === "u1" ? "u1" : "p1p";
+  }
+
   function cacheBust(url, stamp) {
     var s = String(url || "").trim();
     if (!/^https:\/\//i.test(s)) return "";
     var t = stamp == null ? Date.now() : stamp;
-    return s + (s.indexOf("?") >= 0 ? "&" : "?") + "t=" + encodeURIComponent(String(t));
+    try {
+      var parsed = new URL(s);
+      parsed.searchParams.delete("t");
+      parsed.searchParams.delete("v");
+      parsed.searchParams.set("t", String(t));
+      return parsed.toString();
+    } catch (e) {
+      var clean = s.replace(/([?&])(t|v)=[^&]*/g, "$1").replace(/[?&]$/, "").replace(/\?&/, "?");
+      return clean + (clean.indexOf("?") >= 0 ? "&" : "?") + "t=" + encodeURIComponent(String(t));
+    }
   }
 
   function moveDelta(dir, step) {
@@ -66,6 +85,7 @@
   function commandPayload(action, opts) {
     opts = opts || {};
     var payload = {
+      printer: clampPrinter(opts.printer),
       action: action,
       dx: 0,
       dy: 0,
@@ -110,8 +130,10 @@
     clampStep: clampStep,
     clampFeed: clampFeed,
     clampAxis: clampAxis,
+    clampPrinter: clampPrinter,
     isLockedState: isLockedState,
     isTerminal: isTerminal,
+    wantsPhotoRefresh: wantsPhotoRefresh,
     cacheBust: cacheBust,
     moveDelta: moveDelta,
     commandPayload: commandPayload,
@@ -122,7 +144,7 @@
   if (typeof module === "object" && module.exports) module.exports = Logic;
   if (!root || !root.document) return;
 
-  var URL = "https://ezdurvqypjrnwvnrcjor.supabase.co";
+  var SB_URL = "https://ezdurvqypjrnwvnrcjor.supabase.co";
   var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
 
   var dialog = root.document.getElementById("p1p-jog");
@@ -132,7 +154,7 @@
   var sb = null;
   try {
     if (root.supabase && root.supabase.createClient) {
-      sb = root.supabase.createClient(URL, ANON_KEY, {
+      sb = root.supabase.createClient(SB_URL, ANON_KEY, {
         auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
       });
     }
@@ -148,6 +170,7 @@
     frameUrl: "",
     frameAt: "",
     frameFrom: "latest",
+    refreshingPhoto: false,
     status: "Ready",
     recent: [],
     liveTimer: 0
@@ -197,15 +220,23 @@
     dialog.setAttribute("data-busy", ui.busy ? "1" : "0");
   }
 
+  function paintRefreshing() {
+    var el = body.querySelector("[data-jog-refreshing]");
+    if (el) el.hidden = !ui.refreshingPhoto;
+    var fig = body.querySelector(".jog-frame");
+    if (fig) fig.setAttribute("data-refreshing", ui.refreshingPhoto ? "1" : "0");
+  }
+
   function paintFrame() {
     var img = body.querySelector("[data-jog-frame]");
     var empty = body.querySelector("[data-jog-empty]");
     var when = body.querySelector("[data-jog-when]");
     if (when) when.textContent = ui.frameAt ? ("Captured " + stamp(ui.frameAt)) : "No capture time yet";
+    paintRefreshing();
     if (!img) return;
     if (ui.frameUrl) {
       img.hidden = false;
-      img.src = ui.frameUrl;
+      if (img.getAttribute("src") !== ui.frameUrl) img.src = ui.frameUrl;
       if (empty) empty.hidden = true;
     } else {
       img.hidden = true;
@@ -247,6 +278,7 @@
       '<figure class="jog-frame">' +
         '<img data-jog-frame alt="P1P live camera frame" hidden />' +
         '<div class="jog-empty" data-jog-empty>No P1P camera frame yet</div>' +
+        '<div class="jog-refreshing" data-jog-refreshing hidden>Refreshing photo…</div>' +
       "</figure>" +
       '<div class="jog-meta">' +
         '<p data-jog-when>No capture time yet</p>' +
@@ -306,10 +338,66 @@
 
   function useSnapshot(url, at) {
     var busted = cacheBust(url, Date.now());
-    if (!busted) return;
+    if (!busted) return "";
     ui.frameUrl = busted;
     ui.frameAt = at || new Date().toISOString();
     ui.frameFrom = "snapshot";
+    return busted;
+  }
+
+  function syncMainCard(url, at) {
+    try {
+      if (root.PrinterLive && typeof root.PrinterLive.applyLivePhoto === "function") {
+        root.PrinterLive.applyLivePhoto("p1p", url, at);
+      }
+    } catch (e) { /* card sync is optional if the HUD failed to boot */ }
+  }
+
+  function preloadFrame(url, done) {
+    var finished = false;
+    function once() {
+      if (finished) return;
+      finished = true;
+      done();
+    }
+    try {
+      var img = new root.Image();
+      img.onload = once;
+      img.onerror = once;
+      img.src = url;
+      root.setTimeout(once, PRELOAD_MS);
+    } catch (e) {
+      once();
+    }
+  }
+
+  function applyFreshSnapshot(row) {
+    var liveAt = new Date().toISOString();
+    var busted = cacheBust(row.snapshot_url, Date.now());
+    ui.refreshingPhoto = true;
+    setStatus("Refreshing photo…");
+    paintRefreshing();
+    if (busted) {
+      var img = body.querySelector("[data-jog-frame]");
+      if (img) {
+        img.hidden = false;
+        img.src = busted;
+      }
+    }
+    preloadFrame(busted || row.snapshot_url, function () {
+      ui.refreshingPhoto = false;
+      ui.busy = false;
+      if (row.snapshot_url) {
+        useSnapshot(row.snapshot_url, liveAt);
+        syncMainCard(row.snapshot_url, liveAt);
+      }
+      paintFrame();
+      applyLocks();
+      var line = commandLine(row);
+      setStatus(line || String(row.status || "done"));
+      loadLatest();
+      loadRecent();
+    });
   }
 
   function loadLatest() {
@@ -329,7 +417,8 @@
 
   function loadRecent() {
     if (!sb) return Promise.resolve();
-    return sb.from("p1p_jog_commands").select("id,created_at,action,dx,dy,dz,feedrate,status,message,snapshot_url,updated_at")
+    return sb.from("p1p_jog_commands").select("id,created_at,printer,action,dx,dy,dz,feedrate,status,message,snapshot_url,updated_at")
+      .eq("printer", "p1p")
       .order("created_at", { ascending: false }).limit(3)
       .then(function (res) {
         ui.recent = lastThree(res && res.data);
@@ -346,18 +435,37 @@
   }
 
   function finishCommand(row, timedOut) {
-    ui.busy = false;
-    applyLocks();
     if (timedOut) {
+      ui.busy = false;
+      ui.refreshingPhoto = false;
+      applyLocks();
+      paintRefreshing();
       setStatus("Mac bridge offline / timed out");
       return;
     }
     if (!row) {
+      ui.busy = false;
+      ui.refreshingPhoto = false;
+      applyLocks();
+      paintRefreshing();
       setStatus("Jog command missing after poll");
       return;
     }
     remember(row);
-    if (row.snapshot_url) useSnapshot(row.snapshot_url, row.updated_at);
+    var done = String(row.status || "").toLowerCase() === "done";
+    if (done && wantsPhotoRefresh(row.action) && row.snapshot_url) {
+      applyFreshSnapshot(row);
+      return;
+    }
+    ui.busy = false;
+    ui.refreshingPhoto = false;
+    applyLocks();
+    paintRefreshing();
+    if (row.snapshot_url) {
+      var at = new Date().toISOString();
+      useSnapshot(row.snapshot_url, at);
+      syncMainCard(row.snapshot_url, at);
+    }
     paintFrame();
     var line = commandLine(row);
     setStatus(line || String(row.status || "done"));
@@ -373,7 +481,7 @@
         finishCommand(null, true);
         return;
       }
-      sb.from("p1p_jog_commands").select("id,created_at,action,dx,dy,dz,feedrate,status,message,snapshot_url,updated_at")
+      sb.from("p1p_jog_commands").select("id,created_at,printer,action,dx,dy,dz,feedrate,status,message,snapshot_url,updated_at")
         .eq("id", id).maybeSingle()
         .then(function (res) {
           if (token !== ui.pollToken) return;
@@ -382,6 +490,12 @@
             remember(row);
             setStatus(commandLine(row) || String(row.status || "queued"));
             if (isTerminal(row.status)) {
+              var done = String(row.status).toLowerCase() === "done";
+              if (done && wantsPhotoRefresh(row.action) && !row.snapshot_url && Date.now() - started < TIMEOUT_MS) {
+                setStatus("Refreshing photo…");
+                root.setTimeout(tick, POLL_MS);
+                return;
+              }
               finishCommand(row, false);
               return;
             }
@@ -417,6 +531,7 @@
       return;
     }
     var payload = commandPayload(action, {
+      printer: "p1p",
       dx: extra.dx, dy: extra.dy, dz: extra.dz, feedrate: ui.feed
     });
     ui.busy = true;
@@ -424,7 +539,7 @@
     var token = ui.pollToken;
     applyLocks();
     setStatus("Queued " + action + "…");
-    sb.from("p1p_jog_commands").insert(payload).select("id,created_at,action,dx,dy,dz,feedrate,status,message,snapshot_url,updated_at").single()
+    sb.from("p1p_jog_commands").insert(payload).select("id,created_at,printer,action,dx,dy,dz,feedrate,status,message,snapshot_url,updated_at").single()
       .then(function (res) {
         if (token !== ui.pollToken && action !== "stop") return;
         if (res.error || !res.data || !res.data.id) {
@@ -539,4 +654,4 @@
     close: close,
     logic: Logic
   };
-})(typeof window !== "undefined" ? window : null);
+})(typeof window !== "undefined" ? window : (typeof global !== "undefined" ? global : null));

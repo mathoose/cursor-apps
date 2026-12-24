@@ -25,21 +25,27 @@ async function openAt(width, height) {
   });
   const inserts = [];
   let lastRow = null;
+  const jpeg = Buffer.from("/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=", "base64");
+  await page.route("**/printer-snapshots/**", async (route) => {
+    await route.fulfill({ status: 200, contentType: "image/jpeg", body: jpeg });
+  });
   await page.route("**/rest/v1/p1p_jog_commands**", async (route) => {
     const req = route.request();
     if (req.method() === "POST") {
       const payload = JSON.parse(req.postData() || "{}");
       inserts.push(payload);
+      const printer = payload.printer === "u1" ? "u1" : "p1p";
       lastRow = {
         id: "11111111-1111-1111-1111-111111111111",
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
+        printer,
         action: payload.action || "snapshot",
         dx: payload.dx || 0, dy: payload.dy || 0, dz: payload.dz || 0,
         feedrate: payload.feedrate || 600,
         status: "done",
         message: "mocked",
-        snapshot_url: "https://ezdurvqypjrnwvnrcjor.supabase.co/storage/v1/object/public/printer-snapshots/p1p/20261222085752-63df7760.jpg"
+        snapshot_url: "https://ezdurvqypjrnwvnrcjor.supabase.co/storage/v1/object/public/printer-snapshots/" + printer + "/live_latest.jpg"
       };
       await route.fulfill({
         status: 201,
@@ -79,6 +85,8 @@ const mobile = await openAt(390, 844);
 const page = mobile.page;
 assert.equal(await page.locator(".card[data-printer=p1p] [data-p1p-jog]").count(), 1, "P1P card has Jog");
 assert.equal(await page.locator(".card[data-printer=u1] [data-p1p-jog]").count(), 0, "U1 card has no Jog");
+assert.equal(await page.locator(".card[data-printer=p1p] [data-live-refresh]").count(), 1, "P1P card has Refresh");
+assert.equal(await page.locator(".card[data-printer=u1] [data-live-refresh]").count(), 1, "U1 card has Refresh");
 assert.equal(await page.locator("#boot-fallback").isHidden(), true, "boot fallback hidden after paint");
 assert.ok((await page.locator("#cards .card h2").count()) >= 2, "cards rendered");
 
@@ -128,14 +136,32 @@ await page.locator("#p1p-jog [data-jog-refresh]").first().click();
 await page.waitForFunction(() => {
   const status = document.querySelector("[data-jog-status]");
   return status && /mocked/i.test(status.textContent || "");
-}, null, { timeout: 5000 });
+}, null, { timeout: 8000 });
 assert.equal(mobile.inserts.length, 1, "Refresh queues one mocked snapshot command");
 assert.equal(mobile.inserts[0].action, "snapshot");
 assert.equal(mobile.inserts[0].status, "queued");
+assert.equal(mobile.inserts[0].printer, "p1p");
+const refreshSrc = await page.locator("[data-jog-frame]").getAttribute("src");
+assert.match(refreshSrc || "", /[?&]t=\d+/, "jog refresh cache-busts the frame");
+assert.match(await page.locator("[data-jog-when]").innerText(), /Captured /);
+
+await page.locator("#p1p-jog [data-dir='x+']").click();
+await page.waitForFunction(() => {
+  const status = document.querySelector("[data-jog-status]");
+  return status && /move/i.test(status.textContent || "") && /mocked/i.test(status.textContent || "");
+}, null, { timeout: 8000 });
+assert.equal(mobile.inserts.length, 2, "jog move queues a second command");
+assert.equal(mobile.inserts[1].action, "move");
+const moveSrc = await page.locator("[data-jog-frame]").getAttribute("src");
+assert.match(moveSrc || "", /live_latest\.jpg\?t=\d+/, "move auto-refreshes the jog frame");
+assert.notEqual(moveSrc, refreshSrc, "move uses a fresh cache-bust stamp");
 
 await page.locator("#p1p-jog-close").click();
 await page.waitForFunction(() => !document.getElementById("p1p-jog").open);
 assert.equal(await page.locator("#p1p-jog").evaluate((el) => el.open), false, "Close hides jog panel");
+const cardSrc = await page.locator(".card[data-printer=p1p] .now-pic img").getAttribute("src");
+assert.match(cardSrc || "", /live_latest\.jpg\?t=\d+/, "closing jog shows the fresh P1P card photo");
+assert.match(await page.locator(".card[data-printer=p1p] .now-pic figcaption").innerText(), /Camera/i);
 
 await page.locator("#p1p-jog-close").click().catch(() => {});
 await page.screenshot({ path: "/tmp/p1p-jog-closed-390.png" });
@@ -185,6 +211,7 @@ await phone320.page.locator(".card[data-printer=p1p] [data-p1p-jog]").click();
 await phone320.page.waitForSelector("#p1p-jog[open]");
 const ov320 = await overflow(phone320.page);
 assert.ok(ov320.scroll <= ov320.client + 1, "320px no horizontal overflow");
+assert.equal(await phone320.page.locator("[data-live-refresh]").count(), 2, "both cards keep Refresh at 320px");
 await phone320.page.screenshot({ path: "/tmp/p1p-jog-open-320.png" });
 
 const desktop = await openAt(1280, 800);
