@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-24",
  "projects": [
   {
    "id": "drawer-designer",
@@ -10,7 +10,9 @@
    "summary": "Planner, Gridfinity shop (Tool holders), and custom bin builder",
    "specs": "Drawer 335×350×80mm · build plate arranger · U1 two tones",
    "link": "drawer.html",
-   "linkLabel": "Open drawer builder"
+   "linkLabel": "Open drawer builder",
+   "updated": "2026-12-24",
+   "group": "Builders"
   },
   {
    "id": "plate-builder",
@@ -21,18 +23,22 @@
    "summary": "Size + height + divider, + to plate, drag or auto-arrange (auto-rotates to fit)",
    "specs": "Visible description to screenshot to your modeler",
    "link": "drawer.html#build",
-   "linkLabel": "Open plate builder"
+   "linkLabel": "Open plate builder",
+   "updated": "2026-12-24",
+   "group": "Builders"
   },
   {
    "id": "gridshelf-builder",
    "name": "GridShelf Designer",
    "cat": "builder",
    "icon": "svg:gridshelf-builder",
-   "status": "In progress",
+   "status": "Live",
    "summary": "Whole-cell shelf sizing on 20mm pitch",
    "specs": "1×1–12×12 cells · open grid · flat top, pegs underneath",
-   "link": "",
-   "linkLabel": ""
+   "link": "../gridshelf/",
+   "linkLabel": "Open GridShelf Designer",
+   "updated": "2026-12-24",
+   "group": "GridShelf"
   },
   {
    "id": "printer-live",
@@ -43,7 +49,9 @@
    "summary": "P1P + Snapmaker U1 now + queue, files to print",
    "specs": "LIVE / READY / DRAWER · per-printer time + grams",
    "link": "../printer-live/",
-   "linkLabel": "Open Printer Live"
+   "linkLabel": "Open Printer Live",
+   "updated": "2026-12-24",
+   "group": "Builders"
   },
   {
    "id": "ridge-test",
@@ -54,7 +62,9 @@
    "summary": "Latest ridge test passed (from Jot board)",
    "specs": "Specs not recorded — add notes in detail",
    "link": "",
-   "linkLabel": ""
+   "linkLabel": "",
+   "updated": "2026-12-21",
+   "group": "Calibration"
   },
   {
    "id": "calibration",
@@ -65,7 +75,9 @@
    "summary": "Calibration prints, 3/4 open in review",
    "specs": "P1P + Snapmaker U1",
    "link": "../printer-live/#ready",
-   "linkLabel": "Printer Live READY"
+   "linkLabel": "Printer Live READY",
+   "updated": "2026-12-21",
+   "group": "Calibration"
   },
   {
    "id": "spool-test",
@@ -76,7 +88,9 @@
    "summary": "Smooth top-screw plug + ridged joiner fit",
    "specs": "Joiner ridges 0.60mm bite · screw has no ridges",
    "link": "",
-   "linkLabel": ""
+   "linkLabel": "",
+   "updated": "2026-12-21",
+   "group": "Calibration"
   },
   {
    "id": "clips-test",
@@ -87,7 +101,9 @@
    "summary": "Clips project — details not recorded yet",
    "specs": "Add specs via notes / add-project",
    "link": "",
-   "linkLabel": ""
+   "linkLabel": "",
+   "updated": "2026-12-21",
+   "group": "Calibration"
   },
   {
    "id": "spool-core",
@@ -98,7 +114,9 @@
    "summary": "Top screw, lid, double-ended joiner",
    "specs": "Screw Ø81.6 smooth plug · joiner tips r41.60",
    "link": "",
-   "linkLabel": ""
+   "linkLabel": "",
+   "updated": "2026-12-21",
+   "group": "Spool Core"
   },
   {
    "id": "gridshelf-parts",
@@ -109,7 +127,9 @@
    "summary": "200×200 open-grid plate, legs, peg joiners",
    "specs": "20mm pitch · 13.94mm windows · legs 108.3/114.3mm",
    "link": "",
-   "linkLabel": ""
+   "linkLabel": "",
+   "updated": "2026-12-21",
+   "group": "GridShelf"
   },
   {
    "id": "milwaukee",
@@ -120,7 +140,9 @@
    "summary": "2-color, Snapmaker U1",
    "specs": "2 plates · 6h34m · 188.87g · 0.20mm PLA",
    "link": "https://makerworld.com/en/models/3533829",
-   "linkLabel": "MakerWorld"
+   "linkLabel": "MakerWorld",
+   "updated": "2026-12-21",
+   "group": "Household"
   },
   {
    "id": "christmas-bulb",
@@ -131,7 +153,9 @@
    "summary": "1/1 open in review",
    "specs": "Specs not recorded",
    "link": "../printer-live/#ready",
-   "linkLabel": "Printer Live READY"
+   "linkLabel": "Printer Live READY",
+   "updated": "2026-12-21",
+   "group": "Household"
   },
   {
    "id": "closet-cubby",
@@ -142,7 +166,9 @@
    "summary": "Print project ready",
    "specs": "Specs not recorded",
    "link": "../printer-live/#ready",
-   "linkLabel": "Printer Live READY"
+   "linkLabel": "Printer Live READY",
+   "updated": "2026-12-21",
+   "group": "Household"
   },
   {
    "id": "clips",
@@ -153,7 +179,9 @@
    "summary": "Clips model — details not recorded yet",
    "specs": "",
    "link": "",
-   "linkLabel": ""
+   "linkLabel": "",
+   "updated": "2026-12-21",
+   "group": "Clips"
   },
   {
    "id": "gridfinity-bins",
@@ -164,7 +192,9 @@
    "summary": "Standard 42mm bins already printed",
    "specs": "Heights 18–89mm · drawer cap 75mm",
    "link": "https://makerworld.com/en/models/1327297",
-   "linkLabel": "MakerWorld"
+   "linkLabel": "MakerWorld",
+   "updated": "2026-12-21",
+   "group": "Gridfinity"
   }
  ]
 }

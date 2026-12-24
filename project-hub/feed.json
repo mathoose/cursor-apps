@@ -2,24 +2,38 @@
  "updated": "2026-12-24",
  "entries": [
   {
-    "date": "2026-12-24",
-    "title": "GridShelf Designer v6.6",
-    "project": "hive",
-    "tags": [
-      "app",
-      "hive",
-      "hive-report"
-    ],
-    "status": "report",
-    "summary": "GridShelf Designer is on the home screen, with the cabinet builder, 3D viewer, and STL export. Needs you: nothing. Footer: GridShelf v1 · Dec 24, 2026. PR #545.",
-    "link": "https://mathoose.github.io/cursor-apps/hive/",
-    "icon": "svg:hive",
-    "kind": "hive-report",
-    "changed": "GridShelf Designer is on the home screen, with the cabinet builder, 3D viewer, and STL export.",
-    "needsYou": "",
-    "footer": "GridShelf v1 · Dec 24, 2026",
-    "pr": 545,
-    "noteIds": []
+   "date": "2026-12-24",
+   "title": "Mathoose Modeler v19: tighter home, recent + favorites + groups",
+   "project": "mathoose-modeler",
+   "tags": [
+    "app",
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v19",
+   "summary": "Home tighter: Most recent update (last 4) on top, Favorites section, rest grouped Calibration/GridShelf/Spool Core/Clips/Household/Gridfinity; GridShelf Designer now links to its live page, remaining no-live-page projects flagged.",
+   "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/",
+   "icon": "mathoose-modeler/app-icon.svg"
+  },
+  {
+   "date": "2026-12-24",
+   "title": "GridShelf Designer v6.6",
+   "project": "hive",
+   "tags": [
+    "app",
+    "hive",
+    "hive-report"
+   ],
+   "status": "report",
+   "summary": "GridShelf Designer is on the home screen, with the cabinet builder, 3D viewer, and STL export. Needs you: nothing. Footer: GridShelf v1 · Dec 24, 2026. PR #545.",
+   "link": "https://mathoose.github.io/cursor-apps/hive/",
+   "icon": "svg:hive",
+   "kind": "hive-report",
+   "changed": "GridShelf Designer is on the home screen, with the cabinet builder, 3D viewer, and STL export.",
+   "needsYou": "",
+   "footer": "GridShelf v1 · Dec 24, 2026",
+   "pr": 545,
+   "noteIds": []
   },
   {
    "date": "2026-12-24",
