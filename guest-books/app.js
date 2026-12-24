@@ -823,13 +823,31 @@
     var val = iso ? new Date(iso).toISOString().slice(0, 16) : "";
     return '<span class="mine-last"><span>' + esc(label) + '</span><input type="datetime-local" value="' + esc(val) + '" data-last-listened="' + esc(book.id) + '" aria-label="Last listened date and time" /><button type="button" class="save" data-last-now="' + esc(book.id) + '">now</button></span>';
   }
+  function mineQuickLinks(item) {
+    // Thin verified-only quick links for the blank space in My library rows:
+    // Libby/Hoopla audiobook ids from the catalog, or the id on his own
+    // loan/hold entry. No id = no chip (unverified is not absent).
+    var book = item.book, entry = item.entry || {}, out = "";
+    var libbyId = (book && book.libby && book.libby.audiobook) ||
+      (entry.source !== "hoopla" && entry.source !== "spotify" ? entry.libbyId : "");
+    if (libbyId) {
+      var st = availState(libbyId);
+      out += '<a class="quick-link avail-' + st + '" href="' + esc(libbyTitle(libbyId)) + '" data-avail-id="' + esc(libbyId) + '" aria-label="Open ' + esc(mineTitle(item)) + ' audiobook in Libby' + availSuffix(st) + '">libby</a>';
+    }
+    var hooplaId = (book && hooplaTitleId(book)) ||
+      (entry.source === "hoopla" && /^\d+$/.test(String(entry.hooplaId || "")) ? String(entry.hooplaId) : "");
+    if (hooplaId) {
+      out += '<a class="quick-link hoopla" href="https://www.hoopladigital.com/title/' + encodeURIComponent(hooplaId) + '" target="_blank" rel="noopener" aria-label="Open ' + esc(mineTitle(item)) + ' in the Hoopla app">hoopla</a>';
+    }
+    return out ? '<span class="quick-links">' + out + "</span>" : "";
+  }
   function ongoingRow(item) {
     var entry = item.entry || {};
     var pct = Math.max(0, Math.min(100, Number(entry.percent) || 0));
     var due = entry.due ? "due " + dueLabel(entry.due) : "";
     var meta = pct + "%" + (due ? " · " + due : "");
     return '<div class="mine-track">' + mineCover(item) +
-      '<span class="mine-track-copy"><span class="mine-track-top"><span class="mine-track-title">' + esc(mineTitle(item)) + '</span><span class="mine-meta-right">' + esc(meta) + "</span></span>" +
+      '<span class="mine-track-copy"><span class="mine-track-top"><span class="mine-track-title">' + esc(mineTitle(item)) + "</span>" + mineQuickLinks(item) + '<span class="mine-meta-right">' + esc(meta) + "</span></span>" +
       '<span class="mine-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pct + '"><span style="width:' + pct + '%"></span></span>' +
       lastListenedHtml(item) + "</span></div>";
   }
@@ -842,7 +860,7 @@
     var note = waitNote(entry);
     return '<div class="mine-wait">' + mineCover(item) +
       '<span class="mine-wait-copy"><span class="mine-track-top"><span class="mine-track-title"><span class="mine-pos' + (entry.status === "suspended" ? " is-paused" : "") + '">#' + esc(entry.position) + "</span> " + esc(mineTitle(item)) + '</span>' +
-      (note ? '<span class="mine-meta-right">' + esc(note) + "</span>" : "") + "</span></span></div>";
+      mineQuickLinks(item) + (note ? '<span class="mine-meta-right">' + esc(note) + "</span>" : "") + "</span></span></div>";
   }
   function mineGroup(title, items, rowFn) {
     var html = '<h3 class="mine-group">' + esc(title) + "</h3>";

@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Guest Books v19: thin Libby/Hoopla quick links",
+   "project": "guest-books",
+   "tags": [
+    "app",
+    "guest-books"
+   ],
+   "status": "v19",
+   "summary": "My library ongoing/waitlist rows get thin verified-only Libby/Hoopla quick-link chips in the blank space beside the title (Libby green/red by availability, Hoopla opens the app title page); no chip where the audiobook is not verified on that service.",
+   "link": "https://mathoose.github.io/cursor-apps/guest-books/",
+   "icon": "guest-books/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Coffee & Drinks v69: collapsed filters, half map + expand",
    "project": "coffee-drinks-map",
    "tags": [
