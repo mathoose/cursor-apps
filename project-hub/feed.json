@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Habit Journal v184: Compare plots expand in Bento",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v184",
+   "summary": "Custom Compare Bento plots now expand like every other Bento graph: ⛶ button on the card and tapping the title open the fullscreen expanded sheet in Bento instead of jumping to the Compare view. The sheet has range (30D/90D/1Y/YTD/All), chart type (Lines/Bars/Stacked/Stacked area/Scatter + Swap X/Y), per-habit raw/% max toggles, a color legend, the big chart with yes-day shading, and the same stats/year extras as other expanded graphs. Mode/range/scale edits are a draft until the floppy saves them back onto the card; closing discards. Editing the picks themselves is the explicit Edit picks in Compare button inside the sheet.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "habit-journal/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Habit Journal v183: Compare graph history",
    "project": "habit-journal",
    "tags": [

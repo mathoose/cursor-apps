@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v183 -->
+  <!-- build: habit-journal-v184 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4612,6 +4612,12 @@ main{padding-bottom:110px!important}
 /* v180: rename any Bento tile; heads stay one line so tiles align */
 .bento-rename-btn{flex:none;width:22px;height:22px;padding:0!important;font-size:.68rem;line-height:1;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--muted);cursor:pointer}
 .cmp-card-head .bento-rename-btn{width:22px;height:22px}
+/* v184: custom Compare plots expand like every other Bento graph */
+.cmp-exp-controls{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0}
+.cmp-exp-controls .cmp-exp-label{font-size:.68rem;font-weight:800;opacity:.7;margin-right:2px}
+.cmp-exp-legend{display:flex;flex-wrap:wrap;gap:4px 10px;margin:2px 0;font-size:.72rem;font-weight:700}
+.cmp-exp-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}
+.cmp-expand-chart svg{width:100%;height:auto;display:block}
 .bento-rename-input{flex:1 1 auto;min-width:0;font:inherit;font-size:.78rem;font-weight:700;padding:2px 5px;border:1px solid #f5b301;border-radius:4px;background:rgba(0,0,0,.25);color:inherit}
 .bento-hidden-tray button[data-bento-scroll]{font-weight:800}
 
@@ -4946,7 +4952,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v183 · Dec 24, 2026";
+  let habitJournalVersionText = "v184 · Dec 24, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -12012,7 +12018,9 @@ main{padding-bottom:110px!important}
           : '<p class="bento-hint">Compare chart loading…</p>';
         return '<article class="bento-card cmp-card" data-card="cmp:' + escapeHtml(cfg.id) + '">' +
           '<div class="cmp-card-head"><h3 data-cmp-open-id="' + escapeHtml(cfg.id) +
-          '" title="' + escapeHtml(autoTitle) + ' — tap to open in Compare">' + escapeHtml(title) + "</h3>" +
+          '" title="' + escapeHtml(autoTitle) + ' — tap to expand">' + escapeHtml(title) + "</h3>" +
+          '<button type="button" class="bento-expand-btn" data-cmp-expand-id="' + escapeHtml(cfg.id) +
+          '" aria-label="Expand ' + escapeHtml(title) + '">⛶</button>' +
           '<button type="button" data-cmp-remove-id="' + escapeHtml(cfg.id) +
           '" aria-label="Remove compare card">×</button></div>' + body +
           bentoArrangeActs("cmp:" + cfg.id, 2, 1) + "</article>";
@@ -12453,6 +12461,95 @@ main{padding-bottom:110px!important}
       '" data-bento-cog-macolor="1" aria-label="Average line color"></label></div>';
     return html;
   }
+
+  // v184: custom Compare plots expand in the same fullscreen Bento sheet
+  // as habit/plot graphs — tapping a card no longer jumps to Compare.
+  // Mode/range/raw-% edits are a draft until the floppy saves them back
+  // onto the card (same rule as other expanded graphs); closing discards.
+  // Editing the picks themselves stays in Compare via the explicit button.
+  let cmpExpandDraft = null;
+  const CMP_EXP_COLORS = ["#ff8a3d","#3ef0ff","#a78bfa","#2dd4a8","#f472b6","#fbbf24","#60a5fa","#fb7185","#a3e635","#e879f9"];
+  function openCmpExpand(id) {
+    const cfg = (bento().compareCards || []).filter(function (c) { return c.id === id; })[0];
+    if (!cfg) return;
+    cmpExpandDraft = { id:id, cfg:sanitizeCompareCard(JSON.parse(JSON.stringify(cfg))),
+      savedSig:compareSig(cfg) };
+    bentoExpandKey = "cmp:" + id;
+    if (recordCompareHistory(cfg)) save();
+    paintBentoExpand();
+  }
+  function cmpExpandDirty() {
+    return !!(cmpExpandDraft && compareSig(cmpExpandDraft.cfg) !== cmpExpandDraft.savedSig);
+  }
+  function saveCmpExpandDraft() {
+    const d = cmpExpandDraft; if (!d) return;
+    const clean = sanitizeCompareCard(d.cfg); if (!clean) return;
+    const at = (bento().compareCards || []).findIndex(function (c) { return c.id === d.id; });
+    if (at < 0) return;
+    bento().compareCards[at] = clean;
+    d.cfg = clean; d.savedSig = compareSig(clean);
+    recordCompareHistory(clean);
+    save();
+    toast("Saved Compare plot view ✓");
+    paintBentoExpand();
+    if (activeTab !== "stats") renderBento();
+  }
+  function paintCmpExpand(host) {
+    const d = cmpExpandDraft;
+    const cfg = d && d.cfg;
+    if (!cfg) { closeBentoExpand(); return; }
+    const autoTitle = window.__compareTitle ? window.__compareTitle(state, cfg) : "Compare plot";
+    const title = bentoTileTitle("cmp:" + d.id, autoTitle);
+    const dirty = cmpExpandDirty();
+    host.hidden = false;
+    const prevPanel = host.querySelector(".bento-expand-panel");
+    const prevScroll = prevPanel ? prevPanel.scrollTop : 0;
+    const chip = function (attr, val, label, on) {
+      return '<button type="button" class="bento-chip' + (on ? " is-on" : "") + '" ' + attr + '="' +
+        escapeHtml(val) + '" aria-pressed="' + !!on + '">' + escapeHtml(label) + "</button>";
+    };
+    const habitName = function (id) {
+      const hb = state.habits.filter(function (x) { return x.id === id; })[0];
+      return hb ? hb.name : id;
+    };
+    let html = '<div class="bento-expand-panel" role="dialog" aria-modal="true" aria-label="' + escapeHtml(title) + '">' +
+      '<div class="bento-card-head"><h3>' + escapeHtml(title) + "</h3>" +
+      '<span class="expand-range" role="group" aria-label="Date range">' +
+      [[30,"30D"],[90,"90D"],[365,"1Y"],[-1,"YTD"],[0,"All"]].map(function (r) {
+        return chip("data-cmp-exp-range", r[0], r[1], cfg.range === r[0]);
+      }).join("") + "</span>" +
+      '<button type="button" class="bento-expand-btn bento-save-btn' + (dirty ? " is-dirty" : "") +
+      '" data-cmp-exp-save="1" aria-label="' + (dirty ? "Save view — unsaved changes" : "Save view") +
+      '" title="' + (dirty ? "Unsaved changes — tap to save this view" : "View saved") +
+      '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v13H5z"/><path d="M8 3v5h8V3"/><path d="M8 21v-7h8v7"/></svg></button>' +
+      '<button type="button" class="bento-expand-btn" data-bento-expand-close="1" aria-label="Close">✕</button></div>';
+    html += '<div class="cmp-exp-controls" role="group" aria-label="Chart type"><span class="cmp-exp-label">Chart</span>' +
+      [["lines","Lines"],["bars","Bars"],["stackbars","Stacked"],["stackarea","Stacked area"],["scatter","Scatter"]].map(function (m) {
+        return chip("data-cmp-exp-mode", m[0], m[1], cfg.mode === m[0]);
+      }).join("") +
+      (cfg.mode === "scatter" && cfg.sel.length >= 2
+        ? '<button type="button" class="bento-chip" data-cmp-exp-swap="1">⇄ Swap X/Y</button>' : "") +
+      "</div>";
+    html += '<div class="cmp-exp-controls" role="group" aria-label="Per-habit scale"><span class="cmp-exp-label">Scale</span>' +
+      cfg.sel.map(function (id) {
+        const pct = (cfg.scale || {})[id] === "pct";
+        return chip("data-cmp-exp-scale", id, habitName(id) + (pct ? " % max" : " raw"), pct);
+      }).join("") + "</div>";
+    html += '<div class="cmp-exp-legend">' + cfg.sel.map(function (id, j) {
+      return '<span><i style="background:' + CMP_EXP_COLORS[j % 10] + '"></i>' + escapeHtml(habitName(id)) + "</span>";
+    }).join("") + "</div>";
+    html += '<div class="cmp-expand-chart">' +
+      (window.__compareChart ? window.__compareChart(state, cfg, false)
+        : '<p class="bento-hint">Compare chart loading…</p>') + "</div>";
+    const extrasRange = cfg.range === 30 ? "30" : cfg.range === 365 || cfg.range === 0 ? "365"
+      : cfg.range === -1 ? "ytd" : "90";
+    html += bentoExpandExtrasHtml({ habitIds:cfg.sel, categoryId:"", range:extrasRange });
+    html += '<div class="bento-form-acts"><button type="button" data-cmp-exp-edit="1">Edit picks in Compare</button></div></div>';
+    host.innerHTML = html;
+    bindBentoPanel(host);
+    const newPanel = host.querySelector(".bento-expand-panel");
+    if (newPanel && prevScroll) newPanel.scrollTop = prevScroll;
+  }
   function paintBentoExpand() {
     let host = document.getElementById("bentoExpand");
     if (!host) {
@@ -12461,6 +12558,7 @@ main{padding-bottom:110px!important}
       document.body.appendChild(host);
       host.addEventListener("click", function (e) { if (e.target === host) closeBentoExpand(); });
     }
+    if (bentoExpandKey.indexOf("cmp:") === 0) { paintCmpExpand(host); return; }
     ensureExpandDraft(bentoExpandKey);
     const plot = bentoPlotForKey(bentoExpandKey);
     if (!plot) { closeBentoExpand(); return; }
@@ -12495,6 +12593,7 @@ main{padding-bottom:110px!important}
     // v160: unsaved draft is discarded; reopening restores the saved view.
     if (bentoExpandDraft) delete bentoChartStates[bentoExpandDraft.plot.id];
     bentoExpandDraft = null;
+    cmpExpandDraft = null; // v184: unsaved Compare draft discarded on close
     bentoExpandKey = ""; bentoCogOpen = false;
     const host = document.getElementById("bentoExpand");
     if (host) host.hidden = true;
@@ -12592,6 +12691,50 @@ main{padding-bottom:110px!important}
     root.querySelectorAll("[data-bento-save-view]").forEach(function (btn) {
       btn.onclick = function () { saveExpandDraft(); };
     });
+    // v184: expanded Compare plot controls — draft edits, floppy saves.
+    root.querySelectorAll("[data-cmp-exp-save]").forEach(function (btn) {
+      btn.onclick = function () { saveCmpExpandDraft(); };
+    });
+    root.querySelectorAll("[data-cmp-exp-range]").forEach(function (btn) {
+      btn.onclick = function () {
+        if (!cmpExpandDraft) return;
+        cmpExpandDraft.cfg.range = parseInt(btn.getAttribute("data-cmp-exp-range"), 10);
+        paintBentoExpand();
+      };
+    });
+    root.querySelectorAll("[data-cmp-exp-mode]").forEach(function (btn) {
+      btn.onclick = function () {
+        if (!cmpExpandDraft) return;
+        cmpExpandDraft.cfg.mode = btn.getAttribute("data-cmp-exp-mode");
+        paintBentoExpand();
+      };
+    });
+    root.querySelectorAll("[data-cmp-exp-scale]").forEach(function (btn) {
+      btn.onclick = function () {
+        if (!cmpExpandDraft) return;
+        const id = btn.getAttribute("data-cmp-exp-scale");
+        cmpExpandDraft.cfg.scale = cmpExpandDraft.cfg.scale || {};
+        cmpExpandDraft.cfg.scale[id] = cmpExpandDraft.cfg.scale[id] === "pct" ? "raw" : "pct";
+        paintBentoExpand();
+      };
+    });
+    root.querySelectorAll("[data-cmp-exp-swap]").forEach(function (btn) {
+      btn.onclick = function () {
+        if (!cmpExpandDraft || cmpExpandDraft.cfg.sel.length < 2) return;
+        const sel = cmpExpandDraft.cfg.sel, t = sel[0]; sel[0] = sel[1]; sel[1] = t;
+        paintBentoExpand();
+      };
+    });
+    root.querySelectorAll("[data-cmp-exp-edit]").forEach(function (btn) {
+      btn.onclick = function () {
+        if (!cmpExpandDraft) return;
+        const cfg = cmpExpandDraft.cfg;
+        try { localStorage.setItem("habit-compare-v1", JSON.stringify(
+          { sel:cfg.sel, mode:cfg.mode, range:cfg.range, scale:cfg.scale })); } catch (e) { /* ok */ }
+        closeBentoExpand();
+        switchTab("stats");
+      };
+    });
     // v163: date-range buttons in the top empty space — draft edit,
     // floppy saves per habit/plot (range already in expandViewJson).
     root.querySelectorAll("[data-expand-range]").forEach(function (btn) {
@@ -12682,16 +12825,13 @@ main{padding-bottom:110px!important}
         save(); renderBento(); toast("Compare card removed — ↩ Undo restores it");
       };
     });
+    // v184: tapping a Compare card (title or ⛶) expands it in Bento like
+    // every other graph — it no longer opens the Compare view.
     root.querySelectorAll("[data-cmp-open-id]").forEach(function (el) {
-      el.onclick = function () {
-        const cfg = (bento().compareCards || []).filter(function (c) {
-          return c.id === el.getAttribute("data-cmp-open-id"); })[0];
-        if (!cfg) return;
-        try { localStorage.setItem("habit-compare-v1", JSON.stringify(
-          { sel:cfg.sel, mode:cfg.mode, range:cfg.range, scale:cfg.scale })); } catch (e) { /* ok */ }
-        if (recordCompareHistory(cfg)) save();
-        switchTab("stats");
-      };
+      el.onclick = function () { openCmpExpand(el.getAttribute("data-cmp-open-id")); };
+    });
+    root.querySelectorAll("[data-cmp-expand-id]").forEach(function (btn) {
+      btn.onclick = function () { openCmpExpand(btn.getAttribute("data-cmp-expand-id")); };
     });
     root.querySelectorAll("[data-bento-builder]").forEach(function (btn) {
       btn.onclick = function () {
@@ -17188,7 +17328,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js?v=183" defer></script>
+  <script src="../apps-backup.js?v=184" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>

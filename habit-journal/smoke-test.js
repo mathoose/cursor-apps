@@ -4,11 +4,11 @@ c("Compare tab",/Compare\s*<\/button>/.test(h));c("no Build tab label",!h.includ
 c("per-habit scale",h.includes("data-cmp-scale"));c("all raw/pct",h.includes("All raw")&&h.includes("All %"));
 c("scatter axes+swap",h.includes("Swap X/Y")&&h.includes("days both logged"));
 c("picker+clear+persist",h.includes("data-cmp-pick")&&h.includes("habit-compare-v1"));
-c("v183",h.includes("v183 · Dec 24, 2026")&&h.includes("habit-journal-v183"));
+c("v184",h.includes("v184 · Dec 24, 2026")&&h.includes("habit-journal-v184"));
 c("no Build graph label",!h.includes("Build graph"));
 c("category fence",h.includes("cmp-fence")&&h.includes("cmp-cat"));
 c("add to bento",h.includes("data-cmp-addbento")&&h.includes("Added to top of Bento")&&h.includes("habit-compare-bento-v1"));
-c("bento card remove/open",h.includes("data-cmp-remove-id")&&h.includes("data-cmp-open-id"));
+c("bento card remove/open",h.includes("data-cmp-remove-id")&&h.includes("data-cmp-open-id")&&h.includes("data-cmp-expand-id"));
 c("footer clearance",h.includes("padding-bottom:110px"));
 c("blur-crossfade plot",h.includes("cmpBlurIn")&&h.includes("cmp-anim-plot"));
 c("bars animate up staggered",h.includes("cmpBarUp")&&h.includes("animation-delay"));
@@ -34,7 +34,7 @@ c("v177 arrange scroll pair",h.includes('data-bento-scroll="top"')&&h.includes('
 c("v177 move steps 1/6/all",h.includes("Move down 6")&&h.includes("Move to bottom")&&h.includes("Move up 6")&&h.includes("Move to top")&&h.includes("mv(6,")&&h.includes("mv(999,"));
 c("v177 move clamp splice",h.includes("Math.max(0, Math.min(ids.length - 1, i + dir))")&&h.includes("ids.splice(j, 0, ids.splice(i, 1)[0])"));
 c("v177 export migrates compare",h.includes("migrate Compare cards into state before exporting"));
-c("v183 backup cache-bust",h.includes("apps-backup.js?v=183"));
+c("v184 backup cache-bust",h.includes("apps-backup.js?v=184"));
 c("v178 expanded line style row",h.includes("expandLineStyleHtml(plot)")&&h.includes("data-expand-line-style")&&h.includes('data-bento-cog-num="lineWidth"'));
 c("v178 thickness range+readout",h.includes('min="0.5" max="6"')&&h.includes("data-els-val")&&h.includes("Math.min(6,Math.max(0.5"));
 c("v178 color live input",h.includes("repaintExpandChart")&&h.includes("applyColor(false)")&&h.includes("applyMa(false)"));
@@ -65,4 +65,11 @@ c("v183 history UI reopen edit",h.includes("data-cmp-hist-open")&&h.includes("Hi
 c("v183 history delete clear",h.includes("hj-compare-history-delete")&&h.includes("hj-compare-history-clear")&&h.includes("data-cmp-hist-del"));
 c("v183 history records changes",h.includes("hj-compare-history")&&(h.match(/record\(\);render/g)||[]).length>=5&&h.includes("record(true)"));
 c("v183 history debounce",h.includes("compareHistTimer = setTimeout(flush, 900)"));
+c("v184 cmp expand btn like others",h.includes('data-cmp-expand-id')&&h.includes('class="bento-expand-btn" data-cmp-expand-id'));
+c("v184 cmp tap expands not compare",h.includes("openCmpExpand(el.getAttribute")&&h.includes("tap to expand")&&!h.includes("tap to open in Compare"));
+c("v184 cmp expand sheet dispatch",h.includes('bentoExpandKey.indexOf("cmp:") === 0')&&h.includes("function paintCmpExpand")&&h.includes("cmp-expand-chart"));
+c("v184 cmp expand controls",h.includes("data-cmp-exp-range")&&h.includes("data-cmp-exp-mode")&&h.includes("data-cmp-exp-scale")&&h.includes("data-cmp-exp-swap"));
+c("v184 cmp expand draft floppy",h.includes("cmpExpandDraft")&&h.includes("saveCmpExpandDraft")&&h.includes("unsaved Compare draft discarded on close")&&h.includes("bento().compareCards[at] = clean"));
+c("v184 cmp expand close+edit picks",h.includes("data-cmp-exp-edit")&&h.includes("Edit picks in Compare")&&h.includes('data-bento-expand-close="1" aria-label="Close"'));
+c("v184 cmp expand legend+extras",h.includes("cmp-exp-legend")&&h.includes("CMP_EXP_COLORS")&&h.includes("bentoExpandExtrasHtml({ habitIds:cfg.sel"));
 if(f)process.exit(1);console.log("All smoke tests passed");
