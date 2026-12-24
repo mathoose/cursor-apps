@@ -315,18 +315,19 @@
           (x.caption ? '<p class="rv-cap">' + esc(x.caption) + "</p>" : "") +
           (x.evidence ? '<p class="rv-ev">' + esc(x.evidence) + "</p>" : "") +
         "</div>" +
-        '<div class="rv-media">' + (R.embedUrl(x)
+        '<div class="rv-mid"><div class="rv-media">' + (R.embedUrl(x)
           ? '<iframe class="rv-embed" src="' + esc(R.embedUrl(x)) + '" title="Instagram reel by @' + esc(x.username || "") +
             '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
             '<span class="rv-media-fallback">Photo/video loads from Instagram \u2014 if blank, tap Open reel</span>'
           : ICON.printer + "<span>No image saved</span><small>Open the reel to see it</small>") + "</div>" +
-        '<div class="rv-foot">' +
+        '<div class="rv-rail">' +
           '<div class="rv-tags" role="group" aria-label="Tags">' + R.TAG_CATEGORIES.map(function(t){ var sel=(d.tags&&d.tags.length?d.tags:R.autoTags(x)).indexOf(t)>=0; return '<button type="button" class="rv-tagchip" data-rv-tagchip="'+esc(t)+'" aria-pressed="'+sel+'">'+esc(t)+'</button>'; }).join("") + "</div>" +
           '<div class="rv-note-row">' +
             '<label class="rv-note"><span>Note</span><input id="rv-note" type="text" placeholder="Filament, size, who it\'s for\u2026" value="' + esc(d.note || "") + '"></label>' +
             '<label class="rv-note rv-tag"><span>File tag</span><input id="rv-tag" type="text" list="rv-tag-list" placeholder="e.g. Patrick older" value="' + esc(d.tag || "") + '"></label>' +
             '<datalist id="rv-tag-list"><option value="Patrick older"></option><option value="Gift"></option><option value="Holiday"></option><option value="Big print"></option><option value="Needs filament"></option></datalist>' +
-          "</div>" +
+          "</div></div></div>" +
+        '<div class="rv-foot">' +
           '<div class="rv-actions">' +
             '<button type="button" class="rv-want" data-rv-act="want" aria-pressed="'+R.hasFlag(d,"want")+'">' + ICON.heart + "<span>Want</span></button>" +
             '<button type="button" class="rv-later" data-rv-act="later" aria-pressed="'+R.hasFlag(d,"later")+'">' + ICON.later + "<span>Later</span></button>" +
@@ -402,8 +403,7 @@
     var f = e.target.closest("[data-rv-filter]");
     if (f) { state.filter = f.getAttribute("data-rv-filter"); state.cursor = 0; history = []; hpos = -1; showRank = false; msg = ""; save(); paint(); return; }
     if (e.target.closest("#rv-rank-toggle")) { showRank = !showRank; paint(); return; }
-    if (e.target.closest("#rv-export")) { exportJson(); return; }
-    if (e.target.closest("#rv-import-btn")) { document.getElementById("rv-import").click(); return; }
+    if (e.target.closest("#rv-settings")) { if (window.PrinterSettings) window.PrinterSettings.open(); return; }
     var up = e.target.closest("[data-rv-rank-up]"), dn = e.target.closest("[data-rv-rank-down]");
     if (up) { R.moveRank(state, up.getAttribute("data-rv-rank-up"), -1); save(); paint(); return; }
     if (dn) { R.moveRank(state, dn.getAttribute("data-rv-rank-down"), 1); save(); paint(); return; }
@@ -431,18 +431,9 @@
       save(); paint(); /* selections stay; Next advances */
     }
   }
-  function exportJson() {
-    var blob = new Blob([JSON.stringify(R.exportState(state), null, 1)], { type: "application/json" });
-    var a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "printer-live-review-export.json";
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
-    msg = "Exported review decisions + notes + rank."; paint();
-  }
   function load() {
     if (loaded) { paint(); return; }
-    fetch("review-data.json?v=47").then(function (r) {
+    fetch("review-data.json?v=50").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (data) {
@@ -462,6 +453,8 @@
     var panel = document.getElementById("panel-review");
     if (!panel) return;
     panel.addEventListener("click", onClick);
+    var impBtn = document.getElementById("rv-import-btn");
+    if (impBtn) impBtn.addEventListener("click", function () { document.getElementById("rv-import").click(); });
     var imp = document.getElementById("rv-import");
     if (imp) imp.addEventListener("change", function () {
       var file = imp.files && imp.files[0]; if (!file) return;
@@ -470,6 +463,7 @@
         if (!next) { msg = "Import failed: not a review export."; paint(); return; }
         state = next; state.cursor = 0; history = []; hpos = -1; if (loaded) R.ensureOrder(state, items); save();
         msg = "Imported " + Object.keys(state.decisions).length + " decisions, rank of " + state.rank.length + ".";
+        if (window.PrinterSettings) window.PrinterSettings.close();
         paint();
       }).catch(function () { msg = "Import failed: unreadable file."; paint(); });
       imp.value = "";
