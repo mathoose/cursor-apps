@@ -417,9 +417,32 @@
         scale: scale,
       });
     });
+    // v183: Compare history round-trips with the journal slice too.
+    var compareHistory = [];
+    var histSeen = {};
+    (Array.isArray(raw.compareHistory) ? raw.compareHistory : []).forEach(function (c) {
+      if (!c || typeof c !== "object" || compareHistory.length >= 30) return;
+      var sel = [];
+      (Array.isArray(c.sel) ? c.sel : []).forEach(function (id) {
+        id = String(id || "").slice(0, 80);
+        if (id && sel.indexOf(id) < 0 && sel.length < 40) sel.push(id);
+      });
+      if (!sel.length) return;
+      var scale = {};
+      sel.forEach(function (id) { scale[id] = c.scale && c.scale[id] === "pct" ? "pct" : "raw"; });
+      var mode = ["scatter", "bars", "stackbars", "stackarea", "lines"].indexOf(c.mode) >= 0 ? c.mode : "lines";
+      var crange = parseInt(c.range, 10);
+      var range = [-1, 0, 30, 90, 365].indexOf(crange) >= 0 ? crange : 90;
+      var sig = JSON.stringify([sel, mode, range, scale]);
+      if (histSeen[sig]) return; histSeen[sig] = 1;
+      var at = parseInt(c.updatedAt, 10);
+      compareHistory.push({ id: String(c.id || "hist").slice(0, 40), sel: sel, mode: mode,
+        range: range, scale: scale, updatedAt: isFinite(at) && at > 0 ? at : 0 });
+    });
     return {
       plots: plots,
       compareCards: compareCards,
+      compareHistory: compareHistory,
       compareMigrated: !!raw.compareMigrated,
       widgets: widgets,
       range: ranges[raw.range] ? raw.range : "30",

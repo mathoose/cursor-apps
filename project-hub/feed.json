@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Habit Journal v183: Compare graph history",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v183",
+   "summary": "Compare gains a History list of graphs previously worked on: picks/mode/range/scale changes record automatically (debounced, deduped, newest first, last 30), seeded from existing Bento Compare cards and current picks. Tap a history graph to reopen it and keep editing — edits update its entry; per-entry remove and Clear history included. History lives in state.bento.compareHistory so export/import and the apps backup round-trip it.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "habit-journal/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Habit Journal v182: Bento Undo restores removed graphs",
    "project": "habit-journal",
    "tags": [

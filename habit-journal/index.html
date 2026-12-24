@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v182 -->
+  <!-- build: habit-journal-v183 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4589,6 +4589,13 @@ main{padding-bottom:110px!important}
 .cmp-chip{background:rgba(255,255,255,.06);color:#cfd8ec;border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:2px 6px;font-size:.72rem;line-height:1.35;cursor:pointer}
 .cmp-chip.sel{color:#111;font-weight:800;border-color:transparent}
 .cmp-legend span{font-size:.72rem;border:1px solid;border-radius:4px;padding:2px 5px}
+.cmp-hist{border:1px solid #333a4d;border-radius:5px;padding:3px;margin:4px 0;display:flex;flex-direction:column;gap:2px;max-width:100%;box-sizing:border-box}
+.cmp-hist-row{display:flex;gap:4px;align-items:center;min-width:0}
+.cmp-hist-open{flex:1 1 auto;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-hist-row.cur .cmp-hist-open{border-color:#8b7cf6;color:#c9bcff;font-weight:800}
+.cmp-hist-when{flex:0 0 auto;font-size:.62rem;opacity:.65;white-space:nowrap}
+.cmp-hist-x{flex:0 0 auto;width:22px;padding:2px 0!important}
+.cmp-head .cmp-hist-btn{margin-left:auto}.cmp-head .cmp-add{margin-left:0}
 .cmp-bento{display:grid;gap:6px;margin:6px 0}
 @media(min-width:900px){.cmp-bento{grid-template-columns:1fr 1fr}}
 .cmp-card{border:1px solid #2a3042;border-radius:6px;padding:5px;background:rgba(255,255,255,.03)}
@@ -4939,7 +4946,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v182 · Dec 24, 2026";
+  let habitJournalVersionText = "v183 · Dec 24, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -11202,8 +11209,40 @@ main{padding-bottom:110px!important}
       mode:["scatter","bars","stackbars","stackarea","lines"].indexOf(c.mode) >= 0 ? c.mode : "lines",
       range:[-1,0,30,90,365].indexOf(range) >= 0 ? range : 90, scale:scale };
   }
+  // v183: Compare history — graphs previously worked on, reopenable/editable.
+  // Lives in state.bento.compareHistory so export/import + apps backup carry it.
+  function compareSig(c) {
+    const scale = {};
+    (c.sel || []).forEach(function (id) { scale[id] = (c.scale || {})[id] === "pct" ? "pct" : "raw"; });
+    return JSON.stringify([c.sel || [], c.mode, c.range, scale]);
+  }
+  function sanitizeCompareHistory(raw) {
+    const out = [], seen = {};
+    (Array.isArray(raw) ? raw : []).forEach(function (c) {
+      if (out.length >= 30 || !c || typeof c !== "object") return;
+      const clean = sanitizeCompareCard(Object.assign({}, c, { id: c.id || "hist" }));
+      if (!clean || !clean.sel.length) return;
+      const sig = compareSig(clean);
+      if (seen[sig]) return; seen[sig] = 1;
+      const at = parseInt(c.updatedAt, 10);
+      out.push(Object.assign(clean, { id: "hist:" + sig.length + ":" + out.length,
+        updatedAt: isFinite(at) && at > 0 ? at : 0 }));
+    });
+    return out;
+  }
+  function recordCompareHistory(cfg, at) {
+    if (!cfg || !Array.isArray(cfg.sel) || !cfg.sel.length) return false;
+    const b = bento();
+    const clean = sanitizeCompareCard(Object.assign({}, cfg, { id: "hist" }));
+    if (!clean || !clean.sel.length) return false;
+    const sig = compareSig(clean);
+    const rest = (b.compareHistory || []).filter(function (c) { return compareSig(c) !== sig; });
+    b.compareHistory = sanitizeCompareHistory(
+      [Object.assign(clean, { updatedAt: at || Date.now() })].concat(rest));
+    return true;
+  }
   function sanitizeBento(raw) {
-    const out = { plots:[], compareCards:[], compareMigrated:false, range:"30", layout:{ order:[], width:{}, height:{}, hidden:[], titles:{} }, habitStyles:{}, overlayV118:true, dailyCollapsed:false, last7Ids:null, widgets:[], donuts:[{id:"donut",title:"",source:"categories",habitIds:[],metric:"logged",range:"global"}] };
+    const out = { plots:[], compareCards:[], compareHistory:[], compareMigrated:false, range:"30", layout:{ order:[], width:{}, height:{}, hidden:[], titles:{} }, habitStyles:{}, overlayV118:true, dailyCollapsed:false, last7Ids:null, widgets:[], donuts:[{id:"donut",title:"",source:"categories",habitIds:[],metric:"logged",range:"global"}] };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
     (Array.isArray(raw.plots) ? raw.plots : []).forEach(function (p) {
       const c = sanitizeBentoPlot(p); if (c && out.plots.length < 40) out.plots.push(c);
@@ -11217,6 +11256,7 @@ main{padding-bottom:110px!important}
       if (clean && out.compareCards.length < 20 &&
           !out.compareCards.some(function (x) { return x.id === clean.id; })) out.compareCards.push(clean);
     });
+    out.compareHistory = sanitizeCompareHistory(raw.compareHistory);
     const lay = raw.layout && typeof raw.layout === "object" ? raw.layout : {};
     (Array.isArray(lay.order) ? lay.order : []).forEach(function (id) {
       id = String(id || "").slice(0,80); if (id && out.layout.order.indexOf(id) < 0) out.layout.order.push(id);
@@ -11316,6 +11356,7 @@ main{padding-bottom:110px!important}
     if (!state.bento || typeof state.bento !== "object") state.bento = sanitizeBento(state.bento);
     const b = state.bento;
     if (!Array.isArray(b.compareCards)) b.compareCards = [];
+    if (!Array.isArray(b.compareHistory)) b.compareHistory = sanitizeCompareHistory(b.compareHistory);
     if (!b.layout || typeof b.layout !== "object") b.layout = sanitizeBento(null).layout;
     if (!b.layout.titles || typeof b.layout.titles !== "object") b.layout.titles = {};
     if (!b.compareMigrated) {
@@ -12648,6 +12689,7 @@ main{padding-bottom:110px!important}
         if (!cfg) return;
         try { localStorage.setItem("habit-compare-v1", JSON.stringify(
           { sel:cfg.sel, mode:cfg.mode, range:cfg.range, scale:cfg.scale })); } catch (e) { /* ok */ }
+        if (recordCompareHistory(cfg)) save();
         switchTab("stats");
       };
     });
@@ -17000,12 +17042,50 @@ main{padding-bottom:110px!important}
     if (!clean) return;
     const b = bento();
     b.compareCards = [clean].concat((b.compareCards || []).filter(function (c) { return c.id !== clean.id; })).slice(0, 20);
+    recordCompareHistory(clean);
     bentoMoveToTop("cmp:" + clean.id);
     save();
     if (activeTab === "bento") renderBento();
   });
+  let compareHistTimer = null, compareHistPending = null;
+  document.addEventListener("hj-compare-history", function (e) {
+    // Debounced so rapid picking records the graph settled on, not every
+    // intermediate pick; Add-to-Bento / opening a card flush immediately.
+    compareHistPending = e.detail || {};
+    if (compareHistTimer) clearTimeout(compareHistTimer);
+    const flush = function () {
+      compareHistTimer = null;
+      if (compareHistPending && recordCompareHistory(compareHistPending)) save();
+      compareHistPending = null;
+    };
+    if (compareHistPending.immediate) flush();
+    else compareHistTimer = setTimeout(flush, 900);
+  });
+  document.addEventListener("hj-compare-history-delete", function (e) {
+    const sig = e.detail && e.detail.sig; if (!sig) return;
+    const b = bento();
+    b.compareHistory = (b.compareHistory || []).filter(function (c) { return compareSig(c) !== sig; });
+    save();
+  });
+  document.addEventListener("hj-compare-history-clear", function () {
+    bento().compareHistory = []; save();
+  });
   document.addEventListener("hj-compare-ready", function () {
-    bento(); // run the one-time legacy Compare-card migration on load
+    const b = bento(); // run the one-time legacy Compare-card migration on load
+    // v183 seed: graphs already worked on before history existed — Bento
+    // Compare cards + the current Compare picks — so History starts useful.
+    if (!b.compareHistory.length) {
+      let seeded = false;
+      (b.compareCards || []).slice().reverse().forEach(function (c) {
+        if (recordCompareHistory(c, 1)) seeded = true;
+      });
+      try {
+        const prefs = JSON.parse(localStorage.getItem("habit-compare-v1") || "{}");
+        if (prefs && Array.isArray(prefs.sel) && prefs.sel.length &&
+            recordCompareHistory(prefs)) seeded = true;
+      } catch (err) { /* ok */ }
+      if (seeded) save();
+    }
     if (activeTab === "bento") renderBento();
   });
   document.addEventListener("hj-add-habit", function (e) {
@@ -17108,7 +17188,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js?v=182" defer></script>
+  <script src="../apps-backup.js?v=183" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>
@@ -17174,7 +17254,7 @@ main{padding-bottom:110px!important}
  var CATC={general:"#94a3b8",health:"#2dd4a8",fitness:"#ff8a3d",mind:"#a78bfa",work:"#60a5fa",home:"#fbbf24",media:"#f472b6",food:"#fb923c",daily:"#a78bfa"};
  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
  function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
- function stateLS(){var s=load("habit-journal-v2",{});return{habits:s.habits||[],cells:s.cells||{},categoryColors:s.categoryColors||{}}}
+ function stateLS(){var s=load("habit-journal-v2",{});return{habits:s.habits||[],cells:s.cells||{},categoryColors:s.categoryColors||{},compareHistory:(s.bento&&s.bento.compareHistory)||[]}}
  function days(range){var out=[],end=new Date();end.setHours(0,0,0,0);var n=range===0?730:range===-1?Math.floor((end-new Date(end.getFullYear(),0,1))/864e5)+1:range;for(var i=n-1;i>=0;i--){var d=new Date(end-i*864e5);out.push(d.toISOString().slice(0,10))}return out}
  function chart(state,cfg,compact){
   var habits=(state.habits||[]).filter(function(h){return !h.hidden});
@@ -17246,8 +17326,24 @@ main{padding-bottom:110px!important}
   var sel=prefs.sel.filter(function(id){return habits.some(function(h){return h.id===id})});
   function name(id){var h=habits.find(function(x){return x.id===id});return h?h.name:id}
   function catColor(cat){return (state.categoryColors&&state.categoryColors[String(cat).toLowerCase()])||CATC[String(cat).toLowerCase()]||"#94a3b8"}
+  var histOpen=false;
+  function sigOf(cfg){var sc={};(cfg.sel||[]).forEach(function(id){sc[id]=(cfg.scale||{})[id]==="pct"?"pct":"raw"});return JSON.stringify([cfg.sel||[],cfg.mode,cfg.range,sc])}
+  function history(){return (stateLS().compareHistory||[]).filter(function(c){return c&&Array.isArray(c.sel)&&c.sel.length})}
+  function record(immediate){if(!sel.length)return;document.dispatchEvent(new CustomEvent("hj-compare-history",{detail:{sel:sel.slice(),mode:prefs.mode,range:prefs.range,scale:Object.assign({},prefs.scale),immediate:!!immediate}}))}
+  function when(at){if(!at)return"earlier";var d=new Date(at),now=new Date();var day=d.toDateString()===now.toDateString()?"Today":d.toLocaleDateString([],{month:"short",day:"numeric"});return day+" "+d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
+  function histHtml(){
+   var hist=history(),cur=sigOf({sel:sel,mode:prefs.mode,range:prefs.range,scale:prefs.scale});
+   if(!hist.length)return '<div class="cmp-hist"><span style="font-size:.72rem;opacity:.75">No history yet — pick habits and the graph is saved here to reopen and edit later.</span></div>';
+   var out='<div class="cmp-hist">';
+   hist.forEach(function(c,i){var isCur=sigOf(c)===cur;
+    out+='<div class="cmp-hist-row'+(isCur?' cur':'')+'"><button data-cmp-hist-open="'+i+'" class="cmp-hist-open" title="'+esc(title(state,c))+'">'+(isCur?'● ':'')+esc(title(state,c))+'</button><span class="cmp-hist-when">'+esc(when(c.updatedAt))+'</span><button data-cmp-hist-del="'+i+'" class="cmp-hist-x" aria-label="Remove from history">×</button></div>'});
+   out+='<div class="cmp-hist-row"><span style="font-size:.68rem;opacity:.7;flex:1">Tap a graph to reopen it — edits update its history entry.</span><button data-cmp-hist-clear>Clear history</button></div></div>';
+   return out;
+  }
   function render(anim,pulseId){
-   var html='<div class="cmp-wrap"><div class="cmp-head"><h2>Compare</h2><span>'+sel.length+' picked</span><button data-cmp-clear>Clear</button><button data-cmp-addbento class="cmp-add">＋ Add to Bento</button></div>';
+   var histN=history().length;
+   var html='<div class="cmp-wrap"><div class="cmp-head"><h2>Compare</h2><span>'+sel.length+' picked</span><button data-cmp-clear>Clear</button><button data-cmp-hist class="cmp-hist-btn" aria-expanded="'+histOpen+'">History · '+histN+(histOpen?' ▾':' ▸')+'</button><button data-cmp-addbento class="cmp-add">＋ Add to Bento</button></div>';
+   if(histOpen)html+=histHtml();
    html+='<div class="cmp-row">'+[["scatter","Scatter"],["bars","Bars"],["stackbars","Stacked bars"],["stackarea","Stacked area"],["lines","Lines"]].map(function(m){return '<button data-cmp-mode="'+m[0]+'" class="'+(prefs.mode===m[0]?'on':'')+'">'+m[1]+'</button>'}).join("")+'</div>';
    html+='<div class="cmp-row">'+[[30,"30D"],[90,"90D"],[-1,"YTD"],[365,"1Y"],[0,"All"]].map(function(r){return '<button data-cmp-range="'+r[0]+'" class="'+(prefs.range===r[0]?'on2':'')+'">'+r[1]+'</button>'}).join("")+'<button data-cmp-all="raw">All raw</button><button data-cmp-all="pct">All %</button></div>';
    var cats={};habits.forEach(function(h){(cats[h.category||"general"]=cats[h.category||"general"]||[]).push(h)});
@@ -17264,13 +17360,29 @@ main{padding-bottom:110px!important}
    html+='<div class="cmp-chart'+(anim?' cmp-anim-'+anim:'')+'">'+chart(state,{sel:sel,mode:prefs.mode,range:prefs.range,scale:prefs.scale},false)+'</div>'+footerHtml+'</div>';
    root.innerHTML=html;
    if(pulseId){var pc=root.querySelector('[data-cmp-pick="'+pulseId+'"]');if(pc)pc.classList.add('cmp-pulse')}
-   root.querySelectorAll("[data-cmp-pick]").forEach(function(b){b.onclick=function(){var id=b.dataset.cmpPick,i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else sel.push(id);prefs.sel=sel;save();render('soft',id)}});
-   root.querySelectorAll("[data-cmp-mode]").forEach(function(b){b.onclick=function(){prefs.mode=b.dataset.cmpMode;save();render('plot')}});
-   root.querySelectorAll("[data-cmp-range]").forEach(function(b){b.onclick=function(){prefs.range=+b.dataset.cmpRange;save();render('plot')}});
-   root.querySelectorAll("[data-cmp-scale]").forEach(function(b){b.onclick=function(){var id=b.dataset.cmpScale;prefs.scale[id]=prefs.scale[id]==="pct"?"raw":"pct";save();render('plot')}});
-   root.querySelectorAll("[data-cmp-all]").forEach(function(b){b.onclick=function(){sel.forEach(function(id){prefs.scale[id]=b.dataset.cmpAll});save();render('plot')}});
+   root.querySelectorAll("[data-cmp-pick]").forEach(function(b){b.onclick=function(){var id=b.dataset.cmpPick,i=sel.indexOf(id);if(i>=0)sel.splice(i,1);else sel.push(id);prefs.sel=sel;save();record();render('soft',id)}});
+   root.querySelectorAll("[data-cmp-mode]").forEach(function(b){b.onclick=function(){prefs.mode=b.dataset.cmpMode;save();record();render('plot')}});
+   root.querySelectorAll("[data-cmp-range]").forEach(function(b){b.onclick=function(){prefs.range=+b.dataset.cmpRange;save();record();render('plot')}});
+   root.querySelectorAll("[data-cmp-scale]").forEach(function(b){b.onclick=function(){var id=b.dataset.cmpScale;prefs.scale[id]=prefs.scale[id]==="pct"?"raw":"pct";save();record();render('plot')}});
+   root.querySelectorAll("[data-cmp-all]").forEach(function(b){b.onclick=function(){sel.forEach(function(id){prefs.scale[id]=b.dataset.cmpAll});save();record();render('plot')}});
    var cl=root.querySelector("[data-cmp-clear]");if(cl)cl.onclick=function(){sel=[];prefs.sel=[];save();render()};
-   var sw=root.querySelector("[data-cmp-swap]");if(sw)sw.onclick=function(){var t=sel[0];sel[0]=sel[1];sel[1]=t;prefs.sel=sel;save();render('plot')};
+   var sw=root.querySelector("[data-cmp-swap]");if(sw)sw.onclick=function(){var t=sel[0];sel[0]=sel[1];sel[1]=t;prefs.sel=sel;save();record();render('plot')};
+   var hb=root.querySelector("[data-cmp-hist]");if(hb)hb.onclick=function(){histOpen=!histOpen;render()};
+   root.querySelectorAll("[data-cmp-hist-open]").forEach(function(b){b.onclick=function(){
+    var c=history()[+b.dataset.cmpHistOpen];if(!c)return;
+    sel=(c.sel||[]).filter(function(id){return habits.some(function(h){return h.id===id})});
+    prefs.sel=sel;prefs.mode=c.mode||"lines";prefs.range=c.range==null?90:c.range;prefs.scale=Object.assign({},c.scale||{});
+    save();record(true);render('plot');
+   }});
+   root.querySelectorAll("[data-cmp-hist-del]").forEach(function(b){b.onclick=function(){
+    var c=history()[+b.dataset.cmpHistDel];if(!c)return;
+    document.dispatchEvent(new CustomEvent("hj-compare-history-delete",{detail:{sig:sigOf(c)}}));
+    setTimeout(render,50);
+   }});
+   var hc=root.querySelector("[data-cmp-hist-clear]");if(hc)hc.onclick=function(){
+    document.dispatchEvent(new CustomEvent("hj-compare-history-clear"));
+    setTimeout(render,50);
+   };
    var ab=root.querySelector("[data-cmp-addbento]");if(ab)ab.onclick=function(){
     if(!sel.length){ab.textContent="Pick habits first";setTimeout(render,900);return}
     document.dispatchEvent(new CustomEvent("hj-compare-add",{detail:{id:"cmp"+Date.now(),sel:sel.slice(),mode:prefs.mode,range:prefs.range,scale:Object.assign({},prefs.scale)}}));

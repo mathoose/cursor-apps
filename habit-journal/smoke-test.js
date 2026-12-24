@@ -4,7 +4,7 @@ c("Compare tab",/Compare\s*<\/button>/.test(h));c("no Build tab label",!h.includ
 c("per-habit scale",h.includes("data-cmp-scale"));c("all raw/pct",h.includes("All raw")&&h.includes("All %"));
 c("scatter axes+swap",h.includes("Swap X/Y")&&h.includes("days both logged"));
 c("picker+clear+persist",h.includes("data-cmp-pick")&&h.includes("habit-compare-v1"));
-c("v182",h.includes("v182 · Dec 24, 2026")&&h.includes("habit-journal-v182"));
+c("v183",h.includes("v183 · Dec 24, 2026")&&h.includes("habit-journal-v183"));
 c("no Build graph label",!h.includes("Build graph"));
 c("category fence",h.includes("cmp-fence")&&h.includes("cmp-cat"));
 c("add to bento",h.includes("data-cmp-addbento")&&h.includes("Added to top of Bento")&&h.includes("habit-compare-bento-v1"));
@@ -34,7 +34,7 @@ c("v177 arrange scroll pair",h.includes('data-bento-scroll="top"')&&h.includes('
 c("v177 move steps 1/6/all",h.includes("Move down 6")&&h.includes("Move to bottom")&&h.includes("Move up 6")&&h.includes("Move to top")&&h.includes("mv(6,")&&h.includes("mv(999,"));
 c("v177 move clamp splice",h.includes("Math.max(0, Math.min(ids.length - 1, i + dir))")&&h.includes("ids.splice(j, 0, ids.splice(i, 1)[0])"));
 c("v177 export migrates compare",h.includes("migrate Compare cards into state before exporting"));
-c("v180 backup cache-bust",h.includes("apps-backup.js?v=182"));
+c("v183 backup cache-bust",h.includes("apps-backup.js?v=183"));
 c("v178 expanded line style row",h.includes("expandLineStyleHtml(plot)")&&h.includes("data-expand-line-style")&&h.includes('data-bento-cog-num="lineWidth"'));
 c("v178 thickness range+readout",h.includes('min="0.5" max="6"')&&h.includes("data-els-val")&&h.includes("Math.min(6,Math.max(0.5"));
 c("v178 color live input",h.includes("repaintExpandChart")&&h.includes("applyColor(false)")&&h.includes("applyMa(false)"));
@@ -58,4 +58,11 @@ c("v182 undo snapshot persisted",h.includes("habit-bento-undo-v1")&&h.includes("
 c("v182 undo all remove paths",h.includes('bentoUndoPush((btn.closest(".bento-card")')&&h.includes('"hide", id')&&h.includes('"reset", ""')&&h.includes('"plot:" + id')&&h.includes('"widget:" + id'));
 c("v182 undo targeted restore",h.includes("insertMissing(cur.compareCards")&&h.includes("restoreLayoutKey(entry.id)")&&h.includes("later edits are not reverted"));
 c("v182 undo toast hint",h.includes("Undo restores it")&&h.includes("Restored "));
+c("v183 history in state export",h.includes("compareHistory")&&h.includes("sanitizeCompareHistory")&&h.includes("out.compareHistory = sanitizeCompareHistory(raw.compareHistory)"));
+c("v183 history record dedupe cap",h.includes("function recordCompareHistory")&&h.includes("compareSig(c) !== sig")&&h.includes("out.length >= 30"));
+c("v183 history seed prior graphs",h.includes("seed: graphs already worked on")&&h.includes("recordCompareHistory(c, 1)"));
+c("v183 history UI reopen edit",h.includes("data-cmp-hist-open")&&h.includes("History · ")&&h.includes("edits update its history entry"));
+c("v183 history delete clear",h.includes("hj-compare-history-delete")&&h.includes("hj-compare-history-clear")&&h.includes("data-cmp-hist-del"));
+c("v183 history records changes",h.includes("hj-compare-history")&&(h.match(/record\(\);render/g)||[]).length>=5&&h.includes("record(true)"));
+c("v183 history debounce",h.includes("compareHistTimer = setTimeout(flush, 900)"));
 if(f)process.exit(1);console.log("All smoke tests passed");
