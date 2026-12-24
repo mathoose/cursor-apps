@@ -6,6 +6,7 @@ Repo-ready export for `mathoose/cursor-apps`. Agents read this file before creat
 
 - Name: Habits 2.0
 - Starter base: Habits 2.0 (`habits2`)
+- Lab version: Style Lab v30 · Dec 24, 2026
 
 ## Locked principles
 
@@ -16,6 +17,9 @@ Always enforced:
 - Max info in one place
 - No round bubbles
 - Top/bottom bars never cover content (back, Export, and version always accessible)
+- Vertical rail when a screen has several sections
+- Zero dead column gaps
+- Square 3px chips
 
 ## Theme tokens
 
@@ -31,6 +35,8 @@ Always enforced:
 | accent | `#c2410c` |
 | on-accent | `#ffffff` |
 | chart | `#ff8a3d` |
+
+Dark option: paper `#121212`, surface `#1c1c1c`, ink `#f3f3f3`, muted `#b8b8b0`, accent `#1f883d`, chart `#007aff`.
 
 ### Radii
 
@@ -75,17 +81,6 @@ Always enforced:
 
 ## Favorites and comments
 
-6 ♥ · 12 commented sections
+0 ♥ · 0 commented sections
 
-- `habits:bento` ♥ · Bento · all graphs at once: This is like ideal. So much information. Next level would be having a small graph builder so you can view the data any way you want and arrange thes grid. [Hum] _(changed — awaiting update)_
-- `dates:slider` ♥ · Slider card: Love this, there’s space to add a tight “happy hour now [time] [menu link]” in one row. If I press it should open to an expanded card with previous comments, the location on the map. If it’s close to a place we’ve been to before it can say “near xyz” on first open and second open on card view. [Hum] _(changed — awaiting update)_
-- `dates:rows` ♥ · Place rows [Hum]
-- `grocery:favorites` ♥ · Favorites rows: Keep in mind there’s more space on the row for things like current price. [Hum] _(changed — awaiting update)_
-- `grocery:deals` · Deal cards: I’d say the cards can be smaller and I can fit 2 rows of 6 items. Just the photo with a corner box of the current price color coordinated to the price green for low and red for high relative cost. [Hum] _(changed — awaiting update)_
-- `grocery:chart` · ¢/oz chart: Plot is uglies than the habits 2.0. I’d take the habits 2.0 with the pop up bubble and highlighting feature of original habits app. [Hum] _(changed — awaiting update)_
-- `steps:gauge` · Big number + gauge: This can be much tighter. Steps repeated so redundant. Instead put trophy or sad face next to number. [Hum] _(changed — awaiting update)_
-- `printer:drawer` · Drawer designer: I like the current view of the drawer designer best. [Hum]
-- `jot:board` ♥ · Post-its · 3 across [Hum]
-- `jot:categories` ♥ · Categories: Very nice, tight, collapsed and expanding. Love dragging the post it’s in. [Hum]
-- `habits:grid` · Contribution grid: This calendar sucks. No details give, no month labels or days. [Hum] _(changed — awaiting update)_
-- `habits:plot` · Habits 2.0 plot: Y axis text isn’t great. I like the habit apps graphs better. [Hum] _(changed — awaiting update)_
+No ♥s or comments yet.

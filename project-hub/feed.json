@@ -3,6 +3,26 @@
  "entries": [
   {
     "date": "2026-12-24",
+    "title": "Style Lab v30: clean-slate Jot, Dates, and Habits",
+    "project": "hive",
+    "tags": [
+      "app",
+      "hive",
+      "hive-report"
+    ],
+    "status": "report",
+    "summary": "Rebuilt Style Lab as a clean-slate lab with Jot, Dates, and Habits previews, five dense layouts, and zero seeded comments or hearts. Needs you: nothing. Footer: Style Lab v30 · Dec 24, 2026. PR #544.",
+    "link": "https://mathoose.github.io/cursor-apps/hive/",
+    "icon": "svg:hive",
+    "kind": "hive-report",
+    "changed": "Rebuilt Style Lab as a clean-slate lab with Jot, Dates, and Habits previews, five dense layouts, and zero seeded comments or hearts.",
+    "needsYou": "",
+    "footer": "Style Lab v30 · Dec 24, 2026",
+    "pr": 544,
+    "noteIds": []
+  },
+  {
+    "date": "2026-12-24",
     "title": "Printer Live v50 \u2014 Review tightened: video left, no follow header",
     "project": "printer-live",
     "tags": [
