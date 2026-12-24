@@ -2358,6 +2358,9 @@
   var homeListAll = [];
   var homeMapList = [];
   var homeSlideMode = 'all';
+  var homeSelectedKey = '';
+  var homeIntent = 'now';
+  var homePanGuard = false;
   function homeSliderList(){ return homeSlideMode === 'map' ? homeMapList : homeListAll; }
 
   function syncHomeChips() {
@@ -2385,6 +2388,43 @@
     var b = homeMapBounds();
     if (!b || !hasCoords(p)) return false;
     return b.contains([p.lat, p.lng]);
+  }
+
+  function bentoHoursToday(p){
+    var h=p.hours&&p.hours[getTodayDayName()];
+    if(h&&h.open&&h.close) return 'Today '+h.open+' – '+h.close;
+    return hasAnyHours(p.hours)?'Closed today':'Hours not listed';
+  }
+  function renderBentoDetail(p){
+    var box=$('bento-detail'); if(!box) return;
+    if(!p){ box.innerHTML='<p class="empty-state">Nothing matches — loosen a filter.</p>'; if($('bento-count'))$('bento-count').textContent=''; return; }
+    var idx=homeRows.indexOf(p);
+    if($('bento-count')) $('bento-count').textContent=idx>=0?('#'+(idx+1)+' of '+homeRows.length):'';
+    var status=hhNow(p)?'<span class="bento-status hh">Happy hour now</span>':(hoursOpenStatus(p)==='open'?'<span class="bento-status">Open now</span>':(hoursOpenStatus(p)==='closed'?'<span class="bento-status closed">Closed</span>':''));
+    var meta=[cuisineLabel(p),canonicalNeighborhood(p.neighborhood),p._walk?p._walk+' min walk':'',bentoHoursToday(p)].filter(Boolean).join(' · ');
+    box.innerHTML=status+'<h2>'+escapeHtml(p.name)+'</h2><p class="bento-meta">'+escapeHtml(meta)+'</p>'+
+      (p.address?'<p class="bento-meta">'+escapeHtml(p.address)+'</p>':'')+
+      (snippet(p,220)?'<p class="bento-desc">'+escapeHtml(snippet(p,220))+'</p>':'')+
+      (hasSchedule(p)?'<div class="hh-card">'+hhCardHtml(p)+'</div>':'')+
+      '<div class="detail-links">'+placeLinksHtml(p)+socialLinksHtml(p)+'</div>'+
+      '<div class="bento-actions"><button type="button" data-bento-mark="fav" class="'+(isMarked(p,'fav')?'on':'')+'" aria-pressed="'+isMarked(p,'fav')+'">Favorite</button>'+
+      '<button type="button" data-bento-mark="want" class="'+(isMarked(p,'want')?'on':'')+'" aria-pressed="'+isMarked(p,'want')+'">Want to try</button>'+
+      '<button type="button" data-bento-full="1">All details</button></div>';
+  }
+  function selectHomePlace(place,opts){
+    if(!place) return;
+    homeSelectedKey=personalKey(place);
+    document.querySelectorAll('#home-list [data-home-idx]').forEach(function(el){
+      var on=homeRows[+el.getAttribute('data-home-idx')]===place;
+      el.classList.toggle('is-selected',on); el.setAttribute('aria-current',on?'true':'false');
+    });
+    renderBentoDetail(place);
+    drawHomeScrollMap(homeRows);
+    if(opts&&opts.pan&&homeScrollMap&&hasCoords(place)){
+      homePanGuard=true;
+      homeScrollMap.panTo([place.lat,place.lng]);
+      setTimeout(function(){homePanGuard=false; if(homeScrollMap)homeScrollMap._lastSearchBounds=homeMapBounds()?homeMapBounds().toBBoxString():'';},350);
+    }
   }
   function renderHomeList() {
     var mapSearch = (($('home-search-map') && $('home-search-map').value) || '').trim().toLowerCase();
@@ -2476,6 +2516,8 @@
     }
     homeRows = shown;
     homeListAll = list;
+    var selPlace=shown.filter(function(p){return personalKey(p)===homeSelectedKey;})[0]||shown[0]||null;
+    if(selPlace) homeSelectedKey=personalKey(selPlace);
     if (homeView === 'slider') renderHomeSlider();
     var box = $('home-list');
     if (!box) return;
@@ -2483,6 +2525,7 @@
     homeMapList = list.filter(onHomeMap);
     if ($('home-slide-map')) { $('home-slide-map').textContent = "🃏 Slide what's on map " + homeMapList.length; $('home-slide-map').disabled = !homeMapList.length; }
     if (!shown.length) {
+      renderBentoDetail(null);
       box.innerHTML = '<p class="empty-state">' +
         (searchMode === 'map' ? 'Nothing on this part of the map matches — pan/zoom, or search all places.' : (searchMode === 'all' ? 'No places match that search.' : (homeSel.near && !homeFix ? 'Allow location to see a 20 minute walk.' : 'Nothing in this list.'))) +
         '</p>';
@@ -2498,14 +2541,15 @@
       if (hood) meta.push(hood);
       var color = hhNow(p) ? COLOR_HH_NOW : pinColorByHours(p);
       var unconfirmed = isUnconfirmedPlace(p);
-      return '<button type="button" class="place-card home-row' + (unconfirmed ? ' is-unconfirmed' : '') + '" data-home-idx="' + i + '">' +
+      return '<button type="button" class="place-card home-row' + (unconfirmed ? ' is-unconfirmed' : '') + (personalKey(p)===homeSelectedKey?' is-selected':'') + '" data-home-idx="' + i + '" aria-current="'+(personalKey(p)===homeSelectedKey)+'">' +
+        '<span class="home-num">'+(i+1)+'</span><span class="home-row-main">' +
         (unconfirmed ? notConfirmedHtml() : '') +
         '<span class="name"><span class="dot" style="background:' + color + '"></span>' +
         '<span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) +
         kindEmojiHtml(p) + '</span>' +
-        (meta.length ? '<span class="meta">' + escapeHtml(meta.join(' · ')) + '</span>' : '') +
-        '</button>';
+        (meta.length ? '<span class="meta">' + escapeHtml(meta.join(' · ')) + '</span>' : '') + '</span></button>';
     }).join('');
+    renderBentoDetail(selPlace);
   }
 
   var homeScrollMap = null;
@@ -2648,8 +2692,7 @@
     });
     var slider = v === 'slider';
     $('home-slider').hidden = !slider;
-    $('home-scroll-map').hidden = slider;
-    $('home-list').hidden = slider;
+    if ($('home-bento')) $('home-bento').hidden = slider;
     $('home-find').hidden = slider;
     var links = document.querySelector('.home-links');
     if (links) links.hidden = slider;
@@ -2673,6 +2716,7 @@
       PhillyWalkMap.ensurePinPane(homeScrollMap);
       homeScrollLayer = L.layerGroup().addTo(homeScrollMap);
       homeScrollMap.on('moveend', function () {
+        if (homePanGuard) return;
         var b = homeMapBounds(); if (!b) return;
         var key = b.toBBoxString();
         if (key === homeScrollMap._lastSearchBounds) return;
@@ -2690,17 +2734,12 @@
       });
     }
     homeScrollLayer.clearLayers();
-    (rows || []).forEach(function (p) {
+    (rows || []).forEach(function (p, i) {
       if (!hasCoords(p)) return;
-      var color = hhNow(p) ? COLOR_HH_NOW : pinColorByHours(p);
-      var marker = L.circleMarker([p.lat, p.lng], {
-        radius: 7,
-        color: '#fff',
-        weight: 2,
-        fillColor: color,
-        fillOpacity: 1
-      });
-      marker.on('click', function () { openDetail(p); });
+      var sel = personalKey(p) === homeSelectedKey;
+      var cls = 'bento-pin' + (sel ? ' is-selected' : '') + (hhNow(p) ? ' hh' : (hoursOpenStatus(p) === 'closed' ? ' closed' : ''));
+      var marker = L.marker([p.lat, p.lng], { icon: L.divIcon({ className: '', html: '<div class="' + cls + '" style="width:22px;height:22px">' + (i + 1) + '</div>', iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: sel ? 1000 : 0 });
+      marker.on('click', function () { selectHomePlace(p, {}); });
       homeScrollLayer.addLayer(marker);
     });
     if (!homeScrollFramed) {
@@ -4524,6 +4563,22 @@
     initLog();
     initSaved();
 
+    if ($('intent-now')) $('intent-now').addEventListener('click', function () {
+      homeIntent='now'; $('intent-now').setAttribute('aria-pressed','true'); $('intent-plan').setAttribute('aria-pressed','false');
+      homeSel.open=true; syncHomeChips(); setHomeView('maplist');
+      if (!homeFix) locateHome(); else renderHomeList();
+      if ($('home-bento')) $('home-bento').scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    if ($('intent-plan')) $('intent-plan').addEventListener('click', function () {
+      homeIntent='plan'; $('intent-plan').setAttribute('aria-pressed','true'); $('intent-now').setAttribute('aria-pressed','false');
+      openFind(1);
+    });
+    if ($('bento-detail')) $('bento-detail').addEventListener('click', function (e) {
+      var p=homeRows.filter(function(x){return personalKey(x)===homeSelectedKey;})[0]; if(!p) return;
+      var mark=e.target.closest('[data-bento-mark]');
+      if(mark){ toggleMark(p,mark.getAttribute('data-bento-mark')); renderBentoDetail(p); refreshOpenViews(); return; }
+      if(e.target.closest('[data-bento-full]')) openDetail(p);
+    });
     $('home-filters').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-home-filter]');
       if (!btn) return;
@@ -4595,7 +4650,7 @@
       var btn = e.target.closest('[data-home-idx]');
       if (!btn) return;
       var p = homeRows[+btn.getAttribute('data-home-idx')];
-      if (p) openDetail(p);
+      if (p) selectHomePlace(p, { pan: true });
     });
 
     $('schedule-back').addEventListener('click', function () { goScreen(scheduleReturn); });
@@ -5022,8 +5077,7 @@
       return '<button type="button" class="place-card find-row' + (selected ? ' on' : '') + '" data-find-idx="' + i + '">' +
         '<span class="find-row-main"><span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) +
         '<span class="tag-row">' + kindTagsHtml(p) + '</span></span>' +
-        (meta.length ? '<span class="meta">' + escapeHtml(meta.join(' · ')) + '</span>' : '') +
-        '</button>';
+        (meta.length ? '<span class="meta">' + escapeHtml(meta.join(' · ')) + '</span>' : '') + '</span></button>';
     }).join('') : '<p class="empty-state">Nothing in those neighborhoods for that choice. Edit and try a wider area.</p>';
     $('find-results-list')._rows = shown;
     $('find-results-list')._draw = drawMode || 'fit';

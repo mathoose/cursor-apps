@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v66 · Dec 24, 2026 -->
+<!-- build: coffee-drinks-map-v67 · Dec 24, 2026 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=48" />
+  <link rel="stylesheet" href="styles.css?v=67" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -36,7 +36,10 @@
       </div>
     </header>
     <div class="page-body">
-      <div id="home-scroll-map" class="home-scroll-map" role="application" aria-label="Places on the map"></div>
+      <div class="intent-row" role="group" aria-label="What are you doing">
+        <button type="button" class="intent-tile intent-now" id="intent-now" aria-pressed="true"><span class="intent-title">Searching now</span><span class="intent-sub">Open near you · happy hours live</span></button>
+        <button type="button" class="intent-tile intent-plan" id="intent-plan" aria-pressed="false"><span class="intent-title">Plan for later</span><span class="intent-sub">Pick day, time &amp; area</span></button>
+      </div>
       <div class="home-search-split">
         <label class="home-search">
           <span class="visually-hidden">Search what's on map</span>
@@ -79,9 +82,13 @@
           <button type="button" id="home-slider-next" class="review-next">Next</button>
         </div>
       </div>
-      <button type="button" class="find-launch" id="home-find">🧭 Help me make a plan</button>
+      <button type="button" class="find-launch" id="home-find" hidden>🧭 Help me make a plan</button>
       <p class="home-lead" id="home-lead">Open right now. Near me sorts by walk.</p>
-      <div class="place-list" id="home-list"></div>
+      <div class="bento-grid" id="home-bento">
+        <section class="bento-tile bento-detail" aria-label="Selected place"><div class="bento-head"><span>Place</span><span id="bento-count"></span></div><div id="bento-detail"></div></section>
+        <section class="bento-tile bento-map-tile" aria-label="Map"><div class="bento-head"><span>Map · nearby</span><span>tap pin</span></div><div id="home-scroll-map" class="home-scroll-map" role="application" aria-label="Places on the map"></div></section>
+        <section class="bento-tile bento-list-tile" aria-label="Nearby places"><div class="bento-head"><span>Nearby</span><span>tap = pin + details</span></div><div class="place-list" id="home-list"></div></section>
+      </div>
       <p class="home-links">
         <button type="button" id="home-here">I’m here</button>
         <button type="button" id="pick-saved">Places to try</button>
@@ -631,7 +638,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=55" defer></script>
+  <script src="app.js?v=67" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
