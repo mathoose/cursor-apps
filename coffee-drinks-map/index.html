@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v67 · Dec 24, 2026 -->
+<!-- build: coffee-drinks-map-v68 · Dec 24, 2026 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=67" />
+  <link rel="stylesheet" href="styles.css?v=68" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -215,16 +215,25 @@
           <p class="find-hint" id="find-results-lead"></p>
           <button type="button" class="text-btn" id="find-edit">✏️ Edit plan</button>
         </div>
-        <div class="find-results-when">
+        <div class="find-results-when find-controls">
           <select id="find-results-day" aria-label="Day"></select>
           <select id="find-results-from" aria-label="From"></select>
           <select id="find-results-to" aria-label="To"></select>
-        </div>
-        <div class="find-results-when">
           <button type="button" class="text-btn" id="find-results-now">Now</button>
           <button type="button" class="text-btn" id="find-show-closed" aria-pressed="false">Show closed</button>
-          <button type="button" class="text-btn" id="find-map-toggle" aria-pressed="false">🗺️ Expand map</button>
-          <button type="button" class="text-btn" id="find-slider-toggle" aria-pressed="false">🃏 Slider view</button>
+          <button type="button" class="text-btn" id="find-map-toggle" aria-pressed="false">Map</button>
+          <button type="button" class="text-btn" id="find-slider-toggle" aria-pressed="false">Slider</button>
+          <button type="button" class="find-share-btn" id="find-share" disabled>Share · 0</button>
+        </div>
+        <p class="find-share-hint" id="find-share-hint">Tick places to share them as one link or a text blurb.</p>
+        <div class="find-share-sheet" id="find-share-sheet" hidden role="dialog" aria-label="Share selected places">
+          <div class="find-share-head"><strong id="find-share-title">Share options</strong><button type="button" class="text-btn" id="find-share-close" aria-label="Close share">✕</button></div>
+          <textarea id="find-share-text" rows="7" readonly aria-label="Share text"></textarea>
+          <div class="find-share-actions">
+            <button type="button" class="btn-primary" id="find-share-send">Share…</button>
+            <button type="button" class="btn-ghost" id="find-share-copy-link">Copy one link</button>
+            <button type="button" class="btn-ghost" id="find-share-copy-text">Copy text blurb</button>
+          </div>
         </div>
         <div id="find-results-map" class="find-results-map"></div>
         <div id="find-results-list" class="place-list find-results-list"></div>
@@ -638,7 +647,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=67" defer></script>
+  <script src="app.js?v=68" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

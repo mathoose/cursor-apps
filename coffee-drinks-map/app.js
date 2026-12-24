@@ -4760,6 +4760,8 @@
   var findWhenLock = false;
   var findFix = null;
   var findStep = 1;
+  var sharedKeys = [];
+  var shareSel = {};
 
   function loadFind() {
     var row = {};
@@ -4767,6 +4769,7 @@
     if (!row || typeof row !== 'object') row = {};
     if (!Array.isArray(row.kinds)) row.kinds = [];
     if (!Array.isArray(row.hoods)) row.hoods = [];
+    if (!Array.isArray(row.shareSel)) row.shareSel = [];
     return row;
   }
 
@@ -4999,7 +5002,7 @@
     if (box) box.classList.toggle('map-expanded', findMapExpanded);
     var btn = $('find-map-toggle');
     if (btn) {
-      btn.textContent = findMapExpanded ? '📋 Show more list' : '🗺️ Expand map';
+      btn.textContent = findMapExpanded ? 'List' : 'Map';
       btn.setAttribute('aria-pressed', findMapExpanded ? 'true' : 'false');
     }
     if (findResultsMap) {
@@ -5035,6 +5038,77 @@
     setSelectValue($('find-to'), range.to);
   }
 
+
+  function shareBaseUrl() {
+    if (/^https?:$/.test(location.protocol)) return location.origin + location.pathname;
+    return 'https://mathoose.github.io/cursor-apps/coffee-drinks-map/';
+  }
+  function shareUrl(keys) {
+    var range = findRangeQuery(); var s = loadFind();
+    var q = '?share=' + keys.map(encodeURIComponent).join(',') +
+      '&day=' + encodeURIComponent(range.day) + '&from=' + range.from + '&to=' + range.to;
+    if (s.kinds && s.kinds.length) q += '&kinds=' + s.kinds.map(encodeURIComponent).join(',');
+    if (s.hoods && s.hoods.length) q += '&hoods=' + s.hoods.map(encodeURIComponent).join(',');
+    return shareBaseUrl() + q;
+  }
+  function selectedSharePlaces() {
+    return Object.keys(shareSel).map(placeByPersonalKey).filter(Boolean);
+  }
+  function shareBlurb(places) {
+    var range = findRangeQuery();
+    var when = range.day.slice(0, 3) + ' ' + fmtMinutes(range.from) + '–' + fmtMinutes(range.to);
+    var lines = [when + ' options:'];
+    places.forEach(function (p) {
+      var bits = [rangeStatusLabel(rangePlaceState(p, range))];
+      var hood = canonicalNeighborhood(p.neighborhood); if (hood) bits.push(hood);
+      lines.push('• ' + p.name + ' — ' + bits.join(' · '));
+      lines.push('  ' + shareUrl([personalKey(p)]));
+    });
+    lines.push('All together: ' + shareUrl(places.map(personalKey)));
+    return lines.join('\n');
+  }
+  function paintShareBtn() {
+    var n = selectedSharePlaces().length;
+    var btn = $('find-share');
+    if (btn) { btn.disabled = !n; btn.textContent = 'Share · ' + n; }
+    var hint = $('find-share-hint');
+    if (hint) hint.textContent = sharedKeys.length
+      ? 'Shared with you first, then all options. Tick any to re-share.'
+      : (n ? n + ' selected — Share sends one link or a text blurb.' : 'Tick places to share them as one link or a text blurb.');
+  }
+  function copyText(text, msg) {
+    function done() { toast(msg); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+    else fallback();
+    function fallback() {
+      var ta = $('find-share-text'); ta.value = text; ta.focus(); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('Copy the text above'); }
+    }
+  }
+  function openShareSheet() {
+    var places = selectedSharePlaces();
+    if (!places.length) { toast('Tick at least one place'); return; }
+    $('find-share-title').textContent = 'Share ' + places.length + (places.length === 1 ? ' option' : ' options');
+    $('find-share-text').value = shareBlurb(places);
+    $('find-share-sheet').hidden = false;
+  }
+  function parseSharedLink() {
+    try {
+      var q = new URLSearchParams(location.search);
+      var raw = q.get('share'); if (!raw) return false;
+      sharedKeys = raw.split(',').map(function (s) { try { return decodeURIComponent(s); } catch (e) { return s; } }).filter(Boolean);
+      if (!sharedKeys.length) return false;
+      var patch = { seen: true };
+      if (q.get('day')) patch.day = q.get('day');
+      if (q.get('from')) patch.from = +q.get('from');
+      if (q.get('to')) patch.to = +q.get('to');
+      if (q.get('kinds')) patch.kinds = q.get('kinds').split(',').filter(Boolean);
+      if (q.get('hoods')) patch.hoods = q.get('hoods').split(',').filter(Boolean);
+      saveFind(patch);
+      return true;
+    } catch (e) { return false; }
+  }
+
   function renderFindResults(drawMode) {
     var settings = loadFind();
     var range = findRangeQuery();
@@ -5061,27 +5135,48 @@
       return a._openRank - b._openRank || (isMarked(b, 'fav') - isMarked(a, 'fav')) || (reviewScore(b) - reviewScore(a)) || a._walk - b._walk || a.name.localeCompare(b.name);
     });
     var shown = list.slice(0, 40);
+    var sharedPlaces = sharedKeys.map(placeByPersonalKey).filter(Boolean);
+    sharedPlaces.forEach(function (p) {
+      if (!p._rangeState) { p._rangeState = rangePlaceState(p, range); p._walk = 999; }
+    });
+    var sharedSet = {}; sharedPlaces.forEach(function (p) { sharedSet[personalKey(p)] = true; });
+    var rest = shown.filter(function (p) { return !sharedSet[personalKey(p)]; });
+    var ordered = sharedPlaces.concat(rest);
     var lead = $('find-results-lead');
     var whenLabel = range.day.slice(0, 3) + ' ' + fmtMinutes(range.from) + '–' + fmtMinutes(range.to);
     var countLabel = list.length ? ('Showing ' + shown.length + ' of ' + list.length) : 'No matches';
-    lead.textContent = countLabel + ' · ' + whenLabel + (!showClosed && closedCount ? ' · closed off' : '');
+    lead.textContent = (sharedPlaces.length ? 'Shared · ' + sharedPlaces.length + ' first · ' : '') + countLabel + ' · ' + whenLabel + (!showClosed && closedCount ? ' · closed off' : '');
     syncFindResultsClock();
-    $('find-results-list').innerHTML = shown.length ? shown.map(function (p, i) {
+    function rowHtml(p, i) {
       var meta = [];
-      if (findFix) meta.push(p._walk + ' min walk');
+      if (findFix && p._walk < 999) meta.push(p._walk + ' min walk');
       var status = rangeStatusLabel(p._rangeState);
       if (status) meta.push(status);
       var hood = canonicalNeighborhood(p.neighborhood);
       if (hood) meta.push(hood);
-      var selected = findFocusKey && findFocusKey === personalKey(p);
-      return '<button type="button" class="place-card find-row' + (selected ? ' on' : '') + '" data-find-idx="' + i + '">' +
+      var key = personalKey(p);
+      var selected = findFocusKey && findFocusKey === key;
+      var ticked = !!shareSel[key];
+      return '<div class="find-row-wrap' + (ticked ? ' ticked' : '') + '">' +
+        '<button type="button" class="find-tick" data-share-key="' + escapeHtml(key) + '" aria-pressed="' + ticked + '" aria-label="Select ' + escapeHtml(p.name) + ' to share">' + (ticked ? '✓' : '') + '</button>' +
+        '<button type="button" class="place-card find-row' + (selected ? ' on' : '') + '" data-find-idx="' + i + '">' +
         '<span class="find-row-main"><span class="name-text">' + escapeHtml(p.name) + '</span>' + beenBadgeHtml(p) +
         '<span class="tag-row">' + kindTagsHtml(p) + '</span></span>' +
-        (meta.length ? '<span class="meta">' + escapeHtml(meta.join(' · ')) + '</span>' : '') + '</span></button>';
-    }).join('') : '<p class="empty-state">Nothing in those neighborhoods for that choice. Edit and try a wider area.</p>';
-    $('find-results-list')._rows = shown;
+        (meta.length ? '<span class="meta">' + escapeHtml(meta.join(' · ')) + '</span>' : '') + '</button></div>';
+    }
+    var html = '';
+    if (sharedPlaces.length) {
+      html += '<p class="find-section">Shared with you · ' + sharedPlaces.length + '</p>' +
+        sharedPlaces.map(function (p, i) { return rowHtml(p, i); }).join('') +
+        '<p class="find-section">All options</p>';
+    }
+    html += rest.length ? rest.map(function (p, i) { return rowHtml(p, sharedPlaces.length + i); }).join('')
+      : (sharedPlaces.length ? '<p class="empty-state">No other options for this plan.</p>' : '<p class="empty-state">Nothing in those neighborhoods for that choice. Edit and try a wider area.</p>');
+    $('find-results-list').innerHTML = html;
+    paintShareBtn();
+    $('find-results-list')._rows = ordered;
     $('find-results-list')._draw = drawMode || 'fit';
-    drawFindResults(shown, $('find-results-list')._draw);
+    drawFindResults(ordered, $('find-results-list')._draw);
     if (findSliderOn) renderFindSlider();
   }
 
@@ -5107,7 +5202,7 @@
     var focusLatLng = null;
     list.forEach(function (p) {
       if (!hasCoords(p)) return;
-      var selected = findFocusKey && findFocusKey === personalKey(p);
+      var selected = (findFocusKey && findFocusKey === personalKey(p)) || sharedKeys.indexOf(personalKey(p)) >= 0;
       var pin = addPlacePin([p.lat, p.lng], {
         place: p,
         been: hasBeen(p),
@@ -5151,6 +5246,7 @@
 
   function openFind(step) {
     var remembered = loadFind();
+    shareSel = {}; (remembered.shareSel || []).forEach(function (k) { shareSel[k] = true; });
     if (typeof remembered.lat === 'number' && typeof remembered.lng === 'number') {
       findFix = { lat: remembered.lat, lng: remembered.lng };
     }
@@ -5159,7 +5255,7 @@
     fillFindWhen();
     paintFindWhen();
     var start = step || 1;
-    if (start === 4 && !loadFind().kinds.length) start = 1;
+    if (start === 4 && !loadFind().kinds.length && !sharedKeys.length) start = 1;
     function go() {
       renderFindHoodList();
       if (findStep > 1) {
@@ -5251,6 +5347,21 @@
     $('find-slider-toggle').addEventListener('click', function () { setFindSlider(!findSliderOn); });
     $('find-slider-prev').addEventListener('click', function () { findSliderIdx--; renderFindSlider(); });
     $('find-slider-next').addEventListener('click', function () { findSliderIdx++; renderFindSlider(); });
+    $('find-share').addEventListener('click', openShareSheet);
+    $('find-share-close').addEventListener('click', function () { $('find-share-sheet').hidden = true; });
+    $('find-share-copy-link').addEventListener('click', function () {
+      copyText(shareUrl(selectedSharePlaces().map(personalKey)), 'One link copied');
+    });
+    $('find-share-copy-text').addEventListener('click', function () {
+      copyText(shareBlurb(selectedSharePlaces()), 'Text blurb copied');
+    });
+    $('find-share-send').addEventListener('click', function () {
+      var places = selectedSharePlaces();
+      var url = shareUrl(places.map(personalKey));
+      var text = shareBlurb(places);
+      if (navigator.share) navigator.share({ title: 'Places for you', text: text, url: url }).catch(function () {});
+      else copyText(text, 'Text blurb copied');
+    });
     $('find-slider-card').addEventListener('click', function (e) {
       var rows = $('find-results-list')._rows || [];
       var p = rows[findSliderIdx];
@@ -5283,6 +5394,14 @@
       renderFindResults('fit');
     });
     $('find-results-list').addEventListener('click', function (e) {
+      var tick = e.target.closest('[data-share-key]');
+      if (tick) {
+        var k = tick.getAttribute('data-share-key');
+        if (shareSel[k]) delete shareSel[k]; else shareSel[k] = true;
+        saveFind({ shareSel: Object.keys(shareSel) });
+        renderFindResults('colors');
+        return;
+      }
       var btn = e.target.closest('[data-find-idx]');
       if (!btn) return;
       var rows = $('find-results-list')._rows || [];
@@ -5305,7 +5424,8 @@
       ]);
       bootstrapCatalog();
       wireUi();
-      if (!loadFind().seen) openFind(1);
+      if (parseSharedLink()) openFind(4);
+      else if (!loadFind().seen) openFind(1);
       else openHome();
     }).catch(function (err) {
       if (window.console) console.error(err);

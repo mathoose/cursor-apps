@@ -2451,3 +2451,35 @@ body.on-map:has(.screen-map.here-open) .app-version-footer { display: none; }
 #screen-home.is-searching .bento-list-tile{grid-column:1/-1}
 @media(min-width:900px){.bento-grid{grid-template-columns:1.2fr 1fr 1fr}.bento-detail{grid-column:auto}.bento-map-tile .home-scroll-map,.bento-list-tile #home-list{height:420px;max-height:420px}}
 @media(max-width:360px){.bento-grid{grid-template-columns:1fr 1fr}.intent-tile{padding:8px}.bento-map-tile .home-scroll-map{height:260px}.bento-list-tile #home-list{max-height:260px}}
+
+/* v68 planner share + tighter steps */
+#screen-find .page-header{padding:6px 10px;min-height:0}
+#screen-find .page-body{padding:6px 8px 10px}
+#screen-find .find-q{font-size:1rem;margin:0 0 6px}
+#screen-find .find-choices{grid-template-columns:repeat(3,1fr);gap:6px}
+#screen-find .find-choices button{min-height:40px;border-radius:10px;font-size:.95rem}
+#screen-find .find-actions{margin-top:8px}
+#screen-find .find-actions .btn-primary,#screen-find .find-actions .btn-ghost{min-height:40px}
+#screen-find .find-hood-map{height:118px;margin:4px 0}
+#screen-find .find-hint{margin:2px 0;font-size:.76rem}
+#screen-find .find-when-fields{margin-top:4px}
+#screen-find .find-range{margin-top:4px}
+.find-controls{gap:4px;margin:4px 0 2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.find-controls select{flex:1 1 62px;height:32px;border-radius:8px;font-size:.78rem}
+.find-controls .text-btn{font-size:.78rem;padding:4px 5px;white-space:nowrap}
+.find-share-btn{flex:0 0 auto;height:32px;padding:0 10px;border:none;border-radius:8px;background:#c2410c;color:#fff;font-weight:850}
+.find-share-btn:disabled{background:#d6d3d1;color:#78716c}
+.find-share-hint{margin:0 0 4px;font-size:.72rem;color:var(--muted);font-weight:650}
+.find-share-sheet{border:1.5px solid var(--ink);border-radius:10px;background:#fff;padding:8px;margin:0 0 6px}
+.find-share-head{display:flex;justify-content:space-between;align-items:center}
+.find-share-sheet textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.78rem;border:1px solid var(--border);border-radius:8px;padding:6px}
+.find-share-actions{display:flex;gap:6px;margin-top:6px}
+.find-share-actions button{flex:1;min-height:38px}
+.find-section{margin:4px 0 0;font-size:.72rem;font-weight:850;text-transform:uppercase;letter-spacing:.04em;color:#c2410c}
+.find-row-wrap{display:flex;gap:5px;align-items:stretch}
+.find-row-wrap .find-row{flex:1;min-width:0}
+.find-tick{flex:0 0 34px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-weight:900;color:#fff}
+.find-row-wrap.ticked .find-tick{background:#c2410c;border-color:#c2410c}
+.find-row-wrap.ticked .find-row{border-color:#c2410c;background:#fff7ed}
+#find-step-results:not(.map-expanded) .find-results-map{height:168px;flex-basis:168px}
+@media(min-width:900px){#find-step-results .find-results-list{max-width:760px}}

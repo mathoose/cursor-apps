@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Coffee & Drinks v68: planner share",
+   "project": "coffee-drinks-map",
+   "tags": [
+    "app",
+    "coffee-drinks-map"
+   ],
+   "status": "v68",
+   "summary": "Planner results: tick multiple places, Share as one link or text blurb with a link per place; recipients see Shared with you first then all options. Planner steps/results tightened.",
+   "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+   "icon": "coffee-drinks-map/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Mathoose Modeler v19: tighter home, recent + favorites + groups",
    "project": "mathoose-modeler",
    "tags": [

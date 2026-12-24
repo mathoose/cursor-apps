@@ -1,4 +1,4 @@
-// v67 Bento: intent entry, synced detail/map/list, numbered pins
+// v68 Bento: intent entry, synced detail/map/list, numbered pins
 const fs=require('fs'),assert=require('assert');
 const js=fs.readFileSync(__dirname+'/app.js','utf8'),html=fs.readFileSync(__dirname+'/index.html','utf8'),css=fs.readFileSync(__dirname+'/styles.css','utf8');
 assert(html.includes('id="intent-now"')&&html.includes('Searching now'));
@@ -14,7 +14,7 @@ assert(js.includes('socialLinksHtml(p)')&&js.includes('hhCardHtml(p)')&&js.inclu
 assert(js.includes("openFind(1)")); // plan later flow kept
 assert(js.includes('homePanGuard')); // pan to pin doesn't rerender away selection
 assert(css.includes('.bento-grid{display:grid')&&css.includes('@media(min-width:900px)'));
-assert(html.includes('coffee-drinks-map-v67')&&html.includes('styles.css?v=67')&&html.includes('app.js?v=67'));
+assert(html.includes('coffee-drinks-map-v68')&&html.includes('styles.css?v=68')&&html.includes('app.js?v=68'));
 // phone geometry: two tiles at 320, detail full width
 assert((320-24-6)/2>=140);
 console.log('bento-flow ok');
