@@ -2,6 +2,26 @@
  "updated": "2026-12-24",
  "entries": [
   {
+    "date": "2026-12-24",
+    "title": "Style Lab v29: dense layout explorations",
+    "project": "style-lab",
+    "tags": [
+      "app",
+      "hive",
+      "hive-report"
+    ],
+    "status": "report",
+    "summary": "Style Lab adds five dense preview layouts, separates Board from Bento, and keeps Changes in the header so it no longer covers layout labels. Needs you: Verify the five dense layouts on your phone.. Footer: Style Lab v29 · Dec 24, 2026. PR pending.",
+    "link": "https://mathoose.github.io/cursor-apps/hive/",
+    "icon": "svg:hive",
+    "kind": "hive-report",
+    "changed": "Style Lab adds five dense preview layouts, separates Board from Bento, and keeps Changes in the header so it no longer covers layout labels.",
+    "needsYou": "Verify the five dense layouts on your phone.",
+    "footer": "Style Lab v29 · Dec 24, 2026",
+    "pr": null,
+    "noteIds": []
+  },
+  {
    "date": "2026-12-24",
    "title": "Habit Journal v179 \u2014 Move: adjacent category tiles share one fence",
    "project": "habit-journal",

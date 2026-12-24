@@ -4,7 +4,7 @@ const read=p=>fs.readFileSync(new URL(p,root),'utf8');
 const html=read('style-lab/index.html'),css=read('style-lab/styles.css'),app=read('style-lab/app.js');
 const versions=JSON.parse(read('versions.json'));
 const ver=versions.apps['style-lab'].split(' ')[0];
-assert.equal(ver,'28');
+assert.equal(ver,'29');
 assert.ok(html.includes('style-lab-v'+ver),'build comment matches versions.json');
 for(const m of html.matchAll(/\?v=(\d+)/g)) assert.equal(m[1],ver,'asset cache-bust matches version');
 assert.ok(html.includes('id="labVersion"')&&html.includes("versions.json"),'header version fetched from versions.json');
@@ -46,7 +46,7 @@ for(const r of ['mock-heart','mock-comment-btn','toggleCommentEditor','commentsT
 assert.ok(app.includes('data.themes')&&app.includes('data.savedLooks')&&app.includes('byName'),'migration merge+dedupe');
 assert.ok(app.includes('Arcade')===false,'no hardcoded seed names needed');
 for(const r of ['GRAPHS','data-graph="bars"','data-graph="dots"','data-graph="area"','density: "max"','Locked principles (always)']) assert.ok((app+css).includes(r),'graph/principle '+r);
-assert.ok(css.includes('grid-template-columns:repeat(6,minmax(0,1fr))'),'6 app tabs one row');
+assert.ok(css.includes('grid-template-columns:repeat(7,minmax(0,1fr))'),'7 app tabs one row');
 console.log('style-lab smoke ok',tabs.join(','),mocks.length+' mock sections');
 
 
@@ -83,7 +83,7 @@ assert.ok(html.indexOf('class="starters"')<html.indexOf('class="edit"')&&html.in
 for(const w of [320,390]){const panel=w*.58;const tile=(panel-12-6)/3;assert.ok(tile>=52,`starter tile ${tile}px at ${w}`);const bento=(w-12-14-6)/3;assert.ok(bento>=90,`bento card ${bento}px at ${w}`);const slider=panel-82-40-10;assert.ok(slider>=50,`slider track ${slider}px at ${w}`);}
 console.log('style-lab v20 smoke ok');
 // v21: split toggle, heading vs number, inline row tags, truncation fixes
-assert.equal(ver,'28');
+assert.equal(ver,'29');
 assert.ok(html.includes('data-split="side"')&&html.includes('data-split="horizontal"'),'split toggle buttons');
 assert.ok(html.includes("localStorage.setItem('style-lab-split'")&&html.includes("localStorage.getItem('style-lab-split')"),'split mode persisted');
 assert.ok(html.includes('split-horizontal')&&css.includes('body.changes-open.split-horizontal{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,45dvh) minmax(0,1fr)}'),'horizontal split preview top/Changes bottom');
@@ -109,7 +109,7 @@ for(const w of [320,390]){
 console.log('style-lab v21 smoke ok');
 
 // v22: Habits 2.0-type plots + no expand btn in expanded view
-assert.equal(ver,'28');
+assert.equal(ver,'29');
 for(const r of ['mockPlotHtml','mockBentoHtml','mockExpandedHtml','initMockPlots','data-plot-act','data-scrub','plot-cross','plot-read','legend-btn','hold + drag']) assert.ok(app.includes(r),'v22 plot '+r);
 for(const r of ['"1W"','"30D"','"90D"','"YTD"','"1Y"','"MA5"','"MA15"','"MA30"','"Daily"','% high','Raw']) assert.ok(app.includes(r),'v22 control '+r);
 assert.ok(app.includes('expanded ? "" :')&&app.includes('aria-label="Expand '),'expand btn only when not expanded');
@@ -165,7 +165,7 @@ for(const r of ['contrib-cell','contrib-month','contrib-dow','contrib-detail','c
 assert.ok(css.includes('.plot-axis text,.plot-grid text{font-size:9px'),'y tick text styled 9px muted (was unstyled)');
 assert.ok(css.includes('grid-template-columns:14px repeat(12,minmax(0,1fr))'),'calendar 12 week cols + day gutter');
 for(const w of [320,390]){ const col=(w-32-14-11*2)/12; assert.ok(col>=14,`contrib cell ${col.toFixed(1)}px tappable-ish at ${w}`); }
-assert.ok(html.includes('style-lab-v28')&&![...html.matchAll(/\?v=(\d+)/g)].some(m=>m[1]!=='28'),'all cache-busts v28');
+assert.ok(html.includes('style-lab-v29')&&![...html.matchAll(/\?v=(\d+)/g)].some(m=>m[1]!=='29'),'all cache-busts v29');
 
 // v25 revision slider
 for(const r of ['REVISION_SEED','renderRevisions','revisionSlider','data-ap-tab="revisions"','rev-then','rev-now','Update comment','✓ Reviewed','migrateRevisionComments','cleanStyleRevisions','revisions: cleanStyleRevisions(data.revisions)','revisionId']) assert.ok((app+html+css+backup).includes(r),'v25 '+r);
@@ -207,3 +207,15 @@ assert.ok(app.includes('previewLayout')&&app.includes('StylePreviewLayouts'),'pr
 assert.ok(app.includes('ref:refero')&&app.includes('ref:mobbin')&&app.includes('ref:awwwards'),'reference starters');
 assert.ok(!css.includes('.layout-chip{')||!/\.layout-chip\{[^}]*border-radius:\s*999/.test(css),'layout chips are not pills');
 console.log('style-lab v28 smoke ok');
+
+// v29: dense explorations, Board≠Bento, Changes in header flow
+assert.ok(html.includes('id="denseLayoutPicker"')&&html.includes('Dense explorations'),'dense explorations picker');
+for(const id of ['splitdeck','ticker','mixbento','minirail','groupfold']) assert.ok(preview.includes('id: "'+id+'"'),'dense layout '+id);
+assert.ok(css.includes('.sidebar-toggle{position:static')&&!css.includes('.sidebar-toggle{position:fixed'),'Changes button in header flow');
+assert.ok(css.includes('position: sticky')&&css.includes('position:static'),'sticky top bar + in-flow Changes');
+assert.ok(css.includes('data-preview-layout="dashboard"] .ap-panel{display:flex'),'Board is KPI strip + rows, not 2-col');
+assert.ok(css.includes('data-bento="third"')&&css.includes('data-preview-layout="bento"] .ap-panel{display:grid;grid-template-columns:repeat(6'),'Bento mixed 6-col spans');
+assert.ok(css.includes('ticker-band')&&css.includes('mini-rail')&&css.includes('split-deck')&&css.includes('fold-pack')&&css.includes('mix-bar'),'dense layout css');
+assert.ok(preview.includes('style-lab-mixbento')&&preview.includes('All +')&&preview.includes('Collapse all'),'mix persist + ticker/fold toggles');
+assert.ok(css.includes('.layout-chip{')&&!/\.layout-chip\{[^}]*999px/.test(css),'dense chips stay square');
+console.log('style-lab v29 smoke ok');
