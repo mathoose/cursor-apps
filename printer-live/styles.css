@@ -2738,3 +2738,13 @@ dialog.p1p-jog::backdrop{background:rgba(0,0,0,.72)}
 }
 @media(max-height:720px){.rv-media{width:min(54vw,216px)}.rv-cap{display:none}}
 @media(max-height:600px){.rv-media{width:min(46vw,180px)}.rv-main h2{-webkit-line-clamp:1}}
+
+/* Modeler v18: plate zoom, divider dims, zones 2/3 swapped */
+.gf-zoom-row{display:inline-flex;gap:3px;align-items:center;margin-left:auto}
+.gf-zoom-row button{min-width:28px;min-height:26px;padding:2px 6px;font-size:.72rem;font-weight:800;border:1px solid rgba(62,240,255,.35);border-radius:4px;background:#0d1620;color:#bfe9f7}
+.gf-zoom-row b{font-size:.68rem;color:#e8f7fb;min-width:36px;text-align:center}
+.gf-dims-btn{min-height:24px;padding:1px 7px;font-size:.62rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;border:1px solid rgba(255,176,32,.55);border-radius:4px;background:#0d1620;color:#ffb020;margin-left:auto}
+.gf-dims-btn[aria-pressed="true"]{background:#ffb020;color:#2a1a00}
+.gf-view-row b{font-size:.62rem;color:#e8f7fb;min-width:34px;text-align:center}
+.gf-plate-wrap{overflow:hidden}
+@media(max-width:340px){.gf-zoom-row b{min-width:30px}.gf-dims-btn{padding:1px 4px}}

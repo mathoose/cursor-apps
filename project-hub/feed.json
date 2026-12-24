@@ -2,78 +2,92 @@
  "updated": "2026-12-24",
  "entries": [
   {
-    "date": "2026-12-24",
-    "title": "Style Lab v30: clean-slate Jot, Dates, and Habits",
-    "project": "hive",
-    "tags": [
-      "app",
-      "hive",
-      "hive-report"
-    ],
-    "status": "report",
-    "summary": "Rebuilt Style Lab as a clean-slate lab with Jot, Dates, and Habits previews, five dense layouts, and zero seeded comments or hearts. Needs you: nothing. Footer: Style Lab v30 · Dec 24, 2026. PR #544.",
-    "link": "https://mathoose.github.io/cursor-apps/hive/",
-    "icon": "svg:hive",
-    "kind": "hive-report",
-    "changed": "Rebuilt Style Lab as a clean-slate lab with Jot, Dates, and Habits previews, five dense layouts, and zero seeded comments or hearts.",
-    "needsYou": "",
-    "footer": "Style Lab v30 · Dec 24, 2026",
-    "pr": 544,
-    "noteIds": []
+   "date": "2026-12-24",
+   "title": "Mathoose Modeler v18 \u2014 plate zoom, zones 2/3 swapped, divider Dims",
+   "project": "mathoose-modeler",
+   "tags": [
+    "app",
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v18",
+   "summary": "Plate preview zooms to 400% (+/\u2212/Fit, drag empty plate to pan, wheel) and bin preview zooms to 300%. Zones 2 and 3 swapped: Dividers top-right, L \u00d7 W bottom-left, killing dead space. Dims button on the divider square shows outer + pocket dimensions on the preview when dividers are on.",
+   "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/drawer.html#build",
+   "icon": "mathoose-modeler/app-icon.svg"
   },
   {
-    "date": "2026-12-24",
-    "title": "Printer Live v50 \u2014 Review tightened: video left, no follow header",
-    "project": "printer-live",
-    "tags": [
-      "app",
-      "3d-print",
-      "printer-live"
-    ],
-    "status": "v50",
-    "summary": "Review slide squeezed: video flush left with the Instagram profile/follow header cropped out, tags + note + file tag fill the right rail, Want/Later/Skip and Queue shrunk, top Import/Export removed (Import in Settings via the cog, Export stays the bottom bubble). Whole card still one slide, selections stay until Next.",
-    "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
-    "icon": "printer-live/app-icon.svg"
+   "date": "2026-12-24",
+   "title": "Style Lab v30: clean-slate Jot, Dates, and Habits",
+   "project": "hive",
+   "tags": [
+    "app",
+    "hive",
+    "hive-report"
+   ],
+   "status": "report",
+   "summary": "Rebuilt Style Lab as a clean-slate lab with Jot, Dates, and Habits previews, five dense layouts, and zero seeded comments or hearts. Needs you: nothing. Footer: Style Lab v30 \u00b7 Dec 24, 2026. PR #544.",
+   "link": "https://mathoose.github.io/cursor-apps/hive/",
+   "icon": "svg:hive",
+   "kind": "hive-report",
+   "changed": "Rebuilt Style Lab as a clean-slate lab with Jot, Dates, and Habits previews, five dense layouts, and zero seeded comments or hearts.",
+   "needsYou": "",
+   "footer": "Style Lab v30 \u00b7 Dec 24, 2026",
+   "pr": 544,
+   "noteIds": []
   },
   {
-    "date": "2026-12-24",
-    "title": "Printer Live v49: jog photo refresh and card Refresh",
-    "project": "printer-live",
-    "tags": [
-      "app",
-      "hive",
-      "hive-report"
-    ],
-    "status": "report",
-    "summary": "P1P jog now refreshes the camera after each movement, and both printer cards have a one-click Live Photo Refresh. Needs you: nothing. Footer: Printer Live v49 · Dec 24, 2026. PR #543.",
-    "link": "https://mathoose.github.io/cursor-apps/hive/",
-    "icon": "svg:hive",
-    "kind": "hive-report",
-    "changed": "P1P jog now refreshes the camera after each movement, and both printer cards have a one-click Live Photo Refresh.",
-    "needsYou": "",
-    "footer": "Printer Live v49 · Dec 24, 2026",
-    "pr": 543,
-    "noteIds": []
+   "date": "2026-12-24",
+   "title": "Printer Live v50 \u2014 Review tightened: video left, no follow header",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "3d-print",
+    "printer-live"
+   ],
+   "status": "v50",
+   "summary": "Review slide squeezed: video flush left with the Instagram profile/follow header cropped out, tags + note + file tag fill the right rail, Want/Later/Skip and Queue shrunk, top Import/Export removed (Import in Settings via the cog, Export stays the bottom bubble). Whole card still one slide, selections stay until Next.",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
+   "icon": "printer-live/app-icon.svg"
   },
   {
-    "date": "2026-12-24",
-    "title": "Style Lab v29: dense layout explorations",
-    "project": "style-lab",
-    "tags": [
-      "app",
-      "hive",
-      "hive-report"
-    ],
-    "status": "report",
-    "summary": "Style Lab adds five dense preview layouts, separates Board from Bento, and keeps Changes in the header so it no longer covers layout labels. Needs you: Verify the five dense layouts on your phone.. Footer: Style Lab v29 · Dec 24, 2026. PR #542.",
-    "link": "https://mathoose.github.io/cursor-apps/hive/",
-    "icon": "svg:hive",
-    "kind": "hive-report",
-    "changed": "Style Lab adds five dense preview layouts, separates Board from Bento, and keeps Changes in the header so it no longer covers layout labels.",
-    "needsYou": "Verify the five dense layouts on your phone.",
-    "footer": "Style Lab v29 · Dec 24, 2026",
-    "pr": 542,
-    "noteIds": []
+   "date": "2026-12-24",
+   "title": "Printer Live v49: jog photo refresh and card Refresh",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "hive",
+    "hive-report"
+   ],
+   "status": "report",
+   "summary": "P1P jog now refreshes the camera after each movement, and both printer cards have a one-click Live Photo Refresh. Needs you: nothing. Footer: Printer Live v49 \u00b7 Dec 24, 2026. PR #543.",
+   "link": "https://mathoose.github.io/cursor-apps/hive/",
+   "icon": "svg:hive",
+   "kind": "hive-report",
+   "changed": "P1P jog now refreshes the camera after each movement, and both printer cards have a one-click Live Photo Refresh.",
+   "needsYou": "",
+   "footer": "Printer Live v49 \u00b7 Dec 24, 2026",
+   "pr": 543,
+   "noteIds": []
+  },
+  {
+   "date": "2026-12-24",
+   "title": "Style Lab v29: dense layout explorations",
+   "project": "style-lab",
+   "tags": [
+    "app",
+    "hive",
+    "hive-report"
+   ],
+   "status": "report",
+   "summary": "Style Lab adds five dense preview layouts, separates Board from Bento, and keeps Changes in the header so it no longer covers layout labels. Needs you: Verify the five dense layouts on your phone.. Footer: Style Lab v29 \u00b7 Dec 24, 2026. PR #542.",
+   "link": "https://mathoose.github.io/cursor-apps/hive/",
+   "icon": "svg:hive",
+   "kind": "hive-report",
+   "changed": "Style Lab adds five dense preview layouts, separates Board from Bento, and keeps Changes in the header so it no longer covers layout labels.",
+   "needsYou": "Verify the five dense layouts on your phone.",
+   "footer": "Style Lab v29 \u00b7 Dec 24, 2026",
+   "pr": 542,
+   "noteIds": []
   },
   {
    "date": "2026-12-24",
