@@ -1,4 +1,4 @@
-/* Printer Live Review (v44): Instagram print-idea card slider.
+/* Printer Live Review (v45): Instagram print-idea card slider.
    Pure core (filter/decide/rank/queue-job/export) is exported for node tests;
    browser UI below it. Decisions persist in localStorage and round-trip
    through the unified apps backup (apps-backup.js printer-live slice)
@@ -9,7 +9,7 @@
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
   var KEY = "printer-live-review-v1";
-  var FILTERS = ["all", "free", "paid", "unknown", "want"];
+  var FILTERS = ["all", "free", "paid", "unknown", "want", "later"];
   function empty() { return { decisions: {}, rank: [], filter: "all", cursor: 0, order: [], seen: {} }; }
   function normalize(s) {
     var out = empty();
@@ -19,8 +19,8 @@
         var d = s.decisions[id];
         if (!d || typeof d !== "object") return;
         out.decisions[id] = {
-          status: ["want", "skip", "queued"].indexOf(d.status) >= 0 ? d.status : "",
-          note: String(d.note || ""), printer: ["p1p", "u1", "any"].indexOf(d.printer) >= 0 ? d.printer : "",
+          status: ["want", "skip", "queued", "later"].indexOf(d.status) >= 0 ? d.status : "",
+          note: String(d.note || ""), tag: String(d.tag || ""), printer: ["p1p", "u1", "any"].indexOf(d.printer) >= 0 ? d.printer : "",
           online: !!d.online, at: String(d.at || "")
         };
       });
@@ -60,6 +60,7 @@
     }).filter(function (x) {
       var d = state.decisions[String(x.id)];
       if (f === "want") return !!(d && (d.status === "want" || d.status === "queued"));
+      if (f === "later") return !!(d && d.status === "later");
       if (d && d.status) return false;
       if (f === "free") return x.paidFree === "FREE";
       if (f === "paid") return x.paidFree === "PAID";
@@ -71,18 +72,27 @@
     id = String(id);
     var prev = state.decisions[id] || {};
     state.decisions[id] = {
-      status: status, note: prev.note || "",
+      status: status, note: prev.note || "", tag: prev.tag || "",
       printer: printer || prev.printer || "", online: !!online,
       at: nowIso || new Date().toISOString()
     };
     if ((status === "want" || status === "queued") && state.rank.indexOf(id) < 0) state.rank.push(id);
-    if (status === "skip") state.rank = state.rank.filter(function (x) { return x !== id; });
+    if (status === "skip" || status === "later" || status === "") state.rank = state.rank.filter(function (x) { return x !== id; });
     return state;
   }
   function setNote(state, id, note) {
     id = String(id);
-    var prev = state.decisions[id] || { status: "", printer: "", online: false, at: "" };
+    var prev = state.decisions[id] || { status: "", note: "", tag: "", printer: "", online: false, at: "" };
     prev.note = String(note || "");
+    state.decisions[id] = prev;
+    return state;
+  }
+  /* Later = filed for later (e.g. tag "Patrick older"): out of the review
+     deck like a decision, browsable/editable under the Later filter. */
+  function setTag(state, id, tag) {
+    id = String(id);
+    var prev = state.decisions[id] || { status: "", note: "", tag: "", printer: "", online: false, at: "" };
+    prev.tag = String(tag || "");
     state.decisions[id] = prev;
     return state;
   }
@@ -161,7 +171,7 @@
     return null;
   }
   return { KEY: KEY, FILTERS: FILTERS, empty: empty, normalize: normalize, isReviewed: isReviewed,
-    reviewedCount: reviewedCount, visible: visible, decide: decide, setNote: setNote,
+    reviewedCount: reviewedCount, visible: visible, decide: decide, setNote: setNote, setTag: setTag,
     moveRank: moveRank, queueJob: queueJob, shuffleIds: shuffleIds, ensureOrder: ensureOrder,
     seenCount: seenCount, markSeen: markSeen, nextCandidate: nextCandidate, reshuffle: reshuffle, embedUrl: embedUrl, exportState: exportState, importState: importState };
 });
@@ -187,11 +197,12 @@
     heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>',
     skip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
     printer: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="3"/><path d="M14 5v10h20V5M14 32h20M17 38h14"/><rect x="20" y="19" width="8" height="6" fill="currentColor" stroke="none"/></svg>',
+    later: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v5"/></svg>',
     rank: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>'
   };
   function list() { return R.visible(items, state); }
   function current() {
-    if (state.filter === "want") {
+    if (state.filter === "want" || state.filter === "later") {
       var l = list(); if (!l.length) return null;
       state.cursor = Math.max(0, Math.min(state.cursor, l.length - 1));
       return l[state.cursor];
@@ -204,7 +215,7 @@
     return nxt;
   }
   function advanceCard() {
-    if (state.filter === "want") { save(); paint(); return; }
+    if (state.filter === "want" || state.filter === "later") { save(); paint(); return; }
     if (hpos < history.length - 1) { hpos++; paint(); return; }
     var nxt = R.nextCandidate(state, items, state.filter, history);
     if (nxt) { history.push(String(nxt.id)); hpos = history.length - 1; R.markSeen(state, nxt.id); }
@@ -212,7 +223,7 @@
     save(); paint();
   }
   function counts() {
-    var c = { all: 0, free: 0, paid: 0, unknown: 0, want: 0 };
+    var c = { all: 0, free: 0, paid: 0, unknown: 0, want: 0, later: 0 };
     R.FILTERS.forEach(function (f) { c[f] = R.visible(items, state, f).length; });
     return c;
   }
@@ -231,7 +242,7 @@
   function paintInner(host) {
     var total = items.length, done = R.reviewedCount(state, items), c = counts();
     var prog = document.getElementById("review-progress");
-    if (prog) prog.textContent = (state.filter === "want" ? c.want + " wanted" : c[state.filter] + " left to review") +
+    if (prog) prog.textContent = (state.filter === "want" ? c.want + " wanted" : state.filter === "later" ? c.later + " filed for later" : c[state.filter] + " left to review") +
       " · " + done + " reviewed · " + R.seenCount(state, items) + " seen";
     document.querySelectorAll("[data-rv-filter]").forEach(function (b) {
       var f = b.getAttribute("data-rv-filter");
@@ -250,6 +261,7 @@
       var left = list().length;
       host.innerHTML = '<div class="rv-empty"><b>' + (state.filter === "want"
         ? "No wants yet — tap Want or Queue on a card."
+        : state.filter === "later" ? "Nothing filed for later yet — tap Later on a card (add a tag like \u201cPatrick older\u201d)."
         : left ? "You've seen every card in this filter." : "All caught up in this filter.") + "</b><span>" + done + " / " + total +
         " reviewed · " + R.seenCount(state, items) + " seen. Seen/reviewed cards don't repeat; wants live under Want / Rank.</span>" +
         (left && state.filter !== "want" ? '<button type="button" class="rv-shuffle-btn" data-rv-shuffle>Shuffle &amp; restart deck (' + left + ' left)</button>' : "") +
@@ -262,13 +274,13 @@
       '<article class="rv-card">' +
         '<div class="rv-main">' +
           '<p class="rv-eyebrow">' + badge(x) + '<span class="rv-cat">' + esc(x.category || "") + "</span>" +
-            (d.status ? '<span class="rv-badge st">' + esc(d.status.toUpperCase() + (d.printer ? " \u00b7 " + d.printer.toUpperCase() : "") + (d.status === "queued" ? (d.online ? " \u00b7 online" : " \u00b7 phone only") : "")) + "</span>" : "") + "</p>" +
+            '<span class="rv-user">@' + esc(x.username || "?") + "</span>" +
+            (d.status ? '<span class="rv-badge st">' + esc(d.status.toUpperCase() + (d.tag ? " \u00b7 " + d.tag : "") + (d.printer ? " \u00b7 " + d.printer.toUpperCase() : "") + (d.status === "queued" ? (d.online ? " \u00b7 online" : " \u00b7 phone only") : "")) + "</span>" : "") +
+            '<a class="rv-open" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + ICON.play + "<span>Reel</span></a>" +
+            (x.modelUrl ? '<a class="rv-model" href="' + esc(x.modelUrl) + '" target="_blank" rel="noopener">Model</a>' : "") + "</p>" +
           "<h2>" + esc(x.title || "Untitled print idea") + "</h2>" +
-          '<p class="rv-user">@' + esc(x.username || "?") + "</p>" +
           (x.caption ? '<p class="rv-cap">' + esc(x.caption) + "</p>" : "") +
           (x.evidence ? '<p class="rv-ev">' + esc(x.evidence) + "</p>" : "") +
-          '<a class="rv-open" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + ICON.play + "<span>Open reel</span></a>" +
-          (x.modelUrl ? '<a class="rv-model" href="' + esc(x.modelUrl) + '" target="_blank" rel="noopener">Model / shop link</a>' : "") +
         "</div>" +
         '<div class="rv-media">' + (R.embedUrl(x)
           ? '<iframe class="rv-embed" src="' + esc(R.embedUrl(x)) + '" title="Instagram reel by @' + esc(x.username || "") +
@@ -276,23 +288,29 @@
             '<span class="rv-media-fallback">Photo/video loads from Instagram \u2014 if blank, tap Open reel</span>'
           : ICON.printer + "<span>No image saved</span><small>Open the reel to see it</small>") + "</div>" +
         '<div class="rv-foot">' +
+          '<div class="rv-note-row">' +
+            '<label class="rv-note"><span>Note</span><input id="rv-note" type="text" placeholder="Filament, size, who it\'s for\u2026" value="' + esc(d.note || "") + '"></label>' +
+            '<label class="rv-note rv-tag"><span>File tag</span><input id="rv-tag" type="text" list="rv-tag-list" placeholder="e.g. Patrick older" value="' + esc(d.tag || "") + '"></label>' +
+            '<datalist id="rv-tag-list"><option value="Patrick older"></option><option value="Gift"></option><option value="Holiday"></option><option value="Big print"></option><option value="Needs filament"></option></datalist>' +
+          "</div>" +
           '<div class="rv-actions">' +
             '<button type="button" class="rv-want" data-rv-act="want">' + ICON.heart + "<span>Want</span></button>" +
+            '<button type="button" class="rv-later" data-rv-act="later">' + ICON.later + "<span>Later</span></button>" +
             '<button type="button" class="rv-skip" data-rv-act="skip">' + ICON.skip + "<span>Skip</span></button>" +
           "</div>" +
           '<div class="rv-queue" role="group" aria-label="Queue to printer"><span>Queue</span>' +
             ["p1p", "u1", "any"].map(function (p) {
               return '<button type="button" data-rv-queue="' + p + '">' + p.toUpperCase() + "</button>";
             }).join("") + "</div>" +
-          '<label class="rv-note"><span>Note</span><textarea id="rv-note" rows="2" placeholder="Filament, size, who it\'s for\u2026">' +
-            esc(d.note || "") + "</textarea></label>" +
           (msg ? '<p class="rv-msg" role="status">' + esc(msg) + "</p>" : "") +
         "</div></article>" + prevNextHtml(x);
     var note = document.getElementById("rv-note");
     if (note) note.addEventListener("input", function () { R.setNote(state, x.id, note.value); save(); });
+    var tag = document.getElementById("rv-tag");
+    if (tag) tag.addEventListener("input", function () { R.setTag(state, x.id, tag.value); save(); });
   }
   function prevNextHtml(x) {
-    var l = list(), want = state.filter === "want";
+    var l = list(), want = state.filter === "want" || state.filter === "later";
     var canPrev = want ? state.cursor > 0 : hpos > 0;
     var canNext = want ? state.cursor < l.length - 1 : !!x || hpos < history.length;
     var counter;
@@ -356,7 +374,7 @@
     var nav = e.target.closest("[data-rv-nav]");
     if (nav && !nav.disabled) {
       var dir = parseInt(nav.getAttribute("data-rv-nav"), 10); msg = "";
-      if (state.filter === "want") { state.cursor += dir; save(); paint(); }
+      if (state.filter === "want" || state.filter === "later") { state.cursor += dir; save(); paint(); }
       else if (dir < 0) { if (hpos > 0) hpos--; paint(); }
       else advanceCard();
       return;
@@ -369,7 +387,8 @@
       var st = act.getAttribute("data-rv-act");
       if (st === "want") { queue(x, "any"); return; } /* Want = into the one Queue (Any) */
       R.decide(state, x.id, st, "", false);
-      msg = "Skipped — won't reappear.";
+      var tg = (state.decisions[String(x.id)] || {}).tag;
+      msg = st === "later" ? "Filed for later" + (tg ? " \u00b7 " + tg : "") + " \u2014 find it under Later." : "Skipped — won't reappear.";
       advance();
     }
   }
@@ -384,7 +403,7 @@
   }
   function load() {
     if (loaded) { paint(); return; }
-    fetch("review-data.json?v=44").then(function (r) {
+    fetch("review-data.json?v=45").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (data) {

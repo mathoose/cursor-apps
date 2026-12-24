@@ -68,11 +68,13 @@ const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(__dirname, "styles.css"), "utf8");
 const tabs = fs.readFileSync(path.join(__dirname, "tabs.js"), "utf8");
 assert.ok(html.includes('data-tab="review"') && html.includes('id="panel-review"'));
-assert.ok(html.includes("printer-live-v44") && html.includes("review.js?v=44") && !html.includes("?v=43"));
+assert.ok(html.includes("printer-live-v45") && html.includes("review.js?v=45") && !html.includes("?v=44"));
 assert.ok(html.includes("312 left to review · 0 reviewed") && html.includes('data-rv-filter="unknown"'));
 assert.ok(tabs.includes('"review"') && tabs.includes("PrinterReviewTab"));
-assert.ok(css.includes(".rv-prevnext{position:fixed") && css.includes(".rv-scroll{padding:10px 10px 150px"),
-  "Prev/Next fixed above nav, content clearance so actions are never covered");
+assert.ok(css.includes(".rv-prevnext{position:static") && css.includes(".rv-scroll{flex:1;min-height:0;overflow:hidden"),
+  "v45 one slide: no scroll, Prev/Next in-flow never covering actions");
+assert.ok(css.includes(".rv-media{flex:1;min-height:0") && css.includes("-webkit-line-clamp:2"),
+  "media flexes, title/caption clamped so whole card fits one slide");
 assert.ok(css.includes("@media(min-width:900px)") && css.includes(".rv-card{display:grid"),
   "desktop two-column card");
 /* v44 Honeymoon style: summary + filter pills are intentionally pill-shaped */
@@ -84,7 +86,7 @@ assert.ok(css.includes(".rv-prevnext .rv-next{flex:1;background:#e11d78"), "big 
 assert.ok(css.includes("@media(max-width:390px)") && css.includes("@media(max-width:320px)"), "320/390 phone widths");
 assert.ok(css.includes('grid-template-areas:"main media" "foot media"'), "desktop 1280 two-column card");
 const versions = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "versions.json"), "utf8"));
-assert.ok(versions.apps["printer-live"].startsWith("44"), "versions.json printer-live 44");
+assert.ok(versions.apps["printer-live"].startsWith("45"), "versions.json printer-live 45");
 const backup = fs.readFileSync(path.join(__dirname, "..", "apps-backup.js"), "utf8");
 assert.ok(backup.includes('readKey("printer-live-review-v1")') &&
           backup.includes('writeKey("printer-live-review-v1"'),
@@ -141,7 +143,27 @@ assert.ok(rv.indexOf("rv-eyebrow") < rv.indexOf("rv-media") &&
 assert.ok(rv.includes('" of "') && rv.includes('" left"') && rv.includes("Next card"), "x of N left counter + Next card");
 assert.ok(rv.includes('data-rv-act="want"') && rv.includes('data-rv-act="skip"') &&
           rv.includes("data-rv-queue") && rv.includes('id="rv-note"'), "Want/Skip/Queue/Note kept");
-assert.ok(html.includes('class="rv-summary"') && html.includes("v44") &&
+assert.ok(html.includes('class="rv-summary"') && html.includes("v45") &&
           html.includes('id="rv-export" data-export-days'), "summary pill, visible version, Export bubble hook");
 assert.ok(html.includes('data-tab="review"') && html.includes("apps-home-back"), "back + tab reachable");
 console.log("printer v44 style assertions passed");
+
+/* v45 Later: file for later with tag, out of deck, browsable, round-trips */
+let ls = R.empty(); R.ensureOrder(ls, items, rand);
+const toy = items[10];
+R.setNote(ls, toy.id, "ok when Patrick is older"); R.setTag(ls, toy.id, "Patrick older");
+R.decide(ls, toy.id, "later");
+assert.strictEqual(ls.decisions[toy.id].status, "later");
+assert.strictEqual(ls.decisions[toy.id].tag, "Patrick older", "tag survives Later decision");
+assert.strictEqual(ls.decisions[toy.id].note, "ok when Patrick is older");
+assert.ok(!R.visible(items, ls, "all").some(x => x.id === toy.id), "later out of review deck");
+assert.deepStrictEqual(R.visible(items, ls, "later").map(x => x.id), [String(toy.id)], "later filter lists it");
+assert.ok(!ls.rank.includes(String(toy.id)), "later not in rank");
+const lsBack = R.importState(JSON.parse(JSON.stringify(R.exportState(ls))));
+assert.strictEqual(lsBack.decisions[toy.id].status, "later");
+assert.strictEqual(lsBack.decisions[toy.id].tag, "Patrick older", "later+tag export/import round-trip");
+assert.strictEqual(R.normalize({decisions:{x:{status:"later",tag:"Gift"}}}).decisions.x.tag, "Gift");
+assert.ok(rv.includes('data-rv-act="later"') && rv.includes('id="rv-tag"') && rv.includes("Patrick older"),
+  "Later button + tag input with Patrick older suggestion");
+assert.ok(html.includes('data-rv-filter="later"'), "Later filter chip");
+console.log("printer v45 one-slide + Later assertions passed");

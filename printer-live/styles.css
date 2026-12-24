@@ -2569,3 +2569,56 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
  .rv-foot{grid-area:foot;padding:10px 26px 24px}
  .rv-prevnext{left:50%;right:auto;transform:translateX(-50%);width:min(1080px,100vw);box-sizing:border-box}
 }
+
+/* v45 Review one slide: whole card + actions visible, no page scroll.
+   Header/filters one tight row each, card fills remaining height, media
+   flexes, title/caption clamped, Prev/Next in-flow (never covering). */
+#panel-review .hud-head{padding:calc(4px + env(safe-area-inset-top,0px)) 8px 0}
+#panel-review .titles h1{font-size:.95rem}
+#panel-review .kicker{font-size:.58rem}
+#panel-review .apps-home-back{width:32px;height:32px}
+.rv-head-btns button{min-height:28px;padding:2px 8px}
+.rv-summary{margin:5px 0 0;padding:5px 12px;border-radius:10px;flex-wrap:nowrap;overflow:hidden}
+.rv-summary strong{font-size:.8rem}
+.rv-summary span{font-size:.64rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-filters{flex-wrap:nowrap;overflow-x:auto;padding:5px 0 3px;gap:4px;scrollbar-width:none}
+.rv-filters::-webkit-scrollbar{display:none}
+.rv-filters button{flex:none;min-height:28px;padding:3px 10px;font-size:.72rem;border-radius:8px}
+.rv-scroll{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:5px 8px 6px}
+.rv-card{flex:1;min-height:0;border-radius:14px}
+.rv-main{padding:8px 12px 4px;gap:3px;flex:none}
+.rv-eyebrow{font-size:.6rem;gap:5px;flex-wrap:nowrap;overflow:hidden}
+.rv-eyebrow .rv-cat{font-size:.6rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-user{font-size:.68rem;white-space:nowrap}
+.rv-badge{white-space:nowrap}
+.rv-open{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:3px;min-height:24px;padding:2px 9px;border-radius:8px;font-size:.68rem;font-weight:800;text-decoration:none}
+.rv-open svg{width:11px;height:11px}
+.rv-model{flex:none;font-size:.68rem;font-weight:800}
+.rv-main h2{font-size:1.08rem;line-height:1.18;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv-cap{font-size:.76rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rv-ev{font-size:.64rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-media{flex:1;min-height:0;height:auto;margin:4px 10px;border-radius:10px}
+.rv-foot{flex:none;padding:5px 10px 9px;gap:5px}
+.rv-note-row{display:grid;grid-template-columns:1.4fr 1fr;gap:5px}
+.rv-note{gap:1px}
+.rv-note input{width:100%;box-sizing:border-box;min-height:34px;padding:5px 7px;border-radius:8px;border:1.5px solid #d8c9a8;background:#fff;color:#17323a;font:600 16px var(--sans)}
+.rv-actions{grid-template-columns:1fr 1fr 1fr}
+.rv-actions button,.rv-queue button{min-height:40px;border-radius:10px;font-size:.84rem}
+.rv-actions svg{width:15px;height:15px}
+.rv-later{color:#9a6200!important;border-color:#c98a12!important;background:#fff6e0!important}
+.rv-msg{font-size:.7rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv-prevnext{position:static;flex:none;padding:0;gap:6px;background:transparent;border:0}
+.rv-prevnext button{min-height:42px;border-radius:10px}
+.rv-prevnext .rv-prev{padding:0 14px}
+.rv-prevnext .rv-next{font-size:.95rem}
+.rv-empty{flex:1;min-height:0;justify-content:center;border-radius:14px;padding:14px}
+.rv-rank{flex:1;min-height:0;overflow-y:auto}
+@media(max-width:390px){.rv-main h2{font-size:1rem}.rv-summary span{display:none}}
+@media(max-width:320px){.rv-filters button{padding:3px 7px;font-size:.66rem}.rv-actions button{font-size:.76rem}.rv-prevnext .rv-counter{min-width:56px}}
+@media(min-width:900px){
+ .rv-card{display:grid;grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"main media" "foot media";grid-template-rows:auto 1fr}
+ .rv-main h2{font-size:1.5rem;-webkit-line-clamp:3}
+ .rv-media{min-height:0;height:auto;margin:10px 10px 10px 0}
+ .rv-prevnext{transform:none;width:auto}
+ .rv-summary span{display:inline}
+}
