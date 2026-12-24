@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Travel Journal — write it in pencil, live it in ink</title><!-- build: travel-journal-v1 -->
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Travel Journal"><meta name="theme-color" content="#f3ead8">
+<link rel="icon" href="app-icon.svg"><link rel="apple-touch-icon" href="app-icon.svg">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#e9dfc9;color:#2b2620;font-family:Georgia,'Times New Roman',serif}
+#boot{position:fixed;inset:0;background:#f6efdd;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:99}#boot[hidden]{display:none}
+header{position:sticky;top:0;z-index:20;background:#f6efddf2;border-bottom:2px solid #2b2620;padding:8px 10px;display:flex;align-items:center;gap:8px}
+header h1{font-size:19px;margin:0;letter-spacing:.02em}header small{display:block;font-family:system-ui;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8a7a5f}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.btn{background:#fffdf6;border:1.5px solid #2b2620;border-radius:3px;padding:6px 10px;font-family:system-ui;font-size:13px;font-weight:650;box-shadow:2px 2px 0 #2b2620}
+.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 #2b2620}.btn.red{background:#b3352b;color:#fff}.btn.ink{background:#22304a;color:#fff}
+nav{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 2px;scrollbar-width:none}nav button{white-space:nowrap}
+nav button.on{background:#22304a;color:#fff}
+main{max-width:1180px;margin:auto;padding:10px 10px 90px}
+.paper{background:#fffdf4;background-image:linear-gradient(#0000 27px,#b9c9d655 28px);background-size:100% 28px;border:1.5px solid #d8c9a8;box-shadow:0 3px 14px #0002;padding:14px 14px 14px 34px;position:relative}
+.paper:before{content:"";position:absolute;left:24px;top:0;bottom:0;width:1.5px;background:#d98a7e88}
+.hand{font-family:'Segoe Print','Bradley Hand','Comic Sans MS',cursive}.hw1{font-family:'Segoe Print',cursive}.hw2{font-family:'Bradley Hand',cursive}.hw3{font-family:'Comic Sans MS',cursive}.hw4{font-family:Georgia;font-style:italic}.hw5{font-family:'Courier New',monospace}
+.pencil{color:#6f6a61}.inked{color:#1d2b45}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
+.cover{aspect-ratio:3/4;border-radius:4px 10px 10px 4px;padding:16px 12px;color:#fff;position:relative;box-shadow:inset 8px 0 12px #0005,3px 4px 10px #0003;cursor:pointer;border:0;text-align:left;width:100%}
+.cover:before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:#ffffff55}
+.cover h3{margin:18px 0 4px;font-size:21px;line-height:1.1}.cover small{font-family:system-ui;opacity:.9}
+.elastic{position:absolute;right:14px;top:0;bottom:0;width:4px;background:#222a}
+.card{background:#fffdf4;border:1.5px solid #d8c9a8;padding:12px;position:relative;box-shadow:0 2px 8px #0001}
+.dream{cursor:pointer}.dream h3{margin:4px 0;font-size:20px;line-height:1.15}
+.tickbox{width:34px;height:34px;border:2.5px solid currentColor;background:#fffdf4;font-size:24px;line-height:1;padding:0;border-radius:3px;flex:none}
+.stamp{position:absolute;right:10px;top:10px;color:#b3352b;border:2.5px solid #b3352b;border-radius:4px;padding:2px 7px;transform:rotate(-7deg);font-family:system-ui;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:12px;background:#fff8}
+.tape{position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);width:82px;height:22px;background:#e8d48a99;border-left:1px dashed #0002;border-right:1px dashed #0002;z-index:2}
+.photos{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.photos figure{margin:0;background:#fff;padding:5px 5px 14px;box-shadow:0 2px 7px #0003;transform:rotate(-1.5deg);position:relative}.photos figure:nth-child(even){transform:rotate(1.5deg)}
+.photos img{width:104px;height:104px;object-fit:cover;display:block}.photos figure:first-child img{width:190px;height:150px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.spread{justify-content:space-between}
+input,select,textarea{background:#fffdf6;border:1.5px solid #b7a67f;border-radius:3px;padding:8px;width:100%}
+label{font-family:system-ui;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#8a7a5f;display:block;margin:10px 0 3px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none}.chip{white-space:nowrap;background:#fffdf6;border:1.5px solid #2b2620;border-radius:999px;padding:5px 11px;font-family:system-ui;font-size:13px}.chip.on{background:#22304a;color:#fff}
+.swatch{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #2b2620;padding:0}.swatch.on{box-shadow:0 0 0 3px #b3352b}
+.modal{position:fixed;inset:0;background:#2b2620aa;z-index:40;display:flex;align-items:flex-end;justify-content:center}.sheet{background:#f6efdd;width:min(760px,100%);max-height:92dvh;overflow:auto;padding:16px;border-top:3px solid #2b2620}
+@media(min-width:900px){.modal{align-items:center}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+.doodle{width:64px;height:48px}.muted{color:#8a7a5f;font-family:system-ui;font-size:13px}
+#mapWrap{background:#dfe9e4;border:1.5px solid #9db3a8;position:relative;overflow:hidden}
+.pin{position:absolute;transform:translate(-50%,-100%);background:none;border:0;font-size:20px;padding:0;filter:drop-shadow(0 1px 1px #0006)}
+.widget{background:#22304a;color:#f6efdd;border-radius:14px;padding:14px;min-height:110px}.widget small{letter-spacing:.15em;text-transform:uppercase;font-family:system-ui}
+.postcard{background:#fffdf4;border:8px solid #fff;box-shadow:0 4px 16px #0003;padding:16px;transform:rotate(-1deg)}
+footer{position:fixed;left:0;right:0;bottom:0;background:#f6efdd;border-top:1.5px solid #2b2620;padding:7px 10px calc(7px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;z-index:20;font-family:system-ui;font-size:13px}
+@media print{header,nav,footer,.noprint{display:none!important}main{padding:0}.card,.paper{break-inside:avoid;box-shadow:none}}
+</style>
+<script>window.__bootErr=[];addEventListener('error',e=>__bootErr.push(e.message),true);setTimeout(()=>{let b=document.getElementById('boot');if(b&&!b.hidden){document.getElementById('bootMsg').textContent='Still loading. '+(__bootErr[0]||'');document.getElementById('bootReload').hidden=false}},7000)</script>
+<link rel="preload" as="style" href="../apps-shell.css?v=1" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="../apps-shell.css?v=1"></noscript>
+</head><body>
+<div id="boot"><h1 class="hand">Travel Journal</h1><p id="bootMsg">Opening your notebook…</p><button id="bootReload" hidden onclick="location.reload()">Reload</button></div>
+<header><a class="btn" data-apps-home href="../" aria-label="Back to apps">‹</a><div style="flex:1"><h1>Travel Journal</h1><small>Write it in pencil · live it in ink</small></div><button class="btn" id="planeBtn" title="Let the paper plane choose">✈ Plane</button><button class="btn ink" id="addBtn">+ Dream</button></header>
+<nav id="tabs"></nav><main id="app"></main>
+<footer><span>v1 · Dec 24, 2026</span><span class="row"><button class="btn" id="importBtn">Import</button><button class="btn" data-export-days id="exportBtn">↓ Export · never</button></span></footer>
+<input type="file" id="filePick" accept="image/*" multiple hidden><input type="file" id="importPick" accept="application/json" hidden>
+<script defer src="../apps-shell.js?v=1"></script>
+<script>
+const KEY='travel-journal-v1';const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const COVERS=['#7a3b2e','#22304a','#315c4d','#8a6d2f','#5b3a63','#93413a','#2e5a6b','#4a4a42'];
+const PAPERS=['ruled','blank','dotted','grid'];
+const SHELVES=['Free Saturday','Close to home','Food & drink','Water','Mountains','Cities','Once in a lifetime','With family','Date ideas','Seasons','Learn something','Make something','Kindness','Adventure','Quiet days','Celebrations','Far away'];
+const ACT=['Watch the sunrise','Swim at dawn','Eat breakfast somewhere new','Take a train with no plan','Sleep under the stars','Learn a local recipe','Walk a whole neighborhood','Photograph golden hour','Visit a market at opening','Ride a ferry','Climb the highest viewpoint','Have a picnic','See live music','Find the oldest street','Take a cooking class','Chase a waterfall','Read in a park all afternoon','Try the signature dish','Watch planes land','Build a snowman','Fly a kite','Go stargazing','Visit a lighthouse','Take a boat tour','Find a hidden garden','Dance in the rain','Make a time capsule','Write a postcard home','See a sunrise and sunset same day','Explore a cave','Ride a cable car','Visit a castle','Taste something fermented','Learn ten words','Sketch what you see','Collect a souvenir stone','Have dessert first','Watch a film outdoors','Go to a festival','Take the scenic route'];
+const PLACES=['Lisbon, Portugal','Sintra, Portugal','Heidelberg, Germany','Strasbourg, France','Cartagena, Colombia','Philadelphia, USA','Kyoto, Japan','Reykjavík, Iceland','Marrakech, Morocco','Queenstown, New Zealand','Banff, Canada','Oia, Greece','Rome, Italy','Paris, France','Cape Town, South Africa','Hanoi, Vietnam','Cusco, Peru','Bergen, Norway','Istanbul, Türkiye','Havana, Cuba'];
+let IDEAS=[];SHELVES.forEach((s,si)=>{for(let i=0;i<36&&IDEAS.length<599;i++){let a=ACT[(si*7+i)%ACT.length],p=PLACES[(si*3+i)%PLACES.length];IDEAS.push({id:'idea'+IDEAS.length,shelf:s,title:i%3?a+' in '+p:a,place:p})}});IDEAS=IDEAS.slice(0,599);
+const COUNTRIES=[['Portugal',38.7,-9.1],['Germany',51.1,10.4],['France',46.6,2.5],['Colombia',4.6,-74.1],['USA',39.8,-98.6],['Japan',36.2,138.3],['Iceland',65,-18.7],['Morocco',31.8,-6],['New Zealand',-41.8,172.8],['Canada',56.1,-106.3],['Greece',39.1,21.8],['Italy',42.8,12.8],['South Africa',-29,24.7],['Vietnam',14.1,108.3],['Peru',-9.2,-75],['Norway',60.5,8.5],['Türkiye',39,35.2],['Cuba',21.5,-77.8],['Spain',40.2,-3.6],['UK',54,-2.5]];
+function seed(){return{books:[{id:'honeymoon',title:'Honeymoon 2027',sub:'Heidelberg → Lisbon',cover:COVERS[1],paper:'ruled',ends:'2027-04-23'},{id:'life',title:'My whole life',sub:'the big list',cover:COVERS[0],paper:'dotted',ends:''},{id:'winter',title:'This winter',sub:'close to home',cover:COVERS[2],paper:'ruled',ends:'2027-03-20'}],
+dreams:[
+{id:uid(),book:'honeymoon',title:'Pena Palace in the mist',place:'Sintra, Portugal',country:'Portugal',lat:38.79,lon:-9.39,done:false,date:'',story:'',photos:[],shelf:'Once in a lifetime'},
+{id:uid(),book:'honeymoon',title:'Strasbourg stained glass',place:'Strasbourg, France',country:'France',lat:48.58,lon:7.75,done:false,date:'',story:'',photos:[],shelf:'Cities'},
+{id:uid(),book:'honeymoon',title:'A weekend in Lisbon',place:'Lisbon, Portugal',country:'Portugal',lat:38.72,lon:-9.14,done:false,date:'',story:'',photos:[],shelf:'Cities'},
+{id:uid(),book:'life',title:'Watch the sunset from Teide',place:'Tenerife, Spain',country:'Spain',lat:28.27,lon:-16.64,done:false,date:'',story:'',photos:[],shelf:'Mountains'},
+{id:uid(),book:'winter',title:'Hot chocolate walk in the snow',place:'Philadelphia, USA',country:'USA',lat:39.95,lon:-75.16,done:false,date:'',story:'',photos:[],shelf:'Seasons'}],
+settings:{hand:'hw1',layout:'pages',reminders:true},proposals:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){localStorage.setItem(KEY+'-recovery',localStorage.getItem(KEY)||'');S=seed()}
+if(!S.books||!S.dreams)S=seed();S.settings=S.settings||{hand:'hw1',layout:'pages',reminders:true};S.proposals=S.proposals||[];
+let view='books',curBook=null,curDream=null,shelf='All',mapMode='atlas',query='';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Storage full — export a backup, photos are large.')}};
+const book=id=>S.books.find(b=>b.id===id);const dream=id=>S.dreams.find(d=>d.id===id);
+const fmt=d=>d?new Date(d+'T12:00').toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
+function doodle(d){let t=(d.title+d.shelf).toLowerCase(),p=t.includes('sun')||t.includes('sunset')?'<circle cx="32" cy="26" r="11" fill="none" stroke="#c98a1b" stroke-width="2.5"/><path d="M6 42h52M14 42l6-8M32 42V30M50 42l-6-8" stroke="#315c4d" fill="none" stroke-width="2.5"/>':t.includes('swim')||t.includes('sea')||t.includes('water')?'<path d="M4 24q8-9 16 0t16 0 16 0M4 36q8-9 16 0t16 0 16 0" fill="none" stroke="#2e5a6b" stroke-width="2.5"/>':t.includes('mountain')||t.includes('climb')?'<path d="M4 42L24 12l10 16 8-10 18 24z" fill="none" stroke="#5b3a63" stroke-width="2.5"/>':'<path d="M8 38C22 10 42 8 56 14L34 30l4 10-8-6-14 8 6-12z" fill="none" stroke="#22304a" stroke-width="2.2"/>';
+return `<svg class="doodle" viewBox="0 0 64 48" aria-hidden="true">${p}</svg>`}
+function tabs(){$('#tabs').innerHTML=[['books','Notebooks'],['map','Map of my life'],['ideas','Ideas · 599'],['photos','Find my places'],['widgets','Widgets'],['more','Print & share']].map(([v,l])=>`<button class="btn ${view===v?'on':''}" data-view="${v}">${l}</button>`).join('');
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;curDream=null;render()})}
+function reminders(){let out=[],now=new Date();let wk=S.dreams.find(d=>!d.done);if(wk)out.push('Before the weekend: '+wk.title);
+S.books.forEach(b=>{if(b.ends){let days=Math.ceil((new Date(b.ends)-now)/864e5);if(days>=0&&days<=120)out.push(b.title+': '+days+' days left')}});
+S.dreams.filter(d=>d.done&&d.date).forEach(d=>{let t=new Date(d.date);if(t.getMonth()===now.getMonth()&&t.getDate()===now.getDate()&&t.getFullYear()<now.getFullYear())out.push('A year ago today: '+d.title)});return out}
+function render(){tabs();let a=$('#app');
+if(curDream)return renderDream(a);
+if(view==='books')return curBook?renderBook(a):renderBooks(a);
+if(view==='map')return renderMap(a);if(view==='ideas')return renderIdeas(a);if(view==='photos')return renderPhotos(a);if(view==='widgets')return renderWidgets(a);return renderMore(a)}
+function renderBooks(a){let lived=S.dreams.filter(d=>d.done).length,countries=new Set(S.dreams.filter(d=>d.done).map(d=>d.country).filter(Boolean)).size;
+a.innerHTML=`<div class="paper"><h2 class="hand ${S.settings.hand}" style="margin:0">A notebook for every list.</h2><p class="muted">${lived} lived · ${S.dreams.length-lived} in pencil · ${countries} countries inked · no account, photos stay on this phone.</p>
+${S.settings.reminders?reminders().slice(0,3).map(r=>`<div class="muted">✎ ${esc(r)}</div>`).join(''):''}</div>
+<div class="row spread" style="margin:14px 0"><h2 style="margin:0">Your notebooks</h2><button class="btn" id="newBook">+ Notebook</button></div>
+<div class="grid">${S.books.map(b=>{let ds=S.dreams.filter(d=>d.book===b.id);return `<button class="cover" data-book="${b.id}" style="background:${b.cover}"><span class="elastic"></span><small>${ds.filter(d=>d.done).length}/${ds.length} lived</small><h3 class="hand ${S.settings.hand}">${esc(b.title)}</h3><small>${esc(b.sub||'')}${b.ends?'<br>'+Math.max(0,Math.ceil((new Date(b.ends)-Date.now())/864e5))+' days left':''}</small></button>`}).join('')}</div>
+<h2>Next in pencil</h2><div class="cols">${S.dreams.filter(d=>!d.done).slice(0,4).map(dreamCard).join('')||'<p class="muted">All lived. Add a dream.</p>'}</div>`;
+$('#newBook').onclick=()=>bookSheet();document.querySelectorAll('[data-book]').forEach(b=>b.onclick=()=>{curBook=b.dataset.book;render()});bindDreams()}
+function dreamCard(d){return `<article class="card dream ${d.done?'inked':'pencil'}" data-dream="${d.id}">${d.done?`<span class="stamp">Lived ${fmt(d.date)}</span>`:''}<div class="row"><button class="tickbox" data-tick="${d.id}" aria-label="Tick lived">${d.done?'✓':''}</button><div>${doodle(d)}<h3 class="hand ${S.settings.hand}">${esc(d.title)}</h3><div class="muted">${esc(d.place||'')} ${d.shelf?'· '+esc(d.shelf):''}</div></div></div>
+${d.photos&&d.photos.length?`<div class="photos">${d.photos.slice(0,5).map(p=>`<figure><span class="tape"></span><img src="${p}" alt=""></figure>`).join('')}</div>`:''}
+${d.story?`<p class="hand ${S.settings.hand}">${esc(d.story)}</p>`:''}</article>`}
+function bindDreams(){document.querySelectorAll('[data-dream]').forEach(c=>c.onclick=e=>{if(e.target.closest('[data-tick]'))return;curDream=c.dataset.dream;render()});
+document.querySelectorAll('[data-tick]').forEach(b=>b.onclick=e=>{e.stopPropagation();let d=dream(b.dataset.tick);d.done=!d.done;d.date=d.done?(d.date||new Date().toISOString().slice(0,10)):d.date;save();render()})}
+function renderBook(a){let b=book(curBook);if(!b){curBook=null;return render()}let ds=S.dreams.filter(d=>d.book===curBook);
+a.innerHTML=`<div class="row spread"><button class="btn" id="backBooks">‹ Notebooks</button><span class="row"><button class="btn" id="editBook">Cover & paper</button><button class="btn" id="printBook">Print book</button></span></div>
+<div class="paper" style="margin-top:10px;border-top:10px solid ${b.cover}"><h2 class="hand ${S.settings.hand}" style="margin:0">${esc(b.title)}</h2><p class="muted">${esc(b.sub||'')} · ${ds.filter(d=>d.done).length} lived of ${ds.length}</p>
+<div class="chips">${['pages','list','grid'].map(l=>`<button class="chip ${S.settings.layout===l?'on':''}" data-layout="${l}">${l}</button>`).join('')}</div></div>
+<div class="${S.settings.layout==='grid'?'grid':'cols'}" style="margin-top:12px">${ds.map(dreamCard).join('')||'<p class="muted">Blank page. Add a dream in pencil.</p>'}</div>`;
+$('#backBooks').onclick=()=>{curBook=null;render()};$('#editBook').onclick=()=>bookSheet(b);$('#printBook').onclick=()=>window.print();
+document.querySelectorAll('[data-layout]').forEach(x=>x.onclick=()=>{S.settings.layout=x.dataset.layout;save();render()});bindDreams()}
+function sheet(html){let m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="sheet">${html}</div>`;m.onclick=e=>{if(e.target===m)m.remove()};document.body.append(m);return m}
+function bookSheet(b){let isNew=!b;b=b||{id:uid(),title:'',sub:'',cover:COVERS[0],paper:'ruled',ends:''};
+let m=sheet(`<h2>${isNew?'New notebook':'Cover & paper'}</h2><label>Title</label><input id="bTitle" value="${esc(b.title)}" placeholder="This winter / Japan / my whole life">
+<label>Subtitle</label><input id="bSub" value="${esc(b.sub||'')}"><label>Ends (optional)</label><input id="bEnds" type="date" value="${b.ends||''}">
+<label>Cloth cover</label><div class="row">${COVERS.map(c=>`<button class="swatch ${b.cover===c?'on':''}" data-cover="${c}" style="background:${c}" aria-label="cover"></button>`).join('')}</div>
+<label>Paper</label><select id="bPaper">${PAPERS.map(p=>`<option ${b.paper===p?'selected':''}>${p}</option>`).join('')}</select>
+<label>Handwriting</label><select id="bHand">${[1,2,3,4,5].map(i=>`<option value="hw${i}" ${S.settings.hand==='hw'+i?'selected':''}>Hand ${i}</option>`).join('')}</select>
+<div class="row" style="margin-top:14px"><button class="btn ink" id="bSave">Save notebook</button><button class="btn" onclick="this.closest('.modal').remove()">Close</button>${isNew?'':'<button class="btn red" id="bDel">Delete</button>'}</div>`);
+m.querySelectorAll('[data-cover]').forEach(x=>x.onclick=()=>{b.cover=x.dataset.cover;m.querySelectorAll('.swatch').forEach(y=>y.classList.toggle('on',y===x))});
+m.querySelector('#bSave').onclick=()=>{b.title=m.querySelector('#bTitle').value.trim()||'Untitled';b.sub=m.querySelector('#bSub').value;b.ends=m.querySelector('#bEnds').value;b.paper=m.querySelector('#bPaper').value;S.settings.hand=m.querySelector('#bHand').value;if(isNew)S.books.push(b);save();m.remove();curBook=b.id;view='books';render()};
+let del=m.querySelector('#bDel');if(del)del.onclick=()=>{if(confirm('Delete notebook and its pages?')){S.books=S.books.filter(x=>x.id!==b.id);S.dreams=S.dreams.filter(d=>d.book!==b.id);save();m.remove();curBook=null;render()}}}
+function dreamSheet(d){let isNew=!d;d=d||{id:uid(),book:curBook||S.books[0]?.id,title:'',place:'',country:'',done:false,date:'',story:'',photos:[],shelf:'Cities'};
+let m=sheet(`<h2>${isNew?'Write it in pencil':'Edit page'}</h2><label>Dream</label><input id="dTitle" value="${esc(d.title)}" placeholder="Sunset in Oia">
+<label>Place</label><input id="dPlace" value="${esc(d.place||'')}" placeholder="Oia, Greece"><label>Country</label><input id="dCountry" value="${esc(d.country||'')}">
+<label>Notebook</label><select id="dBook">${S.books.map(b=>`<option value="${b.id}" ${d.book===b.id?'selected':''}>${esc(b.title)}</option>`).join('')}</select>
+<label>Shelf</label><select id="dShelf">${SHELVES.map(s=>`<option ${d.shelf===s?'selected':''}>${s}</option>`).join('')}</select>
+<div class="row" style="margin-top:14px"><button class="btn ink" id="dSave">Save in pencil</button><button class="btn" onclick="this.closest('.modal').remove()">Close</button></div>`);
+m.querySelector('#dSave').onclick=()=>{Object.assign(d,{title:m.querySelector('#dTitle').value.trim()||'Untitled dream',place:m.querySelector('#dPlace').value,country:m.querySelector('#dCountry').value,book:m.querySelector('#dBook').value,shelf:m.querySelector('#dShelf').value});
+let c=COUNTRIES.find(x=>x[0].toLowerCase()===d.country.toLowerCase());if(c){d.lat=c[1];d.lon=c[2]}if(isNew)S.dreams.unshift(d);save();m.remove();curDream=d.id;render()}}
+function renderDream(a){let d=dream(curDream);if(!d){curDream=null;return render()}
+a.innerHTML=`<button class="btn" id="backDream">‹ Back</button><article class="paper" style="margin-top:10px">${d.done?`<span class="stamp">Lived ${fmt(d.date)}</span>`:''}
+<div class="row"><button class="tickbox ${d.done?'inked':'pencil'}" id="tickOne">${d.done?'✓':''}</button><div>${doodle(d)}<h2 class="hand ${S.settings.hand} ${d.done?'inked':'pencil'}" style="margin:0;font-size:30px">${esc(d.title)}</h2><div class="muted">${esc(d.place||'')} · ${esc(book(d.book)?.title||'')}</div></div></div>
+${d.done?'':'<p class="hand pencil">Tap the box when it’s real.</p>'}
+<div class="photos">${(d.photos||[]).map((p,i)=>`<figure><span class="tape"></span><img src="${p}" alt=""><button class="btn" data-delphoto="${i}">×</button></figure>`).join('')}</div>
+<label>How it was</label><textarea id="story" rows="3" class="hand ${S.settings.hand}" placeholder="Everyone clapped when the sun went down.">${esc(d.story||'')}</textarea>
+<label>Date lived</label><input id="livedDate" type="date" value="${d.date||''}">
+<div class="row" style="margin-top:12px"><button class="btn" id="addPhotos">Tape photos (≤10)</button><button class="btn" id="shareCard">Share card</button><button class="btn" id="editDream">Edit</button><button class="btn red" id="delDream">Delete page</button></div></article>`;
+$('#backDream').onclick=()=>{curDream=null;render()};$('#tickOne').onclick=()=>{d.done=!d.done;if(d.done&&!d.date)d.date=new Date().toISOString().slice(0,10);save();render()};
+$('#story').oninput=e=>{d.story=e.target.value;save()};$('#livedDate').onchange=e=>{d.date=e.target.value;if(d.date)d.done=true;save();render()};
+$('#editDream').onclick=()=>dreamSheet(d);$('#delDream').onclick=()=>{if(confirm('Tear out this page?')){S.dreams=S.dreams.filter(x=>x.id!==d.id);save();curDream=null;render()}};
+$('#addPhotos').onclick=()=>pickPhotos(files=>addPhotosTo(d,files));
+document.querySelectorAll('[data-delphoto]').forEach(b=>b.onclick=()=>{d.photos.splice(+b.dataset.delphoto,1);save();render()});
+$('#shareCard').onclick=()=>shareCard(d)}
+let photoCb=null;function pickPhotos(cb){photoCb=cb;$('#filePick').click()}
+$('#filePick').onchange=async e=>{let files=[...e.target.files];e.target.value='';if(photoCb)photoCb(files)};
+function readPhoto(f){return new Promise(res=>{let img=new Image(),url=URL.createObjectURL(f);img.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,900/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',.82))};img.onerror=()=>res(null);img.src=url})}
+async function exif(f){try{let b=new DataView(await f.arrayBuffer());if(b.getUint16(0)!==0xFFD8)return{};let o=2;
+while(o<b.byteLength){let m=b.getUint16(o);o+=2;if(m===0xFFE1){let len=b.getUint16(o);if(b.getUint32(o+2)===0x45786966){let t=o+8,le=b.getUint16(t)===0x4949,g=(off,sz)=>sz===2?b.getUint16(off,le):b.getUint32(off,le);
+let ifd=t+g(t+4,4),n=g(ifd,2),exifOff=0,gpsOff=0,date='';
+for(let i=0;i<n;i++){let e=ifd+2+i*12,tag=g(e,2);if(tag===0x8769)exifOff=t+g(e+8,4);if(tag===0x8825)gpsOff=t+g(e+8,4);if(tag===0x0132){let p=t+g(e+8,4);date=String.fromCharCode(...new Uint8Array(b.buffer,p,10)).replace(/:/g,'-')}}
+if(exifOff){let n2=g(exifOff,2);for(let i=0;i<n2;i++){let e=exifOff+2+i*12;if(g(e,2)===0x9003){let p=t+g(e+8,4);date=String.fromCharCode(...new Uint8Array(b.buffer,p,10)).replace(/:/g,'-')}}}
+let lat,lon;if(gpsOff){let vals={},refs={};let n3=g(gpsOff,2);for(let i=0;i<n3;i++){let e=gpsOff+2+i*12,tag=g(e,2);
+if(tag===1||tag===3)refs[tag]=String.fromCharCode(b.getUint8(e+8));
+if(tag===2||tag===4){let p=t+g(e+8,4),r=[];for(let k=0;k<3;k++){let num=g(p+k*8,4),den=g(p+k*8+4,4);r.push(den?num/den:0)}vals[tag]=r[0]+r[1]/60+r[2]/3600}}
+if(vals[2]!=null)lat=vals[2]*(refs[1]==='S'?-1:1);if(vals[4]!=null)lon=vals[4]*(refs[3]==='W'?-1:1)}
+return{date,lat,lon}}o+=len}else if((m&0xFF00)!==0xFF00)break;else o+=b.getUint16(o)}}catch(e){}return{}}
+async function addPhotosTo(d,files){for(let f of files.slice(0,10-(d.photos||[]).length)){let [p,x]=await Promise.all([readPhoto(f),exif(f)]);if(p)d.photos.push(p);if(x.date&&!d.date){d.date=x.date;d.done=true}if(x.lat!=null){d.lat=x.lat;d.lon=x.lon}}save();render()}
+function nearestCountry(lat,lon){let best=null,bd=1e9;COUNTRIES.forEach(c=>{let dd=(c[1]-lat)**2+(c[2]-lon)**2;if(dd<bd){bd=dd;best=c}});return best}
+function renderPhotos(a){a.innerHTML=`<div class="paper"><h2 class="hand" style="margin:0">Your photos know where you’ve been.</h2><p class="muted">Pick photos — date & place are read on this phone from EXIF, never uploaded. Keep the trips you love; each becomes a page.</p>
+<button class="btn ink" id="scanPhotos">Find my places from photos</button></div>
+<div class="cols" style="margin-top:12px">${S.proposals.map((p,i)=>`<article class="card"><span class="stamp">You were here</span><h3 class="hand">${esc(p.title)}</h3><p class="muted">${fmt(p.date)} · ${p.photos.length} photos</p><div class="photos">${p.photos.slice(0,4).map(x=>`<figure><img src="${x}"></figure>`).join('')}</div>
+<div class="row"><button class="btn ink" data-keep="${i}">Keep as page</button><button class="btn" data-drop="${i}">Discard</button></div></article>`).join('')||'<p class="muted">No proposed trips yet.</p>'}</div>`;
+$('#scanPhotos').onclick=()=>pickPhotos(async files=>{let groups={};for(let f of files){let [p,x]=await Promise.all([readPhoto(f),exif(f)]);if(!p)continue;let c=x.lat!=null?nearestCountry(x.lat,x.lon):null;let key=(c?c[0]:'Somewhere')+'|'+(x.date||'');groups[key]=groups[key]||{title:c?c[0]:'A trip',country:c?c[0]:'',lat:c?c[1]:x.lat,lon:c?c[2]:x.lon,date:x.date||'',photos:[]};groups[key].photos.push(p)}
+S.proposals.push(...Object.values(groups));save();render()});
+document.querySelectorAll('[data-keep]').forEach(b=>b.onclick=()=>{let p=S.proposals.splice(+b.dataset.keep,1)[0];S.dreams.unshift({id:uid(),book:S.books[0].id,title:'Trip to '+p.title,place:p.title,country:p.country,lat:p.lat,lon:p.lon,done:true,date:p.date||new Date().toISOString().slice(0,10),story:'',photos:p.photos.slice(0,10),shelf:'Cities'});save();render()});
+document.querySelectorAll('[data-drop]').forEach(b=>b.onclick=()=>{S.proposals.splice(+b.dataset.drop,1);save();render()})}
+function renderIdeas(a){let list=IDEAS.filter(i=>(shelf==='All'||i.shelf===shelf)&&(!query||(i.title+i.shelf).toLowerCase().includes(query)));
+a.innerHTML=`<div class="paper"><h2 class="hand" style="margin:0">599 ideas, 17 shelves.</h2><p class="muted">From a free Saturday to once in a lifetime. Tap + to write one in pencil.</p><input id="ideaQ" placeholder="Search ideas…" value="${esc(query)}"></div>
+<div class="chips">${['All',...SHELVES].map(s=>`<button class="chip ${shelf===s?'on':''}" data-shelf="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+<div class="grid">${list.slice(0,120).map(i=>`<article class="card">${doodle(i)}<h3 class="hand pencil" style="margin:4px 0">${esc(i.title)}</h3><div class="muted">${esc(i.shelf)}</div><button class="btn" data-idea="${i.id}">+ Pencil it</button></article>`).join('')}</div>
+<p class="muted">Showing ${Math.min(120,list.length)} of ${list.length}</p>`;
+$('#ideaQ').oninput=e=>{query=e.target.value.toLowerCase();let v=e.target.value;render();let q=$('#ideaQ');q.focus();q.setSelectionRange(v.length,v.length)};
+document.querySelectorAll('[data-shelf]').forEach(b=>b.onclick=()=>{shelf=b.dataset.shelf;render()});
+document.querySelectorAll('[data-idea]').forEach(b=>b.onclick=()=>{let i=IDEAS.find(x=>x.id===b.dataset.idea);let c=COUNTRIES.find(x=>i.place.endsWith(x[0]));S.dreams.unshift({id:uid(),book:curBook||S.books[0].id,title:i.title,place:i.place,country:c?c[0]:'',lat:c?c[1]:null,lon:c?c[2]:null,done:false,date:'',story:'',photos:[],shelf:i.shelf});save();b.textContent='✓ Penciled'})}
+function land(){return `<path d="M60 90 L150 55 L230 70 L215 130 L160 165 L175 235 L140 300 L115 235 L80 180 L45 140Z M250 70 L360 45 L470 60 L520 110 L455 150 L470 220 L420 285 L385 200 L330 165 L285 190 L255 130Z M500 250 L575 235 L600 285 L545 320 L505 295Z" fill="#e7dcc0" stroke="#7d8b7a" stroke-width="2.5" stroke-linejoin="round"/>`}
+function renderMap(a){let lived=new Set(S.dreams.filter(d=>d.done).map(d=>d.country)),dreamt=new Set(S.dreams.filter(d=>!d.done).map(d=>d.country));
+a.innerHTML=`<div class="row spread"><h2 style="margin:0">A map of your life</h2><span class="row"><button class="btn ${mapMode==='atlas'?'ink':''}" id="atlasBtn">Atlas</button><button class="btn ${mapMode==='globe'?'ink':''}" id="globeBtn">Globe</button><button class="btn red" id="planeMap">✈ Paper plane</button></span></div>
+<p class="muted">Inked = lived · pencil = dreaming · tap a country for things to do there.</p>
+<div id="mapWrap">${mapMode==='atlas'?`<svg viewBox="0 0 640 360" style="width:100%;display:block">${land()}${COUNTRIES.map(c=>{let x=(c[2]+180)/360*640,y=(90-c[1])/180*360;return `<circle cx="${x}" cy="${y}" r="${lived.has(c[0])?9:7}" fill="${lived.has(c[0])?'#22304a':dreamt.has(c[0])?'#fffdf4':'#cbbf9f'}" stroke="#22304a" stroke-width="2" data-country="${c[0]}" style="cursor:pointer"><title>${c[0]}</title></circle><text x="${x+10}" y="${y+4}" font-size="11" font-family="Georgia">${c[0]}</text>`}).join('')}</svg>`
+:`<canvas id="globe" width="640" height="420" style="width:100%;display:block;touch-action:none"></canvas><p class="muted" style="padding:0 10px">Drag to spin the globe.</p>`}
+${S.dreams.filter(d=>d.lat!=null).map(d=>`<button class="pin" data-pin="${d.id}" title="${esc(d.title)}" style="left:${(d.lon+180)/360*100}%;top:${(90-d.lat)/180*100}%">${d.done?'📍':'✎'}</button>`).join('')}</div>
+<div class="cols" style="margin-top:12px">${S.dreams.filter(d=>d.place).map(dreamCard).join('')}</div>`;
+$('#atlasBtn').onclick=()=>{mapMode='atlas';render()};$('#globeBtn').onclick=()=>{mapMode='globe';render()};$('#planeMap').onclick=plane;
+document.querySelectorAll('[data-country]').forEach(c=>c.onclick=()=>countrySheet(c.dataset.country));
+document.querySelectorAll('[data-pin]').forEach(p=>p.onclick=()=>{curDream=p.dataset.pin;render()});bindDreams();
+if(mapMode==='globe')drawGlobe()}
+function drawGlobe(){let cv=$('#globe'),ctx=cv.getContext('2d'),rot=-20,drag=null;
+function draw(){ctx.clearRect(0,0,640,420);ctx.beginPath();ctx.arc(320,210,185,0,7);ctx.fillStyle='#dfe9e4';ctx.fill();ctx.strokeStyle='#7d8b7a';ctx.lineWidth=2.5;ctx.stroke();
+for(let lon=-150;lon<180;lon+=30){ctx.beginPath();for(let lat=-80;lat<=80;lat+=5){let lo=(lon+rot)*Math.PI/180,la=lat*Math.PI/180;if(Math.cos(lo)<0)continue;let x=320+185*Math.cos(la)*Math.sin(lo),y=210-185*Math.sin(la);ctx.lineTo(x,y)}ctx.strokeStyle='#9db3a866';ctx.lineWidth=1;ctx.stroke()}
+COUNTRIES.forEach(c=>{let lo=(c[2]+rot)*Math.PI/180,la=c[1]*Math.PI/180;if(Math.cos(lo)<=0)return;let x=320+185*Math.cos(la)*Math.sin(lo),y=210-185*Math.sin(la);ctx.beginPath();ctx.arc(x,y,6,0,7);ctx.fillStyle=S.dreams.some(d=>d.done&&d.country===c[0])?'#22304a':'#fffdf4';ctx.fill();ctx.strokeStyle='#22304a';ctx.stroke();ctx.fillStyle='#2b2620';ctx.font='12px Georgia';ctx.fillText(c[0],x+8,y+4)})}
+draw();cv.onpointerdown=e=>drag=e.clientX;cv.onpointermove=e=>{if(drag!=null){rot+=(e.clientX-drag)*.5;drag=e.clientX;draw()}};cv.onpointerup=()=>drag=null}
+function countrySheet(name){let ideas=IDEAS.filter(i=>i.place.endsWith(name)).slice(0,8);let mine=S.dreams.filter(d=>d.country===name);
+let m=sheet(`<h2 class="hand">${esc(name)}</h2>${mine.map(d=>`<p>${d.done?'✓ inked':'✎ pencil'} — ${esc(d.title)}</p>`).join('')||'<p class="muted">Nothing here yet.</p>'}
+<h3>Things to do there</h3>${ideas.map(i=>`<div class="row spread"><span class="hand pencil">${esc(i.title)}</span><button class="btn" data-addidea="${i.id}">+ Pencil</button></div>`).join('')}
+<button class="btn" style="margin-top:12px" onclick="this.closest('.modal').remove()">Close</button>`);
+m.querySelectorAll('[data-addidea]').forEach(b=>b.onclick=()=>{let i=IDEAS.find(x=>x.id===b.dataset.addidea);let c=COUNTRIES.find(x=>x[0]===name);S.dreams.unshift({id:uid(),book:S.books[0].id,title:i.title,place:i.place,country:name,lat:c[1],lon:c[2],done:false,date:'',story:'',photos:[],shelf:i.shelf});save();b.textContent='✓'})}
+function plane(){let c=COUNTRIES[Math.floor(Math.random()*COUNTRIES.length)];let mine=S.dreams.find(d=>d.country===c[0]);
+let m=sheet(`<div class="postcard"><div class="muted">✈ The paper plane landed in…</div><h2 class="hand" style="font-size:34px;margin:6px 0">${c[0]}</h2>
+${mine?`<p class="hand">${mine.done?'You were here':'In pencil'}: ${esc(mine.title)} ${mine.date?'· '+fmt(mine.date):''}</p>`:`<p class="hand pencil">${esc((IDEAS.find(i=>i.place.endsWith(c[0]))||{}).title||'Go see it.')}</p>`}
+<div class="row"><button class="btn ink" id="planeAdd">Pencil ${c[0]}</button><button class="btn" id="planeAgain">Fly again</button><button class="btn" onclick="this.closest('.modal').remove()">Close</button></div></div>`);
+m.querySelector('#planeAgain').onclick=()=>{m.remove();plane()};
+m.querySelector('#planeAdd').onclick=()=>{S.dreams.unshift({id:uid(),book:S.books[0].id,title:'Go to '+c[0],place:c[0],country:c[0],lat:c[1],lon:c[2],done:false,date:'',story:'',photos:[],shelf:'Far away'});save();m.remove();view='map';render()}}
+function renderWidgets(a){let next=S.dreams.find(d=>!d.done),mem=S.dreams.filter(d=>d.done).slice(-1)[0];
+a.innerHTML=`<h2>Widgets</h2><p class="muted">Home & Lock Screen previews — what's next, your notebook, a memory.</p><div class="grid">
+<div class="widget"><small>What's next</small><h3 class="hand">${esc(next?next.title:'All lived')}</h3><p>${esc(next?next.place:'')}</p></div>
+<div class="widget" style="background:${S.books[0].cover}"><small>Notebook</small><h3 class="hand">${esc(S.books[0].title)}</h3><p>${S.dreams.filter(d=>d.done).length} lived · ${S.dreams.filter(d=>!d.done).length} in pencil</p></div>
+<div class="widget" style="background:#f6efdd;color:#2b2620"><small>A memory</small><h3 class="hand">${esc(mem?mem.title:'Nothing lived yet')}</h3><p>${mem?fmt(mem.date):'Tick your first dream.'}</p></div></div>
+<label>Quiet reminders</label><div class="row"><button class="chip ${S.settings.reminders?'on':''}" id="remToggle">${S.settings.reminders?'On':'Off'}</button><button class="btn" id="notifBtn">Allow notifications</button></div>
+${reminders().map(r=>`<p class="muted">✎ ${esc(r)}</p>`).join('')}`;
+$('#remToggle').onclick=()=>{S.settings.reminders=!S.settings.reminders;save();render()};
+$('#notifBtn').onclick=async()=>{if('Notification' in window){let p=await Notification.requestPermission();if(p==='granted')new Notification('Travel Journal',{body:reminders()[0]||'Write it in pencil.'})}}}
+function renderMore(a){a.innerHTML=`<div class="paper"><h2 class="hand" style="margin:0">Keep the memory.</h2><p class="muted">Share a page as a Stories card, print a notebook as a book (PDF), back everything up. No account, no ads — it all stays on this phone.</p>
+<div class="row"><button class="btn ink" id="printAll">Print notebook as book / PDF</button><button class="btn" id="export2">Export backup</button><button class="btn" id="import2">Import backup</button></div></div>
+<h2>Every page</h2><div class="cols">${S.dreams.map(dreamCard).join('')}</div>`;
+$('#printAll').onclick=()=>window.print();$('#export2').onclick=doExport;$('#import2').onclick=()=>$('#importPick').click();bindDreams()}
+function shareCard(d){let c=document.createElement('canvas');c.width=1080;c.height=1920;let x=c.getContext('2d');
+x.fillStyle='#f6efdd';x.fillRect(0,0,1080,1920);x.strokeStyle='#b9c9d6';for(let y=120;y<1920;y+=64){x.beginPath();x.moveTo(0,y);x.lineTo(1080,y);x.stroke()}
+x.fillStyle='#d98a7e';x.fillRect(90,0,3,1920);x.fillStyle=d.done?'#1d2b45':'#6f6a61';x.font='72px Georgia';wrap(x,d.title,140,260,820,86);
+x.font='44px Georgia';x.fillText(d.place||'',140,620);
+let finish=()=>{x.save();x.translate(760,1500);x.rotate(-.12);x.strokeStyle='#b3352b';x.lineWidth=6;x.strokeRect(-230,-60,460,120);x.fillStyle='#b3352b';x.font='bold 52px system-ui';x.textAlign='center';x.fillText(d.done?'LIVED '+fmt(d.date).toUpperCase():'ONE DAY',0,18);x.restore();
+if(d.story){x.fillStyle='#1d2b45';x.font='italic 46px Georgia';x.textAlign='left';wrap(x,d.story,140,1680,820,58)}
+let a=document.createElement('a');a.download='travel-journal-card.png';a.href=c.toDataURL('image/png');a.click()};
+if(d.photos&&d.photos[0]){let img=new Image();img.onload=()=>{x.save();x.translate(540,1050);x.rotate(-.02);x.fillStyle='#fff';x.fillRect(-380,-330,760,660);x.drawImage(img,-355,-305,710,560);x.restore();finish()};img.onerror=finish;img.src=d.photos[0]}else finish()}
+function wrap(x,text,px,py,max,lh){let words=text.split(' '),line='';for(let w of words){if(x.measureText(line+w).width>max){x.fillText(line,px,py);py+=lh;line=''}line+=w+' '}x.fillText(line,px,py)}
+function doExport(){let blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='travel-journal-backup.json';a.click();localStorage.setItem(KEY+'-exported',Date.now())}
+$('#exportBtn').onclick=doExport;$('#importBtn').onclick=()=>$('#importPick').click();
+$('#importPick').onchange=async e=>{try{let d=JSON.parse(await e.target.files[0].text());if(d.books&&d.dreams){S=d;save();curBook=curDream=null;render()}}catch(err){alert('That backup could not be read.')}};
+$('#addBtn').onclick=()=>dreamSheet();$('#planeBtn').onclick=plane;
+render();document.getElementById('boot').hidden=true;
+</script></body></html>

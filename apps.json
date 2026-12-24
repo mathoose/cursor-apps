@@ -171,6 +171,9 @@
    },
    "hive": {
     "storageKey": "hive-v1"
+   },
+   "travel-journal": {
+    "storageKey": "travel-journal-v1"
    }
   }
  },
@@ -192,6 +195,12 @@
    "name": "Mathoose Modeler",
    "subtitle": "Builders, test prints & STLs",
    "storageKey": "mathoose-modeler-v1"
+  },
+  {
+   "id": "travel-journal",
+   "name": "Travel Journal",
+   "subtitle": "Pencil dreams, inked memories",
+   "storageKey": "travel-journal-v1"
   },
   {
    "id": "habit-journal",
