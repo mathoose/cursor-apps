@@ -59,6 +59,24 @@ URL:https://comcastcentercampus.com/holidays/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:chilly-mini-golf-20261224@mathoose-local-events
+DTSTAMP:20261224T120000Z
+DTSTART;TZID=America/New_York:20261224T100000
+DTEND;TZID=America/New_York:20261224T200000
+SUMMARY:Chilly Philly Mini Golf
+LOCATION:Franklin Square\, 200 N 6th Street\, Philadelphia\, PA 19106
+DESCRIPTION:An 18-hole outdoor mini-golf course at Franklin Square\, lit fo
+ r the holidays with seasonal music and winter figures.\nPrice: $12–$15\n
+ Historic Philadelphia lists children at $12 and adults at $15. Access Card
+ s are not valid for this holiday course. Historic Philadelphia lists holid
+ ay hours of 10:00 AM–9:00 PM\, closing early at 8:00 PM today. The cours
+ e is closed Dec 25 and Jan 1.\nTickets: Walk in\nWebsite: https://historic
+ philadelphia.org/events/chilly-philly-mini-golf/\nSource: https://historic
+ philadelphia.org/events/chilly-philly-mini-golf/
+URL:https://historicphiladelphia.org/events/chilly-philly-mini-golf/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:rothman-rink-20261224@mathoose-local-events
 DTSTAMP:20261224T120000Z
 DTSTART;TZID=America/New_York:20261224T113000
@@ -125,13 +143,12 @@ SUMMARY:Made in Philadelphia Holiday Market
 LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
 DESCRIPTION:Local makers on the west side of City Hall. Pair it with the ri
  nk and the Wintergarden lights on the lawn.\nPrice: Free\nFree to browse. 
- Center City District lists noon–8 PM Sunday–Thursday and noon–9 PM F
- riday–Saturday\, Nov 13 through Jan 1. It closes at 5 PM on Thanksgiving
-  and Christmas Eve and is closed Christmas Day. The Wintergarden lights ar
- e on the Greenfield Lawn next to the rink\, free to walk through\, Nov 13 
- through Mar 28.\nTickets: Walk in\nWebsite: https://www.madeinphila.com/\n
- Source: https://centercityphila.org/press-release/winter-traditions-return
- -to-dilworth-park/
+ Made in Philadelphia lists noon–8 PM Sunday–Thursday and noon–9 PM F
+ riday–Saturday\, Nov 13 through Jan 1. Christmas Eve is noon–5 PM\, an
+ d the market is closed Christmas Day. Visit Philadelphia lists the Winterg
+ arden lights on the Greenfield Lawn next to the rink through Mar 28.\nTick
+ ets: Walk in\nWebsite: https://www.madeinphila.com/\nSource: https://www.m
+ adeinphila.com/
 URL:https://www.madeinphila.com/
 STATUS:CONFIRMED
 END:VEVENT

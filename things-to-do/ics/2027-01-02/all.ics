@@ -20,6 +20,24 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:chilly-mini-golf-20270102@mathoose-local-events
+DTSTAMP:20270102T120000Z
+DTSTART;TZID=America/New_York:20270102T100000
+DTEND;TZID=America/New_York:20270102T210000
+SUMMARY:Chilly Philly Mini Golf
+LOCATION:Franklin Square\, 200 N 6th Street\, Philadelphia\, PA 19106
+DESCRIPTION:An 18-hole outdoor mini-golf course at Franklin Square\, lit fo
+ r the holidays with seasonal music and winter figures.\nPrice: $12–$15\n
+ Historic Philadelphia lists children at $12 and adults at $15. Access Card
+ s are not valid for this holiday course. Nov 19–Jan 3 the course is open
+  daily 10:00 AM–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is cl
+ osed Dec 25 and Jan 1.\nTickets: Walk in\nWebsite: https://historicphilade
+ lphia.org/events/chilly-philly-mini-golf/\nSource: https://historicphilade
+ lphia.org/events/chilly-philly-mini-golf/
+URL:https://historicphiladelphia.org/events/chilly-philly-mini-golf/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:riverrink-20270102@mathoose-local-events
 DTSTAMP:20270102T120000Z
 DTSTART;TZID=America/New_York:20270102T110000
@@ -85,6 +103,27 @@ URL:https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-seas
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:frozen-20270102@mathoose-local-events
+DTSTAMP:20270102T120000Z
+DTSTART;TZID=America/New_York:20270102T140000
+DTEND;TZID=America/New_York:20270102T162000
+SUMMARY:Disney’s Frozen
+LOCATION:Walnut Street Theatre\, 825 Walnut Street\, Philadelphia\, PA 1910
+ 7
+DESCRIPTION:Walnut Street Theatre’s production of Disney’s Frozen\, wit
+ h Anna\, Elsa\, and the songs from the film plus new numbers written for t
+ he stage.\nPrice: Tickets required\nWalnut Street Theatre lists the runnin
+ g time as 2 hours 20 minutes\, including intermission\, which is the end t
+ ime used here. The show page does not list a dollar price. Disney recommen
+ ds the musical for ages 6 and up. The run ends Jan 3\, 2027.\nTickets: htt
+ ps://www.walnutstreettheatre.org/season/show/disneys-frozen-the-broadway-m
+ usical\nWebsite: https://www.walnutstreettheatre.org/season/calendar.php?y
+ rmo=2027-01\nSource: https://www.walnutstreettheatre.org/season/calendar.p
+ hp?yrmo=2027-01
+URL:https://www.walnutstreettheatre.org/season/calendar.php?yrmo=2027-01
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:franklin-lights-20270102@mathoose-local-events
 DTSTAMP:20270102T120000Z
 DTSTART;TZID=America/New_York:20270102T170000
@@ -99,6 +138,28 @@ DESCRIPTION:Free PECO light show in the square\, a short walk east of City
  a.org/events/electrical-spectacle/\nSource: https://historicphiladelphia.o
  rg/events/electrical-spectacle/
 URL:https://historicphiladelphia.org/events/electrical-spectacle/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:frozen-1900-20270102@mathoose-local-events
+DTSTAMP:20270102T120000Z
+DTSTART;TZID=America/New_York:20270102T190000
+DTEND;TZID=America/New_York:20270102T212000
+SUMMARY:Disney’s Frozen
+LOCATION:Walnut Street Theatre\, 825 Walnut Street\, Philadelphia\, PA 1910
+ 7
+DESCRIPTION:Walnut Street Theatre’s production of Disney’s Frozen\, wit
+ h Anna\, Elsa\, and the songs from the film plus new numbers written for t
+ he stage.\nPrice: Tickets required\nWalnut Street Theatre lists the runnin
+ g time as 2 hours 20 minutes\, including intermission\, which is the end t
+ ime used here. The show page does not list a dollar price. Disney recommen
+ ds the musical for ages 6 and up. The run ends Jan 3\, 2027. The January c
+ alendar marks this 7:00 PM performance as ASL.\nTickets: https://www.walnu
+ tstreettheatre.org/season/show/disneys-frozen-the-broadway-musical\nWebsit
+ e: https://www.walnutstreettheatre.org/season/calendar.php?yrmo=2027-01\nS
+ ource: https://www.walnutstreettheatre.org/season/calendar.php?yrmo=2027-0
+ 1
+URL:https://www.walnutstreettheatre.org/season/calendar.php?yrmo=2027-01
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

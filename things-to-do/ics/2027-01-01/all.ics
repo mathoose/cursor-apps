@@ -105,6 +105,26 @@ URL:https://centercityphila.org/explore/dilworth-park-winter/rink/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:fancy-brigade-family-20270101@mathoose-local-events
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=America/New_York:20270101T113000
+DTEND;TZID=America/New_York:20270101T140000
+SUMMARY:Fancy Brigade Finale\, family show
+LOCATION:Pennsylvania Convention Center\, 1101 Arch Street\, Philadelphia\,
+  PA 19107
+DESCRIPTION:The Fancy Brigades leave Broad Street for a ticketed indoor sho
+ w at the Convention Center\, starting with a group strut.\nPrice: $43\nVis
+ it Philadelphia lists Fancy Brigade Finale tickets at $43 per performance.
+  Each show needs its own ticket\, and parade seating is separate. Visit Ph
+ iladelphia says the family-friendly show runs from 11:30 AM to 2:00 PM.\nT
+ ickets: https://www.visitphilly.com/things-to-do/events/the-mummers-parade
+ /\nWebsite: https://www.visitphilly.com/things-to-do/events/the-mummers-pa
+ rade/\nSource: https://www.visitphilly.com/things-to-do/events/the-mummers
+ -parade/
+URL:https://www.visitphilly.com/things-to-do/events/the-mummers-parade/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:made-in-phila-20270101@mathoose-local-events
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=America/New_York:20270101T120000
@@ -113,13 +133,12 @@ SUMMARY:Made in Philadelphia Holiday Market
 LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
 DESCRIPTION:Local makers on the west side of City Hall. Pair it with the ri
  nk and the Wintergarden lights on the lawn.\nPrice: Free\nFree to browse. 
- Center City District lists noon–8 PM Sunday–Thursday and noon–9 PM F
- riday–Saturday\, Nov 13 through Jan 1. It closes at 5 PM on Thanksgiving
-  and Christmas Eve and is closed Christmas Day. The Wintergarden lights ar
- e on the Greenfield Lawn next to the rink\, free to walk through\, Nov 13 
- through Mar 28.\nTickets: Walk in\nWebsite: https://www.madeinphila.com/\n
- Source: https://centercityphila.org/press-release/winter-traditions-return
- -to-dilworth-park/
+ Made in Philadelphia lists noon–8 PM Sunday–Thursday and noon–9 PM F
+ riday–Saturday\, Nov 13 through Jan 1. Christmas Eve is noon–5 PM\, an
+ d the market is closed Christmas Day. Visit Philadelphia lists the Winterg
+ arden lights on the Greenfield Lawn next to the rink through Mar 28.\nTick
+ ets: Walk in\nWebsite: https://www.madeinphila.com/\nSource: https://www.m
+ adeinphila.com/
 URL:https://www.madeinphila.com/
 STATUS:CONFIRMED
 END:VEVENT
@@ -184,6 +203,26 @@ DESCRIPTION:The resident light display on the 1600 block of South 13th\, in
  on-nov-28/
 URL:https://6abc.com/post/residents-flip-switch-kick-off-classic-south-phil
  adelphia-light-display/20099384/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fancy-brigade-judged-20270101@mathoose-local-events
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=America/New_York:20270101T170000
+DTEND;TZID=America/New_York:20270101T193000
+SUMMARY:Fancy Brigade Finale\, judged show
+LOCATION:Pennsylvania Convention Center\, 1101 Arch Street\, Philadelphia\,
+  PA 19107
+DESCRIPTION:The judged Fancy Brigade performances\, indoors at the Conventi
+ on Center after the clubs finish on Broad Street.\nPrice: $43\nVisit Phila
+ delphia lists Fancy Brigade Finale tickets at $43 per performance. Each sh
+ ow needs its own ticket\, and parade seating is separate. Visit Philadelph
+ ia says the judged show starts at 5:00 PM and runs through approximately 7
+ :30 PM\, which is the end time used here.\nTickets: https://www.visitphill
+ y.com/things-to-do/events/the-mummers-parade/\nWebsite: https://www.visitp
+ hilly.com/things-to-do/events/the-mummers-parade/\nSource: https://www.vis
+ itphilly.com/things-to-do/events/the-mummers-parade/
+URL:https://www.visitphilly.com/things-to-do/events/the-mummers-parade/
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

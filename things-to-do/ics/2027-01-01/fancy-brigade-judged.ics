@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fancy-brigade-judged-20270101@mathoose-local-events
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=America/New_York:20270101T170000
+DTEND;TZID=America/New_York:20270101T193000
+SUMMARY:Fancy Brigade Finale\, judged show
+LOCATION:Pennsylvania Convention Center\, 1101 Arch Street\, Philadelphia\,
+  PA 19107
+DESCRIPTION:The judged Fancy Brigade performances\, indoors at the Conventi
+ on Center after the clubs finish on Broad Street.\nPrice: $43\nVisit Phila
+ delphia lists Fancy Brigade Finale tickets at $43 per performance. Each sh
+ ow needs its own ticket\, and parade seating is separate. Visit Philadelph
+ ia says the judged show starts at 5:00 PM and runs through approximately 7
+ :30 PM\, which is the end time used here.\nTickets: https://www.visitphill
+ y.com/things-to-do/events/the-mummers-parade/\nWebsite: https://www.visitp
+ hilly.com/things-to-do/events/the-mummers-parade/\nSource: https://www.vis
+ itphilly.com/things-to-do/events/the-mummers-parade/
+URL:https://www.visitphilly.com/things-to-do/events/the-mummers-parade/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
