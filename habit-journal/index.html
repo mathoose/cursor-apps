@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v179 -->
+  <!-- build: habit-journal-v180 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4590,8 +4590,8 @@ main{padding-bottom:110px!important}
 .cmp-bento{display:grid;gap:6px;margin:6px 0}
 @media(min-width:900px){.cmp-bento{grid-template-columns:1fr 1fr}}
 .cmp-card{border:1px solid #2a3042;border-radius:6px;padding:5px;background:rgba(255,255,255,.03)}
-.cmp-card-head{display:flex;align-items:center;gap:4px}
-.cmp-card-head h3{margin:0;font-size:.78rem;flex:1;cursor:pointer}
+.cmp-card-head{display:flex;align-items:center;gap:4px;min-height:24px}
+.cmp-card-head h3{margin:0;font-size:.78rem;line-height:1.15;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .cmp-card-head button{background:none;border:1px solid #333a4d;color:#dbe4ff;border-radius:4px;width:24px;height:24px;cursor:pointer}
 /* v177: Compare cards are normal Bento cards; arrange acts wrap, never overlap */
 .bento-acts{flex-wrap:wrap}
@@ -4600,6 +4600,10 @@ main{padding-bottom:110px!important}
 .bento-card.cmp-card svg{width:100%;height:auto;display:block}
 .bento-card.cmp-card .cmp-card-head h3{cursor:pointer}
 .bento-scroll-row{justify-content:flex-end}
+/* v180: rename any Bento tile; heads stay one line so tiles align */
+.bento-rename-btn{flex:none;width:22px;height:22px;padding:0!important;font-size:.68rem;line-height:1;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--muted);cursor:pointer}
+.cmp-card-head .bento-rename-btn{width:22px;height:22px}
+.bento-rename-input{flex:1 1 auto;min-width:0;font:inherit;font-size:.78rem;font-weight:700;padding:2px 5px;border:1px solid #f5b301;border-radius:4px;background:rgba(0,0,0,.25);color:inherit}
 .bento-hidden-tray button[data-bento-scroll]{font-weight:800}
 
 /* v173 motion: GSAP/Motion patterns in vanilla CSS/WAAPI (no deps) */
@@ -4933,7 +4937,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v179 · Dec 24, 2026";
+  let habitJournalVersionText = "v180 · Dec 24, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -11137,7 +11141,7 @@ main{padding-bottom:110px!important}
       range:[-1,0,30,90,365].indexOf(range) >= 0 ? range : 90, scale:scale };
   }
   function sanitizeBento(raw) {
-    const out = { plots:[], compareCards:[], compareMigrated:false, range:"30", layout:{ order:[], width:{}, height:{}, hidden:[] }, habitStyles:{}, overlayV118:true, dailyCollapsed:false, last7Ids:null, widgets:[], donuts:[{id:"donut",title:"",source:"categories",habitIds:[],metric:"logged",range:"global"}] };
+    const out = { plots:[], compareCards:[], compareMigrated:false, range:"30", layout:{ order:[], width:{}, height:{}, hidden:[], titles:{} }, habitStyles:{}, overlayV118:true, dailyCollapsed:false, last7Ids:null, widgets:[], donuts:[{id:"donut",title:"",source:"categories",habitIds:[],metric:"logged",range:"global"}] };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
     (Array.isArray(raw.plots) ? raw.plots : []).forEach(function (p) {
       const c = sanitizeBentoPlot(p); if (c && out.plots.length < 40) out.plots.push(c);
@@ -11207,6 +11211,13 @@ main{padding-bottom:110px!important}
       });
       if(!out.donuts.length)out.donuts=[{id:"donut",title:"",source:"categories",habitIds:[],metric:"logged",range:"global"}];
     }
+    // v180: custom Bento tile names, keyed by card id; in layout so
+    // export/import and the apps backup round-trip them with the grid.
+    if (lay.titles && typeof lay.titles === "object")
+      Object.keys(lay.titles).slice(0,120).forEach(function (id) {
+        const t = String(lay.titles[id] || "").trim().slice(0, 60);
+        if (t) out.layout.titles[String(id).slice(0,80)] = t;
+      });
     ["width","height"].forEach(function (k) {
       if (lay[k] && typeof lay[k] === "object") Object.keys(lay[k]).slice(0,120).forEach(function (id) {
         const v = parseInt(lay[k][id], 10);
@@ -11243,6 +11254,8 @@ main{padding-bottom:110px!important}
     if (!state.bento || typeof state.bento !== "object") state.bento = sanitizeBento(state.bento);
     const b = state.bento;
     if (!Array.isArray(b.compareCards)) b.compareCards = [];
+    if (!b.layout || typeof b.layout !== "object") b.layout = sanitizeBento(null).layout;
+    if (!b.layout.titles || typeof b.layout.titles !== "object") b.layout.titles = {};
     if (!b.compareMigrated) {
       // v177 one-time migration: pre-v177 Compare cards sat in their own key,
       // unarrangeable below the grid. Move them into state.bento at the top;
@@ -11264,6 +11277,10 @@ main{padding-bottom:110px!important}
       if (save()) { try { localStorage.removeItem("habit-compare-bento-v1"); } catch (e) { /* ok */ } }
     }
     return b;
+  }
+  function bentoTileTitle(id, fallback) {
+    const t = bento().layout.titles && bento().layout.titles[id];
+    return t ? t : fallback;
   }
   function bentoHabits() { return state.habits.filter(function (h) { return !h.hidden; }); }
   function bentoMetric(h, v) {
@@ -11852,30 +11869,31 @@ main{padding-bottom:110px!important}
     const cards = [];
     // v177: Compare plots are ordinary Bento cards in the same grid/layout.
     (b.compareCards || []).forEach(function (cfg) {
-      const title = window.__compareTitle ? window.__compareTitle(state, cfg) : "Compare plot";
+      const autoTitle = window.__compareTitle ? window.__compareTitle(state, cfg) : "Compare plot";
+      const title = bentoTileTitle("cmp:" + cfg.id, autoTitle);
       cards.push({ id:"cmp:" + cfg.id, label:title, defW:2, defH:1, make:function () {
         const body = window.__compareChart ? window.__compareChart(state, cfg, true)
           : '<p class="bento-hint">Compare chart loading…</p>';
         return '<article class="bento-card cmp-card" data-card="cmp:' + escapeHtml(cfg.id) + '">' +
           '<div class="cmp-card-head"><h3 data-cmp-open-id="' + escapeHtml(cfg.id) +
-          '" title="Open in Compare">' + escapeHtml(title) + "</h3>" +
+          '" title="' + escapeHtml(autoTitle) + ' — tap to open in Compare">' + escapeHtml(title) + "</h3>" +
           '<button type="button" data-cmp-remove-id="' + escapeHtml(cfg.id) +
           '" aria-label="Remove compare card">×</button></div>' + body +
           bentoArrangeActs("cmp:" + cfg.id, 2, 1) + "</article>";
       }});
     });
     b.donuts.forEach(function (cfg) {
-      cards.push({ id:cfg.id, label:"Donut", defW:2, defH:1, make:function () { return bentoDonutCardHtml(cfg); } });
+      cards.push({ id:cfg.id, label:bentoTileTitle(cfg.id, "Donut"), defW:2, defH:1, make:function () { return bentoDonutCardHtml(cfg); } });
     });
-    cards.push({ id:"last7", label:"Last 7 days", defW:2, defH:1, make:function () { return bentoLast7CardHtml(parts); } });
+    cards.push({ id:"last7", label:bentoTileTitle("last7", "Last 7 days"), defW:2, defH:1, make:function () { return bentoLast7CardHtml(parts); } });
     (b.widgets || []).forEach(function (wid) {
       const def = BENTO_WIDGETS.filter(function (w) { return w.id === wid; })[0];
       if (!def) return;
-      cards.push({ id:"widget:" + wid, label:def.label, defW:def.defW, defH:1,
+      cards.push({ id:"widget:" + wid, label:bentoTileTitle("widget:" + wid, def.label), defW:def.defW, defH:1,
         make:function () { return widgetCardHtml(wid, parts); } });
     });
     b.plots.filter(function (p) { return p.pinned; }).forEach(function (p) {
-      cards.push({ id:"plot:" + p.id, label:p.name, defW:1, defH:1, make:function () {
+      cards.push({ id:"plot:" + p.id, label:bentoTileTitle("plot:" + p.id, p.name), defW:1, defH:1, make:function () {
         return '<article class="bento-card" data-card="plot:' + escapeHtml(p.id) + '">' +
           '<div class="bento-card-head"><span class="pin-ic">📌</span><h3>' + escapeHtml(p.name) + '</h3>' +
           '<button type="button" class="bento-expand-btn" data-bento-expand="plot:' + escapeHtml(p.id) + '" aria-label="Expand ' + escapeHtml(p.name) + '">⛶</button></div>' +
@@ -11883,7 +11901,7 @@ main{padding-bottom:110px!important}
       }});
     });
     bentoHabits().forEach(function (h) {
-      cards.push({ id:"habit:" + h.id, label:h.name, defW:1, defH:1, make:function () {
+      cards.push({ id:"habit:" + h.id, label:bentoTileTitle("habit:" + h.id, h.name), defW:1, defH:1, make:function () {
         const days = bentoDays(b.range);
         const vals = bentoSeries(h, days, "avg").filter(function (v) { return v != null; });
         const avg = vals.length ? vals.reduce(function (a, v) { return a + v; }, 0) / vals.length : 0;
@@ -11934,6 +11952,25 @@ main{padding-bottom:110px!important}
     }
     html += renderVersionFooterHtml();
     root.innerHTML = html;
+    // v180: every Bento tile gets a ✎ rename in its head; a custom name
+    // replaces the auto title (long Compare titles included). One-line
+    // heads keep neighbouring tiles aligned whatever the name length.
+    root.querySelectorAll(".bento-grid .bento-card[data-card]").forEach(function (card) {
+      const id = card.getAttribute("data-card");
+      const head = card.querySelector(".cmp-card-head,.bento-card-head");
+      const h3 = head && head.querySelector("h3");
+      if (!head || !h3) return;
+      const custom = b.layout.titles && b.layout.titles[id];
+      if (custom && id.indexOf("cmp:") !== 0) { h3.textContent = custom; h3.title = custom; }
+      else if (!h3.title) h3.title = h3.textContent;
+      const btn = document.createElement("button");
+      btn.type = "button"; btn.className = "bento-rename-btn";
+      btn.setAttribute("data-bento-rename", id);
+      btn.setAttribute("aria-label", "Rename tile");
+      btn.title = "Rename tile (empty = auto name)";
+      btn.textContent = "✎";
+      head.appendChild(btn);
+    });
     bindTodayPanel(root);
     bindBentoPanel(root);
     restorePanelScroll(root, keepScroll);
@@ -12462,13 +12499,46 @@ main{padding-bottom:110px!important}
           behavior: reduce ? "auto" : "smooth" });
       };
     });
+    root.querySelectorAll("[data-bento-rename]").forEach(function (btn) {
+      btn.onclick = function (e) {
+        e.stopPropagation();
+        const id = btn.getAttribute("data-bento-rename");
+        const head = btn.closest(".cmp-card-head,.bento-card-head");
+        const h3 = head && head.querySelector("h3");
+        if (!head || !h3 || head.querySelector(".bento-rename-input")) return;
+        const input = document.createElement("input");
+        input.type = "text"; input.className = "bento-rename-input";
+        input.maxLength = 60; input.value = h3.textContent;
+        input.setAttribute("aria-label", "Tile name");
+        h3.style.display = "none";
+        head.insertBefore(input, h3.nextSibling);
+        input.focus(); input.select();
+        let done = false;
+        const finish = function (commit) {
+          if (done) return; done = true;
+          if (commit) {
+            const b = bento(), v = input.value.trim().slice(0, 60);
+            if (v) b.layout.titles[id] = v; else delete b.layout.titles[id];
+            save(); renderBento();
+            toast(v ? "Tile renamed" : "Auto name restored");
+          } else renderBento();
+        };
+        input.onkeydown = function (ev) {
+          if (ev.key === "Enter") { ev.preventDefault(); finish(true); }
+          else if (ev.key === "Escape") { ev.preventDefault(); finish(false); }
+          ev.stopPropagation();
+        };
+        input.onblur = function () { finish(true); };
+        input.onclick = function (ev) { ev.stopPropagation(); };
+      };
+    });
     root.querySelectorAll("[data-cmp-remove-id]").forEach(function (btn) {
       btn.onclick = function () {
         const id = btn.getAttribute("data-cmp-remove-id"), b = bento(), key = "cmp:" + id;
         b.compareCards = (b.compareCards || []).filter(function (c) { return c.id !== id; });
         b.layout.order = b.layout.order.filter(function (x) { return x !== key; });
         b.layout.hidden = b.layout.hidden.filter(function (x) { return x !== key; });
-        delete b.layout.width[key]; delete b.layout.height[key];
+        delete b.layout.width[key]; delete b.layout.height[key]; if (b.layout.titles) delete b.layout.titles[key];
         save(); renderBento(); toast("Compare card removed");
       };
     });
@@ -12734,7 +12804,7 @@ main{padding-bottom:110px!important}
       };
     });
     root.querySelectorAll("[data-bento-reset]").forEach(function (btn) {
-      btn.onclick = function () { bento().layout = sanitizeBento(null).layout; save(); renderBento(); };
+      btn.onclick = function () { const keepTitles = bento().layout.titles || {}; bento().layout = sanitizeBento(null).layout; bento().layout.titles = keepTitles; save(); renderBento(); };
     });
     root.querySelectorAll("[data-bento-cog-toggle]").forEach(function (btn) {
       btn.onclick = function () { bentoCogOpen = !bentoCogOpen; paintBentoExpand(); };
@@ -16935,7 +17005,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js?v=179" defer></script>
+  <script src="../apps-backup.js?v=180" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>

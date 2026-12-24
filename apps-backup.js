@@ -313,7 +313,7 @@
   }
 
   function cleanBentoLayout(raw, defaultHidden) {
-    var out = { order: [], width: {}, height: {}, hidden: (defaultHidden || []).slice() };
+    var out = { order: [], width: {}, height: {}, hidden: (defaultHidden || []).slice(), titles: {} };
     raw = raw && typeof raw === "object" ? raw : {};
     (Array.isArray(raw.order) ? raw.order : []).forEach(function (id) {
       id = String(id || "").slice(0, 80);
@@ -332,6 +332,13 @@
         if (k === "width" ? (v === 1 || v === 2) : (v >= 1 && v <= 3)) out[k][String(id).slice(0, 80)] = v;
       });
     });
+    // v180: custom Bento tile names round-trip with the layout.
+    if (raw.titles && typeof raw.titles === "object") {
+      Object.keys(raw.titles).slice(0, 120).forEach(function (id) {
+        var t = String(raw.titles[id] || "").trim().slice(0, 60);
+        if (t) out.titles[String(id).slice(0, 80)] = t;
+      });
+    }
     return out;
   }
 

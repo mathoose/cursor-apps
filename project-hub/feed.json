@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Habit Journal v180: rename Bento tiles",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v180",
+   "summary": "Every Bento tile gets a ✎ rename in its head — tap, type a short name, Enter/blur saves (empty restores the auto name), so long Compare titles no longer break tile alignment; tile heads are one line with ellipsis. Custom names live in bento layout titles and round-trip export/import and the apps backup.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "habit-journal/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Guest Books v20: My holds + estimated wait labels",
    "project": "guest-books",
    "tags": [
