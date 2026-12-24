@@ -2,6 +2,26 @@
  "updated": "2026-12-24",
  "entries": [
   {
+    "date": "2026-12-24",
+    "title": "GridShelf Designer v6.6",
+    "project": "hive",
+    "tags": [
+      "app",
+      "hive",
+      "hive-report"
+    ],
+    "status": "report",
+    "summary": "GridShelf Designer is on the home screen, with the cabinet builder, 3D viewer, and STL export. Needs you: nothing. Footer: GridShelf v1 · Dec 24, 2026. PR #545.",
+    "link": "https://mathoose.github.io/cursor-apps/hive/",
+    "icon": "svg:hive",
+    "kind": "hive-report",
+    "changed": "GridShelf Designer is on the home screen, with the cabinet builder, 3D viewer, and STL export.",
+    "needsYou": "",
+    "footer": "GridShelf v1 · Dec 24, 2026",
+    "pr": 545,
+    "noteIds": []
+  },
+  {
    "date": "2026-12-24",
    "title": "Coffee & Drinks v67: Bento dates flow",
    "project": "coffee-drinks-map",

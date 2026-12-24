@@ -54,6 +54,7 @@
     "media-catch-up": "Media Catch Up",
     "printer-live": "Live Printers",
     "hive": "Hive",
+    "gridshelf": "GridShelf",
   };
 
   var PHOTO_DATABASES = [
@@ -3136,6 +3137,41 @@
         var notes = slice && Array.isArray(slice.notes) ? slice.notes.filter(function (n) { return n && !n.closed; }).length : 0;
         var archived = slice && Array.isArray(slice.archived) ? slice.archived.length : 0;
         return rooms + " rooms, " + notes + " open notes, " + archived + " archived";
+      },
+    },
+    "gridshelf": {
+      storageKey: "gridshelf_v6_saved",
+      legacyKeys: ["gridshelf_v6_exports"],
+      readSlice: function () {
+        var savedRaw = readKey("gridshelf_v6_saved");
+        var exportsRaw = readKey("gridshelf_v6_exports");
+        if (!savedRaw && !exportsRaw) return null;
+        try {
+          var saved = savedRaw ? JSON.parse(savedRaw) : [];
+          var exports = exportsRaw ? JSON.parse(exportsRaw) : [];
+          if (!Array.isArray(saved)) saved = [];
+          if (!Array.isArray(exports)) exports = [];
+          if (!saved.length && !exports.length) return null;
+          return { version: 1, saved: saved, exports: exports };
+        } catch (e) {
+          return null;
+        }
+      },
+      writeSlice: function (slice) {
+        if (!slice || typeof slice !== "object") return false;
+        var saved = Array.isArray(slice.saved) ? slice.saved : [];
+        var exports = Array.isArray(slice.exports) ? slice.exports : [];
+        var okSaved = writeKey("gridshelf_v6_saved", JSON.stringify(saved));
+        var okExports = writeKey("gridshelf_v6_exports", JSON.stringify(exports));
+        return okSaved && okExports;
+      },
+      isLegacy: function (obj) {
+        return !!(obj && obj.format !== FORMAT && (Array.isArray(obj.saved) || Array.isArray(obj.exports)));
+      },
+      summarize: function (slice) {
+        var saved = slice && Array.isArray(slice.saved) ? slice.saved.length : 0;
+        var exports = slice && Array.isArray(slice.exports) ? slice.exports.length : 0;
+        return saved + " saved cabinet" + (saved === 1 ? "" : "s") + ", " + exports + " export" + (exports === 1 ? "" : "s");
       },
     },
   };

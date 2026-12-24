@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-label="GridShelf Designer">
+  <rect width="180" height="180" rx="36" fill="#1d2330"/>
+  <rect x="28" y="34" width="124" height="18" rx="3" fill="#2b6cb0"/>
+  <rect x="28" y="78" width="124" height="18" rx="3" fill="#3b82c4"/>
+  <rect x="28" y="122" width="124" height="18" rx="3" fill="#2b6cb0"/>
+  <rect x="40" y="52" width="10" height="26" rx="2" fill="#e8851d"/>
+  <rect x="130" y="52" width="10" height="26" rx="2" fill="#e8851d"/>
+  <rect x="40" y="96" width="10" height="26" rx="2" fill="#e8851d"/>
+  <rect x="130" y="96" width="10" height="26" rx="2" fill="#e8851d"/>
+  <circle cx="52" cy="43" r="3.2" fill="#dbeafe"/>
+  <circle cx="72" cy="43" r="3.2" fill="#dbeafe"/>
+  <circle cx="92" cy="43" r="3.2" fill="#dbeafe"/>
+  <circle cx="112" cy="43" r="3.2" fill="#dbeafe"/>
+  <circle cx="132" cy="43" r="3.2" fill="#dbeafe"/>
+  <circle cx="52" cy="87" r="3.2" fill="#dbeafe"/>
+  <circle cx="72" cy="87" r="3.2" fill="#dbeafe"/>
+  <circle cx="92" cy="87" r="3.2" fill="#dbeafe"/>
+  <circle cx="112" cy="87" r="3.2" fill="#dbeafe"/>
+  <circle cx="132" cy="87" r="3.2" fill="#dbeafe"/>
+  <circle cx="52" cy="131" r="3.2" fill="#dbeafe"/>
+  <circle cx="72" cy="131" r="3.2" fill="#dbeafe"/>
+  <circle cx="92" cy="131" r="3.2" fill="#dbeafe"/>
+  <circle cx="112" cy="131" r="3.2" fill="#dbeafe"/>
+  <circle cx="132" cy="131" r="3.2" fill="#dbeafe"/>
+</svg>
