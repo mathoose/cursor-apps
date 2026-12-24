@@ -1075,6 +1075,17 @@
       render();
     });
   }
+  if (window.StylePreviewLayouts && document.getElementById("previewLayoutPicker")) {
+    StylePreviewLayouts.mount({
+      getLayout: function () { return state.previewLayout || "current"; },
+      setLayout: function (id) {
+        state.previewLayout = window.StylePreviewLayouts.ids[id] ? id : "current";
+        state.updatedAt = new Date().toISOString();
+        persist();
+      },
+      rerender: function () { render(); }
+    });
+  }
   if (window.StyleLayouts && document.getElementById("layoutStage")) {
     StyleLayouts.mount({
       skin: document.getElementById("layoutSkin"),
@@ -1843,6 +1854,7 @@
       "gridlines " + current.gridlines + " · axis " + current.axisLabels + " · legend " + current.legendPos + "\n" +
       ((state.layoutFavs && state.layoutFavs.length) ? "layout-favorites " + state.layoutFavs.join(", ") + "\n" : "") +
       ((state.layoutViewFavs && state.layoutViewFavs.length) ? "liked-layouts " + state.layoutViewFavs.join(", ") + "\n" : "") +
+      "preview-layout " + (state.previewLayout || "current") + "\n" +
       "picture " + current.picture + "\n" +
       "type " + current.type + "\n" +
       (theme && current.type === theme.look.type ? "face " + theme.face + "\n" : "") +
@@ -2276,6 +2288,7 @@
     renderRevisions();
     paintMockPlots();
     if (window.StyleLayouts && document.getElementById("layoutStage")) StyleLayouts.refresh();
+    if (window.StylePreviewLayouts && document.getElementById("previewLayoutPicker")) StylePreviewLayouts.refresh();
   }
 
   function applyLook(look) {
@@ -2580,6 +2593,7 @@
         layoutViewFavs: state.layoutViewFavs,
         layoutView: state.layoutView,
         layoutData: state.layoutData === "bench" ? "bench" : "habits",
+        previewLayout: state.previewLayout || "current",
         themesSeeded: state.themesSeeded === true
       }));
     } catch (e) { /* private mode can refuse storage */ }
@@ -2597,6 +2611,7 @@
       layoutViewFavs: [],
       layoutView: "scroll",
       layoutData: "habits",
+      previewLayout: "current",
       themesSeeded: false
     };
     try {
@@ -2721,6 +2736,10 @@
         var id = data.layoutView === "split" ? "thin" : data.layoutView;
         if (data.layoutView === "split") droppedSplit = true;
         return window.StyleLayouts && StyleLayouts.views[id] ? id : "scroll";
+      })(),
+      previewLayout: (function () {
+        var id = data.previewLayout;
+        return window.StylePreviewLayouts && StylePreviewLayouts.ids[id] ? id : "current";
       })()
     };
   }
@@ -2839,9 +2858,27 @@
       if (out) out.textContent = state.current[s[0]] + s[3];
     });
   }
+  function applyRefStarter(id, layout, colors, type) {
+    state.current = cloneBase();
+    state.current.starter = id;
+    state.current.colors = Object.assign({}, colors);
+    if (type) state.current.type = type;
+    state.previewLayout = layout;
+  }
   function starterList() {
     var list = [{ id: "habits2", label: "Habits 2.0", font: FONTS.system, colors: HABITS2_COLORS,
-      apply: function () { state.current = cloneBase(); } }];
+      apply: function () { state.current = cloneBase(); state.previewLayout = "current"; } }];
+    [
+      ["ref:eloyb", "eloyb", "eloyb", { paper: "#101010", surface: "#1a1a1a", ink: "#f3f3f3", muted: "#b0b0b0", accent: "#e8ff47", chart: "#e8ff47" }, "system"],
+      ["ref:refero", "Refero", "refero", { paper: "#121212", surface: "#1c1c1c", ink: "#f5f5f5", muted: "#a3a3a3", accent: "#7dd3fc", chart: "#7dd3fc" }, "system"],
+      ["ref:mobbin", "Mobbin", "mobbin", { paper: "#f5f5f7", surface: "#ffffff", ink: "#111111", muted: "#6e6e73", accent: "#007aff", chart: "#34c759" }, "system"],
+      ["ref:awwwards", "Awwwards", "awwwards", { paper: "#ffffff", surface: "#ffffff", ink: "#111111", muted: "#5c5c5c", accent: "#111111", chart: "#111111" }, "serif"],
+      ["ref:cosmos", "Cosmos", "cosmos", { paper: "#f7f7f5", surface: "#ffffff", ink: "#161616", muted: "#6b6b6b", accent: "#161616", chart: "#161616" }, "system"],
+      ["ref:fps", "60fps", "fps", { paper: "#f4f7fb", surface: "#ffffff", ink: "#0f172a", muted: "#64748b", accent: "#2563eb", chart: "#2563eb" }, "system"]
+    ].forEach(function (row) {
+      list.push({ id: row[0], label: row[1], font: FONTS[row[4]] || FONTS.system, colors: row[3],
+        apply: function () { applyRefStarter(row[0], row[2], row[3], row[4]); } });
+    });
     Object.keys(GUIDES).forEach(function (id) {
       var g = GUIDES[id];
       list.push({ id: "guide:" + id, label: g.label, font: FONTS[g.look.type],
