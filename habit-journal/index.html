@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v180 -->
+  <!-- build: habit-journal-v181 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4937,7 +4937,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v180 · Dec 24, 2026";
+  let habitJournalVersionText = "v181 · Dec 24, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -11387,8 +11387,14 @@ main{padding-bottom:110px!important}
       usedColors.push(color);
       return { habit:h, vals:vals, raw:vals.slice(), color:color };
     });
+    // v181: counter + yes/no line chart — yes/no shades the background
+    // on yes days instead of drawing a 0-1 line, so the counter trend reads.
+    const mixedYesNo = draw === "line" && series.some(function (sr) { return sr.habit.type === "yesno"; }) &&
+      series.some(function (sr) { return sr.habit.type !== "yesno"; });
+    series.forEach(function (sr) { sr.shadeYes = mixedYesNo && sr.habit.type === "yesno"; });
     const scalePct = plot.agg !== "pct" && (st.scale === "pct" || (st.scale === "auto" && series.length > 1));
     if (scalePct) series.forEach(function (sr) {
+      if (sr.shadeYes) return; // raw 0/1 kept for shading + scrub readout
       let mx = 0; sr.vals.forEach(function (v) { if (v > mx) mx = v; });
       sr.vals = sr.vals.map(function (v) { return v == null || !mx ? v : v / mx * 100; });
     });
@@ -11419,7 +11425,8 @@ main{padding-bottom:110px!important}
     let peak = 0;
     if (stacked) for (let i = 0; i < days.length; i++) {
       let t = 0; shown.forEach(function (s) { t += s.vals[i] || 0; }); if (t > peak) peak = t;
-    } else shown.forEach(function (s) { s.vals.forEach(function (v) { if (v > peak) peak = v; }); });
+    } else shown.forEach(function (s) { if (s.shadeYes && shown.some(function (x) { return !x.shadeYes; })) return;
+      s.vals.forEach(function (v) { if (v > peak) peak = v; }); });
     const sty = plot.style || {};
     const yLo = sty.yMin != null && isFinite(sty.yMin) ? sty.yMin : 0;
     let yMax = sty.yMax != null && isFinite(sty.yMax) && sty.yMax > yLo ? sty.yMax
@@ -11438,6 +11445,25 @@ main{padding-bottom:110px!important}
       return d;
     };
     let svg = '<svg class="bento-chart chart-' + chartType + '" data-chart="' + chartType + '" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="' + (mini ? "none" : "xMidYMid meet") + '" role="img">';
+    // v181 yes-day background bands (consecutive yes days merge into one run)
+    if (shown.some(function (s) { return !s.shadeYes; })) shown.forEach(function (s) {
+      if (!s.shadeYes) return;
+      const bw = plotW / Math.max(1, days.length);
+      let runStart = -1;
+      const flush = function (endI) {
+        if (runStart < 0) return;
+        const x1 = Math.max(padL, xLine(runStart) - bw / 2), x2 = Math.min(W - padR, xLine(endI) + bw / 2);
+        svg += '<rect class="yes-day-shade" data-habit="' + escapeHtml(s.habit.id) + '" x="' + x1.toFixed(1) +
+          '" y="' + padT + '" width="' + Math.max(1, x2 - x1).toFixed(1) + '" height="' + plotH +
+          '" fill="' + s.color + '" opacity="0.16"><title>' + escapeHtml(s.habit.name) + ' — yes</title></rect>';
+        runStart = -1;
+      };
+      s.raw.forEach(function (v, i) {
+        if (v != null && v >= 1) { if (runStart < 0) runStart = i; }
+        else flush(i - 1);
+      });
+      flush(days.length - 1);
+    });
     (mini ? [0.5, 1] : [0, 0.25, 0.5, 0.75, 1]).forEach(function (f) {
       const v = yLo + (yMax - yLo) * f, y = yPos(v);
       if (sty.gridlines !== false)
@@ -11491,6 +11517,7 @@ main{padding-bottom:110px!important}
         });
       } else {
         shown.forEach(function (s) {
+          if (s.shadeYes && shown.some(function (x) { return !x.shadeYes; })) return; // v181 shading, no 0-1 line
           if (draw === "area") {
             const areaOp = sty.areaOpacity == null ? 0.38 : Math.max(0.15, sty.areaOpacity);
             let d = path(s.vals);
@@ -11506,6 +11533,7 @@ main{padding-bottom:110px!important}
     wins.forEach(function (win) {
       const cum = days.map(function () { return 0; });
       shown.forEach(function (s) {
+        if (s.shadeYes && shown.some(function (x) { return !x.shadeYes; })) return; // v181
         const m = s.ma.filter(function (x) { return x.win === win; })[0]; if (!m) return;
         const vals = m.vals.map(function (v, i) {
           if (stacked) { cum[i] += v || 0; return v == null ? null : cum[i]; }
@@ -11521,7 +11549,8 @@ main{padding-bottom:110px!important}
       const h = sr.habit;
       return '<button type="button" class="bento-legend-btn' + (st.isolate && st.isolate !== h.id ? " is-dim" : "") +
         '" data-bento-isolate="' + escapeHtml(h.id) + '" data-plot="' + escapeHtml(plot.id || "draft") + '">' +
-        '<i style="background:' + sr.color + '"></i>' + escapeHtml(h.name) + "</button>";
+        '<i style="background:' + sr.color + '"></i>' + escapeHtml(h.name) +
+        (sr.shadeYes ? ' ▦ yes days' : "") + "</button>";
     }).join("") + "</div>";
     if (mini) return '<div class="bento-mini-wrap">' + svg + "</div>" + (sty.legend === false ? "" : legend);
     const scrub = { padL:padL, plotW:plotW, W:W, bar:draw === "bar",
@@ -17005,7 +17034,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js?v=180" defer></script>
+  <script src="../apps-backup.js?v=181" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>
@@ -17082,7 +17111,11 @@ main{padding-bottom:110px!important}
   if(!sel.length)return '<p style="opacity:.7;font-size:.8rem">Tap habits to compare.</p>';
   var S=sel.map(function(id){var raw=ds.map(function(d){var v=state.cells[id+"-"+d];return typeof v==="number"?v:null});
    var max=Math.max.apply(null,raw.map(function(v){return v||0}).concat([1]));var pct=(cfg.scale||{})[id]==="pct";
-   return{raw:raw,max:max,pct:pct,vals:raw.map(function(v){return v==null?null:(pct?v/max*100:v)})}});
+   var hb=habits.find(function(x){return x.id===id});
+   return{raw:raw,max:max,pct:pct,yesno:!!(hb&&hb.type==="yesno"),vals:raw.map(function(v){return v==null?null:(pct?v/max*100:v)})}});
+  // v181: counter + yes/no Lines — shade yes days, no 0-1 line
+  var shadeYesNo=cfg.mode==="lines"&&S.some(function(sr){return sr.yesno})&&S.some(function(sr){return !sr.yesno});
+  S.forEach(function(sr){sr.shadeYes=shadeYesNo&&sr.yesno});
   if(cfg.mode==="scatter"){
    if(sel.length<2)return '<p style="opacity:.7;font-size:.8rem">Pick 2 habits for scatter (first = X, second = Y).</p>';
    var pts=[];ds.forEach(function(d,i){if(S[0].raw[i]!=null&&S[1].raw[i]!=null)pts.push({d:d,x:S[0].vals[i],y:S[1].vals[i],xr:S[0].raw[i],yr:S[1].raw[i]})});
@@ -17094,11 +17127,14 @@ main{padding-bottom:110px!important}
    return s+'<p style="font-size:.72rem;opacity:.75;margin:2px 0">'+pts.length+' days both logged'+(sel.length>2?' · scatter uses first two picked':'')+(compact?'':' <button data-cmp-swap>⇄ Swap X/Y</button>')+'</p>';
   }
   var maxY=0;
-  ds.forEach(function(d,i){var tot=0;S.forEach(function(sr){var v=sr.vals[i]||0;if(cfg.mode.indexOf("stack")===0)tot+=v;else maxY=Math.max(maxY,v)});if(cfg.mode.indexOf("stack")===0)maxY=Math.max(maxY,tot)});
+  ds.forEach(function(d,i){var tot=0;S.forEach(function(sr){if(sr.shadeYes)return;var v=sr.vals[i]||0;if(cfg.mode.indexOf("stack")===0)tot+=v;else maxY=Math.max(maxY,v)});if(cfg.mode.indexOf("stack")===0)maxY=Math.max(maxY,tot)});
   maxY=maxY||1;
   var s2='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img">';
   for(var g2=0;g2<=4;g2++){var y2=T+ph-g2/4*ph;s2+='<line x1="'+L+'" y1="'+y2+'" x2="'+(W-R)+'" y2="'+y2+'" stroke="#ffffff22"/><text x="'+(L-4)+'" y="'+(y2+3)+'" fill="#aaa" font-size="10" text-anchor="end">'+Math.round(maxY*g2/4)+'</text>'}
   var step=pw/ds.length;
+  if(shadeYesNo)S.forEach(function(sr,j){if(!sr.shadeYes)return;var run=-1;
+   var flush=function(endI){if(run<0)return;s2+='<rect class="yes-day-shade" x="'+(L+run*step)+'" y="'+T+'" width="'+Math.max(1,(endI-run+1)*step)+'" height="'+ph+'" fill="'+COLORS[j%10]+'" opacity="0.16"><title>'+esc(name(sel[j]))+' — yes</title></rect>';run=-1};
+   sr.raw.forEach(function(v,i){if(v!=null&&v>=1){if(run<0)run=i}else flush(i-1)});flush(ds.length-1)});
   if(cfg.mode==="bars"||cfg.mode==="stackbars"){
    ds.forEach(function(d,i){var base=0;S.forEach(function(sr,j){var v=sr.vals[i]||0,h=v/maxY*ph;
     if(cfg.mode==="stackbars"){s2+='<rect style="animation-delay:'+Math.min(90,i*1.2)+'ms" x="'+(L+i*step)+'" y="'+(T+ph-base-h)+'" width="'+Math.max(1,step-0.5)+'" height="'+h+'" fill="'+COLORS[j%10]+'"><title>'+d+' '+esc(name(sel[j]))+' '+(sr.raw[i]==null?"—":sr.raw[i])+'</title></rect>';base+=h}
@@ -17106,6 +17142,7 @@ main{padding-bottom:110px!important}
   }else{
    var cum=ds.map(function(){return 0});
    S.forEach(function(sr,j){
+    if(sr.shadeYes)return; // v181 shading instead of 0-1 line
     var top=ds.map(function(d,i){return cum[i]+(sr.vals[i]||0)}),bot=cum.slice();
     if(cfg.mode==="stackarea"){
      var path="M"+ds.map(function(d,i){return (L+i*step)+","+(T+ph-top[i]/maxY*ph)}).join(" L")+" L"+ds.map(function(d,i){return (L+(ds.length-1-i)*step)+","+(T+ph-bot[ds.length-1-i]/maxY*ph)}).join(" L")+" Z";
@@ -17117,7 +17154,8 @@ main{padding-bottom:110px!important}
    });
   }
   [0,Math.floor(ds.length/2),ds.length-1].forEach(function(i){s2+='<text x="'+(L+i*step)+'" y="'+(H-B+14)+'" fill="#aaa" font-size="10" text-anchor="middle">'+ds[i].slice(5)+'</text>'});
-  return s2+'</svg>';
+  var shadeNote=shadeYesNo&&!compact?'<p style="font-size:.72rem;opacity:.75;margin:2px 0">▦ shaded background = yes days ('+sel.filter(function(id,j){return S[j].shadeYes}).map(name).map(esc).join(", ")+')</p>':"";
+  return s2+'</svg>'+shadeNote;
  }
  function title(state,cfg){
   var habits=state.habits||[];

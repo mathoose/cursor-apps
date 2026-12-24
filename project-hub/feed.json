@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Habit Journal v181: yes-day shading on mixed line charts",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v181",
+   "summary": "Counter + yes/no line charts (Bento plots and Compare Lines) shade the background on yes days in the yes/no habit's color instead of drawing a 0-1 line; counter scale, peak and moving averages ignore the yes/no series, legend reads ▦ yes days. A lone yes/no chart keeps its line.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "habit-journal/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Habit Journal v180: rename Bento tiles",
    "project": "habit-journal",
    "tags": [
