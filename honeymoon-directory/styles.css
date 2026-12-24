@@ -34,3 +34,15 @@ textarea{width:100%;min-height:74px;border-radius:12px;border:1px solid #c9bda6;
 
 .tag-airbnb{background:#ff385c}
 .price{text-align:right}.price small{display:block;font-size:10px;color:#667;font-weight:700;white-space:nowrap}
+
+/* v13 reviewer: dark teal + cream card, seen-once summary pill */
+.ver{font-size:12px;font-weight:800;background:#0f766e;color:#fff;border-radius:999px;padding:2px 8px;vertical-align:middle}
+#slider{background:#0f2a2e;border-radius:20px;padding:14px 12px 96px;margin-top:10px;color:#fff}
+#slider .ghost{background:#fff8ec;color:#17323a;border-color:#fff8ec}
+.review-summary{display:inline-block;background:#fff8ec;color:#0f2a2e;font-weight:800;border-radius:999px;padding:8px 14px;margin:10px 0 4px;font-size:14px}
+.review-note{color:#cfe3e0;font-size:13px;margin:4px 2px 10px}
+.cardbox{background:#fff8ec;color:#17323a;border-radius:22px;padding:18px}
+.cardbox h2{font-family:Georgia,'Times New Roman',serif;font-size:30px;line-height:1.1}
+.actions button:disabled{opacity:.75;cursor:default}
+@media(min-width:900px){main,#slider{max-width:980px}.cardbox{padding:26px}.cardbox h2{font-size:38px}#cardMap{height:340px}}
+@media(max-width:390px){.review-bar{gap:7px;padding:10px}.review-bar button{padding:13px 12px}.cardbox h2{font-size:26px}}

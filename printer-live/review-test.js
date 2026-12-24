@@ -68,16 +68,23 @@ const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(__dirname, "styles.css"), "utf8");
 const tabs = fs.readFileSync(path.join(__dirname, "tabs.js"), "utf8");
 assert.ok(html.includes('data-tab="review"') && html.includes('id="panel-review"'));
-assert.ok(html.includes("printer-live-v43") && html.includes("review.js?v=43") && !html.includes("?v=42"));
-assert.ok(html.includes("0 / 312 reviewed") && html.includes('data-rv-filter="unknown"'));
+assert.ok(html.includes("printer-live-v44") && html.includes("review.js?v=44") && !html.includes("?v=43"));
+assert.ok(html.includes("312 left to review · 0 reviewed") && html.includes('data-rv-filter="unknown"'));
 assert.ok(tabs.includes('"review"') && tabs.includes("PrinterReviewTab"));
-assert.ok(css.includes(".rv-prevnext{position:fixed") && css.includes("padding:5px 8px 132px"),
-  "Prev/Next fixed above nav, content clearance");
+assert.ok(css.includes(".rv-prevnext{position:fixed") && css.includes(".rv-scroll{padding:10px 10px 150px"),
+  "Prev/Next fixed above nav, content clearance so actions are never covered");
 assert.ok(css.includes("@media(min-width:900px)") && css.includes(".rv-card{display:grid"),
   "desktop two-column card");
-assert.ok(!/\.rv-[^{]*\{[^}]*border-radius:(9|999)/.test(css), "no round bubbles in review CSS");
+/* v44 Honeymoon style: summary + filter pills are intentionally pill-shaped */
+assert.ok(css.includes(".rv-summary{") && css.includes("#panel-review{background:#0f2a2e"), "dark teal + summary pill");
+assert.ok(css.includes('.rv-filters button[aria-pressed="true"]{background:#0f766e'), "selected filter teal filled");
+assert.ok(css.includes(".rv-card{background:#fff8ec") && css.includes("border-radius:22px"), "large cream rounded card");
+assert.ok(css.includes("font-family:Georgia") && css.includes(".rv-eyebrow{"), "serif title + category eyebrow");
+assert.ok(css.includes(".rv-prevnext .rv-next{flex:1;background:#e11d78"), "big Next card button");
+assert.ok(css.includes("@media(max-width:390px)") && css.includes("@media(max-width:320px)"), "320/390 phone widths");
+assert.ok(css.includes('grid-template-areas:"main media" "foot media"'), "desktop 1280 two-column card");
 const versions = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "versions.json"), "utf8"));
-assert.ok(versions.apps["printer-live"].startsWith("43"), "versions.json printer-live 43");
+assert.ok(versions.apps["printer-live"].startsWith("44"), "versions.json printer-live 44");
 const backup = fs.readFileSync(path.join(__dirname, "..", "apps-backup.js"), "utf8");
 assert.ok(backup.includes('readKey("printer-live-review-v1")') &&
           backup.includes('writeKey("printer-live-review-v1"'),
@@ -126,3 +133,15 @@ const reviewJs = fs.readFileSync(path.join(__dirname, "review.js"), "utf8");
 assert.ok(reviewJs.includes("history = []") && reviewJs.includes("markSeen"), "session Prev + seen marking wired");
 
 console.log("review-test: all assertions passed (312 cards, embed, shuffle/no-repeat deck, filters, decisions, queue job, rank, export round-trip)");
+
+/* v44 card order + counter + actions wiring (static, logic above covers deck) */
+const rv = reviewJs;
+assert.ok(rv.indexOf("rv-eyebrow") < rv.indexOf("rv-media") &&
+          rv.indexOf("rv-media") < rv.indexOf("rv-actions"), "eyebrow/title, media, then actions");
+assert.ok(rv.includes('" of "') && rv.includes('" left"') && rv.includes("Next card"), "x of N left counter + Next card");
+assert.ok(rv.includes('data-rv-act="want"') && rv.includes('data-rv-act="skip"') &&
+          rv.includes("data-rv-queue") && rv.includes('id="rv-note"'), "Want/Skip/Queue/Note kept");
+assert.ok(html.includes('class="rv-summary"') && html.includes("v44") &&
+          html.includes('id="rv-export" data-export-days'), "summary pill, visible version, Export bubble hook");
+assert.ok(html.includes('data-tab="review"') && html.includes("apps-home-back"), "back + tab reachable");
+console.log("printer v44 style assertions passed");

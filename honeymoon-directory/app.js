@@ -4,13 +4,28 @@ var KEY="honeymoon-directory-v1", cards=window.HONEYMOON_CARDS||[];
 var CATS={site:["Sites & architecture","#b8860b"],sintra:["Sintra sights","#7c3aed"],coffee:["Coffee & cafés","#c2410c"],food:["Restaurants & drinks","#15803d"],trip:["Day trips","#2563eb"],stay:["Stays","#0f766e"]};
 function catOf(c){return c.kind==="hotel"?"stay":c.category}
 var state={notes:{},favorites:["place-pena-palace","place-quinta-da-regaleira"],reviewed:[]};
-try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object")state=Object.assign(state,saved);}catch(e){}
+try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object"&&!Array.isArray(saved))state=Object.assign(state,saved);}catch(e){}
+if(!state.notes||typeof state.notes!=="object"||Array.isArray(state.notes))state.notes={};
+if(!Array.isArray(state.favorites))state.favorites=[];
+if(!Array.isArray(state.reviewed))state.reviewed=[];
+state.favorites=state.favorites.filter(function(id,i){return typeof id==="string"&&state.favorites.indexOf(id)===i});
+state.reviewed=state.reviewed.filter(function(id,i){return typeof id==="string"&&state.reviewed.indexOf(id)===i});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
 function $(id){return document.getElementById(id)} function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function hasTag(c,t){return (c.tags||[]).indexOf(t)>=0}
 function tagHtml(c){return (hasTag(c,"rooftop")?' <span class="tag">Rooftop</span>':"")+(hasTag(c,"airbnb")?' <span class="tag tag-airbnb">Airbnb</span>':"")}
 function addrHtml(c){return c.address?'<p class="addr">'+esc(c.address)+"</p>":""}
 function isFav(id){return state.favorites.indexOf(id)>=0} function isRev(id){return state.reviewed.indexOf(id)>=0}
+function favRank(id){var i=state.favorites.indexOf(id);return i>=0?i+1:0}
+function extraRank(id){var r=state.ranks||state.favRank||state.rank;if(!r)return 0;if(Array.isArray(r)){var i=r.indexOf(id);return i>=0?i+1:0}return r[id]!=null&&r[id]!==""?r[id]:0}
+/* Seen once: reviewed OR favorited OR ranked all count as seen, so a
+   favorite like Pena Palace (♥ #1) never reappears in To review.
+   Un-favoriting/un-ranking a card that was never explicitly reviewed
+   lets it return to the queue; explicit reviewed marks stay until reset. */
+function isSeen(id){return isRev(id)||isFav(id)||!!extraRank(id)}
+function seenCount(){return cards.filter(function(c){return isSeen(c.id)}).length}
+function leftCount(){return cards.length-seenCount()}
+function reviewSummaryText(){return leftCount()+" left to review · "+seenCount()+" seen (reviewed, favorited or ranked — each place shows once)"}
 function toggleFav(id){var i=state.favorites.indexOf(id);if(i>=0)state.favorites.splice(i,1);else state.favorites.push(id);save();renderAll();}
 var active={site:1,sintra:1,coffee:1,food:1,trip:1,stay:1}, rooftopOnly=0, airbnbOnly=0, query="";
 var map=L.map("map").setView([38.7223,-9.1393],12);
@@ -47,7 +62,7 @@ function renderList(){
  Object.keys(CATS).forEach(function(k){
   var rows=cards.map(function(c,i){return{c:c,i:i}}).filter(function(x){return catOf(x.c)===k&&visible(x.c)});
   if(!rows.length)return; html+='<section class="group"><h2 style="color:'+CATS[k][1]+'">'+CATS[k][0]+" · "+rows.length+"</h2>";
-  rows.forEach(function(x){var c=x.c;html+='<div class="row"><button class="row-main" data-id="'+c.id+'"><span class="num" style="--c:'+CATS[k][1]+'">'+(x.i+1)+'</span><span class="grow"><strong>'+esc(c.name)+"</strong>"+tagHtml(c)+"<small>"+esc(c.categoryLabel)+(isRev(c.id)?" · reviewed":"")+'</small></span>'+(price(c)?'<span class="price">'+price(c)+(c.hotel&&c.hotel.segment?'<small>'+esc(c.hotel.segment)+"</small>":"")+"</span>":"")+(isFav(c.id)?'<span class="fav">♥</span>':"")+"</button>"+reelLinks(c)+"</div>"});
+  rows.forEach(function(x){var c=x.c;html+='<div class="row"><button class="row-main" data-id="'+c.id+'"><span class="num" style="--c:'+CATS[k][1]+'">'+(x.i+1)+'</span><span class="grow"><strong>'+esc(c.name)+"</strong>"+tagHtml(c)+"<small>"+esc(c.categoryLabel)+(isFav(c.id)?" · ♥ #"+favRank(c.id)+" · seen":isRev(c.id)?" · reviewed · seen":extraRank(c.id)?" · ranked · seen":"")+'</small></span>'+(price(c)?'<span class="price">'+price(c)+(c.hotel&&c.hotel.segment?'<small>'+esc(c.hotel.segment)+"</small>":"")+"</span>":"")+(isFav(c.id)?'<span class="fav">♥</span>':"")+"</button>"+reelLinks(c)+"</div>"});
   html+="</section>";
  });
  $("list").innerHTML=html||"<p>No matches.</p>";
@@ -55,8 +70,8 @@ function renderList(){
  var c=byId(b.dataset.id);
  if(selectedId===c.id)showDetail(c);else highlightPin(c);
 }});
- var left=cards.filter(function(c){return !isRev(c.id)}).length;
- $("reviewCount").textContent="· "+left+" to review";
+ $("reviewCount").textContent="· "+leftCount()+" to review";
+ var sum=$("reviewSummary");if(sum)sum.textContent=reviewSummaryText();
 }
 function byId(id){return cards.filter(function(c){return c.id===id})[0]}
 function reelLinks(c){return (c.reels||[]).map(function(r){return '<a class="ig" target="_blank" rel="noopener" href="'+esc(r.url)+'" title="'+esc(r.title||"Instagram reel")+'">◎</a>'}).join(" ")}
@@ -70,7 +85,7 @@ function hotelHtml(c){if(c.kind!=="hotel"||!c.hotel)return"";var h=c.hotel;
 function detailActions(c){
  return '<div class="actions"><button class="pink" data-act="fav">'+(isFav(c.id)?"♥ Favorited":"♡ Favorite")+'</button>'+
  '<button data-act="review">Review this card</button>'+
- '<button class="plain" data-act="rev">'+(isRev(c.id)?"Reviewed ✓ (undo)":"Mark reviewed")+"</button>"+
+ '<button class="plain" data-act="rev"'+((isFav(c.id)&&!isRev(c.id))?' disabled title="Favorited places count as seen"':'')+'>'+(isRev(c.id)?"Reviewed ✓ (undo)":isFav(c.id)?"Seen via ♥ #"+favRank(c.id):"Mark reviewed")+"</button>"+
  (c.kind==="hotel"&&c.hotel&&c.hotel.expedia?'<a target="_blank" rel="noopener" href="'+esc(c.hotel.expedia)+'">Reserve on Expedia</a>':"")+
  (c.kind==="hotel"&&c.hotel&&c.hotel.airbnb?'<a target="_blank" rel="noopener" href="'+esc(c.hotel.airbnb)+'">Reserve on Airbnb</a>':"")+
  '<a class="plain" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+c.lat+","+c.lng+'">Google Maps</a></div>';
@@ -93,19 +108,23 @@ function showDetail(c){
  wireActions(d,c,function(){showDetail(c);renderList();renderRanking()});
 }
 function toggleReviewed(id){var i=state.reviewed.indexOf(id);if(i>=0)state.reviewed.splice(i,1);else state.reviewed.push(id);save();renderList();}
-/* Slider: reviewed cards never show again */
-var queue=[],pos=0,cardMap=null;
+/* Slider: seen cards (reviewed, favorited or ranked) never show again.
+   Tapping "Review this card" on an already-seen card is an explicit
+   one-card look; it does not un-favorite/un-review it or requeue it. */
+var queue=[],pos=0,cardMap=null,explicitCard=false;
+function unseenQueue(){return cards.filter(function(c){return !isSeen(c.id)})}
 function openSlider(startId){
- queue=cards.filter(function(c){return !isRev(c.id)});
- if(startId&&isRev(startId)){toggleReviewed(startId);queue=cards.filter(function(c){return !isRev(c.id)});}
- pos=0; if(startId){var i=queue.map(function(c){return c.id}).indexOf(startId);if(i>=0)pos=i;}
+ explicitCard=!!(startId&&isSeen(startId));
+ queue=explicitCard?[byId(startId)].filter(Boolean):unseenQueue();
+ pos=0; if(startId&&!explicitCard){var i=queue.map(function(c){return c.id}).indexOf(startId);if(i>=0)pos=i;}
  $("directoryView").hidden=true;$("rankingView").hidden=true;$("slider").hidden=false;$("detail").hidden=true;
  window.scrollTo(0,0);renderCard();
 }
 function closeSlider(){$("slider").hidden=true;$("directoryView").hidden=false;setTimeout(function(){map.invalidateSize()},50);renderAll();}
 function renderCard(){
  var box=$("card");
- if(!queue.length){box.innerHTML='<div class="cardbox"><h2>All reviewed 🎉</h2><p>Every card has been reviewed. Reviewed places stay in the directory and ranking.</p><button class="ghost" id="reset2">Reset reviewed cards</button></div>';
+ var sum=$("reviewSummary");if(sum)sum.textContent=reviewSummaryText();
+ if(!queue.length){box.innerHTML='<div class="cardbox"><h2>All seen</h2><p>'+esc(reviewSummaryText())+'. Favorited/ranked places count as seen and stay in the directory and ranking. Reset only clears explicit reviewed marks — favorites stay seen until un-favorited.</p><button class="ghost" id="reset2">Reset reviewed cards</button></div>';
   $("counter").textContent="0 left";$("prevBtn").disabled=true;$("nextBtn").disabled=true;
   var r=$("reset2");if(r)r.onclick=resetReviewed;return;}
  if(pos>=queue.length)pos=queue.length-1; if(pos<0)pos=0;
@@ -122,11 +141,13 @@ function renderCard(){
  L.marker([c.lat,c.lng],{title:c.name+(c.approx?" · approx location":"")}).addTo(cardMap);
  box.querySelector("#cardNote").oninput=function(e){state.notes[c.id]=e.target.value;save()};
  wireActions(box,c,function(){
-   if(isRev(c.id)){queue=cards.filter(function(x){return !isRev(x.id)});renderCard();renderList();}
+   /* Favoriting/ranking (or marking reviewed) during review removes the
+      card from the queue; the next unseen card slides into this slot. */
+   if(!explicitCard&&isSeen(c.id)){queue=unseenQueue();renderCard();renderList();}
    else renderCard();
  });
 }
-function resetReviewed(){state.reviewed=[];save();queue=cards.slice();pos=0;renderAll();if(!$("slider").hidden)renderCard();}
+function resetReviewed(){state.reviewed=[];save();explicitCard=false;queue=unseenQueue();pos=0;renderAll();if(!$("slider").hidden)renderCard();}
 function renderRanking(){
  var favs=state.favorites.map(byId).filter(Boolean);
  $("ranking").innerHTML=favs.length?favs.map(function(c,i){return '<div class="rankrow"><strong>#'+(i+1)+'</strong><button class="rank-link grow" data-open="'+c.id+'"><strong>'+esc(c.name)+"</strong><br><small>"+esc(c.categoryLabel)+'</small>'+tagHtml(c)+'</button>'+reelLinks(c)+'<button data-up="'+i+'">↑</button><button data-down="'+i+'">↓</button></div>'}).join(""):"<p>No favorites yet.</p>";
@@ -145,4 +166,5 @@ $("resetReviewed").onclick=resetReviewed;
 $("tabDir").onclick=function(){$("tabDir").classList.add("on");$("tabRank").classList.remove("on");$("rankingView").hidden=true;if($("slider").hidden)$("directoryView").hidden=false;setTimeout(function(){map.invalidateSize()},50)};
 $("tabRank").onclick=function(){$("tabRank").classList.add("on");$("tabDir").classList.remove("on");$("directoryView").hidden=true;$("slider").hidden=true;$("rankingView").hidden=false;renderRanking()};
 renderAll();
+window.HoneymoonReview={isSeen:isSeen,isFav:isFav,isRev:isRev,favRank:favRank,seenCount:seenCount,leftCount:leftCount,unseenQueue:unseenQueue,openSlider:openSlider,queue:function(){return queue.slice()},state:function(){return state}};
 })();

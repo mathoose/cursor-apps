@@ -23,5 +23,5 @@ c("bottom split previews",qt.includes("uq-split")&&qt.includes('data-q-preview')
 c("tap detail what/when",qt.includes("Worked / wanted")&&qt.includes("data-uq-row"));
 c("hold-drag assign",qt.includes("data-q-preview")&&qt.includes("assign(it, prev"));
 c("want queues any",rv.includes('queue(x, "any")'));
-c("v43 signals",idx.includes("printer-live-v43")&&idx.includes("queue-tab.js?v=43"));
+c("v44 signals",idx.includes("printer-live-v44")&&idx.includes("queue-tab.js?v=44"));
 if(f)process.exit(1);console.log("All unified queue tests passed");

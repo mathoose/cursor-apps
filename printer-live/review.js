@@ -1,4 +1,4 @@
-/* Printer Live Review (v33): Instagram print-idea card slider.
+/* Printer Live Review (v44): Instagram print-idea card slider.
    Pure core (filter/decide/rank/queue-job/export) is exported for node tests;
    browser UI below it. Decisions persist in localStorage and round-trip
    through the unified apps backup (apps-backup.js printer-live slice)
@@ -231,7 +231,8 @@
   function paintInner(host) {
     var total = items.length, done = R.reviewedCount(state, items), c = counts();
     var prog = document.getElementById("review-progress");
-    if (prog) prog.textContent = done + " / " + total + " reviewed · " + R.seenCount(state, items) + " seen";
+    if (prog) prog.textContent = (state.filter === "want" ? c.want + " wanted" : c[state.filter] + " left to review") +
+      " · " + done + " reviewed · " + R.seenCount(state, items) + " seen";
     document.querySelectorAll("[data-rv-filter]").forEach(function (b) {
       var f = b.getAttribute("data-rv-filter");
       b.setAttribute("aria-pressed", state.filter === f ? "true" : "false");
@@ -259,22 +260,22 @@
     var l = list();
     host.innerHTML =
       '<article class="rv-card">' +
-        '<div class="rv-media">' + (R.embedUrl(x)
-          ? '<iframe class="rv-embed" src="' + esc(R.embedUrl(x)) + '" title="Instagram reel by @' + esc(x.username || "") +
-            '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
-            '<span class="rv-media-fallback">Photo/video loads from Instagram — if blank, tap Open reel</span>'
-          : ICON.printer + "<span>No image saved</span><small>Open the reel to see it</small>") + "</div>" +
         '<div class="rv-main">' +
-          '<div class="rv-meta">' + badge(x) +
-            '<span class="rv-cat">' + esc(x.category || "") + "</span>" +
-            (d.status ? '<span class="rv-badge st">' + esc(d.status.toUpperCase() + (d.printer ? " · " + d.printer.toUpperCase() : "") + (d.status === "queued" ? (d.online ? " · online" : " · phone only") : "")) + "</span>" : "") +
-            '<span class="rv-pos">' + done + " reviewed · " + l.length + " left</span></div>" +
+          '<p class="rv-eyebrow">' + badge(x) + '<span class="rv-cat">' + esc(x.category || "") + "</span>" +
+            (d.status ? '<span class="rv-badge st">' + esc(d.status.toUpperCase() + (d.printer ? " \u00b7 " + d.printer.toUpperCase() : "") + (d.status === "queued" ? (d.online ? " \u00b7 online" : " \u00b7 phone only") : "")) + "</span>" : "") + "</p>" +
           "<h2>" + esc(x.title || "Untitled print idea") + "</h2>" +
           '<p class="rv-user">@' + esc(x.username || "?") + "</p>" +
           (x.caption ? '<p class="rv-cap">' + esc(x.caption) + "</p>" : "") +
           (x.evidence ? '<p class="rv-ev">' + esc(x.evidence) + "</p>" : "") +
           '<a class="rv-open" href="' + esc(x.url) + '" target="_blank" rel="noopener">' + ICON.play + "<span>Open reel</span></a>" +
           (x.modelUrl ? '<a class="rv-model" href="' + esc(x.modelUrl) + '" target="_blank" rel="noopener">Model / shop link</a>' : "") +
+        "</div>" +
+        '<div class="rv-media">' + (R.embedUrl(x)
+          ? '<iframe class="rv-embed" src="' + esc(R.embedUrl(x)) + '" title="Instagram reel by @' + esc(x.username || "") +
+            '" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>' +
+            '<span class="rv-media-fallback">Photo/video loads from Instagram \u2014 if blank, tap Open reel</span>'
+          : ICON.printer + "<span>No image saved</span><small>Open the reel to see it</small>") + "</div>" +
+        '<div class="rv-foot">' +
           '<div class="rv-actions">' +
             '<button type="button" class="rv-want" data-rv-act="want">' + ICON.heart + "<span>Want</span></button>" +
             '<button type="button" class="rv-skip" data-rv-act="skip">' + ICON.skip + "<span>Skip</span></button>" +
@@ -283,7 +284,7 @@
             ["p1p", "u1", "any"].map(function (p) {
               return '<button type="button" data-rv-queue="' + p + '">' + p.toUpperCase() + "</button>";
             }).join("") + "</div>" +
-          '<label class="rv-note"><span>Note</span><textarea id="rv-note" rows="2" placeholder="Filament, size, who it\'s for…">' +
+          '<label class="rv-note"><span>Note</span><textarea id="rv-note" rows="2" placeholder="Filament, size, who it\'s for\u2026">' +
             esc(d.note || "") + "</textarea></label>" +
           (msg ? '<p class="rv-msg" role="status">' + esc(msg) + "</p>" : "") +
         "</div></article>" + prevNextHtml(x);
@@ -294,10 +295,18 @@
     var l = list(), want = state.filter === "want";
     var canPrev = want ? state.cursor > 0 : hpos > 0;
     var canNext = want ? state.cursor < l.length - 1 : !!x || hpos < history.length;
+    var counter;
+    if (want) counter = l.length ? (Math.min(state.cursor, l.length - 1) + 1) + " of " + l.length + " left" : "0 left";
+    else if (!x) counter = "0 left";
+    else {
+      var unseenLeft = l.filter(function (y) { return !state.seen[String(y.id)]; }).length;
+      var at = Math.max(1, hpos + 1);
+      counter = at + " of " + (at + unseenLeft) + " left";
+    }
     return '<div class="rv-prevnext">' +
-      '<button type="button" data-rv-nav="-1"' + (canPrev ? "" : " disabled") + ">‹ Prev</button>" +
-      '<span>' + R.reviewedCount(state, items) + " / " + items.length + "</span>" +
-      '<button type="button" data-rv-nav="1"' + (canNext ? "" : " disabled") + ">Next ›</button></div>";
+      '<button type="button" class="rv-prev" data-rv-nav="-1"' + (canPrev ? "" : " disabled") + ">‹ Prev</button>" +
+      '<span class="rv-counter">' + counter + "</span>" +
+      '<button type="button" class="rv-next" data-rv-nav="1"' + (canNext ? "" : " disabled") + ">Next card ›</button></div>";
   }
   function rankHtml() {
     if (!state.rank.length) return '<div class="rv-empty"><b>No favorites to rank yet.</b><span>Want or Queue a card and it lands here.</span></div>';
@@ -375,7 +384,7 @@
   }
   function load() {
     if (loaded) { paint(); return; }
-    fetch("review-data.json?v=39").then(function (r) {
+    fetch("review-data.json?v=44").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (data) {

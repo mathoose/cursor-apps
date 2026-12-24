@@ -3,6 +3,47 @@
   "entries": [
     {
       "date": "2026-12-23",
+      "title": "Mathoose Modeler v17 — 3D idea slider link",
+      "project": "mathoose-modeler",
+      "tags": [
+        "app",
+        "3d-print",
+        "mathoose-modeler"
+      ],
+      "status": "v17",
+      "summary": "Top builder links now include Idea slider, opening Printer Live Review (#review) directly — the 312-card Instagram 3D print idea slider — beside Drawer builder, Plate builder and Printer Live.",
+      "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/",
+      "icon": "mathoose-modeler/app-icon.svg"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Printer Live v44 — Review restyled like Honeymoon reviewer",
+      "project": "printer-live",
+      "tags": [
+        "app",
+        "3d-print",
+        "printer-live"
+      ],
+      "status": "v44",
+      "summary": "Review tab (312 Instagram 3D candidates, Want/Skip/Queue P1P/U1/Any/Note/Rank, seen never repeat) now matches the Honeymoon reviewer: dark teal, summary pill, pill filters, large cream card with FREE/PAID/UNKNOWN eyebrow and serif title, Instagram embed, fixed Prev | x of N left | Next card bar.",
+      "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
+      "icon": "printer-live/app-icon.svg"
+    },
+    {
+      "date": "2026-12-23",
+      "title": "Honeymoon Directory v14 — favorited/ranked counts as seen",
+      "project": "honeymoon-directory",
+      "tags": [
+        "app",
+        "honeymoon-directory"
+      ],
+      "status": "v14",
+      "summary": "Review queue excludes reviewed, favorited and ranked places, so Pena Palace (favorite #1) no longer appears in To review; favoriting during review advances to next unseen. Dec 23 sync prices preserved.",
+      "link": "https://mathoose.github.io/cursor-apps/honeymoon-directory/",
+      "icon": "honeymoon-directory/app-icon.svg"
+    },
+    {
+      "date": "2026-12-23",
       "title": "Honeymoon Directory v13: Dec 23 sync, Moon & Sun 5n down",
       "project": "honeymoon-directory",
       "tags": [
