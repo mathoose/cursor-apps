@@ -1,11 +1,13 @@
-/* Read-only live HUD for the Bambu P1P and Snapmaker U1. */
+/* Live HUD for the Bambu P1P and Snapmaker U1. Camera Refresh queues a snapshot. */
 (function () {
   "use strict";
 
-  var URL = "https://ezdurvqypjrnwvnrcjor.supabase.co";
-  // Public anon key. Row security allows read of the printer tables only.
+  var SB_URL = "https://ezdurvqypjrnwvnrcjor.supabase.co";
+  // Public anon key. Row security allows read of the printer tables and insert of queued jog/snapshot commands.
   var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
   var POLL_MS = 60000;
+  var PHOTO_POLL_MS = 400;
+  var PHOTO_TIMEOUT_MS = 20000;
   var PRINTERS = ["p1p", "u1"];
   var F = window.PrinterFormat;
 
@@ -18,13 +20,18 @@
     adh: [],
     adhOpen: "",
     cardsSig: "",
-    feedSig: ""
+    feedSig: "",
+    livePhoto: {
+      p1p: { busy: false, error: "", bust: 0, token: 0 },
+      u1: { busy: false, error: "", bust: 0, token: 0 }
+    },
+    liveOverride: {}
   };
 
   var sb = null;
   try {
     if (window.supabase && window.supabase.createClient) {
-      sb = window.supabase.createClient(URL, ANON_KEY, {
+      sb = window.supabase.createClient(SB_URL, ANON_KEY, {
         auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
       });
     }
@@ -55,6 +62,32 @@
     return "";
   }
 
+  function cacheBustUrl(url, stamp) {
+    var s = safeUrl(url);
+    if (!s) return "";
+    var t = stamp == null ? Date.now() : stamp;
+    try {
+      var parsed = new window.URL(s);
+      parsed.searchParams.delete("t");
+      parsed.searchParams.delete("v");
+      parsed.searchParams.set("t", String(t));
+      return parsed.toString();
+    } catch (e) {
+      return s + (s.indexOf("?") >= 0 ? "&" : "?") + "t=" + encodeURIComponent(String(t));
+    }
+  }
+
+  function photoState(id) {
+    if (!state.livePhoto[id]) state.livePhoto[id] = { busy: false, error: "", bust: 0, token: 0 };
+    return state.livePhoto[id];
+  }
+
+  function cameraSrc(id, info) {
+    if (!info || !info.url) return "";
+    var st = photoState(id);
+    return cacheBustUrl(info.url, st.bust || info.at || Date.now()) || info.url;
+  }
+
   function setConn(mode) {
     state.conn = mode;
     var el = document.getElementById("conn");
@@ -83,6 +116,12 @@
   // The card photo belongs to the job on the printer now. If the latest row has none, only fall back to
   // an earlier update of the SAME file; never to a previous project's picture (v18).
   function latestImageInfo(id, row) {
+    var over = state.liveOverride[id];
+    if (over && safeUrl(over.url)) {
+      var rowAt = Date.parse((row && row.image_at) || 0) || 0;
+      var overAt = Date.parse(over.at || 0) || 0;
+      if (!rowAt || overAt >= rowAt) return { url: over.url, at: over.at || "" };
+    }
     var direct = safeUrl(row && row.image_url);
     if (direct) return { url: direct, at: (row && row.image_at) || "" };
     var file = row && row.file ? String(row.file) : "";
@@ -186,6 +225,21 @@
   function jogBtnHtml(id) {
     if (id !== "p1p") return "";
     return '<button type="button" class="jog-btn" data-p1p-jog aria-haspopup="dialog" aria-controls="p1p-jog" aria-label="P1P manual jog">Jog</button>';
+  }
+
+  function liveRefreshHtml(id) {
+    var st = photoState(id);
+    var label = st.busy ? "Refreshing…" : "Refresh";
+    return '<button type="button" class="live-refresh" data-live-refresh="' + esc(id) + '"' +
+      (st.busy ? " disabled" : "") +
+      ' aria-label="' + esc(F.printerName(id)) + ' refresh live photo">' + label + "</button>";
+  }
+
+  function cameraNoteHtml(id) {
+    var st = photoState(id);
+    if (st.busy) return '<p class="now-cam-note" data-cam-note="' + esc(id) + '">Refreshing…</p>';
+    if (st.error) return '<p class="now-cam-note is-err" data-cam-note="' + esc(id) + '">' + esc(st.error) + "</p>";
+    return "";
   }
 
   function adhesionBtnHtml(id) {
@@ -363,7 +417,7 @@
       var name = F.printerName(id);
       var file = row.file || "🖨️ Idle";
       var imageInfo = latestImageInfo(id, row);
-      var image = imageInfo.url;
+      var image = cameraSrc(id, imageInfo);
       var when = row.updated_at || "";
       var plan = F.eta(row.remaining_min, when, now);
       var cat = catalogMatch(row);
@@ -394,9 +448,10 @@
         '<figure class="now-plate">' + (plateUrl ? shotHtml(plateUrl, name + " plate slice", true)
           : '<div class="shot shot-empty now-placeholder"><span>Plate</span><small>no slice image</small></div>') +
         "<figcaption>Plate</figcaption></figure>" +
-        '<figure class="now-pic">' + (image ? shotHtml(image, name + " latest camera picture", true)
+        '<figure class="now-pic" data-cam-panel="' + esc(id) + '">' + (image ? shotHtml(image, name + " latest camera picture", true)
           : '<div class="shot shot-empty now-placeholder"><span>Camera</span><small>no picture yet</small></div>') +
-        '<figcaption>Camera' + (image && imageInfo.at ? " · " + esc(F.finishClock(new Date(imageInfo.at))) : "") + "</figcaption></figure>" +
+        '<figcaption>Camera' + (image && imageInfo.at ? " · " + esc(F.finishClock(new Date(imageInfo.at))) : "") + "</figcaption>" +
+        '<div class="now-cam-foot">' + liveRefreshHtml(id) + "</div>" + cameraNoteHtml(id) + "</figure>" +
         "</div>" + photoAgeHtml(imageInfo, row, now) +
         "</article>"
       );
@@ -512,7 +567,12 @@
     }).join("|") + "#" + plates.map(function (p) {
       return [p.id, p.label, p.file_name, p.thumb_url].join("~");
     }).join("|");
-    return images + "|" + adhSig + "|" + matchSig + "|" + JSON.stringify(state.latest.map(function (row) {
+    var photoSig = PRINTERS.map(function (id) {
+      var st = photoState(id);
+      var over = state.liveOverride[id] || {};
+      return [id, st.busy ? 1 : 0, st.error, st.bust, over.url || "", over.at || ""].join("~");
+    }).join("|");
+    return images + "|" + adhSig + "|" + matchSig + "|" + photoSig + "|" + JSON.stringify(state.latest.map(function (row) {
       return [row.printer, row.update_id, row.updated_at, row.kind, row.state, row.file, row.percent, row.layer, row.total_layers, row.remaining_min, row.message, row.image_url, row.image_at, row.preview_iso_url, row.preview_top_url, previewHidden(row)];
     }));
   }
@@ -561,11 +621,129 @@
 
   function ingestLatest(row) {
     if (!row || !row.printer) return;
+    var over = state.liveOverride[row.printer];
+    if (over) {
+      var rowAt = Date.parse(row.image_at || 0) || 0;
+      var overAt = Date.parse(over.at || 0) || 0;
+      if (rowAt && overAt && rowAt > overAt && safeUrl(row.image_url)) delete state.liveOverride[row.printer];
+    }
     var next = state.latest.filter(function (item) { return item.printer !== row.printer; });
     next.push(row);
     state.latest = next;
     try { window.dispatchEvent(new CustomEvent("printer-latest", { detail: row })); } catch (e) { /* jog panel optional */ }
     render();
+  }
+
+  function applyLivePhoto(printer, url, at) {
+    var id = printer === "u1" ? "u1" : "p1p";
+    var clean = safeUrl(url);
+    if (!clean) return;
+    try {
+      var parsed = new window.URL(clean);
+      parsed.searchParams.delete("t");
+      parsed.searchParams.delete("v");
+      clean = parsed.toString();
+    } catch (e) { /* keep original https url */ }
+    var when = at || new Date().toISOString();
+    state.liveOverride[id] = { url: clean, at: when };
+    photoState(id).bust = Date.now();
+    photoState(id).error = "";
+    var row = latestRow(id) || { printer: id };
+    ingestLatest(Object.assign({}, row, { printer: id, image_url: clean, image_at: when }));
+  }
+
+  function finishPhotoRefresh(id, token, err) {
+    var st = photoState(id);
+    if (token !== st.token) return;
+    st.busy = false;
+    st.error = err ? String(err) : "";
+    state.cardsSig = "";
+    render();
+  }
+
+  function pollPhotoRefresh(id, commandId, token) {
+    var started = Date.now();
+    function tick() {
+      var st = photoState(id);
+      if (token !== st.token) return;
+      if (!sb) {
+        finishPhotoRefresh(id, token, "Can't reach the camera queue");
+        return;
+      }
+      sb.from("p1p_jog_commands").select("id,printer,action,status,message,snapshot_url,updated_at")
+        .eq("id", commandId).maybeSingle()
+        .then(function (res) {
+          if (token !== photoState(id).token) return;
+          var row = res && res.data && typeof res.data === "object" ? res.data : null;
+          var status = row ? String(row.status || "").toLowerCase() : "";
+          if (row && (status === "done" || status === "failed" || status === "rejected")) {
+            if (status === "done" && !row.snapshot_url && Date.now() - started < PHOTO_TIMEOUT_MS) {
+              window.setTimeout(tick, PHOTO_POLL_MS);
+              return;
+            }
+            if (status === "done" && row.snapshot_url) {
+              applyLivePhoto(id, row.snapshot_url, new Date().toISOString());
+              finishPhotoRefresh(id, token, "");
+              return;
+            }
+            finishPhotoRefresh(id, token, (row && row.message) || (status === "done" ? "No new photo yet" : "Photo refresh " + status));
+            return;
+          }
+          if (Date.now() - started >= PHOTO_TIMEOUT_MS) {
+            finishPhotoRefresh(id, token, "Photo refresh timed out");
+            return;
+          }
+          window.setTimeout(tick, PHOTO_POLL_MS);
+        })
+        .catch(function () {
+          if (token !== photoState(id).token) return;
+          if (Date.now() - started >= PHOTO_TIMEOUT_MS) {
+            finishPhotoRefresh(id, token, "Photo refresh timed out");
+            return;
+          }
+          window.setTimeout(tick, PHOTO_POLL_MS);
+        });
+    }
+    tick();
+  }
+
+  function refreshLivePhoto(id) {
+    id = id === "u1" ? "u1" : "p1p";
+    var st = photoState(id);
+    if (st.busy) return;
+    if (!sb) {
+      st.error = "Can't reach the camera queue";
+      state.cardsSig = "";
+      render();
+      return;
+    }
+    st.busy = true;
+    st.error = "";
+    st.token += 1;
+    var token = st.token;
+    state.cardsSig = "";
+    render();
+    sb.from("p1p_jog_commands").insert({
+      printer: id,
+      action: "snapshot",
+      dx: 0,
+      dy: 0,
+      dz: 0,
+      feedrate: 600,
+      status: "queued"
+    }).select("id,printer,action,status,message,snapshot_url,updated_at").single()
+      .then(function (res) {
+        if (token !== photoState(id).token) return;
+        if (res.error || !res.data || !res.data.id) {
+          finishPhotoRefresh(id, token, (res.error && res.error.message) || "Photo refresh failed");
+          return;
+        }
+        pollPhotoRefresh(id, res.data.id, token);
+      })
+      .catch(function (err) {
+        if (token !== photoState(id).token) return;
+        finishPhotoRefresh(id, token, String(err && err.message || "Photo refresh failed"));
+      });
   }
 
   function ingestUpdate(row) {
@@ -669,6 +847,11 @@
       if (window.PrinterJog && window.PrinterJog.open) window.PrinterJog.open();
       return;
     }
+    var live = e.target.closest("[data-live-refresh]");
+    if (live) {
+      refreshLivePhoto(live.getAttribute("data-live-refresh"));
+      return;
+    }
     var adh = e.target.closest("[data-adhesion]");
     if (adh) {
       openAdhesion(adh.getAttribute("data-adhesion"));
@@ -734,6 +917,11 @@
     state.channelLive = false;
     setConn("offline");
   });
+
+  window.PrinterLive = {
+    applyLivePhoto: applyLivePhoto,
+    refreshLivePhoto: refreshLivePhoto
+  };
 
   setConn("polling");
   subscribe();

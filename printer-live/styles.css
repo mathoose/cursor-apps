@@ -2670,9 +2670,18 @@ dialog.p1p-jog::backdrop{background:rgba(0,0,0,.72)}
 .jog-status{margin:0;min-height:1.1em;font:.66rem var(--mono);color:var(--cyan);overflow-wrap:anywhere}
 .jog-recent{margin:0;padding:0;list-style:none;color:var(--muted);font:.62rem/1.35 var(--mono)}
 .jog-fail{margin:8px;color:var(--amber);font-size:.78rem}
+.jog-refreshing{position:absolute;left:0;right:0;bottom:0;padding:3px 6px;background:rgba(7,16,26,.82);color:var(--cyan);font:800 .66rem/1.2 var(--sans);text-align:center}
+.jog-refreshing[hidden]{display:none}
+.now-cam-foot{display:flex;align-items:stretch;min-width:0;margin-top:3px}
+.live-refresh{flex:1;width:100%;min-height:32px;min-width:0;padding:2px 6px;border-radius:4px;border:1px solid var(--cyan-dim);background:rgba(62,240,255,.08);color:var(--cyan);font:800 .68rem/1 var(--sans);letter-spacing:.03em;cursor:pointer;touch-action:manipulation}
+.live-refresh:disabled{opacity:.55;cursor:not-allowed}
+.live-refresh:active{background:rgba(62,240,255,.22)}
+.now-cam-note{margin:1px 0 0;font:.6rem/1.2 var(--mono);color:var(--cyan);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-cam-note.is-err{color:var(--amber)}
 @media(max-width:360px){
   .jog-frame{height:124px}
   .jog-pad button,.jog-z button,.jog-util button{min-height:36px;font-size:.62rem}
+  .live-refresh{min-height:32px;font-size:.64rem}
 }
 @media(min-width:900px){
   dialog.p1p-jog{width:min(440px,calc(100vw - 48px));margin:auto;border-radius:8px;border-bottom:1px solid var(--cyan-dim)}
