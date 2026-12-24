@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v69 · Dec 24, 2026 -->
+<!-- build: coffee-drinks-map-v70 · Dec 24, 2026 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=69" />
+  <link rel="stylesheet" href="styles.css?v=70" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -83,7 +83,7 @@
       </div>
       <p class="home-lead" id="home-lead">Open right now. Near me sorts by walk.</p>
       <div class="bento-grid" id="home-bento">
-        <section class="bento-tile bento-map-tile" aria-label="Map"><div class="bento-head"><span>Map · nearby</span><button type="button" class="bento-map-expand" id="home-map-expand" aria-expanded="false" aria-label="Expand map across both columns">⤢</button></div><div id="home-scroll-map" class="home-scroll-map" role="application" aria-label="Places on the map"></div></section>
+        <section class="bento-tile bento-map-tile" aria-label="Map"><div class="bento-head"><span>Map · nearby</span><button type="button" class="bento-map-expand" id="home-map-expand" aria-expanded="false" aria-label="Expand map across both columns">⤢</button></div><div id="home-scroll-map" class="home-scroll-map" role="application" aria-label="Places on the map"></div><div class="hood-bento"><button type="button" class="hood-bento-toggle" id="home-hood-bento-toggle" aria-expanded="false" aria-controls="home-hood-bento-panel"><span>Neighborhoods</span><span class="hood-bento-sel" id="home-hood-bento-sel">outlines on map</span><span aria-hidden="true">▸</span></button><div class="hood-bento-panel chip-row wrap" id="home-hood-bento-panel" hidden><span id="home-hood-bento-list" class="hood-bento-list"></span></div></div></section>
         <section class="bento-tile bento-list-tile" aria-label="Nearby places"><div class="bento-head"><span>Nearby</span><span class="bento-slide-btns"><button type="button" id="home-slide-map">🃏 Slide map</button><button type="button" id="home-slide-all">Slide all</button></span></div><div class="place-list" id="home-list"></div></section>
         <section class="bento-tile bento-detail" aria-label="Selected place"><div class="bento-head"><span>Place</span><span id="bento-count"></span></div><div id="bento-detail"></div></section>
       </div>
@@ -645,7 +645,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=69" defer></script>
+  <script src="app.js?v=70" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

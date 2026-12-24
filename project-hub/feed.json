@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Coffee & Drinks v70: zoomable slider map, neighborhood outlines, physical swipe",
+   "project": "coffee-drinks-map",
+   "tags": [
+    "app",
+    "coffee-drinks-map"
+   ],
+   "status": "v70",
+   "summary": "Slider card map is a real zoomable map (pinch/+/-/zoom out); card follows your finger with a big swipe threshold and snaps back otherwise; Favorite/Want to try/note stay on the card without advancing; Neighborhoods bento collapsed by default near the map — expanded outlines are clickable on the map or list, and tapping a place's neighborhood badge highlights its boundaries with the pin in frame.",
+   "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+   "icon": "coffee-drinks-map/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Guest Books v19: thin Libby/Hoopla quick links",
    "project": "guest-books",
    "tags": [

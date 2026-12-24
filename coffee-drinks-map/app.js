@@ -1,4 +1,4 @@
-/* coffee-drinks-map v66 · Dec 20, 2026 */
+/* coffee-drinks-map v70 · Dec 20, 2026 */
 (function () {
   'use strict';
 
@@ -2621,6 +2621,91 @@
     }
     return out;
   }
+  /* v70: slider map is a real Leaflet map (zoom out/pinch/+/-), neighborhood
+     outlines clickable on map or list, physical drag swipe. */
+  var hoodPolys = [], hoodPolysPromise = null;
+  var sliderMap = null, sliderHoodSel = '', sliderHoodsOpen = false, sliderHoodLayers = {};
+  var homeHoodsOpen = false, homeHoodLayer = null;
+  function loadHoodPolys() {
+    if (hoodPolys.length) return Promise.resolve(hoodPolys);
+    if (!hoodPolysPromise) hoodPolysPromise = fetch('neighborhoods.json?v=1').then(function (r) { return r.json(); }).then(function (doc) {
+      hoodPolys = (doc && doc.neighborhoods) || [];
+      if (typeof findHoods !== 'undefined' && !findHoods.length) findHoods = hoodPolys;
+      return hoodPolys;
+    }).catch(function () { hoodPolysPromise = null; return []; });
+    return hoodPolysPromise;
+  }
+  function hoodPolyFor(name) {
+    name = canonicalNeighborhood(name); if (!name) return null;
+    var i, h;
+    for (i = 0; i < hoodPolys.length; i++) if (hoodPolys[i].name === name || hoodPolys[i].also === name) return hoodPolys[i];
+    for (i = 0; i < hoodPolys.length; i++) { h = hoodPolys[i]; if (canonicalNeighborhood(h.name) === name) return h; }
+    return null;
+  }
+  function hoodOutlineStyle(on) {
+    return on ? { color: '#c2410c', weight: 3, fillColor: '#fdba74', fillOpacity: 0.45 }
+              : { color: '#57534e', weight: 1.2, fillColor: '#e7e5e4', fillOpacity: 0.18 };
+  }
+  function drawSliderHoods(p) {
+    if (!sliderMap || typeof L === 'undefined') return;
+    Object.keys(sliderHoodLayers).forEach(function (k) { sliderMap.removeLayer(sliderHoodLayers[k]); });
+    sliderHoodLayers = {};
+    if (!sliderHoodsOpen && !sliderHoodSel) return;
+    hoodPolys.forEach(function (h) {
+      var layer = L.polygon(h.ring, hoodOutlineStyle(h.name === sliderHoodSel));
+      layer.on('click', function () { selectSliderHood(h.name === sliderHoodSel ? '' : h.name, p); });
+      layer.addTo(sliderMap); sliderHoodLayers[h.name] = layer;
+    });
+  }
+  function frameSliderHood(p) {
+    if (!sliderMap) return;
+    var h = hoodPolyFor(sliderHoodSel);
+    if (h && typeof L !== 'undefined') {
+      var b = L.latLngBounds(h.ring);
+      if (hasCoords(p)) b.extend([p.lat, p.lng]); /* pin relative to boundaries */
+      sliderMap.fitBounds(b, { padding: [18, 18] });
+    } else if (hasCoords(p)) sliderMap.setView([p.lat, p.lng], 15);
+  }
+  function selectSliderHood(name, p) {
+    var poly = name ? hoodPolyFor(name) : null;
+    sliderHoodSel = poly ? poly.name : (name || '');
+    if (sliderHoodSel) sliderHoodsOpen = true;
+    document.querySelectorAll('[data-hood-pick]').forEach(function (b) {
+      var on = b.getAttribute('data-hood-pick') === sliderHoodSel;
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    var panel = document.querySelector('.hood-bento-panel');
+    if (panel) panel.hidden = !sliderHoodsOpen;
+    var tog = document.querySelector('[data-hoods-toggle]');
+    if (tog) tog.setAttribute('aria-expanded', sliderHoodsOpen ? 'true' : 'false');
+    loadHoodPolys().then(function () { drawSliderHoods(p); frameSliderHood(p); });
+  }
+  function initSliderMap(root, p) {
+    var el = root && root.querySelector('[data-slider-map]');
+    if (!el || typeof L === 'undefined' || !hasCoords(p)) return;
+    if (sliderMap) { try { sliderMap.remove(); } catch (e) {} sliderMap = null; }
+    sliderMap = L.map(el, { zoomControl: true, attributionControl: true, minZoom: 11, maxZoom: 19, touchZoom: true, scrollWheelZoom: true, doubleClickZoom: true, dragging: true });
+    if (typeof PhillyWalkMap !== 'undefined' && PhillyWalkMap.addTiles) PhillyWalkMap.addTiles(sliderMap);
+    else L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(sliderMap);
+    sliderMap.setView([p.lat, p.lng], 15);
+    L.marker([p.lat, p.lng]).addTo(sliderMap).bindTooltip(p.name);
+    loadHoodPolys().then(function () {
+      var panel = root.querySelector('.hood-bento-panel');
+      if (panel && !panel.querySelector('[data-hood-pick]')) panel.innerHTML = hoodBentoHtml(p).match(/<div class="hood-bento-panel[^>]*>([\s\S]*)<\/div><\/div>$/)[1];
+      if (!sliderMap) return;
+      drawSliderHoods(p);
+      if (sliderHoodSel) frameSliderHood(p);
+      setTimeout(function () { if (sliderMap) sliderMap.invalidateSize(); }, 60);
+    });
+    setTimeout(function () { if (sliderMap) sliderMap.invalidateSize(); }, 60);
+  }
+  function hoodBentoHtml(p) {
+    var chips = hoodPolys.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (h) {
+      return '<button type="button" class="chip' + (h.name === sliderHoodSel ? ' active' : '') + '" data-hood-pick="' + escapeHtml(h.name) + '" aria-pressed="' + (h.name === sliderHoodSel) + '">' + escapeHtml(h.name) + '</button>';
+    }).join('');
+    return '<div class="hood-bento"><button type="button" class="hood-bento-toggle" data-hoods-toggle aria-expanded="' + sliderHoodsOpen + '"><span>Neighborhoods</span><span class="hood-bento-sel">' + escapeHtml(sliderHoodSel || 'outlines on map') + '</span><span aria-hidden="true">' + (sliderHoodsOpen ? '▾' : '▸') + '</span></button>' +
+      '<div class="hood-bento-panel chip-row wrap" ' + (sliderHoodsOpen ? '' : 'hidden') + '>' + (chips || '<span class="hood-bento-loading">Loading outlines…</span>') + '</div></div>';
+  }
   function sliderCardHtml(p) {
     var hood = canonicalNeighborhood(p.neighborhood);
     var unconfirmed = isUnconfirmedPlace(p);
@@ -2630,9 +2715,10 @@
       .filter(function (t) { return tags[t[0]]; })
       .map(function (t) { return '<span class="tag tag-plain">' + t[1] + '</span>'; }).join('');
     return '<article class="home-slider-card">' +
-      '<div class="hood-photo">' + hoodTileStyle(p) + '<span class="hood-pin">📍</span>' +
-      (hood ? '<span class="hood-badge">' + escapeHtml(hood) + '</span>' : '') +
+      '<div class="hood-photo slider-map-wrap"><div class="slider-map" data-slider-map role="application" aria-label="Map — pinch or use + and − to zoom"></div>' +
+      (hood ? '<button type="button" class="hood-badge" data-slider-hood="' + escapeHtml(hood) + '" aria-label="Highlight ' + escapeHtml(hood) + ' boundaries">' + escapeHtml(hood) + '</button>' : '') +
       '<span class="hood-emoji">' + menuEmoji(p) + '</span></div>' +
+      hoodBentoHtml(p) +
       (unconfirmed ? '<div class="not-confirmed-row">' + notConfirmedHtml() + '</div>' : '') +
       '<h2>' + escapeHtml(p.name) + '</h2>' +
       '<p class="review-meta">' + escapeHtml([status, cuisineLabel(p) ? menuEmoji(p) + ' ' + cuisineLabel(p) : '', hood, p.address].filter(Boolean).join(' · ')) + '</p>' +
@@ -2645,7 +2731,67 @@
       '<button type="button" class="mark-btn' + (isMarked(p, 'fav') ? ' on' : '') + '" data-home-mark="fav" aria-pressed="' + isMarked(p, 'fav') + '"><span class="mark-emoji">⭐</span><span class="mark-label">Favorite</span></button>' +
       '<button type="button" class="mark-btn' + (isMarked(p, 'want') ? ' on' : '') + '" data-home-mark="want" aria-pressed="' + isMarked(p, 'want') + '"><span class="mark-emoji">👀</span><span class="mark-label">Want to try</span></button>' +
       '<button type="button" class="mark-btn" data-home-detail="1"><span class="mark-emoji">ℹ️</span><span class="mark-label">Details</span></button>' +
-      '</div></article>';
+      '</div>' +
+      '<label class="slider-note">Note<input type="text" data-slider-note maxlength="160" placeholder="Short note — stays here, swipe when ready" value="' + escapeHtml(personalOf(p).note || '') + '"></label>' +
+      '</article>';
+  }
+  /* Shared slider-card taps: favorite/save/note/hood stay on this card, never advance. */
+  function handleSliderCardClick(e, p, rerender) {
+    var hoodBtn = e.target.closest('[data-slider-hood]');
+    if (hoodBtn) { selectSliderHood(hoodBtn.getAttribute('data-slider-hood'), p); return true; }
+    var tog = e.target.closest('[data-hoods-toggle]');
+    if (tog) {
+      sliderHoodsOpen = !sliderHoodsOpen;
+      tog.setAttribute('aria-expanded', sliderHoodsOpen ? 'true' : 'false');
+      var panel = tog.parentNode.querySelector('.hood-bento-panel');
+      if (panel) panel.hidden = !sliderHoodsOpen;
+      loadHoodPolys().then(function () { if (sliderHoodsOpen && !hoodPolys.length) return; if (!document.querySelector('[data-hood-pick]')) rerender(); else drawSliderHoods(p); });
+      return true;
+    }
+    var pick = e.target.closest('[data-hood-pick]');
+    if (pick) { var n = pick.getAttribute('data-hood-pick'); selectSliderHood(n === sliderHoodSel ? '' : n, p); return true; }
+    var mark = e.target.closest('[data-home-mark]');
+    if (mark) {
+      toggleMark(p, mark.getAttribute('data-home-mark'));
+      var on = isMarked(p, mark.getAttribute('data-home-mark'));
+      mark.classList.toggle('on', on); mark.setAttribute('aria-pressed', on ? 'true' : 'false');
+      return true; /* stay: no rerender, no advance, map zoom + note kept */
+    }
+    return false;
+  }
+  /* Physical drag: card follows finger, big threshold, snap back otherwise. */
+  function attachPhysicalSwipe(el, getCard, canPrev, canNext, go) {
+    if (!el || el._physicalSwipe) return; el._physicalSwipe = true;
+    var startX = null, startY = null, dx = 0, dragging = false, card = null;
+    el.addEventListener('touchstart', function (e) {
+      if (e.target.closest('button, a, input, textarea, select, .leaflet-container, .hood-bento')) { startX = null; return; }
+      var t = e.changedTouches[0]; startX = t.clientX; startY = t.clientY; dx = 0; dragging = false; card = getCard();
+    }, { passive: true });
+    el.addEventListener('touchmove', function (e) {
+      if (startX == null || !card) return;
+      var t = e.changedTouches[0]; dx = t.clientX - startX; var dy = t.clientY - startY;
+      if (!dragging && Math.abs(dx) < 14) return;
+      if (!dragging && Math.abs(dy) > Math.abs(dx)) { startX = null; return; } /* vertical scroll wins */
+      dragging = true;
+      var resisted = dx * 0.72;
+      if ((dx > 0 && !canPrev()) || (dx < 0 && !canNext())) resisted = dx * 0.28;
+      card.style.transition = 'none';
+      card.style.transform = 'translateX(' + resisted + 'px) rotate(' + (resisted / 90) + 'deg)';
+    }, { passive: true });
+    function end() {
+      if (startX == null) return;
+      var threshold = Math.max(110, (card ? card.offsetWidth : 320) * 0.35);
+      var dir = dragging && dx <= -threshold ? 1 : (dragging && dx >= threshold ? -1 : 0);
+      startX = null; dragging = false;
+      if (card) {
+        card.style.transition = 'transform .22s ease';
+        card.style.transform = dir ? 'translateX(' + (dir > 0 ? -105 : 105) + '%)' : '';
+      }
+      if (dir) setTimeout(function () { go(dir); }, 160);
+      dx = 0;
+    }
+    el.addEventListener('touchend', end, { passive: true });
+    el.addEventListener('touchcancel', end, { passive: true });
   }
   function renderHomeSlider() {
     var card = $('home-slider-card');
@@ -2658,6 +2804,7 @@
     }
     homeSliderIdx = Math.max(0, Math.min(homeSliderIdx, list.length - 1));
     card.innerHTML = sliderCardHtml(list[homeSliderIdx]);
+    initSliderMap(card, list[homeSliderIdx]);
     $('home-slider-count').textContent = (homeSliderIdx + 1) + ' of ' + list.length;
     $('home-slider-prev').disabled = homeSliderIdx <= 0;
     $('home-slider-next').disabled = homeSliderIdx >= list.length - 1;
@@ -2669,6 +2816,7 @@
     if (!rows.length) { card.innerHTML = '<p class="empty-state">No places.</p>'; $('find-slider-count').textContent = '0 of 0'; return; }
     findSliderIdx = Math.max(0, Math.min(findSliderIdx, rows.length - 1));
     card.innerHTML = sliderCardHtml(rows[findSliderIdx]);
+    initSliderMap(card, rows[findSliderIdx]);
     $('find-slider-count').textContent = (findSliderIdx + 1) + ' of ' + rows.length;
     $('find-slider-prev').disabled = findSliderIdx <= 0;
     $('find-slider-next').disabled = findSliderIdx >= rows.length - 1;
@@ -2729,6 +2877,7 @@
       });
     }
     homeScrollLayer.clearLayers();
+    if (homeHoodsOpen) loadHoodPolys().then(function () { drawHomeHoodOutlines(); });
     (rows || []).forEach(function (p, i) {
       if (!hasCoords(p)) return;
       var sel = personalKey(p) === homeSelectedKey;
@@ -2744,6 +2893,40 @@
     setTimeout(function () { if (homeScrollMap) homeScrollMap.invalidateSize(); }, 60);
   }
 
+  function drawHomeHoodOutlines() {
+    if (!homeScrollMap || typeof L === 'undefined') return;
+    if (homeHoodLayer) { homeScrollMap.removeLayer(homeHoodLayer); homeHoodLayer = null; }
+    if (!homeHoodsOpen) return;
+    homeHoodLayer = L.layerGroup().addTo(homeScrollMap);
+    hoodPolys.forEach(function (h) {
+      var on = !!homeHoods[h.name] || !!homeHoods[canonicalNeighborhood(h.name)];
+      var layer = L.polygon(h.ring, hoodOutlineStyle(on));
+      layer.on('click', function () { toggleHomeHood(h.name); });
+      layer.addTo(homeHoodLayer);
+    });
+  }
+  function toggleHomeHood(name) {
+    /* solo-first: first tap selects just this hood, later taps add/remove.
+       Filter key is the canonical place label (Midtown), outline is the polygon. */
+    var key = canonicalNeighborhood(name);
+    var active = Object.keys(homeHoods).filter(function (k) { return homeHoods[k]; });
+    if (!active.length) homeHoods[key] = true;
+    else if (homeHoods[key]) delete homeHoods[key];
+    else homeHoods[key] = true;
+    homeHoodsBuiltFor = -1; buildHomeHoods(); syncHomeHoodBento();
+    homeSliderIdx = 0; renderHomeList(); drawHomeHoodOutlines();
+    var h = hoodPolyFor(name);
+    if (h && homeScrollMap && homeHoods[canonicalNeighborhood(name)]) homeScrollMap.fitBounds(L.latLngBounds(h.ring), { padding: [14, 14] });
+  }
+  function syncHomeHoodBento() {
+    var box = $('home-hood-bento-list'); if (!box) return;
+    box.innerHTML = hoodPolys.slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).map(function (h) {
+      var on = !!homeHoods[canonicalNeighborhood(h.name)];
+      return '<button type="button" class="chip' + (on ? ' active' : '') + '" data-home-hood-bento="' + escapeHtml(h.name) + '" aria-pressed="' + on + '">' + escapeHtml(h.name) + '</button>';
+    }).join('') || '<span class="hood-bento-loading">Loading outlines…</span>';
+    var sel = $('home-hood-bento-sel');
+    if (sel) { var a = Object.keys(homeHoods).filter(function (k) { return homeHoods[k]; }); sel.textContent = a.length ? a.join(' · ') : 'outlines on map'; }
+  }
   function locateHome() {
     if (!navigator.geolocation) {
       toast('Location is not available');
@@ -4611,6 +4794,15 @@
       var panel = $('home-filters-panel'); var open = panel.hidden;
       panel.hidden = !open; this.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
+    if ($('home-hood-bento-toggle')) $('home-hood-bento-toggle').addEventListener('click', function () {
+      homeHoodsOpen = !homeHoodsOpen;
+      this.setAttribute('aria-expanded', homeHoodsOpen ? 'true' : 'false');
+      $('home-hood-bento-panel').hidden = !homeHoodsOpen;
+      loadHoodPolys().then(function () { syncHomeHoodBento(); drawHomeHoodOutlines(); if (homeScrollMap) setTimeout(function(){homeScrollMap.invalidateSize();},60); });
+    });
+    if ($('home-hood-bento-list')) $('home-hood-bento-list').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-home-hood-bento]'); if (b) toggleHomeHood(b.getAttribute('data-home-hood-bento'));
+    });
     if ($('home-map-expand')) $('home-map-expand').addEventListener('click', function () {
       var grid = $('home-bento'); var expanded = grid.classList.toggle('map-expanded');
       this.setAttribute('aria-expanded', expanded ? 'true' : 'false');
@@ -4620,31 +4812,23 @@
     });
     $('home-slider-prev').addEventListener('click', function () { homeSliderIdx--; renderHomeSlider(); });
     $('home-slider-next').addEventListener('click', function () { homeSliderIdx++; renderHomeSlider(); });
-    var homeTouchX = null;
-    var homeSwipeAt = 0;
-    $('home-slider').addEventListener('touchstart', function (e) {
-      if (e.target.closest('button, a')) { homeTouchX = null; return; }
-      homeTouchX = e.changedTouches[0].clientX;
-    }, { passive: true });
-    $('home-slider').addEventListener('touchend', function (e) {
-      if (homeTouchX == null) return;
-      var dx = e.changedTouches[0].clientX - homeTouchX;
-      homeTouchX = null;
-      if (dx < -50) homeSliderIdx = Math.min(homeSliderList().length - 1, homeSliderIdx + 1);
-      else if (dx > 50) homeSliderIdx = Math.max(0, homeSliderIdx - 1);
-      else return;
-      homeSwipeAt = Date.now();
-      renderHomeSlider();
-    }, { passive: true });
+    attachPhysicalSwipe($('home-slider'),
+      function () { return document.querySelector('#home-slider-card .home-slider-card'); },
+      function () { return homeSliderIdx > 0; },
+      function () { return homeSliderIdx < homeSliderList().length - 1; },
+      function (dir) { homeSliderIdx = Math.max(0, Math.min(homeSliderList().length - 1, homeSliderIdx + dir)); sliderHoodSel = ''; renderHomeSlider(); });
+    $('home-slider-card').addEventListener('input', function (e) {
+      var note = e.target.closest('[data-slider-note]'); if (!note) return;
+      var p = homeSliderList()[homeSliderIdx]; if (p) savePersonal(p, { note: note.value });
+    });
     $('home-slider-card').addEventListener('click', function (e) {
       var p = homeSliderList()[homeSliderIdx];
       if (!p) return;
       var nearBtn = e.target.closest('[data-near-key]');
       if (nearBtn) { handleNearPress(p, placeByPersonalKey(nearBtn.getAttribute('data-near-key'))); return; }
-      var mark = e.target.closest('[data-home-mark]');
-      if (mark) { toggleMark(p, mark.getAttribute('data-home-mark')); renderHomeSlider(); refreshOpenViews(); return; }
+      if (handleSliderCardClick(e, p, renderHomeSlider)) return;
       if (e.target.closest('[data-home-detail]')) { nearPressKey = ''; openDetail(p); return; }
-      if (!e.target.closest('button, a') && Date.now() - homeSwipeAt > 400) {
+      if (!e.target.closest('button, a, input, .leaflet-container, .hood-bento')) {
         nearPressKey = '';
         openDetail(p);
       }
@@ -5364,16 +5548,25 @@
       if (navigator.share) navigator.share({ title: 'Places for you', text: text, url: url }).catch(function () {});
       else copyText(text, 'Text blurb copied');
     });
+    attachPhysicalSwipe($('find-slider'),
+      function () { return document.querySelector('#find-slider-card .home-slider-card'); },
+      function () { return findSliderIdx > 0; },
+      function () { return findSliderIdx < (($('find-results-list')._rows || []).length - 1); },
+      function (dir) { findSliderIdx = Math.max(0, Math.min((($('find-results-list')._rows || []).length - 1), findSliderIdx + dir)); sliderHoodSel = ''; renderFindSlider(); });
+    $('find-slider-card').addEventListener('input', function (e) {
+      var note = e.target.closest('[data-slider-note]'); if (!note) return;
+      var rows2 = $('find-results-list')._rows || []; var p2 = rows2[findSliderIdx];
+      if (p2) savePersonal(p2, { note: note.value });
+    });
     $('find-slider-card').addEventListener('click', function (e) {
       var rows = $('find-results-list')._rows || [];
       var p = rows[findSliderIdx];
       if (!p) return;
       var nearBtn = e.target.closest('[data-near-key]');
       if (nearBtn) { handleNearPress(p, placeByPersonalKey(nearBtn.getAttribute('data-near-key'))); return; }
-      var mark = e.target.closest('[data-home-mark]');
-      if (mark) { toggleMark(p, mark.getAttribute('data-home-mark')); renderFindSlider(); refreshOpenViews(); return; }
+      if (handleSliderCardClick(e, p, renderFindSlider)) return;
       if (e.target.closest('[data-home-detail]')) { nearPressKey = ''; openDetail(p); return; }
-      if (!e.target.closest('button, a')) { nearPressKey = ''; openDetail(p); }
+      if (!e.target.closest('button, a, input, .leaflet-container, .hood-bento')) { nearPressKey = ''; openDetail(p); }
     });
     function applyResultsClock() {
       if (findWhenLock) return;

@@ -1,4 +1,4 @@
-// v69 Bento: intent entry, synced detail/map/list, numbered pins
+// v70 Bento: intent entry, synced detail/map/list, numbered pins
 const fs=require('fs'),assert=require('assert');
 const js=fs.readFileSync(__dirname+'/app.js','utf8'),html=fs.readFileSync(__dirname+'/index.html','utf8'),css=fs.readFileSync(__dirname+'/styles.css','utf8');
 assert(html.includes('id="intent-now"')&&html.includes('Searching now'));
@@ -14,10 +14,10 @@ assert(js.includes('socialLinksHtml(p)')&&js.includes('hhCardHtml(p)')&&js.inclu
 assert(js.includes("openFind(1)")); // plan later flow kept
 assert(js.includes('homePanGuard')); // pan to pin doesn't rerender away selection
 assert(css.includes('.bento-grid{display:grid')&&css.includes('@media(min-width:900px)'));
-assert(html.includes('coffee-drinks-map-v69')&&html.includes('styles.css?v=69')&&html.includes('app.js?v=69'));
+assert(html.includes('coffee-drinks-map-v70')&&html.includes('styles.css?v=70')&&html.includes('app.js?v=70'));
 // phone geometry: two tiles at 320, detail full width
 assert((320-24-6)/2>=140);
-// v69 landing
+// v70 landing
 assert(html.includes('id="home-filters-toggle"')&&html.includes('aria-expanded="false"')&&html.includes('id="home-filters-panel" hidden')); // collapsed default
 assert(html.indexOf('home-filters-panel')<html.indexOf('id="home-filters"')&&html.indexOf('id="home-hoods"')<html.indexOf('id="home-slider"')); // all filter rows inside panel
 assert(!html.includes('Help me make a plan')&&!html.includes('home-find')); // mid plan removed, top Plan stays

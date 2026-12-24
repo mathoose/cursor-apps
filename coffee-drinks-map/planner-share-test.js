@@ -5,5 +5,5 @@ assert(app.includes("data-share-key")&&app.includes('shareBlurb')&&app.includes(
 assert(app.includes('Shared with you')&&app.includes('All options')&&app.includes('parseSharedLink()'));
 assert(app.includes("'?share=' + keys.map(encodeURIComponent)"));
 assert(css.includes('.find-tick')&&css.includes('grid-template-columns:repeat(3,1fr)'));
-assert(html.includes('v=69'));
+assert(html.includes('v=70'));
 console.log('planner-share-test pass');
