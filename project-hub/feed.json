@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Guest Books v21: smaller right labels, full book titles",
+   "project": "guest-books",
+   "tags": [
+    "app",
+    "guest-books"
+   ],
+   "status": "v21",
+   "summary": "My library right-side labels shrunk (14px libby/hoopla chips, smaller est-wait/due meta and hold position, compact est ~4wk label) and book titles now wrap instead of ellipsizing, so The Jakarta Method and other long titles stay fully visible. My holds labeling unchanged.",
+   "link": "https://mathoose.github.io/cursor-apps/guest-books/",
+   "icon": "guest-books/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Coffee & Drinks v71: tighter Nearby, fullscreen neighborhood picker, Coffee/HH lists",
    "project": "coffee-drinks-map",
    "tags": [

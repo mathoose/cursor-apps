@@ -730,10 +730,11 @@
     var d = new Date(base.getTime() + weeks * 7 * 86400000);
     return "~" + MONTHS[d.getMonth()] + " " + d.getDate();
   }
-  function waitText(entry) {
+  function waitText(entry, compact) {
     var weeks = waitWeeksOf(entry);
-    if (!weeks) return entry.waitLabel ? "est. " + entry.waitLabel + " wait" : "";
+    if (!weeks) return entry.waitLabel ? (compact ? "est " + entry.waitLabel : "est. " + entry.waitLabel + " wait") : "";
     var when = estWaitDate(entry);
+    if (compact) return "est ~" + weeks + "wk" + (when ? " · " + when : "");
     return "est. ~" + weeks + " wk wait" + (when ? " · " + when : "");
   }
   function mineText(item) {
@@ -872,8 +873,8 @@
       lastListenedHtml(item) + "</span></div>";
   }
   function waitNote(entry) {
-    if (entry.status === "suspended") return "hold paused";
-    return waitText(entry);
+    if (entry.status === "suspended") return "paused";
+    return waitText(entry, true);
   }
   function waitRow(item) {
     var entry = item.entry || {};

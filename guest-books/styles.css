@@ -530,14 +530,14 @@ main {
 a.mine-track,a.mine-wait{display:grid;gap:2px 8px;align-items:center;margin:0 0 4px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:inherit;text-decoration:none}
 a.mine-track{grid-template-columns:minmax(0,1fr) auto}
 a.mine-wait{grid-template-columns:auto minmax(0,1fr)}
-.mine-track-title{font-family:"Iowan Old Style","Palatino Linotype",Palatino,serif;font-size:.92rem;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mine-track-title{font-family:"Iowan Old Style","Palatino Linotype",Palatino,serif;font-size:.9rem;font-weight:600;line-height:1.15}
 .mine-pct{font-family:"Avenir Next","Segoe UI",sans-serif;font-size:.72rem;font-weight:800;color:#0d5c28}
 .mine-bar{grid-column:1 / -1;height:4px;background:#e8e2d6;border-radius:2px;overflow:hidden}
 .mine-bar>span{display:block;height:100%;min-width:2px;background:#137333}
 .mine-due{grid-column:1 / -1;font-family:"Avenir Next","Segoe UI",sans-serif;font-size:.68rem;font-weight:700;color:var(--muted);line-height:1.2}
 a.mine-wait .mine-due{grid-column:auto}
 .mine-wait-copy{min-width:0;display:flex;flex-direction:column;gap:1px}
-.mine-pos{font-family:"Avenir Next","Segoe UI",sans-serif;font-size:1.15rem;font-weight:800;line-height:1;color:#7f1d2d}
+.mine-pos{font-family:"Avenir Next","Segoe UI",sans-serif;font-size:.95rem;font-weight:800;line-height:1;color:#7f1d2d}
 .mine-pos.is-paused{color:#5e534c}
 .mine-row{grid-column:1 / -1}
 .mine-detail{margin:0 0 6px}
@@ -616,8 +616,8 @@ a.lib-badge.is-paused{border-color:#9a8f80;color:#5e534c;background:#e8e2d6}
 .mine-cover{flex:0 0 auto;padding:0;border:0;background:none}
 .mine-cover .cover,.mine-cover .cover-fallback{width:30px;height:45px;object-fit:cover;display:block}
 .mine-track-copy,.mine-wait-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.mine-track-top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.mine-meta-right{flex:0 0 auto;font-weight:700;font-size:.78rem}
+.mine-track-top{display:flex;justify-content:space-between;gap:5px;align-items:center}
+.mine-meta-right{flex:0 0 auto;font-weight:700;font-size:.6rem;white-space:nowrap}
 .mine-last{display:flex;gap:4px;align-items:center;font-size:.7rem;color:var(--muted)}
 .mine-last input{font-size:.7rem;max-width:150px}
 
@@ -635,10 +635,10 @@ a.lib-badge.is-paused{border-color:#9a8f80;color:#5e534c;background:#e8e2d6}
 .latest-tag.yes{background:#e3f1e6;color:#137333}
 .latest-tag.no{background:#f3e0de;color:#b3261e}
 
-/* v19 thin verified Libby/Hoopla quick links in My library row blank space */
-.mine-track-title{min-width:0}
-.quick-links{display:inline-flex;gap:3px;flex:0 0 auto;margin-left:auto;align-self:center}
-.quick-link{display:inline-flex;align-items:center;height:18px;padding:0 6px;border:1px solid #9a8f80;border-radius:4px;background:#e8e2d6;color:#5e534c;font-family:"Avenir Next","Segoe UI",sans-serif;font-size:.62rem;font-weight:800;line-height:1;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
+/* v19 thin verified Libby/Hoopla quick links; v21 smaller right labels, titles wrap never ellipsize */
+.mine-track-title{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+.quick-links{display:inline-flex;gap:2px;flex:0 0 auto;margin-left:auto;align-self:center}
+.quick-link{display:inline-flex;align-items:center;height:14px;padding:0 4px;border:1px solid #9a8f80;border-radius:3px;background:#e8e2d6;color:#5e534c;font-family:"Avenir Next","Segoe UI",sans-serif;font-size:.52rem;font-weight:800;line-height:1;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}
 .quick-link.avail-yes{background:#137333;border-color:#137333;color:#fff}
 .quick-link.avail-no{background:#b3261e;border-color:#b3261e;color:#fff}
 .quick-link.hoopla{background:#3b2d8f;border-color:#3b2d8f;color:#fff}
