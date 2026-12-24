@@ -2,6 +2,26 @@
  "updated": "2026-12-24",
  "entries": [
   {
+    "date": "2026-12-24",
+    "title": "Printer Live v49: jog photo refresh and card Refresh",
+    "project": "printer-live",
+    "tags": [
+      "app",
+      "hive",
+      "hive-report"
+    ],
+    "status": "report",
+    "summary": "P1P jog now refreshes the camera after each movement, and both printer cards have a one-click Live Photo Refresh. Needs you: nothing. Footer: Printer Live v49 · Dec 24, 2026. PR #543.",
+    "link": "https://mathoose.github.io/cursor-apps/hive/",
+    "icon": "svg:hive",
+    "kind": "hive-report",
+    "changed": "P1P jog now refreshes the camera after each movement, and both printer cards have a one-click Live Photo Refresh.",
+    "needsYou": "",
+    "footer": "Printer Live v49 · Dec 24, 2026",
+    "pr": 543,
+    "noteIds": []
+  },
+  {
    "date": "2026-12-24",
    "title": "Habit Journal v179 \u2014 Move: adjacent category tiles share one fence",
    "project": "habit-journal",
