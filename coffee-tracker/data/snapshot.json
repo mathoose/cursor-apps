@@ -1,6 +1,6 @@
 {
-  "as_of": "2026-12-23T08:22:08-05:00",
-  "as_of_label": "Wednesday, Dec 23, 2026, 8:22 AM Eastern (America/New_York)",
+  "as_of": "2026-12-24T08:21:08-05:00",
+  "as_of_label": "Thursday, Dec 24, 2026, 8:21 AM Eastern (America/New_York)",
   "intended_store": {
     "id": "2771",
     "name": "Acme Markets Snyder Ave",
@@ -86,7 +86,7 @@
       "brand": "Dunkin'",
       "name": "Cold Brew Concentrated Coffee 31 fl oz",
       "size_oz": 31,
-      "reg_price": 10.99,
+      "reg_price": null,
       "sale_price": null,
       "url": "https://www.acmemarkets.com/shop/pd/dunkin-cold-brew-concentrated-coffee-31-fl-oz/970570968",
       "typ": "concentrate",
