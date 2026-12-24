@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v181 -->
+  <!-- build: habit-journal-v182 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4205,6 +4205,8 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
 .bento-bar{flex-wrap:nowrap!important}
 .bento-bar .bento-chip{flex:0 1 auto;min-width:0;padding:3px 5px!important;font-size:.58rem;white-space:nowrap}
 .bento-bar [data-bento-arrange]{margin-left:auto}
+.bento-bar [data-bento-undo]:disabled{opacity:.38;cursor:default}
+.bento-bar [data-bento-undo]:not(:disabled){background:#ffd34d;color:#111827;border-color:#ffd34d}
 .card-edit-btn{margin-left:auto;font-size:.62rem;font-weight:850;padding:2px 6px!important;min-height:22px}
 .card-editor{border:1px dashed var(--border);border-radius:6px;padding:5px;margin:4px 0;display:flex;flex-direction:column;gap:4px;font-size:.66rem}
 .card-editor .ed-row{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
@@ -4937,7 +4939,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v181 · Dec 24, 2026";
+  let habitJournalVersionText = "v182 · Dec 24, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -11090,6 +11092,66 @@ main{padding-bottom:110px!important}
   let bentoExpandKey = "";
   let bentoBestOpen = "";
   let bentoChartStates = {};
+  // v182: Bento undo — snapshot before a card/graph is removed or hidden,
+  // so an accidental × / Hide / delete can be restored from the Bento bar.
+  // Persisted on-device (survives reload), capped at 10; restore is targeted
+  // (missing card + its layout slot) so later edits are not reverted.
+  const BENTO_UNDO_KEY = "habit-bento-undo-v1";
+  let bentoUndoStack = (function () {
+    try { const a = JSON.parse(localStorage.getItem(BENTO_UNDO_KEY) || "[]");
+      return Array.isArray(a) ? a.filter(function (e) { return e && e.snap; }).slice(-10) : [];
+    } catch (e) { return []; }
+  })();
+  function bentoUndoSave() {
+    try { localStorage.setItem(BENTO_UNDO_KEY, JSON.stringify(bentoUndoStack.slice(-10))); }
+    catch (e) { /* quota: undo still works this session */ }
+  }
+  function bentoUndoPush(label, kind, id) {
+    try {
+      bentoUndoStack.push({ label:String(label || "card").slice(0,80), kind:kind, id:String(id || ""),
+        at:Date.now(), snap:JSON.parse(JSON.stringify(bento())) });
+      if (bentoUndoStack.length > 10) bentoUndoStack = bentoUndoStack.slice(-10);
+      bentoUndoSave();
+    } catch (e) { /* never block the removal itself */ }
+  }
+  function bentoUndoRestore() {
+    const entry = bentoUndoStack.pop(); if (!entry) return false;
+    bentoUndoSave();
+    const snap = sanitizeBento(entry.snap), cur = bento();
+    const insertMissing = function (curArr, snapArr, keyOf) {
+      snapArr.forEach(function (item, i) {
+        const k = keyOf(item);
+        if (!curArr.some(function (x) { return keyOf(x) === k; }))
+          curArr.splice(Math.min(i, curArr.length), 0, item);
+      });
+    };
+    const restoreLayoutKey = function (key) {
+      if (!key) return;
+      const si = snap.layout.order.indexOf(key);
+      if (si >= 0 && cur.layout.order.indexOf(key) < 0)
+        cur.layout.order.splice(Math.min(si, cur.layout.order.length), 0, key);
+      if (snap.layout.width[key] && !cur.layout.width[key]) cur.layout.width[key] = snap.layout.width[key];
+      if (snap.layout.height[key] && !cur.layout.height[key]) cur.layout.height[key] = snap.layout.height[key];
+      if (snap.layout.titles[key] && !cur.layout.titles[key]) cur.layout.titles[key] = snap.layout.titles[key];
+      const wasHidden = snap.layout.hidden.indexOf(key) >= 0;
+      cur.layout.hidden = cur.layout.hidden.filter(function (x) { return x !== key; });
+      if (wasHidden) cur.layout.hidden.push(key);
+    };
+    if (entry.kind === "hide") {
+      cur.layout.hidden = cur.layout.hidden.filter(function (x) { return x !== entry.id; });
+    } else if (entry.kind === "reset") {
+      cur.layout = snap.layout;
+    } else {
+      insertMissing(cur.compareCards, snap.compareCards, function (c) { return c.id; });
+      insertMissing(cur.plots, snap.plots, function (x) { return x.id; });
+      insertMissing(cur.donuts, snap.donuts, function (x) { return x.id; });
+      insertMissing(cur.widgets, snap.widgets, function (x) { return x; });
+      restoreLayoutKey(entry.id);
+    }
+    save(); renderBento();
+    toast("Restored " + entry.label);
+    return true;
+  }
   function sanitizeBentoPlot(p) {
     if (!p || typeof p !== "object") return null;
     const id = String(p.id || "").slice(0, 40); if (!id) return null;
@@ -11877,6 +11939,10 @@ main{padding-bottom:110px!important}
         return '<button type="button" class="bento-chip' + (b.range === r[0] ? " is-on" : "") + '" data-bento-range="' + r[0] + '">' + r[1] + "</button>";
       }).join("") +
       '<button type="button" class="bento-chip" data-bento-add-open="1" aria-expanded="' + bentoAddOpen + '">＋ Add card</button>' +
+      (function () { const last = bentoUndoStack[bentoUndoStack.length - 1];
+        return '<button type="button" class="bento-chip" data-bento-undo="1"' + (last ? "" : " disabled") +
+          ' aria-label="' + (last ? "Undo: restore " + escapeHtml(last.label) : "Undo (nothing to restore)") +
+          '" title="' + (last ? "Restore " + escapeHtml(last.label) : "Nothing removed yet") + '">↩ Undo</button>'; })() +
       '<button type="button" class="bento-chip' + (bentoArrange ? " is-on" : "") + '" data-bento-arrange="1">⇅ Arrange</button></div>';
     if (bentoDraft) html += bentoBuilderHtml();
     if (bentoAddOpen) {
@@ -12520,6 +12586,9 @@ main{padding-bottom:110px!important}
     root.querySelectorAll("[data-bento-arrange]").forEach(function (btn) {
       btn.onclick = function () { bentoArrange = !bentoArrange; renderBento(); };
     });
+    root.querySelectorAll("[data-bento-undo]").forEach(function (btn) {
+      btn.onclick = function () { if (!btn.disabled) bentoUndoRestore(); };
+    });
     root.querySelectorAll("[data-bento-scroll]").forEach(function (btn) {
       btn.onclick = function () {
         const bottom = btn.getAttribute("data-bento-scroll") === "bottom";
@@ -12564,11 +12633,12 @@ main{padding-bottom:110px!important}
     root.querySelectorAll("[data-cmp-remove-id]").forEach(function (btn) {
       btn.onclick = function () {
         const id = btn.getAttribute("data-cmp-remove-id"), b = bento(), key = "cmp:" + id;
+        bentoUndoPush((btn.closest(".bento-card") && btn.closest(".bento-card").querySelector("h3") || {}).textContent || "Compare card", "card", key);
         b.compareCards = (b.compareCards || []).filter(function (c) { return c.id !== id; });
         b.layout.order = b.layout.order.filter(function (x) { return x !== key; });
         b.layout.hidden = b.layout.hidden.filter(function (x) { return x !== key; });
         delete b.layout.width[key]; delete b.layout.height[key]; if (b.layout.titles) delete b.layout.titles[key];
-        save(); renderBento(); toast("Compare card removed");
+        save(); renderBento(); toast("Compare card removed — ↩ Undo restores it");
       };
     });
     root.querySelectorAll("[data-cmp-open-id]").forEach(function (el) {
@@ -12604,7 +12674,8 @@ main{padding-bottom:110px!important}
       btn.onclick = function () {
         const id = btn.getAttribute("data-bento-add-widget"), b = bento();
         b.widgets = Array.isArray(b.widgets) ? b.widgets : [];
-        if (b.widgets.indexOf(id) >= 0) { b.widgets = b.widgets.filter(function (x) { return x !== id; }); toast("Widget removed"); }
+        if (b.widgets.indexOf(id) >= 0) { bentoUndoPush(bentoTileTitle("widget:" + id, "Widget"), "card", "widget:" + id);
+          b.widgets = b.widgets.filter(function (x) { return x !== id; }); toast("Widget removed — ↩ Undo restores it"); }
         else {
           b.widgets.push(id);
           b.layout.hidden = b.layout.hidden.filter(function (x) { return x !== "widget:" + id; });
@@ -12642,6 +12713,7 @@ main{padding-bottom:110px!important}
     root.querySelectorAll("[data-donut-edit-done]").forEach(function (btn) { btn.onclick=function(){bentoDonutEditId="";renderBento();}; });
     root.querySelectorAll("[data-donut-delete]").forEach(function (btn) {
       btn.onclick=function(){ const id=btn.getAttribute("data-donut-delete"); const b=bento();
+        bentoUndoPush(bentoTileTitle(id, "Donut"), "card", id);
         b.donuts=b.donuts.filter(function(d){return d.id!==id;});
         b.layout.hidden=b.layout.hidden.filter(function(x){return x!==id;});
         b.layout.order=b.layout.order.filter(function(x){return x!==id;});
@@ -12744,8 +12816,10 @@ main{padding-bottom:110px!important}
     root.querySelectorAll("[data-bento-delete]").forEach(function (btn) {
       btn.onclick = function () {
         const id = btn.getAttribute("data-bento-delete");
+        const gone = bento().plots.filter(function (p) { return p.id === id; })[0];
+        bentoUndoPush(gone ? gone.name : "Plot", "card", "plot:" + id);
         bento().plots = bento().plots.filter(function (p) { return p.id !== id; });
-        save(); if (activeTab === "stats") renderBuild(); else renderBento(); toast("Plot deleted");
+        save(); if (activeTab === "stats") renderBuild(); else renderBento(); toast("Plot deleted — ↩ Undo restores it");
       };
     });
     root.querySelectorAll("[data-bento-toggle]").forEach(function (btn) {
@@ -12822,7 +12896,7 @@ main{padding-bottom:110px!important}
     root.querySelectorAll("[data-bento-hide]").forEach(function (btn) {
       btn.onclick = function () {
         const id = btn.getAttribute("data-bento-hide");
-        if (lay.hidden.indexOf(id) < 0) lay.hidden.push(id);
+        if (lay.hidden.indexOf(id) < 0) { bentoUndoPush((btn.closest(".bento-card") && btn.closest(".bento-card").querySelector("h3") || {}).textContent || "Card", "hide", id); lay.hidden.push(id); }
         save(); renderBento();
       };
     });
@@ -12833,7 +12907,7 @@ main{padding-bottom:110px!important}
       };
     });
     root.querySelectorAll("[data-bento-reset]").forEach(function (btn) {
-      btn.onclick = function () { const keepTitles = bento().layout.titles || {}; bento().layout = sanitizeBento(null).layout; bento().layout.titles = keepTitles; save(); renderBento(); };
+      btn.onclick = function () { bentoUndoPush("Bento layout", "reset", ""); const keepTitles = bento().layout.titles || {}; bento().layout = sanitizeBento(null).layout; bento().layout.titles = keepTitles; save(); renderBento(); };
     });
     root.querySelectorAll("[data-bento-cog-toggle]").forEach(function (btn) {
       btn.onclick = function () { bentoCogOpen = !bentoCogOpen; paintBentoExpand(); };
@@ -17034,7 +17108,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js?v=181" defer></script>
+  <script src="../apps-backup.js?v=182" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>

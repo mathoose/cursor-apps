@@ -4,7 +4,7 @@ c("Compare tab",/Compare\s*<\/button>/.test(h));c("no Build tab label",!h.includ
 c("per-habit scale",h.includes("data-cmp-scale"));c("all raw/pct",h.includes("All raw")&&h.includes("All %"));
 c("scatter axes+swap",h.includes("Swap X/Y")&&h.includes("days both logged"));
 c("picker+clear+persist",h.includes("data-cmp-pick")&&h.includes("habit-compare-v1"));
-c("v181",h.includes("v181 · Dec 24, 2026")&&h.includes("habit-journal-v181"));
+c("v182",h.includes("v182 · Dec 24, 2026")&&h.includes("habit-journal-v182"));
 c("no Build graph label",!h.includes("Build graph"));
 c("category fence",h.includes("cmp-fence")&&h.includes("cmp-cat"));
 c("add to bento",h.includes("data-cmp-addbento")&&h.includes("Added to top of Bento")&&h.includes("habit-compare-bento-v1"));
@@ -34,7 +34,7 @@ c("v177 arrange scroll pair",h.includes('data-bento-scroll="top"')&&h.includes('
 c("v177 move steps 1/6/all",h.includes("Move down 6")&&h.includes("Move to bottom")&&h.includes("Move up 6")&&h.includes("Move to top")&&h.includes("mv(6,")&&h.includes("mv(999,"));
 c("v177 move clamp splice",h.includes("Math.max(0, Math.min(ids.length - 1, i + dir))")&&h.includes("ids.splice(j, 0, ids.splice(i, 1)[0])"));
 c("v177 export migrates compare",h.includes("migrate Compare cards into state before exporting"));
-c("v180 backup cache-bust",h.includes("apps-backup.js?v=181"));
+c("v180 backup cache-bust",h.includes("apps-backup.js?v=182"));
 c("v178 expanded line style row",h.includes("expandLineStyleHtml(plot)")&&h.includes("data-expand-line-style")&&h.includes('data-bento-cog-num="lineWidth"'));
 c("v178 thickness range+readout",h.includes('min="0.5" max="6"')&&h.includes("data-els-val")&&h.includes("Math.min(6,Math.max(0.5"));
 c("v178 color live input",h.includes("repaintExpandChart")&&h.includes("applyColor(false)")&&h.includes("applyMa(false)"));
@@ -53,4 +53,9 @@ c("v181 mixed yesno shade bento",h.includes("mixedYesNo")&&h.includes("yes-day-s
 c("v181 shade no line/ma/peak",h.includes("shading, no 0-1 line")&&h.includes("if (sr.shadeYes) return; // raw 0/1"));
 c("v181 compare lines shade",h.includes("shadeYesNo")&&h.includes("shaded background = yes days"));
 c("v181 shade runs merge",h.includes("consecutive yes days merge")&&h.includes("flush(days.length - 1)"));
+c("v182 undo button bar",h.includes("data-bento-undo")&&h.includes("↩ Undo")&&h.includes("nothing to restore"));
+c("v182 undo snapshot persisted",h.includes("habit-bento-undo-v1")&&h.includes("bentoUndoPush")&&h.includes("slice(-10)"));
+c("v182 undo all remove paths",h.includes('bentoUndoPush((btn.closest(".bento-card")')&&h.includes('"hide", id')&&h.includes('"reset", ""')&&h.includes('"plot:" + id')&&h.includes('"widget:" + id'));
+c("v182 undo targeted restore",h.includes("insertMissing(cur.compareCards")&&h.includes("restoreLayoutKey(entry.id)")&&h.includes("later edits are not reverted"));
+c("v182 undo toast hint",h.includes("Undo restores it")&&h.includes("Restored "));
 if(f)process.exit(1);console.log("All smoke tests passed");

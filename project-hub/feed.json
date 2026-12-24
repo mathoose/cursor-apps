@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Habit Journal v182: Bento Undo restores removed graphs",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v182",
+   "summary": "Bento bar gains a ↩ Undo button: removing a Compare card, hiding a tile, deleting a plot/donut/widget, or resetting layout snapshots first (persisted on-device, last 10), and Undo restores the card at its old position with size and custom title without reverting later edits. Button is disabled when there is nothing to restore and names what it will bring back.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "habit-journal/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Guest Books v21: smaller right labels, full book titles",
    "project": "guest-books",
    "tags": [
