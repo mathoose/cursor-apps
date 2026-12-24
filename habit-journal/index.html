@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v177 -->
+  <!-- build: habit-journal-v178 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -3835,6 +3835,14 @@ body.layout-modern .bento-expand{background:#141722}
 .bento-cog .cog-wide{grid-column:1/-1}
 .bento-cog .cog-checks{display:flex;flex-wrap:wrap;gap:4px 12px}
 .bento-cog .cog-checks label>span{flex:none}
+/* v178: line thickness + color visible in expanded view, not buried in cog */
+.expand-line-style{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:4px 0;padding:4px 6px;border:1px solid var(--border);border-radius:7px;font-size:.6875rem}
+.expand-line-style label{display:flex;align-items:center;gap:4px;min-width:0;font-weight:700}
+.expand-line-style .els-line{flex:1 1 150px}
+.expand-line-style input[type=range]{flex:1 1 auto;min-width:60px}
+.expand-line-style input[type=color]{width:30px;height:24px;padding:0;border:1px solid var(--border);border-radius:4px;background:transparent;flex:none}
+.expand-line-style .els-name{max-width:86px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.expand-line-style .els-val{font-variant-numeric:tabular-nums;min-width:22px;text-align:right}
 .bento-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:6px 0}
 .bento-stat{border:1px solid var(--border);border-radius:6px;padding:4px 5px;min-width:0}
 .bento-stat b{display:block;font-size:.95rem;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -4925,7 +4933,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v177 · Dec 23, 2026";
+  let habitJournalVersionText = "v178 · Dec 24, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -11046,7 +11054,7 @@ main{padding-bottom:110px!important}
       ma5:!!p.ma5, ma15:!!p.ma15, ma30:!!p.ma30, hideDaily:!!p.hideDaily,
       pinned:!!p.pinned,
       style:{ colors:colors, maColor:normalizeHexColor(sty.maColor) || "",
-              lineWidth:Math.min(5,Math.max(1,parseFloat(sty.lineWidth) || 2.2)),
+              lineWidth:Math.min(6,Math.max(0.5,parseFloat(sty.lineWidth) || 2.2)),
               dotSize:Math.min(6,Math.max(0,sty.dotSize == null ? 2 : parseFloat(sty.dotSize) || 0)),
               areaOpacity:Math.min(1,Math.max(0,sty.areaOpacity == null ? 0.2 : parseFloat(sty.areaOpacity) || 0)),
               barOpacity:sty.barOpacity == null ? 1 : Math.min(1,Math.max(0,parseFloat(sty.barOpacity) || 0)),
@@ -11403,7 +11411,7 @@ main{padding-bottom:110px!important}
             for (let i = days.length - 1; i >= 0; i--) d += "L" + xPt(i).toFixed(1) + "," + yPos(bots[i]).toFixed(1);
             svg += '<path class="area-fill stacked-area" d="' + d + 'Z" fill="' + s.color + '" opacity="0.85"/>';
           }
-          svg += '<path class="daily-line" d="' + path(tops) + '" fill="none" stroke="' + s.color + '" stroke-width="' + Math.max(1, lw - 0.5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+          svg += '<path class="daily-line" d="' + path(tops) + '" fill="none" stroke="' + s.color + '" stroke-width="' + Math.max(0.5, lw - 0.5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
         });
       } else {
         shown.forEach(function (s) {
@@ -11412,7 +11420,7 @@ main{padding-bottom:110px!important}
             let d = path(s.vals);
             if (d) svg += '<path class="area-fill" d="' + d + "L" + xPt(days.length - 1).toFixed(1) + "," + yPos(yLo).toFixed(1) + "L" + xPt(0).toFixed(1) + "," + yPos(yLo).toFixed(1) + 'Z" fill="' + s.color + '" opacity="' + areaOp + '"/>';
           }
-          svg += '<path class="daily-line" d="' + path(s.vals) + '" fill="none" stroke="' + s.color + '" stroke-width="' + Math.max(1, lw - 0.5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+          svg += '<path class="daily-line" d="' + path(s.vals) + '" fill="none" stroke="' + s.color + '" stroke-width="' + Math.max(0.5, lw - 0.5) + '" stroke-linejoin="round" stroke-linecap="round"/>';
           if (draw === "line" && !mini && (sty.dotSize == null || sty.dotSize > 0)) s.vals.forEach(function (v, i) {
             if (v != null && isFinite(v)) svg += '<circle class="daily-dot" cx="' + xPt(i).toFixed(1) + '" cy="' + yPos(v).toFixed(1) + '" r="' + (sty.dotSize == null ? 2 : sty.dotSize) + '" fill="' + s.color + '"/>';
           });
@@ -12078,13 +12086,8 @@ main{padding-bottom:110px!important}
        ["axes","Axes",sty.axes !== false],["legend","Legend",sty.legend !== false]].map(function (c) {
         return '<label><input type="checkbox" data-bento-cog-check="' + c[0] + '"' + (c[2] ? " checked" : "") + "><span>" + c[1] + "</span></label>";
       }).join("") + "</div>";
-    habits.forEach(function (h) {
-      html += '<label><span>' + escapeHtml(h.name) + '</span><input type="color" value="' + bentoColor(plot, h) +
-        '" data-bento-cog-color="' + escapeHtml(h.id) + '" aria-label="' + escapeHtml(h.name) + ' color"></label>';
-    });
-    html += '<label><span>Average color</span><input type="color" value="' + (sty.maColor || "#ffffff") +
-      '" data-bento-cog-macolor="1" aria-label="Average line color"></label>';
-    html += '<label><span>Line</span><input type="range" min="1" max="5" step="0.1" value="' + (sty.lineWidth || 2.2) + '" data-bento-cog-num="lineWidth"></label>';
+    // v178: series/average color + line thickness live in the expanded
+    // view's own row (expandLineStyleHtml), not duplicated here.
     html += '<label><span>Dots</span><input type="range" min="0" max="6" step="0.5" value="' + (sty.dotSize == null ? 2 : sty.dotSize) + '" data-bento-cog-num="dotSize"></label>';
     html += '<label><span>Area</span><input type="range" min="0" max="1" step="0.05" value="' + (sty.areaOpacity == null ? 0.2 : sty.areaOpacity) + '" data-bento-cog-num="areaOpacity"></label>';
     html += '<label><span>Bars</span><input type="range" min="0" max="1" step="0.05" value="' + (sty.barOpacity == null ? 1 : sty.barOpacity) + '" data-bento-cog-num="barOpacity"></label>';
@@ -12198,6 +12201,26 @@ main{padding-bottom:110px!important}
       return html + "</div>";
     }).join("");
   }
+  // v178: expanded view adjusts line thickness + color right under the
+  // header — same draft/floppy-save path as the cog (bentoPersistPlot),
+  // live chart repaint on input, colors write through on save (v161).
+  function expandLineStyleHtml(plot) {
+    const sty = plot.style || {};
+    const habits = bentoResolve(plot).slice(0, 8);
+    const lw = sty.lineWidth || 2.2;
+    let html = '<div class="expand-line-style" data-expand-line-style="1">' +
+      '<label class="els-line"><span>Line</span>' +
+      '<input type="range" min="0.5" max="6" step="0.1" value="' + lw + '" data-bento-cog-num="lineWidth" aria-label="Line thickness">' +
+      '<span class="els-val" data-els-val="1">' + Number(lw).toFixed(1) + '</span></label>';
+    habits.forEach(function (h) {
+      html += '<label><span class="els-name">' + escapeHtml(h.name) + '</span>' +
+        '<input type="color" value="' + bentoColor(plot, h) + '" data-bento-cog-color="' + escapeHtml(h.id) +
+        '" aria-label="' + escapeHtml(h.name) + ' line color"></label>';
+    });
+    html += '<label><span class="els-name">Average</span><input type="color" value="' + (sty.maColor || "#ffffff") +
+      '" data-bento-cog-macolor="1" aria-label="Average line color"></label></div>';
+    return html;
+  }
   function paintBentoExpand() {
     let host = document.getElementById("bentoExpand");
     if (!host) {
@@ -12225,6 +12248,7 @@ main{padding-bottom:110px!important}
       '<button type="button" class="bento-expand-btn bento-save-btn' + (dirty ? " is-dirty" : "") + '" data-bento-save-view="1" aria-label="' + (dirty ? "Save view — unsaved changes" : "Save view") + '" title="' + (dirty ? "Unsaved changes — tap to save this view" : "View saved") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l5 5v13H5z"/><path d="M8 3v5h8V3"/><path d="M8 21v-7h8v7"/></svg></button>' +
       '<button type="button" class="bento-expand-btn" data-bento-cog-toggle="1" aria-label="Plot style settings" aria-expanded="' + bentoCogOpen + '">⚙️</button>' +
       '<button type="button" class="bento-expand-btn" data-bento-expand-close="1" aria-label="Close">✕</button></div>' +
+      expandLineStyleHtml(plot) +
       (bentoCogOpen ? bentoCogHtml(plot) : "") +
       '<div id="bentoExpandChart">' + bentoChartHtml(plot, false) + "</div>" + bentoExpandExtrasHtml(plot) +
       (bentoExpandKey.indexOf("plot:") === 0 ?
@@ -12698,21 +12722,34 @@ main{padding-bottom:110px!important}
         paintBentoExpand();
       };
     });
+    // v178: color picks repaint the chart live on input; change does the
+    // full repaint (legend/year colors). Both edit the draft only.
+    const repaintExpandChart = function () {
+      const saveBtn = document.querySelector("[data-bento-save-view]");
+      if (saveBtn) saveBtn.classList.toggle("is-dirty", expandDraftDirty());
+      const host = document.getElementById("bentoExpandChart");
+      const pl2 = bentoPlotForKey(bentoExpandKey);
+      if (host && pl2) { host.innerHTML = bentoChartHtml(pl2, false); bindBentoPanel(host); }
+    };
     root.querySelectorAll("[data-bento-cog-color]").forEach(function (inp) {
-      inp.onchange = function () {
+      const applyColor = function (full) {
         const hid = inp.getAttribute("data-bento-cog-color");
         bentoPersistPlot(bentoExpandKey, function (pl) {
           pl.style = pl.style || {}; pl.style.colors = pl.style.colors || {};
           pl.style.colors[hid] = inp.value;
         });
-        paintBentoExpand();
+        if (full) paintBentoExpand(); else repaintExpandChart();
       };
+      inp.oninput = function () { applyColor(false); };
+      inp.onchange = function () { applyColor(true); };
     });
     root.querySelectorAll("[data-bento-cog-macolor]").forEach(function (inp) {
-      inp.onchange = function () {
+      const applyMa = function (full) {
         bentoPersistPlot(bentoExpandKey, function (pl) { pl.style = pl.style || {}; pl.style.maColor = inp.value; });
-        paintBentoExpand();
+        if (full) paintBentoExpand(); else repaintExpandChart();
       };
+      inp.oninput = function () { applyMa(false); };
+      inp.onchange = function () { applyMa(true); };
     });
     root.querySelectorAll("[data-bento-cog-num]").forEach(function (inp) {
       const applyNum = function (full) {
@@ -12720,6 +12757,8 @@ main{padding-bottom:110px!important}
         bentoPersistPlot(bentoExpandKey, function (pl) { pl.style = pl.style || {}; pl.style[f] = parseFloat(inp.value); });
         const saveBtn = document.querySelector("[data-bento-save-view]");
         if (saveBtn) saveBtn.classList.toggle("is-dirty", expandDraftDirty());
+        const valEl = document.querySelector("[data-els-val]");
+        if (valEl && f === "lineWidth") valEl.textContent = Number(inp.value).toFixed(1);
         if (full) { paintBentoExpand(); return; }
         const host = document.getElementById("bentoExpandChart");
         const pl2 = bentoPlotForKey(bentoExpandKey);
@@ -16837,7 +16876,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js?v=177" defer></script>
+  <script src="../apps-backup.js?v=178" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>
