@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Habit Journal v185: shade legend — purple / blue / green both",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v185",
+   "summary": "Yes-day background shading on counter + yes/no line charts now classifies each day instead of overlapping translucent bands: first yes/no habit only = purple, second only = blue (third orange), and a day where both are yes = green. A swatch legend naming each shade (… only / Both) shows on every surface — Bento Compare card, expanded Compare sheet, Compare tab, and Bento plots (mini and expanded) — and the top series legends use the same shade colors for the shaded habits so the keys match the bands.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "habit-journal/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Habit Journal v184: Compare plots expand in Bento",
    "project": "habit-journal",
    "tags": [

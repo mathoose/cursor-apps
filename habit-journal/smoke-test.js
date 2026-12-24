@@ -4,7 +4,7 @@ c("Compare tab",/Compare\s*<\/button>/.test(h));c("no Build tab label",!h.includ
 c("per-habit scale",h.includes("data-cmp-scale"));c("all raw/pct",h.includes("All raw")&&h.includes("All %"));
 c("scatter axes+swap",h.includes("Swap X/Y")&&h.includes("days both logged"));
 c("picker+clear+persist",h.includes("data-cmp-pick")&&h.includes("habit-compare-v1"));
-c("v184",h.includes("v184 · Dec 24, 2026")&&h.includes("habit-journal-v184"));
+c("v185",h.includes("v185 · Dec 24, 2026")&&h.includes("habit-journal-v185")&&h.includes("apps-backup.js?v=185"));
 c("no Build graph label",!h.includes("Build graph"));
 c("category fence",h.includes("cmp-fence")&&h.includes("cmp-cat"));
 c("add to bento",h.includes("data-cmp-addbento")&&h.includes("Added to top of Bento")&&h.includes("habit-compare-bento-v1"));
@@ -51,8 +51,8 @@ c("v180 one-line cmp head",h.includes(".cmp-card-head h3{margin:0;font-size:.78r
 c("v180 reset keeps names",h.includes("keepTitles"));
 c("v181 mixed yesno shade bento",h.includes("mixedYesNo")&&h.includes("yes-day-shade")&&h.includes("▦ yes days"));
 c("v181 shade no line/ma/peak",h.includes("shading, no 0-1 line")&&h.includes("if (sr.shadeYes) return; // raw 0/1"));
-c("v181 compare lines shade",h.includes("shadeYesNo")&&h.includes("shaded background = yes days"));
-c("v181 shade runs merge",h.includes("consecutive yes days merge")&&h.includes("flush(days.length - 1)"));
+c("v181 compare lines shade",h.includes("shadeYesNo")&&h.includes("shade-legend"));
+c("v181 shade runs merge",h.includes("same-class")&&h.includes("flushShade(days.length - 1)")&&h.includes("flushShade(ds.length-1)"));
 c("v182 undo button bar",h.includes("data-bento-undo")&&h.includes("↩ Undo")&&h.includes("nothing to restore"));
 c("v182 undo snapshot persisted",h.includes("habit-bento-undo-v1")&&h.includes("bentoUndoPush")&&h.includes("slice(-10)"));
 c("v182 undo all remove paths",h.includes('bentoUndoPush((btn.closest(".bento-card")')&&h.includes('"hide", id')&&h.includes('"reset", ""')&&h.includes('"plot:" + id')&&h.includes('"widget:" + id'));
@@ -72,4 +72,10 @@ c("v184 cmp expand controls",h.includes("data-cmp-exp-range")&&h.includes("data-
 c("v184 cmp expand draft floppy",h.includes("cmpExpandDraft")&&h.includes("saveCmpExpandDraft")&&h.includes("unsaved Compare draft discarded on close")&&h.includes("bento().compareCards[at] = clean"));
 c("v184 cmp expand close+edit picks",h.includes("data-cmp-exp-edit")&&h.includes("Edit picks in Compare")&&h.includes('data-bento-expand-close="1" aria-label="Close"'));
 c("v184 cmp expand legend+extras",h.includes("cmp-exp-legend")&&h.includes("CMP_EXP_COLORS")&&h.includes("bentoExpandExtrasHtml({ habitIds:cfg.sel"));
+c("v185 shade palette purple blue green both",h.includes('SHADE_COLORS = ["#a78bfa", "#2563eb", "#f97316", "#f472b6"]')&&h.includes('SHADE_BOTH = "#22c55e"')&&h.includes('SHADE=["#a78bfa","#2563eb"')&&h.includes('SHADE_BOTH="#22c55e"'));
+c("v185 per-day both classification",h.includes('yes.length >= 2 ? "both"')&&h.includes('yes.length>=2?"both"')&&h.includes('data-shade="'));
+c("v185 bento shade legend only+both",h.includes("shade-both-key")&&h.includes("Both ▦")&&h.includes("' ▦ only'")&&h.includes("shadeActive && sr.shadeYes"));
+c("v185 compare shade legend all surfaces",h.includes('class="shade-legend"')&&h.includes('" only":" — yes days"')&&h.includes('keys.push(sw(SHADE_BOTH)+"Both")')&&!h.includes("shadeYesNo&&!compact"));
+c("v185 top legends match shade colors",h.includes("cmpShadeMap")&&h.includes("CMP_SHADE_COLORS")&&h.includes("cmpShade[id]"));
+c("v185 no muddy overlap opacity",!h.includes('opacity="0.16"><title>')&&!h.includes('opacity=\"0.16\"'));
 if(f)process.exit(1);console.log("All smoke tests passed");

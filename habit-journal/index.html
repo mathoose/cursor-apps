@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v184 -->
+  <!-- build: habit-journal-v185 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4952,7 +4952,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v184 · Dec 24, 2026";
+  let habitJournalVersionText = "v185 · Dec 24, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -11501,6 +11501,13 @@ main{padding-bottom:110px!important}
     const mixedYesNo = draw === "line" && series.some(function (sr) { return sr.habit.type === "yesno"; }) &&
       series.some(function (sr) { return sr.habit.type !== "yesno"; });
     series.forEach(function (sr) { sr.shadeYes = mixedYesNo && sr.habit.type === "yesno"; });
+    // v185: shade identity colors — 1st yes/no purple, 2nd blue, 3rd orange;
+    // a day where 2+ are yes is green ("both"), never a muddy overlap.
+    const SHADE_COLORS = ["#a78bfa", "#2563eb", "#f97316", "#f472b6"];
+    const SHADE_BOTH = "#22c55e";
+    let shadeN = 0;
+    series.forEach(function (sr) { sr.shadeColor = sr.shadeYes ? SHADE_COLORS[shadeN++ % SHADE_COLORS.length] : null; });
+    const shadeCount = shadeN;
     const scalePct = plot.agg !== "pct" && (st.scale === "pct" || (st.scale === "auto" && series.length > 1));
     if (scalePct) series.forEach(function (sr) {
       if (sr.shadeYes) return; // raw 0/1 kept for shading + scrub readout
@@ -11554,25 +11561,38 @@ main{padding-bottom:110px!important}
       return d;
     };
     let svg = '<svg class="bento-chart chart-' + chartType + '" data-chart="' + chartType + '" viewBox="0 0 ' + W + " " + H + '" preserveAspectRatio="' + (mini ? "none" : "xMidYMid meet") + '" role="img">';
-    // v181 yes-day background bands (consecutive yes days merge into one run)
-    if (shown.some(function (s) { return !s.shadeYes; })) shown.forEach(function (s) {
-      if (!s.shadeYes) return;
+    // v185 yes-day bands classified per day: one yes = its shade color
+    // (purple / blue / orange), 2+ yes = green both; consecutive
+    // same-class days merge into one run.
+    const shadeShown = shown.filter(function (s) { return s.shadeYes; });
+    const shadeActive = shadeShown.length > 0 && shown.some(function (s) { return !s.shadeYes; });
+    if (shadeActive) {
       const bw = plotW / Math.max(1, days.length);
-      let runStart = -1;
-      const flush = function (endI) {
-        if (runStart < 0) return;
-        const x1 = Math.max(padL, xLine(runStart) - bw / 2), x2 = Math.min(W - padR, xLine(endI) + bw / 2);
-        svg += '<rect class="yes-day-shade" data-habit="' + escapeHtml(s.habit.id) + '" x="' + x1.toFixed(1) +
-          '" y="' + padT + '" width="' + Math.max(1, x2 - x1).toFixed(1) + '" height="' + plotH +
-          '" fill="' + s.color + '" opacity="0.16"><title>' + escapeHtml(s.habit.name) + ' — yes</title></rect>';
-        runStart = -1;
-      };
-      s.raw.forEach(function (v, i) {
-        if (v != null && v >= 1) { if (runStart < 0) runStart = i; }
-        else flush(i - 1);
+      const dayClass = days.map(function (_, i) {
+        const yes = shadeShown.filter(function (s) { return s.raw[i] != null && s.raw[i] >= 1; });
+        return yes.length >= 2 ? "both" : yes.length === 1 ? "only:" + yes[0].habit.id : "";
       });
-      flush(days.length - 1);
-    });
+      let runStart = -1, runClass = "";
+      const flushShade = function (endI) {
+        if (runStart < 0) return;
+        const both = runClass === "both";
+        const one = both ? null : shadeShown.filter(function (s) { return "only:" + s.habit.id === runClass; })[0];
+        const x1 = Math.max(padL, xLine(runStart) - bw / 2), x2 = Math.min(W - padR, xLine(endI) + bw / 2);
+        svg += '<rect class="yes-day-shade" data-shade="' + escapeHtml(runClass) + '" x="' + x1.toFixed(1) +
+          '" y="' + padT + '" width="' + Math.max(1, x2 - x1).toFixed(1) + '" height="' + plotH +
+          '" fill="' + (both ? SHADE_BOTH : one.shadeColor) + '" opacity="' +
+          (both ? "0.34" : one.shadeColor === "#2563eb" ? "0.42" : "0.30") + '"><title>' +
+          escapeHtml(both ? "Both yes — " + shadeShown.map(function (s) { return s.habit.name; }).join(" + ")
+            : one.habit.name + " only — yes") + '</title></rect>';
+        runStart = -1; runClass = "";
+      };
+      dayClass.forEach(function (cls, i) {
+        if (cls && cls === runClass) return;
+        flushShade(i - 1);
+        if (cls) { runStart = i; runClass = cls; }
+      });
+      flushShade(days.length - 1);
+    }
     (mini ? [0.5, 1] : [0, 0.25, 0.5, 0.75, 1]).forEach(function (f) {
       const v = yLo + (yMax - yLo) * f, y = yPos(v);
       if (sty.gridlines !== false)
@@ -11656,11 +11676,14 @@ main{padding-bottom:110px!important}
     svg += "</svg>";
     const legend = '<div class="bento-legend">' + series.map(function (sr) {
       const h = sr.habit;
+      const shaded = shadeActive && sr.shadeYes;
       return '<button type="button" class="bento-legend-btn' + (st.isolate && st.isolate !== h.id ? " is-dim" : "") +
         '" data-bento-isolate="' + escapeHtml(h.id) + '" data-plot="' + escapeHtml(plot.id || "draft") + '">' +
-        '<i style="background:' + sr.color + '"></i>' + escapeHtml(h.name) +
-        (sr.shadeYes ? ' ▦ yes days' : "") + "</button>";
-    }).join("") + "</div>";
+        '<i style="background:' + (shaded ? sr.shadeColor + ';opacity:.7' : sr.color) + '"></i>' + escapeHtml(h.name) +
+        (shaded ? (shadeCount > 1 ? ' ▦ only' : ' ▦ yes days') : "") + "</button>";
+    }).join("") + (shadeActive && shadeCount > 1
+      ? '<span class="bento-legend-btn shade-both-key"><i style="background:' + SHADE_BOTH + ';opacity:.7"></i>Both ▦</span>'
+      : "") + "</div>";
     if (mini) return '<div class="bento-mini-wrap">' + svg + "</div>" + (sty.legend === false ? "" : legend);
     const scrub = { padL:padL, plotW:plotW, W:W, bar:draw === "bar",
       labels:days.map(function (d) { return (d.getMonth() + 1) + "/" + d.getDate(); }),
@@ -12469,6 +12492,7 @@ main{padding-bottom:110px!important}
   // Editing the picks themselves stays in Compare via the explicit button.
   let cmpExpandDraft = null;
   const CMP_EXP_COLORS = ["#ff8a3d","#3ef0ff","#a78bfa","#2dd4a8","#f472b6","#fbbf24","#60a5fa","#fb7185","#a3e635","#e879f9"];
+  const CMP_SHADE_COLORS = ["#a78bfa", "#2563eb", "#f97316", "#f472b6"]; // v185 shade identity (both = green in chart legend)
   function openCmpExpand(id) {
     const cfg = (bento().compareCards || []).filter(function (c) { return c.id === id; })[0];
     if (!cfg) return;
@@ -12535,8 +12559,19 @@ main{padding-bottom:110px!important}
         const pct = (cfg.scale || {})[id] === "pct";
         return chip("data-cmp-exp-scale", id, habitName(id) + (pct ? " % max" : " raw"), pct);
       }).join("") + "</div>";
+    const cmpShadeMap = {};
+    if (cfg.mode === "lines") {
+      const ynIds = cfg.sel.filter(function (id) {
+        const hb = state.habits.filter(function (x) { return x.id === id; })[0];
+        return hb && hb.type === "yesno";
+      });
+      if (ynIds.length && ynIds.length < cfg.sel.length)
+        ynIds.forEach(function (id, k) { cmpShadeMap[id] = CMP_SHADE_COLORS[k % CMP_SHADE_COLORS.length]; });
+    }
     html += '<div class="cmp-exp-legend">' + cfg.sel.map(function (id, j) {
-      return '<span><i style="background:' + CMP_EXP_COLORS[j % 10] + '"></i>' + escapeHtml(habitName(id)) + "</span>";
+      const sh = cmpShadeMap[id];
+      return '<span><i style="background:' + (sh ? sh + ';opacity:.7' : CMP_EXP_COLORS[j % 10]) + '"></i>' +
+        escapeHtml(habitName(id)) + (sh ? " ▦" : "") + "</span>";
     }).join("") + "</div>";
     html += '<div class="cmp-expand-chart">' +
       (window.__compareChart ? window.__compareChart(state, cfg, false)
@@ -17328,7 +17363,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js?v=184" defer></script>
+  <script src="../apps-backup.js?v=185" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>
@@ -17391,6 +17426,7 @@ main{padding-bottom:110px!important}
 (function(){
  var KEY="habit-compare-v1", BKEY="habit-compare-bento-v1";
  var COLORS=["#ff8a3d","#3ef0ff","#a78bfa","#2dd4a8","#f472b6","#fbbf24","#60a5fa","#fb7185","#a3e635","#e879f9"];
+ var SHADE=["#a78bfa","#2563eb","#f97316","#f472b6"], SHADE_BOTH="#22c55e"; // v185: purple/blue/orange only, green both
  var CATC={general:"#94a3b8",health:"#2dd4a8",fitness:"#ff8a3d",mind:"#a78bfa",work:"#60a5fa",home:"#fbbf24",media:"#f472b6",food:"#fb923c",daily:"#a78bfa"};
  function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
  function load(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
@@ -17409,7 +17445,9 @@ main{padding-bottom:110px!important}
    return{raw:raw,max:max,pct:pct,yesno:!!(hb&&hb.type==="yesno"),vals:raw.map(function(v){return v==null?null:(pct?v/max*100:v)})}});
   // v181: counter + yes/no Lines — shade yes days, no 0-1 line
   var shadeYesNo=cfg.mode==="lines"&&S.some(function(sr){return sr.yesno})&&S.some(function(sr){return !sr.yesno});
-  S.forEach(function(sr){sr.shadeYes=shadeYesNo&&sr.yesno});
+  var shadeN=0;
+  S.forEach(function(sr,j){sr.shadeYes=shadeYesNo&&sr.yesno;sr.shadeColor=sr.shadeYes?SHADE[shadeN++%SHADE.length]:null;sr.shadeName=sr.shadeYes?name(sel[j]):null});
+  var shadeCount=shadeN;
   if(cfg.mode==="scatter"){
    if(sel.length<2)return '<p style="opacity:.7;font-size:.8rem">Pick 2 habits for scatter (first = X, second = Y).</p>';
    var pts=[];ds.forEach(function(d,i){if(S[0].raw[i]!=null&&S[1].raw[i]!=null)pts.push({d:d,x:S[0].vals[i],y:S[1].vals[i],xr:S[0].raw[i],yr:S[1].raw[i]})});
@@ -17426,9 +17464,15 @@ main{padding-bottom:110px!important}
   var s2='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img">';
   for(var g2=0;g2<=4;g2++){var y2=T+ph-g2/4*ph;s2+='<line x1="'+L+'" y1="'+y2+'" x2="'+(W-R)+'" y2="'+y2+'" stroke="#ffffff22"/><text x="'+(L-4)+'" y="'+(y2+3)+'" fill="#aaa" font-size="10" text-anchor="end">'+Math.round(maxY*g2/4)+'</text>'}
   var step=pw/ds.length;
-  if(shadeYesNo)S.forEach(function(sr,j){if(!sr.shadeYes)return;var run=-1;
-   var flush=function(endI){if(run<0)return;s2+='<rect class="yes-day-shade" x="'+(L+run*step)+'" y="'+T+'" width="'+Math.max(1,(endI-run+1)*step)+'" height="'+ph+'" fill="'+COLORS[j%10]+'" opacity="0.16"><title>'+esc(name(sel[j]))+' — yes</title></rect>';run=-1};
-   sr.raw.forEach(function(v,i){if(v!=null&&v>=1){if(run<0)run=i}else flush(i-1)});flush(ds.length-1)});
+  if(shadeYesNo){var shadeS=S.filter(function(sr){return sr.shadeYes});
+   var dayCls=ds.map(function(d,i){var yes=shadeS.filter(function(sr){return sr.raw[i]!=null&&sr.raw[i]>=1});
+    return yes.length>=2?"both":yes.length===1?"only:"+yes[0].shadeName:""});
+   var run=-1,runCls="";
+   var flushShade=function(endI){if(run<0)return;var both=runCls==="both";
+    var one=both?null:shadeS.filter(function(sr){return "only:"+sr.shadeName===runCls})[0];
+    s2+='<rect class="yes-day-shade" data-shade="'+esc(runCls)+'" x="'+(L+run*step)+'" y="'+T+'" width="'+Math.max(1,(endI-run+1)*step)+'" height="'+ph+'" fill="'+(both?SHADE_BOTH:one.shadeColor)+'" opacity="'+(both?"0.34":one.shadeColor==="#2563eb"?"0.42":"0.30")+'"><title>'+esc(both?"Both yes — "+shadeS.map(function(sr){return sr.shadeName}).join(" + "):one.shadeName+" only — yes")+'</title></rect>';run=-1;runCls=""};
+   dayCls.forEach(function(cls,i){if(cls&&cls===runCls)return;flushShade(i-1);if(cls){run=i;runCls=cls}});
+   flushShade(ds.length-1)}
   if(cfg.mode==="bars"||cfg.mode==="stackbars"){
    ds.forEach(function(d,i){var base=0;S.forEach(function(sr,j){var v=sr.vals[i]||0,h=v/maxY*ph;
     if(cfg.mode==="stackbars"){s2+='<rect style="animation-delay:'+Math.min(90,i*1.2)+'ms" x="'+(L+i*step)+'" y="'+(T+ph-base-h)+'" width="'+Math.max(1,step-0.5)+'" height="'+h+'" fill="'+COLORS[j%10]+'"><title>'+d+' '+esc(name(sel[j]))+' '+(sr.raw[i]==null?"—":sr.raw[i])+'</title></rect>';base+=h}
@@ -17448,7 +17492,11 @@ main{padding-bottom:110px!important}
    });
   }
   [0,Math.floor(ds.length/2),ds.length-1].forEach(function(i){s2+='<text x="'+(L+i*step)+'" y="'+(H-B+14)+'" fill="#aaa" font-size="10" text-anchor="middle">'+ds[i].slice(5)+'</text>'});
-  var shadeNote=shadeYesNo&&!compact?'<p style="font-size:.72rem;opacity:.75;margin:2px 0">▦ shaded background = yes days ('+sel.filter(function(id,j){return S[j].shadeYes}).map(name).map(esc).join(", ")+')</p>':"";
+  var shadeNote="";
+  if(shadeYesNo){var sw=function(c){return '<span style="display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:3px;background:'+c+';opacity:.7"></span>'};
+   var keys=S.filter(function(sr){return sr.shadeYes}).map(function(sr){return sw(sr.shadeColor)+esc(sr.shadeName)+(shadeCount>1?" only":" — yes days")});
+   if(shadeCount>1)keys.push(sw(SHADE_BOTH)+"Both");
+   shadeNote='<p class="shade-legend" style="font-size:'+(compact?".62rem":".72rem")+';opacity:.85;margin:2px 0;line-height:1.5">▦ '+keys.join(" &nbsp; ")+'</p>'}
   return s2+'</svg>'+shadeNote;
  }
  function title(state,cfg){
@@ -17496,7 +17544,10 @@ main{padding-bottom:110px!important}
     html+='</div>';
    });
    html+='</div>';
-   if(sel.length)html+='<div class="cmp-row cmp-legend">'+sel.map(function(id,i){return '<span style="border-color:'+COLORS[i%10]+'"><b style="color:'+COLORS[i%10]+'">■</b> '+esc(name(id))+' <button data-cmp-scale="'+esc(id)+'">'+(prefs.scale[id]==="pct"?"% max":"raw")+'</button></span>'}).join("")+'</div>';
+   var cmpShade={};
+   if(prefs.mode==="lines"){var ynIds=sel.filter(function(id){var hb=habits.find(function(x){return x.id===id});return hb&&hb.type==="yesno"});
+    if(ynIds.length&&ynIds.length<sel.length)ynIds.forEach(function(id,k){cmpShade[id]=SHADE[k%SHADE.length]})}
+   if(sel.length)html+='<div class="cmp-row cmp-legend">'+sel.map(function(id,i){var lc=cmpShade[id]||COLORS[i%10];return '<span style="border-color:'+lc+'"><b style="color:'+lc+'">■</b> '+esc(name(id))+(cmpShade[id]?" ▦":"")+' <button data-cmp-scale="'+esc(id)+'">'+(prefs.scale[id]==="pct"?"% max":"raw")+'</button></span>'}).join("")+'</div>';
    html+='<div class="cmp-chart'+(anim?' cmp-anim-'+anim:'')+'">'+chart(state,{sel:sel,mode:prefs.mode,range:prefs.range,scale:prefs.scale},false)+'</div>'+footerHtml+'</div>';
    root.innerHTML=html;
    if(pulseId){var pc=root.querySelector('[data-cmp-pick="'+pulseId+'"]');if(pc)pc.classList.add('cmp-pulse')}
