@@ -9,187 +9,106 @@
   <meta name="apple-mobile-web-app-title" content="Style Lab" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#f4ebe3" />
-  <!-- build: style-lab-v29 -->
+  <!-- build: style-lab-v30 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
-  <link rel="stylesheet" href="../apps-shell.css?v=29" />
-  <link rel="stylesheet" href="styles.css?v=29" />
+  <style>
+    html,body{margin:0;background:#f4ebe3;color:#2c1c12;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    #boot-fallback{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#f4ebe3;color:#2c1c12;text-align:center;padding:24px}
+    #boot-fallback[hidden]{display:none}
+    #boot-fallback h1{margin:0;font-size:1.2rem}
+    #boot-fallback p{margin:0;color:#7a6456;font-size:.85rem;max-width:320px}
+    #boot-fallback button{min-height:40px;padding:8px 16px;border-radius:3px;border:1px solid #c2410c;background:#c2410c;color:#fff;font-weight:700}
+  </style>
+  <script>
+    window.__styleLabBootErrors = [];
+    window.addEventListener("error", function (e) {
+      window.__styleLabBootErrors.push(String(e.message || e.type || "error"));
+    }, true);
+    window.__styleLabBooted = function () {
+      var b = document.getElementById("boot-fallback");
+      if (b) b.hidden = true;
+    };
+    setTimeout(function () {
+      var b = document.getElementById("boot-fallback");
+      if (!b || b.hidden) return;
+      var m = document.getElementById("boot-msg");
+      if (m) m.textContent = "Still loading — a script or connection is slow." + (window.__styleLabBootErrors.length ? " Error: " + window.__styleLabBootErrors[0] : "");
+      var r = document.getElementById("boot-reload");
+      if (r) r.hidden = false;
+    }, 8000);
+  </script>
+  <link rel="stylesheet" href="../apps-shell.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 </head>
 <body>
+  <div id="boot-fallback" role="status">
+    <h1>Style Lab</h1>
+    <p id="boot-msg">Loading Style Lab…</p>
+    <button id="boot-reload" type="button" hidden onclick="location.reload()">Reload</button>
+  </div>
+
   <header class="top">
     <div class="topbar-with-home">
       <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back" data-apps-home aria-label="Back to Apps">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
       </a>
       <div class="titles">
-        <h1>Style Lab <span id="labVersion" class="lab-version">v29</span></h1>
-        <button type="button" id="sidebarToggle" class="sidebar-toggle">☰ Changes</button>
+        <h1>Style Lab <span id="labVersion" class="lab-version">v30 · Dec 24, 2026</span></h1>
+        <button type="button" id="changesToggle" class="changes-toggle" aria-expanded="false" aria-controls="changesPanel">Changes</button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="labMain">
+    <nav class="chip-row" id="appTabs" role="tablist" aria-label="Preview app">
+      <button type="button" role="tab" data-app="jot" aria-selected="true">Jot</button>
+      <button type="button" role="tab" data-app="dates" aria-selected="false">Dates</button>
+      <button type="button" role="tab" data-app="habits" aria-selected="false">Habits</button>
+    </nav>
+    <nav class="chip-row" id="layoutTabs" role="radiogroup" aria-label="Layout">
+      <button type="button" role="radio" data-layout="rail" aria-checked="true">Rail</button>
+      <button type="button" role="radio" data-layout="bento" aria-checked="false">Bento</button>
+      <button type="button" role="radio" data-layout="deck" aria-checked="false">Deck</button>
+      <button type="button" role="radio" data-layout="rows" aria-checked="false">Rows</button>
+      <button type="button" role="radio" data-layout="board" aria-checked="false">Board</button>
+    </nav>
+    <nav class="chip-row tight" id="themeTabs" role="radiogroup" aria-label="Theme">
+      <button type="button" role="radio" data-theme="light" aria-checked="true">Light</button>
+      <button type="button" role="radio" data-theme="dark" aria-checked="false">Dark</button>
+      <span class="layout-about" id="layoutAbout">Slim left rail of section metrics beside a full-height detail pane.</span>
+    </nav>
 
-    <section class="app-previews" aria-label="App design previews">
-      <div class="ap-tabs" role="tablist" aria-label="Preview app">
-        <button type="button" role="tab" data-ap-tab="habits" aria-selected="true">Habits</button>
-        <button type="button" role="tab" data-ap-tab="dates" aria-selected="false">Dates</button>
-        <button type="button" role="tab" data-ap-tab="grocery" aria-selected="false">Grocery</button>
-        <button type="button" role="tab" data-ap-tab="steps" aria-selected="false">Steps</button>
-        <button type="button" role="tab" data-ap-tab="printer" aria-selected="false">Printer</button>
-        <button type="button" role="tab" data-ap-tab="jot" aria-selected="false">Jot</button>
-        <button type="button" role="tab" data-ap-tab="revisions" aria-selected="false">↻ Rev</button>
-      </div>
-      <div class="layout-switch" aria-label="Preview layout">
-        <div class="layout-switch-head">
-          <strong>Layout</strong>
-          <span id="previewLayoutAbout">Current stacked preview</span>
-        </div>
-        <div class="layout-switch-label">Dense explorations</div>
-        <div id="denseLayoutPicker" class="layout-switch-row" role="radiogroup" aria-label="Dense explorations"></div>
-        <div class="layout-switch-label">Reference</div>
-        <div id="previewLayoutPicker" class="layout-switch-row" role="radiogroup" aria-label="Reference layouts"></div>
-        <div class="layout-switch-label">Lab</div>
-        <div id="labLayoutPicker" class="layout-switch-row" role="radiogroup" aria-label="Lab layouts"></div>
-      </div>
-      <div id="appPreviewSkin" class="app-skin" data-preview-layout="current">
-        <div class="ap-panel" data-ap-panel="habits">
-          <div class="ap-title"><strong>Today</strong><span>12/34 logged</span></div>
-          <div class="mock-sec" data-mock="habits:plot" data-mock-label="Habits 2.0 plot · MA5/15/30"><div class="mock-sec-head"><span>Habits 2.0 plot · MA5/15/30</span></div><div id="mockPlot"></div></div>
-          <div class="mock-sec" data-mock="habits:bento" data-mock-label="Bento · all graphs at once"><div class="mock-sec-head"><span>Bento · all graphs at once</span></div><div id="mockBento" class="ap-bento"></div></div>
-          <div class="mock-sec" data-mock="habits:stacked" data-mock-label="Stacked % · Squats + Push-ups"><div class="mock-sec-head"><span>Stacked % · Squats + Push-ups</span></div><div id="mockStacked"></div></div><div class="mock-sec" data-mock="habits:grid" data-mock-label="Contribution grid · category shade"><div class="mock-sec-head"><span>Contribution grid</span></div><div id="mockGrid"></div></div><div class="mock-sec" data-mock="habits:donut" data-mock-label="Donut · logged share"><div class="mock-sec-head"><span>Donut · logged share</span></div><div id="mockDonut"></div></div><div class="mock-sec" data-mock="habits:rows" data-mock-label="Daily rows"><div class="mock-sec-head"><span>Daily rows</span></div><div class="ap-row"><i></i><span>Push-ups<small>Fitness · daily</small></span><em>20</em><button type="button">+5</button></div><div class="ap-row"><i></i><span>Squats<small>Fitness · daily</small></span><em>5</em><button type="button">+5</button></div><div class="ap-row"><i></i><span>Sleep next to Emily<small>Daily · night</small></span><em>✓</em><button type="button">Tag</button></div></div>
-        </div>
-        <div class="ap-panel" data-ap-panel="dates" hidden>
-          <div class="ap-title"><strong>Coffee &amp; Drinks</strong><span>Open now · 542</span></div>
-          <div class="mock-sec" data-mock="dates:map" data-mock-label="Map + pins"><div class="mock-sec-head"><span>Map + pins</span></div><div class="ap-chips"><b>☕ Coffee</b><span>Sweet</span><span>Sit down</span><span>Happy hour now</span></div><div class="ap-map" aria-hidden="true"><i style="left:22%;top:34%"></i><i style="left:58%;top:22%"></i><i style="left:74%;top:62%"></i><i style="left:40%;top:72%"></i><b class="ap-pin-label" style="left:58%;top:22%">★</b></div></div>
-          <div class="mock-sec" data-mock="dates:slider" data-mock-label="Slider card"><div class="mock-sec-head"><span>Slider card</span></div><div class="ap-slider"><div class="ap-photo"></div><div class="ap-slider-copy"><b>Chapterhouse Café</b><small>South Philly · 0.4 mi · open til 10</small><span>♥ favorite · rank #3 · note…</span></div></div><div class="ap-prevnext"><button type="button">‹ Prev</button><span>12 / 86</span><button type="button">Reviewed ✓</button><button type="button">Next ›</button></div></div>
-          <div class="mock-sec" data-mock="dates:rows" data-mock-label="Place rows"><div class="mock-sec-head"><span>Place rows</span></div><div class="ap-row"><i></i><span>Function Coffee Labs<small>Bella Vista · 0.8 mi</small></span><em>★</em><button type="button">Open</button></div><div class="ap-row"><i></i><span>Paulie Gee’s<small>Fishtown · happy hour 5–7</small></span><em>★</em><button type="button">Open</button></div></div>
-        </div>
-        <div class="ap-panel" data-ap-panel="grocery" hidden>
-          <div class="ap-title"><strong>Grocery Prices</strong><span>14 on sale</span></div>
-          <div class="mock-sec" data-mock="grocery:deals" data-mock-label="Deal cards"><div class="mock-sec-head"><span>Deal cards</span></div><div class="ap-kpis ap-kpis-2"><div><span>Cheapest</span><b>8.9¢/oz</b></div><div><span>Favorites ↓</span><b>3</b></div></div><div class="ap-deals"><div class="ap-deal"><div class="ap-photo"></div><span>Chicken breast<small>Acme · thru Tue</small></span><b>$2.49/lb</b></div><div class="ap-deal"><div class="ap-photo alt"></div><span>Greek yogurt<small>Giant · 32 oz</small></span><b>$3.99</b></div><div class="ap-deal"><div class="ap-photo"></div><span>Coffee beans<small>ShopRite · 12 oz</small></span><b>$6.49</b></div></div></div>
-          <div class="mock-sec" data-mock="grocery:chart" data-mock-label="¢/oz chart · today vs low"><div class="mock-sec-head"><span>¢/oz chart · today vs low</span></div><div id="mockGroceryChart"></div></div>
-          <div class="mock-sec" data-mock="grocery:favorites" data-mock-label="Favorites rows"><div class="mock-sec-head"><span>Favorites rows</span></div><div class="ap-row"><i></i><span>Quest bars<small>★ favorite · 41¢/oz</small></span><em>↓6%</em><button type="button">Buy</button></div><div class="ap-row"><i></i><span>Cold brew<small>★ favorite · 18¢/oz</small></span><em>—</em><button type="button">Buy</button></div></div>
-        </div>
-        <div class="ap-panel" data-ap-panel="steps" hidden>
-          <div class="ap-title"><strong>Fri · Dec 11</strong><span>🏆 6-day streak</span></div>
-          <div class="mock-sec" data-mock="steps:gauge" data-mock-label="Big number + gauge"><div class="mock-sec-head"><span>Big number + gauge</span></div><div class="ap-big">37,719</div><div class="ap-gauge"><i style="width:100%"></i></div><div class="ap-chips"><b>🏆 37,561</b><span>100%</span><span>✓ beat goal +158</span></div></div>
-          <div class="mock-sec" data-mock="steps:chart" data-mock-label="Run-rate chart"><div class="mock-sec-head"><span>Run-rate chart</span></div><div id="mockStepsChart"></div></div>
-          <div class="mock-sec" data-mock="steps:rows" data-mock-label="Day rows"><div class="mock-sec-head"><span>Day rows</span></div><div class="ap-row"><i></i><span>Thu · Dec 10<small>36,980 · 99%</small></span><em>🏆</em><button type="button">›</button></div><div class="ap-row"><i></i><span>Wed · Dec 9<small>38,410 · 102%</small></span><em>🏆</em><button type="button">›</button></div></div>
-        </div>
-        <div class="ap-panel" data-ap-panel="printer" hidden>
-          <div class="ap-title"><strong>READY</strong><span>All | By printer</span></div>
-          <div class="mock-sec" data-mock="printer:queue" data-mock-label="Printer queue"><div class="mock-sec-head"><span>Printer queue</span></div><div class="ap-queue"><div><b>🖨 P1P</b><span>2 queued · 3h10 · 84g</span></div><div><b>🖨 Snapmaker U1</b><span>1 queued · 2-color</span></div><div><b>Any</b><span>0</span></div></div></div>
-          <div class="mock-sec" data-mock="printer:rows" data-mock-label="READY rows · square thumbs"><div class="mock-sec-head"><span>READY rows · square thumbs</span></div><div class="ap-row"><span class="ap-thumb"></span><span>Milwaukee holder, plate 1<small>214.6 min · 115.1 g · 2 colors</small></span><em>→U1</em><button type="button">Copy</button></div><div class="ap-row"><span class="ap-thumb alt"></span><span>Milwaukee holder, plate 2<small>175.3 min · 71.7 g · PLA black</small></span><em>→P1P</em><button type="button">Copy</button></div></div>
-          <div class="mock-sec" data-mock="printer:drawer" data-mock-label="Drawer designer"><div class="mock-sec-head"><span>Drawer designer</span></div><div class="ap-drawer"><i style="grid-column:span 2"></i><i></i><i></i><i style="grid-column:span 3"></i><i></i><i></i></div><div class="ap-legend"><b>BIN HEIGHT 42mm</b><span>Movement ←↑↓→</span><span>Adjust H±10 L± W±</span></div></div>
-        </div>
-        <div class="ap-panel" data-ap-panel="jot" hidden>
-          <div class="ap-title"><strong>Jot · Board</strong><span>To do 0 · 3d printing 3 · Apps 2</span></div>
-          <div class="mock-sec" data-mock="jot:board" data-mock-label="Post-its · 3 across"><div class="mock-sec-head"><span>Post-its · 3 across</span></div><div class="ap-postits"><div class="p1">420 wide x 390 deep - craft</div><div class="p2">Latest ridge test passed</div><div class="p3">Print new grid shelf</div><div class="p4">Cold brew + Quest prices same app…</div><div class="p5">Hoopla opens webpage not app</div><div class="p6">Close-out note idea ✓</div></div></div>
-          <div class="mock-sec" data-mock="jot:categories" data-mock-label="Categories · caption inline"><div class="mock-sec-head"><span>Categories · caption inline</span></div><div class="ap-cat"><b>▾ 📁 To do</b><span>Empty. Drag a sticky here.</span><em>0</em></div><div class="ap-cat"><b>▾ 📁 3d printing</b><span>Closed ▸ 1 · ✎ note</span><em>3</em></div><div class="ap-cat"><b>▾ 📁 Apps</b><span></span><em>2</em></div></div>
-          <div class="mock-sec" data-mock="jot:todo" data-mock-label="To do rows"><div class="mock-sec-head"><span>To do rows</span></div><div class="ap-row"><i></i><span>Retry export<small>! priority</small></span><em>○</em><button type="button">✓</button></div><div class="ap-row"><i></i><span>Order PLA<small>!! priority</small></span><em>○</em><button type="button">✓</button></div></div>
-        </div>
-        <div class="ap-panel" data-ap-panel="revisions" hidden>
-          <div class="ap-title"><strong>Revisions</strong><span>then → now · update comment</span></div>
-          <div id="revisionSlider" class="revision-slider" aria-label="Revision review slider"></div>
-        </div>
-      </div>
-      <div id="commentList" class="comment-list" aria-label="My comments"></div>
-    </section>
-    <section class="themes mystyles" aria-labelledby="themeTitle">
-      <div class="start-head">
-        <h2 id="themeTitle">My styles</h2>
-        <div class="theme-actions">
-          <button type="button" id="themeRename">Rename</button>
-          <button type="button" id="themeDelete">Delete</button>
-        </div>
-      </div>
-      <div id="themeRow" class="theme-row" role="list" aria-label="My saved styles"></div>
-      <form id="themeForm" class="save-form" autocomplete="off">
-        <label class="sr-only" for="themeName">Style name</label>
-        <input id="themeName" type="text" maxlength="40" placeholder="Name this style" enterkeyhint="done" />
-        <button type="submit">Save style</button>
-      </form>
-    </section>
+    <section id="previewSkin" class="preview-skin" data-app="jot" data-layout="rail" data-theme="light" aria-label="Live app preview"></section>
 
-    <section class="starters" aria-labelledby="starterTitle">
-      <div class="start-head">
-        <h2 id="starterTitle">Starters</h2>
-        <div class="starter-pager">
-          <button type="button" id="starterPrev" aria-label="Previous 12 starters">←</button>
-          <span id="starterCount"></span>
-          <button type="button" id="starterNext" aria-label="Next 12 starters">→</button>
-        </div>
-      </div>
-      <div id="starterGrid" class="starter-grid" role="radiogroup" aria-labelledby="starterTitle"></div>
-      <div id="starterDots" class="starter-dots" aria-label="Starter pages"></div>
+    <section id="commentList" class="comment-list" aria-label="My comments">
+      <b>My comments · 0 · 0 ♥</b>
     </section>
+  </main>
 
-    <section class="edit" aria-labelledby="editTitle">
-      <h2 id="editTitle">Colors</h2>
+  <aside id="changesPanel" class="changes-panel" hidden aria-label="Style changes">
+    <div class="changes-head">
+      <strong>Changes</strong>
+      <button type="button" id="changesClose">Hide ✕</button>
+    </div>
+    <div class="changes-body">
+      <h2>Tokens</h2>
       <div id="colorRows" class="color-rows"></div>
-    </section>
-
-    <section class="spacing" aria-labelledby="spacingTitle">
-      <h2 id="spacingTitle">Spacing &amp; type</h2>
-      <div id="sliderRows" class="slider-rows">
-        <label class="slider-row"><span>Edge padding</span><input type="range" min="0" max="16" step="1" value="4" data-slider="edgePad" aria-label="Edge padding in pixels" /><output data-slider-out="edgePad">4px</output></label>
-        <label class="slider-row"><span>Row gap</span><input type="range" min="0" max="16" step="1" value="3" data-slider="rowGap" aria-label="Row gap in pixels" /><output data-slider-out="rowGap">3px</output></label>
-        <label class="slider-row"><span>Font size</span><input type="range" min="11" max="19" step="1" value="14" data-slider="fontSize" aria-label="Font size in pixels" /><output data-slider-out="fontSize">14px</output></label>
-        <label class="slider-row"><span>Heading size</span><input type="range" min="80" max="140" step="5" value="100" data-slider="headingScale" aria-label="Heading size percent" /><output data-slider-out="headingScale">100%</output></label>
-        <label class="slider-row"><span>Number size</span><input type="range" min="70" max="150" step="5" value="100" data-slider="numberScale" aria-label="Number size percent" /><output data-slider-out="numberScale">100%</output></label>
-      </div>
-      <div id="editControls" class="edit-controls"></div>
-    </section>
-
-    <section class="plots" aria-labelledby="plotsTitle">
-      <h2 id="plotsTitle">Plots</h2>
-      <div id="chartSliderRows" class="slider-rows">
-        <label class="slider-row"><span>Chart height</span><input type="range" min="60" max="170" step="5" value="100" data-slider="chartHeight" aria-label="Chart height percent" /><output data-slider-out="chartHeight">100%</output></label>
-        <label class="slider-row"><span>Line thickness</span><input type="range" min="1" max="5" step="1" value="2" data-slider="lineWidth" aria-label="Line thickness" /><output data-slider-out="lineWidth">2</output></label>
-        <label class="slider-row"><span>Dot size</span><input type="range" min="0" max="5" step="1" value="2" data-slider="dotSize" aria-label="Dot size" /><output data-slider-out="dotSize">2</output></label>
-        <label class="slider-row"><span>Bar gap</span><input type="range" min="0" max="80" step="5" value="30" data-slider="barGap" aria-label="Bar gap percent" /><output data-slider-out="barGap">30%</output></label>
-        <label class="slider-row"><span>Smoothing</span><input type="range" min="0" max="100" step="10" value="0" data-slider="smoothing" aria-label="Smoothing percent" /><output data-slider-out="smoothing">0%</output></label>
-        <label class="slider-row"><span>Plot corners</span><input type="range" min="0" max="16" step="2" value="8" data-slider="plotRadius" aria-label="Plot corner radius" /><output data-slider-out="plotRadius">8px</output></label>
-      </div>
-      <div id="chartControls" class="edit-controls"></div>
-    </section>
-
-    <section class="read" aria-live="polite">
+      <h2>Density</h2>
+      <div id="tokenRows" class="token-rows"></div>
       <div class="read-actions">
         <button type="button" class="copy" id="copyBtn">Copy style spec</button>
         <button type="button" class="copy" id="exportSpecBtn">Export STYLE-SPEC.md</button>
       </div>
       <p id="copyStatus" class="status" role="status"></p>
-    </section>
+    </div>
+  </aside>
 
-    </main>
-  <aside id="sidebar" class="sidebar" hidden aria-label="Style changes">
-    <div class="sidebar-head"><strong>Changes</strong><span class="split-toggle" role="group" aria-label="Split view"><button type="button" data-split="side" aria-pressed="true">⬌ Side</button><button type="button" data-split="horizontal" aria-pressed="false">⬍ Top</button></span><button type="button" id="sidebarClose">Hide ✕</button></div>
-      </aside>
-  <script>
-  (function(){var main=document.querySelector('main'),side=document.getElementById('sidebar');
-  var ap=document.querySelector('.app-previews');
-  if(ap)main.appendChild(ap);
-  ['.mystyles','.starters','.edit','.spacing','.plots','.read'].forEach(function(s){document.querySelectorAll(s).forEach(function(el){side.appendChild(el);});});
-  var t=document.getElementById('sidebarToggle'),c=document.getElementById('sidebarClose');
-  var splitMode='side';try{splitMode=localStorage.getItem('style-lab-split')==='horizontal'?'horizontal':'side';}catch(e){}
-  function applySplit(){document.body.classList.toggle('split-horizontal',splitMode==='horizontal');document.querySelectorAll('[data-split]').forEach(function(b){var on=b.dataset.split===splitMode;b.classList.toggle('is-on',on);b.setAttribute('aria-pressed',on?'true':'false');});}
-  document.querySelectorAll('[data-split]').forEach(function(b){b.onclick=function(){splitMode=b.dataset.split;try{localStorage.setItem('style-lab-split',splitMode);}catch(e){}applySplit();};});
-  applySplit();
-  function setOpen(open){side.hidden=!open;document.body.classList.toggle('changes-open',open);t.setAttribute('aria-expanded',open?'true':'false');}
-  t.onclick=function(){setOpen(side.hidden);};
-  c.onclick=function(){setOpen(false);};document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});document.querySelectorAll('[data-ap-tab]').forEach(function(btn){btn.onclick=function(){document.querySelectorAll('[data-ap-tab]').forEach(function(x){x.setAttribute('aria-selected',x===btn?'true':'false');x.classList.toggle('is-on',x===btn);});document.querySelectorAll('[data-ap-panel]').forEach(function(p){p.hidden=p.dataset.apPanel!==btn.dataset.apTab;});try{localStorage.setItem('style-lab-preview-app',btn.dataset.apTab);}catch(e){}};});try{var savedAp=localStorage.getItem('style-lab-preview-app');var savedBtn=savedAp&&document.querySelector('[data-ap-tab="'+savedAp+'"]');if(savedBtn)savedBtn.click();}catch(e){}fetch('../versions.json?'+Date.now()).then(function(r){return r.json();}).then(function(v){var t=v&&v.apps&&v.apps['style-lab'];if(t)document.getElementById('labVersion').textContent='v'+t;}).catch(function(){});
-  })();
-  </script>
+  <div id="plotTip" class="plot-tip" hidden></div>
+  <div id="placeCard" class="place-card" hidden></div>
 
-  <script src="../apps-backup.js"></script>
-  <script src="../apps-photo-picker.js"></script>
-  <script src="hallmark.js?v=29"></script>
-  <script src="layouts.js?v=29"></script>
-  <script src="habit-views.js?v=29"></script>
-  <script src="preview-layouts.js?v=29"></script>
-  <script src="app.js?v=29"></script>
+  <script src="../apps-backup.js" defer></script>
+  <script src="app.js?v=30" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>
