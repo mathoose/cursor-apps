@@ -16263,5 +16263,50 @@
   "verified": "2026-12-13",
   "review": "pending",
   "reviewId": "sacred-vice-brewing@39.9788,-75.1357"
+ },
+ {
+  "id": "arteaga-el-techo",
+  "name": "Arteaga (El Techo winter)",
+  "neighborhood": "Rittenhouse",
+  "address": "1830 Ludlow Street, Philadelphia, PA 19103",
+  "lat": 39.952579,
+  "lng": -75.171224,
+  "cuisine": "Rooftop bar",
+  "description": "El Techo rooftop rebranded for winter as Arteaga, a ski-lodge lounge through about mid-March, then El Techo returns. Weekend brunch, DJs Fri/Sat nights.",
+  "instagramUrl": "https://www.instagram.com/arteagaphilly/",
+  "website": "https://www.condesaphilly.com/el-techo/",
+  "hours": {
+   "Wednesday": {
+    "open": "4:00 PM",
+    "close": "11:00 PM"
+   },
+   "Thursday": {
+    "open": "4:00 PM",
+    "close": "11:00 PM"
+   },
+   "Friday": {
+    "open": "4:00 PM",
+    "close": "12:00 AM"
+   },
+   "Saturday": {
+    "open": "12:00 PM",
+    "close": "12:00 AM"
+   },
+   "Sunday": {
+    "open": "12:00 PM",
+    "close": "8:00 PM"
+   }
+  },
+  "hoursSource": "press",
+  "source": "instagram-philly-dates",
+  "verified": "2026-12-24",
+  "sourceInstagrams": [
+   {
+    "url": "https://www.instagram.com/reel/Dgv6Q1it8L6/",
+    "author": "bon_nappetit"
+   }
+  ],
+  "review": "pending",
+  "reviewId": "arteaga-el-techo@39.9526,-75.1712"
  }
 ]

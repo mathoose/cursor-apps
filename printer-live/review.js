@@ -1,4 +1,4 @@
-/* Printer Live Review (v45): Instagram print-idea card slider.
+/* Printer Live Review (v46): Instagram print-idea card slider.
    Pure core (filter/decide/rank/queue-job/export) is exported for node tests;
    browser UI below it. Decisions persist in localStorage and round-trip
    through the unified apps backup (apps-backup.js printer-live slice)
@@ -403,7 +403,7 @@
   }
   function load() {
     if (loaded) { paint(); return; }
-    fetch("review-data.json?v=45").then(function (r) {
+    fetch("review-data.json?v=46").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (data) {

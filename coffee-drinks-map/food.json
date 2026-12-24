@@ -30823,5 +30823,156 @@
   "locationSyncedAt": "2026-12-03",
   "instagramUrl": "https://www.instagram.com/1518bargrill/",
   "meal": "both"
+ },
+ {
+  "id": "eggcetera-haus",
+  "name": "Eggcetera Haus",
+  "neighborhood": "Queen Village",
+  "address": "625 S 6th St, Philadelphia, PA 19147",
+  "lat": 39.941208,
+  "lng": -75.152307,
+  "cuisine": "Brunch",
+  "description": "New Queen Village brunch: American breakfast with Indonesian roots, lattes and an affogato the reel calls a favorite. Dinner/cocktails planned once licensing clears.",
+  "instagramUrl": "https://www.instagram.com/eggcetera.haus/",
+  "website": "http://eggcetera.haus/",
+  "hours": {
+   "Monday": {
+    "open": "8:00 AM",
+    "close": "3:00 PM"
+   },
+   "Tuesday": {
+    "open": "8:00 AM",
+    "close": "3:00 PM"
+   },
+   "Wednesday": {
+    "open": "8:00 AM",
+    "close": "3:00 PM"
+   },
+   "Thursday": {
+    "open": "8:00 AM",
+    "close": "3:00 PM"
+   },
+   "Friday": {
+    "open": "8:00 AM",
+    "close": "3:00 PM"
+   },
+   "Saturday": {
+    "open": "8:00 AM",
+    "close": "3:00 PM"
+   }
+  },
+  "hoursSource": "listing",
+  "source": "instagram-philly-dates",
+  "verified": "2026-12-24",
+  "sourceInstagrams": [
+   {
+    "url": "https://www.instagram.com/reel/DhOWhW0K-3l/",
+    "author": "drstpaul"
+   }
+  ],
+  "review": "pending",
+  "reviewId": "eggcetera-haus@39.9412,-75.1523"
+ },
+ {
+  "id": "gilda",
+  "name": "Gilda",
+  "neighborhood": "Fishtown",
+  "address": "300 E Girard Ave, Philadelphia, PA 19125",
+  "lat": 39.969597,
+  "lng": -75.131553,
+  "cuisine": "Portuguese cafe",
+  "description": "Portuguese cafe & market; from the saved breakfast-sandwich roundup for the Antonio (sausage, egg and cheese). Pastéis de nata too.",
+  "instagramUrl": "https://www.instagram.com/gildaphilly/",
+  "website": "http://gildaphilly.com/",
+  "hours": {
+   "Sunday": {
+    "open": "8:00 AM",
+    "close": "2:00 PM"
+   },
+   "Monday": {
+    "open": "8:00 AM",
+    "close": "3:00 PM"
+   },
+   "Wednesday": {
+    "open": "8:00 AM",
+    "close": "3:00 PM"
+   },
+   "Thursday": {
+    "open": "8:00 AM",
+    "close": "3:00 PM"
+   },
+   "Friday": {
+    "open": "8:00 AM",
+    "close": "3:00 PM"
+   },
+   "Saturday": {
+    "open": "8:00 AM",
+    "close": "3:00 PM"
+   }
+  },
+  "hoursSource": "listing",
+  "source": "instagram-philly-dates",
+  "verified": "2026-12-24",
+  "sourceInstagrams": [
+   {
+    "url": "https://www.instagram.com/p/Dg8vabZESDJ/",
+    "author": "eatwithyohn"
+   }
+  ],
+  "review": "pending",
+  "reviewId": "gilda@39.9696,-75.1316"
+ },
+ {
+  "id": "avenue-steaks-pizza",
+  "name": "Avenue Steaks & Pizza",
+  "neighborhood": "South Philly",
+  "address": "2655 S Juniper St, Philadelphia, PA 19148",
+  "lat": 39.91684,
+  "lng": -75.170098,
+  "cuisine": "Cheesesteaks & pizza",
+  "description": "From the saved breakfast-sandwich roundup: sausage, egg and cheese on a long roll. Late-night cheesesteaks and pizza by Marconi Plaza.",
+  "instagramUrl": "https://www.instagram.com/avenue_steaks_pizza/",
+  "website": "https://www.avenuesteaks.com/",
+  "hours": {
+   "Sunday": {
+    "open": "10:00 AM",
+    "close": "3:00 AM"
+   },
+   "Monday": {
+    "open": "10:00 AM",
+    "close": "3:00 AM"
+   },
+   "Tuesday": {
+    "open": "10:00 AM",
+    "close": "3:00 AM"
+   },
+   "Wednesday": {
+    "open": "10:00 AM",
+    "close": "3:00 AM"
+   },
+   "Thursday": {
+    "open": "10:00 AM",
+    "close": "3:00 AM"
+   },
+   "Friday": {
+    "open": "8:00 AM",
+    "close": "4:00 AM"
+   },
+   "Saturday": {
+    "open": "8:00 AM",
+    "close": "4:00 AM"
+   }
+  },
+  "hoursSource": "listing",
+  "source": "instagram-philly-dates",
+  "verified": "2026-12-24",
+  "sourceInstagrams": [
+   {
+    "url": "https://www.instagram.com/p/Dg8vabZESDJ/",
+    "author": "eatwithyohn"
+   }
+  ],
+  "review": "pending",
+  "reviewId": "avenue-steaks-pizza@39.9168,-75.1701"
  }
 ]

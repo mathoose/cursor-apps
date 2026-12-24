@@ -3,6 +3,33 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Coffee & Drinks v66 — 3 new Philly dates saves to Review",
+   "project": "coffee-drinks-map",
+   "tags": [
+    "app",
+    "coffee-drinks-map"
+   ],
+   "status": "v66",
+   "summary": "Nightly Philly dates watch (3 new saves, 4 places): Eggcetera Haus (Queen Village brunch), Gilda and Avenue Steaks & Pizza (breakfast-sandwich roundup) and Arteaga, El Techo's winter ski-lodge rebrand, added as Review-pending places with hours and reel links.",
+   "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+   "icon": "coffee-drinks-map/app-icon.svg"
+  },
+  {
+   "date": "2026-12-24",
+   "title": "Printer Live v46 — 5 new 3D Printing saves to Review",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "3d-print",
+    "printer-live"
+   ],
+   "status": "v46",
+   "summary": "Nightly 3D Printing watch: 5 new printable saves added to the Review deck (317 cards) — bag-clip holder, modular storage boxes, Ticket to Ride organizers, Tiered Shelf Factory, wrist tape dispenser — FREE/PAID/UNKNOWN evidence-only; 1 elephant-foot tip excluded like the rest of the deck.",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
+   "icon": "printer-live/app-icon.svg"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Habit Journal v178 — Expanded line thickness + color",
    "project": "habit-journal",
    "tags": [
