@@ -1,0 +1,45 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:samara-joy-20270105@mathoose-local-events
+DTSTAMP:20270105T120000Z
+DTSTART;TZID=America/New_York:20270105T190000
+DTEND;TZID=America/New_York:20270105T210000
+SUMMARY:Samara Joy with The Philadelphia Orchestra
+LOCATION:Marian Anderson Hall\, Kimmel Center\, 300 S Broad Street\, Philad
+ elphia\, PA 19102
+DESCRIPTION:Samara Joy’s debut with The Philadelphia Orchestra\, with jaz
+ z standards including Stardust\, Lush Life\, and Left Alone.\nPrice: Ticke
+ ts required\nEnsemble Arts Philly lists the concert at 7:00 PM and an appr
+ oximate duration of 2 hours\, which is the end time used here. The page do
+ es not list a dollar price. Andrew Grams conducts.\nTickets: https://www.e
+ nsembleartsphilly.org/tickets-and-events/philadelphia-orchestra/2026-27-se
+ ason/samara-joy-with-the-philadelphia-orchestra\nWebsite: https://www.ense
+ mbleartsphilly.org/tickets-and-events/philadelphia-orchestra/2026-27-seaso
+ n/samara-joy-with-the-philadelphia-orchestra\nSource: https://www.ensemble
+ artsphilly.org/tickets-and-events/philadelphia-orchestra/2026-27-season/sa
+ mara-joy-with-the-philadelphia-orchestra
+URL:https://www.ensembleartsphilly.org/tickets-and-events/philadelphia-orch
+ estra/2026-27-season/samara-joy-with-the-philadelphia-orchestra
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

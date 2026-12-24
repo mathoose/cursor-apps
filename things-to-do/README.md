@@ -83,4 +83,4 @@ node things-to-do/build-ics.js
 
 ## Last refresh
 
-Dec 21, 2026, covering Dec 21 through Jan 4. The Grand Court Wanamaker show stays paused through 2027. While We Wait runs through Dec 23. New Year’s Day adds the Mummers Parade. Jan 2 has Wonderful Waltzes, and Jan 3 has Three Kings Day. Jan 4 lists the Rothman rink’s posted Monday hours, RiverRink, and a free Music Mondays concert.
+Dec 24, 2026, covering Dec 24 through Jan 7. The Grand Court Wanamaker show stays paused through 2027. While We Wait ended Dec 23. Christmas Eve keeps the shorter market and rink hours. New Year’s Day adds the Mummers Parade and the Fancy Brigade Finale. Frozen is listed on the Walnut Street Theatre dates through Jan 3. Jan 5 has Samara Joy with the Orchestra. Jan 7 reopens Chilly Philly Mini Golf.
