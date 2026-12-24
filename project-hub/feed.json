@@ -2,6 +2,26 @@
  "updated": "2026-12-24",
  "entries": [
   {
+    "date": "2026-12-24",
+    "title": "Style Lab v28: reference layouts",
+    "project": "hive",
+    "tags": [
+      "app",
+      "hive",
+      "hive-report"
+    ],
+    "status": "report",
+    "summary": "Style Lab app previews can switch among reel-inspired layouts and the original lab layouts. Needs you: Try the new Layout chips on your phone.. Footer: Style Lab v28 · Dec 24, 2026. PR #540.",
+    "link": "https://mathoose.github.io/cursor-apps/hive/",
+    "icon": "svg:hive",
+    "kind": "hive-report",
+    "changed": "Style Lab app previews can switch among reel-inspired layouts and the original lab layouts.",
+    "needsYou": "Try the new Layout chips on your phone.",
+    "footer": "Style Lab v28 · Dec 24, 2026",
+    "pr": 540,
+    "noteIds": []
+  },
+  {
    "date": "2026-12-24",
    "title": "Coffee & Drinks v66 — 3 new Philly dates saves to Review",
    "project": "coffee-drinks-map",
