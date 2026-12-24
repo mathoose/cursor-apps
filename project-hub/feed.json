@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-24",
+   "title": "Coffee & Drinks v69: collapsed filters, half map + expand",
+   "project": "coffee-drinks-map",
+   "tags": [
+    "app",
+    "coffee-drinks-map"
+   ],
+   "status": "v69",
+   "summary": "Landing filters collapsible and collapsed by default with active-filter summary; half-width map top-left with one-tap expand across both columns; mid-page Help me make a plan removed (Plan for later stays up top); Slide map / Slide all moved onto the Nearby list.",
+   "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+   "icon": "coffee-drinks-map/app-icon.png"
+  },
+  {
+   "date": "2026-12-24",
    "title": "Coffee & Drinks v68: planner share",
    "project": "coffee-drinks-map",
    "tags": [

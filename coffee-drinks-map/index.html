@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v68 · Dec 24, 2026 -->
+<!-- build: coffee-drinks-map-v69 · Dec 24, 2026 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=68" />
+  <link rel="stylesheet" href="styles.css?v=69" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -50,6 +50,8 @@
           <input type="search" id="home-search-all" placeholder="Search all places" autocomplete="off" enterkeyhint="search" />
         </label>
       </div>
+      <button type="button" class="home-filters-toggle" id="home-filters-toggle" aria-expanded="false" aria-controls="home-filters-panel"><span>Filters</span><span class="home-filters-summary" id="home-filters-summary">Open now</span><span class="home-filters-chevron" aria-hidden="true">▸</span></button>
+      <div class="home-filters-panel" id="home-filters-panel" hidden>
       <div class="chip-row wrap" id="home-filters" role="tablist" aria-label="Show">
         <button type="button" class="chip active" data-home-filter="open" role="tab" aria-selected="true">🟢 Open now</button>
         <button type="button" class="chip" data-home-filter="hhnow" role="tab" aria-selected="false">🍻 Happy hour now</button>
@@ -69,25 +71,21 @@
         <button type="button" class="chip" data-quick="takeout" aria-pressed="false">🥡 Take out</button>
       </div>
       <div class="chip-row wrap" id="home-hoods" aria-label="Neighborhoods"></div>
-      <div class="slide-split"><button type="button" class="slide-these" id="home-slide-map">🃏 Slide what's on map</button><button type="button" class="slide-these slide-all" id="home-slide-all">🃏 Slide all</button></div>
-      <div class="home-view-toggle" id="home-view" role="tablist" aria-label="View">
-        <button type="button" class="active" data-home-view="maplist" role="tab" aria-selected="true">🗺️ Map + List</button>
-        <button type="button" data-home-view="slider" role="tab" aria-selected="false">🃏 Slider</button>
       </div>
       <div id="home-slider" hidden>
         <div id="home-slider-card"></div>
         <div class="review-nav home-slider-nav">
+          <button type="button" id="home-slider-back">‹ Map + list</button>
           <button type="button" id="home-slider-prev">Prev</button>
           <span class="review-count" id="home-slider-count" aria-live="polite"></span>
           <button type="button" id="home-slider-next" class="review-next">Next</button>
         </div>
       </div>
-      <button type="button" class="find-launch" id="home-find" hidden>🧭 Help me make a plan</button>
       <p class="home-lead" id="home-lead">Open right now. Near me sorts by walk.</p>
       <div class="bento-grid" id="home-bento">
+        <section class="bento-tile bento-map-tile" aria-label="Map"><div class="bento-head"><span>Map · nearby</span><button type="button" class="bento-map-expand" id="home-map-expand" aria-expanded="false" aria-label="Expand map across both columns">⤢</button></div><div id="home-scroll-map" class="home-scroll-map" role="application" aria-label="Places on the map"></div></section>
+        <section class="bento-tile bento-list-tile" aria-label="Nearby places"><div class="bento-head"><span>Nearby</span><span class="bento-slide-btns"><button type="button" id="home-slide-map">🃏 Slide map</button><button type="button" id="home-slide-all">Slide all</button></span></div><div class="place-list" id="home-list"></div></section>
         <section class="bento-tile bento-detail" aria-label="Selected place"><div class="bento-head"><span>Place</span><span id="bento-count"></span></div><div id="bento-detail"></div></section>
-        <section class="bento-tile bento-map-tile" aria-label="Map"><div class="bento-head"><span>Map · nearby</span><span>tap pin</span></div><div id="home-scroll-map" class="home-scroll-map" role="application" aria-label="Places on the map"></div></section>
-        <section class="bento-tile bento-list-tile" aria-label="Nearby places"><div class="bento-head"><span>Nearby</span><span>tap = pin + details</span></div><div class="place-list" id="home-list"></div></section>
       </div>
       <p class="home-links">
         <button type="button" id="home-here">I’m here</button>
@@ -647,7 +645,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=68" defer></script>
+  <script src="app.js?v=69" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

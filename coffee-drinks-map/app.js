@@ -2496,8 +2496,9 @@
     var quickLabels = { brunch: 'Brunch', savory: 'Savory', sweet: 'Sweet', sitdown: 'Sit down', takeout: 'Take out' };
     selNames = selNames.concat(Object.keys(quickLabels).filter(function(k){return homeQuick[k];}).map(function(k){return quickLabels[k];}));
     if ($('home-sub')) $('home-sub').textContent = (searchMode === 'all' ? 'Search all places' : (searchMode === 'map' ? "On map" + (selNames.concat(hoodNames).length ? ' · ' + selNames.concat(hoodNames).join(' · ') : '') : (selNames.concat(hoodNames).join(' · ') || 'All places'))) + ' · ' + list.length;
+    if ($('home-filters-summary')) $('home-filters-summary').textContent = (selNames.concat(hoodNames).join(' · ') || 'All places') + ' · ' + list.length;
     homeMapList = list.filter(onHomeMap);
-    if ($('home-slide-map')) { $('home-slide-map').textContent = "🃏 Slide what's on map " + homeMapList.length; $('home-slide-map').disabled = !homeMapList.length; }
+    if ($('home-slide-map')) { $('home-slide-map').textContent = "🃏 Slide map " + homeMapList.length; $('home-slide-map').disabled = !homeMapList.length; }
     if ($('home-slide-all')) { $('home-slide-all').textContent = '🃏 Slide all ' + list.length; $('home-slide-all').disabled = !list.length; }
     buildHomeHoods();
     var shown = list.slice(0, 60);
@@ -2523,7 +2524,7 @@
     if (!box) return;
     drawHomeScrollMap(shown);
     homeMapList = list.filter(onHomeMap);
-    if ($('home-slide-map')) { $('home-slide-map').textContent = "🃏 Slide what's on map " + homeMapList.length; $('home-slide-map').disabled = !homeMapList.length; }
+    if ($('home-slide-map')) { $('home-slide-map').textContent = "🃏 Slide map " + homeMapList.length; $('home-slide-map').disabled = !homeMapList.length; }
     if (!shown.length) {
       renderBentoDetail(null);
       box.innerHTML = '<p class="empty-state">' +
@@ -2685,15 +2686,9 @@
   }
   function setHomeView(v) {
     homeView = v;
-    document.querySelectorAll('#home-view [data-home-view]').forEach(function (b) {
-      var on = b.getAttribute('data-home-view') === v;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
     var slider = v === 'slider';
     $('home-slider').hidden = !slider;
     if ($('home-bento')) $('home-bento').hidden = slider;
-    $('home-find').hidden = slider;
     var links = document.querySelector('.home-links');
     if (links) links.hidden = slider;
     if (slider) renderHomeSlider();
@@ -4611,9 +4606,17 @@
       homeSliderIdx = 0;
       renderHomeList();
     });
-    $('home-view').addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-home-view]');
-      if (btn) setHomeView(btn.getAttribute('data-home-view'));
+    if ($('home-slider-back')) $('home-slider-back').addEventListener('click', function () { setHomeView('maplist'); });
+    if ($('home-filters-toggle')) $('home-filters-toggle').addEventListener('click', function () {
+      var panel = $('home-filters-panel'); var open = panel.hidden;
+      panel.hidden = !open; this.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    if ($('home-map-expand')) $('home-map-expand').addEventListener('click', function () {
+      var grid = $('home-bento'); var expanded = grid.classList.toggle('map-expanded');
+      this.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      this.textContent = expanded ? '⤡' : '⤢';
+      this.setAttribute('aria-label', expanded ? 'Shrink map to half width' : 'Expand map across both columns');
+      if (homeScrollMap) setTimeout(function () { homeScrollMap.invalidateSize(); }, 60);
     });
     $('home-slider-prev').addEventListener('click', function () { homeSliderIdx--; renderHomeSlider(); });
     $('home-slider-next').addEventListener('click', function () { homeSliderIdx++; renderHomeSlider(); });
@@ -4691,7 +4694,6 @@
       renderHomeList();
       refreshOpenViews();
     });
-    $('home-find').addEventListener('click', function () { openFind(1); });
     wireFind();
     $('detail-marks').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-bucket]');
