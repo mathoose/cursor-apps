@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-23T21:02:00-05:00",
+  "checked": "2026-12-24T21:07:00-05:00",
   "weeklyLimit": {
-    "usedPct": 54.6,
+    "usedPct": 57.4,
     "resetsAt": "2026-12-25T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 17–Dec 24)",
+  "period": "last 7 days (Dec 18–Dec 25)",
   "routineSharePct": 7,
   "chatSharePct": 93,
   "routines": [
@@ -138,19 +138,19 @@
   "chatByBot": [
     {
       "bot": "Chief of Staff",
-      "shareLabel": "49%"
+      "shareLabel": "45%"
     },
     {
       "bot": "Modeler #1",
       "shareLabel": "16%"
     },
     {
-      "bot": "Modeler #2",
-      "shareLabel": "6%"
+      "bot": "Printer Control",
+      "shareLabel": "7%"
     },
     {
-      "bot": "Printer Control",
-      "shareLabel": "5%"
+      "bot": "Modeler #2",
+      "shareLabel": "7%"
     },
     {
       "bot": "Recap Bot - Daily",
@@ -162,18 +162,14 @@
     },
     {
       "bot": "Animator",
-      "shareLabel": "3%"
+      "shareLabel": "4%"
     },
     {
       "bot": "Process Optimizer",
-      "shareLabel": "3%"
+      "shareLabel": "4%"
     },
     {
-      "bot": "Apps Agent",
-      "shareLabel": "1%"
-    },
-    {
-      "bot": "Product Research",
+      "bot": "Taste - Designer",
       "shareLabel": "1%"
     },
     {
