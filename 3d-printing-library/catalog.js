@@ -23,11 +23,113 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
     {
+      "id": "straw-brush-3hook-rack-v3",
+      "title": "Straw Brush 3-Hook Rack v3",
+      "blurb": "Original under-cabinet rack for straw brushes: a 56 x 16 x 2.5 mm adhesive pad with 3 hooks, 2.4 mm wide, 20 mm apart, dropping 19 mm below the cabinet. Overall 56.0 x 17.2 x 19.0 mm. Each hook has a 45 degree gusset and a 6.9 mm gap from tip to pad; the arm rises toward the tip so a brush loop settles into the bottom corner. A single-hook version, 18.0 x 17.2 x 19.0 mm, is included. Printed flipped, adhesive pad flat on the bed, with build-plate tree supports. Sliced for the Bambu Lab P1P: 0.20 mm Standard, 2 walls, 15% crosshatch, 20m 59s, 3.15 g PLA. Handed to Printer Control for the P1P.",
+      "added": "2026-12-25T17:25:00-05:00",
+      "updated": "2026-12-25T17:25:00-05:00",
+      "thumb": "box",
+      "image": "prints/straw-brush-3hook-rack-v3/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/11BbiWkQS-zMa6IBhqbnKYyNL44vqwxhn"
+      },
+      "files": [
+        {
+          "label": "3-hook rack v3 (STL)",
+          "kind": "stl",
+          "href": "prints/straw-brush-3hook-rack-v3/straw_brush_3hook_rack_v3.stl"
+        },
+        {
+          "label": "Single hook v3 (STL)",
+          "kind": "stl",
+          "href": "prints/straw-brush-3hook-rack-v3/straw_brush_1hook_single_v3.stl"
+        },
+        {
+          "label": "3-hook rack v3 on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/177g0xfDcwZWQ5LM6N1r9L-F3FIDgAoYQ/view?usp=drivesdk"
+        },
+        {
+          "label": "Single hook v3 on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1l0RFcOLayU3IhXeEbA91HtX4V0Nug75x/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/11BbiWkQS-zMa6IBhqbnKYyNL44vqwxhn"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/straw-brush-3hook-rack-v3/installed.jpg",
+          "alt": "Straw Brush 3-Hook Rack v3 installed under a cabinet, unsliced CAD, with a side view of one hook",
+          "caption": "Installed under a cabinet (unsliced CAD) - 3 hooks 20 mm apart, 19 mm drop, 56 mm wide",
+          "w": 1600,
+          "h": 960
+        },
+        {
+          "src": "prints/straw-brush-3hook-rack-v3/cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the Straw Brush 3-Hook Rack v3, 56.0 x 17.2 x 19.0 mm",
+          "caption": "CAD isometric - 56.0 x 17.2 x 19.0 mm, 2.74 cm3",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/straw-brush-3hook-rack-v3/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD sheet and mid-plane cutaway of the Straw Brush 3-Hook Rack v3",
+          "caption": "3-angle CAD sheet and mid-plane cutaway - footprint 56.0 x 17.2 mm",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/straw-brush-3hook-rack-v3/blueprint.jpg",
+          "alt": "Blueprint of the Straw Brush 3-Hook Rack v3 with dimensions",
+          "caption": "Blueprint - 3-hook rack v3 dimensions",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/straw-brush-3hook-rack-v3/single-hook-cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the Straw Brush single hook v3, 18.0 x 17.2 x 19.0 mm",
+          "caption": "Single hook v3 CAD isometric - 18.0 x 17.2 x 19.0 mm, 0.88 cm3",
+          "w": 1600,
+          "h": 1050
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm Standard",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "15% crosshatch",
+        "supports": "Tree (auto), build plate only",
+        "plates": [
+          {
+            "name": "Plate 1 - 3-hook rack v3",
+            "parts": "1x Straw Brush 3-Hook Rack v3, adhesive pad flat on the bed",
+            "time": "20m 59s",
+            "total": "3.15 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "3.15 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "20m 59s",
+        "totalWeight": "3.15 g",
+        "note": "95 layers, no brim, build-plate tree supports. Handed to Printer Control for the P1P."
+      }
+    },
+    {
       "id": "gridshelf-spice-rack-v4",
       "title": "GridShelf Spice Rack v4",
-      "blurb": "Original GridShelf spice rack: standard 20 mm panels, 420 x 100 mm (21 x 5 cells), split 10 + 11 at the x=200 seam. Left plate 200.0 x 100.0 x 12.7 mm; right plate 220.0 x 100.0 x 12.7 mm. Assembled height 146.05 mm (5.75 in): 133.35 mm legs plus the 12.7 mm plate. Four Warren-truss cutout legs sit at the outer corners; one Y-connector leg at the front seam (x=200, y=10) carries two 14.10 mm pegs 20 mm apart. A 39 x 39 x 4 mm 4-pin plate on rows 3-4 (y=50, 70) locks the halves from below. Every foot is engraved 133.4. Back legs reach y=101.1, so total depth is 101.1 mm and fits inside a 114.3 mm cabinet. Sliced 0.20 mm PLA, 2 walls, 15% crosshatch, supports off: P1P plate is the right shelf + 1 cutout leg + Y leg + 4-pin plate (4h 34m 3s, 139.91 g); U1 plate is the left shelf + 3 cutout legs (4h 36m 36s, 139.84 g, T0). Not started.",
+      "blurb": "Original GridShelf spice rack: standard 20 mm panels, 420 x 100 mm (21 x 5 cells), split 10 + 11 at the x=200 seam. Left plate 200.0 x 100.0 x 12.7 mm; right plate 220.0 x 100.0 x 12.7 mm. Assembled height 146.05 mm (5.75 in): 133.35 mm legs plus the 12.7 mm plate. Four Warren-truss cutout legs sit at the outer corners; one Y-connector leg at the front seam (x=200, y=10) carries two 14.10 mm pegs 20 mm apart. A 39 x 39 x 4 mm 4-pin plate on rows 3-4 (y=50, 70) locks the halves from below. Every foot is engraved 133.4. Back legs reach y=101.1, so total depth is 101.1 mm and fits inside a 114.3 mm cabinet. Updated P1P plates, 0.28 mm, 2 walls, supports off: front-bed shelf plate with the right shelf, 1 cutout leg, Y leg and 4-pin plate (5% concentric, 3h 18m 46s, 136.04 g PLA), plus a separate plate of four 50 mm Gridfinity bins, 2x 1x2 (83.5 x 41.5 x 50 mm) and 2x 1x1 (41.5 x 41.5 x 50 mm) (8% lightning, 1h 31m 01s, 78.22 g PLA, M400 U1 pause at layer 153 / Z 42.48 mm for a color change on the top ~7.5 mm). The U1 plate is still the left shelf + 3 cutout legs (0.20 mm, 4h 36m 36s, 139.84 g).",
       "added": "2026-12-20T01:10:00-05:00",
-      "updated": "2026-12-20T01:10:00-05:00",
+      "updated": "2026-12-25T17:25:00-05:00",
       "thumb": "shelf",
       "image": "prints/gridshelf-spice-rack-v4/thumb.jpg",
       "imageFit": "contain",
@@ -59,6 +161,16 @@
           "label": "4-pin connector plate (STL)",
           "kind": "stl",
           "href": "prints/gridshelf-spice-rack-v4/connector_4pin_plate.stl"
+        },
+        {
+          "label": "Gridfinity 1x1 bin, 50 mm (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-spice-rack-v4/gridfinity_1x1_50mm.stl"
+        },
+        {
+          "label": "Gridfinity 1x2 bin, 50 mm (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-spice-rack-v4/gridfinity_1x2_50mm.stl"
         },
         {
           "label": "All STLs (zip)",
@@ -99,25 +211,44 @@
           "caption": "Foot engraving 133.4 - 133.35 mm floor to underside of the shelf",
           "w": 1600,
           "h": 757
+        },
+        {
+          "src": "prints/gridshelf-spice-rack-v4/p1p-028mm-bins-layout.jpg",
+          "alt": "Unsliced layout preview of the GridShelf Spice Rack v4 P1P plate with four 50 mm Gridfinity bins, top-down plate layout and side elevation with the color-change pause",
+          "caption": "Unsliced layout preview - P1P plate with 4 GridShelf v4 parts + 2x 1x2 and 2x 1x1 Gridfinity bins (50 mm); side elevation shows the M400 pause at layer 153",
+          "w": 1600,
+          "h": 989
         }
       ],
       "print": {
         "printer": "Bambu Lab P1P + Snapmaker U1",
-        "profile": "0.20 mm Standard",
+        "profile": "P1P 0.28 mm; U1 0.20 mm Standard",
         "material": "PLA",
         "walls": "2 walls",
-        "infill": "15% crosshatch",
-        "supports": "None (auto brim)",
+        "infill": "P1P shelf plate 5% concentric; P1P bins plate 8% lightning; U1 15% crosshatch",
+        "supports": "Off",
         "plates": [
           {
-            "name": "P1P - right shelf, 1 cutout leg, Y leg, 4-pin plate",
+            "name": "P1P front-bed - right shelf, 1 cutout leg, Y leg, 4-pin plate",
             "parts": "1x right shelf 220.0 x 100.0 x 12.7 mm, 1x cutout leg, 1x Y-connector leg, 1x 4-pin plate",
-            "time": "4h 34m 3s",
-            "total": "139.91 g",
+            "time": "3h 18m 46s",
+            "total": "136.04 g",
             "filaments": [
               {
                 "name": "PLA",
-                "grams": "139.91 g"
+                "grams": "136.04 g"
+              }
+            ]
+          },
+          {
+            "name": "P1P - 4x 50 mm Gridfinity bins (separate plate)",
+            "parts": "2x Gridfinity 1x2 bin 83.5 x 41.5 x 50 mm, 2x Gridfinity 1x1 bin 41.5 x 41.5 x 50 mm; M400 U1 pause at layer 153 / Z 42.48 mm",
+            "time": "1h 31m 01s",
+            "total": "78.22 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "78.22 g"
               }
             ]
           },
@@ -134,15 +265,16 @@
             ]
           }
         ],
-        "totalTime": "9h 10m 39s",
-        "totalWeight": "279.75 g",
-        "note": "Sliced, not started. P1P: 90 layers, 0.20 mm first layer, Bambu PLA Basic. U1: 90 layers, 0.25 mm first layer, T0. Supports off on both plates."
+        "totalTime": "9h 26m 23s",
+        "totalWeight": "354.10 g",
+        "note": "Updated P1P plates: front-bed shelf-only plate 0.28 mm, 2 walls, 5% concentric, supports off, 65 layers, no brim (3h 18m 46s, 136.04 g); separate bins plate 0.28 mm, 2 walls, 8% lightning, supports off (1h 31m 01s, 78.22 g), with an M400 U1 pause at the start of layer 153 (Z 42.48 mm) for a color change on the top ~7.5 mm of the bins. U1 left shelf + 3 cutout legs unchanged: 0.20 mm, 2 walls, 15% crosshatch, 4h 36m 36s, 139.84 g. These replace the earlier 0.20 mm P1P plate (4h 34m 3s, 139.91 g)."
       },
       "testPrint": {
         "requested": "2026-12-20T01:10:00-05:00",
         "by": "agent"
       }
     },
+
     {
       "id": "branch-hanger",
       "title": "Branch Hanger",
