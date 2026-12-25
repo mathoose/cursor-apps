@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "entries": [
+  {
+   "date": "2026-12-25",
+   "title": "Printer Live v51: nightly watch adds 2 new 3D Printing saves to Review",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "3d-print",
+    "printer-live"
+   ],
+   "status": "v51",
+   "summary": "Nightly Instagram watch: no new Philly dates saves; 2 new 3D Printing saves added to the front of the Review deck (319 cards) — a best-of 3D-printed games roundup by @madebyem3d and the 100 Landmarks #007 Big Ben hidden-storage model by @matthew_ghost_3dprint, both UNKNOWN price on caption evidence only.",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
+   "icon": "printer-live/app-icon.svg"
+  },
   {
    "date": "2026-12-24",
    "title": "Coffee & Drinks v72: Logan Square/Fairmount independent, highlighted neighborhoods on top",

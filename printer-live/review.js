@@ -433,7 +433,7 @@
   }
   function load() {
     if (loaded) { paint(); return; }
-    fetch("review-data.json?v=50").then(function (r) {
+    fetch("review-data.json?v=51").then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
     }).then(function (data) {
