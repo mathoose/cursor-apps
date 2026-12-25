@@ -37,9 +37,19 @@ Rules for every app update:
 - **Align version signals** (build comment, cache-bust `?v=`, registry)
   and fetch every asset URL the new index references, asserting 200.
 
-## 3D printing hubs: update them when a project is locked and sliced (Mattheus, 2026-12-18)
+## 3D printing hubs: batched updates by Printer Hub (Mattheus, 2026-12-25)
 
-Draft design edits stay off the hubs. On the first go and on every geometry edit, write the STL and the three fast unsliced previews only. Do not slice, do not render G-code grids, do not upload to Drive, and do not update either hub until Mattheus approves the geometry and explicitly says to slice. After that, slice once, use the fast 2-panel preview, and update the 3d print hub (`3d-printing-library/`) and the printer hub's Ready tab in the same run, without being asked. The 21-panel grids stay off unless he asks. Exact steps: [3d-printing-library/HOW-TO-UPDATE.md](3d-printing-library/HOW-TO-UPDATE.md). Work in your own clone, not the shared box checkout.
+Modeling, slicing, and printing bots (`Modeler #1`, `Modeler #2`, `Gridfinity Modeler`, `Printer Control`, `Printer Files`, `3d researcher`, `Hueforge`, and similar) must **not** run inline 3D Printing Hub updates during modeling, revisions, or printing. That means no repo clone, no pull request, and no Drive or Supabase sync in those runs.
+
+Whenever a bot creates or updates a 3D printing project, it appends one compact JSON line to `/workspace/printer-hub-feed/pending-sync.jsonl` on the box:
+
+```json
+{"ts": "<ISO-8601>", "project": "<name>", "dir": "/workspace/<project-dir>", "bot": "<bot-name>", "status": "draft|final|printed", "notes": "<short summary>"}
+```
+
+`@Printer Hub` runs a scheduled routine three times a day (12:00 PM, 5:00 PM, and 10:00 PM ET). It reads `/workspace/printer-hub-feed/pending-sync.jsonl`, batches every pending project into **one** pull request in `mathoose/cursor-apps` (plus Drive and Supabase sync), merges that PR once checks pass, and clears the processed entries from the queue.
+
+Keep the two-stage preview rule. Draft design edits stay off the live hubs. On the first go and on every geometry edit, write the STL and the three fast unsliced CAD previews only. Do not slice, do not render G-code grids, and do not treat a draft as a finished hub project until Mattheus approves the geometry and explicitly says to slice. After that, slice once and use the fast 2-panel preview. The 21-panel sliced contact sheets stay off by default and are opt-in on the final render. Exact steps: [3d-printing-library/HOW-TO-UPDATE.md](3d-printing-library/HOW-TO-UPDATE.md).
 
 ## Merge your own pull request
 
@@ -53,7 +63,7 @@ This repo has no pull_request CI today. Deploy Pages runs only after merge to ma
 
 Never end a run with your PR still open unless you are blocked. If blocked, say exactly why (failing checks and which ones, mergeable_state dirty / conflicts and which files if known, draft, or some other concrete blocker). Then keep going until it is merged or the blocker is clearly reported.
 
-Exception unchanged: 3d print hub data-only edits to files inside `3d-printing-library/` (`review.json` and linked test files or exports in that folder) go straight to `main`, with no pull request and no `versions.json` bump. Commit message: `hub data: <id> <what changed>`. HTML, CSS, JS, catalog, and feature work still uses a pull request, which you merge once ready.
+Exception unchanged: 3d print hub data-only edits to files inside `3d-printing-library/` (`review.json` and linked test files or exports in that folder) go straight to `main`, with no pull request and no `versions.json` bump. Commit message: `hub data: <id> <what changed>`. Modeling, slicing, and printing bots do not make those edits inline; `@Printer Hub` applies them in the scheduled batch. HTML, CSS, JS, catalog, and feature work still uses a pull request, which you merge once ready.
 
 Instructions for Cloud Agents and other automated contributors working in this repo.
 
@@ -75,7 +85,7 @@ Instructions for Cloud Agents and other automated contributors working in this r
 
 **Squash-merge it yourself.** Follow [Merge your own pull request](#merge-your-own-pull-request) at the top of this file. Wait only for checks that have actually started. This repo has no pull_request CI today. Deploy Pages runs only after merge to main. A GitHub combined status of "pending" with zero statuses is not a reason to wait: if mergeable_state is clean (or the PR is mergeable) and no check runs exist after about 60–90 seconds, squash-merge. If checks fail, fix, push, and retry. Do not ask Mattheus to merge, and do not end the turn with the PR still open unless you are blocked and have said exactly why. After the merge, send Mattheus the live GitHub Pages link and a one-line summary of what changed.
 
-**Exception — 3d print hub data only.** 3d Modeler, 3d researcher, Print Idea Bot, and any Cursor agent commit Review-list data straight to `main`, with no pull request. The exception is only files inside `3d-printing-library/`: `review.json` (add, update, or status change) and test files or exports stored in that folder and linked from an entry. Validate `review.json` as JSON before pushing. Change nothing outside that folder. Do not bump `versions.json` on these commits, unless the page shows a data date that has to move. Commit message: `hub data: <entry id> <what changed>`. HTML, CSS, JS, catalog logic, version bumps for features, and anything outside that folder still need a pull request, which you squash-merge once it is ready (do not wait on an empty pending status). Details: [3d print hub](#3d-print-hub) and `3d-printing-library/README.md`.
+**Exception — 3d print hub data only.** `@Printer Hub` (and a Cursor agent doing a data-only hub edit that is not part of a modeling, slicing, or printing run) commits Review-list data straight to `main`, with no pull request. Modeling, slicing, and printing bots do not clone the repo or push Review-list data during those runs; they append a line to `/workspace/printer-hub-feed/pending-sync.jsonl` instead. The exception is only files inside `3d-printing-library/`: `review.json` (add, update, or status change) and test files or exports stored in that folder and linked from an entry. Validate `review.json` as JSON before pushing. Change nothing outside that folder. Do not bump `versions.json` on these commits, unless the page shows a data date that has to move. Commit message: `hub data: <entry id> <what changed>`. HTML, CSS, JS, catalog logic, version bumps for features, and anything outside that folder still need a pull request, which you squash-merge once it is ready (do not wait on an empty pending status). Details: [3d print hub](#3d-print-hub) and `3d-printing-library/README.md`.
 
 At the **end of every turn** where code changed, include a **PR summary table** like this:
 
@@ -151,13 +161,13 @@ After editing `habit-journal/index.html`, run `./scripts/verify-habit-journal-js
 
 `3d-printing-library/` is the phone hub. Home is a live feed. Reminders are test prints that were requested and never marked. Marks live in `localStorage` key `3d-printing-library-v1` (included in the unified backup).
 
-When you add a model, put it in `3d-printing-library/catalog.js` and set `testPrint` if someone should print it and report back. To hide a project for everyone, set `archivedAt` or `archived: true` from their exported archive list.
+When a model is added, `@Printer Hub` puts it in `3d-printing-library/catalog.js` during the scheduled batch and sets `testPrint` if someone should print it and report back. Modeling, slicing, and printing bots queue the project in `/workspace/printer-hub-feed/pending-sync.jsonl` and do not edit the catalog themselves. To hide a project for everyone, set `archivedAt` or `archived: true` from their exported archive list.
 
-Always link the Google Drive files in the reply and on the hub card: the folder, each file to print, and the explainer. The explainer is the instruction sheet. A GitHub path is not a substitute when the file is on Drive.
+Always link the Google Drive files in the reply and on the hub card: the folder, each file to print, and the explainer. The explainer is the instruction sheet. A GitHub path is not a substitute when the file is on Drive. Drive uploads for a project happen in the Printer Hub batch, not during modeling, revisions, or printing.
 
 Bot requests that he still has to review go in `3d-printing-library/review.json`. Add or update one object in `entries` (`id`, `title`, `fromBot`, `requestedAt`, `latestRequest`, `status`, `exportUrl`, `instructionsUrl`, `notes`, `referenceStandard`). Leave a URL as `""` until the file exists. The ridge test is the reference standard: match its instruction shape.
 
-**Who pushes Review data straight to `main`:** 3d Modeler, 3d researcher, Print Idea Bot, and any Cursor agent. No pull request for that data. Commit only files inside `3d-printing-library/` (`review.json` and linked test files or exports kept in this folder). Check that `review.json` is valid JSON, leave every other folder alone, and do not bump `versions.json` unless a data date on the page has to move. Message: `hub data: <entry id> <what changed>`. A change to HTML, CSS, JS, `catalog.js`, or a feature version still goes through a pull request, which you squash-merge once it is ready (see the rule at the top of this file), then send Mattheus the live link and a one-line summary. Full rules: `3d-printing-library/README.md`.
+**Who pushes Review data straight to `main`:** `@Printer Hub` during the scheduled batch, and a Cursor agent doing a data-only hub edit that is not part of a modeling, slicing, or printing run. Modeling, slicing, and printing bots do not push that data inline. No pull request for that data. Commit only files inside `3d-printing-library/` (`review.json` and linked test files or exports kept in this folder). Check that `review.json` is valid JSON, leave every other folder alone, and do not bump `versions.json` unless a data date on the page has to move. Message: `hub data: <entry id> <what changed>`. A change to HTML, CSS, JS, `catalog.js`, or a feature version still goes through a pull request, which you squash-merge once it is ready (see the rule at the top of this file), then send Mattheus the live link and a one-line summary. Full rules: `3d-printing-library/README.md`.
 
 ## Guest Books — daily tracker (grokbot)
 
