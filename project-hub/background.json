@@ -1,12 +1,12 @@
 {
-  "checked": "2026-12-24T21:07:00-05:00",
+  "checked": "2026-12-25T21:12:00-05:00",
   "weeklyLimit": {
-    "usedPct": 57.4,
-    "resetsAt": "2026-12-25T14:41:00-05:00"
+    "usedPct": 0.9,
+    "resetsAt": "2027-01-01T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 18–Dec 25)",
-  "routineSharePct": 7,
-  "chatSharePct": 93,
+  "period": "last 7 days (Dec 19–Dec 26)",
+  "routineSharePct": 10,
+  "chatSharePct": 90,
   "routines": [
     {
       "name": "Daily Acme grocery price snapshot",
@@ -49,8 +49,8 @@
       "bot": "Chief of Staff",
       "runsPerWeek": null,
       "status": "active",
-      "sharePct": 5,
-      "shareLabel": "5%",
+      "sharePct": 6,
+      "shareLabel": "6%",
       "what": "When a printer finishes, marks it done on the hub and stages the next backlog print"
     },
     {
@@ -112,8 +112,8 @@
       "bot": "Chief of Staff",
       "runsPerWeek": 7,
       "status": "active",
-      "sharePct": null,
-      "shareLabel": "<1%",
+      "sharePct": 1,
+      "shareLabel": "1%",
       "what": "Refreshes Libby/Hoopla ongoing books and waitlist numbers in Guest Books"
     },
     {
@@ -133,43 +133,60 @@
       "sharePct": null,
       "shareLabel": "<1%",
       "what": "Watched the U1 for a second-layer photo on plate 4"
+    },
+    {
+      "name": "Batch 3D printing hub updates",
+      "bot": "Printer Hub",
+      "runsPerWeek": 21,
+      "status": "active",
+      "sharePct": 1,
+      "shareLabel": "1%",
+      "what": "Batches pending 3D printing hub updates into one PR three times a day (12 PM, 5 PM and 10 PM ET)"
     }
   ],
   "chatByBot": [
     {
       "bot": "Chief of Staff",
-      "shareLabel": "45%"
+      "shareLabel": "40%"
     },
     {
       "bot": "Modeler #1",
       "shareLabel": "16%"
     },
     {
-      "bot": "Printer Control",
-      "shareLabel": "7%"
+      "bot": "Modeler #2",
+      "shareLabel": "9%"
     },
     {
-      "bot": "Modeler #2",
-      "shareLabel": "7%"
+      "bot": "Process Optimizer",
+      "shareLabel": "6%"
+    },
+    {
+      "bot": "Animator",
+      "shareLabel": "5%"
     },
     {
       "bot": "Recap Bot - Daily",
       "shareLabel": "5%"
     },
     {
+      "bot": "Printer Control",
+      "shareLabel": "5%"
+    },
+    {
       "bot": "3d researcher",
-      "shareLabel": "4%"
-    },
-    {
-      "bot": "Animator",
-      "shareLabel": "4%"
-    },
-    {
-      "bot": "Process Optimizer",
-      "shareLabel": "4%"
+      "shareLabel": "1%"
     },
     {
       "bot": "Taste - Designer",
+      "shareLabel": "1%"
+    },
+    {
+      "bot": "Memory",
+      "shareLabel": "1%"
+    },
+    {
+      "bot": "Gridfinity Modeler",
       "shareLabel": "1%"
     },
     {
