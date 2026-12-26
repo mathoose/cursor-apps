@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v185 -->
+  <!-- build: habit-journal-v186 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4585,7 +4585,9 @@ main{padding-bottom:110px!important}
 .cmp-row button.on2{background:#3ef0ff;color:#111;font-weight:800}
 .cmp-fences{display:flex;flex-wrap:wrap;gap:4px;width:100%}
 .cmp-fence{border:2.5px solid;border-radius:9px;padding:3px;display:flex;flex-wrap:wrap;gap:3px;align-items:center;flex:1 1 46%;min-width:150px;box-sizing:border-box}
-.cmp-cat{font-size:.55rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#111;padding:2px 5px;border-radius:3px;line-height:1.2}
+.cmp-cat{font-size:.55rem;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:#111;padding:2px 5px;border-radius:3px;line-height:1.2;border:0;cursor:pointer;font-family:inherit}
+.cmp-fence.collapsed{flex:0 1 auto;min-width:0}
+.cmp-cat .cmp-cat-n{opacity:.75;font-weight:800}
 .cmp-chip{background:rgba(255,255,255,.06);color:#cfd8ec;border:1px solid rgba(255,255,255,.14);border-radius:4px;padding:2px 6px;font-size:.72rem;line-height:1.35;cursor:pointer}
 .cmp-chip.sel{color:#111;font-weight:800;border-color:transparent}
 .cmp-legend span{font-size:.72rem;border:1px solid;border-radius:4px;padding:2px 5px}
@@ -4952,7 +4954,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v185 · Dec 24, 2026";
+  let habitJournalVersionText = "v186 · Dec 25, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -17363,7 +17365,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js?v=185" defer></script>
+  <script src="../apps-backup.js?v=186" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>
@@ -17508,7 +17510,7 @@ main{padding-bottom:110px!important}
  }
  window.__compareChart=chart; window.__compareTitle=title;
  window.__compareRender=function(root,state,footerHtml){
-  var prefs=load(KEY,{});prefs.sel=prefs.sel||[];prefs.mode=prefs.mode||"scatter";prefs.range=prefs.range==null?90:prefs.range;prefs.scale=prefs.scale||{};
+  var prefs=load(KEY,{});prefs.sel=prefs.sel||[];prefs.mode=prefs.mode||"scatter";prefs.range=prefs.range==null?90:prefs.range;prefs.scale=prefs.scale||{};if(!prefs.collapsed||typeof prefs.collapsed!=="object")prefs.collapsed={}; // v186 category collapse
   function save(){localStorage.setItem(KEY,JSON.stringify(prefs))}
   var habits=(state.habits||[]).filter(function(h){return !h.hidden});
   var sel=prefs.sel.filter(function(id){return habits.some(function(h){return h.id===id})});
@@ -17533,13 +17535,15 @@ main{padding-bottom:110px!important}
    var html='<div class="cmp-wrap"><div class="cmp-head"><h2>Compare</h2><span>'+sel.length+' picked</span><button data-cmp-clear>Clear</button><button data-cmp-hist class="cmp-hist-btn" aria-expanded="'+histOpen+'">History · '+histN+(histOpen?' ▾':' ▸')+'</button><button data-cmp-addbento class="cmp-add">＋ Add to Bento</button></div>';
    if(histOpen)html+=histHtml();
    html+='<div class="cmp-row">'+[["scatter","Scatter"],["bars","Bars"],["stackbars","Stacked bars"],["stackarea","Stacked area"],["lines","Lines"]].map(function(m){return '<button data-cmp-mode="'+m[0]+'" class="'+(prefs.mode===m[0]?'on':'')+'">'+m[1]+'</button>'}).join("")+'</div>';
-   html+='<div class="cmp-row">'+[[30,"30D"],[90,"90D"],[-1,"YTD"],[365,"1Y"],[0,"All"]].map(function(r){return '<button data-cmp-range="'+r[0]+'" class="'+(prefs.range===r[0]?'on2':'')+'">'+r[1]+'</button>'}).join("")+'<button data-cmp-all="raw">All raw</button><button data-cmp-all="pct">All %</button></div>';
+   html+='<div class="cmp-row">'+[[30,"30D"],[90,"90D"],[-1,"YTD"],[365,"1Y"],[0,"All"]].map(function(r){return '<button data-cmp-range="'+r[0]+'" class="'+(prefs.range===r[0]?'on2':'')+'">'+r[1]+'</button>'}).join("")+'<button data-cmp-all="raw">All raw</button><button data-cmp-all="pct">All %</button><button data-cmp-collapse-all style="margin-left:auto">Collapse all</button><button data-cmp-expand-all>Expand all</button></div>';
    var cats={};habits.forEach(function(h){(cats[h.category||"general"]=cats[h.category||"general"]||[]).push(h)});
    html+='<div class="cmp-fences">';
    Object.keys(cats).forEach(function(cat){
-    var c=catColor(cat);
-    html+='<div class="cmp-fence" style="border-color:'+c+';background:'+c+'14"><span class="cmp-cat" style="background:'+c+'">'+esc(cat)+'</span>';
+    var c=catColor(cat),isCol=!!prefs.collapsed[cat];
+    var pickedN=cats[cat].filter(function(h){return sel.indexOf(h.id)>=0}).length;
+    html+='<div class="cmp-fence'+(isCol?' collapsed':'')+'" style="border-color:'+c+';background:'+c+'14"><button type="button" data-cmp-cat-toggle="'+esc(cat)+'" class="cmp-cat" style="background:'+c+'" aria-expanded="'+(!isCol)+'" title="'+(isCol?'Expand ':'Collapse ')+esc(cat)+'">'+esc(cat)+' '+(isCol?'▸':'▾')+' <span class="cmp-cat-n">'+pickedN+'/'+cats[cat].length+'</span></button>';
     cats[cat].forEach(function(h){var i=sel.indexOf(h.id);
+     if(isCol&&i<0)return; // v186 collapsed: picked chips stay visible, rest hidden
      html+='<button data-cmp-pick="'+esc(h.id)+'" class="cmp-chip'+(i>=0?' sel':'')+'"'+(i>=0?' style="background:'+COLORS[i%10]+'"':'')+'>'+(i>=0?(i+1)+" ":"")+esc(h.name)+'</button>'});
     html+='</div>';
    });
@@ -17557,6 +17561,10 @@ main{padding-bottom:110px!important}
    root.querySelectorAll("[data-cmp-scale]").forEach(function(b){b.onclick=function(){var id=b.dataset.cmpScale;prefs.scale[id]=prefs.scale[id]==="pct"?"raw":"pct";save();record();render('plot')}});
    root.querySelectorAll("[data-cmp-all]").forEach(function(b){b.onclick=function(){sel.forEach(function(id){prefs.scale[id]=b.dataset.cmpAll});save();record();render('plot')}});
    var cl=root.querySelector("[data-cmp-clear]");if(cl)cl.onclick=function(){sel=[];prefs.sel=[];save();render()};
+   function keepScroll(fn){var y=window.scrollY;fn();render();window.scrollTo(0,y)}
+   root.querySelectorAll("[data-cmp-cat-toggle]").forEach(function(b){b.onclick=function(){var cat=b.dataset.cmpCatToggle;keepScroll(function(){if(prefs.collapsed[cat])delete prefs.collapsed[cat];else prefs.collapsed[cat]=true;save()})}});
+   var ca=root.querySelector("[data-cmp-collapse-all]");if(ca)ca.onclick=function(){keepScroll(function(){habits.forEach(function(h){prefs.collapsed[h.category||"general"]=true});save()})};
+   var ea=root.querySelector("[data-cmp-expand-all]");if(ea)ea.onclick=function(){keepScroll(function(){prefs.collapsed={};save()})};
    var sw=root.querySelector("[data-cmp-swap]");if(sw)sw.onclick=function(){var t=sel[0];sel[0]=sel[1];sel[1]=t;prefs.sel=sel;save();record();render('plot')};
    var hb=root.querySelector("[data-cmp-hist]");if(hb)hb.onclick=function(){histOpen=!histOpen;render()};
    root.querySelectorAll("[data-cmp-hist-open]").forEach(function(b){b.onclick=function(){

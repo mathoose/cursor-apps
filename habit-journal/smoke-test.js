@@ -4,7 +4,7 @@ c("Compare tab",/Compare\s*<\/button>/.test(h));c("no Build tab label",!h.includ
 c("per-habit scale",h.includes("data-cmp-scale"));c("all raw/pct",h.includes("All raw")&&h.includes("All %"));
 c("scatter axes+swap",h.includes("Swap X/Y")&&h.includes("days both logged"));
 c("picker+clear+persist",h.includes("data-cmp-pick")&&h.includes("habit-compare-v1"));
-c("v185",h.includes("v185 · Dec 24, 2026")&&h.includes("habit-journal-v185")&&h.includes("apps-backup.js?v=185"));
+c("v186",h.includes("v186 · Dec 25, 2026")&&h.includes("habit-journal-v186")&&h.includes("apps-backup.js?v=186"));
 c("no Build graph label",!h.includes("Build graph"));
 c("category fence",h.includes("cmp-fence")&&h.includes("cmp-cat"));
 c("add to bento",h.includes("data-cmp-addbento")&&h.includes("Added to top of Bento")&&h.includes("habit-compare-bento-v1"));
@@ -34,7 +34,7 @@ c("v177 arrange scroll pair",h.includes('data-bento-scroll="top"')&&h.includes('
 c("v177 move steps 1/6/all",h.includes("Move down 6")&&h.includes("Move to bottom")&&h.includes("Move up 6")&&h.includes("Move to top")&&h.includes("mv(6,")&&h.includes("mv(999,"));
 c("v177 move clamp splice",h.includes("Math.max(0, Math.min(ids.length - 1, i + dir))")&&h.includes("ids.splice(j, 0, ids.splice(i, 1)[0])"));
 c("v177 export migrates compare",h.includes("migrate Compare cards into state before exporting"));
-c("v184 backup cache-bust",h.includes("apps-backup.js?v=184"));
+c("v186 backup cache-bust",h.includes("apps-backup.js?v=186"));
 c("v178 expanded line style row",h.includes("expandLineStyleHtml(plot)")&&h.includes("data-expand-line-style")&&h.includes('data-bento-cog-num="lineWidth"'));
 c("v178 thickness range+readout",h.includes('min="0.5" max="6"')&&h.includes("data-els-val")&&h.includes("Math.min(6,Math.max(0.5"));
 c("v178 color live input",h.includes("repaintExpandChart")&&h.includes("applyColor(false)")&&h.includes("applyMa(false)"));
@@ -78,4 +78,9 @@ c("v185 bento shade legend only+both",h.includes("shade-both-key")&&h.includes("
 c("v185 compare shade legend all surfaces",h.includes('class="shade-legend"')&&h.includes('" only":" — yes days"')&&h.includes('keys.push(sw(SHADE_BOTH)+"Both")')&&!h.includes("shadeYesNo&&!compact"));
 c("v185 top legends match shade colors",h.includes("cmpShadeMap")&&h.includes("CMP_SHADE_COLORS")&&h.includes("cmpShade[id]"));
 c("v185 no muddy overlap opacity",!h.includes('opacity="0.16"><title>')&&!h.includes('opacity=\"0.16\"'));
+c("v186 collapse all+expand",h.includes("data-cmp-collapse-all")&&h.includes("Collapse all")&&h.includes("data-cmp-expand-all")&&h.includes("Expand all"));
+c("v186 individual cat toggle",h.includes("data-cmp-cat-toggle")&&h.includes('aria-expanded="')&&h.includes("cmp-fence collapsed")||h.includes("' collapsed'"));
+c("v186 collapsed picked stay",h.includes("collapsed: picked chips stay visible")&&h.includes("if(isCol&&i<0)return"));
+c("v186 collapse persisted prefs",h.includes("prefs.collapsed")&&h.includes("category collapse"));
+c("v186 collapse keeps scroll",h.includes("function keepScroll")&&h.includes("window.scrollTo(0,y)"));
 if(f)process.exit(1);console.log("All smoke tests passed");

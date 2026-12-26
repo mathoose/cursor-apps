@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-25",
+   "title": "Habit Journal v186: Compare categories collapse / expand",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v186",
+   "summary": "Compare picker categories can collapse individually by tapping the category label, or all at once with Collapse all / Expand all. Collapsed fences shrink to the label with picked count, picked chips stay visible, state persists on-device.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "habit-journal/app-icon.png"
+  },
+  {
+   "date": "2026-12-25",
    "title": "Honeymoon Directory v15: Dec 25 sync, prices rechecked, collection unchanged",
    "project": "honeymoon-directory",
    "tags": [
@@ -342,7 +355,7 @@
    "status": "v179",
    "summary": "In Move (today only), a tile dropped edge-adjacent to its own category — main fence or another island — rejoins that fence as one grouped bubble like Fitness, instead of staying a separate island. Diagonal-only contact stays separate; dragging away re-islands. Permanent layout, categories and day-only expiry unchanged.",
    "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
-   "icon": "habit-journal/app-icon.svg"
+   "icon": "habit-journal/app-icon.png"
   },
   {
    "date": "2026-12-24",
@@ -449,7 +462,7 @@
    "status": "v178",
    "summary": "Expanded plot view now adjusts line thickness (0.5–6 slider with readout) and per-series + average line color in a visible row under the header, live-repainting the chart; edits stay draft until the floppy saves, colors write through to the habit's one-source style. Controls moved out of the cog, not duplicated. Includes v177 Compare-cards-in-Bento.",
    "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
-   "icon": "habit-journal/app-icon.svg"
+   "icon": "habit-journal/app-icon.png"
   },
   {
    "date": "2026-12-23",
@@ -462,7 +475,7 @@
    "status": "v177",
    "summary": "Compare plots added to Bento are now normal Bento cards in the same grid: move (▲/▼ 1, <</>> 6, <<</>>> all the way), width/height resize, hide/show and remove, with cards + layout in state.bento so export/import (incl. unified backup) round-trips them; pre-v177 cards migrate from their side key to the top. Newly added Compare plot (and newly pinned plot) goes to the top of Bento. Arrange mode brings up ⤒ Top / ⤓ Bottom scroll buttons above and below the grid.",
    "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
-   "icon": "habit-journal/app-icon.svg"
+   "icon": "habit-journal/app-icon.png"
   },
   {
    "date": "2026-12-23",
