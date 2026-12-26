@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "entries": [
+  {
+   "date": "2026-12-26",
+   "title": "Printer Live v52: nightly watch adds 5 new 3D Printing saves to Review",
+   "project": "printer-live",
+   "tags": [
+    "app",
+    "3d-print",
+    "printer-live"
+   ],
+   "status": "v52",
+   "summary": "Nightly Instagram watch: no new Philly dates saves; 5 new 3D Printing saves added to the front of the Review deck (324 cards) — Vector Tools sanding block set, spiky clicky ball, Brickalike brick-set printer, Kingdom Hearts keyblade and flat-print Christmas candy ornament; PAID x3 / UNKNOWN x2 on caption and bio evidence only.",
+   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "icon": "printer-live/app-icon.png"
+  },
   {
    "date": "2026-12-25",
    "title": "Habit Journal v186: Compare categories collapse / expand",

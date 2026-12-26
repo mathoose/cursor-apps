@@ -7,29 +7,29 @@ const R = require("./review.js");
 const data = JSON.parse(fs.readFileSync(path.join(__dirname, "review-data.json"), "utf8"));
 const items = data.items;
 
-/* Dataset: 319 print-only, no tricks/tips, price split, no images */
-assert.strictEqual(items.length, 319);
-assert.strictEqual(data.total, 319);
+/* Dataset: 324 print-only, no tricks/tips, price split, no images */
+assert.strictEqual(items.length, 324);
+assert.strictEqual(data.total, 324);
 assert.ok(items.every(x => x.url && x.title && x.username && x.category));
 assert.ok(items.every(x => x.image === null));
 assert.ok(!JSON.stringify(items).includes("Slicer tricks"));
 assert.ok(!JSON.stringify(items).includes("Tips & techniques"));
 const by = p => items.filter(x => x.paidFree === p).length;
-assert.deepStrictEqual([by("FREE"), by("PAID"), by("UNKNOWN")], [37, 12, 270]);
-assert.strictEqual(new Set(items.map(x => x.id)).size, 319);
+assert.deepStrictEqual([by("FREE"), by("PAID"), by("UNKNOWN")], [37, 15, 272]);
+assert.strictEqual(new Set(items.map(x => x.id)).size, 324);
 
 /* Filters + reviewed don't reappear */
 let s = R.empty();
-assert.strictEqual(R.visible(items, s, "all").length, 319);
+assert.strictEqual(R.visible(items, s, "all").length, 324);
 assert.strictEqual(R.visible(items, s, "free").length, 37);
-assert.strictEqual(R.visible(items, s, "paid").length, 12);
-assert.strictEqual(R.visible(items, s, "unknown").length, 270);
+assert.strictEqual(R.visible(items, s, "paid").length, 15);
+assert.strictEqual(R.visible(items, s, "unknown").length, 272);
 assert.strictEqual(R.visible(items, s, "want").length, 0);
 const [a, b, c] = items;
 R.setNote(s, a.id, "for Emily");
 R.decide(s, a.id, "want");
 R.decide(s, b.id, "skip");
-assert.strictEqual(R.visible(items, s, "all").length, 317);
+assert.strictEqual(R.visible(items, s, "all").length, 322);
 assert.ok(!R.visible(items, s, "all").some(x => x.id === a.id || x.id === b.id));
 assert.deepStrictEqual(R.visible(items, s, "want").map(x => x.id), [String(a.id)]);
 assert.strictEqual(s.decisions[a.id].note, "for Emily", "note survives decision");
@@ -68,8 +68,8 @@ const html = fs.readFileSync(path.join(__dirname, "index.html"), "utf8");
 const css = fs.readFileSync(path.join(__dirname, "styles.css"), "utf8");
 const tabs = fs.readFileSync(path.join(__dirname, "tabs.js"), "utf8");
 assert.ok(html.includes('data-tab="review"') && html.includes('id="panel-review"'));
-assert.ok(html.includes("printer-live-v51") && html.includes("review.js?v=51") && !html.includes("?v=50"));
-assert.ok(html.includes("319 left to review · 0 reviewed") && html.includes('data-rv-filter="unknown"'));
+assert.ok(html.includes("printer-live-v52") && html.includes("review.js?v=52") && !html.includes("?v=51"));
+assert.ok(html.includes("324 left to review · 0 reviewed") && html.includes('data-rv-filter="unknown"'));
 assert.ok(tabs.includes('"review"') && tabs.includes("PrinterReviewTab"));
 assert.ok(css.includes(".rv-prevnext{position:static") && css.includes(".rv-scroll{flex:1;min-height:0;overflow:hidden"),
   "v45 one slide: no scroll, Prev/Next in-flow never covering actions");
@@ -86,7 +86,7 @@ assert.ok(css.includes(".rv-prevnext .rv-next{flex:1;background:#e11d78"), "big 
 assert.ok(css.includes("@media(max-width:390px)") && css.includes("@media(max-width:320px)"), "320/390 phone widths");
 assert.ok(css.includes('grid-template-areas:"main media" "foot media"'), "desktop 1280 two-column card");
 const versions = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "versions.json"), "utf8"));
-assert.ok(versions.apps["printer-live"].startsWith("51"), "versions.json printer-live 51");
+assert.ok(versions.apps["printer-live"].startsWith("52"), "versions.json printer-live 52");
 const backup = fs.readFileSync(path.join(__dirname, "..", "apps-backup.js"), "utf8");
 assert.ok(backup.includes('readKey("printer-live-review-v1")') &&
           backup.includes('writeKey("printer-live-review-v1"'),
@@ -99,8 +99,8 @@ assert.ok(items.every(x => /^https:\/\/www\.instagram\.com\/(reel|p)\/[A-Za-z0-9
 assert.strictEqual(R.embedUrl({ url: "https://example.com/x" }), "");
 let seed = 42; const rand = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
 let d = R.empty(); R.ensureOrder(d, items, rand);
-assert.strictEqual(d.order.length, 319);
-assert.strictEqual(new Set(d.order).size, 319, "deck is a permutation");
+assert.strictEqual(d.order.length, 324);
+assert.strictEqual(new Set(d.order).size, 324, "deck is a permutation");
 assert.notDeepStrictEqual(d.order, items.map(x => String(x.id)), "deck actually shuffled");
 const orderBefore = d.order.slice();
 R.ensureOrder(d, items, rand);
@@ -109,21 +109,21 @@ assert.deepStrictEqual(d.order, orderBefore, "saved order stable across loads");
 const walked = [];
 let nxt;
 while ((nxt = R.nextCandidate(d, items, "all", walked))) { walked.push(String(nxt.id)); R.markSeen(d, nxt.id); }
-assert.strictEqual(walked.length, 319);
-assert.strictEqual(new Set(walked).size, 319, "no repeats walking deck");
+assert.strictEqual(walked.length, 324);
+assert.strictEqual(new Set(walked).size, 324, "no repeats walking deck");
 assert.strictEqual(R.nextCandidate(d, items, "all", []), null, "seen deck exhausted, no repeat");
-assert.strictEqual(R.seenCount(d, items), 319);
+assert.strictEqual(R.seenCount(d, items), 324);
 /* Seen/order survive export-import (new session continues, no repeats) */
 const d2 = R.importState(JSON.parse(JSON.stringify(R.exportState(d))));
-assert.deepStrictEqual(d2.order, d.order); assert.strictEqual(R.seenCount(d2, items), 319);
+assert.deepStrictEqual(d2.order, d.order); assert.strictEqual(R.seenCount(d2, items), 324);
 assert.strictEqual(R.nextCandidate(d2, items, "all", []), null);
 /* Reshuffle: reviewed stay out, seen cleared only for unreviewed */
 R.decide(d, walked[0], "skip"); R.decide(d, walked[1], "want");
 R.reshuffle(d, items, rand);
 assert.strictEqual(R.seenCount(d, items), 2, "only reviewed remain seen");
-assert.strictEqual(R.visible(items, d, "all").length, 317);
+assert.strictEqual(R.visible(items, d, "all").length, 322);
 const again = []; while ((nxt = R.nextCandidate(d, items, "all", again))) { again.push(String(nxt.id)); R.markSeen(d, nxt.id); }
-assert.strictEqual(again.length, 317); assert.strictEqual(new Set(again).size, 317);
+assert.strictEqual(again.length, 322); assert.strictEqual(new Set(again).size, 322);
 assert.ok(!again.includes(walked[0]) && !again.includes(walked[1]), "reviewed never return after reshuffle");
 /* Filter deck respects seen */
 let fd = R.empty(); R.ensureOrder(fd, items, rand);
@@ -134,7 +134,7 @@ assert.ok(css.includes(".rv-embed{position:absolute"), "embed fills media well")
 const reviewJs = fs.readFileSync(path.join(__dirname, "review.js"), "utf8");
 assert.ok(reviewJs.includes("history = []") && reviewJs.includes("markSeen"), "session Prev + seen marking wired");
 
-console.log("review-test: all assertions passed (319 cards, embed, shuffle/no-repeat deck, filters, decisions, queue job, rank, export round-trip)");
+console.log("review-test: all assertions passed (324 cards, embed, shuffle/no-repeat deck, filters, decisions, queue job, rank, export round-trip)");
 
 /* v44 card order + counter + actions wiring (static, logic above covers deck) */
 const rv = reviewJs;
@@ -143,7 +143,7 @@ assert.ok(rv.indexOf("rv-eyebrow") < rv.indexOf("rv-media") &&
 assert.ok(rv.includes('" of "') && rv.includes('" left"') && rv.includes("Next card"), "x of N left counter + Next card");
 assert.ok(rv.includes('data-rv-act="want"') && rv.includes('data-rv-act="skip"') &&
           rv.includes("data-rv-queue") && rv.includes('id="rv-note"'), "Want/Skip/Queue/Note kept");
-assert.ok(html.includes('class="rv-summary"') && html.includes("v51"), "summary pill, visible version");
+assert.ok(html.includes('class="rv-summary"') && html.includes("v52"), "summary pill, visible version");
 assert.ok(html.includes('data-tab="review"') && html.includes("apps-home-back"), "back + tab reachable");
 console.log("printer v44 style assertions passed");
 
@@ -199,6 +199,12 @@ assert.ok(rv.includes("PrinterSettings.open") && rv.includes("rv-import-btn"), "
 console.log("printer v50 tighten assertions passed");
 
 /* v51 nightly: 2 new 3D Printing saves at front of deck, UNKNOWN evidence-only */
-assert.deepStrictEqual(items.slice(0, 2).map(x => x.shortcode), ["DhUmFhhOUqZ", "DhA4XiQBW1J"]);
-assert.ok(items.slice(0, 2).every(x => x.paidFree === "UNKNOWN" && x.evidence && x.collections.includes("3D Printing")));
+assert.deepStrictEqual(items.slice(5, 7).map(x => x.shortcode), ["DhUmFhhOUqZ", "DhA4XiQBW1J"]);
+assert.ok(items.slice(5, 7).every(x => x.paidFree === "UNKNOWN" && x.evidence && x.collections.includes("3D Printing")));
 console.log("printer v51 nightly assertions passed");
+
+/* v52 nightly: 5 new 3D Printing saves at front of deck, evidence-only price tags */
+assert.deepStrictEqual(items.slice(0, 5).map(x => x.shortcode), ["De4sjXJs-xz", "DhWrXIiTdNu", "Dg0kF7_I_j7", "DhWWrF_TKRm", "DhNHNXAR4FU"]);
+assert.deepStrictEqual(items.slice(0, 5).map(x => x.paidFree), ["PAID", "UNKNOWN", "PAID", "PAID", "UNKNOWN"]);
+assert.ok(items.slice(0, 5).every(x => x.evidence && x.collections.includes("3D Printing")));
+console.log("printer v52 nightly assertions passed");
