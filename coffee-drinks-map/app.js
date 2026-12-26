@@ -2364,6 +2364,7 @@
   var homeSlideMode = 'all';
   var homeMapMode = false; /* v73: list = places visible on map, nearest anchor first */
   var homeMapStale = false;
+  var homeTopKey = ''; /* v74: pin-clicked place sits at top of rows, highlighted */
   var homeSelectedKey = '';
   var homeIntent = 'now';
   var homeListTab = 'all'; /* all | coffee | hh (open now + starting within 2h) */
@@ -2438,9 +2439,16 @@
       '<button type="button" data-bento-mark="want" class="'+(isMarked(p,'want')?'on':'')+'" aria-pressed="'+isMarked(p,'want')+'">Want to try</button>'+
       '<button type="button" data-bento-full="1">All details</button></div>';
   }
+  function moveHomeTop(rows){
+    if(!homeTopKey) return rows;
+    var i=rows.findIndex(function(p){return personalKey(p)===homeTopKey;});
+    if(i<=0) return rows;
+    var out=rows.slice(); out.unshift(out.splice(i,1)[0]); return out;
+  }
   function selectHomePlace(place,opts){
     if(!place) return;
     homeSelectedKey=personalKey(place);
+    if(opts&&opts.top){ homeTopKey=homeSelectedKey; renderHomeList(); return; }
     document.querySelectorAll('#home-list [data-home-idx]').forEach(function(el){
       var on=homeRows[+el.getAttribute('data-home-idx')]===place;
       el.classList.toggle('is-selected',on); el.setAttribute('aria-current',on?'true':'false');
@@ -2547,9 +2555,9 @@
     selNames = selNames.concat(Object.keys(quickLabels).filter(function(k){return homeQuick[k];}).map(function(k){return quickLabels[k];}));
     if ($('home-sub')) $('home-sub').textContent = (searchMode === 'all' ? 'Search all places' : (searchMode === 'map' ? "On map" + (selNames.concat(hoodNames).length ? ' · ' + selNames.concat(hoodNames).join(' · ') : '') : (selNames.concat(hoodNames).join(' · ') || 'All places'))) + ' · ' + list.length;
     if ($('home-filters-summary')) $('home-filters-summary').textContent = (selNames.concat(hoodNames).join(' · ') || 'All places') + ' · ' + list.length;
-    homeListAll = list;
-    homeMapList = sortByMapDistance(list.filter(onHomeMap));
-    if (homeMapMode && searchMode !== 'all') list = homeMapList;
+    homeListAll = moveHomeTop(list);
+    homeMapList = moveHomeTop(sortByMapDistance(list.filter(onHomeMap)));
+    list = (homeMapMode && searchMode !== 'all') ? homeMapList : homeListAll;
     syncHomeSlideBtns();
     buildHomeHoods();
     var shown = list.slice(0, 60);
@@ -2576,7 +2584,7 @@
     var box = $('home-list');
     if (!box) return;
     drawHomeScrollMap(shown);
-    homeMapList = sortByMapDistance(homeListAll.filter(onHomeMap));
+    homeMapList = moveHomeTop(sortByMapDistance(homeListAll.filter(onHomeMap)));
     if (homeMapMode && searchMode !== 'all') { /* pins drawn from shown; keep list in sync */ }
     syncHomeSlideBtns();
     if (!shown.length) {
@@ -2942,7 +2950,7 @@
       var sel = personalKey(p) === homeSelectedKey;
       var cls = 'bento-pin' + (sel ? ' is-selected' : '') + (hhNow(p) ? ' hh' : (hoursOpenStatus(p) === 'closed' ? ' closed' : ''));
       var marker = L.marker([p.lat, p.lng], { icon: L.divIcon({ className: '', html: '<div class="' + cls + '" style="width:22px;height:22px">' + (i + 1) + '</div>', iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: sel ? 1000 : 0 });
-      marker.on('click', function () { selectHomePlace(p, {}); });
+      marker.on('click', function () { selectHomePlace(p, { top: true }); }); /* pin click: top row, highlighted, renumbered */
       homeScrollLayer.addLayer(marker);
     });
     if (!homeScrollFramed) {
@@ -4890,7 +4898,7 @@
       btn.classList.toggle('active', !!homeHoods[h]); btn.setAttribute('aria-pressed', homeHoods[h] ? 'true' : 'false');
       homeSliderIdx = 0; renderHomeList();
     });
-    $('home-update-map').addEventListener('click', function () { homeMapMode = true; homeMapStale = false; homeSliderIdx = 0; renderHomeList(); });
+    $('home-update-map').addEventListener('click', function () { homeMapMode = true; homeTopKey = ''; homeMapStale = false; homeSliderIdx = 0; renderHomeList(); });
     $('home-slide-map').addEventListener('click', function () { homeSlideMode = 'map'; homeSliderIdx = 0; setHomeView('slider'); });
     $('home-slide-all').addEventListener('click', function () { homeSlideMode = 'all'; homeSliderIdx = 0; setHomeView('slider'); });
     $('home-search-map').addEventListener('input', function () { if (this.value) $('home-search-all').value = ''; homeSliderIdx = 0; renderHomeList(); });

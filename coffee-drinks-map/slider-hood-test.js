@@ -19,7 +19,7 @@ assert(js.includes('drawHoodPickerOutlines')&&js.includes("toggleHomeHood(h.name
 assert(js.includes('data-hood-row')&&js.includes('data-hood-pick')); // table rows + slider list clickable
 assert(js.includes('sliderHoodsOpen = false')); // slider hood bento collapsed default
 assert(css.includes('.slider-map{position:absolute')&&css.includes('touch-action:pan-y'));
-assert(html.includes('coffee-drinks-map-v73')&&html.includes('styles.css?v=73')&&html.includes('app.js?v=73'));
+assert(html.includes('coffee-drinks-map-v74')&&html.includes('styles.css?v=74')&&html.includes('app.js?v=74'));
 console.log('slider-hood ok');
 assert(!js.includes("'Logan Square': 'Fairmount'")); // Logan Square highlights independently of Fairmount
 assert(hoods.some(h=>h.name==='Logan Square')&&hoods.some(h=>h.name==='Fairmount')); // separate polygons

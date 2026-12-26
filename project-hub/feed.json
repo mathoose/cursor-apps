@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-26",
+   "title": "Coffee & Drinks v74: map pin click moves place to top row, highlighted",
+   "project": "coffee-drinks-map",
+   "tags": [
+    "app",
+    "coffee-drinks-map"
+   ],
+   "status": "v74",
+   "summary": "Tapping a numbered map pin now moves that place to the top of the Nearby rows, highlighted with matching renumbered pin and detail tile. Update to map restores pure distance order.",
+   "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+   "icon": "coffee-drinks-map/app-icon.png"
+  },
+  {
+   "date": "2026-12-26",
    "title": "Coffee & Drinks v73: Update to map relists visible places, Slide map / Slide all",
    "project": "coffee-drinks-map",
    "tags": [
