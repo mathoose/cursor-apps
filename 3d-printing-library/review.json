@@ -75,6 +75,7 @@
       "name": "Printer Calibration",
       "image": "review-images/dovetail-test.jpg",
       "order": [
+        "u1-brim-gap-test",
         "u1-calibration-plan",
         "dovetail-test",
         "dovetail-top-matched-test",
@@ -725,6 +726,26 @@
         }
       ],
       "notes": "Dec 15 2026. Mattheus asked for the best calibration tools and a step-by-step plan for his Snapmaker U1 where he can state the exact setting he wants (reply lines like \"Step 6 Temp: T0 215\"). 14 steps in 3 parts: A printer (prep, bed leveling + first-layer patches, multi-toolhead offsets, vibration compensation, vernier alignment print), B per filament and per toolhead (temperature tower, max volumetric speed, pressure advance, flow ratio, retraction, optional VFA), C two-color swap/purge, tolerance, save. Ready to print at 0.20 mm (Orca estimates, add about 5 min start routine): S2 first-layer patches L1-L9 (7 min 55 s, one file per head), S5 alignment verniers T0 vs T1-T3 with purge slab (20 min 15 s), S6 temperature tower 230 to 190 C (31 min 32 s per head), S9 flow patches F01-F11 around 0.98 (20 min 11 s per head). Each variant has its ID debossed on the bottom face; the PDF maps ID to value. Steps 7, 8, 10, 11, 13 use Orca's built-in generators (exact menu steps in the PDF). Findings: the U1 start G-code runs SM_PRINT_FLOW_CALIBRATE for all four heads, and Orca PA on emits SET_PRESSURE_ADVANCE after it (Step 8 two-way test). The purge slab only prints first after a swap when it sits near a bed edge. Nothing was sent to the printer.",
+      "referenceStandard": false
+    },
+    {
+      "id": "u1-brim-gap-test",
+      "title": "U1 brim-gap test (brim-object gap 0.10-0.35 mm)",
+      "project": "Printer Calibration",
+      "kind": "test",
+      "fromBot": "3D printing executor",
+      "requestedAt": "2026-12-25T21:55:30-05:00",
+      "latestRequest": "The plate started on the Snapmaker U1 is U1_brim_gap_test_6tabs_T2white.gcode: six tabs, 40 x 24 x 4 mm, T2 white PLA, 0.20 mm, 5 mm outer-only brim, per-object brim_object_gap 0.10, 0.15, 0.20, 0.25, 0.30 and 0.35 mm, 2 walls, 12% grid, supports off, 20 layers, 51m 9s, 24.24 g. It was still printing at the 10 PM ET Dec 25 batch (layer 13 of 20). After it cools, grade each tab: did the brim stay down, did it peel by hand at the rounded end, the sharp corners, and a straight wall, and did it leave a lip? Name the smallest gap whose brim comes off cleanly and still held the tab flat. The guide PDF describes the earlier T0 slice, not this started plate.",
+      "status": "ready to test",
+      "image": "review-images/u1-brim-gap-test.jpg",
+      "exportUrl": "https://drive.google.com/file/d/1qaFWOmYjXuEEMJu55aEoNTiBDtLd90ux/view?usp=drivesdk",
+      "instructionsUrl": "https://drive.google.com/file/d/10ULbIIo4RSjP9I-_ebbQkRan_bNzS2ZN/view?usp=drivesdk",
+      "projectFolder": {
+        "label": "U1 Brim-Gap Test",
+        "url": "https://drive.google.com/drive/folders/1Wjrgkl6rrAjXz_ougYeTwDI2S6a92grs"
+      },
+      "adjusters": [],
+      "notes": "Two slices exist. Guide / first queue line: U1_BrimGap_Test_0.10-0.35mm_0.2mm_T0, T0 white PLA, 0.20 mm, 2 walls, 15% gyroid, supports off, 5 mm outer-only brim, 50 layers, 38m 40s, 16.62 g. Those tabs measure 28 x 20 x 10 mm in the source 3MF and the sliced T0 3MF (Z up to 10 mm). The guide PDF and the review picture describe this T0 slice. Started print / second queue line: U1_brim_gap_test_6tabs_T2white.gcode, T2 white PLA, six tabs 40 x 24 x 4 mm, 0.20 mm, 2 walls, 12% grid, supports off, 5 mm outer-only brim, per-object gaps 0.10-0.35 mm, 20 layers, 51m 9s, 24.24 g. This is the plate that was started; it had not finished at sync time. Unsliced project 3MF for the started plate: https://drive.google.com/file/d/1qaFWOmYjXuEEMJu55aEoNTiBDtLd90ux/view . Unsliced guide source 3MF (28 x 20 x 10 mm tabs): https://drive.google.com/file/d/12bWh9rH9o2MQZFRLb67bSyooujpe2ZT9/view . Drive folder: https://drive.google.com/drive/folders/1Wjrgkl6rrAjXz_ougYeTwDI2S6a92grs . Guide PDF: https://drive.google.com/file/d/10ULbIIo4RSjP9I-_ebbQkRan_bNzS2ZN/view . No result yet.",
       "referenceStandard": false
     }
   ]
