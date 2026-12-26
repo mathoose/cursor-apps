@@ -23,6 +23,339 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
     {
+      "id": "country-meadows-2026-trophy",
+      "title": "Country Meadows 2026 Trophy (podium set, U1, 2 plates)",
+      "blurb": "Podium set of three bowling-pin trophies for Country Meadows 2026: Gold #1, Silver #2 and Bronze #3. Each is a white pin with red stripes, a red ball and a black base with 'Country Meadows 2026' on top and the rank on the front band (gold, silver or bronze band and text), about 98.2 x 114.6 x 200.0 mm each. Adapted from MakerWorld 3528858 'Bowling Trophy' by Trikarel. Sliced for the Snapmaker U1 in two plates, 0.20 mm layers, 2 walls, 5% infill: Plate 1 holds Gold #1 and Silver #2 (7h 57m 9s, 191.46 g, 1000 layers) with a pause after layer 241 (Z 48.2) to swap black for red on T0; Plate 2 holds Bronze #3 (4h 33m 55s, 95.75 g, 1000 layers). Both plates were sliced and uploaded to the U1, not started. Plate 1 was resliced at 5:15 PM ET on Dec 26, 2026 after fixing the Silver #2 rank. Personal use only: the source model is under the MakerWorld Standard Digital File License, so only previews, stats and the source link are shared here.",
+      "added": "2026-12-26T17:30:00-05:00",
+      "updated": "2026-12-26T17:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/country-meadows-2026-trophy/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "makerworld": "https://makerworld.com/en/models/3528858"
+      },
+      "files": [],
+      "gallery": [
+        {
+          "src": "prints/country-meadows-2026-trophy/plate1-iso.jpg",
+          "alt": "Sliced Snapmaker U1 preview of trophy plate 1: Gold #1 and Silver #2 trophies",
+          "caption": "Plate 1 - Gold #1 and Silver #2, 7h 57m 9s, 191.46 g, pause after layer 241 to swap black to red on T0",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/country-meadows-2026-trophy/plate1-band-closeup.jpg",
+          "alt": "Close-up of the front base bands: gold band with #1 on the left trophy and silver band with #2 on the right trophy",
+          "caption": "Plate 1 front bands after the Silver #2 rank fix - gold #1 and silver #2",
+          "w": 1240,
+          "h": 540
+        },
+        {
+          "src": "prints/country-meadows-2026-trophy/plate2-iso.jpg",
+          "alt": "Sliced Snapmaker U1 preview of trophy plate 2: Bronze #3 trophy",
+          "caption": "Plate 2 - Bronze #3, 4h 33m 55s, 95.75 g",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/country-meadows-2026-trophy/podium-v6-cad.jpg",
+          "alt": "Unsliced CAD preview of the v6 podium set: Gold #1, Silver #2 and Bronze #3 trophies",
+          "caption": "Unsliced CAD preview v6 podium set - Gold #1, Silver #2, Bronze #3",
+          "w": 1600,
+          "h": 1120
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1",
+        "profile": "0.20 mm, Snapmaker Orca 2.4.1",
+        "material": "Generic PLA: plate 1 T0 black then red (pause swap), T1 gold, T2 white, T3 silver; plate 2 T0 red, T1 black, T2 white, T3 bronze",
+        "walls": "2 walls",
+        "infill": "5%",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Plate 1 - Gold #1 + Silver #2 (staged, not started)",
+            "parts": "1 Gold #1 trophy + 1 Silver #2 trophy",
+            "time": "7h 57m 9s",
+            "total": "191.46 g",
+            "filaments": [
+              {
+                "name": "T0 black, swapped to red at the pause",
+                "grams": "141.91 g"
+              },
+              {
+                "name": "T1 gold",
+                "grams": "6.46 g"
+              },
+              {
+                "name": "T2 white",
+                "grams": "36.62 g"
+              },
+              {
+                "name": "T3 silver",
+                "grams": "6.46 g"
+              }
+            ]
+          },
+          {
+            "name": "Plate 2 - Bronze #3 (staged, not started)",
+            "parts": "1 Bronze #3 trophy",
+            "time": "4h 33m 55s",
+            "total": "95.75 g",
+            "filaments": [
+              {
+                "name": "T0 red",
+                "grams": "27.01 g"
+              },
+              {
+                "name": "T1 black",
+                "grams": "44.13 g"
+              },
+              {
+                "name": "T2 white",
+                "grams": "18.31 g"
+              },
+              {
+                "name": "T3 bronze",
+                "grams": "6.29 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "12h 31m 4s",
+        "totalWeight": "287.21 g",
+        "note": "Sliced and uploaded to the U1, not started (latest plate 1 reslice 5:15 PM ET Dec 26, 2026). Plate 1 pause: T0 prints black through layer 241 (Z 48.2), then red from layer 242 (Z 48.4). 1000 layers per plate. Personal use only; do not share or sell."
+      }
+    },
+    {
+      "id": "gridfinity-6x6-100mm-u1",
+      "title": "Gridfinity 6x6 x 100 mm White Bin (U1)",
+      "blurb": "Standard Gridfinity 6x6 bin, 251.5 x 251.5 x 100.0 mm, with the stacking lip and 49 mouse ears at the grid corners (0.22 mm gap) instead of a brim. Sliced for the Snapmaker U1 on T2 white PLA: 0.20 mm layers, 2 walls, 8% lightning, no brim. 13h 1m 45s, 429.54 g, 500 layers. Started on the U1 at 1:43 PM ET on Dec 26, 2026 and still printing at 5:26 PM ET (46.6%, layer 21 of 500).",
+      "added": "2026-12-26T17:30:00-05:00",
+      "updated": "2026-12-26T17:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/gridfinity-6x6-100mm-u1/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1zIODrZoMJ39oLJbY9x0ngVWJL4ANFtX2"
+      },
+      "files": [
+        {
+          "label": "6x6 100 mm bin with mouse ears (STL)",
+          "kind": "stl",
+          "href": "prints/gridfinity-6x6-100mm-u1/gridfinity_6x6_100mm_mouse_ears.stl"
+        },
+        {
+          "label": "6x6 100 mm bin with mouse ears on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1G4xGvbLoCRz6ddCMQt9fAbJ0ZT0sKGOL/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1zIODrZoMJ39oLJbY9x0ngVWJL4ANFtX2"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridfinity-6x6-100mm-u1/sliced-iso.jpg",
+          "alt": "Sliced Snapmaker U1 preview of the white Gridfinity 6x6 100 mm bin with mouse ears",
+          "caption": "Sliced U1 - T2 white PLA, 13h 1m 45s, 429.54 g, 500 layers, 49 mouse ears",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/gridfinity-6x6-100mm-u1/preview.jpg",
+          "alt": "Preview sheet of the Gridfinity 6x6 100 mm white bin on the U1 bed with the mouse-ear footprint and print info",
+          "caption": "Preview - 3D view and bed footprint with 49 mouse ears",
+          "w": 1600,
+          "h": 819
+        },
+        {
+          "src": "prints/gridfinity-6x6-100mm-u1/live-printing.jpg",
+          "alt": "U1 camera view of the white 6x6 bin printing, showing the first layers and mouse ears",
+          "caption": "U1 camera during the print - first layers and mouse ears",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "prints/gridfinity-6x6-100mm-u1/sliced-layer.jpg",
+          "alt": "Sliced layer view at 50% height of the Gridfinity 6x6 100 mm bin",
+          "caption": "Sliced layer at 50% height",
+          "w": 1600,
+          "h": 800
+        },
+        {
+          "src": "prints/gridfinity-6x6-100mm-u1/first-layer-check.jpg",
+          "alt": "First layer check of the Gridfinity 6x6 bin with mouse ears",
+          "caption": "First layer check - mouse ears",
+          "w": 1600,
+          "h": 533
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1",
+        "profile": "0.20 mm, Snapmaker Orca 2.4.1",
+        "material": "PLA, T2 white",
+        "walls": "2 walls",
+        "infill": "8% lightning",
+        "supports": "None (49 mouse ears, 0.22 mm gap, no brim)",
+        "plates": [
+          {
+            "name": "Plate 1 - 6x6 100 mm bin (printing)",
+            "parts": "1x Gridfinity 6x6 bin, 251.5 x 251.5 x 100 mm, with mouse ears",
+            "time": "13h 1m 45s",
+            "total": "429.54 g",
+            "filaments": [
+              {
+                "name": "T2 white PLA",
+                "grams": "429.54 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "13h 1m 45s",
+        "totalWeight": "429.54 g",
+        "note": "Printing: U1 started U1_gridfinity_6x6_100mm_mouse_ears_T2white.gcode at 1:43 PM ET Dec 26, 2026; 46.6% at layer 21 of 500 at 5:26 PM ET. 500 layers."
+      }
+    },
+    {
+      "id": "kitchen-sink-gridshelf-pair",
+      "title": "Kitchen Sink GridShelf Pair (6in 5mm + 9in 8mm)",
+      "blurb": "Two GridShelf risers for the kitchen sink, printed together on one Bambu Lab P1P plate. Shelf A is 6.0 x 4.75 in (152.40 x 120.65 mm) with 5 mm holes; Shelf B is 9.0 x 4.75 in (228.60 x 120.65 mm) with 8 mm holes. Both decks are 8.0 mm thick. Each shelf has two front legs with 76.2 mm (3.0 in) clear height and two back legs with 81.2 mm clear, 5 mm longer to clear the sink lip; legs print flat and press-fit into the deck sockets. Tier 3 Smart Merged openings. The plate holds 2 decks and 8 legs with eight 14 mm corner brims. Sliced for the P1P textured PEI plate (55 C): 0.20 mm layers, 2 walls, decks 0% and legs 20% gyroid infill. 4h 29m 38s, 119.12 g PLA. Queued at 1:08 PM ET, started on the P1P at 1:14 PM ET on Dec 26, 2026, and still printing at 5:26 PM ET (92%, layer 40 of 47).",
+      "added": "2026-12-26T17:30:00-05:00",
+      "updated": "2026-12-26T17:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/kitchen-sink-gridshelf-pair/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1rsgl1RwnOReARZmGNnksoALci5JdzvJ-"
+      },
+      "files": [
+        {
+          "label": "Shelf A 6 in, 5 mm holes - deck (STL)",
+          "kind": "stl",
+          "href": "prints/kitchen-sink-gridshelf-pair/shelf_6in_5mm_deck.stl"
+        },
+        {
+          "label": "Shelf A 6 in, 5 mm holes - 4 legs (STL)",
+          "kind": "stl",
+          "href": "prints/kitchen-sink-gridshelf-pair/shelf_6in_5mm_legs_all4.stl"
+        },
+        {
+          "label": "Shelf B 9 in, 8 mm holes - deck (STL)",
+          "kind": "stl",
+          "href": "prints/kitchen-sink-gridshelf-pair/shelf_9in_8mm_deck.stl"
+        },
+        {
+          "label": "Shelf B 9 in, 8 mm holes - 4 legs (STL)",
+          "kind": "stl",
+          "href": "prints/kitchen-sink-gridshelf-pair/shelf_9in_8mm_legs_all4.stl"
+        },
+        {
+          "label": "Shelf A deck on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1dOm9d4QxfQTCs_ZFzkgtjFgqHS7eMlLz/view?usp=drivesdk"
+        },
+        {
+          "label": "Shelf A 4 legs on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1M4tUkf5guDA4GIVFJIUb3oVqqjfLEBEp/view?usp=drivesdk"
+        },
+        {
+          "label": "Shelf B deck on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1yO8ryftxz51p81DpU6-uYFfnvBoKxff8/view?usp=drivesdk"
+        },
+        {
+          "label": "Shelf B 4 legs on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1YxoRZqjN5MSLjqzVtYGNK7s6VSC1BQ06/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1rsgl1RwnOReARZmGNnksoALci5JdzvJ-"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/kitchen-sink-gridshelf-pair/bed-layout.jpg",
+          "alt": "P1P bed layout with both kitchen sink shelves: Shelf B deck, Shelf A deck and eight legs with corner brims",
+          "caption": "One P1P plate - 2 decks + 8 legs, 4h 29m 38s, 119.12 g PLA, textured PEI 55 C",
+          "w": 1600,
+          "h": 2320
+        },
+        {
+          "src": "prints/kitchen-sink-gridshelf-pair/sliced-iso.jpg",
+          "alt": "Sliced P1P preview of both kitchen sink shelves and their legs on one plate",
+          "caption": "Sliced P1P plate - decks and legs laid flat",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/kitchen-sink-gridshelf-pair/cad-iso-pair.jpg",
+          "alt": "Unsliced CAD preview of the assembled kitchen sink GridShelf pair: Shelf A 6.0 x 4.75 in with 5 mm holes and Shelf B 9.0 x 4.75 in with 8 mm holes",
+          "caption": "Assembled pair, unsliced CAD - Shelf A 6 in 5 mm holes, Shelf B 9 in 8 mm holes",
+          "w": 1600,
+          "h": 1120
+        },
+        {
+          "src": "prints/kitchen-sink-gridshelf-pair/cad-assembly-details.jpg",
+          "alt": "Assembly details: top view with socket types, underside peg fit and flush outer lip, and side elevation with leg heights",
+          "caption": "Assembly details - sockets, press-fit pegs, front legs 76.2 mm and back legs 81.2 mm clear",
+          "w": 1600,
+          "h": 3508
+        },
+        {
+          "src": "prints/kitchen-sink-gridshelf-pair/blueprint.jpg",
+          "alt": "Blueprint of both kitchen sink shelves with hole sizes, openings and leg cross-sections",
+          "caption": "Blueprint - dimensions, openings and leg cross-sections",
+          "w": 1600,
+          "h": 5841
+        },
+        {
+          "src": "prints/kitchen-sink-gridshelf-pair/sliced-layer.jpg",
+          "alt": "Sliced layer view at 50% height of the combined P1P plate",
+          "caption": "Sliced layer at 50% height",
+          "w": 1600,
+          "h": 800
+        },
+        {
+          "src": "prints/kitchen-sink-gridshelf-pair/corner-brim-closeup.jpg",
+          "alt": "Close-up of the corner brims on the deck corners",
+          "caption": "Corner brim close-up - 14 mm, 0.20 mm thick",
+          "w": 1600,
+          "h": 2400
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm, Textured PEI Plate (55 C)",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "Decks 0%, legs 20% gyroid",
+        "supports": "None (legs print flat); eight 14 mm corner brims",
+        "plates": [
+          {
+            "name": "Plate 1 - both shelves (printing)",
+            "parts": "Shelf A deck + 4 legs, Shelf B deck + 4 legs",
+            "time": "4h 29m 38s",
+            "total": "119.12 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "119.12 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "4h 29m 38s",
+        "totalWeight": "119.12 g",
+        "note": "Printing: queued 1:08 PM ET, P1P started both_shelves_p1p_textured_pei at 1:14 PM ET Dec 26, 2026; 92% at layer 40 of 47 at 5:26 PM ET."
+      }
+    },
+    {
       "id": "gridfinity-1x1-70mm-pause-p1p",
       "title": "Gridfinity 1x1 70mm Bin with Top Accent Pause (P1P)",
       "blurb": "Standard Gridfinity 1x1 bin, 41.5 x 41.5 x 70.0 mm, with the stacking lip, sliced for the Bambu Lab P1P with a native pause for a top accent color: 0.20 mm layers, 2 walls, 8% lightning, no brim. The M400 U1 pause is at layer 328 of 348, Z 65.6 mm, 4.2 mm below the printed top (Z 69.6 mm). 59m 04s, 18.31 g PLA, 348 layers. Started on the P1P at 7:45 AM ET Dec 26, 2026; it paused at layer 328 at 8:39 AM ET and the job ended as FAILED at 9:00 AM ET while still paused, so the top accent was not printed.",
