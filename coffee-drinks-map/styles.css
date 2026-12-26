@@ -2556,3 +2556,9 @@ body.hood-picker-open{overflow:hidden}
 .bento-list-tabs{display:flex;gap:3px;margin:0 0 4px}
 .bento-list-tabs button{flex:1;min-width:0;border:1px solid var(--border,#ddd);background:#fff;border-radius:6px;padding:4px 2px;font-size:.66rem;font-weight:800;cursor:pointer;white-space:nowrap;overflow:hidden}
 .bento-list-tabs button.active{background:#14532d;color:#fff;border-color:#14532d}
+
+/* v73 update-to-map head: wraps tight, never bleeds */
+.bento-list-head{flex-wrap:wrap;justify-content:flex-start;row-gap:3px}
+.bento-update-btn{border:1px solid var(--accent,#166534);background:transparent;color:var(--accent,#166534);border-radius:6px;padding:3px 6px;font-size:.64rem;font-weight:800;letter-spacing:0;text-transform:none;cursor:pointer;white-space:nowrap}
+.bento-update-btn.on{background:var(--accent,#166534);color:#fff}
+.bento-list-head .bento-slide-btns{margin-left:auto}

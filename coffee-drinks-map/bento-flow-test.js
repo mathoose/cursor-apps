@@ -14,7 +14,7 @@ assert(js.includes('socialLinksHtml(p)')&&js.includes('hhCardHtml(p)')&&js.inclu
 assert(js.includes("openFind(1)")); // plan later flow kept
 assert(js.includes('homePanGuard')); // pan to pin doesn't rerender away selection
 assert(css.includes('.bento-grid{display:grid')&&css.includes('@media(min-width:900px)'));
-assert(html.includes('coffee-drinks-map-v72')&&html.includes('styles.css?v=72')&&html.includes('app.js?v=72'));
+assert(html.includes('coffee-drinks-map-v73')&&html.includes('styles.css?v=73')&&html.includes('app.js?v=73'));
 // phone geometry: two tiles at 320, detail full width
 assert((320-24-6)/2>=140);
 // v71 landing
@@ -23,8 +23,8 @@ assert(html.indexOf('home-filters-panel')<html.indexOf('id="home-filters"')&&htm
 assert(!html.includes('Help me make a plan')&&!html.includes('home-find')); // mid plan removed, top Plan stays
 assert(html.indexOf('bento-map-tile')<html.indexOf('bento-list-tile')&&html.indexOf('bento-list-tile')<html.indexOf('bento-detail')); // map top-left, list right, detail below
 assert(html.includes('id="home-map-expand"')&&css.includes('.bento-grid.map-expanded .bento-map-tile{grid-column:1/-1}'));
-assert(html.indexOf('id="home-slide"')>html.indexOf('bento-list-tile')&&html.indexOf('id="home-slide"')<html.indexOf('id="home-list"')); // one slide option on list
-assert(!html.includes('home-slide-map')&&!html.includes('home-slide-all')&&!js.includes('home-slide-map')); // no side-scroll slide choices
+assert(html.indexOf('id="home-update-map"')>html.indexOf('bento-list-tile')&&html.indexOf('id="home-update-map"')<html.indexOf('id="home-list"')); // update+slide on list head
+assert(html.includes('id="home-slide-map"')&&html.includes('id="home-slide-all"')); // v73 slide map/all (supersedes one-slide)
 assert(css.includes('.home-row-main{flex:1 1 auto;min-width:0')&&css.includes('grid-template-columns:minmax(0,1fr) minmax(0,1fr)')); // no bleed/h-scroll
 assert(js.includes("open/closed is the dot, no text"));
 assert(html.includes('data-home-tab="coffee"')&&html.includes('data-home-tab="hh"')); // Nearby coffee + HH lists

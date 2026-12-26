@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-26",
+   "title": "Coffee & Drinks v73: Update to map relists visible places, Slide map / Slide all",
+   "project": "coffee-drinks-map",
+   "tags": [
+    "app",
+    "coffee-drinks-map"
+   ],
+   "status": "v73",
+   "summary": "Nearby head gains Update to map: relists only places visible in the current map view, ordered by distance to your dropped pin, or to the map center when there is no pin. Panning marks the button stale instead of relisting under you. Slide splits into Slide map (visible, distance-ordered) and Slide all (full filtered list).",
+   "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+   "icon": "coffee-drinks-map/app-icon.png"
+  },
+  {
+   "date": "2026-12-26",
    "title": "Printer Live v52: nightly watch adds 5 new 3D Printing saves to Review",
    "project": "printer-live",
    "tags": [

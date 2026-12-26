@@ -2362,6 +2362,8 @@
   var homeListAll = [];
   var homeMapList = [];
   var homeSlideMode = 'all';
+  var homeMapMode = false; /* v73: list = places visible on map, nearest anchor first */
+  var homeMapStale = false;
   var homeSelectedKey = '';
   var homeIntent = 'now';
   var homeListTab = 'all'; /* all | coffee | hh (open now + starting within 2h) */
@@ -2393,6 +2395,26 @@
     var b = homeMapBounds();
     if (!b || !hasCoords(p)) return false;
     return b.contains([p.lat, p.lng]);
+  }
+  function homeMapAnchor() {
+    /* the pin = dropped location pin; no pin -> center of the map view */
+    if (homeMe && homeMe.marker && homeFix) return { lat: homeFix.lat, lng: homeFix.lng, pin: true };
+    try { var c = homeScrollMap && homeScrollMap.getCenter(); if (c) return { lat: c.lat, lng: c.lng, pin: false }; } catch (e) {}
+    return null;
+  }
+  function sortByMapDistance(rows) {
+    var a = homeMapAnchor(); if (!a) return rows.slice();
+    return rows.slice().sort(function (x, y) {
+      var dx = hasCoords(x) ? PhillyWalkMap.haversineMeters(a.lat, a.lng, x.lat, x.lng) : 1e12;
+      var dy = hasCoords(y) ? PhillyWalkMap.haversineMeters(a.lat, a.lng, y.lat, y.lng) : 1e12;
+      return dx - dy || x.name.localeCompare(y.name);
+    });
+  }
+  function syncHomeSlideBtns() {
+    if ($('home-slide-map')) { $('home-slide-map').textContent = 'Slide map ' + homeMapList.length; $('home-slide-map').disabled = !homeMapList.length; }
+    if ($('home-slide-all')) { $('home-slide-all').textContent = 'Slide all ' + homeListAll.length; $('home-slide-all').disabled = !homeListAll.length; }
+    var u = $('home-update-map');
+    if (u) { u.textContent = homeMapStale ? 'Update to map •' : 'Update to map'; u.classList.toggle('on', homeMapMode); u.setAttribute('aria-pressed', homeMapMode ? 'true' : 'false'); }
   }
 
   function bentoHoursToday(p){
@@ -2525,8 +2547,10 @@
     selNames = selNames.concat(Object.keys(quickLabels).filter(function(k){return homeQuick[k];}).map(function(k){return quickLabels[k];}));
     if ($('home-sub')) $('home-sub').textContent = (searchMode === 'all' ? 'Search all places' : (searchMode === 'map' ? "On map" + (selNames.concat(hoodNames).length ? ' · ' + selNames.concat(hoodNames).join(' · ') : '') : (selNames.concat(hoodNames).join(' · ') || 'All places'))) + ' · ' + list.length;
     if ($('home-filters-summary')) $('home-filters-summary').textContent = (selNames.concat(hoodNames).join(' · ') || 'All places') + ' · ' + list.length;
-    homeMapList = list.filter(onHomeMap);
-    if ($('home-slide')) { $('home-slide').textContent = '🃏 Slide ' + list.length; $('home-slide').disabled = !list.length; }
+    homeListAll = list;
+    homeMapList = sortByMapDistance(list.filter(onHomeMap));
+    if (homeMapMode && searchMode !== 'all') list = homeMapList;
+    syncHomeSlideBtns();
     buildHomeHoods();
     var shown = list.slice(0, 60);
     var lead = $('home-lead');
@@ -2544,16 +2568,17 @@
     }
     if (lead && homeListTab === 'coffee') lead.textContent = 'Coffee open now' + (homeFix ? ', sorted by walk.' : '.');
     if (lead && homeListTab === 'hh') lead.textContent = 'Happy hour open now, plus starting within 2 hours.';
+    if (lead && homeMapMode && searchMode !== 'all') { var anch = homeMapAnchor(); lead.textContent = 'In view on the map · nearest ' + (anch && anch.pin ? 'your pin' : 'map center') + ' first.'; }
     homeRows = shown;
-    homeListAll = list;
     var selPlace=shown.filter(function(p){return personalKey(p)===homeSelectedKey;})[0]||shown[0]||null;
     if(selPlace) homeSelectedKey=personalKey(selPlace);
     if (homeView === 'slider') renderHomeSlider();
     var box = $('home-list');
     if (!box) return;
     drawHomeScrollMap(shown);
-    homeMapList = list.filter(onHomeMap);
-    if ($('home-slide')) { $('home-slide').textContent = '🃏 Slide ' + list.length; $('home-slide').disabled = !list.length; }
+    homeMapList = sortByMapDistance(homeListAll.filter(onHomeMap));
+    if (homeMapMode && searchMode !== 'all') { /* pins drawn from shown; keep list in sync */ }
+    syncHomeSlideBtns();
     if (!shown.length) {
       renderBentoDetail(null);
       box.innerHTML = '<p class="empty-state">' +
@@ -2896,7 +2921,10 @@
         var key = b.toBBoxString();
         if (key === homeScrollMap._lastSearchBounds) return;
         homeScrollMap._lastSearchBounds = key;
-        homeSliderIdx = 0; renderHomeList();
+        var ms = $('home-search-map');
+        if (ms && ms.value.trim()) { homeSliderIdx = 0; renderHomeList(); return; }
+        /* v73: panning does not relist — Update to map does */
+        homeMapStale = true; syncHomeSlideBtns();
       });
       attachMeButton(homeScrollMap).addEventListener('click', function (e) {
         e.preventDefault();
@@ -4862,9 +4890,11 @@
       btn.classList.toggle('active', !!homeHoods[h]); btn.setAttribute('aria-pressed', homeHoods[h] ? 'true' : 'false');
       homeSliderIdx = 0; renderHomeList();
     });
-    $('home-slide').addEventListener('click', function () { homeSlideMode = 'all'; homeSliderIdx = 0; setHomeView('slider'); });
+    $('home-update-map').addEventListener('click', function () { homeMapMode = true; homeMapStale = false; homeSliderIdx = 0; renderHomeList(); });
+    $('home-slide-map').addEventListener('click', function () { homeSlideMode = 'map'; homeSliderIdx = 0; setHomeView('slider'); });
+    $('home-slide-all').addEventListener('click', function () { homeSlideMode = 'all'; homeSliderIdx = 0; setHomeView('slider'); });
     $('home-search-map').addEventListener('input', function () { if (this.value) $('home-search-all').value = ''; homeSliderIdx = 0; renderHomeList(); });
-    $('home-search-all').addEventListener('input', function () { if (this.value) $('home-search-map').value = ''; homeSliderIdx = 0; renderHomeList(); });
+    $('home-search-all').addEventListener('input', function () { if (this.value) { $('home-search-map').value = ''; homeMapMode = false; } homeSliderIdx = 0; renderHomeList(); });
     $('home-quick').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-quick]');
       if (!btn) return;
