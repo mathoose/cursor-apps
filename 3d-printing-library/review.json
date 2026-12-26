@@ -75,6 +75,10 @@
       "name": "Printer Calibration",
       "image": "review-images/dovetail-test.jpg",
       "order": [
+        "u1-brim-gap-test-016-024",
+        "p1p-brim-gap-test",
+        "p1p-nonplanar-test-v4",
+        "goodcook-handle-peg-test-v1",
         "u1-brim-gap-test",
         "u1-calibration-plan",
         "dovetail-test",
@@ -746,6 +750,138 @@
       },
       "adjusters": [],
       "notes": "Two slices exist. Guide / first queue line: U1_BrimGap_Test_0.10-0.35mm_0.2mm_T0, T0 white PLA, 0.20 mm, 2 walls, 15% gyroid, supports off, 5 mm outer-only brim, 50 layers, 38m 40s, 16.62 g. Those tabs measure 28 x 20 x 10 mm in the source 3MF and the sliced T0 3MF (Z up to 10 mm). The guide PDF and the review picture describe this T0 slice. Started print / second queue line: U1_brim_gap_test_6tabs_T2white.gcode, T2 white PLA, six tabs 40 x 24 x 4 mm, 0.20 mm, 2 walls, 12% grid, supports off, 5 mm outer-only brim, per-object gaps 0.10-0.35 mm, 20 layers, 51m 9s, 24.24 g. This is the plate that was started; it had not finished at sync time. Unsliced project 3MF for the started plate: https://drive.google.com/file/d/1qaFWOmYjXuEEMJu55aEoNTiBDtLd90ux/view . Unsliced guide source 3MF (28 x 20 x 10 mm tabs): https://drive.google.com/file/d/12bWh9rH9o2MQZFRLb67bSyooujpe2ZT9/view . Drive folder: https://drive.google.com/drive/folders/1Wjrgkl6rrAjXz_ougYeTwDI2S6a92grs . Guide PDF: https://drive.google.com/file/d/10ULbIIo4RSjP9I-_ebbQkRan_bNzS2ZN/view . No result yet.",
+      "referenceStandard": false
+    },
+    {
+      "id": "u1-brim-gap-test-016-024",
+      "title": "U1 brim-gap follow-up (0.16-0.24 mm, 2 mm tabs)",
+      "project": "Printer Calibration",
+      "kind": "test",
+      "fromBot": "Chief of Staff",
+      "requestedAt": "2026-12-25T23:00:28-05:00",
+      "latestRequest": "Follow-up to the U1 brim-gap test: five 2 mm tabs, gaps 0.16-0.24 mm, printed on the U1 overnight. Grade each tab and name the smallest gap whose brim comes off cleanly.",
+      "status": "ready to test",
+      "image": "review-images/u1-brim-gap-test-016-024.jpg",
+      "exportUrl": "https://drive.google.com/file/d/1trc87OpBnsX3j5f8I8FANFghaX1M6S-y/view?usp=drivesdk",
+      "instructionsUrl": "",
+      "files": [
+        {
+          "label": "Follow-up plate, unsliced project (3MF)",
+          "url": "https://drive.google.com/file/d/1trc87OpBnsX3j5f8I8FANFghaX1M6S-y/view?usp=drivesdk"
+        },
+        {
+          "label": "Tab 0.16 mm (STL)",
+          "url": "https://drive.google.com/file/d/17qiLsS3ftgqA4KcRU0PwL8G7Wne4TNLm/view?usp=drivesdk"
+        },
+        {
+          "label": "Tab 0.18 mm (STL)",
+          "url": "https://drive.google.com/file/d/1fgOGwnfRG5WA-It22V3XJGevob7NcLg1/view?usp=drivesdk"
+        },
+        {
+          "label": "Tab 0.20 mm (STL)",
+          "url": "https://drive.google.com/file/d/1gIZascTRfU83zpLPO1xYbUCvyBQV0bx3/view?usp=drivesdk"
+        },
+        {
+          "label": "Tab 0.22 mm (STL)",
+          "url": "https://drive.google.com/file/d/1zuQd_R9TpXXz7rZDJ3C2MgAdCsYHOkrf/view?usp=drivesdk"
+        },
+        {
+          "label": "Tab 0.24 mm (STL)",
+          "url": "https://drive.google.com/file/d/1s6mJ_g_1UWK1G7ZzBMbyZI24o7194LvH/view?usp=drivesdk"
+        }
+      ],
+      "projectFolder": {
+        "label": "U1 Brim-Gap Test",
+        "url": "https://drive.google.com/drive/folders/1Wjrgkl6rrAjXz_ougYeTwDI2S6a92grs"
+      },
+      "adjusters": [],
+      "notes": "Follow-up plate U1_brim_gap_test_0.16_0.24_2mm_T2white.gcode: five tabs 40 x 24 x 2 mm, per-tab brim gap 0.16, 0.18, 0.20, 0.22, 0.24 mm, T2 white PLA, 10 layers, 25m 53s, 11.61 g. The queue line at 11:00 PM ET Dec 25 said staged, not started, but the printer feed shows the U1 started it at 11:17 PM ET and finished it (COMPLETE) at 11:48 PM ET Dec 25, 2026. Related to u1-brim-gap-test (0.10-0.35 mm, six 4 mm tabs), which finished at 10:51 PM ET Dec 25. Files are in the same Drive folder, Brim-Gap Test (U1). No result reported yet.",
+      "referenceStandard": false
+    },
+    {
+      "id": "p1p-brim-gap-test",
+      "title": "P1P brim gap test (0.16-0.24 mm, 3 mm brim)",
+      "project": "Printer Calibration",
+      "kind": "test",
+      "fromBot": "Chief of Staff",
+      "requestedAt": "2026-12-26T06:36:03-05:00",
+      "latestRequest": "P1P version of the tighter brim-gap test: five 2 mm tabs, gaps 0.16-0.24 mm, 3 mm outer brim. Printed on the P1P this morning; grade each tab.",
+      "status": "ready to test",
+      "image": "review-images/p1p-brim-gap-test.jpg",
+      "exportUrl": "https://drive.google.com/file/d/1jboPeFjJytF3GBlDAMfbdYySU9PQNkLc/view?usp=drivesdk",
+      "instructionsUrl": "",
+      "files": [
+        {
+          "label": "Source project, unsliced (3MF)",
+          "url": "https://drive.google.com/file/d/1jboPeFjJytF3GBlDAMfbdYySU9PQNkLc/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive folder",
+          "url": "https://drive.google.com/drive/folders/1hczzfCNAyRub2ueiBIiUJLqk-3YcM6WG"
+        }
+      ],
+      "projectFolder": {
+        "label": "P1P Brim Gap Test",
+        "url": "https://drive.google.com/drive/folders/1hczzfCNAyRub2ueiBIiUJLqk-3YcM6WG"
+      },
+      "adjusters": [],
+      "notes": "P1P_brim_gap_test_0.16_0.24_3mmbrim.gcode.3mf: five tabs, per-tab brim gap 0.16, 0.18, 0.20, 0.22, 0.24 mm, 3 mm outer-only brim, 0.20 mm layers, 2 walls, 12% grid, stock P1P profile. 24m 21s total, 10.53 g PLA, 10 layers. Started on the P1P at 6:37 AM ET and finished at 7:03 AM ET Dec 26, 2026. Same tab design as the U1 follow-up u1-brim-gap-test-016-024. No result reported yet.",
+      "referenceStandard": false
+    },
+    {
+      "id": "p1p-nonplanar-test-v4",
+      "title": "P1P non-planar test v4 (six dome tiles)",
+      "project": "Printer Calibration",
+      "kind": "test",
+      "fromBot": "Chief of Staff",
+      "requestedAt": "2026-12-26T11:53:59-05:00",
+      "latestRequest": "Approved v4 six-tile non-planar test sliced for the P1P, not uploaded or started yet. Compare the non-planar dome with the planar domes.",
+      "status": "not tested yet",
+      "image": "review-images/p1p-nonplanar-test-v4.jpg",
+      "exportUrl": "https://drive.google.com/file/d/11MPwxLIsCadWsTtrXIBQPXMikAqvVuFj/view?usp=drivesdk",
+      "instructionsUrl": "",
+      "files": [
+        {
+          "label": "Drive folder (six v4 tile STLs)",
+          "url": "https://drive.google.com/drive/folders/1jxPNG1yPESKug0ks2-_4jg7SVfEP08Cc"
+        }
+      ],
+      "projectFolder": {
+        "label": "P1P Non-Planar Test v4",
+        "url": "https://drive.google.com/drive/folders/1jxPNG1yPESKug0ks2-_4jg7SVfEP08Cc"
+      },
+      "adjusters": [],
+      "notes": "v4: six separate 46.0 x 46.0 x 5.6 mm tiles, base 3.6 mm plus a 2.0 mm dome (diameter 46 mm, edge to edge), labels engraved on the bottom. Sliced for Bambu Lab P1P 0.4, PLA Basic, no brim, 2 walls, 15% infill. Five planar tiles: 0.20 mm base to Z 3.6, dome layers at 0.24 / 0.20 / 0.16 / 0.12 / 0.08 mm; slicer estimates about 18.7-20.4 min and 6.3-6.6 g each. NON-PLANAR tile sliced in OrcaSlicer 2.5.4 with the AnteDfff5 Non-planar plugin, Curved tops, 3 shells; about 15.2 min, 4.45 g. Six .gcode.3mf files ready on the box, not uploaded or started. v4 supersedes v3 (sliced 8:59 AM ET). Note: the printer feed shows a job named p1p_tile_0.24mm ran on the P1P from 9:08 to 9:25 AM ET Dec 26; that name matches the v3 0.24 mm tile.",
+      "referenceStandard": false
+    },
+    {
+      "id": "goodcook-handle-peg-test-v1",
+      "title": "GoodCook can opener handle peg test v1",
+      "project": "Printer Calibration",
+      "kind": "test",
+      "fromBot": "Chief of Staff",
+      "requestedAt": "2026-12-26T11:51:34-05:00",
+      "latestRequest": "Six-body peg-connector tolerance test for the GoodCook can opener handle, queued for the P1P and waiting for approval. Find which pin clearance fits best.",
+      "status": "not tested yet",
+      "image": "review-images/goodcook-handle-peg-test-v1.jpg",
+      "exportUrl": "https://drive.google.com/file/d/1eIqzVlNwg1JRrvC91iOoS8bcnNKTqddx/view?usp=drivesdk",
+      "instructionsUrl": "",
+      "files": [
+        {
+          "label": "Peg test v1 plate (STL)",
+          "url": "https://drive.google.com/file/d/1eIqzVlNwg1JRrvC91iOoS8bcnNKTqddx/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive folder",
+          "url": "https://drive.google.com/drive/folders/1ePKVzQShaLMHd4coxrKOjNS1kUaMlPvA"
+        }
+      ],
+      "projectFolder": {
+        "label": "GoodCook Peg Test",
+        "url": "https://drive.google.com/drive/folders/1ePKVzQShaLMHd4coxrKOjNS1kUaMlPvA"
+      },
+      "adjusters": [],
+      "notes": "Two identical handle halves, 56 x 18 x 6.0 mm, each with four sockets, plus four 11.6 mm pins with diametral socket clearances 0.0, 0.1, 0.2 and 0.3 mm. Bed-face labels 0.0-0.3. Sliced for Bambu Lab P1P 0.4, PLA, 0.20 mm layers, 4 walls, 20% gyroid, no supports: 23m 7s printing, 29m 21s total with prep, 9.94 g PLA. File sliced/GoodCook_Handle_Peg_Test_v1_P1P.gcode.3mf, P1P queue job f26de82b-784a-44e7-96b4-3ab3ea9de659. Not started; awaiting Mattheus's approval.",
       "referenceStandard": false
     }
   ]

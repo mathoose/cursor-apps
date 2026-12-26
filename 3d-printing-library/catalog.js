@@ -23,6 +23,280 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
     {
+      "id": "gridfinity-1x1-70mm-pause-p1p",
+      "title": "Gridfinity 1x1 70mm Bin with Top Accent Pause (P1P)",
+      "blurb": "Standard Gridfinity 1x1 bin, 41.5 x 41.5 x 70.0 mm, with the stacking lip, sliced for the Bambu Lab P1P with a native pause for a top accent color: 0.20 mm layers, 2 walls, 8% lightning, no brim. The M400 U1 pause is at layer 328 of 348, Z 65.6 mm, 4.2 mm below the printed top (Z 69.6 mm). 59m 04s, 18.31 g PLA, 348 layers. Started on the P1P at 7:45 AM ET Dec 26, 2026; it paused at layer 328 at 8:39 AM ET and the job ended as FAILED at 9:00 AM ET while still paused, so the top accent was not printed.",
+      "added": "2026-12-26T12:30:00-05:00",
+      "updated": "2026-12-26T12:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/gridfinity-1x1-70mm-pause-p1p/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1nQDrQVaa2d997fnPI3xsyOWFbs4_HEgu"
+      },
+      "files": [
+        {
+          "label": "1x1 70 mm bin (STL)",
+          "kind": "stl",
+          "href": "prints/gridfinity-1x1-70mm-pause-p1p/Gridfinity_1x1_70mm.stl"
+        },
+        {
+          "label": "1x1 70 mm bin on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1TQf2SxxMNbQuox7utT5Ie7QJLCDfH5Dy/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1nQDrQVaa2d997fnPI3xsyOWFbs4_HEgu"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridfinity-1x1-70mm-pause-p1p/sliced-iso.jpg",
+          "alt": "Sliced P1P preview of the Gridfinity 1x1 70 mm bin",
+          "caption": "Sliced P1P - 59m 04s, 18.31 g PLA, 348 layers, pause at layer 328",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/gridfinity-1x1-70mm-pause-p1p/sliced-layer.jpg",
+          "alt": "Sliced layer near the top of the Gridfinity 1x1 70 mm bin showing the accent band",
+          "caption": "Sliced layer near the top - accent band above the pause",
+          "w": 1600,
+          "h": 800
+        },
+        {
+          "src": "prints/gridfinity-1x1-70mm-pause-p1p/cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the Gridfinity 1x1 70 mm bin, 41.5 x 41.5 x 70.0 mm",
+          "caption": "CAD isometric - 41.5 x 41.5 x 70.0 mm",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridfinity-1x1-70mm-pause-p1p/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD sheet and cutaway of the Gridfinity 1x1 70 mm bin",
+          "caption": "3-angle CAD sheet and cutaway",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/gridfinity-1x1-70mm-pause-p1p/blueprint.jpg",
+          "alt": "Blueprint of the Gridfinity 1x1 70 mm bin with dimensions",
+          "caption": "Blueprint - dimensions",
+          "w": 1600,
+          "h": 1051
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "8% lightning",
+        "supports": "None (no brim)",
+        "plates": [
+          {
+            "name": "Plate 1 - 1x1 70 mm bin with pause (stopped at pause)",
+            "parts": "1x Gridfinity 1x1 bin 41.5 x 41.5 x 70 mm; M400 U1 pause at layer 328 / Z 65.6 mm",
+            "time": "59m 04s",
+            "total": "18.31 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "18.31 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "59m 04s",
+        "totalWeight": "18.31 g",
+        "note": "P1P paused at layer 328 of 348 at 8:39 AM ET for the accent change, then the job ended FAILED at 9:00 AM ET. Not finished."
+      }
+    },
+    {
+      "id": "gridfinity-5x5-100mm-p1p",
+      "title": "Gridfinity 5x5 100mm Bin (P1P)",
+      "blurb": "Standard Gridfinity 5x5 bin, 209.5 x 209.5 x 100.0 mm, with the stacking lip. Sliced for the Bambu Lab P1P: 0.20 mm layers, 2 walls, 8% lightning, no brim, stock P1P profile with the excluded front-left corner enabled. 4h 21m 39s, 222.60 g PLA, 498 layers. Mattheus chose the 5x5 instead of a 6x6 because a 6x6 cannot clear the P1P 18 x 28 mm excluded front-left corner. Started on the P1P at 1:10 AM ET and finished at 5:29 AM ET on Dec 26, 2026.",
+      "added": "2026-12-26T12:30:00-05:00",
+      "updated": "2026-12-26T12:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/gridfinity-5x5-100mm-p1p/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1rZGFIqyK-M6e1RSfzNGV4OzZPCvGg6V-"
+      },
+      "files": [
+        {
+          "label": "5x5 100 mm bin (STL)",
+          "kind": "stl",
+          "href": "prints/gridfinity-5x5-100mm-p1p/bin_5x5_100mm_centered.stl"
+        },
+        {
+          "label": "5x5 100 mm bin on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1zT4rfQ_mV2_Yt-DHthxHMuiFCJCGazQ9/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1rZGFIqyK-M6e1RSfzNGV4OzZPCvGg6V-"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridfinity-5x5-100mm-p1p/sliced-iso.jpg",
+          "alt": "Sliced P1P preview of the Gridfinity 5x5 100 mm bin",
+          "caption": "Sliced P1P - 4h 21m 39s, 222.60 g PLA, 498 layers, no brim",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/gridfinity-5x5-100mm-p1p/cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the Gridfinity 5x5 100 mm bin, 209.5 x 209.5 x 100.0 mm",
+          "caption": "CAD isometric - 209.5 x 209.5 x 100.0 mm",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridfinity-5x5-100mm-p1p/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD sheet and cutaway of the Gridfinity 5x5 100 mm bin",
+          "caption": "3-angle CAD sheet and cutaway",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/gridfinity-5x5-100mm-p1p/blueprint.jpg",
+          "alt": "Blueprint of the Gridfinity 5x5 100 mm bin with dimensions",
+          "caption": "Blueprint - dimensions",
+          "w": 1600,
+          "h": 1051
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "8% lightning",
+        "supports": "None (no brim)",
+        "plates": [
+          {
+            "name": "Plate 1 - 5x5 100 mm bin (printed)",
+            "parts": "1x Gridfinity 5x5 bin, 209.5 x 209.5 x 100 mm",
+            "time": "4h 21m 39s",
+            "total": "222.60 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "222.60 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "4h 21m 39s",
+        "totalWeight": "222.60 g",
+        "note": "Printed: P1P finished Gridfinity_5x5_100mm_P1P_PLA_0.2mm_lightning8 at 5:29 AM ET Dec 26, 2026. 498 layers."
+      }
+    },
+    {
+      "id": "u1-caliper-gridfinity-plate",
+      "title": "U1 Gridfinity Caliper Plate 1 (v2, 21 mm)",
+      "blurb": "Snapmaker U1 plate of five Gridfinity bins, all 21 mm tall, white T2 base with one orange T1 top accent: a 6x2 caliper bin (251.5 x 83.5 mm) with a shaped caliper pocket, a 3x6 open bin (125.5 x 251.5 mm) and three 2x1 bins (83.5 x 41.5 mm). v2 per Mattheus: every bin 21 mm. Printed with a 3 mm outer-only brim and 0.22 mm brim gap, 0.20 mm layers, 2 walls, 8% lightning: 9h 47m 32s, 290.64 g white + 17.77 g orange = 308.40 g, 105 layers. The U1 finished it at 10:44 AM ET on Dec 26, 2026. A companion 2x2 21 mm bin STL is included but was not on this plate.",
+      "added": "2026-12-26T12:30:00-05:00",
+      "updated": "2026-12-26T12:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/u1-caliper-gridfinity-plate/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1GZgdOUuDLOOgaTlPDIimmx7pVgmyUJJM"
+      },
+      "files": [
+        {
+          "label": "Plate 1 v2 project, multi-color (3MF)",
+          "kind": "3mf",
+          "href": "https://drive.google.com/file/d/18-3l9-I8Zl-vB97Rmn7DkPq1O3edY9IJ/view?usp=drivesdk"
+        },
+        {
+          "label": "6x2 caliper bin, 21 mm (STL)",
+          "kind": "stl",
+          "href": "prints/u1-caliper-gridfinity-plate/Gridfinity_6x2_21mm_Caliper_Bin.stl"
+        },
+        {
+          "label": "3x6 open bin, 21 mm (STL)",
+          "kind": "stl",
+          "href": "prints/u1-caliper-gridfinity-plate/Gridfinity_6x3_21mm_Bin.stl"
+        },
+        {
+          "label": "2x1 bin, 21 mm (STL)",
+          "kind": "stl",
+          "href": "prints/u1-caliper-gridfinity-plate/Gridfinity_2x1_21mm_Bin.stl"
+        },
+        {
+          "label": "2x2 companion bin, 21 mm (STL)",
+          "kind": "stl",
+          "href": "prints/u1-caliper-gridfinity-plate/Gridfinity_2x2_21mm_Bin.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1GZgdOUuDLOOgaTlPDIimmx7pVgmyUJJM"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/u1-caliper-gridfinity-plate/sliced-iso.jpg",
+          "alt": "Sliced Snapmaker U1 preview of caliper plate 1 v2: five white bins with orange top rims",
+          "caption": "Sliced U1 plate - white T2 base, orange T1 top accent, 3 mm outer brim",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/u1-caliper-gridfinity-plate/preview-v2.jpg",
+          "alt": "Unsliced CAD preview of U1 Gridfinity caliper plate 1 v2 with top-down bed layout and isometric view",
+          "caption": "Unsliced CAD preview v2 - all 5 bins 21 mm tall (preview stats are from the earlier no-brim v2 slice)",
+          "w": 1600,
+          "h": 1188
+        },
+        {
+          "src": "prints/u1-caliper-gridfinity-plate/sliced-layer.jpg",
+          "alt": "Mid-height sliced layer of caliper plate 1 v2 showing the caliper pocket",
+          "caption": "Sliced layer at mid height - caliper pocket in the 6x2 bin",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "8% lightning",
+        "supports": "None; 3 mm outer-only brim, 0.22 mm brim gap",
+        "plates": [
+          {
+            "name": "Plate 1 v2 (printed)",
+            "parts": "1x 6x2 caliper bin, 1x 3x6 open bin, 3x 2x1 bins, all 21 mm; white T2 base + orange T1 top accent",
+            "time": "9h 47m 32s",
+            "total": "308.40 g",
+            "filaments": [
+              {
+                "name": "T2 white PLA",
+                "grams": "290.64 g"
+              },
+              {
+                "name": "T1 orange PLA",
+                "grams": "17.77 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "9h 47m 32s",
+        "totalWeight": "308.40 g",
+        "note": "Printed: U1 finished U1_caliper_plate1_v2_3mmbrim_022_T2white_T1orange.gcode at 10:44 AM ET Dec 26, 2026. 105 layers."
+      }
+    },
+    {
       "id": "straw-brush-3hook-rack-v3",
       "title": "Straw Brush 3-Hook Rack v3",
       "blurb": "Original under-cabinet rack for straw brushes: a 56 x 16 x 2.5 mm adhesive pad with 3 hooks, 2.4 mm wide, 20 mm apart, dropping 19 mm below the cabinet. Overall 56.0 x 17.2 x 19.0 mm. Each hook has a 45 degree gusset and a 6.9 mm gap from tip to pad; the arm rises toward the tip so a brush loop settles into the bottom corner. A single-hook version, 18.0 x 17.2 x 19.0 mm, is included. Printed flipped, adhesive pad flat on the bed, with build-plate tree supports. Sliced for the Bambu Lab P1P: 0.20 mm Standard, 2 walls, 15% crosshatch, 20m 59s, 3.15 g PLA. Handed to Printer Control for the P1P.",
