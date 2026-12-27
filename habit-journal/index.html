@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v186 -->
+  <!-- build: habit-journal-v187 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4954,7 +4954,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v186 · Dec 25, 2026";
+  let habitJournalVersionText = "v187 · Dec 27, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -5027,6 +5027,14 @@ main{padding-bottom:110px!important}
 
   function usesTapStep(habit) {
     return !!habit && habit.type === "counter";
+  }
+
+  // v187: measurement items (Weight, Sleep score = number; Sleep length =
+  // time) — empty/unlogged is nothing, never 0: averages divide by logged
+  // days only and a stored 0 reads as nothing. Counters (Squats, Steps)
+  // are the opposite: an empty day is a real 0 in every average.
+  function isMeasurementHabit(habit) {
+    return !!habit && (habit.type === "number" || habit.type === "time");
   }
 
   function clampNumberValue(n) {
@@ -7753,6 +7761,7 @@ main{padding-bottom:110px!important}
 
   function cellValueLabel(habit, value) {
     if (value === null || value === undefined) return "empty";
+    if (isMeasurementHabit(habit) && !(value > 0) && !isNaValue(value)) return "empty"; // v187
     if (isNaValue(value)) return "N/A";
     if (habit.type === "yesno") {
       if (value === YESNO_PROGRESS) return "In progress";
@@ -7977,13 +7986,14 @@ main{padding-bottom:110px!important}
     if (el) el.value = text || "";
   }
 
-  // Logged/marked: a reported 0 still counts as a log (logged %, counts,
-  // heat, answered prompts) — it is not missing.
+  // Logged/marked: a counter's reported 0 still counts as a log (logged %,
+  // counts, heat, answered prompts) — it is not missing. v187: a
+  // measurement 0 is nothing (Weight/Sleep can't be 0), so it never
+  // counts as logged.
   function isCellFilled(habit, value) {
     if (value === null || value === undefined || isNaValue(value)) return false;
     if (habit.type === "yesno") return value >= 1;
-    if (habit.type === "number") return typeof value === "number" && value >= 0;
-    return value > 0;
+    return typeof value === "number" && value > 0;
   }
 
   // v168: yes for streaks — a logged 0 is a "no" (Drinks reported 0 most
@@ -8066,7 +8076,7 @@ main{padding-bottom:110px!important}
       if (value === 0) return 2;
       return 0;
     }
-    if (value <= 0) return habit.type === "number" && value === 0 ? 1 : 0;
+    if (value <= 0) return 0; // v187: measurement 0 = nothing
     high = Math.max(high, habit.step || 1, 1);
     const bucket = Math.round((value / high) * 5);
     return Math.min(5, Math.max(1, bucket));
@@ -8278,7 +8288,7 @@ main{padding-bottom:110px!important}
       return { text: "", cls: "" };
     }
     if (habit.type === "number") {
-      if (value === null || value === undefined) return { text: "", cls: "" };
+      if (!(value > 0)) return { text: "", cls: "" }; // v187: 0 = nothing
       return { text: formatCounterDisplay(value), cls: "cell-count" };
     }
     if (value > 0) return { text: formatCounterDisplay(value), cls: "cell-count" };
@@ -8959,8 +8969,19 @@ main{padding-bottom:110px!important}
       closeTimeAddSheet();
       return;
     }
+    // v187: saving empty logs nothing — clears the day, never a 0.
     if (timePadHours === "" && timePadMinutes === "") {
-      toast("Enter hours and minutes");
+      const clearKey = cellKey(habitId, y, m, d);
+      const clearOld = getCellValue(clearKey);
+      closeTimeAddSheet();
+      if (clearOld !== null) {
+        delete state.cells[clearKey];
+        logHabitChange(habitId, "cell", {
+          date: clearKey.slice(habitId.length + 1), oldValue: clearOld, newValue: null,
+        });
+        afterCellChange(habitId, y, m, d);
+      }
+      toast("Nothing logged");
       return;
     }
     const sec = timePadTotalSeconds();
@@ -9034,7 +9055,7 @@ main{padding-bottom:110px!important}
     closeTimeAddSheet();
     numberPadContext = { habitId: habitId, y: y, m: m, d: d };
     const current = getCellValue(cellKey(habitId, y, m, d));
-    numberPadDigits = current !== null ? String(clampNumberValue(current)) : "";
+    numberPadDigits = current !== null && current > 0 ? String(clampNumberValue(current)) : ""; // v187: stored 0 opens empty
     writeNumberPadNote(getCellNote(cellKey(habitId, y, m, d)));
     const title = document.getElementById("numberPadTitle");
     const sub = document.getElementById("numberPadSub");
@@ -9094,11 +9115,21 @@ main{padding-bottom:110px!important}
       closeNumberPad();
       return;
     }
-    if (!numberPadDigits || numberPadDigits === ".") {
-      toast("Enter a number");
+    // v187: saving empty (or 0) logs nothing — clears the day, never a 0.
+    const n = !numberPadDigits || numberPadDigits === "." ? 0 : clampNumberValue(numberPadDigits);
+    if (!(n > 0)) {
+      const clearKey = cellKey(habitId, y, m, d);
+      const clearOld = getCellValue(clearKey);
+      delete state.cells[clearKey];
+      setCellNote(clearKey, readNumberPadNote());
+      if (clearOld !== null) logHabitChange(habitId, "cell", {
+        date: clearKey.slice(habitId.length + 1), oldValue: clearOld, newValue: null,
+      });
+      closeNumberPad();
+      afterCellChange(habitId, y, m, d);
+      toast("Nothing logged");
       return;
     }
-    const n = clampNumberValue(numberPadDigits);
     const key = cellKey(habitId, y, m, d);
     const oldValue = getCellValue(key);
     state.cells[key] = n;
@@ -11396,6 +11427,7 @@ main{padding-bottom:110px!important}
   function bentoHabits() { return state.habits.filter(function (h) { return !h.hidden; }); }
   function bentoMetric(h, v) {
     if (v == null || !isFinite(v) || isNaValue(v)) return null;
+    if (isMeasurementHabit(h) && !(v > 0)) return null; // v187: 0 = nothing
     if (h.type === "yesno") return v >= 1 ? 1 : 0;
     if (h.type === "time") return v / 3600;
     return v;
@@ -11462,15 +11494,18 @@ main{padding-bottom:110px!important}
     }
     return bentoChartStates[key];
   }
-  function bentoTrailing(vals, win) {
-    // v166: MA never breaks — a zero/unlogged day counts as 0 in the window
-    // and the average is recalculated over every calendar day in it.
-    // (The daily line still gaps on unlogged days; only the MA is continuous.)
+  function bentoTrailing(vals, win, measurement) {
+    // v187: measurement MA (Weight/Sleep) averages logged days only —
+    // unlogged days are nothing, excluded from numerator and denominator;
+    // a window with no logged day gaps. Counter/yes-no MA keeps v166:
+    // never breaks, an empty day counts as 0 over every calendar day.
+    // (The daily line gaps on unlogged days either way.)
     return vals.map(function (_, i) {
       const from = Math.max(0, i - win + 1);
-      let sum = 0;
+      let sum = 0, n = 0;
       for (let j = from; j <= i; j++)
-        if (vals[j] != null && isFinite(vals[j])) sum += vals[j];
+        if (vals[j] != null && isFinite(vals[j])) { sum += vals[j]; n++; }
+      if (measurement) return n ? sum / n : null;
       return sum / (i - from + 1);
     });
   }
@@ -11518,7 +11553,7 @@ main{padding-bottom:110px!important}
     });
     const wins = []; if (st.ma5) wins.push(5); if (st.ma15) wins.push(15); if (st.ma30) wins.push(30);
     series.forEach(function (sr) {
-      sr.ma = wins.map(function (w) { return { win:w, vals:bentoTrailing(sr.vals, w) }; });
+      sr.ma = wins.map(function (w) { return { win:w, vals:bentoTrailing(sr.vals, w, isMeasurementHabit(sr.habit) && plot.agg !== "pct") }; }); // v187
     });
     const shown = st.isolate ? series.filter(function (sr) { return sr.habit.id === st.isolate; }) : series;
     // v167: window zoom — slice to the dragged x range (MA computed on the
@@ -11729,7 +11764,7 @@ main{padding-bottom:110px!important}
     const logged = rawVals.filter(function (v) { return v != null && isFinite(v); });
     const vals = rawVals; // v165 missing = gap
     const max = Math.max.apply(null, logged.concat([0.001]));
-    const mean = logged.length ? logged.reduce(function (a,v){return a+v;},0) / logged.length : 0;
+    const mean = logged.length ? logged.reduce(function (a,v){return a+v;},0) / (h.type === "counter" ? rawVals.length : logged.length) : 0; // v187: counter empty = 0, measurement logged-only
     const gut = 66, W = 360, H = 104, padT = 8, padB = 6, plotW = W - gut - 6, plotH = H - padT - padB;
     const y = function (v) { return padT + (1 - v / max) * plotH; };
     let sparkD = "", sparkPen = false;
@@ -11952,7 +11987,7 @@ main{padding-bottom:110px!important}
         const daysLeft = Math.max(0, (new Date(parts.y, 11, 31) - new Date(parts.y, parts.m, parts.d)) / 86400000);
         const need = daysLeft > 0 ? Math.max(0, Math.ceil((30000 * 365 - ySum) / daysLeft)) : 0;
         body = '<div class="widget-big">' + escapeHtml(bentoFmt(today)) + '</div><div class="widget-sub">today · 7d avg ' +
-          escapeHtml(bentoFmt(n ? sum / n : 0)) + "<br>year avg " + escapeHtml(bentoFmt(yN ? ySum / yN : 0)) +
+          escapeHtml(bentoFmt(sum / 7)) + "<br>year avg " + escapeHtml(bentoFmt(ySum / doy)) + // v187: counter empty day = 0
           " · need " + escapeHtml(bentoFmt(need)) + "/day for 30k avg</div>";
       }
     } else if (id === "sleep-avg") {
@@ -12073,7 +12108,8 @@ main{padding-bottom:110px!important}
       cards.push({ id:"habit:" + h.id, label:bentoTileTitle("habit:" + h.id, h.name), defW:1, defH:1, make:function () {
         const days = bentoDays(b.range);
         const vals = bentoSeries(h, days, "avg").filter(function (v) { return v != null; });
-        const avg = vals.length ? vals.reduce(function (a, v) { return a + v; }, 0) / vals.length : 0;
+        // v187: counter avg over every day (empty = 0); measurement/yes-no over logged days
+        const avg = vals.length ? vals.reduce(function (a, v) { return a + v; }, 0) / (h.type === "counter" ? days.length : vals.length) : 0;
         const last = bentoMetric(h, getCellValue(cellKey(h.id, parts.y, parts.m, parts.d)));
         return '<article class="bento-card" data-card="habit:' + escapeHtml(h.id) + '">' +
           '<div class="bento-card-head"><i class="bento-dot" style="background:' + habitSeriesColor(h) + '"></i><h3>' + escapeHtml(h.name) + "</h3>" +
@@ -12392,7 +12428,7 @@ main{padding-bottom:110px!important}
     }
     const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     const top = bestDays[0] || null;
-    return { streak:habitStreak(h), bestStreak:bestStreak, avg:n ? sum / n : null, total:sum,
+    return { streak:habitStreak(h), bestStreak:bestStreak, avg:n ? sum / (h.type === "counter" ? Math.max(eligible, 1) : n) : null, total:sum, // v187
       best:top ? top.value : best,
       bestDate:top ? (top.date.getMonth()+1) + "/" + top.date.getDate() : bestDate,
       bestLabel:top ? Math.round(top.value).toLocaleString("en-US") + " · " + monthNames[top.date.getMonth()] + " " + top.date.getDate() : "",
@@ -13760,24 +13796,24 @@ main{padding-bottom:110px!important}
     }
 
     let sum = 0;
+    let countedN = 0;
     let min = null;
     let max = null;
     bounds.days.forEach(function (p) {
       const val = getCellValue(cellKey(habit.id, p.y, p.m, p.d));
-      const counted =
-        habit.type === "number"
-          ? typeof val === "number" && val >= 0
-          : typeof val === "number" && val > 0;
+      // v187: measurement 0/unlogged is nothing; counter empty is a real 0
+      const counted = typeof val === "number" && val > 0;
       const n = counted ? val : 0;
       sum += n;
       if (counted) {
+        countedN++;
         if (min == null || val < min) min = val;
         if (max == null || val > max) max = val;
       }
     });
     if (min == null) return null;
     return {
-      average: sum / Math.max(bounds.days.length, 1),
+      average: sum / (isMeasurementHabit(habit) ? countedN : Math.max(bounds.days.length, 1)),
       min: min,
       max: max,
     };
@@ -14186,6 +14222,7 @@ main{padding-bottom:110px!important}
 
   function graphRawValue(habit, cellValue) {
     if (cellValue === null || cellValue === undefined || isNaValue(cellValue)) return null;
+    if (isMeasurementHabit(habit) && !(cellValue > 0)) return null; // v187: 0 = nothing
     if (habit.type === "yesno") {
       if (cellValue === YESNO_PROGRESS) return 0.5;
       if (cellValue >= 1) return 1;
@@ -14424,10 +14461,10 @@ main{padding-bottom:110px!important}
 
   function graphMaDrawNorm(series, pointIndex, windowSize, axisBounds, rawMode) {
     if (!rawMode) {
-      const norms = movingAverageNorms(series.points, windowSize);
+      const norms = movingAverageNorms(series.points, windowSize, isMeasurementHabit(series.habit));
       return norms[pointIndex];
     }
-    const rawMa = movingAverageRawAt(series.points, windowSize, pointIndex);
+    const rawMa = movingAverageRawAt(series.points, windowSize, pointIndex, isMeasurementHabit(series.habit));
     return graphRawToUnifiedNorm(rawMa, axisBounds);
   }
 
@@ -14624,26 +14661,29 @@ main{padding-bottom:110px!important}
     return save();
   }
 
-  function movingAverageNorms(points, windowSize) {
-    // v166: continuous MA — zero/unlogged days count as 0 (see bentoTrailing)
+  function movingAverageNorms(points, windowSize, measurement) {
+    // v187: measurement MA averages logged days only (gap if none in the
+    // window); counter/yes-no MA keeps v166 continuous zero-fill.
     const out = [];
     for (let i = 0; i < points.length; i++) {
-      let sum = 0;
+      let sum = 0, n = 0;
       const from = Math.max(0, i - windowSize + 1);
       for (let j = from; j <= i; j++)
-        if (points[j].norm != null && isFinite(points[j].norm)) sum += points[j].norm;
-      out.push(sum / (i - from + 1));
+        if (points[j].norm != null && isFinite(points[j].norm)) { sum += points[j].norm; n++; }
+      out.push(measurement ? (n ? sum / n : null) : sum / (i - from + 1));
     }
     return out;
   }
 
-  function movingAverageRawAt(points, windowSize, index) {
-    // v166: readout MA on a zero/unlogged day too — that day counts as 0
+  function movingAverageRawAt(points, windowSize, index, measurement) {
+    // v187: measurement readout MA over logged days in the window only;
+    // counter readout keeps v166 (empty day counts as 0).
     if (index < 0 || index >= points.length) return null;
-    let sum = 0;
+    let sum = 0, n = 0;
     const from = Math.max(0, index - windowSize + 1);
     for (let j = from; j <= index; j++)
-      if (points[j].raw != null && isFinite(points[j].raw)) sum += points[j].raw;
+      if (points[j].raw != null && isFinite(points[j].raw)) { sum += points[j].raw; n++; }
+    if (measurement) return n ? sum / n : null;
     return sum / (index - from + 1);
   }
 
@@ -14858,13 +14898,13 @@ main{padding-bottom:110px!important}
         };
         if (includeMa) {
           if (meta.showMa5) {
-            row.ma5 = movingAverageRawAt(series.points, 5, pointIndex);
+            row.ma5 = movingAverageRawAt(series.points, 5, pointIndex, isMeasurementHabit(series.habit));
           }
           if (meta.showMa15) {
-            row.ma15 = movingAverageRawAt(series.points, 15, pointIndex);
+            row.ma15 = movingAverageRawAt(series.points, 15, pointIndex, isMeasurementHabit(series.habit));
           }
           if (meta.showMa30) {
-            row.ma30 = movingAverageRawAt(series.points, 30, pointIndex);
+            row.ma30 = movingAverageRawAt(series.points, 30, pointIndex, isMeasurementHabit(series.habit));
           }
         }
         return row;
@@ -17365,7 +17405,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js?v=186" defer></script>
+  <script src="../apps-backup.js?v=187" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>
@@ -17441,10 +17481,11 @@ main{padding-bottom:110px!important}
   var ds=days(cfg.range==null?90:cfg.range);
   var W=720,H=compact?300:360,L=48,R=12,T=14,B=42,pw=W-L-R,ph=H-T-B;
   if(!sel.length)return '<p style="opacity:.7;font-size:.8rem">Tap habits to compare.</p>';
-  var S=sel.map(function(id){var raw=ds.map(function(d){var v=state.cells[id+"-"+d];return typeof v==="number"?v:null});
+  var S=sel.map(function(id){var hb=habits.find(function(x){return x.id===id});
+   var meas=!!(hb&&(hb.type==="number"||hb.type==="time")); // v187: measurement empty/0 = nothing, counter empty = 0
+   var raw=ds.map(function(d){var v=state.cells[id+"-"+d];v=typeof v==="number"?v:null;return meas&&!(v>0)?null:v});
    var max=Math.max.apply(null,raw.map(function(v){return v||0}).concat([1]));var pct=(cfg.scale||{})[id]==="pct";
-   var hb=habits.find(function(x){return x.id===id});
-   return{raw:raw,max:max,pct:pct,yesno:!!(hb&&hb.type==="yesno"),vals:raw.map(function(v){return v==null?null:(pct?v/max*100:v)})}});
+   return{raw:raw,max:max,pct:pct,meas:meas,yesno:!!(hb&&hb.type==="yesno"),vals:raw.map(function(v){return v==null?null:(pct?v/max*100:v)})}});
   // v181: counter + yes/no Lines — shade yes days, no 0-1 line
   var shadeYesNo=cfg.mode==="lines"&&S.some(function(sr){return sr.yesno})&&S.some(function(sr){return !sr.yesno});
   var shadeN=0;
@@ -17488,7 +17529,9 @@ main{padding-bottom:110px!important}
      var path="M"+ds.map(function(d,i){return (L+i*step)+","+(T+ph-top[i]/maxY*ph)}).join(" L")+" L"+ds.map(function(d,i){return (L+(ds.length-1-i)*step)+","+(T+ph-bot[ds.length-1-i]/maxY*ph)}).join(" L")+" Z";
      s2+='<path d="'+path+'" fill="'+COLORS[j%10]+'" fill-opacity=".65"/>';
     }else{
-     s2+='<polyline fill="none" stroke="'+COLORS[j%10]+'" stroke-width="2" points="'+ds.map(function(d,i){return (L+i*step)+","+(T+ph-(sr.vals[i]||0)/maxY*ph)}).join(" ")+'"/>';
+     if(sr.meas){var seg=[],flushSeg=function(){if(seg.length)s2+='<polyline fill="none" stroke="'+COLORS[j%10]+'" stroke-width="2" points="'+seg.join(" ")+'"/>';seg=[]};
+      ds.forEach(function(d,i){if(sr.vals[i]==null){flushSeg();return}seg.push((L+i*step)+","+(T+ph-sr.vals[i]/maxY*ph))});flushSeg()} // v187: measurement line gaps unlogged days
+     else s2+='<polyline fill="none" stroke="'+COLORS[j%10]+'" stroke-width="2" points="'+ds.map(function(d,i){return (L+i*step)+","+(T+ph-(sr.vals[i]||0)/maxY*ph)}).join(" ")+'"/>';
     }
     cum=top;
    });

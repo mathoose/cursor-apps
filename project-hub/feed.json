@@ -2,6 +2,19 @@
  "updated": "2026-12-27",
  "entries": [
   {
+   "date": "2026-12-27",
+   "title": "Habit Journal v187: measurement empty = nothing, counter empty = 0 in averages",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v187",
+   "summary": "Weight/Sleep score/Sleep length (number/time): unlogged or stored-0 days are nothing \u2014 5/15/30-day averages, window stats, tile/spark avg and Compare line use logged days only (line gaps). Saving an empty number/time pad clears the day instead of storing 0. Counters (Squats/Steps) keep empty = 0 over every calendar day in MA and averages.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "habit-journal/app-icon.png"
+  },
+  {
     "date": "2026-12-27",
     "title": "Remove Live Printers and Tracker Viewer",
     "project": "hive",

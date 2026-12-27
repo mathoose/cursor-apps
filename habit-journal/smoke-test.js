@@ -4,7 +4,7 @@ c("Compare tab",/Compare\s*<\/button>/.test(h));c("no Build tab label",!h.includ
 c("per-habit scale",h.includes("data-cmp-scale"));c("all raw/pct",h.includes("All raw")&&h.includes("All %"));
 c("scatter axes+swap",h.includes("Swap X/Y")&&h.includes("days both logged"));
 c("picker+clear+persist",h.includes("data-cmp-pick")&&h.includes("habit-compare-v1"));
-c("v186",h.includes("v186 · Dec 25, 2026")&&h.includes("habit-journal-v186")&&h.includes("apps-backup.js?v=186"));
+c("v187",h.includes("v187 · Dec 27, 2026")&&h.includes("habit-journal-v187")&&h.includes("apps-backup.js?v=187"));
 c("no Build graph label",!h.includes("Build graph"));
 c("category fence",h.includes("cmp-fence")&&h.includes("cmp-cat"));
 c("add to bento",h.includes("data-cmp-addbento")&&h.includes("Added to top of Bento")&&h.includes("habit-compare-bento-v1"));
@@ -34,7 +34,7 @@ c("v177 arrange scroll pair",h.includes('data-bento-scroll="top"')&&h.includes('
 c("v177 move steps 1/6/all",h.includes("Move down 6")&&h.includes("Move to bottom")&&h.includes("Move up 6")&&h.includes("Move to top")&&h.includes("mv(6,")&&h.includes("mv(999,"));
 c("v177 move clamp splice",h.includes("Math.max(0, Math.min(ids.length - 1, i + dir))")&&h.includes("ids.splice(j, 0, ids.splice(i, 1)[0])"));
 c("v177 export migrates compare",h.includes("migrate Compare cards into state before exporting"));
-c("v186 backup cache-bust",h.includes("apps-backup.js?v=186"));
+c("v187 backup cache-bust",h.includes("apps-backup.js?v=187"));
 c("v178 expanded line style row",h.includes("expandLineStyleHtml(plot)")&&h.includes("data-expand-line-style")&&h.includes('data-bento-cog-num="lineWidth"'));
 c("v178 thickness range+readout",h.includes('min="0.5" max="6"')&&h.includes("data-els-val")&&h.includes("Math.min(6,Math.max(0.5"));
 c("v178 color live input",h.includes("repaintExpandChart")&&h.includes("applyColor(false)")&&h.includes("applyMa(false)"));
@@ -83,4 +83,14 @@ c("v186 individual cat toggle",h.includes("data-cmp-cat-toggle")&&h.includes('ar
 c("v186 collapsed picked stay",h.includes("collapsed: picked chips stay visible")&&h.includes("if(isCol&&i<0)return"));
 c("v186 collapse persisted prefs",h.includes("prefs.collapsed")&&h.includes("category collapse"));
 c("v186 collapse keeps scroll",h.includes("function keepScroll")&&h.includes("window.scrollTo(0,y)"));
+
+c("v187 measurement helper",h.includes("function isMeasurementHabit")&&h.includes('habit.type === "number" || habit.type === "time"'));
+c("v187 measurement 0 nothing",h.includes("measurement 0 = nothing")&&h.includes("isMeasurementHabit(h) && !(v > 0)")&&h.includes("isMeasurementHabit(habit) && !(cellValue > 0)"));
+c("v187 bento MA logged-only",h.includes("function bentoTrailing(vals, win, measurement)")&&h.includes("if (measurement) return n ? sum / n : null")&&h.includes('isMeasurementHabit(sr.habit) && plot.agg !== "pct"'));
+c("v187 counter MA zero-fill kept",h.includes("return sum / (i - from + 1);")&&h.includes("empty day counts as 0"));
+c("v187 graph MA logged-only",h.includes("function movingAverageNorms(points, windowSize, measurement)")&&h.includes("function movingAverageRawAt(points, windowSize, index, measurement)")&&h.includes("isMeasurementHabit(series.habit)"));
+c("v187 window stats denominator",h.includes("isMeasurementHabit(habit) ? countedN : Math.max(bounds.days.length, 1)"));
+c("v187 entry empty clears",h.includes("saving empty (or 0) logs nothing")&&h.includes("saving empty logs nothing")&&(h.match(/Nothing logged/g)||[]).length>=2&&!h.includes('toast("Enter a number")')&&!h.includes('toast("Enter hours and minutes")'));
+c("v187 compare meas gap",h.includes("measurement empty/0 = nothing, counter empty = 0")&&h.includes("measurement line gaps unlogged days")&&h.includes("sr.meas"));
+c("v187 counter avg calendar",h.includes('h.type === "counter" ? days.length : vals.length')&&h.includes('h.type === "counter" ? Math.max(eligible, 1) : n'));
 if(f)process.exit(1);console.log("All smoke tests passed");
