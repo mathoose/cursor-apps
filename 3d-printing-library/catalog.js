@@ -25,9 +25,9 @@
     {
       "id": "country-meadows-2026-trophy",
       "title": "Country Meadows 2026 Trophy (podium set, U1, 2 plates)",
-      "blurb": "Podium set of three bowling-pin trophies for Country Meadows 2026: Gold #1, Silver #2 and Bronze #3. Each is a white pin with red stripes, a red ball and a black base with 'Country Meadows 2026' on top and the rank on the front band (gold, silver or bronze band and text), about 98.2 x 114.6 x 200.0 mm each. Adapted from MakerWorld 3528858 'Bowling Trophy' by Trikarel. Sliced for the Snapmaker U1 in two plates, 0.20 mm layers, 2 walls, 5% infill: Plate 1 holds Gold #1 and Silver #2 (7h 57m 9s, 191.46 g, 1000 layers) with a pause after layer 241 (Z 48.2) to swap black for red on T0; Plate 2 holds Bronze #3 (4h 33m 55s, 95.75 g, 1000 layers). Both plates were sliced and uploaded to the U1, not started. Plate 1 was resliced at 5:15 PM ET on Dec 26, 2026 after fixing the Silver #2 rank. Personal use only: the source model is under the MakerWorld Standard Digital File License, so only previews, stats and the source link are shared here.",
+      "blurb": "Podium set of three bowling-pin trophies for Country Meadows 2026: Gold #1, Silver #2 and Bronze #3. Each is a white pin with red stripes, a red ball and a black base with 'Country Meadows 2026' on top and the rank on the front band (gold, silver or bronze band and text), about 98.2 x 114.6 x 200.0 mm each. Adapted from MakerWorld 3528858 'Bowling Trophy' by Trikarel. Sliced for the Snapmaker U1 in two plates, 0.20 mm layers, 2 walls, 5% infill: Plate 1 holds Gold #1 and Silver #2 (7h 57m 9s, 191.46 g, 1000 layers) with a pause after layer 241 (Z 48.2) to swap black for red on T0; Plate 2 holds Bronze #3 (4h 33m 55s, 95.75 g, 1000 layers). Both plates were sliced and uploaded to the U1, not started. A standalone Gold #1 plate was also sliced for the U1 (4h 33m 34s, 95.73 g, 5% infill, 2 walls, no pause; T0 red, T1 black, T2 white, T3 gold) and uploaded with print off, not started. Plate 1 was resliced at 5:15 PM ET on Dec 26, 2026 after fixing the Silver #2 rank. Personal use only: the source model is under the MakerWorld Standard Digital File License, so only previews, stats and the source link are shared here.",
       "added": "2026-12-26T17:30:00-05:00",
-      "updated": "2026-12-26T17:30:00-05:00",
+      "updated": "2026-12-26T22:22:00-05:00",
       "thumb": "box",
       "image": "prints/country-meadows-2026-trophy/thumb.jpg",
       "imageFit": "contain",
@@ -63,6 +63,27 @@
           "caption": "Unsliced CAD preview v6 podium set - Gold #1, Silver #2, Bronze #3",
           "w": 1600,
           "h": 1120
+        },
+        {
+          "src": "prints/country-meadows-2026-trophy/gold-solo-iso.jpg",
+          "alt": "Sliced Snapmaker U1 preview of the standalone Gold #1 trophy with the red ball and gold base band",
+          "caption": "Standalone Gold #1 - 4h 33m 34s, 95.73 g, 5% infill, 2 walls, no pause. Uploaded to the U1, not started",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/country-meadows-2026-trophy/gold-solo-closeup-iso.jpg",
+          "alt": "Close-up of the standalone Gold #1 trophy showing Country Meadows 2026 on the base and the gold #1 band",
+          "caption": "Gold #1 solo close-up - Country Meadows 2026 on the base, gold #1 band",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/country-meadows-2026-trophy/gold-solo-closeup-side.jpg",
+          "alt": "Side close-up of the standalone Gold #1 trophy base band",
+          "caption": "Gold #1 solo side close-up of the base band",
+          "w": 1600,
+          "h": 720
         }
       ],
       "print": {
@@ -120,11 +141,35 @@
                 "grams": "6.29 g"
               }
             ]
+          },
+          {
+            "name": "Standalone Gold #1 (uploaded, not started)",
+            "parts": "1 Gold #1 trophy",
+            "time": "4h 33m 34s",
+            "total": "95.73 g",
+            "filaments": [
+              {
+                "name": "T0 red",
+                "grams": "27.01 g"
+              },
+              {
+                "name": "T1 black",
+                "grams": "44.12 g"
+              },
+              {
+                "name": "T2 white",
+                "grams": "18.31 g"
+              },
+              {
+                "name": "T3 gold",
+                "grams": "6.29 g"
+              }
+            ]
           }
         ],
         "totalTime": "12h 31m 4s",
         "totalWeight": "287.21 g",
-        "note": "Sliced and uploaded to the U1, not started (latest plate 1 reslice 5:15 PM ET Dec 26, 2026). Plate 1 pause: T0 prints black through layer 241 (Z 48.2), then red from layer 242 (Z 48.4). 1000 layers per plate. Personal use only; do not share or sell."
+        "note": "Sliced and uploaded to the U1, not started (latest plate 1 reslice 5:15 PM ET Dec 26, 2026). Standalone Gold #1 uploaded to the U1 at 8:03 PM ET Dec 26, 2026 with print off, not started; it is an alternate to the podium plates, so the podium totals above do not include it. Plate 1 pause: T0 prints black through layer 241 (Z 48.2), then red from layer 242 (Z 48.4). 1000 layers per plate. Personal use only; do not share or sell."
       }
     },
     {
@@ -222,9 +267,9 @@
     {
       "id": "kitchen-sink-gridshelf-pair",
       "title": "Kitchen Sink GridShelf Pair (6in 5mm + 9in 8mm)",
-      "blurb": "Two GridShelf risers for the kitchen sink, printed together on one Bambu Lab P1P plate. Shelf A is 6.0 x 4.75 in (152.40 x 120.65 mm) with 5 mm holes; Shelf B is 9.0 x 4.75 in (228.60 x 120.65 mm) with 8 mm holes. Both decks are 8.0 mm thick. Each shelf has two front legs with 76.2 mm (3.0 in) clear height and two back legs with 81.2 mm clear, 5 mm longer to clear the sink lip; legs print flat and press-fit into the deck sockets. Tier 3 Smart Merged openings. The plate holds 2 decks and 8 legs with eight 14 mm corner brims. Sliced for the P1P textured PEI plate (55 C): 0.20 mm layers, 2 walls, decks 0% and legs 20% gyroid infill. 4h 29m 38s, 119.12 g PLA. Queued at 1:08 PM ET, started on the P1P at 1:14 PM ET on Dec 26, 2026, and still printing at 5:26 PM ET (92%, layer 40 of 47).",
+      "blurb": "Two GridShelf risers for the kitchen sink, printed together on one Bambu Lab P1P plate. Shelf A is 6.0 x 4.75 in (152.40 x 120.65 mm) with 5 mm holes; Shelf B is 9.0 x 4.75 in (228.60 x 120.65 mm) with 8 mm holes. Both decks are 8.0 mm thick. Each shelf has two front legs with 76.2 mm (3.0 in) clear height and two back legs with 81.2 mm clear, 5 mm longer to clear the sink lip; legs print flat and press-fit into the deck sockets. Tier 3 Smart Merged openings. The plate holds 2 decks and 8 legs with eight 14 mm corner brims. Sliced for the P1P textured PEI plate (55 C): 0.20 mm layers, 2 walls, decks 0% and legs 20% gyroid infill. 4h 29m 38s, 119.12 g PLA. Queued at 1:08 PM ET, started on the P1P at 1:14 PM ET on Dec 26, 2026, and finished at 5:46 PM ET. A follow-up plate of eight shortened replacement legs (15 mm front / 20 mm back clear height, plus 6 mm pegs) was sliced for the P1P in red PLA: 31m 7s, 9.41 g, 0.20 mm layers, 2 walls, 12% gyroid, no brim. That plate started at 7:11 PM ET and finished at 7:43 PM ET on Dec 26, 2026.",
       "added": "2026-12-26T17:30:00-05:00",
-      "updated": "2026-12-26T17:30:00-05:00",
+      "updated": "2026-12-26T22:22:00-05:00",
       "thumb": "box",
       "image": "prints/kitchen-sink-gridshelf-pair/thumb.jpg",
       "imageFit": "contain",
@@ -271,6 +316,16 @@
           "label": "Shelf B 4 legs on Drive (STL)",
           "kind": "stl",
           "href": "https://drive.google.com/file/d/1YxoRZqjN5MSLjqzVtYGNK7s6VSC1BQ06/view?usp=drivesdk"
+        },
+        {
+          "label": "8 shortened legs, 20 mm back (STL)",
+          "kind": "stl",
+          "href": "prints/kitchen-sink-gridshelf-pair/all_8_legs_20mm_p1p.stl"
+        },
+        {
+          "label": "8 shortened legs on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1h6q5as7mBJM-GnNa1XBkwqDNFknSJfjS/view?usp=drivesdk"
         },
         {
           "label": "Drive Folder (Absolutely Print Next)",
@@ -327,6 +382,13 @@
           "caption": "Corner brim close-up - 14 mm, 0.20 mm thick",
           "w": 1600,
           "h": 2400
+        },
+        {
+          "src": "prints/kitchen-sink-gridshelf-pair/short-legs-plate.jpg",
+          "alt": "Plate layout of eight shortened kitchen sink GridShelf legs: four for the 5 mm shelf and four for the 8 mm shelf, 15 mm front and 20 mm back clear height",
+          "caption": "Eight shortened replacement legs - 15 mm front / 20 mm back + 6 mm pegs, 31m 7s, 9.41 g red PLA. Printed on the P1P, finished 7:43 PM ET Dec 26",
+          "w": 1600,
+          "h": 1775
         }
       ],
       "print": {
@@ -338,7 +400,7 @@
         "supports": "None (legs print flat); eight 14 mm corner brims",
         "plates": [
           {
-            "name": "Plate 1 - both shelves (printing)",
+            "name": "Plate 1 - both shelves (printed)",
             "parts": "Shelf A deck + 4 legs, Shelf B deck + 4 legs",
             "time": "4h 29m 38s",
             "total": "119.12 g",
@@ -348,11 +410,23 @@
                 "grams": "119.12 g"
               }
             ]
+          },
+          {
+            "name": "Shortened legs - 8 replacement legs (printed)",
+            "parts": "4 legs for the 6 in 5 mm shelf + 4 legs for the 9 in 8 mm shelf; 15 mm front / 20 mm back clear + 6 mm pegs",
+            "time": "31m 7s",
+            "total": "9.41 g",
+            "filaments": [
+              {
+                "name": "Red PLA",
+                "grams": "9.41 g"
+              }
+            ]
           }
         ],
-        "totalTime": "4h 29m 38s",
-        "totalWeight": "119.12 g",
-        "note": "Printing: queued 1:08 PM ET, P1P started both_shelves_p1p_textured_pei at 1:14 PM ET Dec 26, 2026; 92% at layer 40 of 47 at 5:26 PM ET."
+        "totalTime": "4h 29m 38s + 31m 7s",
+        "totalWeight": "128.53 g",
+        "note": "Both shelves finished on the P1P at 5:46 PM ET Dec 26, 2026. Shortened replacement legs plate (31m 7s, 9.41 g red PLA) started 7:11 PM ET and finished 7:43 PM ET."
       }
     },
     {
