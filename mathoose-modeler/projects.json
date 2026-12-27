@@ -41,19 +41,6 @@
    "group": "GridShelf"
   },
   {
-   "id": "printer-live",
-   "name": "Printer Live",
-   "cat": "builder",
-   "icon": "svg:printer-live",
-   "status": "Live",
-   "summary": "P1P + Snapmaker U1 now + queue, files to print",
-   "specs": "LIVE / READY / DRAWER · per-printer time + grams",
-   "link": "../printer-live/",
-   "linkLabel": "Open Printer Live",
-   "updated": "2026-12-24",
-   "group": "Builders"
-  },
-  {
    "id": "ridge-test",
    "name": "GridShelf Ridge Test",
    "cat": "test",
@@ -74,8 +61,8 @@
    "status": "In progress",
    "summary": "Calibration prints, 3/4 open in review",
    "specs": "P1P + Snapmaker U1",
-   "link": "../printer-live/#ready",
-   "linkLabel": "Printer Live READY",
+   "link": "",
+   "linkLabel": "",
    "updated": "2026-12-21",
    "group": "Calibration"
   },
@@ -152,8 +139,8 @@
    "status": "Ready",
    "summary": "1/1 open in review",
    "specs": "Specs not recorded",
-   "link": "../printer-live/#ready",
-   "linkLabel": "Printer Live READY",
+   "link": "",
+   "linkLabel": "",
    "updated": "2026-12-21",
    "group": "Household"
   },
@@ -165,8 +152,8 @@
    "status": "Ready",
    "summary": "Print project ready",
    "specs": "Specs not recorded",
-   "link": "../printer-live/#ready",
-   "linkLabel": "Printer Live READY",
+   "link": "",
+   "linkLabel": "",
    "updated": "2026-12-21",
    "group": "Household"
   },

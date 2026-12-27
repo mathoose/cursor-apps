@@ -62,7 +62,7 @@
 <div class="expbar"><span id="expStatus">Last export: …</span><button id="dlBackup" type="button">↓ Download latest backup</button></div>
 <div class="filters" id="filters"></div>
 <main id="list"><p>Loading…</p></main>
-<footer class="app-version-footer"><p class="app-version">v8 · Dec 22, 2026</p></footer>
+<footer class="app-version-footer"><p class="app-version">v15 · Dec 27, 2026</p></footer>
 <script>
 document.getElementById('hubIcon').innerHTML=svgIcon('project-hub','Project Hub');var ENTRIES=[],APPS={},tab='feed',filter='all',tagFilter='',query='';
 
@@ -145,10 +145,12 @@ function visible(){
  if(query){var q=query.toLowerCase();rows=rows.filter(function(e){return (e.title+' '+e.project+' '+e.summary).toLowerCase().indexOf(q)>=0})}
  return rows;
 }
-var NAME2SLUG={'Habit Journal':'habit-journal','Habits 2.0':'habits-2','Guest Books':'guest-books','Printer Live':'printer-live','Style Lab':'style-lab','Jot':'jot','Project Hub':'project-hub','City Axes':'city-axes','Grocery Prices':'coffee-tracker','Philly Buffets':'philly-buffets'};
+var NAME2SLUG={'Habit Journal':'habit-journal','Habits 2.0':'habits-2','Guest Books':'guest-books','Printer Live':'3d-printing-library','Style Lab':'style-lab','Jot':'jot','Project Hub':'project-hub','City Axes':'city-axes','Grocery Prices':'coffee-tracker','Philly Buffets':'philly-buffets'};
 function slugOf(e){
  var m=String(e.link||'').match(/(?:cursor-apps\/|\.\.\/)([a-z0-9-]+)\//i);
- if(m)return m[1];
+ if(m)return m[1]==='printer-live'||m[1]==='mobile-viewer'?'':m[1];
+ if(e.project==='printer-live'||e.project==='Printer Live')return '3d-printing-library';
+ if(e.project==='mobile-viewer'||e.project==='Tracker Viewer')return '';
  if(/^[a-z0-9-]+$/.test(e.project||''))return e.project;
  return NAME2SLUG[e.project]||'';
 }
@@ -215,7 +217,7 @@ function render(){
  if(tab==='projects'){
   var prints=[];ENTRIES.filter(isPrint).forEach(function(e){if(prints.indexOf(e.project)<0)prints.push(e.project)});
   list.innerHTML='<h2 style="font-size:.85rem;margin:6px 0 2px">3D print projects</h2>'
-   +prints.map(function(p){return '<article class="row">'+svgIcon('printer-live','Printer Live')+'<div class="min"><div class="t">'+esc(p)+'</div><div class="m"><span class="tag print">3d-print</span><a href="../printer-live/#ready">Printer Live ↗</a></div></div></article>'}).join('')
+   +prints.map(function(p){return '<article class="row">'+svgIcon('3d-printing-library','3d print hub')+'<div class="min"><div class="t">'+esc(p)+'</div><div class="m"><span class="tag print">3d-print</span><a href="../3d-printing-library/">3d print hub ↗</a></div></div></article>'}).join('')
    +'<h2 style="font-size:.85rem;margin:8px 0 2px">Apps</h2>'
    +Object.keys(APPS).sort().map(function(id){return '<article class="row">'+svgIcon(id,APPS[id])+'<div class="min"><div class="t">'+esc(APPS[id])+'</div><div class="m"><span class="tag">app</span><a href="../'+id+'/">Open ↗</a></div></div></article>'}).join('');
   return;

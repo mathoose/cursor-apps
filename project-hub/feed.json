@@ -1,6 +1,26 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "entries": [
+  {
+    "date": "2026-12-27",
+    "title": "Remove Live Printers and Tracker Viewer",
+    "project": "hive",
+    "tags": [
+      "app",
+      "hive",
+      "hive-report"
+    ],
+    "status": "report",
+    "summary": "Removed Live Printers and Tracker Viewer from the launcher. Moved the drawer builder files into Mathoose Modeler and stripped printer jog and online queue control. Needs you: nothing. Footer: Launcher v100 · Dec 27, 2026 · Mathoose Modeler v20 · Dec 27, 2026 · 3d print hub v81 · Dec 27, 2026 · Project Hub v15 · Dec 27, 2026. PR #552.",
+    "link": "https://mathoose.github.io/cursor-apps/hive/",
+    "icon": "svg:hive",
+    "kind": "hive-report",
+    "changed": "Removed Live Printers and Tracker Viewer from the launcher. Moved the drawer builder files into Mathoose Modeler and stripped printer jog and online queue control.",
+    "needsYou": "",
+    "footer": "Launcher v100 · Dec 27, 2026 · Mathoose Modeler v20 · Dec 27, 2026 · 3d print hub v81 · Dec 27, 2026 · Project Hub v15 · Dec 27, 2026",
+    "pr": 552,
+    "noteIds": []
+  },
   {
    "date": "2026-12-26",
    "title": "Coffee & Drinks v74: map pin click moves place to top row, highlighted",
@@ -38,8 +58,8 @@
    ],
    "status": "v52",
    "summary": "Nightly Instagram watch: no new Philly dates saves; 5 new 3D Printing saves added to the front of the Review deck (324 cards) — Vector Tools sanding block set, spiky clicky ball, Brickalike brick-set printer, Kingdom Hearts keyblade and flat-print Christmas candy ornament; PAID x3 / UNKNOWN x2 on caption and bio evidence only.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
-   "icon": "printer-live/app-icon.png"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-25",
@@ -78,8 +98,8 @@
    ],
    "status": "v51",
    "summary": "Nightly Instagram watch: no new Philly dates saves; 2 new 3D Printing saves added to the front of the Review deck (319 cards) — a best-of 3D-printed games roundup by @madebyem3d and the 100 Landmarks #007 Big Ben hidden-storage model by @matthew_ghost_3dprint, both UNKNOWN price on caption evidence only.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
-   "icon": "printer-live/app-icon.svg"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-24",
@@ -341,8 +361,8 @@
    ],
    "status": "v50",
    "summary": "Review slide squeezed: video flush left with the Instagram profile/follow header cropped out, tags + note + file tag fill the right rail, Want/Later/Skip and Queue shrunk, top Import/Export removed (Import in Settings via the cog, Export stays the bottom bubble). Whole card still one slide, selections stay until Next.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
-   "icon": "printer-live/app-icon.svg"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-24",
@@ -441,8 +461,8 @@
    ],
    "status": "v48",
    "summary": "Review Want/Later/Skip/Queue selections stay on the card (combinable, e.g. Any + Later) until Next card; Instagram embed is a smaller fully-visible square; thin side-scrolling tag row auto-tags Baby, Toddler/child, Gags, Organization, Tools and more. Merged onto v47 P1P jog.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
-   "icon": "printer-live/app-icon.svg"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-24",
@@ -488,8 +508,8 @@
    ],
    "status": "v46",
    "summary": "Nightly 3D Printing watch: 5 new printable saves added to the Review deck (317 cards) — bag-clip holder, modular storage boxes, Ticket to Ride organizers, Tiered Shelf Factory, wrist tape dispenser — FREE/PAID/UNKNOWN evidence-only; 1 elephant-foot tip excluded like the rest of the deck.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
-   "icon": "printer-live/app-icon.svg"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-24",
@@ -528,8 +548,8 @@
    ],
    "status": "v45",
    "summary": "Review slider fits one slide with no scrolling: tight header/filter rows, clamped title/caption, flexible reel media, Want/Later/Skip + Queue P1P/U1/Any + Note/File-tag and Prev/Next all visible. Later files a print away with a tag (e.g. Patrick older) under the new Later filter, out of the deck, export/backup round-trip.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
-   "icon": "printer-live/app-icon.svg"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-23",
@@ -556,8 +576,8 @@
    ],
    "status": "v44",
    "summary": "Review tab (312 Instagram 3D candidates, Want/Skip/Queue P1P/U1/Any/Note/Rank, seen never repeat) now matches the Honeymoon reviewer: dark teal, summary pill, pill filters, large cream card with FREE/PAID/UNKNOWN eyebrow and serif title, Instagram embed, fixed Prev | x of N left | Next card bar.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
-   "icon": "printer-live/app-icon.svg"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-23",
@@ -823,8 +843,8 @@
    ],
    "status": "v43",
    "summary": "Files tab is now a project-based log binder: Latest edits (chronological by model/plate) | By project divider tabs with a page per project (e.g. Gridfinity) showing started date, total prints / print time / grams (printed of total, remaining, unknown estimates flagged), latest generated PNG kept even if out of date with a comment beside it on prints/adds/edits since that image, project log entries, and the old queue/plate actions kept under Files & plates. Search by project/model; view + open page persist.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
-   "icon": "svg:printer-live"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-21",
@@ -933,8 +953,8 @@
    ],
    "status": "v42",
    "summary": "Per-printer Project queue grouped by project like his print-plan image but tighter: stats strip, NEXT + load-colors banner, progress bar from real plates data, PRINTED tight rows, STILL TO PRINT plate-snapshot cards with TO PRINT + shorter/longer pills, time/grams right, color dots. Regular joint/short/long queue uses the same tight snapshot cards; plate-only jobs now get snapshot/time/grams/colors from project_plates. One joint queue, auto short/long and top/bottom of short-term unchanged.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
-   "icon": "svg:printer-live"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-20",
@@ -987,8 +1007,8 @@
    ],
    "status": "v41",
    "summary": "Short-term/Long-term are no longer hand-picked: under 3h auto-tags Short print and sits in the Short-term queue, 3h+ is Long print / Long-term, ? time unknown sits in Project queue (worked/project files keep a Project tag). Manual Project/Short/Long buttons replaced in item detail by Set to top / Set to bottom of short-term queue — ANY means top/bottom of both P1P and U1 short-term queues, assigned means that printer only; joint order persists and Joint/P1P/U1 numbers update.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
-   "icon": "svg:printer-live"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-20",
@@ -1001,8 +1021,8 @@
    ],
    "status": "v40",
    "summary": "Queue is a Joint queue view: all items in one list with Joint # plus P1P/U1 # and bucket (Any in both). Each printer expands to Project queue (worked/project files, grouped by project), Short-term and Long-term queues, each Priority|Time sortable; tap an item to move it between Project/Short/Long per printer.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
-   "icon": "svg:printer-live"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-20",
@@ -1093,8 +1113,8 @@
    ],
    "status": "v39",
    "summary": "Files grouped Overnight prints / Quick prints / Future projects (by ready time, tap a group chip in an expanded project to override); expanded project has one-tap Move to top of queue. Queue: tapping Bambu/U1 expands short-term + long-term queues per printer, each sortable by Priority or Time; tap an item to move it short/long-term.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
-   "icon": "svg:printer-live"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-20",
@@ -1146,8 +1166,8 @@
    ],
    "status": "In progress",
    "summary": "Queue page is one queue total at top: Review Want, Queue P1P/U1/Any and worked/approved files (branch holder, schemer hanger) all land in it, deduped. Tap an item for what/when worked; hold-drag reorders or drops onto the bottom split Bambu P1P (left) / U1 (right) previews in order; tap a preview to expand that printer's view and rearrange/expand items. Printing/printed-today leaves the queue; online grokbot claim queue preserved.",
-   "link": "../printer-live/#queue",
-   "icon": "../printer-live/app-icon.png"
+   "link": "../3d-printing-library/",
+   "icon": "../3d-printing-library/app-icon.png"
   },
   {
    "date": "2026-12-19",
@@ -1315,8 +1335,8 @@
    ],
    "status": "In progress",
    "summary": "Review cards show Instagram embed photo/video; Shuffle deck persisted, seen/reviewed never repeat until reshuffle, session Prev",
-   "link": "../printer-live/#review",
-   "icon": "../printer-live/app-icon.png"
+   "link": "../3d-printing-library/",
+   "icon": "../3d-printing-library/app-icon.png"
   },
   {
    "date": "2026-12-17",
@@ -1394,8 +1414,8 @@
    ],
    "status": "v32",
    "summary": "New Review tab: card slider over 312 saved Instagram print ideas (tricks/tips excluded; 36 free / 12 paid / 264 unknown price, no saved images so placeholder + prominent Open reel). Want / Skip / Queue P1P-U1-Any (online queue with title + reel link, phone-only fallback), notes, Rank favorites with reorder, All/Free/Paid/Unknown/Want filters, progress x/312, reviewed cards don't reappear, fixed Prev/Next. Decisions persist on-device and round-trip through Export/Import and the unified backup.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/#review",
-   "icon": "svg:printer-live"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-17",
@@ -1499,8 +1519,8 @@
    ],
    "status": "v30",
    "summary": "Now landing page scrolls (the hud is the scroll container with clearance above the fixed footer/nav; only the timeline scrolled before, so cards+queue overflowed). Current-print cards show Plate slice and Camera side by side, both labeled, with labeled placeholders when one is missing. Fuzzy filename/plate-number matching fixes TVdrawer_plate_2/4 so plate image and filament grams show. Idle duplicate printer sections under the current cards are removed.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
-   "icon": "svg:printer-live"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-16",
@@ -1513,8 +1533,8 @@
    ],
    "status": "v29",
    "summary": "Files to print rows are just the full project/group name (wraps, never PRIN...), expand caret, and P1P/U1/Any buttons — 'Add set to queue' text removed. Top buttons queue all plates of the project (plate tracker plus loose files, deduped). The dropdown shows every plate with its own P1P/U1/Any, changeable per plate (online retarget cancels the queued job on the other printer and re-adds; current printer highlighted). Press-hold any project, plate, or file row to archive it: confirm sheet asks print again yes/no, it disappears, and Done shows it again.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
-   "icon": "svg:printer-live"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-16",
@@ -1554,8 +1574,8 @@
    ],
    "status": "v28",
    "summary": "Now view leads with the current print per printer: latest camera picture labeled with its time (plate preview labeled as such when no camera picture), plate image, start and done times, progress percent with bar, layer, time left and filament grams from the catalog match. Overnight ready section picks the longest queued print (or the moon-tagged one) with duration, grams and start-tonight/done times. Queue rows are thin with small buttons and titles that ellipsize instead of wrapping per letter; NOT-online banner and Copy for grokbot share one compact row. Queue page now organizes: hold-drag reorder plus up/down/remove, online via queue_reorder or local, printing locked.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
-   "icon": "svg:printer-live"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-16",
@@ -1842,7 +1862,7 @@
    ],
    "status": "v27",
    "summary": "Now + Queue gets a Copy queue for grokbot button: plain-text ordered jobs (printer/status/claimed/plate/file/time/grams) plus JSON, timestamp, online vs phone-only status, claim-before-start protocol and QUEUE.md path. Clipboard with share/download fallback. Builds on v26 hold-drag reorder (versions.json catches up to 27).",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
    "icon": "🖨️"
   },
   {
@@ -1856,7 +1876,7 @@
    ],
    "status": "v26",
    "summary": "Now + Queue rows get a hold-drag handle with live placeholder (P1P/U1/Any) plus up/down buttons; printing rows locked. Order persists online via new queue_reorder RPC (seq permutation, claim_next respects it) and in the phone-only fallback. Re-run printer-live/supabase-queue.sql once to add queue_reorder.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
    "icon": "🖨️"
   },
   {
@@ -1909,7 +1929,7 @@
    ],
    "status": "v24",
    "summary": "TV drawer-style sets: Add set to queue (remaining plates) or per-plate Add to queue for P1P/U1/Any into an online Supabase queue (supabase-queue.sql, run once). Atomic claim queued→printing with claimed_by/started_at and one active job per part, so both printers cannot print the same plate; printed/failed releases. QUEUE.md is the grokbot claim-first protocol. Until SQL runs, app banners NOT online / phone-only.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
    "icon": "🖨️"
   },
   {
@@ -1924,7 +1944,7 @@
    ],
    "status": "v23",
    "summary": "Printer has two tabs only: Now + Queue (P1P/U1 printing now, up-next queue, Start next, Mark printed advances) and Files to print (one filter row, project plates deduped, queue with P1P/U1 buttons). Drawer tab removed from Printer; drawer builder now lives in Mathoose Modeler Builders (drawer.html, same saved data); old #drawer link redirects there.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
    "icon": "🖨️"
   },
   {
@@ -2380,7 +2400,7 @@
    ],
    "status": "shipped",
    "summary": "Defensive boot: inline dark fallback + reload, deferred scripts so first paint never blocks on CDN, storage-shape guards, isolated Live/Ready paint. Prevention note in AGENTS.md.",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/",
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
    "icon": "🖨️"
   },
   {
@@ -2667,8 +2687,8 @@
    ],
    "status": "v16",
    "summary": "Photo-first printer queue: build-plate photo leads, tap to expand plate/finished photos, no slugs, small Export bubble",
-   "link": "https://mathoose.github.io/cursor-apps/printer-live/#ready",
-   "icon": "printer-live/app-icon.png"
+   "link": "https://mathoose.github.io/cursor-apps/3d-printing-library/",
+   "icon": "svg:3d-printing-library"
   },
   {
    "date": "2026-12-13",
@@ -2798,8 +2818,8 @@
    ],
    "status": "v15",
    "summary": "Updates log icons/events, clickable projects, Export bubble fixed",
-   "link": "../printer-live/",
-   "icon": "../printer-live/app-icon.png"
+   "link": "../3d-printing-library/",
+   "icon": "../3d-printing-library/app-icon.png"
   },
   {
    "date": "2026-12-13",
@@ -2876,8 +2896,8 @@
    ],
    "status": "Ready",
    "summary": "U1, 0.20mm PLA, 2 plates, 6h34m, 188.87g",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
+   "link": "../3d-printing-library/",
+   "icon": "../3d-printing-library/app-icon.png"
   },
   {
    "date": "2026-12-12",
@@ -2889,8 +2909,8 @@
    ],
    "status": "In progress",
    "summary": "335x350x80mm drawer, 42mm bins, Printer Live DRAWER",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
+   "link": "../3d-printing-library/",
+   "icon": "../3d-printing-library/app-icon.png"
   },
   {
    "date": "2026-12-11",
@@ -2915,8 +2935,8 @@
    ],
    "status": "Ready",
    "summary": "Print project ready",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
+   "link": "../3d-printing-library/",
+   "icon": "../3d-printing-library/app-icon.png"
   },
   {
    "date": "2026-12-07",
@@ -2928,8 +2948,8 @@
    ],
    "status": "Ready",
    "summary": "Print project ready, 1/1 open in review",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
+   "link": "../3d-printing-library/",
+   "icon": "../3d-printing-library/app-icon.png"
   },
   {
    "date": "2026-12-07",
@@ -2941,8 +2961,8 @@
    ],
    "status": "Test print waiting",
    "summary": "Open-grid 20mm pitch shelf, test print waiting",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
+   "link": "../3d-printing-library/",
+   "icon": "../3d-printing-library/app-icon.png"
   },
   {
    "date": "2026-12-07",
@@ -2954,8 +2974,8 @@
    ],
    "status": "In progress",
    "summary": "Calibration prints, 3/4 open in review",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
+   "link": "../3d-printing-library/",
+   "icon": "../3d-printing-library/app-icon.png"
   },
   {
    "date": "2026-12-03",
@@ -2967,8 +2987,8 @@
    ],
    "status": "In progress",
    "summary": "Smooth top screw plug, ridged joiner, part-view PDFs",
-   "link": "../printer-live/#ready",
-   "icon": "../printer-live/app-icon.png"
+   "link": "../3d-printing-library/",
+   "icon": "../3d-printing-library/app-icon.png"
   }
  ]
 }

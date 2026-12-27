@@ -1340,7 +1340,7 @@
               ],
               "totalTime": "3h 25m 38s",
               "totalWeight": "103.19 g",
-              "note": "v2 sliced as Gridfinity_5x1_Screwdriver_24Bit_Bin_v2_P1P.gcode.3mf (no brim, no supports) and printing on the Bambu Lab P1P. Sliced as Gridfinity_5x1_Screwdriver_36Bit_Bin_P1P.gcode.3mf (brim_type=no_brim, 0 brim moves, 0 support moves). Ready in printer-live; waiting for approval before printing. Fit-test strip sliced as Hex_Bit_Fit_Test_5holes_P1P.gcode.3mf (23m 3s, 7.64 g, no brim, no supports); Ready in printer-live, not started."
+              "note": "v2 sliced as Gridfinity_5x1_Screwdriver_24Bit_Bin_v2_P1P.gcode.3mf (no brim, no supports) and printing on the Bambu Lab P1P. Sliced as Gridfinity_5x1_Screwdriver_36Bit_Bin_P1P.gcode.3mf (brim_type=no_brim, 0 brim moves, 0 support moves). Ready to print; waiting for approval before printing. Fit-test strip sliced as Hex_Bit_Fit_Test_5holes_P1P.gcode.3mf (23m 3s, 7.64 g, no brim, no supports); ready to print, not started."
             }
           },
       {

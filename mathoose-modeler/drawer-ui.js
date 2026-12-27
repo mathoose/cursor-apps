@@ -2,7 +2,8 @@
 (function () {
   "use strict";
 
-  var KEY = "printer-live-drawers-v1";
+  var KEY = "mathoose-modeler-drawers-v1";
+  var LEGACY_KEY = "printer-live-drawers-v1";
   var G = window.DrawerGeometry;
   var state = load();
   var HASH_STEPS = { view: 1, measure: 1, files: 1, list: 1, shop: 1, build: 1, queue: 1 };
@@ -25,9 +26,9 @@
   function defaultBinU() { var u = state.settings && Number(state.settings.defaultBinU); return u >= 2 ? Math.round(u) : 0; }
   function binU(extra) { return (extra && extra.u) || defaultBinU() || 6; }
 
-  function load() {
+  function readStored(key) {
     try {
-      var parsed = JSON.parse(localStorage.getItem(KEY) || "");
+      var parsed = JSON.parse(localStorage.getItem(key) || "");
       if (parsed && Array.isArray(parsed.drawers) && parsed.drawers.length) {
         if (!Array.isArray(parsed.library)) parsed.library = [];
         parsed.drawers.forEach(function (drawer) {
@@ -37,6 +38,11 @@
         return parsed;
       }
     } catch (e) { /* fresh */ }
+    return null;
+  }
+  function load() {
+    var parsed = readStored(KEY) || readStored(LEGACY_KEY);
+    if (parsed) return parsed;
     var first = blank("Drawer");
     return { version: 1, activeId: first.id, drawers: [first], library: [] };
   }
@@ -58,9 +64,10 @@
     };
   }
   function save() {
-    var payload = { version: 1, app: "printer-live", activeId: state.activeId, drawers: state.drawers, library: state.library || [], settings: state.settings || { hStep: 10 } };
+    var payload = { version: 1, app: "mathoose-modeler", activeId: state.activeId, drawers: state.drawers, library: state.library || [], settings: state.settings || { hStep: 10 } };
     localStorage.setItem(KEY, JSON.stringify(payload));
   }
+  try { if (!localStorage.getItem(KEY) && localStorage.getItem(LEGACY_KEY)) save(); } catch (e) { /* keep going */ }
   function active() {
     for (var i = 0; i < state.drawers.length; i++) {
       if (state.drawers[i].id === state.activeId) return state.drawers[i];
@@ -220,8 +227,7 @@
       '<p class="meta">Drawer is a space map — this does not fill it. Place one footprint only if you want it mapped.</p>' +
       '<div class="row-actions"><a class="primary" target="_blank" rel="noopener" href="'+m.url+'">Open item ↗</a>' +
       '<button type="button" data-pop-place="'+m.id+'">Place '+w+'×'+h+' footprint</button></div>' +
-      '<div class="row-actions"><span class="meta">Queue:</span><button type="button" data-pop-queue="p1p">P1P</button><button type="button" data-pop-queue="u1">U1</button><button type="button" data-pop-queue="any">Any</button>' +
-      '<button type="button" data-pop-copy="1">Copy spec</button><button type="button" data-act="close-sheet">Close</button></div>';
+      '<div class="row-actions"><button type="button" data-pop-copy="1">Copy spec</button><button type="button" data-act="close-sheet">Close</button></div>';
   }
   function binSpec(bin, name) {
     return (name || "Gridfinity bin") + " " + bin.w + "×" + bin.h + " · H " + G.heightMm(bin) + "mm (" + bin.u + "u) · " + styleLabel() +
@@ -231,28 +237,6 @@
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
     var ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select();
     try{document.execCommand("copy");}catch(e){} ta.remove(); return Promise.resolve();
-  }
-  var SB_URL="https://ezdurvqypjrnwvnrcjor.supabase.co";
-  var SB_ANON="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
-  function queueBin(bin, name, target, url) {
-    var spec = binSpec(bin, name) + (url ? " · " + url : "");
-    var job = { plate_id:null, catalog_id:null, project:"Drawer map", title:spec,
-      file_name:"drawer-bin-"+bin.w+"x"+bin.h+"-"+bin.u+"u-"+Date.now()+".spec" };
-    job.job_key = "file:" + job.file_name;
-    function local() {
-      var q; try{ q=JSON.parse(localStorage.getItem("printer-live-queue-v1")||"null"); }catch(e){}
-      if(!q||typeof q!=="object") q={p1p:[],u1:[],any:[]};
-      ["p1p","u1","any"].forEach(function(k){ if(!Array.isArray(q[k])) q[k]=[]; });
-      q[target].push({id:job.file_name, note:spec});
-      localStorage.setItem("printer-live-queue-v1", JSON.stringify(q));
-      toast("Queued for "+target.toUpperCase()+" (phone-only — online queue unreachable)");
-    }
-    if (!window.fetch) { local(); return; }
-    fetch(SB_URL+"/rest/v1/rpc/queue_add",{method:"POST",headers:{apikey:SB_ANON,Authorization:"Bearer "+SB_ANON,"Content-Type":"application/json"},
-      body:JSON.stringify({p_jobs:[job],p_target:target})}).then(function(r){
-        if(!r.ok) throw new Error(r.status);
-        toast("Queued for "+target.toUpperCase()+" — grokbot can claim it");
-      }).catch(local);
   }
   function syncLwh(drawer) {
     [["lwh-l", drawer.width], ["lwh-w", drawer.depth], ["lwh-h", drawer.height]].forEach(function (pair) {
@@ -305,7 +289,7 @@
       '<div class="bin-crow"><button type="button" data-bar="shorter">H−</button><label class="h-type"><input id="bin-h-input" type="number" inputmode="decimal" min="14" step="1" value="' + hmm + '" aria-label="Bin height mm">mm</label><button type="button" data-bar="taller">H+</button>' +
       '<span class="adj-label">L' + bin.w + '</span><button type="button" data-bar="l-minus">L−</button><button type="button" data-bar="l-plus">L+</button>' +
       '<span class="adj-label">W' + bin.h + '</span><button type="button" data-bar="w-minus">W−</button><button type="button" data-bar="w-plus">W+</button>' +
-      '</div><div class="bin-crow bin-queue"><span class="adj-label">Queue</span><button type="button" data-bar="queue-p1p">P1P</button><button type="button" data-bar="queue-u1">U1</button><button type="button" data-bar="queue-any">Any</button><button type="button" data-bar="copy-spec">Copy spec</button><label class="h-type">step<input id="h-step-input" type="number" inputmode="decimal" min="1" step="1" value="' + step + '" aria-label="Height step mm"></label></div></div>';
+      '</div><div class="bin-crow bin-queue"><button type="button" data-bar="copy-spec">Copy spec</button><label class="h-type">step<input id="h-step-input" type="number" inputmode="decimal" min="1" step="1" value="' + step + '" aria-label="Height step mm"></label></div></div>';
   }
   function tryPlace(draft, ignore) {
     return G.placeBin(plan(), active().bins, draft, ignore || null);
@@ -782,7 +766,7 @@
         save();
         render();
       } else if (name === "export-json") {
-        download(G.safeName(drawer.name) + "-drawer.json", JSON.stringify({ version: 1, app: "printer-live", drawers: state.drawers, activeId: state.activeId }, null, 2), "application/json");
+        download(G.safeName(drawer.name) + "-drawer.json", JSON.stringify({ version: 1, app: "mathoose-modeler", drawers: state.drawers, activeId: state.activeId }, null, 2), "application/json");
       } else if (name === "import-json") {
         document.getElementById("drawer-import").click();
       } else if (name === "save-bin") saveBin(drawer);
@@ -1085,8 +1069,6 @@
       render(); toast(styleLabel()); return; }
     var pp=e.target.closest("[data-pop-place]");
     if(pp && popDetail){ sheet=""; addBin(popDetail.w||2, popDetail.h||2); return; }
-    var pq=e.target.closest("[data-pop-queue]");
-    if(pq && popDetail){ queueBin({w:popDetail.w||2,h:popDetail.h||2,u:binU()}, popDetail.name, pq.getAttribute("data-pop-queue"), popDetail.url); return; }
     if(e.target.closest("[data-pop-copy]") && popDetail){
       copyText(binSpec({w:popDetail.w||2,h:popDetail.h||2,u:binU()},popDetail.name)+" · "+popDetail.url).then(function(){toast("Spec copied");}); return; }
   });
@@ -1096,8 +1078,7 @@
     var drawer = active();
     var bin = drawer.bins[selectedBin];
     var act = btn.getAttribute("data-bar");
-    if (act.indexOf("queue-") === 0 && bin) { queueBin(bin, "Gridfinity bin", act.slice(6)); }
-    else if (act === "copy-spec" && bin) { copyText(binSpec(bin)).then(function(){toast("Spec copied");}); }
+    if (act === "copy-spec" && bin) { copyText(binSpec(bin)).then(function(){toast("Spec copied");}); }
     else if (act === "close") { selectedBin = null; render(); }
     else if (act === "left") moveSelected(-1, 0);
     else if (act === "right") moveSelected(1, 0);
@@ -1325,7 +1306,7 @@
       try {
         var parsed = JSON.parse(reader.result);
         if (window.AppsBackup && AppsBackup.isUnifiedBackup(parsed)) {
-          parsed = AppsBackup.getAppSlice(parsed, "printer-live");
+          parsed = AppsBackup.getAppSlice(parsed, "mathoose-modeler") || AppsBackup.getAppSlice(parsed, "printer-live");
           if (!parsed) { toast("No drawer data in that file"); return; }
         }
         var drawers = parsed.drawers || (parsed.name ? [parsed] : null);

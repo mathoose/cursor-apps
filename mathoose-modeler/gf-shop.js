@@ -1,11 +1,10 @@
-/* Gridfinity stop & shop, custom bin builder, and the bin-queue panel.
-   Talks to the live bin-queue function. Does not slice or host model files. */
+/* Gridfinity stop & shop, custom bin builder, and a phone-only request list.
+   Does not talk to printers, jog, or an online print queue. */
 (function () {
   "use strict";
 
   var L = window.GridfinityLogic;
-  var BQ = "https://ezdurvqypjrnwvnrcjor.supabase.co/functions/v1/bin-queue";
-  var ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImV6ZHVydnF5cGpybnd2bnJjam9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTI2MjksImV4cCI6MjExMjE2ODYyOX0.HEJklwnl0R1Ch4Durl98HvCDJF_TTVF14NHlcf0LoBY";
+  var LOCAL_QUEUE_KEY = "gfshop.localQueue";
   var SITE = { printables: "Printables", makerworld: "MakerWorld", thangs: "Thangs" };
   var CATS = [["all", "All"], ["tool-holders", "Tool holders"], ["bin", "Bin"], ["scoop", "Scoop"], ["tool-holder", "Tool holder"], ["label", "Label"], ["lid", "Lid"]];
   var INFILL_LABEL = { lightning: "Lightning", grid: "Grid", gyroid: "Gyroid", cubic: "Cubic", triangles: "Triangles", honeycomb: "Honeycomb", rectilinear: "Rectilinear", crosshatch: "Crosshatch", adaptivecubic: "Adaptive cubic" };
@@ -94,17 +93,34 @@
   function infillText() { return (INFILL_LABEL[settings.pattern] || "Lightning") + " " + settings.pct + "%"; }
   function siteName(site) { return SITE[site] || site || "Source"; }
 
+  function localQueueRows() {
+    var rows = readJson(LOCAL_QUEUE_KEY, []);
+    return Array.isArray(rows) ? rows.filter(function (r) { return r && typeof r === "object" && r.id; }) : [];
+  }
   function bq(body) {
-    return fetch(BQ, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON },
-      body: JSON.stringify(body)
-    }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok) throw new Error((j && j.error) || ("Request failed (" + r.status + ")"));
-        return j || {};
+    var rows = localQueueRows();
+    var action = body && body.action;
+    if (action === "list") {
+      var limit = Math.max(1, Math.min(200, Number(body.limit) || 50));
+      return Promise.resolve({ requests: rows.slice(0, limit) });
+    }
+    if (action === "add") {
+      var items = Array.isArray(body.items) ? body.items : [];
+      var added = items.map(function (item, i) {
+        return Object.assign({}, item, {
+          id: "local-" + Date.now().toString(36) + "-" + i,
+          created_at: new Date().toISOString(),
+          status: "queued"
+        });
       });
-    });
+      saveJson(LOCAL_QUEUE_KEY, added.concat(rows).slice(0, 200));
+      return Promise.resolve({ requests: added });
+    }
+    if (action === "cancel") {
+      saveJson(LOCAL_QUEUE_KEY, rows.filter(function (r) { return r.id !== body.id; }));
+      return Promise.resolve({});
+    }
+    return Promise.reject(new Error("Unknown queue action"));
   }
 
   function flash(text) {
@@ -602,7 +618,7 @@
     document.getElementById("gf-queue").innerHTML =
       '<div class="gf-chips" id="gf-qfilter"><button type="button" data-act="qfilter" data-q="all">All recent</button><button type="button" data-act="qfilter" data-q="my">My requests</button></div>' +
       '<p id="gf-queue-err" class="gf-error" hidden></p><div id="gf-queue-list"></div>' +
-      '<p class="gf-footnote">A queued request waits in the box backlog. It is staged when the printer finishes. Say clear in chat to start it.</p>';
+      '<p class="gf-footnote">Requests stay on this phone. Copy a spec when you are ready to print.</p>';
   }
 
   function visibleRequests() {
@@ -779,7 +795,7 @@
       clearPicks();
       batch = [];
       paintBatch();
-      flash("Added. The box will slice it shortly.");
+      flash("Saved on this phone.");
       return refreshQueue();
     }).catch(function (err) {
       flash(err && err.message ? err.message : "Could not add");

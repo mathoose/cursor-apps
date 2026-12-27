@@ -52,7 +52,7 @@
     "honeymoon-directory": "Honeymoon Directory",
     "democracy-now": "Democracy Now",
     "media-catch-up": "Media Catch Up",
-    "printer-live": "Live Printers",
+    "mathoose-modeler": "Mathoose Modeler",
     "hive": "Hive",
     "gridshelf": "GridShelf",
   };
@@ -602,25 +602,28 @@
         return n + " favorites, " + r + " reviewed";
       },
     },
-    "printer-live": {
-      storageKey: "printer-live-drawers-v1",
-      legacyKeys: [],
+    "mathoose-modeler": {
+      storageKey: "mathoose-modeler-v1",
+      legacyKeys: ["printer-live-drawers-v1", "mathoose-modeler-drawers-v1"],
       readSlice: function () {
-        var raw = readKey("printer-live-drawers-v1");
-        var reviewRaw = readKey("printer-live-review-v1");
-        var unifiedRaw = readKey("printer-live-unified-queue-v1");
-        var queueRaw = readKey("printer-live-queue-v1");
-        var fileGroupsRaw = readKey("printer-file-groups-v1");
-        if (!raw && !reviewRaw && !unifiedRaw && !queueRaw && !fileGroupsRaw) return null;
+        var raw = readKey("mathoose-modeler-v1");
+        var drawersRaw = readKey("mathoose-modeler-drawers-v1") || readKey("printer-live-drawers-v1");
+        if (!raw && !drawersRaw) return null;
         try {
-          var p = raw ? JSON.parse(raw) : {};
-          var out = { version: 1, activeId: p.activeId || (Array.isArray(p.drawers) && p.drawers[0] && p.drawers[0].id) || "",
-            drawers: Array.isArray(p.drawers) ? p.drawers : [] };
-          if (reviewRaw) out.review = JSON.parse(reviewRaw);
-          if (unifiedRaw) out.unifiedQueue = JSON.parse(unifiedRaw);
-          if (queueRaw) out.localQueue = JSON.parse(queueRaw);
-          if (fileGroupsRaw) out.fileGroups = JSON.parse(fileGroupsRaw);
-          return out;
+          var projects = raw ? JSON.parse(raw) : {};
+          var drawers = drawersRaw ? JSON.parse(drawersRaw) : {};
+          if (!projects || typeof projects !== "object" || Array.isArray(projects)) projects = {};
+          if (!drawers || typeof drawers !== "object" || Array.isArray(drawers)) drawers = {};
+          return {
+            version: 1,
+            favs: Array.isArray(projects.favs) ? projects.favs : [],
+            notes: projects.notes && typeof projects.notes === "object" && !Array.isArray(projects.notes) ? projects.notes : {},
+            added: Array.isArray(projects.added) ? projects.added : [],
+            activeId: drawers.activeId || (Array.isArray(drawers.drawers) && drawers.drawers[0] && drawers.drawers[0].id) || "",
+            drawers: Array.isArray(drawers.drawers) ? drawers.drawers : [],
+            library: Array.isArray(drawers.library) ? drawers.library : [],
+            settings: drawers.settings && typeof drawers.settings === "object" ? drawers.settings : { hStep: 10 }
+          };
         } catch (e) {
           return null;
         }
@@ -628,35 +631,44 @@
       writeSlice: function (slice) {
         if (!slice || typeof slice !== "object") return false;
         var ok = true;
-        if (Array.isArray(slice.drawers)) ok = writeKey("printer-live-drawers-v1", JSON.stringify({
-          version: 1, app: "printer-live",
+        ok = writeKey("mathoose-modeler-v1", JSON.stringify({
+          favs: Array.isArray(slice.favs) ? slice.favs : [],
+          notes: slice.notes && typeof slice.notes === "object" && !Array.isArray(slice.notes) ? slice.notes : {},
+          added: Array.isArray(slice.added) ? slice.added : []
+        })) && ok;
+        if (Array.isArray(slice.drawers)) ok = writeKey("mathoose-modeler-drawers-v1", JSON.stringify({
+          version: 1, app: "mathoose-modeler",
           activeId: slice.activeId || (slice.drawers[0] && slice.drawers[0].id) || "",
           drawers: slice.drawers,
+          library: Array.isArray(slice.library) ? slice.library : [],
+          settings: slice.settings && typeof slice.settings === "object" ? slice.settings : { hStep: 10 }
         })) && ok;
-        if (slice.review) ok = writeKey("printer-live-review-v1", JSON.stringify(slice.review)) && ok;
-        if (slice.unifiedQueue) ok = writeKey("printer-live-unified-queue-v1", JSON.stringify(slice.unifiedQueue)) && ok;
-        if (slice.localQueue) ok = writeKey("printer-live-queue-v1", JSON.stringify(slice.localQueue)) && ok;
-        if (slice.fileGroups) ok = writeKey("printer-file-groups-v1", JSON.stringify(slice.fileGroups)) && ok;
         return ok;
       },
       isLegacy: function (obj) {
-        return !!(obj && obj.app === "printer-live" && Array.isArray(obj.drawers) && obj.format !== FORMAT);
+        return !!(obj && (obj.app === "mathoose-modeler" || obj.app === "printer-live") && Array.isArray(obj.drawers) && obj.format !== FORMAT);
       },
       summarize: function (slice) {
-        var n = slice && slice.drawers ? slice.drawers.length : 0;
+        var n = slice && Array.isArray(slice.drawers) ? slice.drawers.length : 0;
         return n + " drawer" + (n === 1 ? "" : "s");
       },
       mergeSlice: function (existing, incoming) {
         if (!incoming) return existing;
-        if (!incoming.drawers && !incoming.review && !incoming.unifiedQueue) return existing;
-        if (!existing || !existing.drawers) return incoming;
+        if (!existing) return incoming;
         var map = {};
-        existing.drawers.forEach(function (row) { if (row && row.id) map[row.id] = row; });
-        incoming.drawers.forEach(function (row) { if (row && row.id) map[row.id] = row; });
+        (Array.isArray(existing.drawers) ? existing.drawers : []).forEach(function (row) { if (row && row.id) map[row.id] = row; });
+        (Array.isArray(incoming.drawers) ? incoming.drawers : []).forEach(function (row) { if (row && row.id) map[row.id] = row; });
         var drawers = Object.keys(map).map(function (id) { return map[id]; });
-        return { version: 1, activeId: incoming.activeId || existing.activeId, drawers: drawers,
-          review: incoming.review || existing.review, unifiedQueue: incoming.unifiedQueue || existing.unifiedQueue,
-          localQueue: incoming.localQueue || existing.localQueue, fileGroups: incoming.fileGroups || existing.fileGroups };
+        return {
+          version: 1,
+          favs: Array.isArray(incoming.favs) ? incoming.favs : (existing.favs || []),
+          notes: incoming.notes && typeof incoming.notes === "object" ? incoming.notes : (existing.notes || {}),
+          added: Array.isArray(incoming.added) ? incoming.added : (existing.added || []),
+          activeId: incoming.activeId || existing.activeId,
+          drawers: drawers,
+          library: Array.isArray(incoming.library) ? incoming.library : (existing.library || []),
+          settings: incoming.settings || existing.settings
+        };
       },
     },
     "democracy-now": {
