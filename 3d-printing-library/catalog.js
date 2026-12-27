@@ -25,9 +25,9 @@
     {
       "id": "bathroom-mirror-cabinet-gridshelf",
       "title": "Bathroom Mirror Cabinet GridShelf",
-      "blurb": "GridShelf shelving for the bathroom mirror cabinet (18.75 in / 476.25 mm interior width), reusing already-printed kitchen GridShelf legs. Two decks have been printed so far on the Bambu Lab P1P. The 6 mm starter plate is the bottom-right deck, 238.125 x 95.25 x 8 mm with a 6 mm grid, which mounts on 4 reused kitchen legs: 2h 18m 34s, 55.20 g PLA, started 7:30 AM ET and finished 9:52 AM ET on Dec 27, 2026. The Column 3 Tier 1 deck is the 8.0 mm thick version (20% thinner than the 10 mm deck), 146.05 x 95.25 mm, 15 x 9 grid of 6 mm cells, with 3 extra 6 x 6 mm leg sockets and exterior-only brim tabs, reusing 4 x 76.2 mm kitchen legs: 1h 27m 44s, 33.58 g PLA, started 10:38 AM ET and finished 12:08 PM ET. Both plates: 0.20 mm layers, 2 walls, 0% infill, no supports, textured PEI 55 C. Other bathroom plates are still drafts awaiting review and are not listed here.",
+      "blurb": "GridShelf shelving for the bathroom mirror cabinet (18.75 in / 476.25 mm interior width), reusing already-printed kitchen GridShelf legs. Four plates have been printed so far. The 6 mm starter plate is the bottom-right deck, 238.125 x 95.25 x 8 mm with a 6 mm grid, which mounts on 4 reused kitchen legs: 2h 18m 34s, 55.20 g PLA, started 7:30 AM ET and finished 9:52 AM ET on Dec 27, 2026. The Column 3 Tier 1 deck is the 8.0 mm thick version (20% thinner than the 10 mm deck), 146.05 x 95.25 mm, 15 x 9 grid of 6 mm cells, with 3 extra 6 x 6 mm leg sockets and exterior-only brim tabs, reusing 4 x 76.2 mm kitchen legs: 1h 27m 44s, 33.58 g PLA, started 10:38 AM ET and finished 12:08 PM ET. Both of those P1P plates: 0.20 mm layers, 2 walls, 0% infill, no supports, textured PEI 55 C. The fuller Snapmaker U1 plate in T2 white then printed the 7 mm bottom-left deck (238.125 x 95.25 x 6.4 mm) with 4 low legs, one 6.4 mm Tier 2 deck half, 4 stacking legs and the flat joining key: 11 parts, 4h 52m 49s, 115.68 g PLA, 47 layers, 60 C bed. It started at 12:35 PM ET and finished at 5:19 PM ET on Dec 27, 2026. The final Bambu Lab P1P plate printed the other 6.4 mm Column 2 Tier 2 deck half plus 4 tall legs (2 mirrored) with 4.8 mm top pegs: 5 parts, 2h 39m 4s, 76.59 g PLA, 47 layers, textured PEI 55 C. It started at 1:21 PM ET and finished at 4:04 PM ET on Dec 27, 2026. Those two later plates are 0.20 mm layers, 2 walls, 0% infill, no supports, with exterior-only brim tabs. Earlier comparison slices that were not the plates that printed are not listed here.",
       "added": "2026-12-27T12:40:00-05:00",
-      "updated": "2026-12-27T12:40:00-05:00",
+      "updated": "2026-12-27T17:30:00-05:00",
       "thumb": "box",
       "image": "prints/bathroom-mirror-cabinet-gridshelf/thumb.jpg",
       "imageFit": "contain",
@@ -54,6 +54,96 @@
           "label": "Column 3 Tier 1 deck on Drive (STL)",
           "kind": "stl",
           "href": "https://drive.google.com/file/d/1u-cmkedVYOEBcQcMe6kcJLboQBUt9ahQ/view?usp=drivesdk"
+        },
+        {
+          "label": "7 mm bottom-left deck, 6.4 mm thick (STL)",
+          "kind": "stl",
+          "href": "prints/bathroom-mirror-cabinet-gridshelf/bottom_left_deck_7mm_6p4mm.stl"
+        },
+        {
+          "label": "7 mm bottom-left deck on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1IeiJbVe3EuHWn7_rvG-tDxz2rO8Uxv7d/view?usp=drivesdk"
+        },
+        {
+          "label": "Bottom-left low leg, 4.8 mm peg (STL)",
+          "kind": "stl",
+          "href": "prints/bathroom-mirror-cabinet-gridshelf/bottom_left_low_leg_4p8mm_peg.stl"
+        },
+        {
+          "label": "Bottom-left low leg on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1gHmFX15-zBinErPgIkYxlNlYRE_6f3Vs/view?usp=drivesdk"
+        },
+        {
+          "label": "Bottom-left low leg, mirrored, 4.8 mm peg (STL)",
+          "kind": "stl",
+          "href": "prints/bathroom-mirror-cabinet-gridshelf/bottom_left_low_leg_4p8mm_peg_mirrored.stl"
+        },
+        {
+          "label": "Bottom-left low leg, mirrored, on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1IXYu2Y99ZHjodPnni1e4BPXvDekX5c2q/view?usp=drivesdk"
+        },
+        {
+          "label": "Tier 2 deck half, 6.4 mm thick (STL)",
+          "kind": "stl",
+          "href": "prints/bathroom-mirror-cabinet-gridshelf/top_deck_half_6mm_6p4mm.stl"
+        },
+        {
+          "label": "Tier 2 deck half on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1OsiRI_afPuTq73AhEr0oF9t6KoIN09Pb/view?usp=drivesdk"
+        },
+        {
+          "label": "Tier 2 stacking leg (STL)",
+          "kind": "stl",
+          "href": "prints/bathroom-mirror-cabinet-gridshelf/top_tier2_stacking_leg_1p8_4p8.stl"
+        },
+        {
+          "label": "Tier 2 stacking leg on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1wPUEaiYgLBhQb36GtAgeQZW89cvDF2RU/view?usp=drivesdk"
+        },
+        {
+          "label": "Tier 2 stacking leg, mirrored (STL)",
+          "kind": "stl",
+          "href": "prints/bathroom-mirror-cabinet-gridshelf/top_tier2_stacking_leg_1p8_4p8_mirrored.stl"
+        },
+        {
+          "label": "Tier 2 stacking leg, mirrored, on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1d5jn_g3Dzty887UWVS5zRKwle8wDyQI2/view?usp=drivesdk"
+        },
+        {
+          "label": "Flat joining key (STL)",
+          "kind": "stl",
+          "href": "prints/bathroom-mirror-cabinet-gridshelf/flat_joining_key.stl"
+        },
+        {
+          "label": "Flat joining key on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1zOknE9eWmrPfZxDS-9eSKy6RdfL8II0J/view?usp=drivesdk"
+        },
+        {
+          "label": "Column 2 tall leg, 4.8 mm peg (STL)",
+          "kind": "stl",
+          "href": "prints/bathroom-mirror-cabinet-gridshelf/top_col2_tall_leg_4p8mm_peg.stl"
+        },
+        {
+          "label": "Column 2 tall leg on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1sKhyfEaz7XHTCovQjCoeWdeR4rv0LP1i/view?usp=drivesdk"
+        },
+        {
+          "label": "Column 2 tall leg, mirrored, 4.8 mm peg (STL)",
+          "kind": "stl",
+          "href": "prints/bathroom-mirror-cabinet-gridshelf/top_col2_tall_leg_4p8mm_peg_mirrored.stl"
+        },
+        {
+          "label": "Column 2 tall leg, mirrored, on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1aLj_nAigepvzMZIEM3zCbOLlRLhohRxT/view?usp=drivesdk"
         },
         {
           "label": "Drive Folder (Absolutely Print Next)",
@@ -103,11 +193,25 @@
           "caption": "Sliced Column 3 Tier 1 deck",
           "w": 512,
           "h": 512
+        },
+        {
+          "src": "prints/bathroom-mirror-cabinet-gridshelf/u1-fuller-plate.jpg",
+          "alt": "Snapmaker U1 plate layout of the fuller T2 white plate: 7 mm bottom-left deck, low legs, one Tier 2 deck half, stacking legs and joining key",
+          "caption": "Fuller U1 T2 white plate - 11 parts, 4h 52m 49s, 115.68 g PLA. Printed on the U1, started 12:35 PM ET and finished 5:19 PM ET Dec 27. The preview image was made before the print and still says not uploaded.",
+          "w": 1600,
+          "h": 1160
+        },
+        {
+          "src": "prints/bathroom-mirror-cabinet-gridshelf/p1p-final-col2-plate.jpg",
+          "alt": "P1P plate layout of the final Column 2 Tier 2 deck half and four tall legs",
+          "caption": "Final P1P Column 2 Tier 2 plate - 5 parts, 2h 39m 4s, 76.59 g PLA. Printed on the P1P, started 1:21 PM ET and finished 4:04 PM ET Dec 27. The preview image was made before approval and still says awaiting approval.",
+          "w": 1600,
+          "h": 1160
         }
       ],
       "print": {
-        "printer": "Bambu Lab P1P",
-        "profile": "0.20 mm, Textured PEI Plate (55 C)",
+        "printer": "Bambu Lab P1P and Snapmaker U1",
+        "profile": "0.20 mm, Textured PEI Plate (55 C) on the P1P; 60 C bed on the U1",
         "material": "PLA",
         "walls": "2 walls",
         "infill": "0%",
@@ -136,11 +240,35 @@
                 "grams": "33.58 g"
               }
             ]
+          },
+          {
+            "name": "Fuller U1 T2 white plate (printed)",
+            "parts": "1x 7 mm bottom-left deck, 6.4 mm thick, plus 4 low legs; 1x Tier 2 deck half, 6.4 mm; 4 stacking legs; 1 flat joining key",
+            "time": "4h 52m 49s",
+            "total": "115.68 g",
+            "filaments": [
+              {
+                "name": "T2 white PLA",
+                "grams": "115.68 g"
+              }
+            ]
+          },
+          {
+            "name": "Final P1P Column 2 Tier 2 plate (printed)",
+            "parts": "1x Column 2 Tier 2 deck half, 146.05 x 95.25 x 6.4 mm, plus 4 tall legs (2 mirrored) with 4.8 mm top pegs",
+            "time": "2h 39m 4s",
+            "total": "76.59 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "76.59 g"
+              }
+            ]
           }
         ],
-        "totalTime": "2h 18m 34s + 1h 27m 44s",
-        "totalWeight": "88.78 g",
-        "note": "Bottom-right deck finished on the P1P at 9:52 AM ET Dec 27, 2026. Column 3 Tier 1 8 mm deck started 10:38 AM ET and finished 12:08 PM ET."
+        "totalTime": "11h 18m 11s",
+        "totalWeight": "281.05 g",
+        "note": "Bottom-right deck finished on the P1P at 9:52 AM ET Dec 27, 2026. Column 3 Tier 1 8 mm deck started 10:38 AM ET and finished 12:08 PM ET. Fuller U1 T2 white plate started 12:35 PM ET and finished 5:19 PM ET. Final P1P Column 2 Tier 2 plate started 1:21 PM ET and finished 4:04 PM ET."
       }
     },
     {
@@ -295,9 +423,9 @@
     {
       "id": "country-meadows-2026-trophy",
       "title": "Country Meadows 2026 Trophy (podium set, U1, 2 plates)",
-      "blurb": "Podium set of three bowling-pin trophies for Country Meadows 2026: Gold #1, Silver #2 and Bronze #3. Each is a white pin with red stripes, a red ball and a black base with 'Country Meadows 2026' on top and the rank on the front band (gold, silver or bronze band and text), about 98.2 x 114.6 x 200.0 mm each. Adapted from MakerWorld 3528858 'Bowling Trophy' by Trikarel. Sliced for the Snapmaker U1 in two plates, 0.20 mm layers, 2 walls, 5% infill: Plate 1 holds Gold #1 and Silver #2 (7h 57m 9s, 191.46 g, 1000 layers) with a pause after layer 241 (Z 48.2) to swap black for red on T0; Plate 2 holds Bronze #3 (4h 33m 55s, 95.75 g, 1000 layers). Both plates were sliced and uploaded to the U1, not started. A standalone Gold #1 plate was also sliced for the U1 (4h 33m 34s, 95.73 g, 5% infill, 2 walls, no pause; T0 red, T1 black, T2 white, T3 gold) and uploaded with print off, not started. Plate 1 was resliced at 5:15 PM ET on Dec 26, 2026 after fixing the Silver #2 rank. Personal use only: the source model is under the MakerWorld Standard Digital File License, so only previews, stats and the source link are shared here.",
+      "blurb": "Podium set of three bowling-pin trophies for Country Meadows 2026: Gold #1, Silver #2 and Bronze #3. Each is a white pin with red stripes, a red ball and a black base with 'Country Meadows 2026' on top and the rank on the front band (gold, silver or bronze band and text), about 98.2 x 114.6 x 200.0 mm each. Adapted from MakerWorld 3528858 'Bowling Trophy' by Trikarel. Sliced for the Snapmaker U1 in two plates, 0.20 mm layers, 2 walls, 5% infill: Plate 1 holds Gold #1 and Silver #2 (7h 57m 9s, 191.46 g, 1000 layers) with a pause after layer 241 (Z 48.2) to swap black for red on T0; Plate 2 holds Bronze #3 (4h 33m 55s, 95.75 g, 1000 layers). Both plates were sliced and uploaded to the U1, not started. A standalone Gold #1 plate was sliced for the U1 (4h 33m 34s, 95.73 g, 5% infill, 2 walls, no pause; T0 red, T1 black, T2 white, T3 gold). That 5% solo print started on the U1 at 6:17 AM ET on Dec 27, 2026 and was cancelled at 9:37 AM ET at about layer 507 of 1000. Gold #1 was then resliced on Dec 27, 2026 with 10% gyroid infill, 2 walls, a back scarf-joint seam and targeted tree supports under #1: 7h 55m 8s, 159.60 g PLA, 1000 layers (T0 red 45.02 g, T1 black 62.10 g, T2 white 32.86 g, T3 gold 19.63 g). The gyroid reslice was uploaded to the U1 and verified, and has not been started. Plate 1 was resliced at 5:15 PM ET on Dec 26, 2026 after fixing the Silver #2 rank. Personal use only: the source model is under the MakerWorld Standard Digital File License, so only previews, stats and the source link are shared here.",
       "added": "2026-12-26T17:30:00-05:00",
-      "updated": "2026-12-26T22:22:00-05:00",
+      "updated": "2026-12-27T17:30:00-05:00",
       "thumb": "box",
       "image": "prints/country-meadows-2026-trophy/thumb.jpg",
       "imageFit": "contain",
@@ -354,6 +482,34 @@
           "caption": "Gold #1 solo side close-up of the base band",
           "w": 1600,
           "h": 720
+        },
+        {
+          "src": "prints/country-meadows-2026-trophy/gold-solo-gyroid-iso.jpg",
+          "alt": "Sliced Snapmaker U1 preview of the standalone Gold #1 trophy resliced with 10% gyroid infill and cyan tree supports",
+          "caption": "Gold #1 gyroid reslice - 7h 55m 8s, 159.60 g, 10% gyroid, 2 walls, targeted tree supports. Uploaded to the U1, not started",
+          "w": 1130,
+          "h": 1115
+        },
+        {
+          "src": "prints/country-meadows-2026-trophy/gold-solo-gyroid-front-supports.jpg",
+          "alt": "Front view of the Gold #1 gyroid reslice with targeted supports shown and hidden",
+          "caption": "Gold #1 gyroid reslice front - targeted supports under #1, base seam on the back",
+          "w": 1600,
+          "h": 660
+        },
+        {
+          "src": "prints/country-meadows-2026-trophy/gold-solo-gyroid-rear-seam.jpg",
+          "alt": "Rear view of the Gold #1 base showing the scarf-joint seam",
+          "caption": "Gold #1 gyroid reslice rear - scarf-joint seam up the center of the back",
+          "w": 1400,
+          "h": 975
+        },
+        {
+          "src": "prints/country-meadows-2026-trophy/gold-solo-gyroid-cutaway.jpg",
+          "alt": "Cutaway of the Gold #1 gyroid reslice showing 10% gyroid sparse infill",
+          "caption": "Gold #1 gyroid reslice cutaway - 10% gyroid sparse infill",
+          "w": 1600,
+          "h": 1152
         }
       ],
       "print": {
@@ -362,7 +518,7 @@
         "material": "Generic PLA: plate 1 T0 black then red (pause swap), T1 gold, T2 white, T3 silver; plate 2 T0 red, T1 black, T2 white, T3 bronze",
         "walls": "2 walls",
         "infill": "5%",
-        "supports": "None",
+        "supports": "None on the podium plates; targeted tree supports on the Gold #1 gyroid reslice",
         "plates": [
           {
             "name": "Plate 1 - Gold #1 + Silver #2 (staged, not started)",
@@ -413,7 +569,7 @@
             ]
           },
           {
-            "name": "Standalone Gold #1 (uploaded, not started)",
+            "name": "Standalone Gold #1, 5% infill (started, then cancelled)",
             "parts": "1 Gold #1 trophy",
             "time": "4h 33m 34s",
             "total": "95.73 g",
@@ -435,11 +591,35 @@
                 "grams": "6.29 g"
               }
             ]
+          },
+          {
+            "name": "Standalone Gold #1, 10% gyroid reslice (uploaded, not started)",
+            "parts": "1 Gold #1 trophy, back scarf seam, targeted tree supports under #1",
+            "time": "7h 55m 8s",
+            "total": "159.60 g",
+            "filaments": [
+              {
+                "name": "T0 red",
+                "grams": "45.02 g"
+              },
+              {
+                "name": "T1 black",
+                "grams": "62.10 g"
+              },
+              {
+                "name": "T2 white",
+                "grams": "32.86 g"
+              },
+              {
+                "name": "T3 gold",
+                "grams": "19.63 g"
+              }
+            ]
           }
         ],
         "totalTime": "12h 31m 4s",
         "totalWeight": "287.21 g",
-        "note": "Sliced and uploaded to the U1, not started (latest plate 1 reslice 5:15 PM ET Dec 26, 2026). Standalone Gold #1 uploaded to the U1 at 8:03 PM ET Dec 26, 2026 with print off, not started; it is an alternate to the podium plates, so the podium totals above do not include it. Plate 1 pause: T0 prints black through layer 241 (Z 48.2), then red from layer 242 (Z 48.4). 1000 layers per plate. Personal use only; do not share or sell."
+        "note": "Sliced and uploaded to the U1, not started (latest plate 1 reslice 5:15 PM ET Dec 26, 2026). Standalone Gold #1 5% plate started on the U1 at 6:17 AM ET Dec 27, 2026 and was cancelled at 9:37 AM ET at about layer 507 of 1000. The later 10% gyroid reslice (7h 55m 8s, 159.60 g) was uploaded to the U1 and verified, not started. The standalone plates are alternates to the podium plates, so the podium totals above do not include them. Plate 1 pause: T0 prints black through layer 241 (Z 48.2), then red from layer 242 (Z 48.4). 1000 layers per plate. Personal use only; do not share or sell."
       }
     },
     {
