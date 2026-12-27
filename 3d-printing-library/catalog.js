@@ -23,6 +23,276 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
     {
+      "id": "bathroom-mirror-cabinet-gridshelf",
+      "title": "Bathroom Mirror Cabinet GridShelf",
+      "blurb": "GridShelf shelving for the bathroom mirror cabinet (18.75 in / 476.25 mm interior width), reusing already-printed kitchen GridShelf legs. Two decks have been printed so far on the Bambu Lab P1P. The 6 mm starter plate is the bottom-right deck, 238.125 x 95.25 x 8 mm with a 6 mm grid, which mounts on 4 reused kitchen legs: 2h 18m 34s, 55.20 g PLA, started 7:30 AM ET and finished 9:52 AM ET on Dec 27, 2026. The Column 3 Tier 1 deck is the 8.0 mm thick version (20% thinner than the 10 mm deck), 146.05 x 95.25 mm, 15 x 9 grid of 6 mm cells, with 3 extra 6 x 6 mm leg sockets and exterior-only brim tabs, reusing 4 x 76.2 mm kitchen legs: 1h 27m 44s, 33.58 g PLA, started 10:38 AM ET and finished 12:08 PM ET. Both plates: 0.20 mm layers, 2 walls, 0% infill, no supports, textured PEI 55 C. Other bathroom plates are still drafts awaiting review and are not listed here.",
+      "added": "2026-12-27T12:40:00-05:00",
+      "updated": "2026-12-27T12:40:00-05:00",
+      "thumb": "box",
+      "image": "prints/bathroom-mirror-cabinet-gridshelf/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1D-0mn6YkwvTWP_-sl7VIxLKSbO5oTgX7"
+      },
+      "files": [
+        {
+          "label": "Bottom-right deck, 6 mm grid (STL)",
+          "kind": "stl",
+          "href": "prints/bathroom-mirror-cabinet-gridshelf/bottom_right_deck_reused81mm_6mm.stl"
+        },
+        {
+          "label": "Bottom-right deck on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1qhdq3GIXKn0JlsRu1nSpuE6UFiaCMowF/view?usp=drivesdk"
+        },
+        {
+          "label": "Column 3 Tier 1 deck, 8 mm thick (STL)",
+          "kind": "stl",
+          "href": "prints/bathroom-mirror-cabinet-gridshelf/top_col3_tier1_deck_8mm_reused76mm.stl"
+        },
+        {
+          "label": "Column 3 Tier 1 deck on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1u-cmkedVYOEBcQcMe6kcJLboQBUt9ahQ/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1D-0mn6YkwvTWP_-sl7VIxLKSbO5oTgX7"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/bathroom-mirror-cabinet-gridshelf/cabinet-progress-elevation.jpg",
+          "alt": "Front elevation of the bathroom cabinet with the GridShelf layout over the cabinet photo, showing printed, printing and remaining parts",
+          "caption": "Cabinet elevation - layout over the cabinet photo (progress view from the morning of Dec 27)",
+          "w": 1600,
+          "h": 1342
+        },
+        {
+          "src": "prints/bathroom-mirror-cabinet-gridshelf/cad-iso-reusing-kitchen-legs.jpg",
+          "alt": "Unsliced CAD mockup of the bathroom GridShelf reusing kitchen legs, with column and tier labels",
+          "caption": "Unsliced CAD mockup - reusing kitchen legs",
+          "w": 1600,
+          "h": 1467
+        },
+        {
+          "src": "prints/bathroom-mirror-cabinet-gridshelf/starter-bottom-right-deck-plate.jpg",
+          "alt": "P1P plate layout of the 6 mm bottom-right deck with four corner brim tabs",
+          "caption": "6 mm bottom-right deck starter plate - 2h 18m 34s, 55.20 g PLA. Printed on the P1P, finished 9:52 AM ET Dec 27",
+          "w": 1600,
+          "h": 1207
+        },
+        {
+          "src": "prints/bathroom-mirror-cabinet-gridshelf/tier1-8mm-deck-plate.jpg",
+          "alt": "P1P plate layout of the 8 mm thick Column 3 Tier 1 deck with corner brim tabs and three extra sockets",
+          "caption": "8 mm Column 3 Tier 1 deck - 1h 27m 44s, 33.58 g PLA. Printed on the P1P, finished 12:08 PM ET Dec 27",
+          "w": 1600,
+          "h": 1160
+        },
+        {
+          "src": "prints/bathroom-mirror-cabinet-gridshelf/starter-sliced-iso.jpg",
+          "alt": "Sliced preview of the 6 mm bottom-right deck with corner tabs",
+          "caption": "Sliced bottom-right deck",
+          "w": 512,
+          "h": 512
+        },
+        {
+          "src": "prints/bathroom-mirror-cabinet-gridshelf/tier1-sliced-iso.jpg",
+          "alt": "Sliced preview of the 8 mm Column 3 Tier 1 deck with corner tabs",
+          "caption": "Sliced Column 3 Tier 1 deck",
+          "w": 512,
+          "h": 512
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm, Textured PEI Plate (55 C)",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "0%",
+        "supports": "None; exterior-only corner brim tabs",
+        "plates": [
+          {
+            "name": "6 mm bottom-right deck starter plate (printed)",
+            "parts": "1x bottom-right deck, 238.125 x 95.25 x 8 mm, 6 mm grid, on 4 reused kitchen legs",
+            "time": "2h 18m 34s",
+            "total": "55.20 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "55.20 g"
+              }
+            ]
+          },
+          {
+            "name": "Column 3 Tier 1 deck, 8 mm thick (printed)",
+            "parts": "1x tier 1 deck, 146.05 x 95.25 x 8 mm, 3 extra 6 x 6 mm sockets, on 4 reused 76.2 mm kitchen legs",
+            "time": "1h 27m 44s",
+            "total": "33.58 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "33.58 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "2h 18m 34s + 1h 27m 44s",
+        "totalWeight": "88.78 g",
+        "note": "Bottom-right deck finished on the P1P at 9:52 AM ET Dec 27, 2026. Column 3 Tier 1 8 mm deck started 10:38 AM ET and finished 12:08 PM ET."
+      }
+    },
+    {
+      "id": "goodcook-can-opener-handle-v2",
+      "title": "GoodCook Can Opener Replacement Handle v2",
+      "blurb": "Ergonomic replacement handle for a GoodCook can opener, printed as two mirrored halves that clamp the steel tang (14.0 mm wide, 2.0 mm thick) and are held by the four existing pins. v2 is 108 mm long, 27 mm maximum width and 16 mm assembled thickness, with a palm-side ergonomic contour, 3.0 mm comfort bevels and closed pin sockets (6.0 mm deep, 2.0 mm closed skin). Pin holes use 0.20 mm clearance. The neck from y = 0 to 32 mm uses 50% grid infill and the rest of the grip 25% grid; the exterior grip has fuzzy skin while the pin sockets, tang pocket and first layer stay smooth. Halves only, no pins. Sliced for the Snapmaker U1 in red PLA on T0: 0.20 mm layers, 3 walls, no supports, 46m 9s, 26.70 g. Mattheus approved the print; it started on the U1 at 9:53 AM ET on Dec 27, 2026 and finished at 10:44 AM ET. A P1P slice of the same plate (48m 43s, 26.60 g) was verified but not printed.",
+      "added": "2026-12-27T12:40:00-05:00",
+      "updated": "2026-12-27T12:40:00-05:00",
+      "thumb": "box",
+      "image": "prints/goodcook-can-opener-handle-v2/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1smDyAlifwoyVnAnie8PI-p5r3THn2uhv"
+      },
+      "files": [
+        {
+          "label": "Handle v2 halves, 0.20 mm clearance (STL)",
+          "kind": "stl",
+          "href": "prints/goodcook-can-opener-handle-v2/GoodCook_Ergonomic_Handle_v2_halves_0p20.stl"
+        },
+        {
+          "label": "Handle v2 halves on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1jWdNLWni60rg_yJaLPR0mVJPio_0g9kf/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1smDyAlifwoyVnAnie8PI-p5r3THn2uhv"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/goodcook-can-opener-handle-v2/cad-preview.jpg",
+          "alt": "Unsliced CAD sheet of the GoodCook ergonomic replacement handle v2: assembled handle, open mating faces, cross-sections and tang fit detail",
+          "caption": "Unsliced CAD - v2 assembled handle, mating faces, 50% neck / 25% grip infill, tang fit",
+          "w": 1600,
+          "h": 1711
+        },
+        {
+          "src": "prints/goodcook-can-opener-handle-v2/sliced-iso.jpg",
+          "alt": "Sliced Snapmaker U1 preview of the two GoodCook handle v2 halves lying mating-face up",
+          "caption": "Sliced U1 plate - both halves, red PLA on T0, 46m 9s, 26.70 g. Printed, finished 10:44 AM ET Dec 27",
+          "w": 480,
+          "h": 480
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1",
+        "profile": "0.20 mm, exterior fuzzy skin",
+        "material": "PLA, T0 red",
+        "walls": "3 walls",
+        "infill": "50% grid neck (y 0-32 mm), 25% grid grip",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Handle v2 halves (printed)",
+            "parts": "Half A + Half B, mating faces up, no pins",
+            "time": "46m 9s",
+            "total": "26.70 g",
+            "filaments": [
+              {
+                "name": "T0 red PLA",
+                "grams": "26.70 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "46m 9s",
+        "totalWeight": "26.70 g",
+        "note": "Printed: U1 started GoodCook_Ergonomic_Handle_v2_Halves_Fuzzy_0p20_U1_Red.gcode at 9:53 AM ET Dec 27, 2026 and finished at 10:44 AM ET."
+      }
+    },
+    {
+      "id": "goodcook-can-opener-handle-v1",
+      "title": "GoodCook Ergonomic Can Opener Handle v1",
+      "blurb": "First ergonomic replacement handle for a GoodCook can opener: two mirrored halves, 105 mm long, 24 mm maximum width and 16 mm assembled thickness, that clamp the steel tang and use the four existing pins (0.20 mm hole clearance). Palm-side ergonomic contour with 3.0 mm comfort bevels. Halves only, no pins on the plate. Sliced for the Bambu Lab P1P textured PEI plate: 0.20 mm layers, 3 walls, 25% grid infill, no supports, 38m 4s, 21.52 g PLA. Mattheus approved the print; it started on the P1P at 6:18 AM ET on Dec 27, 2026 and finished at 6:59 AM ET. Superseded by handle v2.",
+      "added": "2026-12-27T12:40:00-05:00",
+      "updated": "2026-12-27T12:40:00-05:00",
+      "thumb": "box",
+      "image": "prints/goodcook-can-opener-handle-v1/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1smDyAlifwoyVnAnie8PI-p5r3THn2uhv"
+      },
+      "files": [
+        {
+          "label": "Handle v1 halves only, 0.20 mm clearance (STL)",
+          "kind": "stl",
+          "href": "prints/goodcook-can-opener-handle-v1/GoodCook_Ergonomic_Handle_v1_halves_only_0p20.stl"
+        },
+        {
+          "label": "Handle v1 halves on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1k0yGRrRc-2ERM5UIVpt9I8EOsEotAeMk/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1smDyAlifwoyVnAnie8PI-p5r3THn2uhv"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/goodcook-can-opener-handle-v1/cad-preview.jpg",
+          "alt": "Unsliced CAD sheet of the GoodCook ergonomic replacement handle v1: assembled handle, open mating faces, cross-sections and build-plate layout",
+          "caption": "Unsliced CAD - v1 assembled handle, mating faces, cross-sections",
+          "w": 1600,
+          "h": 1200
+        },
+        {
+          "src": "prints/goodcook-can-opener-handle-v1/p1p-bed-layout.jpg",
+          "alt": "P1P build plate layout of the two GoodCook handle v1 halves, mating faces up",
+          "caption": "P1P plate - 2 halves, 38m 4s, 21.52 g PLA, 3 walls, 25% grid",
+          "w": 1600,
+          "h": 1067
+        },
+        {
+          "src": "prints/goodcook-can-opener-handle-v1/sliced-iso.jpg",
+          "alt": "Sliced P1P preview of the two GoodCook handle v1 halves",
+          "caption": "Sliced P1P plate - printed, finished 6:59 AM ET Dec 27",
+          "w": 480,
+          "h": 480
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm, Textured PEI Plate",
+        "material": "PLA",
+        "walls": "3 walls",
+        "infill": "25% grid",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Handle v1 halves (printed)",
+            "parts": "Half A + Half B, mating faces up, no pins",
+            "time": "38m 4s",
+            "total": "21.52 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "21.52 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "38m 4s",
+        "totalWeight": "21.52 g",
+        "note": "Printed: P1P started GoodCook_Ergonomic_Handle_v1_Halves_0p20_P1P at 6:18 AM ET Dec 27, 2026 and finished at 6:59 AM ET."
+      }
+    },
+    {
       "id": "country-meadows-2026-trophy",
       "title": "Country Meadows 2026 Trophy (podium set, U1, 2 plates)",
       "blurb": "Podium set of three bowling-pin trophies for Country Meadows 2026: Gold #1, Silver #2 and Bronze #3. Each is a white pin with red stripes, a red ball and a black base with 'Country Meadows 2026' on top and the rank on the front band (gold, silver or bronze band and text), about 98.2 x 114.6 x 200.0 mm each. Adapted from MakerWorld 3528858 'Bowling Trophy' by Trikarel. Sliced for the Snapmaker U1 in two plates, 0.20 mm layers, 2 walls, 5% infill: Plate 1 holds Gold #1 and Silver #2 (7h 57m 9s, 191.46 g, 1000 layers) with a pause after layer 241 (Z 48.2) to swap black for red on T0; Plate 2 holds Bronze #3 (4h 33m 55s, 95.75 g, 1000 layers). Both plates were sliced and uploaded to the U1, not started. A standalone Gold #1 plate was also sliced for the U1 (4h 33m 34s, 95.73 g, 5% infill, 2 walls, no pause; T0 red, T1 black, T2 white, T3 gold) and uploaded with print off, not started. Plate 1 was resliced at 5:15 PM ET on Dec 26, 2026 after fixing the Silver #2 rank. Personal use only: the source model is under the MakerWorld Standard Digital File License, so only previews, stats and the source link are shared here.",
