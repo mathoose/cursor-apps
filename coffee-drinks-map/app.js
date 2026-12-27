@@ -2364,7 +2364,9 @@
   var homeSlideMode = 'all';
   var homeMapMode = false; /* v73: list = places visible on map, nearest anchor first */
   var homeMapStale = false;
-  var homeTopKey = ''; /* v74: pin-clicked place sits at top of rows, highlighted */
+  var homeTopKey = ''; /* v75: pin-clicked place sits at top, KEEPS its number */
+  var homeNumByKey = {}; /* stable numbers from base order, never renumbered by pin press */
+  function homeNum(p,i){ var n=homeNumByKey[personalKey(p)]; return n==null?(i+1):n; }
   var homeSelectedKey = '';
   var homeIntent = 'now';
   var homeListTab = 'all'; /* all | coffee | hh (open now + starting within 2h) */
@@ -2415,7 +2417,7 @@
     if ($('home-slide-map')) { $('home-slide-map').textContent = 'Slide map ' + homeMapList.length; $('home-slide-map').disabled = !homeMapList.length; }
     if ($('home-slide-all')) { $('home-slide-all').textContent = 'Slide all ' + homeListAll.length; $('home-slide-all').disabled = !homeListAll.length; }
     var u = $('home-update-map');
-    if (u) { u.textContent = homeMapStale ? 'Update to map •' : 'Update to map'; u.classList.toggle('on', homeMapMode); u.setAttribute('aria-pressed', homeMapMode ? 'true' : 'false'); }
+    if (u) { u.textContent = homeMapStale ? 'Refresh to map •' : 'Refresh to map'; u.classList.toggle('on', homeMapMode); u.setAttribute('aria-pressed', homeMapMode ? 'true' : 'false'); }
   }
 
   function bentoHoursToday(p){
@@ -2427,7 +2429,7 @@
     var box=$('bento-detail'); if(!box) return;
     if(!p){ box.innerHTML='<p class="empty-state">Nothing matches — loosen a filter.</p>'; if($('bento-count'))$('bento-count').textContent=''; return; }
     var idx=homeRows.indexOf(p);
-    if($('bento-count')) $('bento-count').textContent=idx>=0?('#'+(idx+1)+' of '+homeRows.length):'';
+    if($('bento-count')) $('bento-count').textContent=idx>=0?('#'+homeNum(p,idx)+' of '+homeRows.length):'';
     var status=hhNow(p)?'<span class="bento-status hh">Happy hour now</span>':(hoursOpenStatus(p)==='open'?'<span class="bento-status">Open now</span>':(hoursOpenStatus(p)==='closed'?'<span class="bento-status closed">Closed</span>':''));
     var meta=[cuisineLabel(p),canonicalNeighborhood(p.neighborhood),p._walk?p._walk+' min walk':'',bentoHoursToday(p)].filter(Boolean).join(' · ');
     box.innerHTML=status+'<h2>'+escapeHtml(p.name)+'</h2><p class="bento-meta">'+escapeHtml(meta)+'</p>'+
@@ -2555,8 +2557,12 @@
     selNames = selNames.concat(Object.keys(quickLabels).filter(function(k){return homeQuick[k];}).map(function(k){return quickLabels[k];}));
     if ($('home-sub')) $('home-sub').textContent = (searchMode === 'all' ? 'Search all places' : (searchMode === 'map' ? "On map" + (selNames.concat(hoodNames).length ? ' · ' + selNames.concat(hoodNames).join(' · ') : '') : (selNames.concat(hoodNames).join(' · ') || 'All places'))) + ' · ' + list.length;
     if ($('home-filters-summary')) $('home-filters-summary').textContent = (selNames.concat(hoodNames).join(' · ') || 'All places') + ' · ' + list.length;
+    var mapBase = sortByMapDistance(list.filter(onHomeMap));
+    /* v75: numbers from base order (refreshed map set renumbers 1..N; pin press does not) */
+    homeNumByKey = {};
+    ((homeMapMode && searchMode !== 'all') ? mapBase : list).forEach(function(p,i){ homeNumByKey[personalKey(p)] = i + 1; });
     homeListAll = moveHomeTop(list);
-    homeMapList = moveHomeTop(sortByMapDistance(list.filter(onHomeMap)));
+    homeMapList = moveHomeTop(mapBase);
     list = (homeMapMode && searchMode !== 'all') ? homeMapList : homeListAll;
     syncHomeSlideBtns();
     buildHomeHoods();
@@ -2931,7 +2937,7 @@
         homeScrollMap._lastSearchBounds = key;
         var ms = $('home-search-map');
         if (ms && ms.value.trim()) { homeSliderIdx = 0; renderHomeList(); return; }
-        /* v73: panning does not relist — Update to map does */
+        /* panning does not relist — Refresh to map does; stale dot shows */
         homeMapStale = true; syncHomeSlideBtns();
       });
       attachMeButton(homeScrollMap).addEventListener('click', function (e) {
@@ -2949,8 +2955,8 @@
       if (!hasCoords(p)) return;
       var sel = personalKey(p) === homeSelectedKey;
       var cls = 'bento-pin' + (sel ? ' is-selected' : '') + (hhNow(p) ? ' hh' : (hoursOpenStatus(p) === 'closed' ? ' closed' : ''));
-      var marker = L.marker([p.lat, p.lng], { icon: L.divIcon({ className: '', html: '<div class="' + cls + '" style="width:22px;height:22px">' + (i + 1) + '</div>', iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: sel ? 1000 : 0 });
-      marker.on('click', function () { selectHomePlace(p, { top: true }); }); /* pin click: top row, highlighted, renumbered */
+      var marker = L.marker([p.lat, p.lng], { icon: L.divIcon({ className: '', html: '<div class="' + cls + '" style="width:22px;height:22px">' + homeNum(p, i) + '</div>', iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: sel ? 1000 : 0 });
+      marker.on('click', function () { selectHomePlace(p, { top: true }); }); /* pin click: top row, highlighted, number unchanged */
       homeScrollLayer.addLayer(marker);
     });
     if (!homeScrollFramed) {

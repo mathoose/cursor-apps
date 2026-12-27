@@ -408,12 +408,12 @@ button { cursor: pointer; }
   font-weight: 600;
 }
 
-.key-block { margin-top: 16px; }
+.key-block { margin-top: 8px; }
 
 .key-block h3 {
-  margin: 0 2px 8px;
+  margin: 0 2px 4px;
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -422,21 +422,28 @@ button { cursor: pointer; }
 .key-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 4px;
 }
 
 .key-chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 3px;
   max-width: 100%;
-  min-height: 36px;
-  padding: 0 12px 0 10px;
+  min-height: 24px;
+  padding: 0 6px 0 5px;
   border: 1px solid var(--line);
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--card);
-  font-size: 0.875rem;
+  font-size: 0.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   font-weight: 600;
+}
+
+.key-chip .stamp-icon {
+  width: 13px;
+  height: 13px;
 }
 
 .key-chip .label {
@@ -610,8 +617,8 @@ body.stamp-year-view #viewYear .jump-btn { margin: 0 auto 8px; }
 
 body.stamp-year-view #viewYear .key-block {
   flex: none;
-  max-height: 7.75rem;
-  margin: 0 0 6px;
+  max-height: 5.25rem;
+  margin: 0 0 4px;
   overflow: auto;
 }
 
@@ -891,9 +898,9 @@ dialog.sheet-dialog.tall { max-height: 94dvh; }
 .field > label,
 .field-label {
   display: block;
-  margin: 0 2px 8px;
+  margin: 0 2px 4px;
   color: var(--muted);
-  font-size: 0.6875rem;
+  font-size: 0.625rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;

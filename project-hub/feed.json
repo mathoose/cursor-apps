@@ -3,6 +3,32 @@
  "entries": [
   {
    "date": "2026-12-27",
+   "title": "Coffee & Drinks v75 — pin press keeps number, Refresh to map",
+   "project": "coffee-drinks-map",
+   "tags": [
+    "app",
+    "coffee-drinks-map"
+   ],
+   "status": "v75",
+   "summary": "Pin press moves row to top highlighted keeping its number; Refresh to map relists viewport places renumbered.",
+   "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+   "icon": "coffee-drinks-map/app-icon.png"
+  },
+  {
+   "date": "2026-12-27",
+   "title": "Stamp Book v4: tighter key, less empty space between characters",
+   "project": "stamp-book",
+   "tags": [
+    "app",
+    "stamp-book"
+   ],
+   "status": "v4",
+   "summary": "Key chips squeezed: smaller glyph, label and count, tighter gaps and padding, square corners — the year key takes fewer rows and leaves more room for the grid.",
+   "link": "https://mathoose.github.io/cursor-apps/stamp-book/",
+   "icon": "stamp-book/app-icon.png"
+  },
+  {
+   "date": "2026-12-27",
    "title": "Steps v35: percent callout box padding so % is not cut off",
    "project": "step-target",
    "tags": [
@@ -23,29 +49,29 @@
     "habit-journal"
    ],
    "status": "v187",
-   "summary": "Weight/Sleep score/Sleep length (number/time): unlogged or stored-0 days are nothing \u2014 5/15/30-day averages, window stats, tile/spark avg and Compare line use logged days only (line gaps). Saving an empty number/time pad clears the day instead of storing 0. Counters (Squats/Steps) keep empty = 0 over every calendar day in MA and averages.",
+   "summary": "Weight/Sleep score/Sleep length (number/time): unlogged or stored-0 days are nothing — 5/15/30-day averages, window stats, tile/spark avg and Compare line use logged days only (line gaps). Saving an empty number/time pad clears the day instead of storing 0. Counters (Squats/Steps) keep empty = 0 over every calendar day in MA and averages.",
    "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
    "icon": "habit-journal/app-icon.png"
   },
   {
-    "date": "2026-12-27",
-    "title": "Remove Live Printers and Tracker Viewer",
-    "project": "hive",
-    "tags": [
-      "app",
-      "hive",
-      "hive-report"
-    ],
-    "status": "report",
-    "summary": "Removed Live Printers and Tracker Viewer from the launcher. Moved the drawer builder files into Mathoose Modeler and stripped printer jog and online queue control. Needs you: nothing. Footer: Launcher v100 · Dec 27, 2026 · Mathoose Modeler v20 · Dec 27, 2026 · 3d print hub v81 · Dec 27, 2026 · Project Hub v15 · Dec 27, 2026. PR #552.",
-    "link": "https://mathoose.github.io/cursor-apps/hive/",
-    "icon": "svg:hive",
-    "kind": "hive-report",
-    "changed": "Removed Live Printers and Tracker Viewer from the launcher. Moved the drawer builder files into Mathoose Modeler and stripped printer jog and online queue control.",
-    "needsYou": "",
-    "footer": "Launcher v100 · Dec 27, 2026 · Mathoose Modeler v20 · Dec 27, 2026 · 3d print hub v81 · Dec 27, 2026 · Project Hub v15 · Dec 27, 2026",
-    "pr": 552,
-    "noteIds": []
+   "date": "2026-12-27",
+   "title": "Remove Live Printers and Tracker Viewer",
+   "project": "hive",
+   "tags": [
+    "app",
+    "hive",
+    "hive-report"
+   ],
+   "status": "report",
+   "summary": "Removed Live Printers and Tracker Viewer from the launcher. Moved the drawer builder files into Mathoose Modeler and stripped printer jog and online queue control. Needs you: nothing. Footer: Launcher v100 · Dec 27, 2026 · Mathoose Modeler v20 · Dec 27, 2026 · 3d print hub v81 · Dec 27, 2026 · Project Hub v15 · Dec 27, 2026. PR #552.",
+   "link": "https://mathoose.github.io/cursor-apps/hive/",
+   "icon": "svg:hive",
+   "kind": "hive-report",
+   "changed": "Removed Live Printers and Tracker Viewer from the launcher. Moved the drawer builder files into Mathoose Modeler and stripped printer jog and online queue control.",
+   "needsYou": "",
+   "footer": "Launcher v100 · Dec 27, 2026 · Mathoose Modeler v20 · Dec 27, 2026 · 3d print hub v81 · Dec 27, 2026 · Project Hub v15 · Dec 27, 2026",
+   "pr": 552,
+   "noteIds": []
   },
   {
    "date": "2026-12-26",
