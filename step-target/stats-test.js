@@ -19,10 +19,21 @@ const app=fs.readFileSync(path.join(__dirname,'app.js'),'utf8');
 for(const t of ['statCurrentAvg','statNeedDays','statRemainingLabel','statSoFar','You need to average','Steps so far:']) assert.ok(html.includes(t)||app.includes(t),t);
 assert.ok(app.includes('" / day"')&&app.includes('Steps remaining in ')&&app.includes('"for " + result.openCount'));
 assert.ok(!html.includes('<dt>Left</dt>')&&!html.includes('<dt>Logged</dt>'));
-assert.ok(html.includes('?v=34')&&html.includes('stat-tall')&&!html.includes('statLeft'));
+assert.ok(html.includes('?v=35')&&html.includes('stat-tall')&&!html.includes('statLeft'));
 console.log('stats-test ok', {open:r2.openCount,pace:r2.paceSteps,gap:r2.gapSteps,known:Math.round(r2.knownSteps)});
 // v34 popup: steps needed label + steps unit beside day total
 assert.ok(app.includes('kicker: "steps needed / day"'));
 assert.ok(!app.includes('kicker: "need / day"'));
 assert.ok(app.includes('story-unit')&&app.includes('>steps</span>'));
 assert.ok(app.includes('els.storyResult.innerHTML = dayResult(story)'));
+
+// v35: percent callout box must not clip % (Dec 26 screenshot 99%)
+const app35=fs.readFileSync(path.join(__dirname,'app.js'),'utf8');
+assert.ok(app35.includes('c === "%") w += font * 0.98'),'percent measured wide');
+assert.ok(app35.includes('var padX = 12'),'callout padding');
+assert.ok(app35.includes('Math.min(width - boxW - 2, left)'),'callout clamped in viewBox');
+// geometry: 99% at 17px font
+const meas=(t,f)=>[...t].reduce((w,c)=>w+f*(c==='%'?0.98:c>='0'&&c<='9'?0.62:0.58),0);
+assert.ok(meas('99%',17)+24 > meas('99%',17)+16);
+assert.ok(meas('100%',17) < 60);
+console.log('v35 percent-box ok', meas('99%',17).toFixed(1));

@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-27",
+   "title": "Steps v35: percent callout box padding so % is not cut off",
+   "project": "step-target",
+   "tags": [
+    "app",
+    "step-target"
+   ],
+   "status": "v35",
+   "summary": "Day popup speedometer percent box (e.g. 99% on Dec 26, 32,541 steps) measured wider with more padding and clamped inside the gauge viewBox so the % sign no longer clips.",
+   "link": "https://mathoose.github.io/cursor-apps/step-target/",
+   "icon": "step-target/app-icon.png"
+  },
+  {
+   "date": "2026-12-27",
    "title": "Habit Journal v187: measurement empty = nothing, counter empty = 0 in averages",
    "project": "habit-journal",
    "tags": [

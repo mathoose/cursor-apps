@@ -625,7 +625,8 @@
         var c = text.charAt(i);
         if (c.charCodeAt(0) > 0x2000) w += font * 0.55;
         else if (c === " ") w += font * 0.34;
-        else if (c === "," || c === "." || c === "%") w += font * 0.42;
+        else if (c === "%") w += font * 0.98;
+        else if (c === "," || c === ".") w += font * 0.42;
         else if (c >= "0" && c <= "9") w += font * 0.62;
         else w += font * 0.58;
       }
@@ -634,7 +635,7 @@
     function callout(x, y, anchor, lines, size, withTrophy) {
       var font = size || 15;
       var gap = Math.round(font * 0.95);
-      var padX = 8;
+      var padX = 12;
       var padY = 5;
       var icon = withTrophy ? 26 : 0;
       var maxW = 0;
@@ -648,6 +649,7 @@
       if (top < minY) minY = top;
       if (top + boxH > maxY) maxY = top + boxH;
       var left = anchor === "end" ? x - boxW + padX : x - padX;
+      left = Math.max(2, Math.min(width - boxW - 2, left));
       var bubble = 4;
       parts.push('<rect x="' + left.toFixed(1) + '" y="' + top.toFixed(1) + '" width="' + boxW.toFixed(1) + '" height="' + boxH.toFixed(1) + '" rx="' + bubble.toFixed(1) + '" fill="rgba(255,255,255,0.2)" stroke="#fff" stroke-width="1.75"/>');
       if (withTrophy) {
