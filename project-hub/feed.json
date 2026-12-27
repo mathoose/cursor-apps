@@ -1,6 +1,26 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "entries": [
+  {
+    "date": "2026-12-27",
+    "title": "Remove Live Printers and Tracker Viewer",
+    "project": "hive",
+    "tags": [
+      "app",
+      "hive",
+      "hive-report"
+    ],
+    "status": "report",
+    "summary": "Removed Live Printers and Tracker Viewer from the launcher. Moved the drawer builder files into Mathoose Modeler and stripped printer jog and online queue control. Needs you: nothing. Footer: Launcher v100 · Dec 27, 2026 · Mathoose Modeler v20 · Dec 27, 2026 · 3d print hub v81 · Dec 27, 2026 · Project Hub v15 · Dec 27, 2026. PR #552.",
+    "link": "https://mathoose.github.io/cursor-apps/hive/",
+    "icon": "svg:hive",
+    "kind": "hive-report",
+    "changed": "Removed Live Printers and Tracker Viewer from the launcher. Moved the drawer builder files into Mathoose Modeler and stripped printer jog and online queue control.",
+    "needsYou": "",
+    "footer": "Launcher v100 · Dec 27, 2026 · Mathoose Modeler v20 · Dec 27, 2026 · 3d print hub v81 · Dec 27, 2026 · Project Hub v15 · Dec 27, 2026",
+    "pr": 552,
+    "noteIds": []
+  },
   {
    "date": "2026-12-26",
    "title": "Coffee & Drinks v74: map pin click moves place to top row, highlighted",
