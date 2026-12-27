@@ -154,9 +154,6 @@
    "3d-printing-library": {
     "storageKey": "3d-printing-library-v1"
    },
-   "printer-live": {
-    "storageKey": "printer-live-drawers-v1"
-   },
    "style-lab": {
     "storageKey": "style-lab-v1"
    },
@@ -400,12 +397,6 @@
    "storageKey": "3d-printing-library-v1"
   },
   {
-   "id": "printer-live",
-   "name": "Live Printers",
-   "subtitle": "P1P & U1, live",
-   "storageKey": "printer-live-drawers-v1"
-  },
-  {
    "id": "draft-board",
    "name": "Draft Board",
    "subtitle": "ADP + draft settings",
@@ -421,11 +412,6 @@
    "id": "dynasty-board",
    "name": "Dynasty Board",
    "subtitle": "SF ranks \u00b7 5 sources"
-  },
-  {
-   "id": "mobile-viewer",
-   "name": "Tracker Viewer",
-   "subtitle": "Read-only tank exports"
   },
   {
    "id": "stride-flow",

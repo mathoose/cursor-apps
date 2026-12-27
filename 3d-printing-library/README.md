@@ -1,6 +1,6 @@
 # 3d print hub
 
-**Adding or updating a project (any bot): read [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md).** It covers this hub and the printer hub's Ready tab.
+**Adding or updating a project (any bot): read [HOW-TO-UPDATE.md](HOW-TO-UPDATE.md).** It covers this hub.
 
 Phone home screen for designers and downloads. The home tab is a live feed (newest first). Reminders are test prints that were asked for and never marked printed, skipped, or snoozed.
 

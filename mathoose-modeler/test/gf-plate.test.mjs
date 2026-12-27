@@ -43,8 +43,10 @@ assert.equal(off.bins[0].x, 1);
 assert.ok(off.bins[0].y + 41.5 <= 255);
 
 const grow = L.tryUpdatePlateBin(two.bins, one.bin.id, { grid_x: 2 }, "P1P");
-assert.equal(grow.ok, false);
-assert.match(grow.error, /overlap/);
+assert.equal(grow.ok, true, grow.error);
+assert.equal(grow.rotated, true);
+assert.equal(grow.bin.grid_x, 1);
+assert.equal(grow.bin.grid_y, 2);
 
 const taller = L.tryUpdatePlateBin(two.bins, two.bin.id, { height_mm: 63, divY: 2 }, "U1");
 assert.equal(taller.ok, true, taller.error);

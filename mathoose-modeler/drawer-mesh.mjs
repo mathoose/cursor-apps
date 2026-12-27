@@ -705,7 +705,7 @@ export function build3mf(objects) {
   });
   var model = '<?xml version="1.0" encoding="UTF-8"?>' +
     '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">' +
-    "<metadata name=\"Application\">Live Printers drawer</metadata>" +
+    "<metadata name=\"Application\">Mathoose Modeler drawer</metadata>" +
     "<resources>" + resources.join("") + "</resources><build>" + build.join("") + "</build></model>";
   var encoder = new TextEncoder();
   return zipStore([

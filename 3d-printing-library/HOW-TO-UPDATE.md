@@ -2,12 +2,11 @@
 
 Mattheus's rule (Dec 25, 2026): modeling, slicing, and printing bots do **not** update the 3D Printing Hub inline. They queue the project. `@Printer Hub` batches the queue three times a day.
 
-The two-stage preview rule stays. Draft design edits stay off the live hubs. The first go and every later design edit are Stage 1: write or update the `.stl` and the three fast unsliced CAD previews, then stop. Do not slice, do not render G-code grids, and do not treat a draft as a finished hub project. Stage 2 starts only after Mattheus approves the geometry and explicitly says to slice. Then slice once and render the fast 2-panel preview. The 21-panel sliced contact sheets stay off by default and are opt-in on the final render. There are two hubs. A locked, sliced project belongs on both, and `@Printer Hub` puts it there in the next batch.
+The two-stage preview rule stays. Draft design edits stay off the live hubs. The first go and every later design edit are Stage 1: write or update the `.stl` and the three fast unsliced CAD previews, then stop. Do not slice, do not render G-code grids, and do not treat a draft as a finished hub project. Stage 2 starts only after Mattheus approves the geometry and explicitly says to slice. Then slice once and render the fast 2-panel preview. The 21-panel sliced contact sheets stay off by default and are opt-in on the final render. A locked, sliced project belongs on the 3d print hub, and `@Printer Hub` puts it there in the next batch.
 
 | Hub | Live page | Shows | Data lives in |
 |---|---|---|---|
 | 3d print hub | https://mathoose.github.io/cursor-apps/3d-printing-library/ | every project: pictures, stats, files, links | `3d-printing-library/catalog.js` (projects), `review.json` (tests and pieces) |
-| Printer hub, Ready tab | https://mathoose.github.io/cursor-apps/printer-live/ | print-ready plates (fast 2-panel preview; 21-panel grids only when asked) | Supabase `print_catalog` (project ezdurvqypjrnwvnrcjor) |
 
 ## Who does what
 
@@ -92,7 +91,9 @@ Do this only in the Printer Hub batch, and only for a project that is locked and
 
 Test prints and review items (a piece or a test someone should print and report on) are in `review.json` instead. That file is data-only and goes straight to `main` with the commit message `hub data: <id> <what changed>` (see `README.md` > Review requests). Modeling, slicing, and printing bots do not push `review.json` during those runs; `@Printer Hub` applies those updates in the batch.
 
-## 2. Printer hub, Ready tab (Supabase print_catalog)
+## 2. Ready plates (Supabase print_catalog)
+
+The Live Printers page is gone. Ready-plate rows still live in Supabase `print_catalog` for the Printer Hub batch.
 
 `@Printer Hub` runs this in the scheduled batch. It needs a sliced `.gcode` or `.gcode.3mf` on the box. It stays on the box; only PNG/JPEG images are uploaded. Everything is in `/workspace/printer-hub-feed/` (full reference: `/workspace/printer-hub-feed/README.md`, v2 and v3 sections). The ingest token is in `/workspace/printer-hub-feed/.env` (mode 600): never print it and never put it in chat or git.
 

@@ -1,5 +1,5 @@
 /* Gridfinity shop + custom bin math. No network, no DOM.
-   Params match the live bin-queue function (see APP_SPEC). */
+   Params describe a custom Gridfinity bin for the drawer builder. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
