@@ -23,6 +23,208 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
     {
+      "id": "p1p-nonplanar-test-holder-v1",
+      "title": "Swatch Tile Case 10-slot v2",
+      "blurb": "Original two-piece snap-closed case for ten 46 x 46 x 5.6 mm v4 swatch tiles, 2 x 5 layout, joined by two 50 mm lengths of 1.75 mm filament. Closed size 241.9 x 114.25 x 9.6 mm. Pockets 46.30 x 46.30 mm, 0.15 mm clearance per side, with corner reliefs for remnants of the corner-mounted ZAA clips. Sliced for the Bambu Lab P1P in red PLA as two plates, base and lid: 0.20 mm layers, 3 walls, 15% crosshatch, no supports, no brim. Base 1h 24m 30s, 56.52 g; lid 1h 16m 41s, 60.23 g; together 2h 41m 11s, 116.75 g. Not uploaded to a printer or started. This sliced v2 supersedes the unsliced v1 draft of the same case.",
+      "added": "2026-12-27T22:30:00-05:00",
+      "updated": "2026-12-27T22:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/p1p-nonplanar-test-holder-v1/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1OxSKP4tlYODUGwLrRvUsY7_iu8iyAAuZ"
+      },
+      "files": [
+        {
+          "label": "Case base v2 (STL)",
+          "kind": "stl",
+          "href": "prints/p1p-nonplanar-test-holder-v1/swatch_tile_case_10slot_v2.stl"
+        },
+        {
+          "label": "Case lid v2 (STL)",
+          "kind": "stl",
+          "href": "prints/p1p-nonplanar-test-holder-v1/swatch_tile_case_10slot_v2_lid.stl"
+        },
+        {
+          "label": "Case base v2 on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1lCzdO6GKiFvvLzD7fxkZq8kzwj76GKpq/view?usp=drivesdk"
+        },
+        {
+          "label": "Case lid v2 on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1Qe9-yR8MEdE3JG3XCfU-fqt73J9MMwbe/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder (10-slot swatch case)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1OxSKP4tlYODUGwLrRvUsY7_iu8iyAAuZ"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/p1p-nonplanar-test-holder-v1/loaded-isometric.jpg",
+          "alt": "Unsliced CAD of the loaded 10-slot swatch tile case v2",
+          "caption": "Loaded isometric - unsliced CAD",
+          "w": 1600,
+          "h": 1067
+        },
+        {
+          "src": "prints/p1p-nonplanar-test-holder-v1/empty-case-3views.jpg",
+          "alt": "Empty base of the 10-slot swatch tile case v2, three views and sections",
+          "caption": "Empty base - views and sections",
+          "w": 1600,
+          "h": 1200
+        },
+        {
+          "src": "prints/p1p-nonplanar-test-holder-v1/dimension-blueprint.jpg",
+          "alt": "Dimension blueprint of the 10-slot swatch tile case v2",
+          "caption": "Dimension blueprint",
+          "w": 1600,
+          "h": 1200
+        },
+        {
+          "src": "prints/p1p-nonplanar-test-holder-v1/hinged-lid-underside.jpg",
+          "alt": "Hinged lid and underside of the 10-slot swatch tile case v2",
+          "caption": "Hinged lid and underside",
+          "w": 1600,
+          "h": 1200
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm",
+        "material": "PLA red",
+        "walls": "3 walls",
+        "infill": "15% crosshatch",
+        "supports": "None (no brim)",
+        "plates": [
+          {
+            "name": "Plate 1 - base (sliced, not uploaded)",
+            "parts": "1x case base",
+            "time": "1h 24m 30s",
+            "total": "56.52 g",
+            "filaments": [
+              {
+                "name": "PLA red",
+                "grams": "56.52 g"
+              }
+            ]
+          },
+          {
+            "name": "Plate 2 - lid (sliced, not uploaded)",
+            "parts": "1x case lid",
+            "time": "1h 16m 41s",
+            "total": "60.23 g",
+            "filaments": [
+              {
+                "name": "PLA red",
+                "grams": "60.23 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "2h 41m 11s",
+        "totalWeight": "116.75 g",
+        "note": "Two verified P1P plates. Not uploaded to the printer or started."
+      }
+    },
+    {
+      "id": "gridfinity-2x2-50mm",
+      "title": "Gridfinity 2x2 50mm Bin",
+      "blurb": "Original Gridfinity 2x2 bin, 83.5 x 83.5 x 50.0 mm, 1.2 mm walls, stacking lip, no magnets, no dividers, standard solid 4-foot base. Sliced at 0.20 mm layers, 2 walls, 8% lightning, no supports, no brim. Uploaded, not started: Snapmaker U1 T2 white PLA, 1h 30m 28s, 47.73 g; Bambu Lab P1P red PLA, 1h 2m 31s, 37.24 g. Later comparison models (efficient hollow floor, and a footless body with two diagonal frame feet) and a hollow-floor timing benchmark were estimates only and did not replace this uploaded bin.",
+      "added": "2026-12-27T22:30:00-05:00",
+      "updated": "2026-12-27T22:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/gridfinity-2x2-50mm/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1UZYVlGtYKdGDXXmUwj_GEJ_q8GshRoch"
+      },
+      "files": [
+        {
+          "label": "Gridfinity 2x2 50 mm bin (STL)",
+          "kind": "stl",
+          "href": "prints/gridfinity-2x2-50mm/Gridfinity_2x2_50mm.stl"
+        },
+        {
+          "label": "Gridfinity 2x2 50 mm bin on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1ri_kgKYJRqOjKfeTvNLt9mzwy5-jbvKz/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1UZYVlGtYKdGDXXmUwj_GEJ_q8GshRoch"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridfinity-2x2-50mm/cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the Gridfinity 2x2 50 mm bin, 83.5 x 83.5 x 50.0 mm",
+          "caption": "CAD isometric - 83.5 x 83.5 x 50.0 mm",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridfinity-2x2-50mm/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD sheet and cutaway of the Gridfinity 2x2 50 mm bin",
+          "caption": "3-angle CAD sheet and cutaway",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/gridfinity-2x2-50mm/blueprint.jpg",
+          "alt": "Blueprint of the Gridfinity 2x2 50 mm bin with dimensions",
+          "caption": "Blueprint - dimensions",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/gridfinity-2x2-50mm/cad-preview-iso.jpg",
+          "alt": "Unsliced CAD isometric preview of the Gridfinity 2x2 50 mm bin",
+          "caption": "Unsliced CAD preview",
+          "w": 900,
+          "h": 900
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1 and Bambu Lab P1P",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "8% lightning",
+        "supports": "None (no brim)",
+        "plates": [
+          {
+            "name": "U1 T2 white PLA (uploaded, not started)",
+            "parts": "1x Gridfinity 2x2 bin, 83.5 x 83.5 x 50 mm",
+            "time": "1h 30m 28s",
+            "total": "47.73 g",
+            "filaments": [
+              {
+                "name": "PLA white (T2)",
+                "grams": "47.73 g"
+              }
+            ]
+          },
+          {
+            "name": "P1P red PLA (uploaded, not started)",
+            "parts": "1x Gridfinity 2x2 bin, 83.5 x 83.5 x 50 mm",
+            "time": "1h 2m 31s",
+            "total": "37.24 g",
+            "filaments": [
+              {
+                "name": "PLA red",
+                "grams": "37.24 g"
+              }
+            ]
+          }
+        ],
+        "note": "Uploaded to the U1 and the P1P. Not started; waiting as requested."
+      }
+    },
+    {
       "id": "bathroom-mirror-cabinet-gridshelf",
       "title": "Bathroom Mirror Cabinet GridShelf",
       "blurb": "GridShelf shelving for the bathroom mirror cabinet (18.75 in / 476.25 mm interior width), reusing already-printed kitchen GridShelf legs. Four plates have been printed so far. The 6 mm starter plate is the bottom-right deck, 238.125 x 95.25 x 8 mm with a 6 mm grid, which mounts on 4 reused kitchen legs: 2h 18m 34s, 55.20 g PLA, started 7:30 AM ET and finished 9:52 AM ET on Dec 27, 2026. The Column 3 Tier 1 deck is the 8.0 mm thick version (20% thinner than the 10 mm deck), 146.05 x 95.25 mm, 15 x 9 grid of 6 mm cells, with 3 extra 6 x 6 mm leg sockets and exterior-only brim tabs, reusing 4 x 76.2 mm kitchen legs: 1h 27m 44s, 33.58 g PLA, started 10:38 AM ET and finished 12:08 PM ET. Both of those P1P plates: 0.20 mm layers, 2 walls, 0% infill, no supports, textured PEI 55 C. The fuller Snapmaker U1 plate in T2 white then printed the 7 mm bottom-left deck (238.125 x 95.25 x 6.4 mm) with 4 low legs, one 6.4 mm Tier 2 deck half, 4 stacking legs and the flat joining key: 11 parts, 4h 52m 49s, 115.68 g PLA, 47 layers, 60 C bed. It started at 12:35 PM ET and finished at 5:19 PM ET on Dec 27, 2026. The final Bambu Lab P1P plate printed the other 6.4 mm Column 2 Tier 2 deck half plus 4 tall legs (2 mirrored) with 4.8 mm top pegs: 5 parts, 2h 39m 4s, 76.59 g PLA, 47 layers, textured PEI 55 C. It started at 1:21 PM ET and finished at 4:04 PM ET on Dec 27, 2026. Those two later plates are 0.20 mm layers, 2 walls, 0% infill, no supports, with exterior-only brim tabs. Earlier comparison slices that were not the plates that printed are not listed here.",

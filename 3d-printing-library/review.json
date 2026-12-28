@@ -835,8 +835,8 @@
       "kind": "test",
       "fromBot": "Chief of Staff",
       "requestedAt": "2026-12-26T11:53:59-05:00",
-      "latestRequest": "Approved v4 six-tile non-planar test sliced for the P1P, not uploaded or started yet. Compare the non-planar dome with the planar domes.",
-      "status": "not tested yet",
+      "latestRequest": "Five planar v4 tiles are printed. The non-planar v4 tile is still unprinted, and the latest ZAA 0.24 mm corner-clip pair is uploaded and not started.",
+      "status": "ready to test",
       "image": "review-images/p1p-nonplanar-test-v4.jpg",
       "exportUrl": "https://drive.google.com/file/d/11MPwxLIsCadWsTtrXIBQPXMikAqvVuFj/view?usp=drivesdk",
       "instructionsUrl": "",
@@ -851,7 +851,7 @@
         "url": "https://drive.google.com/drive/folders/1jxPNG1yPESKug0ks2-_4jg7SVfEP08Cc"
       },
       "adjusters": [],
-      "notes": "v4: six separate 46.0 x 46.0 x 5.6 mm tiles, base 3.6 mm plus a 2.0 mm dome (diameter 46 mm, edge to edge), labels engraved on the bottom. Sliced for Bambu Lab P1P 0.4, PLA Basic, no brim, 2 walls, 15% infill. Five planar tiles: 0.20 mm base to Z 3.6, dome layers at 0.24 / 0.20 / 0.16 / 0.12 / 0.08 mm; slicer estimates about 18.7-20.4 min and 6.3-6.6 g each. NON-PLANAR tile sliced in OrcaSlicer 2.5.4 with the AnteDfff5 Non-planar plugin, Curved tops, 3 shells; about 15.2 min, 4.45 g. Six .gcode.3mf files ready on the box, not uploaded or started. v4 supersedes v3 (sliced 8:59 AM ET). Note: the printer feed shows a job named p1p_tile_0.24mm ran on the P1P from 9:08 to 9:25 AM ET Dec 26; that name matches the v3 0.24 mm tile.",
+      "notes": "v4: six separate 46.0 x 46.0 x 5.6 mm tiles, base 3.6 mm plus a 2.0 mm dome (diameter 46 mm, edge to edge), labels engraved on the bottom. Printed: 0.24 mm planar tile on the P1P, finished 8:22 PM ET Dec 26, 2026. 0.20 mm planar tile on the P1P, started 8:11 PM ET and finished 8:32 PM ET Dec 27, 2026. 0.16 mm planar tile on the U1 T2 white, started 8:12 PM ET and finished 8:39 PM ET Dec 27, 2026. 0.08 mm planar tile on the P1P, started 8:56 PM ET and finished 9:17 PM ET Dec 27, 2026. 0.12 mm planar tile plus a replacement white bathroom bottom-left low leg on the U1 T2, started 8:56 PM ET and finished 9:34 PM ET Dec 27, 2026. Still remaining from the original six: the non-planar v4 tile, not started. Later ZAA v4 tiles add corner perforation tests and supersede the earlier two-clip, four-corner-arm, and 0.60 mm mouse-ear revisions. Latest ZAA design, sliced 10:20 PM ET Dec 27: five fine bridges per corner (back-left 1 dot, five 0.35 mm; back-right 2 dots, five 0.45 mm; front-right 3 dots, five 0.55 mm; front-left 4 dots, five 0.70 mm), 15 mm mouse ears centered on each corner, 0.30 mm gap along the edges, local 0.80 mm chamfer at each apex, no extra arms. ZAA 0.24 mm pair staged and uploaded, not started: P1P job 3e9108b5 (about 20m 35s, 6.68 g) and U1 T2 white job 932cd22a (about 18m 45s, 6.43 g). ZAA 0.20 mm pair is sliced on the box and was not staged (P1P about 21m 14s, 6.58 g; U1 about 19m 31s, 6.30 g). Earlier staged ZAA jobs 18f78d93, 5395a969, eb2a7cad, a162deaf, f105d32b and 4a394a3a were canceled. Drive folder already holds the six v4 tile STLs and the latest ZAA STLs. G-code files that were already in that Drive folder were left in place and were not added by this batch.",
       "referenceStandard": false
     },
     {
