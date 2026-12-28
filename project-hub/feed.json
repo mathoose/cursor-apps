@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-27",
+   "title": "Honeymoon Directory v16: Dec 27 sync, prices rechecked, collection unchanged",
+   "project": "honeymoon-directory",
+   "tags": [
+    "app",
+    "honeymoon-directory"
+   ],
+   "status": "v16",
+   "summary": "48-hour sync: Instagram honeymoon 2027 collection unchanged at 124 reels (125 cards, 121 reels linked); Expedia/Airbnb prices rechecked Dec 27, 2026 with no material change — cheapest all-free-cancellation combo $588.27 (LX Rossio $133.91 + Palácio de Sintra $104.40 + Alfama River View $349.96 before taxes); Browns/Villas/Studio/Graça still unavailable; nothing booked.",
+   "link": "https://mathoose.github.io/cursor-apps/honeymoon-directory/",
+   "icon": "honeymoon-directory/app-icon.svg"
+  },
+  {
+   "date": "2026-12-27",
    "title": "Coffee & Drinks v75 — pin press keeps number, Refresh to map",
    "project": "coffee-drinks-map",
    "tags": [
