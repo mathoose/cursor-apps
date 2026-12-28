@@ -56,6 +56,7 @@
       "name": "Spool Core",
       "image": "review-images/spool-core-v40.jpg",
       "order": [
+        "spool-core-v41",
         "spool-core-v40",
         "ridge-test",
         "spool-screw-test-v3"
@@ -352,6 +353,57 @@
       "referenceStandard": false
     },
     {
+      "id": "spool-core-v41",
+      "title": "Spool Core v4.1 (thinner walls)",
+      "project": "Spool Core",
+      "fromBot": "Printer Hub",
+      "requestedAt": "2026-12-28T17:26:59-05:00",
+      "latestRequest": "Thinner 1.6 mm walls with the same ridges and screw fit; printed on the P1P at 0.28 mm with a perforated brim.",
+      "status": "in progress",
+      "image": "prints/spool-core-v41/thumb.jpg",
+      "exportUrl": "https://drive.google.com/file/d/1ncDfAByN_kM-LyhIUxxTsjowtMN001ka/view?usp=drivesdk",
+      "instructionsUrl": "",
+      "files": [
+        {
+          "label": "Full plate",
+          "url": "https://drive.google.com/file/d/1ncDfAByN_kM-LyhIUxxTsjowtMN001ka/view?usp=drivesdk",
+          "stl": "https://drive.google.com/file/d/1ncDfAByN_kM-LyhIUxxTsjowtMN001ka/view?usp=drivesdk"
+        },
+        {
+          "label": "Lid",
+          "url": "https://drive.google.com/file/d/1PjMfY2e0immOY0eZaTBHUa9JxmN9C8VR/view?usp=drivesdk",
+          "stl": "https://drive.google.com/file/d/1PjMfY2e0immOY0eZaTBHUa9JxmN9C8VR/view?usp=drivesdk"
+        },
+        {
+          "label": "Top screw",
+          "url": "https://drive.google.com/file/d/1rdEO15fbRD05UKfPoJwBMIq_ZXFfLMWr/view?usp=drivesdk",
+          "stl": "https://drive.google.com/file/d/1rdEO15fbRD05UKfPoJwBMIq_ZXFfLMWr/view?usp=drivesdk"
+        },
+        {
+          "label": "Bottom",
+          "url": "https://drive.google.com/file/d/1PqAfM7zn5EYBf5iC4tf2PfVpD9OSYoUd/view?usp=drivesdk",
+          "stl": "https://drive.google.com/file/d/1PqAfM7zn5EYBf5iC4tf2PfVpD9OSYoUd/view?usp=drivesdk"
+        },
+        {
+          "label": "Connector",
+          "url": "https://drive.google.com/file/d/1TipRlNDx0Rz8p1yCG6h2DSi_p_xePDBL/view?usp=drivesdk",
+          "stl": "https://drive.google.com/file/d/1TipRlNDx0Rz8p1yCG6h2DSi_p_xePDBL/view?usp=drivesdk"
+        }
+      ],
+      "projectFolder": {
+        "label": "Spool Core Container",
+        "url": "https://drive.google.com/drive/folders/1zx9ZdDt2SV-d5xpO9v31GWsNCaYCW4TI"
+      },
+      "adjusters": [
+        {
+          "label": "Spool Core designer (latest, Drive)",
+          "url": "https://drive.google.com/file/d/1IieA1mIJYhEfTUmNiWX9uO_hazWcyZY9/view"
+        }
+      ],
+      "notes": "Full 4-part v4.1 plate printed on the P1P from 1:32 to 3:12 PM ET Dec 28, 2026 (0.28 mm, 4 classic walls, 15% crosshatch, 3 mm perforated brim with 0.50 mm gap and 24 tapered bridges per part; 1h 35m 30s, 58.83 g). Plug wall 1.6, neck wall 1.6 with 45-degree transition, bottom floor 1.6, lid top 1.8, lid wall 2.0 mm. 116 ridges at 0.6 mm, 12 mm plugs, 0.10 mm per-face clearance unchanged. Awaiting Mattheus's fit report. STLs in https://drive.google.com/drive/folders/12FzHo1wHeWxN-MHHIvQo_EX-LQ3BfOFA",
+      "referenceStandard": false
+    },
+    {
       "id": "spool-core-v40",
       "title": "Spool Core v4.0 (lid, top screw, bottom, connector)",
       "project": "Spool Core",
@@ -413,7 +465,7 @@
           "url": "https://drive.google.com/file/d/1IieA1mIJYhEfTUmNiWX9uO_hazWcyZY9/view"
         }
       ],
-      "notes": "Rebuilt from the v3.9 settings with a new v4.0 generator. All four pieces (lid, top screw, bottom, connector) plus a full plate, each with STL, P1P .gcode.3mf and U1 .gcode. Screw: 4.0 mm pitch, 30° flanks, 4.0 mm neck = one pitch = one turn (v3.8 was 12 mm, 3 turns). Checked on the real geometry in 15° steps: no overlap over the full 360°, and the threads let go 335° off the stop ring (0.93 turn), so it closes in under one turn. Clearance back to 0.10 mm per face on both lid and top (v3.9 used 0.15); the one-turn neck needed no extra slack. Ridge bite 0.60 mm on every plug (bottom and connector were 0.50), tip Ø 83.20 in the 82 mm core; connector ridge roots now bury 0.54 mm into the stop ring. Bottom label BASE 82 caps raised from 4.0 to 5.2 mm so the thinnest stroke is 0.96 mm (was about 0.74); lid label LID is 0.96 mm. Top screw and connector have open bores and no bed label, as in v3.8/v3.9. Sizes (mm): lid 88.7 × 88.7 × 7.2, top 88.4 × 88.4 × 18.0, bottom 89.0 × 89.0 × 14.4, connector 88.4 × 88.4 × 26.0, plate 185.7 × 185.9. Steepest downward face: lid 60°, top 70°, bottom 55°, connector 70°. No face over 75°, no islands, zero support in P1P and U1 slices; the only bridge-flagged layers are the 55° sloped letter roofs in the label pockets. Files are in Drive folder Spool Core v4.0 (https://drive.google.com/drive/folders/1pbUXAQldb5ZxwPHQt_Un6xkuIOsa5Z6l), inside Spool Core Container; images are in its Previews subfolder. Latest designer replaced in Print Hub root. Overhang map: https://drive.google.com/file/d/10DvKvyJWmyn4H1pvXqSDEBnYb8IwmawM/view?usp=drive_link&filename=spoolcore_v4.0_overhang_map.png . He slices these himself.",
+      "notes": "Rebuilt from the v3.9 settings with a new v4.0 generator. All four pieces (lid, top screw, bottom, connector) plus a full plate, each with STL, P1P .gcode.3mf and U1 .gcode. Screw: 4.0 mm pitch, 30° flanks, 4.0 mm neck = one pitch = one turn (v3.8 was 12 mm, 3 turns). Checked on the real geometry in 15° steps: no overlap over the full 360°, and the threads let go 335° off the stop ring (0.93 turn), so it closes in under one turn. Clearance back to 0.10 mm per face on both lid and top (v3.9 used 0.15); the one-turn neck needed no extra slack. Ridge bite 0.60 mm on every plug (bottom and connector were 0.50), tip Ø 83.20 in the 82 mm core; connector ridge roots now bury 0.54 mm into the stop ring. Bottom label BASE 82 caps raised from 4.0 to 5.2 mm so the thinnest stroke is 0.96 mm (was about 0.74); lid label LID is 0.96 mm. Top screw and connector have open bores and no bed label, as in v3.8/v3.9. Sizes (mm): lid 88.7 × 88.7 × 7.2, top 88.4 × 88.4 × 18.0, bottom 89.0 × 89.0 × 14.4, connector 88.4 × 88.4 × 26.0, plate 185.7 × 185.9. Steepest downward face: lid 60°, top 70°, bottom 55°, connector 70°. No face over 75°, no islands, zero support in P1P and U1 slices; the only bridge-flagged layers are the 55° sloped letter roofs in the label pockets. Files are in Drive folder Spool Core v4.0 (https://drive.google.com/drive/folders/1pbUXAQldb5ZxwPHQt_Un6xkuIOsa5Z6l), inside Spool Core Container; images are in its Previews subfolder. Latest designer replaced in Print Hub root. Overhang map: https://drive.google.com/file/d/10DvKvyJWmyn4H1pvXqSDEBnYb8IwmawM/view?usp=drive_link&filename=spoolcore_v4.0_overhang_map.png . He slices these himself. Update Dec 28, 2026 1:33 PM ET: the v4.0 P1P slicer profile on the box was changed to 0.28 mm layers, 2 classic walls and a 3 mm perforated brim (full plate 1h 51m 44s, 69.07 g). v4.0 CAD and STLs are unchanged. The linked P1P Drive files are still the original 0.2 mm slices.",
       "referenceStandard": false
     },
     {
