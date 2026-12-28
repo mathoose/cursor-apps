@@ -3,7 +3,7 @@ const fs=require("fs"),path=require("path");const d=JSON.parse(fs.readFileSync(p
 const app=fs.readFileSync(path.join(__dirname,"app.js"),"utf8");
 const css=fs.readFileSync(path.join(__dirname,"styles.css"),"utf8");
 const html=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");
-c("v18 build/cache tags",html.includes("guest-books-v18")&&html.includes("app.js?v=18")&&html.includes("styles.css?v=18"));
+c("v22 build/cache tags",html.includes("guest-books-v22")&&html.includes("app.js?v=22")&&html.includes("styles.css?v=22"));
 c("compact cover 30x45",css.includes(".book-collapsed .cover,.book-collapsed .cover-fallback{width:30px;height:45px}"));
 c("row chips square-ish, no round bubbles",css.includes(".row-actions a,.row-actions .fav")&&!/\.row-actions[^{]*\{[^}]*999px/.test(css));
 c("green/red/grey chip states",css.includes("avail-yes")&&css.includes("#137333")&&css.includes("avail-no")&&css.includes("#b3261e")&&css.includes("avail-unknown"));
@@ -104,8 +104,8 @@ if(f)process.exit(1);console.log("v14 checks passed");
 
 // v15 verified bubbles + Spotify + Audiobook not available + My library redesign
 const hasAudio=b=>!!((b.libby&&b.libby.audiobook)||(b.hoopla&&b.hoopla.audiobook)||(b.spotify&&b.spotify.url));
-c("counts libby49 hoopla39 spotify21 (v18 weekly refresh)",d.books.filter(b=>b.libby&&b.libby.audiobook).length===49&&d.books.filter(b=>b.hoopla&&b.hoopla.audiobook).length===39&&d.books.filter(b=>b.spotify&&b.spotify.url).length===21);
-c("main 57 not-available 24",d.books.filter(hasAudio).length===58&&d.books.filter(b=>!hasAudio(b)).length===25);
+c("counts libby50 hoopla40 spotify21 (v22 weekly refresh)",d.books.filter(b=>b.libby&&b.libby.audiobook).length===50&&d.books.filter(b=>b.hoopla&&b.hoopla.audiobook).length===40&&d.books.filter(b=>b.spotify&&b.spotify.url).length===21);
+c("main 59 not-available 25",d.books.filter(hasAudio).length===59&&d.books.filter(b=>!hasAudio(b)).length===25);
 c("spotify urls verified shape",d.books.filter(b=>b.spotify).every(b=>/^https:\/\/open\.spotify\.com\/(album|show)\//.test(b.spotify.url)));
 c("after nations hoopla rescued",d.books.find(b=>b.id==="after-nations").hoopla.audiobook==="19055054");
 c("bubbles only verified",app.includes("if (libby.audiobook)")&&app.includes("function spotifyLink")&&app.includes('if (!id) return "";'));

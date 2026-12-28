@@ -424,7 +424,7 @@ def main():
     for p in plan:
         b, s = p["book"], p["spot"]
         print("%s  %-14s %-34s %s  [libby %s | hoopla %s]" % (p["kind"].upper(), SHOWS[s["show"]], b["title"][:34], s["date"],
-              (b["libby"] or {}).get("audiobook", "-"), (b["hoopla"] or {}).get("audiobook", "-")))
+              (b.get("libby") or {}).get("audiobook", "-"), (b.get("hoopla") or {}).get("audiobook", "-")))
     for p in review:
         print("REVIEW (author match, not applied)  %s  %s - %s  %s" % (SHOWS[p["spot"]["show"]], p["book"]["title"], p["book"]["author"], p["spot"]["date"]))
     if a.verbose:
