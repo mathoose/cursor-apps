@@ -1,10 +1,10 @@
 {
-  "checked": "2026-12-26T21:10:00-05:00",
+  "checked": "2026-12-27T21:05:00-05:00",
   "weeklyLimit": {
-    "usedPct": 17.2,
+    "usedPct": 26.6,
     "resetsAt": "2027-01-01T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 20–Dec 27)",
+  "period": "last 7 days (Dec 21–Dec 28)",
   "routineSharePct": 12,
   "chatSharePct": 88,
   "routines": [
@@ -49,8 +49,8 @@
       "bot": "Chief of Staff",
       "runsPerWeek": null,
       "status": "active",
-      "sharePct": 4,
-      "shareLabel": "4%",
+      "sharePct": 3,
+      "shareLabel": "3%",
       "what": "When a printer finishes, marks it done on the hub and stages the next backlog print"
     },
     {
@@ -112,8 +112,8 @@
       "bot": "Chief of Staff",
       "runsPerWeek": 7,
       "status": "active",
-      "sharePct": null,
-      "shareLabel": "<1%",
+      "sharePct": 1,
+      "shareLabel": "1%",
       "what": "Refreshes Libby/Hoopla ongoing books and waitlist numbers in Guest Books"
     },
     {
@@ -139,47 +139,47 @@
       "bot": "Printer Hub",
       "runsPerWeek": 21,
       "status": "active",
-      "sharePct": 3,
-      "shareLabel": "3%",
+      "sharePct": 6,
+      "shareLabel": "6%",
       "what": "Batches pending 3D printing hub updates into one PR three times a day (12 PM, 5 PM and 10 PM ET)"
     }
   ],
   "chatByBot": [
     {
       "bot": "Chief of Staff",
-      "shareLabel": "32%"
+      "shareLabel": "22%"
+    },
+    {
+      "bot": "Grid Modeler",
+      "shareLabel": "19%"
     },
     {
       "bot": "Process Optimizer",
+      "shareLabel": "17%"
+    },
+    {
+      "bot": "Printer Control",
       "shareLabel": "12%"
     },
     {
       "bot": "Modeler #1",
-      "shareLabel": "11%"
-    },
-    {
-      "bot": "Printer Control",
-      "shareLabel": "10%"
-    },
-    {
-      "bot": "Grid Modeler",
-      "shareLabel": "8%"
-    },
-    {
-      "bot": "Modeler #2",
       "shareLabel": "7%"
     },
     {
-      "bot": "Animator",
-      "shareLabel": "4%"
+      "bot": "3d researcher",
+      "shareLabel": "5%"
     },
     {
       "bot": "Recap Bot - Daily",
       "shareLabel": "3%"
     },
     {
-      "bot": "3d researcher",
-      "shareLabel": "3%"
+      "bot": "Modeler #2",
+      "shareLabel": "1%"
+    },
+    {
+      "bot": "Safety Bot",
+      "shareLabel": "1%"
     },
     {
       "bot": "Taste - Designer",
