@@ -3,6 +3,19 @@
  "entries": [
   {
    "date": "2026-12-27",
+   "title": "Habit Journal v188 — Daily overflow cue, today-hide stays today",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v188",
+   "summary": "Daily strip shows a '› N more' button when tiles sit past the right edge (Drinks yesterday / Sleep score at 4 squares across), tap scrolls them in, '‹ back' returns; hiding a Daily item is today-only and no longer removes it from Tomorrow/Yesterday; changing day resets the strip to its start.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "habit-journal/app-icon.svg"
+  },
+  {
+   "date": "2026-12-27",
    "title": "Honeymoon Directory v16: Dec 27 sync, prices rechecked, collection unchanged",
    "project": "honeymoon-directory",
    "tags": [

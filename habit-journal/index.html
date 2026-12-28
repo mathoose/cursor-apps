@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v187 -->
+  <!-- build: habit-journal-v188 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4202,6 +4202,12 @@ body.layout-modern .day-snapshot-panel{background:var(--card);color:#f4f5f8}
 /* v124 Daily caret, Bento one-row bar, editable donut/last7, narrow last7 */
 #panelToday .today-hide-btn.today-hide-yesno,#panelBento .today-hide-btn.today-hide-yesno{top:2px;right:2px}
 .daily-collapse-btn{font-size:.65rem;font-weight:900;padding:1px 5px!important;min-height:18px;line-height:1;border-radius:3px!important}
+/* v188: Daily overflow cue — tiles past the right edge (e.g. Drinks
+   yesterday / Sleep score at 4 squares across) get a visible count
+   button in the head row; tap scrolls them into view. Never overlays
+   tiles, squares stay identical size, strip still side-scrolls. */
+.daily-more-btn{margin-left:auto;font-size:.625rem;font-weight:900;padding:1px 7px!important;min-height:18px;line-height:1;border-radius:3px!important;background:#ffd34d!important;color:#111827!important;border:0;white-space:nowrap;cursor:pointer}
+.daily-more-btn[hidden]{display:none!important}
 .bento-bar{flex-wrap:nowrap!important}
 .bento-bar .bento-chip{flex:0 1 auto;min-width:0;padding:3px 5px!important;font-size:.58rem;white-space:nowrap}
 .bento-bar [data-bento-arrange]{margin-left:auto}
@@ -4954,7 +4960,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v187 · Dec 27, 2026";
+  let habitJournalVersionText = "v188 · Dec 27, 2026";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -6179,8 +6185,10 @@ main{padding-bottom:110px!important}
     return todayViewOffset === 0;
   }
 
+  let dailyStripScrollReset = false; // v188
   function shiftTodayViewDate(delta) {
     todayViewOffset += delta;
+    dailyStripScrollReset = true; // v188: new day starts at strip start
     render();
   }
 
@@ -6486,9 +6494,10 @@ main{padding-bottom:110px!important}
         if (h.hidden || !isDailyTaggedHabit(h)) return false;
         if (isDayExcluded(h, parts.y, parts.m, parts.d)) return false;
         // v144: dismissed (hidden) daily habits stay in the row but move
-        // to the BACK, so unhidden daily habits are seen first. Only on
-        // the actual today view; other days keep them out.
-        if (isTodayDismissed(h.id) && !isViewingActualToday()) return false;
+        // to the BACK, so unhidden daily habits are seen first.
+        // v188: hiding is TODAY-only — it must not leak into Tomorrow /
+        // Yesterday, where the habit (e.g. Drinks yesterday, Sleep
+        // score) still exists and shows normally.
         return true;
       });
     if (!isViewingActualToday()) return rows.sort(baseSort).map(function (x) { return x.h; });
@@ -10143,6 +10152,42 @@ main{padding-bottom:110px!important}
   function renderTodayLike() {
     if (activeTab === "bento") renderBento(); else renderToday();
   }
+  // v188: count Daily tiles past the strip's right edge and show a
+  // "› N more" cue in the head; at the end it becomes "‹ back".
+  function bindDailyStripMore(root) {
+    root.querySelectorAll(".daily-strip").forEach(function (strip) {
+      const btn = strip.querySelector("[data-daily-more]");
+      const scroller = strip.querySelector(".daily-strip-scroll");
+      if (!btn || !scroller) { if (btn) btn.hidden = true; return; }
+      const update = function () {
+        const sr = scroller.getBoundingClientRect();
+        let more = 0;
+        scroller.querySelectorAll(".daily-strip-tile").forEach(function (tile) {
+          if (tile.getBoundingClientRect().left >= sr.right - 4) more++;
+        });
+        if (more > 0) {
+          btn.hidden = false;
+          btn.textContent = "› " + more + " more";
+          btn.setAttribute("aria-label", "Show " + more + " more daily items");
+        } else if (scroller.scrollLeft > 4) {
+          btn.hidden = false;
+          btn.textContent = "‹ back";
+          btn.setAttribute("aria-label", "Back to first daily items");
+        } else btn.hidden = true;
+      };
+      btn.onclick = function () {
+        const sr = scroller.getBoundingClientRect();
+        let more = 0;
+        scroller.querySelectorAll(".daily-strip-tile").forEach(function (tile) {
+          if (tile.getBoundingClientRect().left >= sr.right - 4) more++;
+        });
+        if (more > 0) scroller.scrollBy({ left: scroller.clientWidth * 0.85, behavior: "smooth" });
+        else scroller.scrollTo({ left: 0, behavior: "smooth" });
+      };
+      scroller.addEventListener("scroll", update, { passive: true });
+      requestAnimationFrame(update);
+    });
+  }
   function bindTodayPanel(root) {
     const hiddenSection = root.querySelector(".today-hidden-section");
     if (hiddenSection) {
@@ -10199,6 +10244,7 @@ main{padding-bottom:110px!important}
     root.querySelectorAll("[data-daily-collapse]").forEach(function (btn) {
       btn.onclick = function () { bento().dailyCollapsed = !bento().dailyCollapsed; save(); renderTodayLike(); };
     });
+    bindDailyStripMore(root); // v188
     root.querySelectorAll("[data-daily-strip-hidden]").forEach(function (btn) {
       btn.onclick = function () {
         dailyStripHiddenOpen = !dailyStripHiddenOpen;
@@ -10907,7 +10953,8 @@ main{padding-bottom:110px!important}
     html += '<div class="daily-strip-head"><button type="button" class="daily-collapse-btn" data-daily-collapse="1" aria-expanded="' +
       (!dailyCollapsed) + '" aria-label="' + (dailyCollapsed ? "Expand" : "Collapse") + ' daily row">' + (dailyCollapsed ? "▸" : "▾") +
       '</button><span class="daily-strip-chip">Daily</span>' +
-      '<span class="daily-strip-count">' + logged + "/" + stripTotal + " logged</span><span class=\"daily-strip-hint\">hold = N/A</span>";
+      '<span class="daily-strip-count">' + logged + "/" + stripTotal + " logged</span><span class=\"daily-strip-hint\">hold = N/A</span>" +
+      '<button type="button" class="daily-more-btn" data-daily-more="1" hidden aria-label="Show more daily items"></button>'; // v188 overflow cue
     // v144: no Hidden chip/tray — hidden daily items sit dimmed at the
     // back of the row itself, + brings one back to the front group.
     html += "</div>";
@@ -10943,7 +10990,7 @@ main{padding-bottom:110px!important}
   function capturePanelScroll(root) {
     if (scrollKeepSuppress || !root || !root.classList.contains("on")) return null;
     const strips = [];
-    root.querySelectorAll(".daily-strip-scroll").forEach(function (el) { strips.push(el.scrollLeft || 0); });
+    root.querySelectorAll(".daily-strip-scroll").forEach(function (el) { strips.push(dailyStripScrollReset ? 0 : (el.scrollLeft || 0)); }); // v188 day change = strip start
     return { x: window.scrollX || 0, y: window.scrollY || 0, strips: strips };
   }
   function restorePanelScroll(root, keep) {
@@ -10952,11 +10999,12 @@ main{padding-bottom:110px!important}
       if ((window.scrollY || 0) !== keep.y || (window.scrollX || 0) !== keep.x)
         window.scrollTo(keep.x, keep.y);
       if (root) root.querySelectorAll(".daily-strip-scroll").forEach(function (el, i) {
-        if (keep.strips[i]) el.scrollLeft = keep.strips[i];
+        el.scrollLeft = keep.strips[i] || 0;
       });
     };
     apply();
     requestAnimationFrame(apply);
+    dailyStripScrollReset = false; // v188: consumed by this render
   }
   function renderToday() {
     pruneTodayDismissed();
@@ -12753,6 +12801,7 @@ main{padding-bottom:110px!important}
     };
   }
   function bindBentoPanel(root) {
+    bindDailyStripMore(root); // v188
     // v160: iOS hold on graph/readout/grid must not select text or call out.
     root.querySelectorAll(".bento-expand-panel,.bento-chart-wrap,.bento-tools,.bento-year,.bento-read").forEach(function (el) {
       if (el.dataset && el.dataset.noSelectGuard) return;
@@ -17405,7 +17454,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js?v=187" defer></script>
+  <script src="../apps-backup.js?v=188" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>
