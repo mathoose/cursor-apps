@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-26T07:00:08-05:00",
+  "checked": "2026-12-28T07:08:28-05:00",
   "accounts": [
     {
       "source": "libby",
@@ -49,9 +49,9 @@
       "title": "The Jakarta Method",
       "author": "Vincent Bevins",
       "libbyId": "5284337",
-      "position": 13,
-      "waitWeeks": 4,
-      "waitLabel": "~4 wk",
+      "position": 9,
+      "waitWeeks": 3,
+      "waitLabel": "~3 wk",
       "placed": "2026-12-04"
     },
     {
@@ -62,7 +62,7 @@
       "title": "Gouged",
       "author": "Lindsay Owens",
       "libbyId": "12845016",
-      "position": 24,
+      "position": 23,
       "waitWeeks": 10,
       "waitLabel": "~10 wk",
       "placed": "2026-12-03"
@@ -75,9 +75,9 @@
       "title": "End Times Fascism",
       "author": "Naomi Klein",
       "libbyId": "12771010",
-      "position": 112,
-      "waitWeeks": 15,
-      "waitLabel": "~15 wk",
+      "position": 107,
+      "waitWeeks": 14,
+      "waitLabel": "~14 wk",
       "placed": "2026-12-13"
     }
   ]
