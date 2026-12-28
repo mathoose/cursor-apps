@@ -39,6 +39,24 @@ URL:https://comcastcentercampus.com/holidays/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:chilly-mini-golf-20261230@mathoose-local-events
+DTSTAMP:20261230T120000Z
+DTSTART;TZID=America/New_York:20261230T100000
+DTEND;TZID=America/New_York:20261230T210000
+SUMMARY:Chilly Philly Mini Golf
+LOCATION:Franklin Square\, 200 N 6th Street\, Philadelphia\, PA 19106
+DESCRIPTION:An 18-hole outdoor mini-golf course at Franklin Square\, lit fo
+ r the holidays with seasonal music and winter figures.\nPrice: $12–$15\n
+ Historic Philadelphia lists children at $12 and adults at $15. Access Card
+ s are not valid for this holiday course. Nov 19–Jan 3 the course is open
+  daily 10:00 AM–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is cl
+ osed Dec 25 and Jan 1.\nTickets: Walk in\nWebsite: https://historicphilade
+ lphia.org/events/chilly-philly-mini-golf/\nSource: https://historicphilade
+ lphia.org/events/chilly-philly-mini-golf/
+URL:https://historicphiladelphia.org/events/chilly-philly-mini-golf/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:comcast-spectacular-20261230@mathoose-local-events
 DTSTAMP:20261230T120000Z
 DTSTART;TZID=America/New_York:20261230T100000
@@ -56,24 +74,6 @@ DESCRIPTION:A free 15-minute holiday film on the lobby video wall\, with si
   https://comcastcentercampus.com/holidays/\nSource: https://comcastcenterc
  ampus.com/holidays/
 URL:https://comcastcentercampus.com/holidays/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:chilly-mini-golf-20261230@mathoose-local-events
-DTSTAMP:20261230T120000Z
-DTSTART;TZID=America/New_York:20261230T100000
-DTEND;TZID=America/New_York:20261230T210000
-SUMMARY:Chilly Philly Mini Golf
-LOCATION:Franklin Square\, 200 N 6th Street\, Philadelphia\, PA 19106
-DESCRIPTION:An 18-hole outdoor mini-golf course at Franklin Square\, lit fo
- r the holidays with seasonal music and winter figures.\nPrice: $12–$15\n
- Historic Philadelphia lists children at $12 and adults at $15. Access Card
- s are not valid for this holiday course. Nov 19–Jan 3 the course is open
-  daily 10:00 AM–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is cl
- osed Dec 25 and Jan 1.\nTickets: Walk in\nWebsite: https://historicphilade
- lphia.org/events/chilly-philly-mini-golf/\nSource: https://historicphilade
- lphia.org/events/chilly-philly-mini-golf/
-URL:https://historicphiladelphia.org/events/chilly-philly-mini-golf/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -103,6 +103,24 @@ URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:made-in-phila-20261230@mathoose-local-events
+DTSTAMP:20261230T120000Z
+DTSTART;TZID=America/New_York:20261230T120000
+DTEND;TZID=America/New_York:20261230T200000
+SUMMARY:Made in Philadelphia Holiday Market
+LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
+DESCRIPTION:Local makers on the west side of City Hall. Pair it with the ri
+ nk and the Wintergarden lights on the lawn.\nPrice: Free\nFree to browse. 
+ Made in Philadelphia lists noon–8 PM Sunday–Thursday and noon–9 PM F
+ riday–Saturday\, Nov 13 through Jan 1. Christmas Eve is noon–5 PM\, an
+ d the market is closed Christmas Day. Visit Philadelphia lists the Winterg
+ arden lights on the Greenfield Lawn next to the rink through Mar 28.\nTick
+ ets: Walk in\nWebsite: https://www.madeinphila.com/\nSource: https://www.m
+ adeinphila.com/
+URL:https://www.madeinphila.com/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:nutcracker-noon-20261230@mathoose-local-events
 DTSTAMP:20261230T120000Z
 DTSTART;TZID=America/New_York:20261230T120000
@@ -120,24 +138,6 @@ DESCRIPTION:Philadelphia Ballet’s Nutcracker at the Academy of Music\, pr
  son/george-balanchines-the-nutcracker/
 URL:https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutc
  racker/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:made-in-phila-20261230@mathoose-local-events
-DTSTAMP:20261230T120000Z
-DTSTART;TZID=America/New_York:20261230T120000
-DTEND;TZID=America/New_York:20261230T200000
-SUMMARY:Made in Philadelphia Holiday Market
-LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
-DESCRIPTION:Local makers on the west side of City Hall. Pair it with the ri
- nk and the Wintergarden lights on the lawn.\nPrice: Free\nFree to browse. 
- Made in Philadelphia lists noon–8 PM Sunday–Thursday and noon–9 PM F
- riday–Saturday\, Nov 13 through Jan 1. Christmas Eve is noon–5 PM\, an
- d the market is closed Christmas Day. Visit Philadelphia lists the Winterg
- arden lights on the Greenfield Lawn next to the rink through Mar 28.\nTick
- ets: Walk in\nWebsite: https://www.madeinphila.com/\nSource: https://www.m
- adeinphila.com/
-URL:https://www.madeinphila.com/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -182,6 +182,24 @@ URL:https://www.walnutstreettheatre.org/season/calendar.php
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:hijinx-20261230@mathoose-local-events
+DTSTAMP:20261230T120000Z
+DTSTART;TZID=America/New_York:20261230T160000
+DTEND;TZID=America/New_York:20261230T230000
+SUMMARY:HiJinx Festival
+LOCATION:Pennsylvania Convention Center\, 1101 Arch Street\, Philadelphia\,
+  PA 19107
+DESCRIPTION:A two-night indoor bass and dubstep festival at the Pennsylvani
+ a Convention Center.\nPrice: Tickets required\nThe organizer lists Dec 30
+ –31\, 2026\, at the Pennsylvania Convention Center\, doors at 4:00 PM\, 
+ and 18+ to enter. The page does not post an end time or a dollar price. Th
+ e 11:00 PM end is a stand-in for the calendar file.\nTickets: https://hiji
+ nxfest.com/general-info/\nWebsite: https://hijinxfest.com/general-info/\nS
+ ource: https://hijinxfest.com/general-info/
+URL:https://hijinxfest.com/general-info/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:boathouse-lights-20261230@mathoose-local-events
 DTSTAMP:20261230T120000Z
 DTSTART;TZID=America/New_York:20261230T164500
@@ -219,26 +237,6 @@ URL:https://historicphiladelphia.org/events/electrical-spectacle/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:nutcracker-5pm-20261230@mathoose-local-events
-DTSTAMP:20261230T120000Z
-DTSTART;TZID=America/New_York:20261230T170000
-DTEND;TZID=America/New_York:20261230T190800
-SUMMARY:George Balanchine’s The Nutcracker
-LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
-DESCRIPTION:Philadelphia Ballet’s Nutcracker at the Academy of Music\, pr
- esented by Rothman Orthopaedics. Mice\, toy soldiers\, and Tchaikovsky’s
-  score.\nPrice: Tickets required\nPhiladelphia Ballet lists the run time a
- s about 2 hours and 8 minutes\, including one 20-minute intermission\, whi
- ch is the end time used here. The page does not list a dollar price.\nTick
- ets: https://philadelphiaballet.org/26-27-season/george-balanchines-the-nu
- tcracker/\nWebsite: https://philadelphiaballet.org/26-27-season/george-bal
- anchines-the-nutcracker/\nSource: https://philadelphiaballet.org/26-27-sea
- son/george-balanchines-the-nutcracker/
-URL:https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutc
- racker/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:miracle-13th-20261230@mathoose-local-events
 DTSTAMP:20261230T120000Z
 DTSTART;TZID=America/New_York:20261230T170000
@@ -259,6 +257,26 @@ DESCRIPTION:The resident light display on the 1600 block of South 13th\, in
  on-nov-28/
 URL:https://6abc.com/post/residents-flip-switch-kick-off-classic-south-phil
  adelphia-light-display/20099384/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:nutcracker-5pm-20261230@mathoose-local-events
+DTSTAMP:20261230T120000Z
+DTSTART;TZID=America/New_York:20261230T170000
+DTEND;TZID=America/New_York:20261230T190800
+SUMMARY:George Balanchine’s The Nutcracker
+LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
+DESCRIPTION:Philadelphia Ballet’s Nutcracker at the Academy of Music\, pr
+ esented by Rothman Orthopaedics. Mice\, toy soldiers\, and Tchaikovsky’s
+  score.\nPrice: Tickets required\nPhiladelphia Ballet lists the run time a
+ s about 2 hours and 8 minutes\, including one 20-minute intermission\, whi
+ ch is the end time used here. The page does not list a dollar price.\nTick
+ ets: https://philadelphiaballet.org/26-27-season/george-balanchines-the-nu
+ tcracker/\nWebsite: https://philadelphiaballet.org/26-27-season/george-bal
+ anchines-the-nutcracker/\nSource: https://philadelphiaballet.org/26-27-sea
+ son/george-balanchines-the-nutcracker/
+URL:https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutc
+ racker/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

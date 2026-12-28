@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-28",
   "area": "Central Philadelphia walking circle: East Passyunk and South Philly north of the stadiums, the Delaware riverfront on the east, Fishtown, Northern Liberties, and the Temple edge on the north, and Fairmount plus University City on the west.",
   "notices": [
     {
@@ -11,1206 +11,10 @@
   ],
   "days": [
     {
-      "date": "2026-12-24",
-      "title": "Christmas Eve",
-      "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. Christmas Eve hours are shorter: Christmas Village and the Made in Philadelphia market close at 5:00 PM, the Rothman rink at 7:00 PM, RiverRink at 8:30 PM, Franklin Square lights and mini golf at 8:00 PM.",
-      "events": [
-        {
-          "id": "shrek-flight",
-          "title": "Shrek’s Festive Flight",
-          "tags": [
-            "free",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-24T09:00:00",
-          "end": "2026-12-24T20:00:00",
-          "hours": "9:00 AM – 8:00 PM",
-          "ticketsUrl": "https://www.theuniversalsphere.com/home",
-          "price": "Free",
-          "priceNote": "Comcast Center Campus lists this as a complimentary cinematic show at the Universal Sphere. Daily hours are 9:00 AM–8:00 PM. The last show is 15 minutes before closing. Sensory-friendly shows are offered multiple times a day. Reserve a complimentary ticket.",
-          "ticketsLabel": "Reserve a free ticket",
-          "venue": "Universal Sphere, Comcast Technology Center",
-          "address": "1800 Arch Street, Philadelphia, PA 19103",
-          "lat": 39.95498,
-          "lng": -75.1704,
-          "neighborhood": "Logan Square · Center City",
-          "website": "https://comcastcentercampus.com/holidays/",
-          "websiteLabel": "Campus holidays",
-          "source": "https://comcastcentercampus.com/holidays/",
-          "blurb": "A free Shrek film at the Universal Sphere, with a digital stop to decorate gingerbread at the North Pole Bakery."
-        },
-        {
-          "id": "comcast-spectacular",
-          "title": "Comcast Holiday Spectacular",
-          "tags": [
-            "free",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-24T10:00:00",
-          "end": "2026-12-24T20:00:00",
-          "hours": "10:00 AM – 8:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Comcast Center Campus lists this free 15-minute lobby show daily from Nov 26 through Jan 1, 10:00 AM–8:00 PM, with a show at the top of every hour. Sensory-friendly shows are daily at 2:30 PM. Audio description is in the Listen EVERYWHERE app. The page does not list a separate Christmas Eve or Christmas Day time for this show.",
-          "ticketsLabel": "Walk in",
-          "venue": "Comcast Center lobby",
-          "address": "1701 John F. Kennedy Boulevard, Philadelphia, PA 19103",
-          "lat": 39.95472,
-          "lng": -75.1685,
-          "neighborhood": "Logan Square · Center City",
-          "website": "https://comcastcentercampus.com/holidays/",
-          "websiteLabel": "Campus holidays",
-          "source": "https://comcastcentercampus.com/holidays/",
-          "blurb": "A free 15-minute holiday film on the lobby video wall, with sing-alongs, Philadelphia Ballet, and a sleigh ride around the world."
-        },
-        {
-          "id": "chilly-mini-golf",
-          "title": "Chilly Philly Mini Golf",
-          "tags": [
-            "holiday",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-24T10:00:00",
-          "end": "2026-12-24T20:00:00",
-          "hours": "10:00 AM – 8:00 PM",
-          "ticketsUrl": null,
-          "price": "$12–$15",
-          "priceNote": "Historic Philadelphia lists children at $12 and adults at $15. Access Cards are not valid for this holiday course. Historic Philadelphia lists holiday hours of 10:00 AM–9:00 PM, closing early at 8:00 PM today. The course is closed Dec 25 and Jan 1.",
-          "ticketsLabel": "Walk in",
-          "venue": "Franklin Square",
-          "address": "200 N 6th Street, Philadelphia, PA 19106",
-          "lat": 39.95569,
-          "lng": -75.15014,
-          "neighborhood": "Franklin Square · Old City",
-          "website": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
-          "websiteLabel": "Mini golf hours",
-          "source": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
-          "blurb": "An 18-hole outdoor mini-golf course at Franklin Square, lit for the holidays with seasonal music and winter figures."
-        },
-        {
-          "id": "rothman-rink",
-          "title": "Rothman Orthopaedics Ice Rink",
-          "tags": [
-            "holiday",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-24T11:30:00",
-          "end": "2026-12-24T19:00:00",
-          "hours": "11:30 AM – 7:00 PM",
-          "ticketsUrl": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "price": "$8–$10",
-          "priceNote": "Admission is $8 for age 10 and under and $10 for age 11 and older. Skate rental is $11. Sessions last 90 minutes; book ahead. A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skating aids are $10 per hour for children 10 and under, based on availability. Christmas Eve hours posted on the rink page are 11:30 AM–7:00 PM. The Thursday college-night discount is not valid on Christmas Eve.",
-          "ticketsLabel": "Reserve a session",
-          "venue": "Dilworth Park",
-          "address": "1 S 15th Street, Philadelphia, PA 19102",
-          "lat": 39.95317,
-          "lng": -75.16468,
-          "neighborhood": "Dilworth Park · Center City",
-          "website": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "websiteLabel": "Rink hours and tickets",
-          "source": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "blurb": "Outdoor skating on the west side of City Hall. Sessions are timed."
-        },
-        {
-          "id": "christmas-village",
-          "title": "Christmas Village",
-          "tags": [
-            "holiday",
-            "market",
-            "free",
-            "family"
-          ],
-          "start": "2026-12-24T12:00:00",
-          "end": "2026-12-24T17:00:00",
-          "hours": "12:00 PM – 5:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Free to walk in. Food, drinks, gifts, and rides are pay as you go. For 2026 the booths are counter service, not walk-in. Sun–Thu noon–8 PM, Fri–Sat noon–9 PM, through Dec 27. Closed Nov 23–25 and Christmas Day. Christmas Eve, Dec 24, is noon–5 PM.",
-          "ticketsLabel": "Walk in",
-          "venue": "Christmas Village at LOVE Park",
-          "address": "1500 Arch Street, Philadelphia, PA 19102",
-          "lat": 39.95456,
-          "lng": -75.16502,
-          "neighborhood": "LOVE Park · Center City",
-          "website": "https://www.philachristmas.com/about.html",
-          "websiteLabel": "Hours and dates",
-          "source": "https://www.philachristmas.com/about.html",
-          "blurb": "German-style holiday market at LOVE Park and City Hall, with the lighted Christmas Pyramid in the Oval."
-        },
-        {
-          "id": "nutcracker-noon",
-          "title": "George Balanchine’s The Nutcracker",
-          "tags": [
-            "dance",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-24T12:00:00",
-          "end": "2026-12-24T14:08:00",
-          "hours": "12:00 PM – 2:08 PM",
-          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "price": "Tickets required",
-          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
-          "ticketsLabel": "Tickets",
-          "venue": "Academy of Music",
-          "address": "240 S Broad Street, Philadelphia, PA 19102",
-          "lat": 39.94802,
-          "lng": -75.1652,
-          "neighborhood": "Avenue of the Arts · Center City",
-          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "websiteLabel": "Performance list",
-          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
-        },
-        {
-          "id": "made-in-phila",
-          "title": "Made in Philadelphia Holiday Market",
-          "tags": [
-            "holiday",
-            "market",
-            "free"
-          ],
-          "start": "2026-12-24T12:00:00",
-          "end": "2026-12-24T17:00:00",
-          "hours": "12:00 PM – 5:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Free to browse. Made in Philadelphia lists noon–8 PM Sunday–Thursday and noon–9 PM Friday–Saturday, Nov 13 through Jan 1. Christmas Eve is noon–5 PM, and the market is closed Christmas Day. Visit Philadelphia lists the Wintergarden lights on the Greenfield Lawn next to the rink through Mar 28.",
-          "ticketsLabel": "Walk in",
-          "venue": "Dilworth Park",
-          "address": "1 S 15th Street, Philadelphia, PA 19102",
-          "lat": 39.95317,
-          "lng": -75.16468,
-          "neighborhood": "Dilworth Park · Center City",
-          "website": "https://www.madeinphila.com/",
-          "websiteLabel": "Market page",
-          "source": "https://www.madeinphila.com/",
-          "blurb": "Local makers on the west side of City Hall. Pair it with the rink and the Wintergarden lights on the lawn."
-        },
-        {
-          "id": "riverrink",
-          "title": "RiverRink Winterfest",
-          "tags": [
-            "holiday",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-24T13:00:00",
-          "end": "2026-12-24T20:30:00",
-          "hours": "1:00 PM – 8:30 PM",
-          "ticketsUrl": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets",
-          "price": "Free to enter",
-          "priceNote": "Walking in is free. Skating is $5 and skate rental is $12. Reserve ahead. The waterfront says skating closes 30 minutes before the park closes. Independence Blue Cross cardholders and employees can get up to four skating admissions with a member card on site; skate rental is not included. Regular hours are Monday–Thursday 1:00 PM–11:00 PM, Friday 1:00 PM–1:00 AM, Saturday 11:00 AM–1:00 AM, and Sunday 11:00 AM–11:00 PM. Holiday week December 19–January 2 is 11:00 AM–1:00 AM, except the posted Christmas Eve, Christmas Day, and New Year’s Eve exceptions.",
-          "ticketsLabel": "Skating tickets",
-          "venue": "Independence Blue Cross RiverRink",
-          "address": "101 S Columbus Boulevard, Philadelphia, PA 19106",
-          "lat": 39.94788,
-          "lng": -75.1411,
-          "neighborhood": "Penn's Landing · Waterfront",
-          "website": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest",
-          "websiteLabel": "Winterfest",
-          "source": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/hours-of-operation",
-          "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
-        },
-        {
-          "id": "boathouse-lights",
-          "title": "Boathouse Row holiday lights",
-          "tags": [
-            "holiday",
-            "free",
-            "outdoors",
-            "family"
-          ],
-          "start": "2026-12-24T16:45:00",
-          "end": "2026-12-25T07:20:00",
-          "hours": "About 4:45 PM – about 7:20 AM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Fairmount Park Conservancy, with Philadelphia Parks and Recreation, says every lighting runs from sunset to sunrise, beginning around 4:45 PM and ending around 7:20 AM. Those are the clock times used here. Dec 18 through Dec 25 the row shows Christmas lights, red and green. No admission is listed.",
-          "ticketsLabel": "Walk by",
-          "venue": "Boathouse Row",
-          "address": "Boathouse Row, Philadelphia, PA",
-          "lat": 39.96941,
-          "lng": -75.18711,
-          "neighborhood": "Boathouse Row · Fairmount",
-          "website": "https://myphillypark.org/boathouse-row-lights-celebrate-the-winter-holidays/",
-          "websiteLabel": "Lighting schedule",
-          "source": "https://myphillypark.org/boathouse-row-lights-celebrate-the-winter-holidays/",
-          "blurb": "The boathouses on the Schuylkill change holiday colors each night, from sunset to sunrise."
-        },
-        {
-          "id": "franklin-lights",
-          "title": "Electrical Spectacle at Franklin Square",
-          "tags": [
-            "holiday",
-            "free",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-24T17:00:00",
-          "end": "2026-12-24T20:00:00",
-          "hours": "5:00 PM – 8:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "The light show is free, every 30 minutes from 5:00 PM until close. Historic Philadelphia lists it nightly from Nov 19 through Jan 3, 5:00–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is closed Dec 25 and Jan 1.",
-          "ticketsLabel": "Walk in",
-          "venue": "Franklin Square",
-          "address": "200 N 6th Street, Philadelphia, PA 19106",
-          "lat": 39.95569,
-          "lng": -75.15014,
-          "neighborhood": "Franklin Square · Old City",
-          "website": "https://historicphiladelphia.org/events/electrical-spectacle/",
-          "websiteLabel": "Light show",
-          "source": "https://historicphiladelphia.org/events/electrical-spectacle/",
-          "blurb": "Free PECO light show in the square, a short walk east of City Hall."
-        },
-        {
-          "id": "miracle-13th",
-          "title": "Miracle on South 13th Street",
-          "tags": [
-            "holiday",
-            "free",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-24T17:00:00",
-          "end": "2026-12-24T22:00:00",
-          "hours": "5:00 PM – 10:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "6abc reported the lights come on at 5:00 PM every night through New Year’s Day. Philadelphia Newsroom, citing the block’s Facebook page, gives hours of 5:00–10:00 PM Sunday–Thursday and 5:00–11:00 PM Friday–Saturday, from Nov 28 through Jan 1. The block asks visitors to use public transportation when they can, so the street does not get overcrowded.",
-          "ticketsLabel": "Walk in",
-          "venue": "Miracle on South 13th Street",
-          "address": "1600 block of S 13th Street, between Tasker and Morris, Philadelphia, PA",
-          "lat": 39.93016,
-          "lng": -75.16648,
-          "neighborhood": "Passyunk Square · South Philly",
-          "website": "https://6abc.com/post/residents-flip-switch-kick-off-classic-south-philadelphia-light-display/20099384/",
-          "websiteLabel": "6abc report",
-          "source": "https://philadelphianewsroom.com/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-on-nov-28/",
-          "blurb": "The resident light display on the 1600 block of South 13th, inside the South Philly end of the walk."
-        }
-      ]
-    },
-    {
-      "date": "2026-12-25",
-      "title": "Christmas Day",
-      "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. Christmas Village, the Made in Philadelphia market, Franklin Square lights, and Chilly Philly Mini Golf are closed today. Shrek’s Festive Flight is noon–5:00 PM. RiverRink is 1:00–8:30 PM. The Rothman rink is 1:30–11:00 PM.",
-      "events": [
-        {
-          "id": "comcast-spectacular",
-          "title": "Comcast Holiday Spectacular",
-          "tags": [
-            "free",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-25T10:00:00",
-          "end": "2026-12-25T20:00:00",
-          "hours": "10:00 AM – 8:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Comcast Center Campus lists this free 15-minute lobby show daily from Nov 26 through Jan 1, 10:00 AM–8:00 PM, with a show at the top of every hour. Sensory-friendly shows are daily at 2:30 PM. Audio description is in the Listen EVERYWHERE app. The page does not list a separate Christmas Eve or Christmas Day time for this show.",
-          "ticketsLabel": "Walk in",
-          "venue": "Comcast Center lobby",
-          "address": "1701 John F. Kennedy Boulevard, Philadelphia, PA 19103",
-          "lat": 39.95472,
-          "lng": -75.1685,
-          "neighborhood": "Logan Square · Center City",
-          "website": "https://comcastcentercampus.com/holidays/",
-          "websiteLabel": "Campus holidays",
-          "source": "https://comcastcentercampus.com/holidays/",
-          "blurb": "A free 15-minute holiday film on the lobby video wall, with sing-alongs, Philadelphia Ballet, and a sleigh ride around the world."
-        },
-        {
-          "id": "shrek-flight",
-          "title": "Shrek’s Festive Flight",
-          "tags": [
-            "free",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-25T12:00:00",
-          "end": "2026-12-25T17:00:00",
-          "hours": "12:00 PM – 5:00 PM",
-          "ticketsUrl": "https://www.theuniversalsphere.com/home",
-          "price": "Free",
-          "priceNote": "Comcast Center Campus lists this as a complimentary cinematic show at the Universal Sphere. Christmas Day hours are 12:00 PM–5:00 PM. Sensory-friendly shows are offered multiple times a day. Reserve a complimentary ticket.",
-          "ticketsLabel": "Reserve a free ticket",
-          "venue": "Universal Sphere, Comcast Technology Center",
-          "address": "1800 Arch Street, Philadelphia, PA 19103",
-          "lat": 39.95498,
-          "lng": -75.1704,
-          "neighborhood": "Logan Square · Center City",
-          "website": "https://comcastcentercampus.com/holidays/",
-          "websiteLabel": "Campus holidays",
-          "source": "https://comcastcentercampus.com/holidays/",
-          "blurb": "A free Shrek film at the Universal Sphere, with a digital stop to decorate gingerbread at the North Pole Bakery."
-        },
-        {
-          "id": "riverrink",
-          "title": "RiverRink Winterfest",
-          "tags": [
-            "holiday",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-25T13:00:00",
-          "end": "2026-12-25T20:30:00",
-          "hours": "1:00 PM – 8:30 PM",
-          "ticketsUrl": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets",
-          "price": "Free to enter",
-          "priceNote": "Walking in is free. Skating is $5 and skate rental is $12. Reserve ahead. The waterfront says skating closes 30 minutes before the park closes. Independence Blue Cross cardholders and employees can get up to four skating admissions with a member card on site; skate rental is not included. Regular hours are Monday–Thursday 1:00 PM–11:00 PM, Friday 1:00 PM–1:00 AM, Saturday 11:00 AM–1:00 AM, and Sunday 11:00 AM–11:00 PM. Holiday week December 19–January 2 is 11:00 AM–1:00 AM, except the posted Christmas Eve, Christmas Day, and New Year’s Eve exceptions.",
-          "ticketsLabel": "Skating tickets",
-          "venue": "Independence Blue Cross RiverRink",
-          "address": "101 S Columbus Boulevard, Philadelphia, PA 19106",
-          "lat": 39.94788,
-          "lng": -75.1411,
-          "neighborhood": "Penn's Landing · Waterfront",
-          "website": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest",
-          "websiteLabel": "Winterfest",
-          "source": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/hours-of-operation",
-          "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
-        },
-        {
-          "id": "rothman-rink",
-          "title": "Rothman Orthopaedics Ice Rink",
-          "tags": [
-            "holiday",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-25T13:30:00",
-          "end": "2026-12-25T23:00:00",
-          "hours": "1:30 PM – 11:00 PM",
-          "ticketsUrl": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "price": "$8–$10",
-          "priceNote": "Admission is $8 for age 10 and under and $10 for age 11 and older. Skate rental is $11. Sessions last 90 minutes; book ahead. A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skating aids are $10 per hour for children 10 and under, based on availability. Christmas Day hours posted on the rink page are 1:30 PM–11:00 PM.",
-          "ticketsLabel": "Reserve a session",
-          "venue": "Dilworth Park",
-          "address": "1 S 15th Street, Philadelphia, PA 19102",
-          "lat": 39.95317,
-          "lng": -75.16468,
-          "neighborhood": "Dilworth Park · Center City",
-          "website": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "websiteLabel": "Rink hours and tickets",
-          "source": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "blurb": "Outdoor skating on the west side of City Hall. Sessions are timed."
-        },
-        {
-          "id": "boathouse-lights",
-          "title": "Boathouse Row holiday lights",
-          "tags": [
-            "holiday",
-            "free",
-            "outdoors",
-            "family"
-          ],
-          "start": "2026-12-25T16:45:00",
-          "end": "2026-12-26T07:20:00",
-          "hours": "About 4:45 PM – about 7:20 AM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Fairmount Park Conservancy, with Philadelphia Parks and Recreation, says every lighting runs from sunset to sunrise, beginning around 4:45 PM and ending around 7:20 AM. Those are the clock times used here. Dec 18 through Dec 25 the row shows Christmas lights, red and green. No admission is listed.",
-          "ticketsLabel": "Walk by",
-          "venue": "Boathouse Row",
-          "address": "Boathouse Row, Philadelphia, PA",
-          "lat": 39.96941,
-          "lng": -75.18711,
-          "neighborhood": "Boathouse Row · Fairmount",
-          "website": "https://myphillypark.org/boathouse-row-lights-celebrate-the-winter-holidays/",
-          "websiteLabel": "Lighting schedule",
-          "source": "https://myphillypark.org/boathouse-row-lights-celebrate-the-winter-holidays/",
-          "blurb": "The boathouses on the Schuylkill change holiday colors each night, from sunset to sunrise."
-        },
-        {
-          "id": "miracle-13th",
-          "title": "Miracle on South 13th Street",
-          "tags": [
-            "holiday",
-            "free",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-25T17:00:00",
-          "end": "2026-12-25T23:00:00",
-          "hours": "5:00 PM – 11:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "6abc reported the lights come on at 5:00 PM every night through New Year’s Day. Philadelphia Newsroom, citing the block’s Facebook page, gives hours of 5:00–10:00 PM Sunday–Thursday and 5:00–11:00 PM Friday–Saturday, from Nov 28 through Jan 1. The block asks visitors to use public transportation when they can, so the street does not get overcrowded.",
-          "ticketsLabel": "Walk in",
-          "venue": "Miracle on South 13th Street",
-          "address": "1600 block of S 13th Street, between Tasker and Morris, Philadelphia, PA",
-          "lat": 39.93016,
-          "lng": -75.16648,
-          "neighborhood": "Passyunk Square · South Philly",
-          "website": "https://6abc.com/post/residents-flip-switch-kick-off-classic-south-philadelphia-light-display/20099384/",
-          "websiteLabel": "6abc report",
-          "source": "https://philadelphianewsroom.com/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-on-nov-28/",
-          "blurb": "The resident light display on the 1600 block of South 13th, inside the South Philly end of the walk."
-        }
-      ]
-    },
-    {
-      "date": "2026-12-26",
-      "title": "Home for the Holidays",
-      "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. Christmas Village reopens for its last weekend, noon–9:00 PM, with Home for the Holidays trivia and karaoke from 5:00–7:00 PM. RiverRink holiday-week hours are 11:00 AM–1:00 AM.",
-      "events": [
-        {
-          "id": "shrek-flight",
-          "title": "Shrek’s Festive Flight",
-          "tags": [
-            "free",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-26T09:00:00",
-          "end": "2026-12-26T20:00:00",
-          "hours": "9:00 AM – 8:00 PM",
-          "ticketsUrl": "https://www.theuniversalsphere.com/home",
-          "price": "Free",
-          "priceNote": "Comcast Center Campus lists this as a complimentary cinematic show at the Universal Sphere. Daily hours are 9:00 AM–8:00 PM. The last show is 15 minutes before closing. Sensory-friendly shows are offered multiple times a day. Reserve a complimentary ticket.",
-          "ticketsLabel": "Reserve a free ticket",
-          "venue": "Universal Sphere, Comcast Technology Center",
-          "address": "1800 Arch Street, Philadelphia, PA 19103",
-          "lat": 39.95498,
-          "lng": -75.1704,
-          "neighborhood": "Logan Square · Center City",
-          "website": "https://comcastcentercampus.com/holidays/",
-          "websiteLabel": "Campus holidays",
-          "source": "https://comcastcentercampus.com/holidays/",
-          "blurb": "A free Shrek film at the Universal Sphere, with a digital stop to decorate gingerbread at the North Pole Bakery."
-        },
-        {
-          "id": "comcast-spectacular",
-          "title": "Comcast Holiday Spectacular",
-          "tags": [
-            "free",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-26T10:00:00",
-          "end": "2026-12-26T20:00:00",
-          "hours": "10:00 AM – 8:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Comcast Center Campus lists this free 15-minute lobby show daily from Nov 26 through Jan 1, 10:00 AM–8:00 PM, with a show at the top of every hour. Sensory-friendly shows are daily at 2:30 PM. Audio description is in the Listen EVERYWHERE app. The page does not list a separate Christmas Eve or Christmas Day time for this show.",
-          "ticketsLabel": "Walk in",
-          "venue": "Comcast Center lobby",
-          "address": "1701 John F. Kennedy Boulevard, Philadelphia, PA 19103",
-          "lat": 39.95472,
-          "lng": -75.1685,
-          "neighborhood": "Logan Square · Center City",
-          "website": "https://comcastcentercampus.com/holidays/",
-          "websiteLabel": "Campus holidays",
-          "source": "https://comcastcentercampus.com/holidays/",
-          "blurb": "A free 15-minute holiday film on the lobby video wall, with sing-alongs, Philadelphia Ballet, and a sleigh ride around the world."
-        },
-        {
-          "id": "chilly-mini-golf",
-          "title": "Chilly Philly Mini Golf",
-          "tags": [
-            "holiday",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-26T10:00:00",
-          "end": "2026-12-26T21:00:00",
-          "hours": "10:00 AM – 9:00 PM",
-          "ticketsUrl": null,
-          "price": "$12–$15",
-          "priceNote": "Historic Philadelphia lists children at $12 and adults at $15. Access Cards are not valid for this holiday course. Nov 19–Jan 3 the course is open daily 10:00 AM–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is closed Dec 25 and Jan 1.",
-          "ticketsLabel": "Walk in",
-          "venue": "Franklin Square",
-          "address": "200 N 6th Street, Philadelphia, PA 19106",
-          "lat": 39.95569,
-          "lng": -75.15014,
-          "neighborhood": "Franklin Square · Old City",
-          "website": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
-          "websiteLabel": "Mini golf hours",
-          "source": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
-          "blurb": "An 18-hole outdoor mini-golf course at Franklin Square, lit for the holidays with seasonal music and winter figures."
-        },
-        {
-          "id": "riverrink",
-          "title": "RiverRink Winterfest",
-          "tags": [
-            "holiday",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-26T11:00:00",
-          "end": "2026-12-27T01:00:00",
-          "hours": "11:00 AM – 1:00 AM (after midnight)",
-          "ticketsUrl": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets",
-          "price": "Free to enter",
-          "priceNote": "Walking in is free. Skating is $5 and skate rental is $12. Reserve ahead. The waterfront says skating closes 30 minutes before the park closes. Independence Blue Cross cardholders and employees can get up to four skating admissions with a member card on site; skate rental is not included. Regular hours are Monday–Thursday 1:00 PM–11:00 PM, Friday 1:00 PM–1:00 AM, Saturday 11:00 AM–1:00 AM, and Sunday 11:00 AM–11:00 PM. Holiday week December 19–January 2 is 11:00 AM–1:00 AM, except the posted Christmas Eve, Christmas Day, and New Year’s Eve exceptions.",
-          "ticketsLabel": "Skating tickets",
-          "venue": "Independence Blue Cross RiverRink",
-          "address": "101 S Columbus Boulevard, Philadelphia, PA 19106",
-          "lat": 39.94788,
-          "lng": -75.1411,
-          "neighborhood": "Penn's Landing · Waterfront",
-          "website": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest",
-          "websiteLabel": "Winterfest",
-          "source": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/hours-of-operation",
-          "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
-        },
-        {
-          "id": "rothman-rink",
-          "title": "Rothman Orthopaedics Ice Rink",
-          "tags": [
-            "holiday",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-26T11:30:00",
-          "end": "2026-12-26T23:00:00",
-          "hours": "11:30 AM – 11:00 PM",
-          "ticketsUrl": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "price": "$8–$10",
-          "priceNote": "Admission is $8 for age 10 and under and $10 for age 11 and older. Skate rental is $11. Sessions last 90 minutes; book ahead. A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skating aids are $10 per hour for children 10 and under, based on availability. Center City District says holiday break December 18–January 1 has extended hours that vary, and does not post those clock times. The hours here are the regular schedule still listed on the rink page.",
-          "ticketsLabel": "Reserve a session",
-          "venue": "Dilworth Park",
-          "address": "1 S 15th Street, Philadelphia, PA 19102",
-          "lat": 39.95317,
-          "lng": -75.16468,
-          "neighborhood": "Dilworth Park · Center City",
-          "website": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "websiteLabel": "Rink hours and tickets",
-          "source": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "blurb": "Outdoor skating on the west side of City Hall. Sessions are timed."
-        },
-        {
-          "id": "christmas-village",
-          "title": "Christmas Village",
-          "tags": [
-            "holiday",
-            "market",
-            "free",
-            "family"
-          ],
-          "start": "2026-12-26T12:00:00",
-          "end": "2026-12-26T21:00:00",
-          "hours": "12:00 PM – 9:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Free to walk in. Food, drinks, gifts, and rides are pay as you go. For 2026 the booths are counter service, not walk-in. Sun–Thu noon–8 PM, Fri–Sat noon–9 PM, through Dec 27. Closed Nov 23–25 and Christmas Day. Christmas Eve, Dec 24, is noon–5 PM.",
-          "ticketsLabel": "Walk in",
-          "venue": "Christmas Village at LOVE Park",
-          "address": "1500 Arch Street, Philadelphia, PA 19102",
-          "lat": 39.95456,
-          "lng": -75.16502,
-          "neighborhood": "LOVE Park · Center City",
-          "website": "https://www.philachristmas.com/press/press-releases.html",
-          "websiteLabel": "2026 hours",
-          "source": "https://www.philachristmas.com/press/press-releases.html",
-          "blurb": "German-style holiday market at LOVE Park and City Hall, with the lighted Christmas Pyramid in the Oval."
-        },
-        {
-          "id": "nutcracker-noon",
-          "title": "George Balanchine’s The Nutcracker",
-          "tags": [
-            "dance",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-26T12:00:00",
-          "end": "2026-12-26T14:08:00",
-          "hours": "12:00 PM – 2:08 PM",
-          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "price": "Tickets required",
-          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price. Philadelphia Ballet marks this noon performance as sensory-friendly.",
-          "ticketsLabel": "Tickets",
-          "venue": "Academy of Music",
-          "address": "240 S Broad Street, Philadelphia, PA 19102",
-          "lat": 39.94802,
-          "lng": -75.1652,
-          "neighborhood": "Avenue of the Arts · Center City",
-          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "websiteLabel": "Performance list",
-          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
-        },
-        {
-          "id": "made-in-phila",
-          "title": "Made in Philadelphia Holiday Market",
-          "tags": [
-            "holiday",
-            "market",
-            "free"
-          ],
-          "start": "2026-12-26T12:00:00",
-          "end": "2026-12-26T21:00:00",
-          "hours": "12:00 PM – 9:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Free to browse. Made in Philadelphia lists noon–8 PM Sunday–Thursday and noon–9 PM Friday–Saturday, Nov 13 through Jan 1. Christmas Eve is noon–5 PM, and the market is closed Christmas Day. Visit Philadelphia lists the Wintergarden lights on the Greenfield Lawn next to the rink through Mar 28.",
-          "ticketsLabel": "Walk in",
-          "venue": "Dilworth Park",
-          "address": "1 S 15th Street, Philadelphia, PA 19102",
-          "lat": 39.95317,
-          "lng": -75.16468,
-          "neighborhood": "Dilworth Park · Center City",
-          "website": "https://www.madeinphila.com/",
-          "websiteLabel": "Market page",
-          "source": "https://www.madeinphila.com/",
-          "blurb": "Local makers on the west side of City Hall. Pair it with the rink and the Wintergarden lights on the lawn."
-        },
-        {
-          "id": "frozen",
-          "title": "Disney’s Frozen",
-          "tags": [
-            "holiday",
-            "family",
-            "music"
-          ],
-          "start": "2026-12-26T14:00:00",
-          "end": "2026-12-26T16:20:00",
-          "hours": "2:00 PM – 4:20 PM",
-          "ticketsUrl": "https://www.walnutstreettheatre.org/season/show/disneys-frozen-the-broadway-musical",
-          "price": "Tickets required",
-          "priceNote": "Walnut Street Theatre lists the running time as 2 hours 20 minutes, including intermission, which is the end time used here. The show page does not list a dollar price. Disney recommends the musical for ages 6 and up. The run ends Jan 3, 2027.",
-          "ticketsLabel": "Tickets",
-          "venue": "Walnut Street Theatre",
-          "address": "825 Walnut Street, Philadelphia, PA 19107",
-          "lat": 39.94852,
-          "lng": -75.15546,
-          "neighborhood": "Washington Square · Center City",
-          "website": "https://www.walnutstreettheatre.org/season/calendar.php",
-          "websiteLabel": "Performance calendar",
-          "source": "https://www.walnutstreettheatre.org/season/calendar.php",
-          "blurb": "Walnut Street Theatre’s production of Disney’s Frozen, with Anna, Elsa, and the songs from the film plus new numbers written for the stage."
-        },
-        {
-          "id": "boathouse-lights",
-          "title": "Boathouse Row holiday lights",
-          "tags": [
-            "holiday",
-            "free",
-            "outdoors",
-            "family"
-          ],
-          "start": "2026-12-26T16:45:00",
-          "end": "2026-12-27T07:20:00",
-          "hours": "About 4:45 PM – about 7:20 AM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Fairmount Park Conservancy, with Philadelphia Parks and Recreation, says every lighting runs from sunset to sunrise, beginning around 4:45 PM and ending around 7:20 AM. Those are the clock times used here. Dec 26 starts with dim white lights from about 4:45 PM to 5:59 PM, then switches to Kwanzaa lights (red, dark purple for black, and green) at 6:00 PM. No admission is listed.",
-          "ticketsLabel": "Walk by",
-          "venue": "Boathouse Row",
-          "address": "Boathouse Row, Philadelphia, PA",
-          "lat": 39.96941,
-          "lng": -75.18711,
-          "neighborhood": "Boathouse Row · Fairmount",
-          "website": "https://myphillypark.org/boathouse-row-lights-celebrate-the-winter-holidays/",
-          "websiteLabel": "Lighting schedule",
-          "source": "https://myphillypark.org/boathouse-row-lights-celebrate-the-winter-holidays/",
-          "blurb": "The boathouses on the Schuylkill change holiday colors each night, from sunset to sunrise."
-        },
-        {
-          "id": "franklin-lights",
-          "title": "Electrical Spectacle at Franklin Square",
-          "tags": [
-            "holiday",
-            "free",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-26T17:00:00",
-          "end": "2026-12-26T21:00:00",
-          "hours": "5:00 PM – 9:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "The light show is free, every 30 minutes from 5:00 PM until close. Historic Philadelphia lists it nightly from Nov 19 through Jan 3, 5:00–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is closed Dec 25 and Jan 1.",
-          "ticketsLabel": "Walk in",
-          "venue": "Franklin Square",
-          "address": "200 N 6th Street, Philadelphia, PA 19106",
-          "lat": 39.95569,
-          "lng": -75.15014,
-          "neighborhood": "Franklin Square · Old City",
-          "website": "https://historicphiladelphia.org/events/electrical-spectacle/",
-          "websiteLabel": "Light show",
-          "source": "https://historicphiladelphia.org/events/electrical-spectacle/",
-          "blurb": "Free PECO light show in the square, a short walk east of City Hall."
-        },
-        {
-          "id": "nutcracker-5pm",
-          "title": "George Balanchine’s The Nutcracker",
-          "tags": [
-            "dance",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-26T17:00:00",
-          "end": "2026-12-26T19:08:00",
-          "hours": "5:00 PM – 7:08 PM",
-          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "price": "Tickets required",
-          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
-          "ticketsLabel": "Tickets",
-          "venue": "Academy of Music",
-          "address": "240 S Broad Street, Philadelphia, PA 19102",
-          "lat": 39.94802,
-          "lng": -75.1652,
-          "neighborhood": "Avenue of the Arts · Center City",
-          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "websiteLabel": "Performance list",
-          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
-        },
-        {
-          "id": "home-for-holidays",
-          "title": "Home for the Holidays at Christmas Village",
-          "tags": [
-            "free",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-26T17:00:00",
-          "end": "2026-12-26T19:00:00",
-          "hours": "5:00 PM – 7:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Christmas Village lists hometown trivia from 5:00–6:00 PM and throwback karaoke from 6:00–7:00 PM on the stage by the Alm. A college hoodie or jersey gets a free hot chocolate at the Information Booth from 5:00–7:00 PM. The market itself is open noon–9:00 PM.",
-          "ticketsLabel": "Walk in",
-          "venue": "Christmas Village at LOVE Park",
-          "address": "1500 Arch Street, Philadelphia, PA 19102",
-          "lat": 39.95456,
-          "lng": -75.16502,
-          "neighborhood": "LOVE Park · Center City",
-          "website": "https://www.philachristmas.com/events.html",
-          "websiteLabel": "Village lineup",
-          "source": "https://www.philachristmas.com/events.html",
-          "blurb": "Hometown trivia, then throwback karaoke, on the village stage the day after Christmas."
-        },
-        {
-          "id": "miracle-13th",
-          "title": "Miracle on South 13th Street",
-          "tags": [
-            "holiday",
-            "free",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-26T17:00:00",
-          "end": "2026-12-26T23:00:00",
-          "hours": "5:00 PM – 11:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "6abc reported the lights come on at 5:00 PM every night through New Year’s Day. Philadelphia Newsroom, citing the block’s Facebook page, gives hours of 5:00–10:00 PM Sunday–Thursday and 5:00–11:00 PM Friday–Saturday, from Nov 28 through Jan 1. The block asks visitors to use public transportation when they can, so the street does not get overcrowded.",
-          "ticketsLabel": "Walk in",
-          "venue": "Miracle on South 13th Street",
-          "address": "1600 block of S 13th Street, between Tasker and Morris, Philadelphia, PA",
-          "lat": 39.93016,
-          "lng": -75.16648,
-          "neighborhood": "Passyunk Square · South Philly",
-          "website": "https://6abc.com/post/residents-flip-switch-kick-off-classic-south-philadelphia-light-display/20099384/",
-          "websiteLabel": "6abc report",
-          "source": "https://philadelphianewsroom.com/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-on-nov-28/",
-          "blurb": "The resident light display on the 1600 block of South 13th, inside the South Philly end of the walk."
-        },
-        {
-          "id": "frozen-1900",
-          "title": "Disney’s Frozen",
-          "tags": [
-            "holiday",
-            "family",
-            "music"
-          ],
-          "start": "2026-12-26T19:00:00",
-          "end": "2026-12-26T21:20:00",
-          "hours": "7:00 PM – 9:20 PM",
-          "ticketsUrl": "https://www.walnutstreettheatre.org/season/show/disneys-frozen-the-broadway-musical",
-          "price": "Tickets required",
-          "priceNote": "Walnut Street Theatre lists the running time as 2 hours 20 minutes, including intermission, which is the end time used here. The show page does not list a dollar price. Disney recommends the musical for ages 6 and up. The run ends Jan 3, 2027.",
-          "ticketsLabel": "Tickets",
-          "venue": "Walnut Street Theatre",
-          "address": "825 Walnut Street, Philadelphia, PA 19107",
-          "lat": 39.94852,
-          "lng": -75.15546,
-          "neighborhood": "Washington Square · Center City",
-          "website": "https://www.walnutstreettheatre.org/season/calendar.php",
-          "websiteLabel": "Performance calendar",
-          "source": "https://www.walnutstreettheatre.org/season/calendar.php",
-          "blurb": "Walnut Street Theatre’s production of Disney’s Frozen, with Anna, Elsa, and the songs from the film plus new numbers written for the stage."
-        }
-      ]
-    },
-    {
-      "date": "2026-12-27",
-      "title": "Last village day",
-      "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. This is the last day of Christmas Village, noon–8:00 PM. RiverRink holiday-week hours are 11:00 AM–1:00 AM.",
-      "events": [
-        {
-          "id": "shrek-flight",
-          "title": "Shrek’s Festive Flight",
-          "tags": [
-            "free",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-27T09:00:00",
-          "end": "2026-12-27T20:00:00",
-          "hours": "9:00 AM – 8:00 PM",
-          "ticketsUrl": "https://www.theuniversalsphere.com/home",
-          "price": "Free",
-          "priceNote": "Comcast Center Campus lists this as a complimentary cinematic show at the Universal Sphere. Daily hours are 9:00 AM–8:00 PM. The last show is 15 minutes before closing. Sensory-friendly shows are offered multiple times a day. Reserve a complimentary ticket.",
-          "ticketsLabel": "Reserve a free ticket",
-          "venue": "Universal Sphere, Comcast Technology Center",
-          "address": "1800 Arch Street, Philadelphia, PA 19103",
-          "lat": 39.95498,
-          "lng": -75.1704,
-          "neighborhood": "Logan Square · Center City",
-          "website": "https://comcastcentercampus.com/holidays/",
-          "websiteLabel": "Campus holidays",
-          "source": "https://comcastcentercampus.com/holidays/",
-          "blurb": "A free Shrek film at the Universal Sphere, with a digital stop to decorate gingerbread at the North Pole Bakery."
-        },
-        {
-          "id": "comcast-spectacular",
-          "title": "Comcast Holiday Spectacular",
-          "tags": [
-            "free",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-27T10:00:00",
-          "end": "2026-12-27T20:00:00",
-          "hours": "10:00 AM – 8:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Comcast Center Campus lists this free 15-minute lobby show daily from Nov 26 through Jan 1, 10:00 AM–8:00 PM, with a show at the top of every hour. Sensory-friendly shows are daily at 2:30 PM. Audio description is in the Listen EVERYWHERE app. The page does not list a separate Christmas Eve or Christmas Day time for this show.",
-          "ticketsLabel": "Walk in",
-          "venue": "Comcast Center lobby",
-          "address": "1701 John F. Kennedy Boulevard, Philadelphia, PA 19103",
-          "lat": 39.95472,
-          "lng": -75.1685,
-          "neighborhood": "Logan Square · Center City",
-          "website": "https://comcastcentercampus.com/holidays/",
-          "websiteLabel": "Campus holidays",
-          "source": "https://comcastcentercampus.com/holidays/",
-          "blurb": "A free 15-minute holiday film on the lobby video wall, with sing-alongs, Philadelphia Ballet, and a sleigh ride around the world."
-        },
-        {
-          "id": "chilly-mini-golf",
-          "title": "Chilly Philly Mini Golf",
-          "tags": [
-            "holiday",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-27T10:00:00",
-          "end": "2026-12-27T21:00:00",
-          "hours": "10:00 AM – 9:00 PM",
-          "ticketsUrl": null,
-          "price": "$12–$15",
-          "priceNote": "Historic Philadelphia lists children at $12 and adults at $15. Access Cards are not valid for this holiday course. Nov 19–Jan 3 the course is open daily 10:00 AM–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is closed Dec 25 and Jan 1.",
-          "ticketsLabel": "Walk in",
-          "venue": "Franklin Square",
-          "address": "200 N 6th Street, Philadelphia, PA 19106",
-          "lat": 39.95569,
-          "lng": -75.15014,
-          "neighborhood": "Franklin Square · Old City",
-          "website": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
-          "websiteLabel": "Mini golf hours",
-          "source": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
-          "blurb": "An 18-hole outdoor mini-golf course at Franklin Square, lit for the holidays with seasonal music and winter figures."
-        },
-        {
-          "id": "riverrink",
-          "title": "RiverRink Winterfest",
-          "tags": [
-            "holiday",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-27T11:00:00",
-          "end": "2026-12-28T01:00:00",
-          "hours": "11:00 AM – 1:00 AM (after midnight)",
-          "ticketsUrl": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets",
-          "price": "Free to enter",
-          "priceNote": "Walking in is free. Skating is $5 and skate rental is $12. Reserve ahead. The waterfront says skating closes 30 minutes before the park closes. Independence Blue Cross cardholders and employees can get up to four skating admissions with a member card on site; skate rental is not included. Regular hours are Monday–Thursday 1:00 PM–11:00 PM, Friday 1:00 PM–1:00 AM, Saturday 11:00 AM–1:00 AM, and Sunday 11:00 AM–11:00 PM. Holiday week December 19–January 2 is 11:00 AM–1:00 AM, except the posted Christmas Eve, Christmas Day, and New Year’s Eve exceptions.",
-          "ticketsLabel": "Skating tickets",
-          "venue": "Independence Blue Cross RiverRink",
-          "address": "101 S Columbus Boulevard, Philadelphia, PA 19106",
-          "lat": 39.94788,
-          "lng": -75.1411,
-          "neighborhood": "Penn's Landing · Waterfront",
-          "website": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest",
-          "websiteLabel": "Winterfest",
-          "source": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/hours-of-operation",
-          "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
-        },
-        {
-          "id": "rothman-rink",
-          "title": "Rothman Orthopaedics Ice Rink",
-          "tags": [
-            "holiday",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-27T11:30:00",
-          "end": "2026-12-27T21:00:00",
-          "hours": "11:30 AM – 9:00 PM",
-          "ticketsUrl": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "price": "$8–$10",
-          "priceNote": "Admission is $8 for age 10 and under and $10 for age 11 and older. Skate rental is $11. Sessions last 90 minutes; book ahead. A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skating aids are $10 per hour for children 10 and under, based on availability. Center City District says holiday break December 18–January 1 has extended hours that vary, and does not post those clock times. The hours here are the regular schedule still listed on the rink page.",
-          "ticketsLabel": "Reserve a session",
-          "venue": "Dilworth Park",
-          "address": "1 S 15th Street, Philadelphia, PA 19102",
-          "lat": 39.95317,
-          "lng": -75.16468,
-          "neighborhood": "Dilworth Park · Center City",
-          "website": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "websiteLabel": "Rink hours and tickets",
-          "source": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "blurb": "Outdoor skating on the west side of City Hall. Sessions are timed."
-        },
-        {
-          "id": "christmas-village",
-          "title": "Christmas Village",
-          "tags": [
-            "holiday",
-            "market",
-            "free",
-            "family"
-          ],
-          "start": "2026-12-27T12:00:00",
-          "end": "2026-12-27T20:00:00",
-          "hours": "12:00 PM – 8:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Free to walk in. Food, drinks, gifts, and rides are pay as you go. For 2026 the booths are counter service, not walk-in. Sun–Thu noon–8 PM, Fri–Sat noon–9 PM, through Dec 27. Closed Nov 23–25 and Christmas Day. Christmas Eve, Dec 24, is noon–5 PM.",
-          "ticketsLabel": "Walk in",
-          "venue": "Christmas Village at LOVE Park",
-          "address": "1500 Arch Street, Philadelphia, PA 19102",
-          "lat": 39.95456,
-          "lng": -75.16502,
-          "neighborhood": "LOVE Park · Center City",
-          "website": "https://www.philachristmas.com/press/press-releases.html",
-          "websiteLabel": "2026 hours",
-          "source": "https://www.philachristmas.com/press/press-releases.html",
-          "blurb": "German-style holiday market at LOVE Park and City Hall, with the lighted Christmas Pyramid in the Oval."
-        },
-        {
-          "id": "nutcracker-noon",
-          "title": "George Balanchine’s The Nutcracker",
-          "tags": [
-            "dance",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-27T12:00:00",
-          "end": "2026-12-27T14:08:00",
-          "hours": "12:00 PM – 2:08 PM",
-          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "price": "Tickets required",
-          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
-          "ticketsLabel": "Tickets",
-          "venue": "Academy of Music",
-          "address": "240 S Broad Street, Philadelphia, PA 19102",
-          "lat": 39.94802,
-          "lng": -75.1652,
-          "neighborhood": "Avenue of the Arts · Center City",
-          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "websiteLabel": "Performance list",
-          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
-        },
-        {
-          "id": "made-in-phila",
-          "title": "Made in Philadelphia Holiday Market",
-          "tags": [
-            "holiday",
-            "market",
-            "free"
-          ],
-          "start": "2026-12-27T12:00:00",
-          "end": "2026-12-27T20:00:00",
-          "hours": "12:00 PM – 8:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Free to browse. Made in Philadelphia lists noon–8 PM Sunday–Thursday and noon–9 PM Friday–Saturday, Nov 13 through Jan 1. Christmas Eve is noon–5 PM, and the market is closed Christmas Day. Visit Philadelphia lists the Wintergarden lights on the Greenfield Lawn next to the rink through Mar 28.",
-          "ticketsLabel": "Walk in",
-          "venue": "Dilworth Park",
-          "address": "1 S 15th Street, Philadelphia, PA 19102",
-          "lat": 39.95317,
-          "lng": -75.16468,
-          "neighborhood": "Dilworth Park · Center City",
-          "website": "https://www.madeinphila.com/",
-          "websiteLabel": "Market page",
-          "source": "https://www.madeinphila.com/",
-          "blurb": "Local makers on the west side of City Hall. Pair it with the rink and the Wintergarden lights on the lawn."
-        },
-        {
-          "id": "frozen",
-          "title": "Disney’s Frozen",
-          "tags": [
-            "holiday",
-            "family",
-            "music"
-          ],
-          "start": "2026-12-27T14:00:00",
-          "end": "2026-12-27T16:20:00",
-          "hours": "2:00 PM – 4:20 PM",
-          "ticketsUrl": "https://www.walnutstreettheatre.org/season/show/disneys-frozen-the-broadway-musical",
-          "price": "Tickets required",
-          "priceNote": "Walnut Street Theatre lists the running time as 2 hours 20 minutes, including intermission, which is the end time used here. The show page does not list a dollar price. Disney recommends the musical for ages 6 and up. The run ends Jan 3, 2027.",
-          "ticketsLabel": "Tickets",
-          "venue": "Walnut Street Theatre",
-          "address": "825 Walnut Street, Philadelphia, PA 19107",
-          "lat": 39.94852,
-          "lng": -75.15546,
-          "neighborhood": "Washington Square · Center City",
-          "website": "https://www.walnutstreettheatre.org/season/calendar.php",
-          "websiteLabel": "Performance calendar",
-          "source": "https://www.walnutstreettheatre.org/season/calendar.php",
-          "blurb": "Walnut Street Theatre’s production of Disney’s Frozen, with Anna, Elsa, and the songs from the film plus new numbers written for the stage."
-        },
-        {
-          "id": "boathouse-lights",
-          "title": "Boathouse Row holiday lights",
-          "tags": [
-            "holiday",
-            "free",
-            "outdoors",
-            "family"
-          ],
-          "start": "2026-12-27T16:45:00",
-          "end": "2026-12-28T07:22:00",
-          "hours": "About 4:45 PM – about 7:22 AM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Fairmount Park Conservancy, with Philadelphia Parks and Recreation, says every lighting runs from sunset to sunrise, beginning around 4:45 PM and ending around 7:22 AM. Those are the clock times used here. Dec 27 through Dec 30 the row shows Kwanzaa lights, red, dark purple for black, and green, from about 4:45 PM to 7:22 AM. No admission is listed.",
-          "ticketsLabel": "Walk by",
-          "venue": "Boathouse Row",
-          "address": "Boathouse Row, Philadelphia, PA",
-          "lat": 39.96941,
-          "lng": -75.18711,
-          "neighborhood": "Boathouse Row · Fairmount",
-          "website": "https://myphillypark.org/boathouse-row-lights-celebrate-the-winter-holidays/",
-          "websiteLabel": "Lighting schedule",
-          "source": "https://myphillypark.org/boathouse-row-lights-celebrate-the-winter-holidays/",
-          "blurb": "The boathouses on the Schuylkill change holiday colors each night, from sunset to sunrise."
-        },
-        {
-          "id": "franklin-lights",
-          "title": "Electrical Spectacle at Franklin Square",
-          "tags": [
-            "holiday",
-            "free",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-27T17:00:00",
-          "end": "2026-12-27T21:00:00",
-          "hours": "5:00 PM – 9:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "The light show is free, every 30 minutes from 5:00 PM until close. Historic Philadelphia lists it nightly from Nov 19 through Jan 3, 5:00–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is closed Dec 25 and Jan 1.",
-          "ticketsLabel": "Walk in",
-          "venue": "Franklin Square",
-          "address": "200 N 6th Street, Philadelphia, PA 19106",
-          "lat": 39.95569,
-          "lng": -75.15014,
-          "neighborhood": "Franklin Square · Old City",
-          "website": "https://historicphiladelphia.org/events/electrical-spectacle/",
-          "websiteLabel": "Light show",
-          "source": "https://historicphiladelphia.org/events/electrical-spectacle/",
-          "blurb": "Free PECO light show in the square, a short walk east of City Hall."
-        },
-        {
-          "id": "nutcracker-5pm",
-          "title": "George Balanchine’s The Nutcracker",
-          "tags": [
-            "dance",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-27T17:00:00",
-          "end": "2026-12-27T19:08:00",
-          "hours": "5:00 PM – 7:08 PM",
-          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "price": "Tickets required",
-          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
-          "ticketsLabel": "Tickets",
-          "venue": "Academy of Music",
-          "address": "240 S Broad Street, Philadelphia, PA 19102",
-          "lat": 39.94802,
-          "lng": -75.1652,
-          "neighborhood": "Avenue of the Arts · Center City",
-          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "websiteLabel": "Performance list",
-          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
-        },
-        {
-          "id": "miracle-13th",
-          "title": "Miracle on South 13th Street",
-          "tags": [
-            "holiday",
-            "free",
-            "family",
-            "outdoors"
-          ],
-          "start": "2026-12-27T17:00:00",
-          "end": "2026-12-27T22:00:00",
-          "hours": "5:00 PM – 10:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "6abc reported the lights come on at 5:00 PM every night through New Year’s Day. Philadelphia Newsroom, citing the block’s Facebook page, gives hours of 5:00–10:00 PM Sunday–Thursday and 5:00–11:00 PM Friday–Saturday, from Nov 28 through Jan 1. The block asks visitors to use public transportation when they can, so the street does not get overcrowded.",
-          "ticketsLabel": "Walk in",
-          "venue": "Miracle on South 13th Street",
-          "address": "1600 block of S 13th Street, between Tasker and Morris, Philadelphia, PA",
-          "lat": 39.93016,
-          "lng": -75.16648,
-          "neighborhood": "Passyunk Square · South Philly",
-          "website": "https://6abc.com/post/residents-flip-switch-kick-off-classic-south-philadelphia-light-display/20099384/",
-          "websiteLabel": "6abc report",
-          "source": "https://philadelphianewsroom.com/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-on-nov-28/",
-          "blurb": "The resident light display on the 1600 block of South 13th, inside the South Philly end of the walk."
-        },
-        {
-          "id": "frozen-1900",
-          "title": "Disney’s Frozen",
-          "tags": [
-            "holiday",
-            "family",
-            "music"
-          ],
-          "start": "2026-12-27T19:00:00",
-          "end": "2026-12-27T21:20:00",
-          "hours": "7:00 PM – 9:20 PM",
-          "ticketsUrl": "https://www.walnutstreettheatre.org/season/show/disneys-frozen-the-broadway-musical",
-          "price": "Tickets required",
-          "priceNote": "Walnut Street Theatre lists the running time as 2 hours 20 minutes, including intermission, which is the end time used here. The show page does not list a dollar price. Disney recommends the musical for ages 6 and up. The run ends Jan 3, 2027.",
-          "ticketsLabel": "Tickets",
-          "venue": "Walnut Street Theatre",
-          "address": "825 Walnut Street, Philadelphia, PA 19107",
-          "lat": 39.94852,
-          "lng": -75.15546,
-          "neighborhood": "Washington Square · Center City",
-          "website": "https://www.walnutstreettheatre.org/season/calendar.php",
-          "websiteLabel": "Performance calendar",
-          "source": "https://www.walnutstreettheatre.org/season/calendar.php",
-          "blurb": "Walnut Street Theatre’s production of Disney’s Frozen, with Anna, Elsa, and the songs from the film plus new numbers written for the stage."
-        }
-      ]
-    },
-    {
       "date": "2026-12-28",
-      "title": "After the village",
+      "title": "Kwanzaa at the library",
       "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. Christmas Village ended Dec 27. The Made in Philadelphia market stays open through Jan 1. RiverRink holiday-week hours are 11:00 AM–1:00 AM.",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. Christmas Village ended Dec 27. The Made in Philadelphia market stays open through Jan 1. RiverRink holiday-week hours are 11:00 AM–1:00 AM. The Free Library lists a free Kwanzaa celebration at Parkway Central, noon–3:00 PM.",
       "events": [
         {
           "id": "shrek-flight",
@@ -1238,31 +42,6 @@
           "blurb": "A free Shrek film at the Universal Sphere, with a digital stop to decorate gingerbread at the North Pole Bakery."
         },
         {
-          "id": "comcast-spectacular",
-          "title": "Comcast Holiday Spectacular",
-          "tags": [
-            "free",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-28T10:00:00",
-          "end": "2026-12-28T20:00:00",
-          "hours": "10:00 AM – 8:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Comcast Center Campus lists this free 15-minute lobby show daily from Nov 26 through Jan 1, 10:00 AM–8:00 PM, with a show at the top of every hour. Sensory-friendly shows are daily at 2:30 PM. Audio description is in the Listen EVERYWHERE app. The page does not list a separate Christmas Eve or Christmas Day time for this show.",
-          "ticketsLabel": "Walk in",
-          "venue": "Comcast Center lobby",
-          "address": "1701 John F. Kennedy Boulevard, Philadelphia, PA 19103",
-          "lat": 39.95472,
-          "lng": -75.1685,
-          "neighborhood": "Logan Square · Center City",
-          "website": "https://comcastcentercampus.com/holidays/",
-          "websiteLabel": "Campus holidays",
-          "source": "https://comcastcentercampus.com/holidays/",
-          "blurb": "A free 15-minute holiday film on the lobby video wall, with sing-alongs, Philadelphia Ballet, and a sleigh ride around the world."
-        },
-        {
           "id": "chilly-mini-golf",
           "title": "Chilly Philly Mini Golf",
           "tags": [
@@ -1288,6 +67,31 @@
           "blurb": "An 18-hole outdoor mini-golf course at Franklin Square, lit for the holidays with seasonal music and winter figures."
         },
         {
+          "id": "comcast-spectacular",
+          "title": "Comcast Holiday Spectacular",
+          "tags": [
+            "free",
+            "holiday",
+            "family"
+          ],
+          "start": "2026-12-28T10:00:00",
+          "end": "2026-12-28T20:00:00",
+          "hours": "10:00 AM – 8:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "Comcast Center Campus lists this free 15-minute lobby show daily from Nov 26 through Jan 1, 10:00 AM–8:00 PM, with a show at the top of every hour. Sensory-friendly shows are daily at 2:30 PM. Audio description is in the Listen EVERYWHERE app. The page does not list a separate Christmas Eve or Christmas Day time for this show.",
+          "ticketsLabel": "Walk in",
+          "venue": "Comcast Center lobby",
+          "address": "1701 John F. Kennedy Boulevard, Philadelphia, PA 19103",
+          "lat": 39.95472,
+          "lng": -75.1685,
+          "neighborhood": "Logan Square · Center City",
+          "website": "https://comcastcentercampus.com/holidays/",
+          "websiteLabel": "Campus holidays",
+          "source": "https://comcastcentercampus.com/holidays/",
+          "blurb": "A free 15-minute holiday film on the lobby video wall, with sing-alongs, Philadelphia Ballet, and a sleigh ride around the world."
+        },
+        {
           "id": "riverrink",
           "title": "RiverRink Winterfest",
           "tags": [
@@ -1311,6 +115,32 @@
           "websiteLabel": "Winterfest",
           "source": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/hours-of-operation",
           "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
+        },
+        {
+          "id": "kwanzaa-library",
+          "title": "Kwanzaa Celebration for All Ages",
+          "tags": [
+            "free",
+            "family",
+            "music",
+            "dance"
+          ],
+          "start": "2026-12-28T12:00:00",
+          "end": "2026-12-28T15:00:00",
+          "hours": "12:00 PM – 3:00 PM",
+          "ticketsUrl": "https://libwww.freelibrary.org/calendar/event/185831",
+          "price": "Free",
+          "priceNote": "The Free Library lists this free celebration noon–3:00 PM in the Parkway Central auditorium. Children and teens under 18 receive a bagged lunch and gifts after the program.",
+          "ticketsLabel": "Library listing",
+          "venue": "Parkway Central Library",
+          "address": "1901 Vine Street, Philadelphia, PA 19103",
+          "lat": 39.9595,
+          "lng": -75.1712,
+          "neighborhood": "Logan Square · Center City",
+          "website": "https://libwww.freelibrary.org/calendar/event/185831",
+          "websiteLabel": "Library listing",
+          "source": "https://libwww.freelibrary.org/calendar/event/185831",
+          "blurb": "The Kwanzaa Cooperative hosts dance, music, and the history of the holiday at Parkway Central Library."
         },
         {
           "id": "made-in-phila",
@@ -1469,9 +299,9 @@
     },
     {
       "date": "2026-12-29",
-      "title": "Nutcracker",
+      "title": "Kwanzaa bazaar",
       "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. Christmas Village ended Dec 27. The Made in Philadelphia market stays open through Jan 1. RiverRink holiday-week hours are 11:00 AM–1:00 AM.",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. Christmas Village ended Dec 27. The Made in Philadelphia market stays open through Jan 1. RiverRink holiday-week hours are 11:00 AM–1:00 AM. Franklin Square hosts a free Kwanzaa bazaar, 5:00–8:00 PM.",
       "events": [
         {
           "id": "shrek-flight",
@@ -1499,31 +329,6 @@
           "blurb": "A free Shrek film at the Universal Sphere, with a digital stop to decorate gingerbread at the North Pole Bakery."
         },
         {
-          "id": "comcast-spectacular",
-          "title": "Comcast Holiday Spectacular",
-          "tags": [
-            "free",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-29T10:00:00",
-          "end": "2026-12-29T20:00:00",
-          "hours": "10:00 AM – 8:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Comcast Center Campus lists this free 15-minute lobby show daily from Nov 26 through Jan 1, 10:00 AM–8:00 PM, with a show at the top of every hour. Sensory-friendly shows are daily at 2:30 PM. Audio description is in the Listen EVERYWHERE app. The page does not list a separate Christmas Eve or Christmas Day time for this show.",
-          "ticketsLabel": "Walk in",
-          "venue": "Comcast Center lobby",
-          "address": "1701 John F. Kennedy Boulevard, Philadelphia, PA 19103",
-          "lat": 39.95472,
-          "lng": -75.1685,
-          "neighborhood": "Logan Square · Center City",
-          "website": "https://comcastcentercampus.com/holidays/",
-          "websiteLabel": "Campus holidays",
-          "source": "https://comcastcentercampus.com/holidays/",
-          "blurb": "A free 15-minute holiday film on the lobby video wall, with sing-alongs, Philadelphia Ballet, and a sleigh ride around the world."
-        },
-        {
           "id": "chilly-mini-golf",
           "title": "Chilly Philly Mini Golf",
           "tags": [
@@ -1547,6 +352,31 @@
           "websiteLabel": "Mini golf hours",
           "source": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
           "blurb": "An 18-hole outdoor mini-golf course at Franklin Square, lit for the holidays with seasonal music and winter figures."
+        },
+        {
+          "id": "comcast-spectacular",
+          "title": "Comcast Holiday Spectacular",
+          "tags": [
+            "free",
+            "holiday",
+            "family"
+          ],
+          "start": "2026-12-29T10:00:00",
+          "end": "2026-12-29T20:00:00",
+          "hours": "10:00 AM – 8:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "Comcast Center Campus lists this free 15-minute lobby show daily from Nov 26 through Jan 1, 10:00 AM–8:00 PM, with a show at the top of every hour. Sensory-friendly shows are daily at 2:30 PM. Audio description is in the Listen EVERYWHERE app. The page does not list a separate Christmas Eve or Christmas Day time for this show.",
+          "ticketsLabel": "Walk in",
+          "venue": "Comcast Center lobby",
+          "address": "1701 John F. Kennedy Boulevard, Philadelphia, PA 19103",
+          "lat": 39.95472,
+          "lng": -75.1685,
+          "neighborhood": "Logan Square · Center City",
+          "website": "https://comcastcentercampus.com/holidays/",
+          "websiteLabel": "Campus holidays",
+          "source": "https://comcastcentercampus.com/holidays/",
+          "blurb": "A free 15-minute holiday film on the lobby video wall, with sing-alongs, Philadelphia Ballet, and a sleigh ride around the world."
         },
         {
           "id": "riverrink",
@@ -1574,29 +404,30 @@
           "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
         },
         {
-          "id": "nutcracker-noon",
-          "title": "George Balanchine’s The Nutcracker",
+          "id": "kwanzaa-library",
+          "title": "Kwanzaa Celebration for All Ages",
           "tags": [
-            "dance",
-            "holiday",
-            "family"
+            "free",
+            "family",
+            "music",
+            "dance"
           ],
           "start": "2026-12-29T12:00:00",
-          "end": "2026-12-29T14:08:00",
-          "hours": "12:00 PM – 2:08 PM",
-          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "price": "Tickets required",
-          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
-          "ticketsLabel": "Tickets",
-          "venue": "Academy of Music",
-          "address": "240 S Broad Street, Philadelphia, PA 19102",
-          "lat": 39.94802,
-          "lng": -75.1652,
-          "neighborhood": "Avenue of the Arts · Center City",
-          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "websiteLabel": "Performance list",
-          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
+          "end": "2026-12-29T15:00:00",
+          "hours": "12:00 PM – 3:00 PM",
+          "ticketsUrl": "https://libwww.freelibrary.org/calendar/event/185832",
+          "price": "Free",
+          "priceNote": "The Free Library lists this free celebration noon–3:00 PM in the Parkway Central auditorium. Children and teens under 18 receive a bagged lunch and gifts after the program.",
+          "ticketsLabel": "Library listing",
+          "venue": "Parkway Central Library",
+          "address": "1901 Vine Street, Philadelphia, PA 19103",
+          "lat": 39.9595,
+          "lng": -75.1712,
+          "neighborhood": "Logan Square · Center City",
+          "website": "https://libwww.freelibrary.org/calendar/event/185832",
+          "websiteLabel": "Library listing",
+          "source": "https://libwww.freelibrary.org/calendar/event/185832",
+          "blurb": "The second day of the Kwanzaa Cooperative celebration at Parkway Central Library, with dance, music, and holiday history."
         },
         {
           "id": "made-in-phila",
@@ -1622,6 +453,31 @@
           "websiteLabel": "Market page",
           "source": "https://www.madeinphila.com/",
           "blurb": "Local makers on the west side of City Hall. Pair it with the rink and the Wintergarden lights on the lawn."
+        },
+        {
+          "id": "nutcracker-noon",
+          "title": "George Balanchine’s The Nutcracker",
+          "tags": [
+            "dance",
+            "holiday",
+            "family"
+          ],
+          "start": "2026-12-29T12:00:00",
+          "end": "2026-12-29T14:08:00",
+          "hours": "12:00 PM – 2:08 PM",
+          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "price": "Tickets required",
+          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
+          "ticketsLabel": "Tickets",
+          "venue": "Academy of Music",
+          "address": "240 S Broad Street, Philadelphia, PA 19102",
+          "lat": 39.94802,
+          "lng": -75.1652,
+          "neighborhood": "Avenue of the Arts · Center City",
+          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "websiteLabel": "Performance list",
+          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
         },
         {
           "id": "rothman-rink",
@@ -1726,29 +582,30 @@
           "blurb": "Free PECO light show in the square, a short walk east of City Hall."
         },
         {
-          "id": "nutcracker-5pm",
-          "title": "George Balanchine’s The Nutcracker",
+          "id": "kwanzaa-bazaar",
+          "title": "Kwanzaa Quizzo and Evening Bazaar",
           "tags": [
-            "dance",
-            "holiday",
-            "family"
+            "free",
+            "market",
+            "family",
+            "holiday"
           ],
           "start": "2026-12-29T17:00:00",
-          "end": "2026-12-29T19:08:00",
-          "hours": "5:00 PM – 7:08 PM",
-          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "price": "Tickets required",
-          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
-          "ticketsLabel": "Tickets",
-          "venue": "Academy of Music",
-          "address": "240 S Broad Street, Philadelphia, PA 19102",
-          "lat": 39.94802,
-          "lng": -75.1652,
-          "neighborhood": "Avenue of the Arts · Center City",
-          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "websiteLabel": "Performance list",
-          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
+          "end": "2026-12-29T20:00:00",
+          "hours": "5:00 PM – 8:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "Historic Philadelphia lists the bazaar with the African American Museum, Dec 29, 5:00–8:00 PM. Visit Philadelphia lists the same hours and says the event is free, with no registration.",
+          "ticketsLabel": "Walk in",
+          "venue": "Franklin Square",
+          "address": "200 N 6th Street, Philadelphia, PA 19106",
+          "lat": 39.95569,
+          "lng": -75.15014,
+          "neighborhood": "Franklin Square · Old City",
+          "website": "https://historicphiladelphia.org/events/holidays-in-franklin-square/",
+          "websiteLabel": "Franklin Square holidays",
+          "source": "https://www.visitphilly.com/articles/philadelphia/kwanzaa-in-philadelphia/",
+          "blurb": "A Kwanzaa quiz and a marketplace of Black-owned businesses at Franklin Square, hosted with the African American Museum."
         },
         {
           "id": "miracle-13th",
@@ -1775,6 +632,31 @@
           "websiteLabel": "6abc report",
           "source": "https://philadelphianewsroom.com/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-on-nov-28/",
           "blurb": "The resident light display on the 1600 block of South 13th, inside the South Philly end of the walk."
+        },
+        {
+          "id": "nutcracker-5pm",
+          "title": "George Balanchine’s The Nutcracker",
+          "tags": [
+            "dance",
+            "holiday",
+            "family"
+          ],
+          "start": "2026-12-29T17:00:00",
+          "end": "2026-12-29T19:08:00",
+          "hours": "5:00 PM – 7:08 PM",
+          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "price": "Tickets required",
+          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
+          "ticketsLabel": "Tickets",
+          "venue": "Academy of Music",
+          "address": "240 S Broad Street, Philadelphia, PA 19102",
+          "lat": 39.94802,
+          "lng": -75.1652,
+          "neighborhood": "Avenue of the Arts · Center City",
+          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "websiteLabel": "Performance list",
+          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
         },
         {
           "id": "frozen-1900",
@@ -1805,9 +687,9 @@
     },
     {
       "date": "2026-12-30",
-      "title": "Nutcracker",
+      "title": "HiJinx",
       "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. Christmas Village ended Dec 27. The Made in Philadelphia market stays open through Jan 1. RiverRink holiday-week hours are 11:00 AM–1:00 AM.",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. Christmas Village ended Dec 27. The Made in Philadelphia market stays open through Jan 1. RiverRink holiday-week hours are 11:00 AM–1:00 AM. HiJinx lists doors at 4:00 PM at the Convention Center and does not post an end time.",
       "events": [
         {
           "id": "shrek-flight",
@@ -1835,31 +717,6 @@
           "blurb": "A free Shrek film at the Universal Sphere, with a digital stop to decorate gingerbread at the North Pole Bakery."
         },
         {
-          "id": "comcast-spectacular",
-          "title": "Comcast Holiday Spectacular",
-          "tags": [
-            "free",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-30T10:00:00",
-          "end": "2026-12-30T20:00:00",
-          "hours": "10:00 AM – 8:00 PM",
-          "ticketsUrl": null,
-          "price": "Free",
-          "priceNote": "Comcast Center Campus lists this free 15-minute lobby show daily from Nov 26 through Jan 1, 10:00 AM–8:00 PM, with a show at the top of every hour. Sensory-friendly shows are daily at 2:30 PM. Audio description is in the Listen EVERYWHERE app. The page does not list a separate Christmas Eve or Christmas Day time for this show.",
-          "ticketsLabel": "Walk in",
-          "venue": "Comcast Center lobby",
-          "address": "1701 John F. Kennedy Boulevard, Philadelphia, PA 19103",
-          "lat": 39.95472,
-          "lng": -75.1685,
-          "neighborhood": "Logan Square · Center City",
-          "website": "https://comcastcentercampus.com/holidays/",
-          "websiteLabel": "Campus holidays",
-          "source": "https://comcastcentercampus.com/holidays/",
-          "blurb": "A free 15-minute holiday film on the lobby video wall, with sing-alongs, Philadelphia Ballet, and a sleigh ride around the world."
-        },
-        {
           "id": "chilly-mini-golf",
           "title": "Chilly Philly Mini Golf",
           "tags": [
@@ -1883,6 +740,31 @@
           "websiteLabel": "Mini golf hours",
           "source": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
           "blurb": "An 18-hole outdoor mini-golf course at Franklin Square, lit for the holidays with seasonal music and winter figures."
+        },
+        {
+          "id": "comcast-spectacular",
+          "title": "Comcast Holiday Spectacular",
+          "tags": [
+            "free",
+            "holiday",
+            "family"
+          ],
+          "start": "2026-12-30T10:00:00",
+          "end": "2026-12-30T20:00:00",
+          "hours": "10:00 AM – 8:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "Comcast Center Campus lists this free 15-minute lobby show daily from Nov 26 through Jan 1, 10:00 AM–8:00 PM, with a show at the top of every hour. Sensory-friendly shows are daily at 2:30 PM. Audio description is in the Listen EVERYWHERE app. The page does not list a separate Christmas Eve or Christmas Day time for this show.",
+          "ticketsLabel": "Walk in",
+          "venue": "Comcast Center lobby",
+          "address": "1701 John F. Kennedy Boulevard, Philadelphia, PA 19103",
+          "lat": 39.95472,
+          "lng": -75.1685,
+          "neighborhood": "Logan Square · Center City",
+          "website": "https://comcastcentercampus.com/holidays/",
+          "websiteLabel": "Campus holidays",
+          "source": "https://comcastcentercampus.com/holidays/",
+          "blurb": "A free 15-minute holiday film on the lobby video wall, with sing-alongs, Philadelphia Ballet, and a sleigh ride around the world."
         },
         {
           "id": "riverrink",
@@ -1910,31 +792,6 @@
           "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
         },
         {
-          "id": "nutcracker-noon",
-          "title": "George Balanchine’s The Nutcracker",
-          "tags": [
-            "dance",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-30T12:00:00",
-          "end": "2026-12-30T14:08:00",
-          "hours": "12:00 PM – 2:08 PM",
-          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "price": "Tickets required",
-          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
-          "ticketsLabel": "Tickets",
-          "venue": "Academy of Music",
-          "address": "240 S Broad Street, Philadelphia, PA 19102",
-          "lat": 39.94802,
-          "lng": -75.1652,
-          "neighborhood": "Avenue of the Arts · Center City",
-          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "websiteLabel": "Performance list",
-          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
-        },
-        {
           "id": "made-in-phila",
           "title": "Made in Philadelphia Holiday Market",
           "tags": [
@@ -1958,6 +815,31 @@
           "websiteLabel": "Market page",
           "source": "https://www.madeinphila.com/",
           "blurb": "Local makers on the west side of City Hall. Pair it with the rink and the Wintergarden lights on the lawn."
+        },
+        {
+          "id": "nutcracker-noon",
+          "title": "George Balanchine’s The Nutcracker",
+          "tags": [
+            "dance",
+            "holiday",
+            "family"
+          ],
+          "start": "2026-12-30T12:00:00",
+          "end": "2026-12-30T14:08:00",
+          "hours": "12:00 PM – 2:08 PM",
+          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "price": "Tickets required",
+          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
+          "ticketsLabel": "Tickets",
+          "venue": "Academy of Music",
+          "address": "240 S Broad Street, Philadelphia, PA 19102",
+          "lat": 39.94802,
+          "lng": -75.1652,
+          "neighborhood": "Avenue of the Arts · Center City",
+          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "websiteLabel": "Performance list",
+          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
         },
         {
           "id": "rothman-rink",
@@ -2008,6 +890,30 @@
           "websiteLabel": "Performance calendar",
           "source": "https://www.walnutstreettheatre.org/season/calendar.php",
           "blurb": "Walnut Street Theatre’s production of Disney’s Frozen, with Anna, Elsa, and the songs from the film plus new numbers written for the stage."
+        },
+        {
+          "id": "hijinx",
+          "title": "HiJinx Festival",
+          "tags": [
+            "music",
+            "nightlife"
+          ],
+          "start": "2026-12-30T16:00:00",
+          "end": "2026-12-30T23:00:00",
+          "hours": "Doors 4:00 PM",
+          "ticketsUrl": "https://hijinxfest.com/general-info/",
+          "price": "Tickets required",
+          "priceNote": "The organizer lists Dec 30–31, 2026, at the Pennsylvania Convention Center, doors at 4:00 PM, and 18+ to enter. The page does not post an end time or a dollar price. The 11:00 PM end is a stand-in for the calendar file.",
+          "ticketsLabel": "Festival info",
+          "venue": "Pennsylvania Convention Center",
+          "address": "1101 Arch Street, Philadelphia, PA 19107",
+          "lat": 39.9543,
+          "lng": -75.1605,
+          "neighborhood": "Center City",
+          "website": "https://hijinxfest.com/general-info/",
+          "websiteLabel": "HiJinx info",
+          "source": "https://hijinxfest.com/general-info/",
+          "blurb": "A two-night indoor bass and dubstep festival at the Pennsylvania Convention Center."
         },
         {
           "id": "boathouse-lights",
@@ -2062,31 +968,6 @@
           "blurb": "Free PECO light show in the square, a short walk east of City Hall."
         },
         {
-          "id": "nutcracker-5pm",
-          "title": "George Balanchine’s The Nutcracker",
-          "tags": [
-            "dance",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-30T17:00:00",
-          "end": "2026-12-30T19:08:00",
-          "hours": "5:00 PM – 7:08 PM",
-          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "price": "Tickets required",
-          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
-          "ticketsLabel": "Tickets",
-          "venue": "Academy of Music",
-          "address": "240 S Broad Street, Philadelphia, PA 19102",
-          "lat": 39.94802,
-          "lng": -75.1652,
-          "neighborhood": "Avenue of the Arts · Center City",
-          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "websiteLabel": "Performance list",
-          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
-        },
-        {
           "id": "miracle-13th",
           "title": "Miracle on South 13th Street",
           "tags": [
@@ -2111,6 +992,31 @@
           "websiteLabel": "6abc report",
           "source": "https://philadelphianewsroom.com/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-on-nov-28/",
           "blurb": "The resident light display on the 1600 block of South 13th, inside the South Philly end of the walk."
+        },
+        {
+          "id": "nutcracker-5pm",
+          "title": "George Balanchine’s The Nutcracker",
+          "tags": [
+            "dance",
+            "holiday",
+            "family"
+          ],
+          "start": "2026-12-30T17:00:00",
+          "end": "2026-12-30T19:08:00",
+          "hours": "5:00 PM – 7:08 PM",
+          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "price": "Tickets required",
+          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
+          "ticketsLabel": "Tickets",
+          "venue": "Academy of Music",
+          "address": "240 S Broad Street, Philadelphia, PA 19102",
+          "lat": 39.94802,
+          "lng": -75.1652,
+          "neighborhood": "Avenue of the Arts · Center City",
+          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "websiteLabel": "Performance list",
+          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
         },
         {
           "id": "frozen-1900",
@@ -2143,7 +1049,7 @@
       "date": "2026-12-31",
       "title": "New Year’s Eve",
       "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. New Year’s Eve Day: RiverRink is open 10:00 AM–2:00 PM, the Rothman rink 11:30 AM–11:00 PM, Franklin Square lights and mini golf close at 8:00 PM. Fireworks are at 6:00 PM and midnight.",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. New Year’s Eve Day: RiverRink is open 10:00 AM–2:00 PM, then ticketed Parties on Ice. The Rothman rink is 11:30 AM–11:00 PM. Franklin Square lights and mini golf close at 8:00 PM. Fireworks are at 6:00 PM and midnight.",
       "events": [
         {
           "id": "shrek-flight",
@@ -2169,6 +1075,31 @@
           "websiteLabel": "Campus holidays",
           "source": "https://comcastcentercampus.com/holidays/",
           "blurb": "A free Shrek film at the Universal Sphere, with a digital stop to decorate gingerbread at the North Pole Bakery."
+        },
+        {
+          "id": "chilly-mini-golf",
+          "title": "Chilly Philly Mini Golf",
+          "tags": [
+            "holiday",
+            "family",
+            "outdoors"
+          ],
+          "start": "2026-12-31T10:00:00",
+          "end": "2026-12-31T20:00:00",
+          "hours": "10:00 AM – 8:00 PM",
+          "ticketsUrl": null,
+          "price": "$12–$15",
+          "priceNote": "Historic Philadelphia lists children at $12 and adults at $15. Access Cards are not valid for this holiday course. Historic Philadelphia lists holiday hours of 10:00 AM–9:00 PM, closing early at 8:00 PM today. The course is closed Dec 25 and Jan 1.",
+          "ticketsLabel": "Walk in",
+          "venue": "Franklin Square",
+          "address": "200 N 6th Street, Philadelphia, PA 19106",
+          "lat": 39.95569,
+          "lng": -75.15014,
+          "neighborhood": "Franklin Square · Old City",
+          "website": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
+          "websiteLabel": "Mini golf hours",
+          "source": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
+          "blurb": "An 18-hole outdoor mini-golf course at Franklin Square, lit for the holidays with seasonal music and winter figures."
         },
         {
           "id": "comcast-spectacular",
@@ -2208,7 +1139,7 @@
           "hours": "10:00 AM – 2:00 PM",
           "ticketsUrl": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets",
           "price": "Free to enter",
-          "priceNote": "Walking in is free. Skating is $5 and skate rental is $12. Reserve ahead. The waterfront says skating closes 30 minutes before the park closes. Independence Blue Cross cardholders and employees can get up to four skating admissions with a member card on site; skate rental is not included. Regular hours are Monday–Thursday 1:00 PM–11:00 PM, Friday 1:00 PM–1:00 AM, Saturday 11:00 AM–1:00 AM, and Sunday 11:00 AM–11:00 PM. Holiday week December 19–January 2 is 11:00 AM–1:00 AM, except the posted Christmas Eve, Christmas Day, and New Year’s Eve exceptions. New Year’s Eve Day hours posted on the hours page are 10:00 AM–2:00 PM. Parties on Ice are named for that night, with no clock time on the hours page.",
+          "priceNote": "Walking in is free during the posted New Year’s Eve Day hours, 10:00 AM–2:00 PM. Skating is $5 and skate rental is $12. The waterfront says skating closes 30 minutes before the park closes. After 2:00 PM, the waterfront says only ticket holders are admitted for Parties on Ice.",
           "ticketsLabel": "Skating tickets",
           "venue": "Independence Blue Cross RiverRink",
           "address": "101 S Columbus Boulevard, Philadelphia, PA 19106",
@@ -2221,29 +1152,28 @@
           "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
         },
         {
-          "id": "chilly-mini-golf",
-          "title": "Chilly Philly Mini Golf",
+          "id": "betsy-birthday",
+          "title": "Betsy’s Birthday Bash",
           "tags": [
-            "holiday",
             "family",
-            "outdoors"
+            "holiday"
           ],
-          "start": "2026-12-31T10:00:00",
-          "end": "2026-12-31T20:00:00",
-          "hours": "10:00 AM – 8:00 PM",
-          "ticketsUrl": null,
-          "price": "$12–$15",
-          "priceNote": "Historic Philadelphia lists children at $12 and adults at $15. Access Cards are not valid for this holiday course. Historic Philadelphia lists holiday hours of 10:00 AM–9:00 PM, closing early at 8:00 PM today. The course is closed Dec 25 and Jan 1.",
-          "ticketsLabel": "Walk in",
-          "venue": "Franklin Square",
-          "address": "200 N 6th Street, Philadelphia, PA 19106",
-          "lat": 39.95569,
-          "lng": -75.15014,
-          "neighborhood": "Franklin Square · Old City",
-          "website": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
-          "websiteLabel": "Mini golf hours",
-          "source": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
-          "blurb": "An 18-hole outdoor mini-golf course at Franklin Square, lit for the holidays with seasonal music and winter figures."
+          "start": "2026-12-31T11:00:00",
+          "end": "2026-12-31T15:00:00",
+          "hours": "11:00 AM – 3:00 PM",
+          "ticketsUrl": "https://historicphiladelphia.org/betsy-ross-house/visit/",
+          "price": "Free with house tour",
+          "priceNote": "Historic Philadelphia lists the bash Dec 31, 11:00 AM–3:00 PM, free with house tour admission. Stories start at 11:00 AM, and cake is at 1:00 PM. The visit page lists adult tours at $12.",
+          "ticketsLabel": "House tickets",
+          "venue": "Betsy Ross House",
+          "address": "239 Arch Street, Philadelphia, PA 19106",
+          "lat": 39.9524,
+          "lng": -75.1446,
+          "neighborhood": "Old City",
+          "website": "https://historicphiladelphia.org/events/betsys-birthday-bash/",
+          "websiteLabel": "Birthday bash",
+          "source": "https://historicphiladelphia.org/events/betsys-birthday-bash/",
+          "blurb": "Stories, a birthday song, and cake at the Betsy Ross House."
         },
         {
           "id": "rothman-rink",
@@ -2271,31 +1201,6 @@
           "blurb": "Outdoor skating on the west side of City Hall. Sessions are timed."
         },
         {
-          "id": "nutcracker-noon",
-          "title": "George Balanchine’s The Nutcracker",
-          "tags": [
-            "dance",
-            "holiday",
-            "family"
-          ],
-          "start": "2026-12-31T12:00:00",
-          "end": "2026-12-31T14:08:00",
-          "hours": "12:00 PM – 2:08 PM",
-          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "price": "Tickets required",
-          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
-          "ticketsLabel": "Tickets",
-          "venue": "Academy of Music",
-          "address": "240 S Broad Street, Philadelphia, PA 19102",
-          "lat": 39.94802,
-          "lng": -75.1652,
-          "neighborhood": "Avenue of the Arts · Center City",
-          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "websiteLabel": "Performance list",
-          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
-          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
-        },
-        {
           "id": "made-in-phila",
           "title": "Made in Philadelphia Holiday Market",
           "tags": [
@@ -2321,6 +1226,31 @@
           "blurb": "Local makers on the west side of City Hall. Pair it with the rink and the Wintergarden lights on the lawn."
         },
         {
+          "id": "nutcracker-noon",
+          "title": "George Balanchine’s The Nutcracker",
+          "tags": [
+            "dance",
+            "holiday",
+            "family"
+          ],
+          "start": "2026-12-31T12:00:00",
+          "end": "2026-12-31T14:08:00",
+          "hours": "12:00 PM – 2:08 PM",
+          "ticketsUrl": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "price": "Tickets required",
+          "priceNote": "Philadelphia Ballet lists the run time as about 2 hours and 8 minutes, including one 20-minute intermission, which is the end time used here. The page does not list a dollar price.",
+          "ticketsLabel": "Tickets",
+          "venue": "Academy of Music",
+          "address": "240 S Broad Street, Philadelphia, PA 19102",
+          "lat": 39.94802,
+          "lng": -75.1652,
+          "neighborhood": "Avenue of the Arts · Center City",
+          "website": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "websiteLabel": "Performance list",
+          "source": "https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutcracker/",
+          "blurb": "Philadelphia Ballet’s Nutcracker at the Academy of Music, presented by Rothman Orthopaedics. Mice, toy soldiers, and Tchaikovsky’s score."
+        },
+        {
           "id": "frozen",
           "title": "Disney’s Frozen",
           "tags": [
@@ -2344,6 +1274,30 @@
           "websiteLabel": "Performance calendar",
           "source": "https://www.walnutstreettheatre.org/season/calendar.php",
           "blurb": "Walnut Street Theatre’s production of Disney’s Frozen, with Anna, Elsa, and the songs from the film plus new numbers written for the stage."
+        },
+        {
+          "id": "hijinx",
+          "title": "HiJinx Festival",
+          "tags": [
+            "music",
+            "nightlife"
+          ],
+          "start": "2026-12-31T16:00:00",
+          "end": "2026-12-31T23:00:00",
+          "hours": "Doors 4:00 PM",
+          "ticketsUrl": "https://hijinxfest.com/general-info/",
+          "price": "Tickets required",
+          "priceNote": "The organizer lists Dec 30–31, 2026, at the Pennsylvania Convention Center, doors at 4:00 PM, and 18+ to enter. The page does not post an end time or a dollar price. The 11:00 PM end is a stand-in for the calendar file.",
+          "ticketsLabel": "Festival info",
+          "venue": "Pennsylvania Convention Center",
+          "address": "1101 Arch Street, Philadelphia, PA 19107",
+          "lat": 39.9543,
+          "lng": -75.1605,
+          "neighborhood": "Center City",
+          "website": "https://hijinxfest.com/general-info/",
+          "websiteLabel": "HiJinx info",
+          "source": "https://hijinxfest.com/general-info/",
+          "blurb": "A two-night indoor bass and dubstep festival at the Pennsylvania Convention Center."
         },
         {
           "id": "boathouse-lights",
@@ -2398,6 +1352,31 @@
           "blurb": "Free PECO light show in the square, a short walk east of City Hall."
         },
         {
+          "id": "kids-nye",
+          "title": "Kids’ New Year’s Eve Countdown",
+          "tags": [
+            "free",
+            "family",
+            "holiday"
+          ],
+          "start": "2026-12-31T17:00:00",
+          "end": "2026-12-31T20:00:00",
+          "hours": "5:00 PM – 8:00 PM",
+          "ticketsUrl": null,
+          "price": "Free",
+          "priceNote": "Historic Philadelphia lists this free countdown Dec 31, 5:00–8:00 PM, with the Square Drop at 6:00 PM. Franklin Square closes at 8:00 PM that night.",
+          "ticketsLabel": "Walk in",
+          "venue": "Franklin Square",
+          "address": "200 N 6th Street, Philadelphia, PA 19106",
+          "lat": 39.95569,
+          "lng": -75.15014,
+          "neighborhood": "Franklin Square · Old City",
+          "website": "https://historicphiladelphia.org/events/kids-new-years-eve-countdown/",
+          "websiteLabel": "Countdown page",
+          "source": "https://historicphiladelphia.org/events/kids-new-years-eve-countdown/",
+          "blurb": "A family countdown at Franklin Square, with the Square Drop timed to the 6:00 PM waterfront fireworks."
+        },
+        {
           "id": "miracle-13th",
           "title": "Miracle on South 13th Street",
           "tags": [
@@ -2422,6 +1401,31 @@
           "websiteLabel": "6abc report",
           "source": "https://philadelphianewsroom.com/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-on-nov-28/",
           "blurb": "The resident light display on the 1600 block of South 13th, inside the South Philly end of the walk."
+        },
+        {
+          "id": "parties-on-ice-early",
+          "title": "Parties on Ice, early party",
+          "tags": [
+            "holiday",
+            "family",
+            "nightlife"
+          ],
+          "start": "2026-12-31T17:00:00",
+          "end": "2026-12-31T20:00:00",
+          "hours": "5:00 PM – 8:00 PM",
+          "ticketsUrl": "https://www.delawareriverwaterfront.com/what-to-do/new-year-s-eve-parties-on-ice-2026",
+          "price": "$53–$63",
+          "priceNote": "The waterfront lists Party One 5:00–8:00 PM, doors at 4:30 PM. Skater tickets are $63 and spectator tickets are $53. Children 2 and under attend free. Only ticket holders are admitted on site during New Year’s Eve.",
+          "ticketsLabel": "Party tickets",
+          "venue": "Independence Blue Cross RiverRink",
+          "address": "101 S Columbus Boulevard, Philadelphia, PA 19106",
+          "lat": 39.94788,
+          "lng": -75.1411,
+          "neighborhood": "Penn's Landing · Waterfront",
+          "website": "https://www.delawareriverwaterfront.com/what-to-do/new-year-s-eve-parties-on-ice-2026",
+          "websiteLabel": "Parties on Ice",
+          "source": "https://www.delawareriverwaterfront.com/what-to-do/new-year-s-eve-parties-on-ice-2026",
+          "blurb": "A ticketed RiverRink party with the 6:00 PM fireworks, a DJ, and skating."
         },
         {
           "id": "nye-fireworks",
@@ -2472,6 +1476,54 @@
           "websiteLabel": "Orchestra page",
           "source": "https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/new-years-eve-celebration",
           "blurb": "Marin Alsop conducts The Philadelphia Orchestra’s New Year’s Eve concert, with accordionist Radu Rățoi."
+        },
+        {
+          "id": "parties-on-ice-late",
+          "title": "Parties on Ice, late party",
+          "tags": [
+            "holiday",
+            "nightlife"
+          ],
+          "start": "2026-12-31T22:00:00",
+          "end": "2027-01-01T01:00:00",
+          "hours": "10:00 PM – 1:00 AM",
+          "ticketsUrl": "https://www.delawareriverwaterfront.com/what-to-do/new-year-s-eve-parties-on-ice-2026",
+          "price": "$53–$63",
+          "priceNote": "The waterfront lists Party Two 10:00 PM–1:00 AM. Skater tickets are $63 and spectator tickets are $53. Children 2 and under attend free. Only ticket holders are admitted on site during New Year’s Eve.",
+          "ticketsLabel": "Party tickets",
+          "venue": "Independence Blue Cross RiverRink",
+          "address": "101 S Columbus Boulevard, Philadelphia, PA 19106",
+          "lat": 39.94788,
+          "lng": -75.1411,
+          "neighborhood": "Penn's Landing · Waterfront",
+          "website": "https://www.delawareriverwaterfront.com/what-to-do/new-year-s-eve-parties-on-ice-2026",
+          "websiteLabel": "Parties on Ice",
+          "source": "https://www.delawareriverwaterfront.com/what-to-do/new-year-s-eve-parties-on-ice-2026",
+          "blurb": "The late RiverRink party, timed to the midnight fireworks."
+        },
+        {
+          "id": "tigers-jaw",
+          "title": "Tigers Jaw at Cherry Street Pier",
+          "tags": [
+            "music",
+            "nightlife"
+          ],
+          "start": "2026-12-31T22:00:00",
+          "end": "2027-01-01T01:00:00",
+          "hours": "10:00 PM – 1:00 AM",
+          "ticketsUrl": "https://www.cherrystreetpier.com/event/2026/11/ticketed-event-new-years-on-the-pier-with-fireworks-2026/",
+          "price": "$35–$40",
+          "priceNote": "Cherry Street Pier lists the concert 10:00 PM–1:00 AM, 21+, $35 in advance and $40 at the door. Tickets include the midnight fireworks view.",
+          "ticketsLabel": "Concert tickets",
+          "venue": "Cherry Street Pier",
+          "address": "121 N Columbus Boulevard, Philadelphia, PA 19106",
+          "lat": 39.9554,
+          "lng": -75.1415,
+          "neighborhood": "Penn's Landing · Waterfront",
+          "website": "https://www.cherrystreetpier.com/event/2026/11/ticketed-event-new-years-on-the-pier-with-fireworks-2026/",
+          "websiteLabel": "Pier event",
+          "source": "https://www.cherrystreetpier.com/event/2026/11/ticketed-event-new-years-on-the-pier-with-fireworks-2026/",
+          "blurb": "An adults-only New Year’s concert at the covered pier, with a view of the midnight fireworks."
         }
       ]
     },
@@ -2479,7 +1531,7 @@
       "date": "2027-01-01",
       "title": "Mummers Parade",
       "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. New Year’s Day: Franklin Square lights and mini golf are closed. RiverRink is 11:00 AM–1:00 AM. The Rothman rink is 11:30 AM–11:00 PM. This is the last day of the Made in Philadelphia market and the Miracle on 13th Street. The Mummers Parade starts at 9:00 AM.",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. Visit Philadelphia pages disagree on the tree: the holiday-tree feature says visitors can see it through Jan 1, 2027, and other Visit Philadelphia listings say through Jan 2. No daily on/off time is posted. New Year’s Day: Franklin Square lights and mini golf are closed. RiverRink is 11:00 AM–1:00 AM. The Rothman rink is 11:30 AM–11:00 PM. This is the last day of the Made in Philadelphia market and the Miracle on 13th Street. The Mummers Parade starts at 9:00 AM.",
       "events": [
         {
           "id": "mummers-parade",
@@ -2558,31 +1610,6 @@
           "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
         },
         {
-          "id": "rothman-rink",
-          "title": "Rothman Orthopaedics Ice Rink",
-          "tags": [
-            "holiday",
-            "family",
-            "outdoors"
-          ],
-          "start": "2027-01-01T11:30:00",
-          "end": "2027-01-01T23:00:00",
-          "hours": "11:30 AM – 11:00 PM",
-          "ticketsUrl": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "price": "$8–$10",
-          "priceNote": "Admission is $8 for age 10 and under and $10 for age 11 and older. Skate rental is $11. Sessions last 90 minutes; book ahead. A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skating aids are $10 per hour for children 10 and under, based on availability. Center City District posts New Year Holiday hours for December 31 and January 1 as 11:30 AM–11:00 PM.",
-          "ticketsLabel": "Reserve a session",
-          "venue": "Dilworth Park",
-          "address": "1 S 15th Street, Philadelphia, PA 19102",
-          "lat": 39.95317,
-          "lng": -75.16468,
-          "neighborhood": "Dilworth Park · Center City",
-          "website": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "websiteLabel": "Rink hours and tickets",
-          "source": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
-          "blurb": "Outdoor skating on the west side of City Hall. Sessions are timed."
-        },
-        {
           "id": "fancy-brigade-family",
           "title": "Fancy Brigade Finale, family show",
           "tags": [
@@ -2606,6 +1633,31 @@
           "websiteLabel": "Visit Philadelphia",
           "source": "https://www.visitphilly.com/things-to-do/events/the-mummers-parade/",
           "blurb": "The Fancy Brigades leave Broad Street for a ticketed indoor show at the Convention Center, starting with a group strut."
+        },
+        {
+          "id": "rothman-rink",
+          "title": "Rothman Orthopaedics Ice Rink",
+          "tags": [
+            "holiday",
+            "family",
+            "outdoors"
+          ],
+          "start": "2027-01-01T11:30:00",
+          "end": "2027-01-01T23:00:00",
+          "hours": "11:30 AM – 11:00 PM",
+          "ticketsUrl": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "price": "$8–$10",
+          "priceNote": "Admission is $8 for age 10 and under and $10 for age 11 and older. Skate rental is $11. Sessions last 90 minutes; book ahead. A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skating aids are $10 per hour for children 10 and under, based on availability. Center City District posts New Year Holiday hours for December 31 and January 1 as 11:30 AM–11:00 PM.",
+          "ticketsLabel": "Reserve a session",
+          "venue": "Dilworth Park",
+          "address": "1 S 15th Street, Philadelphia, PA 19102",
+          "lat": 39.95317,
+          "lng": -75.16468,
+          "neighborhood": "Dilworth Park · Center City",
+          "website": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "websiteLabel": "Rink hours and tickets",
+          "source": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "blurb": "Outdoor skating on the west side of City Hall. Sessions are timed."
         },
         {
           "id": "made-in-phila",
@@ -2684,6 +1736,31 @@
           "blurb": "On New Year’s Day the boathouses switch between sparkling white and Kwanzaa colors at the posted hours, then stay lit from 11 PM until sunrise."
         },
         {
+          "id": "fancy-brigade-judged",
+          "title": "Fancy Brigade Finale, judged show",
+          "tags": [
+            "holiday",
+            "family",
+            "dance"
+          ],
+          "start": "2027-01-01T17:00:00",
+          "end": "2027-01-01T19:30:00",
+          "hours": "5:00 PM – about 7:30 PM",
+          "ticketsUrl": "https://www.visitphilly.com/things-to-do/events/the-mummers-parade/",
+          "price": "$43",
+          "priceNote": "Visit Philadelphia lists Fancy Brigade Finale tickets at $43 per performance. Each show needs its own ticket, and parade seating is separate. Visit Philadelphia says the judged show starts at 5:00 PM and runs through approximately 7:30 PM, which is the end time used here.",
+          "ticketsLabel": "Show tickets",
+          "venue": "Pennsylvania Convention Center",
+          "address": "1101 Arch Street, Philadelphia, PA 19107",
+          "lat": 39.95511,
+          "lng": -75.16024,
+          "neighborhood": "Center City",
+          "website": "https://www.visitphilly.com/things-to-do/events/the-mummers-parade/",
+          "websiteLabel": "Visit Philadelphia",
+          "source": "https://www.visitphilly.com/things-to-do/events/the-mummers-parade/",
+          "blurb": "The judged Fancy Brigade performances, indoors at the Convention Center after the clubs finish on Broad Street."
+        },
+        {
           "id": "miracle-13th",
           "title": "Miracle on South 13th Street",
           "tags": [
@@ -2708,31 +1785,6 @@
           "websiteLabel": "6abc report",
           "source": "https://philadelphianewsroom.com/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-on-nov-28/",
           "blurb": "The resident light display on the 1600 block of South 13th, inside the South Philly end of the walk."
-        },
-        {
-          "id": "fancy-brigade-judged",
-          "title": "Fancy Brigade Finale, judged show",
-          "tags": [
-            "holiday",
-            "family",
-            "dance"
-          ],
-          "start": "2027-01-01T17:00:00",
-          "end": "2027-01-01T19:30:00",
-          "hours": "5:00 PM – about 7:30 PM",
-          "ticketsUrl": "https://www.visitphilly.com/things-to-do/events/the-mummers-parade/",
-          "price": "$43",
-          "priceNote": "Visit Philadelphia lists Fancy Brigade Finale tickets at $43 per performance. Each show needs its own ticket, and parade seating is separate. Visit Philadelphia says the judged show starts at 5:00 PM and runs through approximately 7:30 PM, which is the end time used here.",
-          "ticketsLabel": "Show tickets",
-          "venue": "Pennsylvania Convention Center",
-          "address": "1101 Arch Street, Philadelphia, PA 19107",
-          "lat": 39.95511,
-          "lng": -75.16024,
-          "neighborhood": "Center City",
-          "website": "https://www.visitphilly.com/things-to-do/events/the-mummers-parade/",
-          "websiteLabel": "Visit Philadelphia",
-          "source": "https://www.visitphilly.com/things-to-do/events/the-mummers-parade/",
-          "blurb": "The judged Fancy Brigade performances, indoors at the Convention Center after the clubs finish on Broad Street."
         }
       ]
     },
@@ -2740,7 +1792,7 @@
       "date": "2027-01-02",
       "title": "Wonderful Waltzes",
       "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. Some Visit Philadelphia listings say the tree stays through Jan 2; the holiday-tree feature says through Jan 1. No daily on/off time is posted, so the tree is not listed as its own event. RiverRink holiday-week hours run through today, 11:00 AM–1:00 AM.",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. Some Visit Philadelphia listings say the tree stays through Jan 2; the holiday-tree feature says through Jan 1. No daily on/off time is posted, so the tree is not listed as its own event. RiverRink holiday-week hours run through today, 11:00 AM–1:00 AM.",
       "events": [
         {
           "id": "chilly-mini-golf",
@@ -2818,30 +1870,6 @@
           "blurb": "Outdoor skating on the west side of City Hall. Sessions are timed."
         },
         {
-          "id": "wonderful-waltzes",
-          "title": "Wonderful Waltzes",
-          "tags": [
-            "music",
-            "holiday"
-          ],
-          "start": "2027-01-02T14:00:00",
-          "end": "2027-01-02T15:50:00",
-          "hours": "2:00 PM – 3:50 PM",
-          "ticketsUrl": "https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/wonderful-waltzes",
-          "price": "Tickets required",
-          "priceNote": "The Philadelphia Orchestra lists the concert at 2:00 PM and an approximate duration of 1 hour and 50 minutes, which is the end time used here. The page does not list a dollar price.",
-          "ticketsLabel": "Tickets",
-          "venue": "Marian Anderson Hall, Kimmel Center",
-          "address": "300 S Broad Street, Philadelphia, PA 19102",
-          "lat": 39.94675,
-          "lng": -75.16574,
-          "neighborhood": "Avenue of the Arts · Center City",
-          "website": "https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/wonderful-waltzes",
-          "websiteLabel": "Orchestra page",
-          "source": "https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/wonderful-waltzes",
-          "blurb": "Sarah Aldana conducts The Philadelphia Orchestra in Strauss waltzes, including The Blue Danube and the Radetzky March."
-        },
-        {
           "id": "frozen",
           "title": "Disney’s Frozen",
           "tags": [
@@ -2865,6 +1893,30 @@
           "websiteLabel": "Performance calendar",
           "source": "https://www.walnutstreettheatre.org/season/calendar.php?yrmo=2027-01",
           "blurb": "Walnut Street Theatre’s production of Disney’s Frozen, with Anna, Elsa, and the songs from the film plus new numbers written for the stage."
+        },
+        {
+          "id": "wonderful-waltzes",
+          "title": "Wonderful Waltzes",
+          "tags": [
+            "music",
+            "holiday"
+          ],
+          "start": "2027-01-02T14:00:00",
+          "end": "2027-01-02T15:50:00",
+          "hours": "2:00 PM – 3:50 PM",
+          "ticketsUrl": "https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/wonderful-waltzes",
+          "price": "Tickets required",
+          "priceNote": "The Philadelphia Orchestra lists the concert at 2:00 PM and an approximate duration of 1 hour and 50 minutes, which is the end time used here. The page does not list a dollar price.",
+          "ticketsLabel": "Tickets",
+          "venue": "Marian Anderson Hall, Kimmel Center",
+          "address": "300 S Broad Street, Philadelphia, PA 19102",
+          "lat": 39.94675,
+          "lng": -75.16574,
+          "neighborhood": "Avenue of the Arts · Center City",
+          "website": "https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/wonderful-waltzes",
+          "websiteLabel": "Orchestra page",
+          "source": "https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/wonderful-waltzes",
+          "blurb": "Sarah Aldana conducts The Philadelphia Orchestra in Strauss waltzes, including The Blue Danube and the Radetzky March."
         },
         {
           "id": "franklin-lights",
@@ -2923,8 +1975,35 @@
       "date": "2027-01-03",
       "title": "Three Kings Day",
       "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. RiverRink returns to Sunday hours, 11:00 AM–11:00 PM. This is the last night of the Franklin Square holiday light show and the last day of the holiday mini-golf season.",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. RiverRink returns to Sunday hours, 11:00 AM–11:00 PM. This is the last night of the Franklin Square holiday light show and the last day of the holiday mini-golf season. The Barnes lists free admission today, 10:00 AM–5:00 PM, with registration required.",
       "events": [
+        {
+          "id": "barnes-free-sunday",
+          "title": "Free First Sunday at the Barnes",
+          "tags": [
+            "free",
+            "art",
+            "family",
+            "music",
+            "rsvp"
+          ],
+          "start": "2027-01-03T10:00:00",
+          "end": "2027-01-03T17:00:00",
+          "hours": "10:00 AM – 5:00 PM",
+          "ticketsUrl": "https://www.barnesfoundation.org/whats-on/peco-free-first-sunday-family-day-january-2027",
+          "price": "Free",
+          "priceNote": "The Barnes lists free admission Sunday, Jan 3, 10:00 AM–5:00 PM. Capacity is limited and registration is required. Registration opens Wednesday, Dec 30, at 10:00 AM. Puppet performances are at 1:00, 2:00, and 3:00 PM.",
+          "ticketsLabel": "Register",
+          "venue": "Barnes Foundation",
+          "address": "2025 Benjamin Franklin Parkway, Philadelphia, PA 19130",
+          "lat": 39.9606,
+          "lng": -75.1727,
+          "neighborhood": "Fairmount · Center City",
+          "website": "https://www.barnesfoundation.org/whats-on/peco-free-first-sunday-family-day-january-2027",
+          "websiteLabel": "Barnes event",
+          "source": "https://www.barnesfoundation.org/whats-on/peco-free-first-sunday-family-day-january-2027",
+          "blurb": "Free admission at the Barnes, with puppet performances and access to the collection."
+        },
         {
           "id": "chilly-mini-golf",
           "title": "Chilly Philly Mini Golf",
@@ -3052,6 +2131,30 @@
           "blurb": "A free family celebration with performances, letters to the Three Kings, piñatas, Rosca de Reyes, and Mexican hot chocolate."
         },
         {
+          "id": "christ-church-recital",
+          "title": "La Nativité du Seigneur organ recital",
+          "tags": [
+            "music",
+            "holiday"
+          ],
+          "start": "2027-01-03T17:00:00",
+          "end": "2027-01-03T19:00:00",
+          "hours": "5:00 PM – 7:00 PM",
+          "ticketsUrl": null,
+          "price": "Admission not listed",
+          "priceNote": "Christ Church lists the recital from 5:00 PM to 7:00 PM and says all are welcome. The page does not list a ticket price.",
+          "ticketsLabel": "Walk in",
+          "venue": "Christ Church",
+          "address": "22 N 2nd Street, Philadelphia, PA 19106",
+          "lat": 39.95073,
+          "lng": -75.14388,
+          "neighborhood": "Old City",
+          "website": "https://christchurchphila.org/event/la-nativite-du-seigneur-organ-recital/",
+          "websiteLabel": "Christ Church",
+          "source": "https://christchurchphila.org/event/la-nativite-du-seigneur-organ-recital/",
+          "blurb": "Parker Kitterman and Lucas Brown play Messiaen’s La Nativité du Seigneur on the church’s Fisk organ, with readings."
+        },
+        {
           "id": "franklin-lights",
           "title": "Electrical Spectacle at Franklin Square",
           "tags": [
@@ -3076,30 +2179,6 @@
           "websiteLabel": "Light show",
           "source": "https://historicphiladelphia.org/events/electrical-spectacle/",
           "blurb": "Free PECO light show in the square, a short walk east of City Hall."
-        },
-        {
-          "id": "christ-church-recital",
-          "title": "La Nativité du Seigneur organ recital",
-          "tags": [
-            "music",
-            "holiday"
-          ],
-          "start": "2027-01-03T17:00:00",
-          "end": "2027-01-03T19:00:00",
-          "hours": "5:00 PM – 7:00 PM",
-          "ticketsUrl": null,
-          "price": "Admission not listed",
-          "priceNote": "Christ Church lists the recital from 5:00 PM to 7:00 PM and says all are welcome. The page does not list a ticket price.",
-          "ticketsLabel": "Walk in",
-          "venue": "Christ Church",
-          "address": "22 N 2nd Street, Philadelphia, PA 19106",
-          "lat": 39.95073,
-          "lng": -75.14388,
-          "neighborhood": "Old City",
-          "website": "https://christchurchphila.org/event/la-nativite-du-seigneur-organ-recital/",
-          "websiteLabel": "Christ Church",
-          "source": "https://christchurchphila.org/event/la-nativite-du-seigneur-organ-recital/",
-          "blurb": "Parker Kitterman and Lucas Brown play Messiaen’s La Nativité du Seigneur on the church’s Fisk organ, with readings."
         }
       ]
     },
@@ -3107,7 +2186,7 @@
       "date": "2027-01-04",
       "title": "Music Monday",
       "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. RiverRink weekday hours are 1:00–11:00 PM. The Rothman rink is noon–9:00 PM. Chilly Philly Mini Golf is closed Jan 4–6, then reopens Jan 7.",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. RiverRink weekday hours are 1:00–11:00 PM. The Rothman rink is noon–9:00 PM. Chilly Philly Mini Golf is closed Jan 4–6, then reopens Jan 7.",
       "events": [
         {
           "id": "rothman-rink",
@@ -3189,7 +2268,7 @@
       "date": "2027-01-05",
       "title": "Samara Joy",
       "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. RiverRink weekday hours are 1:00–11:00 PM. The Rothman rink is noon–9:00 PM. Mini golf is closed until Jan 7. Franklin Square’s winter light-show times are not posted yet.",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. RiverRink weekday hours are 1:00–11:00 PM. The Rothman rink is noon–9:00 PM. Mini golf is closed until Jan 7. Franklin Square’s winter light-show times are not posted yet.",
       "events": [
         {
           "id": "rothman-rink",
@@ -3270,7 +2349,7 @@
       "date": "2027-01-06",
       "title": "Winter rinks",
       "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. RiverRink weekday hours are 1:00–11:00 PM. The Rothman rink is noon–9:00 PM. Mini golf is closed until Jan 7. No other verified start time inside the walking circle was posted for today.",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. RiverRink weekday hours are 1:00–11:00 PM. The Rothman rink is noon–9:00 PM. Mini golf is closed until Jan 7. No other verified start time inside the walking circle was posted for today.",
       "events": [
         {
           "id": "rothman-rink",
@@ -3328,7 +2407,7 @@
       "date": "2027-01-07",
       "title": "Mini golf returns",
       "city": "Philadelphia",
-      "note": "Hours were checked on Dec 24, 2026 against each organizer’s page. Chilly Philly Mini Golf reopens Thursday–Sunday, 10:00 AM–7:00 PM, through Jan 31. RiverRink weekday hours are 1:00–11:00 PM. The Rothman rink is noon–9:00 PM. Franklin Square’s winter light show starts today, but Historic Philadelphia says show times are coming soon, so it is not listed.",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. Chilly Philly Mini Golf reopens Thursday–Sunday, 10:00 AM–7:00 PM, through Jan 31. RiverRink weekday hours are 1:00–11:00 PM. The Rothman rink is noon–9:00 PM. Franklin Square’s winter light show starts today, but Historic Philadelphia says show times are coming soon, so it is not listed.",
       "events": [
         {
           "id": "chilly-mini-golf",
@@ -3394,6 +2473,382 @@
           "ticketsUrl": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets",
           "price": "Free to enter",
           "priceNote": "Walking in is free. Skating is $5 and skate rental is $12. Reserve ahead. The waterfront says skating closes 30 minutes before the park closes. Independence Blue Cross cardholders and employees can get up to four skating admissions with a member card on site; skate rental is not included. Regular hours are Monday–Thursday 1:00 PM–11:00 PM, Friday 1:00 PM–1:00 AM, Saturday 11:00 AM–1:00 AM, and Sunday 11:00 AM–11:00 PM. Holiday week December 19–January 2 is 11:00 AM–1:00 AM, except the posted Christmas Eve, Christmas Day, and New Year’s Eve exceptions.",
+          "ticketsLabel": "Skating tickets",
+          "venue": "Independence Blue Cross RiverRink",
+          "address": "101 S Columbus Boulevard, Philadelphia, PA 19106",
+          "lat": 39.94788,
+          "lng": -75.1411,
+          "neighborhood": "Penn's Landing · Waterfront",
+          "website": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest",
+          "websiteLabel": "Winterfest",
+          "source": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/hours-of-operation",
+          "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "title": "Fireside Friday",
+      "city": "Philadelphia",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. Friday rink hours: Rothman noon–11:00 PM, RiverRink 1:00 PM–1:00 AM. Mini golf is 10:00 AM–7:00 PM. Center City District lists live music in the Rothman Cabin, 5:30–7:30 PM.",
+      "events": [
+        {
+          "id": "chilly-mini-golf",
+          "title": "Chilly Philly Mini Golf",
+          "tags": [
+            "holiday",
+            "family",
+            "outdoors"
+          ],
+          "start": "2027-01-08T10:00:00",
+          "end": "2027-01-08T19:00:00",
+          "hours": "10:00 AM – 7:00 PM",
+          "ticketsUrl": null,
+          "price": "$12–$15",
+          "priceNote": "Historic Philadelphia lists children at $12 and adults at $15. Access Cards are not valid for this holiday course. Jan 7–31 the course is open Thursday–Sunday, 10:00 AM–7:00 PM. Historic Philadelphia also lists Jan 18 as open.",
+          "ticketsLabel": "Walk in",
+          "venue": "Franklin Square",
+          "address": "200 N 6th Street, Philadelphia, PA 19106",
+          "lat": 39.95569,
+          "lng": -75.15014,
+          "neighborhood": "Franklin Square · Old City",
+          "website": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
+          "websiteLabel": "Mini golf hours",
+          "source": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
+          "blurb": "An 18-hole outdoor mini-golf course at Franklin Square, lit for the holidays with seasonal music and winter figures."
+        },
+        {
+          "id": "rothman-rink",
+          "title": "Rothman Orthopaedics Ice Rink",
+          "tags": [
+            "holiday",
+            "family",
+            "outdoors"
+          ],
+          "start": "2027-01-08T12:00:00",
+          "end": "2027-01-08T23:00:00",
+          "hours": "12:00 PM – 11:00 PM",
+          "ticketsUrl": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "price": "$8–$10",
+          "priceNote": "Admission is $8 for age 10 and under and $10 for age 11 and older. Skate rental is $11. Sessions last 90 minutes; book ahead. A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skating aids are $10 per hour for children 10 and under, based on availability. Center City District lists the rink open daily through Feb 21. Fridays are noon–11:00 PM.",
+          "ticketsLabel": "Reserve a session",
+          "venue": "Dilworth Park",
+          "address": "1 S 15th Street, Philadelphia, PA 19102",
+          "lat": 39.95317,
+          "lng": -75.16468,
+          "neighborhood": "Dilworth Park · Center City",
+          "website": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "websiteLabel": "Rink hours and tickets",
+          "source": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "blurb": "Outdoor skating on the west side of City Hall. Sessions are timed."
+        },
+        {
+          "id": "riverrink",
+          "title": "RiverRink Winterfest",
+          "tags": [
+            "holiday",
+            "family",
+            "outdoors"
+          ],
+          "start": "2027-01-08T13:00:00",
+          "end": "2027-01-09T01:00:00",
+          "hours": "1:00 PM – 1:00 AM (after midnight)",
+          "ticketsUrl": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets",
+          "price": "Free to enter",
+          "priceNote": "Walking in is free. Skating is $5 and skate rental is $12. Reserve ahead. The waterfront says skating closes 30 minutes before the park closes. Independence Blue Cross cardholders and employees can get up to four skating admissions with a member card on site; skate rental is not included. Regular hours are Monday–Thursday 1:00 PM–11:00 PM, Friday 1:00 PM–1:00 AM, Saturday 11:00 AM–1:00 AM, and Sunday 11:00 AM–11:00 PM.",
+          "ticketsLabel": "Skating tickets",
+          "venue": "Independence Blue Cross RiverRink",
+          "address": "101 S Columbus Boulevard, Philadelphia, PA 19106",
+          "lat": 39.94788,
+          "lng": -75.1411,
+          "neighborhood": "Penn's Landing · Waterfront",
+          "website": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest",
+          "websiteLabel": "Winterfest",
+          "source": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/hours-of-operation",
+          "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
+        },
+        {
+          "id": "fireside-friday",
+          "title": "Fireside Fridays",
+          "tags": [
+            "music"
+          ],
+          "start": "2027-01-08T17:30:00",
+          "end": "2027-01-08T19:30:00",
+          "hours": "5:30 PM – 7:30 PM",
+          "ticketsUrl": null,
+          "price": "Admission not listed",
+          "priceNote": "Center City District lists live music in the Rothman Orthopaedics Cabin, Jan 8, 5:30–7:30 PM. The district page does not list a ticket price. The district’s Eventbrite page says registration is not required.",
+          "ticketsLabel": "Walk in",
+          "venue": "Rothman Orthopaedics Cabin, Dilworth Park",
+          "address": "1 S 15th Street, Philadelphia, PA 19102",
+          "lat": 39.95317,
+          "lng": -75.16468,
+          "neighborhood": "Dilworth Park · Center City",
+          "website": "https://centercityphila.org/event/fireside-fridays/2027-01-08/",
+          "websiteLabel": "Fireside Friday",
+          "source": "https://centercityphila.org/event/fireside-fridays/2027-01-08/",
+          "blurb": "Live music in the cabin beside the Dilworth Park rink."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-09",
+      "title": "Seong-Jin Cho",
+      "city": "Philadelphia",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. Saturday rink hours: Rothman 11:30 AM–11:00 PM, RiverRink 11:00 AM–1:00 AM. Mini golf is 10:00 AM–7:00 PM. The Orchestra calendar lists Seong-Jin Cho at 8:00 PM.",
+      "events": [
+        {
+          "id": "chilly-mini-golf",
+          "title": "Chilly Philly Mini Golf",
+          "tags": [
+            "holiday",
+            "family",
+            "outdoors"
+          ],
+          "start": "2027-01-09T10:00:00",
+          "end": "2027-01-09T19:00:00",
+          "hours": "10:00 AM – 7:00 PM",
+          "ticketsUrl": null,
+          "price": "$12–$15",
+          "priceNote": "Historic Philadelphia lists children at $12 and adults at $15. Access Cards are not valid for this holiday course. Jan 7–31 the course is open Thursday–Sunday, 10:00 AM–7:00 PM. Historic Philadelphia also lists Jan 18 as open.",
+          "ticketsLabel": "Walk in",
+          "venue": "Franklin Square",
+          "address": "200 N 6th Street, Philadelphia, PA 19106",
+          "lat": 39.95569,
+          "lng": -75.15014,
+          "neighborhood": "Franklin Square · Old City",
+          "website": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
+          "websiteLabel": "Mini golf hours",
+          "source": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
+          "blurb": "An 18-hole outdoor mini-golf course at Franklin Square, lit for the holidays with seasonal music and winter figures."
+        },
+        {
+          "id": "riverrink",
+          "title": "RiverRink Winterfest",
+          "tags": [
+            "holiday",
+            "family",
+            "outdoors"
+          ],
+          "start": "2027-01-09T11:00:00",
+          "end": "2027-01-10T01:00:00",
+          "hours": "11:00 AM – 1:00 AM (after midnight)",
+          "ticketsUrl": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets",
+          "price": "Free to enter",
+          "priceNote": "Walking in is free. Skating is $5 and skate rental is $12. Reserve ahead. The waterfront says skating closes 30 minutes before the park closes. Independence Blue Cross cardholders and employees can get up to four skating admissions with a member card on site; skate rental is not included. Regular hours are Monday–Thursday 1:00 PM–11:00 PM, Friday 1:00 PM–1:00 AM, Saturday 11:00 AM–1:00 AM, and Sunday 11:00 AM–11:00 PM.",
+          "ticketsLabel": "Skating tickets",
+          "venue": "Independence Blue Cross RiverRink",
+          "address": "101 S Columbus Boulevard, Philadelphia, PA 19106",
+          "lat": 39.94788,
+          "lng": -75.1411,
+          "neighborhood": "Penn's Landing · Waterfront",
+          "website": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest",
+          "websiteLabel": "Winterfest",
+          "source": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/hours-of-operation",
+          "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
+        },
+        {
+          "id": "rothman-rink",
+          "title": "Rothman Orthopaedics Ice Rink",
+          "tags": [
+            "holiday",
+            "family",
+            "outdoors"
+          ],
+          "start": "2027-01-09T11:30:00",
+          "end": "2027-01-09T23:00:00",
+          "hours": "11:30 AM – 11:00 PM",
+          "ticketsUrl": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "price": "$8–$10",
+          "priceNote": "Admission is $8 for age 10 and under and $10 for age 11 and older. Skate rental is $11. Sessions last 90 minutes; book ahead. A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skating aids are $10 per hour for children 10 and under, based on availability. Center City District lists the rink open daily through Feb 21. Saturdays are 11:30 AM–11:00 PM.",
+          "ticketsLabel": "Reserve a session",
+          "venue": "Dilworth Park",
+          "address": "1 S 15th Street, Philadelphia, PA 19102",
+          "lat": 39.95317,
+          "lng": -75.16468,
+          "neighborhood": "Dilworth Park · Center City",
+          "website": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "websiteLabel": "Rink hours and tickets",
+          "source": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "blurb": "Outdoor skating on the west side of City Hall. Sessions are timed."
+        },
+        {
+          "id": "seong-jin-cho",
+          "title": "Seong-Jin Cho Plays Rachmaninoff",
+          "tags": [
+            "music"
+          ],
+          "start": "2027-01-09T20:00:00",
+          "end": "2027-01-09T21:55:00",
+          "hours": "8:00 PM – 9:55 PM",
+          "ticketsUrl": "https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/seong-jin-cho-plays-rachmaninoff",
+          "price": "Tickets required",
+          "priceNote": "The Orchestra concert page lists Jan 9–10, 2027, and an approximate duration of 1 hour, 55 minutes, which is the end time used here. The page metadata lists the first performance at 8:00 PM on Jan 9. The Orchestra chronological calendar, as of July 30, 2026, lists Jan 9 at 8:00 PM and Jan 10 at 2:00 PM. The concert page does not list a dollar price. Dima Slobodeniouk conducts.",
+          "ticketsLabel": "Tickets",
+          "venue": "Marian Anderson Hall, Kimmel Center",
+          "address": "300 S Broad Street, Philadelphia, PA 19102",
+          "lat": 39.94675,
+          "lng": -75.16574,
+          "neighborhood": "Avenue of the Arts · Center City",
+          "website": "https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/seong-jin-cho-plays-rachmaninoff",
+          "websiteLabel": "Concert page",
+          "source": "https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/seong-jin-cho-plays-rachmaninoff",
+          "blurb": "Seong-Jin Cho plays Rachmaninoff’s Piano Concerto No. 2, with Sibelius’s Second Symphony, on a program with The Philadelphia Orchestra."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "title": "Sunday matinee",
+      "city": "Philadelphia",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. Sunday rink hours: Rothman 11:30 AM–9:00 PM, RiverRink 11:00 AM–11:00 PM. Mini golf is 10:00 AM–7:00 PM. The Orchestra calendar lists Seong-Jin Cho at 2:00 PM.",
+      "events": [
+        {
+          "id": "chilly-mini-golf",
+          "title": "Chilly Philly Mini Golf",
+          "tags": [
+            "holiday",
+            "family",
+            "outdoors"
+          ],
+          "start": "2027-01-10T10:00:00",
+          "end": "2027-01-10T19:00:00",
+          "hours": "10:00 AM – 7:00 PM",
+          "ticketsUrl": null,
+          "price": "$12–$15",
+          "priceNote": "Historic Philadelphia lists children at $12 and adults at $15. Access Cards are not valid for this holiday course. Jan 7–31 the course is open Thursday–Sunday, 10:00 AM–7:00 PM. Historic Philadelphia also lists Jan 18 as open.",
+          "ticketsLabel": "Walk in",
+          "venue": "Franklin Square",
+          "address": "200 N 6th Street, Philadelphia, PA 19106",
+          "lat": 39.95569,
+          "lng": -75.15014,
+          "neighborhood": "Franklin Square · Old City",
+          "website": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
+          "websiteLabel": "Mini golf hours",
+          "source": "https://historicphiladelphia.org/events/chilly-philly-mini-golf/",
+          "blurb": "An 18-hole outdoor mini-golf course at Franklin Square, lit for the holidays with seasonal music and winter figures."
+        },
+        {
+          "id": "riverrink",
+          "title": "RiverRink Winterfest",
+          "tags": [
+            "holiday",
+            "family",
+            "outdoors"
+          ],
+          "start": "2027-01-10T11:00:00",
+          "end": "2027-01-10T23:00:00",
+          "hours": "11:00 AM – 11:00 PM",
+          "ticketsUrl": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets",
+          "price": "Free to enter",
+          "priceNote": "Walking in is free. Skating is $5 and skate rental is $12. Reserve ahead. The waterfront says skating closes 30 minutes before the park closes. Independence Blue Cross cardholders and employees can get up to four skating admissions with a member card on site; skate rental is not included. Regular hours are Monday–Thursday 1:00 PM–11:00 PM, Friday 1:00 PM–1:00 AM, Saturday 11:00 AM–1:00 AM, and Sunday 11:00 AM–11:00 PM.",
+          "ticketsLabel": "Skating tickets",
+          "venue": "Independence Blue Cross RiverRink",
+          "address": "101 S Columbus Boulevard, Philadelphia, PA 19106",
+          "lat": 39.94788,
+          "lng": -75.1411,
+          "neighborhood": "Penn's Landing · Waterfront",
+          "website": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest",
+          "websiteLabel": "Winterfest",
+          "source": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/hours-of-operation",
+          "blurb": "Skating, fire pits, and the holiday tree on the Delaware, through Feb 28."
+        },
+        {
+          "id": "rothman-rink",
+          "title": "Rothman Orthopaedics Ice Rink",
+          "tags": [
+            "holiday",
+            "family",
+            "outdoors"
+          ],
+          "start": "2027-01-10T11:30:00",
+          "end": "2027-01-10T21:00:00",
+          "hours": "11:30 AM – 9:00 PM",
+          "ticketsUrl": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "price": "$8–$10",
+          "priceNote": "Admission is $8 for age 10 and under and $10 for age 11 and older. Skate rental is $11. Sessions last 90 minutes; book ahead. A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skating aids are $10 per hour for children 10 and under, based on availability. Center City District lists the rink open daily through Feb 21. Sundays are 11:30 AM–9:00 PM.",
+          "ticketsLabel": "Reserve a session",
+          "venue": "Dilworth Park",
+          "address": "1 S 15th Street, Philadelphia, PA 19102",
+          "lat": 39.95317,
+          "lng": -75.16468,
+          "neighborhood": "Dilworth Park · Center City",
+          "website": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "websiteLabel": "Rink hours and tickets",
+          "source": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "blurb": "Outdoor skating on the west side of City Hall. Sessions are timed."
+        },
+        {
+          "id": "seong-jin-cho",
+          "title": "Seong-Jin Cho Plays Rachmaninoff",
+          "tags": [
+            "music"
+          ],
+          "start": "2027-01-10T14:00:00",
+          "end": "2027-01-10T15:55:00",
+          "hours": "2:00 PM – 3:55 PM",
+          "ticketsUrl": "https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/seong-jin-cho-plays-rachmaninoff",
+          "price": "Tickets required",
+          "priceNote": "The Orchestra concert page lists Jan 9–10, 2027, and an approximate duration of 1 hour, 55 minutes, which is the end time used here. The page metadata lists the first performance at 8:00 PM on Jan 9. The Orchestra chronological calendar, as of July 30, 2026, lists Jan 9 at 8:00 PM and Jan 10 at 2:00 PM. The concert page does not list a dollar price. Dima Slobodeniouk conducts.",
+          "ticketsLabel": "Tickets",
+          "venue": "Marian Anderson Hall, Kimmel Center",
+          "address": "300 S Broad Street, Philadelphia, PA 19102",
+          "lat": 39.94675,
+          "lng": -75.16574,
+          "neighborhood": "Avenue of the Arts · Center City",
+          "website": "https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/seong-jin-cho-plays-rachmaninoff",
+          "websiteLabel": "Concert page",
+          "source": "https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/seong-jin-cho-plays-rachmaninoff",
+          "blurb": "Seong-Jin Cho plays Rachmaninoff’s Piano Concerto No. 2, with Sibelius’s Second Symphony, on a program with The Philadelphia Orchestra."
+        }
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "title": "Winter rinks",
+      "city": "Philadelphia",
+      "note": "Hours were checked on Dec 28, 2026 against each organizer’s page. Monday rink hours: Rothman noon–9:00 PM, RiverRink 1:00–11:00 PM. Mini golf is closed today; the winter course is Thursday–Sunday. Franklin Square’s winter light-show times are still coming soon.",
+      "events": [
+        {
+          "id": "rothman-rink",
+          "title": "Rothman Orthopaedics Ice Rink",
+          "tags": [
+            "holiday",
+            "family",
+            "outdoors"
+          ],
+          "start": "2027-01-11T12:00:00",
+          "end": "2027-01-11T21:00:00",
+          "hours": "12:00 PM – 9:00 PM",
+          "ticketsUrl": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "price": "$8–$10",
+          "priceNote": "Admission is $8 for age 10 and under and $10 for age 11 and older. Skate rental is $11. Sessions last 90 minutes; book ahead. A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skating aids are $10 per hour for children 10 and under, based on availability. Center City District lists the rink open daily through Feb 21. Mondays–Thursdays are noon–9:00 PM.",
+          "ticketsLabel": "Reserve a session",
+          "venue": "Dilworth Park",
+          "address": "1 S 15th Street, Philadelphia, PA 19102",
+          "lat": 39.95317,
+          "lng": -75.16468,
+          "neighborhood": "Dilworth Park · Center City",
+          "website": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "websiteLabel": "Rink hours and tickets",
+          "source": "https://centercityphila.org/explore/dilworth-park-winter/rink/",
+          "blurb": "Outdoor skating on the west side of City Hall. Sessions are timed."
+        },
+        {
+          "id": "riverrink",
+          "title": "RiverRink Winterfest",
+          "tags": [
+            "holiday",
+            "family",
+            "outdoors"
+          ],
+          "start": "2027-01-11T13:00:00",
+          "end": "2027-01-11T23:00:00",
+          "hours": "1:00 PM – 11:00 PM",
+          "ticketsUrl": "https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets",
+          "price": "Free to enter",
+          "priceNote": "Walking in is free. Skating is $5 and skate rental is $12. Reserve ahead. The waterfront says skating closes 30 minutes before the park closes. Independence Blue Cross cardholders and employees can get up to four skating admissions with a member card on site; skate rental is not included. Regular hours are Monday–Thursday 1:00 PM–11:00 PM, Friday 1:00 PM–1:00 AM, Saturday 11:00 AM–1:00 AM, and Sunday 11:00 AM–11:00 PM.",
           "ticketsLabel": "Skating tickets",
           "venue": "Independence Blue Cross RiverRink",
           "address": "101 S Columbus Boulevard, Philadelphia, PA 19106",

@@ -39,6 +39,24 @@ URL:https://comcastcentercampus.com/holidays/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:chilly-mini-golf-20261228@mathoose-local-events
+DTSTAMP:20261228T120000Z
+DTSTART;TZID=America/New_York:20261228T100000
+DTEND;TZID=America/New_York:20261228T210000
+SUMMARY:Chilly Philly Mini Golf
+LOCATION:Franklin Square\, 200 N 6th Street\, Philadelphia\, PA 19106
+DESCRIPTION:An 18-hole outdoor mini-golf course at Franklin Square\, lit fo
+ r the holidays with seasonal music and winter figures.\nPrice: $12–$15\n
+ Historic Philadelphia lists children at $12 and adults at $15. Access Card
+ s are not valid for this holiday course. Nov 19–Jan 3 the course is open
+  daily 10:00 AM–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is cl
+ osed Dec 25 and Jan 1.\nTickets: Walk in\nWebsite: https://historicphilade
+ lphia.org/events/chilly-philly-mini-golf/\nSource: https://historicphilade
+ lphia.org/events/chilly-philly-mini-golf/
+URL:https://historicphiladelphia.org/events/chilly-philly-mini-golf/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:comcast-spectacular-20261228@mathoose-local-events
 DTSTAMP:20261228T120000Z
 DTSTART;TZID=America/New_York:20261228T100000
@@ -56,24 +74,6 @@ DESCRIPTION:A free 15-minute holiday film on the lobby video wall\, with si
   https://comcastcentercampus.com/holidays/\nSource: https://comcastcenterc
  ampus.com/holidays/
 URL:https://comcastcentercampus.com/holidays/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:chilly-mini-golf-20261228@mathoose-local-events
-DTSTAMP:20261228T120000Z
-DTSTART;TZID=America/New_York:20261228T100000
-DTEND;TZID=America/New_York:20261228T210000
-SUMMARY:Chilly Philly Mini Golf
-LOCATION:Franklin Square\, 200 N 6th Street\, Philadelphia\, PA 19106
-DESCRIPTION:An 18-hole outdoor mini-golf course at Franklin Square\, lit fo
- r the holidays with seasonal music and winter figures.\nPrice: $12–$15\n
- Historic Philadelphia lists children at $12 and adults at $15. Access Card
- s are not valid for this holiday course. Nov 19–Jan 3 the course is open
-  daily 10:00 AM–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is cl
- osed Dec 25 and Jan 1.\nTickets: Walk in\nWebsite: https://historicphilade
- lphia.org/events/chilly-philly-mini-golf/\nSource: https://historicphilade
- lphia.org/events/chilly-philly-mini-golf/
-URL:https://historicphiladelphia.org/events/chilly-philly-mini-golf/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -100,6 +100,24 @@ DESCRIPTION:Skating\, fire pits\, and the holiday tree on the Delaware\, th
  lue-cross-riverrink-winterfest/hours-of-operation
 URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
  k-winterfest
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:kwanzaa-library-20261228@mathoose-local-events
+DTSTAMP:20261228T120000Z
+DTSTART;TZID=America/New_York:20261228T120000
+DTEND;TZID=America/New_York:20261228T150000
+SUMMARY:Kwanzaa Celebration for All Ages
+LOCATION:Parkway Central Library\, 1901 Vine Street\, Philadelphia\, PA 191
+ 03
+DESCRIPTION:The Kwanzaa Cooperative hosts dance\, music\, and the history o
+ f the holiday at Parkway Central Library.\nPrice: Free\nThe Free Library l
+ ists this free celebration noon–3:00 PM in the Parkway Central auditoriu
+ m. Children and teens under 18 receive a bagged lunch and gifts after the 
+ program.\nTickets: https://libwww.freelibrary.org/calendar/event/185831\nW
+ ebsite: https://libwww.freelibrary.org/calendar/event/185831\nSource: http
+ s://libwww.freelibrary.org/calendar/event/185831
+URL:https://libwww.freelibrary.org/calendar/event/185831
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

@@ -82,27 +82,6 @@ URL:https://centercityphila.org/explore/dilworth-park-winter/rink/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:wonderful-waltzes-20270102@mathoose-local-events
-DTSTAMP:20270102T120000Z
-DTSTART;TZID=America/New_York:20270102T140000
-DTEND;TZID=America/New_York:20270102T155000
-SUMMARY:Wonderful Waltzes
-LOCATION:Marian Anderson Hall\, Kimmel Center\, 300 S Broad Street\, Philad
- elphia\, PA 19102
-DESCRIPTION:Sarah Aldana conducts The Philadelphia Orchestra in Strauss wal
- tzes\, including The Blue Danube and the Radetzky March.\nPrice: Tickets r
- equired\nThe Philadelphia Orchestra lists the concert at 2:00 PM and an ap
- proximate duration of 1 hour and 50 minutes\, which is the end time used h
- ere. The page does not list a dollar price.\nTickets: https://philorch.ens
- embleartsphilly.org/tickets-and-events/2026-27-season/wonderful-waltzes\nW
- ebsite: https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27
- -season/wonderful-waltzes\nSource: https://philorch.ensembleartsphilly.org
- /tickets-and-events/2026-27-season/wonderful-waltzes
-URL:https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-seas
- on/wonderful-waltzes
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:frozen-20270102@mathoose-local-events
 DTSTAMP:20270102T120000Z
 DTSTART;TZID=America/New_York:20270102T140000
@@ -121,6 +100,27 @@ DESCRIPTION:Walnut Street Theatre’s production of Disney’s Frozen\, wit
  rmo=2027-01\nSource: https://www.walnutstreettheatre.org/season/calendar.p
  hp?yrmo=2027-01
 URL:https://www.walnutstreettheatre.org/season/calendar.php?yrmo=2027-01
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:wonderful-waltzes-20270102@mathoose-local-events
+DTSTAMP:20270102T120000Z
+DTSTART;TZID=America/New_York:20270102T140000
+DTEND;TZID=America/New_York:20270102T155000
+SUMMARY:Wonderful Waltzes
+LOCATION:Marian Anderson Hall\, Kimmel Center\, 300 S Broad Street\, Philad
+ elphia\, PA 19102
+DESCRIPTION:Sarah Aldana conducts The Philadelphia Orchestra in Strauss wal
+ tzes\, including The Blue Danube and the Radetzky March.\nPrice: Tickets r
+ equired\nThe Philadelphia Orchestra lists the concert at 2:00 PM and an ap
+ proximate duration of 1 hour and 50 minutes\, which is the end time used h
+ ere. The page does not list a dollar price.\nTickets: https://philorch.ens
+ embleartsphilly.org/tickets-and-events/2026-27-season/wonderful-waltzes\nW
+ ebsite: https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27
+ -season/wonderful-waltzes\nSource: https://philorch.ensembleartsphilly.org
+ /tickets-and-events/2026-27-season/wonderful-waltzes
+URL:https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-seas
+ on/wonderful-waltzes
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
