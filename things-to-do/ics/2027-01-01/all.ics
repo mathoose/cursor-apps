@@ -85,26 +85,6 @@ URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:rothman-rink-20270101@mathoose-local-events
-DTSTAMP:20270101T120000Z
-DTSTART;TZID=America/New_York:20270101T113000
-DTEND;TZID=America/New_York:20270101T230000
-SUMMARY:Rothman Orthopaedics Ice Rink
-LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
-DESCRIPTION:Outdoor skating on the west side of City Hall. Sessions are tim
- ed.\nPrice: $8–$10\nAdmission is $8 for age 10 and under and $10 for age
-  11 and older. Skate rental is $11. Sessions last 90 minutes\; book ahead.
-  A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skati
- ng aids are $10 per hour for children 10 and under\, based on availability
- . Center City District posts New Year Holiday hours for December 31 and Ja
- nuary 1 as 11:30 AM–11:00 PM.\nTickets: https://centercityphila.org/expl
- ore/dilworth-park-winter/rink/\nWebsite: https://centercityphila.org/explo
- re/dilworth-park-winter/rink/\nSource: https://centercityphila.org/explore
- /dilworth-park-winter/rink/
-URL:https://centercityphila.org/explore/dilworth-park-winter/rink/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
 UID:fancy-brigade-family-20270101@mathoose-local-events
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=America/New_York:20270101T113000
@@ -122,6 +102,26 @@ DESCRIPTION:The Fancy Brigades leave Broad Street for a ticketed indoor sho
  rade/\nSource: https://www.visitphilly.com/things-to-do/events/the-mummers
  -parade/
 URL:https://www.visitphilly.com/things-to-do/events/the-mummers-parade/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rothman-rink-20270101@mathoose-local-events
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=America/New_York:20270101T113000
+DTEND;TZID=America/New_York:20270101T230000
+SUMMARY:Rothman Orthopaedics Ice Rink
+LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
+DESCRIPTION:Outdoor skating on the west side of City Hall. Sessions are tim
+ ed.\nPrice: $8–$10\nAdmission is $8 for age 10 and under and $10 for age
+  11 and older. Skate rental is $11. Sessions last 90 minutes\; book ahead.
+  A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skati
+ ng aids are $10 per hour for children 10 and under\, based on availability
+ . Center City District posts New Year Holiday hours for December 31 and Ja
+ nuary 1 as 11:30 AM–11:00 PM.\nTickets: https://centercityphila.org/expl
+ ore/dilworth-park-winter/rink/\nWebsite: https://centercityphila.org/explo
+ re/dilworth-park-winter/rink/\nSource: https://centercityphila.org/explore
+ /dilworth-park-winter/rink/
+URL:https://centercityphila.org/explore/dilworth-park-winter/rink/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -183,6 +183,26 @@ URL:https://myphillypark.org/boathouse-row-lights-celebrate-the-winter-holi
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:fancy-brigade-judged-20270101@mathoose-local-events
+DTSTAMP:20270101T120000Z
+DTSTART;TZID=America/New_York:20270101T170000
+DTEND;TZID=America/New_York:20270101T193000
+SUMMARY:Fancy Brigade Finale\, judged show
+LOCATION:Pennsylvania Convention Center\, 1101 Arch Street\, Philadelphia\,
+  PA 19107
+DESCRIPTION:The judged Fancy Brigade performances\, indoors at the Conventi
+ on Center after the clubs finish on Broad Street.\nPrice: $43\nVisit Phila
+ delphia lists Fancy Brigade Finale tickets at $43 per performance. Each sh
+ ow needs its own ticket\, and parade seating is separate. Visit Philadelph
+ ia says the judged show starts at 5:00 PM and runs through approximately 7
+ :30 PM\, which is the end time used here.\nTickets: https://www.visitphill
+ y.com/things-to-do/events/the-mummers-parade/\nWebsite: https://www.visitp
+ hilly.com/things-to-do/events/the-mummers-parade/\nSource: https://www.vis
+ itphilly.com/things-to-do/events/the-mummers-parade/
+URL:https://www.visitphilly.com/things-to-do/events/the-mummers-parade/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:miracle-13th-20270101@mathoose-local-events
 DTSTAMP:20270101T120000Z
 DTSTART;TZID=America/New_York:20270101T170000
@@ -203,26 +223,6 @@ DESCRIPTION:The resident light display on the 1600 block of South 13th\, in
  on-nov-28/
 URL:https://6abc.com/post/residents-flip-switch-kick-off-classic-south-phil
  adelphia-light-display/20099384/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:fancy-brigade-judged-20270101@mathoose-local-events
-DTSTAMP:20270101T120000Z
-DTSTART;TZID=America/New_York:20270101T170000
-DTEND;TZID=America/New_York:20270101T193000
-SUMMARY:Fancy Brigade Finale\, judged show
-LOCATION:Pennsylvania Convention Center\, 1101 Arch Street\, Philadelphia\,
-  PA 19107
-DESCRIPTION:The judged Fancy Brigade performances\, indoors at the Conventi
- on Center after the clubs finish on Broad Street.\nPrice: $43\nVisit Phila
- delphia lists Fancy Brigade Finale tickets at $43 per performance. Each sh
- ow needs its own ticket\, and parade seating is separate. Visit Philadelph
- ia says the judged show starts at 5:00 PM and runs through approximately 7
- :30 PM\, which is the end time used here.\nTickets: https://www.visitphill
- y.com/things-to-do/events/the-mummers-parade/\nWebsite: https://www.visitp
- hilly.com/things-to-do/events/the-mummers-parade/\nSource: https://www.vis
- itphilly.com/things-to-do/events/the-mummers-parade/
-URL:https://www.visitphilly.com/things-to-do/events/the-mummers-parade/
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

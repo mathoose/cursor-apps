@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:kwanzaa-library-20261228@mathoose-local-events
+DTSTAMP:20261228T120000Z
+DTSTART;TZID=America/New_York:20261228T120000
+DTEND;TZID=America/New_York:20261228T150000
+SUMMARY:Kwanzaa Celebration for All Ages
+LOCATION:Parkway Central Library\, 1901 Vine Street\, Philadelphia\, PA 191
+ 03
+DESCRIPTION:The Kwanzaa Cooperative hosts dance\, music\, and the history o
+ f the holiday at Parkway Central Library.\nPrice: Free\nThe Free Library l
+ ists this free celebration noon–3:00 PM in the Parkway Central auditoriu
+ m. Children and teens under 18 receive a bagged lunch and gifts after the 
+ program.\nTickets: https://libwww.freelibrary.org/calendar/event/185831\nW
+ ebsite: https://libwww.freelibrary.org/calendar/event/185831\nSource: http
+ s://libwww.freelibrary.org/calendar/event/185831
+URL:https://libwww.freelibrary.org/calendar/event/185831
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

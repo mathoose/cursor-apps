@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:fireside-friday-20270108@mathoose-local-events
+DTSTAMP:20270108T120000Z
+DTSTART;TZID=America/New_York:20270108T173000
+DTEND;TZID=America/New_York:20270108T193000
+SUMMARY:Fireside Fridays
+LOCATION:Rothman Orthopaedics Cabin\, Dilworth Park\, 1 S 15th Street\, Phi
+ ladelphia\, PA 19102
+DESCRIPTION:Live music in the cabin beside the Dilworth Park rink.\nPrice: 
+ Admission not listed\nCenter City District lists live music in the Rothman
+  Orthopaedics Cabin\, Jan 8\, 5:30–7:30 PM. The district page does not l
+ ist a ticket price. The district’s Eventbrite page says registration is 
+ not required.\nTickets: Walk in\nWebsite: https://centercityphila.org/even
+ t/fireside-fridays/2027-01-08/\nSource: https://centercityphila.org/event/
+ fireside-fridays/2027-01-08/
+URL:https://centercityphila.org/event/fireside-fridays/2027-01-08/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

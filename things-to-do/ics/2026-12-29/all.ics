@@ -39,6 +39,24 @@ URL:https://comcastcentercampus.com/holidays/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:chilly-mini-golf-20261229@mathoose-local-events
+DTSTAMP:20261229T120000Z
+DTSTART;TZID=America/New_York:20261229T100000
+DTEND;TZID=America/New_York:20261229T210000
+SUMMARY:Chilly Philly Mini Golf
+LOCATION:Franklin Square\, 200 N 6th Street\, Philadelphia\, PA 19106
+DESCRIPTION:An 18-hole outdoor mini-golf course at Franklin Square\, lit fo
+ r the holidays with seasonal music and winter figures.\nPrice: $12–$15\n
+ Historic Philadelphia lists children at $12 and adults at $15. Access Card
+ s are not valid for this holiday course. Nov 19–Jan 3 the course is open
+  daily 10:00 AM–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is cl
+ osed Dec 25 and Jan 1.\nTickets: Walk in\nWebsite: https://historicphilade
+ lphia.org/events/chilly-philly-mini-golf/\nSource: https://historicphilade
+ lphia.org/events/chilly-philly-mini-golf/
+URL:https://historicphiladelphia.org/events/chilly-philly-mini-golf/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:comcast-spectacular-20261229@mathoose-local-events
 DTSTAMP:20261229T120000Z
 DTSTART;TZID=America/New_York:20261229T100000
@@ -56,24 +74,6 @@ DESCRIPTION:A free 15-minute holiday film on the lobby video wall\, with si
   https://comcastcentercampus.com/holidays/\nSource: https://comcastcenterc
  ampus.com/holidays/
 URL:https://comcastcentercampus.com/holidays/
-STATUS:CONFIRMED
-END:VEVENT
-BEGIN:VEVENT
-UID:chilly-mini-golf-20261229@mathoose-local-events
-DTSTAMP:20261229T120000Z
-DTSTART;TZID=America/New_York:20261229T100000
-DTEND;TZID=America/New_York:20261229T210000
-SUMMARY:Chilly Philly Mini Golf
-LOCATION:Franklin Square\, 200 N 6th Street\, Philadelphia\, PA 19106
-DESCRIPTION:An 18-hole outdoor mini-golf course at Franklin Square\, lit fo
- r the holidays with seasonal music and winter figures.\nPrice: $12–$15\n
- Historic Philadelphia lists children at $12 and adults at $15. Access Card
- s are not valid for this holiday course. Nov 19–Jan 3 the course is open
-  daily 10:00 AM–9:00 PM. It closes at 8:00 PM on Dec 24 and 31 and is cl
- osed Dec 25 and Jan 1.\nTickets: Walk in\nWebsite: https://historicphilade
- lphia.org/events/chilly-philly-mini-golf/\nSource: https://historicphilade
- lphia.org/events/chilly-philly-mini-golf/
-URL:https://historicphiladelphia.org/events/chilly-philly-mini-golf/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -103,23 +103,21 @@ URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:nutcracker-noon-20261229@mathoose-local-events
+UID:kwanzaa-library-20261229@mathoose-local-events
 DTSTAMP:20261229T120000Z
 DTSTART;TZID=America/New_York:20261229T120000
-DTEND;TZID=America/New_York:20261229T140800
-SUMMARY:George Balanchine’s The Nutcracker
-LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
-DESCRIPTION:Philadelphia Ballet’s Nutcracker at the Academy of Music\, pr
- esented by Rothman Orthopaedics. Mice\, toy soldiers\, and Tchaikovsky’s
-  score.\nPrice: Tickets required\nPhiladelphia Ballet lists the run time a
- s about 2 hours and 8 minutes\, including one 20-minute intermission\, whi
- ch is the end time used here. The page does not list a dollar price.\nTick
- ets: https://philadelphiaballet.org/26-27-season/george-balanchines-the-nu
- tcracker/\nWebsite: https://philadelphiaballet.org/26-27-season/george-bal
- anchines-the-nutcracker/\nSource: https://philadelphiaballet.org/26-27-sea
- son/george-balanchines-the-nutcracker/
-URL:https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutc
- racker/
+DTEND;TZID=America/New_York:20261229T150000
+SUMMARY:Kwanzaa Celebration for All Ages
+LOCATION:Parkway Central Library\, 1901 Vine Street\, Philadelphia\, PA 191
+ 03
+DESCRIPTION:The second day of the Kwanzaa Cooperative celebration at Parkwa
+ y Central Library\, with dance\, music\, and holiday history.\nPrice: Free
+ \nThe Free Library lists this free celebration noon–3:00 PM in the Parkw
+ ay Central auditorium. Children and teens under 18 receive a bagged lunch 
+ and gifts after the program.\nTickets: https://libwww.freelibrary.org/cale
+ ndar/event/185832\nWebsite: https://libwww.freelibrary.org/calendar/event/
+ 185832\nSource: https://libwww.freelibrary.org/calendar/event/185832
+URL:https://libwww.freelibrary.org/calendar/event/185832
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -138,6 +136,26 @@ DESCRIPTION:Local makers on the west side of City Hall. Pair it with the ri
  ets: Walk in\nWebsite: https://www.madeinphila.com/\nSource: https://www.m
  adeinphila.com/
 URL:https://www.madeinphila.com/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:nutcracker-noon-20261229@mathoose-local-events
+DTSTAMP:20261229T120000Z
+DTSTART;TZID=America/New_York:20261229T120000
+DTEND;TZID=America/New_York:20261229T140800
+SUMMARY:George Balanchine’s The Nutcracker
+LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
+DESCRIPTION:Philadelphia Ballet’s Nutcracker at the Academy of Music\, pr
+ esented by Rothman Orthopaedics. Mice\, toy soldiers\, and Tchaikovsky’s
+  score.\nPrice: Tickets required\nPhiladelphia Ballet lists the run time a
+ s about 2 hours and 8 minutes\, including one 20-minute intermission\, whi
+ ch is the end time used here. The page does not list a dollar price.\nTick
+ ets: https://philadelphiaballet.org/26-27-season/george-balanchines-the-nu
+ tcracker/\nWebsite: https://philadelphiaballet.org/26-27-season/george-bal
+ anchines-the-nutcracker/\nSource: https://philadelphiaballet.org/26-27-sea
+ son/george-balanchines-the-nutcracker/
+URL:https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutc
+ racker/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -219,23 +237,20 @@ URL:https://historicphiladelphia.org/events/electrical-spectacle/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
-UID:nutcracker-5pm-20261229@mathoose-local-events
+UID:kwanzaa-bazaar-20261229@mathoose-local-events
 DTSTAMP:20261229T120000Z
 DTSTART;TZID=America/New_York:20261229T170000
-DTEND;TZID=America/New_York:20261229T190800
-SUMMARY:George Balanchine’s The Nutcracker
-LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
-DESCRIPTION:Philadelphia Ballet’s Nutcracker at the Academy of Music\, pr
- esented by Rothman Orthopaedics. Mice\, toy soldiers\, and Tchaikovsky’s
-  score.\nPrice: Tickets required\nPhiladelphia Ballet lists the run time a
- s about 2 hours and 8 minutes\, including one 20-minute intermission\, whi
- ch is the end time used here. The page does not list a dollar price.\nTick
- ets: https://philadelphiaballet.org/26-27-season/george-balanchines-the-nu
- tcracker/\nWebsite: https://philadelphiaballet.org/26-27-season/george-bal
- anchines-the-nutcracker/\nSource: https://philadelphiaballet.org/26-27-sea
- son/george-balanchines-the-nutcracker/
-URL:https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutc
- racker/
+DTEND;TZID=America/New_York:20261229T200000
+SUMMARY:Kwanzaa Quizzo and Evening Bazaar
+LOCATION:Franklin Square\, 200 N 6th Street\, Philadelphia\, PA 19106
+DESCRIPTION:A Kwanzaa quiz and a marketplace of Black-owned businesses at F
+ ranklin Square\, hosted with the African American Museum.\nPrice: Free\nHi
+ storic Philadelphia lists the bazaar with the African American Museum\, De
+ c 29\, 5:00–8:00 PM. Visit Philadelphia lists the same hours and says th
+ e event is free\, with no registration.\nTickets: Walk in\nWebsite: https:
+ //historicphiladelphia.org/events/holidays-in-franklin-square/\nSource: ht
+ tps://www.visitphilly.com/articles/philadelphia/kwanzaa-in-philadelphia/
+URL:https://historicphiladelphia.org/events/holidays-in-franklin-square/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -259,6 +274,26 @@ DESCRIPTION:The resident light display on the 1600 block of South 13th\, in
  on-nov-28/
 URL:https://6abc.com/post/residents-flip-switch-kick-off-classic-south-phil
  adelphia-light-display/20099384/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:nutcracker-5pm-20261229@mathoose-local-events
+DTSTAMP:20261229T120000Z
+DTSTART;TZID=America/New_York:20261229T170000
+DTEND;TZID=America/New_York:20261229T190800
+SUMMARY:George Balanchine’s The Nutcracker
+LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
+DESCRIPTION:Philadelphia Ballet’s Nutcracker at the Academy of Music\, pr
+ esented by Rothman Orthopaedics. Mice\, toy soldiers\, and Tchaikovsky’s
+  score.\nPrice: Tickets required\nPhiladelphia Ballet lists the run time a
+ s about 2 hours and 8 minutes\, including one 20-minute intermission\, whi
+ ch is the end time used here. The page does not list a dollar price.\nTick
+ ets: https://philadelphiaballet.org/26-27-season/george-balanchines-the-nu
+ tcracker/\nWebsite: https://philadelphiaballet.org/26-27-season/george-bal
+ anchines-the-nutcracker/\nSource: https://philadelphiaballet.org/26-27-sea
+ son/george-balanchines-the-nutcracker/
+URL:https://philadelphiaballet.org/26-27-season/george-balanchines-the-nutc
+ racker/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT

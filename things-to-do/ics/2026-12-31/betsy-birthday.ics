@@ -1,0 +1,39 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:betsy-birthday-20261231@mathoose-local-events
+DTSTAMP:20261231T120000Z
+DTSTART;TZID=America/New_York:20261231T110000
+DTEND;TZID=America/New_York:20261231T150000
+SUMMARY:Betsy’s Birthday Bash
+LOCATION:Betsy Ross House\, 239 Arch Street\, Philadelphia\, PA 19106
+DESCRIPTION:Stories\, a birthday song\, and cake at the Betsy Ross House.\n
+ Price: Free with house tour\nHistoric Philadelphia lists the bash Dec 31\,
+  11:00 AM–3:00 PM\, free with house tour admission. Stories start at 11:
+ 00 AM\, and cake is at 1:00 PM. The visit page lists adult tours at $12.\n
+ Tickets: https://historicphiladelphia.org/betsy-ross-house/visit/\nWebsite
+ : https://historicphiladelphia.org/events/betsys-birthday-bash/\nSource: h
+ ttps://historicphiladelphia.org/events/betsys-birthday-bash/
+URL:https://historicphiladelphia.org/events/betsys-birthday-bash/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

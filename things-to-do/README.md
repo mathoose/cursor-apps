@@ -83,4 +83,4 @@ node things-to-do/build-ics.js
 
 ## Last refresh
 
-Dec 24, 2026, covering Dec 24 through Jan 7. The Grand Court Wanamaker show stays paused through 2027. While We Wait ended Dec 23. Christmas Eve keeps the shorter market and rink hours. New Year’s Day adds the Mummers Parade and the Fancy Brigade Finale. Frozen is listed on the Walnut Street Theatre dates through Jan 3. Jan 5 has Samara Joy with the Orchestra. Jan 7 reopens Chilly Philly Mini Golf.
+Dec 28, 2026, covering Dec 28 through Jan 11. The Grand Court Wanamaker show stays paused through 2027. While We Wait ended Dec 23. Christmas Village ended Dec 27. New Year’s Day still has the Mummers Parade and the Fancy Brigade Finale. Frozen stays on the Walnut Street Theatre dates through Jan 3. Jan 3 adds the Barnes free Sunday. Jan 8 adds Fireside Fridays at Dilworth Park. Jan 9 and 10 add Seong-Jin Cho with the Orchestra. Jan 7–10 keep Chilly Philly Mini Golf on its winter hours.

@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:barnes-free-sunday-20270103@mathoose-local-events
+DTSTAMP:20270103T120000Z
+DTSTART;TZID=America/New_York:20270103T100000
+DTEND;TZID=America/New_York:20270103T170000
+SUMMARY:Free First Sunday at the Barnes
+LOCATION:Barnes Foundation\, 2025 Benjamin Franklin Parkway\, Philadelphia\
+ , PA 19130
+DESCRIPTION:Free admission at the Barnes\, with puppet performances and acc
+ ess to the collection.\nPrice: Free\nThe Barnes lists free admission Sunda
+ y\, Jan 3\, 10:00 AM–5:00 PM. Capacity is limited and registration is re
+ quired. Registration opens Wednesday\, Dec 30\, at 10:00 AM. Puppet perfor
+ mances are at 1:00\, 2:00\, and 3:00 PM.\nTickets: https://www.barnesfound
+ ation.org/whats-on/peco-free-first-sunday-family-day-january-2027\nWebsite
+ : https://www.barnesfoundation.org/whats-on/peco-free-first-sunday-family-
+ day-january-2027\nSource: https://www.barnesfoundation.org/whats-on/peco-f
+ ree-first-sunday-family-day-january-2027
+URL:https://www.barnesfoundation.org/whats-on/peco-free-first-sunday-family
+ -day-january-2027
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

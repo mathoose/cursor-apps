@@ -1,6 +1,26 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "entries": [
+  {
+    "date": "2026-12-28",
+    "title": "Local Events Dec 28 refresh",
+    "project": "things-to-do",
+    "tags": [
+      "app",
+      "hive",
+      "hive-report"
+    ],
+    "status": "report",
+    "summary": "Dropped days before Dec 28 and listed 109 verified events from Dec 28 through Jan 11, including Kwanzaa, New Year's Eve, the Mummers, Fireside Fridays, and Seong-Jin Cho. Needs you: nothing. Footer: Local Events v23 · Dec 28, 2026. PR #557.",
+    "link": "https://mathoose.github.io/cursor-apps/things-to-do/",
+    "icon": "svg:hive",
+    "kind": "hive-report",
+    "changed": "Dropped days before Dec 28 and listed 109 verified events from Dec 28 through Jan 11, including Kwanzaa, New Year's Eve, the Mummers, Fireside Fridays, and Seong-Jin Cho.",
+    "needsYou": "nothing",
+    "footer": "Local Events v23 · Dec 28, 2026",
+    "pr": 557,
+    "noteIds": []
+  },
   {
    "date": "2026-12-27",
    "title": "Habit Journal v188 — Daily overflow cue, today-hide stays today",

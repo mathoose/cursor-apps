@@ -1,0 +1,43 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:parties-on-ice-early-20261231@mathoose-local-events
+DTSTAMP:20261231T120000Z
+DTSTART;TZID=America/New_York:20261231T170000
+DTEND;TZID=America/New_York:20261231T200000
+SUMMARY:Parties on Ice\, early party
+LOCATION:Independence Blue Cross RiverRink\, 101 S Columbus Boulevard\, Phi
+ ladelphia\, PA 19106
+DESCRIPTION:A ticketed RiverRink party with the 6:00 PM fireworks\, a DJ\, 
+ and skating.\nPrice: $53–$63\nThe waterfront lists Party One 5:00–8:00
+  PM\, doors at 4:30 PM. Skater tickets are $63 and spectator tickets are $
+ 53. Children 2 and under attend free. Only ticket holders are admitted on 
+ site during New Year’s Eve.\nTickets: https://www.delawareriverwaterfron
+ t.com/what-to-do/new-year-s-eve-parties-on-ice-2026\nWebsite: https://www.
+ delawareriverwaterfront.com/what-to-do/new-year-s-eve-parties-on-ice-2026\
+ nSource: https://www.delawareriverwaterfront.com/what-to-do/new-year-s-eve
+ -parties-on-ice-2026
+URL:https://www.delawareriverwaterfront.com/what-to-do/new-year-s-eve-parti
+ es-on-ice-2026
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
