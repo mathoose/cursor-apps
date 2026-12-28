@@ -23,6 +23,483 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
     {
+      "id": "gridfinity-2x1-45mm-divided",
+      "title": "Gridfinity 2x1 45mm Divided Bin",
+      "blurb": "Original 2x1 Gridfinity bin, 83.5 x 41.5 x 45.0 mm overall, hollow floor (efficient_floor on), with a 1.2 mm center divider at max height (top 41.25 mm, flush under the stacking lip) forming two 1x1 compartments. Sliced for Bambu Lab P1P at 0.20 mm layers, Textured PEI 55 C, no brim (38m 33s, 20.64 g PLA). Verified, not uploaded or started.",
+      "added": "2026-12-28T12:30:00-05:00",
+      "updated": "2026-12-28T12:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/gridfinity-2x1-45mm-divided/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1GP0cklkNUNCwTCUAEmXFbV5vUE0nO2D7"
+      },
+      "files": [
+        {
+          "label": "Gridfinity 2x1 45 mm divided bin (STL)",
+          "kind": "stl",
+          "href": "prints/gridfinity-2x1-45mm-divided/bin_2x1_45mm_divided.stl"
+        },
+        {
+          "label": "Gridfinity 2x1 45 mm divided bin on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1AcsdsmFqR5iB-IGsLG8dm0fLDMqAVh5a/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1GP0cklkNUNCwTCUAEmXFbV5vUE0nO2D7"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridfinity-2x1-45mm-divided/cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the Gridfinity 2x1 45 mm divided bin",
+          "caption": "CAD isometric - 83.5 x 41.5 x 45.0 mm, hollow floor",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridfinity-2x1-45mm-divided/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD sheet and cutaway of the Gridfinity 2x1 45 mm divided bin",
+          "caption": "Three-angle CAD and cutaway showing 1.2 mm divider",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/gridfinity-2x1-45mm-divided/cad-blueprint.jpg",
+          "alt": "2D dimensioned blueprint of the Gridfinity 2x1 45 mm divided bin",
+          "caption": "Dimensioned 2D blueprint",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/gridfinity-2x1-45mm-divided/sliced-iso.jpg",
+          "alt": "Sliced P1P isometric toolpath preview of the Gridfinity 2x1 45 mm divided bin",
+          "caption": "P1P sliced preview (38m 33s, 20.64 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/gridfinity-2x1-45mm-divided/sliced-layer50.jpg",
+          "alt": "Mid-height 50% layer toolpath slice of the Gridfinity 2x1 45 mm divided bin",
+          "caption": "50% layer toolpath check",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "plates": 1,
+        "time": "38m 33s",
+        "grams": 20.64,
+        "filament": "PLA"
+      }
+    },
+    {
+      "id": "makerworld-1536181",
+      "title": "Under Sink Organizer (MakerWorld 1536181)",
+      "blurb": "Third-party MakerWorld 1536181 by Ysoh. Seven-plate under-sink drawer organizer: Plate 6 (front drawer) is already printed; remaining 6 plates (1 front base, 2 200 mm spacers, 3 spacer clips, 4 back base, 5 100 mm spacers, 7 back drawer) are sliced and ready for Bambu Lab P1P at 0.20 mm layers, 2 walls, 10% infill, tree supports (11h 36m 47s total, 403.23 g PLA across the 6 remaining plates). No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "added": "2026-12-28T12:30:00-05:00",
+      "updated": "2026-12-28T12:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/makerworld-1536181/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "makerworld": "https://makerworld.com/en/models/1536181"
+      },
+      "files": [],
+      "gallery": [
+        {
+          "src": "prints/makerworld-1536181/plates-contact.jpg",
+          "alt": "Contact sheet of Under Sink Organizer plates",
+          "caption": "All plates contact sheet (Plate 6 printed; 1, 2, 3, 4, 5, 7 ready)",
+          "w": 1600,
+          "h": 1200
+        },
+        {
+          "src": "prints/makerworld-1536181/plate-1.jpg",
+          "alt": "Under Sink Organizer Plate 1 front base",
+          "caption": "Plate 1 - Front base (2h 00m)",
+          "w": 968,
+          "h": 712
+        },
+        {
+          "src": "prints/makerworld-1536181/plate-2.jpg",
+          "alt": "Under Sink Organizer Plate 2 200 mm spacers",
+          "caption": "Plate 2 - 200 mm spacers (2h 22m)",
+          "w": 782,
+          "h": 686
+        },
+        {
+          "src": "prints/makerworld-1536181/plate-3.jpg",
+          "alt": "Under Sink Organizer Plate 3 spacer clips",
+          "caption": "Plate 3 - Spacer clips (53m)",
+          "w": 841,
+          "h": 615
+        },
+        {
+          "src": "prints/makerworld-1536181/plate-4.jpg",
+          "alt": "Under Sink Organizer Plate 4 back base",
+          "caption": "Plate 4 - Back base (2h 00m)",
+          "w": 968,
+          "h": 712
+        },
+        {
+          "src": "prints/makerworld-1536181/plate-5.jpg",
+          "alt": "Under Sink Organizer Plate 5 100 mm spacers",
+          "caption": "Plate 5 - 100 mm spacers (1h 20m)",
+          "w": 912,
+          "h": 738
+        },
+        {
+          "src": "prints/makerworld-1536181/plate-7.jpg",
+          "alt": "Under Sink Organizer Plate 7 back drawer",
+          "caption": "Plate 7 - Back drawer (3h 01m)",
+          "w": 953,
+          "h": 795
+        },
+        {
+          "src": "prints/makerworld-1536181/project-overview.jpg",
+          "alt": "Full Under Sink Organizer project overview",
+          "caption": "Full multi-plate overview",
+          "w": 1600,
+          "h": 5644
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "plates": 6,
+        "time": "11h 36m 47s",
+        "grams": 403.23,
+        "filament": "PLA"
+      }
+    },
+    {
+      "id": "minimalist-wall-hook-screw-on",
+      "title": "Minimalist Wall Hooks (Screw-On, 100% + 70%)",
+      "blurb": "Screw-on hidden-cleat remix derived from MakerWorld 2567526 (superseding the canceled tape-mount slice). Four-piece Bambu Lab P1P plate with 100% smooth hook, 70% fuzzy-skin hook, and matching countersunk wall cleats, supports enabled (1h 34m 0s, 44.54 g PLA). Started on P1P. Previews, stats, and MakerWorld source link only.",
+      "added": "2026-12-28T12:30:00-05:00",
+      "updated": "2026-12-28T12:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/minimalist-wall-hook-screw-on/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "makerworld": "https://makerworld.com/en/models/2567526"
+      },
+      "files": [],
+      "gallery": [
+        {
+          "src": "prints/minimalist-wall-hook-screw-on/cad-screw-on.jpg",
+          "alt": "CAD preview of the screw-on Minimalist Wall Hooks and hidden cleats",
+          "caption": "4-piece screw-on hook and cleat CAD preview",
+          "w": 1600,
+          "h": 1321
+        },
+        {
+          "src": "prints/minimalist-wall-hook-screw-on/sliced-iso.jpg",
+          "alt": "Sliced P1P isometric preview of the 4-piece Minimalist Wall Hooks plate",
+          "caption": "P1P sliced plate (1h 34m, 44.54 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/minimalist-wall-hook-screw-on/sliced-layer50.jpg",
+          "alt": "Mid-height 50% layer toolpath slice of the Minimalist Wall Hooks plate",
+          "caption": "50% layer toolpath check",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "plates": 1,
+        "time": "1h 34m 0s",
+        "grams": 44.54,
+        "filament": "PLA"
+      }
+    },
+    {
+      "id": "makerworld-18706-u1-t1-black",
+      "title": "50mm Tape Dispenser Cutter (U1 T1 Black)",
+      "blurb": "Third-party MakerWorld 18706 50 mm packing-tape dispenser cutter (4 parts). Sliced for Snapmaker U1 T1 Black PLA at 0.20 mm layers, 2 walls, 100% infill, no supports, no brim (1h 6m 41s, 40.27 g). Sliced, not uploaded or started. No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "added": "2026-12-28T12:30:00-05:00",
+      "updated": "2026-12-28T12:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/makerworld-18706-u1-t1-black/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "makerworld": "https://makerworld.com/en/models/18706"
+      },
+      "files": [],
+      "gallery": [
+        {
+          "src": "prints/makerworld-18706-u1-t1-black/sliced-iso.jpg",
+          "alt": "Sliced U1 isometric preview of the 4-part 50 mm Tape Dispenser Cutter",
+          "caption": "U1 T1 Black sliced plate (1h 6m 41s, 40.27 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/makerworld-18706-u1-t1-black/sliced-layer50.jpg",
+          "alt": "Mid-height 50% layer toolpath slice of the 50 mm Tape Dispenser Cutter",
+          "caption": "50% layer toolpath check (100% infill)",
+          "w": 1600,
+          "h": 800
+        },
+        {
+          "src": "prints/makerworld-18706-u1-t1-black/source-1.jpg",
+          "alt": "MakerWorld reference photo 1 of the 50 mm Tape Dispenser Cutter",
+          "caption": "MakerWorld reference photo 1",
+          "w": 1104,
+          "h": 1080
+        },
+        {
+          "src": "prints/makerworld-18706-u1-t1-black/source-2.jpg",
+          "alt": "MakerWorld reference photo 2 of the 50 mm Tape Dispenser Cutter",
+          "caption": "MakerWorld reference photo 2",
+          "w": 810,
+          "h": 1080
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1 (T1 Black)",
+        "plates": 1,
+        "time": "1h 6m 41s",
+        "grams": 40.27,
+        "filament": "Black PLA"
+      }
+    },
+    {
+      "id": "hidden-screw-ribbed-wall-hook-v3",
+      "title": "Hidden-Screw Ribbed Wall Hook v3",
+      "blurb": "Original two-piece hidden-screw ribbed wall hook (33 mm wide hook + 24 mm wall cleat, 0.18 mm clearance). Evolved through v1 (started 7:39 AM ET) and v2 (widened, canceled) to v3, which refines the ribs to wide, gently flattened domes with rounded valleys. Sliced for Bambu Lab P1P with dovetail supports and no brim (58m 19s, 28.53 g Red PLA); started on P1P at 8:45 AM ET.",
+      "added": "2026-12-28T12:30:00-05:00",
+      "updated": "2026-12-28T12:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/hidden-screw-ribbed-wall-hook-v3/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1WLt_HuzgyhdKcOAL0Zet7FtopANidgGY"
+      },
+      "files": [
+        {
+          "label": "Wall cleat v2 (STL)",
+          "kind": "stl",
+          "href": "prints/hidden-screw-ribbed-wall-hook-v3/cleat_v2.stl"
+        },
+        {
+          "label": "Ribbed hook v3 on Drive (STL, 39 MB)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1h8fpPFhmxnIQZCBBFm6-ddwo0iHJLDKA/view?usp=drivesdk"
+        },
+        {
+          "label": "Wall cleat v2 on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/15OT-DstUOjn9L3GKhVTH8YTmpmUxmbZL/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1WLt_HuzgyhdKcOAL0Zet7FtopANidgGY"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/hidden-screw-ribbed-wall-hook-v3/cad-v3.jpg",
+          "alt": "CAD preview of Hidden-Screw Ribbed Wall Hook v3 with wide flattened-dome ribs",
+          "caption": "v3 CAD preview - wide flattened-dome ribs + 24 mm cleat",
+          "w": 1600,
+          "h": 1129
+        },
+        {
+          "src": "prints/hidden-screw-ribbed-wall-hook-v3/sliced-iso.jpg",
+          "alt": "Sliced P1P isometric preview of Hidden-Screw Ribbed Wall Hook v3",
+          "caption": "P1P sliced plate with dovetail supports (58m 19s, 28.53 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/hidden-screw-ribbed-wall-hook-v3/sliced-layer50.jpg",
+          "alt": "Mid-height 50% layer toolpath slice of Hidden-Screw Ribbed Wall Hook v3",
+          "caption": "50% layer toolpath check",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "plates": 1,
+        "time": "58m 19s",
+        "grams": 28.53,
+        "filament": "Red PLA"
+      }
+    },
+    {
+      "id": "u1-ironing-test",
+      "title": "U1 Ironing Test (3x3 Grid)",
+      "blurb": "Original 3x3 ironing calibration plate for Snapmaker U1 T1 Black PLA sweeping 8%, 10%, and 12% ironing flow against 8, 10, and 15 mm/s ironing speed (0.20 mm layers, rectilinear ironing at 0.15 mm spacing). Sliced and uploaded to U1 (1h 37m 29s, 13.41 g T1 Black PLA).",
+      "added": "2026-12-28T12:30:00-05:00",
+      "updated": "2026-12-28T12:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/u1-ironing-test/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1ukbgK3Mh8sMvTfy3Ed_m1QF_elSoGMHG"
+      },
+      "files": [
+        {
+          "label": "U1 3x3 ironing test plate (STL)",
+          "kind": "stl",
+          "href": "prints/u1-ironing-test/u1_ironing_test_plate.stl"
+        },
+        {
+          "label": "U1 3x3 ironing test plate on Drive (STL)",
+          "kind": "stl",
+          "href": "https://drive.google.com/file/d/1-h6-Gu0BqVjiwSnllBGooCxSuBpE2GtB/view?usp=drivesdk"
+        },
+        {
+          "label": "U1 3x3 ironing test project on Drive (3MF)",
+          "kind": "3mf",
+          "href": "https://drive.google.com/file/d/1SEcRmEzhNrMOk7jZnS0w_jvjn60AN5R3/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1ukbgK3Mh8sMvTfy3Ed_m1QF_elSoGMHG"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/u1-ironing-test/layout.jpg",
+          "alt": "3x3 ironing calibration grid layout showing flow and speed matrix",
+          "caption": "3x3 flow (8/10/12%) x speed (8/10/15 mm/s) layout",
+          "w": 1600,
+          "h": 1000
+        },
+        {
+          "src": "prints/u1-ironing-test/sliced-iso.jpg",
+          "alt": "Sliced U1 isometric preview of the 3x3 ironing test plate",
+          "caption": "U1 T1 Black sliced preview (1h 37m 29s, 13.41 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/u1-ironing-test/sliced-layer50.jpg",
+          "alt": "Mid-height 50% layer toolpath slice of the 3x3 ironing test plate",
+          "caption": "50% layer toolpath check",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1 (T1 Black)",
+        "plates": 1,
+        "time": "1h 37m 29s",
+        "grams": 13.41,
+        "filament": "T1 Black PLA"
+      }
+    },
+    {
+      "id": "makerworld-3270644-p1p-fuzzy-red",
+      "title": "Japandi Toothbrush Holder (P1P Fuzzy Red)",
+      "blurb": "Third-party MakerWorld 3270644 Japandi toothbrush and toothpaste holder sliced for Bambu Lab P1P in Red PLA with 0.20 mm external fuzzy skin, smooth hidden mating faces, 2 walls, 12% gyroid infill, and a 3 mm brim at 0.22 mm gap (5h 14m 50s, 104.61 g). Started on P1P at 11:09 PM ET Dec 27. No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "added": "2026-12-28T12:30:00-05:00",
+      "updated": "2026-12-28T12:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/makerworld-3270644-p1p-fuzzy-red/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "makerworld": "https://makerworld.com/en/models/3270644"
+      },
+      "files": [],
+      "gallery": [
+        {
+          "src": "prints/makerworld-3270644-p1p-fuzzy-red/cover.jpg",
+          "alt": "Japandi Toothbrush Holder cover preview",
+          "caption": "MakerWorld 3270644 cover view",
+          "w": 1365,
+          "h": 1024
+        },
+        {
+          "src": "prints/makerworld-3270644-p1p-fuzzy-red/sliced-iso.jpg",
+          "alt": "Sliced P1P isometric preview of the Japandi Toothbrush Holder with external fuzzy skin",
+          "caption": "P1P fuzzy Red PLA slice (5h 14m 50s, 104.61 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/makerworld-3270644-p1p-fuzzy-red/sliced-layer50.jpg",
+          "alt": "Mid-height 50% layer toolpath slice of the Japandi Toothbrush Holder",
+          "caption": "50% layer toolpath check",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "plates": 1,
+        "time": "5h 14m 50s",
+        "grams": 104.61,
+        "filament": "Red PLA"
+      }
+    },
+    {
+      "id": "p1p-overnight-bins",
+      "title": "P1P Overnight Gridfinity Assortment (10 Bins)",
+      "blurb": "Original overnight Bambu Lab P1P build plate packing 10 hollow-floor Gridfinity bins (3 short, 3 medium, 4 tall; mix of 1x1, 1x2, 2x1, 2x2, and 3x1 with dividers). Sliced at 0.20 mm layers in Red PLA (6h 45m 32s, 315.45 g). Uploaded to P1P, not queued or started.",
+      "added": "2026-12-28T12:30:00-05:00",
+      "updated": "2026-12-28T12:30:00-05:00",
+      "thumb": "box",
+      "image": "prints/p1p-overnight-bins/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1vetC5XrCJwY-Qc6ktX_nMa4a60JvFaiN"
+      },
+      "files": [
+        {
+          "label": "10-bin overnight assortment on Drive (3MF)",
+          "kind": "3mf",
+          "href": "https://drive.google.com/file/d/1DCPw4Xw1JRvEWeKWfAR4O-aVhhOh1UbX/view?usp=drivesdk"
+        },
+        {
+          "label": "Drive Folder",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1vetC5XrCJwY-Qc6ktX_nMa4a60JvFaiN"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/p1p-overnight-bins/plate-layout.jpg",
+          "alt": "Build plate layout of 10 hollow-floor Gridfinity bins for P1P overnight print",
+          "caption": "10-bin plate layout (3 short, 3 medium, 4 tall)",
+          "w": 1600,
+          "h": 1001
+        },
+        {
+          "src": "prints/p1p-overnight-bins/sliced-iso.jpg",
+          "alt": "Sliced P1P isometric preview of the 10-bin overnight Gridfinity assortment",
+          "caption": "P1P sliced plate (6h 45m 32s, 315.45 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/p1p-overnight-bins/sliced-layer50.jpg",
+          "alt": "Mid-height 50% layer toolpath slice of the 10-bin overnight Gridfinity assortment",
+          "caption": "50% layer toolpath check",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "plates": 1,
+        "time": "6h 45m 32s",
+        "grams": 315.45,
+        "filament": "Red PLA"
+      }
+    },
+    {
       "id": "p1p-nonplanar-test-holder-v1",
       "title": "Swatch Tile Case 10-slot v2",
       "blurb": "Original two-piece snap-closed case for ten 46 x 46 x 5.6 mm v4 swatch tiles, 2 x 5 layout, joined by two 50 mm lengths of 1.75 mm filament. Closed size 241.9 x 114.25 x 9.6 mm. Pockets 46.30 x 46.30 mm, 0.15 mm clearance per side, with corner reliefs for remnants of the corner-mounted ZAA clips. Sliced for the Bambu Lab P1P in red PLA as two plates, base and lid: 0.20 mm layers, 3 walls, 15% crosshatch, no supports, no brim. Base 1h 24m 30s, 56.52 g; lid 1h 16m 41s, 60.23 g; together 2h 41m 11s, 116.75 g. Not uploaded to a printer or started. This sliced v2 supersedes the unsliced v1 draft of the same case.",
