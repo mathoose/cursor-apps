@@ -105,7 +105,7 @@ if(f)process.exit(1);console.log("v14 checks passed");
 // v15 verified bubbles + Spotify + Audiobook not available + My library redesign
 const hasAudio=b=>!!((b.libby&&b.libby.audiobook)||(b.hoopla&&b.hoopla.audiobook)||(b.spotify&&b.spotify.url));
 c("counts libby50 hoopla40 spotify21 (v22 weekly refresh)",d.books.filter(b=>b.libby&&b.libby.audiobook).length===50&&d.books.filter(b=>b.hoopla&&b.hoopla.audiobook).length===40&&d.books.filter(b=>b.spotify&&b.spotify.url).length===21);
-c("main 57 not-available 24",d.books.filter(hasAudio).length===58&&d.books.filter(b=>!hasAudio(b)).length===25);
+c("main 59 not-available 25",d.books.filter(hasAudio).length===59&&d.books.filter(b=>!hasAudio(b)).length===25);
 c("spotify urls verified shape",d.books.filter(b=>b.spotify).every(b=>/^https:\/\/open\.spotify\.com\/(album|show)\//.test(b.spotify.url)));
 c("after nations hoopla rescued",d.books.find(b=>b.id==="after-nations").hoopla.audiobook==="19055054");
 c("bubbles only verified",app.includes("if (libby.audiobook)")&&app.includes("function spotifyLink")&&app.includes('if (!id) return "";'));
