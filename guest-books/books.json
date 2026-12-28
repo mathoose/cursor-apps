@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "libraryDefault": "freelibrary",
   "libraryName": "Free Library of Philadelphia",
   "shows": {
@@ -40,6 +40,38 @@
     "saved": "Books you tapped Save on. They stay on this phone."
   },
   "books": [
+    {
+      "id": "furious-minds",
+      "title": "Furious Minds",
+      "subtitle": "The Making of the MAGA New Right",
+      "author": "Laura K. Field",
+      "year": 2025,
+      "about": "This movement includes figures such as Patrick Deneen, Christopher Rufo, Peter Thiel, and JD Vance. Their agenda is built to last, and it has dire long-term implications for liberal democracy. It helped to strategize January 6th and created Project 2025.",
+      "shelves": [
+        "majority-report"
+      ],
+      "appearances": [
+        {
+          "show": "majority-report",
+          "date": "2026-12-21",
+          "guest": "Laura K. Field",
+          "url": "https://majorityreportradio.com/2026/12/21/12-21-best-of-2026-how-maga-new-right-was-born-w-laura-k-field/"
+        }
+      ],
+      "libby": {
+        "audiobook": "12463832",
+        "ebook": "12040695"
+      },
+      "hoopla": {
+        "audiobook": "18836604",
+        "ebook": "19754517"
+      },
+      "cover": "https://img2.od-cdn.com/ImageType-400/1980-1/%7B9EFA6AEC-7363-45EA-8756-3674CE111BA7%7DIMG400.JPG",
+      "searchAuthor": "",
+      "libbyNote": "",
+      "startHere": false,
+      "order": 0
+    },
     {
       "id": "silicon-empires",
       "title": "Silicon Empires",
@@ -292,6 +324,12 @@
           "date": "2026-11-25",
           "guest": "Abdelrahman ElGendy",
           "url": "https://www.democracynow.org/2026/11/25/abdelrahman_elgendy_national_book_award"
+        },
+        {
+          "show": "democracy-now",
+          "date": "2026-12-24",
+          "guest": "Abdelrahman ElGendy",
+          "url": "https://www.democracynow.org/2026/12/24/huna_egyptian_author_abdelrahman_elgendy_on"
         }
       ],
       "libby": {
@@ -1006,6 +1044,12 @@
           "date": "2026-06-19",
           "guest": "Eddie S. Glaude Jr.",
           "url": "https://majorityreportradio.com/2026/06/19/6-19-how-race-shadows-the-nations-anniversaries-w-eddie-glaude-jr/"
+        },
+        {
+          "show": "majority-report",
+          "date": "2026-12-22",
+          "guest": "Eddie Glaude Jr.",
+          "url": "https://majorityreportradio.com/2026/12/22/12-22-race-and-americas-birthdays-w-eddie-glaude-jr/"
         }
       ],
       "libby": {
