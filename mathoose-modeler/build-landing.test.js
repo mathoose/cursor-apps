@@ -27,5 +27,5 @@ assert(shop.includes('for (i=1;i<=plateAdd.divX;i++)')&&shop.includes('for (i=1;
 assert(shop.includes('data-pockets-x=')&&shop.includes('data-pockets-y='),'pocket counts on svg');
 assert(shop.includes('d+3000.01'),'gridlines/tops drawn last');
 // version signals aligned
-assert(html.includes('mathoose-modeler-v22')&&html.includes('gf-shop.js?v=22')&&html.includes('drawer.css?v=22'),'v22 cache busts');
+assert(html.includes('mathoose-modeler-v23')&&html.includes('gf-shop.js?v=23')&&html.includes('drawer.css?v=23'),'v23 cache busts');
 console.log('build-landing ok');

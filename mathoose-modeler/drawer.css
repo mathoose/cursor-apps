@@ -2712,3 +2712,17 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
 .gf-preview-lw{display:grid;gap:2px;min-width:0}
 .gf-preview-lw .gf-lw-row{margin-top:0}
 @media(min-width:900px){.gf-bin-name{max-width:720px}}
+
+/* v23 drawer dimensions dropdown in height cell */
+.gf-drawer-dims{margin-top:4px;border:1px solid rgba(62,240,255,.25);border-radius:4px;padding:3px 4px;min-width:0}
+.gf-drawer-dims summary{cursor:pointer;font-size:.7rem;font-weight:800;color:var(--cyan);padding:3px 0;list-style-position:inside}
+.gf-drawer-row{display:grid;grid-template-columns:minmax(0,1fr) 28px;gap:3px;margin-top:3px}
+.gf-drawer-row button{min-height:30px;padding:2px 6px;font-size:.7rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.gf-drawer-row button[aria-pressed="true"]{background:rgba(62,240,255,.22)}
+.gf-drawer-row button:last-child{text-align:center;padding:2px 0}
+.gf-drawer-add{display:grid;grid-template-columns:minmax(0,1fr) 52px 44px;gap:3px;margin-top:4px}
+.gf-drawer-add input{width:100%;min-width:0;margin:0;min-height:30px;padding:2px 5px;font-size:.72rem}
+.gf-drawer-add button{min-height:30px;padding:2px 0;font-size:.7rem;font-weight:800}
+#gf-drawer-undo{width:100%;min-height:28px;margin-top:3px;font-size:.7rem}
+.gf-drawer-dims .gf-sub{margin:3px 0 1px;font-size:.6rem}
+@media(max-width:360px){.gf-drawer-add{grid-template-columns:minmax(0,1fr) 46px 40px}}

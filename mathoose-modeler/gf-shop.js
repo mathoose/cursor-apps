@@ -10,7 +10,8 @@
   var INFILL_LABEL = { lightning: "Lightning", grid: "Grid", gyroid: "Gyroid", cubic: "Cubic", triangles: "Triangles", honeycomb: "Honeycomb", rectilinear: "Rectilinear", crosshatch: "Crosshatch", adaptivecubic: "Adaptive cubic" };
 
   var form = L.defaultForm();
-  var settings = { printer: "P1P", pattern: "lightning", pct: 8, sort: "downloads", site: "all", category: "all", queueFilter: "all" };
+  var settings = { printer: "P1P", pattern: "lightning", pct: 8, sort: "downloads", site: "all", category: "all", queueFilter: "all", drawerDims: [] };
+  var drawerUndo = null;
   var entries = [];
   var byId = {};
   var catalogNote = "";
@@ -147,13 +148,18 @@
     settings.site = raw.site || "all";
     settings.category = raw.category || "all";
     settings.queueFilter = raw.queueFilter === "my" ? "my" : "all";
+    settings.drawerDims = (Array.isArray(raw.drawerDims) ? raw.drawerDims : []).filter(function (d) {
+      return d && typeof d === "object" && String(d.name || "").trim() && Number(d.height_mm) >= 15 && Number(d.height_mm) <= 140;
+    }).map(function (d, i) {
+      return { id: String(d.id || ("drawer-" + i)), name: String(d.name).trim().slice(0, 40), height_mm: Math.round(Number(d.height_mm) * 10) / 10 };
+    }).slice(0, 30);
     form.unit = raw.unit === "in" ? "in" : "mm";
   }
   function saveSettings() {
     saveJson("gfshop.settings", {
       printer: settings.printer, pattern: settings.pattern, pct: settings.pct,
       sort: settings.sort, site: settings.site, category: settings.category,
-      queueFilter: settings.queueFilter, unit: form.unit
+      queueFilter: settings.queueFilter, unit: form.unit, drawerDims: settings.drawerDims
     });
   }
 
@@ -301,7 +307,7 @@
   }
 
   function renderBuild() {
-    /* Layout v22: Name across the top; 1 preview TL with L/W +/- right below the image, 2 dividers TR, 3 size presets BL, 4 height BR, 5 plate preview bottom. */
+    /* Layout v23: preview auto-fits the bin (no fixed 6x6 dead space); height in mm only, +/-5mm + quick buttons, saved Drawer dimensions dropdown. v22: Name across the top; 1 preview TL with L/W +/- right below the image, 2 dividers TR, 3 size presets BL, 4 height BR, 5 plate preview bottom. */
     document.getElementById("gf-build").innerHTML =
       '<section class="gf-block" id="gf-plate-block">' +
       '<div class="gf-block-head"><h2>Build plate</h2><button type="button" data-act="plate-3mf">3MF</button></div>' +
@@ -324,9 +330,16 @@
       '<div class="gf-plate-body"><div class="gf-chips gf-size-chips" aria-label="Bin size">' + [[1,1],[3,3],[5,5]].map(function(z){return '<button type="button" data-act="plate-size" data-x="'+z[0]+'" data-y="'+z[1]+'">'+z[0]+'×'+z[1]+'</button>';}).join("") + '</div>' +
       '<div class="gf-scale-row"><button type="button" data-act="plate-scale" data-dir="-1" aria-label="Make bin smaller">− Smaller</button><button type="button" data-act="plate-scale" data-dir="1" aria-label="Make bin larger">+ Larger</button></div>' +
       '</div></div>' +
-      '<div class="gf-cell" data-plate-group="height" data-zone="4-height"><div class="gf-cell-label"><span>4 · Height</span><b id="gf-plate-hu">42mm · 6u</b></div>' +
-      '<div class="gf-plate-body"><div class="gf-h-presets" aria-label="Height presets">' + [21,28,35,42,56].map(function(mm){return '<button type="button" data-act="plate-hchip" data-mm="'+mm+'">'+mm+'<small>'+(mm/7)+'u</small></button>';}).join("") + '</div>' +
-      '<div class="gf-h-step"><button type="button" data-act="plate-h" data-dir="-7" aria-label="Shorter height">−</button><input id="gf-plate-h" type="number" inputmode="decimal" min="14" step="1" value="42" aria-label="Bin height mm"><span class="gf-mm">mm</span><button type="button" data-act="plate-h" data-dir="7" aria-label="Taller height">+</button></div></div></div>' +
+       '<div class="gf-cell" data-plate-group="height" data-zone="4-height"><div class="gf-cell-label"><span>4 · Height</span><b id="gf-plate-hu">42mm</b></div>' +
+      '<div class="gf-plate-body"><div class="gf-h-presets" aria-label="Quick heights in millimetres">' + [20,30,40,50,60,75].map(function(mm){return '<button type="button" data-act="plate-hchip" data-mm="'+mm+'">'+mm+'<small>mm</small></button>';}).join("") + '</div>' +
+      '<div class="gf-h-step"><button type="button" data-act="plate-h" data-dir="-5" aria-label="Height minus 5 millimetres">−5</button><input id="gf-plate-h" type="number" inputmode="decimal" min="15" max="140" step="5" value="42" aria-label="Bin height mm"><span class="gf-mm">mm</span><button type="button" data-act="plate-h" data-dir="5" aria-label="Height plus 5 millimetres">+5</button></div>' +
+      '<details class="gf-drawer-dims" id="gf-drawer-dims"><summary id="gf-drawer-dims-sum">Drawer dimensions</summary>' +
+      '<div id="gf-drawer-dims-list"></div>' +
+      '<div class="gf-drawer-add"><input id="gf-drawer-name" type="text" autocomplete="off" placeholder="Drawer name" aria-label="Drawer name">' +
+      '<input id="gf-drawer-h" type="number" inputmode="decimal" min="15" max="140" step="1" placeholder="mm" aria-label="Drawer height mm">' +
+      '<button type="button" data-act="drawer-save">Save</button></div>' +
+      '<button type="button" id="gf-drawer-undo" data-act="drawer-undo" hidden>Undo delete</button>' +
+      '<p class="gf-sub">Saved on this phone. Tap a drawer to set the bin height to it.</p></details></div></div>' +
       '</div>' +
       '<div class="gf-rowacts gf-name-acts"><button type="button" class="gf-add gf-plate-add" id="gf-plate-add-btn" data-act="plate-add">+ Add 2×3 · 42mm to plate</button>' +
       '<button type="button" class="gf-add gf-queue-add" data-act="plate-queue">Queue this bin</button></div>' +
@@ -646,7 +659,7 @@
   }
   function binDims(b) {
     return b.grid_x + "×" + b.grid_y + " · " + L.outerMm(b.grid_x) + "×" + L.outerMm(b.grid_y) +
-      "×" + b.height_mm + "mm (" + Math.round(b.height_mm / 7 * 10) / 10 + "u)" +
+      "×" + b.height_mm + "mm" +
       ((b.divX || b.divY) ? " · div " + (b.divX || 0) + "+" + (b.divY || 0) : "");
   }
   function binQueueRowsHtml() {
@@ -684,13 +697,13 @@
     host.dataset.built = "1";
     host.innerHTML =
       '<section class="gf-block"><div class="gf-block-head"><h2>Need a bin?</h2><span class="gf-sub" id="gf-capture-sum"></span></div>' +
-      '<p class="gf-sub">Write it down the second you notice. Size, then what it is for. Height defaults to 42mm (6u) — say 4u or 28mm to change it.</p>' +
+      '<p class="gf-sub">Write it down the second you notice. Size, then what it is for. Height defaults to 42mm — say 30mm to change it.</p>' +
       '<form id="gf-capture-form" class="gf-capture-form">' +
       '<input id="gf-capture-input" type="text" autocomplete="off" autocapitalize="off" enterkeyhint="done" ' +
       'placeholder="3x1 for pliers" aria-label="Bin size and name, like 3x1 for pliers">' +
       '<button type="submit" class="gf-add gf-capture-add">Queue it</button></form>' +
       '<p class="gf-error" id="gf-capture-err" hidden></p>' +
-      '<div class="gf-chips">' + ["3x1 for pliers", "1x2 4u screws", "2x2 tape", "2 x 1x3 batteries"].map(function (ex) {
+      '<div class="gf-chips">' + ["3x1 for pliers", "1x2 30mm screws", "2x2 tape", "2 x 1x3 batteries"].map(function (ex) {
         return '<button type="button" data-act="capture-ex" data-ex="' + ex + '">' + ex + "</button>";
       }).join("") + "</div>" +
       '<button type="button" class="gf-add" data-act="fill-bed" data-fill-bed disabled>Fill my bed from queue</button>' +
@@ -1114,12 +1127,19 @@
       var rx = x * cy - y * sy, ry = x * sy + y * cy;
       return [rx, ry * sp - z * cp, ry * cp + z * sp];
     }
-    /* fixed scale: fit a 6x6x56 reference, never rescale per bin */
-    var ref = [];
-    [[-126,-126,0],[126,-126,0],[126,126,0],[-126,126,0],[-126,-126,56],[126,-126,56],[126,126,56],[-126,126,56]].forEach(function(c){ ref.push(proj(c[0],c[1],c[2])); });
-    var rxs = ref.map(function(q){return q[0];}), rys = ref.map(function(q){return q[1];});
-    var scale = Math.min(128 / (Math.max.apply(null,rxs)-Math.min.apply(null,rxs)), 128 / (Math.max.apply(null,rys)-Math.min.apply(null,rys))) * (previewView.zoom || 1);
-    function P(x,y,z){ var q=proj(x-W/2,y-D/2,z-H/2); return [70+q[0]*scale, 70+q[1]*scale, q[2]]; }
+    /* v23 auto-fit: scale/centre from THIS bin's projected bounds so it
+       fills the frame (94% at 100% zoom, zoom crops in from there)
+       instead of sitting small inside a fixed 6x6 reference. */
+    var corners = [];
+    [[0,0,0],[W,0,0],[W,D,0],[0,D,0],[0,0,H],[W,0,H],[W,D,H],[0,D,H]].forEach(function(c){ corners.push(proj(c[0]-W/2,c[1]-D/2,c[2]-H/2)); });
+    var rxs = corners.map(function(q){return q[0];}), rys = corners.map(function(q){return q[1];});
+    var bw = Math.max(1, Math.max.apply(null,rxs)-Math.min.apply(null,rxs));
+    var bh = Math.max(1, Math.max.apply(null,rys)-Math.min.apply(null,rys));
+    var scale = Math.min(132 / bw, 132 / bh) * (previewView.zoom || 1);
+    var cx = (Math.max.apply(null,rxs)+Math.min.apply(null,rxs)) / 2;
+    var cy2 = (Math.max.apply(null,rys)+Math.min.apply(null,rys)) / 2;
+    var fill = Math.max(bw, bh) * scale / 140;
+    function P(x,y,z){ var q=proj(x-W/2,y-D/2,z-H/2); return [70+(q[0]-cx)*scale, 70+(q[1]-cy2)*scale, q[2]]; }
     function pt(q){ return q[0].toFixed(1)+","+q[1].toFixed(1); }
     var faces = [];
     /* v22 layering: painter depth alone let a long inner/outer wall (one
@@ -1166,7 +1186,7 @@
         '<text x="70" y="12" text-anchor="middle" fill="#ffb020">' + W + ' × ' + D + ' × ' + H + 'mm outer</text>' +
         '<text x="70" y="22" text-anchor="middle" fill="#e8f7fb">pocket ' + pocketMm(plateAdd.grid_x, plateAdd.divX) + ' × ' + pocketMm(plateAdd.grid_y, plateAdd.divY) + 'mm</text></g>';
     }
-    return '<svg viewBox="0 0 140 140" aria-hidden="true" data-pockets-x="'+(plateAdd.divX+1)+'" data-pockets-y="'+(plateAdd.divY+1)+'" data-preview-yaw="'+yaw.toFixed(3)+'" data-preview-pitch="'+pitch.toFixed(3)+'" data-preview-zoom="'+(previewView.zoom||1)+'">' +
+    return '<svg viewBox="0 0 140 140" aria-hidden="true" data-pockets-x="'+(plateAdd.divX+1)+'" data-pockets-y="'+(plateAdd.divY+1)+'" data-preview-yaw="'+yaw.toFixed(3)+'" data-preview-pitch="'+pitch.toFixed(3)+'" data-preview-zoom="'+(previewView.zoom||1)+'" data-preview-fill="'+fill.toFixed(3)+'">' +
       faces.map(function(f){return f.s;}).join("") + dims + "</svg>";
   }
   /* Pocket size across/along: inner span (outer - 2 walls) minus divider
@@ -1189,6 +1209,26 @@
     setText("gf-binwin-pockets", pocketLine(plateAdd.grid_x, plateAdd.grid_y, plateAdd.divX, plateAdd.divY));
     setText("gf-pocket-size", pocketLine(plateAdd.grid_x, plateAdd.grid_y, plateAdd.divX, plateAdd.divY));
   }
+  function paintDrawerDims() {
+    var host = document.getElementById("gf-drawer-dims-list");
+    if (!host) return;
+    var active = document.activeElement;
+    if (active && (active.id === "gf-drawer-name" || active.id === "gf-drawer-h")) return;
+    setText("gf-drawer-dims-sum", "Drawer dimensions" + (settings.drawerDims.length ? " · " + settings.drawerDims.length : ""));
+    host.innerHTML = settings.drawerDims.length ? settings.drawerDims.map(function (d) {
+      var on = Number(d.height_mm) === plateAdd.height_mm;
+      return '<div class="gf-drawer-row"><button type="button" data-act="drawer-use" data-id="' + esc(d.id) + '" aria-pressed="' + on + '">' +
+        esc(d.name) + ' <b>' + d.height_mm + 'mm</b></button>' +
+        '<button type="button" data-act="drawer-del" data-id="' + esc(d.id) + '" aria-label="Delete ' + esc(d.name) + '">×</button></div>';
+    }).join("") : '<p class="gf-sub">No drawers saved yet — name one, put its height, Save.</p>';
+    var undo = document.getElementById("gf-drawer-undo");
+    if (undo) undo.hidden = !drawerUndo;
+  }
+  function stepHeight5(dir) {
+    var cur = plateAdd.height_mm;
+    var next = dir > 0 ? Math.floor(cur / 5) * 5 + 5 : Math.ceil(cur / 5) * 5 - 5;
+    plateAdd.height_mm = Math.max(15, Math.min(140, next));
+  }
   function syncPlateAdd() {
     var max = L.gridMax(settings.printer);
     if (plateAdd.grid_x > max) plateAdd.grid_x = max;
@@ -1205,7 +1245,8 @@
     if (dimsBtn) { dimsBtn.setAttribute("aria-pressed", showDivDims ? "true" : "false"); dimsBtn.textContent = showDivDims ? "Dims on" : "Dims"; }
     setText("gf-preview-zoom", Math.round((previewView.zoom || 1) * 100) + "%");
     document.querySelectorAll("[data-act='plate-div']").forEach(function(b){ var m=b.getAttribute("data-mode"); b.setAttribute("aria-pressed", ((m==="none"&&!plateAdd.divX&&!plateAdd.divY)||(m==="across"&&plateAdd.divX===1&&!plateAdd.divY)||(m==="along"&&!plateAdd.divX&&plateAdd.divY===1)||(m==="cross"&&plateAdd.divX===1&&plateAdd.divY===1)) ? "true" : "false"); });
-    setText("gf-plate-hu", plateAdd.height_mm + "mm · " + (Math.round(plateAdd.height_mm/7*10)/10) + "u");
+    setText("gf-plate-hu", plateAdd.height_mm + "mm");
+    paintDrawerDims();
     setText("gf-plate-add-btn", "+ Add " + plateAdd.grid_x + "×" + plateAdd.grid_y + " · " + plateAdd.height_mm + "mm" + ((plateAdd.divX||plateAdd.divY) ? " · divider" : "") + " to plate");
     document.querySelectorAll("[data-act='plate-size']").forEach(function(b){ b.setAttribute("aria-pressed", (Number(b.getAttribute("data-x"))===plateAdd.grid_x && Number(b.getAttribute("data-y"))===plateAdd.grid_y) ? "true" : "false"); });
     document.querySelectorAll("[data-act='plate-hchip']").forEach(function(b){ b.setAttribute("aria-pressed", Number(b.getAttribute("data-mm"))===plateAdd.height_mm ? "true" : "false"); });
@@ -1230,7 +1271,7 @@
     var head = "Gridfinity plate — " + (settings.printer === "U1" ? "Snapmaker U1" : "Bambu P1P") + " " + L.bedMm(settings.printer) + "mm bed · " + plateBins.length + (plateBins.length===1?" bin":" bins");
     if (!plateBins.length) return head + "\n(empty — pick a size like 2×3, set height, tap + Add to plate)";
     return head + "\n" + plateBins.map(function(b,i){
-      var bits = [(i+1)+". "+(b.name ? b.name+" · " : "")+b.grid_x+"×"+b.grid_y+" · "+b.height_mm+"mm ("+Math.round(b.height_mm/7*10)/10+"u) · "+L.outerMm(b.grid_x)+"×"+L.outerMm(b.grid_y)+"mm"];
+      var bits = [(i+1)+". "+(b.name ? b.name+" · " : "")+b.grid_x+"×"+b.grid_y+" · "+b.height_mm+"mm · "+L.outerMm(b.grid_x)+"×"+L.outerMm(b.grid_y)+"mm"];
       if (b.divX) bits.push(b.divX+" divider"+(b.divX>1?"s":"")+" across");
       if (b.divY) bits.push(b.divY+" divider"+(b.divY>1?"s":"")+" along");
       if (b.divX || b.divY) bits.push(pocketLine(b.grid_x, b.grid_y, b.divX || 0, b.divY || 0).toLowerCase());
@@ -1417,7 +1458,7 @@
     if (!bin) return;
     var dlg = document.getElementById("gf-picker");
     if (!dlg) return;
-    var chips = [21, 42, 63, 84].map(function (mm) {
+    var chips = [25, 40, 55, 70].map(function (mm) {
       return '<button type="button" data-act="edit-hchip" data-mm="' + mm + '">' + mm + "</button>";
     }).join("");
     var tone = settings.printer === "U1"
@@ -1428,9 +1469,9 @@
       '<div class="gf-pair"><div class="gf-step"><span>Length</span><button type="button" data-act="edit-grid" data-axis="x" data-dir="-1" aria-label="Length minus one">−</button><b id="gf-edit-l">1</b><button type="button" data-act="edit-grid" data-axis="x" data-dir="1" aria-label="Length plus one">+</button></div>' +
       '<div class="gf-step"><span>Width</span><button type="button" data-act="edit-grid" data-axis="y" data-dir="-1" aria-label="Width minus one">−</button><b id="gf-edit-w">1</b><button type="button" data-act="edit-grid" data-axis="y" data-dir="1" aria-label="Width plus one">+</button></div></div>' +
       '<p class="gf-sub" id="gf-edit-mm"></p>' +
-      '<div class="gf-height"><span>Height</span><button type="button" data-act="edit-h" data-dir="-1" aria-label="Shorter">−</button>' +
-      '<input id="gf-edit-h" type="number" inputmode="decimal" min="12" max="240" step="0.1" aria-label="Height mm">' +
-      '<button type="button" data-act="edit-h" data-dir="1" aria-label="Taller">+</button><span>mm</span></div>' +
+      '<div class="gf-height"><span>Height</span><button type="button" data-act="edit-h" data-dir="-1" aria-label="Height minus 5 millimetres">−5</button>' +
+      '<input id="gf-edit-h" type="number" inputmode="decimal" min="15" max="140" step="5" aria-label="Height mm">' +
+      '<button type="button" data-act="edit-h" data-dir="1" aria-label="Height plus 5 millimetres">+5</button><span>mm</span></div>' +
       '<div class="gf-chips" id="gf-edit-hchips">' + chips + "</div>" +
       '<div class="gf-div"><div class="gf-div-head"><b>Dividers across</b></div><div class="gf-step"><button type="button" data-act="edit-div" data-axis="x" data-dir="-1" aria-label="Fewer dividers across">−</button><b id="gf-edit-dx">0</b><button type="button" data-act="edit-div" data-axis="x" data-dir="1" aria-label="More dividers across">+</button></div>' +
       '<div class="gf-div-head"><b>Dividers along</b></div><div class="gf-step"><button type="button" data-act="edit-div" data-axis="y" data-dir="-1" aria-label="Fewer dividers along">−</button><b id="gf-edit-dy">0</b><button type="button" data-act="edit-div" data-axis="y" data-dir="1" aria-label="More dividers along">+</button></div>' +
@@ -1576,7 +1617,22 @@
     }
     else if (act === "plate-toggle") { var pg = t.getAttribute("data-group"); setPlateCollapsed(pg, !plateCollapsed[pg]); }
     else if (act === "plate-size") { plateAdd.grid_x = Number(t.getAttribute("data-x")); plateAdd.grid_y = Number(t.getAttribute("data-y")); syncPlateAdd(); setPlateCollapsed("size", true); }
-    else if (act === "plate-h") { plateAdd.height_mm = Math.max(14, Math.min(140, plateAdd.height_mm + Number(t.getAttribute("data-dir")))); syncPlateAdd(); }
+    else if (act === "plate-h") { stepHeight5(Number(t.getAttribute("data-dir")) > 0 ? 1 : -1); syncPlateAdd(); }
+    else if (act === "drawer-use") { var dd = settings.drawerDims.filter(function (d) { return d.id === t.getAttribute("data-id"); })[0]; if (dd) { plateAdd.height_mm = dd.height_mm; syncPlateAdd(); flash(dd.name + " — bin height " + dd.height_mm + "mm."); } }
+    else if (act === "drawer-save") {
+      var dn = document.getElementById("gf-drawer-name"), dh = document.getElementById("gf-drawer-h");
+      var name = dn ? dn.value.trim().slice(0, 40) : "", hv2 = dh ? Number(dh.value) : NaN;
+      if (!name || !(hv2 >= 15 && hv2 <= 140)) { flash("Name the drawer and give its height, 15–140mm."); return; }
+      var existing = settings.drawerDims.filter(function (d) { return d.name.toLowerCase() === name.toLowerCase(); })[0];
+      if (existing) existing.height_mm = Math.round(hv2 * 10) / 10;
+      else settings.drawerDims.push({ id: "drawer-" + Date.now().toString(36), name: name, height_mm: Math.round(hv2 * 10) / 10 });
+      settings.drawerDims = settings.drawerDims.slice(0, 30);
+      saveSettings(); if (dn) dn.value = ""; if (dh) dh.value = "";
+      plateAdd.height_mm = Math.round(hv2 * 10) / 10; syncPlateAdd();
+      flash("Saved " + name + " · " + plateAdd.height_mm + "mm.");
+    }
+    else if (act === "drawer-del") { drawerUndo = settings.drawerDims.slice(); settings.drawerDims = settings.drawerDims.filter(function (d) { return d.id !== t.getAttribute("data-id"); }); saveSettings(); paintDrawerDims(); flash("Drawer deleted. Undo is in Drawer dimensions."); }
+    else if (act === "drawer-undo") { if (drawerUndo) { settings.drawerDims = drawerUndo; drawerUndo = null; saveSettings(); paintDrawerDims(); } }
     else if (act === "plate-hchip") { plateAdd.height_mm = Number(t.getAttribute("data-mm")); syncPlateAdd(); setPlateCollapsed("height", true); }
     else if (act === "plate-div") { var dm = t.getAttribute("data-mode"); plateAdd.divX = (dm === "across" || dm === "cross") ? 1 : 0; plateAdd.divY = (dm === "along" || dm === "cross") ? 1 : 0; syncPlateAdd(); setPlateCollapsed("divider", true); }
     else if (act === "plate-divstep") { var dk = t.getAttribute("data-axis") === "y" ? "divY" : "divX"; plateAdd[dk] = Math.max(0, Math.min(9, plateAdd[dk] + Number(t.getAttribute("data-dir")))); syncPlateAdd(); }
@@ -1641,7 +1697,7 @@
     if (t.id === "gf-search") { clearTimeout(searchTimer); searchTimer = setTimeout(paintList, 80); return; }
     if (t.id === "gf-height") { onHeightInput(); return; }
     if (t.id === "gf-bin-name") { plateAdd.name = t.value; return; }
-    if (t.id === "gf-plate-h") { var hv = Number(t.value); if (hv >= 14 && hv <= 140) { plateAdd.height_mm = hv; syncPlateAdd(); } return; }
+    if (t.id === "gf-plate-h") { var hv = Number(t.value); if (hv >= 15 && hv <= 140) { plateAdd.height_mm = hv; syncPlateAdd(); } return; }
     if (t.id === "gf-cut") { onCutInput(); return; }
     if (t.id === "gf-split-at") { onShareInput(); return; }
     if (t.id === "gf-pattern") { if (L.INFILL.indexOf(t.value) >= 0) { settings.pattern = t.value; saveSettings(); syncBar(); } return; }
@@ -1901,7 +1957,9 @@
     if (act === "edit-h") {
       var current = editBin();
       if (!current) return;
-      applyEdit({ height_mm: Math.round((Number(current.height_mm) + 7 * Number(t.getAttribute("data-dir"))) * 10) / 10 });
+      var dir5 = Number(t.getAttribute("data-dir")) > 0 ? 1 : -1;
+      var curH = Number(current.height_mm);
+      applyEdit({ height_mm: Math.max(15, Math.min(140, dir5 > 0 ? Math.floor(curH / 5) * 5 + 5 : Math.ceil(curH / 5) * 5 - 5)) });
       return;
     }
     if (act === "edit-hchip") { applyEdit({ height_mm: Number(t.getAttribute("data-mm")) }); return; }
