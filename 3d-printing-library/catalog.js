@@ -25,9 +25,9 @@
     {
       "id": "gridfinity-1x1-15mm-p1p",
       "title": "Gridfinity 1x1 15mm Bin (P1P)",
-      "blurb": "Original standard 1x1 Gridfinity bin, 41.5 x 41.5 x 15.0 mm overall including the stacking lip, 1.2 mm walls, hollow floor (efficient_floor on), no magnets. Printed with 4 circular corner mouse ears at a 0.22 mm gap and no full brim. Sliced for Bambu Lab P1P at 0.20 mm, 2 walls, 8% lightning infill (19m 19s, 4.65 g red PLA). Started on P1P about 5:12 PM ET Dec 28, 2026.",
+      "blurb": "Original standard 1x1 Gridfinity bin, 41.5 x 41.5 x 15.0 mm overall including the stacking lip, 1.2 mm walls, hollow floor (efficient_floor on), no magnets. Printed with 4 circular corner mouse ears at a 0.22 mm gap and no full brim. Sliced for Bambu Lab P1P at 0.20 mm, 2 walls, 8% lightning infill (19m 19s, 4.65 g red PLA). Printed on P1P: started about 5:12 PM ET and finished at 5:36 PM ET Dec 28, 2026.",
       "added": "2026-12-28T17:26:59-05:00",
-      "updated": "2026-12-28T17:26:59-05:00",
+      "updated": "2026-12-28T22:20:00-05:00",
       "thumb": "box",
       "image": "prints/gridfinity-1x1-15mm-p1p/thumb.jpg",
       "imageFit": "contain",
@@ -118,15 +118,15 @@
         ],
         "totalTime": "19m 19s",
         "totalWeight": "4.65 g",
-        "note": "Started on P1P about 5:12 PM ET Dec 28, 2026."
+        "note": "Printed on P1P: started about 5:12 PM ET and finished at 5:36 PM ET Dec 28, 2026."
       }
     },
     {
       "id": "u1-25mm-trays-white-gold",
       "title": "Gridfinity 25 mm Trays White + Gold Lip (U1)",
-      "blurb": "Full Snapmaker U1 bed of 11 original hollow-floor Gridfinity trays, all 25.00 mm tall with 1.2 mm walls: 2x 3x2, 2x 2x2, 2x 3x1, 3x 2x1, 2x 1x1. T2 White bodies with T3 Gold lips from Z 20.6 (one toolchange). 3 Arachne walls fix the loose strings at the start of the lip, and 44 dot-free 20 mm perforated corner brim ears (0.20 mm thick, 0.50 mm gap, tapered tear-off bridges) hold each tray. Supersedes the 30 mm version of the same layout. Started on U1 at 3:33 PM ET Dec 28, 2026 (4h 44m 19s, 177.15 g).",
+      "blurb": "Full Snapmaker U1 bed of 11 original hollow-floor Gridfinity trays, all 25.00 mm tall with 1.2 mm walls: 2x 3x2, 2x 2x2, 2x 3x1, 3x 2x1, 2x 1x1. T2 White bodies with T3 Gold lips from Z 20.6 (one toolchange). 3 Arachne walls fix the loose strings at the start of the lip, and 44 dot-free 20 mm perforated corner brim ears (0.20 mm thick, 0.50 mm gap, tapered tear-off bridges) hold each tray. Supersedes the 30 mm version of the same layout. Printed on U1: started at 3:33 PM ET and finished at 8:16 PM ET Dec 28, 2026 (4h 44m 19s, 177.15 g).",
       "added": "2026-12-28T17:26:59-05:00",
-      "updated": "2026-12-28T17:26:59-05:00",
+      "updated": "2026-12-28T22:20:00-05:00",
       "thumb": "box",
       "image": "prints/u1-25mm-trays-white-gold/thumb.jpg",
       "imageFit": "contain",
@@ -267,7 +267,7 @@
         ],
         "totalTime": "4h 44m 19s",
         "totalWeight": "177.15 g",
-        "note": "Started on U1 at 3:33 PM ET Dec 28, 2026."
+        "note": "Printed on U1: started at 3:33 PM ET and finished at 8:16 PM ET Dec 28, 2026."
       }
     },
     {
@@ -473,9 +473,9 @@
     {
       "id": "makerworld-1536181",
       "title": "Under Sink Organizer (MakerWorld 1536181)",
-      "blurb": "Third-party MakerWorld 1536181 by Ysoh. Seven-plate under-sink drawer organizer. Plate 6 (front drawer) and Plate 1 (front base) are printed; Plate 1 was printed on the Snapmaker U1 in T2 White and finished at 2:32 PM ET Dec 28, 2026 (1h 54m 39s, 73.44 g PLA). The 5 remaining plates (2 200 mm spacers, 3 spacer clips, 4 back base, 5 100 mm spacers, 7 back drawer) are sliced for Bambu Lab P1P at 0.20 mm layers, 2 walls, 10% infill, tree supports (9h 36m 46s total, 329.73 g PLA). No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "blurb": "Third-party MakerWorld 1536181 by Ysoh. Seven-plate under-sink drawer organizer. Plate 6 (front drawer), Plate 1 (front base), and Plate 7 (back drawer) are printed; Plate 1 was printed on the Snapmaker U1 in T2 White and finished at 2:32 PM ET Dec 28, 2026 (1h 54m 39s, 73.44 g PLA), and Plate 7 was printed on the Bambu Lab P1P and finished at 9:48 PM ET Dec 28, 2026. The 4 remaining plates (2 200 mm spacers, 3 spacer clips, 4 back base, 5 100 mm spacers) are sliced for Bambu Lab P1P at 0.20 mm layers, 2 walls, 10% infill, tree supports (6h 35m 22s total, 208.50 g PLA). No-redistribution MakerWorld model: previews, stats, and source link only.",
       "added": "2026-12-28T12:30:00-05:00",
-      "updated": "2026-12-28T17:26:59-05:00",
+      "updated": "2026-12-28T22:20:00-05:00",
       "thumb": "box",
       "image": "prints/makerworld-1536181/thumb.jpg",
       "imageFit": "contain",
@@ -487,7 +487,7 @@
         {
           "src": "prints/makerworld-1536181/plates-contact.jpg",
           "alt": "Contact sheet of Under Sink Organizer plates",
-          "caption": "All plates contact sheet (Plates 1 and 6 printed; 2, 3, 4, 5, 7 ready)",
+          "caption": "All plates contact sheet (Plates 1, 6, and 7 printed; 2, 3, 4, 5 ready)",
           "w": 1600,
           "h": 1200
         },
@@ -543,7 +543,7 @@
         {
           "src": "prints/makerworld-1536181/plate-7.jpg",
           "alt": "Under Sink Organizer Plate 7 back drawer",
-          "caption": "Plate 7 - Back drawer (3h 01m)",
+          "caption": "Plate 7 - Back drawer (3h 01m, printed on P1P)",
           "w": 953,
           "h": 795
         },
@@ -629,7 +629,7 @@
             ]
           },
           {
-            "name": "Plate 7 - Back drawer (P1P)",
+            "name": "Plate 7 - Back drawer (printed on P1P)",
             "parts": "1 plate",
             "time": "3h 1m 24s",
             "total": "121.23 g",
@@ -641,7 +641,7 @@
             ]
           }
         ],
-        "note": "2 of 7 plates printed. Remaining 5 plates: 9h 36m 46s, 329.73 g PLA on P1P."
+        "note": "3 of 7 plates printed. Remaining 4 plates: 6h 35m 22s, 208.50 g PLA on P1P."
       }
     },
     {
