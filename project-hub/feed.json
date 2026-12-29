@@ -3,6 +3,20 @@
  "entries": [
   {
    "date": "2026-12-29",
+   "title": "Mathoose Modeler v22 — Build landing, Name on top, L/W under preview, all pockets show",
+   "project": "mathoose-modeler",
+   "tags": [
+    "app",
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v22",
+   "summary": "Gridfinity bins opens on Build (old drawer hashes land there too), Name field across the top, Length/Width +/- right below the bin preview image, and preview dividers/pocket boundaries always draw over the cavity walls so the third pocket across/along no longer disappears at some angles.",
+   "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/drawer.html#build",
+   "icon": "mathoose-modeler/app-icon.svg"
+  },
+  {
+   "date": "2026-12-29",
    "title": "Mathoose Modeler v21 — Gridfinity bins: capture, queue, fill my bed",
    "project": "mathoose-modeler",
    "tags": [

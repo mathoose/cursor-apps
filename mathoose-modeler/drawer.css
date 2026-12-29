@@ -2705,3 +2705,10 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
 .gf-name-acts .gf-add{margin-top:4px}
 .gf-queue-add{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
 @media(min-width:900px){.gf-capture-form input{font-size:1.2rem}}
+
+/* v22 Build landing: Name across the top, L/W +/- right below preview image */
+.gf-bin-name{margin:4px 0 2px}
+.gf-bin-name input{min-height:38px;font-size:1rem}
+.gf-preview-lw{display:grid;gap:2px;min-width:0}
+.gf-preview-lw .gf-lw-row{margin-top:0}
+@media(min-width:900px){.gf-bin-name{max-width:720px}}

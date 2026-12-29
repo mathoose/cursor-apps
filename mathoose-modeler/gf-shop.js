@@ -301,14 +301,18 @@
   }
 
   function renderBuild() {
-    /* Layout v18: 1 preview TL, 2 dividers TR, 3 LxW BL (swapped, less dead space), 4 height BR, 5 plate preview bottom. */
+    /* Layout v22: Name across the top; 1 preview TL with L/W +/- right below the image, 2 dividers TR, 3 size presets BL, 4 height BR, 5 plate preview bottom. */
     document.getElementById("gf-build").innerHTML =
       '<section class="gf-block" id="gf-plate-block">' +
       '<div class="gf-block-head"><h2>Build plate</h2><button type="button" data-act="plate-3mf">3MF</button></div>' +
       '<p class="gf-sub" id="gf-plate-hint"></p>' +
+      '<label class="gf-bin-name">Name<input id="gf-bin-name" type="text" autocomplete="off" placeholder="Pliers" aria-label="Bin name"></label>' +
       '<div class="gf-builder-grid">' +
       '<div class="gf-cell gf-cell-preview" data-zone="1-preview"><div class="gf-cell-label"><span>1 · Preview</span></div>' +
       '<div class="gf-binwin"><div class="gf-binwin-view" id="gf-bin-outline" role="img" aria-label="Bin preview. Drag to orbit." title="Drag to orbit"></div>' +
+      '<div class="gf-preview-lw" aria-label="Bin length and width">' +
+      '<div class="gf-lw-row"><span>Length</span><button type="button" data-act="plate-grid" data-axis="x" data-dir="-1" aria-label="Shorter bin">−</button><b id="gf-plate-l">2</b><button type="button" data-act="plate-grid" data-axis="x" data-dir="1" aria-label="Longer bin">+</button></div>' +
+      '<div class="gf-lw-row"><span>Width</span><button type="button" data-act="plate-grid" data-axis="y" data-dir="-1" aria-label="Narrower bin">−</button><b id="gf-plate-w">3</b><button type="button" data-act="plate-grid" data-axis="y" data-dir="1" aria-label="Wider bin">+</button></div>' + '</div>' +
       '<div class="gf-view-row" role="group" aria-label="Preview view">' + [["iso","Iso"],["top","Top"],["front","Front"],["side","Side"]].map(function(v){return '<button type="button" data-act="preview-view" data-view="'+v[0]+'" aria-pressed="'+(v[0]==="iso")+'">'+v[1]+'</button>';}).join("") + '<button type="button" data-act="preview-zoom" data-dir="-1" aria-label="Zoom bin preview out">−</button><b id="gf-preview-zoom">100%</b><button type="button" data-act="preview-zoom" data-dir="1" aria-label="Zoom bin preview in">+</button></div>' +
       '<div class="gf-binwin-copy"><b id="gf-binwin-title">2×3 · 42mm</b><span id="gf-binwin-sub"></span><span id="gf-binwin-pockets"></span></div></div></div>' +
       '<div class="gf-cell" data-plate-group="divider" data-zone="2-dividers"><div class="gf-cell-label"><span>2 · Dividers</span><button type="button" class="gf-dims-btn" id="gf-div-dims" data-act="plate-div-dims" aria-pressed="false" title="Show bin dimensions on the preview when dividers are on">Dims</button><b id="gf-plate-div-label">none</b></div>' +
@@ -319,13 +323,11 @@
       '<div class="gf-cell" data-plate-group="size" data-zone="3-lxw"><div class="gf-cell-label"><span>3 · L × W</span><b id="gf-plate-size-label">2×3</b></div>' +
       '<div class="gf-plate-body"><div class="gf-chips gf-size-chips" aria-label="Bin size">' + [[1,1],[3,3],[5,5]].map(function(z){return '<button type="button" data-act="plate-size" data-x="'+z[0]+'" data-y="'+z[1]+'">'+z[0]+'×'+z[1]+'</button>';}).join("") + '</div>' +
       '<div class="gf-scale-row"><button type="button" data-act="plate-scale" data-dir="-1" aria-label="Make bin smaller">− Smaller</button><button type="button" data-act="plate-scale" data-dir="1" aria-label="Make bin larger">+ Larger</button></div>' +
-      '<div class="gf-lw-row"><span>Length</span><button type="button" data-act="plate-grid" data-axis="x" data-dir="-1" aria-label="Shorter bin">−</button><b id="gf-plate-l">2</b><button type="button" data-act="plate-grid" data-axis="x" data-dir="1" aria-label="Longer bin">+</button></div>' +
-      '<div class="gf-lw-row"><span>Width</span><button type="button" data-act="plate-grid" data-axis="y" data-dir="-1" aria-label="Narrower bin">−</button><b id="gf-plate-w">3</b><button type="button" data-act="plate-grid" data-axis="y" data-dir="1" aria-label="Wider bin">+</button></div></div></div>' +
+      '</div></div>' +
       '<div class="gf-cell" data-plate-group="height" data-zone="4-height"><div class="gf-cell-label"><span>4 · Height</span><b id="gf-plate-hu">42mm · 6u</b></div>' +
       '<div class="gf-plate-body"><div class="gf-h-presets" aria-label="Height presets">' + [21,28,35,42,56].map(function(mm){return '<button type="button" data-act="plate-hchip" data-mm="'+mm+'">'+mm+'<small>'+(mm/7)+'u</small></button>';}).join("") + '</div>' +
       '<div class="gf-h-step"><button type="button" data-act="plate-h" data-dir="-7" aria-label="Shorter height">−</button><input id="gf-plate-h" type="number" inputmode="decimal" min="14" step="1" value="42" aria-label="Bin height mm"><span class="gf-mm">mm</span><button type="button" data-act="plate-h" data-dir="7" aria-label="Taller height">+</button></div></div></div>' +
       '</div>' +
-      '<label class="gf-bin-name">Name<input id="gf-bin-name" type="text" autocomplete="off" placeholder="Pliers" aria-label="Bin name"></label>' +
       '<div class="gf-rowacts gf-name-acts"><button type="button" class="gf-add gf-plate-add" id="gf-plate-add-btn" data-act="plate-add">+ Add 2×3 · 42mm to plate</button>' +
       '<button type="button" class="gf-add gf-queue-add" data-act="plate-queue">Queue this bin</button></div>' +
        '<div class="gf-plate-preview" data-zone="5-plate-preview"><div class="gf-cell-label"><span>5 · Plate preview</span><span class="gf-zoom-row"><button type="button" data-act="plate-zoom" data-dir="-1" aria-label="Zoom plate out">−</button><b id="gf-plate-zoom">100%</b><button type="button" data-act="plate-zoom" data-dir="1" aria-label="Zoom plate in">+</button><button type="button" data-act="plate-zoom-fit">Fit</button></span></div>' +
@@ -1120,8 +1122,13 @@
     function P(x,y,z){ var q=proj(x-W/2,y-D/2,z-H/2); return [70+q[0]*scale, 70+q[1]*scale, q[2]]; }
     function pt(q){ return q[0].toFixed(1)+","+q[1].toFixed(1); }
     var faces = [];
-    function face(pts, fill, extra){ var d=0; pts.forEach(function(q){d+=q[2];}); faces.push({d:d/pts.length, s:'<polygon points="'+pts.map(pt).join(" ")+'" fill="'+fill+'" stroke="#7fd8ef" stroke-width="1.2" stroke-linejoin="round"'+(extra||"")+'/>'}); }
-    function line(a,b,stroke,w){ var d=(a[2]+b[2])/2; faces.push({d:d+0.01, s:'<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'}); }
+    /* v22 layering: painter depth alone let a long inner/outer wall (one
+       big polygon, averaged depth) paint over a divider, so e.g. the third
+       pocket across/along sometimes vanished. Dividers (layer 1) always
+       draw after the cavity walls, rim after them (2), cell gridlines and
+       divider top edges last (3) — every pocket boundary stays visible. */
+    function face(pts, fill, extra, layer){ var d=0; pts.forEach(function(q){d+=q[2];}); faces.push({d:d/pts.length+(layer||0)*1000, s:'<polygon points="'+pts.map(pt).join(" ")+'" fill="'+fill+'" stroke="#7fd8ef" stroke-width="1.2" stroke-linejoin="round"'+(extra||"")+'/>'}); }
+    function line(a,b,stroke,w,extra){ var d=(a[2]+b[2])/2; faces.push({d:d+3000.01, s:'<line x1="'+a[0].toFixed(1)+'" y1="'+a[1].toFixed(1)+'" x2="'+b[0].toFixed(1)+'" y2="'+b[1].toFixed(1)+'" stroke="'+stroke+'" stroke-width="'+w+'"'+(extra||"")+'/>'}); }
     /* outer walls + floor */
     face([P(0,0,0),P(W,0,0),P(W,D,0),P(0,D,0)], "#173d63");
     face([P(0,0,0),P(W,0,0),P(W,0,H),P(0,0,H)], "#245a94");
@@ -1136,16 +1143,18 @@
     face([P(W-iw,D-iw,H),P(iw,D-iw,H),P(iw,D-iw,2),P(W-iw,D-iw,2)], "#1e4a73");
     face([P(iw,D-iw,H),P(iw,iw,H),P(iw,iw,2),P(iw,D-iw,2)], "#1a4268");
     /* rim */
-    face([P(0,0,H),P(W,0,H),P(W-iw,iw,H),P(iw,iw,H)], "#3d84c4");
-    face([P(W,0,H),P(W,D,H),P(W-iw,D-iw,H),P(W-iw,iw,H)], "#3576b2");
-    face([P(W,D,H),P(0,D,H),P(iw,D-iw,H),P(W-iw,D-iw,H)], "#3d84c4");
-    face([P(0,D,H),P(0,0,H),P(iw,iw,H),P(iw,D-iw,H)], "#3576b2");
+    face([P(0,0,H),P(W,0,H),P(W-iw,iw,H),P(iw,iw,H)], "#3d84c4", "", 2);
+    face([P(W,0,H),P(W,D,H),P(W-iw,D-iw,H),P(W-iw,iw,H)], "#3576b2", "", 2);
+    face([P(W,D,H),P(0,D,H),P(iw,D-iw,H),P(W-iw,D-iw,H)], "#3d84c4", "", 2);
+    face([P(0,D,H),P(0,0,H),P(iw,iw,H),P(iw,D-iw,H)], "#3576b2", "", 2);
     /* dividers as walls */
     var i, t;
     for (i=1;i<=plateAdd.divX;i++){ t=iw+(W-2*iw)*i/(plateAdd.divX+1);
-      face([P(t,iw,2),P(t,D-iw,2),P(t,D-iw,H),P(t,iw,H)], "#bfe9f7", ' fill-opacity="0.85"'); }
+      face([P(t,iw,2),P(t,D-iw,2),P(t,D-iw,H),P(t,iw,H)], "#bfe9f7", ' fill-opacity="0.85" data-divider="x-'+i+'"', 1);
+      line(P(t,iw,H),P(t,D-iw,H),"#e8f7fb",1.6,' data-divider-top="x-'+i+'"'); }
     for (i=1;i<=plateAdd.divY;i++){ t=iw+(D-2*iw)*i/(plateAdd.divY+1);
-      face([P(iw,t,2),P(W-iw,t,2),P(W-iw,t,H),P(iw,t,H)], "#9fd4ee", ' fill-opacity="0.85"'); }
+      face([P(iw,t,2),P(W-iw,t,2),P(W-iw,t,H),P(iw,t,H)], "#9fd4ee", ' fill-opacity="0.85" data-divider="y-'+i+'"', 1);
+      line(P(iw,t,H),P(W-iw,t,H),"#e8f7fb",1.6,' data-divider-top="y-'+i+'"'); }
     /* 42mm cell gridlines on the rim plane: count = cells, proves size */
     for (i=1;i<plateAdd.grid_x;i++) line(P(i*42-0.25,0,H),P(i*42-0.25,D,H),"rgba(191,233,247,.55)",1);
     for (i=1;i<plateAdd.grid_y;i++) line(P(0,i*42-0.25,H),P(W,i*42-0.25,H),"rgba(191,233,247,.55)",1);
@@ -1157,7 +1166,7 @@
         '<text x="70" y="12" text-anchor="middle" fill="#ffb020">' + W + ' × ' + D + ' × ' + H + 'mm outer</text>' +
         '<text x="70" y="22" text-anchor="middle" fill="#e8f7fb">pocket ' + pocketMm(plateAdd.grid_x, plateAdd.divX) + ' × ' + pocketMm(plateAdd.grid_y, plateAdd.divY) + 'mm</text></g>';
     }
-    return '<svg viewBox="0 0 140 140" aria-hidden="true" data-preview-yaw="'+yaw.toFixed(3)+'" data-preview-pitch="'+pitch.toFixed(3)+'" data-preview-zoom="'+(previewView.zoom||1)+'">' +
+    return '<svg viewBox="0 0 140 140" aria-hidden="true" data-pockets-x="'+(plateAdd.divX+1)+'" data-pockets-y="'+(plateAdd.divY+1)+'" data-preview-yaw="'+yaw.toFixed(3)+'" data-preview-pitch="'+pitch.toFixed(3)+'" data-preview-zoom="'+(previewView.zoom||1)+'">' +
       faces.map(function(f){return f.s;}).join("") + dims + "</svg>";
   }
   /* Pocket size across/along: inner span (outer - 2 walls) minus divider

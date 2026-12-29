@@ -6,12 +6,12 @@
   var LEGACY_KEY = "printer-live-drawers-v1";
   var G = window.DrawerGeometry;
   var state = load();
-  var HASH_STEPS = { capture: 1, shop: 1, build: 1, queue: 1 }; /* drawer arranging scrapped v21; old #view/#measure/#files/#list land on Capture */
+  var HASH_STEPS = { capture: 1, shop: 1, build: 1, queue: 1 }; /* drawer arranging scrapped v21; old #view/#measure/#files/#list land on Build (v22 landing) */
   function hashStep() {
     var h = String((typeof location !== "undefined" && location.hash) || "").replace(/^#/, "");
     return HASH_STEPS[h] ? h : "";
   }
-  var step = hashStep() || "capture";
+  var step = hashStep() || "build"; /* v22: Build is the landing view */
   var selection = null;
   var built = null;
   var previewCtl = null;
