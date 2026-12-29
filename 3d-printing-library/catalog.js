@@ -25,9 +25,9 @@
     {
       "id": "gridshelf-legs-6in",
       "title": "GridShelf 20 mm Four 6-inch Legs",
-      "blurb": "Original set of four Warren-truss base legs built from the printed GridShelf Spice Rack v4 leg: 152.4 mm (6 in) from foot to shelf underside plus a 6 mm top peg (158.4 mm overall), 14.10 mm across the crush ribs for the 13.95 mm GridShelf socket. Printed flat with no supports and 8 wrap-around perforated breakaway pads (0.50 mm gap, 232 tapered 0.20 mm teeth). 0.20 mm layers, 4 walls, 20% gyroid. Snapmaker U1 T1 Black: 3h 30m 35s, 129.21 g; started 10:06 AM ET Dec 29, 2026 and showed paused at 54% (layer 50 of 90) at 12:22 PM ET. The same plate sent to the Bambu Lab P1P started at 10:16 AM ET and ended as failed at 10:25 AM ET.",
+      "blurb": "Original set of four Warren-truss base legs built from the printed GridShelf Spice Rack v4 leg: 152.4 mm (6 in) from foot to shelf underside plus a 6 mm top peg (158.4 mm overall), 14.10 mm across the crush ribs for the 13.95 mm GridShelf socket. Printed flat with no supports and 8 wrap-around perforated breakaway pads (0.50 mm gap, 232 tapered 0.20 mm teeth). 0.20 mm layers, 4 walls, 20% gyroid. Snapmaker U1 T1 Black: 3h 30m 35s, 129.21 g; started 10:06 AM ET Dec 29, 2026 and finished at 3:07 PM ET the same day. The same plate sent to the Bambu Lab P1P started at 10:16 AM ET and ended as failed at 10:25 AM ET.",
       "added": "2026-12-29T12:45:00-05:00",
-      "updated": "2026-12-29T12:45:00-05:00",
+      "updated": "2026-12-29T17:20:00-05:00",
       "thumb": "box",
       "image": "prints/gridshelf-legs-6in/thumb.jpg",
       "imageFit": "contain",
@@ -97,7 +97,7 @@
         "supports": "None; 8 wrap-around perforated breakaway pads",
         "plates": [
           {
-            "name": "Four 6-inch legs (U1 T1 Black, printing)",
+            "name": "Four 6-inch legs (U1 T1 Black, printed)",
             "parts": "4x GridShelf 20 mm base leg, 158.4 mm overall",
             "time": "3h 30m 35s",
             "total": "129.21 g",
@@ -123,7 +123,7 @@
         ],
         "totalTime": "3h 30m 35s",
         "totalWeight": "129.21 g",
-        "note": "U1 job started 10:06 AM ET Dec 29, 2026; paused at 54% (layer 50/90) as of 12:22 PM ET. P1P attempt started 10:16 AM ET and ended failed at 10:25 AM ET."
+        "note": "U1 job started 10:06 AM ET Dec 29, 2026 and finished at 3:07 PM ET. It had been paused at 54% (layer 50/90) at 12:22 PM ET. P1P attempt started 10:16 AM ET and ended failed at 10:25 AM ET."
       }
     },
     {
@@ -775,9 +775,9 @@
     {
       "id": "makerworld-1536181",
       "title": "Under Sink Organizer (MakerWorld 1536181)",
-      "blurb": "Third-party MakerWorld 1536181 by Ysoh. Seven-plate under-sink drawer organizer built as two levels, so several plates print twice. Printed so far: Plate 1 front base (U1 T2 White, Dec 28), Plate 6 front drawer (P1P, Dec 28), Plate 7 back drawer (P1P, finished 9:48 PM ET Dec 28), Plate 3 16 long X clips (U1 T2 White, 10:41 to 11:34 PM ET Dec 28), Plate 4 back base (first of two, U1 T2 White, 6:41 to 8:41 AM ET Dec 29), and Plate 2 four 200 mm posts (P1P, 6:38 to 8:59 AM ET Dec 29). The overnight combined plates with Gridfinity bins were staged but never ran; Plates 2 and 4 were printed alone instead. Still to print: on the P1P, Plate 1 front base #2, Plate 4 back base #2, and Plate 5 four 100 mm posts; on the U1 (T2 White), Plate 6 front drawer #2 with 5 thin clips and Plate 7 back drawer #2. 29 of 42 parts printed. No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "blurb": "Third-party MakerWorld 1536181 by Ysoh. Seven-plate under-sink drawer organizer built as two levels, so several plates print twice. Printed so far: Plate 1 front base (U1 T2 White, Dec 28), Plate 6 front drawer (P1P, Dec 28), Plate 7 back drawer (P1P, finished 9:48 PM ET Dec 28), Plate 3 16 long X clips (U1 T2 White, 10:41 to 11:34 PM ET Dec 28), Plate 4 back base (first of two, U1 T2 White, 6:41 to 8:41 AM ET Dec 29), Plate 2 four 200 mm posts (P1P, 6:38 to 8:59 AM ET Dec 29), and Plate 1 front base #2 (P1P red, started 12:24 PM ET and finished 4:08 PM ET Dec 29, printed together with two flat 6-inch GridShelf Y legs). The overnight combined plates with Gridfinity bins were staged but never ran; Plates 2 and 4 were printed alone instead. Still to print: on the P1P, Plate 4 back base #2 and Plate 5 four 100 mm posts; on the U1 (T2 White), Plate 6 front drawer #2 with 5 thin clips and Plate 7 back drawer #2. 30 of 42 parts printed. No-redistribution MakerWorld model: previews, stats, and source link only.",
       "added": "2026-12-28T12:30:00-05:00",
-      "updated": "2026-12-29T12:45:00-05:00",
+      "updated": "2026-12-29T17:20:00-05:00",
       "thumb": "box",
       "image": "prints/makerworld-1536181/thumb.jpg",
       "imageFit": "contain",
@@ -792,6 +792,13 @@
           "caption": "All plates contact sheet (original P1P slices)",
           "w": 1600,
           "h": 1200
+        },
+        {
+          "src": "prints/makerworld-1536181/status-2026-12-29-pm.jpg",
+          "alt": "Exploded status diagram of the under-sink organizer after the second front base was printed",
+          "caption": "Status Dec 29, 4:09 PM ET: 30 of 42 parts printed",
+          "w": 1600,
+          "h": 1689
         },
         {
           "src": "prints/makerworld-1536181/status-2026-12-29.jpg",
@@ -938,9 +945,16 @@
             ]
           },
           {
-            "name": "Plate 1 - Front base #2 (P1P backlog #1)",
-            "parts": "Front base",
-            "time": "2h 0m"
+            "name": "Plate 1 - Front base #2 (printed on P1P with two 6-inch Y legs)",
+            "parts": "Front base, plus two 6-inch GridShelf Y legs on the same plate",
+            "time": "3h 42m 5s",
+            "total": "129.36 g",
+            "filaments": [
+              {
+                "name": "External spool red PLA",
+                "grams": "129.36 g"
+              }
+            ]
           },
           {
             "name": "Plate 4 - Back base #2 (P1P backlog #2)",
@@ -977,7 +991,7 @@
             "time": "2h 56m"
           }
         ],
-        "note": "29 of 42 parts printed (6 of 11 plate runs). Remaining 5 runs, about 11h 12m: P1P Plate 1 #2, Plate 4 #2, Plate 5; U1 Plate 6 #2 + 5 clips, Plate 7 #2."
+        "note": "30 of 42 parts printed (7 of 11 plate runs). Plate 1 front base #2 finished on the P1P at 4:08 PM ET Dec 29, on a combined plate with two 6-inch GridShelf Y legs (3h 42m 5s, 129.36 g). Remaining 4 runs, about 9h 12m: P1P Plate 4 #2 and Plate 5; U1 Plate 6 #2 + 5 clips and Plate 7 #2."
       }
     },
     {
