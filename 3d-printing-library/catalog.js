@@ -23,6 +23,308 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
     {
+      "id": "gridshelf-legs-6in",
+      "title": "GridShelf 20 mm Four 6-inch Legs",
+      "blurb": "Original set of four Warren-truss base legs built from the printed GridShelf Spice Rack v4 leg: 152.4 mm (6 in) from foot to shelf underside plus a 6 mm top peg (158.4 mm overall), 14.10 mm across the crush ribs for the 13.95 mm GridShelf socket. Printed flat with no supports and 8 wrap-around perforated breakaway pads (0.50 mm gap, 232 tapered 0.20 mm teeth). 0.20 mm layers, 4 walls, 20% gyroid. Snapmaker U1 T1 Black: 3h 30m 35s, 129.21 g; started 10:06 AM ET Dec 29, 2026 and showed paused at 54% (layer 50 of 90) at 12:22 PM ET. The same plate sent to the Bambu Lab P1P started at 10:16 AM ET and ended as failed at 10:25 AM ET.",
+      "added": "2026-12-29T12:45:00-05:00",
+      "updated": "2026-12-29T12:45:00-05:00",
+      "thumb": "box",
+      "image": "prints/gridshelf-legs-6in/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/157MkwWls1qSi3uQ-qUFEzuHj0na4h71X"
+      },
+      "files": [
+        {
+          "label": "GridShelf 20 mm 6-inch base leg (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-legs-6in/gridshelf_20mm_base_leg_6in.stl"
+        },
+        {
+          "label": "Four 6-inch legs with perforated breakaway pads, plate (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-legs-6in/gridshelf_20mm_base_legs_6in_x4_plate.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/157MkwWls1qSi3uQ-qUFEzuHj0na4h71X"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridshelf-legs-6in/sliced-iso.jpg",
+          "alt": "Sliced U1 isometric preview of four 6-inch GridShelf legs with perforated pads",
+          "caption": "U1 sliced preview (3h 30m 35s, 129.21 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/gridshelf-legs-6in/u1-build-plate.jpg",
+          "alt": "Top view of the U1 build plate with four legs and eight wrap-around perforated pads",
+          "caption": "U1 plate layout",
+          "w": 1600,
+          "h": 1263
+        },
+        {
+          "src": "prints/gridshelf-legs-6in/perforated-teeth.jpg",
+          "alt": "Close-up of the tapered perforated breakaway teeth between leg and pad",
+          "caption": "Perforated breakaway teeth",
+          "w": 1600,
+          "h": 1392
+        },
+        {
+          "src": "prints/gridshelf-legs-6in/brim-versions.jpg",
+          "alt": "Comparison of the three brim versions tried for the 6-inch legs",
+          "caption": "Brim versions compared",
+          "w": 1600,
+          "h": 1242
+        },
+        {
+          "src": "prints/gridshelf-legs-6in/sliced-layer50.jpg",
+          "alt": "Mid-height layer toolpaths of the 6-inch legs",
+          "caption": "50% layer toolpath check",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1 (also sent to Bambu Lab P1P)",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "4 walls",
+        "infill": "20% gyroid",
+        "supports": "None; 8 wrap-around perforated breakaway pads",
+        "plates": [
+          {
+            "name": "Four 6-inch legs (U1 T1 Black, printing)",
+            "parts": "4x GridShelf 20 mm base leg, 158.4 mm overall",
+            "time": "3h 30m 35s",
+            "total": "129.21 g",
+            "filaments": [
+              {
+                "name": "T1 Black PLA",
+                "grams": "129.21 g"
+              }
+            ]
+          },
+          {
+            "name": "Four 6-inch legs (P1P, failed at start)",
+            "parts": "Same plate",
+            "time": "3h 7m 53s",
+            "total": "129.31 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "129.31 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "3h 30m 35s",
+        "totalWeight": "129.21 g",
+        "note": "U1 job started 10:06 AM ET Dec 29, 2026; paused at 54% (layer 50/90) as of 12:22 PM ET. P1P attempt started 10:16 AM ET and ended failed at 10:25 AM ET."
+      }
+    },
+    {
+      "id": "gridfinity-trays-4x1-65mm-white-red",
+      "title": "Gridfinity 4x1 65 mm Trays White + Red (U1)",
+      "blurb": "Three original 4x1 Gridfinity bins, each 167.5 x 41.5 x 65 mm: one open, one with two 2x1 bays, and one with four 1x1 bays. Stacking lips and hollow floors. T2 White bodies with a T0 Red accent on the top 4.6 mm (from Z 60.6 mm). Resliced per Mattheus with a full 3 mm white brim at 0.22 mm brim distance and no mouse ears. Snapmaker U1 at 0.20 mm, 2 walls, 8% lightning infill, 325 layers: 3h 45m 43s, 150.19 g. Uploaded to the U1 Dec 29, 2026; not started.",
+      "added": "2026-12-29T12:45:00-05:00",
+      "updated": "2026-12-29T12:45:00-05:00",
+      "thumb": "box",
+      "image": "prints/gridfinity-trays-4x1-65mm-white-red/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/18POJcUwAYyHMzGnYefw-GC4gxdY_6lpb"
+      },
+      "files": [
+        {
+          "label": "4x1 65 mm open bin (STL)",
+          "kind": "stl",
+          "href": "prints/gridfinity-trays-4x1-65mm-white-red/bin1_open.stl"
+        },
+        {
+          "label": "4x1 65 mm bin, two 2x1 bays (STL)",
+          "kind": "stl",
+          "href": "prints/gridfinity-trays-4x1-65mm-white-red/bin2_two_2x1.stl"
+        },
+        {
+          "label": "4x1 65 mm bin, four 1x1 bays (STL)",
+          "kind": "stl",
+          "href": "prints/gridfinity-trays-4x1-65mm-white-red/bin3_four_1x1.stl"
+        },
+        {
+          "label": "White + red U1 project with full brim on Drive (3MF)",
+          "kind": "3mf",
+          "href": "https://drive.google.com/drive/folders/18POJcUwAYyHMzGnYefw-GC4gxdY_6lpb"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/18POJcUwAYyHMzGnYefw-GC4gxdY_6lpb"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridfinity-trays-4x1-65mm-white-red/sliced-iso.jpg",
+          "alt": "Sliced U1 preview of a 4x1 65 mm tray with white body and red top accent",
+          "caption": "U1 sliced preview, red top accent",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/gridfinity-trays-4x1-65mm-white-red/cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the 4x1 65 mm bin with four 1x1 bays",
+          "caption": "CAD isometric (four 1x1 bays)",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridfinity-trays-4x1-65mm-white-red/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD sheet and cutaway of the 4x1 65 mm bin",
+          "caption": "Three-angle CAD and cutaway",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/gridfinity-trays-4x1-65mm-white-red/cad-blueprint.jpg",
+          "alt": "2D dimensioned blueprint of the 4x1 65 mm bin",
+          "caption": "Dimensioned 2D blueprint",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/gridfinity-trays-4x1-65mm-white-red/sliced-layer50.jpg",
+          "alt": "Mid-height layer toolpaths of the 4x1 trays plate",
+          "caption": "50% layer toolpath check",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "8% lightning",
+        "supports": "None; full 3 mm white brim (0.22 mm brim distance)",
+        "plates": [
+          {
+            "name": "Three 4x1 65 mm trays (uploaded, not started)",
+            "parts": "Open, two 2x1 bays, four 1x1 bays",
+            "time": "3h 45m 43s",
+            "total": "150.19 g",
+            "filaments": [
+              {
+                "name": "T2 White PLA",
+                "grams": "138.28 g"
+              },
+              {
+                "name": "T0 Red PLA",
+                "grams": "11.91 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "3h 45m 43s",
+        "totalWeight": "150.19 g",
+        "note": "Uploaded to the U1 Dec 29, 2026 (about 10:27 AM ET). Not started or staged."
+      }
+    },
+    {
+      "id": "gridfinity-3x1-30mm-3comp",
+      "title": "Gridfinity 3x1 30 mm 3-Compartment Bin (P1P)",
+      "blurb": "Original 3x1 Gridfinity bin, 125.5 x 41.5 x 30 mm overall including the stacking lip, hollow floor (efficient_floor on), two dividers making three compartments, and eight mouse ears. Sliced for Bambu Lab P1P at 0.20 mm, 2 walls, 8% lightning infill (38m 53s, 21.12 g red PLA). Printed on P1P: started 10:40 PM ET and finished 11:17 PM ET Dec 28, 2026.",
+      "added": "2026-12-29T12:45:00-05:00",
+      "updated": "2026-12-29T12:45:00-05:00",
+      "thumb": "box",
+      "image": "prints/gridfinity-3x1-30mm-3comp/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1idcHTQeusGO_EQ7Xl8oUM9t91fpvFDy2"
+      },
+      "files": [
+        {
+          "label": "Gridfinity 3x1 30 mm 3-compartment bin (STL)",
+          "kind": "stl",
+          "href": "prints/gridfinity-3x1-30mm-3comp/bin_3x1_30mm_3comp.stl"
+        },
+        {
+          "label": "3x1 bin with eight mouse ears (STL)",
+          "kind": "stl",
+          "href": "prints/gridfinity-3x1-30mm-3comp/gridfinity_3x1_30mm_3comp_mouse_ears.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1idcHTQeusGO_EQ7Xl8oUM9t91fpvFDy2"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridfinity-3x1-30mm-3comp/sliced-iso.jpg",
+          "alt": "Sliced P1P preview of the 3x1 30 mm bin with three compartments and mouse ears",
+          "caption": "P1P sliced preview (38m 53s, 21.12 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/gridfinity-3x1-30mm-3comp/cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the Gridfinity 3x1 30 mm bin",
+          "caption": "CAD isometric",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridfinity-3x1-30mm-3comp/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD sheet and cutaway of the 3x1 bin",
+          "caption": "Three-angle CAD and cutaway",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/gridfinity-3x1-30mm-3comp/cad-blueprint.jpg",
+          "alt": "2D dimensioned blueprint of the 3x1 bin",
+          "caption": "Dimensioned 2D blueprint",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/gridfinity-3x1-30mm-3comp/sliced-layer50.jpg",
+          "alt": "Mid-height layer toolpaths of the 3x1 bin",
+          "caption": "50% layer toolpath check",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "8% lightning",
+        "supports": "None; 8 mouse ears",
+        "plates": [
+          {
+            "name": "3x1 30 mm bin (printed)",
+            "parts": "1x Gridfinity 3x1 bin, 125.5 x 41.5 x 30 mm",
+            "time": "38m 53s",
+            "total": "21.12 g",
+            "filaments": [
+              {
+                "name": "Red PLA",
+                "grams": "21.12 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "38m 53s",
+        "totalWeight": "21.12 g",
+        "note": "Printed on P1P: started 10:40 PM ET and finished 11:17 PM ET Dec 28, 2026."
+      }
+    },
+    {
       "id": "gridfinity-1x1-15mm-p1p",
       "title": "Gridfinity 1x1 15mm Bin (P1P)",
       "blurb": "Original standard 1x1 Gridfinity bin, 41.5 x 41.5 x 15.0 mm overall including the stacking lip, 1.2 mm walls, hollow floor (efficient_floor on), no magnets. Printed with 4 circular corner mouse ears at a 0.22 mm gap and no full brim. Sliced for Bambu Lab P1P at 0.20 mm, 2 walls, 8% lightning infill (19m 19s, 4.65 g red PLA). Printed on P1P: started about 5:12 PM ET and finished at 5:36 PM ET Dec 28, 2026.",
@@ -473,9 +775,9 @@
     {
       "id": "makerworld-1536181",
       "title": "Under Sink Organizer (MakerWorld 1536181)",
-      "blurb": "Third-party MakerWorld 1536181 by Ysoh. Seven-plate under-sink drawer organizer. Plate 6 (front drawer), Plate 1 (front base), and Plate 7 (back drawer) are printed; Plate 1 was printed on the Snapmaker U1 in T2 White and finished at 2:32 PM ET Dec 28, 2026 (1h 54m 39s, 73.44 g PLA), and Plate 7 was printed on the Bambu Lab P1P and finished at 9:48 PM ET Dec 28, 2026. The 4 remaining plates (2 200 mm spacers, 3 spacer clips, 4 back base, 5 100 mm spacers) are sliced for Bambu Lab P1P at 0.20 mm layers, 2 walls, 10% infill, tree supports (6h 35m 22s total, 208.50 g PLA). No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "blurb": "Third-party MakerWorld 1536181 by Ysoh. Seven-plate under-sink drawer organizer built as two levels, so several plates print twice. Printed so far: Plate 1 front base (U1 T2 White, Dec 28), Plate 6 front drawer (P1P, Dec 28), Plate 7 back drawer (P1P, finished 9:48 PM ET Dec 28), Plate 3 16 long X clips (U1 T2 White, 10:41 to 11:34 PM ET Dec 28), Plate 4 back base (first of two, U1 T2 White, 6:41 to 8:41 AM ET Dec 29), and Plate 2 four 200 mm posts (P1P, 6:38 to 8:59 AM ET Dec 29). The overnight combined plates with Gridfinity bins were staged but never ran; Plates 2 and 4 were printed alone instead. Still to print: on the P1P, Plate 1 front base #2, Plate 4 back base #2, and Plate 5 four 100 mm posts; on the U1 (T2 White), Plate 6 front drawer #2 with 5 thin clips and Plate 7 back drawer #2. 29 of 42 parts printed. No-redistribution MakerWorld model: previews, stats, and source link only.",
       "added": "2026-12-28T12:30:00-05:00",
-      "updated": "2026-12-28T22:20:00-05:00",
+      "updated": "2026-12-29T12:45:00-05:00",
       "thumb": "box",
       "image": "prints/makerworld-1536181/thumb.jpg",
       "imageFit": "contain",
@@ -487,9 +789,16 @@
         {
           "src": "prints/makerworld-1536181/plates-contact.jpg",
           "alt": "Contact sheet of Under Sink Organizer plates",
-          "caption": "All plates contact sheet (Plates 1, 6, and 7 printed; 2, 3, 4, 5 ready)",
+          "caption": "All plates contact sheet (original P1P slices)",
           "w": 1600,
           "h": 1200
+        },
+        {
+          "src": "prints/makerworld-1536181/status-2026-12-29.jpg",
+          "alt": "Exploded status diagram of the under-sink organizer showing printed and remaining parts",
+          "caption": "Status Dec 29, 9:20 AM ET: 29 of 42 parts printed",
+          "w": 1600,
+          "h": 1689
         },
         {
           "src": "prints/makerworld-1536181/plate-1-u1-iso.jpg",
@@ -577,56 +886,8 @@
           },
           {
             "name": "Plate 6 - Front drawer (printed)",
-            "parts": "Front drawer",
+            "parts": "Front drawer + 5 thin clips",
             "time": "3h 0m 46s"
-          },
-          {
-            "name": "Plate 2 - 200 mm spacers (P1P)",
-            "parts": "1 plate",
-            "time": "2h 21m 33s",
-            "total": "78.47 g",
-            "filaments": [
-              {
-                "name": "PLA",
-                "grams": "78.47 g"
-              }
-            ]
-          },
-          {
-            "name": "Plate 3 - Spacer clips (P1P)",
-            "parts": "1 plate",
-            "time": "53m 23s",
-            "total": "16.59 g",
-            "filaments": [
-              {
-                "name": "PLA",
-                "grams": "16.59 g"
-              }
-            ]
-          },
-          {
-            "name": "Plate 4 - Back base (P1P)",
-            "parts": "1 plate",
-            "time": "2h 0m 19s",
-            "total": "73.57 g",
-            "filaments": [
-              {
-                "name": "PLA",
-                "grams": "73.57 g"
-              }
-            ]
-          },
-          {
-            "name": "Plate 5 - 100 mm spacers (P1P)",
-            "parts": "1 plate",
-            "time": "1h 20m 7s",
-            "total": "39.87 g",
-            "filaments": [
-              {
-                "name": "PLA",
-                "grams": "39.87 g"
-              }
-            ]
           },
           {
             "name": "Plate 7 - Back drawer (printed on P1P)",
@@ -639,9 +900,84 @@
                 "grams": "121.23 g"
               }
             ]
+          },
+          {
+            "name": "Plate 3 - 16 long X clips (printed on U1)",
+            "parts": "16 long X clips for the spacers",
+            "time": "48m 15s",
+            "total": "16.54 g",
+            "filaments": [
+              {
+                "name": "T2 White PLA",
+                "grams": "16.54 g"
+              }
+            ]
+          },
+          {
+            "name": "Plate 4 - Back base, 1 of 2 (printed on U1)",
+            "parts": "Back base",
+            "time": "1h 54m 55s",
+            "total": "73.51 g",
+            "filaments": [
+              {
+                "name": "T2 White PLA",
+                "grams": "73.51 g"
+              }
+            ]
+          },
+          {
+            "name": "Plate 2 - 4x 200 mm posts (printed on P1P)",
+            "parts": "4x 200 mm posts",
+            "time": "2h 21m 33s",
+            "total": "78.47 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "78.47 g"
+              }
+            ]
+          },
+          {
+            "name": "Plate 1 - Front base #2 (P1P backlog #1)",
+            "parts": "Front base",
+            "time": "2h 0m"
+          },
+          {
+            "name": "Plate 4 - Back base #2 (P1P backlog #2)",
+            "parts": "Back base",
+            "time": "2h 0m 19s",
+            "total": "73.57 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "73.57 g"
+              }
+            ]
+          },
+          {
+            "name": "Plate 5 - 4x 100 mm posts (P1P backlog #3)",
+            "parts": "4x 100 mm posts",
+            "time": "1h 20m 7s",
+            "total": "39.87 g",
+            "filaments": [
+              {
+                "name": "PLA",
+                "grams": "39.87 g"
+              }
+            ]
+          },
+          {
+            "name": "Plate 6 - Front drawer #2 + 5 clips (U1 backlog #1)",
+            "parts": "Front drawer + 5 thin clips",
+            "time": "2h 56m"
+          },
+          {
+            "name": "Plate 7 - Back drawer #2 (U1 backlog #2)",
+            "parts": "Back drawer",
+            "time": "2h 56m"
           }
         ],
-        "note": "3 of 7 plates printed. Remaining 4 plates: 6h 35m 22s, 208.50 g PLA on P1P."
+        "note": "29 of 42 parts printed (6 of 11 plate runs). Remaining 5 runs, about 11h 12m: P1P Plate 1 #2, Plate 4 #2, Plate 5; U1 Plate 6 #2 + 5 clips, Plate 7 #2."
       }
     },
     {
