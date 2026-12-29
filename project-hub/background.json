@@ -1,12 +1,12 @@
 {
-  "checked": "2026-12-27T21:05:00-05:00",
+  "checked": "2026-12-28T21:07:00-05:00",
   "weeklyLimit": {
-    "usedPct": 26.6,
+    "usedPct": 46.8,
     "resetsAt": "2027-01-01T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 21–Dec 28)",
+  "period": "last 7 days (Dec 22–Dec 29)",
   "routineSharePct": 12,
-  "chatSharePct": 88,
+  "chatSharePct": 90,
   "routines": [
     {
       "name": "Daily Acme grocery price snapshot",
@@ -73,7 +73,7 @@
     },
     {
       "name": "Daily print hub sort",
-      "bot": "3d Modeler",
+      "bot": "Modeler #1",
       "runsPerWeek": 7,
       "status": "active",
       "sharePct": null,
@@ -112,8 +112,8 @@
       "bot": "Chief of Staff",
       "runsPerWeek": 7,
       "status": "active",
-      "sharePct": 1,
-      "shareLabel": "1%",
+      "sharePct": null,
+      "shareLabel": "<1%",
       "what": "Refreshes Libby/Hoopla ongoing books and waitlist numbers in Guest Books"
     },
     {
@@ -139,39 +139,51 @@
       "bot": "Printer Hub",
       "runsPerWeek": 21,
       "status": "active",
-      "sharePct": 6,
-      "shareLabel": "6%",
+      "sharePct": 5,
+      "shareLabel": "5%",
       "what": "Batches pending 3D printing hub updates into one PR three times a day (12 PM, 5 PM and 10 PM ET)"
     }
   ],
   "chatByBot": [
     {
-      "bot": "Chief of Staff",
-      "shareLabel": "22%"
-    },
-    {
       "bot": "Grid Modeler",
       "shareLabel": "19%"
     },
     {
-      "bot": "Process Optimizer",
+      "bot": "Chief of Staff",
       "shareLabel": "17%"
     },
     {
-      "bot": "Printer Control",
-      "shareLabel": "12%"
+      "bot": "Process Optimizer",
+      "shareLabel": "14%"
     },
     {
       "bot": "Modeler #1",
-      "shareLabel": "7%"
+      "shareLabel": "9%"
+    },
+    {
+      "bot": "Printer Control",
+      "shareLabel": "8%"
     },
     {
       "bot": "3d researcher",
-      "shareLabel": "5%"
+      "shareLabel": "7%"
+    },
+    {
+      "bot": "Philly Shelves / Houses",
+      "shareLabel": "7%"
+    },
+    {
+      "bot": "Finished Optimizer",
+      "shareLabel": "3%"
     },
     {
       "bot": "Recap Bot - Daily",
-      "shareLabel": "3%"
+      "shareLabel": "2%"
+    },
+    {
+      "bot": "Modeler #3",
+      "shareLabel": "2%"
     },
     {
       "bot": "Modeler #2",
@@ -179,10 +191,6 @@
     },
     {
       "bot": "Safety Bot",
-      "shareLabel": "1%"
-    },
-    {
-      "bot": "Taste - Designer",
       "shareLabel": "1%"
     },
     {
