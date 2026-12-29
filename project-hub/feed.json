@@ -1,6 +1,20 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "entries": [
+  {
+   "date": "2026-12-29",
+   "title": "Mathoose Modeler v21 — Gridfinity bins: capture, queue, fill my bed",
+   "project": "mathoose-modeler",
+   "tags": [
+    "app",
+    "3d-print",
+    "mathoose-modeler"
+   ],
+   "status": "v21",
+   "summary": "Drawer arranging scrapped. Capture a bin in one line (3x1 for pliers, height defaults 42mm/6u), it queues by name with outer dimensions; builder sets size/dividers/height and names the bin, queue it or add to plate; Fill my bed packs the queue oldest-first onto the P1P/U1 plate (rotation allowed, leftovers stay queued), 3MF download, Mark plate printed clears those queue entries.",
+   "link": "https://mathoose.github.io/cursor-apps/mathoose-modeler/drawer.html",
+   "icon": "mathoose-modeler/app-icon.svg"
+  },
   {
     "date": "2026-12-28",
     "title": "Local Events Dec 28 refresh",

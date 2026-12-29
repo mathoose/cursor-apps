@@ -3,14 +3,14 @@
  "projects": [
   {
    "id": "drawer-designer",
-   "name": "Gridfinity Drawer Designer",
+   "name": "Gridfinity Bins",
    "cat": "builder",
    "icon": "svg:drawer-designer",
    "status": "Live",
-   "summary": "Planner, Gridfinity shop (Tool holders), and custom bin builder",
-   "specs": "Drawer 335×350×80mm · build plate arranger · U1 two tones",
+   "summary": "Capture bins by name, queue them, fill the bed from the queue",
+   "specs": "42mm grid · quick capture 3x1 for pliers · P1P/U1 bed fill · 3MF",
    "link": "drawer.html",
-   "linkLabel": "Open drawer builder",
+   "linkLabel": "Open Gridfinity bins",
    "updated": "2026-12-24",
    "group": "Builders"
   },

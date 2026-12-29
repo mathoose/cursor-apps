@@ -38,7 +38,11 @@
   var view = { yaw: 0.82, pitch: 0.55 };
   var builtShell = false;
   var plateBins = [];
-  var plateAdd = { grid_x: 2, grid_y: 3, height_mm: 42, divX: 0, divY: 0 };
+  var plateAdd = { grid_x: 2, grid_y: 3, height_mm: 42, divX: 0, divY: 0, name: "" };
+  var BIN_QUEUE_KEY = "gfshop.binQueue";
+  var binQueue = [];
+  var fillArmed = false;
+  var queueUndo = null;
   var previewView = { yaw: -0.6, pitch: 0.62, name: "iso", zoom: 1 };
   var plateZoom = { scale: 1, cx: null, cy: null };
   var platePan = null;
@@ -321,14 +325,17 @@
       '<div class="gf-plate-body"><div class="gf-h-presets" aria-label="Height presets">' + [21,28,35,42,56].map(function(mm){return '<button type="button" data-act="plate-hchip" data-mm="'+mm+'">'+mm+'<small>'+(mm/7)+'u</small></button>';}).join("") + '</div>' +
       '<div class="gf-h-step"><button type="button" data-act="plate-h" data-dir="-7" aria-label="Shorter height">−</button><input id="gf-plate-h" type="number" inputmode="decimal" min="14" step="1" value="42" aria-label="Bin height mm"><span class="gf-mm">mm</span><button type="button" data-act="plate-h" data-dir="7" aria-label="Taller height">+</button></div></div></div>' +
       '</div>' +
-      '<button type="button" class="gf-add gf-plate-add" id="gf-plate-add-btn" data-act="plate-add">+ Add 2×3 · 42mm to plate</button>' +
+      '<label class="gf-bin-name">Name<input id="gf-bin-name" type="text" autocomplete="off" placeholder="Pliers" aria-label="Bin name"></label>' +
+      '<div class="gf-rowacts gf-name-acts"><button type="button" class="gf-add gf-plate-add" id="gf-plate-add-btn" data-act="plate-add">+ Add 2×3 · 42mm to plate</button>' +
+      '<button type="button" class="gf-add gf-queue-add" data-act="plate-queue">Queue this bin</button></div>' +
        '<div class="gf-plate-preview" data-zone="5-plate-preview"><div class="gf-cell-label"><span>5 · Plate preview</span><span class="gf-zoom-row"><button type="button" data-act="plate-zoom" data-dir="-1" aria-label="Zoom plate out">−</button><b id="gf-plate-zoom">100%</b><button type="button" data-act="plate-zoom" data-dir="1" aria-label="Zoom plate in">+</button><button type="button" data-act="plate-zoom-fit">Fit</button></span></div>' +
       '<div class="gf-plate-wrap"><svg id="gf-plate" role="img" aria-label="Printer build plate"></svg></div>' +
       '<div class="gf-desc" id="gf-plate-desc" aria-label="Plate description"></div>' +
       '<div class="gf-rowacts gf-plate-acts"><button type="button" data-act="plate-arrange">Auto-arrange</button><button type="button" data-act="plate-copy">Copy description</button>' +
       '<button type="button" class="gf-danger" id="gf-plate-delete" data-act="plate-delete" disabled>Delete selection</button>' +
       '<button type="button" class="gf-danger" id="gf-plate-clear" data-act="plate-clear" disabled>Clear plate</button>' +
-      '<button type="button" id="gf-plate-undo" data-act="plate-undo" hidden>Undo</button></div>' +
+      '<button type="button" id="gf-plate-undo" data-act="plate-undo" hidden>Undo</button>' +
+      '<button type="button" data-act="plate-printed">Mark plate printed ✓</button></div>' +
       '<p class="gf-sub">Tap a bin to select it, drag to arrange, press and hold to edit. Screenshot the description to send your modeler.</p>' +
       '<p class="gf-sub" id="gf-plate-note"></p></div></section>' ;
     builtShell = true;
@@ -579,7 +586,7 @@
   function renderBar() {
     var bar = document.getElementById("gf-bar");
     if (!bar) return;
-    if (currentStep === "queue" || !currentStep) { bar.hidden = true; return; }
+    if (currentStep === "queue" || currentStep === "capture" || !currentStep) { bar.hidden = true; return; }
     bar.hidden = false;
     var opts = L.INFILL.map(function (p) {
       return '<option value="' + p + '"' + (p === settings.pattern ? " selected" : "") + ">" + esc(INFILL_LABEL[p] || p) + "</option>";
@@ -614,11 +621,140 @@
     }
   }
 
+
+  function loadBinQueue() {
+    var rows = readJson(BIN_QUEUE_KEY, []);
+    binQueue = Array.isArray(rows) ? rows.filter(function (r) {
+      return r && r.id && r.grid_x >= 1 && r.grid_y >= 1;
+    }).slice(0, 200) : [];
+  }
+  function saveBinQueue() { saveJson(BIN_QUEUE_KEY, binQueue); paintBinQueue(); }
+  function queueBin(spec, source) {
+    var qty = Math.max(1, Math.min(24, spec.qty || 1));
+    for (var i = 0; i < qty; i++) {
+      binQueue.push({
+        id: "q" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) + i,
+        name: spec.name || "", grid_x: spec.grid_x, grid_y: spec.grid_y,
+        height_mm: spec.height_mm || 42, divX: spec.divX || 0, divY: spec.divY || 0,
+        created_at: new Date().toISOString(), source: source || "capture"
+      });
+    }
+    saveBinQueue();
+    return qty;
+  }
+  function binDims(b) {
+    return b.grid_x + "×" + b.grid_y + " · " + L.outerMm(b.grid_x) + "×" + L.outerMm(b.grid_y) +
+      "×" + b.height_mm + "mm (" + Math.round(b.height_mm / 7 * 10) / 10 + "u)" +
+      ((b.divX || b.divY) ? " · div " + (b.divX || 0) + "+" + (b.divY || 0) : "");
+  }
+  function binQueueRowsHtml() {
+    if (!binQueue.length) return '<p class="gf-empty">Queue is empty. Capture one above — “3x1 for pliers”.</p>';
+    return binQueue.map(function (b, i) {
+      return '<article class="gf-qrow gf-binrow"><div class="gf-qthumb">' +
+        L.topViewSvg({ grid_x: b.grid_x, grid_y: b.grid_y, height_mm: b.height_mm, dividers: [] }, { mini: true }) +
+        '</div><div class="gf-qcopy"><h3>' + (i + 1) + ". " + esc(b.name || "Unnamed bin") + "</h3>" +
+        '<p class="gf-meta">' + esc(binDims(b)) + "</p>" +
+        '<div class="gf-rowacts"><button type="button" data-act="bq-edit" data-id="' + esc(b.id) + '">Edit in builder</button>' +
+        '<button type="button" data-act="bq-del" data-id="' + esc(b.id) + '">Remove</button></div></div></article>';
+    }).join("");
+  }
+  function paintBinQueue() {
+    ["gf-bin-queue", "gf-capture-queue"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.innerHTML = binQueueRowsHtml();
+    });
+    document.querySelectorAll("[data-fill-bed]").forEach(function (btn) {
+      btn.disabled = !binQueue.length;
+      btn.textContent = fillArmed
+        ? "Tap again — replace plate with queue"
+        : "Fill my bed from queue" + (binQueue.length ? " (" + binQueue.length + ")" : "");
+    });
+    var undo = document.getElementById("gf-bq-undo");
+    if (undo) undo.hidden = !queueUndo;
+    var sum = document.getElementById("gf-capture-sum");
+    if (sum) sum.textContent = binQueue.length
+      ? binQueue.length + (binQueue.length === 1 ? " bin" : " bins") + " waiting · oldest first"
+      : "Nothing waiting";
+  }
+  function renderCapture() {
+    var host = document.getElementById("gf-capture");
+    if (!host || host.dataset.built) { paintBinQueue(); return; }
+    host.dataset.built = "1";
+    host.innerHTML =
+      '<section class="gf-block"><div class="gf-block-head"><h2>Need a bin?</h2><span class="gf-sub" id="gf-capture-sum"></span></div>' +
+      '<p class="gf-sub">Write it down the second you notice. Size, then what it is for. Height defaults to 42mm (6u) — say 4u or 28mm to change it.</p>' +
+      '<form id="gf-capture-form" class="gf-capture-form">' +
+      '<input id="gf-capture-input" type="text" autocomplete="off" autocapitalize="off" enterkeyhint="done" ' +
+      'placeholder="3x1 for pliers" aria-label="Bin size and name, like 3x1 for pliers">' +
+      '<button type="submit" class="gf-add gf-capture-add">Queue it</button></form>' +
+      '<p class="gf-error" id="gf-capture-err" hidden></p>' +
+      '<div class="gf-chips">' + ["3x1 for pliers", "1x2 4u screws", "2x2 tape", "2 x 1x3 batteries"].map(function (ex) {
+        return '<button type="button" data-act="capture-ex" data-ex="' + ex + '">' + ex + "</button>";
+      }).join("") + "</div>" +
+      '<button type="button" class="gf-add" data-act="fill-bed" data-fill-bed disabled>Fill my bed from queue</button>' +
+      '<button type="button" id="gf-bq-undo" data-act="bq-undo" hidden>Undo</button>' +
+      '<div id="gf-capture-queue"></div></section>';
+    host.querySelector("#gf-capture-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = document.getElementById("gf-capture-input");
+      var err = document.getElementById("gf-capture-err");
+      var parsed = L.parseQuickCapture(input.value);
+      if (!parsed.ok) { err.hidden = false; err.textContent = parsed.error; return; }
+      err.hidden = true;
+      queueBin(parsed, "capture");
+      flash("Queued " + parsed.grid_x + "×" + parsed.grid_y + (parsed.name ? " for " + parsed.name : "") + ".");
+      input.value = "";
+      input.focus();
+    });
+    paintBinQueue();
+  }
+  function fillBedFromQueue() {
+    if (!binQueue.length) { flash("Queue is empty — capture a bin first."); return; }
+    if (plateBins.length && !fillArmed) {
+      fillArmed = true; paintBinQueue();
+      flash("Plate has " + plateBins.length + " bins. Tap Fill my bed again to replace it with the queue.");
+      return;
+    }
+    fillArmed = false;
+    var filled = L.fillBed(binQueue, settings.printer);
+    if (!filled.bins.length) { flash("Nothing in the queue fits the " + settings.printer + " bed."); paintBinQueue(); return; }
+    plateUndo = plateBins;
+    plateBins = filled.bins;
+    editId = null;
+    savePlate();
+    flash("Bed filled: " + filled.bins.length + " bins, " + filled.cellsUsed + "/" + filled.cellsTotal +
+      " cells" + (filled.leftIds.length ? " · " + filled.leftIds.length + " still queued" : "") +
+      ". Download the 3MF, then mark printed.");
+    goto("build");
+    paintPlate(); syncPlateAdd(); paintBinQueue();
+  }
+  function markPlatePrinted() {
+    var ids = {};
+    plateBins.forEach(function (b) { ids[b.id] = 1; });
+    var before = binQueue.length;
+    queueUndo = binQueue;
+    binQueue = binQueue.filter(function (b) { return !ids[b.id]; });
+    plateUndo = plateBins;
+    plateBins = [];
+    editId = null;
+    savePlate(); saveBinQueue(); paintPlate(); syncPlateAdd();
+    flash(before - binQueue.length
+      ? "Printed — " + (before - binQueue.length) + " off the queue, " + binQueue.length + " left."
+      : "Plate cleared. Those bins were not in the queue.");
+  }
+
   function renderQueueShell() {
     document.getElementById("gf-queue").innerHTML =
+      '<section class="gf-block"><div class="gf-block-head"><h2>Bin queue</h2></div>' +
+      '<p class="gf-sub">Everything you captured, oldest first. Fill my bed packs as much of it as fits one ' +
+      esc(settings.printer) + ' plate; the rest stays queued.</p>' +
+      '<button type="button" class="gf-add" data-act="fill-bed" data-fill-bed disabled>Fill my bed from queue</button>' +
+      '<div id="gf-bin-queue"></div></section>' +
+      '<section class="gf-block"><div class="gf-block-head"><h2>Shop requests</h2></div>' +
       '<div class="gf-chips" id="gf-qfilter"><button type="button" data-act="qfilter" data-q="all">All recent</button><button type="button" data-act="qfilter" data-q="my">My requests</button></div>' +
       '<p id="gf-queue-err" class="gf-error" hidden></p><div id="gf-queue-list"></div>' +
-      '<p class="gf-footnote">Requests stay on this phone. Copy a spec when you are ready to print.</p>';
+      '<p class="gf-footnote">Queue stays on this phone.</p></section>';
+    paintBinQueue();
   }
 
   function visibleRequests() {
@@ -1085,7 +1221,7 @@
     var head = "Gridfinity plate — " + (settings.printer === "U1" ? "Snapmaker U1" : "Bambu P1P") + " " + L.bedMm(settings.printer) + "mm bed · " + plateBins.length + (plateBins.length===1?" bin":" bins");
     if (!plateBins.length) return head + "\n(empty — pick a size like 2×3, set height, tap + Add to plate)";
     return head + "\n" + plateBins.map(function(b,i){
-      var bits = [(i+1)+". "+b.grid_x+"×"+b.grid_y+" · "+b.height_mm+"mm ("+Math.round(b.height_mm/7*10)/10+"u) · "+L.outerMm(b.grid_x)+"×"+L.outerMm(b.grid_y)+"mm"];
+      var bits = [(i+1)+". "+(b.name ? b.name+" · " : "")+b.grid_x+"×"+b.grid_y+" · "+b.height_mm+"mm ("+Math.round(b.height_mm/7*10)/10+"u) · "+L.outerMm(b.grid_x)+"×"+L.outerMm(b.grid_y)+"mm"];
       if (b.divX) bits.push(b.divX+" divider"+(b.divX>1?"s":"")+" across");
       if (b.divY) bits.push(b.divY+" divider"+(b.divY>1?"s":"")+" along");
       if (b.divX || b.divY) bits.push(pocketLine(b.grid_x, b.grid_y, b.divX || 0, b.divY || 0).toLowerCase());
@@ -1186,7 +1322,7 @@
         }
       });
       if (size.w >= 36 && size.d >= 28) {
-        var label = bin.grid_x + "×" + bin.grid_y + (tone ? " · 2T" : "");
+        var label = (bin.name ? bin.name.slice(0, 14) + " " : "") + bin.grid_x + "×" + bin.grid_y + (tone ? " · 2T" : "");
         parts.push('<text x="' + (x + size.w / 2) + '" y="' + (y + size.d / 2) + '" text-anchor="middle" dominant-baseline="middle" fill="#102033" font-size="8" font-family="ui-monospace,monospace" pointer-events="none">' + label + "</text>");
       }
       parts.push("<title>" + bin.grid_x + " by " + bin.grid_y + ", " + bin.height_mm + " mm" + (tone ? ", two tones" : "") + "</title>");
@@ -1213,7 +1349,8 @@
       height_mm: plateAdd.height_mm,
       divX: plateAdd.divX,
       divY: plateAdd.divY,
-      twoTone: false
+      twoTone: false,
+      name: plateAdd.name || ""
     }, settings.printer);
     if (!added.ok) { flash(added.error); return; }
     if (added.rotated) flash("Rotated to " + added.bin.grid_x + "×" + added.bin.grid_y + " to fit — same bin.");
@@ -1337,7 +1474,7 @@
             divider_mm: 1.2,
             label: false, scoop: false
           };
-          var label = bin.grid_x + "x" + bin.grid_y + " " + bin.height_mm + "mm";
+          var label = (bin.name ? bin.name + " " : "") + bin.grid_x + "x" + bin.grid_y + " " + bin.height_mm + "mm";
           if (settings.printer === "U1" && bin.twoTone) {
             return mesh.buildBinParts(spec).then(function (parts) {
               solids.push(parts.body);
@@ -1404,6 +1541,30 @@
     else if (act === "plate-grid") bumpPlateAdd(t.getAttribute("data-axis"), Number(t.getAttribute("data-dir")));
     else if (act === "plate-scale") { var sd = Number(t.getAttribute("data-dir")), smax = L.gridMax(settings.printer); plateAdd.grid_x = Math.max(1, Math.min(smax, plateAdd.grid_x + sd)); plateAdd.grid_y = Math.max(1, Math.min(smax, plateAdd.grid_y + sd)); syncPlateAdd(); }
     else if (act === "plate-add") addToPlate();
+    else if (act === "plate-queue") {
+      queueBin({ name: plateAdd.name || "", grid_x: plateAdd.grid_x, grid_y: plateAdd.grid_y,
+        height_mm: plateAdd.height_mm, divX: plateAdd.divX, divY: plateAdd.divY }, "builder");
+      flash("Queued " + plateAdd.grid_x + "×" + plateAdd.grid_y + (plateAdd.name ? " for " + plateAdd.name : "") + " (" + binQueue.length + " waiting).");
+    }
+    else if (act === "capture-ex") { var ci = document.getElementById("gf-capture-input"); if (ci) { ci.value = t.getAttribute("data-ex"); ci.focus(); } }
+    else if (act === "fill-bed") fillBedFromQueue();
+    else if (act === "plate-printed") { if (plateBins.length) markPlatePrinted(); else flash("Plate is empty."); }
+    else if (act === "bq-del") {
+      queueUndo = binQueue;
+      binQueue = binQueue.filter(function (b) { return b.id !== t.getAttribute("data-id"); });
+      saveBinQueue(); flash("Removed from queue. Undo is on Capture.");
+    }
+    else if (act === "bq-undo") { if (queueUndo) { binQueue = queueUndo; queueUndo = null; saveBinQueue(); } }
+    else if (act === "bq-edit") {
+      var qb = binQueue.filter(function (b) { return b.id === t.getAttribute("data-id"); })[0];
+      if (qb) {
+        plateAdd = { grid_x: qb.grid_x, grid_y: qb.grid_y, height_mm: qb.height_mm,
+          divX: qb.divX || 0, divY: qb.divY || 0, name: qb.name || "" };
+        goto("build");
+        var ni = document.getElementById("gf-bin-name"); if (ni) ni.value = plateAdd.name;
+        syncPlateAdd();
+      }
+    }
     else if (act === "plate-toggle") { var pg = t.getAttribute("data-group"); setPlateCollapsed(pg, !plateCollapsed[pg]); }
     else if (act === "plate-size") { plateAdd.grid_x = Number(t.getAttribute("data-x")); plateAdd.grid_y = Number(t.getAttribute("data-y")); syncPlateAdd(); setPlateCollapsed("size", true); }
     else if (act === "plate-h") { plateAdd.height_mm = Math.max(14, Math.min(140, plateAdd.height_mm + Number(t.getAttribute("data-dir")))); syncPlateAdd(); }
@@ -1470,6 +1631,7 @@
     var t = e.target;
     if (t.id === "gf-search") { clearTimeout(searchTimer); searchTimer = setTimeout(paintList, 80); return; }
     if (t.id === "gf-height") { onHeightInput(); return; }
+    if (t.id === "gf-bin-name") { plateAdd.name = t.value; return; }
     if (t.id === "gf-plate-h") { var hv = Number(t.value); if (hv >= 14 && hv <= 140) { plateAdd.height_mm = hv; syncPlateAdd(); } return; }
     if (t.id === "gf-cut") { onCutInput(); return; }
     if (t.id === "gf-split-at") { onShareInput(); return; }
@@ -2154,9 +2316,12 @@
       var shop = document.getElementById("gf-shop");
       var build = document.getElementById("gf-build");
       var queue = document.getElementById("gf-queue");
+      var capture = document.getElementById("gf-capture");
       if (shop) shop.hidden = step !== "shop";
       if (build) build.hidden = step !== "build";
       if (queue) queue.hidden = step !== "queue";
+      if (capture) capture.hidden = step !== "capture";
+      if (step === "capture") renderCapture();
       var fb = document.getElementById("gf-fallback");
       if (fb) fb.hidden = true;
       if (!builtShell) renderBuild();
@@ -2165,7 +2330,7 @@
         syncControls();
         requestAnimationFrame(function () { ensure3d(); sizeAndRender(); });
       }
-      if (step === "queue" || step === "build") paintQueue();
+      if (step === "queue" || step === "build") { paintQueue(); paintBinQueue(); }
       renderBar();
     } catch (err) {
       var fb2 = document.getElementById("gf-fallback");
@@ -2176,6 +2341,7 @@
   function init() {
     if (!document.getElementById("gf-root") || !L) return;
     loadSettings();
+    loadBinQueue();
     var storedPlate = readJson("gfshop.plate", []);
     var cleanedPlate = L.sanitizePlate(storedPlate, settings.printer);
     plateBins = cleanedPlate.bins;

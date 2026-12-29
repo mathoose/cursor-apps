@@ -6,12 +6,12 @@
   var LEGACY_KEY = "printer-live-drawers-v1";
   var G = window.DrawerGeometry;
   var state = load();
-  var HASH_STEPS = { view: 1, measure: 1, files: 1, list: 1, shop: 1, build: 1, queue: 1 };
+  var HASH_STEPS = { capture: 1, shop: 1, build: 1, queue: 1 }; /* drawer arranging scrapped v21; old #view/#measure/#files/#list land on Capture */
   function hashStep() {
     var h = String((typeof location !== "undefined" && location.hash) || "").replace(/^#/, "");
     return HASH_STEPS[h] ? h : "";
   }
-  var step = hashStep() || "view";
+  var step = hashStep() || "capture";
   var selection = null;
   var built = null;
   var previewCtl = null;
@@ -139,7 +139,7 @@
       el.setAttribute("aria-pressed", el.getAttribute("data-step") === step ? "true" : "false");
     });
     var viewing = step === "view";
-    var gfStep = step === "shop" || step === "build" || step === "queue";
+    var gfStep = step === "capture" || step === "shop" || step === "build" || step === "queue";
     stage.hidden = !viewing;
     root.hidden = viewing || gfStep;
     var gf = document.getElementById("gf-root");

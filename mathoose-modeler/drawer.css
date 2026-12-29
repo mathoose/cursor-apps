@@ -2694,3 +2694,14 @@ dialog.printer-settings::backdrop{background:rgba(0,0,0,.72)}
 .gf-view-row b{font-size:.62rem;color:#e8f7fb;min-width:34px;text-align:center}
 .gf-plate-wrap{overflow:hidden}
 @media(max-width:340px){.gf-zoom-row b{min-width:30px}.gf-dims-btn{padding:1px 4px}}
+
+/* v21 capture/queue */
+.gf-capture-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;margin:6px 0}
+.gf-capture-form input{min-height:48px;font-size:1.05rem;padding:6px 8px;min-width:0}
+.gf-capture-add{width:auto;margin-top:0;padding:0 14px}
+.gf-bin-name{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:center;margin:6px 0 0;font-size:.75rem;font-weight:800}
+.gf-bin-name input{min-height:40px;padding:4px 8px;min-width:0}
+.gf-name-acts{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.gf-name-acts .gf-add{margin-top:4px}
+.gf-queue-add{background:transparent;color:var(--cyan);border:1px solid var(--cyan)}
+@media(min-width:900px){.gf-capture-form input{font-size:1.2rem}}

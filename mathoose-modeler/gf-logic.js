@@ -1115,6 +1115,7 @@
       divY: dy.value,
       divHeightPct: (dx.value || dy.value) ? pct.value : 100,
       twoTone: printer === "U1" && !!spec.twoTone,
+      name: spec.name ? String(spec.name).trim().slice(0, 60) : "",
       layout: null,
       compartments: null,
       walls: null
@@ -1142,7 +1143,7 @@
       return {
         id: b.id, x: b.x, y: b.y, grid_x: b.grid_x, grid_y: b.grid_y,
         height_mm: b.height_mm, divX: b.divX, divY: b.divY,
-        divHeightPct: b.divHeightPct, twoTone: !!b.twoTone,
+        divHeightPct: b.divHeightPct, twoTone: !!b.twoTone, name: b.name || "",
         layout: b.layout || null, compartments: b.compartments || null, walls: b.walls || null
       };
     });
@@ -1270,6 +1271,49 @@
     return { bins: bins, dropped: dropped, strippedTone: strippedTone };
   }
 
+  /* Quick capture: "3x1 for pliers", "2 x 3x1x6u pliers", "pliers 3 by 1 42mm".
+     Height defaults to 42mm (6u) when not said. Name is whatever is left. */
+  function parseQuickCapture(text) {
+    var raw = String(text || "").trim();
+    if (!raw) return { ok: false, error: "Type a size and a name, like 3x1 for pliers." };
+    var s = " " + raw.toLowerCase().replace(/×/g, "x") + " ";
+    var qty = 1, qm = s.match(/^\s*(\d+)\s*(?:x|×|of)\s+(?=\d+\s*x\s*\d+)/);
+    if (qm) { qty = Math.max(1, Math.min(24, Number(qm[1]))); s = s.slice(qm[0].length - 1); }
+    var m = s.match(/(\d+)\s*(?:x|by)\s*(\d+)(?:\s*x\s*(\d+(?:\.\d+)?)\s*(u|mm)?)?/);
+    if (!m) return { ok: false, error: "No size found. Try 3x1 for pliers." };
+    var gx = Number(m[1]), gy = Number(m[2]);
+    if (gx < 1 || gx > 6 || gy < 1 || gy > 6) return { ok: false, error: "Bins are 1 to 6 cells each way." };
+    var height = 42;
+    if (m[3] != null) height = m[4] === "mm" ? Number(m[3]) : Number(m[3]) * 7;
+    var rest = (s.slice(0, m.index) + " " + s.slice(m.index + m[0].length))
+      .replace(/\b(\d+(?:\.\d+)?)\s*(u|mm)\b/, function (_, n, unit) { height = unit === "mm" ? Number(n) : Number(n) * 7; return " "; })
+      .replace(/^\s*(for|to|bin|gridfinity)\b/g, " ")
+      .replace(/\b(for|bin|gridfinity)\s*$/g, " ")
+      .replace(/\s+/g, " ").trim();
+    if (height < 14 || height > 140) return { ok: false, error: "Height must be 14 to 140mm (2u to 20u)." };
+    var name = rest ? rest.charAt(0).toUpperCase() + rest.slice(1) : "";
+    return { ok: true, qty: qty, grid_x: gx, grid_y: gy, height_mm: Math.round(height), name: name };
+  }
+
+  /* Fill one bed from the queue, oldest first. A bin that does not fit stays
+     queued and smaller later bins still fill the gaps. Rotation is allowed
+     (3x1 is 1x3). Returns the plate plus which queue ids were used/left. */
+  function fillBed(queue, printer) {
+    var bins = [], used = [], left = [];
+    (queue || []).forEach(function (q) {
+      var added = addPlateBin(bins, {
+        id: q.id, name: q.name || "", grid_x: q.grid_x, grid_y: q.grid_y,
+        height_mm: q.height_mm || 42, divX: q.divX || 0, divY: q.divY || 0,
+        twoTone: !!q.twoTone
+      }, printer);
+      if (added.ok) { bins = added.bins; used.push(q.id); }
+      else left.push(q.id);
+    });
+    var cells = bins.reduce(function (n, b) { return n + b.grid_x * b.grid_y; }, 0);
+    var across = Math.floor((bedMm(printer) - 2 * PLATE_MARGIN + PLATE_GAP) / (CELL + PLATE_GAP - 0.5));
+    return { bins: bins, usedIds: used, leftIds: left, cellsUsed: cells, cellsTotal: across * across, bedMm: bedMm(printer) };
+  }
+
   return {
     CELL: CELL,
     FLOOR: FLOOR,
@@ -1326,6 +1370,8 @@
     plateBinSize: plateBinSize,
     findOpenSpot: findOpenSpot,
     addPlateBin: addPlateBin,
+    parseQuickCapture: parseQuickCapture,
+    fillBed: fillBed,
     rotatedSpec: rotatedSpec,
     tryMovePlateBin: tryMovePlateBin,
     tryUpdatePlateBin: tryUpdatePlateBin,
