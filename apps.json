@@ -34,6 +34,9 @@
      "habit-journal-v1"
     ]
    },
+   "no-cd": {
+    "storageKey": "no-cd-v1"
+   },
    "habits-2": {
     "storageKey": "habits-2-v1"
    },
@@ -216,6 +219,12 @@
    "name": "Habit Journal",
    "subtitle": "Bullet-style dots",
    "storageKey": "habit-journal-v2"
+  },
+  {
+   "id": "no-cd",
+   "name": "NO-CD",
+   "subtitle": "Urge vs did journal",
+   "storageKey": "no-cd-v1"
   },
   {
    "id": "habits-2",

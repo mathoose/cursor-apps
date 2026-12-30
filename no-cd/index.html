@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>NO-CD</title>
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="NO-CD" />
+<meta name="theme-color" content="#f4efe4" />
+<link rel="icon" href="app-icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="../apps-shell.css" />
+<link rel="stylesheet" href="styles.css?v=1" />
+<style>#bootFallback{padding:24px;font:600 16px system-ui}#bootFallback button{padding:10px 16px}</style>
+</head>
+<body>
+<!-- build: no-cd-v1 -->
+<div id="bootFallback">NO-CD loading… <button type="button" onclick="location.reload()">Reload</button></div>
+<div class="app" id="app" hidden>
+  <header class="topbar">
+    <a href="https://mathoose.github.io/cursor-apps/" class="apps-home-back back" data-apps-home aria-label="Back to Apps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg>
+    </a>
+    <div class="title-wrap"><h1>NO-CD</h1><span class="subtitle">urge · did · how it felt</span></div>
+    <button type="button" class="icon-btn" id="settingsBtn" aria-label="Behaviors and data">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.5-2-3.4-2.3.9a7.6 7.6 0 0 0-2.6-1.5L14 2.5h-4l-.5 2.5a7.6 7.6 0 0 0-2.6 1.5l-2.3-.9-2 3.4 2 1.5a7.6 7.6 0 0 0 0 3l-2 1.5 2 3.4 2.3-.9a7.6 7.6 0 0 0 2.6 1.5l.5 2.5h4l.5-2.5a7.6 7.6 0 0 0 2.6-1.5l2.3.9 2-3.4z"/></svg>
+    </button>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="View">
+    <button type="button" role="tab" data-view="log" aria-selected="true">Log</button>
+    <button type="button" role="tab" data-view="journal" aria-selected="false">Journal</button>
+    <button type="button" role="tab" data-view="frequency" aria-selected="false">Frequency</button>
+  </nav>
+
+  <main>
+    <section id="view-log" aria-label="Log now">
+      <div class="card">
+        <div class="card-head"><h2>Behavior</h2><span class="hint" id="selectedHint"></span></div>
+        <div class="chips" id="behaviorChips"></div>
+        <div class="log-buttons">
+          <button type="button" class="log-btn wanted" id="logWanted">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg>
+            <strong>Wanted to</strong><span>urge — didn't do it</span>
+          </button>
+          <button type="button" class="log-btn did" id="logDid">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+            <strong>Did it</strong><span>log the instance</span>
+          </button>
+        </div>
+        <div id="quickDetail" hidden></div>
+      </div>
+
+      <div class="card" id="countsCard">
+        <div class="card-head"><h2>Counts</h2><span class="hint" id="ratioHint"></span></div>
+        <div id="counts"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>Today</h2><span class="hint" id="todayHint"></span></div>
+        <div id="todayList"></div>
+      </div>
+    </section>
+
+    <section id="view-journal" aria-label="Journal" hidden>
+      <div class="card">
+        <div class="filters" id="journalFilters"></div>
+        <div id="dayFilterBar"></div>
+        <div id="journalList"></div>
+      </div>
+    </section>
+
+    <section id="view-frequency" aria-label="Frequency" hidden>
+      <div class="card">
+        <div class="card-head"><h2>Frequency</h2>
+          <div class="range-toggle" role="group" aria-label="Range">
+            <button type="button" data-range="14" aria-pressed="true">14d</button>
+            <button type="button" data-range="30" aria-pressed="false">30d</button>
+          </div>
+        </div>
+        <div class="legend"><span class="sw wanted"></span>Wanted to <span class="sw did"></span>Did it <span class="hint">tap a day for its entries</span></div>
+        <div id="frequencyPlot"></div>
+        <div id="frequencySummary" class="hint"></div>
+      </div>
+    </section>
+
+    <section id="settingsPanel" class="card" hidden aria-label="Behaviors and data">
+      <div class="card-head"><h2>Behaviors</h2><button type="button" class="small-btn" id="closeSettings">Close</button></div>
+      <div id="behaviorEditor"></div>
+      <form id="addBehaviorForm" class="add-row">
+        <input id="newBehaviorName" type="text" placeholder="New behavior…" autocomplete="off" />
+        <button type="submit" class="small-btn primary">Add</button>
+      </form>
+      <div class="card-head data-head"><h2>Data</h2><span class="hint">saved on this phone</span></div>
+      <div class="data-row">
+        <button type="button" class="small-btn" id="exportBtn">Export JSON</button>
+        <label class="small-btn file-label">Import JSON<input type="file" id="importFile" accept="application/json,.json" hidden /></label>
+        <button type="button" class="small-btn" id="undoBtn" disabled>Undo delete</button>
+      </div>
+      <p class="hint" id="dataMsg"></p>
+    </section>
+  </main>
+
+  <div id="toast" role="status" hidden></div>
+  <footer class="app-version-footer"><span class="version">NO-CD v1 · Dec 29, 2026</span></footer>
+</div>
+<script src="../apps-backup.js" defer></script>
+<script src="../apps-shell.js" defer></script>
+<script src="app.js?v=1" defer></script>
+</body>
+</html>

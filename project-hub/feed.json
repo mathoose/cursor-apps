@@ -1,6 +1,32 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "entries": [
+  {
+   "date": "2026-12-29",
+   "title": "Honeymoon Directory v17: Dec 29 sync, prices rechecked, collection unchanged",
+   "project": "honeymoon-directory",
+   "tags": [
+    "app",
+    "honeymoon-directory"
+   ],
+   "status": "v17",
+   "summary": "48-hour sync: Instagram honeymoon 2027 collection unchanged at 124 reels (125 cards, 121 reels linked); Expedia/Airbnb prices rechecked Dec 29, 2026 \u2014 cheapest all-free-cancellation combo $588.84 (LX Rossio $133.40 + Pal\u00e1cio de Sintra $107.80 + Alfama River View $347.64 before taxes); Lisboa Prata 1n up to $158.72/$169.19 free-cancel; Browns/Villas/Studio/Gra\u00e7a still unavailable; nothing booked. Staged by cron, awaiting ship-all.",
+   "link": "https://mathoose.github.io/cursor-apps/honeymoon-directory/",
+   "icon": "honeymoon-directory/app-icon.svg"
+  },
+  {
+   "date": "2026-12-29",
+   "title": "NO-CD v1 \u2014 urge vs did journal with feelings slider and frequency plot",
+   "project": "no-cd",
+   "tags": [
+    "app",
+    "no-cd"
+   ],
+   "status": "v1",
+   "summary": "New app: pick a behavior (Head picking default, add your own), one tap logs Wanted to (urge resisted) or Did it, then a sad-to-happy feelings slider and notes autosave. Journal by day with filters, edit, delete-with-undo; today/7d counts + urge:did ratio; stacked frequency plot 14/30d, tap a day for entries. Export/import JSON, data on phone.",
+   "link": "https://mathoose.github.io/cursor-apps/no-cd/",
+   "icon": "no-cd/app-icon.svg"
+  },
   {
    "date": "2026-12-29",
    "title": "Mathoose Modeler v23 \u2014 preview fills frame, height in mm, drawer dimensions",
