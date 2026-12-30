@@ -25,9 +25,9 @@
     {
       "id": "makerworld-3836455",
       "title": "Midnight Flip Glasses, 2 Sets (MakerWorld 3836455, U1)",
-      "blurb": "Third-party MakerWorld 3836455 by Noot Noot. Two full Midnight Flip Glasses sets on one Snapmaker U1 plate: 16 parts, T1 black bodies with T0 red and T3 gold accents, 0.20 mm, 3 walls (4 on dials and spindles), 20% grid infill, no supports, no prime tower, 210 layers and 228 tool changes: 2h 30m 35s, 65.44 g. Started on the U1 at 11:55 AM ET Dec 30, 2026; about 12% done at 12:33 PM ET. A single full-set plate and a test-fit plate were also sliced but not started. No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "blurb": "Third-party MakerWorld 3836455 by Noot Noot. Two full Midnight Flip Glasses sets on one Snapmaker U1 plate: 16 parts, T1 black bodies with T0 red and T3 gold accents, 0.20 mm, 3 walls (4 on dials and spindles), 20% grid infill, no supports, no prime tower, 210 layers and 228 tool changes: 2h 30m 35s, 65.44 g. Both sets finished printing on the U1 at 5:13 PM ET Dec 30, 2026 (100%, 210 of 210 layers). An earlier run of the same file, started at 11:55 AM ET, stopped being tracked at 89.5% around 2:07 PM ET, and the same file was started again at 2:45 PM ET. A single full-set plate and a test-fit plate were also sliced but not started. No-redistribution MakerWorld model: previews, stats, and source link only.",
       "added": "2026-12-30T12:35:00-05:00",
-      "updated": "2026-12-30T12:35:00-05:00",
+      "updated": "2026-12-30T17:23:58-05:00",
       "thumb": "box",
       "image": "prints/makerworld-3836455/thumb.jpg",
       "imageFit": "contain",
@@ -67,7 +67,7 @@
         "supports": "None",
         "plates": [
           {
-            "name": "Two full sets (printing)",
+            "name": "Two full sets (printed)",
             "parts": "16 parts",
             "time": "2h 30m 35s",
             "total": "65.44 g",
@@ -89,7 +89,7 @@
         ],
         "totalTime": "2h 30m 35s",
         "totalWeight": "65.44 g",
-        "note": "Started on the U1 at 11:55 AM ET Dec 30, 2026. About 12% at 12:33 PM ET."
+        "note": "Both sets printed on the U1: finished 5:13 PM ET Dec 30, 2026 (run started 2:45 PM ET). An earlier 11:55 AM ET run of the same file stopped being tracked at 89.5% around 2:07 PM ET."
       }
     },
     {
@@ -1417,9 +1417,9 @@
     {
       "id": "makerworld-1536181",
       "title": "Under Sink Organizer (MakerWorld 1536181)",
-      "blurb": "Third-party MakerWorld 1536181 by Ysoh. Seven-plate under-sink drawer organizer built as two levels, so several plates print twice. Printed so far: Plate 1 front base (U1 T2 White, Dec 28), Plate 6 front drawer (P1P, Dec 28), Plate 7 back drawer (P1P, finished 9:48 PM ET Dec 28), Plate 3 16 long X clips (U1 T2 White, 10:41 to 11:34 PM ET Dec 28), Plate 4 back base (first of two, U1 T2 White, 6:41 to 8:41 AM ET Dec 29), Plate 2 four 200 mm posts (P1P, 6:38 to 8:59 AM ET Dec 29), and Plate 1 front base #2 (P1P red, started 12:24 PM ET and finished 4:08 PM ET Dec 29, printed together with two flat 6-inch GridShelf Y legs). Overnight Dec 29 to 30: Plate 4 back base #2 printed on the P1P with a 6-inch Y leg and three 65 mm Gridfinity bins (11:13 PM to 4:32 AM ET), and Plate 6 front drawer #2 with 5 clips printed on the U1 with four 65 mm bins with gold tops (11:25 PM to 9:38 AM ET). The last two runs, Plate 5 four 100 mm posts and Plate 7 back drawer #2, were combined on one P1P plate in red that started at 12:18 PM ET Dec 30 (4h 21m 17s, 163.23 g; the drawer prints red instead of white). 37 of 42 parts printed and 5 printing. No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "blurb": "Third-party MakerWorld 1536181 by Ysoh. Seven-plate under-sink drawer organizer built as two levels, so several plates print twice. Printed so far: Plate 1 front base (U1 T2 White, Dec 28), Plate 6 front drawer (P1P, Dec 28), Plate 7 back drawer (P1P, finished 9:48 PM ET Dec 28), Plate 3 16 long X clips (U1 T2 White, 10:41 to 11:34 PM ET Dec 28), Plate 4 back base (first of two, U1 T2 White, 6:41 to 8:41 AM ET Dec 29), Plate 2 four 200 mm posts (P1P, 6:38 to 8:59 AM ET Dec 29), and Plate 1 front base #2 (P1P red, started 12:24 PM ET and finished 4:08 PM ET Dec 29, printed together with two flat 6-inch GridShelf Y legs). Overnight Dec 29 to 30: Plate 4 back base #2 printed on the P1P with a 6-inch Y leg and three 65 mm Gridfinity bins (11:13 PM to 4:32 AM ET), and Plate 6 front drawer #2 with 5 clips printed on the U1 with four 65 mm bins with gold tops (11:25 PM to 9:38 AM ET). The last two runs, Plate 5 four 100 mm posts and Plate 7 back drawer #2, were combined on one P1P plate in red that started at 12:18 PM ET and finished at 4:39 PM ET Dec 30 (4h 21m 17s, 163.23 g; the drawer printed red instead of white). All 42 of 42 parts printed, none remaining. No-redistribution MakerWorld model: previews, stats, and source link only.",
       "added": "2026-12-28T12:30:00-05:00",
-      "updated": "2026-12-30T12:35:00-05:00",
+      "updated": "2026-12-30T17:23:58-05:00",
       "thumb": "box",
       "image": "prints/makerworld-1536181/thumb.jpg",
       "imageFit": "contain",
@@ -1634,7 +1634,7 @@
             ]
           },
           {
-            "name": "Plate 5 + Plate 7 back drawer #2 (printing on P1P, red)",
+            "name": "Plate 5 + Plate 7 back drawer #2 (printed on P1P, red)",
             "parts": "4x 100 mm posts + back drawer",
             "time": "4h 21m 17s",
             "total": "163.23 g",
@@ -1646,7 +1646,7 @@
             ]
           }
         ],
-        "note": "37 of 42 parts printed, 5 printing. Combined P1P job (Plate 5 posts + Plate 7 back drawer #2) started 12:18 PM ET Dec 30, 2026, ETA about 4:40 PM ET."
+        "note": "42 of 42 parts printed, none remaining. Combined P1P job (Plate 5 posts + Plate 7 back drawer #2) started 12:18 PM ET and finished 4:39 PM ET Dec 30, 2026."
       }
     },
     {
