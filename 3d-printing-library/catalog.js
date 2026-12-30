@@ -23,11 +23,452 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
     {
+      "id": "makerworld-3836455",
+      "title": "Midnight Flip Glasses, 2 Sets (MakerWorld 3836455, U1)",
+      "blurb": "Third-party MakerWorld 3836455 by Noot Noot. Two full Midnight Flip Glasses sets on one Snapmaker U1 plate: 16 parts, T1 black bodies with T0 red and T3 gold accents, 0.20 mm, 3 walls (4 on dials and spindles), 20% grid infill, no supports, no prime tower, 210 layers and 228 tool changes: 2h 30m 35s, 65.44 g. Started on the U1 at 11:55 AM ET Dec 30, 2026; about 12% done at 12:33 PM ET. A single full-set plate and a test-fit plate were also sliced but not started. No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "added": "2026-12-30T12:35:00-05:00",
+      "updated": "2026-12-30T12:35:00-05:00",
+      "thumb": "box",
+      "image": "prints/makerworld-3836455/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "makerworld": "https://makerworld.com/en/models/3836455"
+      },
+      "files": [],
+      "gallery": [
+        {
+          "src": "prints/makerworld-3836455/sliced-iso.jpg",
+          "alt": "Sliced U1 preview of two Midnight Flip Glasses sets in black, red and gold",
+          "caption": "U1 sliced preview, two sets (2h 30m 35s, 65.44 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/makerworld-3836455/sliced-layer50.jpg",
+          "alt": "Mid-height layer preview of the two-set Midnight Flip plate",
+          "caption": "50% layer check",
+          "w": 1600,
+          "h": 800
+        },
+        {
+          "src": "prints/makerworld-3836455/source-1.jpg",
+          "alt": "Source plate preview from the MakerWorld 3MF",
+          "caption": "Source plate (MakerWorld 3MF)",
+          "w": 512,
+          "h": 512
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "3 walls (4 on dials and spindles)",
+        "infill": "20% grid",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Two full sets (printing)",
+            "parts": "16 parts",
+            "time": "2h 30m 35s",
+            "total": "65.44 g",
+            "filaments": [
+              {
+                "name": "T1 Black PLA",
+                "grams": "60.72 g"
+              },
+              {
+                "name": "T0 Red PLA",
+                "grams": "2.36 g"
+              },
+              {
+                "name": "T3 Gold PLA",
+                "grams": "2.36 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "2h 30m 35s",
+        "totalWeight": "65.44 g",
+        "note": "Started on the U1 at 11:55 AM ET Dec 30, 2026. About 12% at 12:33 PM ET."
+      }
+    },
+    {
+      "id": "gridshelf-kitchen-plates-bed",
+      "title": "GridShelf Kitchen Plates Bed 11x10 (V4 Stacking)",
+      "blurb": "Original standard 11 x 10 GridShelf V4 stacking deck for the kitchen-plates shelf: 220 x 200 x 12.7 mm, one watertight body, the same socket pattern as every other V4 bed. Printed flat on the Bambu Lab P1P with perforated corner ears: 0.28 mm layers, 1 wall (Arachne), 46 layers, Textured PEI at 55 C: 1h 57m 23s, 81.04 g PLA. Started 9:52 AM ET and finished 11:48 AM ET Dec 30, 2026. The planned shelf pairs it with four 100 mm fused-truss legs in the outer end sockets and a record divider wall.",
+      "added": "2026-12-30T12:35:00-05:00",
+      "updated": "2026-12-30T12:35:00-05:00",
+      "thumb": "box",
+      "image": "prints/gridshelf-kitchen-plates-bed/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1pRLlJj9PFR508ZVMU_bZtRe_GmYHxw-8"
+      },
+      "files": [
+        {
+          "label": "Kitchen plates bed 11x10, 220 x 200 x 12.7 mm (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-kitchen-plates-bed/kitchen_plates_deck_11x10_220x200mm_V4_stacking_12p7mm_STANDARD.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1pRLlJj9PFR508ZVMU_bZtRe_GmYHxw-8"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridshelf-kitchen-plates-bed/sliced-iso.jpg",
+          "alt": "Sliced P1P preview of the 11x10 kitchen plates bed",
+          "caption": "P1P sliced preview (1h 57m 23s, 81.04 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/gridshelf-kitchen-plates-bed/cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the 11x10 V4 deck",
+          "caption": "CAD isometric",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridshelf-kitchen-plates-bed/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD sheet and cutaway of the deck",
+          "caption": "Three-angle CAD and cutaway",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/gridshelf-kitchen-plates-bed/cad-blueprint.jpg",
+          "alt": "Dimensioned 2D blueprint of the deck",
+          "caption": "Dimensioned 2D blueprint",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/gridshelf-kitchen-plates-bed/assembly-cad.jpg",
+          "alt": "CAD of the planned kitchen-plates shelf with legs and a divider",
+          "caption": "Planned shelf assembly (CAD)",
+          "w": 1600,
+          "h": 1378
+        },
+        {
+          "src": "prints/gridshelf-kitchen-plates-bed/sliced-layer50.jpg",
+          "alt": "Mid-height layer preview of the deck",
+          "caption": "50% layer check",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.28 mm",
+        "material": "PLA",
+        "walls": "1 wall (Arachne)",
+        "supports": "None; perforated corner ears",
+        "plates": [
+          {
+            "name": "Kitchen plates bed 11x10 (printed)",
+            "parts": "One 220 x 200 x 12.7 mm deck",
+            "time": "1h 57m 23s",
+            "total": "81.04 g"
+          }
+        ],
+        "totalTime": "1h 57m 23s",
+        "totalWeight": "81.04 g",
+        "note": "Printed on the P1P 9:52 to 11:48 AM ET Dec 30, 2026."
+      }
+    },
+    {
+      "id": "gridshelf-legs-100mm",
+      "title": "GridShelf 20 mm 100 mm Fused-Truss Legs",
+      "blurb": "Original 100 mm GridShelf legs with the filleted fused-strut truss (1.58 mm diagonals, 3.8 mm rails, 3 mm fillets), 18 x 18 mm, printed flat with 2 walls and no supports. Two sets printed Dec 30, 2026: four double-peg stacking legs (112 mm overall) on the Bambu Lab P1P, 1h 11m 28s and 40.24 g, 8:09 to 9:22 AM ET; and four flat-foot base legs with one top peg (106 mm overall) on the Snapmaker U1 in T2 White, 1h 12m 15s and 42.62 g, 10:06 to 11:29 AM ET. Both at 0.28 mm. Later end-wall revisions were sliced but not printed, so the printed versions are shown.",
+      "added": "2026-12-30T12:35:00-05:00",
+      "updated": "2026-12-30T12:35:00-05:00",
+      "thumb": "box",
+      "image": "prints/gridshelf-legs-100mm/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1FCMoKdH-wCATWEPRZsTeCoSnKJiiPNlL"
+      },
+      "files": [
+        {
+          "label": "100 mm fused-truss double-peg leg (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-legs-100mm/gridshelf_leg_100mm_fused.stl"
+        },
+        {
+          "label": "Four double-peg legs, P1P plate (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-legs-100mm/gridshelf_legs_100mm_fused_x4_p1p_plate.stl"
+        },
+        {
+          "label": "100 mm fused-truss base leg (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-legs-100mm/gridshelf_base_leg_100mm.stl"
+        },
+        {
+          "label": "Four base legs, U1 plate (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-legs-100mm/GridShelf_20mm_100mm_base_legs_x4_U1_T2_white_plate.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1FCMoKdH-wCATWEPRZsTeCoSnKJiiPNlL"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridshelf-legs-100mm/p1p-sliced-iso.jpg",
+          "alt": "Sliced P1P preview of four 100 mm double-peg legs",
+          "caption": "P1P: four double-peg legs (1h 11m 28s, 40.24 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/gridshelf-legs-100mm/u1-sliced-iso.jpg",
+          "alt": "Sliced U1 preview of four 100 mm base legs in white",
+          "caption": "U1 T2 White: four base legs (1h 12m 15s, 42.62 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/gridshelf-legs-100mm/cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the 100 mm double-peg leg",
+          "caption": "CAD isometric, double-peg leg",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridshelf-legs-100mm/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD and cutaway of the double-peg leg",
+          "caption": "Three-angle CAD and cutaway",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/gridshelf-legs-100mm/cad-blueprint.jpg",
+          "alt": "Dimensioned blueprint of the double-peg leg",
+          "caption": "Dimensioned 2D blueprint",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/gridshelf-legs-100mm/base-cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the 100 mm base leg",
+          "caption": "CAD isometric, base leg",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridshelf-legs-100mm/p1p-sliced-layer50.jpg",
+          "alt": "Mid-height layer preview of the double-peg legs",
+          "caption": "50% layer check (P1P)",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P and Snapmaker U1",
+        "profile": "0.28 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Four double-peg legs (P1P, printed)",
+            "parts": "4x 100 mm double-peg leg",
+            "time": "1h 11m 28s",
+            "total": "40.24 g"
+          },
+          {
+            "name": "Four base legs (U1 T2 White, printed)",
+            "parts": "4x 100 mm base leg",
+            "time": "1h 12m 15s",
+            "total": "42.62 g",
+            "filaments": [
+              {
+                "name": "T2 White PLA",
+                "grams": "42.62 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "2h 23m 43s",
+        "totalWeight": "82.86 g",
+        "note": "P1P 8:09 to 9:22 AM ET and U1 10:06 to 11:29 AM ET, Dec 30, 2026."
+      }
+    },
+    {
+      "id": "charger-wrap-case",
+      "title": "Charger Cord-Wrap Sleeve v2.1",
+      "blurb": "Original slide-on cord-wrap sleeve for a charger, with a J-hook and a C-clip. Version 2.1 fixes floating regions at the J-hook tip and the C-clip ramp. Bambu Lab P1P, 0.20 mm, 3 walls, 15% grid infill, Textured PEI at 65 C, no supports, 220 layers: 51m 57s, 23.41 g red PLA. Mattheus approved it and it printed 6:54 to 7:47 AM ET Dec 30, 2026. A fit-test ring set and a v2.2 sleeve were sliced afterward but not printed.",
+      "added": "2026-12-30T12:35:00-05:00",
+      "updated": "2026-12-30T12:35:00-05:00",
+      "thumb": "box",
+      "image": "prints/charger-wrap-case/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1pkxcdg6mWm-I3GTgITqb_brktSBDCX5J"
+      },
+      "files": [
+        {
+          "label": "Charger cord-wrap sleeve v2.1 (STL)",
+          "kind": "stl",
+          "href": "prints/charger-wrap-case/charger_wrap_sleeve_v2_1.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1pkxcdg6mWm-I3GTgITqb_brktSBDCX5J"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/charger-wrap-case/sliced-iso.jpg",
+          "alt": "Sliced P1P preview of the charger cord-wrap sleeve v2.1",
+          "caption": "P1P sliced preview (51m 57s, 23.41 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/charger-wrap-case/fixes-closeup.jpg",
+          "alt": "Close-up of the J-hook tip and C-clip ramp fixes",
+          "caption": "v2.1 fixes: J-hook tip and C-clip ramp",
+          "w": 1600,
+          "h": 886
+        },
+        {
+          "src": "prints/charger-wrap-case/cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the sleeve",
+          "caption": "CAD isometric",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/charger-wrap-case/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD and cutaway of the sleeve",
+          "caption": "Three-angle CAD and cutaway",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/charger-wrap-case/cad-blueprint.jpg",
+          "alt": "Dimensioned blueprint of the sleeve",
+          "caption": "Dimensioned 2D blueprint",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/charger-wrap-case/p1p-after-layer10.jpg",
+          "alt": "P1P camera view after layer 10",
+          "caption": "P1P after layer 10",
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "src": "prints/charger-wrap-case/sliced-layer50.jpg",
+          "alt": "Mid-height layer preview of the sleeve",
+          "caption": "50% layer check",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "3 walls",
+        "infill": "15% grid",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Sleeve v2.1 (printed)",
+            "parts": "One sleeve",
+            "time": "51m 57s",
+            "total": "23.41 g",
+            "filaments": [
+              {
+                "name": "Red PLA",
+                "grams": "23.41 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "51m 57s",
+        "totalWeight": "23.41 g",
+        "note": "Printed on the P1P 6:54 to 7:47 AM ET Dec 30, 2026."
+      }
+    },
+    {
+      "id": "makerworld-1839002",
+      "title": "NordcaForm USB-C Universal Cable Saver (MakerWorld 1839002)",
+      "blurb": "Third-party MakerWorld 1839002 by NordcaForm. Plate 1 only: one USB-C cable saver at original size (plate 2 not printed). Bambu Lab P1P, 0.20 mm, 2 walls, 15% grid infill, no supports, 40 layers: 19m 22s, 3.83 g red PLA. Mattheus approved it and it printed 6:19 to 6:39 AM ET Dec 30, 2026. No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "added": "2026-12-30T12:35:00-05:00",
+      "updated": "2026-12-30T12:35:00-05:00",
+      "thumb": "box",
+      "image": "prints/makerworld-1839002/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "makerworld": "https://makerworld.com/en/models/1839002"
+      },
+      "files": [],
+      "gallery": [
+        {
+          "src": "prints/makerworld-1839002/sliced-iso.jpg",
+          "alt": "Sliced P1P preview of the USB-C cable saver",
+          "caption": "P1P sliced preview (19m 22s, 3.83 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/makerworld-1839002/p1p-after-layer10.jpg",
+          "alt": "P1P camera view after layer 10",
+          "caption": "P1P after layer 10",
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "src": "prints/makerworld-1839002/sliced-layer50.jpg",
+          "alt": "Mid-height layer preview of the cable saver",
+          "caption": "50% layer check",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "15% grid",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Plate 1 - one cable saver (printed)",
+            "parts": "One cable saver",
+            "time": "19m 22s",
+            "total": "3.83 g",
+            "filaments": [
+              {
+                "name": "Red PLA",
+                "grams": "3.83 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "19m 22s",
+        "totalWeight": "3.83 g",
+        "note": "Printed on the P1P 6:19 to 6:39 AM ET Dec 30, 2026."
+      }
+    },
+    {
       "id": "gridshelf-record-divider-v2",
       "title": "GridShelf Record Divider v2",
-      "blurb": "Original GridShelf record divider v2: one lattice wall printed flat, 220.0 x 172.7 x 14.1 mm as laid out, with an 11-cell 220 mm base tapering to a 200 mm top and 160 mm height, six pegs, and a fine diamond lattice. Peg fit is 14.10 mm across the crush ribs for the 13.95 mm socket. Four first-layer corner ears. Bambu Lab P1P: 1h 44m 19s, 54.98 g PLA, 51 layers. Mattheus approved it at 9:07 PM ET Dec 29, 2026, and it started on the P1P at 9:11 PM ET. Still printing at about 66% around 10:20 PM ET, about 35 minutes left. Print the one-wall plate twice for a pair.",
+      "blurb": "Original GridShelf record divider v2: one lattice wall printed flat, 220.0 x 172.7 x 14.1 mm as laid out, with an 11-cell 220 mm base tapering to a 200 mm top and 160 mm height, six pegs, and a fine diamond lattice. Peg fit is 14.10 mm across the crush ribs for the 13.95 mm socket. Four first-layer corner ears. Bambu Lab P1P: 1h 44m 19s, 54.98 g PLA, 51 layers. Mattheus approved it at 9:07 PM ET Dec 29, 2026, and it started on the P1P at 9:11 PM ET. It finished on the P1P at 10:58 PM ET Dec 29. A second copy started at 6:02 AM ET Dec 30 and ended as failed at 6:08 AM ET. Print the one-wall plate twice for a pair.",
       "added": "2026-12-29T22:20:00-05:00",
-      "updated": "2026-12-29T22:20:00-05:00",
+      "updated": "2026-12-30T12:35:00-05:00",
       "thumb": "box",
       "image": "prints/gridshelf-record-divider-v2/thumb.jpg",
       "imageFit": "contain",
@@ -95,7 +536,7 @@
         "supports": "None; four first-layer corner ears",
         "plates": [
           {
-            "name": "One record divider wall v2 (printing)",
+            "name": "One record divider wall v2 (printed)",
             "parts": "One wall, printed flat; print twice for a pair",
             "time": "1h 44m 19s",
             "total": "54.98 g"
@@ -103,7 +544,7 @@
         ],
         "totalTime": "1h 44m 19s",
         "totalWeight": "54.98 g",
-        "note": "Started on the P1P at 9:11 PM ET Dec 29, 2026. Still printing at about 66% around 10:20 PM ET."
+        "note": "Printed on the P1P 9:11 to 10:58 PM ET Dec 29, 2026. A second copy started at 6:02 AM ET Dec 30 and ended as failed at 6:08 AM ET."
       }
     },
     {
@@ -215,9 +656,9 @@
     {
       "id": "gridfinity-trays-4x1-65mm-white-red",
       "title": "Gridfinity 4x1 65 mm Trays White + Red (U1)",
-      "blurb": "Three original 4x1 Gridfinity bins, each 167.5 x 41.5 x 65 mm: one open, one with two 2x1 bays, and one with four 1x1 bays. Stacking lips and hollow floors. T2 White bodies with a T0 Red accent on the top 4.6 mm (from Z 60.6 mm). The earlier full-brim upload was canceled. Perforated-brim trial 5 uses 3 walls, a 3 mm ring brim with 0.55 mm gap and 2.0 mm tooth spacing, and no mouse ears. Snapmaker U1 at 0.20 mm, 8% lightning infill, 325 layers: 3h 51m 17s, 151.75 g. Started on the U1 at 7:25 PM ET Dec 29, 2026 after Mattheus said the bed was clear; still printing at about 78% around 10:20 PM ET.",
+      "blurb": "Three original 4x1 Gridfinity bins, each 167.5 x 41.5 x 65 mm: one open, one with two 2x1 bays, and one with four 1x1 bays. Stacking lips and hollow floors. T2 White bodies with a T0 Red accent on the top 4.6 mm (from Z 60.6 mm). The earlier full-brim upload was canceled. Perforated-brim trial 5 uses 3 walls, a 3 mm ring brim with 0.55 mm gap and 2.0 mm tooth spacing, and no mouse ears. Snapmaker U1 at 0.20 mm, 8% lightning infill, 325 layers: 3h 51m 17s, 151.75 g. Started on the U1 at 7:25 PM ET Dec 29, 2026 after Mattheus said the bed was clear The U1 recorded the job as cancelled at 11:10 PM ET after 3h 39m of printing (3h 51m estimate). The perforation log marks trial 5 as failed: the brim left many small pegs (photo 6:01 AM ET Dec 30). The corner-pad brim from trial 7 is now the default.",
       "added": "2026-12-29T12:45:00-05:00",
-      "updated": "2026-12-29T22:20:00-05:00",
+      "updated": "2026-12-30T12:35:00-05:00",
       "thumb": "box",
       "image": "prints/gridfinity-trays-4x1-65mm-white-red/thumb.jpg",
       "imageFit": "contain",
@@ -309,7 +750,7 @@
         "supports": "None; perforated ring brim trial 5 (0.55 mm gap, 2.0 mm tooth spacing)",
         "plates": [
           {
-            "name": "Three 4x1 65 mm trays, perforated brim trial 5 (printing)",
+            "name": "Three 4x1 65 mm trays, perforated brim trial 5 (cancelled near the end; brim left pegs)",
             "parts": "Open, two 2x1 bays, four 1x1 bays",
             "time": "3h 51m 17s",
             "total": "151.75 g",
@@ -327,7 +768,7 @@
         ],
         "totalTime": "3h 51m 17s",
         "totalWeight": "151.75 g",
-        "note": "Started on the U1 at 7:25 PM ET Dec 29, 2026. Still printing at about 78%, about 51 minutes left, at 10:20 PM ET. Brim result pending."
+        "note": "Started on the U1 at 7:25 PM ET Dec 29, 2026. Recorded as cancelled at 11:10 PM ET after 3h 39m of printing. Trial 5 brim failed: left many small pegs."
       }
     },    {
       "id": "gridshelf-legs-6in",
@@ -976,9 +1417,9 @@
     {
       "id": "makerworld-1536181",
       "title": "Under Sink Organizer (MakerWorld 1536181)",
-      "blurb": "Third-party MakerWorld 1536181 by Ysoh. Seven-plate under-sink drawer organizer built as two levels, so several plates print twice. Printed so far: Plate 1 front base (U1 T2 White, Dec 28), Plate 6 front drawer (P1P, Dec 28), Plate 7 back drawer (P1P, finished 9:48 PM ET Dec 28), Plate 3 16 long X clips (U1 T2 White, 10:41 to 11:34 PM ET Dec 28), Plate 4 back base (first of two, U1 T2 White, 6:41 to 8:41 AM ET Dec 29), Plate 2 four 200 mm posts (P1P, 6:38 to 8:59 AM ET Dec 29), and Plate 1 front base #2 (P1P red, started 12:24 PM ET and finished 4:08 PM ET Dec 29, printed together with two flat 6-inch GridShelf Y legs). The overnight combined plates with Gridfinity bins were staged but never ran; Plates 2 and 4 were printed alone instead. Still to print: on the P1P, Plate 4 back base #2 and Plate 5 four 100 mm posts; on the U1 (T2 White), Plate 6 front drawer #2 with 5 thin clips and Plate 7 back drawer #2. 30 of 42 parts printed. No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "blurb": "Third-party MakerWorld 1536181 by Ysoh. Seven-plate under-sink drawer organizer built as two levels, so several plates print twice. Printed so far: Plate 1 front base (U1 T2 White, Dec 28), Plate 6 front drawer (P1P, Dec 28), Plate 7 back drawer (P1P, finished 9:48 PM ET Dec 28), Plate 3 16 long X clips (U1 T2 White, 10:41 to 11:34 PM ET Dec 28), Plate 4 back base (first of two, U1 T2 White, 6:41 to 8:41 AM ET Dec 29), Plate 2 four 200 mm posts (P1P, 6:38 to 8:59 AM ET Dec 29), and Plate 1 front base #2 (P1P red, started 12:24 PM ET and finished 4:08 PM ET Dec 29, printed together with two flat 6-inch GridShelf Y legs). Overnight Dec 29 to 30: Plate 4 back base #2 printed on the P1P with a 6-inch Y leg and three 65 mm Gridfinity bins (11:13 PM to 4:32 AM ET), and Plate 6 front drawer #2 with 5 clips printed on the U1 with four 65 mm bins with gold tops (11:25 PM to 9:38 AM ET). The last two runs, Plate 5 four 100 mm posts and Plate 7 back drawer #2, were combined on one P1P plate in red that started at 12:18 PM ET Dec 30 (4h 21m 17s, 163.23 g; the drawer prints red instead of white). 37 of 42 parts printed and 5 printing. No-redistribution MakerWorld model: previews, stats, and source link only.",
       "added": "2026-12-28T12:30:00-05:00",
-      "updated": "2026-12-29T17:20:00-05:00",
+      "updated": "2026-12-30T12:35:00-05:00",
       "thumb": "box",
       "image": "prints/makerworld-1536181/thumb.jpg",
       "imageFit": "contain",
@@ -993,6 +1434,13 @@
           "caption": "All plates contact sheet (original P1P slices)",
           "w": 1600,
           "h": 1200
+        },
+        {
+          "src": "prints/makerworld-1536181/status-2026-12-30.jpg",
+          "alt": "Status diagram of the under-sink organizer with 37 of 42 parts printed and 5 printing",
+          "caption": "Status Dec 30, 12:22 PM ET: 37 of 42 parts printed, 5 printing",
+          "w": 1600,
+          "h": 1689
         },
         {
           "src": "prints/makerworld-1536181/status-2026-12-29-pm.jpg",
@@ -1158,41 +1606,47 @@
             ]
           },
           {
-            "name": "Plate 4 - Back base #2 (P1P backlog #2)",
-            "parts": "Back base",
-            "time": "2h 0m 19s",
-            "total": "73.57 g",
+            "name": "Plate 4 - Back base #2 (printed on P1P with a 6-inch Y leg and 3 65 mm bins)",
+            "parts": "Back base, plus one 6-inch Y leg and three 65 mm Gridfinity bins",
+            "time": "5h 33m 19s",
+            "total": "191.91 g",
             "filaments": [
               {
                 "name": "PLA",
-                "grams": "73.57 g"
+                "grams": "191.91 g"
               }
             ]
           },
           {
-            "name": "Plate 5 - 4x 100 mm posts (P1P backlog #3)",
-            "parts": "4x 100 mm posts",
-            "time": "1h 20m 7s",
-            "total": "39.87 g",
+            "name": "Plate 6 - Front drawer #2 + 5 clips (printed on U1 with 4 65 mm bins)",
+            "parts": "Front drawer + 5 thin clips, plus four 65 mm Gridfinity bins with gold tops",
+            "time": "7h 9m 47s",
+            "total": "284.59 g",
             "filaments": [
               {
-                "name": "PLA",
-                "grams": "39.87 g"
+                "name": "T2 White PLA",
+                "grams": "269.86 g"
+              },
+              {
+                "name": "T3 Gold PLA",
+                "grams": "14.73 g"
               }
             ]
           },
           {
-            "name": "Plate 6 - Front drawer #2 + 5 clips (U1 backlog #1)",
-            "parts": "Front drawer + 5 thin clips",
-            "time": "2h 56m"
-          },
-          {
-            "name": "Plate 7 - Back drawer #2 (U1 backlog #2)",
-            "parts": "Back drawer",
-            "time": "2h 56m"
+            "name": "Plate 5 + Plate 7 back drawer #2 (printing on P1P, red)",
+            "parts": "4x 100 mm posts + back drawer",
+            "time": "4h 21m 17s",
+            "total": "163.23 g",
+            "filaments": [
+              {
+                "name": "Red PLA",
+                "grams": "163.23 g"
+              }
+            ]
           }
         ],
-        "note": "30 of 42 parts printed (7 of 11 plate runs). Plate 1 front base #2 finished on the P1P at 4:08 PM ET Dec 29, on a combined plate with two 6-inch GridShelf Y legs (3h 42m 5s, 129.36 g). Remaining 4 runs, about 9h 12m: P1P Plate 4 #2 and Plate 5; U1 Plate 6 #2 + 5 clips and Plate 7 #2."
+        "note": "37 of 42 parts printed, 5 printing. Combined P1P job (Plate 5 posts + Plate 7 back drawer #2) started 12:18 PM ET Dec 30, 2026, ETA about 4:40 PM ET."
       }
     },
     {
