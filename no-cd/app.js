@@ -1,6 +1,29 @@
 "use strict";
-/* NO-CD v1 — urge/did journal. Data: localStorage no-cd-v1. */
+/* NO-CD v2 — urge/did journal, growing sad/happy faces + feeling tags. Data: localStorage no-cd-v1. */
 var STORAGE_KEY = "no-cd-v1";
+var DEFAULT_FEELINGS = ["Anxious", "Hungry"];
+function normalizeTag(s) { return String(s == null ? "" : s).replace(/\s+/g, " ").trim().slice(0, 24).trim(); }
+function cleanTags(tags) {
+  var seen = {}, out = [];
+  (Array.isArray(tags) ? tags : []).forEach(function (t) {
+    var tag = normalizeTag(t), k = tag.toLowerCase();
+    if (tag && !seen[k]) { seen[k] = 1; out.push(tag); }
+  });
+  return out;
+}
+function todayTags(entries, now) {
+  var today = dayKey(now || Date.now()), seen = {}, out = [];
+  (entries || []).filter(function (e) { return dayKey(e.ts) === today; })
+    .sort(function (a, b) { return b.ts - a.ts; })
+    .forEach(function (e) { cleanTags(e.tags).forEach(function (tag) {
+      var k = tag.toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(tag); }
+    }); });
+  return out;
+}
+function faceScales(v) {
+  var x = Math.max(0, Math.min(100, Number(v == null ? 50 : v))) / 100;
+  return { sad: 0.7 + (1 - x) * 0.75, happy: 0.7 + x * 0.75 };
+}
 var COLORS = ["#14705f", "#b34a2e", "#3d5a99", "#b07d10", "#7a4a8c", "#4a7a2e", "#a03a5c", "#555f6e"];
 
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
@@ -21,7 +44,7 @@ function sanitize(raw) {
     return { id: String(e.id), behaviorId: String(e.behaviorId || s.behaviors[0].id),
       kind: e.kind === "did" ? "did" : "wanted", ts: Number(e.ts),
       feeling: (e.feeling == null ? null : Math.max(0, Math.min(100, Number(e.feeling)))),
-      note: String(e.note || "") };
+      note: String(e.note || ""), tags: cleanTags(e.tags) };
   }) : [];
   s.selectedBehaviorId = s.behaviors.some(function (b) { return b.id === raw.selectedBehaviorId && !b.archived; })
     ? raw.selectedBehaviorId : (s.behaviors.filter(function (b) { return !b.archived; })[0] || s.behaviors[0]).id;
@@ -51,7 +74,7 @@ function countsFor(entries, behaviorId, now) {
   return c;
 }
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { sanitize: sanitize, defaultState: defaultState, frequencyData: frequencyData, countsFor: countsFor, dayKey: dayKey, STORAGE_KEY: STORAGE_KEY };
+  module.exports = { sanitize: sanitize, defaultState: defaultState, frequencyData: frequencyData, countsFor: countsFor, dayKey: dayKey, STORAGE_KEY: STORAGE_KEY, normalizeTag: normalizeTag, cleanTags: cleanTags, todayTags: todayTags, faceScales: faceScales, DEFAULT_FEELINGS: DEFAULT_FEELINGS };
 }
 if (typeof document === "undefined") { /* node smoke test */ }
 else (function () {
@@ -81,7 +104,7 @@ else (function () {
   }
 
   function logInstance(kind, btn) {
-    var entry = { id: uid(), behaviorId: state.selectedBehaviorId, kind: kind, ts: Date.now(), feeling: 50, note: "" };
+    var entry = { id: uid(), behaviorId: state.selectedBehaviorId, kind: kind, ts: Date.now(), feeling: 50, note: "", tags: [] };
     state.entries.push(entry); save();
     if (btn) { btn.classList.remove("pulse"); void btn.offsetWidth; btn.classList.add("pulse"); }
     quickId = entry.id; editingId = null;
@@ -103,24 +126,78 @@ else (function () {
     save(); renderAll(); toast("Restored");
   }
 
+  function faceSVG(kind) {
+    var mouth = kind === "sad" ? "M8 16.5Q12 13 16 16.5" : "M8 13.5Q12 17.5 16 13.5";
+    var fill = kind === "sad" ? "#e8eef8" : "#fdf0d2";
+    return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="' + fill + '" stroke="currentColor" stroke-width="1.8"/>' +
+      '<circle cx="8.6" cy="10" r="1.15" fill="currentColor"/><circle cx="15.4" cy="10" r="1.15" fill="currentColor"/>' +
+      '<path d="' + mouth + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  }
+  function quickTagsFor(entry) {
+    var seen = {}, out = [];
+    todayTags(state.entries).concat(DEFAULT_FEELINGS).concat(cleanTags(entry.tags)).forEach(function (tag) {
+      var k = tag.toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(tag); }
+    });
+    return out;
+  }
   function detailHTML(entry, prefix) {
+    var v = entry.feeling == null ? 50 : entry.feeling, sc = faceScales(v);
+    var mine = {}; cleanTags(entry.tags).forEach(function (t) { mine[t.toLowerCase()] = 1; });
+    var tagRow = '<div class="feel-tags" aria-label="Feelings"><span class="feel-tags-label">Feelings</span>' +
+      quickTagsFor(entry).map(function (tag) {
+        return '<button type="button" class="feel-tag" data-feel-tag="' + esc(tag) + '" data-prefix="' + prefix +
+          '" aria-pressed="' + !!mine[tag.toLowerCase()] + '">' + esc(tag) + "</button>";
+      }).join("") +
+      '<button type="button" class="feel-tag add-feel-tag" id="' + prefix + 'AddFeelBtn" aria-label="Add a feeling">+</button></div>' +
+      '<form class="add-feel" id="' + prefix + 'AddFeel" hidden>' +
+      '<input type="text" id="' + prefix + 'NewFeel" placeholder="New feeling — anxious, hungry…" maxlength="24" autocomplete="off" aria-label="New feeling" />' +
+      '<button type="submit" class="small-btn primary">Add</button></form>';
     return '<div class="detail-head"><strong>' + (entry.kind === "wanted" ? "Wanted to" : "Did it") + " · " +
       esc(behavior(entry.behaviorId).name) + " · " + fmtTime(entry.ts) + '</strong>' +
-      '<button type="button" class="small-btn" data-close-detail="' + prefix + '">Done</button></div>' +
-      '<div class="feel-row"><span class="end sad">Sad</span>' +
-      '<input type="range" min="0" max="100" step="1" value="' + (entry.feeling == null ? 50 : entry.feeling) + '" id="' + prefix + 'Feel" aria-label="Feelings, sad to happy" />' +
-      '<span class="end happy">Happy</span></div>' +
+      '<button type="button" class="small-btn" data-close-detail="' + prefix + '">Done</button></div>' + tagRow +
+      '<div class="feel-row"><span class="end sad"><span class="face" id="' + prefix + 'SadFace" style="transform:scale(' + sc.sad.toFixed(2) + ')">' + faceSVG("sad") + "</span>Sad</span>" +
+      '<input type="range" min="0" max="100" step="1" value="' + v + '" id="' + prefix + 'Feel" aria-label="Feelings, sad to happy" />' +
+      '<span class="end happy"><span class="face" id="' + prefix + 'HappyFace" style="transform:scale(' + sc.happy.toFixed(2) + ')">' + faceSVG("happy") + "</span>Happy</span></div>" +
       '<div class="feel-value" id="' + prefix + 'FeelLabel">' + feelingLabel(entry.feeling == null ? 50 : entry.feeling) + " · " + (entry.feeling == null ? 50 : entry.feeling) + "</div>" +
       '<textarea id="' + prefix + 'Note" placeholder="Notes — what was happening, where, what helped…">' + esc(entry.note) + "</textarea>" +
       '<div class="detail-actions"><button type="button" class="small-btn" data-delete="' + entry.id + '">Delete</button></div>';
   }
   function wireDetail(entry, prefix) {
     var feel = $(prefix + "Feel"), note = $(prefix + "Note");
+    function paintFaces() {
+      var sc = faceScales(entry.feeling == null ? 50 : entry.feeling);
+      var sad = $(prefix + "SadFace"), happy = $(prefix + "HappyFace");
+      if (sad) sad.style.transform = "scale(" + sc.sad.toFixed(2) + ")";
+      if (happy) happy.style.transform = "scale(" + sc.happy.toFixed(2) + ")";
+    }
     if (feel) feel.addEventListener("input", function () {
-      entry.feeling = Number(feel.value); save();
+      entry.feeling = Number(feel.value); save(); paintFaces();
       $(prefix + "FeelLabel").textContent = feelingLabel(entry.feeling) + " · " + entry.feeling;
     });
     if (note) note.addEventListener("input", function () { entry.note = note.value; save(); });
+    document.querySelectorAll('[data-feel-tag][data-prefix="' + prefix + '"]').forEach(function (btn) {
+      btn.onclick = function () {
+        var tag = btn.dataset.feelTag, tags = cleanTags(entry.tags);
+        var i = tags.findIndex(function (t) { return t.toLowerCase() === tag.toLowerCase(); });
+        if (i >= 0) tags.splice(i, 1); else tags.push(tag);
+        entry.tags = tags; save();
+        btn.setAttribute("aria-pressed", i < 0);
+      };
+    });
+    var addBtn = $(prefix + "AddFeelBtn"), addForm = $(prefix + "AddFeel"), newFeel = $(prefix + "NewFeel");
+    if (addBtn && addForm) addBtn.onclick = function () {
+      addForm.hidden = !addForm.hidden;
+      if (!addForm.hidden && newFeel) newFeel.focus({ preventScroll: true });
+    };
+    if (addForm) addForm.onsubmit = function (ev) {
+      ev.preventDefault();
+      var tag = normalizeTag(newFeel && newFeel.value);
+      if (!tag) return;
+      entry.tags = cleanTags(cleanTags(entry.tags).concat([tag])); save();
+      renderAll(); /* new feeling now in today's quick-tap row, selected */
+      var n = $(prefix + "Note"); if (n) n.focus({ preventScroll: true });
+      toast("Feeling added · " + tag);
+    };
   }
 
   function entryHTML(e) {
@@ -128,7 +205,8 @@ else (function () {
     return '<button type="button" class="entry" data-entry="' + e.id + '">' +
       '<span class="kind ' + e.kind + '">' + (e.kind === "wanted" ? "WANTED" : "DID IT") + "</span>" +
       '<span><span class="meta"><span style="color:' + b.color + '">■</span> ' + esc(b.name) + " · " + fmtTime(e.ts) + "</span>" +
-      (e.note ? '<div class="note">' + esc(e.note) + "</div>" : "") + "</span>" +
+      (e.note ? '<div class="note">' + esc(e.note) + "</div>" : "") +
+      (cleanTags(e.tags).length ? '<span class="entry-tags">' + cleanTags(e.tags).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</span>" : "") + "</span>" +
       '<span class="feel">' + (e.feeling == null ? "" : feelingLabel(e.feeling) + " " + e.feeling) + "</span></button>";
   }
 

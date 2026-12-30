@@ -34,8 +34,19 @@ h1{font-size:24px;margin:0;letter-spacing:.5px}
 #quickDetail{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 .detail-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .detail-head strong{font-size:14px}
-.feel-row{display:flex;align-items:center;gap:8px}
-.feel-row .end{font-size:12px;font-weight:700;flex:0 0 auto}
+.feel-tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:2px 0 6px}
+.feel-tags-label{font-size:12px;font-weight:700;color:var(--muted)}
+.feel-tag{border:2px solid var(--line);background:#fff;border-radius:6px;padding:6px 9px;font:700 13px system-ui;cursor:pointer;color:var(--ink)}
+.feel-tag[aria-pressed="true"]{border-color:var(--teal);background:var(--teal-bg);color:var(--teal)}
+.add-feel-tag{width:34px;padding:6px 0;font-size:16px;line-height:1}
+.add-feel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;margin-bottom:6px}
+.add-feel[hidden]{display:none}
+.add-feel input{padding:8px}
+.feel-row{display:flex;align-items:center;gap:6px}
+.feel-row .end{font-size:12px;font-weight:700;flex:0 0 44px;width:44px;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.1}
+.feel-row .face{width:34px;height:34px;display:grid;place-items:center;transition:transform .12s ease;transform-origin:center}
+.feel-row .face svg{width:30px;height:30px;display:block}
+@media (prefers-reduced-motion:reduce){.feel-row .face{transition:none}}
 .feel-row .end.sad{color:#3d5a99}.feel-row .end.happy{color:#b07d10}
 .feel-row input[type=range]{flex:1;min-width:0;height:36px;accent-color:var(--teal)}
 .feel-value{font-size:12px;color:var(--muted);text-align:center;margin:-2px 0 6px}
@@ -58,6 +69,8 @@ textarea{min-height:56px;resize:vertical}
 .entry .meta{font-size:12px;color:var(--muted)}
 .entry .note{font-size:14px;white-space:pre-wrap;word-break:break-word}
 .entry .feel{font-size:12px;font-weight:700;white-space:nowrap}
+.entry-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.entry-tags span{font-size:11px;font-weight:700;background:#f0e8d5;border-radius:4px;padding:2px 6px}
 .day-head{font-weight:800;font-size:13px;margin:12px 0 6px;display:flex;justify-content:space-between}
 .day-head:first-child{margin-top:0}
 .empty{color:var(--muted);font-size:14px;padding:10px 2px}

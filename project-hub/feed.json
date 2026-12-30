@@ -2,6 +2,31 @@
  "updated": "2026-12-30",
  "entries": [
   {
+   "date": "2026-12-30",
+   "title": "Honeymoon Directory v18: Portugal housing booked, booking options removed",
+   "project": "honeymoon-directory",
+   "tags": [
+    "app",
+    "honeymoon-directory"
+   ],
+   "status": "v18",
+   "summary": "Portugal housing booked: Apr 18\u201319 Lisboa Prata Boutique Hotel, Apr 19\u201320 Pal\u00e1cio de Sintra Boutique House, Apr 20\u201323 Central Historic Flat | Stunning River Views. All other stay/booking options, prices and Expedia/Airbnb links removed \u2014 105 cards (102 places, 121 reels, 3 booked stays with dates, check-in/out and address).",
+   "link": "https://mathoose.github.io/cursor-apps/honeymoon-directory/",
+   "icon": "honeymoon-directory/app-icon.svg"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "NO-CD v2: growing sad/happy faces + feeling tags",
+   "project": "no-cd",
+   "tags": [
+    "app",
+    "no-cd"
+   ],
+   "status": "v2",
+   "summary": "Sad/happy SVG faces beside the feelings slider grow as it moves to their side; feeling tag row above the slider with + to add (Anxious/Hungry starters), feelings added today become quick-tap tags, tags save on the entry and round-trip export/import.",
+   "link": "https://mathoose.github.io/cursor-apps/no-cd/"
+  },
+  {
    "date": "2026-12-29",
    "title": "Honeymoon Directory v17: Dec 29 sync, prices rechecked, collection unchanged",
    "project": "honeymoon-directory",

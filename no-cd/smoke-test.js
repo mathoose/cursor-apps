@@ -9,8 +9,8 @@ function check(n, ok) { console.log((ok ? "PASS " : "FAIL ") + n); if (!ok) fail
 // boot / chrome
 check("boot fallback + reload", html.includes("bootFallback") && html.includes("Reload"));
 check("back-to-main + shell + backup", html.includes("data-apps-home") && html.includes("../apps-shell.js") && html.includes("../apps-backup.js"));
-check("version footer same row host for Export bubble", html.includes("app-version-footer") && html.includes("NO-CD v1"));
-check("cache-bust v1", html.includes("app.js?v=1") && html.includes("styles.css?v=1"));
+check("version footer same row host for Export bubble", html.includes("app-version-footer") && html.includes("NO-CD v2"));
+check("cache-bust v2", html.includes("app.js?v=2") && html.includes("styles.css?v=2"));
 check("tabs Log/Journal/Frequency", ["log", "journal", "frequency"].every(v => html.includes('data-view="' + v + '"')));
 check("big Wanted/Did buttons", html.includes('id="logWanted"') && html.includes('id="logDid"') && html.includes("Wanted to") && html.includes("Did it"));
 check("no emoji icons in html", !/[\u{1F300}-\u{1FAFF}]/u.test(html));
@@ -53,6 +53,22 @@ check("frequency tap day -> journal", src.includes('class="day-bar"') && src.inc
 check("behaviors add/rename/archive/color", src.includes("addBehaviorForm") && src.includes("data-rename") && src.includes("data-archive") && src.includes("data-color"));
 check("export/import wired", src.includes("no-cd-export.json") && src.includes("importFile"));
 check("storage key versioned", app.STORAGE_KEY === "no-cd-v1");
+// v2 faces + feeling tags
+check("faces grow toward their side", app.faceScales(0).sad > app.faceScales(0).happy && app.faceScales(100).happy > app.faceScales(100).sad && Math.abs(app.faceScales(50).sad - app.faceScales(50).happy) < 0.001);
+check("face svg + scale wiring, no emoji", src.includes("faceSVG") && src.includes("SadFace") && src.includes("HappyFace") && src.includes("paintFaces") && css.includes(".feel-row .face"));
+check("tag row above slider with + add", src.indexOf("feel-tags") > -1 && src.indexOf("feel-tags") < src.indexOf("feel-row") && src.includes("AddFeelBtn") && src.includes("New feeling"));
+check("tags clean/dedupe/cap", JSON.stringify(app.cleanTags([" Anxious ", "anxious", "hungry", "", "  "])) === JSON.stringify(["Anxious", "hungry"]));
+check("today feelings become quick tags, old days do not", (() => { const t = app.todayTags([
+  { ts: nowMs - 1000, tags: ["Tired"] }, { ts: nowMs - 2000, tags: ["Anxious", "tired"] },
+  { ts: nowMs - 86400000, tags: ["YesterdayOnly"] }], nowMs);
+  return JSON.stringify(t) === JSON.stringify(["Tired", "Anxious"]); })());
+check("tags round-trip export/import + legacy entries get []", (() => { const s = app.sanitize({ behaviors: s0.behaviors, entries: [
+  { id: "t1", behaviorId: bid, kind: "wanted", ts: nowMs, feeling: 40, note: "", tags: ["Anxious", "Hungry"] },
+  { id: "t2", behaviorId: bid, kind: "did", ts: nowMs, feeling: 40, note: "" }] });
+  const r = app.sanitize(JSON.parse(JSON.stringify(s)));
+  return JSON.stringify(r.entries[0].tags) === JSON.stringify(["Anxious", "Hungry"]) && JSON.stringify(r.entries[1].tags) === "[]"; })());
+check("default quick feelings anxious/hungry", JSON.stringify(app.DEFAULT_FEELINGS) === JSON.stringify(["Anxious", "Hungry"]));
+check("entry rows show tags", src.includes("entry-tags") && css.includes(".entry-tags"));
 
 if (fails) { console.error(fails + " failed"); process.exit(1); }
 console.log("All smoke tests passed");
