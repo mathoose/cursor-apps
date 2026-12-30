@@ -1,12 +1,12 @@
 {
-  "checked": "2026-12-28T21:07:00-05:00",
+  "checked": "2026-12-29T21:08:00-05:00",
   "weeklyLimit": {
-    "usedPct": 46.8,
+    "usedPct": 64.9,
     "resetsAt": "2027-01-01T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 22–Dec 29)",
-  "routineSharePct": 12,
-  "chatSharePct": 90,
+  "period": "last 7 days (Dec 23–Dec 30)",
+  "routineSharePct": 9,
+  "chatSharePct": 91,
   "routines": [
     {
       "name": "Daily Acme grocery price snapshot",
@@ -22,8 +22,8 @@
       "bot": "Deal Finder",
       "runsPerWeek": 35,
       "status": "active",
-      "sharePct": 1,
-      "shareLabel": "1%",
+      "sharePct": null,
+      "shareLabel": "<1%",
       "what": "Records Quest bar prices several times a day"
     },
     {
@@ -49,8 +49,8 @@
       "bot": "Chief of Staff",
       "runsPerWeek": null,
       "status": "active",
-      "sharePct": 3,
-      "shareLabel": "3%",
+      "sharePct": 2,
+      "shareLabel": "2%",
       "what": "When a printer finishes, marks it done on the hub and stages the next backlog print"
     },
     {
@@ -142,51 +142,72 @@
       "sharePct": 5,
       "shareLabel": "5%",
       "what": "Batches pending 3D printing hub updates into one PR three times a day (12 PM, 5 PM and 10 PM ET)"
+    },
+    {
+      "name": "Printer free: ping next job",
+      "bot": "Printer Queue",
+      "runsPerWeek": 357,
+      "status": "active",
+      "sharePct": 1,
+      "shareLabel": "1%",
+      "what": "Checks every 20 minutes from 7 AM to midnight ET whether a printer finished, then suggests the next job and logs the finish in Live Printers"
     }
   ],
   "chatByBot": [
     {
       "bot": "Grid Modeler",
-      "shareLabel": "19%"
+      "shareLabel": "18%"
     },
     {
       "bot": "Chief of Staff",
-      "shareLabel": "17%"
+      "shareLabel": "18%"
     },
     {
       "bot": "Process Optimizer",
-      "shareLabel": "14%"
+      "shareLabel": "11%"
     },
     {
       "bot": "Modeler #1",
-      "shareLabel": "9%"
-    },
-    {
-      "bot": "Printer Control",
       "shareLabel": "8%"
-    },
-    {
-      "bot": "3d researcher",
-      "shareLabel": "7%"
     },
     {
       "bot": "Philly Shelves / Houses",
       "shareLabel": "7%"
     },
     {
+      "bot": "Printer Control",
+      "shareLabel": "6%"
+    },
+    {
+      "bot": "3d researcher",
+      "shareLabel": "6%"
+    },
+    {
       "bot": "Finished Optimizer",
+      "shareLabel": "5%"
+    },
+    {
+      "bot": "Modeler #3",
       "shareLabel": "3%"
+    },
+    {
+      "bot": "Modeler #2",
+      "shareLabel": "2%"
     },
     {
       "bot": "Recap Bot - Daily",
       "shareLabel": "2%"
     },
     {
-      "bot": "Modeler #3",
+      "bot": "Modeler #4",
       "shareLabel": "2%"
     },
     {
-      "bot": "Modeler #2",
+      "bot": "Status Bot",
+      "shareLabel": "1%"
+    },
+    {
+      "bot": "Printer Queue",
       "shareLabel": "1%"
     },
     {
