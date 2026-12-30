@@ -23,6 +23,313 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
     {
+      "id": "gridshelf-record-divider-v2",
+      "title": "GridShelf Record Divider v2",
+      "blurb": "Original GridShelf record divider v2: one lattice wall printed flat, 220.0 x 172.7 x 14.1 mm as laid out, with an 11-cell 220 mm base tapering to a 200 mm top and 160 mm height, six pegs, and a fine diamond lattice. Peg fit is 14.10 mm across the crush ribs for the 13.95 mm socket. Four first-layer corner ears. Bambu Lab P1P: 1h 44m 19s, 54.98 g PLA, 51 layers. Mattheus approved it at 9:07 PM ET Dec 29, 2026, and it started on the P1P at 9:11 PM ET. Still printing at about 66% around 10:20 PM ET, about 35 minutes left. Print the one-wall plate twice for a pair.",
+      "added": "2026-12-29T22:20:00-05:00",
+      "updated": "2026-12-29T22:20:00-05:00",
+      "thumb": "box",
+      "image": "prints/gridshelf-record-divider-v2/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1Up9PprhmGV7ftRksFrhZG48hYqF1X04E"
+      },
+      "files": [
+        {
+          "label": "Record divider wall v2 (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-record-divider-v2/record_divider_wall.stl"
+        },
+        {
+          "label": "Record divider wall v2 with corner ears (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-record-divider-v2/record_divider_wall_with_ears.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1Up9PprhmGV7ftRksFrhZG48hYqF1X04E"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridshelf-record-divider-v2/sliced-iso.jpg",
+          "alt": "Sliced P1P preview of one GridShelf record divider v2 wall with corner ears",
+          "caption": "P1P sliced preview, one wall (1h 44m 19s, 54.98 g)",
+          "w": 1600,
+          "h": 1287
+        },
+        {
+          "src": "prints/gridshelf-record-divider-v2/cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the GridShelf record divider v2 wall",
+          "caption": "CAD isometric",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridshelf-record-divider-v2/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD sheet and cutaway of the record divider v2",
+          "caption": "Three-angle CAD and cutaway",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/gridshelf-record-divider-v2/cad-blueprint.jpg",
+          "alt": "2D dimensioned blueprint of the record divider v2",
+          "caption": "Dimensioned 2D blueprint",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/gridshelf-record-divider-v2/records-in-deck.jpg",
+          "alt": "Record divider walls standing in a V4 GridShelf deck with records",
+          "caption": "Records between divider walls",
+          "w": 1600,
+          "h": 1004
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "supports": "None; four first-layer corner ears",
+        "plates": [
+          {
+            "name": "One record divider wall v2 (printing)",
+            "parts": "One wall, printed flat; print twice for a pair",
+            "time": "1h 44m 19s",
+            "total": "54.98 g"
+          }
+        ],
+        "totalTime": "1h 44m 19s",
+        "totalWeight": "54.98 g",
+        "note": "Started on the P1P at 9:11 PM ET Dec 29, 2026. Still printing at about 66% around 10:20 PM ET."
+      }
+    },
+    {
+      "id": "topshelf-grid",
+      "title": "Top Shelf GridShelf V4 Thin Decks",
+      "blurb": "Original V4 brickwork thin top shelf: two 6.0 mm decks that assemble to 11 x 17 cells on a 20 mm grid, 220 x 340 mm, sized to fit inside a 9 x 14 inch space. Plate A is the 11x8 deck (220 x 160 mm) and plate B is the 11x9 deck (220 x 180 mm). Both printed on the Bambu Lab P1P. Plate A started at 10:43 AM ET and finished at 11:55 AM ET Dec 29, 2026: 1h 13m 6s, 41.72 g. Plate B, perforation trial 4, started at 7:11 PM ET and finished at 8:36 PM ET the same day: 1h 22m 20s, 47.09 g. A later 12.7 mm stacking revision was sliced and uploaded to the P1P and has not started.",
+      "added": "2026-12-29T22:20:00-05:00",
+      "updated": "2026-12-29T22:20:00-05:00",
+      "thumb": "box",
+      "image": "prints/topshelf-grid/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1QS6OZagNcYpufr5zDrJttXmyuzLhUjUU"
+      },
+      "files": [
+        {
+          "label": "Top shelf plate A 11x8 thin 6 mm (STL)",
+          "kind": "stl",
+          "href": "prints/topshelf-grid/topshelf_plate_A_11x8_thin_6mm.stl"
+        },
+        {
+          "label": "Top shelf plate B 11x9 thin 6 mm (STL)",
+          "kind": "stl",
+          "href": "prints/topshelf-grid/topshelf_plate_B_11x9_thin_6mm.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1QS6OZagNcYpufr5zDrJttXmyuzLhUjUU"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/topshelf-grid/assembled-cad.jpg",
+          "alt": "Assembled V4 brickwork thin top shelf, plates A and B, with corner legs and Y legs",
+          "caption": "Assembled top shelf, 220 x 340 mm",
+          "w": 1600,
+          "h": 1125
+        },
+        {
+          "src": "prints/topshelf-grid/plate-a-cad-iso.jpg",
+          "alt": "CAD isometric of top shelf plate A, 11x8 thin deck",
+          "caption": "Plate A CAD isometric",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/topshelf-grid/plate-a-cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD and cutaway of top shelf plate A",
+          "caption": "Plate A three-angle CAD and cutaway",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/topshelf-grid/plate-a-cad-blueprint.jpg",
+          "alt": "2D blueprint of top shelf plate A",
+          "caption": "Plate A blueprint",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/topshelf-grid/plate-b-cad-iso.jpg",
+          "alt": "CAD isometric of top shelf plate B, 11x9 thin deck",
+          "caption": "Plate B CAD isometric",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/topshelf-grid/plate-b-cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD and cutaway of top shelf plate B",
+          "caption": "Plate B three-angle CAD and cutaway",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/topshelf-grid/plate-b-cad-blueprint.jpg",
+          "alt": "2D blueprint of top shelf plate B",
+          "caption": "Plate B blueprint",
+          "w": 1600,
+          "h": 1051
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.28 mm",
+        "material": "PLA",
+        "walls": "1 wall",
+        "infill": "0%",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Plate A · 11x8 thin deck (printed)",
+            "parts": "One 220 x 160 mm, 6 mm deck",
+            "time": "1h 13m 6s",
+            "total": "41.72 g"
+          },
+          {
+            "name": "Plate B · 11x9 thin deck, perforation trial 4 (printed)",
+            "parts": "One 220 x 180 mm, 6 mm deck",
+            "time": "1h 22m 20s",
+            "total": "47.09 g"
+          }
+        ],
+        "totalTime": "2h 35m 26s",
+        "totalWeight": "88.81 g",
+        "note": "Plate A finished at 11:55 AM ET Dec 29, 2026. Plate B finished at 8:36 PM ET Dec 29, 2026. Stacking 12.7 mm revision uploaded, not started."
+      }
+    },
+    {
+      "id": "gridfinity-trays-4x1-65mm-white-red",
+      "title": "Gridfinity 4x1 65 mm Trays White + Red (U1)",
+      "blurb": "Three original 4x1 Gridfinity bins, each 167.5 x 41.5 x 65 mm: one open, one with two 2x1 bays, and one with four 1x1 bays. Stacking lips and hollow floors. T2 White bodies with a T0 Red accent on the top 4.6 mm (from Z 60.6 mm). The earlier full-brim upload was canceled. Perforated-brim trial 5 uses 3 walls, a 3 mm ring brim with 0.55 mm gap and 2.0 mm tooth spacing, and no mouse ears. Snapmaker U1 at 0.20 mm, 8% lightning infill, 325 layers: 3h 51m 17s, 151.75 g. Started on the U1 at 7:25 PM ET Dec 29, 2026 after Mattheus said the bed was clear; still printing at about 78% around 10:20 PM ET.",
+      "added": "2026-12-29T12:45:00-05:00",
+      "updated": "2026-12-29T22:20:00-05:00",
+      "thumb": "box",
+      "image": "prints/gridfinity-trays-4x1-65mm-white-red/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/18POJcUwAYyHMzGnYefw-GC4gxdY_6lpb"
+      },
+      "files": [
+        {
+          "label": "4x1 65 mm open bin (STL)",
+          "kind": "stl",
+          "href": "prints/gridfinity-trays-4x1-65mm-white-red/bin1_open.stl"
+        },
+        {
+          "label": "4x1 65 mm bin, two 2x1 bays (STL)",
+          "kind": "stl",
+          "href": "prints/gridfinity-trays-4x1-65mm-white-red/bin2_two_2x1.stl"
+        },
+        {
+          "label": "4x1 65 mm bin, four 1x1 bays (STL)",
+          "kind": "stl",
+          "href": "prints/gridfinity-trays-4x1-65mm-white-red/bin3_four_1x1.stl"
+        },
+        {
+          "label": "White + red U1 project with full brim on Drive (3MF)",
+          "kind": "3mf",
+          "href": "https://drive.google.com/drive/folders/18POJcUwAYyHMzGnYefw-GC4gxdY_6lpb"
+        },
+        {
+          "label": "Trial 5 perforated brim, 3 walls, U1 project on Drive (3MF)",
+          "kind": "3mf",
+          "href": "https://drive.google.com/file/d/1117MprZharakJZoz5O34TF1ES4t52xE6/view"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/18POJcUwAYyHMzGnYefw-GC4gxdY_6lpb"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridfinity-trays-4x1-65mm-white-red/trial5-preview.jpg",
+          "alt": "U1 trial 5 preview of three white and red 4x1 65 mm bins with a perforated ring brim",
+          "caption": "Perforated brim trial 5, started 7:25 PM ET Dec 29",
+          "w": 1600,
+          "h": 978
+        },
+        {
+          "src": "prints/gridfinity-trays-4x1-65mm-white-red/sliced-iso.jpg",
+          "alt": "Sliced U1 preview of a 4x1 65 mm tray with white body and red top accent",
+          "caption": "U1 sliced preview, red top accent",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/gridfinity-trays-4x1-65mm-white-red/cad-iso.jpg",
+          "alt": "Annotated CAD isometric of the 4x1 65 mm bin with four 1x1 bays",
+          "caption": "CAD isometric (four 1x1 bays)",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridfinity-trays-4x1-65mm-white-red/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD sheet and cutaway of the 4x1 65 mm bin",
+          "caption": "Three-angle CAD and cutaway",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/gridfinity-trays-4x1-65mm-white-red/cad-blueprint.jpg",
+          "alt": "2D dimensioned blueprint of the 4x1 65 mm bin",
+          "caption": "Dimensioned 2D blueprint",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/gridfinity-trays-4x1-65mm-white-red/sliced-layer50.jpg",
+          "alt": "Mid-height layer toolpaths of the 4x1 trays plate",
+          "caption": "50% layer toolpath check",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "3 walls",
+        "infill": "8% lightning",
+        "supports": "None; perforated ring brim trial 5 (0.55 mm gap, 2.0 mm tooth spacing)",
+        "plates": [
+          {
+            "name": "Three 4x1 65 mm trays, perforated brim trial 5 (printing)",
+            "parts": "Open, two 2x1 bays, four 1x1 bays",
+            "time": "3h 51m 17s",
+            "total": "151.75 g",
+            "filaments": [
+              {
+                "name": "T2 White PLA",
+                "grams": "138.69 g"
+              },
+              {
+                "name": "T0 Red PLA",
+                "grams": "13.07 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "3h 51m 17s",
+        "totalWeight": "151.75 g",
+        "note": "Started on the U1 at 7:25 PM ET Dec 29, 2026. Still printing at about 78%, about 51 minutes left, at 10:20 PM ET. Brim result pending."
+      }
+    },    {
       "id": "gridshelf-legs-6in",
       "title": "GridShelf 20 mm Four 6-inch Legs",
       "blurb": "Original set of four Warren-truss base legs built from the printed GridShelf Spice Rack v4 leg: 152.4 mm (6 in) from foot to shelf underside plus a 6 mm top peg (158.4 mm overall), 14.10 mm across the crush ribs for the 13.95 mm GridShelf socket. Printed flat with no supports and 8 wrap-around perforated breakaway pads (0.50 mm gap, 232 tapered 0.20 mm teeth). 0.20 mm layers, 4 walls, 20% gyroid. Snapmaker U1 T1 Black: 3h 30m 35s, 129.21 g; started 10:06 AM ET Dec 29, 2026 and finished at 3:07 PM ET the same day. The same plate sent to the Bambu Lab P1P started at 10:16 AM ET and ended as failed at 10:25 AM ET.",
@@ -124,112 +431,6 @@
         "totalTime": "3h 30m 35s",
         "totalWeight": "129.21 g",
         "note": "U1 job started 10:06 AM ET Dec 29, 2026 and finished at 3:07 PM ET. It had been paused at 54% (layer 50/90) at 12:22 PM ET. P1P attempt started 10:16 AM ET and ended failed at 10:25 AM ET."
-      }
-    },
-    {
-      "id": "gridfinity-trays-4x1-65mm-white-red",
-      "title": "Gridfinity 4x1 65 mm Trays White + Red (U1)",
-      "blurb": "Three original 4x1 Gridfinity bins, each 167.5 x 41.5 x 65 mm: one open, one with two 2x1 bays, and one with four 1x1 bays. Stacking lips and hollow floors. T2 White bodies with a T0 Red accent on the top 4.6 mm (from Z 60.6 mm). Resliced per Mattheus with a full 3 mm white brim at 0.22 mm brim distance and no mouse ears. Snapmaker U1 at 0.20 mm, 2 walls, 8% lightning infill, 325 layers: 3h 45m 43s, 150.19 g. Uploaded to the U1 Dec 29, 2026; not started.",
-      "added": "2026-12-29T12:45:00-05:00",
-      "updated": "2026-12-29T12:45:00-05:00",
-      "thumb": "box",
-      "image": "prints/gridfinity-trays-4x1-65mm-white-red/thumb.jpg",
-      "imageFit": "contain",
-      "links": {
-        "drive": "https://drive.google.com/drive/folders/18POJcUwAYyHMzGnYefw-GC4gxdY_6lpb"
-      },
-      "files": [
-        {
-          "label": "4x1 65 mm open bin (STL)",
-          "kind": "stl",
-          "href": "prints/gridfinity-trays-4x1-65mm-white-red/bin1_open.stl"
-        },
-        {
-          "label": "4x1 65 mm bin, two 2x1 bays (STL)",
-          "kind": "stl",
-          "href": "prints/gridfinity-trays-4x1-65mm-white-red/bin2_two_2x1.stl"
-        },
-        {
-          "label": "4x1 65 mm bin, four 1x1 bays (STL)",
-          "kind": "stl",
-          "href": "prints/gridfinity-trays-4x1-65mm-white-red/bin3_four_1x1.stl"
-        },
-        {
-          "label": "White + red U1 project with full brim on Drive (3MF)",
-          "kind": "3mf",
-          "href": "https://drive.google.com/drive/folders/18POJcUwAYyHMzGnYefw-GC4gxdY_6lpb"
-        },
-        {
-          "label": "Drive Folder (Absolutely Print Next)",
-          "kind": "folder",
-          "href": "https://drive.google.com/drive/folders/18POJcUwAYyHMzGnYefw-GC4gxdY_6lpb"
-        }
-      ],
-      "gallery": [
-        {
-          "src": "prints/gridfinity-trays-4x1-65mm-white-red/sliced-iso.jpg",
-          "alt": "Sliced U1 preview of a 4x1 65 mm tray with white body and red top accent",
-          "caption": "U1 sliced preview, red top accent",
-          "w": 1600,
-          "h": 992
-        },
-        {
-          "src": "prints/gridfinity-trays-4x1-65mm-white-red/cad-iso.jpg",
-          "alt": "Annotated CAD isometric of the 4x1 65 mm bin with four 1x1 bays",
-          "caption": "CAD isometric (four 1x1 bays)",
-          "w": 1600,
-          "h": 1050
-        },
-        {
-          "src": "prints/gridfinity-trays-4x1-65mm-white-red/cad-3angle-cutaway.jpg",
-          "alt": "Three-angle CAD sheet and cutaway of the 4x1 65 mm bin",
-          "caption": "Three-angle CAD and cutaway",
-          "w": 1600,
-          "h": 828
-        },
-        {
-          "src": "prints/gridfinity-trays-4x1-65mm-white-red/cad-blueprint.jpg",
-          "alt": "2D dimensioned blueprint of the 4x1 65 mm bin",
-          "caption": "Dimensioned 2D blueprint",
-          "w": 1600,
-          "h": 1051
-        },
-        {
-          "src": "prints/gridfinity-trays-4x1-65mm-white-red/sliced-layer50.jpg",
-          "alt": "Mid-height layer toolpaths of the 4x1 trays plate",
-          "caption": "50% layer toolpath check",
-          "w": 1600,
-          "h": 800
-        }
-      ],
-      "print": {
-        "printer": "Snapmaker U1",
-        "profile": "0.20 mm",
-        "material": "PLA",
-        "walls": "2 walls",
-        "infill": "8% lightning",
-        "supports": "None; full 3 mm white brim (0.22 mm brim distance)",
-        "plates": [
-          {
-            "name": "Three 4x1 65 mm trays (uploaded, not started)",
-            "parts": "Open, two 2x1 bays, four 1x1 bays",
-            "time": "3h 45m 43s",
-            "total": "150.19 g",
-            "filaments": [
-              {
-                "name": "T2 White PLA",
-                "grams": "138.28 g"
-              },
-              {
-                "name": "T0 Red PLA",
-                "grams": "11.91 g"
-              }
-            ]
-          }
-        ],
-        "totalTime": "3h 45m 43s",
-        "totalWeight": "150.19 g",
-        "note": "Uploaded to the U1 Dec 29, 2026 (about 10:27 AM ET). Not started or staged."
       }
     },
     {
