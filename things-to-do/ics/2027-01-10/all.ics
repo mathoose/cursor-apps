@@ -62,6 +62,25 @@ URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:tattoo-festival-20270110@mathoose-local-events
+DTSTAMP:20270110T120000Z
+DTSTART;TZID=America/New_York:20270110T110000
+DTEND;TZID=America/New_York:20270110T200000
+SUMMARY:Philadelphia Tattoo Arts Festival
+LOCATION:Pennsylvania Convention Center\, 1101 Arch Street\, Philadelphia\,
+  PA 19107
+DESCRIPTION:Villain Arts’ tattoo festival at the Convention Center\, with
+  artists\, contests\, and vendors.\nPrice: $25 day / $50 three-day\nVillai
+ n Arts lists admission at $25 a day or $50 for a three-day pass. Children 
+ under 12 are free. The Pennsylvania Convention Center page lists the same 
+ hours and prices.\nTickets: https://villainarts.com/tattoo-art-festivals/p
+ hiladelphia-pa/\nWebsite: https://villainarts.com/tattoo-art-festivals/phi
+ ladelphia-pa/\nSource: https://villainarts.com/tattoo-art-festivals/philad
+ elphia-pa/
+URL:https://villainarts.com/tattoo-art-festivals/philadelphia-pa/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:rothman-rink-20270110@mathoose-local-events
 DTSTAMP:20270110T120000Z
 DTSTART;TZID=America/New_York:20270110T113000
@@ -82,6 +101,27 @@ URL:https://centercityphila.org/explore/dilworth-park-winter/rink/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:hells-kitchen-20270110@mathoose-local-events
+DTSTAMP:20270110T120000Z
+DTSTART;TZID=America/New_York:20270110T130000
+DTEND;TZID=America/New_York:20270110T153500
+SUMMARY:Alicia Keys’ Hell’s Kitchen
+LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
+DESCRIPTION:The Broadway musical inspired by Alicia Keys\, with her songs a
+ nd a story about a teenager finding her voice in Hell’s Kitchen.\nPrice:
+  $37–$178\nEnsemble Arts Philly lists this performance and a ticket rang
+ e of $37–$178\, including fees. The run time is 2 hours and 35 minutes\,
+  including intermission\, which is the end time used here. The show is rec
+ ommended for ages 8 and older.\nTickets: https://www.ensembleartsphilly.or
+ g/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen\nWebs
+ ite: https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-
+ series/alicia-keys-hells-kitchen\nSource: https://www.ensembleartsphilly.o
+ rg/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen
+URL:https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-se
+ ries/alicia-keys-hells-kitchen
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:seong-jin-cho-20270110@mathoose-local-events
 DTSTAMP:20270110T120000Z
 DTSTART;TZID=America/New_York:20270110T140000
@@ -93,17 +133,55 @@ DESCRIPTION:Seong-Jin Cho plays Rachmaninoff’s Piano Concerto No. 2\, wit
  h Sibelius’s Second Symphony\, on a program with The Philadelphia Orches
  tra.\nPrice: Tickets required\nThe Orchestra concert page lists Jan 9–10
  \, 2027\, and an approximate duration of 1 hour\, 55 minutes\, which is th
- e end time used here. The page metadata lists the first performance at 8:0
- 0 PM on Jan 9. The Orchestra chronological calendar\, as of July 30\, 2026
- \, lists Jan 9 at 8:00 PM and Jan 10 at 2:00 PM. The concert page does not
-  list a dollar price. Dima Slobodeniouk conducts.\nTickets: https://philor
- ch.ensembleartsphilly.org/tickets-and-events/2026-27-season/seong-jin-cho-
- plays-rachmaninoff\nWebsite: https://philorch.ensembleartsphilly.org/ticke
- ts-and-events/2026-27-season/seong-jin-cho-plays-rachmaninoff\nSource: htt
- ps://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/seo
- ng-jin-cho-plays-rachmaninoff
+ e end time used here. The Orchestra chronological calendar\, as of July 30
+ \, 2026\, lists Jan 9 at 8:00 PM and Jan 10 at 2:00 PM. The concert page d
+ oes not list a dollar price. Dima Slobodeniouk conducts.\nTickets: https:/
+ /philorch.ensembleartsphilly.org/tickets-and-events/2026-27-season/seong-j
+ in-cho-plays-rachmaninoff\nWebsite: https://philorch.ensembleartsphilly.or
+ g/tickets-and-events/2026-27-season/seong-jin-cho-plays-rachmaninoff\nSour
+ ce: https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-sea
+ son/seong-jin-cho-plays-rachmaninoff
 URL:https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-seas
  on/seong-jin-cho-plays-rachmaninoff
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:hells-kitchen-1830-20270110@mathoose-local-events
+DTSTAMP:20270110T120000Z
+DTSTART;TZID=America/New_York:20270110T183000
+DTEND;TZID=America/New_York:20270110T210500
+SUMMARY:Alicia Keys’ Hell’s Kitchen
+LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
+DESCRIPTION:The Broadway musical inspired by Alicia Keys\, with her songs a
+ nd a story about a teenager finding her voice in Hell’s Kitchen.\nPrice:
+  $32–$145\nEnsemble Arts Philly lists this performance and a ticket rang
+ e of $32–$145\, including fees. The run time is 2 hours and 35 minutes\,
+  including intermission\, which is the end time used here. The show is rec
+ ommended for ages 8 and older.\nTickets: https://www.ensembleartsphilly.or
+ g/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen\nWebs
+ ite: https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-
+ series/alicia-keys-hells-kitchen\nSource: https://www.ensembleartsphilly.o
+ rg/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen
+URL:https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-se
+ ries/alicia-keys-hells-kitchen
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:elle-varner-20270110@mathoose-local-events
+DTSTAMP:20270110T120000Z
+DTSTART;TZID=America/New_York:20270110T193000
+DTEND;TZID=America/New_York:20270110T213000
+SUMMARY:Elle Varner at City Winery
+LOCATION:City Winery Philadelphia\, 990 Filbert Street\, Philadelphia\, PA 
+ 19107
+DESCRIPTION:Elle Varner brings her R&B songs to the City Winery main stage.
+ \nPrice: Tickets required\nCity Winery lists Elle Varner Live on Sunday\, 
+ Jan 10\, at 7:30 PM\, with doors at 6:00 PM. The page does not post an end
+  time or a dollar price. The 9:30 PM end is a stand-in for the calendar fi
+ le.\nTickets: https://tickets.citywinery.com/event/elle-varner-live-o8ith6
+ \nWebsite: https://tickets.citywinery.com/event/elle-varner-live-o8ith6\nS
+ ource: https://tickets.citywinery.com/event/elle-varner-live-o8ith6
+URL:https://tickets.citywinery.com/event/elle-varner-live-o8ith6
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

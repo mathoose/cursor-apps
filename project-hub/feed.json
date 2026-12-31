@@ -2,6 +2,26 @@
  "updated": "2026-12-31",
  "entries": [
   {
+    "date": "2026-12-31",
+    "title": "Refresh Local Events for Dec 31 through Jan 14",
+    "project": "things-to-do",
+    "tags": [
+      "app",
+      "hive",
+      "hive-report"
+    ],
+    "status": "report",
+    "summary": "Dropped days before Dec 31 and listed 103 verified events from Dec 31 through Jan 14, including New Year's Eve fireworks, the Mummers, Hell's Kitchen, and Dilworth Park trivia. Needs you: nothing. Footer: Local Events v24 · Dec 31, 2026. PR #567.",
+    "link": "https://mathoose.github.io/cursor-apps/hive/",
+    "icon": "svg:hive",
+    "kind": "hive-report",
+    "changed": "Dropped days before Dec 31 and listed 103 verified events from Dec 31 through Jan 14, including New Year's Eve fireworks, the Mummers, Hell's Kitchen, and Dilworth Park trivia.",
+    "needsYou": "",
+    "footer": "Local Events v24 · Dec 31, 2026",
+    "pr": 567,
+    "noteIds": []
+  },
+  {
    "date": "2026-12-30",
    "title": "Coffee & Drinks v76: guided rail intro + saved searches",
    "project": "coffee-drinks-map",

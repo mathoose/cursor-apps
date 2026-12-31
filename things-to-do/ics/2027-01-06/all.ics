@@ -65,4 +65,25 @@ URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
  k-winterfest
 STATUS:CONFIRMED
 END:VEVENT
+BEGIN:VEVENT
+UID:hells-kitchen-20270106@mathoose-local-events
+DTSTAMP:20270106T120000Z
+DTSTART;TZID=America/New_York:20270106T193000
+DTEND;TZID=America/New_York:20270106T220500
+SUMMARY:Alicia Keys’ Hell’s Kitchen
+LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
+DESCRIPTION:The Broadway musical inspired by Alicia Keys\, with her songs a
+ nd a story about a teenager finding her voice in Hell’s Kitchen.\nPrice:
+  $32–$145\nEnsemble Arts Philly lists this performance and a ticket rang
+ e of $32–$145\, including fees. The run time is 2 hours and 35 minutes\,
+  including intermission\, which is the end time used here. The show is rec
+ ommended for ages 8 and older.\nTickets: https://www.ensembleartsphilly.or
+ g/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen\nWebs
+ ite: https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-
+ series/alicia-keys-hells-kitchen\nSource: https://www.ensembleartsphilly.o
+ rg/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen
+URL:https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-se
+ ries/alicia-keys-hells-kitchen
+STATUS:CONFIRMED
+END:VEVENT
 END:VCALENDAR

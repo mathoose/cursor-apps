@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:tattoo-festival-20270109@mathoose-local-events
+DTSTAMP:20270109T120000Z
+DTSTART;TZID=America/New_York:20270109T110000
+DTEND;TZID=America/New_York:20270109T230000
+SUMMARY:Philadelphia Tattoo Arts Festival
+LOCATION:Pennsylvania Convention Center\, 1101 Arch Street\, Philadelphia\,
+  PA 19107
+DESCRIPTION:Villain Arts’ tattoo festival at the Convention Center\, with
+  artists\, contests\, and vendors.\nPrice: $25 day / $50 three-day\nVillai
+ n Arts lists admission at $25 a day or $50 for a three-day pass. Children 
+ under 12 are free. The Pennsylvania Convention Center page lists the same 
+ hours and prices.\nTickets: https://villainarts.com/tattoo-art-festivals/p
+ hiladelphia-pa/\nWebsite: https://villainarts.com/tattoo-art-festivals/phi
+ ladelphia-pa/\nSource: https://villainarts.com/tattoo-art-festivals/philad
+ elphia-pa/
+URL:https://villainarts.com/tattoo-art-festivals/philadelphia-pa/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
