@@ -1,0 +1,44 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:kids-disco-20261231@mathoose-local-events
+DTSTAMP:20261231T120000Z
+DTSTART;TZID=America/New_York:20261231T170000
+DTEND;TZID=America/New_York:20261231T190000
+SUMMARY:Kids’ Disco on the Pier
+LOCATION:Cherry Street Pier\, 121 N Columbus Boulevard\, Philadelphia\, PA 
+ 19106
+DESCRIPTION:A family disco at the covered pier\, with crafts\, a kids’ DJ
+ \, and a view of the 6:00 PM fireworks.\nPrice: Tickets required\nCherry S
+ treet Pier lists the party 5:00–7:00 PM. Children 2 and under are free. 
+ The page lists a $27 ticket through Dec 15 and does not post the price aft
+ er that date. Tickets include the 6:00 PM fireworks view\, crafts\, and a 
+ balloon drop.\nTickets: https://www.cherrystreetpier.com/event/2026/11/tic
+ keted-event-kids-disco-on-the-pier-with-popupplay/\nWebsite: https://www.c
+ herrystreetpier.com/event/2026/11/ticketed-event-kids-disco-on-the-pier-wi
+ th-popupplay/\nSource: https://www.cherrystreetpier.com/event/2026/11/tick
+ eted-event-kids-disco-on-the-pier-with-popupplay/
+URL:https://www.cherrystreetpier.com/event/2026/11/ticketed-event-kids-disc
+ o-on-the-pier-with-popupplay/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

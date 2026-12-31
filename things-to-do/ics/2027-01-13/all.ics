@@ -1,0 +1,170 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:rothman-rink-20270113@mathoose-local-events
+DTSTAMP:20270113T120000Z
+DTSTART;TZID=America/New_York:20270113T120000
+DTEND;TZID=America/New_York:20270113T210000
+SUMMARY:Rothman Orthopaedics Ice Rink
+LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
+DESCRIPTION:Outdoor skating on the west side of City Hall. Sessions are tim
+ ed.\nPrice: $8–$10\nAdmission is $8 for age 10 and under and $10 for age
+  11 and older. Skate rental is $11. Sessions last 90 minutes\; book ahead.
+  A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skati
+ ng aids are $10 per hour for children 10 and under\, based on availability
+ . Center City District lists the rink open daily through Feb 21. Mondays
+ –Thursdays are noon–9:00 PM.\nTickets: https://centercityphila.org/exp
+ lore/dilworth-park-winter/rink/\nWebsite: https://centercityphila.org/expl
+ ore/dilworth-park-winter/rink/\nSource: https://centercityphila.org/explor
+ e/dilworth-park-winter/rink/
+URL:https://centercityphila.org/explore/dilworth-park-winter/rink/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:riverrink-20270113@mathoose-local-events
+DTSTAMP:20270113T120000Z
+DTSTART;TZID=America/New_York:20270113T130000
+DTEND;TZID=America/New_York:20270113T230000
+SUMMARY:RiverRink Winterfest
+LOCATION:Independence Blue Cross RiverRink\, 101 S Columbus Boulevard\, Phi
+ ladelphia\, PA 19106
+DESCRIPTION:Skating\, fire pits\, and the holiday tree on the Delaware\, th
+ rough Feb 28.\nPrice: Free to enter\nWalking in is free. Skating is $5 and
+  skate rental is $12. Reserve ahead. The waterfront says skating closes 30
+  minutes before the park closes. Independence Blue Cross cardholders and e
+ mployees can get up to four skating admissions with a member card on site\
+ ; skate rental is not included. Regular hours are Monday–Thursday 1:00 P
+ M–11:00 PM\, Friday 1:00 PM–1:00 AM\, Saturday 11:00 AM–1:00 AM\, an
+ d Sunday 11:00 AM–11:00 PM.\nTickets: https://www.delawareriverwaterfron
+ t.com/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets\nWeb
+ site: https://www.delawareriverwaterfront.com/where-to-go/blue-cross-river
+ rink-winterfest\nSource: https://www.delawareriverwaterfront.com/where-to-
+ go/blue-cross-riverrink-winterfest/hours-of-operation
+URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
+ k-winterfest
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:hells-kitchen-20270113@mathoose-local-events
+DTSTAMP:20270113T120000Z
+DTSTART;TZID=America/New_York:20270113T133000
+DTEND;TZID=America/New_York:20270113T160500
+SUMMARY:Alicia Keys’ Hell’s Kitchen
+LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
+DESCRIPTION:The Broadway musical inspired by Alicia Keys\, with her songs a
+ nd a story about a teenager finding her voice in Hell’s Kitchen.\nPrice:
+  $32–$156\nEnsemble Arts Philly lists this performance and a ticket rang
+ e of $32–$156\, including fees. The run time is 2 hours and 35 minutes\,
+  including intermission\, which is the end time used here. The show is rec
+ ommended for ages 8 and older.\nTickets: https://www.ensembleartsphilly.or
+ g/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen\nWebs
+ ite: https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-
+ series/alicia-keys-hells-kitchen\nSource: https://www.ensembleartsphilly.o
+ rg/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen
+URL:https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-se
+ ries/alicia-keys-hells-kitchen
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:free-press-talk-20270113@mathoose-local-events
+DTSTAMP:20270113T120000Z
+DTSTART;TZID=America/New_York:20270113T180000
+DTEND;TZID=America/New_York:20270113T190000
+SUMMARY:A Free Press Under Pressure
+LOCATION:Parkway Central Library\, 1901 Vine Street\, Philadelphia\, PA 191
+ 03
+DESCRIPTION:Pennsylvanians for Modern Courts talks about how courts protect
+  a free press\, at Parkway Central Library.\nPrice: Admission not listed\n
+ The Free Library lists this program at 6:00 PM\, in person in Room 108 and
+  virtually through registration. The page does not list a ticket price or 
+ an end time. The 7:00 PM end is a stand-in for the calendar file.\nTickets
+ : https://libwww.freelibrary.org/calendar/event/186360\nWebsite: https://l
+ ibwww.freelibrary.org/calendar/event/186360\nSource: https://libwww.freeli
+ brary.org/calendar/event/186360
+URL:https://libwww.freelibrary.org/calendar/event/186360
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:glengarry-20270113@mathoose-local-events
+DTSTAMP:20270113T120000Z
+DTSTART;TZID=America/New_York:20270113T193000
+DTEND;TZID=America/New_York:20270113T213000
+SUMMARY:Glengarry Glen Ross
+LOCATION:Walnut Street Theatre\, 825 Walnut Street\, Philadelphia\, PA 1910
+ 7
+DESCRIPTION:David Mamet’s play about salesmen competing in a Chicago real
+  estate office\, on the Walnut Street Theatre mainstage.\nPrice: Tickets r
+ equired\nWalnut Street Theatre’s January calendar lists this Mainstage p
+ erformance at 7:30 PM. The show page lists the run as Jan 12–Feb 14 and 
+ does not post a running time or a dollar price. The 9:30 PM end is a stand
+ -in for the calendar file.\nTickets: https://www.walnutstreettheatre.org/s
+ eason/show/david-mamets-glengarry-glen-ross\nWebsite: https://www.walnutst
+ reettheatre.org/season/calendar.php?yrmo=2027-01\nSource: https://www.waln
+ utstreettheatre.org/season/calendar.php?yrmo=2027-01
+URL:https://www.walnutstreettheatre.org/season/calendar.php?yrmo=2027-01
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:hells-kitchen-1930-20270113@mathoose-local-events
+DTSTAMP:20270113T120000Z
+DTSTART;TZID=America/New_York:20270113T193000
+DTEND;TZID=America/New_York:20270113T220500
+SUMMARY:Alicia Keys’ Hell’s Kitchen
+LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
+DESCRIPTION:The Broadway musical inspired by Alicia Keys\, with her songs a
+ nd a story about a teenager finding her voice in Hell’s Kitchen.\nPrice:
+  $32–$145\nEnsemble Arts Philly lists this performance and a ticket rang
+ e of $32–$145\, including fees. The run time is 2 hours and 35 minutes\,
+  including intermission\, which is the end time used here. The show is rec
+ ommended for ages 8 and older.\nTickets: https://www.ensembleartsphilly.or
+ g/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen\nWebs
+ ite: https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-
+ series/alicia-keys-hells-kitchen\nSource: https://www.ensembleartsphilly.o
+ rg/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen
+URL:https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-se
+ ries/alicia-keys-hells-kitchen
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:jeremy-denk-20270113@mathoose-local-events
+DTSTAMP:20270113T120000Z
+DTSTART;TZID=America/New_York:20270113T193000
+DTEND;TZID=America/New_York:20270113T211500
+SUMMARY:Jeremy Denk\, piano
+LOCATION:Perelman Theater\, Kimmel Center\, 300 S Broad Street\, Philadelph
+ ia\, PA 19102
+DESCRIPTION:Jeremy Denk plays Bach\, Beethoven\, Montgeroult\, and Unsuk Ch
+ in at the Perelman Theater.\nPrice: Sold out\nEnsemble Arts Philly lists t
+ he recital at 7:30 PM and says it is sold out. The waitlist is through the
+  Philadelphia Chamber Music Society. PCMS lists a running time of about 1 
+ hour and 45 minutes\, including intermission\, which is the end time used 
+ here. A pre-concert talk is at 6:30 PM.\nTickets: https://www.pcmsconcerts
+ .org/concerts/jeremy-denk-piano-2026/\nWebsite: https://www.ensembleartsph
+ illy.org/tickets-and-events/resident-companies/philadelphia-chamber-music-
+ society/jeremy-denk-piano-2\nSource: https://www.ensembleartsphilly.org/ti
+ ckets-and-events/resident-companies/philadelphia-chamber-music-society/jer
+ emy-denk-piano-2
+URL:https://www.ensembleartsphilly.org/tickets-and-events/resident-companie
+ s/philadelphia-chamber-music-society/jeremy-denk-piano-2
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

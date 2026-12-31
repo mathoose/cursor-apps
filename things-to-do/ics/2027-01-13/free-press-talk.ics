@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:free-press-talk-20270113@mathoose-local-events
+DTSTAMP:20270113T120000Z
+DTSTART;TZID=America/New_York:20270113T180000
+DTEND;TZID=America/New_York:20270113T190000
+SUMMARY:A Free Press Under Pressure
+LOCATION:Parkway Central Library\, 1901 Vine Street\, Philadelphia\, PA 191
+ 03
+DESCRIPTION:Pennsylvanians for Modern Courts talks about how courts protect
+  a free press\, at Parkway Central Library.\nPrice: Admission not listed\n
+ The Free Library lists this program at 6:00 PM\, in person in Room 108 and
+  virtually through registration. The page does not list a ticket price or 
+ an end time. The 7:00 PM end is a stand-in for the calendar file.\nTickets
+ : https://libwww.freelibrary.org/calendar/event/186360\nWebsite: https://l
+ ibwww.freelibrary.org/calendar/event/186360\nSource: https://libwww.freeli
+ brary.org/calendar/event/186360
+URL:https://libwww.freelibrary.org/calendar/event/186360
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

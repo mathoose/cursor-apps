@@ -82,6 +82,25 @@ URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:tattoo-festival-20270108@mathoose-local-events
+DTSTAMP:20270108T120000Z
+DTSTART;TZID=America/New_York:20270108T140000
+DTEND;TZID=America/New_York:20270108T230000
+SUMMARY:Philadelphia Tattoo Arts Festival
+LOCATION:Pennsylvania Convention Center\, 1101 Arch Street\, Philadelphia\,
+  PA 19107
+DESCRIPTION:Villain Arts’ tattoo festival at the Convention Center\, with
+  artists\, contests\, and vendors.\nPrice: $25 day / $50 three-day\nVillai
+ n Arts lists admission at $25 a day or $50 for a three-day pass. Children 
+ under 12 are free. The Pennsylvania Convention Center page lists the same 
+ hours and prices.\nTickets: https://villainarts.com/tattoo-art-festivals/p
+ hiladelphia-pa/\nWebsite: https://villainarts.com/tattoo-art-festivals/phi
+ ladelphia-pa/\nSource: https://villainarts.com/tattoo-art-festivals/philad
+ elphia-pa/
+URL:https://villainarts.com/tattoo-art-festivals/philadelphia-pa/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:fireside-friday-20270108@mathoose-local-events
 DTSTAMP:20270108T120000Z
 DTSTART;TZID=America/New_York:20270108T173000
@@ -97,6 +116,27 @@ DESCRIPTION:Live music in the cabin beside the Dilworth Park rink.\nPrice:
  t/fireside-fridays/2027-01-08/\nSource: https://centercityphila.org/event/
  fireside-fridays/2027-01-08/
 URL:https://centercityphila.org/event/fireside-fridays/2027-01-08/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:hells-kitchen-20270108@mathoose-local-events
+DTSTAMP:20270108T120000Z
+DTSTART;TZID=America/New_York:20270108T193000
+DTEND;TZID=America/New_York:20270108T220500
+SUMMARY:Alicia Keys’ Hell’s Kitchen
+LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
+DESCRIPTION:The Broadway musical inspired by Alicia Keys\, with her songs a
+ nd a story about a teenager finding her voice in Hell’s Kitchen.\nPrice:
+  $37–$156\nEnsemble Arts Philly lists this performance and a ticket rang
+ e of $37–$156\, including fees. The run time is 2 hours and 35 minutes\,
+  including intermission\, which is the end time used here. The show is rec
+ ommended for ages 8 and older.\nTickets: https://www.ensembleartsphilly.or
+ g/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen\nWebs
+ ite: https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-
+ series/alicia-keys-hells-kitchen\nSource: https://www.ensembleartsphilly.o
+ rg/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen
+URL:https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-se
+ ries/alicia-keys-hells-kitchen
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

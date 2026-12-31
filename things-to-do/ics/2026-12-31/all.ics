@@ -108,10 +108,10 @@ LOCATION:Betsy Ross House\, 239 Arch Street\, Philadelphia\, PA 19106
 DESCRIPTION:Stories\, a birthday song\, and cake at the Betsy Ross House.\n
  Price: Free with house tour\nHistoric Philadelphia lists the bash Dec 31\,
   11:00 AM–3:00 PM\, free with house tour admission. Stories start at 11:
- 00 AM\, and cake is at 1:00 PM. The visit page lists adult tours at $12.\n
- Tickets: https://historicphiladelphia.org/betsy-ross-house/visit/\nWebsite
- : https://historicphiladelphia.org/events/betsys-birthday-bash/\nSource: h
- ttps://historicphiladelphia.org/events/betsys-birthday-bash/
+ 00 AM\, and cake is at 1:00 PM. The event page does not list the tour pric
+ e.\nTickets: https://historicphiladelphia.org/betsy-ross-house/visit/\nWeb
+ site: https://historicphiladelphia.org/events/betsys-birthday-bash/\nSourc
+ e: https://historicphiladelphia.org/events/betsys-birthday-bash/
 URL:https://historicphiladelphia.org/events/betsys-birthday-bash/
 STATUS:CONFIRMED
 END:VEVENT
@@ -250,6 +250,28 @@ URL:https://historicphiladelphia.org/events/electrical-spectacle/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
+UID:kids-disco-20261231@mathoose-local-events
+DTSTAMP:20261231T120000Z
+DTSTART;TZID=America/New_York:20261231T170000
+DTEND;TZID=America/New_York:20261231T190000
+SUMMARY:Kids’ Disco on the Pier
+LOCATION:Cherry Street Pier\, 121 N Columbus Boulevard\, Philadelphia\, PA 
+ 19106
+DESCRIPTION:A family disco at the covered pier\, with crafts\, a kids’ DJ
+ \, and a view of the 6:00 PM fireworks.\nPrice: Tickets required\nCherry S
+ treet Pier lists the party 5:00–7:00 PM. Children 2 and under are free. 
+ The page lists a $27 ticket through Dec 15 and does not post the price aft
+ er that date. Tickets include the 6:00 PM fireworks view\, crafts\, and a 
+ balloon drop.\nTickets: https://www.cherrystreetpier.com/event/2026/11/tic
+ keted-event-kids-disco-on-the-pier-with-popupplay/\nWebsite: https://www.c
+ herrystreetpier.com/event/2026/11/ticketed-event-kids-disco-on-the-pier-wi
+ th-popupplay/\nSource: https://www.cherrystreetpier.com/event/2026/11/tick
+ eted-event-kids-disco-on-the-pier-with-popupplay/
+URL:https://www.cherrystreetpier.com/event/2026/11/ticketed-event-kids-disc
+ o-on-the-pier-with-popupplay/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
 UID:kids-nye-20261231@mathoose-local-events
 DTSTAMP:20261231T120000Z
 DTSTART;TZID=America/New_York:20261231T170000
@@ -275,18 +297,17 @@ SUMMARY:Miracle on South 13th Street
 LOCATION:Miracle on South 13th Street\, 1600 block of S 13th Street\, betwe
  en Tasker and Morris\, Philadelphia\, PA
 DESCRIPTION:The resident light display on the 1600 block of South 13th\, in
- side the South Philly end of the walk.\nPrice: Free\n6abc reported the lig
- hts come on at 5:00 PM every night through New Year’s Day. Philadelphia 
- Newsroom\, citing the block’s Facebook page\, gives hours of 5:00–10:0
- 0 PM Sunday–Thursday and 5:00–11:00 PM Friday–Saturday\, from Nov 28
-  through Jan 1. The block asks visitors to use public transportation when 
- they can\, so the street does not get overcrowded.\nTickets: Walk in\nWebs
- ite: https://6abc.com/post/residents-flip-switch-kick-off-classic-south-ph
- iladelphia-light-display/20099384/\nSource: https://philadelphianewsroom.c
- om/2026/11/25/phillys-miracle-on-south-13th-street-opens-with-block-party-
- on-nov-28/
-URL:https://6abc.com/post/residents-flip-switch-kick-off-classic-south-phil
- adelphia-light-display/20099384/
+ side the South Philly end of the walk.\nPrice: Free\nPhiladelphia Newsroom
+ \, citing the block’s Facebook page\, gives hours of 5:00–10:00 PM Sun
+ day–Thursday and 5:00–11:00 PM Friday–Saturday\, from Nov 28 through
+  Jan 1. PhillyVoice\, Dec 11\, lists the same hours and says the free disp
+ lay runs nightly through Jan 1. The block asks visitors to use public tran
+ sportation when they can.\nTickets: Walk in\nWebsite: https://www.phillyvo
+ ice.com/miracle-on-south-13th-street-christmas-lights-philadelphia-2026/\n
+ Source: https://philadelphianewsroom.com/2026/11/25/phillys-miracle-on-sou
+ th-13th-street-opens-with-block-party-on-nov-28/
+URL:https://www.phillyvoice.com/miracle-on-south-13th-street-christmas-ligh
+ ts-philadelphia-2026/
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -318,18 +339,41 @@ DTEND;TZID=America/New_York:20270101T003000
 SUMMARY:New Year’s Eve Fireworks on the Waterfront
 LOCATION:Race Street Pier\, Race Street Pier\, N Columbus Boulevard\, Phila
  delphia\, PA 19106
-DESCRIPTION:Two fireworks shows over the Delaware\, at 6:00 PM and at midni
- ght. The early show honors Rocky at 50.\nPrice: Free\nDelaware River Water
- front Corporation lists the display as 6:00 PM–12:30 AM\, with shows at 
- 6:00 PM and midnight. The 6:00 PM show is a tribute to Rocky. Watching fro
- m Race Street Pier\, Penn’s Landing\, Spruce Street Harbor Park\, Pier 6
- 8\, and Washington Avenue Pier is free. Parking on site is limited because
-  of I-95 construction.\nTickets: Walk in\nWebsite: https://www.delawareriv
- erwaterfront.com/what-to-do/new-year-s-eve-fireworks-on-the-waterfront-202
- 7\nSource: https://www.delawareriverwaterfront.com/what-to-do/new-year-s-e
- ve-fireworks-on-the-waterfront-2027
-URL:https://www.delawareriverwaterfront.com/what-to-do/new-year-s-eve-firew
- orks-on-the-waterfront-2027
+DESCRIPTION:Two free fireworks shows over the Delaware\, at 6:00 PM and at 
+ midnight. The early show honors Rocky at 50.\nPrice: Free\nThe Delaware Ri
+ ver Waterfront Corporation news page\, published Dec 2\, 2026\, lists two 
+ free displays on Dec 31 at 6:00 PM and midnight. The 6:00 PM show is a tri
+ bute to Rocky at 50. Visit Philadelphia\, updated Dec 21\, lists the same 
+ times and says the shows are free from public waterfront spots and happen 
+ rain or shine. The waterfront event page that previously listed 6:00 PM–
+ 12:30 AM did not open on Dec 31. The 12:30 AM end is a stand-in for the ca
+ lendar file.\nTickets: Walk in\nWebsite: https://www.visitphilly.com/thing
+ s-to-do/events/new-years-eve-fireworks/\nSource: https://www.delawareriver
+ waterfront.com/who-we-are/waterfront-news/visit-pa-new-year-s-eve-firework
+ s-return-to-the-waterfront-with-two-free-shows-and-rocky-50th-anniversary-
+ tribute
+URL:https://www.visitphilly.com/things-to-do/events/new-years-eve-fireworks
+ /
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:kindred-early-20261231@mathoose-local-events
+DTSTAMP:20261231T120000Z
+DTSTART;TZID=America/New_York:20261231T190000
+DTEND;TZID=America/New_York:20261231T210000
+SUMMARY:Kindred the Family Soul
+LOCATION:City Winery Philadelphia\, 990 Filbert Street\, Philadelphia\, PA 
+ 19107
+DESCRIPTION:Kindred the Family Soul’s early New Year’s Eve set at City 
+ Winery\, with Aquil Dawud.\nPrice: Tickets required\nCity Winery lists thi
+ s New Year’s Eve show at 7:00 PM\, with doors at 6:00 PM\, and a second 
+ show at 10:30 PM. The page does not post an end time or a dollar price. Th
+ e 9:00 PM end is a stand-in for the calendar file. Aquil Dawud is the spec
+ ial guest.\nTickets: https://tickets.citywinery.com/event/kindred-the-fami
+ ly-soul-nye-6czeuv\nWebsite: https://tickets.citywinery.com/event/kindred-
+ the-family-soul-nye-6czeuv\nSource: https://tickets.citywinery.com/event/k
+ indred-the-family-soul-nye-6czeuv
+URL:https://tickets.citywinery.com/event/kindred-the-family-soul-nye-6czeuv
 STATUS:CONFIRMED
 END:VEVENT
 BEGIN:VEVENT
@@ -342,14 +386,14 @@ LOCATION:Marian Anderson Hall\, Kimmel Center\, 300 S Broad Street\, Philad
  elphia\, PA 19102
 DESCRIPTION:Marin Alsop conducts The Philadelphia Orchestra’s New Year’
  s Eve concert\, with accordionist Radu Rățoi.\nPrice: Tickets required\n
- The Philadelphia Orchestra lists the concert at 7:00 PM and an approximate
-  duration of 2 hours with intermission\, which is the end time used here. 
- The page does not list a dollar price. Complimentary champagne service end
- s at 6:30 PM.\nTickets: https://philorch.ensembleartsphilly.org/tickets-an
- d-events/2026-27-season/new-years-eve-celebration\nWebsite: https://philor
- ch.ensembleartsphilly.org/tickets-and-events/2026-27-season/new-years-eve-
- celebration\nSource: https://philorch.ensembleartsphilly.org/tickets-and-e
- vents/2026-27-season/new-years-eve-celebration
+ The Philadelphia Orchestra lists the concert at 7:00 PM. The page checked 
+ on Dec 31 does not post a duration or a dollar price. The 9:00 PM end is a
+  stand-in for the calendar file. Complimentary champagne service ends at 6
+ :30 PM.\nTickets: https://philorch.ensembleartsphilly.org/tickets-and-even
+ ts/2026-27-season/new-years-eve-celebration\nWebsite: https://philorch.ens
+ embleartsphilly.org/tickets-and-events/2026-27-season/new-years-eve-celebr
+ ation\nSource: https://philorch.ensembleartsphilly.org/tickets-and-events/
+ 2026-27-season/new-years-eve-celebration
 URL:https://philorch.ensembleartsphilly.org/tickets-and-events/2026-27-seas
  on/new-years-eve-celebration
 STATUS:CONFIRMED
@@ -393,6 +437,25 @@ DESCRIPTION:An adults-only New Year’s concert at the covered pier\, with
  er-with-fireworks-2026/
 URL:https://www.cherrystreetpier.com/event/2026/11/ticketed-event-new-years
  -on-the-pier-with-fireworks-2026/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:kindred-late-20261231@mathoose-local-events
+DTSTAMP:20261231T120000Z
+DTSTART;TZID=America/New_York:20261231T223000
+DTEND;TZID=America/New_York:20270101T003000
+SUMMARY:Kindred the Family Soul\, late show
+LOCATION:City Winery Philadelphia\, 990 Filbert Street\, Philadelphia\, PA 
+ 19107
+DESCRIPTION:The late New Year’s Eve set from Kindred the Family Soul at C
+ ity Winery.\nPrice: Tickets required\nCity Winery lists this New Year’s 
+ Eve show at 10:30 PM\, with doors at 9:30 PM. The page does not post an en
+ d time or a dollar price. The 12:30 AM end is a stand-in for the calendar 
+ file. Aquil Dawud is the special guest.\nTickets: https://tickets.citywine
+ ry.com/event/kindred-the-family-soul-nye-o1c10h\nWebsite: https://tickets.
+ citywinery.com/event/kindred-the-family-soul-nye-o1c10h\nSource: https://t
+ ickets.citywinery.com/event/kindred-the-family-soul-nye-o1c10h
+URL:https://tickets.citywinery.com/event/kindred-the-family-soul-nye-o1c10h
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR

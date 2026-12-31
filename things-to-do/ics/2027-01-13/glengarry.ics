@@ -1,0 +1,42 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:glengarry-20270113@mathoose-local-events
+DTSTAMP:20270113T120000Z
+DTSTART;TZID=America/New_York:20270113T193000
+DTEND;TZID=America/New_York:20270113T213000
+SUMMARY:Glengarry Glen Ross
+LOCATION:Walnut Street Theatre\, 825 Walnut Street\, Philadelphia\, PA 1910
+ 7
+DESCRIPTION:David Mamet’s play about salesmen competing in a Chicago real
+  estate office\, on the Walnut Street Theatre mainstage.\nPrice: Tickets r
+ equired\nWalnut Street Theatre’s January calendar lists this Mainstage p
+ erformance at 7:30 PM. The show page lists the run as Jan 12–Feb 14 and 
+ does not post a running time or a dollar price. The 9:30 PM end is a stand
+ -in for the calendar file.\nTickets: https://www.walnutstreettheatre.org/s
+ eason/show/david-mamets-glengarry-glen-ross\nWebsite: https://www.walnutst
+ reettheatre.org/season/calendar.php?yrmo=2027-01\nSource: https://www.waln
+ utstreettheatre.org/season/calendar.php?yrmo=2027-01
+URL:https://www.walnutstreettheatre.org/season/calendar.php?yrmo=2027-01
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

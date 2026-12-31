@@ -1,0 +1,41 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:kindred-late-20261231@mathoose-local-events
+DTSTAMP:20261231T120000Z
+DTSTART;TZID=America/New_York:20261231T223000
+DTEND;TZID=America/New_York:20270101T003000
+SUMMARY:Kindred the Family Soul\, late show
+LOCATION:City Winery Philadelphia\, 990 Filbert Street\, Philadelphia\, PA 
+ 19107
+DESCRIPTION:The late New Year’s Eve set from Kindred the Family Soul at C
+ ity Winery.\nPrice: Tickets required\nCity Winery lists this New Year’s 
+ Eve show at 10:30 PM\, with doors at 9:30 PM. The page does not post an en
+ d time or a dollar price. The 12:30 AM end is a stand-in for the calendar 
+ file. Aquil Dawud is the special guest.\nTickets: https://tickets.citywine
+ ry.com/event/kindred-the-family-soul-nye-o1c10h\nWebsite: https://tickets.
+ citywinery.com/event/kindred-the-family-soul-nye-o1c10h\nSource: https://t
+ ickets.citywinery.com/event/kindred-the-family-soul-nye-o1c10h
+URL:https://tickets.citywinery.com/event/kindred-the-family-soul-nye-o1c10h
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

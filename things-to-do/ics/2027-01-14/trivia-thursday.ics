@@ -1,0 +1,38 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:trivia-thursday-20270114@mathoose-local-events
+DTSTAMP:20270114T120000Z
+DTSTART;TZID=America/New_York:20270114T180000
+DTEND;TZID=America/New_York:20270114T190000
+SUMMARY:Trivia at Dilworth Park
+LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
+DESCRIPTION:LunchMoney Quizzo hosts trivia at Dilworth Park\, with prizes f
+ or winners.\nPrice: Admission not listed\nCenter City District lists trivi
+ a Thursday\, Jan 14\, 6:00–7:00 PM\, hosted by LunchMoney Quizzo\, with 
+ prizes. The event page does not list a ticket price.\nTickets: Walk in\nWe
+ bsite: https://centercityphila.org/event/trivia/2027-01-14/\nSource: https
+ ://centercityphila.org/event/trivia/2027-01-14/
+URL:https://centercityphila.org/event/trivia/2027-01-14/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

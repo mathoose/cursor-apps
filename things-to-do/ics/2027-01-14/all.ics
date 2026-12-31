@@ -1,0 +1,167 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//mathoose cursor-apps//Local Events//EN
+CALSCALE:GREGORIAN
+BEGIN:VTIMEZONE
+TZID:America/New_York
+BEGIN:DAYLIGHT
+TZOFFSETFROM:-0500
+TZOFFSETTO:-0400
+TZNAME:EDT
+DTSTART:19700308T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=2SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:-0400
+TZOFFSETTO:-0500
+TZNAME:EST
+DTSTART:19701101T020000
+RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:chilly-mini-golf-20270114@mathoose-local-events
+DTSTAMP:20270114T120000Z
+DTSTART;TZID=America/New_York:20270114T100000
+DTEND;TZID=America/New_York:20270114T190000
+SUMMARY:Chilly Philly Mini Golf
+LOCATION:Franklin Square\, 200 N 6th Street\, Philadelphia\, PA 19106
+DESCRIPTION:An 18-hole outdoor mini-golf course at Franklin Square\, lit fo
+ r the holidays with seasonal music and winter figures.\nPrice: $12–$15\n
+ Historic Philadelphia lists children at $12 and adults at $15. Access Card
+ s are not valid for this holiday course. Jan 7–31 the course is open Thu
+ rsday–Sunday\, 10:00 AM–7:00 PM. Historic Philadelphia also lists Jan 
+ 18 as open.\nTickets: Walk in\nWebsite: https://historicphiladelphia.org/e
+ vents/chilly-philly-mini-golf/\nSource: https://historicphiladelphia.org/e
+ vents/chilly-philly-mini-golf/
+URL:https://historicphiladelphia.org/events/chilly-philly-mini-golf/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:rothman-rink-20270114@mathoose-local-events
+DTSTAMP:20270114T120000Z
+DTSTART;TZID=America/New_York:20270114T120000
+DTEND;TZID=America/New_York:20270114T210000
+SUMMARY:Rothman Orthopaedics Ice Rink
+LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
+DESCRIPTION:Outdoor skating on the west side of City Hall. Sessions are tim
+ ed.\nPrice: $8–$10\nAdmission is $8 for age 10 and under and $10 for age
+  11 and older. Skate rental is $11. Sessions last 90 minutes\; book ahead.
+  A Temple ID takes $1 off admission anytime. Lockers are $8. Penguin skati
+ ng aids are $10 per hour for children 10 and under\, based on availability
+ . Center City District lists the rink open daily through Feb 21. Mondays
+ –Thursdays are noon–9:00 PM. College Night is 5:30–9:00 PM\; college
+  students pay $3 admission with a valid student ID\, and skate rental is n
+ ot included.\nTickets: https://centercityphila.org/explore/dilworth-park-w
+ inter/rink/\nWebsite: https://centercityphila.org/explore/dilworth-park-wi
+ nter/rink/\nSource: https://centercityphila.org/explore/dilworth-park-wint
+ er/rink/
+URL:https://centercityphila.org/explore/dilworth-park-winter/rink/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:riverrink-20270114@mathoose-local-events
+DTSTAMP:20270114T120000Z
+DTSTART;TZID=America/New_York:20270114T130000
+DTEND;TZID=America/New_York:20270114T230000
+SUMMARY:RiverRink Winterfest
+LOCATION:Independence Blue Cross RiverRink\, 101 S Columbus Boulevard\, Phi
+ ladelphia\, PA 19106
+DESCRIPTION:Skating\, fire pits\, and the holiday tree on the Delaware\, th
+ rough Feb 28.\nPrice: Free to enter\nWalking in is free. Skating is $5 and
+  skate rental is $12. Reserve ahead. The waterfront says skating closes 30
+  minutes before the park closes. Independence Blue Cross cardholders and e
+ mployees can get up to four skating admissions with a member card on site\
+ ; skate rental is not included. Regular hours are Monday–Thursday 1:00 P
+ M–11:00 PM\, Friday 1:00 PM–1:00 AM\, Saturday 11:00 AM–1:00 AM\, an
+ d Sunday 11:00 AM–11:00 PM.\nTickets: https://www.delawareriverwaterfron
+ t.com/where-to-go/blue-cross-riverrink-winterfest/ice-skating-tickets\nWeb
+ site: https://www.delawareriverwaterfront.com/where-to-go/blue-cross-river
+ rink-winterfest\nSource: https://www.delawareriverwaterfront.com/where-to-
+ go/blue-cross-riverrink-winterfest/hours-of-operation
+URL:https://www.delawareriverwaterfront.com/where-to-go/blue-cross-riverrin
+ k-winterfest
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:trivia-thursday-20270114@mathoose-local-events
+DTSTAMP:20270114T120000Z
+DTSTART;TZID=America/New_York:20270114T180000
+DTEND;TZID=America/New_York:20270114T190000
+SUMMARY:Trivia at Dilworth Park
+LOCATION:Dilworth Park\, 1 S 15th Street\, Philadelphia\, PA 19102
+DESCRIPTION:LunchMoney Quizzo hosts trivia at Dilworth Park\, with prizes f
+ or winners.\nPrice: Admission not listed\nCenter City District lists trivi
+ a Thursday\, Jan 14\, 6:00–7:00 PM\, hosted by LunchMoney Quizzo\, with 
+ prizes. The event page does not list a ticket price.\nTickets: Walk in\nWe
+ bsite: https://centercityphila.org/event/trivia/2027-01-14/\nSource: https
+ ://centercityphila.org/event/trivia/2027-01-14/
+URL:https://centercityphila.org/event/trivia/2027-01-14/
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:orchestra-after-5-20270114@mathoose-local-events
+DTSTAMP:20270114T120000Z
+DTSTART;TZID=America/New_York:20270114T183000
+DTEND;TZID=America/New_York:20270114T193000
+SUMMARY:Orchestra After 5: Winter
+LOCATION:Marian Anderson Hall\, Kimmel Center\, 300 S Broad Street\, Philad
+ elphia\, PA 19102
+DESCRIPTION:A one-hour Orchestra concert of Mozart’s Violin Concerto No. 
+ 2 and Schumann’s Rhenish Symphony.\nPrice: Tickets required\nThe Philade
+ lphia Orchestra lists the casual concert at 6:30 PM and an approximate dur
+ ation of 1 hour with no intermission\, which is the end time used here. Ha
+ ppy hour starts at 5:00 PM\, and an artist chat follows at 7:30 PM. The pa
+ ge does not list a dollar price. Nikolaj Szeps-Znaider conducts and plays 
+ violin.\nTickets: https://philorch.ensembleartsphilly.org/philadelphia-orc
+ hestra-series-and-subscriptions/orchestra-after-5/happy-hour-concert-winte
+ r\nWebsite: https://philorch.ensembleartsphilly.org/philadelphia-orchestra
+ -series-and-subscriptions/orchestra-after-5/happy-hour-concert-winter\nSou
+ rce: https://philorch.ensembleartsphilly.org/philadelphia-orchestra-series
+ -and-subscriptions/orchestra-after-5/happy-hour-concert-winter
+URL:https://philorch.ensembleartsphilly.org/philadelphia-orchestra-series-a
+ nd-subscriptions/orchestra-after-5/happy-hour-concert-winter
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:glengarry-20270114@mathoose-local-events
+DTSTAMP:20270114T120000Z
+DTSTART;TZID=America/New_York:20270114T193000
+DTEND;TZID=America/New_York:20270114T213000
+SUMMARY:Glengarry Glen Ross
+LOCATION:Walnut Street Theatre\, 825 Walnut Street\, Philadelphia\, PA 1910
+ 7
+DESCRIPTION:David Mamet’s play about salesmen competing in a Chicago real
+  estate office\, on the Walnut Street Theatre mainstage.\nPrice: Tickets r
+ equired\nWalnut Street Theatre’s January calendar lists this Mainstage p
+ erformance at 7:30 PM. The show page lists the run as Jan 12–Feb 14 and 
+ does not post a running time or a dollar price. The 9:30 PM end is a stand
+ -in for the calendar file.\nTickets: https://www.walnutstreettheatre.org/s
+ eason/show/david-mamets-glengarry-glen-ross\nWebsite: https://www.walnutst
+ reettheatre.org/season/calendar.php?yrmo=2027-01\nSource: https://www.waln
+ utstreettheatre.org/season/calendar.php?yrmo=2027-01
+URL:https://www.walnutstreettheatre.org/season/calendar.php?yrmo=2027-01
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:hells-kitchen-20270114@mathoose-local-events
+DTSTAMP:20270114T120000Z
+DTSTART;TZID=America/New_York:20270114T193000
+DTEND;TZID=America/New_York:20270114T220500
+SUMMARY:Alicia Keys’ Hell’s Kitchen
+LOCATION:Academy of Music\, 240 S Broad Street\, Philadelphia\, PA 19102
+DESCRIPTION:The Broadway musical inspired by Alicia Keys\, with her songs a
+ nd a story about a teenager finding her voice in Hell’s Kitchen.\nPrice:
+  $32–$145\nEnsemble Arts Philly lists this performance and a ticket rang
+ e of $32–$145\, including fees. The run time is 2 hours and 35 minutes\,
+  including intermission\, which is the end time used here. The show is rec
+ ommended for ages 8 and older.\nTickets: https://www.ensembleartsphilly.or
+ g/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen\nWebs
+ ite: https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-
+ series/alicia-keys-hells-kitchen\nSource: https://www.ensembleartsphilly.o
+ rg/series-and-subscriptions/broadway-series/alicia-keys-hells-kitchen
+URL:https://www.ensembleartsphilly.org/series-and-subscriptions/broadway-se
+ ries/alicia-keys-hells-kitchen
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
