@@ -23,11 +23,589 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
     {
+      "id": "gridshelf-220x200-fullgrid-u1",
+      "title": "GridShelf 220x200 Full-Grid Deck (U1)",
+      "blurb": "Original 220 x 200 mm GridShelf deck, 12.7 mm thick, with a full 11 x 10 grid of 110 sockets and four tear-off perforated corner ears. Printing on the Snapmaker U1 in T0 white PLA, started 11:46 AM ET Dec 31, 2026 with fast start and full calibration. Estimate 2h 35m 53s, 91.66 g.",
+      "added": "2026-12-31T12:27:41-05:00",
+      "updated": "2026-12-31T12:27:41-05:00",
+      "thumb": "box",
+      "image": "prints/gridshelf-220x200-fullgrid-u1/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1zRsHBKWQMuoJHkPGSrN9NXE7lGgKNC77"
+      },
+      "files": [
+        {
+          "label": "220 x 200 mm full-grid deck (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-220x200-fullgrid-u1/GridShelf_220x200_fullgrid_deck.stl"
+        },
+        {
+          "label": "220 x 200 mm full-grid deck with corner ears, U1 plate (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-220x200-fullgrid-u1/GridShelf_220x200_fullgrid_U1_plate.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1zRsHBKWQMuoJHkPGSrN9NXE7lGgKNC77"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridshelf-220x200-fullgrid-u1/cad-iso.jpg",
+          "alt": "Unsliced CAD isometric of the 220 x 200 mm full-grid GridShelf deck",
+          "caption": "Unsliced CAD isometric of the 220 x 200 mm full-grid GridShelf deck",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridshelf-220x200-fullgrid-u1/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD views and cutaway of the 220 x 200 mm full-grid GridShelf deck",
+          "caption": "Three-angle CAD views and cutaway of the 220 x 200 mm full-grid GridShelf deck",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/gridshelf-220x200-fullgrid-u1/cad-blueprint.jpg",
+          "alt": "Dimensioned CAD blueprint of the 220 x 200 mm full-grid GridShelf deck",
+          "caption": "Dimensioned CAD blueprint of the 220 x 200 mm full-grid GridShelf deck",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/gridshelf-220x200-fullgrid-u1/u1-sliced-iso.jpg",
+          "alt": "Slice preview of the 220 x 200 mm full-grid deck, U1 T0 white (2h 35m 53s, 91.66 g)",
+          "caption": "Slice preview of the 220 x 200 mm full-grid deck, U1 T0 white (2h 35m 53s, 91.66 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/gridshelf-220x200-fullgrid-u1/u1-sliced-layer.jpg",
+          "alt": "Middle-layer slice preview of the 220 x 200 mm full-grid deck",
+          "caption": "Middle-layer slice preview of the 220 x 200 mm full-grid deck",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1",
+        "profile": "0.28 mm",
+        "material": "PLA",
+        "walls": "1 wall",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "220 x 200 mm full-grid deck (U1, printing)",
+            "parts": "1x 220 x 200 mm full-grid deck",
+            "time": "2h 35m 53s",
+            "total": "91.66 g",
+            "filaments": [
+              {
+                "name": "T0 White PLA",
+                "grams": "91.66 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "2h 35m 53s",
+        "totalWeight": "91.66 g",
+        "note": "Printing on the Snapmaker U1: started 11:46 AM ET Dec 31, 2026. 46 layers."
+      }
+    },
+    {
+      "id": "scraper-holder-v2",
+      "title": "Scraper Holder v2",
+      "blurb": "Original adhesive side-mounted holder for a 3-inch scraper. Version 2 has a square right edge along the full height of the back plate. Overall 86 x 53 x 16.38 mm (width x height x depth). Printed upright on the Bambu Lab P1P in PLA, 0.20 mm, 2 walls, 15% crosshatch infill, no supports: model 51m 18s, 32.52 g. Started 11:26 AM ET Dec 31, 2026 and finished at 12:23 PM ET (100%).",
+      "added": "2026-12-31T12:27:41-05:00",
+      "updated": "2026-12-31T12:27:41-05:00",
+      "thumb": "box",
+      "image": "prints/scraper-holder-v2/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1vIU2Q01YnVsLwUk5Q0R7hzQiwRKKDtH0"
+      },
+      "files": [
+        {
+          "label": "Scraper holder v2 (STL)",
+          "kind": "stl",
+          "href": "prints/scraper-holder-v2/scraper_holder_v2.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1vIU2Q01YnVsLwUk5Q0R7hzQiwRKKDtH0"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/scraper-holder-v2/cad-iso.jpg",
+          "alt": "Unsliced CAD isometric of scraper holder v2",
+          "caption": "Unsliced CAD isometric of scraper holder v2",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/scraper-holder-v2/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD views and cutaway of scraper holder v2",
+          "caption": "Three-angle CAD views and cutaway of scraper holder v2",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/scraper-holder-v2/cad-blueprint.jpg",
+          "alt": "Dimensioned CAD blueprint of scraper holder v2",
+          "caption": "Dimensioned CAD blueprint of scraper holder v2",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/scraper-holder-v2/assembled.jpg",
+          "alt": "Scraper holder v2 with a scraper",
+          "caption": "Scraper holder v2 with a scraper",
+          "w": 1500,
+          "h": 1500
+        },
+        {
+          "src": "prints/scraper-holder-v2/p1p-sliced-iso.jpg",
+          "alt": "P1P slice preview of scraper holder v2",
+          "caption": "P1P slice preview of scraper holder v2",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/scraper-holder-v2/p1p-sliced-layer.jpg",
+          "alt": "P1P middle-layer slice preview of scraper holder v2",
+          "caption": "P1P middle-layer slice preview of scraper holder v2",
+          "w": 1600,
+          "h": 800
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "15% crosshatch",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Scraper holder v2 (P1P, printed)",
+            "parts": "1x scraper holder v2",
+            "time": "51m 18s",
+            "total": "32.52 g"
+          }
+        ],
+        "totalTime": "51m 18s",
+        "totalWeight": "32.52 g",
+        "note": "Finished on the Bambu Lab P1P at 12:23 PM ET Dec 31, 2026 (100%); started 11:26 AM ET. Fast-start slice: model 51m 18s, total estimate 55m 49s; 265 layers."
+      }
+    },
+    {
+      "id": "gridshelf-label-printer-table",
+      "title": "GridShelf DYMO Label Printer Table 220x220",
+      "blurb": "Original table for a DYMO label printer: a 220 x 220 mm, 6 mm thick full-grid GridShelf deck (11 x 11, a socket in every cell) on four 100 mm filleted fused-strut base legs. The legs were printed on the Bambu Lab P1P in white PLA from 8:49 AM to 10:09 AM ET Dec 31, 2026 (100%). The U1 deck print in T1 black PLA started at 9:18 AM ET and was canceled at 0% at 9:25 AM ET; it restarted at 9:27 AM ET and finished at 11:42 AM ET (100%).",
+      "added": "2026-12-31T12:27:41-05:00",
+      "updated": "2026-12-31T12:27:41-05:00",
+      "thumb": "box",
+      "image": "prints/gridshelf-label-printer-table/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1UJUeQ2zw6g5Y-UxRttjNeDxMjQmYkhTW"
+      },
+      "files": [
+        {
+          "label": "220 x 220 mm full-grid 6 mm deck (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-label-printer-table/DYMO_deck_220x220_fullgrid_6mm.stl"
+        },
+        {
+          "label": "220 x 220 mm full-grid deck with corner ears, printed plate (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-label-printer-table/DYMO_deck_220x220_fullgrid_U1_plate.stl"
+        },
+        {
+          "label": "100 mm truss base leg (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-label-printer-table/DYMO_base_leg_100mm_truss.stl"
+        },
+        {
+          "label": "Four 100 mm legs, P1P printed plate (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-label-printer-table/DYMO_4legs_P1P.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1UJUeQ2zw6g5Y-UxRttjNeDxMjQmYkhTW"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridshelf-label-printer-table/deck-cad-iso.jpg",
+          "alt": "Unsliced CAD isometric of the DYMO label printer table 220 x 220 mm full-grid deck",
+          "caption": "Unsliced CAD isometric of the DYMO label printer table 220 x 220 mm full-grid deck",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridshelf-label-printer-table/deck-cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD views and cutaway of the DYMO label printer table 220 x 220 mm full-grid deck",
+          "caption": "Three-angle CAD views and cutaway of the DYMO label printer table 220 x 220 mm full-grid deck",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/gridshelf-label-printer-table/deck-cad-blueprint.jpg",
+          "alt": "Dimensioned CAD blueprint of the DYMO label printer table 220 x 220 mm full-grid deck",
+          "caption": "Dimensioned CAD blueprint of the DYMO label printer table 220 x 220 mm full-grid deck",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/gridshelf-label-printer-table/deck-u1-sliced-iso.jpg",
+          "alt": "U1 slice preview of the printed DYMO full-grid deck with corner ears, T1 black (2h 4m 47s, 65.64 g)",
+          "caption": "U1 slice preview of the printed DYMO full-grid deck with corner ears, T1 black (2h 4m 47s, 65.64 g)",
+          "w": 1600,
+          "h": 992
+        },
+        {
+          "src": "prints/gridshelf-label-printer-table/deck-u1-sliced-layer.jpg",
+          "alt": "U1 middle-layer slice preview of the DYMO full-grid deck",
+          "caption": "U1 middle-layer slice preview of the DYMO full-grid deck",
+          "w": 1600,
+          "h": 800
+        },
+        {
+          "src": "prints/gridshelf-label-printer-table/legs-cad-iso.jpg",
+          "alt": "Unsliced CAD isometric of the four DYMO 100 mm legs",
+          "caption": "Unsliced CAD isometric of the four DYMO 100 mm legs",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridshelf-label-printer-table/legs-cad-blueprint.jpg",
+          "alt": "Dimensioned CAD blueprint of the four DYMO 100 mm legs",
+          "caption": "Dimensioned CAD blueprint of the four DYMO 100 mm legs",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/gridshelf-label-printer-table/legs-p1p-sliced-iso.jpg",
+          "alt": "P1P slice preview of the four printed DYMO legs (model 1h 17m 3s, 49.08 g)",
+          "caption": "P1P slice preview of the four printed DYMO legs (model 1h 17m 3s, 49.08 g)",
+          "w": 1600,
+          "h": 992
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1 and Bambu Lab P1P",
+        "profile": "0.28 mm",
+        "material": "PLA",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "220 x 220 mm full-grid deck (U1, printed after restart)",
+            "parts": "1x 220 x 220 mm full-grid deck",
+            "time": "2h 4m 47s",
+            "total": "65.64 g",
+            "filaments": [
+              {
+                "name": "T1 Black PLA",
+                "grams": "65.64 g"
+              }
+            ]
+          },
+          {
+            "name": "Four 100 mm base legs (P1P, printed)",
+            "parts": "4x 100 mm truss base leg",
+            "time": "1h 17m 3s",
+            "total": "49.08 g",
+            "filaments": [
+              {
+                "name": "White PLA",
+                "grams": "49.08 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "3h 21m 50s",
+        "totalWeight": "114.72 g",
+        "note": "Deck: Snapmaker U1, T1 black PLA, 0.28 mm, 1 wall, 22 layers, 2h 4m 47s, 65.64 g. First attempt started 9:18 AM ET Dec 31, 2026 and was canceled at 0% at 9:25 AM ET; restarted 9:27 AM ET and finished 11:42 AM ET. Legs: Bambu Lab P1P, white PLA, 0.28 mm, 2 walls, 10% grid infill, fast start; model 1h 17m 3s, total estimate 1h 21m 33s, 49.08 g. Finished 10:09 AM ET Dec 31, 2026. Combined time uses the deck estimate and the legs model time."
+      }
+    },
+    {
+      "id": "u1-overnight-craft-legs-bins-2026-12-31",
+      "title": "U1 Overnight Craft Legs and Gridfinity Bins (Dec 31)",
+      "blurb": "Original combined Snapmaker U1 plate with 12 craft cabinet parts (six 183 mm fused-truss base legs, one four-way half connector, two flat connectors and three pins, in T0 white) and three Gridfinity bins: 6x1 42 mm with 4 compartments (T2 purple top), 4x1 42 mm open (T3 gold top) and 4x1 21 mm open (T1 black top). Full-plate estimate 6h 37m 15s, 267.83 g. Started 2:38 AM ET Dec 31, 2026 and canceled at 74% at 8:34 AM ET. The print failed overnight with spaghetti; the report at 8:36 AM ET says nothing from this plate printed.",
+      "added": "2026-12-31T12:27:41-05:00",
+      "updated": "2026-12-31T12:27:41-05:00",
+      "thumb": "box",
+      "image": "prints/u1-overnight-craft-legs-bins-2026-12-31/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/18HtsMpUDJtmDz9P9edi_J6USVXHUPkXo"
+      },
+      "files": [
+        {
+          "label": "Complete multicolor U1 plate, unsliced model (3MF)",
+          "kind": "3mf",
+          "href": "prints/u1-overnight-craft-legs-bins-2026-12-31/U1_Overnight_CraftLegs_GridfinityBins_multicolor.3mf"
+        },
+        {
+          "label": "Complete multicolor U1 plate, unsliced model (3MF)",
+          "kind": "3mf",
+          "href": "prints/u1-overnight-craft-legs-bins-2026-12-31/U1_Overnight_CraftLegs_GridfinityBins_multicolor.3mf"
+        },
+        {
+          "label": "183 mm craft base leg, 6 per plate (STL)",
+          "kind": "stl",
+          "href": "prints/u1-overnight-craft-legs-bins-2026-12-31/craft_base_leg_183mm.stl"
+        },
+        {
+          "label": "Four-way half connector (STL)",
+          "kind": "stl",
+          "href": "prints/u1-overnight-craft-legs-bins-2026-12-31/craft_four_way_half.stl"
+        },
+        {
+          "label": "Flat 4-pin connector, 2 per plate (STL)",
+          "kind": "stl",
+          "href": "prints/u1-overnight-craft-legs-bins-2026-12-31/craft_flat_4pin_connector.stl"
+        },
+        {
+          "label": "Round 6 x 20 mm pin, 3 per plate (STL)",
+          "kind": "stl",
+          "href": "prints/u1-overnight-craft-legs-bins-2026-12-31/craft_round_pin_6x20.stl"
+        },
+        {
+          "label": "Gridfinity 6x1, 42 mm, 4 compartments (STL)",
+          "kind": "stl",
+          "href": "prints/u1-overnight-craft-legs-bins-2026-12-31/gf_6x1_42mm_4comp.stl"
+        },
+        {
+          "label": "Gridfinity 4x1, 42 mm open (STL)",
+          "kind": "stl",
+          "href": "prints/u1-overnight-craft-legs-bins-2026-12-31/gf_4x1_42mm_open.stl"
+        },
+        {
+          "label": "Gridfinity 4x1, 21 mm open (STL)",
+          "kind": "stl",
+          "href": "prints/u1-overnight-craft-legs-bins-2026-12-31/gf_4x1_21mm_open.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/18HtsMpUDJtmDz9P9edi_J6USVXHUPkXo"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/u1-overnight-craft-legs-bins-2026-12-31/plate-iso.jpg",
+          "alt": "U1 combined plate preview: 12 craft cabinet parts and three Gridfinity bins; print cancelled at 74%",
+          "caption": "U1 combined plate preview: 12 craft cabinet parts and three Gridfinity bins; print cancelled at 74%",
+          "w": 1600,
+          "h": 1138
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1",
+        "profile": "0.28 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "Craft parts 10% grid; bins 8% lightning",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Craft parts and Gridfinity bins (U1, canceled at 74%, failed)",
+            "parts": "12 craft cabinet parts and 3 Gridfinity bins",
+            "time": "6h 37m 15s",
+            "total": "267.83 g",
+            "filaments": [
+              {
+                "name": "T0 White PLA",
+                "grams": "254.89 g"
+              },
+              {
+                "name": "T1 Black PLA",
+                "grams": "3.75 g"
+              },
+              {
+                "name": "T2 Purple PLA",
+                "grams": "5.44 g"
+              },
+              {
+                "name": "T3 Gold PLA",
+                "grams": "3.75 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "6h 37m 15s",
+        "totalWeight": "267.83 g",
+        "note": "Time and filament are the slicer estimates for the full plate, not actual consumption. Started 2:38 AM ET Dec 31, 2026; canceled at 74% at 8:34 AM ET. Failed completely overnight (spaghetti)."
+      }
+    },
+    {
+      "id": "p1p-overnight-red-2026-12-31",
+      "title": "P1P Overnight Red Craft Legs and Bin (Dec 31)",
+      "blurb": "Original Bambu Lab P1P overnight plate sliced for red PLA: five 183 mm Y joiner legs, one four-way half connector and one 5x1 Gridfinity bin 40 mm tall. 0.20 mm, 2 walls, no supports; craft parts use uniform 10% grid infill and the bin uses 8% lightning infill. Model 5h 9m 9s, 213.04 g. Started 2:35 AM ET Dec 31, 2026 and finished at 7:57 AM ET (100%).",
+      "added": "2026-12-31T12:27:41-05:00",
+      "updated": "2026-12-31T12:27:41-05:00",
+      "thumb": "box",
+      "image": "prints/p1p-overnight-red-2026-12-31/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1vGlBR_-AVX-07QSX8BO9b68Fd6uAAZvX"
+      },
+      "files": [
+        {
+          "label": "183 mm Y joiner leg, 5 per plate (STL)",
+          "kind": "stl",
+          "href": "prints/p1p-overnight-red-2026-12-31/craft_Y_leg_183mm.stl"
+        },
+        {
+          "label": "Four-way half connector (STL)",
+          "kind": "stl",
+          "href": "prints/p1p-overnight-red-2026-12-31/craft_four_way_half.stl"
+        },
+        {
+          "label": "5x1 Gridfinity bin, 40 mm (STL)",
+          "kind": "stl",
+          "href": "prints/p1p-overnight-red-2026-12-31/bin_5x1_h40.stl"
+        },
+        {
+          "label": "Complete P1P plate, without added perforated brim (STL)",
+          "kind": "stl",
+          "href": "prints/p1p-overnight-red-2026-12-31/P1P_overnight_red_5Y_1half_5x1h40_plate.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1vGlBR_-AVX-07QSX8BO9b68Fd6uAAZvX"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/p1p-overnight-red-2026-12-31/plate-topdown.jpg",
+          "alt": "P1P overnight plate with uniform 10% infill on the craft parts and a 5x1 bin",
+          "caption": "P1P overnight plate with uniform 10% infill on the craft parts and a 5x1 bin",
+          "w": 1280,
+          "h": 1632
+        },
+        {
+          "src": "prints/p1p-overnight-red-2026-12-31/p1p-printing-photo.jpg",
+          "alt": "P1P camera photo at 3:00 AM ET Dec 31, 2026, early in the print",
+          "caption": "P1P camera photo at 3:00 AM ET Dec 31, 2026, early in the print",
+          "w": 1280,
+          "h": 720
+        },
+        {
+          "src": "prints/p1p-overnight-red-2026-12-31/y-leg-cad-iso.jpg",
+          "alt": "Unsliced CAD isometric of the 183 mm Y joiner leg",
+          "caption": "Unsliced CAD isometric of the 183 mm Y joiner leg",
+          "w": 1600,
+          "h": 1050
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "Craft parts 10% grid; bin 8% lightning",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Five Y legs, four-way half and 5x1 bin (P1P, printed)",
+            "parts": "5x 183 mm Y joiner leg, 1x four-way half connector, 1x 5x1 40 mm bin",
+            "time": "5h 9m 9s",
+            "total": "213.04 g"
+          }
+        ],
+        "totalTime": "5h 9m 9s",
+        "totalWeight": "213.04 g",
+        "note": "Finished on the Bambu Lab P1P at 7:57 AM ET Dec 31, 2026 (100%); started 2:35 AM ET. Model 5h 9m 9s, total estimate 5h 15m 23s; 205 layers."
+      }
+    },
+    {
+      "id": "makerworld-3926398",
+      "title": "New Year 2026-7 Glasses v5 (MakerWorld 3926398, U1)",
+      "blurb": "Third-party MakerWorld 3926398 by 3DMakerSpace and Noot Noot (modified). New Year 2026-7 Glasses with a T3 gold body and a T1 black outline and press-fit temple arms. Printed on the Snapmaker U1: 0.20 mm, 2 walls, 20% grid infill, no supports, 26 layers; 1h 21m 4s, 33.76 g. Started 11:33 PM ET Dec 30, 2026 and finished 12:57 AM ET Dec 31, 2026 (100%). No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "added": "2026-12-31T12:27:41-05:00",
+      "updated": "2026-12-31T12:27:41-05:00",
+      "thumb": "box",
+      "image": "prints/makerworld-3926398/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "makerworld": "https://makerworld.com/en/models/3926398"
+      },
+      "files": [],
+      "gallery": [
+        {
+          "src": "prints/makerworld-3926398/front.jpg",
+          "alt": "New Year 2026-7 Glasses v5, gold and black, front view",
+          "caption": "New Year 2026-7 Glasses v5, gold and black, front view",
+          "w": 1600,
+          "h": 889
+        },
+        {
+          "src": "prints/makerworld-3926398/plate.jpg",
+          "alt": "New Year 2026-7 Glasses v5 U1 plate layout",
+          "caption": "New Year 2026-7 Glasses v5 U1 plate layout",
+          "w": 1500,
+          "h": 1630
+        },
+        {
+          "src": "prints/makerworld-3926398/leg-fit.jpg",
+          "alt": "Close-up of the New Year glasses temple fit",
+          "caption": "Close-up of the New Year glasses temple fit",
+          "w": 1600,
+          "h": 540
+        },
+        {
+          "src": "prints/makerworld-3926398/u1-sliced-iso.jpg",
+          "alt": "U1 slice preview of New Year 2026-7 Glasses v5",
+          "caption": "U1 slice preview of New Year 2026-7 Glasses v5",
+          "w": 1600,
+          "h": 992
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "20% grid",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "New Year glasses (U1, printed)",
+            "parts": "3 parts: 1 frame and 2 temple arms",
+            "time": "1h 21m 4s",
+            "total": "33.76 g",
+            "filaments": [
+              {
+                "name": "T3 Gold PLA",
+                "grams": "16.53 g"
+              },
+              {
+                "name": "T1 Black PLA",
+                "grams": "17.24 g"
+              }
+            ]
+          }
+        ],
+        "totalTime": "1h 21m 4s",
+        "totalWeight": "33.76 g",
+        "note": "Finished on the Snapmaker U1 at 12:57 AM ET Dec 31, 2026 (100%); started 11:33 PM ET Dec 30, 2026."
+      }
+    },
+    {
       "id": "gridshelf-l3-corner-legs-138mm",
       "title": "GridShelf 138 mm L Corner Legs (3-peg)",
-      "blurb": "Original 138 mm GridShelf corner legs with an L-shaped top and three pegs, made for the 220 x 200 mm deck: 138.1 mm from the flat foot to the shoulder under the deck (144.1 mm overall including pegs). Four legs sliced for the Bambu Lab P1P in PLA, printed flat: 0.28 mm layers, 2 walls, tree supports under the raised pegs (endwall12_supp), 2h 21m 56s, 79.81 g. Printing on the P1P, started 8:19 PM ET Dec 30, 2026; not finished. The images and STL files show the original design being printed.",
+      "blurb": "Original 138 mm GridShelf corner legs with an L-shaped top and three pegs, made for the 220 x 200 mm deck: 138.1 mm from the flat foot to the shoulder under the deck (144.1 mm overall including pegs). Four legs sliced for the Bambu Lab P1P in PLA, printed flat: 0.28 mm layers, 2 walls, tree supports under the raised pegs (endwall12_supp), 2h 21m 56s, 79.81 g. Finished printing on the P1P at 10:42 PM ET Dec 30, 2026 (100%); started 8:19 PM ET. The images and STL files show the original printed design.",
       "added": "2026-12-30T22:29:11-05:00",
-      "updated": "2026-12-30T22:29:11-05:00",
+      "updated": "2026-12-31T12:27:41-05:00",
       "thumb": "box",
       "image": "prints/gridshelf-l3-corner-legs-138mm/thumb.jpg",
       "imageFit": "contain",
@@ -96,7 +674,7 @@
         "supports": "Tree supports under raised pegs (endwall12_supp)",
         "plates": [
           {
-            "name": "Four 138 mm L corner legs (P1P, printing)",
+            "name": "Four 138 mm L corner legs (P1P, printed)",
             "parts": "4x 138 mm 3-peg L corner leg",
             "time": "2h 21m 56s",
             "total": "79.81 g"
@@ -104,15 +682,15 @@
         ],
         "totalTime": "2h 21m 56s",
         "totalWeight": "79.81 g",
-        "note": "Printing on the Bambu Lab P1P: started 8:19 PM ET Dec 30, 2026. Not finished."
+        "note": "Finished on the Bambu Lab P1P at 10:42 PM ET Dec 30, 2026 (100%); started 8:19 PM ET Dec 30, 2026. Printed file: GridShelf_L3_corner_legs_138mm_x4_P1P_endwall12_supp.gcode.3mf."
       }
     },
     {
       "id": "makerworld-3836455",
       "title": "Midnight Flip Glasses, 2 Sets (MakerWorld 3836455, U1)",
-      "blurb": "Third-party MakerWorld 3836455 by Noot Noot. Two full Midnight Flip Glasses sets on one Snapmaker U1 plate: 16 parts, T1 black bodies with T0 red and T3 gold accents, 0.20 mm, 3 walls (4 on dials and spindles), 20% grid infill, no supports, no prime tower, 210 layers and 228 tool changes: 2h 30m 35s, 65.44 g. Both sets finished printing on the U1 at 5:13 PM ET Dec 30, 2026 (100%, 210 of 210 layers). An earlier run of the same file, started at 11:55 AM ET, stopped being tracked at 89.5% around 2:07 PM ET, and the same file was started again at 2:45 PM ET. A single full-set plate and a test-fit plate were also sliced but not started. Evening purple plate: two more sets were sliced for the U1 with T2 purple bodies (60.72 g) and T0 pink accents (4.72 g), 2h 15m 14s, 65.44 g, 210 layers, 0.20 mm, 3 walls, 20% grid infill, no supports. It started at 8:18 PM ET Dec 30, 2026; around 8:50 PM ET it was canceled and restarted from the beginning with white instead of pink in T0 (the file name still says pink). The restarted plate is still printing: purple with white accents. No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "blurb": "Third-party MakerWorld 3836455 by Noot Noot. Two full Midnight Flip Glasses sets on one Snapmaker U1 plate: 16 parts, T1 black bodies with T0 red and T3 gold accents, 0.20 mm, 3 walls (4 on dials and spindles), 20% grid infill, no supports, no prime tower, 210 layers and 228 tool changes: 2h 30m 35s, 65.44 g. Both sets finished printing on the U1 at 5:13 PM ET Dec 30, 2026 (100%, 210 of 210 layers). An earlier run of the same file, started at 11:55 AM ET, stopped being tracked at 89.5% around 2:07 PM ET, and the same file was started again at 2:45 PM ET. A single full-set plate and a test-fit plate were also sliced but not started. Evening purple plate: two more sets were sliced for the U1 with T2 purple bodies (60.72 g) and T0 pink accents (4.72 g), 2h 15m 14s, 65.44 g, 210 layers, 0.20 mm, 3 walls, 20% grid infill, no supports. It started at 8:18 PM ET Dec 30, 2026; around 8:50 PM ET it was canceled and restarted from the beginning with white instead of pink in T0 (the file name still says pink). The restarted plate, purple with white accents, finished at 11:15 PM ET Dec 30, 2026 (100%). No-redistribution MakerWorld model: previews, stats, and source link only.",
       "added": "2026-12-30T12:35:00-05:00",
-      "updated": "2026-12-30T22:29:11-05:00",
+      "updated": "2026-12-31T12:27:41-05:00",
       "thumb": "box",
       "image": "prints/makerworld-3836455/thumb.jpg",
       "imageFit": "contain",
@@ -145,7 +723,7 @@
         {
           "src": "prints/makerworld-3836455/purple-pink-slice-preview.jpg",
           "alt": "U1 slice preview of two Midnight Flip Glasses sets with purple bodies and pink accents",
-          "caption": "Slice preview prepared for purple bodies and pink accents (accents are shown in pink). The restarted print, still printing, uses white accents instead.",
+          "caption": "Slice preview prepared for purple bodies and pink accents (accents are shown in pink). The restarted print, finished at 11:15 PM ET Dec 30, 2026, used white accents instead.",
           "w": 1600,
           "h": 996
         }
@@ -179,7 +757,7 @@
             ]
           },
           {
-            "name": "Two full sets, purple with white accents (printing, restarted)",
+            "name": "Two full sets, purple with white accents (printed, restarted)",
             "parts": "16 parts",
             "time": "2h 15m 14s",
             "total": "65.44 g",
@@ -197,7 +775,7 @@
         ],
         "totalTime": "4h 45m 49s",
         "totalWeight": "130.88 g",
-        "note": "Both sets printed on the U1: finished 5:13 PM ET Dec 30, 2026 (run started 2:45 PM ET). An earlier 11:55 AM ET run of the same file stopped being tracked at 89.5% around 2:07 PM ET. Evening plate: two sets, 2h 15m 14s, 210 layers, 0.20 mm, 3 walls, 20% grid infill, no supports. Started 8:18 PM ET Dec 30, 2026; canceled around 8:50 PM ET and restarted from the beginning with T0 white instead of pink. The restarted plate is still printing, purple with white accents. The earlier black, red and gold two sets remain recorded as finished at 5:13 PM ET Dec 30, 2026."
+        "note": "Both sets printed on the U1: finished 5:13 PM ET Dec 30, 2026 (run started 2:45 PM ET). An earlier 11:55 AM ET run of the same file stopped being tracked at 89.5% around 2:07 PM ET. Evening plate: two sets, 2h 15m 14s, 210 layers, 0.20 mm, 3 walls, 20% grid infill, no supports. Started 8:18 PM ET Dec 30, 2026; canceled around 8:50 PM ET and restarted from the beginning with T0 white instead of pink. The restarted plate, purple with white accents, finished at 11:15 PM ET Dec 30, 2026 (100%). The earlier black, red and gold two sets remain recorded as finished at 5:13 PM ET Dec 30, 2026."
       }
     },
     {
