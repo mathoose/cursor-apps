@@ -11,14 +11,14 @@
       "hive-report"
     ],
     "status": "report",
-    "summary": "Dropped days before Dec 31 and listed 103 verified events from Dec 31 through Jan 14, including New Year's Eve fireworks, the Mummers, Hell's Kitchen, and Dilworth Park trivia. Needs you: nothing. Footer: Local Events v24 · Dec 31, 2026. PR pending.",
+    "summary": "Dropped days before Dec 31 and listed 103 verified events from Dec 31 through Jan 14, including New Year's Eve fireworks, the Mummers, Hell's Kitchen, and Dilworth Park trivia. Needs you: nothing. Footer: Local Events v24 · Dec 31, 2026. PR #567.",
     "link": "https://mathoose.github.io/cursor-apps/hive/",
     "icon": "svg:hive",
     "kind": "hive-report",
     "changed": "Dropped days before Dec 31 and listed 103 verified events from Dec 31 through Jan 14, including New Year's Eve fireworks, the Mummers, Hell's Kitchen, and Dilworth Park trivia.",
     "needsYou": "",
     "footer": "Local Events v24 · Dec 31, 2026",
-    "pr": null,
+    "pr": 567,
     "noteIds": []
   },
   {
