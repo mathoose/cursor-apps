@@ -23,11 +23,96 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
     {
+      "id": "gridshelf-l3-corner-legs-138mm",
+      "title": "GridShelf 138 mm L Corner Legs (3-peg)",
+      "blurb": "Original 138 mm GridShelf corner legs with an L-shaped top and three pegs, made for the 220 x 200 mm deck: 138.1 mm from the flat foot to the shoulder under the deck (144.1 mm overall including pegs). Four legs sliced for the Bambu Lab P1P in PLA, printed flat: 0.28 mm layers, 2 walls, tree supports under the raised pegs (endwall12_supp), 2h 21m 56s, 79.81 g. Printing on the P1P, started 8:19 PM ET Dec 30, 2026; not finished. The images and STL files show the original design being printed.",
+      "added": "2026-12-30T22:29:11-05:00",
+      "updated": "2026-12-30T22:29:11-05:00",
+      "thumb": "box",
+      "image": "prints/gridshelf-l3-corner-legs-138mm/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1r2OyJz751x89YHkkrcjSCsx0Wr5ByrWK"
+      },
+      "files": [
+        {
+          "label": "138 mm 3-peg L corner leg (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-l3-corner-legs-138mm/gridshelf_L3_corner_leg_138mm.stl"
+        },
+        {
+          "label": "Four 138 mm L corner legs, P1P plate (STL)",
+          "kind": "stl",
+          "href": "prints/gridshelf-l3-corner-legs-138mm/GridShelf_L3_corner_legs_138mm_x4_P1P_endwall12_supp_plate.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1r2OyJz751x89YHkkrcjSCsx0Wr5ByrWK"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/gridshelf-l3-corner-legs-138mm/cad-iso.jpg",
+          "alt": "Unsliced CAD isometric of the original 138 mm 3-peg L corner leg",
+          "caption": "CAD isometric, original printed 138 mm L corner leg (144.1 mm overall including pegs)",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/gridshelf-l3-corner-legs-138mm/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD views and cutaway of the original 138 mm L corner leg",
+          "caption": "Three-angle CAD and cutaway, original printed leg",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/gridshelf-l3-corner-legs-138mm/cad-blueprint.jpg",
+          "alt": "Dimensioned blueprint of the original 138 mm L corner leg",
+          "caption": "Dimensioned 2D blueprint, original printed leg",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/gridshelf-l3-corner-legs-138mm/assembly.jpg",
+          "alt": "220 by 200 mm GridShelf deck on four original 138 mm L corner legs",
+          "caption": "Assembly: 220 x 200 mm deck on four L corner legs, 138.1 mm from foot to deck",
+          "w": 1600,
+          "h": 1197
+        },
+        {
+          "src": "prints/gridshelf-l3-corner-legs-138mm/p1p-sliced-iso.jpg",
+          "alt": "Sliced P1P plate with four original L corner legs and orange tree supports",
+          "caption": "P1P sliced plate: four legs with tree supports under the raised pegs (2h 21m 56s, 79.81 g)",
+          "w": 1480,
+          "h": 1059
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.28 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "supports": "Tree supports under raised pegs (endwall12_supp)",
+        "plates": [
+          {
+            "name": "Four 138 mm L corner legs (P1P, printing)",
+            "parts": "4x 138 mm 3-peg L corner leg",
+            "time": "2h 21m 56s",
+            "total": "79.81 g"
+          }
+        ],
+        "totalTime": "2h 21m 56s",
+        "totalWeight": "79.81 g",
+        "note": "Printing on the Bambu Lab P1P: started 8:19 PM ET Dec 30, 2026. Not finished."
+      }
+    },
+    {
       "id": "makerworld-3836455",
       "title": "Midnight Flip Glasses, 2 Sets (MakerWorld 3836455, U1)",
-      "blurb": "Third-party MakerWorld 3836455 by Noot Noot. Two full Midnight Flip Glasses sets on one Snapmaker U1 plate: 16 parts, T1 black bodies with T0 red and T3 gold accents, 0.20 mm, 3 walls (4 on dials and spindles), 20% grid infill, no supports, no prime tower, 210 layers and 228 tool changes: 2h 30m 35s, 65.44 g. Both sets finished printing on the U1 at 5:13 PM ET Dec 30, 2026 (100%, 210 of 210 layers). An earlier run of the same file, started at 11:55 AM ET, stopped being tracked at 89.5% around 2:07 PM ET, and the same file was started again at 2:45 PM ET. A single full-set plate and a test-fit plate were also sliced but not started. No-redistribution MakerWorld model: previews, stats, and source link only.",
+      "blurb": "Third-party MakerWorld 3836455 by Noot Noot. Two full Midnight Flip Glasses sets on one Snapmaker U1 plate: 16 parts, T1 black bodies with T0 red and T3 gold accents, 0.20 mm, 3 walls (4 on dials and spindles), 20% grid infill, no supports, no prime tower, 210 layers and 228 tool changes: 2h 30m 35s, 65.44 g. Both sets finished printing on the U1 at 5:13 PM ET Dec 30, 2026 (100%, 210 of 210 layers). An earlier run of the same file, started at 11:55 AM ET, stopped being tracked at 89.5% around 2:07 PM ET, and the same file was started again at 2:45 PM ET. A single full-set plate and a test-fit plate were also sliced but not started. Evening purple plate: two more sets were sliced for the U1 with T2 purple bodies (60.72 g) and T0 pink accents (4.72 g), 2h 15m 14s, 65.44 g, 210 layers, 0.20 mm, 3 walls, 20% grid infill, no supports. It started at 8:18 PM ET Dec 30, 2026; around 8:50 PM ET it was canceled and restarted from the beginning with white instead of pink in T0 (the file name still says pink). The restarted plate is still printing: purple with white accents. No-redistribution MakerWorld model: previews, stats, and source link only.",
       "added": "2026-12-30T12:35:00-05:00",
-      "updated": "2026-12-30T17:23:58-05:00",
+      "updated": "2026-12-30T22:29:11-05:00",
       "thumb": "box",
       "image": "prints/makerworld-3836455/thumb.jpg",
       "imageFit": "contain",
@@ -56,6 +141,13 @@
           "caption": "Source plate (MakerWorld 3MF)",
           "w": 512,
           "h": 512
+        },
+        {
+          "src": "prints/makerworld-3836455/purple-pink-slice-preview.jpg",
+          "alt": "U1 slice preview of two Midnight Flip Glasses sets with purple bodies and pink accents",
+          "caption": "Slice preview prepared for purple bodies and pink accents (accents are shown in pink). The restarted print, still printing, uses white accents instead.",
+          "w": 1600,
+          "h": 996
         }
       ],
       "print": {
@@ -85,11 +177,27 @@
                 "grams": "2.36 g"
               }
             ]
+          },
+          {
+            "name": "Two full sets, purple with white accents (printing, restarted)",
+            "parts": "16 parts",
+            "time": "2h 15m 14s",
+            "total": "65.44 g",
+            "filaments": [
+              {
+                "name": "T2 Purple PLA",
+                "grams": "60.72 g"
+              },
+              {
+                "name": "T0 White PLA (sliced as pink)",
+                "grams": "4.72 g"
+              }
+            ]
           }
         ],
-        "totalTime": "2h 30m 35s",
-        "totalWeight": "65.44 g",
-        "note": "Both sets printed on the U1: finished 5:13 PM ET Dec 30, 2026 (run started 2:45 PM ET). An earlier 11:55 AM ET run of the same file stopped being tracked at 89.5% around 2:07 PM ET."
+        "totalTime": "4h 45m 49s",
+        "totalWeight": "130.88 g",
+        "note": "Both sets printed on the U1: finished 5:13 PM ET Dec 30, 2026 (run started 2:45 PM ET). An earlier 11:55 AM ET run of the same file stopped being tracked at 89.5% around 2:07 PM ET. Evening plate: two sets, 2h 15m 14s, 210 layers, 0.20 mm, 3 walls, 20% grid infill, no supports. Started 8:18 PM ET Dec 30, 2026; canceled around 8:50 PM ET and restarted from the beginning with T0 white instead of pink. The restarted plate is still printing, purple with white accents. The earlier black, red and gold two sets remain recorded as finished at 5:13 PM ET Dec 30, 2026."
       }
     },
     {
