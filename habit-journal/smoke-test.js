@@ -4,7 +4,7 @@ c("Compare tab",/Compare\s*<\/button>/.test(h));c("no Build tab label",!h.includ
 c("per-habit scale",h.includes("data-cmp-scale"));c("all raw/pct",h.includes("All raw")&&h.includes("All %"));
 c("scatter axes+swap",h.includes("Swap X/Y")&&h.includes("days both logged"));
 c("picker+clear+persist",h.includes("data-cmp-pick")&&h.includes("habit-compare-v1"));
-c("v188",h.includes("v188 · Dec 27, 2026")&&h.includes("habit-journal-v188")&&h.includes("apps-backup.js?v=188"));
+c("v189",h.includes("v189 · Dec 30, 2026")&&h.includes("habit-journal-v189")&&h.includes("apps-backup.js?v=189"));
 c("no Build graph label",!h.includes("Build graph"));
 c("category fence",h.includes("cmp-fence")&&h.includes("cmp-cat"));
 c("add to bento",h.includes("data-cmp-addbento")&&h.includes("Added to top of Bento")&&h.includes("habit-compare-bento-v1"));
@@ -74,8 +74,8 @@ c("v184 cmp expand close+edit picks",h.includes("data-cmp-exp-edit")&&h.includes
 c("v184 cmp expand legend+extras",h.includes("cmp-exp-legend")&&h.includes("CMP_EXP_COLORS")&&h.includes("bentoExpandExtrasHtml({ habitIds:cfg.sel"));
 c("v185 shade palette purple blue green both",h.includes('SHADE_COLORS = ["#a78bfa", "#2563eb", "#f97316", "#f472b6"]')&&h.includes('SHADE_BOTH = "#22c55e"')&&h.includes('SHADE=["#a78bfa","#2563eb"')&&h.includes('SHADE_BOTH="#22c55e"'));
 c("v185 per-day both classification",h.includes('yes.length >= 2 ? "both"')&&h.includes('yes.length>=2?"both"')&&h.includes('data-shade="'));
-c("v185 bento shade legend only+both",h.includes("shade-both-key")&&h.includes("Both ▦")&&h.includes("' ▦ only'")&&h.includes("shadeActive && sr.shadeYes"));
-c("v185 compare shade legend all surfaces",h.includes('class="shade-legend"')&&h.includes('" only":" — yes days"')&&h.includes('keys.push(sw(SHADE_BOTH)+"Both")')&&!h.includes("shadeYesNo&&!compact"));
+c("v189 bento mini no shade legend, expanded keeps",h.includes("!mini && shaded")&&h.includes("!mini && shadeActive && shadeCount > 1")&&h.includes("Both ▦"));
+c("v189 bento compare card no shade legend, Compare keeps",h.includes("shadeYesNo&&!compact")&&h.includes('class="shade-legend"'));
 c("v185 top legends match shade colors",h.includes("cmpShadeMap")&&h.includes("CMP_SHADE_COLORS")&&h.includes("cmpShade[id]"));
 c("v185 no muddy overlap opacity",!h.includes('opacity="0.16"><title>')&&!h.includes('opacity=\"0.16\"'));
 c("v186 collapse all+expand",h.includes("data-cmp-collapse-all")&&h.includes("Collapse all")&&h.includes("data-cmp-expand-all")&&h.includes("Expand all"));

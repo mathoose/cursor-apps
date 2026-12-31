@@ -9,8 +9,8 @@ function check(n, ok) { console.log((ok ? "PASS " : "FAIL ") + n); if (!ok) fail
 // boot / chrome
 check("boot fallback + reload", html.includes("bootFallback") && html.includes("Reload"));
 check("back-to-main + shell + backup", html.includes("data-apps-home") && html.includes("../apps-shell.js") && html.includes("../apps-backup.js"));
-check("version footer same row host for Export bubble", html.includes("app-version-footer") && html.includes("NO-CD v2"));
-check("cache-bust v2", html.includes("app.js?v=2") && html.includes("styles.css?v=2"));
+check("version footer same row host for Export bubble", html.includes("app-version-footer") && html.includes("NO-CD v3"));
+check("cache-bust v3", html.includes("app.js?v=3") && html.includes("styles.css?v=3"));
 check("tabs Log/Journal/Frequency", ["log", "journal", "frequency"].every(v => html.includes('data-view="' + v + '"')));
 check("big Wanted/Did buttons", html.includes('id="logWanted"') && html.includes('id="logDid"') && html.includes("Wanted to") && html.includes("Did it"));
 check("no emoji icons in html", !/[\u{1F300}-\u{1FAFF}]/u.test(html));
@@ -47,16 +47,16 @@ check("frequency empty = zeros", app.frequencyData([], 14, nowMs).every(d => d.w
 // wiring present in source (rendered-DOM unavailable in node; logic above is real)
 const src = fs.readFileSync(path.join(dir, "app.js"), "utf8");
 check("log persists before detail (autosave)", src.indexOf("state.entries.push(entry); save();") > -1);
-check("slider+note autosave on input", src.includes('addEventListener("input"') && src.includes("entry.feeling = Number(feel.value); save();") && src.includes("entry.note = note.value; save();"));
+check("note autosave on input, no slider", src.includes("entry.note = note.value; save();") && !src.includes('type="range"'));
 check("journal edit/delete+undo wired", src.includes("deleteEntry") && src.includes("undoDelete") && src.includes("editWhen") && src.includes("data-kind"));
 check("frequency tap day -> journal", src.includes('class="day-bar"') && src.includes("filterDay = t.dataset.day"));
 check("behaviors add/rename/archive/color", src.includes("addBehaviorForm") && src.includes("data-rename") && src.includes("data-archive") && src.includes("data-color"));
 check("export/import wired", src.includes("no-cd-export.json") && src.includes("importFile"));
 check("storage key versioned", app.STORAGE_KEY === "no-cd-v1");
 // v2 faces + feeling tags
-check("faces grow toward their side", app.faceScales(0).sad > app.faceScales(0).happy && app.faceScales(100).happy > app.faceScales(100).sad && Math.abs(app.faceScales(50).sad - app.faceScales(50).happy) < 0.001);
-check("face svg + scale wiring, no emoji", src.includes("faceSVG") && src.includes("SadFace") && src.includes("HappyFace") && src.includes("paintFaces") && css.includes(".feel-row .face"));
-check("tag row above slider with + add", src.indexOf("feel-tags") > -1 && src.indexOf("feel-tags") < src.indexOf("feel-row") && src.includes("AddFeelBtn") && src.includes("New feeling"));
+check("v3 no happiness slider/faces", !src.includes("faceScales") && !src.includes("SadFace") && !css.includes(".feel-row"));
+check("v3 new entries feeling null, old preserved", src.includes("feeling: null,") && app.sanitize({behaviors:s0.behaviors,entries:[{id:"x",behaviorId:bid,kind:"did",ts:nowMs,feeling:72}]}).entries[0].feeling===72);
+check("tag row with + add, above notes", src.indexOf("feel-tags") > -1 && src.indexOf("feel-tags") < src.indexOf("Note\" placeholder") && src.includes("AddFeelBtn") && src.includes("New feeling"));
 check("tags clean/dedupe/cap", JSON.stringify(app.cleanTags([" Anxious ", "anxious", "hungry", "", "  "])) === JSON.stringify(["Anxious", "hungry"]));
 check("today feelings become quick tags, old days do not", (() => { const t = app.todayTags([
   { ts: nowMs - 1000, tags: ["Tired"] }, { ts: nowMs - 2000, tags: ["Anxious", "tired"] },
