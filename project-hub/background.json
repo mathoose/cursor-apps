@@ -1,12 +1,12 @@
 {
-  "checked": "2026-12-29T21:08:00-05:00",
+  "checked": "2026-12-30T21:09:00-05:00",
   "weeklyLimit": {
-    "usedPct": 64.9,
+    "usedPct": 83.5,
     "resetsAt": "2027-01-01T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 23–Dec 30)",
-  "routineSharePct": 9,
-  "chatSharePct": 91,
+  "period": "last 7 days (Dec 24–Dec 31)",
+  "routineSharePct": 10,
+  "chatSharePct": 90,
   "routines": [
     {
       "name": "Daily Acme grocery price snapshot",
@@ -40,8 +40,8 @@
       "bot": "Recap Bot - Daily",
       "runsPerWeek": 7,
       "status": "active",
-      "sharePct": 1,
-      "shareLabel": "1%",
+      "sharePct": null,
+      "shareLabel": "<1%",
       "what": "Summarizes what the other bots did each night, adds the usage review and refreshes this page"
     },
     {
@@ -49,8 +49,8 @@
       "bot": "Chief of Staff",
       "runsPerWeek": null,
       "status": "active",
-      "sharePct": 2,
-      "shareLabel": "2%",
+      "sharePct": 3,
+      "shareLabel": "3%",
       "what": "When a printer finishes, marks it done on the hub and stages the next backlog print"
     },
     {
@@ -148,39 +148,39 @@
       "bot": "Printer Queue",
       "runsPerWeek": 357,
       "status": "active",
-      "sharePct": 1,
-      "shareLabel": "1%",
+      "sharePct": 2,
+      "shareLabel": "2%",
       "what": "Checks every 20 minutes from 7 AM to midnight ET whether a printer finished, then suggests the next job and logs the finish in Live Printers"
     }
   ],
   "chatByBot": [
     {
       "bot": "Grid Modeler",
-      "shareLabel": "18%"
+      "shareLabel": "21%"
     },
     {
       "bot": "Chief of Staff",
-      "shareLabel": "18%"
+      "shareLabel": "17%"
     },
     {
       "bot": "Process Optimizer",
-      "shareLabel": "11%"
+      "shareLabel": "9%"
     },
     {
       "bot": "Modeler #1",
-      "shareLabel": "8%"
+      "shareLabel": "6%"
     },
     {
       "bot": "Philly Shelves / Houses",
-      "shareLabel": "7%"
+      "shareLabel": "5%"
     },
     {
       "bot": "Printer Control",
-      "shareLabel": "6%"
+      "shareLabel": "5%"
     },
     {
       "bot": "3d researcher",
-      "shareLabel": "6%"
+      "shareLabel": "5%"
     },
     {
       "bot": "Finished Optimizer",
@@ -188,26 +188,26 @@
     },
     {
       "bot": "Modeler #3",
-      "shareLabel": "3%"
+      "shareLabel": "4%"
+    },
+    {
+      "bot": "Modeler #4",
+      "shareLabel": "4%"
     },
     {
       "bot": "Modeler #2",
-      "shareLabel": "2%"
+      "shareLabel": "4%"
     },
     {
       "bot": "Recap Bot - Daily",
       "shareLabel": "2%"
     },
     {
-      "bot": "Modeler #4",
-      "shareLabel": "2%"
-    },
-    {
-      "bot": "Status Bot",
+      "bot": "Printer Queue",
       "shareLabel": "1%"
     },
     {
-      "bot": "Printer Queue",
+      "bot": "Status Bot",
       "shareLabel": "1%"
     },
     {
