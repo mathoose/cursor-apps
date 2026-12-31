@@ -12,5 +12,5 @@ check("index references app.js",/app\.js\?v=\d+/.test(html));
 check("v75 pin press keeps number (stable homeNumByKey)",app.includes("homeNumByKey")&&app.includes("homeNum(p,i)")&&app.includes("homeNum(p, i)"));
 check("v75 Refresh to map label + stale dot",html.includes("Refresh to map")&&app.includes("Refresh to map •")&&!app.includes("Update to map"));
 check("v75 refresh renumbers map set, pin press does not",app.includes("mapBase")&&app.includes("homeTopKey = ''; homeMapStale = false"));
-check("v75 version",html.includes("v75"));
+check("v76 version",html.includes("v76")&&html.includes("app.js?v=76")&&html.includes("styles.css?v=76"));
 if(fails){console.error(fails+" failed");process.exit(1)}console.log("All smoke tests passed");

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v75 · Dec 26, 2026 -->
+<!-- build: coffee-drinks-map-v76 · Dec 30, 2026 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=75" />
+  <link rel="stylesheet" href="styles.css?v=76" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -36,22 +36,23 @@
       </div>
     </header>
     <div class="page-body">
+      <!-- v76 guided rail: one prompt at a time, results stay below -->
+      <div class="guide" id="home-guide">
+        <nav class="guide-rail" aria-label="Find a place">
+          <button type="button" data-guide-step="now" class="active" aria-pressed="true"><span class="guide-num">1</span><span>Now</span></button>
+          <button type="button" data-guide-step="name" aria-pressed="false"><span class="guide-num">2</span><span>Name</span></button>
+          <button type="button" data-guide-step="area" aria-pressed="false"><span class="guide-num">3</span><span>Area</span></button>
+          <button type="button" data-guide-step="map" aria-pressed="false"><span class="guide-num">4</span><span>Map</span></button>
+          <button type="button" data-guide-step="saved" aria-pressed="false"><span class="guide-num">★</span><span>Saved</span></button>
+        </nav>
+        <div class="guide-panel">
+          <section data-guide-panel="now">
+            <p class="guide-q">Finding a place now, or planning?</p>
       <div class="intent-row" role="group" aria-label="What are you doing">
         <button type="button" class="intent-tile intent-now" id="intent-now" aria-pressed="true"><span class="intent-title">Searching now</span><span class="intent-sub">Open near you · happy hours live</span></button>
         <button type="button" class="intent-tile intent-plan" id="intent-plan" aria-pressed="false"><span class="intent-title">Plan for later</span><span class="intent-sub">Pick day, time &amp; area</span></button>
       </div>
-      <div class="home-search-split">
-        <label class="home-search">
-          <span class="visually-hidden">Search what's on map</span>
-          <input type="search" id="home-search-map" placeholder="Search what's on map" autocomplete="off" enterkeyhint="search" />
-        </label>
-        <label class="home-search">
-          <span class="visually-hidden">Search all places</span>
-          <input type="search" id="home-search-all" placeholder="Search all places" autocomplete="off" enterkeyhint="search" />
-        </label>
-      </div>
-      <button type="button" class="home-filters-toggle" id="home-filters-toggle" aria-expanded="false" aria-controls="home-filters-panel"><span>Filters</span><span class="home-filters-summary" id="home-filters-summary">Open now</span><span class="home-filters-chevron" aria-hidden="true">▸</span></button>
-      <div class="home-filters-panel" id="home-filters-panel" hidden>
+            <p class="guide-hint">Then narrow it:</p>
       <div class="chip-row wrap" id="home-filters" role="tablist" aria-label="Show">
         <button type="button" class="chip active" data-home-filter="open" role="tab" aria-selected="true">🟢 Open now</button>
         <button type="button" class="chip" data-home-filter="hhnow" role="tab" aria-selected="false">🍻 Happy hour now</button>
@@ -70,7 +71,47 @@
         <button type="button" class="chip" data-quick="sitdown" aria-pressed="false">🪑 Sit down</button>
         <button type="button" class="chip" data-quick="takeout" aria-pressed="false">🥡 Take out</button>
       </div>
+          </section>
+          <section data-guide-panel="name" hidden>
+            <p class="guide-q">Know the name?</p>
+      <div class="home-search-split">
+        <label class="home-search">
+          <span class="visually-hidden">Search what's on map</span>
+          <input type="search" id="home-search-map" placeholder="Search what's on map" autocomplete="off" enterkeyhint="search" />
+        </label>
+        <label class="home-search">
+          <span class="visually-hidden">Search all places</span>
+          <input type="search" id="home-search-all" placeholder="Search all places" autocomplete="off" enterkeyhint="search" />
+        </label>
+      </div>
+            <p class="guide-hint">Left searches only what’s on the map. Right searches every place, filters ignored.</p>
+          </section>
+          <section data-guide-panel="area" hidden>
+            <p class="guide-q">Pick a neighborhood</p>
+            <button type="button" class="hood-open-btn guide-hood-open" id="guide-hood-open"><span>Neighborhoods on map</span><span aria-hidden="true">⤢</span></button>
       <div class="chip-row wrap" id="home-hoods" aria-label="Neighborhoods"></div>
+            <p class="guide-hint">First tap solos an area; tap more to add. Tap again to remove.</p>
+          </section>
+          <section data-guide-panel="map" hidden>
+            <p class="guide-q">Search around a point</p>
+            <div class="guide-actions">
+              <button type="button" id="guide-locate">📍 Near my location</button>
+              <button type="button" id="guide-drop-pin" aria-pressed="false">📌 Drop a pin</button>
+              <button type="button" id="guide-refresh-map">Refresh to map</button>
+            </div>
+            <p class="guide-hint" id="guide-pin-status">No pin yet — list sorts by name. Drop a pin or use your location and it sorts by walk.</p>
+          </section>
+          <section data-guide-panel="saved" hidden>
+            <p class="guide-q">Your saved searches</p>
+            <div class="saved-searches" id="saved-searches"></div>
+            <div class="guide-save-row">
+              <input type="text" id="saved-search-name" placeholder="Name this search" autocomplete="off" enterkeyhint="done" />
+              <button type="button" id="saved-search-save">Save current</button>
+            </div>
+            <p class="guide-hint">Saves filters, neighborhoods, list tab and pin — e.g. happy hours now in Center City and Rittenhouse.</p>
+          </section>
+          <div class="guide-foot"><span class="home-filters-summary" id="home-filters-summary">Open now</span><button type="button" id="guide-save-jump">★ Save search</button></div>
+        </div>
       </div>
       <div id="home-slider" hidden>
         <div id="home-slider-card"></div>
@@ -651,7 +692,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=75" defer></script>
+  <script src="app.js?v=76" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

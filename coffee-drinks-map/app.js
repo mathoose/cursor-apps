@@ -1,4 +1,4 @@
-/* coffee-drinks-map v72 · Dec 24, 2026 */
+/* coffee-drinks-map v76 · Dec 30, 2026 */
 (function () {
   'use strict';
 
@@ -2371,6 +2371,110 @@
   var homeIntent = 'now';
   var homeListTab = 'all'; /* all | coffee | hh (open now + starting within 2h) */
   var homePanGuard = false;
+  /* v76 guided rail + saved searches */
+  var guideStep = 'now';
+  var guidePinArmed = false;
+  var SAVED_SEARCH_KEY = 'coffee-drinks-saved-searches-v1';
+  var savedSearchUndo = null;
+  function loadSavedSearches() {
+    try { var v = JSON.parse(localStorage.getItem(SAVED_SEARCH_KEY) || '[]'); return Array.isArray(v) ? v.filter(function (x) { return x && typeof x.name === 'string'; }) : []; }
+    catch (e) { return []; }
+  }
+  function storeSavedSearches(list) {
+    try { localStorage.setItem(SAVED_SEARCH_KEY, JSON.stringify(list)); } catch (e) { toast('Could not save on this phone'); }
+  }
+  function savedSearchAutoName() {
+    var parts = [];
+    if (homeListTab === 'hh' || homeSel.hhnow) parts.push('Happy hours now');
+    else if (homeListTab === 'coffee' || homeSel.coffee) parts.push('Coffee open now');
+    else if (homeSel.open) parts.push('Open now');
+    else if (homeSel.drinks) parts.push('Drinks');
+    else if (homeSel.food) parts.push('Food');
+    else parts.push('Places');
+    if (homeSel.near) parts.push('near me');
+    var hoods = Object.keys(homeHoods).filter(function (k) { return homeHoods[k]; });
+    if (hoods.length) parts.push('in ' + hoods.join(' and '));
+    var q = (($('home-search-all') && $('home-search-all').value) || '').trim();
+    if (q) parts.push('matching “' + q + '”');
+    return parts.join(' ');
+  }
+  function currentSavedSearch(name) {
+    return {
+      id: 's' + Date.now().toString(36),
+      name: name || savedSearchAutoName(),
+      sel: Object.assign({}, homeSel),
+      hoods: Object.keys(homeHoods).filter(function (k) { return homeHoods[k]; }),
+      quick: Object.assign({}, homeQuick),
+      tab: homeListTab,
+      searchAll: ($('home-search-all') && $('home-search-all').value) || '',
+      searchMap: ($('home-search-map') && $('home-search-map').value) || '',
+      pin: homeFix ? { lat: homeFix.lat, lng: homeFix.lng } : null,
+      mapMode: !!homeMapMode
+    };
+  }
+  function syncHomeQuick() {
+    document.querySelectorAll('#home-quick [data-quick]').forEach(function (b) {
+      var on = !!homeQuick[b.getAttribute('data-quick')];
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function syncHomeTabs() {
+    document.querySelectorAll('[data-home-tab]').forEach(function (x) {
+      var on = x.getAttribute('data-home-tab') === homeListTab;
+      x.classList.toggle('active', on); x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+  }
+  function placeHomePin(lat, lng, label) {
+    homeFix = { lat: lat, lng: lng };
+    if (homeScrollMap && typeof L !== 'undefined') {
+      if (!homeMe.marker) {
+        homeMe.marker = L.circleMarker([lat, lng], { radius: 9, color: '#1d4ed8', weight: 3, fillColor: '#60a5fa', fillOpacity: 1 }).addTo(homeScrollMap);
+      } else homeMe.marker.setLatLng([lat, lng]);
+      if (homeMe.marker.bringToFront) homeMe.marker.bringToFront();
+    }
+    var st = $('guide-pin-status');
+    if (st) st.textContent = (label || 'Pin dropped') + ' — list sorts by walk from here. Refresh to map orders by distance to the pin.';
+    renderHomeList();
+  }
+  function applySavedSearch(item) {
+    if (!item) return;
+    homeSel = Object.assign({}, item.sel || {});
+    homeHoods = {}; (item.hoods || []).forEach(function (h) { homeHoods[h] = true; });
+    homeQuick = Object.assign({}, item.quick || {});
+    homeListTab = item.tab || 'all';
+    homeMapMode = !!item.mapMode; homeMapStale = false; homeTopKey = ''; homeSliderIdx = 0;
+    if ($('home-search-all')) $('home-search-all').value = item.searchAll || '';
+    if ($('home-search-map')) $('home-search-map').value = item.searchMap || '';
+    homeHoodsBuiltFor = -1; buildHomeHoods(); syncHomeChips(); syncHomeQuick(); syncHomeTabs();
+    if (item.pin && isFinite(item.pin.lat) && isFinite(item.pin.lng)) placeHomePin(item.pin.lat, item.pin.lng, 'Saved pin');
+    else renderHomeList();
+    toast('Applied: ' + item.name);
+    if ($('home-bento')) $('home-bento').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function renderSavedSearches() {
+    var box = $('saved-searches'); if (!box) return;
+    var list = loadSavedSearches();
+    var html = list.length ? list.map(function (item, i) {
+      return '<div class="saved-search"><button type="button" class="saved-apply" data-saved-apply="' + i + '">★ ' + escapeHtml(item.name) + '</button>' +
+        '<button type="button" class="saved-del" data-saved-del="' + i + '" aria-label="Delete saved search ' + escapeHtml(item.name) + '">×</button></div>';
+    }).join('') : '<p class="saved-empty">None yet — set up a search, name it below, save it.</p>';
+    if (savedSearchUndo) html += '<div class="saved-search"><button type="button" class="saved-apply" data-saved-undo="1">↩ Undo delete: ' + escapeHtml(savedSearchUndo.item.name) + '</button></div>';
+    box.innerHTML = html;
+    var nameInput = $('saved-search-name');
+    if (nameInput && !nameInput.value) nameInput.placeholder = savedSearchAutoName();
+  }
+  function setGuideStep(step) {
+    guideStep = step;
+    document.querySelectorAll('[data-guide-step]').forEach(function (b) {
+      var on = b.getAttribute('data-guide-step') === step;
+      b.classList.toggle('active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    document.querySelectorAll('[data-guide-panel]').forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-guide-panel') !== step;
+    });
+    if (step === 'saved') renderSavedSearches();
+    if (step === 'name') { var inp = $('home-search-all'); if (inp) setTimeout(function () { inp.focus(); }, 60); }
+  }
   function homeSliderList(){ return homeSlideMode === 'map' ? homeMapList : homeListAll; }
 
   function syncHomeChips() {
@@ -2939,6 +3043,12 @@
         if (ms && ms.value.trim()) { homeSliderIdx = 0; renderHomeList(); return; }
         /* panning does not relist — Refresh to map does; stale dot shows */
         homeMapStale = true; syncHomeSlideBtns();
+      });
+      homeScrollMap.on('click', function (e) {
+        if (!guidePinArmed || !e.latlng) return;
+        guidePinArmed = false;
+        var b = $('guide-drop-pin'); if (b) { b.setAttribute('aria-pressed', 'false'); b.textContent = '📌 Drop a pin'; }
+        placeHomePin(e.latlng.lat, e.latlng.lng, 'Pin dropped');
       });
       attachMeButton(homeScrollMap).addEventListener('click', function (e) {
         e.preventDefault();
@@ -4880,6 +4990,64 @@
       homeIntent='plan'; $('intent-plan').setAttribute('aria-pressed','true'); $('intent-now').setAttribute('aria-pressed','false');
       openFind(1);
     });
+    /* v76 guided rail wiring */
+    document.querySelectorAll('[data-guide-step]').forEach(function (b) {
+      b.addEventListener('click', function () { setGuideStep(b.getAttribute('data-guide-step')); });
+    });
+    if ($('guide-hood-open')) $('guide-hood-open').addEventListener('click', openHoodPicker);
+    if ($('guide-save-jump')) $('guide-save-jump').addEventListener('click', function () {
+      setGuideStep('saved');
+      var n = $('saved-search-name'); if (n) { n.value = ''; n.placeholder = savedSearchAutoName(); }
+    });
+    if ($('guide-refresh-map')) $('guide-refresh-map').addEventListener('click', function () {
+      homeMapMode = true; homeTopKey = ''; homeMapStale = false; homeSliderIdx = 0; renderHomeList();
+      if ($('home-bento')) $('home-bento').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    if ($('guide-drop-pin')) $('guide-drop-pin').addEventListener('click', function () {
+      guidePinArmed = !guidePinArmed;
+      this.setAttribute('aria-pressed', guidePinArmed ? 'true' : 'false');
+      this.textContent = guidePinArmed ? 'Tap the map…' : '📌 Drop a pin';
+      var st = $('guide-pin-status');
+      if (st) st.textContent = guidePinArmed ? 'Tap anywhere on the map below to drop your pin there.' : 'Pin drop cancelled.';
+      if (guidePinArmed && $('home-bento')) $('home-bento').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    if ($('guide-locate')) $('guide-locate').addEventListener('click', function () {
+      homeSel.near = true; syncHomeChips();
+      if (homeScrollMap) {
+        dropMePin(homeScrollMap, homeMe, function (lat, lng) {
+          homeScrollFramed = true;
+          placeHomePin(lat, lng, 'Your location');
+        });
+      } else locateHome();
+    });
+    if ($('saved-search-save')) $('saved-search-save').addEventListener('click', function () {
+      var n = $('saved-search-name');
+      var item = currentSavedSearch(n && n.value.trim());
+      var list = loadSavedSearches();
+      list = list.filter(function (x) { return x.name.toLowerCase() !== item.name.toLowerCase(); });
+      list.unshift(item); storeSavedSearches(list.slice(0, 24));
+      if (n) n.value = '';
+      savedSearchUndo = null; renderSavedSearches();
+      toast('Saved: ' + item.name);
+    });
+    if ($('saved-searches')) $('saved-searches').addEventListener('click', function (e) {
+      var list = loadSavedSearches();
+      if (e.target.closest('[data-saved-undo]') && savedSearchUndo) {
+        list.splice(Math.min(savedSearchUndo.index, list.length), 0, savedSearchUndo.item);
+        storeSavedSearches(list); savedSearchUndo = null; renderSavedSearches(); return;
+      }
+      var del = e.target.closest('[data-saved-del]');
+      if (del) {
+        var di = +del.getAttribute('data-saved-del');
+        savedSearchUndo = { item: list[di], index: di };
+        list.splice(di, 1); storeSavedSearches(list); renderSavedSearches();
+        toast('Deleted — Undo is in the list');
+        return;
+      }
+      var apply = e.target.closest('[data-saved-apply]');
+      if (apply) applySavedSearch(list[+apply.getAttribute('data-saved-apply')]);
+    });
+    renderSavedSearches();
     if ($('bento-detail')) $('bento-detail').addEventListener('click', function (e) {
       var p=homeRows.filter(function(x){return personalKey(x)===homeSelectedKey;})[0]; if(!p) return;
       var mark=e.target.closest('[data-bento-mark]');

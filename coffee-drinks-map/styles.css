@@ -2562,3 +2562,36 @@ body.hood-picker-open{overflow:hidden}
 .bento-update-btn{border:1px solid var(--accent,#166534);background:transparent;color:var(--accent,#166534);border-radius:6px;padding:3px 6px;font-size:.64rem;font-weight:800;letter-spacing:0;text-transform:none;cursor:pointer;white-space:nowrap}
 .bento-update-btn.on{background:var(--accent,#166534);color:#fff}
 .bento-list-head .bento-slide-btns{margin-left:auto}
+
+/* v76 guided rail intro: one prompt at a time, less crowded landing */
+.guide{display:grid;grid-template-columns:64px minmax(0,1fr);gap:6px;margin:0 0 6px;align-items:stretch}
+.guide-rail{display:flex;flex-direction:column;gap:4px}
+.guide-rail button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--border,#ddd);background:#fff;border-radius:9px;padding:7px 2px;font:inherit;font-size:.72rem;font-weight:800;cursor:pointer;min-height:44px}
+.guide-rail button.active{background:#14532d;color:#fff;border-color:#14532d}
+.guide-num{display:grid;place-items:center;width:20px;height:20px;border-radius:6px;background:#e7e5e4;color:#1c1917;font-size:.72rem}
+.guide-rail button.active .guide-num{background:#fff;color:#14532d}
+.guide-panel{border:1px solid var(--border,#ddd);background:#fff;border-radius:12px;padding:8px;min-width:0}
+.guide-panel section[hidden]{display:none}
+.guide-q{margin:0 0 6px;font-size:1rem;font-weight:850}
+.guide-hint{margin:5px 0 0;font-size:.74rem;color:var(--muted,#666)}
+.guide-panel .intent-row{margin-bottom:6px}
+.guide-panel .chip-row{margin-bottom:5px}
+.guide-panel #home-hoods{max-height:132px;overflow-y:auto}
+.guide-hood-open{margin:0 0 6px}
+.guide-actions{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.guide-actions button{border:1px solid var(--border,#ddd);background:#fff;border-radius:9px;padding:10px 6px;font:inherit;font-weight:800;font-size:.82rem;cursor:pointer}
+.guide-actions button[aria-pressed="true"]{background:#fef3c7;border-color:#d97706}
+.guide-actions #guide-refresh-map{grid-column:1/-1;background:#14532d;color:#fff;border-color:#14532d}
+.guide-foot{display:flex;align-items:center;gap:6px;margin-top:7px;padding-top:6px;border-top:1px solid var(--border,#eee)}
+.guide-foot .home-filters-summary{flex:1;min-width:0}
+.guide-foot button{flex:0 0 auto;border:0;background:#fef3c7;color:#92400e;border-radius:7px;padding:6px 9px;font:inherit;font-size:.76rem;font-weight:850;cursor:pointer}
+.saved-searches{display:flex;flex-direction:column;gap:4px}
+.saved-search{display:flex;gap:4px;align-items:stretch}
+.saved-search .saved-apply{flex:1;min-width:0;text-align:left;border:1px solid var(--border,#ddd);background:#fffbeb;border-radius:8px;padding:8px 9px;font:inherit;font-weight:800;font-size:.84rem;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.saved-search .saved-del{flex:0 0 34px;border:1px solid var(--border,#ddd);background:#fff;border-radius:8px;font-weight:900;cursor:pointer}
+.saved-empty{margin:0;font-size:.82rem;color:var(--muted,#666)}
+.guide-save-row{display:flex;gap:5px;margin-top:7px}
+.guide-save-row input{flex:1;min-width:0;padding:9px;border:1px solid var(--border,#ddd);border-radius:8px;font:inherit;font-size:.85rem}
+.guide-save-row button{flex:0 0 auto;border:0;background:#14532d;color:#fff;border-radius:8px;padding:9px 12px;font:inherit;font-weight:850;cursor:pointer}
+@media(max-width:360px){.guide{grid-template-columns:56px minmax(0,1fr)}.guide-rail button{font-size:.66rem;padding:6px 1px}}
+@media(min-width:900px){.guide{grid-template-columns:120px minmax(0,1fr)}.guide-rail button{flex-direction:row;font-size:.85rem}}
