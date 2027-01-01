@@ -23,6 +23,298 @@
     privateHref: designer("cursor/private-models-a7fd", "private"),
     projects: [
     {
+      "id": "craft-drawer-gridshelf-base-floor",
+      "title": "Craft Drawer GridShelf Base Floor",
+      "blurb": "Original craft-drawer GridShelf base floor using the 7 x 9 full-grid deck, 140 x 180 x 12.7 mm. Plate 1, one deck on the Bambu Lab P1P, finished at 1:52 PM ET Dec 31, 2026, and was printed again on Jan 1, finishing at 8:22 AM ET and 11:41 AM ET. Plate 2, one deck on the Snapmaker U1 in T0 white, finished at 5:58 PM ET Dec 31, 2026 after two earlier attempts ended at 0%. The later plate 8 change to 3-peg L corner legs was sliced on Jan 1 but not uploaded or printed, so it is not shown as a printed plate.",
+      "added": "2027-01-01T18:05:00-05:00",
+      "updated": "2027-01-01T18:05:00-05:00",
+      "thumb": "box",
+      "image": "prints/craft-drawer-gridshelf-base-floor/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1ZJ1DN0UJ6YZkaK8tl6TxOxJUBb7KK2T5"
+      },
+      "files": [
+        {
+          "label": "Craft drawer 7x9 full-grid deck (STL)",
+          "kind": "stl",
+          "href": "prints/craft-drawer-gridshelf-base-floor/craft_bed_7x9_140x180mm_V4_full_grid_12p7mm.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1ZJ1DN0UJ6YZkaK8tl6TxOxJUBb7KK2T5"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/craft-drawer-gridshelf-base-floor/cad-iso.jpg",
+          "alt": "Unsliced CAD isometric of the craft drawer 7 x 9 full-grid deck",
+          "caption": "Unsliced CAD isometric of the craft drawer 7 x 9 full-grid deck",
+          "w": 1600,
+          "h": 1050
+        },
+        {
+          "src": "prints/craft-drawer-gridshelf-base-floor/cad-3angle-cutaway.jpg",
+          "alt": "Three-angle CAD views and cutaway of the craft drawer full-grid deck",
+          "caption": "Three-angle CAD views and cutaway of the craft drawer full-grid deck",
+          "w": 1600,
+          "h": 828
+        },
+        {
+          "src": "prints/craft-drawer-gridshelf-base-floor/cad-blueprint.jpg",
+          "alt": "Dimensioned CAD blueprint of the craft drawer full-grid deck",
+          "caption": "Dimensioned CAD blueprint of the craft drawer full-grid deck",
+          "w": 1600,
+          "h": 1051
+        },
+        {
+          "src": "prints/craft-drawer-gridshelf-base-floor/assembly.jpg",
+          "alt": "Craft drawer GridShelf base-level assembly",
+          "caption": "Craft drawer GridShelf base-level assembly",
+          "w": 1400,
+          "h": 1261
+        },
+        {
+          "src": "prints/craft-drawer-gridshelf-base-floor/plate1-p1p.jpg",
+          "alt": "P1P plate 1 preview of the craft drawer full-grid deck",
+          "caption": "P1P plate 1 preview of the craft drawer full-grid deck",
+          "w": 1200,
+          "h": 744
+        },
+        {
+          "src": "prints/craft-drawer-gridshelf-base-floor/plate2-u1.jpg",
+          "alt": "U1 plate 2 CAD preview of the craft drawer full-grid deck",
+          "caption": "U1 plate 2 CAD preview of the craft drawer full-grid deck",
+          "w": 1600,
+          "h": 1050
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P and Snapmaker U1",
+        "profile": "0.28 mm",
+        "material": "PLA",
+        "walls": "1 wall",
+        "infill": "0%",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Plate 1 \u00b7 full-grid bed 7x9 (P1P, printed)",
+            "parts": "1x 7x9 full-grid deck",
+            "time": "1h 23m 20s",
+            "total": "54.51 g"
+          },
+          {
+            "name": "Plate 2 \u00b7 full-grid bed 7x9 (U1 T0 white, printed)",
+            "parts": "1x 7x9 full-grid deck",
+            "time": "1h 32m 5s",
+            "total": "53.80 g"
+          }
+        ],
+        "note": "Plate 1 model time 1h 23m 20s, total estimate 1h 27m 50s. Plate 2 estimate 1h 32m 5s. Later 3-peg corner-leg plate 8 was sliced but not printed."
+      }
+    },
+    {
+      "id": "long-gridfinity-bins-u1",
+      "title": "Long Gridfinity Bin Plate (U1)",
+      "blurb": "Original Snapmaker U1 plate of six long Gridfinity bins: 4x2 20 mm and 4x1 30 mm with black tops, 4x1 20 mm and 5x2 30 mm with purple tops, and 4x1 30 mm and 5x1 20 mm with gold tops. White bodies. 0.20 mm, 2 walls, 8% lightning infill. Estimate 4h 11m 1s, 160.70 g. Started 6:21 PM ET Dec 31, 2026 and finished at 6:25 AM ET Jan 1, 2027 (100%).",
+      "added": "2027-01-01T18:05:00-05:00",
+      "updated": "2027-01-01T18:05:00-05:00",
+      "thumb": "box",
+      "image": "prints/long-gridfinity-bins-u1/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1E_AfSXBzak4eM-jAjZfRrMtb3e7sXAvj"
+      },
+      "files": [
+        {
+          "label": "Gridfinity 4x2, 20 mm (STL)",
+          "kind": "stl",
+          "href": "prints/long-gridfinity-bins-u1/bin_4x2_h20.stl"
+        },
+        {
+          "label": "Gridfinity 4x1, 30 mm (STL)",
+          "kind": "stl",
+          "href": "prints/long-gridfinity-bins-u1/bin_4x1_h30.stl"
+        },
+        {
+          "label": "Gridfinity 5x2, 30 mm (STL)",
+          "kind": "stl",
+          "href": "prints/long-gridfinity-bins-u1/bin_5x2_h30.stl"
+        },
+        {
+          "label": "Gridfinity 4x1, 20 mm (STL)",
+          "kind": "stl",
+          "href": "prints/long-gridfinity-bins-u1/bin_4x1_h20.stl"
+        },
+        {
+          "label": "Gridfinity 5x1, 20 mm (STL)",
+          "kind": "stl",
+          "href": "prints/long-gridfinity-bins-u1/bin_5x1_h20.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1E_AfSXBzak4eM-jAjZfRrMtb3e7sXAvj"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/long-gridfinity-bins-u1/plate-layout.jpg",
+          "alt": "U1 long Gridfinity bin plate layout, six bins with colored tops",
+          "caption": "U1 long Gridfinity bin plate layout, six bins with colored tops",
+          "w": 1600,
+          "h": 1132
+        }
+      ],
+      "print": {
+        "printer": "Snapmaker U1",
+        "profile": "0.20 mm",
+        "material": "PLA",
+        "walls": "2 walls",
+        "infill": "8% lightning",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Long Gridfinity bins (U1, printed)",
+            "parts": "4x2 20 mm, 4x1 30 mm, 5x2 30 mm, 4x1 20 mm, 4x1 30 mm, 5x1 20 mm",
+            "time": "4h 11m 1s",
+            "total": "160.70 g"
+          }
+        ],
+        "totalTime": "4h 11m 1s",
+        "totalWeight": "160.70 g",
+        "note": "Filament estimate: white bodies 134.98 g, black tops 8.32 g, purple tops 9.09 g, gold tops 8.32 g. Finished at 6:25 AM ET Jan 1, 2027."
+      }
+    },
+    {
+      "id": "p1p-gridfinity-bin-assortment",
+      "title": "P1P Gridfinity Bin Assortment, Tall and Short",
+      "blurb": "Original P1P plate of four red Gridfinity bins: one tall 2x1 65 mm bin with 2 compartments, plus short 21 mm bins in 2x2 open, 3x1 open, and 1x1 open. 0.20 mm, 2 walls, 8% lightning infill, hollow floor, trial 10 corner-only perforated pads. Estimate 2h 14m 18s, 67.55 g. First print finished at 7:13 PM ET Dec 31, 2026, and a reprint finished at 2:05 PM ET Jan 1, 2027.",
+      "added": "2027-01-01T18:05:00-05:00",
+      "updated": "2027-01-01T18:05:00-05:00",
+      "thumb": "box",
+      "image": "prints/p1p-gridfinity-bin-assortment/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1GY0wgc5GVleB_DRam-hjwXZ5cbAp5UoS"
+      },
+      "files": [
+        {
+          "label": "Gridfinity 2x1, 65 mm, 2 compartments (STL)",
+          "kind": "stl",
+          "href": "prints/p1p-gridfinity-bin-assortment/b_2x1_65_2comp.stl"
+        },
+        {
+          "label": "Gridfinity 2x2, 21 mm, open (STL)",
+          "kind": "stl",
+          "href": "prints/p1p-gridfinity-bin-assortment/b_2x2_21_open.stl"
+        },
+        {
+          "label": "Gridfinity 3x1, 21 mm, open (STL)",
+          "kind": "stl",
+          "href": "prints/p1p-gridfinity-bin-assortment/b_3x1_21_open.stl"
+        },
+        {
+          "label": "Gridfinity 1x1, 21 mm, open (STL)",
+          "kind": "stl",
+          "href": "prints/p1p-gridfinity-bin-assortment/b_1x1_21_open.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1GY0wgc5GVleB_DRam-hjwXZ5cbAp5UoS"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/p1p-gridfinity-bin-assortment/plate-preview.jpg",
+          "alt": "P1P Gridfinity bin assortment plate preview, tall and short bins",
+          "caption": "P1P Gridfinity bin assortment plate preview, tall and short bins",
+          "w": 1600,
+          "h": 1144
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm",
+        "material": "PLA, red",
+        "walls": "2 walls",
+        "infill": "8% lightning",
+        "supports": "None",
+        "plates": [
+          {
+            "name": "Tall and short bin assortment (P1P, printed)",
+            "parts": "2x1 65 mm 2-comp, 2x2 21 mm open, 3x1 21 mm open, 1x1 21 mm open",
+            "time": "2h 14m 18s",
+            "total": "67.55 g"
+          }
+        ],
+        "totalTime": "2h 14m 18s",
+        "totalWeight": "67.55 g",
+        "note": "Model time 2h 8m 1s, total estimate 2h 14m 18s. Printed twice."
+      }
+    },
+    {
+      "id": "tool-cabinet-drawer3-p1-baseplate",
+      "title": "Tool Cabinet Drawer 3 P1 Baseplate",
+      "blurb": "Tool cabinet Drawer 3 plate 1, back-left 5x5 v4 engraved baseplate, printed in red PLA on the Bambu Lab P1P with trial 8 corner pads and fast start. 0.20 mm, 2 walls, 15% grid infill. Model time 1h 6m 58s, total estimate 1h 11m 29s, 35.38 g. Started 2:18 PM ET Dec 31, 2026 and finished at 3:27 PM ET (100%).",
+      "added": "2027-01-01T18:05:00-05:00",
+      "updated": "2027-01-01T18:05:00-05:00",
+      "thumb": "box",
+      "image": "prints/tool-cabinet-drawer3-p1-baseplate/thumb.jpg",
+      "imageFit": "contain",
+      "links": {
+        "drive": "https://drive.google.com/drive/folders/1oBSp3rTczLamHU8I_rjIT61PgCggMVcY"
+      },
+      "files": [
+        {
+          "label": "Drawer 3 P1 back-left 5x5 v4 engraved baseplate (STL)",
+          "kind": "stl",
+          "href": "prints/tool-cabinet-drawer3-p1-baseplate/ToolCabinet_D3_P1_back-left_5x5_v4_engraved.stl"
+        },
+        {
+          "label": "Drive Folder (Absolutely Print Next)",
+          "kind": "folder",
+          "href": "https://drive.google.com/drive/folders/1oBSp3rTczLamHU8I_rjIT61PgCggMVcY"
+        }
+      ],
+      "gallery": [
+        {
+          "src": "prints/tool-cabinet-drawer3-p1-baseplate/plate-iso.jpg",
+          "alt": "P1P plate preview of Tool cabinet Drawer 3 P1 back-left 5x5 baseplate",
+          "caption": "P1P plate preview of Tool cabinet Drawer 3 P1 back-left 5x5 baseplate",
+          "w": 1200,
+          "h": 744
+        },
+        {
+          "src": "prints/tool-cabinet-drawer3-p1-baseplate/plate-topdown.jpg",
+          "alt": "Top-down preview of Tool cabinet Drawer 3 P1 baseplate",
+          "caption": "Top-down preview of Tool cabinet Drawer 3 P1 baseplate",
+          "w": 1120,
+          "h": 1120
+        }
+      ],
+      "print": {
+        "printer": "Bambu Lab P1P",
+        "profile": "0.20 mm",
+        "material": "PLA, red",
+        "walls": "2 walls",
+        "infill": "15% grid",
+        "plates": [
+          {
+            "name": "Drawer 3 P1 back-left 5x5 (P1P, printed)",
+            "parts": "1x 5x5 v4 engraved baseplate",
+            "time": "1h 6m 58s",
+            "total": "35.38 g"
+          }
+        ],
+        "totalTime": "1h 11m 29s",
+        "totalWeight": "35.38 g",
+        "note": "Finished at 3:27 PM ET Dec 31, 2026 (print history 789)."
+      }
+    },
+    {
       "id": "gridshelf-220x200-fullgrid-u1",
       "title": "GridShelf 220x200 Full-Grid Deck (U1)",
       "blurb": "Original 220 x 200 mm GridShelf deck, 12.7 mm thick, with a full 11 x 10 grid of 110 sockets and four tear-off perforated corner ears. Printing on the Snapmaker U1 in T0 white PLA, started 11:46 AM ET Dec 31, 2026 with fast start and full calibration. Estimate 2h 35m 53s, 91.66 g.",
