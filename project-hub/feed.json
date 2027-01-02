@@ -1,6 +1,18 @@
 {
  "updated": "2027-01-02",
  "entries": [
+   {
+     "date": "2027-01-02",
+     "title": "Habit Journal v191: Goals tab + Compare in Add card",
+     "project": "habit-journal",
+     "tags": [
+       "app"
+     ],
+     "status": "v191",
+     "summary": "Compare tab becomes Goals: percent-of-days (month/year/custom, daily threshold), streak (e.g. 50 squats/day x14), and daily-average goals with progress, pace, days left, needed rate, locked-in/impossible; beat it prompts extend/raise/roll, miss prompts easier/retry; goals add as normal Bento cards. Compare builder (pick habits, scatter/bars/stacked/area/lines, raw/%max, History) now opens from Bento Add card; compare cards unchanged.",
+     "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+     "icon": "habit-journal/app-icon.png"
+   },
   {
     "date": "2027-01-02",
     "title": "Coffee & Drinks v77: independent neighborhoods + tight Review",

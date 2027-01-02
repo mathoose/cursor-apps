@@ -1,10 +1,10 @@
 const fs=require("fs"),path=require("path");const h=fs.readFileSync(path.join(__dirname,"index.html"),"utf8");let f=0;function c(n,x){console.log((x?"PASS ":"FAIL ")+n);if(!x)f++}
-c("Compare tab",/Compare\s*<\/button>/.test(h));c("no Build tab label",!h.includes("＋ Build\n"));
+c("Goals tab (was Compare)",/\n\s*Goals\s*<\/button>/.test(h)&&!/\n\s*Compare\s*<\/button>/.test(h));c("no Build tab label",!h.includes("＋ Build\n"));
 ["scatter","bars","stackbars","stackarea","lines"].forEach(m=>c("mode "+m,h.includes('"'+m+'"')));
 c("per-habit scale",h.includes("data-cmp-scale"));c("all raw/pct",h.includes("All raw")&&h.includes("All %"));
 c("scatter axes+swap",h.includes("Swap X/Y")&&h.includes("days both logged"));
 c("picker+clear+persist",h.includes("data-cmp-pick")&&h.includes("habit-compare-v1"));
-c("v190",h.includes("v190 · Jan 1, 2027")&&h.includes("habit-journal-v190")&&h.includes("apps-backup.js?v=190"));
+c("v191",h.includes("v191 · Jan 2, 2027")&&h.includes("habit-journal-v191")&&h.includes("apps-backup.js?v=191"));
 c("v190 year arrows",h.includes('data-yg-year-nav="-1"')&&h.includes('data-yg-year-nav="1"')&&h.includes("bentoExpandYear"));
 c("v190 forward disabled current year",h.includes("year >= curYear")&&h.includes("Math.min(curYear"));
 c("no Build graph label",!h.includes("Build graph"));
@@ -36,7 +36,7 @@ c("v177 arrange scroll pair",h.includes('data-bento-scroll="top"')&&h.includes('
 c("v177 move steps 1/6/all",h.includes("Move down 6")&&h.includes("Move to bottom")&&h.includes("Move up 6")&&h.includes("Move to top")&&h.includes("mv(6,")&&h.includes("mv(999,"));
 c("v177 move clamp splice",h.includes("Math.max(0, Math.min(ids.length - 1, i + dir))")&&h.includes("ids.splice(j, 0, ids.splice(i, 1)[0])"));
 c("v177 export migrates compare",h.includes("migrate Compare cards into state before exporting"));
-c("v190 backup cache-bust",h.includes("apps-backup.js?v=190"));
+c("v191 backup cache-bust",h.includes("apps-backup.js?v=191"));
 c("v178 expanded line style row",h.includes("expandLineStyleHtml(plot)")&&h.includes("data-expand-line-style")&&h.includes('data-bento-cog-num="lineWidth"'));
 c("v178 thickness range+readout",h.includes('min="0.5" max="6"')&&h.includes("data-els-val")&&h.includes("Math.min(6,Math.max(0.5"));
 c("v178 color live input",h.includes("repaintExpandChart")&&h.includes("applyColor(false)")&&h.includes("applyMa(false)"));
@@ -72,7 +72,7 @@ c("v184 cmp tap expands not compare",h.includes("openCmpExpand(el.getAttribute")
 c("v184 cmp expand sheet dispatch",h.includes('bentoExpandKey.indexOf("cmp:") === 0')&&h.includes("function paintCmpExpand")&&h.includes("cmp-expand-chart"));
 c("v184 cmp expand controls",h.includes("data-cmp-exp-range")&&h.includes("data-cmp-exp-mode")&&h.includes("data-cmp-exp-scale")&&h.includes("data-cmp-exp-swap"));
 c("v184 cmp expand draft floppy",h.includes("cmpExpandDraft")&&h.includes("saveCmpExpandDraft")&&h.includes("unsaved Compare draft discarded on close")&&h.includes("bento().compareCards[at] = clean"));
-c("v184 cmp expand close+edit picks",h.includes("data-cmp-exp-edit")&&h.includes("Edit picks in Compare")&&h.includes('data-bento-expand-close="1" aria-label="Close"'));
+c("v184 cmp expand close+edit picks",h.includes("data-cmp-exp-edit")&&h.includes("Edit picks · Compare")&&h.includes('data-bento-expand-close="1" aria-label="Close"'));
 c("v184 cmp expand legend+extras",h.includes("cmp-exp-legend")&&h.includes("CMP_EXP_COLORS")&&h.includes("bentoExpandExtrasHtml({ habitIds:cfg.sel"));
 c("v185 shade palette purple blue green both",h.includes('SHADE_COLORS = ["#a78bfa", "#2563eb", "#f97316", "#f472b6"]')&&h.includes('SHADE_BOTH = "#22c55e"')&&h.includes('SHADE=["#a78bfa","#2563eb"')&&h.includes('SHADE_BOTH="#22c55e"'));
 c("v185 per-day both classification",h.includes('yes.length >= 2 ? "both"')&&h.includes('yes.length>=2?"both"')&&h.includes('data-shade="'));
@@ -103,3 +103,20 @@ c("v188 hide today-only not tomorrow",h.includes("hiding is TODAY-only")&&!h.inc
 c("v188 day change strip start",h.includes("dailyStripScrollReset = true")&&h.includes("dailyStripScrollReset ? 0"));
 c("v188 squares unchanged",h.includes(".daily-strip-tile{flex:0 0 var(--tile-unit)!important"));
 if(f)process.exit(1);console.log("All smoke tests passed");
+
+// v191 Goals tab + Compare in Add card
+c("v191 goals tab target icon",h.includes('aria-label="Goals"')&&h.includes('nav-label">Goals'));
+c("v191 compare in add card",h.includes("data-bento-add-compare")&&h.includes("cmpBuilderHost")&&h.includes("__compareRender(host, state"));
+c("v191 compare builder closes on add",h.includes("compareBuilderOpen = false; bentoAddOpen = false;"));
+c("v191 goal types",h.includes('"% of days"')||h.includes("% of days"));
+c("v191 goal editor fields",h.includes("Daily ≥ (0 = done)")&&h.includes("This month")&&h.includes("Custom dates"));
+c("v191 goal examples",h.includes("90% of days this month")&&h.includes("14-day streak"));
+c("v191 outcome beat extend",h.includes("Extend +7d")&&h.includes("Extend +14d")&&h.includes("Keep going")&&h.includes("Roll to next period"));
+c("v191 outcome miss easier",h.includes("New easier goal")&&h.includes("Retry same")&&h.includes("outcomeDismissed"));
+c("v191 goal bento cards",h.includes("data-bento-add-goal")&&h.includes("goalBentoCardHtml")&&h.includes("data-goal-card-open")&&h.includes("data-goal-card-remove"));
+c("v191 goal card undo",h.includes("Goal card removed — ↩ Undo restores it")&&h.includes("insertMissing(cur.goalCards"));
+c("v191 goals export import load",h.includes("s.goals = sanitizeGoals(p.goals)")&&h.includes("goals: sanitizeGoals(p.goals)")&&h.includes("ensureGoals(); // v191"));
+c("v191 goal math rules",h.includes("Logged 0 = no")&&h.includes("Measurement empty/0 = nothing")&&h.includes("today counts as remaining")||h.includes("incl. today"));
+c("v191 goal history archive",h.includes("data-goal-archive")&&h.includes("goals-past-head")&&h.includes("data-goal-restore"));
+c("v191 goals desktop 2col",h.includes("@media (min-width:900px){.goals-grid{grid-template-columns:1fr 1fr}}"));
+console.log(f?f+" FAILURES":"ALL PASS");process.exit(f?1:0);

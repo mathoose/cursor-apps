@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v190 -->
+  <!-- build: habit-journal-v191 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4653,6 +4653,50 @@ main{padding-bottom:110px!important}
 .yg-year-btn{width:26px;height:24px;padding:0;border:1px solid var(--border);border-radius:5px;background:transparent;color:inherit;font-size:.95rem;font-weight:900;line-height:1;cursor:pointer}
 .yg-year-btn:disabled{opacity:.28;cursor:default}
 .yg-year-num{font-variant-numeric:tabular-nums;padding:0 1px}
+/* v191 Goals tab + goal Bento cards + Compare builder in Add card */
+.goals-head{display:flex;align-items:center;gap:6px;margin:2px 0 6px}
+.goals-head h2{flex:1;font-size:1rem;margin:0}
+.goals-head>button{padding:6px 10px;border:1px solid var(--accent,#7c5cff);border-radius:6px;background:var(--accent,#7c5cff);color:#fff;font-size:.8rem;font-weight:800;cursor:pointer}
+.goals-grid{display:grid;grid-template-columns:1fr;gap:6px}
+@media (min-width:900px){.goals-grid{grid-template-columns:1fr 1fr}}
+.goal-card{border:1.5px solid var(--goal-accent,#94a3b8);border-radius:8px;padding:7px 9px;background:rgba(255,255,255,.06)}
+.goal-card.goal-highlight{outline:2px solid var(--goal-accent,#94a3b8);outline-offset:1px}
+.goal-card-top{display:flex;align-items:center;gap:6px;min-width:0}
+.goal-dot{flex:none;width:10px;height:10px;border-radius:3px}
+.goal-card-name{font-weight:900;font-size:.92rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.goal-chip{flex:none;font-size:.62rem;font-weight:900;padding:2px 6px;border-radius:4px;background:var(--goal-accent,#94a3b8);color:#fff;text-transform:uppercase;letter-spacing:.03em}
+.goal-chip.behind{background:#c45c5c}.goal-chip.met,.goal-chip.locked,.goal-chip.onpace{background:#2e9e5b}.goal-chip.impossible{background:#7a2d2d}
+.goal-big{font-size:1.35rem;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.goal-big .goal-of{font-size:.8rem;font-weight:700;opacity:.75}
+.goal-bar{height:7px;border-radius:3px;background:rgba(127,127,127,.35);overflow:hidden;margin:4px 0}
+.goal-bar i{display:block;height:100%;background:var(--goal-accent,#94a3b8)}
+.goal-lines{font-size:.78rem;line-height:1.45}
+.goal-actions{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.goal-actions button{padding:5px 9px;border:1px solid rgba(127,127,127,.55);border-radius:5px;background:transparent;color:inherit;font-size:.72rem;font-weight:800;cursor:pointer}
+.goal-actions button.goal-del{margin-left:auto;color:#e06565;border-color:#e06565}
+.goal-outcome{margin-top:6px;padding:6px 8px;border-radius:6px;font-size:.8rem}
+.goal-outcome.beat{background:rgba(46,158,91,.18);border:1px solid #2e9e5b}
+.goal-outcome.miss{background:rgba(196,92,92,.16);border:1px solid #c45c5c}
+.goals-empty{border:1px dashed rgba(127,127,127,.6);border-radius:8px;padding:10px;font-size:.85rem;line-height:1.45}
+.goals-add-more{margin-top:6px;padding:7px 9px}
+.goals-examples{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.goals-examples button{padding:6px 9px;border:1px solid var(--accent,#7c5cff);border-radius:6px;background:transparent;color:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.goals-undo{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:6px 9px;border:1px solid #c45c5c;border-radius:8px;font-size:.8rem;font-weight:700}
+.goals-undo button{margin-left:auto;padding:5px 10px;border:1px solid var(--accent,#7c5cff);border-radius:6px;background:var(--accent,#7c5cff);color:#fff;font-weight:900;cursor:pointer}
+.goals-past-head{margin:12px 0 6px;font-size:.9rem}
+.goal-editor{border:1.5px solid var(--accent,#7c5cff);border-radius:8px;padding:8px 9px;margin:0 0 8px}
+.goal-editor h3{margin:0 0 6px;font-size:.95rem}
+.goal-field{display:flex;flex-direction:column;gap:2px;font-size:.72rem;font-weight:800;flex:1;min-width:0}
+.goal-field select,.goal-field input{padding:7px 8px;border:1px solid rgba(127,127,127,.55);border-radius:6px;background:transparent;color:inherit;font:inherit;font-size:.85rem;min-width:0;width:100%;box-sizing:border-box}
+.goal-field-row{display:flex;gap:6px;margin-top:6px}
+.goal-type-row{display:flex;gap:4px;margin-top:6px}
+.goal-type-row button{flex:1;padding:7px 4px;border:1px solid rgba(127,127,127,.55);border-radius:6px;background:transparent;color:inherit;font-size:.78rem;font-weight:800;cursor:pointer}
+.goal-type-row button.on{background:var(--accent,#7c5cff);color:#fff;border-color:var(--accent,#7c5cff)}
+.goal-editor .hint{margin:6px 0 0}
+.goal-save{background:var(--accent,#7c5cff)!important;color:#fff!important;border-color:var(--accent,#7c5cff)!important}
+.goal-bento-card .goal-big{font-size:1.15rem}
+.cmp-builder-host{grid-column:1/-1;min-width:0}
+.cmp-builder-host .cmp-wrap{padding:0}
 </style>
 </head>
 <body class="habit-journal">
@@ -4673,7 +4717,7 @@ main{padding-bottom:110px!important}
     <section class="panel on" id="panelToday" aria-label="Today"></section>
     <section class="panel" id="panelMonth" aria-label="Calendar"></section>
     <section class="panel" id="panelBento" aria-label="Bento"></section>
-    <section class="panel" id="panelGraphs" aria-label="Compare"></section>
+    <section class="panel" id="panelGraphs" aria-label="Goals"></section>
     <section class="panel" id="panelLog" aria-label="Activity log"></section>
   </main>
 
@@ -4805,8 +4849,8 @@ main{padding-bottom:110px!important}
         Bento
       </button>
       <button type="button" class="tab" data-tab="stats">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M6 16l4-5 4 3 5-8"/><circle cx="6" cy="16" r="1.25" fill="currentColor" stroke="none"/><circle cx="10" cy="11" r="1.25" fill="currentColor" stroke="none"/><circle cx="14" cy="14" r="1.25" fill="currentColor" stroke="none"/><circle cx="19" cy="6" r="1.25" fill="currentColor" stroke="none"/></svg>
-        Compare
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg>
+        Goals
       </button>
       <button type="button" class="tab" data-tab="log">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
@@ -4968,7 +5012,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v190 · Jan 1, 2027";
+  let habitJournalVersionText = "v191 · Jan 2, 2027";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -5616,6 +5660,8 @@ main{padding-bottom:110px!important}
       squaresV117Migrated: true,
       squaresV120Migrated: true,
       bento: null,
+      goals: [],
+      goalsUndo: null,
       categories: DEFAULT_CATEGORIES.map(function (c) {
         return { id: c.id, label: c.label };
       }),
@@ -7543,6 +7589,8 @@ main{padding-bottom:110px!important}
       if (parseInt(p.squaresAcross, 10) > 5 && s.todayLayout) s.todayLayout.tiles = {};
       s.squaresV120Migrated = true;
       s.bento = p.bento && typeof p.bento === "object" ? sanitizeBento(p.bento) : null;
+      s.goals = sanitizeGoals(p.goals); // v191 goals round-trip load/export/import
+      s.goalsUndo = p.goalsUndo && p.goalsUndo.goal ? p.goalsUndo : null;
       s.migratedStepsDefault = !!p.migratedStepsDefault;
       if (p.dailyPrompt && typeof p.dailyPrompt === "object") {
         s.dailyPrompt = {
@@ -9368,7 +9416,7 @@ main{padding-bottom:110px!important}
       return;
     }
     if (activeTab === "stats") {
-      nav.innerHTML = '<span class="nav-label">Compare</span>';
+      nav.innerHTML = '<span class="nav-label">Goals</span>';
       return;
     }
     nav.innerHTML =
@@ -11246,6 +11294,8 @@ main{padding-bottom:110px!important}
       cur.layout = snap.layout;
     } else {
       insertMissing(cur.compareCards, snap.compareCards, function (c) { return c.id; });
+      insertMissing(cur.goalCards, snap.goalCards || [], function (id) { return id; });
+      (snap.goalCards || []).forEach(function (id) { const g = ensureGoals().find(function (x) { return x.id === id; }); if (g) g.onBento = true; });
       insertMissing(cur.plots, snap.plots, function (x) { return x.id; });
       insertMissing(cur.donuts, snap.donuts, function (x) { return x.id; });
       insertMissing(cur.widgets, snap.widgets, function (x) { return x; });
@@ -11338,7 +11388,7 @@ main{padding-bottom:110px!important}
     return true;
   }
   function sanitizeBento(raw) {
-    const out = { plots:[], compareCards:[], compareHistory:[], compareMigrated:false, range:"30", layout:{ order:[], width:{}, height:{}, hidden:[], titles:{} }, habitStyles:{}, overlayV118:true, dailyCollapsed:false, last7Ids:null, widgets:[], donuts:[{id:"donut",title:"",source:"categories",habitIds:[],metric:"logged",range:"global"}] };
+    const out = { plots:[], compareCards:[], compareHistory:[], goalCards:[], compareMigrated:false, range:"30", layout:{ order:[], width:{}, height:{}, hidden:[], titles:{} }, habitStyles:{}, overlayV118:true, dailyCollapsed:false, last7Ids:null, widgets:[], donuts:[{id:"donut",title:"",source:"categories",habitIds:[],metric:"logged",range:"global"}] };
     if (!raw || typeof raw !== "object" || Array.isArray(raw)) return out;
     (Array.isArray(raw.plots) ? raw.plots : []).forEach(function (p) {
       const c = sanitizeBentoPlot(p); if (c && out.plots.length < 40) out.plots.push(c);
@@ -11353,6 +11403,9 @@ main{padding-bottom:110px!important}
           !out.compareCards.some(function (x) { return x.id === clean.id; })) out.compareCards.push(clean);
     });
     out.compareHistory = sanitizeCompareHistory(raw.compareHistory);
+    (Array.isArray(raw.goalCards) ? raw.goalCards : []).forEach(function (id) {
+      id = String(id || "").slice(0,80); if (id && out.goalCards.indexOf(id) < 0 && out.goalCards.length < 60) out.goalCards.push(id);
+    });
     const lay = raw.layout && typeof raw.layout === "object" ? raw.layout : {};
     (Array.isArray(lay.order) ? lay.order : []).forEach(function (id) {
       id = String(id || "").slice(0,80); if (id && out.layout.order.indexOf(id) < 0) out.layout.order.push(id);
@@ -11453,6 +11506,8 @@ main{padding-bottom:110px!important}
     const b = state.bento;
     if (!Array.isArray(b.compareCards)) b.compareCards = [];
     if (!Array.isArray(b.compareHistory)) b.compareHistory = sanitizeCompareHistory(b.compareHistory);
+    if (!Array.isArray(b.goalCards)) b.goalCards = [];
+    ensureGoals().forEach(function (g) { if (g.onBento && b.goalCards.indexOf(g.id) < 0) b.goalCards.push(g.id); });
     if (!b.layout || typeof b.layout !== "object") b.layout = sanitizeBento(null).layout;
     if (!b.layout.titles || typeof b.layout.titles !== "object") b.layout.titles = {};
     if (!b.compareMigrated) {
@@ -12112,6 +12167,14 @@ main{padding-bottom:110px!important}
     if (bentoAddOpen) {
       const hiddenNow = b.layout.hidden;
       html += '<div class="bento-add-picker" data-bento-picker="1"><h3>＋ Add to Bento</h3>' +
+        '<button type="button" data-bento-add-compare="1" aria-expanded="' + compareBuilderOpen + '">⇄ Compare plot</button>' +
+        ensureGoals().filter(function (g) { return g.status === "active" && !g.onBento && goalHabit(g); }).map(function (g) {
+          const gh = goalHabit(g), gst = goalStats(g, gh, state.cells, new Date());
+          return '<button type="button" data-bento-add-goal="' + escapeHtml(g.id) + '">◎ Goal · ' + escapeHtml(gh.name) + " " + escapeHtml(goalLabel(g, gh, gst)) + "</button>";
+        }).join("") +
+        (ensureGoals().some(function (g) { return g.status === "active"; }) ? "" :
+          '<button type="button" data-bento-new-goal="1">◎ ＋ New goal</button>') +
+        (compareBuilderOpen ? '<div class="cmp-builder-host" id="cmpBuilderHost"></div>' : "") +
         '<button type="button" data-bento-add-card="donut">◐ Donut · category share</button>' +
         '<button type="button" data-bento-add-card="last7">🔥 Last 7 days streaks</button>' +
         '<button type="button" data-bento-add-donut="1">◐ ＋ New donut</button>' +
@@ -12142,6 +12205,13 @@ main{padding-bottom:110px!important}
           '" aria-label="Remove compare card">×</button></div>' + body +
           bentoArrangeActs("cmp:" + cfg.id, 2, 1) + "</article>";
       }});
+    });
+    // v191: goal cards are normal Bento cards (arrange/hide/rename/undo).
+    (b.goalCards || []).forEach(function (gid) {
+      const goal = ensureGoals().find(function (g) { return g.id === gid; });
+      if (!goal || !goalHabit(goal)) return;
+      cards.push({ id:"goal:" + gid, label:bentoTileTitle("goal:" + gid, goalHabit(goal).name + " goal"), defW:2, defH:1,
+        make:function () { return goalBentoCardHtml(goal); } });
     });
     b.donuts.forEach(function (cfg) {
       cards.push({ id:cfg.id, label:bentoTileTitle(cfg.id, "Donut"), defW:2, defH:1, make:function () { return bentoDonutCardHtml(cfg); } });
@@ -12233,6 +12303,11 @@ main{padding-bottom:110px!important}
       btn.textContent = "✎";
       head.appendChild(btn);
     });
+    if (compareBuilderOpen) {
+      const host = root.querySelector("#cmpBuilderHost");
+      if (host && window.__compareRender) window.__compareRender(host, state, "");
+      else if (host) host.innerHTML = '<p class="bento-hint">Compare builder loading…</p>';
+    }
     bindTodayPanel(root);
     bindBentoPanel(root);
     restorePanelScroll(root, keepScroll);
@@ -12308,7 +12383,7 @@ main{padding-bottom:110px!important}
     else if (pinIt) b.layout.hidden = b.layout.hidden.filter(function (x) { return x !== "plot:" + plot.id; });
     bentoDraft = null;
     save();
-    if (activeTab === "stats") renderBuild(); else renderBento();
+    renderBento();
     toast(pinIt ? "Pinned to Bento" : "Plot saved");
   }
   function bentoKeyFromDataPlot(v) {
@@ -12617,7 +12692,7 @@ main{padding-bottom:110px!important}
     save();
     toast("Saved Compare plot view ✓");
     paintBentoExpand();
-    if (activeTab !== "stats") renderBento();
+    if (activeTab === "bento") renderBento();
   }
   function paintCmpExpand(host) {
     const d = cmpExpandDraft;
@@ -12680,7 +12755,7 @@ main{padding-bottom:110px!important}
     const extrasRange = cfg.range === 30 ? "30" : cfg.range === 365 || cfg.range === 0 ? "365"
       : cfg.range === -1 ? "ytd" : "90";
     html += bentoExpandExtrasHtml({ habitIds:cfg.sel, categoryId:"", range:extrasRange });
-    html += '<div class="bento-form-acts"><button type="button" data-cmp-exp-edit="1">Edit picks in Compare</button></div></div>';
+    html += '<div class="bento-form-acts"><button type="button" data-cmp-exp-edit="1">Edit picks · Compare</button></div></div>';
     host.innerHTML = html;
     bindBentoPanel(host);
     const newPanel = host.querySelector(".bento-expand-panel");
@@ -12869,7 +12944,7 @@ main{padding-bottom:110px!important}
         try { localStorage.setItem("habit-compare-v1", JSON.stringify(
           { sel:cfg.sel, mode:cfg.mode, range:cfg.range, scale:cfg.scale })); } catch (e) { /* ok */ }
         closeBentoExpand();
-        switchTab("stats");
+        openCompareBuilder(); // v191: Compare lives in Bento Add card now
       };
     });
     // v163: date-range buttons in the top empty space — draft edit,
@@ -12962,6 +13037,37 @@ main{padding-bottom:110px!important}
         save(); renderBento(); toast("Compare card removed — ↩ Undo restores it");
       };
     });
+    // v191: Compare builder + goal cards from Add card.
+    root.querySelectorAll("[data-bento-add-compare]").forEach(function (btn) {
+      btn.onclick = function () { compareBuilderOpen = !compareBuilderOpen; renderBento(); };
+    });
+    root.querySelectorAll("[data-bento-add-goal]").forEach(function (btn) {
+      btn.onclick = function () {
+        const g = ensureGoals().find(function (x) { return x.id === btn.getAttribute("data-bento-add-goal"); });
+        if (!g) return;
+        setGoalOnBento(g, true); bentoAddOpen = false; save(); renderBento();
+        toast("Goal card added to top of Bento");
+      };
+    });
+    root.querySelectorAll("[data-bento-new-goal]").forEach(function (btn) {
+      btn.onclick = function () { goalDraft = goalDraftFrom(null); switchTab("stats"); };
+    });
+    root.querySelectorAll("[data-goal-card-open]").forEach(function (el) {
+      el.onclick = function () { goalHighlightId = el.getAttribute("data-goal-card-open"); switchTab("stats"); };
+    });
+    root.querySelectorAll("[data-goal-card-remove]").forEach(function (btn) {
+      btn.onclick = function () {
+        const id = btn.getAttribute("data-goal-card-remove"), key = "goal:" + id;
+        bentoUndoPush((btn.closest(".bento-card") && btn.closest(".bento-card").querySelector("h3") || {}).textContent || "Goal card", "card", key);
+        const g = ensureGoals().find(function (x) { return x.id === id; });
+        if (g) setGoalOnBento(g, false);
+        const bb = bento();
+        bb.layout.order = bb.layout.order.filter(function (x) { return x !== key; });
+        bb.layout.hidden = bb.layout.hidden.filter(function (x) { return x !== key; });
+        delete bb.layout.width[key]; delete bb.layout.height[key]; if (bb.layout.titles) delete bb.layout.titles[key];
+        save(); renderBento(); toast("Goal card removed — ↩ Undo restores it");
+      };
+    });
     // v184: tapping a Compare card (title or ⛶) expands it in Bento like
     // every other graph — it no longer opens the Compare view.
     root.querySelectorAll("[data-cmp-open-id]").forEach(function (el) {
@@ -12973,7 +13079,7 @@ main{padding-bottom:110px!important}
     root.querySelectorAll("[data-bento-builder]").forEach(function (btn) {
       btn.onclick = function () {
         bentoDraft = bentoDraft || bentoBlankDraft(); bentoAddOpen = false;
-        if (activeTab !== "stats") switchTab("stats"); else renderBuild();
+        if (activeTab !== "bento") switchTab("bento"); else renderBento();
       };
     });
     root.querySelectorAll("[data-bento-add-open]").forEach(function (btn) {
@@ -13080,14 +13186,13 @@ main{padding-bottom:110px!important}
         bentoDraft.chart=btn.getAttribute("data-build-preset");
         bentoDraft.stacked=bentoDraft.chart==="stacked-bar";
         if(!bentoDraft.name)bentoDraft.name=bentoDraft.chart==="stacked-bar"?"Stacked bars":"Grouped bars";
-        renderBuild(); };
+        renderBento(); };
     });
     bindCells(root);
     root.querySelectorAll("[data-bento-builder-close]").forEach(function (btn) {
       btn.onclick = function () {
         bentoDraft = null;
-        if (activeTab === "stats") { bentoDraft = bentoBlankDraft(); renderBuild(); }
-        else renderBento();
+        renderBento();
       };
     });
     root.querySelectorAll("[data-bento-save-pin]").forEach(function (btn) {
@@ -13119,7 +13224,7 @@ main{padding-bottom:110px!important}
         if (!p) return;
         p.pinned = !p.pinned;
         if (p.pinned) bentoMoveToTop("plot:" + p.id);
-        save(); closeBentoExpand(); if (activeTab === "stats") renderBuild(); else renderBento();
+        save(); closeBentoExpand(); renderBento();
       };
     });
     root.querySelectorAll("[data-bento-edit]").forEach(function (btn) {
@@ -13129,7 +13234,7 @@ main{padding-bottom:110px!important}
         bentoDraft = JSON.parse(JSON.stringify(p));
         delete bentoChartStates.draft;
         closeBentoExpand();
-        if (activeTab === "stats") renderBuild(); else switchTab("stats");
+        if (activeTab === "bento") renderBento(); else switchTab("bento");
       };
     });
     root.querySelectorAll("[data-bento-delete]").forEach(function (btn) {
@@ -13138,7 +13243,7 @@ main{padding-bottom:110px!important}
         const gone = bento().plots.filter(function (p) { return p.id === id; })[0];
         bentoUndoPush(gone ? gone.name : "Plot", "card", "plot:" + id);
         bento().plots = bento().plots.filter(function (p) { return p.id !== id; });
-        save(); if (activeTab === "stats") renderBuild(); else renderBento(); toast("Plot deleted — ↩ Undo restores it");
+        save(); renderBento(); toast("Plot deleted — ↩ Undo restores it");
       };
     });
     root.querySelectorAll("[data-bento-toggle]").forEach(function (btn) {
@@ -14268,12 +14373,594 @@ main{padding-bottom:110px!important}
     bindStats(root);
   }
 
-  function renderBuild() {
+  /* v191 Goals tab (was Compare): percent-of-days / streak / daily-average
+     goals on Journal data. Shape extends Habits 2.0 goals (state.goals,
+     type/target/year) with period/start/end/threshold/status so the shared
+     apps-backup cleanGoals round-trips every field. Compare builder moved
+     into Bento Add card; compare cards/history unchanged. */
+  let goalDraft = null, goalHighlightId = "", compareBuilderOpen = false;
+  function goalIso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function goalParseIso(s) { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || "")); return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null; }
+  function sanitizeGoals(raw) {
+    const out = [], seen = {};
+    (Array.isArray(raw) ? raw : []).forEach(function (g) {
+      if (!g || typeof g !== "object" || out.length >= 60) return;
+      const type = ["streak", "percent", "average"].indexOf(g.type) >= 0 ? g.type : null;
+      const habitId = String(g.habitId || "").slice(0, 80);
+      let target = parseFloat(g.target);
+      if (!type || !habitId || !isFinite(target) || target <= 0) return;
+      if (type === "percent") target = Math.min(100, target);
+      if (type === "streak") target = Math.max(1, Math.round(target));
+      let year = parseInt(g.year, 10);
+      if (!isFinite(year) || year < 2000 || year > 2100) year = new Date().getFullYear();
+      let id = String(g.id || "").slice(0, 80) || ("goal-" + out.length);
+      if (seen[id]) id = id + "-" + out.length;
+      seen[id] = true;
+      const clean = Object.assign({}, g, { id: id, habitId: habitId, type: type, target: target, year: year });
+      clean.period = ["month", "year", "custom"].indexOf(g.period) >= 0 ? g.period : "year";
+      clean.threshold = Math.max(0, parseFloat(g.threshold) || 0);
+      clean.status = ["active", "done", "failed", "archived"].indexOf(g.status) >= 0 ? g.status : "active";
+      clean.onBento = !!g.onBento;
+      clean.openEnded = !!g.openEnded;
+      clean.outcomeDismissed = String(g.outcomeDismissed || "").slice(0, 40);
+      if (!goalParseIso(clean.start)) delete clean.start;
+      if (!goalParseIso(clean.end)) delete clean.end;
+      out.push(clean);
+    });
+    return out;
+  }
+  function ensureGoals() {
+    if (!Array.isArray(state.goals)) state.goals = sanitizeGoals(state.goals);
+    return state.goals;
+  }
+  function goalHabit(goal) { return state.habits.find(function (h) { return h.id === goal.habitId; }) || null; }
+  function goalRange(goal, today) {
+    const t = today || new Date();
+    if (goal.period === "month" || goal.period === "custom") {
+      const s = goalParseIso(goal.start), e = goalParseIso(goal.end);
+      if (s && e && e >= s) return { start: s, end: e };
+      if (goal.period === "month") return { start: new Date(t.getFullYear(), t.getMonth(), 1), end: new Date(t.getFullYear(), t.getMonth() + 1, 0) };
+    }
+    return { start: new Date(goal.year, 0, 1), end: new Date(goal.year, 11, 31) };
+  }
+  function goalDayState(goal, habit, cells, d) {
+    // "yes" | "no" | "skip". Logged 0 = no. Counter empty = real 0 = no.
+    // Measurement empty/0 = nothing = skip (excluded). N/A + excluded
+    // weekdays skip. Yes/no "maybe" (2) counts as done.
+    if (habit.type === "yesno" && Array.isArray(habit.excludeDays) && habit.excludeDays.indexOf(d.getDay()) >= 0) return "skip";
+    const v = cells[goal.habitId + "-" + goalIso(d)];
+    if (typeof v !== "number" || v === NA_VALUE) {
+      return isMeasurementHabit(habit) || typeof v === "number" ? "skip" : "no";
+    }
+    if (isMeasurementHabit(habit) && !(v > 0)) return "skip";
+    const th = goal.threshold || 0;
+    return (th > 0 ? v >= th : v > 0) ? "yes" : "no";
+  }
+  function goalStats(goal, habit, cells, today) {
+    const t = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const range = goalRange(goal, t), start = range.start, end = range.end;
+    const totalDays = Math.round((end - start) / 86400000) + 1;
+    const elapsed = t < start ? 0 : t > end ? totalDays : Math.round((t - start) / 86400000) + 1;
+    const remaining = t < start ? totalDays : t > end ? 0 : totalDays - elapsed + 1; // incl. today
+    const r = { type: goal.type, target: goal.target, start: start, end: end, totalDays: totalDays,
+      elapsed: elapsed, remaining: remaining, daysLeft: Math.max(0, Math.round((end - t) / 86400000)),
+      ended: t > end, status: "behind", progress: 0, outcome: null, outcomeKey: "" };
+    const eachDay = function (from, to, fn) {
+      const d = new Date(from);
+      while (d <= to) { fn(new Date(d)); d.setDate(d.getDate() + 1); }
+    };
+    if (goal.type === "percent") {
+      let eligTotal = 0, eligElapsed = 0, eligRemaining = 0, yes = 0;
+      eachDay(start, end, function (d) {
+        const st = goalDayState(goal, habit, cells, d);
+        if (st === "skip" && d <= t) return; // past N/A/measurement-empty: not eligible
+        if (st === "skip" && habit.type === "yesno") return; // future excluded weekday
+        eligTotal++;
+        if (d < t || (d.getTime() === t.getTime() && st === "yes")) {
+          eligElapsed++; if (st === "yes") yes++;
+        } else eligRemaining++;
+      });
+      r.eligibleTotal = eligTotal; r.eligibleElapsed = eligElapsed; r.eligibleRemaining = eligRemaining;
+      r.yesDays = yes;
+      r.currentPct = eligElapsed > 0 ? yes / eligElapsed * 100 : 0;
+      r.targetYes = Math.ceil(goal.target / 100 * eligTotal);
+      r.stillNeeded = Math.max(0, r.targetYes - yes);
+      r.requiredPct = eligRemaining > 0 ? r.stillNeeded / eligRemaining * 100 : (r.stillNeeded > 0 ? Infinity : 0);
+      r.missesAllowed = eligRemaining - r.stillNeeded;
+      r.maxAchievablePct = eligTotal > 0 ? (yes + eligRemaining) / eligTotal * 100 : 0;
+      r.paceDeltaYes = yes - (eligTotal > 0 ? r.targetYes * eligElapsed / eligTotal : 0);
+      r.progress = r.targetYes > 0 ? Math.min(1, yes / r.targetYes) : 0;
+      r.status = r.stillNeeded <= 0 && eligElapsed > 0 ? (eligRemaining > 0 ? "locked" : "met")
+        : r.stillNeeded > eligRemaining ? "impossible"
+        : r.paceDeltaYes >= 0 ? "onpace" : "behind";
+    } else if (goal.type === "average") {
+      let sum = 0, logged = 0;
+      if (elapsed > 0) eachDay(start, t > end ? end : t, function (d) {
+        const v = cells[goal.habitId + "-" + goalIso(d)];
+        if (typeof v === "number" && v > 0) { sum += v; logged++; }
+      });
+      const meas = isMeasurementHabit(habit);
+      r.sum = sum; r.loggedDays = logged;
+      r.currentAvg = meas ? (logged > 0 ? sum / logged : 0) : (elapsed > 0 ? sum / elapsed : 0);
+      r.targetTotal = goal.target * totalDays;
+      r.neededTotal = Math.max(0, r.targetTotal - sum);
+      r.neededPerDay = remaining > 0 ? r.neededTotal / remaining : (r.neededTotal > 0 ? Infinity : 0);
+      r.paceDelta = sum - goal.target * elapsed;
+      r.progress = r.targetTotal > 0 ? Math.min(1, sum / r.targetTotal) : 0;
+      r.status = r.neededTotal <= 0 && elapsed > 0 ? (remaining > 0 ? "locked" : "met")
+        : remaining === 0 ? "impossible" : r.paceDelta >= 0 ? "onpace" : "behind";
+    } else { // streak
+      let best = 0, run = 0, lastFail = null, runBeforeFail = 0;
+      if (elapsed > 0) eachDay(start, t > end ? end : t, function (d) {
+        const st = goalDayState(goal, habit, cells, d);
+        if (st === "skip") return;
+        if (st === "yes") { run++; if (run > best) best = run; }
+        else { if (run > 0) { lastFail = new Date(d); runBeforeFail = run; } run = 0; }
+      });
+      let current = 0;
+      const cursor = new Date(t);
+      const todayState = goalDayState(goal, habit, cells, cursor);
+      const todayRaw = cells[goal.habitId + "-" + goalIso(cursor)];
+      // Today not yet failed (unlogged/skip): streak alive from yesterday.
+      // Today logged below threshold / 0: broken.
+      if (todayState !== "yes" && !(todayState === "no" && typeof todayRaw === "number")) cursor.setDate(cursor.getDate() - 1);
+      for (let guard = 0; guard < 4000 && cursor >= start; guard++) {
+        const st = goalDayState(goal, habit, cells, cursor);
+        if (st === "skip") { cursor.setDate(cursor.getDate() - 1); continue; }
+        if (st !== "yes") break;
+        current++; cursor.setDate(cursor.getDate() - 1);
+      }
+      if (t < start) current = 0;
+      r.currentStreak = current; r.bestStreak = best;
+      r.toGo = Math.max(0, goal.target - current);
+      r.progress = Math.min(1, Math.max(current, best) / goal.target);
+      r.status = best >= goal.target || current >= goal.target ? "met"
+        : r.ended ? "impossible" : "behind";
+      // Streak broke recently after a real run: offer easier/retry once.
+      if (r.status !== "met" && current === 0 && lastFail && runBeforeFail >= Math.max(2, Math.ceil(goal.target / 2)) &&
+          Math.round((t - lastFail) / 86400000) <= 2) {
+        r.outcome = "miss"; r.outcomeKey = "break-" + goalIso(lastFail);
+      }
+    }
+    if (goal.status === "active" && !goal.openEnded) {
+      if (r.status === "met" || r.status === "locked") { r.outcome = "beat"; r.outcomeKey = "beat-" + goalIso(end) + "-" + goal.target; }
+      else if (r.ended && !r.outcome) { r.outcome = "miss"; r.outcomeKey = "miss-" + goalIso(end); }
+      if (r.outcome && goal.outcomeDismissed === r.outcomeKey) r.outcome = null;
+    }
+    return r;
+  }
+  function goalFmt(n, habit) {
+    if (!isFinite(n)) return "—";
+    if (habit && habit.type === "time") return formatDuration(Math.round(n));
+    const abs = Math.abs(n);
+    return n.toLocaleString(undefined, abs >= 1000 ? { maximumFractionDigits: 0 }
+      : abs >= 100 ? { maximumFractionDigits: 1 } : { maximumFractionDigits: 2 });
+  }
+  function goalUnit(habit) {
+    if (!habit || habit.type === "time") return "";
+    if (habit.unit) return " " + habit.unit;
+    return /step/i.test(habit.name) ? " steps" : "";
+  }
+  function goalPeriodLabel(goal, st) {
+    if (goal.period === "month") return st.start.toLocaleDateString([], { month: "short", year: "numeric" });
+    if (goal.period === "custom") return goalIso(st.start).slice(5) + "→" + goalIso(st.end).slice(5);
+    return String(goal.year);
+  }
+  function goalLabel(goal, habit, st) {
+    const th = goal.threshold > 0 ? "≥" + goalFmt(goal.threshold, habit) + goalUnit(habit) + " · " : "";
+    if (goal.type === "streak") return th + goalFmt(goal.target) + "-day streak";
+    if (goal.type === "percent") return th + goalFmt(goal.target) + "% of " + goalPeriodLabel(goal, st);
+    return goalFmt(goal.target, habit) + goalUnit(habit) + "/day avg · " + goalPeriodLabel(goal, st);
+  }
+  function goalStatusChip(st) {
+    const map = { met: "Met", locked: "Locked in", onpace: "On pace", behind: "Behind", impossible: "Out of reach" };
+    return '<span class="goal-chip ' + st.status + '">' + (map[st.status] || st.status) + "</span>";
+  }
+  function goalLinesHtml(goal, habit, st) {
+    const u = goalUnit(habit), lines = [];
+    if (goal.type === "average") {
+      lines.push(st.paceDelta >= 0
+        ? "<b>" + goalFmt(st.paceDelta, habit) + u + " ahead</b> of pace (" + goalFmt(st.currentAvg, habit) + " vs " + goalFmt(goal.target, habit) + "/day)"
+        : "<b>" + goalFmt(-st.paceDelta, habit) + u + " behind</b> pace (" + goalFmt(st.currentAvg, habit) + " vs " + goalFmt(goal.target, habit) + "/day)");
+      if (st.status === "locked") lines.push("Target total banked — <b>locked in</b>.");
+      else if (st.remaining > 0) lines.push("Need <b>" + goalFmt(st.neededPerDay, habit) + u + "/day</b> for the rest (" + st.remaining + " days incl. today, " + goalFmt(st.neededTotal, habit) + u + " to go).");
+      else lines.push("Ended at <b>" + goalFmt(st.currentAvg, habit) + u + "/day</b>.");
+    } else if (goal.type === "percent") {
+      lines.push("<b>" + st.yesDays + " yes-days</b> · need <b>" + st.targetYes + "</b> for " + goalFmt(goal.target) + "% (" +
+        (st.paceDeltaYes >= 0 ? goalFmt(st.paceDeltaYes) + " ahead of pace" : goalFmt(-st.paceDeltaYes) + " behind pace") + ") · " + st.daysLeft + "d left.");
+      if (st.status === "locked") lines.push("Already at target — <b>locked in</b>.");
+      else if (st.status === "impossible") lines.push("Out of reach: best possible <b>" + goalFmt(st.maxAchievablePct) + "%</b> (" + st.stillNeeded + " needed, " + st.eligibleRemaining + " days left incl. today).");
+      else if (st.eligibleRemaining > 0) lines.push("Need <b>" + st.stillNeeded + " of the next " + st.eligibleRemaining + " days</b> (" + goalFmt(st.requiredPct) + "% of the rest) — can miss <b>" + st.missesAllowed + "</b>.");
+      else lines.push("Ended at <b>" + goalFmt(st.currentPct) + "%</b>.");
+    } else {
+      lines.push("Best streak: <b>" + st.bestStreak + " days</b>" + (goal.openEnded ? " · open-ended, keep going" : "") + ".");
+      if (st.status === "met") lines.push("<b>Goal met</b> — " + goalFmt(goal.target) + "-day streak done.");
+      else lines.push("Need <b>" + st.toGo + " more day" + (st.toGo === 1 ? "" : "s") + " in a row</b> to hit " + goalFmt(goal.target) + ".");
+    }
+    return lines.map(function (l) { return "<div>" + l + "</div>"; }).join("");
+  }
+  function goalBigHtml(goal, habit, st) {
+    if (goal.type === "average") return goalFmt(st.currentAvg, habit) + '<span class="goal-of"> / ' + goalFmt(goal.target, habit) + goalUnit(habit) + " per day</span>";
+    if (goal.type === "percent") return goalFmt(st.currentPct) + '%<span class="goal-of"> / ' + goalFmt(goal.target) + "% · " + goalPeriodLabel(goal, st) + "</span>";
+    return st.currentStreak + '<span class="goal-of"> / ' + goalFmt(goal.target) + " day streak</span>";
+  }
+  function goalOutcomeHtml(goal, st) {
+    if (!st.outcome) return "";
+    const id = escapeHtml(goal.id);
+    if (st.outcome === "beat") {
+      const extend = goal.type === "streak"
+        ? '<button type="button" data-goal-outcome="extend7" data-goal-id="' + id + '">Extend +7d</button>' +
+          '<button type="button" data-goal-outcome="extend14" data-goal-id="' + id + '">Extend +14d</button>' +
+          '<button type="button" data-goal-outcome="open" data-goal-id="' + id + '">Keep going</button>'
+        : '<button type="button" data-goal-outcome="raise" data-goal-id="' + id + '">Raise target</button>' +
+          '<button type="button" data-goal-outcome="roll" data-goal-id="' + id + '">Roll to next period</button>';
+      return '<div class="goal-outcome beat"><b>Goal beaten.</b> Continue?' + '<div class="goal-actions">' + extend +
+        '<button type="button" data-goal-outcome="done" data-goal-id="' + id + '">Done</button>' +
+        '<button type="button" data-goal-outcome="dismiss" data-goal-id="' + id + '">Dismiss</button></div></div>';
+    }
+    return '<div class="goal-outcome miss"><b>Missed this one.</b> Try again easier?' + '<div class="goal-actions">' +
+      '<button type="button" data-goal-outcome="easier" data-goal-id="' + id + '">New easier goal</button>' +
+      '<button type="button" data-goal-outcome="retry" data-goal-id="' + id + '">Retry same</button>' +
+      '<button type="button" data-goal-outcome="dismiss" data-goal-id="' + id + '">Dismiss</button></div></div>';
+  }
+  function goalCardHtml(goal) {
+    const habit = goalHabit(goal);
+    if (!habit) return "";
+    const st = goalStats(goal, habit, state.cells, new Date());
+    const id = escapeHtml(goal.id);
+    return '<article class="goal-card' + (goalHighlightId === goal.id ? " goal-highlight" : "") + '" id="goal-' + id +
+      '" style="--goal-accent:' + habitSeriesColor(habit) + '">' +
+      '<div class="goal-card-top"><span class="goal-dot" style="background:' + habitSeriesColor(habit) + '"></span>' +
+      '<span class="goal-card-name">' + escapeHtml(habit.name) + " · " + escapeHtml(goalLabel(goal, habit, st)) + "</span>" +
+      (goal.status !== "active" ? '<span class="goal-chip">' + goal.status + "</span>" : goalStatusChip(st)) + "</div>" +
+      '<div class="goal-big">' + goalBigHtml(goal, habit, st) + "</div>" +
+      '<div class="goal-bar"><i style="width:' + Math.round(st.progress * 100) + '%"></i></div>' +
+      '<div class="goal-lines">' + goalLinesHtml(goal, habit, st) + "</div>" +
+      goalOutcomeHtml(goal, st) +
+      '<div class="goal-actions">' +
+      '<button type="button" data-goal-edit="' + id + '">Edit</button>' +
+      (goal.onBento
+        ? '<button type="button" data-goal-bento="' + id + '" aria-pressed="true">✓ Bento</button>'
+        : '<button type="button" data-goal-bento="' + id + '" aria-pressed="false">＋ Bento</button>') +
+      (goal.status === "active"
+        ? '<button type="button" data-goal-archive="' + id + '">Archive</button>'
+        : '<button type="button" data-goal-restore="' + id + '">Restore</button>') +
+      '<button type="button" class="goal-del" data-goal-del="' + id + '">Delete</button></div></article>';
+  }
+  function goalExamplesHtml() {
+    const y = new Date().getFullYear();
+    return '<div class="goals-examples">' +
+      '<button type="button" data-goal-example="month90">+ 90% of days this month</button>' +
+      '<button type="button" data-goal-example="streak14">+ 14-day streak</button>' +
+      '<button type="button" data-goal-example="year90">+ 90% in ' + y + "</button>" +
+      '<button type="button" data-goal-example="average">+ Daily average</button></div>';
+  }
+  function goalEditorHtml() {
+    const d = goalDraft;
+    if (!d) return "";
+    const habits = state.habits.slice().sort(function (a, b) {
+      return (a.hidden ? 1 : 0) - (b.hidden ? 1 : 0) || a.name.localeCompare(b.name);
+    });
+    const typeBtn = function (v, label) {
+      return '<button type="button" data-goal-draft-type="' + v + '" class="' + (d.type === v ? "on" : "") +
+        '" aria-pressed="' + (d.type === v) + '">' + label + "</button>";
+    };
+    const periodOpt = function (v, label) {
+      return '<option value="' + v + '"' + (d.period === v ? " selected" : "") + ">" + label + "</option>";
+    };
+    return '<form id="goalForm" class="goal-editor" autocomplete="off"><h3>' + (d.id ? "Edit goal" : "New goal") + "</h3>" +
+      '<label class="goal-field"><span>Habit</span><select name="habitId">' +
+      habits.map(function (h) { return '<option value="' + escapeHtml(h.id) + '"' + (d.habitId === h.id ? " selected" : "") + ">" + escapeHtml(h.name) + (h.hidden ? " (hidden)" : "") + "</option>"; }).join("") +
+      "</select></label>" +
+      '<div class="goal-type-row">' + typeBtn("percent", "% of days") + typeBtn("streak", "Streak") + typeBtn("average", "Daily avg") + "</div>" +
+      '<div class="goal-field-row">' +
+      '<label class="goal-field"><span>' + (d.type === "percent" ? "Target %" : d.type === "streak" ? "Days in a row" : "Avg / day") +
+      '</span><input name="target" type="number" step="any" min="0" inputmode="decimal" value="' + escapeHtml(d.target) + '"></label>' +
+      (d.type === "average" ? "" :
+        '<label class="goal-field"><span>Daily ≥ (0 = done)</span><input name="threshold" type="number" step="any" min="0" inputmode="decimal" value="' + escapeHtml(d.threshold || 0) + '"></label>') +
+      '<label class="goal-field"><span>Period</span><select name="period">' +
+      periodOpt("month", "This month") + periodOpt("year", "This year") + periodOpt("custom", "Custom dates") + "</select></label></div>" +
+      (d.period === "custom"
+        ? '<div class="goal-field-row"><label class="goal-field"><span>From</span><input name="start" type="date" value="' + escapeHtml(d.start || "") + '"></label>' +
+          '<label class="goal-field"><span>To</span><input name="end" type="date" value="' + escapeHtml(d.end || "") + '"></label></div>'
+        : "") +
+      '<p class="hint">' + (d.type === "percent" ? "Done = yes / value above 0 (or ≥ daily threshold). N/A and skipped weekdays don’t count; logged 0 counts as no."
+        : d.type === "streak" ? "Each day must hit the daily threshold (0 = any done). Today unlogged keeps the streak alive; a logged 0 breaks it."
+        : "Average over the period; card shows pace and what to average the rest, today included.") + "</p>" +
+      '<div class="goal-actions"><button type="submit" class="goal-save">Save goal</button>' +
+      '<button type="button" data-goal-cancel="1">Cancel</button></div></form>';
+  }
+  function renderGoals() {
     const root = document.getElementById("panelGraphs");
     if (!root) return;
-    if (window.__compareRender) { window.__compareRender(root, state, renderVersionFooterHtml()); return; }
+    const goals = ensureGoals();
+    const active = goals.filter(function (g) { return g.status === "active" && goalHabit(g); });
+    const past = goals.filter(function (g) { return g.status !== "active" && goalHabit(g); });
+    let html = '<div class="goals-head"><h2>Goals</h2><span class="hint">' + active.length + " active</span>" +
+      '<button type="button" data-goal-new="1">+ Goal</button></div>';
+    if (state.goalsUndo && state.goalsUndo.goal) {
+      html += '<div class="goals-undo"><span>Goal deleted.</span><button type="button" data-goal-undo="1">Undo</button></div>';
+    }
+    html += goalEditorHtml();
+    if (!active.length && !goalDraft) {
+      html += '<div class="goals-empty">No goals yet. Set a percent-of-days, streak, or daily-average target — ' +
+        "each card shows progress, pace, days left, and what you need the rest of the period. One tap starts an example; edit the numbers after." +
+        goalExamplesHtml() + "</div>";
+    } else {
+      html += '<div class="goals-grid">' + active.map(goalCardHtml).join("") + "</div>" +
+        '<div class="goals-empty goals-add-more">Add another:' + goalExamplesHtml() + "</div>";
+    }
+    if (past.length) {
+      html += '<h3 class="goals-past-head">History</h3><div class="goals-grid">' + past.map(goalCardHtml).join("") + "</div>";
+    }
+    html += renderVersionFooterHtml();
+    root.innerHTML = html;
+    bindGoals(root);
+    if (goalHighlightId) {
+      const el = document.getElementById("goal-" + goalHighlightId);
+      if (el) el.scrollIntoView({ block: "center" });
+      goalHighlightId = "";
+    }
   }
-  function renderGraphs() { renderBuild(); }
+  function goalDraftFrom(goal, preset) {
+    const now = new Date();
+    const base = { id: "", habitId: (state.habits.filter(function (h) { return !h.hidden; })[0] || state.habits[0] || {}).id || "",
+      type: "percent", target: 90, threshold: 0, period: "month", year: now.getFullYear(),
+      start: goalIso(new Date(now.getFullYear(), now.getMonth(), 1)),
+      end: goalIso(new Date(now.getFullYear(), now.getMonth() + 1, 0)) };
+    return Object.assign(base, goal ? JSON.parse(JSON.stringify(goal)) : {}, preset || {});
+  }
+  function goalPeriodDates(d) {
+    const now = new Date();
+    if (d.period === "month") {
+      const s = goalParseIso(d.start);
+      const base = s && d.id ? s : now;
+      d.start = goalIso(new Date(base.getFullYear(), base.getMonth(), 1));
+      d.end = goalIso(new Date(base.getFullYear(), base.getMonth() + 1, 0));
+      d.year = base.getFullYear();
+    } else if (d.period === "year") {
+      d.year = d.id && d.year ? d.year : now.getFullYear();
+      d.start = d.year + "-01-01"; d.end = d.year + "-12-31";
+    }
+    return d;
+  }
+  function saveGoalDraft(form) {
+    const fd = new FormData(form);
+    const d = Object.assign({}, goalDraft, {
+      habitId: String(fd.get("habitId") || ""),
+      target: parseFloat(fd.get("target")),
+      threshold: Math.max(0, parseFloat(fd.get("threshold")) || 0),
+      period: String(fd.get("period") || "month"),
+      start: String(fd.get("start") || goalDraft.start || ""),
+      end: String(fd.get("end") || goalDraft.end || ""),
+    });
+    if (!d.habitId) { toast("Pick a habit"); return; }
+    if (!isFinite(d.target) || d.target <= 0) { toast("Enter a target above 0"); return; }
+    if (d.type === "percent" && d.target > 100) { toast("Percent target is 1–100"); return; }
+    if (d.period === "custom" && (!goalParseIso(d.start) || !goalParseIso(d.end) || d.end < d.start)) { toast("Pick a valid date range"); return; }
+    goalPeriodDates(d);
+    const goals = ensureGoals();
+    if (d.id) {
+      const at = goals.findIndex(function (g) { return g.id === d.id; });
+      if (at >= 0) goals[at] = Object.assign({}, goals[at], d);
+    } else {
+      d.id = uid(); d.createdAt = Date.now(); d.status = "active"; d.outcomeDismissed = "";
+      goals.push(d);
+    }
+    state.goals = sanitizeGoals(goals);
+    goalDraft = null;
+    save(); renderGoals(); toast("Goal saved");
+  }
+  function createExampleGoal(kind) {
+    const habits = state.habits.filter(function (h) { return !h.hidden; });
+    const now = new Date();
+    let habit = null, preset = null;
+    if (kind === "month90") {
+      habit = habits.find(function (h) { return h.type === "yesno" && /med|pill|vitamin/i.test(h.name); }) ||
+        habits.find(function (h) { return h.type === "yesno"; }) || habits[0];
+      preset = { type: "percent", target: 90, threshold: 0, period: "month" };
+    } else if (kind === "streak14") {
+      habit = habits.find(function (h) { return /squat/i.test(h.name); }) ||
+        habits.find(function (h) { return h.type === "counter"; }) || habits[0];
+      preset = { type: "streak", target: 14, period: "custom",
+        threshold: habit && /squat/i.test(habit.name) ? 50 : (habit && habit.goal > 0 ? habit.goal : 0),
+        start: goalIso(new Date(now.getTime() - 400 * 86400000)), end: goalIso(new Date(now.getFullYear() + 1, now.getMonth(), now.getDate())) };
+    } else if (kind === "year90") {
+      habit = habits.find(function (h) { return h.type === "yesno"; }) || habits[0];
+      preset = { type: "percent", target: 90, threshold: 0, period: "year", year: now.getFullYear() };
+    } else {
+      habit = habits.find(function (h) { return /step/i.test(h.name); }) ||
+        habits.find(function (h) { return h.type === "counter" || h.type === "number"; }) || habits[0];
+      preset = { type: "average", target: habit && /step/i.test(habit.name) ? 30000 : 50, period: "year", year: now.getFullYear() };
+    }
+    if (!habit) { toast("Add a habit first"); return; }
+    const d = goalPeriodDates(goalDraftFrom(null, Object.assign({ habitId: habit.id }, preset)));
+    d.id = uid(); d.createdAt = Date.now(); d.status = "active"; d.outcomeDismissed = "";
+    ensureGoals().push(d);
+    state.goals = sanitizeGoals(state.goals);
+    goalDraft = goalDraftFrom(d); // one tap created it; numbers editable right away
+    save();
+    if (activeTab !== "stats") switchTab("stats"); else renderGoals();
+    toast("Goal added for " + habit.name + " — edit the numbers if you like");
+  }
+  function goalNextPeriod(goal) {
+    const st = goalStats(goal, goalHabit(goal), state.cells, new Date());
+    const d = JSON.parse(JSON.stringify(goal));
+    delete d.id; d.status = "active"; d.outcomeDismissed = ""; d.openEnded = false; d.createdAt = Date.now();
+    if (goal.period === "month") {
+      const s = new Date(st.start.getFullYear(), st.start.getMonth() + 1, 1);
+      d.start = goalIso(s); d.end = goalIso(new Date(s.getFullYear(), s.getMonth() + 1, 0)); d.year = s.getFullYear();
+    } else if (goal.period === "year") {
+      d.year = goal.year + 1; d.start = d.year + "-01-01"; d.end = d.year + "-12-31";
+    } else {
+      const len = Math.round((st.end - st.start) / 86400000);
+      const s = new Date(); s.setDate(s.getDate() + 1);
+      const e = new Date(s); e.setDate(e.getDate() + len);
+      d.start = goalIso(s); d.end = goalIso(e); d.year = s.getFullYear();
+    }
+    return d;
+  }
+  function goalOutcomeAction(goal, action) {
+    const habit = goalHabit(goal);
+    const st = goalStats(goal, habit, state.cells, new Date());
+    const goals = ensureGoals();
+    if (action === "dismiss") { goal.outcomeDismissed = st.outcomeKey; }
+    else if (action === "extend7" || action === "extend14") {
+      goal.target += action === "extend7" ? 7 : 14; goal.outcomeDismissed = "";
+      toast("Streak goal extended to " + goal.target + " days");
+    } else if (action === "open") { goal.openEnded = true; goal.outcomeDismissed = st.outcomeKey; toast("Open-ended — keep the streak going"); }
+    else if (action === "raise") {
+      goal.target = goal.type === "percent" ? Math.min(100, goal.target + 5) : Math.round(goal.target * 1.1 * 100) / 100;
+      goal.outcomeDismissed = ""; toast("Target raised to " + goalFmt(goal.target, habit));
+    } else if (action === "roll" || action === "retry" || action === "easier") {
+      const next = goalNextPeriod(goal);
+      if (action === "easier") {
+        if (goal.type === "percent") next.target = Math.max(10, goal.target - 10);
+        else if (goal.type === "streak") {
+          next.target = Math.max(3, Math.ceil(goal.target * 0.7));
+          if (next.threshold > 0) next.threshold = Math.max(1, Math.round(next.threshold * 0.8));
+          const s = new Date(Date.now() - 400 * 86400000); next.start = goalIso(s);
+          next.end = goalIso(new Date(s.getFullYear() + 1, s.getMonth(), s.getDate())); next.period = "custom";
+        } else next.target = Math.round(goal.target * 0.9 * 100) / 100;
+      }
+      if (goal.type === "streak" && action !== "easier") {
+        const s = new Date(Date.now() - 400 * 86400000); next.start = goalIso(s);
+        next.end = goalIso(new Date(s.getFullYear() + 1, s.getMonth(), s.getDate())); next.period = "custom";
+      }
+      next.id = uid();
+      goal.status = action === "roll" ? "done" : "failed";
+      goal.outcomeDismissed = st.outcomeKey;
+      goals.push(next);
+      toast(action === "easier" ? "Easier goal started" : action === "roll" ? "Rolled to next period" : "Retry started");
+    } else if (action === "done") { goal.status = "done"; goal.outcomeDismissed = st.outcomeKey; }
+    state.goals = sanitizeGoals(goals);
+    save(); renderGoals();
+  }
+  function setGoalOnBento(goal, on) {
+    goal.onBento = !!on;
+    const b = bento();
+    if (!Array.isArray(b.goalCards)) b.goalCards = [];
+    b.goalCards = b.goalCards.filter(function (id) { return id !== goal.id; });
+    if (on) { b.goalCards.push(goal.id); bentoMoveToTop("goal:" + goal.id); }
+  }
+  function bindGoals(root) {
+    root.querySelectorAll("[data-goal-new]").forEach(function (btn) {
+      btn.onclick = function () { goalDraft = goalDraftFrom(null); renderGoals(); };
+    });
+    root.querySelectorAll("[data-goal-example]").forEach(function (btn) {
+      btn.onclick = function () { createExampleGoal(btn.getAttribute("data-goal-example")); };
+    });
+    root.querySelectorAll("[data-goal-edit]").forEach(function (btn) {
+      btn.onclick = function () {
+        const g = ensureGoals().find(function (x) { return x.id === btn.getAttribute("data-goal-edit"); });
+        if (g) { goalDraft = goalDraftFrom(g); renderGoals(); window.scrollTo(0, 0); }
+      };
+    });
+    root.querySelectorAll("[data-goal-del]").forEach(function (btn) {
+      btn.onclick = function () {
+        const goals = ensureGoals();
+        const at = goals.findIndex(function (g) { return g.id === btn.getAttribute("data-goal-del"); });
+        if (at < 0) return;
+        state.goalsUndo = { goal: goals[at], index: at, at: Date.now() };
+        goals.splice(at, 1);
+        save(); renderGoals(); toast("Goal deleted — Undo is at the top");
+      };
+    });
+    root.querySelectorAll("[data-goal-undo]").forEach(function (btn) {
+      btn.onclick = function () {
+        if (!state.goalsUndo || !state.goalsUndo.goal) return;
+        const goals = ensureGoals();
+        goals.splice(Math.min(state.goalsUndo.index || 0, goals.length), 0, state.goalsUndo.goal);
+        state.goals = sanitizeGoals(goals); state.goalsUndo = null;
+        save(); renderGoals(); toast("Goal restored");
+      };
+    });
+    root.querySelectorAll("[data-goal-archive]").forEach(function (btn) {
+      btn.onclick = function () {
+        const g = ensureGoals().find(function (x) { return x.id === btn.getAttribute("data-goal-archive"); });
+        if (g) { g.status = "archived"; save(); renderGoals(); }
+      };
+    });
+    root.querySelectorAll("[data-goal-restore]").forEach(function (btn) {
+      btn.onclick = function () {
+        const g = ensureGoals().find(function (x) { return x.id === btn.getAttribute("data-goal-restore"); });
+        if (g) { g.status = "active"; g.outcomeDismissed = ""; save(); renderGoals(); }
+      };
+    });
+    root.querySelectorAll("[data-goal-bento]").forEach(function (btn) {
+      btn.onclick = function () {
+        const g = ensureGoals().find(function (x) { return x.id === btn.getAttribute("data-goal-bento"); });
+        if (!g) return;
+        setGoalOnBento(g, !g.onBento);
+        save(); renderGoals();
+        toast(g.onBento ? "Goal card added to Bento" : "Goal card removed from Bento");
+      };
+    });
+    root.querySelectorAll("[data-goal-outcome]").forEach(function (btn) {
+      btn.onclick = function () {
+        const g = ensureGoals().find(function (x) { return x.id === btn.getAttribute("data-goal-id"); });
+        if (g) goalOutcomeAction(g, btn.getAttribute("data-goal-outcome"));
+      };
+    });
+    root.querySelectorAll("[data-goal-draft-type]").forEach(function (btn) {
+      btn.onclick = function () {
+        // Keep typed numbers when switching type.
+        const form = document.getElementById("goalForm");
+        if (form) {
+          const fd = new FormData(form);
+          goalDraft.habitId = String(fd.get("habitId") || goalDraft.habitId);
+          goalDraft.target = fd.get("target");
+          goalDraft.threshold = fd.get("threshold");
+          goalDraft.period = String(fd.get("period") || goalDraft.period);
+          goalDraft.start = String(fd.get("start") || goalDraft.start || "");
+          goalDraft.end = String(fd.get("end") || goalDraft.end || "");
+        }
+        goalDraft.type = btn.getAttribute("data-goal-draft-type");
+        renderGoals();
+      };
+    });
+    root.querySelectorAll("[data-goal-cancel]").forEach(function (btn) {
+      btn.onclick = function () { goalDraft = null; renderGoals(); };
+    });
+    const form = root.querySelector("#goalForm");
+    if (form) {
+      form.onsubmit = function (e) { e.preventDefault(); saveGoalDraft(form); };
+      const periodSel = form.querySelector('[name="period"]');
+      if (periodSel) periodSel.onchange = function () {
+        const fd = new FormData(form);
+        goalDraft.habitId = String(fd.get("habitId") || goalDraft.habitId);
+        goalDraft.target = fd.get("target"); goalDraft.threshold = fd.get("threshold");
+        goalDraft.period = periodSel.value;
+        renderGoals();
+      };
+    }
+  }
+  function goalBentoCardHtml(goal) {
+    const habit = goalHabit(goal);
+    if (!habit) return "";
+    const st = goalStats(goal, habit, state.cells, new Date());
+    const title = bentoTileTitle("goal:" + goal.id, habit.name + " · " + goalLabel(goal, habit, st));
+    const need = goal.type === "average"
+      ? (st.status === "locked" || st.status === "met" ? "locked in" : "need " + goalFmt(st.neededPerDay, habit) + goalUnit(habit) + "/day rest")
+      : goal.type === "percent"
+        ? (st.status === "locked" || st.status === "met" ? "locked in" : "need " + st.stillNeeded + " of next " + st.eligibleRemaining + "d · " + st.daysLeft + "d left")
+        : (st.status === "met" ? "met" : st.toGo + " more in a row");
+    return '<article class="bento-card goal-bento-card" data-card="goal:' + escapeHtml(goal.id) +
+      '" style="--goal-accent:' + habitSeriesColor(habit) + '">' +
+      '<div class="bento-card-head"><i class="bento-dot" style="background:' + habitSeriesColor(habit) + '"></i>' +
+      '<h3 data-goal-card-open="' + escapeHtml(goal.id) + '" title="' + escapeHtml(title) + ' — tap for Goals">' + escapeHtml(title) + "</h3>" +
+      '<button type="button" data-goal-card-remove="' + escapeHtml(goal.id) + '" aria-label="Remove goal card">×</button></div>' +
+      '<div class="goal-big">' + goalBigHtml(goal, habit, st) + "</div>" +
+      '<div class="goal-bar"><i style="width:' + Math.round(st.progress * 100) + '%"></i></div>' +
+      '<div class="goal-lines"><div>' + escapeHtml(need) + " · " + (st.status === "onpace" ? "on pace" : st.status === "behind" ? "behind pace" : st.status) + "</div></div>" +
+      bentoArrangeActs("goal:" + goal.id, 2, 1) + "</article>";
+  }
+  function openCompareBuilder() {
+    compareBuilderOpen = true; bentoAddOpen = true;
+    if (activeTab !== "bento") switchTab("bento"); else renderBento();
+  }
+  function renderBuild() { renderGoals(); } // v191: tab is Goals; Compare in Add card
+  function renderGraphs() { renderGoals(); }
 
   function renderYear(targetRoot) {
     const root = targetRoot || document.getElementById("graphsBody");
@@ -15755,6 +16442,7 @@ main{padding-bottom:110px!important}
 
   function exportHabitBackup() {
     bento(); // v177: migrate Compare cards into state before exporting
+    ensureGoals(); // v191: goals + goal cards export with state
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
@@ -16944,6 +17632,8 @@ main{padding-bottom:110px!important}
         squaresV117Migrated: true,
         squaresV120Migrated: !!p.squaresV120Migrated,
         bento: p.bento && typeof p.bento === "object" ? p.bento : null,
+        goals: sanitizeGoals(p.goals),
+        goalsUndo: p.goalsUndo && p.goalsUndo.goal ? p.goalsUndo : null,
         migratedStepsDefault: !!p.migratedStepsDefault,
       };
     } else if (typeof AppsBackup !== "undefined" && AppsBackup.APP_REGISTRY["habit-journal"] && AppsBackup.APP_REGISTRY["habit-journal"].mergeSlice) {
@@ -16969,6 +17659,10 @@ main{padding-bottom:110px!important}
         squaresV117Migrated: true,
         squaresV120Migrated: true,
         bento: p.bento && typeof p.bento === "object" ? p.bento : state.bento,
+        goals: sanitizeGoals((function () { const byId = {}; ensureGoals().forEach(function (g) { byId[g.id] = g; });
+          sanitizeGoals(p.goals).forEach(function (g) { byId[g.id] = g; });
+          return Object.keys(byId).map(function (k) { return byId[k]; }); })()),
+        goalsUndo: state.goalsUndo || null,
         migratedStepsDefault: state.migratedStepsDefault,
       };
       (p.habits || []).forEach(function (h) {
@@ -17335,6 +18029,7 @@ main{padding-bottom:110px!important}
     b.compareCards = [clean].concat((b.compareCards || []).filter(function (c) { return c.id !== clean.id; })).slice(0, 20);
     recordCompareHistory(clean);
     bentoMoveToTop("cmp:" + clean.id);
+    compareBuilderOpen = false; bentoAddOpen = false;
     save();
     if (activeTab === "bento") renderBento();
   });
@@ -17479,7 +18174,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js?v=190" defer></script>
+  <script src="../apps-backup.js?v=191" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>
