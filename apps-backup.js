@@ -146,6 +146,29 @@
     return out;
   }
 
+  function cleanGoals(raw) {
+    var out = [];
+    if (!Array.isArray(raw)) return out;
+    var seen = {};
+    raw.forEach(function (g) {
+      if (!g || typeof g !== "object" || out.length >= 60) return;
+      var type = g.type === "streak" || g.type === "percent" || g.type === "average" ? g.type : null;
+      var habitId = String(g.habitId || "").slice(0, 80);
+      var target = parseFloat(g.target);
+      var year = parseInt(g.year, 10);
+      if (!type || !habitId || !isFinite(target) || target <= 0) return;
+      if (!isFinite(year) || year < 2000 || year > 2100) year = new Date().getFullYear();
+      if (type === "percent") target = Math.min(100, target);
+      if (type === "streak") target = Math.max(1, Math.round(target));
+      var id = String(g.id || "").slice(0, 80) || ("goal-" + out.length);
+      if (seen[id]) id = id + "-" + out.length;
+      seen[id] = true;
+      var clean = Object.assign({}, g, { id: id, habitId: habitId, type: type, target: target, year: year });
+      out.push(clean);
+    });
+    return out;
+  }
+
   function cleanHabits2Journal(j) {
     if (!j || typeof j !== "object" || !Array.isArray(j.habits)) return null;
     var habits = [];
@@ -161,7 +184,7 @@
           if (n >= 0 && n <= 6 && exclude.indexOf(n) < 0) exclude.push(n);
         });
       }
-      var out = {
+      var out = Object.assign({}, h, {
         id: id,
         name: String(h.name || "Habit").slice(0, 80),
         type: type,
@@ -169,7 +192,7 @@
         category: String(h.category || "general").toLowerCase().slice(0, 40) || "general",
         pinned: !!h.pinned,
         hidden: !!h.hidden,
-      };
+      });
       if (/^#[0-9a-fA-F]{6}$/.test(String(h.color || ""))) out.color = String(h.color).toLowerCase();
       if (type === "yesno") out.excludeDays = exclude;
       habits.push(out);
@@ -198,7 +221,32 @@
       seen[id] = true;
       categories.push({ id: id, label: String(c.label || id).slice(0, 40) });
     });
-    return { version: j.version || 2, habits: habits, cells: cells, cellNotes: notes, categories: categories };
+    // v21: Habits 2.0 journal is the full Habit Journal state + goals;
+    // keep every field the journal slice keeps so unified backup and
+    // restore never silently drop layout, bento, or goals.
+    return {
+      version: j.version || 2,
+      year: typeof j.year === "number" ? j.year : undefined,
+      month: typeof j.month === "number" ? j.month : undefined,
+      habits: habits,
+      cells: cells,
+      cellNotes: notes,
+      categories: categories,
+      categoryFilter: typeof j.categoryFilter === "string" ? j.categoryFilter : undefined,
+      todayLayout: j.todayLayout && typeof j.todayLayout === "object" && !Array.isArray(j.todayLayout) ? j.todayLayout : undefined,
+      monthLabelWidth: cleanMonthLabelWidth(j.monthLabelWidth),
+      squaresAcross: cleanSquaresAcross(j.squaresAcross),
+      squaresV117Migrated: !!j.squaresV117Migrated,
+      squaresV120Migrated: !!j.squaresV120Migrated,
+      categoryColors: cleanColorMap(j.categoryColors),
+      categoryStyles: cleanCategoryStyles(j.categoryStyles),
+      bento: cleanJournalBento(j.bento),
+      todayDismissed: j.todayDismissed && typeof j.todayDismissed === "object" && !Array.isArray(j.todayDismissed) ? j.todayDismissed : undefined,
+      dailyPrompt: j.dailyPrompt && typeof j.dailyPrompt === "object" && !Array.isArray(j.dailyPrompt) ? j.dailyPrompt : undefined,
+      migratedStepsDefault: !!j.migratedStepsDefault,
+      goals: cleanGoals(j.goals),
+      goalsUndo: j.goalsUndo && j.goalsUndo.goal ? j.goalsUndo : null,
+    };
   }
 
   function cleanPlotStyle(raw) {
@@ -824,6 +872,11 @@
             categoryColors: cleanColorMap(p.categoryColors),
             categoryStyles: cleanCategoryStyles(p.categoryStyles),
             bento: cleanJournalBento(p.bento),
+            todayDismissed: p.todayDismissed && typeof p.todayDismissed === "object" && !Array.isArray(p.todayDismissed) ? p.todayDismissed : undefined,
+            dailyPrompt: p.dailyPrompt && typeof p.dailyPrompt === "object" && !Array.isArray(p.dailyPrompt) ? p.dailyPrompt : undefined,
+            migratedStepsDefault: !!p.migratedStepsDefault,
+            goals: cleanGoals(p.goals),
+            goalsUndo: p.goalsUndo && p.goalsUndo.goal ? p.goalsUndo : null,
           };
         } catch (e) {
           return null;
@@ -856,6 +909,11 @@
         out.categoryStyles = cleanCategoryStyles(slice.categoryStyles);
         var cleanBento = cleanJournalBento(slice.bento);
         if (cleanBento) out.bento = cleanBento;
+        if (slice.todayDismissed && typeof slice.todayDismissed === "object") out.todayDismissed = slice.todayDismissed;
+        if (slice.dailyPrompt && typeof slice.dailyPrompt === "object") out.dailyPrompt = slice.dailyPrompt;
+        out.migratedStepsDefault = !!slice.migratedStepsDefault;
+        out.goals = cleanGoals(slice.goals);
+        out.goalsUndo = slice.goalsUndo && slice.goalsUndo.goal ? slice.goalsUndo : null;
         return writeKey("habit-journal-v2", JSON.stringify(out));
       },
       isLegacy: function (obj) {
@@ -884,6 +942,16 @@
           squaresV120Migrated: !!(incoming.squaresV120Migrated || existing.squaresV120Migrated),
           categoryColors: Object.assign({}, cleanColorMap(existing.categoryColors), cleanColorMap(incoming.categoryColors)),
           categoryStyles: Object.assign({}, cleanCategoryStyles(existing.categoryStyles), cleanCategoryStyles(incoming.categoryStyles)),
+          todayDismissed: incoming.todayDismissed && typeof incoming.todayDismissed === "object" ? incoming.todayDismissed : existing.todayDismissed,
+          dailyPrompt: incoming.dailyPrompt && typeof incoming.dailyPrompt === "object" ? incoming.dailyPrompt : existing.dailyPrompt,
+          migratedStepsDefault: !!(existing.migratedStepsDefault || incoming.migratedStepsDefault),
+          goals: (function () {
+            var byId = {};
+            cleanGoals(existing.goals).forEach(function (g) { byId[g.id] = g; });
+            cleanGoals(incoming.goals).forEach(function (g) { byId[g.id] = g; });
+            return cleanGoals(Object.keys(byId).map(function (k) { return byId[k]; }));
+          })(),
+          goalsUndo: incoming.goalsUndo && incoming.goalsUndo.goal ? incoming.goalsUndo : (existing.goalsUndo || null),
           bento: cleanJournalBento(incoming.bento) || cleanJournalBento(existing.bento),
         };
         var habitIds = {};
@@ -3122,6 +3190,17 @@
         var theirMarks = theirs.journal && theirs.journal.cells ? Object.keys(theirs.journal.cells).length : 0;
         var myMarks = mine.journal && mine.journal.cells ? Object.keys(mine.journal.cells).length : 0;
         if (!journal || theirMarks > myMarks || (newer && theirs.journal)) journal = theirs.journal || journal;
+        if (journal) {
+          var goalById = {};
+          cleanGoals(mine.journal && mine.journal.goals).forEach(function (g) { goalById[g.id] = g; });
+          cleanGoals(theirs.journal && theirs.journal.goals).forEach(function (g) { goalById[g.id] = g; });
+          journal = Object.assign({}, journal, {
+            goals: cleanGoals(Object.keys(goalById).map(function (k) { return goalById[k]; })),
+            goalsUndo: journal.goalsUndo ||
+              (theirs.journal && theirs.journal.goalsUndo) ||
+              (mine.journal && mine.journal.goalsUndo) || null,
+          });
+        }
         return {
           version: 1,
           app: "habits-2",

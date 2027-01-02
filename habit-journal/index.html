@@ -9,7 +9,7 @@
   <meta name="format-detection" content="telephone=no" />
   <meta name="theme-color" content="#12141c" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-  <!-- build: habit-journal-v189 -->
+  <!-- build: habit-journal-v190 -->
   <link rel="icon" href="app-icon.png" type="image/png" />
   <link rel="apple-touch-icon" href="app-icon.png" />
   <link rel="stylesheet" href="../apps-shell.css?v=65" />
@@ -4645,6 +4645,14 @@ main{padding-bottom:110px!important}
 .cmp-add.cmp-pulse{animation:cmpPulse .3s ease-out}
 .cmp-card.cmp-reveal{animation:cmpReveal .35s ease-out}
 @media (prefers-reduced-motion: reduce){.cmp-chart,.cmp-chart rect,.cmp-chart circle,.cmp-chart polyline,.cmp-chart path,.cmp-chip.cmp-pulse,.cmp-add.cmp-pulse,.cmp-card.cmp-reveal{animation:none!important}}
+
+/* Year navigation in expanded stats: ‹ year › next to the year, same
+   row as Months|Calendar|Weekdays, no extra row at phone width. */
+.bento-year-head h4{min-width:0}
+.yg-year-nav{display:inline-flex;align-items:center;gap:2px;vertical-align:middle;margin-right:2px}
+.yg-year-btn{width:26px;height:24px;padding:0;border:1px solid var(--border);border-radius:5px;background:transparent;color:inherit;font-size:.95rem;font-weight:900;line-height:1;cursor:pointer}
+.yg-year-btn:disabled{opacity:.28;cursor:default}
+.yg-year-num{font-variant-numeric:tabular-nums;padding:0 1px}
 </style>
 </head>
 <body class="habit-journal">
@@ -4960,7 +4968,7 @@ main{padding-bottom:110px!important}
   const CHANGELOG_TTL_MS = RECENT_LOG_HOURS * 60 * 60 * 1000;
   const STORAGE_KEY_LEGACY = "habit-journal-v1";
   let storageOk = true;
-  let habitJournalVersionText = "v189 · Dec 30, 2026";
+  let habitJournalVersionText = "v190 · Jan 1, 2027";
   let layoutMode = "modern";
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   const MONTH_LETTERS = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
@@ -5519,6 +5527,7 @@ main{padding-bottom:110px!important}
   const YEAR_GRID_LAYOUT_KEY = "habit-journal-year-grid-layout";
   let yearGridLayout = "months";
   try { const ygl = localStorage.getItem(YEAR_GRID_LAYOUT_KEY); if (ygl === "weekdays" || ygl === "months" || ygl === "calendar") yearGridLayout = ygl; } catch (e) {}
+  let bentoExpandYear = null; // expanded-stats year; null = current year
   function setYearGridLayout(v) {
     yearGridLayout = v === "weekdays" || v === "calendar" ? v : "months";
     try { localStorage.setItem(YEAR_GRID_LAYOUT_KEY, yearGridLayout); } catch (e) {}
@@ -12485,7 +12494,8 @@ main{padding-bottom:110px!important}
   }
   function bentoExpandExtrasHtml(plot) {
     const habits = bentoResolve(plot).slice(0, 8);
-    const year = new Date().getFullYear();
+    const curYear = new Date().getFullYear();
+    const year = Math.min(curYear, Math.max(1970, bentoExpandYear || curYear));
     const today = new Date();
     const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     return habits.map(function (h) {
@@ -12513,7 +12523,12 @@ main{padding-bottom:110px!important}
       }
       const expandLayout = bentoExpandDraft && plot && bentoExpandDraft.key === bentoExpandKey
         ? (bentoExpandDraft.plot.yearLayout || yearGridLayout) : yearGridLayout;
-      html += '<div class="bento-year"><div class="bento-year-head"><h4>' + year + " · " + escapeHtml(h.name) + "</h4>" + yearGridToggleHtml(expandLayout) + "</div>";
+      html += '<div class="bento-year"><div class="bento-year-head"><h4>' +
+        '<span class="yg-year-nav"><button type="button" class="yg-year-btn" data-yg-year-nav="-1" aria-label="Previous year">‹</button>' +
+        '<span class="yg-year-num">' + year + '</span>' +
+        '<button type="button" class="yg-year-btn" data-yg-year-nav="1" aria-label="Next year"' +
+        (year >= curYear ? ' disabled' : '') + '>›</button></span> · ' +
+        escapeHtml(h.name) + "</h4>" + yearGridToggleHtml(expandLayout) + "</div>";
       if (expandLayout === "calendar") {
         html += buildYearCalendarHtml(h, year, function (m, d) {
           const raw = getCellValue(cellKey(h.id, year, m, d));
@@ -13325,6 +13340,16 @@ main{padding-bottom:110px!important}
         const v0 = btn.getAttribute("data-yg-layout"); const v = ["months","calendar","weekdays"].indexOf(v0) >= 0 ? v0 : "months";
         if (bentoExpandKey) bentoPersistPlot(bentoExpandKey, function (pl) { pl.yearLayout = v; });
         else setYearGridLayout(v);
+        paintBentoExpand();
+      };
+    });
+    root.querySelectorAll("[data-yg-year-nav]").forEach(function (btn) {
+      btn.onclick = function () {
+        if (btn.disabled) return;
+        const cur = new Date().getFullYear();
+        const next = Math.min(cur, Math.max(1970,
+          (bentoExpandYear || cur) + parseInt(btn.getAttribute("data-yg-year-nav"), 10)));
+        bentoExpandYear = next >= cur ? null : next;
         paintBentoExpand();
       };
     });
@@ -17454,7 +17479,7 @@ main{padding-bottom:110px!important}
   }
 })();
   </script>
-  <script src="../apps-backup.js?v=189" defer></script>
+  <script src="../apps-backup.js?v=190" defer></script>
   <script src="../apps-shell.js?v=65" defer></script>
 
 <script>

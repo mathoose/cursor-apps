@@ -1,6 +1,32 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "entries": [
+  {
+   "date": "2027-01-01",
+   "title": "Habits 2.0 v21: rail layout + goals, rebuilt on Habit Journal",
+   "project": "habits-2",
+   "tags": [
+    "app",
+    "habits-2"
+   ],
+   "status": "v21",
+   "summary": "Full redo on the current Habit Journal base (identical squares, Calendar, Bento, Compare) with a numbered rail (1 Today, 2 Goals, 3 Calendar, 4 Bento, 5 Compare, 6 Habits) and a Goals feature: streak, percent-of-year, and daily-average targets showing how far from target and what to average the rest of the year. Existing habits-2 data kept; Habit Journal data copied in read-only on first use. Expanded stats year grid gets prev/next year arrows.",
+   "link": "https://mathoose.github.io/cursor-apps/habits-2/",
+   "icon": "habits-2/app-icon.svg"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "Habit Journal v190: year arrows in expanded stats",
+   "project": "habit-journal",
+   "tags": [
+    "app",
+    "habit-journal"
+   ],
+   "status": "v190",
+   "summary": "Expanded habit stats year grid (Months/Calendar/Weekdays) now has prev/next year arrows next to the year, so 2026 and earlier grids are one tap back; forward stops at the current year.",
+   "link": "https://mathoose.github.io/cursor-apps/habit-journal/",
+   "icon": "habit-journal/app-icon.svg"
+  },
   {
     "date": "2026-12-31",
     "title": "Refresh Local Events for Dec 31 through Jan 14",
