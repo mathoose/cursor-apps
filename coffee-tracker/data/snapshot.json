@@ -1,6 +1,6 @@
 {
-  "as_of": "2027-01-01T08:26:07-05:00",
-  "as_of_label": "Friday, Jan 1, 2027, 8:26 AM Eastern (America/New_York)",
+  "as_of": "2027-01-02T08:17:53-05:00",
+  "as_of_label": "Saturday, Jan 2, 2027, 8:17 AM Eastern (America/New_York)",
   "intended_store": {
     "id": "2771",
     "name": "Acme Markets Snyder Ave",
@@ -106,7 +106,7 @@
       "url": "https://www.acmemarkets.com/shop/pd/starbucks-cold-brew-signature-black-concentrate-bottle-32-fl-oz/960551137",
       "typ": "concentrate",
       "prepared_oz": 64,
-      "promo_end": "2027-01-01",
+      "promo_end": "2027-01-07",
       "shelf": "Cold Brew Coffee",
       "image": "https://images.albertsons-media.com/is/image/ABS/960551137",
       "category": "Cold Brew"
@@ -147,11 +147,11 @@
       "name": "Cold Brew 11 fl oz",
       "size_oz": 11,
       "reg_price": 4.49,
-      "sale_price": 1.5,
+      "sale_price": null,
       "url": "https://www.acmemarkets.com/shop/pd/we-are-happy-coffee-cold-brew-11fz-11-fz/971194272",
       "typ": "rtd",
       "prepared_oz": 11,
-      "promo_end": "2027-01-01",
+      "promo_end": null,
       "shelf": "Iced & Nitro Coffee",
       "image": "https://images.albertsons-media.com/is/image/ABS/971194272",
       "category": "Cold Brew"
