@@ -1,12 +1,12 @@
 {
-  "checked": "2026-12-30T21:09:00-05:00",
+  "checked": "2027-01-01T21:11:00-05:00",
   "weeklyLimit": {
-    "usedPct": 83.5,
-    "resetsAt": "2027-01-01T14:41:00-05:00"
+    "usedPct": 5.8,
+    "resetsAt": "2027-01-08T14:41:00-05:00"
   },
-  "period": "last 7 days (Dec 24–Dec 31)",
-  "routineSharePct": 10,
-  "chatSharePct": 90,
+  "period": "last 7 days (Dec 26–Jan 2)",
+  "routineSharePct": 11,
+  "chatSharePct": 89,
   "routines": [
     {
       "name": "Daily Acme grocery price snapshot",
@@ -74,11 +74,11 @@
     {
       "name": "Daily print hub sort",
       "bot": "Modeler #1",
-      "runsPerWeek": 7,
+      "runsPerWeek": 4,
       "status": "active",
       "sharePct": null,
       "shareLabel": "<1%",
-      "what": "Sorts the 3D print hub each day"
+      "what": "Sorts the 3D print hub every other day"
     },
     {
       "name": "Daily Grok Bot usage review",
@@ -114,7 +114,7 @@
       "status": "active",
       "sharePct": null,
       "shareLabel": "<1%",
-      "what": "Refreshes Libby/Hoopla ongoing books and waitlist numbers in Guest Books"
+      "what": "Refreshes Libby/Hoopla ongoing books and waitlist numbers in Guest Books weekly on Mondays at 7 AM ET"
     },
     {
       "name": "Guest Books weekly new guests",
@@ -137,61 +137,66 @@
     {
       "name": "Batch 3D printing hub updates",
       "bot": "Printer Hub",
-      "runsPerWeek": 21,
+      "runsPerWeek": 14,
       "status": "active",
       "sharePct": 5,
       "shareLabel": "5%",
-      "what": "Batches pending 3D printing hub updates into one PR three times a day (12 PM, 5 PM and 10 PM ET)"
+      "what": "Batches pending 3D printing hub updates into one PR twice a day (9 AM and 6 PM ET)"
     },
     {
       "name": "Printer free: ping next job",
       "bot": "Printer Queue",
       "runsPerWeek": 357,
       "status": "active",
-      "sharePct": 2,
-      "shareLabel": "2%",
+      "sharePct": 3,
+      "shareLabel": "3%",
       "what": "Checks every 20 minutes from 7 AM to midnight ET whether a printer finished, then suggests the next job and logs the finish in Live Printers"
+    },
+    {
+      "name": "Brick whiteboard cup U1 prep after usage reset",
+      "bot": "Guide Bot",
+      "runsPerWeek": null,
+      "status": "paused",
+      "sharePct": null,
+      "shareLabel": "<1%",
+      "what": "One-time preparation of the brick whiteboard cup for the U1 after the Jan 1 usage reset"
     }
   ],
   "chatByBot": [
     {
       "bot": "Grid Modeler",
-      "shareLabel": "21%"
+      "shareLabel": "19%"
     },
     {
       "bot": "Chief of Staff",
-      "shareLabel": "17%"
-    },
-    {
-      "bot": "Process Optimizer",
-      "shareLabel": "9%"
+      "shareLabel": "15%"
     },
     {
       "bot": "Modeler #1",
       "shareLabel": "6%"
     },
     {
-      "bot": "Philly Shelves / Houses",
-      "shareLabel": "5%"
+      "bot": "Process Optimizer",
+      "shareLabel": "6%"
     },
     {
-      "bot": "Printer Control",
-      "shareLabel": "5%"
-    },
-    {
-      "bot": "3d researcher",
-      "shareLabel": "5%"
+      "bot": "Modeler #3",
+      "shareLabel": "6%"
     },
     {
       "bot": "Finished Optimizer",
       "shareLabel": "5%"
     },
     {
-      "bot": "Modeler #3",
+      "bot": "Philly Shelves / Houses",
       "shareLabel": "4%"
     },
     {
-      "bot": "Modeler #4",
+      "bot": "Printer Queue",
+      "shareLabel": "4%"
+    },
+    {
+      "bot": "3d researcher",
       "shareLabel": "4%"
     },
     {
@@ -199,11 +204,19 @@
       "shareLabel": "4%"
     },
     {
-      "bot": "Recap Bot - Daily",
+      "bot": "Modeler #4",
+      "shareLabel": "4%"
+    },
+    {
+      "bot": "Printer Control",
+      "shareLabel": "3%"
+    },
+    {
+      "bot": "Guide Bot",
       "shareLabel": "2%"
     },
     {
-      "bot": "Printer Queue",
+      "bot": "Recap Bot - Daily",
       "shareLabel": "1%"
     },
     {
@@ -211,7 +224,23 @@
       "shareLabel": "1%"
     },
     {
+      "bot": "Product Research",
+      "shareLabel": "1%"
+    },
+    {
+      "bot": "Quick Printer",
+      "shareLabel": "1%"
+    },
+    {
       "bot": "Safety Bot",
+      "shareLabel": "1%"
+    },
+    {
+      "bot": "Apps Agent",
+      "shareLabel": "1%"
+    },
+    {
+      "bot": "Print Idea Bot",
       "shareLabel": "1%"
     },
     {
