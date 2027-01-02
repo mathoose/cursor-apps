@@ -3,6 +3,18 @@
  "entries": [
    {
      "date": "2027-01-02",
+     "title": "Coffee & Drinks v78: Area picker in rail, Name directory, arrange by neighborhood",
+     "project": "coffee-drinks-map",
+     "tags": [
+       "app"
+     ],
+     "status": "v78",
+     "summary": "Rail 3 Area is now the neighborhood picker map in-panel with evenly spaced name columns (count + star, solo-first, map/columns sync); rail 2 Name is an A-Z directory that narrows as you type, substring match (La shows Black Turtle Coffee and La Chinesca, still alphabetical), favorites highlighted, All places/On map scope; Arrange by neighborhood toggle in picker lists every place physically in the picked area(s), grouped A-Z, ignoring open-now/date, only after a neighborhood is selected.",
+     "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+     "icon": "coffee-drinks-map/app-icon.svg"
+   },
+   {
+     "date": "2027-01-02",
      "title": "Habit Journal v191: Goals tab + Compare in Add card",
      "project": "habit-journal",
      "tags": [
@@ -253,7 +265,7 @@
    "status": "v75",
    "summary": "Pin press moves row to top highlighted keeping its number; Refresh to map relists viewport places renumbered.",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-27",
@@ -325,7 +337,7 @@
    "status": "v74",
    "summary": "Tapping a numbered map pin now moves that place to the top of the Nearby rows, highlighted with matching renumbered pin and detail tile. Update to map restores pure distance order.",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-26",
@@ -338,7 +350,7 @@
    "status": "v73",
    "summary": "Nearby head gains Update to map: relists only places visible in the current map view, ordered by distance to your dropped pin, or to the map center when there is no pin. Panning marks the button stale instead of relisting under you. Slide splits into Slide map (visible, distance-ordered) and Slide all (full filtered list).",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-26",
@@ -405,7 +417,7 @@
    "status": "v72",
    "summary": "Logan Square is no longer aliased to Fairmount, so highlighting either neighborhood in the fullscreen picker (outline or name row) no longer highlights the other; each has its own polygon, check, and place count. Highlighted neighborhoods now shoot to the top of the picker list, above favorites, then favorites, then A-Z.",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-24",
@@ -483,7 +495,7 @@
    "status": "v71",
    "summary": "Right Nearby column much tighter with no Open text (green dot carries it) and no bleed or horizontal scroll; card slider is one Slide option with no side-scrolling choices. Neighborhoods is one button under the map opening a fullscreen picker: outline map with no numbered pins to misclick, tight name table with counts and star favorites, Done returns to the split map/list. Nearby gains All | Coffee | HH now+2h lists: coffee open now, and happy hours open now plus starting within 2 hours labeled with start time. List tap highlights the pin and detail is below on scroll.",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-24",
@@ -535,7 +547,7 @@
    "status": "v70",
    "summary": "Slider card map is a real zoomable map (pinch/+/-/zoom out); card follows your finger with a big swipe threshold and snaps back otherwise; Favorite/Want to try/note stay on the card without advancing; Neighborhoods bento collapsed by default near the map \u2014 expanded outlines are clickable on the map or list, and tapping a place's neighborhood badge highlights its boundaries with the pin in frame.",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-24",
@@ -561,7 +573,7 @@
    "status": "v69",
    "summary": "Landing filters collapsible and collapsed by default with active-filter summary; half-width map top-left with one-tap expand across both columns; mid-page Help me make a plan removed (Plan for later stays up top); Slide map / Slide all moved onto the Nearby list.",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-24",
@@ -574,7 +586,7 @@
    "status": "v68",
    "summary": "Planner results: tick multiple places, Share as one link or text blurb with a link per place; recipients see Shared with you first then all options. Planner steps/results tightened.",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-24",
@@ -1328,7 +1340,7 @@
    "status": "v65",
    "summary": "Slide these split in two: Slide what's on map (only the smaller set in view of the map, count updates on pan/zoom) and Slide all N (full filtered set). Split search kept.",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-20",
@@ -1354,7 +1366,7 @@
    "status": "v64",
    "summary": "Search split into two tight fields: Search what's on map (only filtered pins inside the current map view; map stays visible, pan/zoom re-searches) and Search all places (every place, filters ignored, list visible). Slide these uses exactly the searched set.",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-20",
@@ -1380,7 +1392,7 @@
    "status": "v63",
    "summary": "Tags/chips much much tighter everywhere (22px chips, smaller tags). New \ud83c\udf73 Brunch quick filter/tag, composable with Open now/hoods/types and Slide these N; All clears it too. While searching, map and plan button hide and neighborhoods collapse to one scroll row so results stay visible right under search.",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-20",
@@ -1393,7 +1405,7 @@
    "status": "v62",
    "summary": "Order-log bubbles much tighter and square-ish like Habit (chips/pills/upcharge buttons). Upcharge quick picks add +$1.00 and +$1.50 plus Unknown. New Total charged entry: enter what you were charged and select items, exact item costs optional/unknown (shown as \u2014, visit total uses the entered charge).",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-20",
@@ -1433,7 +1445,7 @@
    "status": "v61",
    "summary": "Composable home filters: type (Coffee/Food/Drinks) + multi-select neighborhoods (Rittenhouse, Old City, Center City\u2026) + Open now / Happy hour now, with a Slide these N button opening the Slider over exactly that set.",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-19",
@@ -2772,7 +2784,7 @@
    "status": "v60",
    "summary": "Show unconfirmed places when searching Coffee & Drinks (PR #464).",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-13",
@@ -2902,7 +2914,7 @@
    "status": "v59",
    "summary": "Style Lab comment: tight Happy hour now row with menu link, press card for expanded notes/map, Near visited place two-press",
    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
-   "icon": "coffee-drinks-map/app-icon.png"
+   "icon": "coffee-drinks-map/app-icon.svg"
   },
   {
    "date": "2026-12-13",

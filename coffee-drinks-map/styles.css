@@ -2632,3 +2632,31 @@ body.hood-picker-open{overflow:hidden}
 #review-fav.on{background:#fef3c7;border-color:#d97706}
 @media(min-width:900px){#screen-review .page-body{max-width:760px}#screen-review .review-map{height:170px}}
 @media(max-width:360px){.link-bubble{padding:6px 7px;font-size:.74rem}.review-sticky .review-nav{grid-template-columns:auto auto 1fr 1fr;gap:4px}.review-count{font-size:.72rem}#review-fav{font-size:.78rem;padding:0 4px}}
+
+/* v78: area picker in rail (map + even columns), name directory, arrange by hood */
+.area-hood-map{height:220px;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin:0 0 6px}
+.hood-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;max-height:300px;overflow-y:auto}
+.hood-col-row{display:flex;align-items:stretch;border:1px solid var(--border,#e7e5e4);border-radius:7px;background:#fff;min-width:0}
+.hood-col-row.is-on{background:#fff7ed;border-color:#c2410c}
+.hood-col-main{flex:1;min-width:0;display:flex;align-items:center;gap:5px;border:0;background:transparent;padding:6px 4px 6px 7px;text-align:left;font:inherit;font-size:.78rem;font-weight:700;cursor:pointer}
+.hood-col-row .hood-row-fav{flex:0 0 28px;font-size:.95rem}
+.area-clear{float:right;border:1px solid var(--border);background:#fff;border-radius:7px;padding:4px 10px;font:inherit;font-size:.76rem;font-weight:800;cursor:pointer}
+.dir-count{font-size:.74rem;color:var(--muted,#666);font-weight:750}
+.dir-scope{display:flex;gap:3px;margin:0 0 5px}
+.dir-scope button{flex:1;border:1px solid var(--border,#ddd);background:#fff;border-radius:7px;padding:5px 2px;font:inherit;font-size:.74rem;font-weight:800;cursor:pointer}
+.dir-scope button.active{background:#14532d;color:#fff;border-color:#14532d}
+.dir-search[hidden]{display:none}
+.name-directory{max-height:340px;overflow-y:auto;border:1px solid var(--border,#e7e5e4);border-radius:9px;background:#fff}
+.dir-row{display:flex;align-items:center;gap:6px;width:100%;box-sizing:border-box;border:0;border-bottom:1px solid #f0e9dd;background:transparent;padding:6px 8px;text-align:left;font:inherit;cursor:pointer}
+.dir-row.is-fav{background:#fffbeb}
+.dir-star{flex:0 0 14px;color:#d97706;font-size:.85rem}
+.dir-name{flex:1;min-width:0;font-size:.84rem;font-weight:750;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dir-meta{flex:0 1 auto;min-width:0;font-size:.7rem;color:var(--muted,#666);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arrange-toggle{display:block;width:100%;margin:6px 0 0;border:1px solid var(--border,#ddd);background:#fff;border-radius:8px;padding:8px;font:inherit;font-size:.8rem;font-weight:850;cursor:pointer}
+.arrange-toggle.on{background:#14532d;color:#fff;border-color:#14532d}
+.arrange-hood-list{max-height:360px;overflow-y:auto;margin-top:5px;border:1px solid var(--border,#e7e5e4);border-radius:9px;background:#fff}
+.arrange-hood-list[hidden]{display:none}
+.arrange-hood-head{margin:0;padding:7px 8px 3px;font-size:.76rem;font-weight:900;color:#14532d;background:#f0fdf4;position:sticky;top:0}
+.hood-picker .arrange-hood-list{flex:0 1 auto}
+@media(max-width:360px){.hood-cols{grid-template-columns:repeat(2,minmax(0,1fr))}.hood-col-main{font-size:.72rem}.dir-meta{display:none}}
+@media(min-width:900px){.hood-cols{grid-template-columns:repeat(3,minmax(0,1fr));max-height:380px}.area-hood-map{height:300px}.name-directory{max-height:460px}}

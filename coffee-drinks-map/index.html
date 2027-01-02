@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- build: coffee-drinks-map-v77 · Jan 2, 2027 -->
+<!-- build: coffee-drinks-map-v78 · Jan 2, 2027 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="../apps-shell.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="../html-features/philly-walk-map/philly-walk-map.css?v=1" />
-  <link rel="stylesheet" href="styles.css?v=77" />
+  <link rel="stylesheet" href="styles.css?v=78" />
 </head>
 <body>
   <section id="screen-home" class="screen screen-page screen-home">
@@ -36,7 +36,7 @@
       </div>
     </header>
     <div class="page-body">
-      <!-- v77 hood independence + tight review; v76 guided rail: one prompt at a time, results stay below -->
+      <!-- v78 area picker in rail + name directory + arrange by neighborhood; v77 hood independence + tight review; v76 guided rail: one prompt at a time, results stay below -->
       <div class="guide" id="home-guide">
         <nav class="guide-rail" aria-label="Find a place">
           <button type="button" data-guide-step="now" class="active" aria-pressed="true"><span class="guide-num">1</span><span>Now</span></button>
@@ -73,24 +73,29 @@
       </div>
           </section>
           <section data-guide-panel="name" hidden>
-            <p class="guide-q">Know the name?</p>
-      <div class="home-search-split">
-        <label class="home-search">
-          <span class="visually-hidden">Search what's on map</span>
-          <input type="search" id="home-search-map" placeholder="Search what's on map" autocomplete="off" enterkeyhint="search" />
-        </label>
-        <label class="home-search">
-          <span class="visually-hidden">Search all places</span>
-          <input type="search" id="home-search-all" placeholder="Search all places" autocomplete="off" enterkeyhint="search" />
-        </label>
-      </div>
-            <p class="guide-hint">Left searches only what’s on the map. Right searches every place, filters ignored.</p>
+            <p class="guide-q">Know the name? <span class="dir-count" id="dir-count"></span></p>
+            <div class="dir-scope" role="group" aria-label="Directory scope">
+              <button type="button" data-dir-scope="all" class="active" aria-pressed="true">All places</button>
+              <button type="button" data-dir-scope="map" aria-pressed="false">On map</button>
+            </div>
+            <label class="home-search dir-search">
+              <span class="visually-hidden">Search all places</span>
+              <input type="search" id="home-search-all" placeholder="Type a name — e.g. La" autocomplete="off" enterkeyhint="search" />
+            </label>
+            <label class="home-search dir-search" hidden>
+              <span class="visually-hidden">Search what's on map</span>
+              <input type="search" id="home-search-map" placeholder="Type a name on the map" autocomplete="off" enterkeyhint="search" />
+            </label>
+            <div class="name-directory" id="name-directory" aria-label="Places A to Z"></div>
+            <p class="guide-hint">A–Z directory, narrows as you type — matches anywhere in the name. ★ favorites highlighted.</p>
           </section>
           <section data-guide-panel="area" hidden>
-            <p class="guide-q">Pick a neighborhood</p>
-            <button type="button" class="hood-open-btn guide-hood-open" id="guide-hood-open"><span>Neighborhoods on map</span><span aria-hidden="true">⤢</span></button>
-      <div class="chip-row wrap" id="home-hoods" aria-label="Neighborhoods"></div>
-            <p class="guide-hint">First tap solos an area; tap more to add. Tap again to remove.</p>
+            <p class="guide-q">Pick a neighborhood <span class="dir-count" id="area-sel"></span><button type="button" class="area-clear" id="area-clear">Clear</button></p>
+            <div class="area-hood-map" id="area-hood-map" role="application" aria-label="Neighborhood outlines map"></div>
+            <div class="hood-cols" id="home-hoods" aria-label="Neighborhoods"></div>
+            <button type="button" class="arrange-toggle" data-arrange-toggle aria-pressed="false">Arrange by neighborhood</button>
+            <div class="arrange-hood-list" data-arrange-list hidden></div>
+            <p class="guide-hint">First tap solos an area; tap more to add. Tap again to remove. Scroll for every place in the picked area.</p>
           </section>
           <section data-guide-panel="map" hidden>
             <p class="guide-q">Search around a point</p>
@@ -687,6 +692,8 @@
     <div class="hood-picker-head"><div><strong>Neighborhoods</strong><span id="hood-picker-sel">tap outlines or names</span></div><button type="button" id="hood-picker-clear">Clear</button><button type="button" class="hood-picker-done" id="hood-picker-done">Done</button></div>
     <div class="hood-picker-map" id="hood-picker-map" role="application" aria-label="Neighborhood outlines map"></div>
     <div class="hood-picker-table" id="hood-picker-table" aria-label="Neighborhoods by name"></div>
+    <button type="button" class="arrange-toggle" data-arrange-toggle aria-pressed="false">Arrange by neighborhood</button>
+    <div class="arrange-hood-list" data-arrange-list hidden></div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -694,7 +701,7 @@
   <script src="../apps-backup.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../html-features/philly-walk-map/philly-walk-map.js?v=6"></script>
-  <script src="app.js?v=77" defer></script>
+  <script src="app.js?v=78" defer></script>
   <script src="../apps-shell.js" defer></script>
 </body>
 </html>

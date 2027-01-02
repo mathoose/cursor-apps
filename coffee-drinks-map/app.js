@@ -2412,6 +2412,9 @@
   var homePanGuard = false;
   /* v76 guided rail + saved searches */
   var guideStep = 'now';
+  var dirScope = 'all'; /* v78 name directory scope: all | map */
+  var arrangeByHood = false; /* v78 arrange-by-neighborhood list in picker */
+  var areaHoodMap = null, areaHoodLayer = null;
   var guidePinArmed = false;
   var SAVED_SEARCH_KEY = 'coffee-drinks-saved-searches-v1';
   var savedSearchUndo = null;
@@ -2512,6 +2515,8 @@
       panel.hidden = panel.getAttribute('data-guide-panel') !== step;
     });
     if (step === 'saved') renderSavedSearches();
+    if (step === 'name') renderNameDirectory();
+    if (step === 'area') initAreaHoodPicker();
     if (step === 'name') { var inp = $('home-search-all'); if (inp) setTimeout(function () { inp.focus(); }, 60); }
   }
   function homeSliderList(){ return homeSlideMode === 'map' ? homeMapList : homeListAll; }
@@ -2527,13 +2532,111 @@
   var homeHoodsBuiltFor = '';
   function buildHomeHoods() {
     var box = $('home-hoods');
-    var builtKey = allPlaces.length + ':' + ((typeof hoodPolys !== 'undefined' && hoodPolys.length) || 0);
-    if (!box || homeHoodsBuiltFor === builtKey) return;
-    homeHoodsBuiltFor = builtKey;
+    if (!box) return;
+    var favs = (typeof hoodFavs === 'function') ? hoodFavs() : [];
+    var sig = allPlaces.length + ':' + ((typeof hoodPolys !== 'undefined' && hoodPolys.length) || 0) + ':' +
+      Object.keys(homeHoods).filter(function (k) { return homeHoods[k]; }).sort().join(',') + ':' + favs.join(',');
+    if (homeHoodsBuiltFor === sig && box.innerHTML) return;
+    homeHoodsBuiltFor = sig;
     var counts = hoodMembershipCounts(allPlaces);
-    box.innerHTML = Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||a.localeCompare(b);}).map(function(h){
-      return '<button type="button" class="chip' + (homeHoods[h] ? ' active' : '') + '" data-home-hood="' + escapeHtml(h) + '" aria-pressed="' + !!homeHoods[h] + '">' + escapeHtml(h) + ' ' + counts[h] + '</button>';
-    }).join('');
+    /* v78: evenly spaced columns (equal-width grid), stable A-Z so names
+       don't jump; selection + favorite star show in place. */
+    box.innerHTML = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b); }).map(function (h) {
+      var on = !!homeHoods[h], fav = favs.indexOf(h) >= 0;
+      return '<div class="hood-col-row' + (on ? ' is-on' : '') + '">' +
+        '<button type="button" class="hood-col-main" data-home-hood="' + escapeHtml(h) + '" aria-pressed="' + on + '">' +
+        '<span class="hood-row-check" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
+        '<span class="hood-row-name">' + escapeHtml(h) + '</span>' +
+        '<span class="hood-row-count">' + counts[h] + '</span></button>' +
+        '<button type="button" class="hood-row-fav' + (fav ? ' on' : '') + '" data-hood-fav="' + escapeHtml(h) + '" aria-pressed="' + fav + '" aria-label="Favorite ' + escapeHtml(h) + '">' + (fav ? '★' : '☆') + '</button></div>';
+    }).join('') || '<p class="empty-state">Loading neighborhoods…</p>';
+    var sel = $('area-sel');
+    if (sel) { var a = Object.keys(homeHoods).filter(function (k) { return homeHoods[k]; }); sel.textContent = a.length ? a.join(' · ') : ''; }
+  }
+  /* v78 pure helpers (tested on real catalog) */
+  function directoryMatches(places, query) {
+    var q = String(query || '').trim().toLowerCase();
+    return places.filter(function (p) { return !q || p.name.toLowerCase().indexOf(q) >= 0; })
+      .sort(function (a, b) { return a.name.localeCompare(b.name); });
+  }
+  function arrangePlacesByHood(places, hoods) {
+    /* every place physically in each picked hood, A-Z; no open/date filter */
+    return hoods.slice().sort().map(function (hood) {
+      return { hood: hood, places: places.filter(function (p) { return placeInHood(p, hood); })
+        .sort(function (a, b) { return a.name.localeCompare(b.name); }) };
+    });
+  }
+  function dirRowHtml(p) {
+    var fav = isMarked(p, 'fav');
+    var meta = [canonicalNeighborhood(p.neighborhood), cuisineLabel(p)].filter(Boolean).join(' · ');
+    return '<button type="button" class="dir-row' + (fav ? ' is-fav' : '') + '" data-dir-key="' + escapeHtml(personalKey(p)) + '">' +
+      '<span class="dir-star" aria-hidden="true">' + (fav ? '★' : '') + '</span>' +
+      '<span class="dir-name">' + escapeHtml(p.name) + '</span>' +
+      '<span class="dir-meta">' + escapeHtml(meta) + '</span></button>';
+  }
+  function renderNameDirectory() {
+    var box = $('name-directory'); if (!box) return;
+    var q = dirScope === 'map'
+      ? (($('home-search-map') && $('home-search-map').value) || '')
+      : (($('home-search-all') && $('home-search-all').value) || '');
+    var pool = searchPlaces();
+    if (dirScope === 'map') pool = pool.filter(onHomeMap);
+    var rows = directoryMatches(pool, q);
+    if ($('dir-count')) $('dir-count').textContent = rows.length + (dirScope === 'map' ? ' on map' : ' places');
+    box.innerHTML = rows.length ? rows.slice(0, 300).map(dirRowHtml).join('') +
+      (rows.length > 300 ? '<p class="empty-state">Showing 300 of ' + rows.length + ' — keep typing.</p>' : '')
+      : '<p class="empty-state">No place matches “' + escapeHtml(q.trim()) + '”.</p>';
+  }
+  function renderArrangeLists() {
+    var hoods = Object.keys(homeHoods).filter(function (k) { return homeHoods[k]; });
+    document.querySelectorAll('[data-arrange-toggle]').forEach(function (b) {
+      b.classList.toggle('on', arrangeByHood);
+      b.setAttribute('aria-pressed', arrangeByHood ? 'true' : 'false');
+      b.textContent = 'Arrange by neighborhood' + (arrangeByHood && hoods.length ? ' · ' + hoods.join(' · ') : '');
+    });
+    document.querySelectorAll('[data-arrange-list]').forEach(function (box) {
+      /* only once a neighborhood is selected */
+      if (!arrangeByHood || !hoods.length) { box.hidden = true; box.innerHTML = ''; return; }
+      box.hidden = false;
+      box.innerHTML = arrangePlacesByHood(allPlaces, hoods).map(function (g) {
+        return '<p class="arrange-hood-head">' + escapeHtml(g.hood) + ' · ' + g.places.length + ' places</p>' +
+          (g.places.length ? g.places.map(dirRowHtml).join('') : '<p class="empty-state">No places in ' + escapeHtml(g.hood) + '.</p>');
+      }).join('');
+    });
+  }
+  function openDirectoryPlace(p) {
+    if (!p) return;
+    if ($('hood-picker') && !$('hood-picker').hidden) closeHoodPicker();
+    if (homeRows.indexOf(p) >= 0) {
+      selectHomePlace(p, { pan: true });
+      if ($('home-bento')) $('home-bento').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else openDetail(p);
+  }
+  function drawAreaHoodOutlines() {
+    if (!areaHoodMap || typeof L === 'undefined') return;
+    if (areaHoodLayer) { areaHoodMap.removeLayer(areaHoodLayer); areaHoodLayer = null; }
+    areaHoodLayer = L.layerGroup().addTo(areaHoodMap);
+    hoodPolys.forEach(function (h) {
+      var layer = L.polygon(h.ring, hoodOutlineStyle(!!homeHoods[h.name]));
+      layer.bindTooltip(h.name, { sticky: true });
+      layer.on('click', function () { toggleHomeHood(h.name, false); });
+      layer.addTo(areaHoodLayer);
+    });
+  }
+  function initAreaHoodPicker() {
+    buildHomeHoods(); renderArrangeLists();
+    loadHoodPolys().then(function () {
+      buildHomeHoods(); renderArrangeLists();
+      if (typeof L === 'undefined' || !$('area-hood-map')) return;
+      if (!areaHoodMap) {
+        areaHoodMap = L.map($('area-hood-map'), { zoomControl: true, attributionControl: true, minZoom: 11, maxZoom: 17, touchZoom: true, scrollWheelZoom: true });
+        if (typeof PhillyWalkMap !== 'undefined' && PhillyWalkMap.addTiles) PhillyWalkMap.addTiles(areaHoodMap);
+        else L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(areaHoodMap);
+        areaHoodMap.setView([39.95, -75.16], 12);
+      }
+      drawAreaHoodOutlines();
+      setTimeout(function () { if (areaHoodMap) areaHoodMap.invalidateSize(); }, 60);
+    });
   }
   function homeMapBounds() {
     try { return homeScrollMap ? homeScrollMap.getBounds() : null; } catch (e) { return null; }
@@ -2721,6 +2824,8 @@
     list = (homeMapMode && searchMode !== 'all') ? homeMapList : homeListAll;
     syncHomeSlideBtns();
     buildHomeHoods();
+    if (guideStep === 'name') renderNameDirectory();
+    if (guideStep === 'area') renderArrangeLists();
     var shown = list.slice(0, 60);
     var lead = $('home-lead');
     if (lead) {
@@ -3135,7 +3240,7 @@
     var favs = hoodFavs(), i = favs.indexOf(name);
     if (i >= 0) favs.splice(i, 1); else favs.push(name);
     try { localStorage.setItem(HOOD_FAV_KEY, JSON.stringify(favs)); } catch (e) { toast('Could not save on this phone'); }
-    renderHoodPickerTable();
+    renderHoodPickerTable(); buildHomeHoods();
   }
   function drawHomeHoodOutlines() {
     /* v71: outlines live in the fullscreen picker only; split map keeps pins. */
@@ -3151,8 +3256,9 @@
     else homeHoods[key] = true;
     homeHoodsBuiltFor = ''; buildHomeHoods(); syncHomeHoodSel();
     homeSliderIdx = 0;
-    if (fromPicker) { drawHoodPickerOutlines(); renderHoodPickerTable(); }
-    else renderHomeList();
+    drawHoodPickerOutlines(); renderHoodPickerTable();
+    drawAreaHoodOutlines(); renderArrangeLists();
+    if (!fromPicker) renderHomeList();
   }
   function syncHomeHoodSel() {
     var a = Object.keys(homeHoods).filter(function (k) { return homeHoods[k]; });
@@ -3195,8 +3301,9 @@
     var ov = $('hood-picker'); if (!ov) return;
     ov.hidden = false; homeHoodsOpen = true;
     document.body.classList.add('hood-picker-open');
+    renderArrangeLists();
     loadHoodPolys().then(function () {
-      renderHoodPickerTable();
+      renderHoodPickerTable(); renderArrangeLists();
       if (typeof L === 'undefined') return;
       if (!hoodPickerMap) {
         hoodPickerMap = L.map($('hood-picker-map'), { zoomControl: true, attributionControl: true, minZoom: 11, maxZoom: 17, touchZoom: true, scrollWheelZoom: true });
@@ -5092,7 +5199,6 @@
     document.querySelectorAll('[data-guide-step]').forEach(function (b) {
       b.addEventListener('click', function () { setGuideStep(b.getAttribute('data-guide-step')); });
     });
-    if ($('guide-hood-open')) $('guide-hood-open').addEventListener('click', openHoodPicker);
     if ($('guide-save-jump')) $('guide-save-jump').addEventListener('click', function () {
       setGuideStep('saved');
       var n = $('saved-search-name'); if (n) { n.value = ''; n.placeholder = savedSearchAutoName(); }
@@ -5164,17 +5270,44 @@
       renderHomeList();
     });
     $('home-hoods').addEventListener('click', function (e) {
+      var fav = e.target.closest('[data-hood-fav]');
+      if (fav) { toggleHoodFav(fav.getAttribute('data-hood-fav')); return; }
       var btn = e.target.closest('[data-home-hood]'); if (!btn) return;
-      var h = btn.getAttribute('data-home-hood');
-      if (homeHoods[h]) delete homeHoods[h]; else homeHoods[h] = true;
-      btn.classList.toggle('active', !!homeHoods[h]); btn.setAttribute('aria-pressed', homeHoods[h] ? 'true' : 'false');
-      homeSliderIdx = 0; renderHomeList();
+      toggleHomeHood(btn.getAttribute('data-home-hood'), false); /* solo-first, map+columns sync */
+    });
+    if ($('area-clear')) $('area-clear').addEventListener('click', function () {
+      homeHoods = {}; homeHoodsBuiltFor = ''; buildHomeHoods(); syncHomeHoodSel();
+      drawAreaHoodOutlines(); drawHoodPickerOutlines(); renderHoodPickerTable(); renderArrangeLists(); renderHomeList();
+    });
+    document.querySelectorAll('[data-arrange-toggle]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        arrangeByHood = !arrangeByHood;
+        if (arrangeByHood && !Object.keys(homeHoods).some(function (k) { return homeHoods[k]; })) toast('Pick a neighborhood first');
+        renderArrangeLists();
+      });
+    });
+    document.querySelectorAll('[data-dir-scope]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        dirScope = b.getAttribute('data-dir-scope');
+        document.querySelectorAll('[data-dir-scope]').forEach(function (x) {
+          var on = x === b; x.classList.toggle('active', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        var allInp = $('home-search-all'), mapInp = $('home-search-map');
+        if (allInp) allInp.closest('.dir-search').hidden = dirScope !== 'all';
+        if (mapInp) mapInp.closest('.dir-search').hidden = dirScope !== 'map';
+        renderNameDirectory();
+        var inp = dirScope === 'map' ? mapInp : allInp; if (inp) inp.focus();
+      });
+    });
+    document.addEventListener('click', function (e) {
+      var row = e.target.closest('[data-dir-key]'); if (!row) return;
+      openDirectoryPlace(placeByPersonalKey(row.getAttribute('data-dir-key')));
     });
     $('home-update-map').addEventListener('click', function () { homeMapMode = true; homeTopKey = ''; homeMapStale = false; homeSliderIdx = 0; renderHomeList(); });
     $('home-slide-map').addEventListener('click', function () { homeSlideMode = 'map'; homeSliderIdx = 0; setHomeView('slider'); });
     $('home-slide-all').addEventListener('click', function () { homeSlideMode = 'all'; homeSliderIdx = 0; setHomeView('slider'); });
-    $('home-search-map').addEventListener('input', function () { if (this.value) $('home-search-all').value = ''; homeSliderIdx = 0; renderHomeList(); });
-    $('home-search-all').addEventListener('input', function () { if (this.value) { $('home-search-map').value = ''; homeMapMode = false; } homeSliderIdx = 0; renderHomeList(); });
+    $('home-search-map').addEventListener('input', function () { if (this.value) $('home-search-all').value = ''; homeSliderIdx = 0; renderHomeList(); renderNameDirectory(); });
+    $('home-search-all').addEventListener('input', function () { if (this.value) { $('home-search-map').value = ''; homeMapMode = false; } homeSliderIdx = 0; renderHomeList(); renderNameDirectory(); });
     $('home-quick').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-quick]');
       if (!btn) return;
@@ -5193,8 +5326,8 @@
     if ($('home-hood-open')) $('home-hood-open').addEventListener('click', openHoodPicker);
     if ($('hood-picker-done')) $('hood-picker-done').addEventListener('click', closeHoodPicker);
     if ($('hood-picker-clear')) $('hood-picker-clear').addEventListener('click', function () {
-      homeHoods = {}; homeHoodsBuiltFor = ''; buildHomeHoods();
-      drawHoodPickerOutlines(); renderHoodPickerTable();
+      homeHoods = {}; homeHoodsBuiltFor = ''; buildHomeHoods(); syncHomeHoodSel();
+      drawHoodPickerOutlines(); renderHoodPickerTable(); drawAreaHoodOutlines(); renderArrangeLists();
     });
     if ($('hood-picker-table')) $('hood-picker-table').addEventListener('click', function (e) {
       var fav = e.target.closest('[data-hood-fav]');
