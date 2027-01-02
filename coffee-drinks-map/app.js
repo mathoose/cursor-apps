@@ -1,16 +1,16 @@
-/* coffee-drinks-map v76 · Dec 30, 2026 */
+/* coffee-drinks-map v77 · Jan 2, 2027 */
 (function () {
   'use strict';
 
   var DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  /* v77: only catalog labels with NO picker outline of their own fold into a
+     bucket. Distinct outlined hoods (Old City / Society Hill / Penn's Landing,
+     East Passyunk / Passyunk Square, Washington Square West) never share a
+     selection key — that aliasing checked all three at once. */
   var NEIGHBORHOOD_ALIASES = {
     'Midtown Village': 'Midtown',
-    'Washington Square West': 'Midtown',
-    'Society Hill': 'Old City',
-    "Penn's Landing": 'Old City',
     'South Street': 'Queen Village',
-    'Passyunk Square': 'East Passyunk',
     'South Philadelphia': 'South Philly',
     'Center City West': 'Center City'
   };
@@ -45,6 +45,45 @@
   function canonicalNeighborhood(n) {
     n = String(n || '').trim();
     return NEIGHBORHOOD_ALIASES[n] || n;
+  }
+
+  /* v77 hood membership: an outlined hood contains a place when its pin is
+     inside the outline (catalog labels call most of Society Hill/Penn's
+     Landing "Old City", so label-only counts were 45/1/0). A place inside no
+     outline falls back to its catalog label. Non-outlined buckets (Midtown,
+     University City…) match by label, so saved searches keep working. */
+  function hoodPolyByName(name) {
+    if (typeof hoodPolys === 'undefined' || !hoodPolys.length) return null;
+    for (var i = 0; i < hoodPolys.length; i++) if (hoodPolys[i].name === name) return hoodPolys[i];
+    return null;
+  }
+  function placeInHood(p, hood) {
+    if (!hood) return false;
+    var poly = hoodPolyByName(hood);
+    if (poly && hasCoords(p)) {
+      if (pointInRing(p.lat, p.lng, poly.ring)) return true;
+      if (canonicalNeighborhood(p.neighborhood) !== hood) return false;
+      return !hoodPolys.some(function (h) { return pointInRing(p.lat, p.lng, h.ring); });
+    }
+    return canonicalNeighborhood(p.neighborhood) === hood;
+  }
+  function placeInAnyHood(p, hoods) {
+    return hoods.some(function (h) { return placeInHood(p, h); });
+  }
+  function hoodMembershipCounts(places) {
+    var counts = {};
+    places.forEach(function (p) {
+      var hits = [];
+      if (typeof hoodPolys !== 'undefined' && hoodPolys.length && hasCoords(p)) {
+        hoodPolys.forEach(function (h) { if (pointInRing(p.lat, p.lng, h.ring)) hits.push(h.name); });
+      }
+      if (!hits.length) {
+        var label = canonicalNeighborhood(p.neighborhood);
+        if (label) hits = [label];
+      }
+      hits.forEach(function (h) { counts[h] = (counts[h] || 0) + 1; });
+    });
+    return counts;
   }
 
   function escapeHtml(s) {
@@ -2445,7 +2484,7 @@
     homeMapMode = !!item.mapMode; homeMapStale = false; homeTopKey = ''; homeSliderIdx = 0;
     if ($('home-search-all')) $('home-search-all').value = item.searchAll || '';
     if ($('home-search-map')) $('home-search-map').value = item.searchMap || '';
-    homeHoodsBuiltFor = -1; buildHomeHoods(); syncHomeChips(); syncHomeQuick(); syncHomeTabs();
+    homeHoodsBuiltFor = ''; buildHomeHoods(); syncHomeChips(); syncHomeQuick(); syncHomeTabs();
     if (item.pin && isFinite(item.pin.lat) && isFinite(item.pin.lng)) placeHomePin(item.pin.lat, item.pin.lng, 'Saved pin');
     else renderHomeList();
     toast('Applied: ' + item.name);
@@ -2485,12 +2524,13 @@
     });
   }
 
-  var homeHoodsBuiltFor = -1;
+  var homeHoodsBuiltFor = '';
   function buildHomeHoods() {
-    var box = $('home-hoods'); if (!box || homeHoodsBuiltFor === allPlaces.length) return;
-    homeHoodsBuiltFor = allPlaces.length;
-    var counts = {};
-    allPlaces.forEach(function(p){ var h = canonicalNeighborhood(p.neighborhood); if (h) counts[h] = (counts[h]||0)+1; });
+    var box = $('home-hoods');
+    var builtKey = allPlaces.length + ':' + ((typeof hoodPolys !== 'undefined' && hoodPolys.length) || 0);
+    if (!box || homeHoodsBuiltFor === builtKey) return;
+    homeHoodsBuiltFor = builtKey;
+    var counts = hoodMembershipCounts(allPlaces);
     box.innerHTML = Object.keys(counts).sort(function(a,b){return counts[b]-counts[a]||a.localeCompare(b);}).map(function(h){
       return '<button type="button" class="chip' + (homeHoods[h] ? ' active' : '') + '" data-home-hood="' + escapeHtml(h) + '" aria-pressed="' + !!homeHoods[h] + '">' + escapeHtml(h) + ' ' + counts[h] + '</button>';
     }).join('');
@@ -2567,7 +2607,18 @@
       setTimeout(function(){homePanGuard=false; if(homeScrollMap)homeScrollMap._lastSearchBounds=homeMapBounds()?homeMapBounds().toBBoxString():'';},350);
     }
   }
+  var hoodPolysRequested = false;
+  function ensureHoodPolysForHome() {
+    if (hoodPolysRequested) return;
+    hoodPolysRequested = true;
+    loadHoodPolys().then(function () {
+      if (!hoodPolys.length) return;
+      homeHoodsBuiltFor = ''; buildHomeHoods();
+      if (Object.keys(homeHoods).some(function (k) { return homeHoods[k]; })) renderHomeList();
+    });
+  }
   function renderHomeList() {
+    ensureHoodPolysForHome();
     var mapSearch = (($('home-search-map') && $('home-search-map').value) || '').trim().toLowerCase();
     var allSearch = (($('home-search-all') && $('home-search-all').value) || '').trim().toLowerCase();
     var searchMode = allSearch ? 'all' : (mapSearch ? 'map' : '');
@@ -2585,7 +2636,7 @@
       var types = ['coffee','food','drinks'].filter(function(k){return homeSel[k];});
       if (types.length && !types.some(function(k){return p.kinds && p.kinds[k];})) return false;
       var hoods = Object.keys(homeHoods).filter(function(k){return homeHoods[k];});
-      if (hoods.length && hoods.indexOf(canonicalNeighborhood(p.neighborhood)) < 0) return false;
+      if (hoods.length && !placeInAnyHood(p, hoods)) return false;
       if (homeSel.near) {
         if (!homeFix || !hasCoords(p)) return false;
         if (PhillyWalkMap.haversineMeters(homeFix.lat, homeFix.lng, p.lat, p.lng) > 20 * PhillyWalkMap.WALK_M_PER_MIN) return false;
@@ -2625,7 +2676,7 @@
       var hoodSel = Object.keys(homeHoods).filter(function (k) { return homeHoods[k]; });
       list = allPlaces.filter(function (p) {
         if (!hasCoords(p)) return false;
-        if (hoodSel.length && hoodSel.indexOf(canonicalNeighborhood(p.neighborhood)) < 0) return false;
+        if (hoodSel.length && !placeInAnyHood(p, hoodSel)) return false;
         if (homeListTab === 'coffee') return !!(p.kinds && p.kinds.coffee) && (hoursOpenStatus(p) === 'open' || hhNow(p));
         return hhNow(p) || hhStartsIn(p) != null;
       });
@@ -3091,13 +3142,14 @@
     if (homeHoodLayer && homeScrollMap) { homeScrollMap.removeLayer(homeHoodLayer); homeHoodLayer = null; }
   }
   function toggleHomeHood(name, fromPicker) {
-    /* solo-first: first tap selects just this hood, later taps add/remove. */
-    var key = canonicalNeighborhood(name);
+    /* solo-first: first tap selects just this hood, later taps add/remove.
+       v77: key is the hood's own name — neighbours never toggle together. */
+    var key = String(name || '').trim();
     var active = Object.keys(homeHoods).filter(function (k) { return homeHoods[k]; });
     if (!active.length) homeHoods[key] = true;
     else if (homeHoods[key]) delete homeHoods[key];
     else homeHoods[key] = true;
-    homeHoodsBuiltFor = -1; buildHomeHoods(); syncHomeHoodSel();
+    homeHoodsBuiltFor = ''; buildHomeHoods(); syncHomeHoodSel();
     homeSliderIdx = 0;
     if (fromPicker) { drawHoodPickerOutlines(); renderHoodPickerTable(); }
     else renderHomeList();
@@ -3112,7 +3164,7 @@
     if (hoodPickerLayer) { hoodPickerMap.removeLayer(hoodPickerLayer); hoodPickerLayer = null; }
     hoodPickerLayer = L.layerGroup().addTo(hoodPickerMap); /* outlines only, no numbered pins to misclick */
     hoodPolys.forEach(function (h) {
-      var on = !!homeHoods[canonicalNeighborhood(h.name)];
+      var on = !!homeHoods[h.name];
       var layer = L.polygon(h.ring, hoodOutlineStyle(on));
       layer.bindTooltip(h.name, { sticky: true });
       layer.on('click', function () { toggleHomeHood(h.name, true); });
@@ -3121,21 +3173,20 @@
   }
   function renderHoodPickerTable() {
     var box = $('hood-picker-table'); if (!box) return;
-    var counts = {};
-    allPlaces.forEach(function (p) { var h = canonicalNeighborhood(p.neighborhood); if (h) counts[h] = (counts[h] || 0) + 1; });
+    var counts = hoodMembershipCounts(allPlaces);
     var favs = hoodFavs();
     var rows = hoodPolys.slice().sort(function (a, b) {
       /* highlighted first (above favorites), then favorites, then A-Z */
-      var sa = homeHoods[canonicalNeighborhood(a.name)] ? 0 : 1, sb = homeHoods[canonicalNeighborhood(b.name)] ? 0 : 1;
+      var sa = homeHoods[a.name] ? 0 : 1, sb = homeHoods[b.name] ? 0 : 1;
       var fa = favs.indexOf(a.name) >= 0 ? 0 : 1, fb = favs.indexOf(b.name) >= 0 ? 0 : 1;
       return sa - sb || fa - fb || a.name.localeCompare(b.name);
     });
     box.innerHTML = rows.map(function (h) {
-      var on = !!homeHoods[canonicalNeighborhood(h.name)], fav = favs.indexOf(h.name) >= 0;
+      var on = !!homeHoods[h.name], fav = favs.indexOf(h.name) >= 0;
       return '<div class="hood-row' + (on ? ' is-on' : '') + '">' +
         '<button type="button" class="hood-row-main" data-hood-row="' + escapeHtml(h.name) + '" aria-pressed="' + on + '">' +
         '<span class="hood-row-check" aria-hidden="true">' + (on ? '✓' : '') + '</span><span class="hood-row-name">' + escapeHtml(h.name) + '</span>' +
-        '<span class="hood-row-count">' + (counts[canonicalNeighborhood(h.name)] || 0) + '</span></button>' +
+        '<span class="hood-row-count">' + (counts[h.name] || 0) + '</span></button>' +
         '<button type="button" class="hood-row-fav' + (fav ? ' on' : '') + '" data-hood-fav="' + escapeHtml(h.name) + '" aria-pressed="' + fav + '" aria-label="Favorite ' + escapeHtml(h.name) + '">' + (fav ? '★' : '☆') + '</button></div>';
     }).join('') || '<p class="empty-state">Loading outlines…</p>';
     syncHomeHoodSel();
@@ -3213,6 +3264,8 @@
   var reviewSwipeAt = 0;
   var sliderMode = 'review';
   var reviewContextLayer = null;
+  var reviewLinkEdit = '';
+  var reviewLinkEditFor = '';
 
   /* Favorite order for the card slider, on this phone. Favorites themselves
      stay in the existing marks store, so map stars keep working. */
@@ -3283,23 +3336,22 @@
   }
 
   function sliderFavRowHtml(p) {
-    var fav = isMarked(p, 'fav');
+    /* v77: Add favorite lives in the sticky bar (visible on open); the card
+       keeps only the rank controls once favorited. */
+    if (!isMarked(p, 'fav')) return '';
     var rank = rankOf(p);
     var total = rankedFavorites().length;
-    return '<div class="slider-fav-row">' +
-      '<button type="button" class="slider-fav-btn' + (fav ? ' on' : '') + '" data-slider-fav="1" aria-pressed="' + (fav ? 'true' : 'false') + '">' +
-      (fav ? '⭐ Favorite' : '☆ Favorite') + '</button>' +
-      (fav ? '<span class="slider-rank-badge">#' + rank + '</span>' +
-        '<button type="button" class="slider-rank-btn" data-rank-move="-1" aria-label="Rank higher"' + (rank <= 1 ? ' disabled' : '') + '>↑</button>' +
-        '<button type="button" class="slider-rank-btn" data-rank-move="1" aria-label="Rank lower"' + (rank >= total ? ' disabled' : '') + '>↓</button>' : '') +
-      '</div>';
+    return '<div class="slider-fav-row"><span class="slider-rank-label">Ranked</span>' +
+      '<span class="slider-rank-badge">#' + rank + '</span>' +
+      '<button type="button" class="slider-rank-btn" data-rank-move="-1" aria-label="Rank higher"' + (rank <= 1 ? ' disabled' : '') + '>↑</button>' +
+      '<button type="button" class="slider-rank-btn" data-rank-move="1" aria-label="Rank lower"' + (rank >= total ? ' disabled' : '') + '>↓</button></div>';
   }
 
   function eatPool() {
     return allPlaces.filter(function (p) {
       if (!p.kinds.food) return false;
       if (isMarked(p, 'nope')) return false;
-      if (reviewHood && canonicalNeighborhood(p.neighborhood) !== reviewHood) return false;
+      if (reviewHood && !placeInHood(p, reviewHood)) return false;
       return true;
     }).sort(function (x, y) {
       var openX = (hhNow(x) || hoursOpenStatus(x) === 'open') ? 0 : 1;
@@ -3384,7 +3436,7 @@
       if (reviewFilter === 'food' && !(p.kinds && p.kinds.food)) return false;
       if (reviewFilter === 'coffee' && !(p.kinds && p.kinds.coffee)) return false;
       if (reviewFilter === 'drinks' && !(p.kinds && p.kinds.drinks)) return false;
-      if (reviewHood && canonicalNeighborhood(p.neighborhood) !== reviewHood) return false;
+      if (reviewHood && !placeInHood(p, reviewHood)) return false;
       return true;
     }).sort(function (a, b) {
       return reviewScore(b) - reviewScore(a) || a.name.localeCompare(b.name);
@@ -3400,6 +3452,9 @@
       if (p.review !== 'pending') return;
       var hood = canonicalNeighborhood(p.neighborhood);
       if (hood) hoods[hood] = true;
+      if (typeof hoodPolys !== 'undefined') hoodPolys.forEach(function (h) {
+        if (placeInHood(p, h.name)) hoods[h.name] = true;
+      });
     });
     sel.innerHTML = '<option value="">All neighborhoods</option>' + Object.keys(hoods).sort().map(function (name) {
       return '<option>' + escapeHtml(name) + '</option>';
@@ -3441,17 +3496,16 @@
     ensureReviewMap();
     if (!reviewMap || !hasCoords(p)) return;
     var color = pinColorByHours(p);
+    var icon = L.divIcon({
+      className: 'review-pin-wrap',
+      html: '<svg class="review-pin" viewBox="0 0 24 32" aria-hidden="true"><path d="M12 31S3 20.5 3 12a9 9 0 1 1 18 0c0 8.5-9 19-9 19z" fill="' + color + '" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="3.6" fill="#fff"/></svg>',
+      iconSize: [26, 34], iconAnchor: [13, 32]
+    });
     if (!reviewMarker) {
-      reviewMarker = L.circleMarker([p.lat, p.lng], {
-        radius: 9,
-        color: '#fff',
-        weight: 3,
-        fillColor: color,
-        fillOpacity: 1
-      }).addTo(reviewMap);
+      reviewMarker = L.marker([p.lat, p.lng], { icon: icon, keyboard: false, title: p.name }).addTo(reviewMap);
     } else {
       reviewMarker.setLatLng([p.lat, p.lng]);
-      reviewMarker.setStyle({ fillColor: color });
+      reviewMarker.setIcon(icon);
     }
     reviewMap.setView([p.lat, p.lng], PLACE_ZOOM);
     setTimeout(function () { if (reviewMap) reviewMap.invalidateSize(); }, 30);
@@ -3487,6 +3541,7 @@
     if (reviewIndex >= list.length) reviewIndex = list.length - 1;
     if (reviewIndex < 0) reviewIndex = 0;
     var p = list[reviewIndex];
+    if (reviewLinkEditFor !== reviewIdOf(p)) { reviewLinkEdit = ''; reviewLinkEditFor = reviewIdOf(p); }
     if ($('review-count')) $('review-count').textContent = (reviewIndex + 1) + ' of ' + list.length;
     if ($('review-prev')) $('review-prev').disabled = reviewIndex <= 0;
     if ($('review-next')) $('review-next').disabled = reviewIndex >= list.length - 1;
@@ -3505,19 +3560,33 @@
       var on = !!(p.kinds && p.kinds[kind]);
       return '<button type="button" class="review-kind' + (on ? ' on' : '') + '" data-kind="' + kind + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + kindLabels[kind] + '</button>';
     }).join('');
-    var linkRows = REVIEW_LINKS.map(function (pair) {
+    /* v77: links are small labeled bubbles, never full URLs upfront.
+       Grayed = none on file (tap does nothing); pencil edits/adds the link. */
+    var linkRows = '<div class="review-link-bubbles">' + REVIEW_LINKS.map(function (pair) {
       var value = linkValue(p, pair[0]);
-      var open = '';
+      var bubble;
       if (value) {
         var href = pair[0] === 'phone' ? ('tel:' + String(value).replace(/[^\d+]/g, '')) : value;
         var external = pair[0] !== 'phone';
-        open = '<a href="' + escapeHtml(href) + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>Open</a>';
+        bubble = '<a class="link-bubble" href="' + escapeHtml(href) + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>' + escapeHtml(pair[1]) + '</a>';
+      } else {
+        bubble = '<span class="link-bubble is-none" aria-disabled="true" title="No ' + escapeHtml(pair[1].toLowerCase()) + ' link yet">' + escapeHtml(pair[1]) + '</span>';
       }
-      return '<label class="review-link-row">' + escapeHtml(pair[1]) +
-        '<span class="review-link-edit"><input type="' + (pair[0] === 'phone' ? 'tel' : 'url') + '" data-link="' + pair[0] + '" value="' + escapeHtml(value) + '" placeholder="Add a link">' +
-        open + '</span></label>';
-    }).join('');
+      return '<span class="link-bubble-wrap">' + bubble +
+        '<button type="button" class="link-pencil" data-link-edit="' + pair[0] + '" aria-label="Edit ' + escapeHtml(pair[1]) + ' link" aria-expanded="' + (reviewLinkEdit === pair[0]) + '">' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></svg></button></span>';
+    }).join('') + '</div>' +
+      (reviewLinkEdit ? (function () {
+        var pair = REVIEW_LINKS.filter(function (x) { return x[0] === reviewLinkEdit; })[0] || REVIEW_LINKS[0];
+        return '<label class="review-link-editor">' + escapeHtml(pair[1]) + ' link' +
+          '<span class="review-link-edit"><input type="' + (pair[0] === 'phone' ? 'tel' : 'url') + '" data-link="' + pair[0] + '" value="' + escapeHtml(linkValue(p, pair[0])) + '" placeholder="Paste a link that works" autocomplete="off">' +
+          '<button type="button" class="link-save" data-link-save="1">Save</button></span></label>';
+      })() : '');
     var hhText = happyHourDraft(p);
+    /* v77: what kind of place it is — catalog description/cuisine only, never invented. */
+    var descText = snippet(p, 180);
+    var descLine = [cuisineLabel(p), descText].filter(Boolean).join(' · ');
+    var descHtml = descLine ? '<p class="review-desc">' + escapeHtml(descLine) + '</p>' : '';
     if (sliderMode === 'eat') {
       $('review-card').innerHTML =
         '<article class="review-card">' +
@@ -3525,6 +3594,7 @@
         '<h2>' + escapeHtml(p.name) + '</h2>' +
         (bits.length ? '<p class="review-meta">' + escapeHtml(bits.join(' · ')) + '</p>' : '') +
         (p.address ? '<p class="review-meta">' + escapeHtml(p.address) + '</p>' : '') +
+        descHtml + linkRows +
         hhNowRowHtml(p) + nearRowHtml(p) +
         sliderSourceHtml(p) +
         (hasSchedule(p) && !hhNow(p) ? '<div class="hh-card">' + hhCardHtml(p) + '</div>' : '') +
@@ -3537,6 +3607,7 @@
         '</button>' +
         '</article>';
       if ($('review-sub')) $('review-sub').textContent = list.length + ' food places';
+      syncReviewFav(p);
       showReviewPin(p);
       return;
     }
@@ -3546,10 +3617,9 @@
       '<h2>' + escapeHtml(p.name) + '</h2>' +
       (bits.length ? '<p class="review-meta">' + escapeHtml(bits.join(' · ')) + '</p>' : '') +
       (p.address ? '<p class="review-meta">' + escapeHtml(p.address) + '</p>' : '') +
-      '<div class="review-link-fields">' + linkRows + '</div>' +
-      '<label class="review-personal personal-note">Happy hour deals' +
-      '<textarea id="review-hh" rows="4" maxlength="800" placeholder="Days, times, and the deals">' + escapeHtml(hhText) + '</textarea>' +
-      '</label>' +
+      descHtml + linkRows +
+      '<details class="review-hh-details"' + (hhText ? ' open' : '') + '><summary>Happy hour deals</summary>' +
+      '<textarea id="review-hh" rows="2" maxlength="800" placeholder="Days, times, and the deals">' + escapeHtml(hhText) + '</textarea></details>' +
       (decision === 'maybe' ? '<p class="review-score">Marked maybe</p>' : '') +
       hhNowRowHtml(p) + nearRowHtml(p) +
       sliderSourceHtml(p) +
@@ -3565,8 +3635,18 @@
     document.querySelectorAll('.review-actions [data-decision]').forEach(function (btn) {
       btn.classList.toggle('on', btn.getAttribute('data-decision') === decision);
     });
+    syncReviewFav(p);
     if ($('review-sub')) $('review-sub').textContent = list.length + ' to review';
     showReviewPin(p);
+  }
+
+  function syncReviewFav(p) {
+    var btn = $('review-fav');
+    if (!btn || !p) return;
+    var fav = isMarked(p, 'fav');
+    btn.textContent = fav ? '★ Favorite' : '☆ Add favorite';
+    btn.classList.toggle('on', fav);
+    btn.setAttribute('aria-pressed', fav ? 'true' : 'false');
   }
 
   function setReviewKind(p, kind) {
@@ -4917,6 +4997,22 @@
         refreshOpenViews();
         return;
       }
+      var pencil = e.target.closest('[data-link-edit]');
+      if (pencil) {
+        var lk = pencil.getAttribute('data-link-edit');
+        reviewLinkEdit = reviewLinkEdit === lk ? '' : lk;
+        renderReview();
+        var inp = document.querySelector('#review-card [data-link]');
+        if (inp) { inp.focus(); inp.select(); }
+        return;
+      }
+      if (e.target.closest('[data-link-save]')) {
+        var saveInput = document.querySelector('#review-card [data-link]');
+        if (saveInput) saveInput.dispatchEvent(new Event('change', { bubbles: true }));
+        return;
+      }
+      var favBtn = e.target.closest('#review-fav');
+      if (favBtn && currentCard) { toggleSliderFav(currentCard); renderReview(); renderHomeList(); refreshOpenViews(); return; }
       var btn = e.target.closest('[data-decision]');
       if (btn) { decideReview(btn.getAttribute('data-decision')); return; }
       /* Pressing the card itself (not a control/link/input) opens it expanded. */
@@ -4944,7 +5040,9 @@
       links[key] = value;
       savePersonal(current, { links: links });
       applyLinkField(current, key, value);
+      reviewLinkEdit = '';
       renderReview();
+      toast(value ? 'Link saved on this phone' : 'Link cleared');
     });
     $('review-prev').addEventListener('click', function () {
       reviewIndex = Math.max(0, reviewIndex - 1);
@@ -5058,7 +5156,7 @@
       var btn = e.target.closest('[data-home-filter]');
       if (!btn) return;
       var name = btn.getAttribute('data-home-filter');
-      if (name === 'all') { if ($('home-search-map')) $('home-search-map').value = ''; if ($('home-search-all')) $('home-search-all').value = ''; homeSel = {}; homeHoods = {}; homeQuick = {}; homeHoodsBuiltFor = -1; document.querySelectorAll('#home-quick [data-quick]').forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); }); }
+      if (name === 'all') { if ($('home-search-map')) $('home-search-map').value = ''; if ($('home-search-all')) $('home-search-all').value = ''; homeSel = {}; homeHoods = {}; homeQuick = {}; homeHoodsBuiltFor = ''; document.querySelectorAll('#home-quick [data-quick]').forEach(function(b){ b.classList.remove('active'); b.setAttribute('aria-pressed','false'); }); }
       else if (name === 'near' && !homeSel.near && !homeFix) { homeSel.near = true; syncHomeChips(); locateHome(); return; }
       else if (homeSel[name]) delete homeSel[name]; else homeSel[name] = true;
       homeSliderIdx = 0;
@@ -5095,7 +5193,7 @@
     if ($('home-hood-open')) $('home-hood-open').addEventListener('click', openHoodPicker);
     if ($('hood-picker-done')) $('hood-picker-done').addEventListener('click', closeHoodPicker);
     if ($('hood-picker-clear')) $('hood-picker-clear').addEventListener('click', function () {
-      homeHoods = {}; homeHoodsBuiltFor = -1; buildHomeHoods();
+      homeHoods = {}; homeHoodsBuiltFor = ''; buildHomeHoods();
       drawHoodPickerOutlines(); renderHoodPickerTable();
     });
     if ($('hood-picker-table')) $('hood-picker-table').addEventListener('click', function (e) {

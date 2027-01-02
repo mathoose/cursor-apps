@@ -27,5 +27,5 @@ assert(js.includes('guide-locate')&&js.includes('dropMePin(homeScrollMap, homeMe
 // rail layout phone + desktop, no fixed bars added
 assert(css.includes('.guide{display:grid;grid-template-columns:64px'));
 assert(css.includes('@media(min-width:900px){.guide{grid-template-columns:120px'));
-assert(html.includes('coffee-drinks-map-v76')&&html.includes('app.js?v=76')&&html.includes('styles.css?v=76'));
+assert(html.includes('coffee-drinks-map-v77')&&html.includes('app.js?v=77')&&html.includes('styles.css?v=77'));
 console.log('guided-rail ok');

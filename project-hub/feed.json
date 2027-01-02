@@ -1,6 +1,18 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "entries": [
+  {
+    "date": "2027-01-02",
+    "title": "Coffee & Drinks v77: independent neighborhoods + tight Review",
+    "project": "coffee-drinks-map",
+    "tags": [
+      "app"
+    ],
+    "status": "v77",
+    "summary": "Old City, Society Hill and Penn's Landing no longer select together (also East Passyunk/Passyunk Square, Washington Square West): counts and filtering by outline membership (45/12/5). Review screen tightened to one screen: smaller map with pin, Menu/Website/Instagram/Facebook/TikTok/Happy hour/Call as labeled bubbles (grayed when none, no full URLs), pencil to add/fix a link, description/cuisine line, sticky Skip/Maybe/Add + Prev/count/Add favorite/Next visible on open.",
+    "link": "https://mathoose.github.io/cursor-apps/coffee-drinks-map/",
+    "icon": "coffee-drinks-map/app-icon.svg"
+  },
   {
    "date": "2027-01-01",
    "title": "Habits 2.0 v21: rail layout + goals, rebuilt on Habit Journal",

@@ -2595,3 +2595,40 @@ body.hood-picker-open{overflow:hidden}
 .guide-save-row button{flex:0 0 auto;border:0;background:#14532d;color:#fff;border-radius:8px;padding:9px 12px;font:inherit;font-weight:850;cursor:pointer}
 @media(max-width:360px){.guide{grid-template-columns:56px minmax(0,1fr)}.guide-rail button{font-size:.66rem;padding:6px 1px}}
 @media(min-width:900px){.guide{grid-template-columns:120px minmax(0,1fr)}.guide-rail button{flex-direction:row;font-size:.85rem}}
+
+/* v77: independent hoods + tight Review (bubbles, pencil, sticky actions) */
+#screen-review .page-header{padding:6px 10px;min-height:0}
+#screen-review .page-body{padding:6px 10px calc(120px + env(safe-area-inset-bottom,0px))}
+#screen-review .review-hood{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:750;color:var(--muted)}
+#screen-review .review-hood select{flex:1;min-width:0;height:32px;margin:0}
+#screen-review .review-map{height:118px;margin-top:6px;border-radius:10px}
+.review-pin-wrap{background:none;border:none}
+.review-pin{width:26px;height:34px;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+#screen-review .review-card{margin-top:6px}
+#screen-review .review-card h2{font-size:1.18rem;margin:0}
+#screen-review .review-score{font-size:.7rem;line-height:1.5}
+#screen-review .review-meta{margin:2px 0;font-size:.84rem}
+.review-desc{margin:3px 0;font-size:.84rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.review-link-bubbles{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 2px}
+.link-bubble-wrap{display:inline-flex;align-items:stretch}
+.link-bubble{display:inline-flex;align-items:center;padding:6px 9px;border:1.5px solid var(--ink);border-radius:7px 0 0 7px;background:#fff;color:var(--ink);font-size:.78rem;font-weight:800;text-decoration:none;white-space:nowrap}
+.link-bubble.is-none{border-color:var(--border);background:#f5f0ea;color:#a8a29e}
+.link-pencil{display:inline-flex;align-items:center;padding:0 6px;border:1.5px solid var(--border);border-left:none;border-radius:0 7px 7px 0;background:#fff;color:var(--muted);cursor:pointer}
+.link-pencil svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.link-pencil[aria-expanded="true"]{background:var(--ink);color:#fff7ed}
+.review-link-editor{display:block;margin-top:6px;color:var(--muted);font-size:.72rem;font-weight:750}
+.review-link-editor .review-link-edit{display:flex;gap:5px;margin-top:2px}
+.review-link-editor input{flex:1;min-width:0;height:36px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--ink);font:inherit;font-size:.82rem;padding:0 8px}
+.link-save{flex:0 0 auto;padding:0 14px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:#fff7ed;font-weight:800;cursor:pointer}
+.review-hh-details{margin-top:6px}
+.review-hh-details summary{font-size:.78rem;font-weight:800;color:var(--muted);cursor:pointer;padding:4px 0}
+.review-hh-details textarea{width:100%;box-sizing:border-box;font:inherit;font-size:.85rem;border:1px solid var(--border);border-radius:8px;padding:6px}
+#screen-review .review-personal{margin-top:6px}
+#screen-review .slider-fav-row{margin-top:4px}
+.review-sticky{position:sticky;bottom:calc(6px + var(--apps-export-offset,64px));z-index:30;margin-top:8px;padding:6px;border-radius:12px;background:var(--surface,#fff);box-shadow:var(--shadow)}
+.review-sticky .review-actions,.review-sticky .review-nav{margin-top:0}
+.review-sticky .review-nav{position:static;margin-top:6px;padding:0;box-shadow:none;background:transparent;grid-template-columns:auto auto 1fr 1.2fr;gap:6px}
+.review-sticky .review-actions button,.review-sticky .review-nav button{min-height:42px;border-radius:9px}
+#review-fav.on{background:#fef3c7;border-color:#d97706}
+@media(min-width:900px){#screen-review .page-body{max-width:760px}#screen-review .review-map{height:170px}}
+@media(max-width:360px){.link-bubble{padding:6px 7px;font-size:.74rem}.review-sticky .review-nav{grid-template-columns:auto auto 1fr 1fr;gap:4px}.review-count{font-size:.72rem}#review-fav{font-size:.78rem;padding:0 4px}}
